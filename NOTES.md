@@ -350,3 +350,43 @@ Doubt not settled: `balancedWidth` estimates the lines from one measurement, so 
    - `files` per page, with hash and bytes;
    - the gallery's smaller sizes, published at the addresses the index lists (today every `-600w` address gives 404).
 5. **A minor version step** (`"schema": "1.1"`): every addition above is optional, so 1.0 readers ignore it. The app refuses only a newer major.
+
+### Sitting 5, step 3: card motions (written, never compiled)
+
+Each card has its timing or signals in AMCore, tested here (`swift test`: 74 tests, 0 failures), and a view in `App/Home/CardFX.swift` (with `App/Home/CardFX.metal` for the shaders). The views are modelled on card 6's Lamp and card 4's MovingHand, which compiled in run 48499056303. **Every view below is written, never compiled.**
+
+| Card | Motion | AMCore, proven here | View | Doubts for the first compile |
+|---|---|---|---|---|
+| 2 | phone lights, halo, typing bubble with red dots | `CardKeys.phone`: keyframes, phases, the reduced pose | `PhoneGlow`, `Bubble`, `BubbleShape` | none new; checked against the CSS (dot colour, lift, the tail's tip) |
+| 3 | red pulses climb the roots | `CardKeys.rootDots`: launch rhythm, at most 3 at once, the reduced pose | `RootPulses` (Canvas) | `GraphicsContext.fill(_:with: .radialGradient(...))` |
+| 5 | lattice cards flash red | `CardKeys.latticeLevels`: seeded, 2 to 12 lit, peak 0.8 | `LatticeFlashes` | the red copy is grayscale and colorMultiply, an approximation of the website's 'color' and 'multiply' blending |
+| 7 | the foot swings, the lamp glows pink | `CardKeys.footAngle` equals the website's on 7 vectors | `ReaderFoot` | `.blendMode(.multiply)` on a compositing group |
+| 8 | the gust | `Gust` equals the website's signals on 6 frames; bounded over 2 minutes; deterministic | `TruckGust`, shader `amGust` | `ShaderLibrary` and `.distortionEffect` on a view that loads asynchronously; the Metal file is grammar-checked only against stub headers |
+| 9 | the arm shakes, the cuff swings | `CardKeys.shakeAngles` equals the website's on 8 vectors, and the shake's length matches | `ArmShake`, shader `amArmShake` | as card 8 |
+| 10 | the greeting | `CardKeys.greeting` equals the website's pose on 10 vectors | `LensGreeting`, `LightBand` | `ForEach` over a tuple array by index |
+
+While the shop was shut, a stand-in engineer touched card 8 for about three minutes. Both of their edits were reviewed and kept: the website's 6.2832 in place of 2π, and three tests. One of their assertions was wrong (the awning's phase is not zero on the first frame) and is fixed. Not done: the website plays card 8 with up to 4 × 4 samples when the picture is drawn below its own size; the app's shader takes one.
+
+### Sitting 5, step 4: differences in the sitting 4 pairs
+
+| Screen | Difference | Cause | Fix |
+|---|---|---|---|
+| Reader, all devices | The mock's 2-point black rule under the bar was missing | The app drew only a progress line, of zero width at the top | **Fixed:** a full-width ink rule under the bar (the progress line is gone; the mock has none). Never compiled |
+| Reader, all devices | Glass capsules round Back, Contents, Share and More; the mock has bare icons | iOS 27's toolbar | **Fixed:** `.sharedBackgroundVisibility(.hidden)` on both toolbar groups. Never compiled, and the API's presence is unchecked |
+| Duo, every tab | The side rail's tab buttons are glass with no labels; the mock's are bare icons with labels under them | `.sidebarAdaptable` on the Duo | Not a plain change: the rail is the system's. Option: a custom rail under 760 points tall. Owner's call |
+| Duo, every tab | Search and Settings sit in the rail as glass circles; the mock has labelled buttons | the system's rail | as above |
+| Duo, reader | The mock keeps the bar on the side edge with the clock above it; the app's bar is on the side but under the system's status pill | the system | none planned |
+| Home, all | The open card fades; the mock glides the slice into the drawing | not built | sitting 6: a matched geometry effect from the slice to the drawing |
+| Home offline | The mock's line sits above the bar with "Keep for offline"; it shows Continue reading and sets back the bands not kept | the app's OfflineLine has no link; no set-back on Home | sitting 6 (the line's link is a plain change, but its route into Settings is untested) |
+| Latest | The app's text is about 5 percent larger | Dynamic Type default on the simulator | none: kept |
+| Contents | Mock and app match (sheet on iPhone and Duo) | – | – |
+| Reader cover | The page's title moved 24 points on the iPhone after its fonts arrived | the hand-over waits for fonts.ready, but the measured box came first | check on the next run |
+| Spotlight, widget on a home screen | not seen | needs a signed build | owner's Mac |
+
+### When CI returns: the first three things to run
+
+1. **One CI run of this branch's tip, merged to `main`.** It is the first compile of commit 1043714 and of every sitting 5 view. Fix compile errors one commit at a time: each card is its own commit. The doubtful ones are listed above.
+2. **The UI tests' Home strips for cards 2 to 10.** Open each card for 3 s and take 4 frames each. Add this to `testHome`; it is not written yet, so the motions are seen, not just compiled.
+3. **The reader traces.** The side-bars line ("bars … side=… size=…") on the Duo, the Spotlight tree, and the cover's seam distances with the balanced title. Then decide the Duo rail with the owner.
+
+The branch `sitting-5` is local only and has not been pushed: the standing rule is to push only to `main`, and `main` is to stay where it is until CI is back. To publish it: `git push origin sitting-5:main` (fast-forward; every commit message on it is plain, so the push itself would start CI unless the tip carries [skip ci]).
