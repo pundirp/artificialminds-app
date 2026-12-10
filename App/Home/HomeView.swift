@@ -282,12 +282,22 @@ struct PlacedPicture: View {
 struct ArtDrawing: View {
     var card: HomeArt.Card
     /// The card's motion plays while the card is open (the website's CardFX).
-    var playing = true
+    var playOnOpen = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// UI tests only: a motion that never ends keeps the app from going idle, and every UI query then waits for
+    /// idle (sitting 6, run 1 timed out). Under `-uiTesting` the motions play for 8 seconds after the card opens,
+    /// long enough for the test's frames, then hold still.
+    @State private var testTimeUp = false
+    private var playing: Bool { playOnOpen && !testTimeUp }
 
     var body: some View {
         let far = CGFloat(card.far > 0 ? card.far : 1.5)
         Color.clear
+            .task {
+                guard AppModel.uiTesting else { return }
+                try? await Task.sleep(for: .seconds(8))
+                testTimeUp = true
+            }
             .aspectRatio(far, contentMode: .fit)
             .overlay {
                 GeometryReader { g in

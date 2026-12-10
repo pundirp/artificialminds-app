@@ -43,7 +43,7 @@ jobs:
   app:
     name: App on iOS simulators
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts
@@ -89,6 +89,7 @@ jobs:
           plutil -p "$APP/PlugIns/TodaysPictureWidget.appex/Info.plist" | grep -E "CFBundleIdentifier|NSExtensionPointIdentifier"
 
       - name: Test on iPhone
+        timeout-minutes: 40     # a step that hangs fails alone; the screenshots are still saved
         env:
           TEST_RUNNER_AM_DEVICE: iphone     # the UI tests name their screenshots by it
         run: |
@@ -106,6 +107,7 @@ jobs:
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/iphone.xcresult"
 
       - name: Test on iPad
+        timeout-minutes: 40     # a step that hangs fails alone; the screenshots are still saved
         if: always()
         env:
           TEST_RUNNER_AM_DEVICE: ipad
@@ -118,6 +120,7 @@ jobs:
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipad.xcresult"
 
       - name: Test on iPhone Duo (when the image has it)
+        timeout-minutes: 40     # a step that hangs fails alone; the screenshots are still saved
         if: always() && steps.sims.outputs.duo != ''
         continue-on-error: true
         env:

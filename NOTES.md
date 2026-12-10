@@ -398,3 +398,7 @@ The repository is public, so everything in it and every CI artifact can be read 
 Run 1: the first compile of sitting 5. It also adds `testCardMotions`, which takes four frames of each of cards 2 to 10.
 
 Run 1 (48553803502): build-for-testing passed. Every view and shader written in sitting 5 compiled at the first try: cards 2, 3, 5, 7, 8, 9 and 10, both Metal shaders, `sharedBackgroundVisibility`, the reader's rule, and commit 1043714.
+
+Run 1 ended at the job's 90-minute cap. The iPhone passed in 19 min (8 before); the iPad failed after 33 min; the Duo was still running. GitHub keeps no log and no artifacts for a job that hits its cap, so the cause is inferred, not seen. Every card on Home now animates without end, so the app never goes idle, and XCUITest waits for idle before each query. Fixes:
+1. Under `-uiTesting` each open card's motion plays for 8 s, then holds still (`ArtDrawing.testTimeUp`). The app is unchanged for readers.
+2. Each test step has its own 40-minute limit and the job 150, so a hang fails one step and the screenshots are still saved.
