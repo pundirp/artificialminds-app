@@ -270,3 +270,5 @@ The owner's steps, one line each:
 10. Delete the .p8 file from the computer.
 
 **Icon.** The stand-in is now made from the website's full-size brain drawing (`img/home/14-mind-brain-ink-full.webp`), on white at 1024, in RGB with no alpha. It replaces the blurred enlargement of the 192-pixel favicon. Dark and tinted variants are in the same single-size asset (iOS 18 and later). CI checks that the built app's Info.plist names its icon and that it carries an Assets.car.
+
+Run 1 of sitting 4 (48498245826, started by hand): the build failed on one error. Home's band loop was too large for the type checker ("unable to type-check this expression in reasonable time"), and under it BandRow's arguments were out of order. The loop is now split (OpenBand, closedBand, the two transitions). Cancelled at once. Run 2 (48499056303) builds, and the icon check passes.
