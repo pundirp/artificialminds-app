@@ -35,6 +35,9 @@ final class WidgetAndSpotlightTests: XCTestCase {
         let field = springboard.searchFields.firstMatch
         guard field.waitForExistence(timeout: 8) else {
             shot("16-spotlight-unavailable")
+            let t = XCTAttachment(string: String(springboard.debugDescription.prefix(6000)))
+            t.name = "\(device)-16-spotlight-tree"; t.lifetime = .keepAlways
+            add(t)
             return
         }
         field.typeText("Aldous Finch")

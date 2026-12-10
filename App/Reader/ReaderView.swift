@@ -45,6 +45,7 @@ struct ReaderView: View {
     /// Short, wide windows (the Duo closed, a phone on its side): the controls stand on the side edge, never
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
     @State private var sideBars = false
+    @State private var screenSize: CGSize = .zero
     /// The room the app's bars take at the top and bottom, measured once, so the page's padding does not move
     /// when the bars hide on scroll.
     @State private var topInset: CGFloat = 0
@@ -61,11 +62,13 @@ struct ReaderView: View {
                     // Once only: the first measure with the bars shown. Never again, so nothing feeds back.
                     if topInset == 0 && e.top > 0 { topInset = e.top; bottomInset = e.bottom }
                 }
-                .onGeometryChange(for: Bool.self) { g in
+                .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
                     // The mock's trailing column (README round 8): 440 to 999 wide and under 760 tall.
-                    let w = g.size.width, h = g.size.height
-                    return w >= 440 && w < 1000 && h < 760
-                } action: { sideBars = $0; if $0 { barsShown = true } }
+                    let side = size.width >= 440 && size.width < 1000 && size.height < 760
+                    screenSize = size
+                    if side != sideBars { sideBars = side }
+                    if side { barsShown = true }
+                }
             if target.withdrawn {
                 plainLine(target.withdrawnTitle == nil ? Words.pageWithdrawn : Words.essayWithdrawn, title: target.withdrawnTitle)
             } else if let url = pageURL {
@@ -196,11 +199,11 @@ struct ReaderView: View {
                     .offset(x: p.minX, y: p.minY)
             }
             if let piece {
+                // The page sets its title with text-wrap: balance; the cover balances its lines the same way.
                 Text(piece.title)
-                    .font(Theme.serif(b.fontSize, relativeTo: .largeTitle))
-                    .lineSpacing(max(0, b.lineHeight - b.fontSize * 1.17))
+                    .font(Theme.serif(b.fontSize, relativeTo: .largeTitle).leading(.tight))
                     .foregroundStyle(Theme.ink)
-                    .frame(width: b.title.width, alignment: .topLeading)
+                    .frame(width: balancedWidth(piece.title, fontSize: b.fontSize, box: b.title.width), alignment: .topLeading)
                     .fixedSize(horizontal: false, vertical: true)
                     .offset(x: b.title.minX, y: b.title.minY)
             }
@@ -221,6 +224,15 @@ struct ReaderView: View {
         }
         .frame(width: width, alignment: .topLeading)
         .allowsHitTesting(!pageLoaded)
+    }
+
+    /// The narrowest width that keeps the title in as few lines as the box allows, as CSS's text-wrap: balance.
+    private func balancedWidth(_ text: String, fontSize: CGFloat, box: CGFloat) -> CGFloat {
+        guard box > 0, let font = UIFont(name: "Iowan Old Style", size: fontSize) else { return box }
+        let full = (text as NSString).size(withAttributes: [.font: font]).width
+        let lines = max(1, ceil(full / box))
+        guard lines > 1 else { return box }
+        return min(box, full / lines * 1.08 + fontSize)
     }
 
     private func retry() {
@@ -281,6 +293,7 @@ struct ReaderView: View {
             progress = p.progress
             model.places.save(p)
         case .bars(let up):
+            model.trace(String(format: "bars %@ side=%@ size=%.0fx%.0f", up ? "up" : "down", sideBars ? "yes" : "no", screenSize.width, screenSize.height))
             guard !sideBars else { return }
             withAnimation(.easeOut(duration: 0.2)) { barsShown = up }
         case .note(let t): note = t
