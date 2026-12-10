@@ -48,8 +48,8 @@ struct PictureViewer: View {
                             .frame(maxWidth: .infinity)
                         if p.note != nil {
                             Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle() } } label: {
-                                Image(systemName: "info.circle").font(.system(size: 13)).foregroundStyle(Color(hex: 0x8A8A8A))
-                                    .frame(width: 30, height: 44)
+                                Image(systemName: "info.circle").font(.system(size: 13)).foregroundStyle(Theme.grey)
+                                    .frame(width: 44, height: 44).contentShape(Rectangle())
                             }
                             .accessibilityLabel(Text("About this picture"))   // Draft words: for the owner's approval.
                         }
@@ -61,7 +61,7 @@ struct PictureViewer: View {
                             Button { save(p) } label: { Label("Save to Photos", systemImage: "square.and.arrow.down") }   // Draft words.
                         } label: {
                             Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.inkSoft)
-                                .frame(width: 36, height: 44)
+                                .frame(width: 44, height: 44).contentShape(Rectangle())
                         }
                         .accessibilityLabel(Text("More"))
                     }

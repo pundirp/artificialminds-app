@@ -53,16 +53,16 @@ struct MessageView: View {
                         }
                     } label: {
                         HStack {
-                            Text(country.name).font(.system(size: 17)).foregroundStyle(Theme.ink)
+                            Text(country.name).font(Theme.sans(17)).foregroundStyle(Theme.ink)
                             Spacer()
-                            Image(systemName: "chevron.down").font(.system(size: 12)).foregroundStyle(Theme.grey)
+                            Image(systemName: "chevron.down").font(Theme.sans(12)).foregroundStyle(Theme.grey)
                         }
                         .padding(.horizontal, 12)
                         .frame(minHeight: 44)
                         .background(RoundedRectangle(cornerRadius: 8).fill(Theme.tint))
                     }
                     HStack(spacing: 0) {
-                        Text("+\(country.code)").font(.system(size: 17)).foregroundStyle(Theme.grey)
+                        Text("+\(country.code)").font(Theme.sans(17)).foregroundStyle(Theme.grey)
                             .padding(.horizontal, 12)
                         Rectangle().fill(Theme.hair).frame(width: 1, height: 28)
                         TextField("", text: $phone).keyboardType(.phonePad).textContentType(.telephoneNumber)
@@ -78,7 +78,7 @@ struct MessageView: View {
                     say(messageLine)
 
                     Toggle(isOn: $isPublic) {
-                        Text("My message may be published anonymously.").font(.system(size: 17)).foregroundStyle(Theme.ink)
+                        Text("My message may be published anonymously.").font(Theme.sans(17)).foregroundStyle(Theme.ink)
                     }
                     .tint(Theme.ink)
                     .padding(12)
@@ -87,7 +87,7 @@ struct MessageView: View {
                     Button {
                         model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!)
                     } label: {
-                        Text("What happens to your message").font(.system(size: 15)).underline().foregroundStyle(Theme.inkSoft)
+                        Text("What happens to your message").font(Theme.sans(15)).underline().foregroundStyle(Theme.inkSoft)
                             .frame(minHeight: 44)
                     }
                     .buttonStyle(.plain)
@@ -122,7 +122,7 @@ struct MessageView: View {
 
     private func field<F: View>(@ViewBuilder _ content: () -> F) -> some View {
         content()
-            .font(.system(size: 17))
+            .font(Theme.sans(17))
             .padding(.horizontal, 12)
             .padding(.vertical, 11)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -132,7 +132,7 @@ struct MessageView: View {
     @ViewBuilder
     private func say(_ line: String?) -> some View {
         if let line {
-            Text(line).font(.system(size: 15)).foregroundStyle(Theme.red).padding(.top, 6)
+            Text(line).font(Theme.sans(15)).foregroundStyle(Theme.red).padding(.top, 6)
         }
     }
 

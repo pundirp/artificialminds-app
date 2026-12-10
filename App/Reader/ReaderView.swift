@@ -127,6 +127,7 @@ struct ReaderView: View {
                         }
                         Button(Words.copyLink) { UIPasteboard.general.url = url }
                     } label: { Image(systemName: "ellipsis") }
+                    .accessibilityLabel(Text("More"))
                 }
             }
             .sharedBackgroundVisibility(.hidden)
@@ -343,6 +344,8 @@ struct ContentsSheet: View {
                     Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
                         .frame(width: 36, height: 36)
                         .background(Circle().fill(Theme.tint))
+                        .frame(width: 44, height: 44)      // a 44-point target round the 36-point circle
+                        .contentShape(Rectangle())
                 }
                 .accessibilityLabel(Words.close)
             }

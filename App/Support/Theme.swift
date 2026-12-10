@@ -15,8 +15,12 @@ enum Theme {
     static func serif(_ size: CGFloat, relativeTo style: Font.TextStyle = .body) -> Font {
         .custom("Iowan Old Style", size: size, relativeTo: style)
     }
-    static func sans(_ size: CGFloat, weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -> Font {
-        .system(size: size, weight: weight).leading(.standard)
+    /// The system sans at the text style nearest `size`, so it follows the reader's text size (App Review audit,
+    /// item 9: fixed sizes did not grow). The default sizes of the styles are the mock's sizes.
+    static func sans(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        let style: Font.TextStyle = size <= 13 ? .footnote : size <= 15 ? .subheadline : size <= 16 ? .callout
+            : size <= 17 ? .body : size <= 20 ? .title3 : .title2
+        return .system(style, weight: weight)
     }
 
     /// The animation of every opening and closing on Home: 700 ms, cubic-bezier(.4, 0, .2, 1).
@@ -57,7 +61,7 @@ struct SmallCapsLabel: View {
 struct PillButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 16, weight: .semibold))
+            .font(Theme.sans(16, weight: .semibold))
             .foregroundStyle(.white)
             .padding(.horizontal, 22)
             .frame(minWidth: 96, minHeight: 44)
@@ -69,7 +73,7 @@ struct PillButtonStyle: ButtonStyle {
 struct OfflineLine: View {
     var body: some View {
         Text(Words.offlineLine)
-            .font(.system(size: 15))
+            .font(Theme.sans(15))
             .foregroundStyle(Theme.inkSoft)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Layout.side)

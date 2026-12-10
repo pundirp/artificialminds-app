@@ -16,7 +16,7 @@ struct WidgetPreview: View {
             let k = min(1.4, (g.size.width - 32) / 364)
             ScrollView {
                 VStack(spacing: 22) {
-                    Text(Words.todaysPicture).font(.system(size: 15, weight: .semibold)).foregroundStyle(.secondary)
+                    Text(Words.todaysPicture).font(Theme.sans(15, weight: .semibold)).foregroundStyle(.secondary)
                     tile(.systemSmall, CGSize(width: 170 * k, height: 170 * k), "small")
                     tile(.systemMedium, CGSize(width: 364 * k, height: 170 * k), "medium")
                     tile(.systemLarge, CGSize(width: 364 * k, height: 382 * k), "large")

@@ -14,16 +14,16 @@ struct SettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack {
-                        Text(Words.textSize).font(.system(size: 17)).foregroundStyle(Theme.ink)
+                        Text(Words.textSize).font(Theme.sans(17)).foregroundStyle(Theme.ink)
                         Spacer()
                         HStack(spacing: 0) {
                             Button { model.textStep = max(1.0, model.textStep - 0.05) } label: {
-                                Text("A").font(.system(size: 14)).frame(width: 34, height: 34)
+                                Text("A").font(.system(size: 14)).frame(width: 44, height: 44).contentShape(Rectangle())
                             }
                             .accessibilityLabel(Text("Smaller"))   // Draft words.
                             Rectangle().fill(Theme.hair).frame(width: 1, height: 18)
                             Button { model.textStep = min(2.0, model.textStep + 0.05) } label: {
-                                Text("A").font(.system(size: 20)).frame(width: 34, height: 34)
+                                Text("A").font(.system(size: 20)).frame(width: 44, height: 44).contentShape(Rectangle())
                             }
                             .accessibilityLabel(Text("Larger"))    // Draft words.
                         }
@@ -38,19 +38,19 @@ struct SettingsView: View {
                     KeepRow(set: .galleryPictures, title: Words.keepGallery).settingsRow()
                     if let p = model.keepProgress {
                         Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
-                            .font(.system(size: 15)).foregroundStyle(Theme.inkSoft)
+                            .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                             .padding(.top, 10)
                             .accessibilityIdentifier("keep-progress")
                     }
                     // What the store holds now, all of it: the reader sees the cost of what is kept.
                     Text("On this device now: \(Words.megabytes(model.keptBytes))")   // Draft words, for the owner.
-                        .font(.system(size: 15)).foregroundStyle(Theme.ink)
+                        .font(Theme.sans(15)).foregroundStyle(Theme.ink)
                         .padding(.top, 10)
                         .accessibilityIdentifier("kept-size")
                     if let index = model.index {
                         let bytes = OfflinePolicy.newest(index).compactMap(\.bytes).reduce(0, +)
                         Text(Words.keptByItself(Words.megabytes(bytes)))
-                            .font(.system(size: 15)).foregroundStyle(Theme.inkSoft)
+                            .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                             .padding(.vertical, 14)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
@@ -101,9 +101,9 @@ struct NavRowLabel: View {
     var title: String
     var body: some View {
         HStack {
-            Text(title).font(.system(size: 17)).foregroundStyle(Theme.ink)
+            Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
             Spacer()
-            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.grey)
+            Image(systemName: "chevron.right").font(Theme.sans(13, weight: .semibold)).foregroundStyle(Theme.grey)
         }
         .settingsRow()
         .contentShape(Rectangle())
@@ -127,23 +127,23 @@ struct KeepRow: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.system(size: 17)).foregroundStyle(Theme.ink)
+                Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
                 if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0) }) {
                     Text(kept ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
-                        .font(.system(size: 15)).foregroundStyle(Theme.grey)
+                        .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                 }
             }
             Spacer()
             if kept {
                 Button(Words.remove, role: .destructive) { change(false) }
-                    .font(.system(size: 15, weight: .semibold))
-                    .padding(.horizontal, 14).frame(minHeight: 34)
+                    .font(Theme.sans(15, weight: .semibold))
+                    .padding(.horizontal, 14).frame(minHeight: 44)
                     .background(Capsule().fill(Theme.tint))
             } else {
                 Button(Words.keep) { change(true) }.disabled(!model.online)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(Theme.sans(15, weight: .semibold))
                     .foregroundStyle(Theme.ink)
-                    .padding(.horizontal, 14).frame(minHeight: 34)
+                    .padding(.horizontal, 14).frame(minHeight: 44)
                     .background(Capsule().fill(Theme.tint))
             }
         }

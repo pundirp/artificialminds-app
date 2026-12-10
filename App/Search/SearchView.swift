@@ -18,7 +18,7 @@ struct SearchView: View {
                     // while the index is not in yet.
                     let status = model.search == nil && model.searchQuery.count >= 2 ? SearchStatus.loading : results.status
                     ForEach([SearchWords.note(status), SearchWords.count(status)].filter { !$0.isEmpty }, id: \.self) { line in
-                        Text(line).font(.system(size: 15)).foregroundStyle(Theme.grey)
+                        Text(line).font(Theme.sans(15)).foregroundStyle(Theme.grey)
                             .accessibilityAddTraits(.updatesFrequently)
                     }
                     // The mock's look: the page's name in italics over its lines, each line a row with the matched
@@ -49,7 +49,7 @@ struct SearchView: View {
                                             if let ch = hit.line.chapter, ch != hit.line.text { SmallCapsLabel(text: ch) }
                                         }
                                         .frame(maxWidth: .infinity, alignment: .leading)
-                                        Image(systemName: "chevron.right").font(.system(size: 13)).foregroundStyle(Theme.grey)
+                                        Image(systemName: "chevron.right").font(Theme.sans(13)).foregroundStyle(Theme.grey)
                                     }
                                     .padding(.vertical, 14)
                                     .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
@@ -59,7 +59,7 @@ struct SearchView: View {
                             }
                             if !all {
                                 Button(SearchWords.more(g.hits.count - 5)) { expanded.insert(g.page.url) }
-                                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
+                                    .font(Theme.sans(15, weight: .semibold)).foregroundStyle(Theme.ink)
                                     .frame(minHeight: 44)
                             }
                         }
