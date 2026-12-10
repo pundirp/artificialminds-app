@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "AMCore", targets: ["AMCore"]),
     ],
     targets: [
-        .target(name: "AMCore"),
+        .target(name: "AMCore", exclude: ["Search/README.md"]),
         .testTarget(
             name: "AMCoreTests",
             dependencies: ["AMCore"],

@@ -36,8 +36,8 @@ if not live:
 if len(index_bytes) > 200_000:
     stop("app.json is over 200 KB (plan, section 3)")
 search_bytes = get(SITE + "search-index.json")
-if json.loads(search_bytes).get("v") != 1:
-    stop("search-index.json is not version 1")
+if json.loads(search_bytes).get("v") != 2:
+    stop("search-index.json is not format 2 (the app refuses format 1)")
 
 os.makedirs(os.path.join(OUT, "pictures"), exist_ok=True)
 open(os.path.join(OUT, "app.json"), "wb").write(index_bytes)

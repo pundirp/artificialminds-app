@@ -50,7 +50,7 @@ law essay links by route: outside 219, samePage 24, reader 17, home 3, search 2,
 5. **Hashes are SHA-256**, CryptoKit on Apple platforms and a small portable implementation elsewhere, checked against the FIPS vectors.
 6. **Reading places are keyed by the piece's address, not its id**, because ids are home-card numbers today and can change (w6 notes, F1). Moves are followed through `was` and `moved`.
 7. **Today's picture**: the published `rotation` when the website adds it; until then the mock's mulberry32 shuffle, reproduced bit for bit, so testers see the same pictures.
-8. **Search**: a line-by-line port of the website's search.js of 9 December (`WebsiteRulesV1`) behind a `SearchRules` protocol. The seam is marked `SEARCH RULES SEAM` at the top of `AMCore/Sources/AMCore/Search/SearchRules.swift`, with the three steps to drop in the final rules; the parity test then proves them. Search index and `app.json` are joined by address (their ids differ).
+8. **Search**: (updated in sitting 6) AMCore's search is the port of the website's frozen rules, proven on all 446 of its queries. The old seam is gone; see `AMCore/Sources/AMCore/Search/README.md`. Search index and `app.json` are joined by address.
 9. **The reader is a full-screen layer over the tabs** with its own navigation stack, as the mock's overlay; Back at the first essay returns to Home with the same card open.
 10. **Content rules**: every host but the site is blocked, so the visit counter never runs. https on the site stays allowed as well as `amsite://`, because a page may hold absolute addresses (those load from the network, not the store; O1 decides whether to rewrite them).
 11. **Plan over mock where they differ**: Send a message opens the contact page in Safari (plan v2, settled), not the mock's round 9 form; experiments get no bridge at all (mock round 9, item 4), not the design's narrow `amPage` handler; Handoff off and App Shortcuts not built (plan: wait for 1.1); no Mac destination in the project yet (plan: 1.1; the design wanted it built every time); iPad multiple windows off (plan: 1.1).
@@ -434,3 +434,11 @@ On the iPhone Duo closed, and on any phone held sideways, the tabs stand in a co
 
 My recommendation is A for 1.0 (App Review and future iOS versions favour the system's bars), with B kept as a design option for 1.1. The decision is the owner's.
 Run 4 (48611583893): the iPad job tested nothing: `eval` stripped the quotes round the simulator names, and a missing simulator was only a warning. Fixed: no eval, and a missing iPhone or iPad simulator now fails the job.
+
+Search wired to the new AMCore rules (README "For the app engineer", items 1 to 6):
+1. `.task(id:)` runs the typing and paused passes, and `.onSubmit` the entered pass.
+2. The note and count lines come from SearchWords, with Loading while the index is not in.
+3. The placeholder is `SearchWords.placeholder`; a group of more than 7 lines shows 5 and a "Show N more" button.
+4. `Starter/search-index.json` is now the live format 2 file: the website serves it since 18:40 UTC. A new AMCore test checks that the bundled index decodes and finds "thermostat", 1 result. `tools/bundle.py` now requires format 2.
+5. Package.swift excludes `Search/README.md`.
+6. `tools/search-vectors.mjs` is deleted.

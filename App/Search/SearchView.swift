@@ -7,14 +7,18 @@ struct SearchView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
+    @State private var expanded = Set<URL>()
 
     var body: some View {
         @Bindable var model = model
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 18) {
-                    if !model.searchQuery.isEmpty, model.searchQuery.count >= 2 {
-                        Text(results.countLine).font(.system(size: 15)).foregroundStyle(Theme.grey)
+                    // The note (correction, partial match, no match) and the count, worded by SearchWords; "Loading"
+                    // while the index is not in yet.
+                    let status = model.search == nil && model.searchQuery.count >= 2 ? SearchStatus.loading : results.status
+                    ForEach([SearchWords.note(status), SearchWords.count(status)].filter { !$0.isEmpty }, id: \.self) { line in
+                        Text(line).font(.system(size: 15)).foregroundStyle(Theme.grey)
                             .accessibilityAddTraits(.updatesFrequently)
                     }
                     // The mock's look: the page's name in italics over its lines, each line a row with the matched
@@ -34,7 +38,9 @@ struct SearchView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(.isHeader)
-                            ForEach(Array(g.hits.prefix(g.hits.count <= 7 ? 7 : 5).enumerated()), id: \.offset) { _, hit in
+                            // Up to 7 lines show whole; more than 7, the first 5 and "Show N more".
+                            let all = g.hits.count <= 7 || expanded.contains(g.page.url)
+                            ForEach(Array(g.hits.prefix(all ? g.hits.count : 5).enumerated()), id: \.offset) { _, hit in
                                 Button { openPage(g.page, line: hit.line) } label: {
                                     HStack(alignment: .center, spacing: 12) {
                                         VStack(alignment: .leading, spacing: 4) {
@@ -51,6 +57,11 @@ struct SearchView: View {
                                 }
                                 .buttonStyle(.plain)
                             }
+                            if !all {
+                                Button(SearchWords.more(g.hits.count - 5)) { expanded.insert(g.page.url) }
+                                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
+                                    .frame(minHeight: 44)
+                            }
                         }
                     }
                 }
@@ -58,8 +69,15 @@ struct SearchView: View {
                 .padding(.vertical, 12)
             }
             .searchable(text: $model.searchQuery, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: Text("Search Artificial Minds"))   // Placeholder words from the website, awaiting approval.
-            .onChange(of: model.searchQuery, initial: true) { _, q in results = model.search?.search(q) ?? .empty }
+                        prompt: Text(SearchWords.placeholder))
+            // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
+            .task(id: model.searchQuery) {
+                let q = model.searchQuery
+                results = model.search?.search(q, pass: .typing) ?? .empty
+                try? await Task.sleep(for: .milliseconds(400))
+                if !Task.isCancelled { results = model.search?.search(q, pass: .paused) ?? .empty }
+            }
+            .onSubmit(of: .search) { results = model.search?.search(model.searchQuery, pass: .entered) ?? .empty }
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     SmallCapsLabel(text: Words.search, color: Theme.ink)
