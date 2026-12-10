@@ -228,3 +228,33 @@ extension CardKeys {
         return out
     }
 }
+
+// MARK: Card 7: the reader's crossed foot swings about the ankle; the lamp's shade glows pink and back.
+
+extension CardKeys {
+    /// The card's crop of the 1774 x 887 original (left, top, width, height); positions below are original pixels.
+    static let readerCrop = (x: 376.0, y: 260.1, w: 994.0, h: 626.9)
+    /// The ankle, as a fraction of the card's picture.
+    public static let readerPivot = ((755 - readerCrop.x) / readerCrop.w, (725 - readerCrop.y) / readerCrop.h)
+    /// The pink box under the lamp's cover, as fractions of the card's picture: x, y, w, h.
+    public static let readerLamp = ((920 - readerCrop.x) / readerCrop.w, (394 - readerCrop.y) / readerCrop.h,
+                                    104 / readerCrop.w, 36 / readerCrop.h)
+    static let footKeys: [(Double, Double)] = [(0, 2.4), (0.12, 2.4), (0.56, -3.0), (1, 2.4)]
+
+    /// The foot's turn in degrees at `clock` seconds after the card opened (the website's readerAngle, whose
+    /// clock starts at 0.85 s so the swing passes through the drawn pose first). 0 with Reduce Motion.
+    public static func footAngle(_ clock: Double, reduced: Bool = false) -> Double {
+        if reduced { return 0 }
+        let t = clock + 0.85
+        let u = t.truncatingRemainder(dividingBy: 2.6) / 2.6
+        let g = min(1, t / 1.2)
+        return g * g * (3 - 2 * g) * CardMotion.pieces(footKeys, u)
+    }
+
+    /// The pink glow under the lamp's cover: up over 2 s and back over 2 s, ease in and out. Lit with Reduce Motion.
+    public static func readerLampLevel(_ clock: Double, reduced: Bool = false) -> Double {
+        if reduced { return 1 }
+        let u = clock.truncatingRemainder(dividingBy: 4) / 2
+        return CardMotion.easeInOut(u <= 1 ? u : 2 - u)
+    }
+}

@@ -157,3 +157,52 @@ struct LatticeFlashes: View {
         }
     }
 }
+
+/// Card 7: the reader's crossed foot swings about the ankle, and the white inside the lamp's shade glows pink.
+/// The foot is three pictures cut by the website for this (the patch behind it, the foot, the cuff over it); at
+/// rest they are the drawing exactly. The lamp is a pink box under a cover that is clear over the opening,
+/// multiplied onto the drawing. With Reduce Motion the foot stays as drawn and the lamp stays lit.
+struct ReaderFoot: View {
+    var drawing: URL
+    var still: Bool
+    @State private var start = Date()
+
+    /// The website's cut pictures beside the card's own file: 17-canon-reader-<name>-700.webp.
+    private func part(_ name: String) -> URL {
+        drawing.deletingLastPathComponent().appendingPathComponent("17-canon-reader-\(name)-700.webp")
+    }
+
+    var body: some View {
+        TimelineView(.animation(paused: still)) { tl in
+            let t = tl.date.timeIntervalSince(start)
+            let angle = CardKeys.footAngle(t, reduced: still)
+            let glow = CardKeys.readerLampLevel(t, reduced: still)
+            GeometryReader { g in
+                let w = g.size.width, h = g.size.height
+                let lamp = CardKeys.readerLamp
+                ZStack(alignment: .topLeading) {
+                    if !still {
+                        StoredImage(url: part("patch"), tint: .clear, contentMode: .fit, alt: "")
+                        StoredImage(url: part("foot"), tint: .clear, contentMode: .fit, alt: "")
+                            .rotationEffect(.degrees(angle), anchor: UnitPoint(x: CardKeys.readerPivot.0, y: CardKeys.readerPivot.1))
+                        StoredImage(url: part("cuff"), tint: .clear, contentMode: .fit, alt: "")
+                    }
+                    ZStack(alignment: .topLeading) {
+                        Rectangle()
+                            .fill(Color(red: 237/255, green: 190/255, blue: 187/255))
+                            .frame(width: w * lamp.2, height: h * lamp.3)
+                            .offset(x: w * lamp.0, y: h * lamp.1)
+                        StoredImage(url: part("lamp"), tint: .clear, contentMode: .fit, alt: "")
+                    }
+                    .compositingGroup()
+                    .blendMode(.multiply)
+                    .opacity(glow)
+                }
+                .frame(width: w, height: h, alignment: .topLeading)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .onAppear { start = Date() }
+    }
+}

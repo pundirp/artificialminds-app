@@ -326,6 +326,7 @@ struct ArtDrawing: View {
                                 if card.number == 6 && playing { Lamp(still: reduceMotion) }
                                 if card.number == 2 && playing { PhoneGlow(still: reduceMotion) }
                                 if card.number == 3 && playing { RootPulses(still: reduceMotion) }
+                                if card.number == 7 && playing { ReaderFoot(drawing: card.pics[0].url, still: reduceMotion) }
                             }
                     }
                 }

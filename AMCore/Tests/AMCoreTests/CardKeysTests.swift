@@ -49,3 +49,14 @@ final class CardKeysLatticeTests: XCTestCase {
         XCTAssertEqual(CardKeys.latticeLevels(4.2), CardKeys.latticeLevels(4.2), "the same every time")
     }
 }
+
+final class CardKeysReaderTests: XCTestCase {
+    func testCard7FootMatchesTheWebsite() throws {
+        let v = try JSONSerialization.jsonObject(with: Fixture.data("foot-vectors.json")) as! [[String: Double]]
+        for x in v { XCTAssertEqual(CardKeys.footAngle(x["t"]!), x["a"]!, accuracy: 1e-9, "at \(x["t"]!)") }
+        XCTAssertEqual(CardKeys.footAngle(3, reduced: true), 0)
+        XCTAssertEqual(CardKeys.readerLampLevel(2), 1, accuracy: 1e-9)
+        XCTAssertEqual(CardKeys.readerLampLevel(0), 0, accuracy: 1e-9)
+        XCTAssertEqual(CardKeys.readerPivot.0, (755 - 376) / 994.0, accuracy: 1e-12)
+    }
+}
