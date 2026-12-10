@@ -94,10 +94,12 @@ struct ReaderView: View {
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace")
             }
-            if machine.state == .shown {
-                // The progress line under the bar.
-                GeometryReader { g in Rectangle().fill(Theme.ink).frame(width: g.size.width * progress, height: 2) }
-                    .frame(height: 2)
+            if barsShown && topInset > 0 {
+                // The mock's black rule under the reader's bar, the full width (sitting 5).
+                Rectangle().fill(Theme.ink).frame(height: 2)
+                    .frame(maxWidth: .infinity)
+                    .offset(y: topInset - 2)
+                    .ignoresSafeArea(edges: .top)
                     .accessibilityHidden(true)
             }
         }
