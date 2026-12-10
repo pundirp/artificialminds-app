@@ -380,32 +380,9 @@ struct HomeBands: View {
                             VStack(spacing: 0) {
                                 if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
                                 if open == card.id {
-                                    // The mock's open band: the red line over it and its number in red.
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        Rectangle().fill(Theme.red).frame(height: 2)
-                                        Text(card.number)
-                                            .font(Theme.serif(26, relativeTo: .title3))
-                                            .foregroundStyle(Theme.red)
-                                            .padding(.leading, 12)
-                                            .padding(.top, 8)
-                                            .accessibilityHidden(true)
-                                        OpenCardPanel(card: card, titleSize: 26)
-                                            .padding(.horizontal, 16)
-                                            .padding(.top, 14)
-                                            .padding(.bottom, 20)
-                                    }
-                                    // The words fade in after the band has begun to grow; closing, they go at once.
-                                    .transition(reduceMotion ? .identity : .asymmetric(
-                                        insertion: .opacity.animation(.easeOut(duration: HomeMotion.open - HomeMotion.wordsDelay).delay(HomeMotion.wordsDelay)),
-                                        removal: .opacity.animation(.easeOut(duration: HomeMotion.sliceFade))))
+                                    OpenBand(card: card).transition(openTransition)
                                 } else {
-                                    BandRow(card: card, height: bandHeight, unrolled: unrolled || reduceMotion,
-                                            unrollDelay: HomeMotion.unrollDelay(index: i),
-                                            sliceWidth: sliceWidth(card, rowWidth: width - 24, band: bandHeight,
-                                                                   pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: 140),
-                                            titleSize: max(15, min(width * 0.041, 16)))
-                                        .onTapGesture { toggle(card, proxy) }
-                                        .transition(reduceMotion ? .identity : .opacity.animation(.easeOut(duration: HomeMotion.sliceFade)))
+                                    closedBand(card, index: i, proxy: proxy).transition(closedTransition)
                                 }
                             }
                             .id(card.id)
@@ -424,6 +401,27 @@ struct HomeBands: View {
             open = model.openHomeCard
             if !unrolled { unrolled = true }
         }
+    }
+
+    /// The words fade in after the band has begun to grow; closing, they go at once.
+    private var openTransition: AnyTransition {
+        if reduceMotion { return .identity }
+        let inn = Animation.easeOut(duration: HomeMotion.open - HomeMotion.wordsDelay).delay(HomeMotion.wordsDelay)
+        let out = Animation.easeOut(duration: HomeMotion.sliceFade)
+        return .asymmetric(insertion: AnyTransition.opacity.animation(inn), removal: AnyTransition.opacity.animation(out))
+    }
+
+    private var closedTransition: AnyTransition {
+        reduceMotion ? .identity : AnyTransition.opacity.animation(.easeOut(duration: HomeMotion.sliceFade))
+    }
+
+    private func closedBand(_ card: HomeCard, index i: Int, proxy: ScrollViewProxy) -> some View {
+        let slice: CGFloat = sliceWidth(card, rowWidth: width - 24, band: bandHeight,
+                                        pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: 140)
+        let title: CGFloat = max(15, min(width * 0.041, 16))
+        return BandRow(card: card, height: bandHeight, sliceWidth: slice, titleSize: title,
+                       unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i))
+            .onTapGesture { toggle(card, proxy) }
     }
 
     /// A tap on a closed band opens it (700 ms on the website's curve; a close starts 120 ms late). Reduce Motion:
@@ -593,5 +591,25 @@ struct Lamp: View {
         }
         .allowsHitTesting(false)
         .onAppear { start = Date() }
+    }
+}
+
+/// The mock's open band: the red line over it, its number in red, then the open card.
+struct OpenBand: View {
+    var card: HomeCard
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Rectangle().fill(Theme.red).frame(height: 2)
+            Text(card.number)
+                .font(Theme.serif(26, relativeTo: .title3))
+                .foregroundStyle(Theme.red)
+                .padding(.leading, 12)
+                .padding(.top, 8)
+                .accessibilityHidden(true)
+            OpenCardPanel(card: card, titleSize: 26)
+                .padding(.horizontal, 16)
+                .padding(.top, 14)
+                .padding(.bottom, 20)
+        }
     }
 }
