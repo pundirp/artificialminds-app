@@ -215,16 +215,16 @@ struct ArtSlice: View {
                 let cw = max(1, (w - CGFloat(n - 1)) / CGFloat(max(1, n)))
                 HStack(spacing: 1) {
                     ForEach(0..<n, id: \.self) { i in
-                        PlacedPicture(pic: card.pics[i], placement: SliceFrame.cell(card, index: i, w: Double(cw), h: Double(h)))
-                            .frame(width: cw, height: h)
+                        PlacedPicture(pic: card.pics[i], placement: SliceFrame.cell(card, index: i, w: Double(cw), h: Double(h)),
+                                      box: CGSize(width: cw, height: h))
                             .clipped()
                     }
                 }
                 .background(Theme.paper)
             } else {
                 PlacedPicture(pic: card.pics[0], second: card.kind == .layers && card.pics.count > 1 ? card.pics[1] : nil,
-                              placement: SliceFrame.single(card, w: Double(w), h: Double(h)), clip: card.frame?.bclip)
-                    .frame(width: w, height: h)
+                              placement: SliceFrame.single(card, w: Double(w), h: Double(h)), clip: card.frame?.bclip,
+                              box: CGSize(width: w, height: h))
                     .clipped()
             }
         }
@@ -238,6 +238,9 @@ struct PlacedPicture: View {
     var second: HomeArt.Pic? = nil
     var placement: SlicePlacement?
     var clip: [Double]? = nil
+    /// The window the picture is placed in. A fixed frame with top-leading alignment, so the picture's corner is the
+    /// window's corner before the offset (a flexible frame took the picture's size and was centred: CI, sitting 3).
+    var box: CGSize
 
     var body: some View {
         let tint = Color(css: pic.tint) ?? Theme.tint
@@ -258,10 +261,11 @@ struct PlacedPicture: View {
                 }
             }
             .offset(x: CGFloat(pl.x), y: CGFloat(pl.y))
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .frame(width: box.width, height: box.height, alignment: .topLeading)
             .background(tint.opacity(0.25))
         } else {
             StoredImage(url: pic.url, tint: tint.opacity(0.25), alt: "")
+                .frame(width: box.width, height: box.height)
         }
     }
 }
@@ -358,10 +362,21 @@ struct HomeBands: View {
                             VStack(spacing: 0) {
                                 if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
                                 if open == card.id {
-                                    OpenCardPanel(card: card, titleSize: 26)
-                                        .padding(.horizontal, 16)
-                                        .padding(.vertical, 20)
-                                        .transition(.opacity)
+                                    // The mock's open band: the red line over it and its number in red.
+                                    VStack(alignment: .leading, spacing: 0) {
+                                        Rectangle().fill(Theme.red).frame(height: 2)
+                                        Text(card.number)
+                                            .font(Theme.serif(26, relativeTo: .title3))
+                                            .foregroundStyle(Theme.red)
+                                            .padding(.leading, 12)
+                                            .padding(.top, 8)
+                                            .accessibilityHidden(true)
+                                        OpenCardPanel(card: card, titleSize: 26)
+                                            .padding(.horizontal, 16)
+                                            .padding(.top, 14)
+                                            .padding(.bottom, 20)
+                                    }
+                                    .transition(.opacity)
                                 } else {
                                     BandRow(card: card, height: bandHeight,
                                             sliceWidth: sliceWidth(card, rowWidth: width - 24, band: bandHeight,

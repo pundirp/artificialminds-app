@@ -121,6 +121,7 @@ struct SiteWebView: UIViewRepresentable {
     static let chromeCSS = """
     #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide { display: none !important; }
     html { scroll-padding-top: 70px; }
+    body { margin-top: 0 !important; }
 
     """
 

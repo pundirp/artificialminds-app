@@ -179,3 +179,10 @@ Started. The aims, in order: the gallery and picture viewer; the reader (the sit
 - Tabs: outline symbols and the selected tab in red. Latest: "New" on the newest piece at a first visit (AMCore), and titles in the website's lines with the second line in the softer ink.
 - Search restyled. Settings is the mock's. Send a message is the app's form, with the About page's checks in AMCore (MessageCheck, tested); it sends nothing while `MessageView.sendingEnabled` is false. The slow and failed reader states can be simulated (`-uiTestingNetSlow`, `-uiTestingNetFail`).
 - UI tests: one per screen, with screenshots named `<device>-<screen>` as the mock's are (`tools/mock-shots.mjs`); `tools/pairs.py` puts them side by side.
+
+Run 1 (48481102349): green the first time. All 8 UI journeys passed on iPhone, iPad and Duo, and every screen has its screenshot on each of the three. Pairs: `/home/claude/app/shots-sitting-3/pairs/`. What the pairs showed, and what was fixed in the second push:
+- The band slices sat in the wrong place: a flexible frame took the picture's size and was centred. Each picture now sits in a fixed frame aligned to its top left before the offset.
+- The model's name was unreadable on light pictures. Its colour and shadow now come from the website's data.js (`Starter/gallery-marks.json`, tools/gallery-marks.py).
+- Send was a short pill; it is now full width, as in the mock.
+- The reader started about 40 points lower than the mock. The page's own top margin is now replaced, as the mock replaces it.
+- The open band now has the red line and the red number.

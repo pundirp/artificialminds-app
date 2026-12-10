@@ -114,7 +114,7 @@ struct GalleryPicture: View {
                     alt: picture.title, fallback: picture.file)
             .overlay(alignment: .bottomTrailing) {
                 if let maker = picture.maker, !maker.isEmpty {
-                    MakerMark(text: maker, size: large ? 10.5 : 8.5)
+                    MakerMark(text: maker, size: large ? 10.5 : 8.5, style: GalleryMarks.style(for: picture.id))
                         .padding(.trailing, large ? 12 : 10)
                         .padding(.bottom, large ? 10 : 8)
                 }
@@ -122,17 +122,36 @@ struct GalleryPicture: View {
     }
 }
 
-/// The model's name on a picture: the website's light warm grey with a soft dark shadow, in fixed points.
+/// The colour of the model's name on each picture and its shadow, as the website's data.js sets them
+/// (Starter/gallery-marks.json, tools/gallery-marks.py) until app.json carries them.
+enum GalleryMarks {
+    struct Style { var colour: Color; var darkShadow: Bool }
+    static let all: [String: Style] = {
+        guard let u = Bundle.main.url(forResource: "gallery-marks", withExtension: "json", subdirectory: "Starter"),
+              let d = try? Data(contentsOf: u),
+              let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let marks = o["marks"] as? [String: [String: String]] else { return [:] }
+        var out: [String: Style] = [:]
+        for (id, m) in marks {
+            out[id] = Style(colour: Color(css: m["mark"]) ?? Color(hex: 0xDDD8CF), darkShadow: m["lbl"] != "l")
+        }
+        return out
+    }()
+    static func style(for id: String) -> Style { all[id] ?? Style(colour: Color(hex: 0xDDD8CF), darkShadow: true) }
+}
+
+/// The model's name on a picture, in fixed points, with the website's colour and shadow for that picture.
 struct MakerMark: View {
     var text: String
     var size: CGFloat
+    var style = GalleryMarks.Style(colour: Color(hex: 0xDDD8CF), darkShadow: true)
 
     var body: some View {
         Text(text)
             .font(.system(size: size))
             .tracking(size * 0.1)
-            .foregroundStyle(Color(hex: 0xDDD8CF))
-            .shadow(color: .black.opacity(0.4), radius: 1.5, x: 0, y: 1)
+            .foregroundStyle(style.colour)
+            .shadow(color: style.darkShadow ? .black.opacity(0.4) : .white.opacity(0.45), radius: 1.5, x: 0, y: 1)
             .multilineTextAlignment(.trailing)
             .lineLimit(2)
             .accessibilityHidden(true)

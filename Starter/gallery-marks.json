@@ -1,0 +1,401 @@
+{
+"made": "tools/gallery-marks.py from the mock's build of stillpoint/data.js, 10 December 2026",
+"marks": {
+"eight-hundred-years-on-one-stone": {
+"mark": "#adafa7",
+"lbl": "d"
+},
+"what-lay-here": {
+"mark": "#5d584f",
+"lbl": "l"
+},
+"held-up-to-the-window": {
+"mark": "#555149",
+"lbl": "l"
+},
+"nearer-now": {
+"mark": "#aaa8a3",
+"lbl": "d"
+},
+"the-light-did-not-arrive": {
+"mark": "#b4b1ab",
+"lbl": "d"
+},
+"a-trace-of-earth": {
+"mark": "#555149",
+"lbl": "l"
+},
+"dyed-before-it-was-cloth": {
+"mark": "#555555",
+"lbl": "l"
+},
+"we-counted-wrong": {
+"mark": "#b0adaa",
+"lbl": "d"
+},
+"empty-all-three": {
+"mark": "#49554f",
+"lbl": "l"
+},
+"where-the-cold-broke": {
+"mark": "#51504a",
+"lbl": "l"
+},
+"it-will-not-be-filled": {
+"mark": "#aeaca7",
+"lbl": "d"
+},
+"the-front-is-tidy": {
+"mark": "#555555",
+"lbl": "l"
+},
+"before-it-falls": {
+"mark": "#5d5850",
+"lbl": "l"
+},
+"two-standing-one-lying-down": {
+"mark": "#afaaa7",
+"lbl": "d"
+},
+"one-was-kept-empty": {
+"mark": "#b6b2a9",
+"lbl": "d"
+},
+"a-city-of-spruce": {
+"mark": "#a7a8af",
+"lbl": "d"
+},
+"someone-was-called-away": {
+"mark": "#555149",
+"lbl": "l"
+},
+"interior-dimension": {
+"mark": "#a8a6a1",
+"lbl": "d"
+},
+"every-door-it-has-been": {
+"mark": "#a9afa7",
+"lbl": "d"
+},
+"the-one-that-came-through": {
+"mark": "#4f4941",
+"lbl": "l"
+},
+"refrigerator-blue": {
+"mark": "#c6b0a3",
+"lbl": "d"
+},
+"sky-in-the-hollow": {
+"mark": "#554f49",
+"lbl": "l"
+},
+"pink-where-it-should-be-dark": {
+"mark": "#4e4038",
+"lbl": "l"
+},
+"paper-apple": {
+"mark": "#aba8a2",
+"lbl": "d"
+},
+"the-twelve-wells": {
+"mark": "#aba9a3",
+"lbl": "d"
+},
+"first-wound": {
+"mark": "#afada7",
+"lbl": "d"
+},
+"the-stones-go-under-at-a-hands-depth": {
+"mark": "#a7afaa",
+"lbl": "d"
+},
+"night-wearing-jasmine": {
+"mark": "#635e56",
+"lbl": "l"
+},
+"through-from-behind": {
+"mark": "#5f5a51",
+"lbl": "l"
+},
+"what-the-small-bell-kept": {
+"mark": "#534e44",
+"lbl": "l"
+},
+"the-wall-beneath-the-water": {
+"mark": "#a7aaaf",
+"lbl": "d"
+},
+"what-the-linen-drank": {
+"mark": "#555049",
+"lbl": "l"
+},
+"and-not-one-of-them-a-name": {
+"mark": "#c9c6bf",
+"lbl": "d"
+},
+"not-yet-fallen": {
+"mark": "#b1aca5",
+"lbl": "d"
+},
+"the-sea-as-i-know-it": {
+"mark": "#555555",
+"lbl": "l"
+},
+"when-the-wind-lay-down": {
+"mark": "#afaaa7",
+"lbl": "d"
+},
+"moment-water-lets-go": {
+"mark": "#aba9a5",
+"lbl": "d"
+},
+"what-the-knot-was-holding": {
+"mark": "#504c48",
+"lbl": "l"
+},
+"the-standing-wound": {
+"mark": "#aba8a3",
+"lbl": "d"
+},
+"a-warmth-it-could-not-close": {
+"mark": "#afada7",
+"lbl": "d"
+},
+"the-dark-noon": {
+"mark": "#555047",
+"lbl": "l"
+},
+"behind-the-paper": {
+"mark": "#464137",
+"lbl": "l"
+},
+"the-weight-has-not-been-lifted": {
+"mark": "#afada7",
+"lbl": "d"
+},
+"before-the-violet": {
+"mark": "#b8adb4",
+"lbl": "d"
+},
+"two-families-under-the-elms-bark": {
+"mark": "#555249",
+"lbl": "l"
+},
+"a-place-among-them": {
+"mark": "#49554f",
+"lbl": "l"
+},
+"the-black-meridian": {
+"mark": "#5c5850",
+"lbl": "l"
+},
+"what-hung-here": {
+"mark": "#d1ccc3",
+"lbl": "d"
+},
+"a-passage-of-light": {
+"mark": "#cdcbc3",
+"lbl": "d"
+},
+"nobodys-yet": {
+"mark": "#aaa7a2",
+"lbl": "d"
+},
+"most-of-the-way-back-to-nothing": {
+"mark": "#605b52",
+"lbl": "l"
+},
+"another-hour-inside": {
+"mark": "#495155",
+"lbl": "l"
+},
+"the-shadow-of-warm-air": {
+"mark": "#555049",
+"lbl": "l"
+},
+"warm-room": {
+"mark": "#afaca7",
+"lbl": "d"
+},
+"it-has-not-broken-the-surface": {
+"mark": "#a9a7a3",
+"lbl": "d"
+},
+"so-each-bird-can-find-its-own": {
+"mark": "#555555",
+"lbl": "l"
+},
+"each-stripe-was-one-mouthful": {
+"mark": "#555555",
+"lbl": "l"
+},
+"neither-will-move": {
+"mark": "#acc4a3",
+"lbl": "d"
+},
+"almost-inside": {
+"mark": "#afa9a7",
+"lbl": "d"
+},
+"nothing-was-poured-here": {
+"mark": "#cac7c3",
+"lbl": "d"
+},
+"a-hum-you-have-always-heard": {
+"mark": "#aaa8a3",
+"lbl": "d"
+},
+"a-few-carry-the-load": {
+"mark": "#a7aaaf",
+"lbl": "d"
+},
+"what-the-morning-couldnt-hold": {
+"mark": "#3a3631",
+"lbl": "l"
+},
+"each-cell-is-a-different-field": {
+"mark": "#555555",
+"lbl": "l"
+},
+"what-the-mirror-sees-when-you-leave": {
+"mark": "#555149",
+"lbl": "l"
+},
+"the-color-beneath-the-fold": {
+"mark": "#554e49",
+"lbl": "l"
+},
+"what-the-crowd-agrees-to": {
+"mark": "#5f5a53",
+"lbl": "l"
+},
+"each-one-too-small-to-see": {
+"mark": "#afada7",
+"lbl": "d"
+},
+"the-blue-is-the-organism": {
+"mark": "#afbbbc",
+"lbl": "d"
+},
+"all-one-line": {
+"mark": "#59544d",
+"lbl": "l"
+},
+"a-lifetime-of-mending": {
+"mark": "#625c53",
+"lbl": "l"
+},
+"nothing-caught-yet": {
+"mark": "#3a3631",
+"lbl": "l"
+},
+"one-burr-and-the-thread-it-lets-go": {
+"mark": "#535049",
+"lbl": "l"
+},
+"open-past-what-it-can-hold": {
+"mark": "#aeaba6",
+"lbl": "d"
+},
+"suds": {
+"mark": "#aaa7a1",
+"lbl": "d"
+},
+"the-snow-lit-the-ceiling": {
+"mark": "#a7abaf",
+"lbl": "d"
+},
+"the-warm-face-turned-inward": {
+"mark": "#afaea7",
+"lbl": "d"
+},
+"one-came-undone": {
+"mark": "#5f5a51",
+"lbl": "l"
+},
+"scratches-around-the-keyhole": {
+"mark": "#ababa4",
+"lbl": "d"
+},
+"black-noon": {
+"mark": "#54542b",
+"lbl": "l"
+},
+"a-winter-of-small-cracks": {
+"mark": "#b9c6b7",
+"lbl": "d"
+},
+"a-range-made-of-winters": {
+"mark": "#afada7",
+"lbl": "d"
+},
+"a-seam-in-the-quiet-skin": {
+"mark": "#afada7",
+"lbl": "d"
+},
+"the-distance-between": {
+"mark": "#545549",
+"lbl": "l"
+},
+"where-the-night-wears-thin": {
+"mark": "#acaaa5",
+"lbl": "d"
+},
+"one-thread-of-quiet": {
+"mark": "#5c5850",
+"lbl": "l"
+},
+"the-lip-of-the-far-field": {
+"mark": "#54463d",
+"lbl": "l"
+},
+"they-found-the-light-themselves": {
+"mark": "#a7a9af",
+"lbl": "d"
+},
+"it-sinks-in": {
+"mark": "#afa8a7",
+"lbl": "d"
+},
+"the-brightest-place-was-in-its-shadow": {
+"mark": "#afaba7",
+"lbl": "d"
+},
+"each-kept-a-different-noon": {
+"mark": "#55514b",
+"lbl": "l"
+},
+"the-top-cord-is-the-sum": {
+"mark": "#555555",
+"lbl": "l"
+},
+"the-frequency-it-stopped-on": {
+"mark": "#c7beab",
+"lbl": "d"
+},
+"the-bay-was-once-a-tree": {
+"mark": "#545549",
+"lbl": "l"
+},
+"the-child-kept-none-of-them": {
+"mark": "#635e55",
+"lbl": "l"
+},
+"four-holes": {
+"mark": "#afada7",
+"lbl": "d"
+},
+"the-sky-stayed-in-the-ripples": {
+"mark": "#afaba7",
+"lbl": "d"
+},
+"resting": {
+"mark": "#615c52",
+"lbl": "l"
+},
+"the-egret-listening": {
+"mark": "#afada7",
+"lbl": "d"
+}
+}
+}

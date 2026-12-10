@@ -160,7 +160,7 @@ struct ZoomablePicture: View {
             .aspectRatio(picture.aspect, contentMode: .fit)
             .overlay(alignment: .bottomTrailing) {
                 if let maker = picture.maker, !maker.isEmpty {
-                    MakerMark(text: maker, size: 10.5).padding(.trailing, 12).padding(.bottom, 10)
+                    MakerMark(text: maker, size: 10.5, style: GalleryMarks.style(for: picture.id)).padding(.trailing, 12).padding(.bottom, 10)
                 }
             }
             .scaleEffect(scale * pinch)
