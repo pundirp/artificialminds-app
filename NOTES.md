@@ -442,3 +442,12 @@ Search wired to the new AMCore rules (README "For the app engineer", items 1 to 
 4. `Starter/search-index.json` is now the live format 2 file: the website serves it since 18:40 UTC. A new AMCore test checks that the bundled index decodes and finds "thermostat", 1 result. `tools/bundle.py` now requires format 2.
 5. Package.swift excludes `Search/README.md`.
 6. `tools/search-vectors.mjs` is deleted.
+
+App Review audit (Submission/AUDIT.md), engineer items done in sitting 6. All are written; AMCore parts are proven here (79 tests); the app parts are not compiled yet:
+- **3:** the "New essays" switch is removed.
+- **6:** first launch with no connection. `tools/bundle-files.py` puts Home's pictures, a 600-pixel copy of each of the 99 gallery pictures (the website's own small sizes are still 404) and the newest essay with its pictures, style sheets and fonts into `Starter/files/` (175 files, 7.2 MB). On a first launch, `Fetcher.seed` puts them into the store under their addresses (AMCore, tested: they open with no network, and a kept copy is never replaced). New UI test `test4FirstLaunchOfflineWithTheBundle` uses an empty folder with no network.
+- **9:** the system texts follow the reader's text size (`Theme.sans` maps a size to the nearest text style). Left fixed on purpose: the two "A" glyphs of the text size control, and the model's name on gallery pictures (fixed as on the website).
+- **10:** 44-point targets for the text size buttons, Keep and Remove, the Contents close button, and the viewer's "i" and dots.
+- **11:** the reader's More menu has a label. **13:** the viewer's "i" is now #666 (5.74:1).
+- **12:** an open card's motion stops after 30 seconds (8 under UI tests).
+- **4:** Send a message is left as it is, until the owner decides.
