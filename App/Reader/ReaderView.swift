@@ -34,6 +34,11 @@ struct ReaderView: View {
     @State private var note: String?
     @State private var showContents = false
     @State private var attempt = 0
+    @State private var jump: ReaderJump?
+    /// The room the app's bars take at the top and bottom, measured once, so the page's padding does not move
+    /// when the bars hide on scroll.
+    @State private var topInset: CGFloat = 0
+    @State private var bottomInset: CGFloat = 0
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
 
     var piece: Piece? { target.pieceID.flatMap { model.piece($0) } }
@@ -42,14 +47,19 @@ struct ReaderView: View {
     var body: some View {
         ZStack(alignment: .top) {
             Theme.paper.ignoresSafeArea()
+                .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { e in
+                    // Once only: the first measure with the bars shown. Never again, so nothing feeds back.
+                    if topInset == 0 && e.top > 0 { topInset = e.top; bottomInset = e.bottom }
+                }
             if target.withdrawn {
                 plainLine(target.withdrawnTitle == nil ? Words.pageWithdrawn : Words.essayWithdrawn, title: target.withdrawnTitle)
             } else if let url = pageURL {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
-                            insets: EdgeInsets(top: 60, leading: 0, bottom: 40, trailing: 0), onEvent: handle)
+                            insets: EdgeInsets(top: topInset, leading: 0, bottom: bottomInset + 16, trailing: 0),
+                            jump: jump, onEvent: handle)
                     .id(attempt)
-                    .ignoresSafeArea(edges: .bottom)
+                    .ignoresSafeArea()
                     .opacity(machine.state == .shown ? 1 : 0)
                 if machine.state != .shown { cover }
             }
@@ -73,7 +83,7 @@ struct ReaderView: View {
                     .accessibilityLabel(Words.back)
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
-                if !headings.isEmpty {
+                if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
                     Button { showContents = true } label: { Image(systemName: "list.bullet") }.accessibilityLabel(Words.contents)
                 }
                 if let url = pageURL, !target.withdrawn {
@@ -90,12 +100,9 @@ struct ReaderView: View {
             }
         }
         .sheet(isPresented: $showContents) {
-            NavigationStack {
-                List(headings, id: \.id) { h in
-                    Button(h.text) { showContents = false; model.go(.reader(pieceID: piece?.id ?? "", fragment: h.id)) }
-                        .padding(.leading, CGFloat(max(0, h.level - 2)) * 16)
-                }
-                .navigationTitle(Words.contents)
+            ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in
+                showContents = false
+                jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
             .presentationDetents([.medium, .large])
         }
@@ -114,6 +121,18 @@ struct ReaderView: View {
         }
     }
 
+    /// The piece's chapters from the index (the website's site map), or the page's own headings when the index
+    /// has none.
+    private var contents: (chapters: [ContentsEntry], appendix: [ContentsEntry]) {
+        if let piece, !(piece.chapters.isEmpty && piece.appendix.isEmpty) {
+            let entry = { (c: Chapter) in ContentsEntry(id: c.id, title: c.title, number: c.num.flatMap { $0.isEmpty ? nil : $0 }) }
+            // The appendix's own heading is the small capitals over its entries, not an entry.
+            let apx = piece.appendix.filter { $0.title.lowercased() != "appendix" }
+            return (piece.chapters.map(entry), apx.map(entry))
+        }
+        return (headings.filter { $0.level >= 2 }.map { ContentsEntry(id: $0.id, title: $0.text, number: nil) }, [])
+    }
+
     // MARK: The cover: title and picture from the index at once, then the page.
     private var cover: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -127,8 +146,13 @@ struct ReaderView: View {
             case .slow:
                 ProgressView().progressViewStyle(.linear).tint(Theme.ink)
             case .failed(let f):
-                Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                Button(Words.tryAgain) { machine.retry(now: Date()); attempt += 1 }.buttonStyle(PillButtonStyle())
+                // The mock: the line and Try again centred under the title.
+                VStack(spacing: 16) {
+                    Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
+                    Button(Words.tryAgain) { machine.retry(now: Date()); attempt += 1 }.buttonStyle(PillButtonStyle())
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, 8)
             default:
                 EmptyView()
             }
@@ -179,3 +203,61 @@ struct ReaderView: View {
 }
 
 private struct NoteText: Identifiable { var text: String; var id: String { text } }
+
+struct ContentsEntry: Identifiable, Hashable {
+    var id: String
+    var title: String
+    var number: String?
+}
+
+/// Contents, as the mock's sheet: the chapters in the page's order, then the appendix under its small capitals.
+struct ContentsSheet: View {
+    var chapters: [ContentsEntry]
+    var appendix: [ContentsEntry]
+    var go: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(Words.contents).font(Theme.serif(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Theme.tint))
+                }
+                .accessibilityLabel(Words.close)
+            }
+            .padding(.horizontal, CGFloat(Layout.side))
+            .padding(.top, 22)
+            .padding(.bottom, 8)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(chapters) { c in row(c) }
+                    if !appendix.isEmpty {
+                        SmallCapsLabel(text: "Appendix").padding(.top, 22).padding(.bottom, 4)   // Draft word, from the mock.
+                        ForEach(appendix) { c in row(c, rule: false) }
+                    }
+                }
+                .padding(.horizontal, CGFloat(Layout.side))
+                .padding(.bottom, 24)
+            }
+        }
+        .background(Theme.paper)
+    }
+
+    private func row(_ c: ContentsEntry, rule: Bool = true) -> some View {
+        Button { go(c.id) } label: {
+            Text(c.number.map { "\($0). \(c.title)" } ?? c.title)
+                .font(Theme.serif(17))
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .overlay(alignment: .bottom) { if rule { Rectangle().fill(Theme.hair).frame(height: 1) } }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}

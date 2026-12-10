@@ -47,17 +47,19 @@ public enum LatestList {
     static let months = ["January", "February", "March", "April", "May", "June", "July", "August",
                          "September", "October", "November", "December"]
 
-    /// - Parameter lastVisit: the day Latest was last seen; pieces dated after it are New.
+    /// - Parameter lastVisit: the day Latest was last seen; pieces dated after it are New. With none (a first
+    ///   visit), the newest piece is New.
     public static func sections(_ index: ContentIndex, lastVisit: PieceDate?) -> [LatestSection] {
         let shown = index.pieces.filter { $0.status.isShown && $0.kind != .experiment }
         let dated = shown.filter { $0.date != nil }.enumerated().sorted { a, b in
             a.element.date! != b.element.date! ? a.element.date! > b.element.date! : a.offset < b.offset
         }.map(\.element)
         var sections: [LatestSection] = []
-        for p in dated {
+        for (i, p) in dated.enumerated() {
             let d = p.date!
             let heading = "\(months[d.month - 1]) \(d.year)"
-            let isNew = lastVisit.map { d > $0 } ?? false
+            // On a first visit the newest piece alone is New (the mock's isNew: `if (!S.lastVisit) return p === top`).
+            let isNew = lastVisit.map { d > $0 } ?? (i == 0)
             let isUpdated = !isNew && (lastVisit.flatMap { lv in p.modified.map { $0 > lv } } ?? false)
             let row = LatestSection.Row(piece: p, isNew: isNew, isUpdated: isUpdated)
             if sections.last?.heading == heading { sections[sections.count - 1].rows.append(row) }

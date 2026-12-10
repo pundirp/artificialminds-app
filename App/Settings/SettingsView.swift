@@ -1,37 +1,114 @@
 import SwiftUI
 import AMCore
 
-/// Settings: text size, Keep for offline with sizes shown before anything starts (Guideline 4.2.3),
-/// About, Send a message and the privacy policy.
+/// Settings, as the mock draws it (round 9): Text size with its two buttons, New essays, Keep for offline with the
+/// sizes shown before anything starts (Guideline 4.2.3) and what the app keeps by itself, then About, Send a message
+/// (the app's own form) and the privacy policy (in the reader).
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("newEssayAlerts") private var newEssays = false
 
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            List {
-                Section(Words.textSize) {
-                    Stepper(value: $model.textStep, in: 1.0...2.0, step: 0.05) {
-                        Text("\(Int((model.textStep * 100).rounded())) %")   // Draft display, for the owner.
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack {
+                        Text(Words.textSize).font(.system(size: 17)).foregroundStyle(Theme.ink)
+                        Spacer()
+                        HStack(spacing: 0) {
+                            Button { model.textStep = max(1.0, model.textStep - 0.05) } label: {
+                                Text("A").font(.system(size: 14)).frame(width: 34, height: 34)
+                            }
+                            .accessibilityLabel(Text("Smaller"))   // Draft words.
+                            Rectangle().fill(Theme.hair).frame(width: 1, height: 18)
+                            Button { model.textStep = min(2.0, model.textStep + 0.05) } label: {
+                                Text("A").font(.system(size: 20)).frame(width: 34, height: 34)
+                            }
+                            .accessibilityLabel(Text("Larger"))    // Draft words.
+                        }
+                        .foregroundStyle(Theme.ink)
+                        .background(Capsule().fill(Theme.tint))
+                    }
+                    .settingsRow()
+                    Toggle(isOn: $newEssays) {
+                        Text("New essays").font(.system(size: 17)).foregroundStyle(Theme.ink)   // the mock's words
+                    }
+                    .tint(Theme.ink)
+                    .settingsRow()
+
+                    SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)
+                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays).settingsRow()
+                    KeepRow(set: .galleryPictures, title: Words.keepGallery).settingsRow()
+                    if let index = model.index {
+                        let bytes = OfflinePolicy.newest(index).compactMap(\.bytes).reduce(0, +)
+                        Text(Words.keptByItself(Words.megabytes(bytes)))
+                            .font(.system(size: 15)).foregroundStyle(Theme.inkSoft)
+                            .padding(.vertical, 14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
+                    }
+
+                    NavRow(title: "About Artificial Minds") {   // the mock's words
+                        model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
+                    }
+                    .padding(.top, 8)
+                    NavigationLink { MessageView() } label: { NavRowLabel(title: Words.sendMessage) }
+                        .buttonStyle(.plain)
+                    NavRow(title: Words.privacyPolicy) {
+                        model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
                     }
                 }
-                Section(Words.keepForOffline) {
-                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays)
-                    KeepRow(set: .galleryPictures, title: Words.keepGallery)
-                }
-                Section {
-                    Button(Words.about) { model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss() }
-                    // Plan, section 1: Send a message opens the contact page in Safari, so the privacy
-                    // label lists no contact data. The mock's native form (round 9) is not built.
-                    Button(Words.sendMessage) { UIApplication.shared.open(URL(string: "https://artificial-minds.org/about/about.html#message")!) }
-                    Button(Words.privacyPolicy) { model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss() }
-                }
+                .padding(.horizontal, CGFloat(Layout.side))
+                .padding(.bottom, 32)
             }
-            .navigationTitle(Words.settings)
+            .background(Theme.paper)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(Words.close) { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    SmallCapsLabel(text: Words.settings, color: Theme.ink)
+                        .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+                        .accessibilityAddTraits(.isHeader)
+                }
+                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.fontWeight(.semibold) }   // the mock's word
+            }
         }
+        .tint(Theme.ink)
+    }
+}
+
+private struct SettingsRow: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
+    }
+}
+
+extension View {
+    func settingsRow() -> some View { modifier(SettingsRow()) }
+}
+
+struct NavRowLabel: View {
+    var title: String
+    var body: some View {
+        HStack {
+            Text(title).font(.system(size: 17)).foregroundStyle(Theme.ink)
+            Spacer()
+            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.grey)
+        }
+        .settingsRow()
+        .contentShape(Rectangle())
+    }
+}
+
+struct NavRow: View {
+    var title: String
+    var action: () -> Void
+    var body: some View {
+        Button(action: action) { NavRowLabel(title: title) }.buttonStyle(.plain)
     }
 }
 
@@ -44,7 +121,7 @@ struct KeepRow: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text(title)
+                Text(title).font(.system(size: 17)).foregroundStyle(Theme.ink)
                 if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0) }) {
                     Text(kept ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
                         .font(.system(size: 15)).foregroundStyle(Theme.grey)
@@ -53,8 +130,15 @@ struct KeepRow: View {
             Spacer()
             if kept {
                 Button(Words.remove, role: .destructive) { change(false) }
+                    .font(.system(size: 15, weight: .semibold))
+                    .padding(.horizontal, 14).frame(minHeight: 34)
+                    .background(Capsule().fill(Theme.tint))
             } else {
                 Button(Words.keep) { change(true) }.disabled(!model.online)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Theme.ink)
+                    .padding(.horizontal, 14).frame(minHeight: 34)
+                    .background(Capsule().fill(Theme.tint))
             }
         }
         .task { kept = await model.fetcher?.currentLedger().keep.contains(set) ?? false }

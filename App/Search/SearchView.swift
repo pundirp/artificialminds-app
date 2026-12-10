@@ -17,24 +17,37 @@ struct SearchView: View {
                         Text(results.countLine).font(.system(size: 15)).foregroundStyle(Theme.grey)
                             .accessibilityAddTraits(.updatesFrequently)
                     }
+                    // The mock's look: the page's name in italics over its lines, each line a row with the matched
+                    // words in bold and a chevron, hairlines between rows. Grouping and order are the website's.
                     ForEach(Array(results.groups.enumerated()), id: \.offset) { _, g in
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 0) {
                             Button { openPage(g.page, fragment: nil) } label: {
-                                Text(marked(g.page.title, g.titleSpans)).font(Theme.serif(21)).foregroundStyle(Theme.ink)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(marked(g.page.title, g.titleSpans)).font(Theme.serif(17).italic()).foregroundStyle(Theme.inkSoft)
+                                    if !g.page.context.isEmpty {
+                                        Text(g.page.context).font(Theme.serif(15).italic()).foregroundStyle(Theme.grey)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.bottom, 10)
+                                .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
                             }
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(.isHeader)
-                            if !g.page.context.isEmpty {
-                                Text(g.page.context).font(Theme.serif(16).italic()).foregroundStyle(Theme.inkSoft)
-                            }
                             ForEach(Array(g.hits.prefix(g.hits.count <= 7 ? 7 : 5).enumerated()), id: \.offset) { _, hit in
                                 Button { openPage(g.page, line: hit.line) } label: {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        if let ch = hit.line.chapter, ch != hit.line.text { SmallCapsLabel(text: ch) }
-                                        Text(marked(hit.line.text, hit.spans)).font(Theme.serif(17)).foregroundStyle(Theme.ink)
-                                            .multilineTextAlignment(.leading)
+                                    HStack(alignment: .center, spacing: 12) {
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(marked(hit.line.text, hit.spans)).font(Theme.serif(17)).foregroundStyle(Theme.ink)
+                                                .multilineTextAlignment(.leading)
+                                            if let ch = hit.line.chapter, ch != hit.line.text { SmallCapsLabel(text: ch) }
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        Image(systemName: "chevron.right").font(.system(size: 13)).foregroundStyle(Theme.grey)
                                     }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.vertical, 14)
+                                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
+                                    .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -47,7 +60,14 @@ struct SearchView: View {
             .searchable(text: $model.searchQuery, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: Text("Search Artificial Minds"))   // Placeholder words from the website, awaiting approval.
             .onChange(of: model.searchQuery, initial: true) { _, q in results = model.search?.search(q) ?? .empty }
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(Words.close) { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    SmallCapsLabel(text: Words.search, color: Theme.ink)
+                        .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+                        .accessibilityAddTraits(.isHeader)
+                }
+                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.fontWeight(.semibold) }   // the mock's word
+            }
             .navigationBarTitleDisplayMode(.inline)
         }
     }
@@ -60,7 +80,7 @@ struct SearchView: View {
         for s in spans where s.start >= at && s.end <= scalars.count {
             out += AttributedString(String(String.UnicodeScalarView(scalars[at..<s.start])))
             var hit = AttributedString(String(String.UnicodeScalarView(scalars[s.start..<s.end])))
-            hit.underlineStyle = .single
+            hit.inlinePresentationIntent = .stronglyEmphasized
             out += hit
             at = s.end
         }

@@ -52,6 +52,8 @@ final class AppModel {
     @ObservationIgnored private let monitor = NWPathMonitor()
     @ObservationIgnored private var keeping: Task<Void, Never>?
     @ObservationIgnored let spotlight = SpotlightIndexer()
+    /// Home's pictures, framing and title lines (Starter/home-art.json) until the index carries them.
+    @ObservationIgnored let homeArt = AppPaths.homeArt
 
     var router: LinkRouter? { index.map { LinkRouter(index: $0) } }
 

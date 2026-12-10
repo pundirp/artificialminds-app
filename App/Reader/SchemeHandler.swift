@@ -35,6 +35,14 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
         running[id] = Task { @MainActor in
             defer { self.running[id] = nil }
             do {
+                // UI tests only: the mock's ?net=slow and ?net=fail, so the reader's slow and failed states can be
+                // seen (launch arguments -uiTestingNetSlow, -uiTestingNetFail).
+                let args = ProcessInfo.processInfo.arguments
+                if args.contains("-uiTestingNetSlow") { try await Task.sleep(for: .seconds(20)) }
+                if args.contains("-uiTestingNetFail") {
+                    try await Task.sleep(for: .milliseconds(700))
+                    throw URLError(.cannotConnectToHost)
+                }
                 let f = try await fetcher.file(web, expected: expected)
                 guard !Task.isCancelled else { return }
                 let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [

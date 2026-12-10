@@ -49,8 +49,22 @@ struct LatestRow: View {
                 VStack(alignment: .leading, spacing: 4) {
                     if row.isNew { SmallCapsLabel(text: Words.new, color: Theme.red) }
                     else if row.isUpdated { SmallCapsLabel(text: Words.updated) }
-                    Text(row.piece.title).font(Theme.serif(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                        .multilineTextAlignment(.leading)
+                    // The title in the website's lines: the second line in the softer ink, as the mock sets
+                    // "Same Camera, New Lens" over "LoRA Fine-Tuning".
+                    if let lines = model.homeArt.lines(for: row.piece.url) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
+                                Text(l.text).font(Theme.serif(21, relativeTo: .title3))
+                                    .foregroundStyle(i == 0 ? Theme.ink : Theme.inkSoft)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                    } else {
+                        Text(row.piece.title).font(Theme.serif(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                            .multilineTextAlignment(.leading)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let pic = row.piece.listPicture {

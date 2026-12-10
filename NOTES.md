@@ -170,3 +170,12 @@ iPhone (402 points wide), iPad (820 points) and Duo: Home, Latest, Gallery, Expe
 ## Sitting 3 (10 December 2026): the app to the mock
 
 Started. The aims, in order: the gallery and picture viewer; the reader (the site's own bar hidden, Contents, the place restored, bars that hide); Home's slices, strip and open card; the bars and tabs; Latest; Search, Settings and the missing states. Each screen is to be compared side by side with the mock in `/home/claude/app/shots-sitting-3/pairs/`.
+
+### Sitting 3, first push (run 1 of 10)
+
+- Gallery: Today's picture, "The Collection", rows with 10-point gaps inside the side margins, the model's name on each picture. A size that gives 404 falls back to the original file and is remembered for the session (`MissingPictures`). The viewer follows the mock: Close, the picture with its maker's name, the name in quotes with the "i" and the dots under it, arrows with numbers, "1 of 99" and the line.
+- Reader: the site's top bar and menu are hidden by a style sheet added at document start (`.runhead > a.home`, `.site-menu`, `.menu-open`, `.menu-fallback`, `#site-menu`, and `[data-site-chrome]` for when the website adds the mark). Home links in headers and footers are hidden as the mock hides them. Contents is built from the index's chapters and appendix and jumps in the page. The page's top padding is measured once, so it does not move when the bars hide.
+- Home: `Starter/home-art.json` (tools/home-art.py, from the mock's build of the website's files) stands in for `frame`, Home's own pictures and tints, the closed titles and the title lines. `SliceFrame` is the website's `frameB`; its result equals the JavaScript's on 60 vectors (HomeArtTests). Bands crop as the website does, the gallery band shows its six, and the open card shows the website's drawing (one picture, the grid of five, the pair, the two layers).
+- Tabs: outline symbols and the selected tab in red. Latest: "New" on the newest piece at a first visit (AMCore), and titles in the website's lines with the second line in the softer ink.
+- Search restyled. Settings is the mock's. Send a message is the app's form, with the About page's checks in AMCore (MessageCheck, tested); it sends nothing while `MessageView.sendingEnabled` is false. The slow and failed reader states can be simulated (`-uiTestingNetSlow`, `-uiTestingNetFail`).
+- UI tests: one per screen, with screenshots named `<device>-<screen>` as the mock's are (`tools/mock-shots.mjs`); `tools/pairs.py` puts them side by side.

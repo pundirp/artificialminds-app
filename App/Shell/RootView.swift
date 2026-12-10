@@ -38,21 +38,34 @@ struct RootView: View {
 
     private var tabs: some View {
         @Bindable var model = model
+        // The mock's bar: outline symbols, the selected tab in the app's one red (README, "Labels the app owns").
+        // Inside each tab the tint goes back to ink, so buttons and links stay black.
         return TabView(selection: $model.tab) {
-            Tab(Words.Tab.home, systemImage: "house", value: AppTab.home) {
-                TabScreen(title: Words.appName, serifTitle: true) { HomeView() }
-            }
-            Tab(Words.Tab.latest, systemImage: "clock", value: AppTab.latest) {
-                TabScreen(title: Words.Tab.latest) { LatestView() }
-            }
-            Tab(Words.Tab.gallery, systemImage: "photo", value: AppTab.gallery) {
-                TabScreen(title: Words.Tab.gallery) { GalleryView() }
-            }
-            Tab(Words.Tab.experiments, systemImage: "flask", value: AppTab.experiments) {
-                TabScreen(title: Words.Tab.experiments) { ExperimentsView() }
-            }
+            Tab(value: AppTab.home) {
+                TabScreen(title: Words.appName, serifTitle: true) { HomeView() }.tint(Theme.ink)
+            } label: { AppTabLabel(title: Words.Tab.home, symbol: "house") }
+            Tab(value: AppTab.latest) {
+                TabScreen(title: Words.Tab.latest) { LatestView() }.tint(Theme.ink)
+            } label: { AppTabLabel(title: Words.Tab.latest, symbol: "clock") }
+            Tab(value: AppTab.gallery) {
+                TabScreen(title: Words.galleryName) { GalleryView() }.tint(Theme.ink)
+            } label: { AppTabLabel(title: Words.Tab.gallery, symbol: "photo") }
+            Tab(value: AppTab.experiments) {
+                TabScreen(title: Words.Tab.experiments) { ExperimentsView() }.tint(Theme.ink)
+            } label: { AppTabLabel(title: Words.Tab.experiments, symbol: "flask") }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .tint(Theme.red)
+    }
+}
+
+/// A tab's label with the outline symbol the mock draws (the system would fill it).
+struct AppTabLabel: View {
+    var title: String
+    var symbol: String
+    var body: some View {
+        Label(title, systemImage: symbol)
+            .environment(\.symbolVariants, .none)
     }
 }
 

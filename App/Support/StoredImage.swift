@@ -1,6 +1,14 @@
 import SwiftUI
 import AMCore
 
+/// Addresses that answered 404 (or gave no picture) in this session, so a tile goes straight to its fallback the
+/// next time it is drawn. The website's smaller gallery sizes are listed in the index before they are published
+/// (sitting 3): the original file stands in until they are live, and the app gets better by itself when they are.
+@MainActor
+enum MissingPictures {
+    static var urls = Set<URL>()
+}
+
 /// A picture from the site, read from the device's store first (the same path the reader uses).
 /// It sits in a box of its own size and average colour and fades in over it, so nothing jumps
 /// when it arrives (mock round 7, "Fast and never blank").
@@ -11,6 +19,8 @@ struct StoredImage: View {
     var tint: Color = Theme.tint
     var contentMode: ContentMode = .fill
     var alt: String = ""
+    /// Tried when `url` is missing on the site or is not a picture (the original file of a gallery picture).
+    var fallback: URL? = nil
 
     @State private var image: UIImage?
     @State private var failed = false
@@ -35,14 +45,28 @@ struct StoredImage: View {
     }
 
     private func load() async {
-        guard let url, let fetcher = model.fetcher else { return }
-        do {
-            let f = try await fetcher.file(url, expected: hash)
-            // Decoded off the main thread; a 600 px picture decodes in a few milliseconds.
-            let img = await Task.detached(priority: .userInitiated) { UIImage(data: f.data)?.preparingForDisplay() }.value
-            withAnimation(.easeOut(duration: Motion.pictureFadeIn)) { image = img }
-        } catch {
-            failed = true
+        guard let fetcher = model.fetcher else { return }
+        var tries: [(URL, String?)] = []
+        if let url, !MissingPictures.urls.contains(url) { tries.append((url, hash)) }
+        if let fallback, fallback != url { tries.append((fallback, nil)) }
+        for (u, h) in tries {
+            if Task.isCancelled { return }
+            do {
+                let f = try await fetcher.file(u, expected: h)
+                // Decoded off the main thread; a 600 px picture decodes in a few milliseconds.
+                let data = f.data
+                let img = await Task.detached(priority: .userInitiated) { UIImage(data: data)?.preparingForDisplay() }.value
+                if let img {
+                    withAnimation(.easeOut(duration: Motion.pictureFadeIn)) { image = img }
+                    return
+                }
+                MissingPictures.urls.insert(u)
+            } catch NetError.status(let s) where s == 404 || s == 410 {
+                MissingPictures.urls.insert(u)
+            } catch {
+                // offline or a passing failure: try the next address, and this one again next time
+            }
         }
+        failed = true
     }
 }

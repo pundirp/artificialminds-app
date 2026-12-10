@@ -1,22 +1,36 @@
 import XCTest
 
-/// The reviewer's first minute as UI tests, at whatever simulator CI chooses (an iPhone and an
-/// iPad), with a screenshot of every screen kept as an attachment. CI exports the attachments
-/// from the .xcresult bundle as PNG files you can open.
+/// Every screen of the app as UI tests, at the simulators CI chooses (an iPhone, an iPad and the iPhone Duo), with a
+/// screenshot of each kept as an attachment named `<device>-<screen>`, the names the mock's screenshots carry, so CI's
+/// pictures pair with the mock's (tools/pairs.py). CI exports the attachments from the .xcresult bundles as PNG files.
 final class JourneyTests: XCTestCase {
     var app: XCUIApplication!
 
     override func setUp() {
         continueAfterFailure = true
         app = XCUIApplication()
-        app.launchArguments += ["-uiTesting"]
+        // A first visit every time: Latest shows "New" on the newest piece, Home shows its introduction.
+        app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "NO"]
+    }
+
+    /// "iphone", "ipad" or "duo": CI says which (TEST_RUNNER_AM_DEVICE); otherwise the idiom.
+    private var device: String {
+        if let d = ProcessInfo.processInfo.environment["AM_DEVICE"], !d.isEmpty { return d }
+        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
     }
 
     private func shot(_ name: String) {
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        a.name = "\(UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone")-\(name)"
+        a.name = "\(device)-\(name)"
         a.lifetime = .keepAlways
         add(a)
+    }
+
+    private func note(_ name: String, _ text: String) {
+        let t = XCTAttachment(string: text)
+        t.name = "\(device)-\(name)"
+        t.lifetime = .keepAlways
+        add(t)
     }
 
     /// A tab's button. On the iPad (iOS 27) the floating tab bar exposes each tab twice, as a cell
@@ -26,33 +40,79 @@ final class JourneyTests: XCTestCase {
         return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
     }
 
-    func testTabsAndReader() {
+    private func launch(_ extra: [String] = []) {
+        app.launchArguments += extra
         app.launch()
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
-        sleep(3)
+    }
+
+    private func button(containing text: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    private func openLawEssay() -> Bool { openFromLatest("Artificial Minds and the Law") }
+
+    private func openFromLatest(_ title: String) -> Bool {
+        tab("Latest").tap()
+        let row = button(containing: title)
+        guard row.waitForExistence(timeout: 10) else { return false }
+        row.tap()
+        return true
+    }
+
+    func testHome() {
+        launch()
+        sleep(4)
         shot("01-home")
+        let band = button(containing: "Can Artificial Minds Feel")
+        if band.waitForExistence(timeout: 5) {
+            band.tap()
+            sleep(2)
+            shot("01-home-open")
+        }
+    }
+
+    func testTabsAndViewer() {
+        launch()
         for name in ["Latest", "Gallery", "Experiments"] {
             tab(name).tap()
-            sleep(3)
+            sleep(4)
             shot("02-\(name.lowercased())")
         }
-        tab("Latest").tap()
-        let first = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Law'")).firstMatch
-        if first.waitForExistence(timeout: 10) {
-            first.tap()
-            _ = app.webViews.firstMatch.waitForExistence(timeout: 20)
-            sleep(6)
-            shot("03-reader")
-            // What the web view did, from the app's hidden trace (AppModel.readerTrace).
-            let trace = app.staticTexts["reader-trace"].firstMatch
-            let text = trace.exists ? trace.label : "no trace label"
-            let t = XCTAttachment(string: text)
-            t.name = "\(UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone")-03-reader-trace"
-            t.lifetime = .keepAlways
-            add(t)
-            app.buttons["Back"].firstMatch.tap()
-            sleep(1)
+        tab("Gallery").tap()
+        let today = app.buttons["gallery-today"].firstMatch
+        if today.waitForExistence(timeout: 5) {
+            today.tap()
+            sleep(4)
+            shot("06-viewer")
+            app.buttons["Close"].firstMatch.tap()
         }
+    }
+
+    func testReader() {
+        launch()
+        guard openLawEssay() else { return XCTFail("no law essay in Latest") }
+        _ = app.webViews.firstMatch.waitForExistence(timeout: 20)
+        sleep(6)
+        shot("03-reader")
+        // What the web view did, from the app's hidden trace (AppModel.readerTrace).
+        let trace = app.staticTexts["reader-trace"].firstMatch
+        note("03-reader-trace", trace.exists ? trace.label : "no trace label")
+        let contents = app.buttons["Contents"].firstMatch
+        XCTAssertTrue(contents.waitForExistence(timeout: 5), "Contents button")
+        contents.tap()
+        sleep(2)
+        shot("03-reader-contents")
+        let chapter = app.buttons["The arguments"].firstMatch
+        if chapter.waitForExistence(timeout: 3) {
+            chapter.tap()
+            sleep(2)
+            shot("03-reader-chapter")
+        }
+    }
+
+    func testSearch() {
+        launch()
         app.buttons["Search"].firstMatch.tap()
         app.searchFields.firstMatch.tap()
         app.searchFields.firstMatch.typeText("thermostat")
@@ -61,11 +121,40 @@ final class JourneyTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["1 result"].waitForExistence(timeout: 5))
     }
 
+    func testSettingsAndMessage() {
+        launch()
+        app.buttons["Settings"].firstMatch.tap()
+        sleep(2)
+        shot("07-settings")
+        let message = button(containing: "Send a message")
+        if message.waitForExistence(timeout: 5) {
+            message.tap()
+            sleep(2)
+            shot("07-message")
+        }
+    }
+
     func testOfflineFirstLaunchUsesTheBundledIndex() {
         app.launchArguments += ["-uiTestingOffline"]
         app.launch()
         sleep(3)
         shot("05-offline")
         XCTAssertTrue(app.staticTexts["No connection. What is kept still opens."].waitForExistence(timeout: 10))
+    }
+
+    func testReaderSlow() {
+        launch(["-uiTestingNetSlow"])
+        // The mock's pair uses this essay: the mock keeps the newest three by itself, so they never look slow.
+        guard openFromLatest("How Attention Works") else { return XCTFail("no law essay in Latest") }
+        sleep(5)
+        shot("08-reader-slow")
+    }
+
+    func testReaderFailed() {
+        launch(["-uiTestingNetFail"])
+        guard openFromLatest("How Attention Works") else { return XCTFail("no law essay in Latest") }
+        sleep(5)
+        shot("08-reader-failed")
+        XCTAssertTrue(app.staticTexts["This did not load."].waitForExistence(timeout: 10))
     }
 }

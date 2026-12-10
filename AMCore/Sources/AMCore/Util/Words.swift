@@ -26,6 +26,7 @@ public enum Words {
     public static let textSize = "Text size"
     public static let search = "Search"
     public static let settings = "Settings"
+    public static let galleryName = "Still Point Gallery"
     public static let todaysPicture = "Today's picture"
     public static let todaysPictureDescription = "See one picture from the Still Point Gallery each day."
     public static let fromTheEssay = "From the essay"

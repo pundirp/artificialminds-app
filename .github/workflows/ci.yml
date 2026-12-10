@@ -43,7 +43,7 @@ jobs:
   app:
     name: App on iOS simulators
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts
@@ -81,6 +81,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO | tee build.log
 
       - name: Test on iPhone
+        env:
+          TEST_RUNNER_AM_DEVICE: iphone     # the UI tests name their screenshots by it
         run: |
           set -o pipefail
           xcodebuild test-without-building \
@@ -90,6 +92,8 @@ jobs:
 
       - name: Test on iPad
         if: always()
+        env:
+          TEST_RUNNER_AM_DEVICE: ipad
         run: |
           set -o pipefail
           xcodebuild test-without-building \
@@ -100,12 +104,14 @@ jobs:
       - name: Test on iPhone Duo (when the image has it)
         if: always() && steps.sims.outputs.duo != ''
         continue-on-error: true
+        env:
+          TEST_RUNNER_AM_DEVICE: duo
         run: |
-          xcodebuild test \
+          xcodebuild test-without-building \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sims.outputs.duo }}" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/duo.xcresult" \
-            -only-testing:ArtificialMindsUITests CODE_SIGNING_ALLOWED=NO
+            -only-testing:ArtificialMindsUITests
 
       - name: Export screenshots
         if: always()

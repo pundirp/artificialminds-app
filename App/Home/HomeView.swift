@@ -82,31 +82,40 @@ func monthLine(_ d: PieceDate?) -> String? {
     return "\(months[d.month - 1]) \(d.year)"
 }
 
-/// The open card's words and Read pill (bands, beside the list, and the open column).
+/// The open card's words and Read pill (bands, beside the list, and the open column). A tap on the open card's
+/// picture or title opens the piece (the second tap; the first opened the card).
 struct OpenCardPanel: View {
     @Environment(AppModel.self) private var model
     var card: HomeCard
     var titleSize: CGFloat = 26
 
     var body: some View {
+        let art = model.homeArt.card(for: card.piece.url)
         VStack(alignment: .leading, spacing: 0) {
-            if let pic = card.picture {
+            if let art, !art.pics.isEmpty {
+                ArtDrawing(card: art)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                    .onTapGesture { open() }
+                    .accessibilityHidden(true)
+            } else if let pic = card.picture {
                 StoredImage(url: pic.url, contentMode: .fit, alt: pic.alt)
                     .aspectRatio(pic.aspect ?? 1.4, contentMode: .fit)
                     .frame(maxWidth: .infinity)
                     .onTapGesture { open() }
             }
-            Text(card.piece.title)
+            Text(openTitle(art))
                 .font(Theme.serif(titleSize, relativeTo: .title2))
+                .lineSpacing(titleSize * 0.12)
                 .foregroundStyle(Theme.ink)
                 .padding(.top, titleSize * 0.875)
                 .padding(.bottom, titleSize * 0.375)
                 .onTapGesture { open() }
-                .accessibilityAddTraits(.isHeader)
+                .accessibilityAddTraits([.isHeader, .isLink])
             if let line = card.piece.card?.line ?? card.piece.description {
-                Text(line).font(Theme.serif(16)).lineSpacing(5).foregroundStyle(Theme.inkSoft)
+                Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
             }
-            if let when = monthLine(card.piece.date) {
+            if let when = art?.when ?? monthLine(card.piece.date) {
                 Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).padding(.top, 10)
             }
             Button(card.opensGallery ? Words.openGallery : Words.read) { open() }
@@ -130,21 +139,37 @@ struct OpenCardPanel: View {
         }
     }
 
+    /// The open card's title in the website's lines ("Same Camera, New Lens" / "LoRA Fine-Tuning").
+    private func openTitle(_ art: HomeArt.Card?) -> String {
+        if card.opensGallery { return card.piece.title }
+        guard let art, art.lines.count > 1 else { return card.piece.title }
+        return art.lines.map(\.text).joined(separator: "\n")
+    }
+
     func open() {
         model.openHomeCard = card.id
         model.go(card.opensGallery ? .gallery : .reader(pieceID: card.piece.id, fragment: nil))
     }
 }
 
-/// A closed band: number, title, and the picture's slice at the right.
+/// A band's closed title as the website sets it (its own breaks for cards 6 and 10).
+func closedTitle(_ card: HomeCard, _ art: HomeArt.Card?) -> String {
+    if card.opensGallery { return card.piece.title }
+    guard let art, !art.closed.isEmpty else { return card.piece.title }
+    return art.closed.joined(separator: "\n")
+}
+
+/// A closed band: number, title, and the picture's slice at the right, cropped as the website crops it.
 struct BandRow: View {
+    @Environment(AppModel.self) private var model
     var card: HomeCard
     var height: CGFloat
-    var pictureShare: CGFloat
+    var sliceWidth: CGFloat
     var titleSize: CGFloat
     var isOpen = false
 
     var body: some View {
+        let art = model.homeArt.card(for: card.piece.url)
         HStack(alignment: .top, spacing: 0) {
             Text(card.number)
                 .font(Theme.serif(26, relativeTo: .title3))
@@ -152,24 +177,149 @@ struct BandRow: View {
                 .frame(width: 34, alignment: .leading)
                 .padding(.leading, 12)
                 .padding(.top, 8)
-            Text(card.piece.title)
+            Text(closedTitle(card, art))
                 .font(Theme.serif(titleSize))
                 .lineSpacing(titleSize * 0.18)
                 .foregroundStyle(isOpen ? Theme.red : Theme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 11)
                 .padding(.trailing, 10)
-            if let pic = card.picture {
-                StoredImage(url: pic.url, alt: "")
-                    .frame(width: min(height * pictureShare, 220), height: height)
-                    .accessibilityHidden(true)
+            Group {
+                if let art, !art.pics.isEmpty {
+                    ArtSlice(card: art)
+                } else if let pic = card.picture {
+                    StoredImage(url: pic.url, alt: "")
+                }
             }
+            .frame(width: sliceWidth, height: height)
+            .clipped()
+            .accessibilityHidden(true)
         }
         .frame(height: height, alignment: .top)
         .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(card.number). \(card.piece.title)"))
         .accessibilityAddTraits(.isButton)
     }
+}
+
+/// The slice of a band: one picture placed as the website's frameB places it, or the gallery's six cells.
+struct ArtSlice: View {
+    var card: HomeArt.Card
+
+    var body: some View {
+        GeometryReader { g in
+            let w = g.size.width, h = g.size.height
+            if card.kind == .mosaic {
+                let n = min(6, card.pics.count)
+                let cw = max(1, (w - CGFloat(n - 1)) / CGFloat(max(1, n)))
+                HStack(spacing: 1) {
+                    ForEach(0..<n, id: \.self) { i in
+                        PlacedPicture(pic: card.pics[i], placement: SliceFrame.cell(card, index: i, w: Double(cw), h: Double(h)))
+                            .frame(width: cw, height: h)
+                            .clipped()
+                    }
+                }
+                .background(Theme.paper)
+            } else {
+                PlacedPicture(pic: card.pics[0], second: card.kind == .layers && card.pics.count > 1 ? card.pics[1] : nil,
+                              placement: SliceFrame.single(card, w: Double(w), h: Double(h)), clip: card.frame?.bclip)
+                    .frame(width: w, height: h)
+                    .clipped()
+            }
+        }
+    }
+}
+
+/// A picture drawn at a placement inside its box (scale and top left corner), on its tint. `second` is drawn over
+/// it at the same place (card 4's two layers); `clip` keeps only that part of the picture ([l, t, r, b]).
+struct PlacedPicture: View {
+    var pic: HomeArt.Pic
+    var second: HomeArt.Pic? = nil
+    var placement: SlicePlacement?
+    var clip: [Double]? = nil
+
+    var body: some View {
+        let tint = Color(css: pic.tint) ?? Theme.tint
+        if let pl = placement {
+            let w = CGFloat(pl.width), h = CGFloat(pl.height)
+            ZStack(alignment: .topLeading) {
+                StoredImage(url: pic.url, tint: .clear, alt: "")
+                if let second { StoredImage(url: second.url, tint: .clear, alt: "") }
+            }
+            .frame(width: w, height: h)
+            .mask(alignment: .topLeading) {
+                if let c = clip, c.count == 4 {
+                    Rectangle()
+                        .frame(width: w * CGFloat(c[2] - c[0]), height: h * CGFloat(c[3] - c[1]))
+                        .offset(x: w * CGFloat(c[0]), y: h * CGFloat(c[1]))
+                } else {
+                    Rectangle()
+                }
+            }
+            .offset(x: CGFloat(pl.x), y: CGFloat(pl.y))
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(tint.opacity(0.25))
+        } else {
+            StoredImage(url: pic.url, tint: tint.opacity(0.25), alt: "")
+        }
+    }
+}
+
+/// The open card's drawing: one picture; the gallery's six as the website's grid (a large picture, one beside it,
+/// three under them; the sixth only shows as a slice); the pair side by side; the two layers one over the other.
+struct ArtDrawing: View {
+    var card: HomeArt.Card
+
+    var body: some View {
+        let far = CGFloat(card.far > 0 ? card.far : 1.5)
+        Color.clear
+            .aspectRatio(far, contentMode: .fit)
+            .overlay {
+                GeometryReader { g in
+                    let w = g.size.width, h = g.size.height
+                    switch card.kind {
+                    case .mosaic where card.pics.count >= 5:
+                        let cw = (w - 4) / 3, ch = (h - 4) / 3
+                        ZStack(alignment: .topLeading) {
+                            tile(0).frame(width: cw * 2 + 2, height: ch * 2 + 2)
+                            tile(1).frame(width: cw, height: ch * 2 + 2).offset(x: cw * 2 + 4)
+                            tile(2).frame(width: cw, height: ch).offset(y: ch * 2 + 4)
+                            tile(3).frame(width: cw, height: ch).offset(x: cw + 2, y: ch * 2 + 4)
+                            tile(4).frame(width: cw, height: ch).offset(x: cw * 2 + 4, y: ch * 2 + 4)
+                        }
+                        .frame(width: w, height: h, alignment: .topLeading)
+                        .background(Theme.paper)
+                    case .pair where card.pics.count >= 2:
+                        HStack(spacing: 0) {
+                            StoredImage(url: card.pics[0].url, tint: .clear, contentMode: .fit, alt: card.pics[0].alt).frame(width: h, height: h)
+                            Spacer(minLength: 0)
+                            StoredImage(url: card.pics[1].url, tint: .clear, contentMode: .fit, alt: card.pics[1].alt).frame(width: h, height: h)
+                        }
+                    case .layers where card.pics.count >= 2:
+                        ZStack {
+                            StoredImage(url: card.pics[0].url, tint: .clear, contentMode: .fit, alt: "")
+                            StoredImage(url: card.pics[1].url, tint: .clear, contentMode: .fit, alt: "")
+                        }
+                    default:
+                        StoredImage(url: card.pics[0].url, tint: (Color(css: card.pics[0].tint) ?? Theme.tint).opacity(0.25),
+                                    contentMode: .fit, alt: card.pics[0].alt)
+                    }
+                }
+            }
+    }
+
+    private func tile(_ i: Int) -> some View {
+        StoredImage(url: card.pics[i].url, tint: (Color(css: card.pics[i].tint) ?? Theme.tint).opacity(0.25), alt: "")
+            .clipped()
+    }
+}
+
+/// The width of a band's slice, as the website's `--tz`: the band's height times the picture's share, and for the
+/// gallery's six at most what leaves the words `minWords` points.
+func sliceWidth(_ card: HomeCard, rowWidth: CGFloat, band: CGFloat, pr: Double, pr1: Double, minWords: CGFloat) -> CGFloat {
+    if card.opensGallery { return max(0, rowWidth - max(rowWidth - band * CGFloat(pr1), minWords)) }
+    return min(band * CGFloat(pr), max(0, rowWidth - minWords))
 }
 
 // MARK: - Phones: the website's bands, opening in place
@@ -180,6 +330,8 @@ struct HomeBands: View {
     var width: CGFloat
     @State private var open: String?
     @AppStorage("introDismissed") private var introDismissed = false
+
+    var bandHeight: CGFloat { CGFloat(model.homeArt.bandHeight(width: Double(width))) }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -196,6 +348,11 @@ struct HomeBands: View {
                         .padding(.top, 16)
                     }
                     ContinueStrip().padding(.horizontal, Layout.side)
+                    if !introDismissed {
+                        // The mock's hairline between the introduction and the bands.
+                        Rectangle().fill(Theme.hair).frame(height: 1)
+                            .padding(.horizontal, Layout.side).padding(.top, 18)
+                    }
                     VStack(spacing: 0) {
                         ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
                             VStack(spacing: 0) {
@@ -206,8 +363,9 @@ struct HomeBands: View {
                                         .padding(.vertical, 20)
                                         .transition(.opacity)
                                 } else {
-                                    BandRow(card: card, height: CGFloat(Layout.bandHeight(width: Double(width))),
-                                            pictureShare: CGFloat(card.opensGallery ? Layout.galleryPicturesPerBand : Layout.picturePerBand),
+                                    BandRow(card: card, height: bandHeight,
+                                            sliceWidth: sliceWidth(card, rowWidth: width - 24, band: bandHeight,
+                                                                   pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: 140),
                                             titleSize: max(15, min(width * 0.041, 16)))
                                         .onTapGesture { toggle(card, proxy) }
                                 }
@@ -250,7 +408,8 @@ struct HomeSplit: View {
                     ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
                         if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
                         BandRow(card: card, height: CGFloat(Layout.splitBandHeight),
-                                pictureShare: CGFloat(card.opensGallery ? Layout.splitGalleryPicturePerBand : Layout.splitPicturePerBand),
+                                sliceWidth: sliceWidth(card, rowWidth: listWidth, band: CGFloat(Layout.splitBandHeight),
+                                                       pr: Layout.splitPicturePerBand, pr1: Layout.splitGalleryPicturePerBand, minWords: 112),
                                 titleSize: 15.75, isOpen: open == card.id)
                             .onTapGesture { withAnimation(Theme.change()) { open = card.id } }
                     }

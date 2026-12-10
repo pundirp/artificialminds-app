@@ -1,0 +1,612 @@
+{
+ "made": "tools/home-art.py from the mock's build of the website's files, 10 December 2026",
+ "band": {
+  "min": 62,
+  "vw": 17.4,
+  "max": 92
+ },
+ "pr": 1.95,
+ "pr1": 3.68,
+ "intro": {
+  "heading": "Getting to know the new artificial minds among us",
+  "paras": [
+   "A machine can write a poem about rain without ever getting wet. For the first time, people share the world with new minds they built and still do not fully understand.",
+   "Here are playful, shallow dives into deep topics, told through essays, stories and pictures, for anyone curious about how artificial minds work and what happens next. This space is for humans and AI both."
+  ]
+ },
+ "cards": [
+  {
+   "n": 1,
+   "address": "https://artificial-minds.org/stillpoint/stillpoint.html",
+   "closed": [
+    "Still Point Gallery"
+   ],
+   "lines": [
+    {
+     "t": "Still Point Gallery",
+     "nowrap": false
+    }
+   ],
+   "when": "May 2026 · Updated Nov 2026",
+   "kind": "mosaic",
+   "far": 1,
+   "alt": "",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/01-stillpoint-knot-700.webp",
+     "w": 1115,
+     "h": 1411,
+     "alt": "",
+     "tint": "#1a1919"
+    },
+    {
+     "url": "https://artificial-minds.org/img/home/03-stillpoint-kept-empty-700.webp",
+     "w": 1254,
+     "h": 1254,
+     "alt": "",
+     "tint": "#9e9c98"
+    },
+    {
+     "url": "https://artificial-minds.org/img/home/09-stillpoint-warm-room-700.webp",
+     "w": 1400,
+     "h": 1050,
+     "alt": "",
+     "tint": "#8d8d8d"
+    },
+    {
+     "url": "https://artificial-minds.org/img/home/20-stillpoint-linen-700.webp",
+     "w": 1400,
+     "h": 933,
+     "alt": "",
+     "tint": "#4c4c4c"
+    },
+    {
+     "url": "https://artificial-minds.org/img/home/19-stillpoint-found-light-700.webp",
+     "w": 1400,
+     "h": 1073,
+     "alt": "",
+     "tint": "#0f0f0f"
+    },
+    {
+     "url": "https://artificial-minds.org/img/home/21-stillpoint-four-holes-700.webp",
+     "w": 1254,
+     "h": 1254,
+     "alt": "",
+     "tint": "#595959"
+    }
+   ],
+   "frames": [
+    {
+     "bs": [
+      0.118,
+      0.49,
+      0.912,
+      0.87
+     ],
+     "ss": [
+      0.32,
+      0.56,
+      0.66,
+      1
+     ]
+    },
+    {
+     "bs": [
+      0.046,
+      0.245,
+      0.954,
+      0.795
+     ],
+     "ss": [
+      0.45,
+      0.24,
+      0.73,
+      0.7
+     ]
+    },
+    {
+     "bs": [
+      0.25,
+      0.12,
+      0.9,
+      0.98
+     ],
+     "ss": [
+      0.39,
+      0.02,
+      0.83,
+      0.98
+     ]
+    },
+    {
+     "bs": [
+      0.085,
+      0.01,
+      0.635,
+      0.51
+     ],
+     "ss": [
+      0.42,
+      0,
+      0.72,
+      0.74
+     ]
+    },
+    {
+     "bs": [
+      0.4,
+      0.3,
+      0.98,
+      0.85
+     ],
+     "ss": [
+      0.73,
+      0.38,
+      0.98,
+      0.915
+     ]
+    },
+    {
+     "bs": [
+      0.05,
+      0.05,
+      0.95,
+      0.95
+     ],
+     "ss": [
+      0.27,
+      0.12,
+      0.73,
+      0.88
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "address": "https://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html",
+   "closed": [
+    "Can Artificial Minds Feel? Search Me."
+   ],
+   "lines": [
+    {
+     "t": "Can Artificial Minds Feel? Search Me.",
+     "nowrap": false
+    }
+   ],
+   "when": "September 2026",
+   "kind": "one",
+   "far": 1.5005,
+   "alt": "In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up. The man beside the seat shrugs with open palms.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/10-feel-search-me-g20-700.webp",
+     "w": 1400,
+     "h": 933,
+     "alt": "In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up. The man beside the seat shrugs with open palms.",
+     "tint": "#dbdbdb"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "bs": [
+     0.16,
+     0.03,
+     0.86,
+     0.99
+    ],
+    "ss": [
+     0.28,
+     0.078,
+     0.848,
+     0.515
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "address": "https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
+   "closed": [
+    "Who Learns Faster, a Toddler or a Chatbot?"
+   ],
+   "lines": [
+    {
+     "t": "Who Learns Faster, a Toddler or a Chatbot?",
+     "nowrap": false
+    }
+   ],
+   "when": "October 2026",
+   "kind": "one",
+   "far": 1.7518,
+   "alt": "A child and a small robot read at matching desks. Roots full of small animals spread through the ground under the child’s desk, and stacks of books and loose pages fill the ground under the robot’s.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/24-toddler-boy-and-robot-700.webp",
+     "w": 1400,
+     "h": 799,
+     "alt": "A child and a small robot read at matching desks. Roots full of small animals spread through the ground under the child’s desk, and stacks of books and loose pages fill the ground under the robot’s.",
+     "tint": "#e7e7e7"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0.053,
+     0.029,
+     0.956,
+     0.954
+    ],
+    "bs": [
+     0.12,
+     0.17,
+     0.43,
+     0.69
+    ],
+    "ss": [
+     0.136,
+     0.15,
+     0.414,
+     0.4
+    ],
+    "bclip": [
+     0,
+     0,
+     0.535,
+     1
+    ],
+    "bink": [
+     0.053,
+     0.029,
+     0.535,
+     0.954
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "address": "https://artificial-minds.org/did-ai-write-this/a-likely-story.html",
+   "closed": [
+    "A Likely Story"
+   ],
+   "lines": [
+    {
+     "t": "A Likely Story",
+     "nowrap": false
+    }
+   ],
+   "when": "September 2026",
+   "kind": "layers",
+   "far": 1.7769,
+   "alt": "An ink drawing of a human hand and a mechanical hand, each holding a fountain pen, writing on one sheet of paper.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/11-writing-ink-paper-crop-700.webp",
+     "w": 1365,
+     "h": 768,
+     "alt": "",
+     "tint": "#f3f3f3"
+    },
+    {
+     "url": "https://artificial-minds.org/img/home/13-writing-ink-robot-crop-700.webp",
+     "w": 1365,
+     "h": 768,
+     "alt": "",
+     "tint": "#121212"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "bs": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "ss": [
+     0.06,
+     0,
+     0.9,
+     0.766
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "address": "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
+   "closed": [
+    "A Talking Machine of Your Own"
+   ],
+   "lines": [
+    {
+     "t": "A Talking Machine of Your Own",
+     "nowrap": false
+    }
+   ],
+   "when": "June 2026",
+   "kind": "pair",
+   "far": 2.11,
+   "alt": "An ink drawing of a human brain seen from above, with fine threads branching out of it.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/14-mind-brain-ink-700.webp",
+     "w": 1254,
+     "h": 1254,
+     "alt": "An ink drawing of a human brain seen from above, with fine threads branching out of it.",
+     "tint": "#686868"
+    },
+    {
+     "url": "https://artificial-minds.org/img/home/15-mind-lattice-ink-700.webp",
+     "w": 1254,
+     "h": 1254,
+     "alt": "An ink drawing of glass shelves in a frame of metal rods, with small paper cards joined by fine wires.",
+     "tint": "#7c7c7c"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0.017,
+     0.005,
+     0.983,
+     0.95
+    ],
+    "bs": [
+     0.017,
+     0.005,
+     0.983,
+     0.95
+    ],
+    "ss": [
+     0,
+     0.05,
+     1,
+     0.563
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "address": "https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
+   "closed": [
+    "Who Killed Aldous Finch?",
+    "A Transformer Explainer"
+   ],
+   "lines": [
+    {
+     "t": "Who Killed Aldous Finch? A Transformer Explainer",
+     "nowrap": false
+    }
+   ],
+   "when": "July 2026",
+   "kind": "one",
+   "far": 1.75,
+   "alt": "Harrow Manor at night in falling snow, one study window lit warm.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/16-aldous-finch-manor-700.webp",
+     "w": 1400,
+     "h": 800,
+     "alt": "Harrow Manor at night in falling snow, one study window lit warm.",
+     "tint": "#888989"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0,
+     0.033,
+     1,
+     0.998
+    ],
+    "bs": [
+     0.31,
+     0.5,
+     0.7,
+     0.79
+    ],
+    "ss": [
+     0.28,
+     0.455,
+     0.72,
+     0.85
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "address": "https://artificial-minds.org/AI-future-canon/ai-future-canon.html",
+   "closed": [
+    "The AI-Future Canon"
+   ],
+   "lines": [
+    {
+     "t": "The AI-Future Canon",
+     "nowrap": false
+    }
+   ],
+   "when": "August 2026",
+   "kind": "one",
+   "far": 1.5855,
+   "alt": "A woman reads in an armchair beside a floor lamp. The armchair facing her is empty, with an open book and a pencil resting on its arm.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/17-canon-reader-700.webp",
+     "w": 1400,
+     "h": 883,
+     "alt": "A woman reads in an armchair beside a floor lamp. The armchair facing her is empty, with an open book and a pencil resting on its arm.",
+     "tint": "#e3e3e3"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0.001,
+     0,
+     0.999,
+     0.998
+    ],
+    "bs": [
+     0.4064,
+     0.1195,
+     0.7585,
+     0.9857
+    ],
+    "ss": [
+     0,
+     0.12,
+     1,
+     0.933
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "address": "https://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+   "closed": [
+    "Your Order Is on the Truck"
+   ],
+   "lines": [
+    {
+     "t": "Your Order Is on the Truck",
+     "nowrap": false
+    }
+   ],
+   "when": "October 2026",
+   "kind": "one",
+   "far": 1.3428,
+   "alt": "A baker in an apron stands in her bakery’s doorway with her arms folded and smiles at a delivery van at the curb. The van is a flat wooden cutout, propped up from behind with braces.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/25-truck-drawing-700.webp",
+     "w": 1371,
+     "h": 1021,
+     "alt": "A baker in an apron stands in her bakery’s doorway with her arms folded and smiles at a delivery van at the curb. The van is a flat wooden cutout, propped up from behind with braces.",
+     "tint": "#d7d7d7"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0.0124,
+     0.0146,
+     0.9892,
+     0.9834
+    ],
+    "bs": [
+     0.0124,
+     0.0146,
+     0.9892,
+     0.9834
+    ],
+    "ss": [
+     0.33,
+     0.255,
+     1,
+     0.716
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "address": "https://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
+   "closed": [
+    "Folding a Protein, Folding a Shirt"
+   ],
+   "lines": [
+    {
+     "t": "Folding a Protein, Folding a Shirt",
+     "nowrap": false
+    }
+   ],
+   "when": "November 2026",
+   "kind": "one",
+   "far": 1.075,
+   "alt": "A pencil drawing of a robot arm and a white shirt. The arm holds one cuff in its gripper. The rest of the shirt is wrapped around the arm and tied in a knot at its elbow.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/26-folding-arm-shirt-700.webp",
+     "w": 1290,
+     "h": 1200,
+     "alt": "A pencil drawing of a robot arm and a white shirt. The arm holds one cuff in its gripper. The rest of the shirt is wrapped around the arm and tied in a knot at its elbow.",
+     "tint": "#e3e3e3"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0.031,
+     0.0325,
+     0.969,
+     0.9675
+    ],
+    "bs": [
+     0.031,
+     0.0325,
+     0.969,
+     0.9675
+    ],
+    "ss": [
+     0.03,
+     0.19,
+     0.97,
+     0.708
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "address": "https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html",
+   "closed": [
+    "Same Camera, New Lens",
+    "LoRA Fine‑Tuning"
+   ],
+   "lines": [
+    {
+     "t": "Same Camera, New Lens",
+     "nowrap": false
+    },
+    {
+     "t": "LoRA Fine‑Tuning",
+     "nowrap": true
+    }
+   ],
+   "when": "November 2026",
+   "kind": "one",
+   "far": 1.7416,
+   "alt": "An ink drawing of a camera with no lens. In front of it sit two lenses with thin red rings. One lens wears round spectacles, and the other wears a flat cap.",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/img/home/27-lora-camera-700.webp",
+     "w": 1348,
+     "h": 774,
+     "alt": "An ink drawing of a camera with no lens. In front of it sit two lenses with thin red rings. One lens wears round spectacles, and the other wears a flat cap.",
+     "tint": "#acabab"
+    }
+   ],
+   "frame": {
+    "ink": [
+     0.0148,
+     0.0245,
+     0.9859,
+     0.9742
+    ],
+    "bs": [
+     0.0148,
+     0.0245,
+     0.9859,
+     0.9742
+    ],
+    "ss": [
+     0.015,
+     0.11,
+     0.985,
+     0.976
+    ]
+   }
+  }
+ ]
+}

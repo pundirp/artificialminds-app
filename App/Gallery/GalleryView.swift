@@ -1,35 +1,140 @@
 import SwiftUI
 import AMCore
 
-/// The gallery: rows in the curator's order, each filling the width at one height, never cropped;
-/// an even number of columns so the Duo's fold falls between two (mock round 8).
+/// The Still Point Gallery tab, as the mock draws it: Today's picture at the top with its name, then "The
+/// Collection" and every picture in rows in the curator's order, each row filling the width at one height, never
+/// cropped; an even number of columns so the Duo's fold falls between two (mock round 8). Each picture carries its
+/// model's name in its lower right corner, as the website's catalogue does.
 struct GalleryView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
         let byID = Dictionary(pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let today = model.index.flatMap { TodaysPicture.today(index: $0) }
         // Width from a GeometryReader, not from state (see HomeView: that feedback hung the iPhone).
         GeometryReader { g in
-            let width = g.size.width.rounded()
+            let side = CGFloat(Layout.side)
+            let inner = max(100, g.size.width.rounded() - side * 2)
             ScrollView {
-                LazyVStack(spacing: 2) {
-                    ForEach(Array(GalleryGrid.rows(pictures, width: Double(width)).enumerated()), id: \.offset) { _, row in
-                        HStack(spacing: 2) {
-                            ForEach(row.pictureIDs, id: \.self) { id in
-                                if let p = byID[id] {
-                                    Button { model.presentedPicture = PictureTarget(pictureID: id) } label: {
-                                        StoredImage(url: p.smallFile, tint: Color(css: p.colour)?.opacity(0.25) ?? Theme.tint, alt: p.title)
-                                            .frame(width: CGFloat(row.height * p.aspect), height: CGFloat(row.height))
+                VStack(alignment: .leading, spacing: 0) {
+                    if let today {
+                        TodayBlock(picture: today, width: inner)
+                            .padding(.top, 20)
+                    }
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("The Collection")
+                            .font(Theme.serif(24, relativeTo: .title2))
+                            .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Spacer(minLength: 12)
+                        SmallCapsLabel(text: "All \(pictures.count) AI artworks")
+                    }
+                    .padding(.top, 28)
+                    LazyVStack(alignment: .leading, spacing: 10) {
+                        ForEach(Array(GalleryGrid.rows(pictures, width: Double(inner), gap: 10).enumerated()), id: \.offset) { _, row in
+                            HStack(alignment: .top, spacing: 10) {
+                                ForEach(row.pictureIDs, id: \.self) { id in
+                                    if let p = byID[id] {
+                                        Button { model.presentedPicture = PictureTarget(pictureID: id) } label: {
+                                            GalleryPicture(picture: p)
+                                                .frame(width: CGFloat(row.height * p.aspect), height: CGFloat(row.height))
+                                        }
+                                        .buttonStyle(.plain)
+                                        .accessibilityLabel(p.title)
                                     }
-                                    .buttonStyle(.plain)
-                                    .accessibilityLabel(p.title)
                                 }
                             }
                         }
                     }
+                    .padding(.top, 12)
+                    .padding(.bottom, 28)
                 }
+                .padding(.horizontal, side)
             }
         }
+    }
+}
+
+/// Today's picture: the picture at the width of the column, "Today's picture" and its name in quotes.
+struct TodayBlock: View {
+    @Environment(AppModel.self) private var model
+    var picture: Picture
+    var width: CGFloat
+
+    var body: some View {
+        // From 600 points the words sit beside the picture (mock: .sp-today as a row).
+        let wide = width >= 560
+        let picWidth = wide ? min(width * 0.6, 520) : width
+        Button { model.presentedPicture = PictureTarget(pictureID: picture.id) } label: {
+            Group {
+                if wide {
+                    HStack(alignment: .bottom, spacing: 28) {
+                        GalleryPicture(picture: picture, large: true)
+                            .frame(width: picWidth, height: picWidth / CGFloat(picture.aspect))
+                        words.padding(.bottom, 4)
+                        Spacer(minLength: 0)
+                    }
+                } else {
+                    VStack(alignment: .leading, spacing: 0) {
+                        GalleryPicture(picture: picture, large: true)
+                            .frame(width: picWidth, height: picWidth / CGFloat(picture.aspect))
+                        words.padding(.top, 12)
+                    }
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(Words.todaysPicture): \(picture.title)"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("gallery-today")
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            SmallCapsLabel(text: Words.todaysPicture)
+            Text("\u{201C}\(picture.title)\u{201D}")
+                .font(Theme.serif(21, relativeTo: .title3).italic())
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.leading)
+        }
+    }
+}
+
+/// One gallery picture in its tint, with the model's name drawn in its lower right corner (the website's
+/// catalogue: 8.5 px with 0.1 em tracking in the grid, a little larger for Today's picture).
+struct GalleryPicture: View {
+    var picture: Picture
+    var large = false
+
+    var body: some View {
+        StoredImage(url: picture.smallFile, tint: Color(css: picture.colour)?.opacity(0.12) ?? Theme.tint,
+                    alt: picture.title, fallback: picture.file)
+            .overlay(alignment: .bottomTrailing) {
+                if let maker = picture.maker, !maker.isEmpty {
+                    MakerMark(text: maker, size: large ? 10.5 : 8.5)
+                        .padding(.trailing, large ? 12 : 10)
+                        .padding(.bottom, large ? 10 : 8)
+                }
+            }
+    }
+}
+
+/// The model's name on a picture: the website's light warm grey with a soft dark shadow, in fixed points.
+struct MakerMark: View {
+    var text: String
+    var size: CGFloat
+
+    var body: some View {
+        Text(text)
+            .font(.system(size: size))
+            .tracking(size * 0.1)
+            .foregroundStyle(Color(hex: 0xDDD8CF))
+            .shadow(color: .black.opacity(0.4), radius: 1.5, x: 0, y: 1)
+            .multilineTextAlignment(.trailing)
+            .lineLimit(2)
+            .accessibilityHidden(true)
     }
 }

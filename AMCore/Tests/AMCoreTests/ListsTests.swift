@@ -28,6 +28,8 @@ final class ListsTests: XCTestCase {
         XCTAssertNil(s.last?.heading)
         XCTAssertEqual(s.last?.rows.map(\.piece.id), ["10"])
         XCTAssertFalse(s.last!.rows[0].isNew)
+        // A first visit: the newest piece alone is New, as in the mock.
+        XCTAssertEqual(s.flatMap(\.rows).filter(\.isNew).map(\.piece.id), [s[0].rows[0].piece.id])
         XCTAssertFalse(OfflinePolicy.newest(i).contains { $0.id == "10" })
     }
 

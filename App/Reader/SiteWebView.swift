@@ -15,6 +15,12 @@ enum BridgeEvent {
     case failed(Error)
 }
 
+/// A request to go to a chapter of the open page.
+struct ReaderJump: Equatable {
+    var id: String
+    var token: Int
+}
+
 /// One WKWebView for an essay or an experiment, loading from the app's scheme. Essays get the
 /// reader script in its own content world; experiments get nothing (mock round 9, item 4).
 struct SiteWebView: UIViewRepresentable {
@@ -26,6 +32,8 @@ struct SiteWebView: UIViewRepresentable {
     var fragment: String? = nil
     var textFactor: Double = 1
     var insets: EdgeInsets = EdgeInsets()
+    /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
+    var jump: ReaderJump? = nil
     var onEvent: (BridgeEvent) -> Void
 
     static let world = WKContentWorld.world(name: "am")
@@ -52,9 +60,12 @@ struct SiteWebView: UIViewRepresentable {
             }
             if let css = Bundle.main.url(forResource: "reader", withExtension: "css", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
-                let inject = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css));(document.head||document.documentElement).appendChild(s);})();"
-                controller.addUserScript(WKUserScript(source: inject, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
+                // At document start, before the page draws: the site's own bar and menu never show, not even for a
+                // moment (sitting 3; was added at document end, so the bar flashed).
+                let inject = "(function(){var s=document.createElement('style');s.setAttribute('data-am','');s.textContent=\(Self.jsString(Self.chromeCSS + css));(document.head||document.documentElement).appendChild(s);})();"
+                controller.addUserScript(WKUserScript(source: inject, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
             }
+            controller.addUserScript(WKUserScript(source: Self.chromeJS, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             controller.add(context.coordinator, contentWorld: Self.world, name: "am")
         }
         let web = WKWebView(frame: .zero, configuration: config)
@@ -93,7 +104,42 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.sentFactor = textFactor
             context.coordinator.send(["type": "text", "factor": textFactor])
         }
+        if context.coordinator.sentTop != insets.top {
+            context.coordinator.sentTop = insets.top
+            context.coordinator.send(["type": "insets", "top": insets.top, "bottom": insets.bottom, "side": 0])
+        }
+        if let jump, jump.token != context.coordinator.jumpToken {
+            context.coordinator.jumpToken = jump.token
+            context.coordinator.send(["type": "goto", "steps": [["kind": "heading", "id": jump.id]], "tint": true])
+        }
     }
+
+    /// The website's own top bar and menu, hidden from the app side: the selectors the site uses today (its
+    /// `.runhead` home link, the site menu and its dots, the menu's fallback link) and the `data-site-chrome` mark the
+    /// website will add (w6 contract), so it keeps working when that is live. The companion line stays: it is a link
+    /// to another piece, not chrome.
+    static let chromeCSS = """
+    #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide { display: none !important; }
+    html { scroll-padding-top: 70px; }
+
+    """
+
+    /// Links that only lead to the site's home, in its header, running head, top navigation, end links, footer or
+    /// navigation, hidden as the mock hides them (app.js injectReader): the app's own bar goes home.
+    static let chromeJS = """
+    (function () {
+      var home = /^\\/(index\\.html)?$/;
+      var list = document.querySelectorAll('a[href]');
+      for (var i = 0; i < list.length; i++) {
+        var a = list[i], u;
+        try { u = new URL(a.href); } catch (e) { continue; }
+        if (u.host !== 'artificial-minds.org' || !home.test(u.pathname) || u.hash) continue;
+        var par = a.parentElement, alone = par && par !== document.body && par.textContent.trim() === a.textContent.trim();
+        var host = a.closest('.endlink') || (alone ? par : a);
+        if (alone || a.closest('.runhead, header, .topnav, .endlink, footer, nav, .masthead')) host.classList.add('am-hide');
+      }
+    })();
+    """
 
     static func dismantleUIView(_ web: WKWebView, coordinator: Coordinator) {
         web.configuration.userContentController.removeAllScriptMessageHandlers()
@@ -136,6 +182,8 @@ struct SiteWebView: UIViewRepresentable {
         var parent: SiteWebView
         weak var web: WKWebView?
         var sentFactor: Double = 0
+        var jumpToken = 0
+        var sentTop: CGFloat = -1
         var reloads = 0
 
         init(parent: SiteWebView) { self.parent = parent }
