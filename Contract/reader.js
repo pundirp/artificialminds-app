@@ -238,6 +238,34 @@
     ro.observe(document.body);
   }
 
+  /* Where the page set its title and lead picture, in page coordinates, once its pictures and fonts have
+     arrived: the app's cover glides its own title and picture there and then lifts away (mock round 9, the seam). */
+  function box(el) {
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    return [r.left + scrollX, r.top + scrollY, r.width, r.height];
+  }
+  function postHead() {
+    var h = null, hs = document.querySelectorAll('h1');
+    for (var i = 0; i < hs.length && !h; i++) if (hs[i].getBoundingClientRect().height > 0) h = hs[i];
+    var pic = null;
+    if (h) {
+      var imgs = document.querySelectorAll('header img, .hero img, figure img, img');
+      for (var j = 0; j < imgs.length && !pic; j++) {
+        var r = imgs[j].getBoundingClientRect();
+        if (r.width >= 120 && (imgs[j].compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) pic = imgs[j];
+      }
+    }
+    post('head', { title: box(h), picture: box(pic) });
+  }
+  var headSent = false;
+  function headOnce() { if (headSent) return; headSent = true; postHead(); }
+  addEventListener('load', function () {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(headOnce, headOnce); else headOnce();
+    setTimeout(headOnce, 1200);
+  });
+
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('click', onClick, true);
   addEventListener('error', function (e) { post('error', { message: String(e.message || ''), source: String(e.filename || '') }); });

@@ -67,8 +67,17 @@ final class JourneyTests: XCTestCase {
         let band = button(containing: "Can Artificial Minds Feel")
         if band.waitForExistence(timeout: 5) {
             band.tap()
+            // The opening as frames: the band grows, the slice fades, the words come in (700 ms).
+            for i in 1...6 { shot(String(format: "13-opening-%02d", i)); usleep(120_000) }
             sleep(2)
             shot("01-home-open")
+            // Card 4's hand and card 6's lamp move while their card is open.
+            let manor = button(containing: "Who Killed Aldous Finch")
+            if manor.waitForExistence(timeout: 3) {
+                manor.tap()
+                sleep(2)
+                for i in 1...4 { shot(String(format: "14-card6-lamp-%02d", i)); usleep(700_000) }
+            }
         }
     }
 
@@ -92,6 +101,11 @@ final class JourneyTests: XCTestCase {
     func testReader() {
         launch()
         guard openLawEssay() else { return XCTFail("no law essay in Latest") }
+        // The hand-over from cover to page, as a strip of frames (tools/strip.py puts them side by side).
+        for i in 1...10 {
+            shot(String(format: "12-handover-%02d", i))
+            usleep(250_000)
+        }
         // Wait until the page is shown (the hidden trace ends "state: shown"): the first load of an essay comes from
         // the network, and on CI it took longer than a fixed wait once (sitting 3, run 2).
         let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch

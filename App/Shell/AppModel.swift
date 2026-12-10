@@ -59,6 +59,9 @@ final class AppModel {
     @ObservationIgnored let spotlight = SpotlightIndexer()
     /// Home's pictures, framing and title lines (Starter/home-art.json) until the index carries them.
     @ObservationIgnored let homeArt = AppPaths.homeArt
+    /// Where each essay's page sets its title and picture (Starter/covers.json), for the reader's cover.
+    @ObservationIgnored let coverPlan: CoverPlan = Bundle.main.url(forResource: "covers", withExtension: "json", subdirectory: "Starter")
+        .flatMap { try? Data(contentsOf: $0) }.flatMap { try? CoverPlan.decode($0) } ?? CoverPlan()
 
     var router: LinkRouter? { index.map { LinkRouter(index: $0) } }
 

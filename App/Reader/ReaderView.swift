@@ -35,6 +35,13 @@ struct ReaderView: View {
     @State private var showContents = false
     @State private var attempt = 0
     @State private var jump: ReaderJump?
+    /// The hand-over from the cover to the page (mock round 9, "The seam"): the page is drawn under the cover once
+    /// it has loaded; when it says where its title and picture are, the cover's glide there and the cover lifts.
+    @State private var pageLoaded = false
+    @State private var head: (title: CGRect?, picture: CGRect?)?
+    @State private var landed = false
+    @State private var coverGone = false
+    @State private var webWidth: CGFloat = 0
     /// Short, wide windows (the Duo closed, a phone on its side): the controls stand on the side edge, never
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
     @State private var sideBars = false
@@ -69,9 +76,15 @@ struct ReaderView: View {
                     .id(attempt)
                     // Only top and bottom: on the iPhone Duo closed, and any phone on its side, the status bar and
                     // the controls stand on a side edge, and no line of the essay may run under them (sitting 4).
+                    .opacity(pageLoaded ? 1 : 0)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { webWidth = $0 }
+                    .overlay(alignment: .topLeading) {
+                        if !coverGone {
+                            GeometryReader { g in cover(width: g.size.width) }
+                                .transition(.opacity)
+                        }
+                    }
                     .ignoresSafeArea(edges: .vertical)
-                    .opacity(machine.state == .shown ? 1 : 0)
-                if machine.state != .shown { cover }
             }
             if AppModel.uiTesting {
                 Text(model.readerTrace.joined(separator: "\n") + "\nstate: \(String(describing: machine.state))")
@@ -143,33 +156,93 @@ struct ReaderView: View {
         return (headings.filter { $0.level >= 2 }.map { ContentsEntry(id: $0.id, title: $0.text, number: nil) }, [])
     }
 
-    // MARK: The cover: title and picture from the index at once, then the page.
-    private var cover: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            if let pic = piece?.listPicture {
-                StoredImage(url: pic.url, contentMode: .fit, alt: pic.alt).aspectRatio(pic.aspect ?? 1.5, contentMode: .fit)
+    // MARK: The cover: the title and picture where the page will set them, then the page under them.
+
+    /// The boxes the cover draws in, in the web view's points: where the page set them once it says so (`landed`),
+    /// else where the mock measured the page sets them (Starter/covers.json), else a plain column.
+    private func coverBoxes(width: CGFloat) -> (title: CGRect, fontSize: CGFloat, lineHeight: CGFloat, picture: CGRect?, pictureURL: URL?) {
+        let top = topInset
+        let plan = pageURL.flatMap { model.coverPlan.placement(for: $0, width: Double(width)) }
+        var title = CGRect(x: 16, y: top + 16, width: width - 32, height: 80)
+        var fs: CGFloat = 34, lh: CGFloat = 38
+        var pic: CGRect?
+        var picURL = piece?.listPicture?.url
+        if let plan, let t = plan.title.first {
+            let all = plan.title.map(\.box)
+            let minY = all.map(\.y).min()!, maxY = all.map { $0.y + $0.h }.max()!
+            title = CGRect(x: t.box.x, y: minY + top, width: t.box.w, height: maxY - minY)
+            fs = t.fontSize; lh = max(t.lineHeight, t.fontSize)
+            pic = plan.picture.map { CGRect(x: $0.x, y: $0.y + top, width: $0.w, height: $0.h) }
+            picURL = plan.pictureURL ?? picURL
+        } else if let lp = piece?.listPicture {
+            let h = (width - 32) / CGFloat(lp.aspect ?? 1.5)
+            pic = CGRect(x: 16, y: top + 16, width: width - 32, height: h)
+            title.origin.y = top + 16 + h + 24
+        }
+        if landed, let head {
+            if let t = head.title { title = CGRect(x: t.minX, y: t.minY, width: t.width, height: t.height) }
+            if let p = head.picture { pic = p }
+        }
+        return (title, fs, lh, pic, picURL)
+    }
+
+    private func cover(width: CGFloat) -> some View {
+        let b = coverBoxes(width: width)
+        return ZStack(alignment: .topLeading) {
+            Theme.paper
+            if let p = b.picture, let u = b.pictureURL {
+                StoredImage(url: u, tint: .clear, contentMode: .fit, alt: piece?.listPicture?.alt ?? "")
+                    .frame(width: p.width, height: p.height)
+                    .offset(x: p.minX, y: p.minY)
             }
             if let piece {
-                Text(piece.title).font(Theme.serif(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
+                Text(piece.title)
+                    .font(Theme.serif(b.fontSize, relativeTo: .largeTitle))
+                    .lineSpacing(max(0, b.lineHeight - b.fontSize * 1.17))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: b.title.width, alignment: .topLeading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .offset(x: b.title.minX, y: b.title.minY)
             }
-            switch machine.state {
-            case .slow:
-                ProgressView().progressViewStyle(.linear).tint(Theme.ink)
-            case .failed(let f):
-                // The mock: the line and Try again centred under the title.
-                VStack(spacing: 16) {
+            VStack(spacing: 16) {
+                switch machine.state {
+                case .slow:
+                    ProgressView().progressViewStyle(.linear).tint(Theme.ink)
+                case .failed(let f):
+                    // The mock: the line and Try again centred under the title.
                     Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                    Button(Words.tryAgain) { machine.retry(now: Date()); attempt += 1 }.buttonStyle(PillButtonStyle())
+                    Button(Words.tryAgain) { retry() }.buttonStyle(PillButtonStyle())
+                default:
+                    EmptyView()
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.top, 8)
-            default:
-                EmptyView()
             }
+            .frame(width: max(0, width - 32))
+            .offset(x: 16, y: b.title.maxY + 28)
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 72)
-        .frame(maxWidth: 720, alignment: .leading)
+        .frame(width: width, alignment: .topLeading)
+        .allowsHitTesting(!pageLoaded)
+    }
+
+    private func retry() {
+        machine.retry(now: Date())
+        pageLoaded = false; head = nil; landed = false; coverGone = false
+        attempt += 1
+    }
+
+    /// The page is drawn and has said where its title and picture are (or did not say in time): the cover's
+    /// title and picture glide onto the page's own in 220 ms, and the cover lifts away. With a saved place or a
+    /// fragment the page is not at its top, so there is nothing to glide to: the cover only fades.
+    private func handOver() {
+        guard !coverGone else { return }
+        let atTop = target.fragment == nil && (piece.flatMap { model.places.place(for: $0.url) } == nil)
+        let reduce = UIAccessibility.isReduceMotionEnabled
+        if atTop && head != nil && !reduce {
+            withAnimation(.easeInOut(duration: 0.22)) { landed = true }
+        }
+        Task {
+            try? await Task.sleep(for: .milliseconds(atTop && !reduce ? 240 : 0))
+            withAnimation(.easeOut(duration: 0.15)) { coverGone = true; machine.pageReady() }
+        }
     }
 
     private func plainLine(_ line: String, title: String?) -> some View {
@@ -191,8 +264,18 @@ struct ReaderView: View {
         switch e {
         case .ready(let h): headings = h
         case .loaded:
-            withAnimation(.easeOut(duration: 0.22)) { machine.pageReady() }
+            pageLoaded = true
             if let piece { model.markOpened(piece) }
+            if head != nil { handOver() }
+            // If the page never says where its title is, hand over anyway.
+            Task { try? await Task.sleep(for: .milliseconds(1500)); handOver() }
+        case .head(let t, let p):
+            head = (t, p)
+            if AppModel.uiTesting, let t {
+                let predicted = coverBoxes(width: webWidth).title
+                model.trace(String(format: "seam: title predicted %.1f,%.1f, page %.1f,%.1f", predicted.minX, predicted.minY, t.minX, t.minY))
+            }
+            if pageLoaded { handOver() }
         case .failed(let err): machine.failed(ReaderFailure.from(err, online: model.online))
         case .place(let p):
             progress = p.progress

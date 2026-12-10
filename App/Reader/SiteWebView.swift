@@ -13,6 +13,8 @@ enum BridgeEvent {
     case navigate(Route)
     case loaded
     case failed(Error)
+    /// Where the page set its title and lead picture, in page points (reader.js, on load).
+    case head(title: CGRect?, picture: CGRect?)
 }
 
 /// A request to go to a chapter of the open page.
@@ -230,6 +232,12 @@ struct SiteWebView: UIViewRepresentable {
             case "note":
                 let items = (body["items"] as? [String] ?? []).joined(separator: "\n\n")
                 parent.onEvent(.note(text: String(items.prefix(4000))))
+            case "head":
+                func rect(_ v: Any?) -> CGRect? {
+                    guard let a = v as? [Double], a.count == 4 else { return nil }
+                    return CGRect(x: a[0], y: a[1], width: a[2], height: a[3])
+                }
+                parent.onEvent(.head(title: rect(body["title"]), picture: rect(body["picture"])))
             case "picture":
                 if let s = body["src"] as? String, let u = URL(string: s) { parent.onEvent(.picture(src: u)) }
             case "selection":

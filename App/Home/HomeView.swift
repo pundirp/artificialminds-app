@@ -167,6 +167,9 @@ struct BandRow: View {
     var sliceWidth: CGFloat
     var titleSize: CGFloat
     var isOpen = false
+    /// First paint: the slice is drawn from the top down once `unrolled` turns true, after `unrollDelay`.
+    var unrolled = true
+    var unrollDelay: Double = 0
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
@@ -193,6 +196,10 @@ struct BandRow: View {
             }
             .frame(width: sliceWidth, height: height)
             .clipped()
+            .mask(alignment: .top) {
+                Rectangle().frame(height: unrolled ? height : 0)
+                    .animation(.timingCurve(0.2, 0.7, 0.2, 1, duration: HomeMotion.unroll).delay(unrollDelay), value: unrolled)
+            }
             .accessibilityHidden(true)
         }
         .frame(height: height, alignment: .top)
@@ -274,6 +281,9 @@ struct PlacedPicture: View {
 /// three under them; the sixth only shows as a slice); the pair side by side; the two layers one over the other.
 struct ArtDrawing: View {
     var card: HomeArt.Card
+    /// The card's motion plays while the card is open (the website's CardFX).
+    var playing = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let far = CGFloat(card.far > 0 ? card.far : 1.5)
@@ -303,11 +313,16 @@ struct ArtDrawing: View {
                     case .layers where card.pics.count >= 2:
                         ZStack {
                             StoredImage(url: card.pics[0].url, tint: .clear, contentMode: .fit, alt: "")
-                            StoredImage(url: card.pics[1].url, tint: .clear, contentMode: .fit, alt: "")
+                            // Card 4: the machine hand writes (CardMotion.hand), unless motion is reduced.
+                            MovingHand(url: card.pics[1].url, playing: playing && card.number == 4 && !reduceMotion)
                         }
                     default:
                         StoredImage(url: card.pics[0].url, tint: (Color(css: card.pics[0].tint) ?? Theme.tint).opacity(0.25),
                                     contentMode: .fit, alt: card.pics[0].alt)
+                            .overlay {
+                                // Card 6: the lamp in the manor's window breathes; with Reduce Motion it stays lit.
+                                if card.number == 6 && playing { Lamp(still: reduceMotion) }
+                            }
                     }
                 }
             }
@@ -334,6 +349,9 @@ struct HomeBands: View {
     var width: CGFloat
     @State private var open: String?
     @AppStorage("introDismissed") private var introDismissed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// First paint: the slices unroll from the top, one after another (the website's hm-unroll).
+    @State private var unrolled = false
 
     var bandHeight: CGFloat { CGFloat(model.homeArt.bandHeight(width: Double(width))) }
 
@@ -376,13 +394,18 @@ struct HomeBands: View {
                                             .padding(.top, 14)
                                             .padding(.bottom, 20)
                                     }
-                                    .transition(.opacity)
+                                    // The words fade in after the band has begun to grow; closing, they go at once.
+                                    .transition(reduceMotion ? .identity : .asymmetric(
+                                        insertion: .opacity.animation(.easeOut(duration: HomeMotion.open - HomeMotion.wordsDelay).delay(HomeMotion.wordsDelay)),
+                                        removal: .opacity.animation(.easeOut(duration: HomeMotion.sliceFade))))
                                 } else {
-                                    BandRow(card: card, height: bandHeight,
+                                    BandRow(card: card, height: bandHeight, unrolled: unrolled || reduceMotion,
+                                            unrollDelay: HomeMotion.unrollDelay(index: i),
                                             sliceWidth: sliceWidth(card, rowWidth: width - 24, band: bandHeight,
                                                                    pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: 140),
                                             titleSize: max(15, min(width * 0.041, 16)))
                                         .onTapGesture { toggle(card, proxy) }
+                                        .transition(reduceMotion ? .identity : .opacity.animation(.easeOut(duration: HomeMotion.sliceFade)))
                                 }
                             }
                             .id(card.id)
@@ -397,13 +420,29 @@ struct HomeBands: View {
                 }
             }
         }
-        .onAppear { open = model.openHomeCard }
+        .onAppear {
+            open = model.openHomeCard
+            if !unrolled { unrolled = true }
+        }
     }
 
+    /// A tap on a closed band opens it (700 ms on the website's curve; a close starts 120 ms late). Reduce Motion:
+    /// at once, with no travel.
     func toggle(_ card: HomeCard, _ proxy: ScrollViewProxy) {
-        withAnimation(Theme.change()) { open = (open == card.id) ? nil : card.id }
-        // As on the website: scroll just enough to show the opened band.
-        withAnimation(Theme.change()) { proxy.scrollTo(card.id, anchor: .top) }
+        let closing = open == card.id
+        if reduceMotion {
+            open = closing ? nil : card.id
+            proxy.scrollTo(card.id, anchor: .top)
+            return
+        }
+        let change = Theme.change(HomeMotion.open)
+        if closing {
+            withAnimation(change.delay(HomeMotion.closeDelay)) { open = nil }
+        } else {
+            withAnimation(change) { open = card.id }
+            // As on the website: scroll just enough to show the opened band.
+            withAnimation(change) { proxy.scrollTo(card.id, anchor: .top) }
+        }
     }
 }
 
@@ -500,5 +539,59 @@ struct HomeColumns: View {
         .padding(.horizontal, 24)
         .padding(.vertical, 16)
         .onAppear { open = model.openHomeCard ?? cards.first?.id }
+    }
+}
+
+/// Card 4's machine hand, sliding along the line with its pen bobbing about the nib (the website's handPose).
+struct MovingHand: View {
+    var url: URL
+    var playing: Bool
+    @State private var start = Date()
+
+    var body: some View {
+        TimelineView(.animation(paused: !playing)) { tl in
+            let p = playing ? CardMotion.hand(tl.date.timeIntervalSince(start)) : CardMotion.hand(0)
+            GeometryReader { g in
+                StoredImage(url: url, tint: .clear, contentMode: .fit, alt: "")
+                    .rotationEffect(.degrees(p.r), anchor: UnitPoint(x: CardMotion.nib.x / 100, y: CardMotion.nib.y / 100))
+                    .offset(x: g.size.width * (p.px + p.bx) / 100, y: g.size.height * (p.py + p.by) / 100)
+            }
+        }
+        .onAppear { start = Date() }
+    }
+}
+
+/// Card 6's lamp: a halo, the pane's glow and the light on the snow, breathing once every 4.444 s.
+struct Lamp: View {
+    var still: Bool
+    @State private var start = Date()
+
+    var body: some View {
+        TimelineView(.animation(paused: still)) { tl in
+            let level = still ? 1 : CardMotion.lampLevel(tl.date.timeIntervalSince(start))
+            GeometryReader { g in
+                let w = g.size.width, h = g.size.height
+                let x = w * CardMotion.lamp.x / 100, y = h * CardMotion.lamp.y / 100
+                ZStack {
+                    RadialGradient(colors: [Color(red: 249/255, green: 233/255, blue: 232/255).opacity(0.42),
+                                            Color(red: 219/255, green: 125/255, blue: 119/255).opacity(0.22),
+                                            Color(red: 219/255, green: 125/255, blue: 119/255).opacity(0)],
+                                   center: .center, startRadius: 0, endRadius: w * 0.06)
+                        .frame(width: w * 0.12, height: w * 0.12).position(x: x, y: y)
+                    RadialGradient(colors: [Color(red: 252/255, green: 244/255, blue: 243/255).opacity(0.92),
+                                            Color(red: 249/255, green: 233/255, blue: 232/255).opacity(0.55),
+                                            Color(red: 249/255, green: 233/255, blue: 232/255).opacity(0)],
+                                   center: .center, startRadius: 0, endRadius: w * 0.02)
+                        .frame(width: w * 0.04, height: w * 0.04).position(x: x, y: y)
+                    Ellipse().fill(RadialGradient(colors: [Color(red: 249/255, green: 233/255, blue: 232/255).opacity(0.3),
+                                                           Color(red: 219/255, green: 125/255, blue: 119/255).opacity(0)],
+                                                  center: .center, startRadius: 0, endRadius: w * 0.045))
+                        .frame(width: w * 0.09, height: h * 0.0335).position(x: x, y: h * CardMotion.lamp.castY / 100)
+                }
+                .opacity(level)
+            }
+        }
+        .allowsHitTesting(false)
+        .onAppear { start = Date() }
     }
 }

@@ -87,6 +87,11 @@ jobs:
           set -o pipefail
           # Boot first and wait: in sitting 3, run 4, the simulator's launcher died on the first launch.
           xcrun simctl bootstatus "${{ steps.sims.outputs.iphone }}" -b
+          # A screen video of the whole iPhone run (the card motions and the reader's hand-over), kept as an artifact.
+          mkdir -p "$RESULTS/video"
+          xcrun simctl io "${{ steps.sims.outputs.iphone }}" recordVideo --codec=h264 --force "$RESULTS/video/iphone.mp4" &
+          REC=$!
+          trap 'kill -INT $REC 2>/dev/null; sleep 3' EXIT
           xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sims.outputs.iphone }}" \
@@ -134,6 +139,20 @@ jobs:
           name: screenshots
           path: artifacts/screenshots
           if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: video
+          path: artifacts/video
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: The Duo's displays (no supported way to unfold it; this lists what simctl sees)
+        if: always() && steps.sims.outputs.duo != ''
+        continue-on-error: true
+        run: |
+          xcrun simctl io "${{ steps.sims.outputs.duo }}" enumerate || true
 
       - uses: actions/upload-artifact@v7
         if: always()
