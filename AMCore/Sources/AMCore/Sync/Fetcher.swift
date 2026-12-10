@@ -36,6 +36,33 @@ public actor Fetcher {
         if let ledgerURL { try? ledger.save(to: ledgerURL) }
     }
 
+    /// Puts files the app bundles (Starter/files) into the store under their addresses, unless the store already
+    /// holds a copy for that address: a first launch with no connection then shows Home's pictures, the gallery and
+    /// one essay. A page's files are learnt as for a fetched page. Returns how many were added.
+    @discardableResult
+    public func seed(_ files: [(url: URL, data: Data)]) -> Int {
+        var added = 0
+        var learnt: [String: [URL]] = [:], kept: [String: String] = [:]
+        for f in files {
+            let key = SiteURL.key(f.url)
+            if let h = ledger.files[key], store.has(h) { continue }
+            guard let h = try? store.put(f.data) else { continue }
+            kept[key] = h
+            let mime = MIME.type(for: f.url)
+            if mime == "text/html", let t = String(data: f.data, encoding: .utf8) { learnt[key] = PageAssets.fromHTML(t, page: f.url) }
+            if mime == "text/css", let t = String(data: f.data, encoding: .utf8) { learnt[key] = PageAssets.fromCSS(t, sheet: f.url) }
+            added += 1
+        }
+        if added > 0 {
+            let kept = kept, learnt = learnt
+            updateLedger { l in
+                for (k, h) in kept { l.files[k] = h }
+                for (k, a) in learnt { l.assets[k] = a }
+            }
+        }
+        return added
+    }
+
     /// The file at `url` (an https address on the site). `expected` is the hash the index gives.
     public func file(_ url: URL, expected: String?) async throws -> Fetched {
         let key = SiteURL.key(url)

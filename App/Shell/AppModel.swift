@@ -84,6 +84,12 @@ final class AppModel {
 
     func start() async {
         store?.sweepTemporary()
+        // A first launch: the bundled pictures and the newest essay go into the store, so Home, the gallery and
+        // one essay show with no connection (App Review audit, item 6). Later launches find them kept and skip.
+        if let fetcher, (await fetcher.currentLedger()).files.isEmpty {
+            let files = await Task.detached(priority: .userInitiated) { AppPaths.starterFiles }.value
+            await fetcher.seed(files)
+        }
         keptBytes = store?.size() ?? 0
         monitor.pathUpdateHandler = { [weak self] path in
             let ok = path.status == .satisfied

@@ -83,6 +83,27 @@ final class OfflineTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["1 result"].waitForExistence(timeout: 5))
     }
 
+    /// A first launch of the app as shipped, in an empty folder, with no connection: the bundled files (Home's
+    /// pictures, the gallery's small copies, the newest essay) show (App Review audit, item 6).
+    func test4FirstLaunchOfflineWithTheBundle() {
+        app.launchArguments += ["-uiTestingOffline", "-uiTestingFreshFolder"]
+        app.launch()
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
+        sleep(5)
+        shot("18-fresh-offline-home")
+        tab("Gallery").tap(); sleep(5)
+        shot("18-fresh-offline-gallery")
+        tab("Latest").tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Artificial Minds and the Law")).firstMatch
+        if row.waitForExistence(timeout: 10) {
+            row.tap()
+            let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+            XCTAssertTrue(shown.waitForExistence(timeout: 30), "the bundled essay opens on a first launch with no connection")
+            sleep(2)
+            shot("18-fresh-offline-reader")
+        }
+    }
+
     func test3FirstLaunchWithNoConnection() {
         app.launchArguments += ["-uiTestingOffline", "-uiTestingFirstLaunch"]
         app.launch()

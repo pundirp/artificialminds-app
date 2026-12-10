@@ -10,8 +10,11 @@ enum AppPaths {
     static let firstLaunch = ProcessInfo.processInfo.arguments.contains("-uiTestingFirstLaunch")
     static let firstLaunchFolder = FileManager.default.temporaryDirectory.appendingPathComponent("first-launch-\(UUID().uuidString)")
 
+    /// UI tests only: `-uiTestingFreshFolder` is a first launch with the bundle as shipped, in an empty folder.
+    static let freshFolder = ProcessInfo.processInfo.arguments.contains("-uiTestingFreshFolder")
+
     static var container: URL {
-        if firstLaunch { return firstLaunchFolder }
+        if firstLaunch || freshFolder { return firstLaunchFolder }
         if let u = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) { return u }
         // Not signed with the group (a unit test host, an unsigned simulator build): the app's own folder.
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -28,6 +31,19 @@ enum AppPaths {
         if firstLaunch { return nil }
         return Bundle.main.url(forResource: "app", withExtension: "json", subdirectory: "Starter").flatMap { try? Data(contentsOf: $0) }
     }
+    /// The files bundled for a first launch with no connection (tools/bundle-files.py): address and data.
+    static var starterFiles: [(url: URL, data: Data)] {
+        guard !firstLaunch,
+              let dir = Bundle.main.url(forResource: "files", withExtension: nil, subdirectory: "Starter"),
+              let m = try? Data(contentsOf: dir.appendingPathComponent("manifest.json")),
+              let o = try? JSONSerialization.jsonObject(with: m) as? [String: Any],
+              let files = o["files"] as? [String: String] else { return [] }
+        return files.compactMap { address, name in
+            guard let u = URL(string: address), let d = try? Data(contentsOf: dir.appendingPathComponent(name)) else { return nil }
+            return (u, d)
+        }
+    }
+
     /// Home's pictures, framing and title lines until the index carries them (tools/home-art.py).
     static var homeArt: HomeArt {
         Bundle.main.url(forResource: "home-art", withExtension: "json", subdirectory: "Starter")
