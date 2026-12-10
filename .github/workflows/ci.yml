@@ -80,9 +80,13 @@ jobs:
       - name: Choose the simulator
         id: sim
         run: |
-          id="$(eval python3 tools/pick-simulator.py ${{ matrix.family }} ${{ matrix.names }} || true)"
+          # The names are shell words with their own quotes (no eval: it stripped them in sitting 6, run 4).
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} ${{ matrix.names }} || true)"
           echo "id=$id" >> "$GITHUB_OUTPUT"
-          [ -n "$id" ] || echo "::warning::No ${{ matrix.family }} simulator on this image."
+          if [ -z "$id" ]; then
+            if [ "${{ matrix.device }}" = duo ]; then echo "::warning::No Duo simulator on this image."
+            else echo "::error::No ${{ matrix.family }} simulator on this image."; exit 1; fi
+          fi
 
       - name: Build for testing
         if: steps.sim.outputs.id != ''
