@@ -186,3 +186,5 @@ Run 1 (48481102349): green the first time. All 8 UI journeys passed on iPhone, i
 - Send was a short pill; it is now full width, as in the mock.
 - The reader started about 40 points lower than the mock. The page's own top margin is now replaced, as the mock replaces it.
 - The open band now has the red line and the red number.
+
+Run 2 (48483753545): green. The band slices now crop as the website's do (checked against the mock at 402: the subway pair, the child at his desk, all six gallery cells). The machine restarted during this run; nothing was lost. On the iPhone the reader screenshot caught the cover: the first network load of the essay took longer than the fixed 6-second wait (the trace ends "state: slow"). The test now waits for the trace to say "state: shown" (up to 45 s).

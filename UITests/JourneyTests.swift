@@ -92,8 +92,11 @@ final class JourneyTests: XCTestCase {
     func testReader() {
         launch()
         guard openLawEssay() else { return XCTFail("no law essay in Latest") }
-        _ = app.webViews.firstMatch.waitForExistence(timeout: 20)
-        sleep(6)
+        // Wait until the page is shown (the hidden trace ends "state: shown"): the first load of an essay comes from
+        // the network, and on CI it took longer than a fixed wait once (sitting 3, run 2).
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+        _ = shown.waitForExistence(timeout: 45)
+        sleep(3)
         shot("03-reader")
         // What the web view did, from the app's hidden trace (AppModel.readerTrace).
         let trace = app.staticTexts["reader-trace"].firstMatch
