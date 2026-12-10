@@ -201,6 +201,7 @@ struct SiteWebView: UIViewRepresentable {
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
             guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any],
                   body["v"] as? Int == 1, let type = body["type"] as? String else { return }
+            if type != "place" && type != "layout" { parent.model.trace("bridge \(type)") }
             switch type {
             case "ready":
                 let heads = (body["headings"] as? [[String: Any]] ?? []).compactMap { h -> (String, String, Int)? in

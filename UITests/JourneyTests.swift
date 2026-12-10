@@ -101,6 +101,14 @@ final class JourneyTests: XCTestCase {
         // What the web view did, from the app's hidden trace (AppModel.readerTrace).
         let trace = app.staticTexts["reader-trace"].firstMatch
         note("03-reader-trace", trace.exists ? trace.label : "no trace label")
+        // Scroll the essay: the bars hide as in the mock, and the place is saved.
+        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        sleep(2)
+        shot("03-reader-scrolled")
+        app.webViews.firstMatch.swipeDown(velocity: .slow)
+        sleep(2)
+        note("03-reader-trace-after-scroll", trace.exists ? trace.label : "no trace label")
         let contents = app.buttons["Contents"].firstMatch
         XCTAssertTrue(contents.waitForExistence(timeout: 5), "Contents button")
         contents.tap()
