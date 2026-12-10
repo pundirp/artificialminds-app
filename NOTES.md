@@ -390,3 +390,9 @@ While the shop was shut, a stand-in engineer touched card 8 for about three minu
 3. **The reader traces.** The side-bars line ("bars … side=… size=…") on the Duo, the Spotlight tree, and the cover's seam distances with the balanced title. Then decide the Duo rail with the owner.
 
 The branch `sitting-5` is local only and has not been pushed: the standing rule is to push only to `main`, and `main` is to stay where it is until CI is back. To publish it: `git push origin sitting-5:main` (fast-forward; every commit message on it is plain, so the push itself would start CI unless the tip carries [skip ci]).
+
+## Sitting 6 (10 December 2026): CI back (the repository is public)
+
+The repository is public, so everything in it and every CI artifact can be read by anyone. Nothing secret goes in. The TestFlight workflow is left alone.
+
+Run 1: the first compile of sitting 5. It also adds `testCardMotions`, which takes four frames of each of cards 2 to 10.

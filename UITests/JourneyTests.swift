@@ -81,6 +81,26 @@ final class JourneyTests: XCTestCase {
         }
     }
 
+    /// Cards 2 to 10 opened one after another, four frames of each drawing 0.7 s apart, so every card motion is
+    /// seen (tools/strip.py makes the strips). Named <device>-17-cardN-NN.
+    func testCardMotions() {
+        launch()
+        sleep(3)
+        let titles = [2: "Can Artificial Minds Feel", 3: "Who Learns Faster", 4: "A Likely Story", 5: "A Talking Machine",
+                      6: "Who Killed Aldous Finch", 7: "The AI-Future Canon", 8: "Your Order Is on the Truck",
+                      9: "Folding a Protein", 10: "Same Camera"]
+        for n in 2...10 {
+            let band = button(containing: titles[n]!)
+            guard band.waitForExistence(timeout: 5) else {
+                note(String(format: "17-card%02d-missing", n), "no band for card \(n)")
+                continue
+            }
+            band.tap()
+            sleep(2)   // the opening (700 ms) and the drawing's pictures
+            for i in 1...4 { shot(String(format: "17-card%02d-%02d", n, i)); usleep(700_000) }
+        }
+    }
+
     func testTabsAndViewer() {
         launch()
         for name in ["Latest", "Gallery", "Experiments"] {
