@@ -1,0 +1,2684 @@
+{
+"about": "60 test queries for the search on the Site map page. 'page' is the title of the page that should come first (top 1) or among the first three pages (top 3); 'chapter', when given, is the chapter or heading that one of that page's first three result lines should sit under (or be). Queries 1 to 8 are the owner's own examples and the research lane's. Extended 10 December 2026 (fixer S) with the forgiving set of 9 December and every query the testers reported. Fields: page and top as before; chapter as before; fixed: the correction line must name these words; notfixed: it must not; nofix: no correction line; none: the no-match line shows (noneText: its words); some: at least one result; line: the first page's first result line starts with these words; notfirst: this page must not come first; max: at most this many results; sameAs: the same count as that query; mark: a marked word starts with this; nolinewith: no line among the first page's first three holds these words; typing: judged while the last word is still being typed, before the pause; quiet: no no-match line and no correction line; set: where the query came from. Second round (10 December 2026): every page title whole, without its hyphens and in two-word parts (top: the number of pages whose titles hold those words), every picture title of The Collection, and every query of blind tester A2. New fields: commonNote (the line saying the word is on most pages), minTotal (at least this many results), noteHas (the lines above hold these words), notline (no line among the first page's first three starts with these words), nodup (no line twice in a page). Second batch from blind tester B2 added: 404, hyphens and full stops between words, sentiense, tribunel, and B2's list of corrected misspellings. Third batch: dates with years, the removed most-pages line (noteNot: the lines above must not hold these words), firstHas (the first result line holds these words).",
+"queries": [
+{
+"q": "todler",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "that essay about the truck",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "rain poem",
+"page": "Artificial Minds",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "attension",
+"page": "How Attention Works in a Transformer",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "tranformer",
+"page": "How Attention Works in a Transformer",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "protien",
+"page": "Folding a Protein, Folding a Shirt",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "searh me",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "hallucinate",
+"page": "A Talking Machine of Your Own",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "still point",
+"page": "Still Point Gallery",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "lichen",
+"page": "The Collection",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "What Lay Here",
+"page": "The Collection",
+"top": 1,
+"chapter": "What Lay Here",
+"set": "owner-60"
+},
+{
+"q": "mirror search",
+"page": "The Mirror Search",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Experiment 3",
+"page": "The Grammar Trap",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "stitched movie",
+"page": "The Stitched Movie",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "survive",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 3,
+"chapter": "Artificial minds try to survive",
+"set": "owner-60"
+},
+{
+"q": "meditate watcher",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "legal person",
+"page": "Artificial Minds and the Law",
+"top": 1,
+"chapter": "Legal person",
+"set": "owner-60"
+},
+{
+"q": "Utah",
+"page": "Artificial Minds and the Law",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "river personhood",
+"page": "Artificial Minds and the Law",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "Colorado",
+"page": "Artificial Minds and the Law",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Harry Potter",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"chapter": "Four Harry Potter books",
+"set": "owner-60"
+},
+{
+"q": "Kalamang",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "11,700,000",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "continual learning",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "watermark",
+"page": "A Likely Story",
+"top": 1,
+"chapter": "Watermarks",
+"set": "owner-60"
+},
+{
+"q": "AI detector",
+"page": "A Likely Story",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "humanizers",
+"page": "A Likely Story",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Mendenhall",
+"page": "A Likely Story",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "free to download",
+"page": "A Talking Machine of Your Own",
+"top": 1,
+"chapter": "Why are some AIs free to download?",
+"set": "owner-60"
+},
+{
+"q": "run one yourself",
+"page": "A Talking Machine of Your Own",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "dials freeze",
+"page": "A Talking Machine of Your Own",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "pre-training",
+"page": "A Talking Machine of Your Own",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "Aldous",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Aldus",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "clockmaker",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Verity",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Plodd",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "feed-forward",
+"page": "How Attention Works in a Transformer",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "GPT-2",
+"page": "How Attention Works in a Transformer",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "residual stream",
+"page": "How Attention Works in a Transformer",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Exhalation",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Ted Chiang",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "top shelf",
+"page": "The AI-Future Canon",
+"top": 1,
+"chapter": "The Top Shelf",
+"set": "owner-60"
+},
+{
+"q": "Machine Stops Forster",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Prairie Mills",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "semantic layer",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"chapter": "Semantic layer",
+"set": "owner-60"
+},
+{
+"q": "knowledge graph",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "guardrails",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "MCP",
+"page": "Your Order Is on the Truck",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "fold a shirt",
+"page": "Folding a Protein, Folding a Shirt",
+"top": 1,
+"chapter": "Fold a shirt",
+"set": "owner-60"
+},
+{
+"q": "burnt scroll",
+"page": "Folding a Protein, Folding a Shirt",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "weather forecast",
+"page": "Folding a Protein, Folding a Shirt",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "deep learning network",
+"page": "Folding a Protein, Folding a Shirt",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "LoRA",
+"page": "Same Camera, New Lens LoRA Fine",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "adapter",
+"page": "Same Camera, New Lens LoRA Fine",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "Icelandic",
+"page": "Same Camera, New Lens LoRA Fine",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "fine tuning",
+"page": "Same Camera, New Lens LoRA Fine",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "cookies",
+"page": "Privacy Policy",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "send a correction",
+"page": "About",
+"top": 3,
+"set": "owner-60"
+},
+{
+"q": "Sutskiver",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "owner-60"
+},
+{
+"q": "todler",
+"set": "forgiving-dropped",
+"fixed": "toddler"
+},
+{
+"q": "atention",
+"set": "forgiving-dropped",
+"fixed": "attention"
+},
+{
+"q": "tranformer",
+"set": "forgiving-dropped",
+"fixed": "transformer"
+},
+{
+"q": "langage",
+"set": "forgiving-dropped",
+"fixed": "language"
+},
+{
+"q": "memry",
+"set": "forgiving-dropped",
+"fixed": "memory"
+},
+{
+"q": "weigts",
+"set": "forgiving-dropped",
+"fixed": "weights"
+},
+{
+"q": "contxt",
+"set": "forgiving-dropped",
+"fixed": "context"
+},
+{
+"q": "chatbt",
+"set": "forgiving-dropped",
+"fixed": "chatbot"
+},
+{
+"q": "galery",
+"set": "forgiving-dropped",
+"fixed": "Gallery"
+},
+{
+"q": "watermak",
+"set": "forgiving-dropped",
+"fixed": "watermark"
+},
+{
+"q": "toddller",
+"set": "forgiving-doubled",
+"fixed": "toddler"
+},
+{
+"q": "attenttion",
+"set": "forgiving-doubled",
+"fixed": "attention"
+},
+{
+"q": "proteinn",
+"set": "forgiving-doubled",
+"fixed": "protein"
+},
+{
+"q": "transfformer",
+"set": "forgiving-doubled",
+"fixed": "transformer"
+},
+{
+"q": "gallerry",
+"set": "forgiving-doubled",
+"fixed": "Gallery"
+},
+{
+"q": "lichenn",
+"set": "forgiving-doubled",
+"fixed": "lichen"
+},
+{
+"q": "memmory",
+"set": "forgiving-doubled",
+"fixed": "memory"
+},
+{
+"q": "attension",
+"set": "forgiving-doubled",
+"fixed": "attention"
+},
+{
+"q": "protien",
+"set": "forgiving-swapped",
+"fixed": "protein"
+},
+{
+"q": "atteniton",
+"set": "forgiving-swapped",
+"fixed": "attention"
+},
+{
+"q": "trasnformer",
+"set": "forgiving-swapped",
+"fixed": "transformer"
+},
+{
+"q": "chatobt",
+"set": "forgiving-swapped",
+"fixed": "chatbot"
+},
+{
+"q": "weihgts",
+"set": "forgiving-swapped",
+"fixed": "weights"
+},
+{
+"q": "langauge",
+"set": "forgiving-swapped",
+"fixed": "language"
+},
+{
+"q": "memroy",
+"set": "forgiving-swapped",
+"fixed": "memory"
+},
+{
+"q": "lcihen",
+"set": "forgiving-swapped",
+"fixed": "lichen"
+},
+{
+"q": "grammer",
+"set": "forgiving-vowel",
+"fixed": "grammar"
+},
+{
+"q": "toddlar",
+"set": "forgiving-vowel",
+"fixed": "toddler"
+},
+{
+"q": "lechen",
+"set": "forgiving-vowel",
+"fixed": "lichen"
+},
+{
+"q": "memery",
+"set": "forgiving-vowel",
+"fixed": "memory"
+},
+{
+"q": "attentian",
+"set": "forgiving-vowel",
+"fixed": "attention"
+},
+{
+"q": "transformir",
+"set": "forgiving-vowel",
+"fixed": "transformer"
+},
+{
+"q": "galliry",
+"set": "forgiving-vowel",
+"fixed": "Gallery"
+},
+{
+"q": "rainpoem",
+"set": "forgiving-space",
+"fixed": "rain poem"
+},
+{
+"q": "searchme",
+"set": "forgiving-space",
+"fixed": "search me"
+},
+{
+"q": "harrypotter",
+"set": "forgiving-space",
+"fixed": "Harry Potter"
+},
+{
+"q": "deeplearning",
+"set": "forgiving-space",
+"fixed": "deep learning"
+},
+{
+"q": "searh me",
+"set": "forgiving-space",
+"fixed": "search me"
+},
+{
+"q": "Aldus",
+"set": "forgiving-name",
+"fixed": "Aldous"
+},
+{
+"q": "Aldoes",
+"set": "forgiving-name",
+"fixed": "Aldous"
+},
+{
+"q": "Karpaty",
+"set": "forgiving-name",
+"fixed": "Karpathy"
+},
+{
+"q": "Sutskiver",
+"set": "forgiving-name",
+"fixed": "Sutskever"
+},
+{
+"q": "Kalamng",
+"set": "forgiving-name",
+"fixed": "Kalamang"
+},
+{
+"q": "Hinten",
+"set": "forgiving-name",
+"fixed": "Hinton"
+},
+{
+"q": "Shmidhuber",
+"set": "forgiving-name",
+"fixed": "Schmidhuber"
+},
+{
+"q": "Verrity",
+"set": "forgiving-name",
+"fixed": "Verity"
+},
+{
+"q": "todd",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "todd",
+"typing": true
+},
+{
+"q": "atten",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "atten",
+"typing": true
+},
+{
+"q": "transf",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "transf",
+"typing": true
+},
+{
+"q": "prot",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "prot",
+"typing": true
+},
+{
+"q": "kalam",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "kalam",
+"typing": true
+},
+{
+"q": "lich",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "lich",
+"typing": true
+},
+{
+"q": "water",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "water",
+"typing": true
+},
+{
+"q": "gramm",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "gramm",
+"typing": true
+},
+{
+"q": "harr",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "harr",
+"typing": true
+},
+{
+"q": "sutsk",
+"set": "forgiving-prefix",
+"nofix": true,
+"mark": "sutsk",
+"typing": true
+},
+{
+"q": "rain poem",
+"set": "forgiving-loose",
+"page": "Artificial Minds",
+"top": 3,
+"prefixMatch": true
+},
+{
+"q": "toddler protein",
+"set": "forgiving-loose",
+"some": true
+},
+{
+"q": "attention law",
+"set": "forgiving-loose",
+"some": true
+},
+{
+"q": "truck flour agent",
+"set": "forgiving-loose",
+"page": "Your Order Is on the Truck",
+"top": 3,
+"prefixMatch": true
+},
+{
+"q": "poem rain machine",
+"set": "forgiving-loose",
+"page": "Artificial Minds",
+"top": 3,
+"prefixMatch": true
+},
+{
+"q": "shirt robot fold",
+"set": "forgiving-loose",
+"page": "Folding a Protein",
+"top": 3,
+"prefixMatch": true
+},
+{
+"q": "toddler words trillions",
+"set": "forgiving-loose",
+"page": "Who Learns Faster",
+"top": 3,
+"prefixMatch": true
+},
+{
+"q": "court person river",
+"set": "forgiving-loose",
+"page": "Artificial Minds and the Law",
+"top": 3,
+"prefixMatch": true
+},
+{
+"q": "lichen boulder colonies",
+"set": "forgiving-loose",
+"page": "The Collection",
+"top": 3,
+"prefixMatch": true
+},
+{
+"q": "dials freeze brain",
+"set": "forgiving-loose",
+"page": "A Talking Machine",
+"top": 3,
+"prefixMatch": true
+},
+{
+"q": "xqzzyv",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "qwrtpz",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "zzxxqq",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "fjdksla",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "plmokn",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "grblfnk",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "vbnmvbn",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "kjhgf",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "asdfjkl",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "qqqqqqqq",
+"set": "forgiving-nonsense",
+"none": true
+},
+{
+"q": "colour",
+"set": "forgiving-spelling",
+"nofix": true,
+"mark": "color"
+},
+{
+"q": "organise",
+"set": "forgiving-spelling",
+"nofix": true,
+"mark": "organized"
+},
+{
+"q": "center",
+"set": "forgiving-spelling",
+"nofix": true,
+"mark": "centre"
+},
+{
+"q": "behaviour",
+"set": "forgiving-spelling",
+"nofix": true,
+"mark": "behavior"
+},
+{
+"q": "gray",
+"set": "forgiving-spelling",
+"nofix": true,
+"mark": "grey"
+},
+{
+"q": "labeled",
+"set": "forgiving-spelling",
+"nofix": true,
+"mark": "labelled"
+},
+{
+"q": "catalog",
+"set": "forgiving-spelling",
+"nofix": true,
+"mark": "catalog"
+},
+{
+"q": "recognize",
+"set": "forgiving-spelling",
+"nofix": true,
+"mark": "recognise"
+},
+{
+"q": "toddler",
+"set": "forgiving-exact",
+"nofix": true,
+"mark": "toddler"
+},
+{
+"q": "attention",
+"set": "forgiving-exact",
+"nofix": true,
+"mark": "attention"
+},
+{
+"q": "toddlr",
+"set": "A good",
+"fixed": "toddler"
+},
+{
+"q": "atention",
+"set": "A good",
+"fixed": "attention"
+},
+{
+"q": "transfomer",
+"set": "A good",
+"fixed": "transformer"
+},
+{
+"q": "copywright",
+"set": "A good",
+"fixed": "copyright"
+},
+{
+"q": "lawsiut",
+"set": "A good",
+"fixed": "lawsuit"
+},
+{
+"q": "grammer",
+"set": "A good",
+"fixed": "grammar"
+},
+{
+"q": "karpaty",
+"set": "A good",
+"fixed": "Karpathy"
+},
+{
+"q": "amodai",
+"set": "A good",
+"fixed": "Amodei"
+},
+{
+"q": "brookln",
+"set": "A good",
+"fixed": "Brooklyn"
+},
+{
+"q": "privcy",
+"set": "A good",
+"fixed": "Privacy",
+"why": "the site writes Privacy with a capital in the middle of sentences (Privacy Policy)"
+},
+{
+"q": "sofmax",
+"set": "A good",
+"fixed": "softmax"
+},
+{
+"q": "embedings",
+"set": "A good",
+"fixed": "embedding"
+},
+{
+"q": "nueral",
+"set": "A good",
+"fixed": "neural"
+},
+{
+"q": "conciousness",
+"set": "A good",
+"fixed": "consciousness"
+},
+{
+"q": "murdr",
+"set": "A good",
+"fixed": "murder"
+},
+{
+"q": "pundit",
+"set": "A good",
+"some": true
+},
+{
+"q": "mirror serach",
+"set": "A good",
+"fixed": "mirror search"
+},
+{
+"q": "shirt foldng",
+"set": "A good",
+"fixed": "shirt folding"
+},
+{
+"q": "stillpoint",
+"set": "A good",
+"fixed": "still point"
+},
+{
+"q": "finetuning",
+"set": "A good",
+"fixed": "fine tuning"
+},
+{
+"q": "AIfuture",
+"set": "A good",
+"fixed": "AI future"
+},
+{
+"q": "colour",
+"nofix": true,
+"some": true,
+"set": "A good"
+},
+{
+"q": "behaviour",
+"nofix": true,
+"some": true,
+"set": "A good"
+},
+{
+"q": "organise",
+"nofix": true,
+"some": true,
+"set": "A good"
+},
+{
+"q": "grey",
+"nofix": true,
+"some": true,
+"set": "A good"
+},
+{
+"q": "café",
+"nofix": true,
+"some": true,
+"set": "A good"
+},
+{
+"q": "madelien",
+"fixed": "Madeleine",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "T2"
+},
+{
+"q": "ra",
+"typing": true,
+"quiet": true,
+"set": "B3",
+"why": "two letters of rain: no discouraging line"
+},
+{
+"q": "ro",
+"typing": true,
+"quiet": true,
+"set": "A2"
+},
+{
+"q": "to",
+"nofix": true,
+"set": "B3",
+"why": "a common word lists every line that holds it, under a line that says it is on most pages (second round, S11)",
+"minTotal": 100,
+"noteNot": "on most pages"
+},
+{
+"q": "naive",
+"none": true,
+"set": "B4",
+"why": "never native"
+},
+{
+"q": "naïve",
+"none": true,
+"set": "B4"
+},
+{
+"q": "cannon",
+"notfixed": "cannot",
+"set": "B4"
+},
+{
+"q": "copywrite",
+"notfixed": "copy write",
+"set": "B4"
+},
+{
+"q": "e-mail",
+"nofix": true,
+"mark": "email",
+"page": "Your Order Is on the Truck",
+"top": 3,
+"set": "B4"
+},
+{
+"q": "feeding an agent",
+"notfixed": "feeling",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "B4"
+},
+{
+"q": "summarise",
+"nofix": true,
+"mark": "summar",
+"set": "B4"
+},
+{
+"q": "todl",
+"typing": true,
+"quiet": true,
+"set": "B4",
+"why": "no correction while the word is typed (no site word starts with todl)"
+},
+{
+"q": "todl",
+"notfixed": "tool",
+"set": "B4",
+"why": "after the pause: never tool"
+},
+{
+"q": "todd",
+"typing": true,
+"nofix": true,
+"mark": "todd",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "B4",
+"why": "the prefix wins while typing"
+},
+{
+"q": "<img src=x onerror=alert(2)>",
+"none": true,
+"set": "B4"
+},
+{
+"q": "dont",
+"nofix": true,
+"mark": "don",
+"some": true,
+"set": "B4",
+"why": "matches don’t"
+},
+{
+"q": "why do chatbots make things up",
+"page": "A Talking Machine of Your Own",
+"top": 1,
+"line": "Why it still makes things up",
+"set": "B5"
+},
+{
+"q": "data",
+"notfirst": "Privacy Policy",
+"set": "B6"
+},
+{
+"q": "halucination",
+"fixed": "hallucination",
+"page": "Your Order Is on the Truck",
+"top": 3,
+"set": "B8"
+},
+{
+"q": "Aldus finch",
+"fixed": "Aldous Finch",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "BP3"
+},
+{
+"q": "toddlers",
+"nofix": true,
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "A9"
+},
+{
+"q": "embeddings",
+"nofix": true,
+"page": "Your Order Is on the Truck",
+"top": 3,
+"set": "A9"
+},
+{
+"q": "poems",
+"nofix": true,
+"some": true,
+"set": "A9"
+},
+{
+"q": "galery",
+"fixed": "Gallery",
+"page": "Still Point Gallery",
+"top": 1,
+"set": "A9"
+},
+{
+"q": "gradiant",
+"fixed": "gradient",
+"some": true,
+"set": "A9"
+},
+{
+"q": "C++",
+"none": true,
+"set": "A"
+},
+{
+"q": "Opus 4.8",
+"page": "Still Point Gallery",
+"top": 2,
+"nolinewith": "chapter 4",
+"set": "A",
+"why": "The Collection now lists the pictures by Opus 4.8 (their maker is printed on each); the essay heading Opus 4.8 comes second"
+},
+{
+"q": "co-pilot",
+"nofix": true,
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "A"
+},
+{
+"q": "the",
+"set": "A",
+"minTotal": 100,
+"why": "a common word lists every line that holds it, under a line that says it is on most pages (second round, S11)",
+"noteNot": "on most pages"
+},
+{
+"q": "the the the",
+"sameAs": "the",
+"set": "A"
+},
+{
+"q": "!!!",
+"none": true,
+"set": "A"
+},
+{
+"q": "...",
+"none": true,
+"set": "A"
+},
+{
+"q": "asdf ghjk",
+"none": true,
+"noneText": "Nothing on Artificial Minds has these words.",
+"set": "A8"
+},
+{
+"q": "\"milk more\"",
+"none": true,
+"noneText": "Nothing on Artificial Minds has these words.",
+"set": "A8"
+},
+{
+"q": "\"more milk\"",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "A"
+},
+{
+"q": "Nvidia",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "A4"
+},
+{
+"q": "hallucination",
+"page": "Your Order Is on the Truck",
+"top": 3,
+"set": "A4"
+},
+{
+"q": "embedding",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "A4"
+},
+{
+"q": "secretword toddler",
+"some": true,
+"set": "A network"
+},
+{
+"q": "Artificial Minds",
+"page": "Artificial Minds",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "artificial minds",
+"page": "Artificial Minds",
+"top": 3,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Still Point Gallery",
+"page": "Still Point Gallery",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "still point",
+"page": "Still Point Gallery",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "point gallery",
+"page": "Still Point Gallery",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "The Collection",
+"page": "The Collection",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "the collection",
+"page": "The Collection",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Can Artificial Minds Feel? Search Me.",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "can artificial",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "artificial minds",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 3,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "minds feel",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "feel search",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "search me",
+"page": "Can Artificial Minds Feel? Search Me.",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "The Mirror Search",
+"page": "The Mirror Search",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "the mirror",
+"page": "The Mirror Search",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "mirror search",
+"page": "The Mirror Search",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Human or Machine?",
+"page": "Human or Machine?",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "human or",
+"page": "Human or Machine?",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "or machine",
+"page": "Human or Machine?",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "The Grammar Trap",
+"page": "The Grammar Trap",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "the grammar",
+"page": "The Grammar Trap",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "grammar trap",
+"page": "The Grammar Trap",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "The Stitched Movie",
+"page": "The Stitched Movie",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "the stitched",
+"page": "The Stitched Movie",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "stitched movie",
+"page": "The Stitched Movie",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Where the Light Begins",
+"page": "Where the Light Begins",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "where the",
+"page": "Where the Light Begins",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "the light",
+"page": "Where the Light Begins",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "light begins",
+"page": "Where the Light Begins",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Artificial Minds and the Law",
+"page": "Artificial Minds and the Law",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "artificial minds",
+"page": "Artificial Minds and the Law",
+"top": 3,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "minds and",
+"page": "Artificial Minds and the Law",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "and the",
+"page": "Artificial Minds and the Law",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "the law",
+"page": "Artificial Minds and the Law",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Who Learns Faster, a Toddler or a Chatbot?",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "who learns",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "learns faster",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "toddler or",
+"page": "Who Learns Faster, a Toddler or a Chatbot?",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "A Likely Story",
+"page": "A Likely Story",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "likely story",
+"page": "A Likely Story",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "A Talking Machine of Your Own",
+"page": "A Talking Machine of Your Own",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "talking machine",
+"page": "A Talking Machine of Your Own",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "machine of",
+"page": "A Talking Machine of Your Own",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "of your",
+"page": "A Talking Machine of Your Own",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "your own",
+"page": "A Talking Machine of Your Own",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Who Killed Aldous Finch? A Transformer Explainer",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "who killed",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "killed aldous",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "aldous finch",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "transformer explainer",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "How Attention Works in a Transformer",
+"page": "How Attention Works in a Transformer",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "how attention",
+"page": "How Attention Works in a Transformer",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "attention works",
+"page": "How Attention Works in a Transformer",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "works in",
+"page": "How Attention Works in a Transformer",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "The AI-Future Canon",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "The AI Future Canon",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "S10 title without hyphens"
+},
+{
+"q": "the ai",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "ai future",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "future canon",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Your Order Is on the Truck",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "your order",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "order is",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "is on",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "on the",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "the truck",
+"page": "Your Order Is on the Truck",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Folding a Protein, Folding a Shirt",
+"page": "Folding a Protein, Folding a Shirt",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "protein folding",
+"page": "Folding a Protein, Folding a Shirt",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "Same Camera, New Lens LoRA Fine‑Tuning",
+"page": "Same Camera, New Lens LoRA Fine‑Tuning",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "Same Camera, New Lens LoRA Fine Tuning",
+"page": "Same Camera, New Lens LoRA Fine‑Tuning",
+"top": 1,
+"set": "S10 title without hyphens"
+},
+{
+"q": "same camera",
+"page": "Same Camera, New Lens LoRA Fine‑Tuning",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "camera new",
+"page": "Same Camera, New Lens LoRA Fine‑Tuning",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "new lens",
+"page": "Same Camera, New Lens LoRA Fine‑Tuning",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "lens lora",
+"page": "Same Camera, New Lens LoRA Fine‑Tuning",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "lora fine",
+"page": "Same Camera, New Lens LoRA Fine‑Tuning",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "fine tuning",
+"page": "Same Camera, New Lens LoRA Fine‑Tuning",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "About",
+"page": "About",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "Privacy Policy",
+"page": "Privacy Policy",
+"top": 1,
+"set": "S10 title"
+},
+{
+"q": "privacy policy",
+"page": "Privacy Policy",
+"top": 1,
+"set": "S10 title part",
+"why": "its page among the pages whose titles hold these words"
+},
+{
+"q": "The AI-Future Canon",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "A2 S10"
+},
+{
+"q": "AI-Future Canon",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "A2 S10"
+},
+{
+"q": "AI-Future",
+"page": "The AI-Future Canon",
+"top": 1,
+"set": "A2 S10"
+},
+{
+"q": "2026",
+"some": true,
+"minTotal": 100,
+"set": "A2 S11",
+"noteNot": "on most pages"
+},
+{
+"q": "2025",
+"some": true,
+"minTotal": 100,
+"set": "A2 S11"
+},
+{
+"q": "2027",
+"some": true,
+"set": "A2 S11"
+},
+{
+"q": "language",
+"minTotal": 50,
+"set": "A2 S11",
+"noteNot": "on most pages"
+},
+{
+"q": "language model",
+"minTotal": 30,
+"set": "A2 S11"
+},
+{
+"q": "And Not One of Them a Name",
+"page": "The Collection",
+"top": 1,
+"line": "And Not One of Them a Name",
+"set": "A2 S12"
+},
+{
+"q": "Opus 5.5",
+"page": "The Collection",
+"top": 2,
+"set": "A2 S12"
+},
+{
+"q": "AlfaFold",
+"fixed": "AlphaFold",
+"set": "A2 S13"
+},
+{
+"q": "fine-tunning",
+"fixed": "fine tuning",
+"set": "A2 S13"
+},
+{
+"q": "fine tunning",
+"fixed": "fine tuning",
+"set": "A2 S13"
+},
+{
+"q": "bakry",
+"fixed": "bakery",
+"set": "A2 S13"
+},
+{
+"q": "who kiled aldus",
+"notfixed": "kiled",
+"page": "Who Killed Aldous Finch? A Transformer Explainer",
+"top": 1,
+"set": "A2 S13"
+},
+{
+"q": "todler xqzv",
+"noteHas": "most of them",
+"set": "A2 S13"
+},
+{
+"q": "copywrite",
+"none": true,
+"set": "A2 S13",
+"why": "write and right sound alike, which the rules do not know; no match is honest"
+},
+{
+"q": "gpt4",
+"sameAs": "GPT-4",
+"some": true,
+"set": "A2 S3"
+},
+{
+"q": "GPT-4",
+"some": true,
+"set": "A2 S3"
+},
+{
+"q": "a b c d e",
+"none": true,
+"noneText": "Nothing on Artificial Minds has these words.",
+"set": "A2 S5"
+},
+{
+"q": "art",
+"notline": "Missouri Constitution",
+"set": "A2 S14"
+},
+{
+"q": "rain rain rain",
+"nodup": true,
+"some": true,
+"set": "A2 S6"
+},
+{
+"q": "\"rain poem\"",
+"none": true,
+"set": "A2 S7",
+"why": "the quotes ask for the words side by side, and no line has them so"
+},
+{
+"q": "Wittgenstein",
+"some": true,
+"set": "A2 X5"
+},
+{
+"q": "ninety-nine",
+"some": true,
+"set": "A2 X5"
+},
+{
+"q": "toddler",
+"some": true,
+"set": "A2 K2"
+},
+{
+"q": "Eight Hundred Years on One Stone",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "What Lay Here",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Held Up to the Window",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Nearer Now",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Light Did Not Arrive",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Trace of Earth",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Dyed Before It Was Cloth",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "We Counted Wrong",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Empty, All Three",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Where the Cold Broke",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "It Will Not Be Filled",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Front Is Tidy",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Before It Falls",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Two Standing, One Lying Down",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "One Was Kept Empty",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A City of Spruce",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Someone Was Called Away",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Interior Dimension",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Every Door It Has Been",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The One That Came Through",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Refrigerator Blue",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Sky in the Hollow",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Pink Where It Should Be Dark",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Paper Apple",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Twelve Wells",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "First Wound",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Stones Go Under at a Hand's Depth",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Night, Wearing Jasmine",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Through From Behind",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "What the Small Bell Kept",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Wall Beneath the Water",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "What the Linen Drank",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "And Not One of Them a Name",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Not Yet Fallen",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Sea, as I Know It",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "When the Wind Lay Down",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Moment Water Lets Go",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "What the Knot Was Holding",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Standing Wound",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Warmth It Could Not Close",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Dark Noon",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Behind the Paper",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Weight Has Not Been Lifted",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Before the Violet",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Two Families Under the Elm's Bark",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Place Among Them",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Black Meridian",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "What Hung Here",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Passage of Light",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Nobody's, Yet",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Most of the Way Back to Nothing",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Another Hour Inside",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Shadow of Warm Air",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Warm Room",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "It Has Not Broken the Surface",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "So Each Bird Can Find Its Own",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Each Stripe Was One Mouthful",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Neither Will Move",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Almost Inside",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Nothing Was Poured Here",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Hum You Have Always Heard",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Few Carry the Load",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "What the Morning Couldn't Hold",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Each Cell Is a Different Field",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "What the Mirror Sees When You Leave",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Color Beneath the Fold",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "What the Crowd Agrees To",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Each One Too Small to See",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Blue Is the Organism",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "All One Line",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Lifetime of Mending",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Nothing Caught Yet",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "One Burr, and the Thread It Lets Go",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Open Past What It Can Hold",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Suds",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Snow Lit the Ceiling",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Warm Face Turned Inward",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "One Came Undone",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Scratches Around the Keyhole",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Black Noon",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Winter of Small Cracks",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Range Made of Winters",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "A Seam in the Quiet Skin",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Distance Between",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Where the Night Wears Thin",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "One Thread of Quiet",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Lip of the Far Field",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "They Found the Light Themselves",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "It Sinks In",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Brightest Place Was in Its Shadow",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Each Kept a Different Noon",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Top Cord Is the Sum",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Frequency It Stopped On",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Bay Was Once a Tree",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Child Kept None of Them",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Four Holes",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Sky Stayed in the Ripples",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "Resting",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "The Egret, Listening",
+"page": "The Collection",
+"top": 1,
+"set": "S12 picture title"
+},
+{
+"q": "404",
+"page": "Page not found",
+"top": 1,
+"set": "B2 S1"
+},
+{
+"q": "self-attention",
+"sameAs": "self attention",
+"some": true,
+"set": "B2 S2"
+},
+{
+"q": "state-of-the-art",
+"some": true,
+"set": "B2 S2"
+},
+{
+"q": "toddler.chatbot",
+"sameAs": "toddler chatbot",
+"some": true,
+"set": "B2 S2"
+},
+{
+"q": "sentiense",
+"fixed": "sentience",
+"set": "B2 S3"
+},
+{
+"q": "tribunel",
+"fixed": "tribunal",
+"set": "B2 S4"
+},
+{
+"q": "sentience",
+"nodup": true,
+"some": true,
+"set": "B2 S7"
+},
+{
+"q": "\"wins toddler\"",
+"none": true,
+"set": "B2 good"
+},
+{
+"q": "chatbt",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "transfomer",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "protien",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "halucination",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "brooklin",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "karpathi",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "preceptron",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "cookeis",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "curater",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "turnitn",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "madeline",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "conciousness",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "probablity",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "wikipedea",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "embeding",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "gradiant",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "diffusoin",
+"some": true,
+"noteHas": "These results are for",
+"set": "B2 good"
+},
+{
+"q": "December 2026",
+"firstHas": "2026",
+"set": "B2 batch 3",
+"why": "a year the reader typed counts"
+},
+{
+"q": "8 December 2026",
+"set": "B2 batch 3",
+"noteHas": "these words",
+"why": "no line holds 8, December and 2026: the line above says so"
+},
+{
+"q": "still point",
+"noteNot": "on most pages",
+"page": "Still Point Gallery",
+"top": 1,
+"set": "B2 batch 3"
+},
+{
+"q": "3.1",
+"noteNot": "on most pages",
+"some": true,
+"set": "B2 batch 3"
+},
+{
+"q": "stillpoint",
+"noteNot": "on most pages",
+"set": "B2 batch 3"
+},
+{
+"q": "todlers",
+"fixed": "toddler",
+"set": "B2 batch 3"
+},
+{
+"q": "U-Net",
+"some": true,
+"set": "B2 batch 3"
+}
+]
+}
