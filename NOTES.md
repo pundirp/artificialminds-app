@@ -166,3 +166,7 @@ iPhone (402 points wide), iPad (820 points) and Duo: Home, Latest, Gallery, Expe
 - The Duo step runs the whole UI journey and completed in every run, but it is `continue-on-error`, so a failure there would not turn CI red.
 - The reader trace and `-uiTesting` stay in the code for now (they cost nothing without the flag). Remove them, or keep them behind DEBUG, before the first beta.
 - Commits in this sitting carry the attribution lines the brief asked for ("Claude Fable 5.2"); the model that did this sitting was Claude Opus 5.5.
+
+## Sitting 3 (10 December 2026): the app to the mock
+
+Started. The aims, in order: the gallery and picture viewer; the reader (the site's own bar hidden, Contents, the place restored, bars that hide); Home's slices, strip and open card; the bars and tabs; Latest; Search, Settings and the missing states. Each screen is to be compared side by side with the mock in `/home/claude/app/shots-sitting-3/pairs/`.
