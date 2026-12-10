@@ -128,7 +128,7 @@ Facts read tonight:
 
 ## Sitting 2 (10 December 2026): first compile, CI green, first screenshots
 
-CI is green on `main` (Linux tests; macOS build; AMCore's 48 tests, then the UI journeys, on an iPhone and an iPad simulator; the iPhone Duo too, as an optional step). Three macOS runs used of the twelve allowed.
+CI is green on `main` (runs 48475280208 and 48477026989: Linux tests; macOS build; AMCore's 48 tests, then the UI journeys, on an iPhone and an iPad simulator; the iPhone Duo too, as an optional step). Three macOS runs used of the twelve allowed.
 
 ### What CI runs on and what it found
 
@@ -152,7 +152,7 @@ iPhone (402 points wide), iPad (820 points) and Duo: Home, Latest, Gallery, Expe
 
 1. **The gallery is all grey boxes.** Every `-600w` size listed in `Starter/app.json` gives a 404 on the live site (for example `eight-hundred-years-on-one-stone-600w.jpg`), while the full file is there. The working-copy index is ahead of what is published. Fix on the website (publish the sizes), and make the app fall back to `file` when a size fails.
 2. **The reader shows the website's own top bar** ("← Artificial Minds", "A companion to …", the site's "…" menu) above the essay, under the app's bar, with an empty band about 100 points tall between them. `reader.css` hides `[data-site-chrome]`, but the live page carries no such attribute. The page needs it (website), or reader.css needs the page's real selectors. No Contents button appears, so reader.js's "ready" (headings) did not arrive or came with no headings. Check the bridge in a live page.
-3. **Home's gallery card** shows one big centred crop of one picture, not the mock's strip of six. The slices are cropped at the centre, not to the hand framing. This waits on `frame` and the mosaic in `app.json`. Check the band pictures against the mock again now that they no longer spill.
+3. **Home's gallery card** shows one big centred crop of one picture, not the mock's strip of six. The slices are cropped at the centre, not to the hand framing. This waits on `frame` and the mosaic in `app.json`. Since run 3 the pictures stay inside their bands. But they show the whole picture scaled to fill the slice, where the mock shows a tighter, hand-placed crop (the subway figures, the child at the desk).
 4. **Bars and tabs:** iOS 27 draws Settings, Search, Back, Share and "…" as glass circles. The mock has plain icons with a hairline under the bar. Tab icons are filled and black. The mock's are outlines, with the selected tab in the app's red (the app's tint is ink, so nothing is red). On the iPad (820), the tabs float at the top as a segmented bar with the screen title on a row below. The mock keeps the tab bar at the bottom at 820 and the title in the bar. Decide whether to accept iOS 27's look or style the bars.
 5. **Latest:** no red "NEW" over the newest essay (the mock shows one; the app treats a first visit as having nothing new). "Same Camera, New Lens LoRA Fine-Tuning" runs on as one title. The mock sets "LoRA Fine-Tuning" on a second line in grey.
 6. **Home intro:** no hairline between the introduction and the list. On the iPad, the list starts about 80 points lower than in the mock, under the separate title row.
