@@ -1,13 +1,12 @@
 import SwiftUI
 import AMCore
 
-/// Settings, as the mock draws it (round 9): Text size with its two buttons, New essays, Keep for offline with the
+/// Settings, as the mock draws it (round 9): Text size with its two buttons, Keep for offline with the
 /// sizes shown before anything starts (Guideline 4.2.3) and what the app keeps by itself, then About, Send a message
 /// (the app's own form) and the privacy policy (in the reader).
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("newEssayAlerts") private var newEssays = false
 
     var body: some View {
         @Bindable var model = model
@@ -32,11 +31,7 @@ struct SettingsView: View {
                         .background(Capsule().fill(Theme.tint))
                     }
                     .settingsRow()
-                    Toggle(isOn: $newEssays) {
-                        Text("New essays").font(.system(size: 17)).foregroundStyle(Theme.ink)   // the mock's words
-                    }
-                    .tint(Theme.ink)
-                    .settingsRow()
+                    // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
                     SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)
                     KeepRow(set: .essaysAndExperiments, title: Words.keepEssays).settingsRow()
