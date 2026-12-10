@@ -455,3 +455,10 @@ App Review audit (Submission/AUDIT.md), engineer items done in sitting 6. All ar
 Run 4 (48611583893), the first parallel run: **iPhone and Duo green, all 15 journeys each; the Duo complete for the first time.** Each job took about 29 minutes. The iPad job tested nothing (the `eval` fault); run 5 has the fix.
 - **Duo trace:** the closed Duo's window is 382 × 620 points, narrower than the mock's 440, so the side-bars rule said "side=no" and the bars hid on scroll. The system already stands its bars on the side edge there. The reader now also keeps its bars shown whenever the safe area has a side inset over 20 points. **Seam on the Duo: 0.1 points.**
 - **Spotlight:** the home screen's search is an element with the identifier `spotlight-pill` and the label "Search", not a button and not a field. The test now taps it.
+
+Run 5 (48617533369): **green on iPhone, iPad and Duo, 16 journeys each, no retry needed. The whole run took 41 minutes.** It is the first compile of the search wiring, the audit fixes and the bundle, and all of it built and passed.
+- **First launch with no connection** (`*-18-fresh-offline-*`): Home shows its pictures, the gallery shows Today's picture and its rows, and the law essay opens with its pictures.
+- Settings has no "New essays" switch.
+- The reader's bar has bare icons and the black rule.
+- Search on the website's rules: "thermostat" gives 1 result.
+- Seam: iPhone 0.2 points, Duo 0.1, iPad 7 and 11 (see run 3).
