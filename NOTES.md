@@ -203,7 +203,7 @@ Matches (pairs in `/home/claude/app/shots-sitting-3/pairs/`, mock left, app righ
 - Latest: the red NEW and "Same Camera, New Lens" over "LoRA Fine-Tuning". Search, Settings and Send a message are as in the mock (Send is switched off: `MessageView.sendingEnabled = false`).
 
 Still different, in priority order:
-1. **Duo reader after a scroll:** the screenshot is white below the status bar. Either the swipe went past the page's end or the web view lost its drawing when the bars hid in the side-rail layout. Check this first in sitting 4 (the iPhone and iPad are fine).
+1. **Duo reader with the bars hidden:** the text runs under the status bar and the side rail at the right, and the ends of the lines are hidden behind them. The page's side padding should follow the rail (the `side` inset is sent as 0). In run 4 this screenshot was white once; in run 5 the page was there.
 2. **Card motions are not played:** the open card fades; it does not glide from the slice (700 ms) or unroll on first paint, and the CardFX animations are not built (the index has no `motion` yet).
 3. **iPad and Duo bars are the system's (iOS 27), not the mock's.** On the iPad the tabs float at the top with the screen title on a row below; the mock has them at the bottom with the title in the bar. On the Duo the system puts a rail at the right with icons only, where the mock has labels. Bar buttons are glass circles; the mock has plain icons with a hairline under the bar. Kept as the system draws them, as briefed; the colours and the red selection do match.
 4. **The status bar shows** over every screen (the mock, being a web page, has none); and the iPhone's open card scrolls under the bar instead of leaving band 1 in view above it.
@@ -213,3 +213,5 @@ Still different, in priority order:
 8. **Text sizes** in Settings and Latest run about 5 percent larger than the mock (Dynamic Type's default body on the simulator).
 
 Needed from the owner: decide whether Send a message should post from the app (it needs the message service's address and a change to the privacy label) or open Safari as plan v2 says; approve the draft words ("This test build does not send messages yet.", "Appendix", "Save to Photos", "About this picture").
+
+Run 5 (48493710948): green on all three devices (iPhone, iPad, Duo), with the simulator booted first and one retry allowed (none was needed in the log's summary). Five macOS runs were used of the ten for sitting 3. Screenshots of every screen: `/home/claude/app/shots-sitting-3/app/`. Mock screenshots: `.../mock/` (tools/mock-shots.mjs). Pairs: `.../pairs/` (tools/pairs.py, 42 pairs).
