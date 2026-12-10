@@ -188,3 +188,5 @@ Run 1 (48481102349): green the first time. All 8 UI journeys passed on iPhone, i
 - The open band now has the red line and the red number.
 
 Run 2 (48483753545): green. The band slices now crop as the website's do (checked against the mock at 402: the subway pair, the child at his desk, all six gallery cells). The machine restarted during this run; nothing was lost. On the iPhone the reader screenshot caught the cover: the first network load of the essay took longer than the fixed 6-second wait (the trace ends "state: slow"). The test now waits for the trace to say "state: shown" (up to 45 s).
+
+Run 3 (48486080443): green. The reader is shown on all three devices ("state: shown"). Run 4 adds a trace of the bridge's messages and a test that scrolls the essay, to check that the bars hide and the place is saved.
