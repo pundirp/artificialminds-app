@@ -360,3 +360,84 @@ extension CardKeys {
         return u < shakeLength ? shakeAngles(u) : (0, 0)
     }
 }
+
+// MARK: Card 8: the gust. The van sways, the awning ripples, the baker breathes, her apron lifts, her head tilts.
+
+/// The essay's wind signals with its fixed settings (the website's card8, 4 December 2026), stepped as the
+/// website steps them (240 steps a second), started 20 seconds into their own run and eased in over 0.5 s.
+public struct Gust: Sendable {
+    public static let size = (w: 1371.0, h: 1021.0)
+    public static let pivot = (430.0, 932.0)
+    public static let neck = (1120.0, 392.0)
+    static let lead = 0.3, step = 1.0 / 240
+    static let cfg = (A: 0.75, W: 8.0, B: 1.9, P: 8.0, T: 0.5)
+
+    struct Osc: Sendable { var w, z: Double; var x = 0.0, v = 0.0; var seed, lead, norm: Double }
+
+    /// What the shader needs: the van's turn and the head's tilt in degrees; the awning's lift (a, b) and wave
+    /// phase; the breath and the apron in drawing units.
+    public struct State: Equatable, Sendable { public var th = 0.0, awA = 0.0, awB = 0.0, phase = 0.0, br = 0.0, ap = 0.0, tilt = 0.0 }
+
+    // 6.2832, not 2 pi: the website's own rounded constant, kept so the signals equal the website's.
+    var van = Osc(w: 6.2832 * 0.85, z: 0.10, seed: 3, lead: 0, norm: 17.121128100147665)
+    var awn = Osc(w: 6.2832 * 2.3, z: 0.18, seed: 19, lead: 0.3, norm: 208.85069274284268)
+    var apr = Osc(w: 6.2832 * 1.4, z: 0.25, seed: 31, lead: 0.15, norm: 84.05243158197392)
+    var tau = 20.0, bt = 0.0, age = 0.0
+    public private(set) var state = State()
+
+    public init() {
+        for i in 0..<(240 * 20) {
+            let t = Double(i) * Gust.step
+            Gust.stepOsc(&van, t, Gust.step); Gust.stepOsc(&awn, t, Gust.step); Gust.stepOsc(&apr, t, Gust.step)
+        }
+        update()
+    }
+
+    static func hash(_ i: Double) -> Double { let x = sin(i * 127.1 + 311.7) * 43758.5453; return (x - floor(x)) * 2 - 1 }
+    static func noise(_ x: Double) -> Double {
+        let i = floor(x), f = x - i, u = f * f * f * (f * (f * 6 - 15) + 10)
+        return hash(i) * (1 - u) + hash(i + 1) * u
+    }
+    static func envelope(_ t: Double) -> Double {
+        let e = 0.5 + 0.22 * sin(6.2832 * t / 9.1 + 0.7) + 0.17 * sin(6.2832 * t / 5.3 + 2.1)
+            + 0.12 * sin(6.2832 * t / 3.1 + 4.0) + 0.25 * noise(t * 0.22 + 11)
+        let k = min(1, max(0, (e + 0.1) / 1.3))
+        return 0.12 + 0.88 * pow(k, 1.5)
+    }
+    static func turbulence(_ t: Double, _ seed: Double) -> Double {
+        0.6 * noise(t * 1.1 + seed) + 0.5 * noise(t * 2.3 + seed + 7) + 0.3 * sin(6.2832 * 0.83 * t + seed + 0.5 * noise(t * 0.4 + seed))
+    }
+    static func push(_ t: Double, _ seed: Double) -> Double {
+        let e = envelope(t), de = (envelope(t + 0.02) - envelope(t - 0.02)) / 0.04
+        return e * turbulence(t, seed) + 1.2 * de
+    }
+    static func stepOsc(_ o: inout Osc, _ t: Double, _ h: Double) {
+        let a = push(t + o.lead, o.seed) - o.w * o.w * o.x - 2 * o.z * o.w * o.v
+        o.v += a * h; o.x += o.v * h
+    }
+
+    mutating func update() {
+        var r = min(1, age / 0.5); r = r * r * (3 - 2 * r)
+        let c = Gust.cfg
+        state.th = r * c.A * van.x * van.norm
+        let ev = Gust.envelope(tau + Gust.lead)
+        state.awA = r * c.W * (0.6 * awn.x * awn.norm + 0.5 * (ev - 0.4))
+        state.awB = r * c.W * 0.25 * ev
+        state.phase = 6.2832 * 1.6 * tau
+        state.ap = r * c.P * (0.7 * apr.x * apr.norm + 0.5 * (Gust.envelope(tau + apr.lead) - 0.4))
+        let f = 6.2832 * bt / 4.6 + 0.4 * sin(6.2832 * bt / 17)
+        state.br = r * c.B * (sin(f) + 0.2 * sin(2 * f + 0.6)) / 1.2
+        state.tilt = r * c.T * sin(6.2832 * bt / 21 + 1) * (0.75 + 0.25 * sin(6.2832 * bt / 8.3))
+    }
+
+    /// Moves the wind on by `dt` seconds (a frame's time).
+    public mutating func advance(_ dt: Double) {
+        let n = max(1, Int(ceil(dt / Gust.step))), h = dt / Double(n)
+        for _ in 0..<n {
+            Gust.stepOsc(&van, tau, h); Gust.stepOsc(&awn, tau, h); Gust.stepOsc(&apr, tau, h); tau += h
+        }
+        bt += min(dt, 0.1)
+        age += min(dt, 0.1)
+        update()
+    }
+}
