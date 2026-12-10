@@ -1,0 +1,148 @@
+import WidgetKit
+import SwiftUI
+import AMCore
+
+/// Today's picture (outside/NOTES.md): one picture from the Still Point Gallery each day, changing
+/// at the reader's local midnight; a timeline of the next 7 midnights; a tap opens the app's viewer
+/// at that picture through its lasting address. Sizes in 1.0: small, medium, large.
+@main
+struct ArtificialMindsWidgets: WidgetBundle {
+    var body: some Widget { TodaysPictureWidget() }
+}
+
+struct TodaysPictureWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "TodaysPicture", provider: TodayProvider()) { entry in
+            TodayView(entry: entry)
+                .containerBackground(.white, for: .widget)
+                .widgetURL(entry.link)
+        }
+        .configurationDisplayName(Words.todaysPicture)
+        .description(Words.todaysPictureDescription)
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .contentMarginsDisabled()
+    }
+}
+
+struct TodayEntry: TimelineEntry {
+    var date: Date
+    var title: String
+    var image: UIImage?
+    var pictureSize: CGSize
+    var focus: Picture.Focus?
+    var link: URL?
+
+    static let placeholder = TodayEntry(date: Date(), title: "", image: nil, pictureSize: CGSize(width: 4, height: 5), focus: nil, link: nil)
+}
+
+struct TodayProvider: TimelineProvider {
+    func placeholder(in context: Context) -> TodayEntry { .placeholder }
+
+    func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
+        completion(WidgetData.entries(count: 1).first ?? .placeholder)
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
+        // Reload after the last entry: about once a week, well inside the system's budget.
+        let entries = WidgetData.entries(count: 7)
+        completion(Timeline(entries: entries.isEmpty ? [.placeholder] : entries, policy: .atEnd))
+    }
+}
+
+/// Reads what the app keeps in the App Group: the index and the small pictures. With nothing kept,
+/// the copies bundled with the app (Starter/) answer, so the right picture shows with no connection
+/// on every day the bundled list covers.
+enum WidgetData {
+    static let group = "group.org.artificial-minds.shared"
+
+    static var support: URL? {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?
+            .appendingPathComponent("Library/Application Support/ArtificialMinds", isDirectory: true)
+    }
+
+    static func index() -> ContentIndex? {
+        if let s = support, let d = try? Data(contentsOf: s.appendingPathComponent("index/index.json")),
+           let i = try? IndexDecoder.decode(d) { return i }
+        if let u = Bundle.main.url(forResource: "app", withExtension: "json", subdirectory: "Starter"),
+           let d = try? Data(contentsOf: u) { return try? IndexDecoder.decode(d) }
+        return nil
+    }
+
+    static func image(for p: Picture) -> UIImage? {
+        if let s = support {
+            let ledger = Ledger.load(from: s.appendingPathComponent("ledger.json"))
+            if let h = ledger.files[SiteURL.key(p.smallFile)],
+               let d = try? Data(contentsOf: s.appendingPathComponent("store/files/\(h)")) { return UIImage(data: d) }
+        }
+        // UNCHECKED: bundled small pictures are named by picture id under Starter/pictures (tools/bundle.py).
+        if let u = Bundle.main.url(forResource: p.id, withExtension: "jpg", subdirectory: "Starter/pictures") {
+            return UIImage(contentsOfFile: u.path)
+        }
+        return nil
+    }
+
+    static func entries(count: Int) -> [TodayEntry] {
+        guard let index = index() else { return [] }
+        let byID = Dictionary(index.pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var last: TodayEntry?
+        return TodaysPicture.timeline(index: index, count: count).compactMap { e in
+            guard let p = byID[e.pictureID] else { return last.map { var x = $0; x.date = e.date; return x } }
+            let img = image(for: p)
+            // A picture whose file the widget lacks: the last picture shown, with no message.
+            if img == nil, var l = last { l.date = e.date; return l }
+            let entry = TodayEntry(date: e.date, title: p.title, image: img, pictureSize: CGSize(width: p.width, height: p.height),
+                                   focus: p.focus, link: p.url)
+            last = entry
+            return entry
+        }
+    }
+}
+
+struct TodayView: View {
+    @Environment(\.widgetFamily) private var family
+    var entry: TodayEntry
+
+    var body: some View {
+        GeometryReader { g in
+            let fit = WidgetFit.fit(pictureWidth: entry.pictureSize.width, pictureHeight: entry.pictureSize.height,
+                                    boxWidth: g.size.width, boxHeight: g.size.height, focus: entry.focus)
+            ZStack {
+                Color.white
+                if let image = entry.image {
+                    switch fit {
+                    case .fill(_, let ox, let oy):
+                        // Cut about the focus point: scale to cover, then move the visible part's origin to the corner.
+                        let scale = max(g.size.width / entry.pictureSize.width, g.size.height / entry.pictureSize.height)
+                        let w = entry.pictureSize.width * scale, h = entry.pictureSize.height * scale
+                        Image(uiImage: image)
+                            .resizable()
+                            .widgetAccentedRenderingMode(.fullColor)   // a gallery picture keeps its colours
+                            .frame(width: w, height: h)
+                            .offset(x: -ox * w, y: -oy * h)
+                            .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
+                            .clipped()
+                    case .whole:
+                        // The title is written only into white the picture leaves (medium only, choice 1).
+                        if family == .systemMedium && !entry.title.isEmpty {
+                            HStack(spacing: 12) {
+                                Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).aspectRatio(contentMode: .fit)
+                                Text("\u{201C}\(entry.title)\u{201D}")
+                                    .font(.custom("Iowan Old Style", size: 15).italic())
+                                    .foregroundStyle(Color(red: 0.067, green: 0.067, blue: 0.067))
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.trailing, 16)
+                            }
+                        } else {
+                            Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).aspectRatio(contentMode: .fit)
+                        }
+                    }
+                } else {
+                    // Placeholder: a plain warm grey shape, no logo, no words (decision 12).
+                    Color(red: 0.93, green: 0.92, blue: 0.90)
+                }
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(entry.title.isEmpty ? Text(Words.todaysPicture) : Text("\(Words.todaysPicture): \(entry.title)"))
+    }
+}

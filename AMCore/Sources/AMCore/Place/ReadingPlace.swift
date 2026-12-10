@@ -1,0 +1,135 @@
+import Foundation
+
+/// Where a reader is in a page: a block found by its text, never pixels (technical design, section 7).
+/// Survives rotation, folding, text size and edits to the page.
+public struct ReadingPlace: Codable, Sendable, Equatable {
+    /// The piece's address (its key): ids are not yet stable on the website (w6 notes, F1), the
+    /// address survives a renumbering and is followed through `was` and `moved`.
+    public var url: String
+    public var pageHash: String?
+    /// `PlaceKey.key` of the block's text.
+    public var key: String
+    /// Child indexes from the article root to the block, valid only for the same page hash.
+    public var path: [Int]
+    /// The block's first 40 characters.
+    public var quote: String
+    /// The nearest heading above, by id.
+    public var headingID: String?
+    /// Where the reading line sits within the block, 0 to 1.
+    public var fraction: Double
+    /// How far through the page, 0 to 1, for the progress line and Continue reading.
+    public var progress: Double
+    /// In an appendix or the sources: the saved place is left alone (bridge `place.inBack`).
+    public var inBack: Bool
+    public var savedAt: Date
+
+    public init(url: String, pageHash: String?, key: String, path: [Int], quote: String, headingID: String?,
+                fraction: Double, progress: Double, inBack: Bool = false, savedAt: Date) {
+        self.url = url; self.pageHash = pageHash; self.key = key; self.path = path; self.quote = quote
+        self.headingID = headingID; self.fraction = min(1, max(0, fraction)); self.progress = min(1, max(0, progress))
+        self.inBack = inBack; self.savedAt = savedAt
+    }
+}
+
+/// The block key. The same function is in `Contract/reader.js` (`placeKey`); the tests hold vectors
+/// made by running that script, so both sides agree.
+///
+/// Text is folded (lower case, marks removed, letters and digits only, fixed English rules), the first
+/// 80 such characters are hashed with 32-bit FNV-1a over their UTF-8 bytes, written as 8 hex digits.
+public enum PlaceKey {
+    public static let letters = 80
+    public static let quoteLength = 40
+
+    public static func normalise(_ text: String) -> String {
+        var out = String.UnicodeScalarView()
+        for ch in text.decomposedStringWithCanonicalMapping.unicodeScalars {
+            let p = ch.properties
+            if p.generalCategory == .nonspacingMark { continue }
+            if p.isAlphabetic || p.numericType != nil {
+                for l in String(ch).lowercased().unicodeScalars { out.append(l) }
+            }
+            if out.count >= letters { break }
+        }
+        return String(String(out).unicodeScalars.prefix(letters))
+    }
+
+    public static func key(_ text: String) -> String {
+        var h: UInt32 = 0x811c9dc5
+        for b in normalise(text).utf8 {
+            h ^= UInt32(b)
+            h = h &* 0x01000193
+        }
+        let s = String(h, radix: 16)
+        return String(repeating: "0", count: 8 - s.count) + s
+    }
+
+    public static func quote(_ text: String) -> String {
+        let t = text.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+        return String(t.prefix(quoteLength))
+    }
+}
+
+/// The ladder for putting a reader back: first that works (technical design, section 7).
+public enum RestoreStep: Sendable, Equatable {
+    case path([Int], fraction: Double)
+    case key(String, fraction: Double)
+    case quote(String, fraction: Double)
+    case heading(String)
+    case top
+
+    public static func ladder(for place: ReadingPlace, currentPageHash: String?) -> [RestoreStep] {
+        var steps: [RestoreStep] = []
+        if let a = place.pageHash, let b = currentPageHash, a == b, !place.path.isEmpty {
+            steps.append(.path(place.path, fraction: place.fraction))
+        }
+        steps.append(.key(place.key, fraction: place.fraction))
+        if !place.quote.isEmpty { steps.append(.quote(place.quote, fraction: place.fraction)) }
+        if let h = place.headingID, !h.isEmpty { steps.append(.heading(h)) }
+        steps.append(.top)
+        return steps
+    }
+
+    /// When to apply the ladder again after a load or a change of size, unless the reader has scrolled.
+    public static let reapplyAfterMilliseconds = [60, 200, 500]
+}
+
+/// Places kept on the device, and the Continue reading rule.
+public struct PlaceBook: Codable, Sendable, Equatable {
+    public var places: [String: ReadingPlace] = [:]
+    public init() {}
+
+    /// A place is finished when the reader has passed this share of the page.
+    public static let finished = 0.97
+
+    public mutating func save(_ place: ReadingPlace) {
+        if place.inBack, places[place.url] != nil { return }
+        places[place.url] = place
+    }
+
+    public func place(for url: URL) -> ReadingPlace? { places[SiteURL.key(url)] }
+
+    /// The essay last read and not finished, still live, after following moves. Experiments and
+    /// the gallery are never "continued".
+    public func continueReading(router: LinkRouter) -> (piece: Piece, place: ReadingPlace)? {
+        for place in places.values.sorted(by: { $0.savedAt > $1.savedAt }) {
+            guard place.progress < Self.finished, let p = router.piece(forKey: place.url),
+                  p.status.isShown, p.kind == .essay || { if case .unknown = p.kind { return true }; return false }() else { continue }
+            return (p, place)
+        }
+        return nil
+    }
+
+    /// After a new index: places of withdrawn or vanished pieces go; moved pieces take their place
+    /// under the new address.
+    public mutating func reconcile(router: LinkRouter) {
+        var next: [String: ReadingPlace] = [:]
+        for (_, place) in places {
+            guard let p = router.piece(forKey: place.url), p.status != .withdrawn else { continue }
+            var moved = place
+            moved.url = SiteURL.key(p.url)
+            if let existing = next[moved.url], existing.savedAt > moved.savedAt { continue }
+            next[moved.url] = moved
+        }
+        places = next
+    }
+}

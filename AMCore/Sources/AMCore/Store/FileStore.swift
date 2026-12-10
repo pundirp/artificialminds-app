@@ -1,0 +1,98 @@
+import Foundation
+
+public enum StoreError: Error, Sendable, Equatable {
+    /// The device is full. Keeping stops and Settings says "Not enough space on this device."
+    case full
+    case io(String)
+}
+
+/// Files kept on the device, named by their SHA-256 (technical design, section 8).
+///
+/// Lives in the App Group container under Application Support so the widget reads what the app
+/// keeps. The folder is excluded from backup, and the mark is set again after each write because
+/// a rename can lose it. Writes go to a temporary file first and are renamed into place, so a file
+/// under a hash name is always whole.
+public final class FileStore: Sendable {
+    public let root: URL
+    var files: URL { root.appendingPathComponent("files", isDirectory: true) }
+    var temp: URL { root.appendingPathComponent("tmp", isDirectory: true) }
+
+    public init(root: URL) throws {
+        self.root = root
+        do {
+            for dir in [root, root.appendingPathComponent("files"), root.appendingPathComponent("tmp")] {
+                try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            }
+        } catch { throw StoreError.io(String(describing: error)) }
+        Self.excludeFromBackup(root)
+    }
+
+    public func path(for hash: String) -> URL { files.appendingPathComponent(hash) }
+
+    public func has(_ hash: String) -> Bool { FileManager.default.fileExists(atPath: path(for: hash).path) }
+
+    public func data(_ hash: String) -> Data? { try? Data(contentsOf: path(for: hash)) }
+
+    /// Keeps `data` and returns its real hash. When `expected` is given and differs, the file is
+    /// still kept, under its real hash (the next index settles which is right).
+    @discardableResult
+    public func put(_ data: Data) throws -> String {
+        let hash = SHA256Hex.hash(data)
+        if has(hash) { return hash }
+        let tmp = temp.appendingPathComponent(UUID().uuidString)
+        do {
+            try data.write(to: tmp)
+            do {
+                try FileManager.default.moveItem(at: tmp, to: path(for: hash))
+            } catch where has(hash) {
+                try? FileManager.default.removeItem(at: tmp)   // another writer won the race: same bytes
+            }
+        } catch {
+            try? FileManager.default.removeItem(at: tmp)
+            if Self.isDiskFull(error) { throw StoreError.full }
+            throw StoreError.io(String(describing: error))
+        }
+        Self.excludeFromBackup(root)
+        return hash
+    }
+
+    public func remove(_ hash: String) {
+        try? FileManager.default.removeItem(at: path(for: hash))
+    }
+
+    public func allHashes() -> Set<String> {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: files.path)) ?? []
+        return Set(names.filter { $0.count == 64 })
+    }
+
+    public func size(of hashes: Set<String>? = nil) -> Int {
+        // The size key only: no file timestamp APIs, so the privacy manifest declares no reason for them.
+        (hashes ?? allHashes()).reduce(0) { total, h in
+            total + ((try? path(for: h).resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        }
+    }
+
+    /// Clears half-written files left by a crash.
+    public func sweepTemporary() {
+        for name in (try? FileManager.default.contentsOfDirectory(atPath: temp.path)) ?? [] {
+            try? FileManager.default.removeItem(at: temp.appendingPathComponent(name))
+        }
+    }
+
+    static func excludeFromBackup(_ url: URL) {
+        #if canImport(Darwin)
+        var u = url
+        var v = URLResourceValues()
+        v.isExcludedFromBackup = true
+        try? u.setResourceValues(v)
+        #endif
+    }
+
+    static func isDiskFull(_ error: Error) -> Bool {
+        let ns = error as NSError
+        if ns.domain == NSCocoaErrorDomain && ns.code == NSFileWriteOutOfSpaceError { return true }
+        if ns.domain == NSPOSIXErrorDomain && ns.code == Int(ENOSPC) { return true }
+        if let u = ns.userInfo[NSUnderlyingErrorKey] as? NSError { return isDiskFull(u) }
+        return false
+    }
+}

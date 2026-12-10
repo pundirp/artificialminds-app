@@ -1,0 +1,38 @@
+[
+ {
+  "text": "A general AI model has read a huge amount of text, so it can answer almost any question.",
+  "normalised": "ageneralaimodelhasreadahugeamountoftextsoitcanansweralmostanyquestion",
+  "key": "85f9f9da",
+  "quote": "A general AI model has read a huge amoun"
+ },
+ {
+  "text": "Jürgen’s naïve café, 1998 — “quoted”",
+  "normalised": "jurgensnaivecafe1998quoted",
+  "key": "4db2b96c",
+  "quote": "Jürgen’s naïve café, 1998 — “quoted”"
+ },
+ {
+  "text": "",
+  "normalised": "",
+  "key": "811c9dc5",
+  "quote": ""
+ },
+ {
+  "text": "   ",
+  "normalised": "",
+  "key": "811c9dc5",
+  "quote": ""
+ },
+ {
+  "text": "İstanbul ß Æon ﬁne 一二三 ١٢٣",
+  "normalised": "istanbulßæonﬁne一二三١٢٣",
+  "key": "98214c8c",
+  "quote": "İstanbul ß Æon ﬁne 一二三 ١٢٣"
+ },
+ {
+  "text": "Same Camera, New LensSame Camera, New LensSame Camera, New LensSame Camera, New LensSame Camera, New LensSame Camera, New LensSame Camera, New LensSame Camera, New Lens",
+  "normalised": "samecameranewlenssamecameranewlenssamecameranewlenssamecameranewlenssamecamerane",
+  "key": "9480dd05",
+  "quote": "Same Camera, New LensSame Camera, New Le"
+ }
+]

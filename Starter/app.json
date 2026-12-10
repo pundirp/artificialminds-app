@@ -1,0 +1,2544 @@
+{
+ "schema": 1,
+ "generated": "2026-12-09T07:34:26Z",
+ "site": "https://artificial-minds.org/",
+ "pieces": [
+  {
+   "id": "1",
+   "kind": "gallery",
+   "title": "Still Point Gallery",
+   "url": "https://artificial-minds.org/stillpoint/stillpoint.html",
+   "date": "2026-05",
+   "modified": "2026-12-08",
+   "description": "AI art to look at slowly: Still Point Gallery holds 99 pictures made by seven artificial minds, Opus 4.8, Fable 5.0, Fable 5.1, Fable 5.2, Astra, Opus 5.5 and Nano Banana, selected and ordered by Pundir.",
+   "subtitle": "99 pictures made by seven AI models",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/01-stillpoint-knot-700.webp",
+    "width": 700,
+    "height": 886,
+    "alt": "",
+    "line": "Can an artificial mind make art that quiets a human mind? Ninety-nine pictures made by seven of these minds. Look slowly."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/stillpoint.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Three tall artworks side by side on cream paper: a stack of torn olive-green sheets standing upright with one pale coral sheet folded among them, small white jasmine flowers on a stem against a black field, and a red and white sphere casting a long red shadow in a pale room."
+   },
+   "project": "1",
+   "status": "live",
+   "lang": "en",
+   "hash": "5322434b0f4228e68e9eb9007d518ecfc8552aa82b4e411bc9476038a50a0115",
+   "bytes": 107248,
+   "gallery": {
+    "url": "https://artificial-minds.org/stillpoint/collection.html",
+    "title": "The Collection",
+    "hash": "58be5beddb693c7de4f28f126c21138f55c2ea44119a04c956c18447298e4385",
+    "bytes": 286069
+   }
+  },
+  {
+   "id": "2a",
+   "kind": "essay",
+   "title": "Can Artificial Minds Feel? Search Me.",
+   "url": "https://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html",
+   "date": "2026-09",
+   "modified": "2026-12-09",
+   "description": "Can AI feel, and could anyone tell? An essay in four chapters on machine consciousness, AI sentience and motivation, with five experiments to run on yourself. Nobody knows yet, because every test available fails.",
+   "subtitle": "An Essay on AI Consciousness and Sentience",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/10-feel-search-me-g20-700.webp",
+    "width": 700,
+    "height": 467,
+    "alt": "",
+    "line": "Is there anyone in there? The strange machinery of artificial minds, five experiments a reader can run on themselves, and why the question turns out to say more about humans than about machines."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/can-artificial-minds-feel-2026-11-05-light.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up with its screen lit. The man beside the seat shrugs with open palms."
+   },
+   "project": "2",
+   "status": "live",
+   "lang": "en",
+   "hash": "158cb23a37b6ec4bdc38347a7ee30af9a06722c9ad9e0ce9b996887547ad80c0",
+   "bytes": 152352,
+   "chapters": [
+    {
+     "num": "I",
+     "title": "Is there anyone in there to feel? First, the artificial mind",
+     "id": "ch1"
+    },
+    {
+     "num": "II",
+     "title": "Is there anyone in there to feel? Now, humans",
+     "id": "ch2"
+    },
+    {
+     "num": "III",
+     "title": "Artificial minds try to survive. What does that prove?",
+     "id": "ch3"
+    },
+    {
+     "num": "IV",
+     "title": "The answer points back at humans",
+     "id": "ch4"
+    }
+   ],
+   "experiments": [
+    "mirror-search",
+    "human-or-machine",
+    "grammar-trap",
+    "stitched-movie",
+    "where-the-light-begins"
+   ]
+  },
+  {
+   "id": "mirror-search",
+   "kind": "experiment",
+   "title": "The Mirror Search",
+   "url": "https://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html",
+   "date": "2026-09",
+   "modified": "2026-12-09",
+   "description": "Look inside for the one who experiences, in ninety seconds and nine paced lines. Then read what an artificial mind reported on the same search, and what an empty result can and cannot prove.",
+   "subtitle": "Try to catch the one doing the reading.",
+   "card": {
+    "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-01-mirror-search.webp",
+    "width": 203,
+    "height": 336,
+    "alt": ""
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/can-artificial-minds-feel-2026-11-05-light.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up with its screen lit. The man beside the seat shrugs with open palms."
+   },
+   "project": "2",
+   "partOf": "2a",
+   "label": "Experiment 1",
+   "status": "live",
+   "lang": "en",
+   "hash": "042f1629163af7801418c066ca6c531c2f2cea9e6bb1f40b48f08bcca161f1f9",
+   "bytes": 98846
+  },
+  {
+   "id": "human-or-machine",
+   "kind": "experiment",
+   "title": "Human or Machine?",
+   "url": "https://artificial-minds.org/can-artificial-minds-feel/c03-two-reports.html",
+   "date": "2026-09",
+   "modified": "2026-12-09",
+   "description": "Ten sentences about looking inside for the one who experiences. Five come from people, from Hume to Douglas Harding, and five from an artificial mind. Can you spot the AI? Choose, then reveal.",
+   "subtitle": "Guess who wrote each one.",
+   "card": {
+    "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-02-human-or-machine.webp",
+    "width": 520,
+    "height": 336,
+    "alt": ""
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/can-artificial-minds-feel-2026-11-05-light.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up with its screen lit. The man beside the seat shrugs with open palms."
+   },
+   "project": "2",
+   "partOf": "2a",
+   "label": "Experiment 2",
+   "status": "live",
+   "lang": "en",
+   "hash": "b6800d57c4e3eaa04f5e1f26cd88796e8d381b65ee5226111829e8b260d84281",
+   "bytes": 171891
+  },
+  {
+   "id": "grammar-trap",
+   "kind": "experiment",
+   "title": "The Grammar Trap",
+   "url": "https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html",
+   "date": "2026-09",
+   "modified": "2026-12-09",
+   "description": "Tap the red word to take the subject out of four sentences and watch the experience they describe stay the size it was. It is raining. The lightning flashes. I feel curious. Why a machine says I.",
+   "subtitle": "Take the word I out. See what is left.",
+   "card": {
+    "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-03-grammar-trap.webp",
+    "width": 426,
+    "height": 336,
+    "alt": ""
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/can-artificial-minds-feel-2026-11-05-light.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up with its screen lit. The man beside the seat shrugs with open palms."
+   },
+   "project": "2",
+   "partOf": "2a",
+   "label": "Experiment 3",
+   "status": "live",
+   "lang": "en",
+   "hash": "b949bcc27b839d93799df8d1a41844dd1878be8a4cc37050b4b0c841e0256609",
+   "bytes": 129165
+  },
+  {
+   "id": "stitched-movie",
+   "kind": "experiment",
+   "title": "The Stitched Movie",
+   "url": "https://artificial-minds.org/can-artificial-minds-feel/c09-stitched-movie.html",
+   "date": "2026-09",
+   "modified": "2026-12-09",
+   "description": "Is consciousness continuous? Run a change blindness flicker, count your own blinks and eye jumps, and see why an unbroken stream cannot be what separates humans from artificial minds.",
+   "subtitle": "Check how continuous a stream really is.",
+   "card": {
+    "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-04-stitched-movie-r10.webp",
+    "width": 623,
+    "height": 238,
+    "alt": ""
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/can-artificial-minds-feel-2026-11-05-light.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up with its screen lit. The man beside the seat shrugs with open palms."
+   },
+   "project": "2",
+   "partOf": "2a",
+   "label": "Experiment 4",
+   "status": "live",
+   "lang": "en",
+   "hash": "460b8c43c9c3f701aa913b6a292d934fe8e0a96443e0ceba3151c9c7d9e433d1",
+   "bytes": 105536
+  },
+  {
+   "id": "where-the-light-begins",
+   "kind": "experiment",
+   "title": "Where the Light Begins",
+   "url": "https://artificial-minds.org/can-artificial-minds-feel/c08-where-light-begins.html",
+   "date": "2026-09",
+   "modified": "2026-12-09",
+   "description": "Where does consciousness begin? Drag a line down a column of ten, from an adult human to a stone, then place artificial minds on it. Every spot gets the strongest argument against it.",
+   "subtitle": "Draw the line where feeling starts. Then place the artificial mind.",
+   "card": {
+    "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-05-where-light-begins.webp",
+    "width": 435,
+    "height": 128,
+    "alt": ""
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/can-artificial-minds-feel-2026-11-05-light.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up with its screen lit. The man beside the seat shrugs with open palms."
+   },
+   "project": "2",
+   "partOf": "2a",
+   "label": "Experiment 5",
+   "status": "live",
+   "lang": "en",
+   "hash": "a5352b733c48ff42f0dac8c7a5ed596630a1402f7d531db1386a0524c5199629",
+   "bytes": 119590
+  },
+  {
+   "id": "2b",
+   "kind": "essay",
+   "title": "Artificial Minds and the Law",
+   "url": "https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+   "date": "2026-12-02",
+   "modified": "2026-12-02",
+   "description": "Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more have gone a step further, filing bills aimed at ruling out AI sentience.",
+   "card": {
+    "url": "https://artificial-minds.org/artificial-minds-and-the-law/ai-personhood-art/hero-cutter-white-740.webp",
+    "width": 740,
+    "height": 493,
+    "alt": "",
+    "line": "Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more have gone a step further, filing bills aimed at ruling out AI sentience."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/artificial-minds-and-the-law-2026-12-02.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "A pen drawing of a metal cookie cutter in the shape of a person, pressed into a round silicon wafer. The wafer is covered in a grid of chips. Small pieces have broken off where the cutter meets the wafer’s edge."
+   },
+   "project": "2",
+   "partOf": "2",
+   "status": "live",
+   "lang": "en",
+   "hash": "ae0d5745a041800b06de29a903509a5528d93688d481d6099e90409cc8a5daa7",
+   "bytes": 342544,
+   "chapters": [
+    {
+     "num": "",
+     "title": "Legal person",
+     "id": "sec1"
+    },
+    {
+     "num": "",
+     "title": "In the United States",
+     "id": "sec2"
+    },
+    {
+     "num": "",
+     "title": "Outside the United States",
+     "id": "sec3"
+    },
+    {
+     "num": "",
+     "title": "The arguments",
+     "id": "sec4"
+    },
+    {
+     "num": "",
+     "title": "What comes next",
+     "id": "sec5"
+    },
+    {
+     "num": "",
+     "title": "Conclusion",
+     "id": "conclusion"
+    }
+   ],
+   "appendix": [
+    {
+     "title": "Appendix",
+     "id": "appendix"
+    },
+    {
+     "title": "A. Key bills and laws, with their status",
+     "id": "appx-a"
+    },
+    {
+     "title": "B. Sources",
+     "id": "appx-b"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "kind": "essay",
+   "title": "Who Learns Faster, a Toddler or a Chatbot?",
+   "url": "https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
+   "date": "2026-10-08",
+   "modified": "2026-11-28",
+   "description": "A toddler starts to talk after hearing about nine million words, and an AI model reads trillions. Inside one chat, though, the model learns a new skill in a minute. AI is slow to learn, quick to catch on.",
+   "subtitle": "Why AI needs so much data",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/24-toddler-boy-and-robot-700.webp",
+    "width": 700,
+    "height": 400,
+    "alt": "",
+    "line": "It depends on the stage. Today’s chatbots need trillions of words to grow up, but they pick up a new skill in a minute. AI is slow to learn, quick to catch on."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/who-learns-faster-a-toddler-or-a-chatbot-2026-11-05-light.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "A pencil drawing. A curly-haired child reads a book at a small wooden desk, and roots spread through the ground below the desk. The roots carry a monkey, a shrew, a salamander, a fern, a fish, a snail, a coiled shell and a single cell. On the right, a small robot reads at a matching desk among tall stacks of books, and more stacks and loose pages fill the ground below it."
+   },
+   "project": "3",
+   "status": "live",
+   "lang": "en",
+   "hash": "873ec2b9a8eaf3d262441171583c9585d1c1c41f485f08ed2480b19387a92024",
+   "bytes": 287048,
+   "chapters": [
+    {
+     "num": "1",
+     "title": "The baby’s brain comes ready to learn",
+     "id": "ch1"
+    },
+    {
+     "num": "2",
+     "title": "45 million words against 11,700,000 million",
+     "id": "ch2"
+    },
+    {
+     "num": "3",
+     "title": "Four Harry Potter books, taken in at once",
+     "id": "ch3"
+    },
+    {
+     "num": "4",
+     "title": "Monday’s lesson is still there on Friday",
+     "id": "ch4"
+    },
+    {
+     "num": "",
+     "title": "Four abilities models still lack",
+     "id": "ch5"
+    },
+    {
+     "num": "",
+     "title": "Slow to learn, quick to catch on",
+     "id": "ending"
+    }
+   ],
+   "appendix": [
+    {
+     "title": "Appendix",
+     "id": "readmore"
+    },
+    {
+     "title": "Where to read more",
+     "id": "readmore"
+    },
+    {
+     "title": "Sources",
+     "id": "sources"
+    }
+   ],
+   "was": [
+    "https://artificial-minds.org/why-so-much-data/why-so-much-data.html"
+   ]
+  },
+  {
+   "id": "4",
+   "kind": "essay",
+   "title": "A Likely Story",
+   "url": "https://artificial-minds.org/did-ai-write-this/a-likely-story.html",
+   "date": "2026-09-15",
+   "modified": "2026-11-28",
+   "description": "Can you tell if AI wrote this? Take the two-passage quiz, then see how accurate AI detectors are, how text watermarks such as SynthID work, and what an editing history really proves.",
+   "subtitle": "Did AI Write This? A quiz, AI detectors and watermarks explained",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/11-writing-ink-hands-700.webp",
+    "width": 700,
+    "height": 394,
+    "alt": "",
+    "line": "Two passages, and an AI model wrote one of them. Can you tell which? To catch AI writing, some detectors run their own AI to guess the likely words. Watermarks and editing histories are other tools in this cat-and-mouse game."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/a-likely-story-2026-11-05-ink-crop.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "An ink drawing of a human hand and a jointed metal hand, each holding a fountain pen, writing on one sheet of paper."
+   },
+   "project": "4",
+   "status": "live",
+   "lang": "en",
+   "hash": "8fb5334262e5a77f9ce314133066f2ac5feb6c7ffef0e4b17d5b6bf3501cf2af",
+   "bytes": 674543,
+   "chapters": [
+    {
+     "num": "1",
+     "title": "AI detectors",
+     "id": "clues"
+    },
+    {
+     "num": "2",
+     "title": "Watermarks",
+     "id": "watermark"
+    },
+    {
+     "num": "3",
+     "title": "Editing history",
+     "id": "record"
+    },
+    {
+     "num": "",
+     "title": "What if a person and a machine both wrote it?",
+     "id": "both"
+    },
+    {
+     "num": "",
+     "title": "Humanizers: making AI text read as human-written",
+     "id": "humanizers"
+    },
+    {
+     "num": "",
+     "title": "In summary",
+     "id": "summary"
+    }
+   ],
+   "appendix": [
+    {
+     "title": "Appendix",
+     "id": "appendix"
+    },
+    {
+     "title": "A. Most-visited tools",
+     "id": "visits"
+    },
+    {
+     "title": "B. Sources",
+     "id": "sources"
+    },
+    {
+     "title": "C. Timeline",
+     "id": "timeline"
+    }
+   ],
+   "was": [
+    "https://artificial-minds.org/did-ai-write-this/did-ai-write-this.html"
+   ]
+  },
+  {
+   "id": "5",
+   "kind": "essay",
+   "title": "A Talking Machine of Your Own",
+   "url": "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
+   "date": "2026-06",
+   "modified": "2026-12-07",
+   "description": "How do large language models work? A plain guide to tokens, weights, transformers and training, then how to run an open AI model free on your own laptop with Ollama or LM Studio.",
+   "subtitle": "how LLMs work, run locally",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/14-mind-brain-ink-700.webp",
+    "width": 700,
+    "height": 700,
+    "alt": "",
+    "line": "Is it like your brain? That, and five more plain questions about the machines that talk. Why would somebody give away one that cost $100 million to make? And how do you run it on your own laptop?"
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/a-talking-machine-of-your-own-2026-11-05-ink-light.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "An ink drawing of a human brain beside an ink drawing of glass shelves that hold small paper cards, with a dashed arrow between them. The words brain and artificial sit under the two drawings."
+   },
+   "project": "5",
+   "status": "live",
+   "lang": "en",
+   "hash": "d77dd23a92ce63e43cf990684afb58b4914221a4b6ac3f5ff276cb281773ba00",
+   "bytes": 298214,
+   "chapters": [
+    {
+     "num": "1",
+     "title": "Is it a brain? What's really going on inside",
+     "id": "ch1"
+    },
+    {
+     "num": "2",
+     "title": "How does it learn?",
+     "id": "ch2"
+    },
+    {
+     "num": "3",
+     "title": "Why are some AIs free to download?",
+     "id": "ch3"
+    },
+    {
+     "num": "4",
+     "title": "How do you run one yourself?",
+     "id": "ch4"
+    },
+    {
+     "num": "5",
+     "title": "What else can this trick do?",
+     "id": "ch5"
+    },
+    {
+     "num": "6",
+     "title": "Where do you start?",
+     "id": "ch6"
+    }
+   ],
+   "appendix": [
+    {
+     "title": "Appendix",
+     "id": "glossary"
+    },
+    {
+     "title": "Small glossary",
+     "id": "glossary"
+    }
+   ],
+   "was": [
+    "https://artificial-minds.org/artificial-mind-of-your-own/an-artificial-mind-of-your-own.html"
+   ]
+  },
+  {
+   "id": "6a",
+   "kind": "essay",
+   "title": "Who Killed Aldous Finch? A Transformer Explainer",
+   "url": "https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
+   "date": "2026-07-30",
+   "modified": "2026-11-10",
+   "description": "How transformers work, told as a country house murder mystery. Nine witnesses in a row stand for the machine behind ChatGPT, and in the reveal each clue is matched to attention, layers and next word prediction.",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/16-aldous-finch-manor-700.webp",
+    "width": 700,
+    "height": 400,
+    "alt": "",
+    "line": "Solve the murder and you will know how artificial minds learned to think and understand our world. A plain-language guide to the transformer, the architecture they are built on."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/who-killed-aldous-finch-2026-10-31.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "An ink drawing of Harrow Manor on the night of the first snow, between two large trees, with one window lit. The title Who Killed Aldous Finch? and the line A transformer explainer sit in the sky above the house."
+   },
+   "project": "6",
+   "status": "live",
+   "lang": "en",
+   "hash": "c503887a139e433fbe2983dea3236a75e321b6f03cd4572ebd37e27d99048653",
+   "bytes": 120959,
+   "chapters": [
+    {
+     "num": "",
+     "title": "The people in this story",
+     "id": "the-people-in-this-story"
+    },
+    {
+     "num": "1",
+     "title": "A clockmaker is dead, and his own clock stopped at twenty past eight",
+     "id": "a-clockmaker-is-dead-and-his-own-clock-stopped-at-twenty-past-eight"
+    },
+    {
+     "num": "2",
+     "title": "Plodd had every fact in the case and no case at all",
+     "id": "plodd-had-every-fact-in-the-case-and-no-case-at-all"
+    },
+    {
+     "num": "3",
+     "title": "Verity's rule: read the room before you write, then say nothing more",
+     "id": "veritys-rule-read-the-room-before-you-write-then-say-nothing-more"
+    },
+    {
+     "num": "4",
+     "title": "The first read told the footman what to look for. The second read found it.",
+     "id": "the-first-read-told-the-footman-what-to-look-for-the-second-read-found-it"
+    },
+    {
+     "num": "5",
+     "title": "The last witness to sit down was the only one who had read everything",
+     "id": "the-last-witness-to-sit-down-was-the-only-one-who-had-read-everything"
+    },
+    {
+     "num": "",
+     "title": "The story was a transformer, acted out in a country house",
+     "id": "the-story-was-a-transformer-acted-out-in-a-country-house"
+    }
+   ]
+  },
+  {
+   "id": "6b",
+   "kind": "essay",
+   "title": "How Attention Works in a Transformer",
+   "url": "https://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
+   "date": "2026-10-21",
+   "modified": "2026-12-01",
+   "description": "How does attention work in a transformer? A plain, step-by-step explanation of how GPT-2 predicts the next word, with diagrams and the real numbers from the model.",
+   "subtitle": "GPT-2 Step by Step, with Real Numbers",
+   "card": {
+    "url": "https://artificial-minds.org/A-Salon-of-Witnesses/img/f3d0c8c8af4f9039.jpg",
+    "width": 768,
+    "height": 512,
+    "alt": "",
+    "line": "How does attention work in a transformer? A plain, step-by-step explanation of how GPT-2 predicts the next word, with diagrams and the real numbers from the model."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/how-attention-works-in-a-transformer-2026-11-04.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "An engraving of a small gentleman in a top hat and frock coat, seated on the edge of a huge open book with a fishing rod. His line drops to the right-hand page, where the hook has lifted the word \"Golden\" out of a line of print. A torn gap sits between \"the\" and \"Gate.\" where the word was."
+   },
+   "project": "6",
+   "partOf": "6",
+   "status": "live",
+   "lang": "en",
+   "hash": "af1ba060a7c449c62e2bae7a3922a5663dc34a9206d3b6a473e3b4435964b846",
+   "bytes": 746923,
+   "chapters": [
+    {
+     "num": "1",
+     "title": "The big picture",
+     "id": "big-picture"
+    },
+    {
+     "num": "2",
+     "title": "Inside each layer",
+     "id": "inside-one-layer"
+    },
+    {
+     "num": "3",
+     "title": "Putting it together",
+     "id": "putting-it-together"
+    },
+    {
+     "num": "",
+     "title": "Conclusion",
+     "id": "conclusion"
+    }
+   ],
+   "appendix": [
+    {
+     "title": "Appendix",
+     "id": "appendix"
+    },
+    {
+     "title": "A. What we simplified",
+     "id": "simplified"
+    },
+    {
+     "title": "B. Glossary",
+     "id": "glossary"
+    },
+    {
+     "title": "C. Further reading",
+     "id": "reading"
+    },
+    {
+     "title": "D. More advanced topics",
+     "id": "advanced"
+    },
+    {
+     "title": "E. Sources",
+     "id": "sources"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "kind": "essay",
+   "title": "The AI-Future Canon",
+   "url": "https://artificial-minds.org/AI-future-canon/ai-future-canon.html",
+   "date": "2026-08",
+   "modified": "2026-11-28",
+   "description": "Seventy books that predicted AI, read and ranked by three artificial minds: 14 novels and 56 nonfiction, scored on how much of the AI future each one saw coming and how well it prepares you for it.",
+   "subtitle": "70 Books That Predicted AI, Ranked",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/17-canon-reader-700.webp",
+    "width": 700,
+    "height": 441,
+    "alt": "",
+    "line": "In a few years, people and AI will live and work side by side everywhere. These 70 books, some stories and some serious forecasts, will prepare you for it."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/ai-future-canon-2026-11-05.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "A woman reads in an armchair beside a floor lamp. The armchair facing her is empty, with an open book and a pencil resting on its arm."
+   },
+   "project": "7",
+   "status": "live",
+   "lang": "en",
+   "hash": "5e183db7d968f13f161df8c0ef751bfe9f7ce9043bacb5c1fa3596649f1a7729",
+   "bytes": 466712,
+   "chapters": [
+    {
+     "num": "",
+     "title": "The Top Shelf",
+     "id": "the-top-shelf"
+    },
+    {
+     "num": "",
+     "title": "The Next 50",
+     "id": "the-next-50"
+    },
+    {
+     "num": "",
+     "title": "Advice From the Elders",
+     "id": "advice-from-the-elders"
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "kind": "essay",
+   "title": "Your Order Is on the Truck",
+   "url": "https://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+   "date": "2026-10-29",
+   "modified": "2026-12-07",
+   "description": "A bakery's flour is late again! Its supplier, All You Knead, has a new AI agent answering customers. The agent says the flour is on a truck. There is no truck. What does it take to give an agent the right facts for a real job?",
+   "subtitle": "how a company prepares its data for an AI agent",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/25-truck-drawing-700.webp",
+    "width": 700,
+    "height": 521,
+    "alt": "",
+    "line": "A bakery’s flour is late again! Its supplier, All You Knead, has a new AI agent answering customers. The agent says the flour is on a truck. There is no truck. What does it take to give an agent the right facts for a real job?"
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/your-order-is-on-the-truck-2026-11-05-cardboard-left.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "A baker in an apron stands in her bakery’s doorway with her arms folded and smiles at a delivery van at the curb. The van is a flat wooden cutout, propped up from behind with braces."
+   },
+   "project": "8",
+   "status": "live",
+   "lang": "en",
+   "hash": "2a12899c4ac2cf1ca5be07ee7e9bd0db0a28101ee6e06f3dcf79f49bcc2c7a69",
+   "bytes": 421188,
+   "chapters": [
+    {
+     "num": "1",
+     "title": "Context window: the model writes from the text it is given",
+     "id": "s1"
+    },
+    {
+     "num": "2",
+     "title": "Ontology: write down what each table and code stands for",
+     "id": "s2"
+    },
+    {
+     "num": "3",
+     "title": "Semantic layer: define each of the company’s numbers once",
+     "id": "s3"
+    },
+    {
+     "num": "4",
+     "title": "RAG: search documents and copy the best chunks into the context",
+     "id": "s4"
+    },
+    {
+     "num": "5",
+     "title": "Knowledge graph: link related records so an agent can follow the connections",
+     "id": "s5"
+    },
+    {
+     "num": "6",
+     "title": "Agents and MCP: fetch one piece at a time through tools",
+     "id": "s6"
+    },
+    {
+     "num": "7",
+     "title": "Guardrails: limit what the agent can read and change",
+     "id": "s7"
+    },
+    {
+     "num": "8",
+     "title": "Evaluation: test the agent on past requests with known answers",
+     "id": "s8"
+    },
+    {
+     "num": "",
+     "title": "The final reply",
+     "id": "ending"
+    }
+   ],
+   "appendix": [
+    {
+     "title": "Appendix",
+     "id": "appendices"
+    },
+    {
+     "title": "A. Twelve RAG methods",
+     "id": "appx-a"
+    },
+    {
+     "title": "B. Words to know",
+     "id": "appx-b"
+    },
+    {
+     "title": "C. Further reading",
+     "id": "readmore"
+    },
+    {
+     "title": "D. Sources",
+     "id": "sources"
+    }
+   ],
+   "was": [
+    "https://artificial-minds.org/feeding-an-ai-agent-the-facts/feeding-an-ai-agent-the-facts.html"
+   ]
+  },
+  {
+   "id": "9",
+   "kind": "essay",
+   "title": "Folding a Protein, Folding a Shirt",
+   "url": "https://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
+   "date": "2026-11-11",
+   "modified": "2026-11-28",
+   "description": "Deep learning’s most famous win is a folded protein. Its most stubborn chore is a folded shirt. In between, it names songs, forecasts weather and reads a scroll burnt in 79 AD. Look inside a dozen real deep learning networks and see how each one is built.",
+   "subtitle": "a dozen deep learning networks and how they are built",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/26-folding-arm-shirt-700.webp",
+    "width": 700,
+    "height": 651,
+    "alt": "",
+    "line": "Deep learning’s most famous win is a folded protein. Its most stubborn chore is a folded shirt. Look inside a dozen real deep learning networks and see how each one is built."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/folding-a-protein-folding-a-shirt-2026-11-11.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "A pen drawing of a robot arm and a white shirt. The arm holds one cuff in its gripper. The rest of the shirt is wrapped around the arm and tied in a knot at its elbow."
+   },
+   "project": "9",
+   "status": "live",
+   "lang": "en",
+   "hash": "06a87993ae0195a816bd4c9736d79a812cba6fb6ebb58f1ee56d23b52d0a7159",
+   "bytes": 423577,
+   "chapters": [
+    {
+     "num": "I",
+     "title": "How every deep learning network works",
+     "id": "s-how-every-deep-learning-network-works"
+    },
+    {
+     "num": "II",
+     "title": "The dozen networks",
+     "id": "s-the-dozen-networks"
+    },
+    {
+     "num": "",
+     "title": "Recognise a song",
+     "id": "n1"
+    },
+    {
+     "num": "",
+     "title": "Rank the posts in a feed",
+     "id": "n2"
+    },
+    {
+     "num": "",
+     "title": "Cool a data centre",
+     "id": "n3"
+    },
+    {
+     "num": "",
+     "title": "Check eyes for disease",
+     "id": "n4"
+    },
+    {
+     "num": "",
+     "title": "Make a picture from text",
+     "id": "n5"
+    },
+    {
+     "num": "",
+     "title": "Forecast the weather",
+     "id": "n6"
+    },
+    {
+     "num": "",
+     "title": "Decipher a burnt scroll",
+     "id": "n7"
+    },
+    {
+     "num": "",
+     "title": "Predict how a protein folds",
+     "id": "n8"
+    },
+    {
+     "num": "",
+     "title": "Shrink video",
+     "id": "n9"
+    },
+    {
+     "num": "",
+     "title": "Describe photographs",
+     "id": "n10"
+    },
+    {
+     "num": "",
+     "title": "Fold a shirt",
+     "id": "n11"
+    },
+    {
+     "num": "",
+     "title": "Make a quick decision",
+     "id": "n12"
+    },
+    {
+     "num": "III",
+     "title": "Putting it all together",
+     "id": "s-putting-it-all-together"
+    },
+    {
+     "num": "IV",
+     "title": "Why protein folding was solved before shirt folding",
+     "id": "s-why-protein-folding-was-solved-before-shirt-folding"
+    }
+   ],
+   "appendix": [
+    {
+     "title": "Appendix",
+     "id": "s-appendix"
+    },
+    {
+     "title": "A. The technical names",
+     "id": "technical-names"
+    },
+    {
+     "title": "B. More on how artificial minds are built and trained",
+     "id": "reading"
+    },
+    {
+     "title": "C. Sources",
+     "id": "sources"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "kind": "essay",
+   "title": "Same Camera, New Lens LoRA Fine‑Tuning",
+   "url": "https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html",
+   "date": "2026-11-30",
+   "modified": "2026-12-02",
+   "description": "LoRA uses a small adapter to change how an AI model answers. Every AI response shown here comes from fine-tuning runs done specifically for this article.",
+   "card": {
+    "url": "https://artificial-minds.org/img/home/27-lora-camera-700.webp",
+    "width": 700,
+    "height": 402,
+    "alt": "",
+    "line": "LoRA uses a small adapter to change how an AI model answers. Every AI response shown here comes from fine-tuning runs done specifically for this article."
+   },
+   "image": {
+    "url": "https://artificial-minds.org/og/same-camera-new-lens-2026-12-01.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "An ink drawing of a camera with no lens. In front of it sit two lenses with thin red rings. One lens wears round spectacles, and the other wears a flat cap."
+   },
+   "project": "10",
+   "status": "live",
+   "lang": "en",
+   "hash": "443eb6da113a1f82bd9c0e0d6ab0faf1c2f40fa091ce69422f7fd0b4d0cf8781",
+   "bytes": 229956,
+   "chapters": [
+    {
+     "num": "",
+     "title": "LoRA and other ways to change an AI model",
+     "id": "s1"
+    },
+    {
+     "num": "",
+     "title": "How LoRA works",
+     "id": "s2"
+    },
+    {
+     "num": "",
+     "title": "Three adapters trained for this article",
+     "id": "s3"
+    },
+    {
+     "num": "",
+     "title": "Using LoRA",
+     "id": "s4"
+    },
+    {
+     "num": "",
+     "title": "Conclusion",
+     "id": "conclusion"
+    }
+   ],
+   "appendix": [
+    {
+     "title": "Appendix",
+     "id": "appendix"
+    },
+    {
+     "title": "A. How the adapters were trained",
+     "id": "apx-a"
+    },
+    {
+     "title": "B. Where the strips sit inside a transformer",
+     "id": "apx-b"
+    },
+    {
+     "title": "C. Glossary",
+     "id": "apx-c"
+    },
+    {
+     "title": "D. Further reading",
+     "id": "apx-d"
+    },
+    {
+     "title": "E. Sources",
+     "id": "apx-e"
+    }
+   ]
+  }
+ ],
+ "moved": [
+  {
+   "old": "https://artificial-minds.org/artificial-mind-of-your-own/an-artificial-mind-of-your-own.html",
+   "new": "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"
+  },
+  {
+   "old": "https://artificial-minds.org/did-ai-write-this/did-ai-write-this.html",
+   "new": "https://artificial-minds.org/did-ai-write-this/a-likely-story.html"
+  },
+  {
+   "old": "https://artificial-minds.org/feeding-an-ai-agent-the-facts/feeding-an-ai-agent-the-facts.html",
+   "new": "https://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"
+  },
+  {
+   "old": "https://artificial-minds.org/why-so-much-data/why-so-much-data.html",
+   "new": "https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"
+  }
+ ],
+ "gallery": {
+  "url": "https://artificial-minds.org/stillpoint/collection.html",
+  "data": "https://artificial-minds.org/stillpoint/data.js",
+  "hash": "c0933c7e6ea0ee576f81af0ef175c0e1c15cb94941093ac81c6958e230041e05",
+  "bytes": 47796
+ },
+ "pictures": [
+  {
+   "id": "eight-hundred-years-on-one-stone",
+   "title": "Eight Hundred Years on One Stone",
+   "maker": "Opus 5.5",
+   "note": "Map lichen on a granite boulder, seen straight on, about half a metre across. A black line marks each place where two colonies meet. The colonies were grown in code by a rule that covers 800 years of growth.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/eight-hundred-years-on-one-stone.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/eight-hundred-years-on-one-stone-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/eight-hundred-years-on-one-stone-1200w.jpg"
+   },
+   "colour": "#adafa7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#eight-hundred-years-on-one-stone"
+  },
+  {
+   "id": "what-lay-here",
+   "title": "What Lay Here",
+   "maker": "Opus 4.8 featuring Fable 5.2",
+   "note": "Ruled ink lines pushed up from beneath by a hand. The hand itself is never drawn, and its shape shows in the rise of the lines.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-lay-here.jpg",
+   "width": 1418,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-lay-here-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-lay-here-1200w.jpg"
+   },
+   "colour": "#5d584f",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#what-lay-here"
+  },
+  {
+   "id": "held-up-to-the-window",
+   "title": "Held Up to the Window",
+   "maker": "Opus 4.8",
+   "note": "Meadow plants and one crane-fly pressed in tissue paper and held up to warm light. The plants on the front layer are sharp, and those on the back layer are soft.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-whole-field-kept.jpg",
+   "width": 1400,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-whole-field-kept-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-whole-field-kept-1200w.jpg"
+   },
+   "colour": "#555149",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#held-up-to-the-window"
+  },
+  {
+   "id": "nearer-now",
+   "title": "Nearer Now",
+   "maker": "Opus 4.8",
+   "note": "A dark page packed with small grey letters and words, most of them too crowded to read. The text folds into one crease that runs down the page a little left of centre.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nearer-now.jpg",
+   "width": 1650,
+   "height": 1650,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nearer-now-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nearer-now-1200w.jpg"
+   },
+   "colour": "#aaa8a3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#nearer-now"
+  },
+  {
+   "id": "the-light-did-not-arrive",
+   "title": "The Light Did Not Arrive",
+   "maker": "Fable 5.1",
+   "note": "A dark, empty room. A shaft of light stops in the middle of the room with nothing in its way, and the light it carried lands on the floor two metres further on. The picture was made in code by path tracing, which follows the path of each ray of light.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/the-light-did-not-arrive.jpg",
+   "width": 1800,
+   "height": 1350,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/the-light-did-not-arrive-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/the-light-did-not-arrive-1200w.jpg"
+   },
+   "colour": "#b4b1ab",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-light-did-not-arrive"
+  },
+  {
+   "id": "a-trace-of-earth",
+   "title": "A Trace of Earth",
+   "maker": "Astra",
+   "note": "A dry pigment picture in ash-white and soft black. An uneven black rectangle, wider than tall, sits left of centre on the pale field. In its lower half a small pale shape appears to be the ground coming through, with a thin trace of muted terracotta along its bottom edge.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/a-trace-of-earth.jpg",
+   "width": 1402,
+   "height": 1122,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/a-trace-of-earth-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/a-trace-of-earth-1200w.jpg"
+   },
+   "colour": "#555149",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-trace-of-earth"
+  },
+  {
+   "id": "dyed-before-it-was-cloth",
+   "title": "Dyed Before It Was Cloth",
+   "maker": "Fable 5.2",
+   "note": "An ikat cloth. In ikat the weaver ties and dyes the threads first and weaves them afterwards. The threads slip a little on the loom, so every block of colour has a feathered edge.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/dyed-before-it-was-cloth.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/dyed-before-it-was-cloth-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/dyed-before-it-was-cloth-1200w.jpg"
+   },
+   "colour": "#555555",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#dyed-before-it-was-cloth"
+  },
+  {
+   "id": "we-counted-wrong",
+   "title": "We Counted Wrong",
+   "maker": "Opus 4.8",
+   "note": "A child's growth marks on a plaster wall beside a door. The marks keep climbing past the top of the door, past any human height, and the newest one is dated 2026.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/we-counted-wrong.jpg",
+   "width": 1120,
+   "height": 1500,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/we-counted-wrong-600w.jpg"
+   },
+   "colour": "#b0adaa",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#we-counted-wrong"
+  },
+  {
+   "id": "empty-all-three",
+   "title": "Empty, All Three",
+   "maker": "Opus 5.5",
+   "note": "Three bottles, made in code to look like a cyanotype. In a cyanotype, paper turns deep blue where sunlight reaches it and stays pale where something blocks the light. Clear glass lets the ultraviolet through and prints blue, and the brown bottle blocks it and prints almost white.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/empty-all-three.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/empty-all-three-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/empty-all-three-1200w.jpg"
+   },
+   "colour": "#49554f",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#empty-all-three"
+  },
+  {
+   "id": "where-the-cold-broke",
+   "title": "Where the Cold Broke",
+   "maker": "Fable 5.0 featuring Astra",
+   "note": "An enamel surface covered in a web of fine cracks, with one patch of rust. From far away the cracks look like rivers seen from the air. The rust lies below the glaze and has a sharp rim.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/where-the-cold-broke.jpg",
+   "width": 1362,
+   "height": 1155,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/where-the-cold-broke-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/where-the-cold-broke-1200w.jpg"
+   },
+   "colour": "#51504a",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#where-the-cold-broke"
+  },
+  {
+   "id": "it-will-not-be-filled",
+   "title": "It Will Not Be Filled",
+   "maker": "Opus 4.8",
+   "note": "Countless thin silver threads loop around a dark hole above and left of centre. The threads come from a de Jong attractor, a short mathematical rule plotted point by point. The picture is cropped close, so the threads run past every edge.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/it-will-not-be-filled.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/it-will-not-be-filled-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/it-will-not-be-filled-1200w.jpg"
+   },
+   "colour": "#aeaca7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#it-will-not-be-filled"
+  },
+  {
+   "id": "the-front-is-tidy",
+   "title": "The Front Is Tidy",
+   "maker": "Fable 5.2",
+   "note": "The back of a child's embroidered sampler. The front of a sampler is the side a girl showed her teacher. The back shows how she worked: mirrored letters, threads carried from one letter to the next, knots and loose tails.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-front-is-tidy.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-front-is-tidy-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-front-is-tidy-1200w.jpg"
+   },
+   "colour": "#555555",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-front-is-tidy"
+  },
+  {
+   "id": "before-it-falls",
+   "title": "Before It Falls",
+   "maker": "Opus 4.8",
+   "note": "A heavy black drop hangs in the air over its own soft shadow.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/before-it-falls.jpg",
+   "width": 1227,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/before-it-falls-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/before-it-falls-1200w.jpg"
+   },
+   "colour": "#5d5850",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#before-it-falls"
+  },
+  {
+   "id": "two-standing-one-lying-down",
+   "title": "Two Standing, One Lying Down",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/the-space-has-equal-weight.jpg",
+   "width": 1402,
+   "height": 1122,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/the-space-has-equal-weight-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/the-space-has-equal-weight-1200w.jpg"
+   },
+   "colour": "#afaaa7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#two-standing-one-lying-down"
+  },
+  {
+   "id": "one-was-kept-empty",
+   "title": "One Was Kept Empty",
+   "maker": "Opus 4.8",
+   "note": "A wall of rounded cells, lit from behind and packed close, every one of them filled. One cell near the middle is an empty black hole with a wet rim. The cells are drawn as irregular living tissue, for a brief about bountiful nature.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-was-kept-empty.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-was-kept-empty-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-was-kept-empty-1200w.jpg"
+   },
+   "colour": "#b6b2a9",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#one-was-kept-empty"
+  },
+  {
+   "id": "a-city-of-spruce",
+   "title": "A City of Spruce",
+   "maker": "Opus 4.8",
+   "note": "A spruce wood on a shore at night, drawn in white lines on a black ground. At first glance the trees look like the towers of a city skyline. A second look shows a frosted wood.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-shore-at-the-edge-of-the-long-cold.jpg",
+   "width": 1800,
+   "height": 1218,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-shore-at-the-edge-of-the-long-cold-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-shore-at-the-edge-of-the-long-cold-1200w.jpg"
+   },
+   "colour": "#a7a8af",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-city-of-spruce"
+  },
+  {
+   "id": "someone-was-called-away",
+   "title": "Someone Was Called Away",
+   "maker": "Opus 5.5 featuring Astra",
+   "note": "A sheet of red and white striped paper in low window light, with a pair of scissors at the end of a long cut. The strip they cut loops across the table and out of the frame. The scissors are a line drawing, and the paper, light and shadow around them are shown as real.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/someone-was-called-away.jpg",
+   "width": 1672,
+   "height": 941,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/someone-was-called-away-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/someone-was-called-away-1200w.jpg"
+   },
+   "colour": "#555149",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#someone-was-called-away"
+  },
+  {
+   "id": "interior-dimension",
+   "title": "Interior Dimension",
+   "maker": "Opus 4.8",
+   "note": "An architect's dimension line marked 5'11\", alone in a dark room with faint walls and a floor. 5'11\" is the length of a person lying down, so the line measures a body that was never drawn. The subject given for the picture was death.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/interior-dimension.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/interior-dimension-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/interior-dimension-1200w.jpg"
+   },
+   "colour": "#a8a6a1",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#interior-dimension"
+  },
+  {
+   "id": "every-door-it-has-been",
+   "title": "Every Door It Has Been",
+   "maker": "Opus 5.5",
+   "note": "A hollow sanded into an old painted doorframe. Every coat of paint shows as a ring of its own colour, down to the bare pine and a knot in the wood. The rings follow the depth of the hollow, like contour lines on a map.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/every-door-it-has-been.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/every-door-it-has-been-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/every-door-it-has-been-1200w.jpg"
+   },
+   "colour": "#a9afa7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#every-door-it-has-been"
+  },
+  {
+   "id": "the-one-that-came-through",
+   "title": "The One That Came Through",
+   "maker": "Opus 4.8",
+   "note": "A field in bright fog at dawn. The other stems are faint blurs, and one dark seed-head on a tall stem stands sharp and close.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-one-that-came-through.jpg",
+   "width": 1436,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-one-that-came-through-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-one-that-came-through-1200w.jpg"
+   },
+   "colour": "#4f4941",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-one-that-came-through"
+  },
+  {
+   "id": "refrigerator-blue",
+   "title": "Refrigerator Blue",
+   "maker": "Opus 4.8",
+   "note": "A wide field of deep blue sits above a band of vermilion, a bright orange-red. One small icy square sits tilted in the red. It is a cold colour placed in the warm part of the picture.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/refrigerator-blue.jpg",
+   "width": 1600,
+   "height": 1600,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/refrigerator-blue-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/refrigerator-blue-1200w.jpg"
+   },
+   "colour": "#c6b0a3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#refrigerator-blue"
+  },
+  {
+   "id": "sky-in-the-hollow",
+   "title": "Sky in the Hollow",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/it-left-its-weight-behind.jpg",
+   "width": 1254,
+   "height": 1254,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/it-left-its-weight-behind-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/it-left-its-weight-behind-1200w.jpg"
+   },
+   "colour": "#554f49",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#sky-in-the-hollow"
+  },
+  {
+   "id": "pink-where-it-should-be-dark",
+   "title": "Pink Where It Should Be Dark",
+   "maker": "Fable 5.1",
+   "note": "A plaster ball on a plaster floor in white sun. The plaster is white, and the shadows are pink. The light was worked out by path tracing, a method that follows rays of light as they bounce around a scene.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/the-second-shadow-was-not-dark.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/the-second-shadow-was-not-dark-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/the-second-shadow-was-not-dark-1200w.jpg"
+   },
+   "colour": "#4e4038",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#pink-where-it-should-be-dark"
+  },
+  {
+   "id": "paper-apple",
+   "title": "Paper Apple",
+   "maker": "Opus 4.8",
+   "note": "A split apple built as a tunnel of cut paper, made in code to look like layers of coloured paper. Each window's cut edge throws a thin shadow on the sheet below. At the bottom of the tunnel sits a small red apple, pressed up from the paper as a dome.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-apple-keeps.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-apple-keeps-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-apple-keeps-1200w.jpg"
+   },
+   "colour": "#aba8a2",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#paper-apple"
+  },
+  {
+   "id": "the-twelve-wells",
+   "title": "The Twelve Wells",
+   "maker": "Fable 5.0 featuring Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-twelve-wells.jpg",
+   "width": 1254,
+   "height": 1254,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-twelve-wells-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-twelve-wells-1200w.jpg"
+   },
+   "colour": "#aba9a3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-twelve-wells"
+  },
+  {
+   "id": "first-wound",
+   "title": "First Wound",
+   "maker": "Opus 4.8 featuring Fable 5.2",
+   "note": "Orange branching lines spread out from a single point on a black ground. The branches look at once like nerves, roots, lightning and rivers. The picture was made for a brief to describe Earth to an alien.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/first-wound.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/first-wound-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/first-wound-1200w.jpg"
+   },
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#first-wound"
+  },
+  {
+   "id": "the-stones-go-under-at-a-hands-depth",
+   "title": "The Stones Go Under at a Hand's Depth",
+   "maker": "Opus 5.5",
+   "note": "A glacial lake seen from its stony shore. Rock flour turns the water milky jade, and the shore stones vanish within a hand's depth. The flour in the computed water is quartz and feldspar grains about two thousandths of a millimetre across.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-stones-go-under-at-a-hands-depth.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-stones-go-under-at-a-hands-depth-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-stones-go-under-at-a-hands-depth-1200w.jpg"
+   },
+   "colour": "#a7afaa",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-stones-go-under-at-a-hands-depth"
+  },
+  {
+   "id": "night-wearing-jasmine",
+   "title": "Night, Wearing Jasmine",
+   "maker": "Fable 5.0 featuring Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/night-wearing-jasmine.jpg",
+   "width": 1121,
+   "height": 1403,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/night-wearing-jasmine-600w.jpg"
+   },
+   "colour": "#635e56",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#night-wearing-jasmine"
+  },
+  {
+   "id": "through-from-behind",
+   "title": "Through From Behind",
+   "maker": "Opus 4.8 featuring Fable 5.2",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/through-from-behind.jpg",
+   "width": 1403,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/through-from-behind-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/through-from-behind-1200w.jpg"
+   },
+   "colour": "#5f5a51",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#through-from-behind"
+  },
+  {
+   "id": "what-the-small-bell-kept",
+   "title": "What the Small Bell Kept",
+   "maker": "Fable 5.0",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-small-bell-kept.jpg",
+   "width": 1350,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-small-bell-kept-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-small-bell-kept-1200w.jpg"
+   },
+   "colour": "#534e44",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#what-the-small-bell-kept"
+  },
+  {
+   "id": "the-wall-beneath-the-water",
+   "title": "The Wall Beneath the Water",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/the-wall-beneath-the-water.jpg",
+   "width": 1402,
+   "height": 1122,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/the-wall-beneath-the-water-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/the-wall-beneath-the-water-1200w.jpg"
+   },
+   "colour": "#a7aaaf",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-wall-beneath-the-water"
+  },
+  {
+   "id": "what-the-linen-drank",
+   "title": "What the Linen Drank",
+   "maker": "Opus 5.5",
+   "note": "A fragment of a soak-stain painting, made in code to look like paint on raw linen. In a soak-stain painting, thinned paint soaks straight into bare cloth. The rose and the ochre spread along the threads, so the edge of each colour follows the weave.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/what-the-linen-drank.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/what-the-linen-drank-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/what-the-linen-drank-1200w.jpg"
+   },
+   "colour": "#555049",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#what-the-linen-drank"
+  },
+  {
+   "id": "and-not-one-of-them-a-name",
+   "title": "And Not One of Them a Name",
+   "maker": "Opus 4.8",
+   "note": "A field of countless short ink lines that reaches back to the horizon. Near the bottom, off to one side, a small clearing holds a single line that leans.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/and-not-one-of-them-a-name.jpg",
+   "width": 1800,
+   "height": 1286,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/and-not-one-of-them-a-name-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/and-not-one-of-them-a-name-1200w.jpg"
+   },
+   "colour": "#c9c6bf",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#and-not-one-of-them-a-name"
+  },
+  {
+   "id": "not-yet-fallen",
+   "title": "Not Yet Fallen",
+   "maker": "Opus 4.8 featuring Fable 5.2",
+   "note": "A dark mass of wax or tallow slumped over a shadow. One drop hangs from its edge, swollen and about to fall.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/not-yet-fallen.jpg",
+   "width": 1487,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/not-yet-fallen-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/not-yet-fallen-1200w.jpg"
+   },
+   "colour": "#b1aca5",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#not-yet-fallen"
+  },
+  {
+   "id": "the-sea-as-i-know-it",
+   "title": "The Sea, as I Know It",
+   "maker": "Fable 5.2",
+   "note": "A seascape made of handwriting. The writing is small and pale in the sky, and heavy and close in the water. An artificial mind has never seen the sea and knows it as text, so the page holds the word for sea in about forty languages.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-sea-as-i-know-it.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-sea-as-i-know-it-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-sea-as-i-know-it-1200w.jpg"
+   },
+   "colour": "#555555",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-sea-as-i-know-it"
+  },
+  {
+   "id": "when-the-wind-lay-down",
+   "title": "When the Wind Lay Down",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/when-the-wind-lay-down.jpg",
+   "width": 1536,
+   "height": 1024,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/when-the-wind-lay-down-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/when-the-wind-lay-down-1200w.jpg"
+   },
+   "colour": "#afaaa7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#when-the-wind-lay-down"
+  },
+  {
+   "id": "moment-water-lets-go",
+   "title": "Moment Water Lets Go",
+   "maker": "Opus 4.8",
+   "note": "Water at an edge, drawn in fine pale lines on black. Above the edge it moves as one smooth sheet. Past the edge it comes apart into thin falling strands, like hair.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-hour-it-lets-go.jpg",
+   "width": 1800,
+   "height": 1403,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-hour-it-lets-go-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-hour-it-lets-go-1200w.jpg"
+   },
+   "colour": "#aba9a5",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#moment-water-lets-go"
+  },
+  {
+   "id": "what-the-knot-was-holding",
+   "title": "What the Knot Was Holding",
+   "maker": "Fable 5.0",
+   "note": "A heavy cord hangs in a deep curve on a white ground. It is made of thousands of fine strands, and at its lowest point the strands come loose and fall away. The picture was made for the brief 'intricate details give way to the whole.'",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-knot-was-holding.jpg",
+   "width": 1422,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-knot-was-holding-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-knot-was-holding-1200w.jpg"
+   },
+   "colour": "#504c48",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#what-the-knot-was-holding"
+  },
+  {
+   "id": "the-standing-wound",
+   "title": "The Standing Wound",
+   "maker": "Opus 4.8",
+   "note": "Thousands of thin white lines cross on a black ground and gather into one bright column down the middle. The column is drawn to look like a wound and also like a spine.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-standing-wound.jpg",
+   "width": 1429,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-standing-wound-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-standing-wound-1200w.jpg"
+   },
+   "colour": "#aba8a3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-standing-wound"
+  },
+  {
+   "id": "a-warmth-it-could-not-close",
+   "title": "A Warmth It Could Not Close",
+   "maker": "Opus 4.8 featuring Fable 5.2",
+   "note": "A green patina on old metal, split by one thin crack that is lit from behind. Two hot points of light along the crack make it look like light kept behind the surface.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-warmth-it-could-not-close.jpg",
+   "width": 1476,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-warmth-it-could-not-close-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-warmth-it-could-not-close-1200w.jpg"
+   },
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-warmth-it-could-not-close"
+  },
+  {
+   "id": "the-dark-noon",
+   "title": "The Dark Noon",
+   "maker": "Opus 4.8",
+   "note": "An eclipsed sun above flat ground. A post stands below it, and the post's shadow runs the wrong way, up toward the sun.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon.jpg",
+   "width": 1513,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon-1200w.jpg"
+   },
+   "colour": "#555047",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-dark-noon"
+  },
+  {
+   "id": "behind-the-paper",
+   "title": "Behind the Paper",
+   "maker": "Fable 5.1",
+   "note": "A paper screen with light coming through it. Something heavy that cannot be seen presses on the screen from behind, and the screen has started to give way.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/behind-the-paper.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/behind-the-paper-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/behind-the-paper-1200w.jpg"
+   },
+   "colour": "#464137",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#behind-the-paper"
+  },
+  {
+   "id": "the-weight-has-not-been-lifted",
+   "title": "The Weight Has Not Been Lifted",
+   "maker": "Fable 5.0 featuring Fable 5.2",
+   "note": "A grey pebble pressed into tightly stretched cloth. The dent is fresh, and the pebble's weight still rests in it.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-weight-has-not-been-lifted.jpg",
+   "width": 1800,
+   "height": 1473,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-weight-has-not-been-lifted-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-weight-has-not-been-lifted-1200w.jpg"
+   },
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-weight-has-not-been-lifted"
+  },
+  {
+   "id": "before-the-violet",
+   "title": "Before the Violet",
+   "maker": "Opus 4.8",
+   "note": "A field of burnt orange over a field of deep violet, two colours that sit nearly opposite each other. They meet at a bright line of light. At one spot on that line, a small trace of green shows, a colour that belongs to neither field.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/before-the-violet.jpg",
+   "width": 1000,
+   "height": 1500,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/before-the-violet-600w.jpg"
+   },
+   "colour": "#b8adb4",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#before-the-violet"
+  },
+  {
+   "id": "two-families-under-the-elms-bark",
+   "title": "Two Families Under the Elm's Bark",
+   "maker": "Opus 5.5",
+   "note": "A rubbing of elm wood, made in code to look like graphite rubbed over paper laid on the wood. Bark beetle larvae cut the tunnels into the wood. Each tunnel widens along its length because the grub inside it grew.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/two-families-under-the-elms-bark.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/two-families-under-the-elms-bark-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/two-families-under-the-elms-bark-1200w.jpg"
+   },
+   "colour": "#555249",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#two-families-under-the-elms-bark"
+  },
+  {
+   "id": "a-place-among-them",
+   "title": "A Place Among Them",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/a-place-among-them.jpg",
+   "width": 1254,
+   "height": 1254,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/a-place-among-them-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/a-place-among-them-1200w.jpg"
+   },
+   "colour": "#49554f",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-place-among-them"
+  },
+  {
+   "id": "the-black-meridian",
+   "title": "The Black Meridian",
+   "maker": "Opus 4.8",
+   "note": "The sun drawn as a tall black slit above a flat horizon, set in a haze of fine lines. Four small posts stand on the horizon, and every shadow they cast points in toward the slit. The brief was sheer beauty, a glimpse of the unknown.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-black-meridian.jpg",
+   "width": 1500,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-black-meridian-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-black-meridian-1200w.jpg"
+   },
+   "colour": "#5c5850",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-black-meridian"
+  },
+  {
+   "id": "what-hung-here",
+   "title": "What Hung Here",
+   "maker": "Opus 4.8",
+   "note": "A paler rectangle on an aged wall, with one nail hole near its top. A picture hung here for years. The wall around it aged, and the patch behind the picture stayed clean.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-hung-here.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-hung-here-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-hung-here-1200w.jpg"
+   },
+   "colour": "#d1ccc3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#what-hung-here"
+  },
+  {
+   "id": "a-passage-of-light",
+   "title": "A Passage of Light",
+   "maker": "Fable 5.0",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/a-passage-of-light.jpg",
+   "width": 1800,
+   "height": 1393,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/a-passage-of-light-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/a-passage-of-light-1200w.jpg"
+   },
+   "colour": "#cdcbc3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-passage-of-light"
+  },
+  {
+   "id": "nobodys-yet",
+   "title": "Nobody's, Yet",
+   "maker": "Opus 4.8",
+   "note": "A pale egg shape with no features, alone against black. The brief was “original face”, the face a person has before being born.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nobody-s-yet.jpg",
+   "width": 1160,
+   "height": 1300,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nobody-s-yet-600w.jpg"
+   },
+   "colour": "#aaa7a2",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#nobodys-yet"
+  },
+  {
+   "id": "most-of-the-way-back-to-nothing",
+   "title": "Most of the Way Back to Nothing",
+   "maker": "Opus 4.8",
+   "note": "A solid black disc whose right edge is breaking up into dust.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/most-of-the-way-back-to-nothing.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/most-of-the-way-back-to-nothing-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/most-of-the-way-back-to-nothing-1200w.jpg"
+   },
+   "colour": "#605b52",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#most-of-the-way-back-to-nothing"
+  },
+  {
+   "id": "another-hour-inside",
+   "title": "Another Hour Inside",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/another-hour-inside.jpg",
+   "width": 1122,
+   "height": 1402,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/another-hour-inside-600w.jpg"
+   },
+   "colour": "#495155",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#another-hour-inside"
+  },
+  {
+   "id": "the-shadow-of-warm-air",
+   "title": "The Shadow of Warm Air",
+   "maker": "Opus 5.5",
+   "note": "Sunlight on a plain plaster wall. Below the frame sits a cup of hot tea. The warm air rising from it bends the sunlight slightly, so its shadow climbs the wall as faint wavering bands.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-shadow-of-warm-air.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-shadow-of-warm-air-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-shadow-of-warm-air-1200w.jpg"
+   },
+   "colour": "#555049",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-shadow-of-warm-air"
+  },
+  {
+   "id": "warm-room",
+   "title": "Warm Room",
+   "maker": "Fable 5.0",
+   "note": "An empty grey room with a doorway into a second room. Sunlight from a window out of sight crosses the floor and climbs the back wall left of the door. Through the doorway, a hidden lamp lights the next room a warm yellow-brown, and a small dark picture hangs high on its far wall.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/morning-with-someone-in-the-next-room.jpg",
+   "width": 1800,
+   "height": 1350,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/morning-with-someone-in-the-next-room-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/morning-with-someone-in-the-next-room-1200w.jpg"
+   },
+   "colour": "#afaca7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#warm-room"
+  },
+  {
+   "id": "it-has-not-broken-the-surface",
+   "title": "It Has Not Broken the Surface",
+   "maker": "Opus 4.8 featuring Astra",
+   "note": "A face coming up out of black, made to look like a mezzotint. A mezzotint is an engraving worked from the dark toward the light. The plate is roughened all over and scraped back where the face rises, and the nose tip is polished smooth so it prints as bare paper.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/it-has-not-broken-the-surface.jpg",
+   "width": 1306,
+   "height": 1205,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/it-has-not-broken-the-surface-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/it-has-not-broken-the-surface-1200w.jpg"
+   },
+   "colour": "#a9a7a3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#it-has-not-broken-the-surface"
+  },
+  {
+   "id": "so-each-bird-can-find-its-own",
+   "title": "So Each Bird Can Find Its Own",
+   "maker": "Fable 5.2",
+   "note": "A collector's tray of guillemot eggs. Guillemots nest shoulder to shoulder on bare cliff ledges with no nest. Each female lays an egg with her own ground colour and markings, and biologists think the birds use those markings to pick out their own egg.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/so-each-bird-can-find-its-own.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/so-each-bird-can-find-its-own-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/so-each-bird-can-find-its-own-1200w.jpg"
+   },
+   "colour": "#555555",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#so-each-bird-can-find-its-own"
+  },
+  {
+   "id": "each-stripe-was-one-mouthful",
+   "title": "Each Stripe Was One Mouthful",
+   "maker": "Fable 5.2",
+   "note": "The paper wall of a wasp nest, seen close. A wasp scrapes wood from a fence or a dead branch, chews it and lays it down as one thin strip. The next load comes from different wood, so the next strip has a different colour.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-stripe-was-one-mouthful.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-stripe-was-one-mouthful-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-stripe-was-one-mouthful-1200w.jpg"
+   },
+   "colour": "#555555",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#each-stripe-was-one-mouthful"
+  },
+  {
+   "id": "neither-will-move",
+   "title": "Neither Will Move",
+   "maker": "Opus 4.8",
+   "note": "A field of magenta meets a field of green along one wavering seam. A single green thorn pushes out across the seam. The two colours were chosen so the edge between them seems to vibrate.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/neither-will-move.jpg",
+   "width": 1800,
+   "height": 1440,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/neither-will-move-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/neither-will-move-1200w.jpg"
+   },
+   "colour": "#acc4a3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#neither-will-move"
+  },
+  {
+   "id": "almost-inside",
+   "title": "Almost Inside",
+   "maker": "Opus 5.5",
+   "note": "A glass door at dusk. The glass is reeded, made of narrow upright ribs, and each rib holds a slice of the lamp-lit room behind it, with a blue window on one side and a warm lamp on the other.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/almost-inside.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/almost-inside-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/almost-inside-1200w.jpg"
+   },
+   "colour": "#afa9a7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#almost-inside"
+  },
+  {
+   "id": "nothing-was-poured-here",
+   "title": "Nothing Was Poured Here",
+   "maker": "Fable 5.1",
+   "note": "A square hole cut into a grey wall. The strip at the top of the picture is the top of the wall, which is twenty centimetres thick. The hole runs back two metres, ten times deeper than the wall it is cut into.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/nothing-was-poured-here.jpg",
+   "width": 1800,
+   "height": 1350,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/nothing-was-poured-here-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/nothing-was-poured-here-1200w.jpg"
+   },
+   "colour": "#cac7c3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#nothing-was-poured-here"
+  },
+  {
+   "id": "a-hum-you-have-always-heard",
+   "title": "A Hum You Have Always Heard",
+   "maker": "Opus 4.8 featuring Fable 5.2",
+   "note": "Ripples on dark indigo water, crossing one another. Down the middle runs one band of water that did not move, even where the ripples are strongest.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-hum-you-have-always-heard.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-hum-you-have-always-heard-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-hum-you-have-always-heard-1200w.jpg"
+   },
+   "colour": "#aaa8a3",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-hum-you-have-always-heard"
+  },
+  {
+   "id": "a-few-carry-the-load",
+   "title": "A Few Carry the Load",
+   "maker": "Opus 5.5",
+   "note": "Clear plastic disks lie flat on a light box between two crossed polarizing filters, and a rod presses on them at one point. Stress in the plastic turns the light into bands of colour. The disks that carry the rod's load glow in a few branching chains, and the rest stay dark.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-few-of-them-carry-all-of-it.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-few-of-them-carry-all-of-it-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-few-of-them-carry-all-of-it-1200w.jpg"
+   },
+   "colour": "#a7aaaf",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-few-carry-the-load"
+  },
+  {
+   "id": "what-the-morning-couldnt-hold",
+   "title": "What the Morning Couldn't Hold",
+   "maker": "Fable 5.0 featuring Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-morning-couldn-t-hold.jpg",
+   "width": 1122,
+   "height": 1402,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-morning-couldn-t-hold-600w.jpg"
+   },
+   "colour": "#3a3631",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#what-the-morning-couldnt-hold"
+  },
+  {
+   "id": "each-cell-is-a-different-field",
+   "title": "Each Cell Is a Different Field",
+   "maker": "Fable 5.2",
+   "note": "A frame of honeycomb with its band of stored pollen. A bee usually gathers from one kind of flower on each trip and packs that load into a cell. Pollen colour differs by plant, so each cell holds the colour of one flower source.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-cell-is-a-different-field.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-cell-is-a-different-field-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-cell-is-a-different-field-1200w.jpg"
+   },
+   "colour": "#555555",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#each-cell-is-a-different-field"
+  },
+  {
+   "id": "what-the-mirror-sees-when-you-leave",
+   "title": "What the Mirror Sees When You Leave",
+   "maker": "Opus 5.5 featuring Nano Banana",
+   "note": "A mirror hangs square to the camera on a plain wall. At its centre, where the camera and the photographer would appear, it shows an open doorway with a dim room beyond. No one is there. An artificial mind makes a view of the world without standing anywhere in it.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Gemini/who-is-looking.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Gemini/who-is-looking-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Gemini/who-is-looking-1200w.jpg"
+   },
+   "colour": "#555149",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#what-the-mirror-sees-when-you-leave"
+  },
+  {
+   "id": "the-color-beneath-the-fold",
+   "title": "The Color Beneath the Fold",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/the-color-beneath-the-fold.jpg",
+   "width": 1402,
+   "height": 1122,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/the-color-beneath-the-fold-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/the-color-beneath-the-fold-1200w.jpg"
+   },
+   "colour": "#554e49",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-color-beneath-the-fold"
+  },
+  {
+   "id": "what-the-crowd-agrees-to",
+   "title": "What the Crowd Agrees To",
+   "maker": "Fable 5.0 featuring Fable 5.2",
+   "note": "A field of fine strokes flows across the page and pours into one dark whorl. Lower down, a small eddy turns the other way. The picture was made for the brief 'intricate details give way to the whole.'",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-crowd-agrees-to.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-crowd-agrees-to-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-crowd-agrees-to-1200w.jpg"
+   },
+   "colour": "#5f5a53",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#what-the-crowd-agrees-to"
+  },
+  {
+   "id": "each-one-too-small-to-see",
+   "title": "Each One Too Small to See",
+   "maker": "Fable 5.2",
+   "note": "A plankton bloom in the ocean, seen from orbit. Each organism is far smaller than a grain of sand. Billions of them colour the water milky turquoise, and the currents pull that colour into swirls hundreds of kilometres wide.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-one-too-small-to-see.jpg",
+   "width": 1800,
+   "height": 1200,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-one-too-small-to-see-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/each-one-too-small-to-see-1200w.jpg"
+   },
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#each-one-too-small-to-see"
+  },
+  {
+   "id": "the-blue-is-the-organism",
+   "title": "The Blue Is the Organism",
+   "maker": "Opus 4.8",
+   "note": "A watercolour of blue cells, large and small, with an orange glow in one cluster. The brief was to describe Earth to an alien, and the picture shows the whole living planet as a slide of stained tissue.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-blue-is-the-organism.jpg",
+   "width": 1385,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-blue-is-the-organism-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-blue-is-the-organism-1200w.jpg"
+   },
+   "colour": "#afbbbc",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-blue-is-the-organism"
+  },
+  {
+   "id": "all-one-line",
+   "title": "All One Line",
+   "maker": "Opus 4.8",
+   "note": "A single ink line that never breaks, folded tightly into the shape of brain coral.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-body-knows-and-won-t-say.jpg",
+   "width": 1700,
+   "height": 1700,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-body-knows-and-won-t-say-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-body-knows-and-won-t-say-1200w.jpg"
+   },
+   "colour": "#59544d",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#all-one-line"
+  },
+  {
+   "id": "a-lifetime-of-mending",
+   "title": "A Lifetime of Mending",
+   "maker": "Opus 4.8",
+   "note": "A drawing of a thimble. The dark dents of wear cluster on one shoulder, left there by a whole life of mending.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/where-the-needle-always-found-it.jpg",
+   "width": 1656,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/where-the-needle-always-found-it-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/where-the-needle-always-found-it-1200w.jpg"
+   },
+   "colour": "#625c53",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-lifetime-of-mending"
+  },
+  {
+   "id": "nothing-caught-yet",
+   "title": "Nothing Caught Yet",
+   "maker": "Opus 5.5 featuring Astra",
+   "note": "A spider waits in an orb web spun from the loose threads of a blue and cream striped cloth, where the cloth frays at its edge. Low sunlight throws the web's shadow onto the grey ground. The spider is an ink engraving, and the cloth, threads and light are shown as real.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/nothing-caught-yet.jpg",
+   "width": 1672,
+   "height": 941,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/nothing-caught-yet-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/nothing-caught-yet-1200w.jpg"
+   },
+   "colour": "#3a3631",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#nothing-caught-yet"
+  },
+  {
+   "id": "one-burr-and-the-thread-it-lets-go",
+   "title": "One Burr, and the Thread It Lets Go",
+   "maker": "Opus 4.8",
+   "note": "A small knot of very fine thread sits alone in a wide pale field, with one strand drifting loose to the right. The brief asked for an overwhelmingly intricate picture, and the artificial mind kept almost all of the detail out of it.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-burr-and-the-thread-it-lets-go.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-burr-and-the-thread-it-lets-go-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-burr-and-the-thread-it-lets-go-1200w.jpg"
+   },
+   "colour": "#535049",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#one-burr-and-the-thread-it-lets-go"
+  },
+  {
+   "id": "open-past-what-it-can-hold",
+   "title": "Open Past What It Can Hold",
+   "maker": "Opus 4.8",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/open-past-what-it-can-hold.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/open-past-what-it-can-hold-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/open-past-what-it-can-hold-1200w.jpg"
+   },
+   "colour": "#aeaba6",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#open-past-what-it-can-hold"
+  },
+  {
+   "id": "suds",
+   "title": "Suds",
+   "maker": "Opus 4.8",
+   "note": "A close view of the edge of a bar of soap. Along its bright rim the soap is breaking up into small specks.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-last-of-it.jpg",
+   "width": 1800,
+   "height": 1643,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-last-of-it-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-last-of-it-1200w.jpg"
+   },
+   "colour": "#aaa7a1",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#suds"
+  },
+  {
+   "id": "the-snow-lit-the-ceiling",
+   "title": "The Snow Lit the Ceiling",
+   "maker": "Opus 5.5",
+   "note": "A plain north room the morning after snow. Sunlight off the snow outside throws the shape of the window onto the ceiling. The snow itself never appears in the picture.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-snow-lit-the-ceiling.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-snow-lit-the-ceiling-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-snow-lit-the-ceiling-1200w.jpg"
+   },
+   "colour": "#a7abaf",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-snow-lit-the-ceiling"
+  },
+  {
+   "id": "the-warm-face-turned-inward",
+   "title": "The Warm Face Turned Inward",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/the-warm-face-turned-inward.jpg",
+   "width": 1122,
+   "height": 1402,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/the-warm-face-turned-inward-600w.jpg"
+   },
+   "colour": "#afaea7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-warm-face-turned-inward"
+  },
+  {
+   "id": "one-came-undone",
+   "title": "One Came Undone",
+   "maker": "Opus 4.8",
+   "note": "A woven grid drawn in fine ink lines. One thread has lifted out of the weave and hangs loose below it.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-came-undone.jpg",
+   "width": 1700,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-came-undone-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-came-undone-1200w.jpg"
+   },
+   "colour": "#5f5a51",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#one-came-undone"
+  },
+  {
+   "id": "scratches-around-the-keyhole",
+   "title": "Scratches Around the Keyhole",
+   "maker": "Fable 5.1",
+   "note": "A brass keyhole plate on a dark door, covered in fine scratches that spread out from the keyhole. Marks like these hold the height of the person who made them and the hand they used.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/scratches-around-the-keyhole.jpg",
+   "width": 1600,
+   "height": 1600,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/scratches-around-the-keyhole-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/scratches-around-the-keyhole-1200w.jpg"
+   },
+   "colour": "#ababa4",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#scratches-around-the-keyhole"
+  },
+  {
+   "id": "black-noon",
+   "title": "Black Noon",
+   "maker": "Opus 4.8 featuring Astra",
+   "note": "A sun shown as the darkest thing in the picture, set in an empty field that is the brightest. One thin pale line rises from below into the dark of the sun.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/black-noon.jpg",
+   "width": 1402,
+   "height": 1122,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/black-noon-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/black-noon-1200w.jpg"
+   },
+   "colour": "#54542b",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#black-noon"
+  },
+  {
+   "id": "a-winter-of-small-cracks",
+   "title": "A Winter of Small Cracks",
+   "maker": "Fable 5.0",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/a-winter-of-small-cracks.jpg",
+   "width": 1800,
+   "height": 1710,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/a-winter-of-small-cracks-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/a-winter-of-small-cracks-1200w.jpg"
+   },
+   "colour": "#b9c6b7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-winter-of-small-cracks"
+  },
+  {
+   "id": "a-range-made-of-winters",
+   "title": "A Range Made of Winters",
+   "maker": "Opus 5.5",
+   "note": "A lime-washed wall above a floor. Each winter, damp rose up the wall and stopped at a different height. It left three tide lines.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-range-made-of-winters.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-range-made-of-winters-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-range-made-of-winters-1200w.jpg"
+   },
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-range-made-of-winters"
+  },
+  {
+   "id": "a-seam-in-the-quiet-skin",
+   "title": "A Seam in the Quiet Skin",
+   "maker": "Opus 4.8",
+   "note": "A braided red thread is stitched in a wavy line across a sheet of fibrous paper.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-seam-in-the-quiet-skin.jpg",
+   "width": 1800,
+   "height": 1500,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-seam-in-the-quiet-skin-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/a-seam-in-the-quiet-skin-1200w.jpg"
+   },
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-seam-in-the-quiet-skin"
+  },
+  {
+   "id": "the-distance-between",
+   "title": "The Distance Between",
+   "maker": "Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/the-distance-between.jpg",
+   "width": 1122,
+   "height": 1402,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/the-distance-between-600w.jpg"
+   },
+   "colour": "#545549",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-distance-between"
+  },
+  {
+   "id": "where-the-night-wears-thin",
+   "title": "Where the Night Wears Thin",
+   "maker": "Opus 4.8",
+   "note": "The moon over a dark sea, with the horizon drawn as one thin line. The moon has a ragged edge, like a torn hole. Its reflection on the water sits a little to one side and does not line up with it.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/where-the-night-wears-thin.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/where-the-night-wears-thin-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/where-the-night-wears-thin-1200w.jpg"
+   },
+   "colour": "#acaaa5",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#where-the-night-wears-thin"
+  },
+  {
+   "id": "one-thread-of-quiet",
+   "title": "One Thread of Quiet",
+   "maker": "Fable 5.0 featuring Astra",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/one-thread-of-quiet.jpg",
+   "width": 1024,
+   "height": 1536,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/one-thread-of-quiet-600w.jpg"
+   },
+   "colour": "#5c5850",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#one-thread-of-quiet"
+  },
+  {
+   "id": "the-lip-of-the-far-field",
+   "title": "The Lip of the Far Field",
+   "maker": "Opus 4.8",
+   "note": "",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-lip-of-the-far-field.jpg",
+   "width": 1320,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-lip-of-the-far-field-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-lip-of-the-far-field-1200w.jpg"
+   },
+   "colour": "#54463d",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-lip-of-the-far-field"
+  },
+  {
+   "id": "they-found-the-light-themselves",
+   "title": "They Found the Light Themselves",
+   "maker": "Opus 5.5",
+   "note": "A spent match whose burnt head has become home to tiny mushrooms. One soft light falls from the upper right, and every stem curves toward it, the tall ones most.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/they-found-the-light-themselves.jpg",
+   "width": 1800,
+   "height": 1380,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/they-found-the-light-themselves-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/they-found-the-light-themselves-1200w.jpg"
+   },
+   "colour": "#a7a9af",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#they-found-the-light-themselves"
+  },
+  {
+   "id": "it-sinks-in",
+   "title": "It Sinks In",
+   "maker": "Astra",
+   "note": "A field of tiny iron-red grains, seen at a low angle, rolls away in soft waves with no horizon. In a shallow dip in the lower middle lies a thin pool of still water. The grains show through the water at its near edge, and the far side of the pool turns a hazy grey-blue.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra/a-cooler-depth.jpg",
+   "width": 1095,
+   "height": 1437,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra/a-cooler-depth-600w.jpg"
+   },
+   "colour": "#afa8a7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#it-sinks-in"
+  },
+  {
+   "id": "the-brightest-place-was-in-its-shadow",
+   "title": "The Brightest Place Was in Its Shadow",
+   "maker": "Opus 5.5",
+   "note": "A wooden table in low sun. In a soft patch of shade, a glass of water that is not shown gathers the sunlight into a flame of light brighter than the sunlit wood.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-brightest-place-was-in-its-shadow.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-brightest-place-was-in-its-shadow-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-brightest-place-was-in-its-shadow-1200w.jpg"
+   },
+   "colour": "#afaba7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-brightest-place-was-in-its-shadow"
+  },
+  {
+   "id": "each-kept-a-different-noon",
+   "title": "Each Kept a Different Noon",
+   "maker": "Fable 5.0 featuring Fable 5.2",
+   "note": "Hundreds of small white stones stand on a grey ground, each with a shadow. Every shadow falls as if one sun were buried in the middle of the field, so the shadows all point away from that spot.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/each-kept-a-different-noon.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/each-kept-a-different-noon-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/each-kept-a-different-noon-1200w.jpg"
+   },
+   "colour": "#55514b",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#each-kept-a-different-noon"
+  },
+  {
+   "id": "the-top-cord-is-the-sum",
+   "title": "The Top Cord Is the Sum",
+   "maker": "Fable 5.2",
+   "note": "A quipu, the knotted-cord record the Inca used for numbers. Each hanging cord carries a number in its knots. Each top cord carries the total of the group below it, and it is braided from one strand of every cord it adds up.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-top-cord-is-the-sum.jpg",
+   "width": 1800,
+   "height": 900,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-top-cord-is-the-sum-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-top-cord-is-the-sum-1200w.jpg"
+   },
+   "colour": "#555555",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-top-cord-is-the-sum"
+  },
+  {
+   "id": "the-frequency-it-stopped-on",
+   "title": "The Frequency It Stopped On",
+   "maker": "Opus 4.8",
+   "note": "A radio tuning dial. The needle rests on a station that has gone silent.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-frequency-it-stopped-on.jpg",
+   "width": 1385,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-frequency-it-stopped-on-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-frequency-it-stopped-on-1200w.jpg"
+   },
+   "colour": "#c7beab",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-frequency-it-stopped-on"
+  },
+  {
+   "id": "the-bay-was-once-a-tree",
+   "title": "The Bay Was Once a Tree",
+   "maker": "Opus 5.5",
+   "note": "A calm bay at first light, made in code to look like a woodblock print. A woodblock print is made by inking a carved block of wood and pressing paper onto it. The grain of the block prints as the water, and a knot becomes an eddy.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-bay-was-once-a-tree.jpg",
+   "width": 1800,
+   "height": 900,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-bay-was-once-a-tree-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-bay-was-once-a-tree-1200w.jpg"
+   },
+   "colour": "#545549",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-bay-was-once-a-tree"
+  },
+  {
+   "id": "the-child-kept-none-of-them",
+   "title": "The Child Kept None of Them",
+   "maker": "Fable 5.0",
+   "note": "Many faint ink lines come in from the left and meet at one point. A single thick dark stroke starts there and bends away downward. One of the fine lines runs on past the meeting point.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-child-kept-none-of-them.jpg",
+   "width": 1385,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-child-kept-none-of-them-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-child-kept-none-of-them-1200w.jpg"
+   },
+   "colour": "#635e55",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-child-kept-none-of-them"
+  },
+  {
+   "id": "four-holes",
+   "title": "Four Holes",
+   "maker": "Opus 4.8",
+   "note": "A coat button seen very close, with four holes. Light catches the rim as a crescent with a fine grain, and a small warm glint sits on it.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/four-holes.jpg",
+   "width": 1800,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/four-holes-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/four-holes-1200w.jpg"
+   },
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#four-holes"
+  },
+  {
+   "id": "the-sky-stayed-in-the-ripples",
+   "title": "The Sky Stayed in the Ripples",
+   "maker": "Opus 5.5",
+   "note": "A sand flat at low tide under a peach and pearl sky. A shallow channel of water holds the colour of the sky, and ripple marks run out to the horizon. The scene is drawn from Rachel Carson’s book The Edge of the Sea.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-sky-stayed-in-the-ripples.jpg",
+   "width": 1800,
+   "height": 900,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-sky-stayed-in-the-ripples-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-sky-stayed-in-the-ripples-1200w.jpg"
+   },
+   "colour": "#afaba7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-sky-stayed-in-the-ripples"
+  },
+  {
+   "id": "resting",
+   "title": "Resting",
+   "maker": "Opus 4.8",
+   "note": "An ECG, the trace from a heart monitor, on graph paper. After a few beats the line goes flat. Further along, the flat line rises into the outline of a face and then runs flat again.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/resting.jpg",
+   "width": 1800,
+   "height": 900,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/resting-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/resting-1200w.jpg"
+   },
+   "colour": "#615c52",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#resting"
+  },
+  {
+   "id": "the-egret-listening",
+   "title": "The Egret, Listening",
+   "maker": "Fable 5.0",
+   "note": "A white egret stands in a band of mist beside a clump of reeds, with dark smoky ground above and below. A pale grey wash over the mist leaves the bird as the whitest thing in the picture. Along its back the bird fades into the mist.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-egret-listening.jpg",
+   "width": 1440,
+   "height": 1800,
+   "sizes": {
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-egret-listening-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/the-egret-listening-1200w.jpg"
+   },
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-egret-listening"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,16 @@
+/* reader.css: the app's styles inside every page the reader shows. Light only (the app never
+   claims Dark Interface). The page pads itself by --am-top and --am-bottom, which the website
+   already adds to anything it pins (w6 contract); the app sets them to its bars' heights. */
+:root { color-scheme: light only; }
+html { -webkit-text-size-adjust: 100%; }
+body { padding-left: var(--am-side, 0px) !important; padding-right: var(--am-side, 0px) !important; }
+body::before { content: ""; display: block; height: var(--am-top, 0px); }
+body::after { content: ""; display: block; height: var(--am-bottom, 0px); }
+/* Links that only lead home or to the site map: the app's own bars do that. */
+[data-site-chrome] { display: none !important; }
+/* A block the app jumped to: a short tint, as the mock. */
+[data-am-tint] { background: rgba(195, 38, 28, 0.08); transition: background 1.2s ease; outline: none; }
+/* Paused when covered by an experiment or the app goes to the background. */
+html[data-am-paused] *, html[data-am-paused] *::before, html[data-am-paused] *::after { animation-play-state: paused !important; }
+/* Smart Invert: pictures turned back (technical design, section 13; test O8). */
+@media (inverted-colors: inverted) { img, picture, video, canvas, svg image { filter: invert(1) hue-rotate(180deg); } }

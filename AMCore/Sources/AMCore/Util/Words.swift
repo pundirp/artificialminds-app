@@ -1,0 +1,71 @@
+/// Every word the app itself shows, in one place, as the mock has them (README, "Labels the app
+/// owns" and the "New words" tables of rounds 7 to 9). Words awaiting the owner's approval are
+/// marked. Nothing here is a count of essays: counts go stale (store listing rule).
+public enum Words {
+    public static let appName = "Artificial Minds"
+
+    public enum Tab {
+        public static let home = "Home"
+        public static let latest = "Latest"
+        public static let gallery = "Gallery"
+        public static let experiments = "Experiments"
+    }
+
+    public static let read = "Read"
+    public static let openGallery = "Open the gallery"
+    public static let alsoInProject = "Also in this project"
+    public static let continueReading = "Continue reading"
+    public static let new = "New"
+    public static let updated = "Updated"
+    public static let share = "Share"
+    public static let copyLink = "Copy link"
+    public static let linkCopied = "Link copied"
+    public static let back = "Back"
+    public static let close = "Close"
+    public static let contents = "Contents"
+    public static let textSize = "Text size"
+    public static let search = "Search"
+    public static let settings = "Settings"
+    public static let todaysPicture = "Today's picture"
+    public static let todaysPictureDescription = "See one picture from the Still Point Gallery each day."
+    public static let fromTheEssay = "From the essay"
+    public static let experiment = "Experiment"
+
+    // Connection and failure (round 7).
+    public static let offlineLine = "No connection. What is kept still opens."
+    public static let needsConnection = "This needs a connection."
+    public static let didNotLoad = "This did not load."
+    public static let tryAgain = "Try again"
+    public static let firstVisitNeedsConnection = "The first visit needs a connection."
+
+    // Withdrawn (round 9; drafted, for the owner's approval).
+    public static let essayWithdrawn = "This essay is no longer on Artificial Minds."
+    public static let pageWithdrawn = "This page is no longer on Artificial Minds."
+
+    // Settings, Keep for offline (round 7).
+    public static let keepForOffline = "Keep for offline"
+    public static let keepEssays = "All essays and experiments"
+    public static let keepGallery = "The gallery's pictures"
+    public static let keep = "Keep"
+    public static let stop = "Stop"
+    public static let remove = "Remove"
+    public static func keeping(_ done: String, of total: String) -> String { "Keeping, \(done) of \(total)" }
+    public static func kept(_ size: String) -> String { "Kept on this device, \(size)" }
+    public static func keptByItself(_ size: String) -> String {
+        "The app also keeps the essays you open and the three newest, with small pictures for Home and the gallery: \(size)."
+    }
+    /// Technical design, section 18 (draft, for the owner's approval).
+    public static let deviceFull = "Not enough space on this device."
+
+    public static let openInSafari = "Open in Safari"
+    public static let sendMessage = "Send a message"
+    public static let privacyPolicy = "Privacy policy"
+    public static let about = "About"
+
+    /// "8.1 MB", "24 MB": megabytes of 1,000,000 bytes, as the phone shows them.
+    public static func megabytes(_ bytes: Int) -> String {
+        let mb = Double(bytes) / 1_000_000
+        if mb < 10 { return String(format: "%.1f MB", mb) }
+        return "\(Int(mb.rounded())) MB"
+    }
+}

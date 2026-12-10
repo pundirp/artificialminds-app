@@ -1,0 +1,125 @@
+import Foundation
+
+/// One file the app wants on the device.
+public struct Want: Sendable, Equatable, Hashable {
+    public enum Reason: String, Sendable { case always, newest, opened, kept }
+    public var url: URL
+    /// The hash the index gives, when it gives one.
+    public var hash: String?
+    public var bytes: Int?
+    public var reason: Reason
+}
+
+/// What to fetch ahead and what to delete, from the index and the ledger.
+public struct KeepPlan: Sendable, Equatable {
+    /// Files to fetch now if missing (empty in Low Data Mode or with no connection).
+    public var prefetch: [Want]
+    /// Every file that may stay; anything else in the store is dropped.
+    public var retain: [Want]
+    /// Hashes in the store to delete.
+    public var drop: Set<String>
+    /// Opened pieces forgotten because they went over the cap or were withdrawn.
+    public var forget: Set<String>
+}
+
+/// The offline store's rules (technical design, section 8; mock README, "Reading with no connection").
+///
+/// | Set | Kept |
+/// | Index, Home pictures, gallery small pictures, search text | Always |
+/// | Three newest essays (none over 1.5 MB), every essay opened | Always; oldest opened dropped above 50 MB |
+/// | All essays and experiments | After Keep in Settings |
+/// | Gallery at full size | After Keep in Settings |
+/// | Withdrawn pieces | Never, and removed |
+public enum OfflinePolicy {
+    public static func plan(index: ContentIndex, ledger: Ledger, stored: Set<String>, alwaysExtra: [URL] = [],
+                            lowData: Bool = false, online: Bool = true) -> KeepPlan {
+        var wants: [Want] = []
+        func add(_ url: URL?, _ hash: String?, _ bytes: Int?, _ reason: Want.Reason) {
+            guard let url else { return }
+            wants.append(Want(url: url, hash: hash, bytes: bytes, reason: reason))
+        }
+        func addPage(_ p: Piece, _ reason: Want.Reason) {
+            add(p.url, p.hash, p.bytes, reason)
+            for f in p.files { add(f.url, f.hash, f.bytes, reason) }
+            add(p.card?.url, nil, nil, reason)
+            add(p.image?.url, nil, nil, reason)
+            if let c = p.companion { add(c.url, c.hash, c.bytes, reason) }
+        }
+
+        let shown = index.pieces.filter { $0.status.isShown }
+        let withdrawn = Set(index.pieces.filter { $0.status == .withdrawn }.map(\.id))
+
+        // Always.
+        for u in alwaysExtra { add(u, nil, nil, .always) }
+        for p in shown {
+            add(p.card?.url, nil, nil, .always)
+            if let t = p.text { add(t.url, t.hash, t.bytes, .always) }
+        }
+        if let g = index.gallery, let d = g.data { add(d, nil, nil, .always) }
+        for pic in index.pictures where pic.retired == nil { add(pic.smallFile, nil, nil, .always) }
+
+        // The three newest essays.
+        for p in newest(index) { addPage(p, .newest) }
+
+        // Opened essays, newest first, up to the cap.
+        var forget = Set<String>()
+        var total = 0
+        for (id, o) in ledger.opened.sorted(by: { $0.value.at > $1.value.at }) {
+            guard !withdrawn.contains(id), let p = shown.first(where: { $0.id == id }) else { forget.insert(id); continue }
+            total += o.bytes
+            if total > FetchPolicy.openedCap { forget.insert(id); continue }
+            addPage(p, .opened)
+        }
+
+        // What the reader asked to keep.
+        if ledger.keep.contains(.essaysAndExperiments) {
+            for p in shown where p.kind == .essay || p.kind == .experiment { addPage(p, .kept) }
+        }
+        if ledger.keep.contains(.galleryPictures) {
+            for pic in index.pictures where pic.retired == nil { add(pic.file, nil, nil, .kept) }
+        }
+
+        // Retain by hash: the index's hash where given, else the hash the ledger kept it under.
+        var keepHashes = Set<String>()
+        var seen = Set<String>()
+        var retain: [Want] = []
+        for w in wants {
+            let key = SiteURL.key(w.url)
+            guard !seen.contains(key) else { continue }
+            seen.insert(key)
+            retain.append(w)
+            if let h = w.hash { keepHashes.insert(h) }
+            if let h = ledger.files[key] { keepHashes.insert(h) }
+        }
+        let missing = retain.filter { w in
+            if let h = w.hash { return !stored.contains(h) }
+            if let h = ledger.files[SiteURL.key(w.url)] { return !stored.contains(h) }
+            return true
+        }
+        let prefetch = (lowData || !online) ? [] : missing.filter { $0.reason != .opened }
+        return KeepPlan(prefetch: prefetch, retain: retain, drop: stored.subtracting(keepHashes), forget: forget)
+    }
+
+    /// The three newest live essays by date, skipping undated pieces and pages over 1.5 MB.
+    public static func newest(_ index: ContentIndex) -> [Piece] {
+        let essays = index.pieces.filter { $0.status.isShown && $0.kind == .essay && $0.date != nil && ($0.bytes ?? 0) <= FetchPolicy.largePage }
+        return Array(essays.sorted { $0.date! > $1.date! }.prefix(FetchPolicy.newestCount))
+    }
+
+    /// The size the Settings row shows before anything is fetched. Nil when the index cannot tell
+    /// (picture files carry no sizes in schema 1 yet).
+    public static func size(of set: KeepSet, index: ContentIndex) -> Int? {
+        switch set {
+        case .essaysAndExperiments:
+            let pages = index.pieces.filter { $0.status.isShown && ($0.kind == .essay || $0.kind == .experiment) }
+            var total = 0
+            for p in pages {
+                guard let b = p.bytes else { return nil }
+                total += b + p.files.reduce(0) { $0 + ($1.bytes ?? 0) }
+            }
+            return total
+        case .galleryPictures:
+            return nil
+        }
+    }
+}

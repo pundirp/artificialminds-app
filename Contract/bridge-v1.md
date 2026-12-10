@@ -1,0 +1,20 @@
+# Reader bridge, version 1
+
+The messages between `reader.js` (in the page, in the app's own script world "am") and the app,
+as the technical design's section 4 lists them, as built in sitting 1. Every message is
+`{v: 1, type, ...}`; either side ignores a type or field it does not know.
+
+Page to app: `ready` (piece, exp, headings [{id, text, level}], markers {end, siteChrome, interactive}),
+`place` (key, path, quote, headingId, fraction, progress, inBack), `bars` (dir up or down, top, end; or tap),
+`note` (heading, items, links), `picture` (src, alt, width, height, rect), `selection` (quote up to 300
+characters, fragment), `layout` (height), `error` (message, source).
+
+App to page (through `window.__amReceive`, visible only in the "am" world): `env` (text, textMax,
+insets, reduceMotion, assistive, platform), `text` (factor), `insets` (top, bottom, side), `goto`
+(steps: path, key, quote, heading or top, in order; tint), `find` (words), `pause`, `resume`, `getSelection`.
+
+Not built yet: `exp` (the "Try it" marker), the experiments' narrow `amPage` handler (the mock's round 9
+decision gives experiments no bridge at all, which this build follows), `immersive`.
+
+`placeKey` here and `PlaceKey.key` in AMCore must agree; `AMCore/Tests/AMCoreTests/Fixtures/place-vectors.json`
+is made by running this file in node, and `PlaceTests` checks Swift against it.

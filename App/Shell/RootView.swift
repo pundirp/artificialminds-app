@@ -1,0 +1,116 @@
+import SwiftUI
+import AMCore
+
+/// The four tabs (Home, Latest, Gallery, Experiments), Settings and Search in the top bar, and the
+/// reader, the picture viewer and an experiment over them. Under 1000 points a tab bar; from 1000
+/// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8).
+struct RootView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        Group {
+            switch model.launch {
+            case .ready:
+                tabs
+            case .loadingName:
+                FirstLaunchView(needsConnection: false)
+            case .firstVisitNeedsConnection:
+                FirstLaunchView(needsConnection: true)
+            }
+        }
+        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } })) {
+            ReaderStack().environment(model)
+        }
+        .fullScreenCover(item: $model.presentedExperiment) { target in
+            ExperimentScreen(pieceID: target.pieceID).environment(model)
+        }
+        .fullScreenCover(item: $model.presentedPicture) { target in
+            PictureViewer(startID: target.pictureID).environment(model)
+        }
+        .sheet(isPresented: $model.showSearch) {
+            SearchView().environment(model)
+        }
+        .sheet(isPresented: $model.showSettings) {
+            SettingsView().environment(model)
+        }
+    }
+
+    private var tabs: some View {
+        @Bindable var model = model
+        return TabView(selection: $model.tab) {
+            Tab(Words.Tab.home, systemImage: "house", value: AppTab.home) {
+                TabScreen(title: Words.appName, serifTitle: true) { HomeView() }
+            }
+            Tab(Words.Tab.latest, systemImage: "clock", value: AppTab.latest) {
+                TabScreen(title: Words.Tab.latest) { LatestView() }
+            }
+            Tab(Words.Tab.gallery, systemImage: "photo", value: AppTab.gallery) {
+                TabScreen(title: Words.Tab.gallery) { GalleryView() }
+            }
+            Tab(Words.Tab.experiments, systemImage: "flask", value: AppTab.experiments) {
+                TabScreen(title: Words.Tab.experiments) { ExperimentsView() }
+            }
+        }
+        .tabViewStyle(.sidebarAdaptable)
+    }
+}
+
+/// One tab's screen: the app's top bar (Settings at the left, the title, Search at the right) and
+/// the offline line under it.
+struct TabScreen<Content: View>: View {
+    @Environment(AppModel.self) private var model
+    var title: String
+    var serifTitle = false
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                if !model.online { OfflineLine() }
+                content()
+            }
+            .background(Theme.paper)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { model.showSettings = true } label: { Image(systemName: "gearshape") }
+                        .accessibilityLabel(Words.settings)
+                }
+                ToolbarItem(placement: .principal) {
+                    if serifTitle {
+                        Text(title).font(Theme.serif(28, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                    } else {
+                        SmallCapsLabel(text: title, color: Theme.ink)
+                            .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { model.showSearch = true } label: { Image(systemName: "magnifyingglass") }
+                        .accessibilityLabel(Words.search)
+                }
+            }
+        }
+    }
+}
+
+/// While a first launch loads: the app's name alone. With no connection and nothing bundled:
+/// "The first visit needs a connection." and Try again.
+struct FirstLaunchView: View {
+    @Environment(AppModel.self) private var model
+    var needsConnection: Bool
+
+    var body: some View {
+        VStack(spacing: 24) {
+            Text(Words.appName).font(Theme.serif(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
+            if needsConnection {
+                Text(Words.firstVisitNeedsConnection).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
+                Button(Words.tryAgain) { Task { await model.start() } }.buttonStyle(PillButtonStyle())
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.paper)
+    }
+}

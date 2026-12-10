@@ -1,0 +1,138 @@
+import Foundation
+
+/// What changed between two indexes: drives the store, Spotlight and the widget reload.
+public struct IndexDiff: Sendable, Equatable {
+    public var added: [String] = []
+    public var changed: [String] = []
+    /// Gone from the app: withdrawn, held, or no longer listed.
+    public var removed: [String] = []
+    public var picturesAdded: [String] = []
+    public var picturesRemoved: [String] = []
+    public var rotationChanged = false
+
+    public var isEmpty: Bool {
+        added.isEmpty && changed.isEmpty && removed.isEmpty && picturesAdded.isEmpty && picturesRemoved.isEmpty && !rotationChanged
+    }
+
+    public init(old: ContentIndex?, new: ContentIndex) {
+        let before = Dictionary((old?.pieces ?? []).filter { $0.status.isShown }.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let after = Dictionary(new.pieces.filter { $0.status.isShown }.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        added = new.pieces.map(\.id).filter { after[$0] != nil && before[$0] == nil }
+        changed = new.pieces.map(\.id).filter { id in
+            guard let a = before[id], let b = after[id] else { return false }
+            return a != b
+        }
+        removed = (old?.pieces ?? []).map(\.id).filter { before[$0] != nil && after[$0] == nil }
+        let pb = Set((old?.pictures ?? []).map(\.id)), pa = Set(new.pictures.map(\.id))
+        picturesAdded = new.pictures.map(\.id).filter { !pb.contains($0) }
+        picturesRemoved = (old?.pictures ?? []).map(\.id).filter { !pa.contains($0) }
+        rotationChanged = old?.rotation != new.rotation || picturesAdded.count + picturesRemoved.count > 0
+    }
+}
+
+public enum RefreshOutcome: Sendable, Equatable {
+    /// Asked too recently (under 10 minutes); nothing sent.
+    case skipped
+    /// 304, or the same bytes.
+    case unchanged
+    case updated(IndexDiff)
+    /// The file arrived but failed its checks; the last good copy stays.
+    case rejected(IndexError)
+    case failed(NetError)
+}
+
+/// Keeps the last good index on the device and refreshes it with conditional requests
+/// (technical design, section 2). A new copy replaces the old one only after it decodes and passes
+/// its checks. Files: `index.json` (the bytes as served) and `index-meta.json` (ETag, times).
+public actor IndexSync {
+    public static let address = URL(string: "https://artificial-minds.org/app.json")!
+
+    struct Meta: Codable, Equatable {
+        var etag: String?
+        var lastAttempt: Date?
+        var lastSuccess: Date?
+    }
+
+    let client: HTTPClient
+    let folder: URL
+    let address: URL
+    var meta: Meta
+    public private(set) var current: ContentIndex?
+    /// True when `current` came from the copy bundled with the app.
+    public private(set) var fromStarter = false
+
+    public init(client: HTTPClient, folder: URL, address: URL = IndexSync.address) {
+        self.client = client
+        self.folder = folder
+        self.address = address
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let m = (try? Data(contentsOf: folder.appendingPathComponent("index-meta.json")))
+            .flatMap { try? JSONDecoder().decode(Meta.self, from: $0) }
+        meta = m ?? Meta()
+    }
+
+    var dataURL: URL { folder.appendingPathComponent("index.json") }
+
+    /// The index to draw at once: the last good copy, else the starter bundled with the app.
+    /// Nil only when neither can be read: the first visit needs a connection.
+    @discardableResult
+    public func loadStored(starter: Data?) -> ContentIndex? {
+        if let d = try? Data(contentsOf: dataURL), let i = try? IndexDecoder.decode(d) {
+            current = i; fromStarter = false
+        } else if let s = starter, let i = try? IndexDecoder.decode(s) {
+            current = i; fromStarter = true
+        }
+        return current
+    }
+
+    /// Asks the website for a newer index, at most every 10 minutes unless `force`.
+    public func refresh(now: Date = Date(), force: Bool = false) async -> RefreshOutcome {
+        if !force, let last = meta.lastAttempt, now.timeIntervalSince(last) < FetchPolicy.indexInterval, now >= last {
+            return .skipped
+        }
+        meta.lastAttempt = now
+        saveMeta()
+        var headers: [String: String] = ["Accept": "application/json"]
+        // The ETag is only worth sending when the copy it describes is still on the device.
+        if let e = meta.etag, !fromStarter, current != nil { headers["If-None-Match"] = e }
+        let response: HTTPResponse
+        do {
+            response = try await client.send(HTTPRequest(url: address, headers: headers))
+        } catch let e as NetError {
+            return .failed(e)
+        } catch {
+            return .failed(.other(String(describing: error)))
+        }
+        if response.status == 304 {
+            meta.lastSuccess = now; saveMeta()
+            return .unchanged
+        }
+        guard response.status == 200 else { return .failed(.status(response.status)) }
+        let fresh: ContentIndex
+        do { fresh = try IndexDecoder.decode(response.body) } catch let e as IndexError {
+            return .rejected(e)
+        } catch { return .rejected(.notJSON) }
+
+        let old = current
+        if let oldData = try? Data(contentsOf: dataURL), oldData == response.body, !fromStarter {
+            meta.etag = response.headers["etag"]; meta.lastSuccess = now; saveMeta()
+            return .unchanged
+        }
+        do { try response.body.write(to: dataURL, options: .atomic) } catch {
+            return .failed(.other("could not keep the index"))
+        }
+        current = fresh
+        fromStarter = false
+        meta.etag = response.headers["etag"]
+        meta.lastSuccess = now
+        saveMeta()
+        let diff = IndexDiff(old: old, new: fresh)
+        return diff.isEmpty ? .unchanged : .updated(diff)
+    }
+
+    func saveMeta() {
+        if let d = try? JSONEncoder().encode(meta) {
+            try? d.write(to: folder.appendingPathComponent("index-meta.json"), options: .atomic)
+        }
+    }
+}

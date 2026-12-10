@@ -1,0 +1,248 @@
+/* reader.js: the app's script inside every page the reader shows (bridge version 1).
+
+   It runs in the app's own script world ("am") from document start, so the page's scripts share
+   the DOM but cannot see this script or post to its handler (technical design, section 4).
+   Messages are {v: 1, type, ...}; either side ignores what it does not know. The website's
+   publish check runs this same file over every live page, so a page that breaks it is caught
+   before readers see it. No outside code. */
+(function () {
+  'use strict';
+  var V = 1;
+  var handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.am;
+  function post(type, body) {
+    if (!handler) return;
+    var m = { v: V, type: type };
+    for (var k in body) m[k] = body[k];
+    try { handler.postMessage(m); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------ the place key
+     The same as PlaceKey in AMCore (Swift): fold to letters and digits, first 80, FNV-1a 32 over UTF-8. */
+  var KEEP = /[\p{Alphabetic}\p{N}]/u, MARK = /\p{Mn}/u;
+  function normalise(text) {
+    var out = [], s = String(text || '').normalize('NFD');
+    for (var ch of s) {
+      if (MARK.test(ch)) continue;
+      if (KEEP.test(ch)) { for (var l of ch.toLowerCase()) out.push(l); }
+      if (out.length >= 80) break;
+    }
+    return out.slice(0, 80).join('');
+  }
+  function placeKey(text) {
+    var bytes = new TextEncoder().encode(normalise(text)), h = 0x811c9dc5;
+    for (var i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+    return ('00000000' + h.toString(16)).slice(-8);
+  }
+  function quote(text) { return String(text || '').replace(/\s+/g, ' ').trim().slice(0, 40); }
+
+  /* ------------------------------------------------------------ state */
+  var env = { text: 1, insets: { top: 0, bottom: 0, side: 0 }, reduceMotion: false, assistive: false };
+  var baseRoot = 0, textMax = 2, readingLine = 0, lastY = 0, userScrolled = false, appendixIds = {};
+  var BLOCKS = 'p, li, h1, h2, h3, h4, h5, h6, blockquote, figure, pre, table, dt, dd';
+
+  function article() { return document.querySelector('[data-piece] main, main, article') || document.body; }
+
+  function setRoot(f) {
+    var root = document.documentElement;
+    if (!baseRoot) {
+      root.style.fontSize = '';
+      baseRoot = parseFloat(getComputedStyle(root).fontSize) || 17;
+    }
+    root.style.fontSize = (baseRoot * Math.min(f, textMax)) + 'px';
+  }
+  function setInsets(i) {
+    var s = document.documentElement.style;
+    s.setProperty('--am-top', (i.top || 0) + 'px');
+    s.setProperty('--am-bottom', (i.bottom || 0) + 'px');
+    s.setProperty('--am-side', (i.side || 0) + 'px');
+    readingLine = (i.top || 0) + 16;
+  }
+
+  /* ------------------------------------------------------------ where the reader is */
+  function blockAt(y) {
+    var list = article().querySelectorAll(BLOCKS), best = null;
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (r.height === 0) continue;
+      if (r.top <= y && r.bottom > y) { best = list[i]; if (!list[i].querySelector(BLOCKS)) break; }
+      if (r.top > y) { best = best || list[i]; break; }
+    }
+    return best;
+  }
+  function pathOf(el) {
+    var path = [], root = article();
+    while (el && el !== root && el.parentElement) {
+      path.unshift(Array.prototype.indexOf.call(el.parentElement.children, el));
+      el = el.parentElement;
+    }
+    return path;
+  }
+  function byPath(path) {
+    var el = article();
+    for (var i = 0; i < path.length && el; i++) el = el.children[path[i]];
+    return el || null;
+  }
+  function headingAbove(el) {
+    var hs = article().querySelectorAll('h1[id], h2[id], h3[id], [data-chapter][id]'), found = null;
+    var top = el.getBoundingClientRect().top;
+    for (var i = 0; i < hs.length; i++) { if (hs[i].getBoundingClientRect().top <= top + 1) found = hs[i]; else break; }
+    return found;
+  }
+  function inBack(el) {
+    var end = document.querySelector('[data-end]');
+    if (end && (end.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return true;
+    var h = headingAbove(el);
+    return !!(h && appendixIds[h.id]);
+  }
+  function currentPlace() {
+    var el = blockAt(readingLine);
+    if (!el) return null;
+    var r = el.getBoundingClientRect(), h = headingAbove(el);
+    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    return {
+      key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
+      headingId: h ? h.id : null, fraction: r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0,
+      progress: Math.min(1, Math.max(0, scrollY / max)), inBack: inBack(el)
+    };
+  }
+
+  /* ------------------------------------------------------------ going back to a place */
+  function scrollToEl(el, fraction) {
+    var r = el.getBoundingClientRect();
+    scrollTo(0, Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine));
+  }
+  function findBy(test) {
+    var list = article().querySelectorAll(BLOCKS);
+    for (var i = 0; i < list.length; i++) if (test(list[i])) return list[i];
+    return null;
+  }
+  function applySteps(steps) {
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i], el = null;
+      if (s.kind === 'path') { el = byPath(s.path); }
+      else if (s.kind === 'key') { el = findBy(function (b) { return placeKey(b.textContent) === s.key; }); }
+      else if (s.kind === 'quote') { el = findBy(function (b) { return quote(b.textContent).indexOf(s.quote) === 0; }); }
+      else if (s.kind === 'heading') { el = document.getElementById(s.id); }
+      else if (s.kind === 'top') { scrollTo(0, 0); return 'top'; }
+      if (el) { scrollToEl(el, s.fraction); return s.kind; }
+    }
+    return null;
+  }
+  function tint(el) {
+    if (!el) return;
+    el.setAttribute('data-am-tint', '');
+    setTimeout(function () { el.removeAttribute('data-am-tint'); }, 1600);
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function find(words) {
+    var ws = (words || []).map(function (w) { return String(w).toLowerCase(); });
+    var el = findBy(function (b) {
+      var t = b.textContent.toLowerCase();
+      return ws.every(function (w) { return t.indexOf(w) >= 0; });
+    });
+    if (el) {
+      var d = el.closest('details');
+      if (d && !d.open) d.open = true;
+      scrollToEl(el, 0); tint(el);
+    }
+    return !!el;
+  }
+
+  /* ------------------------------------------------------------ from the app */
+  function receive(m) {
+    if (!m || m.v !== V) return;
+    switch (m.type) {
+      case 'env':
+        env = m; textMax = m.textMax || 2;
+        if (m.insets) setInsets(m.insets);
+        setRoot(m.text || 1);
+        break;
+      case 'text': {
+        var p = currentPlace();
+        setRoot(m.factor || 1);
+        if (p) applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
+        break;
+      }
+      case 'insets': setInsets(m); break;
+      case 'goto': {
+        var how = applySteps(m.steps || []);
+        if (m.tint && how && how !== 'top') tint(blockAt(readingLine));
+        break;
+      }
+      case 'find': find(m.words); break;
+      case 'pause': document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
+      case 'resume': document.documentElement.removeAttribute('data-am-paused'); break;
+      case 'getSelection': sendSelection(); break;
+    }
+  }
+  function pauseMedia() {
+    var m = document.querySelectorAll('video, audio');
+    for (var i = 0; i < m.length; i++) try { m[i].pause(); } catch (e) {}
+  }
+  function sendSelection() {
+    var s = getSelection(), text = s ? String(s).replace(/\s+/g, ' ').trim() : '';
+    if (!text) return;
+    var q = text.slice(0, 300), words = q.split(' ');
+    post('selection', { quote: q, fragment: ':~:text=' + encodeURIComponent(words.slice(0, 8).join(' ')).replace(/-/g, '%2D') });
+  }
+  window.__amReceive = receive;
+
+  /* ------------------------------------------------------------ to the app */
+  var placeT = 0;
+  function onScroll() {
+    var y = scrollY, dy = y - lastY;
+    lastY = y;
+    userScrolled = true;
+    if (Math.abs(dy) > 6) post('bars', { dir: dy > 0 ? 'down' : 'up', top: y < 8, end: y + innerHeight >= document.documentElement.scrollHeight - 8 });
+    clearTimeout(placeT);
+    placeT = setTimeout(function () { var p = currentPlace(); if (p) post('place', p); }, 150);
+  }
+  function onClick(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      /* footnote marks open the app's note sheet */
+      if (href.charAt(0) === '#' && (a.closest('sup') || a.getAttribute('role') === 'doc-noteref')) {
+        var note = document.getElementById(decodeURIComponent(href.slice(1)));
+        if (note) {
+          e.preventDefault();
+          var links = Array.prototype.map.call(note.querySelectorAll('a[href]'), function (l) { return { text: l.textContent, href: l.href }; });
+          post('note', { heading: '', items: [note.textContent.replace(/\s+/g, ' ').trim()], links: links });
+        }
+      }
+      return;
+    }
+    var img = e.target.closest && e.target.closest('img');
+    if (img && !img.closest('[data-interactive], [data-no-zoom], a, button')) {
+      var r = img.getBoundingClientRect();
+      post('picture', { src: img.currentSrc || img.src, alt: img.alt || '', width: img.naturalWidth, height: img.naturalHeight,
+                        rect: { x: r.left, y: r.top, w: r.width, h: r.height } });
+      return;
+    }
+    post('bars', { tap: true });
+  }
+  function ready() {
+    var heads = Array.prototype.map.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) {
+      return { id: h.id, text: h.textContent.replace(/\s+/g, ' ').trim(), level: +h.tagName.charAt(1) };
+    });
+    var root = document.documentElement;
+    post('ready', {
+      piece: root.getAttribute('data-piece'), exp: root.getAttribute('data-exp'), headings: heads,
+      markers: { end: !!document.querySelector('[data-end]'), siteChrome: !!document.querySelector('[data-site-chrome]'),
+                 interactive: !!document.querySelector('[data-interactive]') }
+    });
+    var ro = new ResizeObserver(function () {
+      post('layout', { height: document.documentElement.scrollHeight });
+    });
+    ro.observe(document.body);
+  }
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('click', onClick, true);
+  addEventListener('error', function (e) { post('error', { message: String(e.message || ''), source: String(e.filename || '') }); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+
+  /* For the tests in AMCore (node): the key functions, nothing else. */
+  if (typeof module === 'object' && module.exports) module.exports = { placeKey: placeKey, normalise: normalise, quote: quote };
+})();

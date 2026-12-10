@@ -1,0 +1,127 @@
+# Artificial Minds iOS app: lead engineer's notes, sitting 1 (9 December 2026)
+
+Everything is in `/home/claude/app/ArtificialMinds/`, laid out as the app's repository. Nothing was pushed, published or created outside this folder and `/tmp`.
+
+## In one paragraph
+
+`AMCore`, the app's logic without UI, is a Swift package that builds and passes 48 tests on this Linux machine (Swift 6.4.3, official tarball), with fixtures from the real `app.json`, the real search index and three real pages. The SwiftUI app (four native tabs, Home in three layouts, the reader as a WKWebView with the app's own bar and scheme), the widget and the Spotlight code are written but **have never met a compiler**: every UI file passes `swiftc -parse` (syntax only). The project is generated from `project.yml` by XcodeGen. Recommended build route: **GitHub Actions on GitHub's `xcode-27` runner for every build, test and screenshot (route a), with Xcode Cloud added for TestFlight at the first beta**. The owner's Mac stays the fallback and the only place for the Duo's Device Hub.
+
+## What compiles and passes here
+
+- Toolchain: `swift-6.4.3-RELEASE-ubuntu24.04.tar.gz` from download.swift.org, unpacked to `/tmp/swift`. No refusal from the network.
+- `cd AMCore && swift build --build-tests`: clean build, **0 warnings** (Swift 6 language mode, strict concurrency).
+- `swift test`: **48 tests, 0 failures**. Suites, as printed:
+
+```
+HashTests            3 passed   SHA-256 vectors; the real gallery page hashes to its app.json hash
+IndexDecodingTests   8 passed   real index; unknown fields and kinds; newer schema refused; broken files; held/withdrawn/unknown status; future fields
+LinkRouterTests      5 passed   the link table; moved and old addresses; amsite round trip; all links of the real law essay
+ListsTests           6 passed   Home's 10 cards and "Also in this project"; Latest; undated last; Experiments; Spotlight = 188 items; layouts
+OfflinePolicyTests   5 passed   three newest; Low Data; Keep sets; 50 MB cap; withdrawn removed; orphans dropped
+PlaceTests           4 passed   place key equals reader.js's; restore ladder; Continue reading; a moved essay keeps its place
+SearchParityTests    4 passed   30 queries against the website's own search.js on the real 593 KB index: totals, order, counts, marked spans
+SyncTests            7 passed   starter, conditional GET, 10-minute rule, 304, bad index never replaces good, offline, hash mismatch retry, stale copy
+TodayTests           4 passed   equals the mock's JavaScript bit for bit (8 Dec 2026 = "Another Hour Inside"); local midnight; UTC+14; daylight saving
+WidgetFitTests       2 passed   the 75% rule on the shapes the outside notes name; the egret's focus
+Executed 48 tests, with 0 failures (0 unexpected) in 3.393 seconds
+law essay links by route: outside 219, samePage 24, reader 17, home 3, search 2, gallery 1, about 1  (217 of them open new windows; none goes nowhere)
+```
+
+- Search speed: 52 ms a keystroke for the whole index in a release build on this VM (budget: 50 ms on the oldest iPhone). Must be measured on a device; if slow, precompute word starts per line (sitting 3).
+- `swiftc -parse` on every file in `App/`, `Widget/`, `UITests/`: no errors. This proves syntax only, not types.
+- `project.yml`, `ci.yml`, `PrivacyInfo.xcprivacy`, `ExportOptions.plist`, the plists, the links file draft: parsed as YAML, plist or JSON. The content rule list JSON inside `SiteWebView.swift` parses as JSON after Swift's unescaping.
+- The vectors behind the parity tests are made by running the website's and the mock's own JavaScript: `tools/search-vectors.mjs` (takes search.js's rule functions as text, unchanged), `tools/today-vectors.mjs`, and `Contract/reader.js` run in node for the place key.
+
+## What could not be checked
+
+- **No UI code has been compiled.** No Apple SDK exists on Linux. Lines I could not check carry `UNCHECKED` comments; the likeliest faults are Swift 6 concurrency complaints, which is why the app and widget targets build in Swift 5 mode with minimal concurrency checking until the first Mac build (to be lifted in sitting 2).
+- **XcodeGen was not run.** Building XcodeGen from source here was refused by this workspace's permission check, so I did not pursue it. `project.yml` is written to XcodeGen 2.49.0's spec by careful reading; the first `xcodegen generate` is the check. Risk points: the local-package test reference `package: AMCore/AMCoreTests` in the scheme, and folder references for `Contract/` and `Starter/`.
+- The CI workflow has not run. Simulator names are discovered at run time (`tools/pick-simulator.py`), never hard-coded.
+- The WebKit questions stay open: O1 (pages with their scripts under `amsite://`, `localStorage`, secure context), O2 (`WebPage` instead of `WKWebView`), the content rule list compiling, the scheme handler serving whole pages, the bridge in a real page, Smart Invert (O8), VoiceOver after a jump (O6).
+- The widget, Spotlight, App Group, universal links and Save to Photos: written, not run.
+- The website's `app.json` is not live; everything here was tested against the working copy `web/site-work/app.json`.
+
+## Decisions, with reasons
+
+1. **Repository layout** (`ArtificialMinds/`): `AMCore/` (package: Index, Store, Sync, Place, Today, Search, Links, Lists, Util; tests and fixtures), `App/` (Shell, Home, Latest, Gallery, Experiments, Search, Settings, Reader, Viewer, Spotlight, Support, Resources), `Widget/`, `UITests/`, `Contract/` (reader.js, reader.css, bridge-v1.md: the one copy the website's publish check can also run), `Starter/` (bundled index and search index; `tools/bundle.py` refreshes it from the live site at release), `Website/` (the links file draft, not bundled), `tools/`, `ci_scripts/` (Xcode Cloud), `.github/workflows/ci.yml`, `project.yml`, `ExportOptions.plist`.
+2. **XcodeGen, not Tuist.** One YAML file, a single pinned binary from its GitHub release (`tools/install-xcodegen.sh`, version in `tools/xcodegen-version`), no Swift manifest to compile, no account, no cloud service, no lock-in: the generated project is a plain Xcode project. Tuist's strengths (module graphs, caching, its own server) are for large teams; this app has three targets. The `.xcodeproj` is never committed.
+3. **AMCore is a local Swift package** (departure: the technical design says "a framework inside the project" and "no packages"). Reason: only a package builds and tests on Linux and on a cheap Linux CI runner. It is local, has no dependencies and adds no third-party code, so the design's intent holds.
+4. **Strict where safety needs it, lenient everywhere else.** The index is refused (last good copy kept) for: not JSON, no schema, a newer major schema (`2` or `"2.0"`; `"1.4"` is read), another site, no live piece, a repeated id. A piece is skipped only without id, kind, address on the site, or title. Any malformed optional field is dropped alone. Unknown kinds open in the reader with the share picture. **An unknown status hides the piece** (the website's map build shows it): hiding by mistake is undone by the next publish, showing by mistake cannot be undone on a reader's phone.
+5. **Hashes are SHA-256**, CryptoKit on Apple platforms and a small portable implementation elsewhere, checked against the FIPS vectors.
+6. **Reading places are keyed by the piece's address, not its id**, because ids are home-card numbers today and can change (w6 notes, F1). Moves are followed through `was` and `moved`.
+7. **Today's picture**: the published `rotation` when the website adds it; until then the mock's mulberry32 shuffle, reproduced bit for bit, so testers see the same pictures.
+8. **Search**: a line-by-line port of the website's search.js of 9 December (`WebsiteRulesV1`) behind a `SearchRules` protocol. The seam is marked `SEARCH RULES SEAM` at the top of `AMCore/Sources/AMCore/Search/SearchRules.swift`, with the three steps to drop in the final rules; the parity test then proves them. Search index and `app.json` are joined by address (their ids differ).
+9. **The reader is a full-screen layer over the tabs** with its own navigation stack, as the mock's overlay; Back at the first essay returns to Home with the same card open.
+10. **Content rules**: every host but the site is blocked, so the visit counter never runs. https on the site stays allowed as well as `amsite://`, because a page may hold absolute addresses (those load from the network, not the store; O1 decides whether to rewrite them).
+11. **Plan over mock where they differ**: Send a message opens the contact page in Safari (plan v2, settled), not the mock's round 9 form; experiments get no bridge at all (mock round 9, item 4), not the design's narrow `amPage` handler; Handoff off and App Shortcuts not built (plan: wait for 1.1); no Mac destination in the project yet (plan: 1.1; the design wanted it built every time); iPad multiple windows off (plan: 1.1).
+12. **Privacy manifest**: no tracking, no collected data, one required-reason API: UserDefaults, CA92.1 (text size and two small switches). File sizes are read with the size key only, so no file-timestamp reason is needed. The widget's manifest declares nothing. `ITSAppUsesNonExemptEncryption` is NO.
+13. **Info.plist**: name "Artificial Minds", bundle ID `org.artificial-minds.app`, widget `org.artificial-minds.app.widget`, `UIUserInterfaceStyle` Light, `UILaunchScreen` (required on the iOS 27 SDK), every orientation, iPhone and iPad, App Group `group.org.artificial-minds.shared`, associated domain `applinks:artificial-minds.org`, minimum iOS 26.
+14. **Home's slices are cropped centred** and the gallery card shows one picture, because the website's hand framing, the six-picture mosaic, tints and the card motions are not in `app.json` yet.
+15. Draft words that are mine and need the owner: "Save to Photos", "Larger", "Smaller", the text size percentage, "About this picture" (VoiceOver name of the i), and the photo permission line "Saves the picture you chose to your photo library."
+
+## Departures from the technical design, in one list
+
+AMCore as a local package (3); places by address (6); unknown status hidden (4); no `amPage` bridge for experiments, no Handoff, no App Shortcuts, no Mac target yet (11); https on the site allowed in the rule list (10); UI targets in Swift 5 mode and warnings not yet errors, until the first compile (sitting 2 turns both on).
+
+## The build route
+
+Facts read tonight:
+- GitHub's Xcode 27 image is generally available under the labels `xcode-27` and `xcode-27-xlarge`, on macOS 27, Apple silicon only, carrying Xcode 27 only ([GitHub changelog, 16 Oct 2026](https://github.blog/changelog/2026-10-16-xcode-27-runner-image-generally-available/)). Simulator names must be discovered on the runner, not copied from a Mac ([itknowledgelab guide](https://itknowledgelab.com/blog/xcode-27-github-actions-guide-2026)).
+- Price: a standard macOS runner costs $0.062 a minute against Linux's $0.006 ([GitHub runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)). The plans include compute as money: GitHub Free $12 and Pro $18 a month; with no payment method, use stops when it runs out ([About billing for GitHub Actions](https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions)). That is about 190 macOS minutes on Free, 290 on Pro (my arithmetic). One full run (build, iPhone, iPad, Duo) I estimate at 20 to 30 minutes, so about $1.50 to $2 a run beyond the included amount.
+- Xcode Cloud: 25 compute hours a month are included with the membership; paid plans start at 100 hours for $49.99 a month; unused hours do not roll over ([Apple, Get started with Xcode Cloud](https://developer.apple.com/xcode-cloud/get-started)).
+- Signing from the command line with an App Store Connect API key uses `-allowProvisioningUpdates -authenticationKeyPath/-KeyID/-IssuerID`; cloud signing for distribution then needs an **Admin** key, because App Manager and Developer keys cannot be given cloud-managed certificate access ([Apple forums 764554](https://developer.apple.com/forums/thread/764554?answerId=807465022), [698117](https://developer.apple.com/forums/thread/698117)).
+
+**(a) GitHub Actions on `xcode-27`. Recommended for every build.** `.github/workflows/ci.yml` is ready to commit. On every push to `main`, every pull request and by hand, it runs:
+- `core`: AMCore's tests in the `swift:6.4.3-noble` container on Linux.
+- `app`: pins XcodeGen and generates the project, picks the simulators, runs build-for-testing once (unsigned), then the unit and UI tests on an iPhone and an iPad (and the Duo, if the image has one). It exports every screenshot from the `.xcresult` with `xcresulttool export attachments` and uploads them as the `screenshots` artifact (PNG files, downloadable from the run's page).
+- It needs no secret, because simulator builds are not signed.
+- Needs: a private repository, Actions enabled, a payment method and a budget (suggest $20 a month) or Pro.
+
+**(b) Xcode Cloud from the same repository. Recommended for TestFlight builds, from the first beta.**
+- `ci_scripts/ci_post_clone.sh` generates the project after the clone.
+- Apple signs with cloud-managed certificates, so no key, certificate or password leaves Apple or the owner.
+- The 25 included hours cover dozens of archives a month.
+- Setup, once, on his Mac: generate the project, open it in Xcode, Product > Xcode Cloud > Create Workflow, grant access to the GitHub repository, then add an Archive action (iOS, App Store Connect) with TestFlight internal testing.
+- Risk: Xcode Cloud must find the generated project after the post-clone script. This is a known pattern for generated projects, but unproven here.
+
+**(c) The owner's Mac.** Clicking Run needs Xcode 27.2 on macOS 26.6 or later, `brew install xcodegen` (or `tools/install-xcodegen.sh`) and `xcodegen generate`, with his Apple ID signed in to Xcode. It is the only place for Device Hub (the Duo, O7) and for the first run on his own phone. `tools/release.sh` does a full manual upload if Xcode Cloud is down.
+
+**Not recommended:** uploading from GitHub Actions with an API key. It would need an Admin key stored in GitHub (`ASC_KEY_P8` base64, `ASC_KEY_ID`, `ASC_ISSUER_ID` as encrypted secrets). Xcode Cloud does the same job with nothing to keep.
+
+**Where secrets live:**
+- None are in files. `.gitignore` refuses `*.p8`, `*.p12`, profiles and `.env`.
+- The Apple ID password stays in his hands and on his Mac (Xcode's account).
+- Xcode Cloud's signing stays at Apple.
+- If an API key is ever made, it lives in his Mac's keychain, or as a GitHub encrypted secret only if route (a) is ever asked to upload.
+- The team ID in `project.yml` and `ExportOptions.plist` is not a secret.
+
+## Findings for the website (they affect the app)
+
+1. In `web/site-work`, only 1 of the 17 pieces matches its `app.json` hash: the pages were edited after the index was built (02:34, pages 03:28). The app copes, because a mismatched page is served and kept under its real hash. The publish step must build `app.json` last.
+2. `partOf` names a project on 2b and 6b (`"2"`, `"6"`) but a piece on the experiments (`"2a"`). The app reads both; the contract should pick one.
+3. Ids are home-card numbers and not stable (w6 F1). The search index uses page slugs instead. The app joins everything by address meanwhile.
+4. Still missing from `app.json` for the app as designed: `textMax`, `files`, `text`, `rotation`, `focus`, Home's `frame`, `tint` and `motion`, the gallery's six-picture mosaic, `home` (heading and introduction). The app decodes each of them when it arrives. Until then the reader caps text at 1.35, the widget cuts pictures at their centre, Home crops slices at the centre, and the introduction is the website's words, bundled.
+5. The links file: `Website/apple-app-site-association`, a draft listing each piece's folder. It is not every `.html`, so the site addresses the app sends to Safari do not loop back into the app. Proposal: future essays go under one folder.
+
+## Needed from the owner, one line each
+
+1. A new **private** GitHub repository named `artificialminds-app` under his account, empty (I created nothing).
+2. GitHub Actions allowed on it, and a payment method with a monthly Actions budget of about $20 (or GitHub Pro), since macOS minutes cost ten times Linux minutes.
+3. Xcode 27.2 on his Mac, on macOS 26.6 or later; tell me the version that About This Mac shows.
+4. His Apple ID signed in to Xcode > Settings > Accounts, with team R4UBQGZ5K9 selected.
+5. The App Group `group.org.artificial-minds.shared` and the Associated Domains capability, registered for `org.artificial-minds.app` (Xcode does it on the first signed build if he lets it).
+6. The widget's bundle ID `org.artificial-minds.app.widget`, accepted when Xcode offers to register it.
+7. One time at the Mac: Xcode Cloud's "Create Workflow" and its GitHub access grant, when the first beta is wanted.
+8. No App Store Connect API key for now; if one is ever wanted, he makes it himself under Users and Access > Integrations, and it never goes in a file.
+9. Approval of the draft words in decision 15.
+10. The app icon (the stand-in is the website's brain icon, scaled to 1024).
+11. The website changes listed under "Findings" (through the website builders, then his publish).
+12. Later, for the links file: publish `/.well-known/apple-app-site-association` (batch 3).
+
+## The next five sittings
+
+1. **First compile and green CI.** The repository exists; push; fix whatever the first `xcodegen generate` and Xcode build say; move the UI targets to Swift 6 and warnings as errors; look at the screenshots; run O1 and O2 in the simulator (pages with their scripts under `amsite://`, and `WebPage`).
+2. **The reader for real.** The scheme handler serving whole pages offline, the bridge in a live page, the restore ladder at four sizes and three text factors, the 217-link test as a UI test, the place across rotation, the Duo fold and a killed web view, Contents, the footnote sheet and passage sharing.
+3. **Home to the mock's measurements.** Bands, the list beside the open card and the columns side by side with the mock at 402, 669, 820, 951 and 1280; the opening motion; pull to refresh; long press. Ask the website for `frame`, `tint` and the mosaic. Search speed on a device, then the final search rules dropped in once the website's forgiving search settles.
+4. **Offline, Settings, widget, Spotlight.** Keep for offline with progress and Remove, the full-disk line, first launch offline from `Starter/` with `tools/bundle.py`, the widget on every size and the Duo, Spotlight's 188 items with thumbnails, universal links through a test links file.
+5. **Accessibility and the first TestFlight build.** VoiceOver order and jumps (O6), Reduce Motion, Smart Invert (O8), larger text, the UI journeys at every size, Xcode Cloud's workflow, internal TestFlight.

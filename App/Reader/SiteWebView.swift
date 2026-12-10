@@ -1,0 +1,248 @@
+import SwiftUI
+import WebKit
+import AMCore
+
+/// What the page's reader script tells the app (bridge version 1, technical design, section 4).
+enum BridgeEvent {
+    case ready(headings: [(id: String, text: String, level: Int)])
+    case place(ReadingPlace)
+    case bars(up: Bool)
+    case note(text: String)
+    case picture(src: URL)
+    case selection(quote: String, fragment: String)
+    case navigate(Route)
+    case loaded
+    case failed(Error)
+}
+
+/// One WKWebView for an essay or an experiment, loading from the app's scheme. Essays get the
+/// reader script in its own content world; experiments get nothing (mock round 9, item 4).
+struct SiteWebView: UIViewRepresentable {
+    /// Passed in, not read from the environment: the coordinator uses it after the view is built.
+    let model: AppModel
+    var url: URL
+    var piece: Piece?
+    var bridge: Bool
+    var fragment: String? = nil
+    var textFactor: Double = 1
+    var insets: EdgeInsets = EdgeInsets()
+    var onEvent: (BridgeEvent) -> Void
+
+    static let world = WKContentWorld.world(name: "am")
+
+    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = .nonPersistent()
+        if let fetcher = model.fetcher {
+            config.setURLSchemeHandler(SiteSchemeHandler(fetcher: fetcher, index: model.index), forURLScheme: SiteURL.scheme)
+        }
+        config.allowsInlineMediaPlayback = true
+        config.dataDetectorTypes = []
+        config.preferences.isElementFullscreenEnabled = false
+        config.defaultWebpagePreferences.preferredContentMode = .mobile
+        let controller = config.userContentController
+        if bridge {
+            if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
+                .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
+                controller.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
+            }
+            if let css = Bundle.main.url(forResource: "reader", withExtension: "css", subdirectory: "Contract")
+                .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
+                let inject = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css));(document.head||document.documentElement).appendChild(s);})();"
+                controller.addUserScript(WKUserScript(source: inject, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
+            }
+            controller.add(context.coordinator, contentWorld: Self.world, name: "am")
+        }
+        let web = WKWebView(frame: .zero, configuration: config)
+        web.navigationDelegate = context.coordinator
+        web.uiDelegate = context.coordinator
+        web.allowsBackForwardNavigationGestures = false      // native Back owns it
+        web.allowsLinkPreview = false
+        web.isFindInteractionEnabled = true
+        web.isOpaque = false
+        web.backgroundColor = .white
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        #if DEBUG
+        web.isInspectable = true
+        #endif
+        context.coordinator.web = web
+        var request: URLRequest?
+        if let target = SiteURL.toScheme(url) {
+            var c = URLComponents(url: target, resolvingAgainstBaseURL: true)
+            if let f = fragment, !f.hasPrefix(":~:") { c?.fragment = f }
+            request = URLRequest(url: c?.url ?? target)
+        }
+        // The rule list goes in before the first load, so the page never reaches another host.
+        Self.withBlockList { list in
+            if let list { controller.add(list) }
+            if let request { web.load(request) }
+        }
+        return web
+    }
+
+    func updateUIView(_ web: WKWebView, context: Context) {
+        context.coordinator.parent = self
+        guard bridge else { return }
+        if context.coordinator.sentFactor != textFactor {
+            context.coordinator.sentFactor = textFactor
+            context.coordinator.send(["type": "text", "factor": textFactor])
+        }
+    }
+
+    static func dismantleUIView(_ web: WKWebView, coordinator: Coordinator) {
+        web.configuration.userContentController.removeAllScriptMessageHandlers()
+        web.stopLoading()
+    }
+
+    /// Every host but the site is blocked, so the visit counter and any outside script never run in
+    /// the app (technical design, sections 3 and 14). https on the site stays allowed for absolute
+    /// addresses a page may hold (they load from the network, not the store; see NOTES, O1).
+    static let blockRules = """
+    [{"trigger":{"url-filter":".*"},"action":{"type":"block"}},
+     {"trigger":{"url-filter":"^amsite://artificial-minds\\\\.org/"},"action":{"type":"ignore-previous-rules"}},
+     {"trigger":{"url-filter":"^https://artificial-minds\\\\.org/"},"action":{"type":"ignore-previous-rules"}},
+     {"trigger":{"url-filter":"^https://www\\\\.artificial-minds\\\\.org/"},"action":{"type":"ignore-previous-rules"}},
+     {"trigger":{"url-filter":"^about:"},"action":{"type":"ignore-previous-rules"}},
+     {"trigger":{"url-filter":"^data:"},"action":{"type":"ignore-previous-rules"}},
+     {"trigger":{"url-filter":"^blob:"},"action":{"type":"ignore-previous-rules"}}]
+    """
+    @MainActor static var compiled: WKContentRuleList?
+
+    @MainActor static func withBlockList(_ then: @escaping @MainActor (WKContentRuleList?) -> Void) {
+        if let compiled { then(compiled); return }
+        WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "am-site-only", encodedContentRuleList: blockRules) { list, error in
+            // UNCHECKED: the completion runs on the main thread (WebKit documents it so); asserted here.
+            MainActor.assumeIsolated {
+                compiled = list
+                then(list)
+            }
+        }
+    }
+
+    static func jsString(_ s: String) -> String {
+        let data = try? JSONSerialization.data(withJSONObject: [s])
+        let arr = data.flatMap { String(data: $0, encoding: .utf8) } ?? "[\"\"]"
+        return String(arr.dropFirst().dropLast())
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+        var parent: SiteWebView
+        weak var web: WKWebView?
+        var sentFactor: Double = 0
+        var reloads = 0
+
+        init(parent: SiteWebView) { self.parent = parent }
+
+        func send(_ message: [String: Any]) {
+            var m = message
+            m["v"] = 1
+            guard let web, let data = try? JSONSerialization.data(withJSONObject: m),
+                  let json = String(data: data, encoding: .utf8) else { return }
+            web.evaluateJavaScript("window.__amReceive && window.__amReceive(\(json))", in: nil, in: SiteWebView.world) { _ in }
+        }
+
+        // MARK: Messages from reader.js; anything unknown or malformed is ignored.
+        func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+            guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any],
+                  body["v"] as? Int == 1, let type = body["type"] as? String else { return }
+            switch type {
+            case "ready":
+                let heads = (body["headings"] as? [[String: Any]] ?? []).compactMap { h -> (String, String, Int)? in
+                    guard let id = h["id"] as? String, let t = h["text"] as? String else { return nil }
+                    return (id, t, h["level"] as? Int ?? 2)
+                }
+                parent.onEvent(.ready(headings: heads.map { (id: $0.0, text: $0.1, level: $0.2) }))
+                send(["type": "env", "text": parent.textFactor, "textMax": parent.piece?.textCeiling ?? 1.35,
+                      "insets": ["top": parent.insets.top, "bottom": parent.insets.bottom, "side": 0],
+                      "reduceMotion": UIAccessibility.isReduceMotionEnabled,
+                      "assistive": UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning,
+                      "platform": "ios"])
+                restore()
+            case "place":
+                guard let piece = parent.piece, let key = body["key"] as? String else { return }
+                let place = ReadingPlace(url: SiteURL.key(piece.url), pageHash: piece.hash, key: key,
+                                         path: body["path"] as? [Int] ?? [], quote: body["quote"] as? String ?? "",
+                                         headingID: body["headingId"] as? String,
+                                         fraction: body["fraction"] as? Double ?? 0, progress: body["progress"] as? Double ?? 0,
+                                         inBack: body["inBack"] as? Bool ?? false, savedAt: Date())
+                parent.onEvent(.place(place))
+            case "bars":
+                // Bars never hide while VoiceOver, Voice Control or Switch Control runs.
+                if UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning { return }
+                if let dir = body["dir"] as? String { parent.onEvent(.bars(up: dir == "up")) }
+            case "note":
+                let items = (body["items"] as? [String] ?? []).joined(separator: "\n\n")
+                parent.onEvent(.note(text: String(items.prefix(4000))))
+            case "picture":
+                if let s = body["src"] as? String, let u = URL(string: s) { parent.onEvent(.picture(src: u)) }
+            case "selection":
+                if let q = body["quote"] as? String { parent.onEvent(.selection(quote: String(q.prefix(300)), fragment: body["fragment"] as? String ?? "")) }
+            default:
+                break
+            }
+        }
+
+        func restore() {
+            guard let piece = parent.piece else { return }
+            if let f = parent.fragment, f.hasPrefix(":~:text=") {
+                let words = (f.dropFirst(8).removingPercentEncoding ?? "").split(separator: " ").map(String.init)
+                send(["type": "find", "words": words])
+                return
+            }
+            guard parent.fragment == nil, let place = parent.model.places.place(for: piece.url) else { return }
+            let steps: [[String: Any]] = RestoreStep.ladder(for: place, currentPageHash: piece.hash).map { s in
+                switch s {
+                case .path(let p, let f): return ["kind": "path", "path": p, "fraction": f]
+                case .key(let k, let f): return ["kind": "key", "key": k, "fraction": f]
+                case .quote(let q, let f): return ["kind": "quote", "quote": q, "fraction": f]
+                case .heading(let h): return ["kind": "heading", "id": h]
+                case .top: return ["kind": "top"]
+                }
+            }
+            send(["type": "goto", "steps": steps])
+            for ms in RestoreStep.reapplyAfterMilliseconds {
+                DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in
+                    self?.send(["type": "goto", "steps": steps])
+                }
+            }
+        }
+
+        // MARK: Links: one table for every navigation, new windows included (technical design, section 5).
+        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+            guard let url = action.request.url else { return .cancel }
+            // The first load and the page's own sub-frames of the site load normally.
+            if action.navigationType == .other || action.targetFrame?.isMainFrame == false {
+                return SiteURL.isOwn(url) || url.scheme == "about" ? .allow : .cancel
+            }
+            guard let router = parent.model.router else { return .cancel }
+            let route = router.route(url, current: parent.piece)
+            if case .samePage = route { return .allow }
+            parent.onEvent(.navigate(route))
+            return .cancel
+        }
+
+        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                     for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            if let url = action.request.url, let router = parent.model.router {
+                parent.onEvent(.navigate(router.route(url, current: parent.piece)))
+            }
+            return nil
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { parent.onEvent(.loaded) }
+
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+            parent.onEvent(.failed(error))
+        }
+
+        /// WebKit's page process died: reload and restore the place, twice at most.
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            guard reloads < 2 else { parent.onEvent(.failed(URLError(.cannotLoadFromNetwork))); return }
+            reloads += 1
+            webView.reload()
+        }
+    }
+}

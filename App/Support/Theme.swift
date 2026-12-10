@@ -1,0 +1,80 @@
+import SwiftUI
+import AMCore
+
+/// The design kit's tokens (mock app.css), drawn natively. Light only, one red.
+enum Theme {
+    static let paper = Color(hex: Palette.paper)
+    static let ink = Color(hex: Palette.ink)
+    static let inkSoft = Color(hex: Palette.inkSoft)
+    static let grey = Color(hex: Palette.grey)
+    static let hair = Color(hex: Palette.hair)
+    static let tint = Color(hex: Palette.tint)
+    static let red = Color(hex: Palette.red)
+
+    /// The house serif: Iowan Old Style ships with iOS. Sizes follow Dynamic Type from the given style.
+    static func serif(_ size: CGFloat, relativeTo style: Font.TextStyle = .body) -> Font {
+        .custom("Iowan Old Style", size: size, relativeTo: style)
+    }
+    static func sans(_ size: CGFloat, weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -> Font {
+        .system(size: size, weight: weight).leading(.standard)
+    }
+
+    /// The animation of every opening and closing on Home: 700 ms, cubic-bezier(.4, 0, .2, 1).
+    static func change(_ duration: Double = Motion.openClose) -> Animation {
+        .timingCurve(Motion.curve.0, Motion.curve.1, Motion.curve.2, Motion.curve.3, duration: duration)
+    }
+}
+
+extension Color {
+    init(hex: UInt32) {
+        self.init(.sRGB, red: Double((hex >> 16) & 0xff) / 255, green: Double((hex >> 8) & 0xff) / 255,
+                  blue: Double(hex & 0xff) / 255, opacity: 1)
+    }
+
+    /// "#adafa7" from the index; nil when unreadable.
+    init?(css: String?) {
+        guard var s = css?.trimmingCharacters(in: .whitespaces), s.hasPrefix("#") else { return nil }
+        s.removeFirst()
+        if s.count == 3 { s = s.map { "\($0)\($0)" }.joined() }
+        guard s.count == 6, let v = UInt32(s, radix: 16) else { return nil }
+        self.init(hex: v)
+    }
+}
+
+/// The small-capitals label used over lists ("december 2026", "from the essay").
+struct SmallCapsLabel: View {
+    var text: String
+    var color: Color = Theme.grey
+    var body: some View {
+        Text(text.lowercased())
+            .font(Theme.serif(15, relativeTo: .footnote).lowercaseSmallCaps())
+            .tracking(0.9)
+            .foregroundStyle(color)
+    }
+}
+
+/// The black pill: Read, Open the gallery, Try again.
+struct PillButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 22)
+            .frame(minWidth: 96, minHeight: 44)
+            .background(Capsule().fill(Theme.ink.opacity(configuration.isPressed ? 0.8 : 1)))
+    }
+}
+
+/// "No connection. What is kept still opens." at the top of every tab while offline.
+struct OfflineLine: View {
+    var body: some View {
+        Text(Words.offlineLine)
+            .font(.system(size: 15))
+            .foregroundStyle(Theme.inkSoft)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Layout.side)
+            .padding(.vertical, 10)
+            .background(Theme.tint)
+            .accessibilityAddTraits(.isStaticText)
+    }
+}

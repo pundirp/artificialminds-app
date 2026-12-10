@@ -1,0 +1,123 @@
+import Foundation
+
+/// Where a link goes. One table for links inside essays, universal links, Spotlight, the widget
+/// and Handoff (technical design, section 5).
+public enum Route: Sendable, Equatable {
+    case home
+    case latest
+    case gallery
+    case experiments
+    case search(query: String?)
+    /// An essay (or a piece of a kind this build does not know) in the reader, at a fragment
+    /// (an element id or a `:~:text=` directive) when given.
+    case reader(pieceID: String, fragment: String?)
+    case experiment(pieceID: String)
+    case picture(id: String)
+    /// A page of the site that is not a piece but opens in the reader (About, the privacy page).
+    case sitePage(URL)
+    /// A link to a place on the page already open.
+    case samePage(fragment: String)
+    /// A piece taken down: the app's own one-line screen.
+    case withdrawn(title: String?)
+    /// Opened by the system: Safari for web addresses, Mail for mailto.
+    case outside(URL)
+    /// Nothing happens (javascript:, data:, blob:, about:blank and the like).
+    case ignore
+}
+
+public struct LinkRouter: Sendable {
+    public var index: ContentIndex
+    /// Own pages that open in the reader though they are not pieces.
+    public var readerPages: Set<String> = ["about/about.html", "privacy/privacy.html"]
+
+    public init(index: ContentIndex) { self.index = index }
+
+    /// - Parameters:
+    ///   - url: the link, absolute (resolve relative links against the page first).
+    ///   - current: the piece open in the reader, if any, for same-page links.
+    public func route(_ url: URL, current: Piece? = nil) -> Route {
+        guard let scheme = url.scheme?.lowercased() else { return .ignore }
+        switch scheme {
+        case "javascript", "data", "blob", "about", "file":
+            return .ignore
+        case "mailto", "tel", "sms":
+            return .outside(url)
+        case "http", "https", SiteURL.scheme:
+            break
+        default:
+            return .outside(url)
+        }
+        guard SiteURL.isOwn(url) else {
+            return scheme == SiteURL.scheme ? .ignore : .outside(url)
+        }
+
+        let web = SiteURL.canonical(url)
+        let key = SiteURL.key(web)
+        let path = SiteURL.relativePath(web)
+        let fragment = web.fragment.flatMap { $0.isEmpty ? nil : $0 }
+            ?? url.absoluteString.components(separatedBy: "#").dropFirst().first.flatMap { $0.isEmpty ? nil : $0 }
+
+        if let current, SiteURL.key(current.url) == key, let fragment {
+            return .samePage(fragment: fragment)
+        }
+        if path.isEmpty || path == "index.html" { return .home }
+        if path == "site-map/site-map.html" {
+            let q = URLComponents(url: web, resolvingAgainstBaseURL: true)?.queryItems?.first { $0.name == "q" }?.value
+            return .search(query: q)
+        }
+
+        // The gallery: its page opens the tab, a picture's lasting address opens the viewer.
+        if let collection = galleryPageKey, key == collection {
+            if let f = fragment, let pic = picture(fragment: f) { return .picture(id: pic) }
+            return .gallery
+        }
+
+        if let piece = piece(forKey: key) {
+            return route(for: piece, fragment: fragment)
+        }
+        if readerPages.contains(path) { return .sitePage(web) }
+        return .outside(web)
+    }
+
+    func route(for piece: Piece, fragment: String?) -> Route {
+        switch piece.status {
+        case .withdrawn:
+            return .withdrawn(title: piece.title)
+        case .held, .unknown:
+            return .outside(piece.url)
+        case .live:
+            switch piece.kind {
+            case .gallery: return .gallery
+            case .experiment: return .experiment(pieceID: piece.id)
+            case .essay, .unknown: return .reader(pieceID: piece.id, fragment: fragment)
+            }
+        }
+    }
+
+    /// A piece by its address, its old addresses (`was`) or the site's list of moves.
+    public func piece(forKey key: String) -> Piece? {
+        if let p = index.pieces.first(where: { SiteURL.key($0.url) == key }) { return p }
+        if let p = index.pieces.first(where: { $0.was.contains { SiteURL.key($0) == key } }) { return p }
+        var seen = Set<String>()
+        var k = key
+        while let m = index.moved.first(where: { SiteURL.key($0.old) == k }), !seen.contains(k) {
+            seen.insert(k)
+            k = SiteURL.key(m.new)
+            if let p = index.pieces.first(where: { SiteURL.key($0.url) == k }) { return p }
+        }
+        return nil
+    }
+
+    var galleryPageKey: String? {
+        if let g = index.gallery { return SiteURL.key(g.url) }
+        if let p = index.pieces.first(where: { $0.kind == .gallery }), let c = p.companion { return SiteURL.key(c.url) }
+        return nil
+    }
+
+    /// A picture id for a fragment of the collection page, following old ids (`was`).
+    public func picture(fragment: String) -> String? {
+        let f = fragment.removingPercentEncoding ?? fragment
+        if index.pictures.contains(where: { $0.id == f }) { return f }
+        return index.pictures.first(where: { $0.was.contains(f) })?.id
+    }
+}

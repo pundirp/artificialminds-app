@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["R4UBQGZ5K9.org.artificial-minds.app"],
+        "components": [
+          { "/": "/stats/*", "exclude": true, "comment": "The stats page stays in Safari." },
+          { "/": "/site-map/*", "exclude": true, "comment": "The site map stays in Safari; the app has its own Search." },
+          { "/": "/404.html", "exclude": true },
+          { "/": "/", "comment": "Home." },
+          { "/": "/index.html" },
+          { "/": "/stillpoint/*" },
+          { "/": "/can-artificial-minds-feel/*" },
+          { "/": "/artificial-minds-and-the-law/*" },
+          { "/": "/why-so-much-data/*" },
+          { "/": "/did-ai-write-this/*" },
+          { "/": "/artificial-mind-of-your-own/*" },
+          { "/": "/A-Salon-of-Witnesses/*" },
+          { "/": "/AI-future-canon/*" },
+          { "/": "/feeding-an-ai-agent-the-facts/*" },
+          { "/": "/folding-a-protein-folding-a-shirt/*" },
+          { "/": "/lora-fine-tuning/*" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+import Foundation
+
+/// Home's cards in the website's order: one per project, numbered as the website numbers them,
+/// with the project's second piece as "Also in this project".
+public struct HomeCard: Sendable, Equatable, Identifiable {
+    public var piece: Piece
+    public var number: String
+    public var also: [Piece]
+    public var id: String { piece.id }
+    /// Card 1 opens the gallery tab; every other card opens the reader.
+    public var opensGallery: Bool { piece.kind == .gallery }
+    /// The plain card for a kind this build does not know: the share picture, cropped plainly.
+    public var picture: ImageRef? { piece.listPicture }
+}
+
+public enum HomeList {
+    public static func cards(_ index: ContentIndex) -> [HomeCard] {
+        let shown = index.pieces.filter { $0.status.isShown }
+        let ids = Set(shown.map(\.id))
+        var cards: [HomeCard] = []
+        for p in shown where p.kind != .experiment {
+            // A second piece of a project (partOf names a project or a piece) is not a card of its own.
+            if let parent = p.partOf, parent == p.project || ids.contains(parent) { continue }
+            let also = shown.filter { q in
+                q.id != p.id && q.kind != .experiment && q.project != nil && q.project == p.project
+            }
+            cards.append(HomeCard(piece: p, number: p.project ?? String(cards.count + 1), also: also))
+        }
+        return cards
+    }
+}
+
+/// Latest: every piece by full date, under month headings, "New" since the last visit, undated last.
+public struct LatestSection: Sendable, Equatable {
+    public struct Row: Sendable, Equatable, Identifiable {
+        public var piece: Piece
+        public var isNew: Bool
+        public var isUpdated: Bool
+        public var id: String { piece.id }
+    }
+    /// "December 2026", or nil for the undated section.
+    public var heading: String?
+    public var rows: [Row]
+}
+
+public enum LatestList {
+    static let months = ["January", "February", "March", "April", "May", "June", "July", "August",
+                         "September", "October", "November", "December"]
+
+    /// - Parameter lastVisit: the day Latest was last seen; pieces dated after it are New.
+    public static func sections(_ index: ContentIndex, lastVisit: PieceDate?) -> [LatestSection] {
+        let shown = index.pieces.filter { $0.status.isShown && $0.kind != .experiment }
+        let dated = shown.filter { $0.date != nil }.enumerated().sorted { a, b in
+            a.element.date! != b.element.date! ? a.element.date! > b.element.date! : a.offset < b.offset
+        }.map(\.element)
+        var sections: [LatestSection] = []
+        for p in dated {
+            let d = p.date!
+            let heading = "\(months[d.month - 1]) \(d.year)"
+            let isNew = lastVisit.map { d > $0 } ?? false
+            let isUpdated = !isNew && (lastVisit.flatMap { lv in p.modified.map { $0 > lv } } ?? false)
+            let row = LatestSection.Row(piece: p, isNew: isNew, isUpdated: isUpdated)
+            if sections.last?.heading == heading { sections[sections.count - 1].rows.append(row) }
+            else { sections.append(LatestSection(heading: heading, rows: [row])) }
+        }
+        let undated = shown.filter { $0.date == nil }
+        if !undated.isEmpty {
+            // Never marked New, never one of the three newest (mock round 9, item 10).
+            sections.append(LatestSection(heading: nil, rows: undated.map { .init(piece: $0, isNew: false, isUpdated: false) }))
+        }
+        return sections
+    }
+}
+
+/// Experiments: each essay's experiments, in the essay's order, numbered within it.
+public struct ExperimentGroup: Sendable, Equatable {
+    public var essay: Piece?
+    public var experiments: [Piece]
+}
+
+public enum ExperimentList {
+    public static func groups(_ index: ContentIndex) -> [ExperimentGroup] {
+        let shown = index.pieces.filter { $0.status.isShown }
+        let exps = shown.filter { $0.kind == .experiment }
+        var groups: [ExperimentGroup] = []
+        var used = Set<String>()
+        for essay in shown where !essay.experiments.isEmpty {
+            let list = essay.experiments.compactMap { slug in exps.first { $0.id == slug } }
+            list.forEach { used.insert($0.id) }
+            if !list.isEmpty { groups.append(ExperimentGroup(essay: essay, experiments: list)) }
+        }
+        let rest = exps.filter { !used.contains($0.id) }
+        for e in rest {
+            if let i = groups.firstIndex(where: { $0.essay?.id == e.partOf }) { groups[i].experiments.append(e) }
+            else if let i = groups.firstIndex(where: { $0.essay == nil }) { groups[i].experiments.append(e) }
+            else { groups.append(ExperimentGroup(essay: shown.first { $0.id == e.partOf }, experiments: [e])) }
+        }
+        return groups
+    }
+}
+
+/// The gallery grid: rows that read across in the curator's order, each row the next n pictures at
+/// one height filling the width, never cropped (mock `layoutGrid`).
+public enum GalleryGrid {
+    public struct Row: Sendable, Equatable {
+        public var pictureIDs: [String]
+        public var height: Double
+    }
+
+    public static func rows(_ pictures: [Picture], width: Double, gap: Double = 2) -> [Row] {
+        let n = Layout.galleryColumns(width: width)
+        var rows: [Row] = []
+        var i = 0
+        while i < pictures.count {
+            let slice = Array(pictures[i..<min(i + n, pictures.count)])
+            let aspects = slice.reduce(0) { $0 + $1.aspect }
+            let room = width - gap * Double(slice.count - 1)
+            var h = aspects > 0 ? room / aspects : 0
+            // A short last row keeps the height a full row would have, so it is not blown up.
+            if slice.count < n, let prev = rows.last { h = min(h, prev.height) }
+            rows.append(Row(pictureIDs: slice.map(\.id), height: h))
+            i += n
+        }
+        return rows
+    }
+}
