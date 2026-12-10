@@ -322,3 +322,31 @@ Each line was checked against APIs that compiled in run 48499056303:
 - `String(format:)` with `%@` and Swift `String` arguments works on Darwin through bridging, but it was in no compiled code. Replaced with string interpolation.
 
 Doubt not settled: `balancedWidth` estimates the lines from one measurement, so it can still break where the page's `text-wrap: balance` does not. Only a screenshot will tell.
+
+### Sitting 5, step 1: AMCore (proven here: `swift test`, 64 tests, 0 failures)
+
+- **`PartOf`** reads both meanings of `partOf` by one rule, in this order:
+  1. the piece's own project number means the project;
+  2. else the id of another shown piece means that piece;
+  3. else a project number some shown piece carries means that project;
+  4. else unknown, and the piece is shown on its own.
+
+  `PartOf.parentPiece` gives the piece a part belongs under. Home's cards and the Experiments groups now use it instead of two separate guesses. Tested on the real index (2b in project 2 goes under 2a, 6b under 6a, the experiments under 2a), on an ambiguous value (`"3"` is both a piece id and a project number) and on an unknown value.
+- **`IndexAudit.check(index, pages:)`**: what the website's publish step could run before going live. It reports a page whose bytes do not hash to its listed `hash` or `bytes` (finding 1: the LoRA page in the fixtures), a `partOf` that names nothing, and a `partOf` that holds a project number. Tested on the fixtures: it finds piece 10's stale page and the project numbers on 2b and 6b, and passes the gallery page.
+- Still thin, and not provable here: the gallery's size in Settings (`app.json` lists no picture sizes) and the keeping progress, which counts files rather than bytes.
+
+### Proposal for the website's contract (app.json, schema 1.x): nothing on the website was changed
+
+1. **Build `app.json` last.** Compute every `hash` and `bytes` from the files as published, after every page edit. Run `IndexAudit` (or the same check in the publish script) and refuse to publish on any `staleHash` or `staleBytes`. Today 16 of 17 pieces in the working copy are stale.
+2. **`partOf` always names a piece id**, never a project number. 2b becomes `"partOf": "2a"` and 6b becomes `"partOf": "6a"`. The project stays in `project`. The app reads both forms until then, and the audit flags the project-number form.
+3. **Ids stay stable and distinct from project numbers.** Today piece "3" and project "3" share a string. The proposal: slugs as ids (as the search index already uses), with the card number moved to a field of its own, `"card": 3`. The app joins by address meanwhile.
+4. **The fields the app now carries stand-ins for**, so they can be deleted from the bundle once the index has them:
+   - `home.frame` per card, and per picture for the gallery's six (from `FRAMES`);
+   - `home.pics` with `tint`;
+   - `closed` and `lines` for titles with the website's breaks;
+   - `cover`: the title's box and the picture's box per reader width (from covers.js);
+   - `motion`: a name per card;
+   - per picture `mark` and `lbl` (the colour and shadow of the model's name);
+   - `files` per page, with hash and bytes;
+   - the gallery's smaller sizes, published at the addresses the index lists (today every `-600w` address gives 404).
+5. **A minor version step** (`"schema": "1.1"`): every addition above is optional, so 1.0 readers ignore it. The app refuses only a newer major.

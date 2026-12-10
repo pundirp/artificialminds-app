@@ -16,11 +16,13 @@ public struct HomeCard: Sendable, Equatable, Identifiable {
 public enum HomeList {
     public static func cards(_ index: ContentIndex) -> [HomeCard] {
         let shown = index.pieces.filter { $0.status.isShown }
-        let ids = Set(shown.map(\.id))
         var cards: [HomeCard] = []
         for p in shown where p.kind != .experiment {
-            // A second piece of a project (partOf names a project or a piece) is not a card of its own.
-            if let parent = p.partOf, parent == p.project || ids.contains(parent) { continue }
+            // A part of a project or of a piece is not a card of its own (PartOf: both meanings of partOf).
+            switch PartOf.resolve(p, in: index) {
+            case .project, .piece: continue
+            case .unknown, .none: break
+            }
             let also = shown.filter { q in
                 q.id != p.id && q.kind != .experiment && q.project != nil && q.project == p.project
             }
@@ -93,9 +95,10 @@ public enum ExperimentList {
         }
         let rest = exps.filter { !used.contains($0.id) }
         for e in rest {
-            if let i = groups.firstIndex(where: { $0.essay?.id == e.partOf }) { groups[i].experiments.append(e) }
-            else if let i = groups.firstIndex(where: { $0.essay == nil }) { groups[i].experiments.append(e) }
-            else { groups.append(ExperimentGroup(essay: shown.first { $0.id == e.partOf }, experiments: [e])) }
+            let parent = PartOf.parentPiece(of: e, in: index)
+            if let i = groups.firstIndex(where: { $0.essay?.id == parent?.id }) { groups[i].experiments.append(e) }
+            else if parent == nil, let i = groups.firstIndex(where: { $0.essay == nil }) { groups[i].experiments.append(e) }
+            else { groups.append(ExperimentGroup(essay: parent, experiments: [e])) }
         }
         return groups
     }
