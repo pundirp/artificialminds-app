@@ -110,6 +110,9 @@ struct ReaderView: View {
                 Button { back() } label: { Image(systemName: "chevron.left") }
                     .accessibilityLabel(Words.back)
             }
+            // The mock's bare icons, not iOS 27's glass capsules (sitting 5). UNCHECKED: the iOS 26 SDK's
+            // sharedBackgroundVisibility on ToolbarContent; remove both modifiers if it does not compile.
+            .sharedBackgroundVisibility(.hidden)
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
                     Button { showContents = true } label: { Image(systemName: "list.bullet") }.accessibilityLabel(Words.contents)
@@ -126,6 +129,7 @@ struct ReaderView: View {
                     } label: { Image(systemName: "ellipsis") }
                 }
             }
+            .sharedBackgroundVisibility(.hidden)
         }
         .sheet(isPresented: $showContents) {
             ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in
