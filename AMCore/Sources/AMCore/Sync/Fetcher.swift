@@ -59,7 +59,15 @@ public actor Fetcher {
             }
             try store.put(data)
             let kept = real
-            updateLedger { $0.files[key] = kept }
+            let found: [URL]? = {
+                if mime == "text/html" { return String(data: data, encoding: .utf8).map { PageAssets.fromHTML($0, page: url) } }
+                if mime == "text/css" { return String(data: data, encoding: .utf8).map { PageAssets.fromCSS($0, sheet: url) } }
+                return nil
+            }()
+            updateLedger { l in
+                l.files[key] = kept
+                if let found { l.assets[key] = found }
+            }
             return Fetched(data: data, hash: real, mimeType: mime, provenance: provenance)
         } catch let e as NetError {
             if let h = ledger.files[key], let d = store.data(h) {

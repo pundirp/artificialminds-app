@@ -41,6 +41,8 @@ public enum OfflinePolicy {
         func addPage(_ p: Piece, _ reason: Want.Reason) {
             add(p.url, p.hash, p.bytes, reason)
             for f in p.files { add(f.url, f.hash, f.bytes, reason) }
+            // What the page was found to load when it was stored (pictures, style sheets, fonts).
+            for u in ledger.assets(of: p.url) { add(u, nil, nil, reason) }
             add(p.card?.url, nil, nil, reason)
             add(p.image?.url, nil, nil, reason)
             if let c = p.companion { add(c.url, c.hash, c.bytes, reason) }

@@ -15,6 +15,10 @@ final class AppModel {
     private(set) var launch: LaunchState = .loadingName
     var places = PlaceBook()
 
+    /// Keeping for offline: files done and to do in this pass, nil when idle. And what the store holds, in bytes.
+    var keepProgress: (done: Int, total: Int)?
+    var keptBytes: Int = 0
+
     // Connection: "No connection. What is kept still opens." at the top of every tab.
     private(set) var online = true
     private(set) var lowData = false
@@ -48,7 +52,8 @@ final class AppModel {
     @ObservationIgnored let store: FileStore?
     @ObservationIgnored let fetcher: Fetcher?
     @ObservationIgnored let sync: IndexSync
-    @ObservationIgnored let client: URLSessionHTTPClient
+    @ObservationIgnored let client: any HTTPClient
+    static let noNetwork = ProcessInfo.processInfo.arguments.contains("-uiTestingOffline")
     @ObservationIgnored private let monitor = NWPathMonitor()
     @ObservationIgnored private var keeping: Task<Void, Never>?
     @ObservationIgnored let spotlight = SpotlightIndexer()
@@ -58,7 +63,9 @@ final class AppModel {
     var router: LinkRouter? { index.map { LinkRouter(index: $0) } }
 
     init() {
-        let c = URLSessionHTTPClient()
+        // UI tests: `-uiTestingOffline` makes every request fail as with no connection, so what opens comes from
+        // the store alone.
+        let c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
         let s = try? FileStore(root: AppPaths.store)
         client = c
         store = s
@@ -74,6 +81,7 @@ final class AppModel {
 
     func start() async {
         store?.sweepTemporary()
+        keptBytes = store?.size() ?? 0
         monitor.pathUpdateHandler = { [weak self] path in
             let ok = path.status == .satisfied
             let constrained = path.isConstrained
@@ -141,18 +149,37 @@ final class AppModel {
         guard let index, let fetcher, let store else { return }
         keeping?.cancel()
         let online = self.online, lowData = self.lowData
+        // Kept always: the search text, and Home's own pictures (Starter/home-art.json) until the index lists them.
+        let alwaysExtra = [SiteURL.root.appendingPathComponent("search-index.json")] + homeArt.cards.flatMap { $0.pics.map(\.url) }
+        let galleryFiles = index.pictures.map { SiteURL.key($0.file) }
         keeping = Task.detached(priority: .utility) {
-            let ledger = await fetcher.currentLedger()
-            let plan = OfflinePolicy.plan(index: index, ledger: ledger, stored: store.allHashes(),
-                                          alwaysExtra: [SiteURL.root.appendingPathComponent("search-index.json")],
-                                          lowData: lowData, online: online)
-            for w in plan.prefetch {
-                if Task.isCancelled { return }
-                do { _ = try await fetcher.file(w.url, expected: w.hash) } catch StoreError.full { return } catch {}
+            // A page's pictures, style sheets and fonts are learnt when the page is stored, so a second pass
+            // fetches what the first pass's pages load, and a third what their style sheets load.
+            var tried = Set<String>()
+            var plan: KeepPlan?
+            for _ in 0..<3 {
+                let ledger = await fetcher.currentLedger()
+                let p = OfflinePolicy.plan(index: index, ledger: ledger, stored: store.allHashes(),
+                                           alwaysExtra: alwaysExtra, lowData: lowData, online: online)
+                plan = p
+                let todo = p.prefetch.filter { tried.insert(SiteURL.key($0.url)).inserted }
+                if todo.isEmpty { break }
+                await MainActor.run { self.keepProgress = (0, todo.count) }
+                for (i, w) in todo.enumerated() {
+                    if Task.isCancelled { return }
+                    do { _ = try await fetcher.file(w.url, expected: w.hash) } catch StoreError.full { return } catch {}
+                    if i % 5 == 4 { await MainActor.run { self.keepProgress = (i + 1, todo.count) } }
+                }
             }
-            for h in plan.drop { store.remove(h) }
+            await MainActor.run { self.keepProgress = nil; self.keptBytes = store.size() }
+            guard let plan else { return }
+            // The original gallery files that stand in for missing small sizes stay (sitting 3, MissingPictures).
+            let ledger = await fetcher.currentLedger()
+            let standIns = Set(galleryFiles.compactMap { ledger.files[$0] })
+            for h in plan.drop where !standIns.contains(h) { store.remove(h) }
             let forget = plan.forget
             await fetcher.updateLedger { l in for id in forget { l.opened.removeValue(forKey: id) } }
+            await MainActor.run { self.keptBytes = store.size() }
         }
     }
 
@@ -186,6 +213,16 @@ final class AppModel {
         }
     }
 
+    /// The reader opened a piece: it is kept as an opened essay (technical design, section 8).
+    func markOpened(_ piece: Piece) {
+        guard let fetcher else { return }
+        let id = piece.id, bytes = piece.bytes ?? 0
+        Task {
+            await fetcher.updateLedger { $0.opened[id] = Ledger.Opened(at: Date(), bytes: bytes) }
+            planKeeping()
+        }
+    }
+
     func piece(_ id: String) -> Piece? { index?.pieces.first { $0.id == id } }
 
     func isKept(_ piece: Piece) async -> Bool {
@@ -216,3 +253,8 @@ struct ReaderTarget: Hashable {
 
 struct PictureTarget: Identifiable, Hashable { var pictureID: String; var id: String { pictureID } }
 struct ExperimentTarget: Identifiable, Hashable { var pieceID: String; var id: String { pieceID } }
+
+/// Every request fails as if there were no connection (UI tests only).
+struct NoNetworkClient: HTTPClient {
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse { throw NetError.offline }
+}

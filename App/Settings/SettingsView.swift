@@ -41,6 +41,17 @@ struct SettingsView: View {
                     SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)
                     KeepRow(set: .essaysAndExperiments, title: Words.keepEssays).settingsRow()
                     KeepRow(set: .galleryPictures, title: Words.keepGallery).settingsRow()
+                    if let p = model.keepProgress {
+                        Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
+                            .font(.system(size: 15)).foregroundStyle(Theme.inkSoft)
+                            .padding(.top, 10)
+                            .accessibilityIdentifier("keep-progress")
+                    }
+                    // What the store holds now, all of it: the reader sees the cost of what is kept.
+                    Text("On this device now: \(Words.megabytes(model.keptBytes))")   // Draft words, for the owner.
+                        .font(.system(size: 15)).foregroundStyle(Theme.ink)
+                        .padding(.top, 10)
+                        .accessibilityIdentifier("kept-size")
                     if let index = model.index {
                         let bytes = OfflinePolicy.newest(index).compactMap(\.bytes).reduce(0, +)
                         Text(Words.keptByItself(Words.megabytes(bytes)))

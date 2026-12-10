@@ -219,3 +219,8 @@ Run 5 (48493710948): green on all three devices (iPhone, iPad, Duo), with the si
 ## Sitting 4 (10 December 2026): Duo, motions, offline, widget, iPad, TestFlight lane, icon
 
 Started. Answers from the owner, through the coordinator: Send a message posts from the app to the address the website's form uses, behind the switch, which stays off until the words are approved and the website's relay is checked to accept the app. The gallery's name is "Still Point Gallery".
+
+### Sitting 4, step 1: Duo and offline (committed with [skip ci]; not yet built)
+
+- Duo: the reader's web view now ignores only the top and bottom safe areas, so no line runs under the status bar and controls on the side edge. In short, wide windows (440 to 999 wide, under 760 tall: the Duo closed, a phone on its side) the bars stay shown, as in the mock. A new test turns the Duo and takes Home and the reader in each posture. No supported command unfolds the Duo simulator from a test or from simctl (Apple forums thread 847883): the inner display and the fold cannot be shown in CI.
+- Offline: the store now learns each page's files (pictures, every srcset size, style sheets, and the fonts they name) when the page is stored (`PageAssets`, `Ledger.assets`). Keeping a page keeps them too. The keep loop runs up to three passes. Opened essays are now recorded (they never were before), and Home's own pictures are kept always. New UI tests (OfflineTests): keep everything, then relaunch with `-uiTestingOffline` (every request fails) and open Home, Latest, the gallery, the law essay and search. `-uiTestingFirstLaunch` (nothing bundled, an empty folder) shows "The first visit needs a connection." Settings shows "On this device now: …" and the keeping progress (draft words).

@@ -35,6 +35,9 @@ struct ReaderView: View {
     @State private var showContents = false
     @State private var attempt = 0
     @State private var jump: ReaderJump?
+    /// Short, wide windows (the Duo closed, a phone on its side): the controls stand on the side edge, never
+    /// over the words, so they stay shown (mock README round 8, tester fault 3).
+    @State private var sideBars = false
     /// The room the app's bars take at the top and bottom, measured once, so the page's padding does not move
     /// when the bars hide on scroll.
     @State private var topInset: CGFloat = 0
@@ -51,6 +54,11 @@ struct ReaderView: View {
                     // Once only: the first measure with the bars shown. Never again, so nothing feeds back.
                     if topInset == 0 && e.top > 0 { topInset = e.top; bottomInset = e.bottom }
                 }
+                .onGeometryChange(for: Bool.self) { g in
+                    // The mock's trailing column (README round 8): 440 to 999 wide and under 760 tall.
+                    let w = g.size.width, h = g.size.height
+                    return w >= 440 && w < 1000 && h < 760
+                } action: { sideBars = $0; if $0 { barsShown = true } }
             if target.withdrawn {
                 plainLine(target.withdrawnTitle == nil ? Words.pageWithdrawn : Words.essayWithdrawn, title: target.withdrawnTitle)
             } else if let url = pageURL {
@@ -59,7 +67,9 @@ struct ReaderView: View {
                             insets: EdgeInsets(top: topInset, leading: 0, bottom: bottomInset + 16, trailing: 0),
                             jump: jump, onEvent: handle)
                     .id(attempt)
-                    .ignoresSafeArea()
+                    // Only top and bottom: on the iPhone Duo closed, and any phone on its side, the status bar and
+                    // the controls stand on a side edge, and no line of the essay may run under them (sitting 4).
+                    .ignoresSafeArea(edges: .vertical)
                     .opacity(machine.state == .shown ? 1 : 0)
                 if machine.state != .shown { cover }
             }
@@ -180,12 +190,16 @@ struct ReaderView: View {
     private func handle(_ e: BridgeEvent) {
         switch e {
         case .ready(let h): headings = h
-        case .loaded: withAnimation(.easeOut(duration: 0.22)) { machine.pageReady() }
+        case .loaded:
+            withAnimation(.easeOut(duration: 0.22)) { machine.pageReady() }
+            if let piece { model.markOpened(piece) }
         case .failed(let err): machine.failed(ReaderFailure.from(err, online: model.online))
         case .place(let p):
             progress = p.progress
             model.places.save(p)
-        case .bars(let up): withAnimation(.easeOut(duration: 0.2)) { barsShown = up }
+        case .bars(let up):
+            guard !sideBars else { return }
+            withAnimation(.easeOut(duration: 0.2)) { barsShown = up }
         case .note(let t): note = t
         case .picture(let src):
             if let id = model.index?.pictures.first(where: { $0.file == SiteURL.toWeb(src) || $0.sizes.values.contains { $0 == SiteURL.toWeb(src) } })?.id {

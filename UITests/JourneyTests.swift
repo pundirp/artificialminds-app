@@ -153,6 +153,25 @@ final class JourneyTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No connection. What is kept still opens."].waitForExistence(timeout: 10))
     }
 
+    /// The iPhone Duo closed, upright and turned (the simulator cannot be unfolded from a test: NOTES, sitting 4).
+    func testDuoPostures() throws {
+        guard device == "duo" else { throw XCTSkip("Duo only") }
+        launch()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(3)
+        shot("11-turned-home")
+        guard openLawEssay() else { return XCTFail("no law essay in Latest") }
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+        _ = shown.waitForExistence(timeout: 45)
+        sleep(2)
+        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        sleep(2)
+        shot("11-turned-reader-scrolled")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(3)
+        shot("11-upright-reader-scrolled")
+    }
+
     func testReaderSlow() {
         launch(["-uiTestingNetSlow"])
         // The mock's pair uses this essay: the mock keeps the newest three by itself, so they never look slow.
