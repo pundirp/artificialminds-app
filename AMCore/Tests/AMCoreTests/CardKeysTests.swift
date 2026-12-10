@@ -34,3 +34,18 @@ final class CardKeysRootsTests: XCTestCase {
         XCTAssertEqual(CardKeys.rootDots(5, w: 760, h: 434, reduced: true).count, 8)
     }
 }
+
+final class CardKeysLatticeTests: XCTestCase {
+    func testCard5Flashes() {
+        XCTAssertEqual(CardKeys.latticeCards.count, 31)
+        // About five cards are red at once, never all, from the first moment.
+        for t in stride(from: 0.0, through: 30, by: 0.7) {
+            let lit = CardKeys.latticeLevels(t).filter { $0 > 0.05 }.count
+            XCTAssertGreaterThanOrEqual(lit, 2, "at \(t)")
+            XCTAssertLessThanOrEqual(lit, 12, "at \(t)")
+        }
+        XCTAssertLessThanOrEqual(CardKeys.latticeLevels(3).max()!, 0.8 + 1e-9)
+        XCTAssertEqual(CardKeys.latticeLevels(3, reduced: true).max()!, 0)
+        XCTAssertEqual(CardKeys.latticeLevels(4.2), CardKeys.latticeLevels(4.2), "the same every time")
+    }
+}

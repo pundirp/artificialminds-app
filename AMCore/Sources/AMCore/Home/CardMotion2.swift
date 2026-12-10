@@ -128,3 +128,103 @@ extension CardKeys {
         return dots
     }
 }
+
+// MARK: Card 5: the lattice's paper cards flash red, one after another, about five at once.
+
+extension CardKeys {
+    /// The outline of each paper card on the lattice, x then y, fractions of the picture (the website's CARDS).
+    public static let latticeCards: [[Double]] = [
+        [0.5877, 0.0741, 0.6804, 0.0759, 0.6908, 0.1249, 0.5888, 0.1227],
+        [0.2224, 0.074, 0.3144, 0.0763, 0.3072, 0.1267, 0.1936, 0.1312],
+        [0.7207, 0.1153, 0.8344, 0.1159, 0.8543, 0.1693, 0.7319, 0.1713],
+        [0.4547, 0.1206, 0.5571, 0.1207, 0.5623, 0.1758, 0.4496, 0.1742],
+        [0.2063, 0.1376, 0.3073, 0.139, 0.2883, 0.1909, 0.1833, 0.188],
+        [0.1409, 0.1868, 0.1828, 0.1879, 0.1826, 0.1884, 0.246, 0.1902, 0.2249, 0.241, 0.1156, 0.2381],
+        [0.281, 0.218, 0.3894, 0.2248, 0.3652, 0.2966, 0.2533, 0.2783],
+        [0.6401, 0.2306, 0.7409, 0.2302, 0.749, 0.2749, 0.7669, 0.3147, 0.6478, 0.3173],
+        [0.209, 0.2871, 0.3122, 0.2892, 0.295, 0.3383, 0.1879, 0.3382],
+        [0.4639, 0.3167, 0.5712, 0.3168, 0.5742, 0.3766, 0.4544, 0.3768],
+        [0.139, 0.3382, 0.2473, 0.3383, 0.2257, 0.3918, 0.1141, 0.3898],
+        [0.6727, 0.3458, 0.788, 0.3457, 0.8124, 0.4051, 0.694, 0.4053],
+        [0.2702, 0.3626, 0.3756, 0.3671, 0.3586, 0.4274, 0.2433, 0.4208],
+        [0.2103, 0.4277, 0.316, 0.4283, 0.2991, 0.4852, 0.1873, 0.4814],
+        [0.6414, 0.4249, 0.7348, 0.422, 0.756, 0.4857, 0.6521, 0.4872],
+        [0.1462, 0.4821, 0.2627, 0.486, 0.2438, 0.5426, 0.1207, 0.5391],
+        [0.6819, 0.5, 0.7998, 0.497, 0.8199, 0.5582, 0.695, 0.5598],
+        [0.2798, 0.5286, 0.3888, 0.5312, 0.3622, 0.6006, 0.2541, 0.5898],
+        [0.6054, 0.5718, 0.7294, 0.5688, 0.7467, 0.6312, 0.6461, 0.6332, 0.6491, 0.622, 0.643, 0.6099, 0.6343, 0.6058, 0.6214, 0.6086, 0.6166, 0.6134, 0.6126, 0.6239],
+        [0.2144, 0.5821, 0.2563, 0.5831, 0.2533, 0.5902, 0.3141, 0.5962, 0.3019, 0.638, 0.1931, 0.6348],
+        [0.462, 0.6258, 0.5682, 0.626, 0.5693, 0.6886, 0.453, 0.6884],
+        [0.1476, 0.6348, 0.261, 0.6397, 0.2418, 0.6956, 0.1257, 0.6898],
+        [0.6806, 0.6452, 0.7926, 0.6426, 0.8098, 0.7031, 0.6894, 0.7029],
+        [0.2831, 0.6782, 0.3929, 0.6779, 0.3621, 0.7536, 0.2561, 0.7363],
+        [0.2018, 0.6963, 0.2722, 0.7004, 0.2553, 0.7367, 0.2782, 0.7404, 0.2704, 0.7522, 0.1786, 0.752],
+        [0.132, 0.7524, 0.2468, 0.7558, 0.2277, 0.8086, 0.1117, 0.8063],
+        [0.4621, 0.7699, 0.5693, 0.7702, 0.5704, 0.8333, 0.4557, 0.8333],
+        [0.6983, 0.7673, 0.8042, 0.7652, 0.8188, 0.8144, 0.8233, 0.8187, 0.838, 0.8401, 0.7423, 0.8779, 0.7214, 0.8346, 0.7151, 0.8362],
+        [0.2111, 0.8088, 0.228, 0.8091, 0.2282, 0.8086, 0.3256, 0.8104, 0.3123, 0.8541, 0.2919, 0.8781, 0.1897, 0.852],
+        [0.3469, 0.8744, 0.4514, 0.8744, 0.4491, 0.9336, 0.336, 0.934],
+        [0.5856, 0.8744, 0.6794, 0.8744, 0.6862, 0.9329, 0.583, 0.933]
+    ]
+
+    /// A small seeded generator, so the flashes are the same every time the card opens (the website uses
+    /// Math.random; the rhythm, not the order, is what the reader sees).
+    struct Seeded {
+        var s: UInt64
+        mutating func next() -> Double {
+            s = s &* 6364136223846793005 &+ 1442695040888963407
+            return Double(s >> 11) / Double(1 << 53)
+        }
+        mutating func between(_ a: Double, _ b: Double) -> Double { a + next() * (b - a) }
+    }
+
+    /// How red each card is (0 to 0.8) at `clock` seconds: a new card every 0.2 to 0.55 s, each lit for 2.2 to
+    /// 3.4 s (up over 30 percent, held to 55, then down), chosen as the farthest from the lit ones of six picked,
+    /// five already part-lit at the start. With `reduced`, none (the website draws nothing then).
+    public static func latticeLevels(_ clock: Double, reduced: Bool = false) -> [Double] {
+        let n = latticeCards.count
+        var out = Array(repeating: 0.0, count: n)
+        if reduced { return out }
+        let centres = latticeCards.map { p -> (Double, Double) in
+            let xs = stride(from: 0, to: p.count, by: 2).map { p[$0] }, ys = stride(from: 1, to: p.count, by: 2).map { p[$0] }
+            return ((xs.min()! + xs.max()!) / 2, (ys.min()! + ys.max()!) / 2)
+        }
+        var rng = Seeded(s: 20261202)
+        var lit: [(k: Int, t0: Double, dur: Double)] = []
+        func ease(_ f: Double) -> Double { f < 0.5 ? 2 * f * f : 1 - pow(-2 * f + 2, 2) / 2 }
+        func level(_ u: Double) -> Double {
+            if u < 0.3 { return ease(u / 0.3) }
+            if u < 0.55 { return 1 }
+            return 1 - ease((u - 0.55) / 0.45)
+        }
+        func pick(at t: Double) -> Int {
+            let on = Set(lit.filter { t < $0.t0 + $0.dur }.map(\.k))
+            var best = -1, bestD = -1.0
+            for _ in 0..<6 {
+                let k = min(n - 1, Int(rng.next() * Double(n)))
+                if on.contains(k) { continue }
+                var d = Double.infinity
+                for l in lit where t < l.t0 + l.dur {
+                    d = min(d, pow(centres[l.k].0 - centres[k].0, 2) + pow(centres[l.k].1 - centres[k].1, 2))
+                }
+                if d > bestD { best = k; bestD = d }
+            }
+            return best
+        }
+        for _ in 0..<5 {
+            let k = pick(at: 0)
+            if k >= 0 { let dur = rng.between(2.2, 3.4); lit.append((k, -rng.next() * 0.8 * dur, dur)) }
+        }
+        var next = 0.0
+        while next <= clock {
+            let k = pick(at: next)
+            if k >= 0 { lit.append((k, next, rng.between(2.2, 3.4))) }
+            next += rng.between(0.2, 0.55)
+        }
+        for l in lit {
+            let u = (clock - l.t0) / l.dur
+            if u >= 0 && u < 1 { out[l.k] = max(out[l.k], 0.8 * level(u)) }
+        }
+        return out
+    }
+}

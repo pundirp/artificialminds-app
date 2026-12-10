@@ -308,7 +308,9 @@ struct ArtDrawing: View {
                         HStack(spacing: 0) {
                             StoredImage(url: card.pics[0].url, tint: .clear, contentMode: .fit, alt: card.pics[0].alt).frame(width: h, height: h)
                             Spacer(minLength: 0)
-                            StoredImage(url: card.pics[1].url, tint: .clear, contentMode: .fit, alt: card.pics[1].alt).frame(width: h, height: h)
+                            StoredImage(url: card.pics[1].url, tint: .clear, contentMode: .fit, alt: card.pics[1].alt)
+                                .overlay { if card.number == 5 && playing { LatticeFlashes(url: card.pics[1].url, still: reduceMotion) } }
+                                .frame(width: h, height: h)
                         }
                     case .layers where card.pics.count >= 2:
                         ZStack {

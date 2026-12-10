@@ -120,3 +120,40 @@ struct RootPulses: View {
         .onAppear { start = Date() }
     }
 }
+
+/// Card 5: the lattice's paper cards flash red. A red copy of the drawing (its tones with the red multiplied
+/// over them) shows through each card's outline at that card's level. Nothing with Reduce Motion, as the website.
+struct LatticeFlashes: View {
+    var url: URL
+    var still: Bool
+    @State private var start = Date()
+
+    var body: some View {
+        if still {
+            Color.clear
+        } else {
+            StoredImage(url: url, tint: .clear, contentMode: .fit, alt: "")
+                .grayscale(1)
+                .colorMultiply(Color(red: 0.93, green: 0.55, blue: 0.51))
+                .mask {
+                    TimelineView(.animation) { tl in
+                        let levels = CardKeys.latticeLevels(tl.date.timeIntervalSince(start))
+                        Canvas { ctx, size in
+                            for (k, poly) in CardKeys.latticeCards.enumerated() where levels[k] > 0.004 {
+                                var path = Path()
+                                for i in stride(from: 0, to: poly.count - 1, by: 2) {
+                                    let p = CGPoint(x: poly[i] * size.width, y: poly[i + 1] * size.height)
+                                    if i == 0 { path.move(to: p) } else { path.addLine(to: p) }
+                                }
+                                path.closeSubpath()
+                                ctx.fill(path, with: .color(.black.opacity(levels[k])))
+                            }
+                        }
+                    }
+                }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+                .onAppear { start = Date() }
+        }
+    }
+}
