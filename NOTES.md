@@ -231,3 +231,42 @@ Started. Answers from the owner, through the coordinator: Send a message posts f
 - CardFX, built natively so far: card 4 (the machine hand slides and its pen bobs; `CardMotion.hand` equals the website's handPose on 11 vectors) and card 6 (the manor's lamp breathes once every 4.444 s). Not yet built: card 2 (the faces' lights and the bubble), 3 (the roots' pulses), 5 (the lattice's red cards), 7 (the foot and lamp), 8 (the WebGL gust), 9 (the WebGL arm shake), 10 (the lenses). With Reduce Motion the hand rests and the lamp stays lit, as on the website.
 - Reader: the cover now draws the title and picture where the page will set them, from the mock's measurements (`Starter/covers.json`, tools/covers.py, `CoverPlan`, interpolated between measured widths). The page is drawn under the cover. reader.js says where the title and picture really are (`head`), the cover's glide there in 220 ms, and the cover lifts. The trace records the distance ("seam: …"). With a saved place, a fragment or Reduce Motion the cover only fades.
 - CI records a video of the iPhone run (`video` artifact). The UI tests take frame strips of the opening, card 6's lamp and the reader's hand-over (tools/strip.py).
+
+### Sitting 4, steps 4 to 7 ([skip ci] until the next run)
+
+**Widget and Spotlight.** The widget's view, entry and data are now in `Widget/TodayViews.swift`, which both the widget and the app compile. With `-uiTestingWidgets` the app draws that view at the three sizes (small, medium, large) for a screenshot. The simulator cannot be made to put a widget on its home screen from a test, so this is the nearest picture of the widget CI can take; the widget running in WidgetKit on a home screen has not been seen. The widget now finds a picture: with the website's small sizes missing it used to have none. It reads the small copy, or else the original file the app keeps in its place, cut down to 700 px as it reads (ImageIO), so it stays inside the widget's memory limit. The app keeps the widget's next seven pictures. Not testable without a signed build: the App Group (an unsigned simulator build has none, so the app and widget do not share a folder there). Spotlight: the catalogue's rules are unit-tested (188 items, deletions). A UI test now searches the home screen for "Aldous Finch" and records what Spotlight shows; it does not fail when Spotlight finds nothing.
+
+**iPad and the glass buttons: the system's, on purpose.** The iPad keeps iOS 27's tab bar at the top (`.sidebarAdaptable`), with the sidebar from the button at its left. Reasons:
+1. iOS 27 offers no way to put an iPad tab bar at the bottom. A bar of our own would lose the sidebar, Stage Manager's resizing and the system's keyboard and pointer behaviour.
+2. Apple's guide for iPadOS puts the tab bar at the top, and App Review favours system navigation (Guideline 4.2, the mock's own reason for drawing Home natively).
+3. The mock's bottom bar on iPad was there for thumb reach at 600 to 999 points; on an iPad held in two hands the top is within reach.
+
+Made deliberate within it:
+- The selected tab is in the app's one red, and the labels are the mock's words.
+- The trailing column the mock describes (440 to 999 wide, under 760 tall: the Duo closed, a phone on its side) is what the system already does with `.sidebarAdaptable` on the Duo: a rail on the right. In the reader the bars stay shown there.
+- The screen's title sits under the tab bar (the navigation bar's inline title).
+
+The glass buttons (Settings, Search, Back, Contents, Share, More) also stay the system's Liquid Glass, tinted ink. Plain icons with a hairline, as in the mock, would mean replacing every toolbar, and they would look out of date beside the system on iOS 27.
+
+**TestFlight lane.** `.github/workflows/testflight.yml`, run by hand only (`workflow_dispatch`).
+- It checks the three secrets and stops with a plain message, before building, if any is missing.
+- It writes the key to a private temporary file and prints only its length.
+- It archives with automatic signing (`-allowProvisioningUpdates -authenticationKeyPath/-authenticationKeyID/-authenticationKeyIssuerID`), with the run number as the build number.
+- It exports with `ExportOptions.plist` (method `app-store-connect`, destination `upload`, team R4UBQGZ5K9), which uploads to App Store Connect, then deletes the key.
+- It has not been run.
+
+Sources: Apple's "Upload builds" help page (developer.apple.com/help/app-store-connect/manage-builds/upload-builds), and Apple forums threads 756929 (team keys work for command-line upload, individual keys do not) and 764554 (cloud-managed signing needs an Admin key).
+
+The owner's steps, one line each:
+1. In App Store Connect, open Users and Access, then Integrations, then App Store Connect API, and choose Team Keys.
+2. Generate a key named "GitHub TestFlight" with the Admin role.
+3. Download the .p8 file (it can be downloaded only once) and note the Key ID beside it and the Issuer ID above the list.
+4. In GitHub, open pundirp/artificialminds-app, then Settings, then Secrets and variables, then Actions, then New repository secret.
+5. Add `ASC_KEY_ID` with the Key ID.
+6. Add `ASC_ISSUER_ID` with the Issuer ID.
+7. Add `ASC_KEY_P8` with the whole text of the .p8 file, from the BEGIN line to the END line.
+8. Create the app record in App Store Connect once (My Apps, New App, bundle ID org.artificial-minds.app, name Artificial Minds), unless it exists.
+9. Run Actions, then TestFlight, then Run workflow; the build appears in TestFlight after Apple's processing.
+10. Delete the .p8 file from the computer.
+
+**Icon.** The stand-in is now made from the website's full-size brain drawing (`img/home/14-mind-brain-ink-full.webp`), on white at 1024, in RGB with no alpha. It replaces the blurred enlargement of the 192-pixel favicon. Dark and tinted variants are in the same single-size asset (iOS 18 and later). CI checks that the built app's Info.plist names its icon and that it carries an Assets.car.

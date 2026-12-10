@@ -1,0 +1,103 @@
+# Archive the app and upload it to TestFlight. Run by hand only (Actions > TestFlight > Run workflow); never on push.
+#
+# Needs three repository secrets (NOTES.md, sitting 4, "TestFlight"): ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 (the
+# text of the .p8 file). The key must be a team key with the Admin role, because automatic signing on a runner asks
+# Apple for cloud-managed distribution certificates, which App Manager and Developer keys cannot get.
+# Signing is automatic: xcodebuild registers the app, the widget and the App Group with Apple on the first run.
+# The build number is the run number, so every upload is newer than the last.
+name: TestFlight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Archive and upload to TestFlight
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Check the three secrets are there
+        run: |
+          missing=""
+          [ -n "$ASC_KEY_ID" ] || missing="$missing ASC_KEY_ID"
+          [ -n "$ASC_ISSUER_ID" ] || missing="$missing ASC_ISSUER_ID"
+          [ -n "$ASC_KEY_P8" ] || missing="$missing ASC_KEY_P8"
+          if [ -n "$missing" ]; then
+            echo "::error::TestFlight upload stopped: the repository has no secret named$missing. Add them under Settings > Secrets and variables > Actions (NOTES.md, sitting 4, TestFlight). Nothing was built."
+            exit 1
+          fi
+          echo "All three secrets are set."
+
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+
+      - name: Write the API key to a private file (removed at the end)
+        run: |
+          umask 077
+          KEY_DIR="$RUNNER_TEMP/asc"
+          mkdir -p "$KEY_DIR"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY_DIR/AuthKey_$ASC_KEY_ID.p8"
+          echo "ASC_KEY_PATH=$KEY_DIR/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
+          echo "Key written ($(wc -c < "$KEY_DIR/AuthKey_$ASC_KEY_ID.p8") bytes)."
+
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Archive (automatic signing through the API key)
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ArtificialMinds.xcarchive" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tee archive.log
+
+      - name: Export and upload to App Store Connect
+        run: |
+          set -o pipefail
+          # ExportOptions.plist: method app-store-connect, destination upload, automatic signing, team R4UBQGZ5K9.
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/ArtificialMinds.xcarchive" \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tee export.log
+          echo "Uploaded build $BUILD_NUMBER. It appears in TestFlight after Apple's processing (usually 10 to 30 minutes)."
+
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: testflight-logs
+          path: |
+            archive.log
+            export.log
+          if-no-files-found: ignore
+          retention-days: 14

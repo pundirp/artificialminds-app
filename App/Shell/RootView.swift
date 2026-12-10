@@ -11,6 +11,8 @@ struct RootView: View {
         @Bindable var model = model
         Group {
             switch model.launch {
+            case .ready where ProcessInfo.processInfo.arguments.contains("-uiTestingWidgets"):
+                WidgetPreview()
             case .ready:
                 tabs
             case .loadingName:

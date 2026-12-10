@@ -80,6 +80,14 @@ jobs:
             -derivedDataPath "$DERIVED" \
             CODE_SIGNING_ALLOWED=NO | tee build.log
 
+      - name: Check the app's icon and bundle as an upload would
+        run: |
+          APP="$DERIVED/Build/Products/Debug-iphonesimulator/ArtificialMinds.app"
+          plutil -p "$APP/Info.plist" | grep -E "CFBundleIcon|CFBundleIconName" || { echo "::error::No icon in the app's Info.plist: an upload would be refused."; exit 1; }
+          [ -f "$APP/Assets.car" ] || { echo "::error::No Assets.car in the app."; exit 1; }
+          xcrun assetutil --info "$APP/Assets.car" | grep -c '"AppIcon"' || true
+          plutil -p "$APP/PlugIns/TodaysPictureWidget.appex/Info.plist" | grep -E "CFBundleIdentifier|NSExtensionPointIdentifier"
+
       - name: Test on iPhone
         env:
           TEST_RUNNER_AM_DEVICE: iphone     # the UI tests name their screenshots by it

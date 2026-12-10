@@ -153,8 +153,13 @@ final class AppModel {
         keeping?.cancel()
         let online = self.online, lowData = self.lowData
         // Kept always: the search text, and Home's own pictures (Starter/home-art.json) until the index lists them.
-        let alwaysExtra = [SiteURL.root.appendingPathComponent("search-index.json")] + homeArt.cards.flatMap { $0.pics.map(\.url) }
+        let baseExtra = [SiteURL.root.appendingPathComponent("search-index.json")] + homeArt.cards.flatMap { $0.pics.map(\.url) }
         let galleryFiles = index.pictures.map { SiteURL.key($0.file) }
+        // The widget's next seven pictures, so it has them with no connection: the small copy and, while the
+        // website's small sizes are missing, the original that stands in for it.
+        let byID = Dictionary(index.pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let widgetPictures = TodaysPicture.timeline(index: index, count: 7).compactMap { byID[$0.pictureID] }
+        let alwaysExtra = baseExtra + widgetPictures.flatMap { [$0.smallFile, $0.file] }
         keeping = Task.detached(priority: .utility) {
             // A page's pictures, style sheets and fonts are learnt when the page is stored, so a second pass
             // fetches what the first pass's pages load, and a third what their style sheets load.

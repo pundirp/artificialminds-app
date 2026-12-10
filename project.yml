@@ -37,6 +37,7 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - path: App
+      - path: Widget/TodayViews.swift     # the widget's view, also drawn by the app for its UI-test screenshots
       - path: Contract
         type: folder
         buildPhase: resources
