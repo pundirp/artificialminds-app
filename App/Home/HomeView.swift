@@ -9,18 +9,23 @@ import AMCore
 /// card motions (CardFX) are not played (mock "Not yet right").
 struct HomeView: View {
     @Environment(AppModel.self) private var model
-    @State private var width: CGFloat = 402
 
     var body: some View {
         let cards = model.index.map(HomeList.cards) ?? []
-        Group {
-            switch Layout.home(width: Double(width)) {
-            case .bands: HomeBands(cards: cards, width: width)
-            case .split: HomeSplit(cards: cards, width: width)
-            case .columns: HomeColumns(cards: cards, width: width)
+        // The width comes from a GeometryReader, not from state set by onGeometryChange: on the
+        // iPhone simulator that feedback re-ran this body without end and the app never went idle
+        // (sitting 2, CI run 1).
+        GeometryReader { g in
+            let width = g.size.width.rounded()
+            Group {
+                switch Layout.home(width: Double(width)) {
+                case .bands: HomeBands(cards: cards, width: width)
+                case .split: HomeSplit(cards: cards, width: width)
+                case .columns: HomeColumns(cards: cards, width: width)
+                }
             }
+            .frame(width: g.size.width, height: g.size.height)
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .refreshable { await model.pullToRefresh() }
     }
 }

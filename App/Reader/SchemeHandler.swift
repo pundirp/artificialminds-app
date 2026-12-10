@@ -8,6 +8,8 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
     /// Hashes the index gives, by address key, so a stored copy answers without the network.
     let hashes: [String: String]
     private var running: [ObjectIdentifier: Task<Void, Never>] = [:]
+    /// UI tests only: one line per answer (see AppModel.trace).
+    var log: (@MainActor (String) -> Void)?
 
     init(fetcher: Fetcher, index: ContentIndex?) {
         self.fetcher = fetcher
@@ -27,6 +29,7 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
         let id = ObjectIdentifier(task)
         let expected = hashes[SiteURL.key(web)]
         let fetcher = self.fetcher
+        let log = self.log
         // UNCHECKED: WKURLSchemeTask is not Sendable; it is only touched on the main actor below.
         nonisolated(unsafe) let unsafeTask = task
         running[id] = Task { @MainActor in
@@ -40,11 +43,13 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
                     "Cache-Control": "no-store",
                     "Access-Control-Allow-Origin": "amsite://artificial-minds.org",
                 ])!
+                log?("served \(web.lastPathComponent) \(f.mimeType) \(f.data.count) bytes")
                 unsafeTask.didReceive(response)
                 unsafeTask.didReceive(f.data)
                 unsafeTask.didFinish()
             } catch {
                 guard !Task.isCancelled else { return }
+                log?("failed \(web.lastPathComponent): \(error)")
                 unsafeTask.didFailWithError(error)
             }
         }

@@ -125,3 +125,12 @@ Facts read tonight:
 3. **Home to the mock's measurements.** Bands, the list beside the open card and the columns side by side with the mock at 402, 669, 820, 951 and 1280; the opening motion; pull to refresh; long press. Ask the website for `frame`, `tint` and the mosaic. Search speed on a device, then the final search rules dropped in once the website's forgiving search settles.
 4. **Offline, Settings, widget, Spotlight.** Keep for offline with progress and Remove, the full-disk line, first launch offline from `Starter/` with `tools/bundle.py`, the widget on every size and the Duo, Spotlight's 188 items with thumbnails, universal links through a test links file.
 5. **Accessibility and the first TestFlight build.** VoiceOver order and jumps (O6), Reduce Motion, Smart Invert (O8), larger text, the UI journeys at every size, Xcode Cloud's workflow, internal TestFlight.
+
+## Sitting 2 (10 December 2026): first compile and CI
+
+In progress. Each CI run on `main`, its failures and the fixes:
+
+- Run 1 (48472429303, the first push): the Linux job passed (48 tests). On the Mac, `xcodegen generate`, the simulator choice and build-for-testing all succeeded at the first try (Xcode 27.2, iOS 27.2 simulators; 3 warnings, none in our Swift). AMCore's 48 tests passed on the iPhone and iPad simulators. The UI tests failed:
+  - iPhone: the app never went idle and every UI query timed out. The spindump shows `HomeView.body` re-evaluated without end, with the `onGeometryChange` action among the frames: the width kept in `@State` from `onGeometryChange` fed back into the layout. Fix: Home and Gallery read the width from a `GeometryReader` and keep no width state.
+  - iPad: "Multiple matching elements" for the tab "Latest": iOS 27's floating tab bar exposes each tab as a cell and a button. Fix: the test's tab queries take `firstMatch`.
+  - iPhone Duo (optional step): passed, but the reader screenshot was blank white. A UI-test-only trace (`-uiTesting`: AppModel.readerTrace, shown in a hidden label and attached to the result) now records what the scheme handler served and what WebKit did.

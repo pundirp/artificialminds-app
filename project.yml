@@ -61,7 +61,7 @@ targets:
         # The UI code has not met a compiler yet (sitting 1, Linux). It builds in Swift 5 mode with
         # minimal concurrency checking until the first Mac build; sitting 2 moves it to Swift 6.
         SWIFT_VERSION: "5.0"
-        SWIFT_STRICT_CONCURRENCY: minimal
+        SWIFT_STRICT_CONCURRENCY: complete     # sitting 2: complete checking, as warnings in Swift 5 mode, to list what Swift 6 will refuse
     entitlements:
       path: App/Resources/ArtificialMinds.entitlements
       properties:
@@ -84,7 +84,6 @@ targets:
         UILaunchScreen: {}                        # required on the iOS 27 SDK (TN3192): plain white
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false   # iPad windows wait for 1.1 (plan, section 1)
-        UIRequiresFullScreen: false               # every window size, as the iOS 27 SDK requires
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft

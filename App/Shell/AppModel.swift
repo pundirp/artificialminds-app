@@ -30,6 +30,16 @@ final class AppModel {
     /// The Home card open when the reader left, so Back returns to it.
     var openHomeCard: String?
 
+    /// UI tests only (launch argument `-uiTesting`): what the reader's web view did, shown in a
+    /// hidden label the tests read, because CI has no other window into WebKit (sitting 2).
+    static let uiTesting = ProcessInfo.processInfo.arguments.contains("-uiTesting")
+    private(set) var readerTrace: [String] = []
+    func trace(_ line: String) {
+        guard Self.uiTesting else { return }
+        readerTrace.append(line)
+        if readerTrace.count > 40 { readerTrace.removeFirst(readerTrace.count - 40) }
+    }
+
     // Reading: the Aa step, 1.0 to 2.0 in steps of 0.05, kept in the app's own defaults
     // (UserDefaults, reason CA92.1 in PrivacyInfo.xcprivacy).
     var textStep: Double = UserDefaults.standard.object(forKey: "textStep") as? Double ?? 1.0

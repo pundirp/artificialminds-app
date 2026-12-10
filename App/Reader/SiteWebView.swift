@@ -36,7 +36,9 @@ struct SiteWebView: UIViewRepresentable {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
         if let fetcher = model.fetcher {
-            config.setURLSchemeHandler(SiteSchemeHandler(fetcher: fetcher, index: model.index), forURLScheme: SiteURL.scheme)
+            let handler = SiteSchemeHandler(fetcher: fetcher, index: model.index)
+            if AppModel.uiTesting { handler.log = { [model] in model.trace($0) } }
+            config.setURLSchemeHandler(handler, forURLScheme: SiteURL.scheme)
         }
         config.allowsInlineMediaPlayback = true
         config.dataDetectorTypes = []
@@ -75,7 +77,9 @@ struct SiteWebView: UIViewRepresentable {
             request = URLRequest(url: c?.url ?? target)
         }
         // The rule list goes in before the first load, so the page never reaches another host.
+        let model = self.model
         Self.withBlockList { list in
+            model.trace("rules \(list == nil ? "none" : "on"); load \(request?.url?.absoluteString ?? "nothing")")
             if let list { controller.add(list) }
             if let request { web.load(request) }
         }
@@ -213,6 +217,7 @@ struct SiteWebView: UIViewRepresentable {
         // MARK: Links: one table for every navigation, new windows included (technical design, section 5).
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
             guard let url = action.request.url else { return .cancel }
+            parent.model.trace("decide \(action.navigationType.rawValue) main=\(action.targetFrame?.isMainFrame ?? false) \(url.absoluteString.prefix(120))")
             // The first load and the page's own sub-frames of the site load normally.
             if action.navigationType == .other || action.targetFrame?.isMainFrame == false {
                 return SiteURL.isOwn(url) || url.scheme == "about" ? .allow : .cancel
@@ -232,9 +237,29 @@ struct SiteWebView: UIViewRepresentable {
             return nil
         }
 
-        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { parent.onEvent(.loaded) }
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            if AppModel.uiTesting {
+                let model = parent.model
+                let probe = "[location.href, document.readyState, document.body ? document.body.innerText.length : -1, document.documentElement.outerHTML.length, document.body ? getComputedStyle(document.body).opacity + '/' + getComputedStyle(document.body).visibility : '-', innerWidth + 'x' + innerHeight].join(' | ')"
+                webView.evaluateJavaScript(probe, in: nil, in: .page) { result in
+                    let line: String
+                    switch result {
+                    case .success(let v): line = "finished: \(v)"
+                    case .failure(let e): line = "finished, probe failed: \(e)"
+                    }
+                    // WebKit calls back on the main thread.
+                    MainActor.assumeIsolated { model.trace(line) }
+                }
+            }
+            parent.onEvent(.loaded)
+        }
+
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            parent.model.trace("didFail: \(error)")
+        }
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+            parent.model.trace("didFailProvisional: \(error)")
             parent.onEvent(.failed(error))
         }
 

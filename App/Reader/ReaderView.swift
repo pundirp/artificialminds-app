@@ -53,6 +53,11 @@ struct ReaderView: View {
                     .opacity(machine.state == .shown ? 1 : 0)
                 if machine.state != .shown { cover }
             }
+            if AppModel.uiTesting {
+                Text(model.readerTrace.joined(separator: "\n") + "\nstate: \(String(describing: machine.state))")
+                    .font(.system(size: 1)).opacity(0.01)
+                    .accessibilityIdentifier("reader-trace")
+            }
             if machine.state == .shown {
                 // The progress line under the bar.
                 GeometryReader { g in Rectangle().fill(Theme.ink).frame(width: g.size.width * progress, height: 2) }
