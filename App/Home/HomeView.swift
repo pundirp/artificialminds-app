@@ -322,6 +322,7 @@ struct ArtDrawing: View {
                             .overlay {
                                 // Card 6: the lamp in the manor's window breathes; with Reduce Motion it stays lit.
                                 if card.number == 6 && playing { Lamp(still: reduceMotion) }
+                                if card.number == 2 && playing { PhoneGlow(still: reduceMotion) }
                             }
                     }
                 }

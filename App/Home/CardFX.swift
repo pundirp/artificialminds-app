@@ -1,0 +1,86 @@
+import SwiftUI
+import AMCore
+
+// The website's card motions for cards 2, 3, 5, 7, 8, 9 and 10, drawn natively over the open card's drawing.
+// Each is modelled on card 6's Lamp (HomeView.swift), which compiled: a TimelineView paused when still, a
+// GeometryReader for the drawing's box, positions in percent of the picture, no hit testing.
+// WRITTEN, NEVER COMPILED (sitting 5, CI blocked): see NOTES.md.
+
+/// Card 2: the phone on the empty seat lights, its halo follows, a typing bubble rises with three waving dots.
+struct PhoneGlow: View {
+    var still: Bool
+    @State private var start = Date()
+
+    var body: some View {
+        TimelineView(.animation(paused: still)) { tl in
+            let s = CardKeys.phone(tl.date.timeIntervalSince(start), reduced: still)
+            GeometryReader { g in
+                let w = g.size.width, h = g.size.height
+                let ph = CardKeys.phone
+                let x = w * ph.x / 100, y = h * ph.y / 100
+                let haloW = w * ph.halo / 100
+                let bubbleW = w * ph.bubble / 100, bubbleH = bubbleW * 0.56
+                ZStack {
+                    Ellipse()
+                        .fill(RadialGradient(colors: [.white.opacity(0), .white.opacity(0.85), .white.opacity(0.35), .white.opacity(0)],
+                                             center: .center, startRadius: 0, endRadius: haloW / 2))
+                        .frame(width: haloW, height: haloW / 2)
+                        .position(x: x, y: y)
+                        .opacity(s.halo)
+                    RoundedRectangle(cornerRadius: h * ph.h / 100 * 0.3)
+                        .fill(Color(red: 249/255, green: 233/255, blue: 232/255))
+                        .frame(width: w * ph.w / 100, height: h * ph.h / 100)
+                        .position(x: x, y: y)
+                        .opacity(s.screen)
+                    Bubble(dots: s.dots)
+                        .frame(width: bubbleW, height: bubbleH)
+                        .shadow(color: Color(red: 17/255, green: 17/255, blue: 17/255).opacity(0.3), radius: 1.5, x: 1, y: 1.5)
+                        .position(x: x, y: h * ph.tip / 100 - bubbleH / 2 + s.bubbleDrop)
+                        .opacity(s.bubble)
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .onAppear { start = Date() }
+    }
+}
+
+/// The typing bubble: the website's path (a rounded box with a tail) in a 100 x 56 box, and three dots.
+private struct Bubble: View {
+    var dots: [(opacity: Double, lift: Double)]
+
+    var body: some View {
+        GeometryReader { g in
+            let k = g.size.width / 100
+            ZStack(alignment: .topLeading) {
+                BubbleShape().fill(Color.white)
+                ForEach(0..<min(3, dots.count), id: \.self) { i in
+                    Circle()
+                        .fill(Color(red: 17/255, green: 17/255, blue: 17/255))
+                        .frame(width: 8.8 * k, height: 8.8 * k)
+                        .position(x: (30 + 20 * CGFloat(i)) * k, y: 22 * k + CGFloat(dots[i].lift) * k / 3)
+                        .opacity(dots[i].opacity)
+                }
+            }
+        }
+    }
+}
+
+/// M22 2H78A20 20 0 0 1 78 42H56L50 55L44 42H22A20 20 0 0 1 22 2Z, in a 100-wide box.
+private struct BubbleShape: Shape {
+    func path(in r: CGRect) -> Path {
+        let k = r.width / 100
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: r.minX + x * k, y: r.minY + y * k) }
+        var path = Path()
+        path.move(to: p(22, 2))
+        path.addLine(to: p(78, 2))
+        path.addArc(center: p(78, 22), radius: 20 * k, startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: false)
+        path.addLine(to: p(56, 42))
+        path.addLine(to: p(50, 55))
+        path.addLine(to: p(44, 42))
+        path.addLine(to: p(22, 42))
+        path.addArc(center: p(22, 22), radius: 20 * k, startAngle: .degrees(90), endAngle: .degrees(270), clockwise: false)
+        path.closeSubpath()
+        return path
+    }
+}
