@@ -215,3 +215,7 @@ Still different, in priority order:
 Needed from the owner: decide whether Send a message should post from the app (it needs the message service's address and a change to the privacy label) or open Safari as plan v2 says; approve the draft words ("This test build does not send messages yet.", "Appendix", "Save to Photos", "About this picture").
 
 Run 5 (48493710948): green on all three devices (iPhone, iPad, Duo), with the simulator booted first and one retry allowed (none was needed in the log's summary). Five macOS runs were used of the ten for sitting 3. Screenshots of every screen: `/home/claude/app/shots-sitting-3/app/`. Mock screenshots: `.../mock/` (tools/mock-shots.mjs). Pairs: `.../pairs/` (tools/pairs.py, 42 pairs).
+
+## Sitting 4 (10 December 2026): Duo, motions, offline, widget, iPad, TestFlight lane, icon
+
+Started. Answers from the owner, through the coordinator: Send a message posts from the app to the address the website's form uses, behind the switch, which stays off until the words are approved and the website's relay is checked to accept the app. The gallery's name is "Still Point Gallery".
