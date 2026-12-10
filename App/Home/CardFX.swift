@@ -337,3 +337,60 @@ struct ArmShake: View {
         }
     }
 }
+
+/// Card 8: the gust, by the website's shader. The wind (AMCore's Gust, equal to the website's signals) moves on
+/// each frame; the drawing is redrawn with each point moved by the van's sway, the awning's ripple, the baker's
+/// breath, her apron and her head, weighted by the essay's two weight maps. Still with Reduce Motion and until both
+/// maps have loaded.
+struct TruckGust: View {
+    var drawing: URL
+    var still: Bool
+    @Environment(AppModel.self) private var model
+    @State private var maps: (Image, Image)?
+    @State private var wind = GustClock()
+
+    /// The wind, kept in a reference so a frame can move it on without a state change of its own.
+    final class GustClock {
+        var gust = Gust()
+        var last: Date?
+        func state(at now: Date) -> Gust.State {
+            if let last { gust.advance(min(0.25, max(0, now.timeIntervalSince(last)))) }
+            last = now
+            return gust.state
+        }
+    }
+
+    var body: some View {
+        Group {
+            if let maps, !still {
+                TimelineView(.animation) { tl in
+                    let s = wind.state(at: tl.date)
+                    GeometryReader { g in
+                        StoredImage(url: drawing, tint: .clear, contentMode: .fit, alt: "")
+                            .distortionEffect(
+                                ShaderLibrary.amGust(
+                                    .image(maps.0), .image(maps.1),
+                                    .float2(g.size.width, g.size.height),
+                                    .float2(Gust.size.w, Gust.size.h),
+                                    .float2(Gust.pivot.0, Gust.pivot.1),
+                                    .float2(Gust.neck.0, Gust.neck.1),
+                                    .float(s.th * .pi / 180), .float(s.awA), .float(s.awB), .float(s.phase),
+                                    .float(s.br), .float(s.ap), .float(s.tilt * .pi / 180)),
+                                maxSampleOffset: CGSize(width: 30, height: 30))
+                    }
+                }
+            } else {
+                Color.clear
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .task {
+            guard !still else { return }
+            let base = URL(string: "https://artificial-minds.org/feeding-an-ai-agent-the-facts/feeding-agent-art/")!
+            async let a = ShaderPicture.load(base.appendingPathComponent("01-hero-truck-weights.png"), model: model)
+            async let b = ShaderPicture.load(base.appendingPathComponent("01-hero-truck-weights2.png"), model: model)
+            if let x = await a, let y = await b { maps = (x, y) }
+        }
+    }
+}

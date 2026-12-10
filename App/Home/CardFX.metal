@@ -22,3 +22,23 @@ static float2 turn(float2 q, float a) {
     float2 d = float(w.r) * (turn(q1, theta) - q1) + float(w.b) * (turn(q2, phi) - q2);
     return (p - d) / size * view;
 }
+
+// Card 8: the gust. Weights in `wt` (red: the van turns `theta` about `piv`; blue: the awning lifts; green: the
+// breath) and `wt2` (red: the head tilts about `neck`; green: the apron). The website's FS with one sample.
+[[ stitchable ]] float2 amGust(float2 position, texture2d<half> wt, texture2d<half> wt2, float2 view, float2 size,
+                              float2 piv, float2 neck, float theta, float awA, float awB, float ph,
+                              float br, float ap, float tilt) {
+    constexpr sampler s(address::clamp_to_edge, filter::linear);
+    float2 uv = position / view;
+    float2 p = uv * size;
+    half4 w = wt.sample(s, uv);
+    float2 q = p - piv;
+    float2 d = float(w.r) * (turn(q, theta) - q);
+    float dy = float(w.b) * (awA + awB * sin(p.x * 0.018 - ph));
+    d = d + float2(0.25 * dy, dy);
+    half4 w2 = wt2.sample(s, uv);
+    float2 qn = p - neck;
+    d = d + float(w2.r) * (turn(qn, tilt) - qn);
+    d = d + float2(float(w2.g) * ap, -float(w.g) * br);
+    return (p - d) / size * view;
+}
