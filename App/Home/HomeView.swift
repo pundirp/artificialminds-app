@@ -284,9 +284,10 @@ struct ArtDrawing: View {
     /// The card's motion plays while the card is open (the website's CardFX).
     var playOnOpen = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// UI tests only: a motion that never ends keeps the app from going idle, and every UI query then waits for
-    /// idle (sitting 6, run 1 timed out). Under `-uiTesting` the motions play for 8 seconds after the card opens,
-    /// long enough for the test's frames, then hold still.
+    /// A card's motion plays for 30 seconds after the card opens, then holds still, so an open card does not keep
+    /// the screen and the GPU busy without end and nothing moves for long with no way to stop it (WCAG 2.2.2;
+    /// App Review audit, item 12). Under `-uiTesting`, 8 seconds: a motion that never ends keeps the app from
+    /// going idle, and every UI query waits for idle (sitting 6, run 1 timed out).
     @State private var testTimeUp = false
     private var playing: Bool { playOnOpen && !testTimeUp }
 
@@ -294,8 +295,7 @@ struct ArtDrawing: View {
         let far = CGFloat(card.far > 0 ? card.far : 1.5)
         Color.clear
             .task {
-                guard AppModel.uiTesting else { return }
-                try? await Task.sleep(for: .seconds(8))
+                try? await Task.sleep(for: .seconds(AppModel.uiTesting ? 8 : 30))
                 testTimeUp = true
             }
             .aspectRatio(far, contentMode: .fit)
