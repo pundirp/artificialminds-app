@@ -31,11 +31,14 @@ final class WidgetAndSpotlightTests: XCTestCase {
         sleep(8)   // the app gives Spotlight its items at launch
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        springboard.swipeDown(velocity: .slow)
-        let field = springboard.searchFields.firstMatch
+        // iOS 27's home screen has a Search button at its foot; older ones open search with a swipe down.
+        let searchButton = springboard.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'search'")).firstMatch
+        if searchButton.waitForExistence(timeout: 3) { searchButton.tap() } else { springboard.swipeDown(velocity: .slow) }
+        var field = springboard.searchFields.firstMatch
+        if !field.waitForExistence(timeout: 5) { field = springboard.textFields.firstMatch }
         guard field.waitForExistence(timeout: 8) else {
             shot("16-spotlight-unavailable")
-            let t = XCTAttachment(string: String(springboard.debugDescription.prefix(6000)))
+            let t = XCTAttachment(string: springboard.debugDescription)
             t.name = "\(device)-16-spotlight-tree"; t.lifetime = .keepAlways
             add(t)
             return

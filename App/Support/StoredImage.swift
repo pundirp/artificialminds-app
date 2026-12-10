@@ -29,7 +29,9 @@ struct StoredImage: View {
         // The tint takes the box it is given and the picture is laid over it, so a filling picture
         // is cut to the box. (As a ZStack, a filling picture made the box itself grow past its frame
         // and spill over the next rows: Home's bands and Latest, CI run 2.)
-        tint
+        // The tint holds the place only until the picture is in: a picture with clear parts (the manor's sky)
+        // must show the paper through them, not the tint (sitting 6).
+        (image == nil ? tint : Color.clear)
             .overlay {
                 if let image {
                     Image(uiImage: image)

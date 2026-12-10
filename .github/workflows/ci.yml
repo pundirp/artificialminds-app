@@ -1,10 +1,9 @@
 # Build and test the Artificial Minds app on every push and pull request.
 #
 #   core:  AMCore's unit tests on Linux (cheap: Linux minutes cost about a tenth of macOS minutes).
-#   app:   on GitHub's Xcode 27 image (Apple silicon, macOS 27): generate the project from
-#          project.yml, build once for testing, run the unit and UI tests on an iPhone and an iPad
-#          simulator (and the iPhone Duo when the image has one), and keep every screenshot as a
-#          PNG artifact. Nothing is signed and no secret is used: simulator builds need no signing.
+#   app:   three parallel jobs on GitHub's Xcode 27 image (iPhone, iPad, iPhone Duo): each generates the
+#          project, builds for its simulator, runs the unit and UI tests and keeps every screenshot as
+#          a PNG artifact (screenshots-<device>). The Duo is optional. Nothing is signed and no secret is used: simulator builds need no signing.
 #
 # Labels checked 9 December 2026: `xcode-27` is GitHub's Xcode 27 image, generally available since
 # 16 October 2026 (github.blog changelog), arm64 only. Simulator names are discovered at run time.
@@ -21,7 +20,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false   # a new push waits; it never cancels a run under way
 
 jobs:
   core:
@@ -41,9 +40,26 @@ jobs:
           path: core-tests.txt
 
   app:
-    name: App on iOS simulators
+    # One job per device, in parallel (free on a public repository; sitting 6). Each builds for its own
+    # simulator: sharing build products between jobs is fragile, and the build is about 6 of the 40 minutes.
+    name: App on ${{ matrix.device }}
     runs-on: xcode-27
-    timeout-minutes: 150
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iphone
+            family: iPhone
+            names: "'iPhone 17 Pro' 'iPhone 18 Pro' 'iPhone 17'"
+          - device: ipad
+            family: iPad
+            names: "'iPad Air 11-inch (M4)' 'iPad Air 11-inch (M3)' 'iPad Pro 11-inch (M5)'"
+          - device: duo
+            family: Duo
+            names: "'iPhone Duo'"
+    # The Duo is optional: a failure there does not turn the run red.
+    continue-on-error: ${{ matrix.device == 'duo' }}
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts
@@ -52,10 +68,8 @@ jobs:
 
       - name: Xcode and simulators on this image
         run: |
-          # Prefer Xcode 27.2 (the plan's "Xcode 27.2 from the first line"); else the image default.
           if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
           xcodebuild -version
-          xcrun simctl list runtimes
           xcrun simctl list devices available
 
       - name: Generate the Xcode project
@@ -63,113 +77,88 @@ jobs:
           BIN="$(sh tools/install-xcodegen.sh)"
           "$BIN/xcodegen" generate --spec project.yml
 
-      - name: Choose simulators
-        id: sims
+      - name: Choose the simulator
+        id: sim
         run: |
-          echo "iphone=$(python3 tools/pick-simulator.py iPhone 'iPhone 17 Pro' 'iPhone 18 Pro' 'iPhone 17')" >> "$GITHUB_OUTPUT"
-          echo "ipad=$(python3 tools/pick-simulator.py iPad 'iPad Air 11-inch (M4)' 'iPad Air 11-inch (M3)' 'iPad Pro 11-inch (M5)')" >> "$GITHUB_OUTPUT"
-          echo "duo=$(python3 tools/pick-simulator.py Duo 'iPhone Duo' || true)" >> "$GITHUB_OUTPUT"
+          id="$(eval python3 tools/pick-simulator.py ${{ matrix.family }} ${{ matrix.names }} || true)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          [ -n "$id" ] || echo "::warning::No ${{ matrix.family }} simulator on this image."
 
       - name: Build for testing
+        if: steps.sim.outputs.id != ''
         run: |
           set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
           xcodebuild build-for-testing \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sims.outputs.iphone }}" \
-            -destination "id=${{ steps.sims.outputs.ipad }}" \
+            -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" \
             CODE_SIGNING_ALLOWED=NO | tee build.log
 
       - name: Check the app's icon and bundle as an upload would
+        if: matrix.device == 'iphone' && steps.sim.outputs.id != ''
         run: |
           APP="$DERIVED/Build/Products/Debug-iphonesimulator/ArtificialMinds.app"
           plutil -p "$APP/Info.plist" | grep -E "CFBundleIcon|CFBundleIconName" || { echo "::error::No icon in the app's Info.plist: an upload would be refused."; exit 1; }
           [ -f "$APP/Assets.car" ] || { echo "::error::No Assets.car in the app."; exit 1; }
-          xcrun assetutil --info "$APP/Assets.car" | grep -c '"AppIcon"' || true
           plutil -p "$APP/PlugIns/TodaysPictureWidget.appex/Info.plist" | grep -E "CFBundleIdentifier|NSExtensionPointIdentifier"
 
-      - name: Test on iPhone
-        timeout-minutes: 40     # a step that hangs fails alone; the screenshots are still saved
+      - name: Test
+        if: steps.sim.outputs.id != ''
+        timeout-minutes: 55     # a hang fails this step alone; the screenshots are still exported
         env:
-          TEST_RUNNER_AM_DEVICE: iphone     # the UI tests name their screenshots by it
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}     # the UI tests name their screenshots by it
         run: |
           set -o pipefail
           # Boot first and wait: in sitting 3, run 4, the simulator's launcher died on the first launch.
-          xcrun simctl bootstatus "${{ steps.sims.outputs.iphone }}" -b
-          # A screen video of the whole iPhone run (the card motions and the reader's hand-over), kept as an artifact.
-          mkdir -p "$RESULTS/video"
-          xcrun simctl io "${{ steps.sims.outputs.iphone }}" recordVideo --codec=h264 --force "$RESULTS/video/iphone.mp4" &
-          REC=$!
-          trap 'kill -INT $REC 2>/dev/null; sleep 3' EXIT
+          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
+          if [ "${{ matrix.device }}" = iphone ]; then
+            # A screen video of the iPhone run (the card motions and the reader's hand-over).
+            mkdir -p "$RESULTS/video"
+            xcrun simctl io "${{ steps.sim.outputs.id }}" recordVideo --codec=h264 --force "$RESULTS/video/iphone.mp4" &
+            REC=$!
+            trap 'kill -INT $REC 2>/dev/null; sleep 3' EXIT
+          fi
+          ONLY=""
+          [ "${{ matrix.device }}" = duo ] && ONLY="-only-testing:ArtificialMindsUITests"
           xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sims.outputs.iphone }}" \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/iphone.xcresult"
-
-      - name: Test on iPad
-        timeout-minutes: 40     # a step that hangs fails alone; the screenshots are still saved
-        if: always()
-        env:
-          TEST_RUNNER_AM_DEVICE: ipad
-        run: |
-          set -o pipefail
-          xcrun simctl bootstatus "${{ steps.sims.outputs.ipad }}" -b
-          xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sims.outputs.ipad }}" \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipad.xcresult"
-
-      - name: Test on iPhone Duo (when the image has it)
-        timeout-minutes: 40     # a step that hangs fails alone; the screenshots are still saved
-        if: always() && steps.sims.outputs.duo != ''
-        continue-on-error: true
-        env:
-          TEST_RUNNER_AM_DEVICE: duo
-        run: |
-          xcrun simctl bootstatus "${{ steps.sims.outputs.duo }}" -b
-          xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sims.outputs.duo }}" \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/duo.xcresult" \
-            -only-testing:ArtificialMindsUITests
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $ONLY
 
       - name: Export screenshots
         if: always()
         run: |
-          for r in "$RESULTS"/*.xcresult; do
-            [ -d "$r" ] || continue
-            name="$(basename "$r" .xcresult)"
-            mkdir -p "$RESULTS/screenshots/$name"
-            xcrun xcresulttool export attachments --path "$r" --output-path "$RESULTS/screenshots/$name" || true
-          done
-          ls -R "$RESULTS/screenshots" || true
+          r="$RESULTS/${{ matrix.device }}.xcresult"
+          mkdir -p "$RESULTS/screenshots/${{ matrix.device }}"
+          [ -d "$r" ] && xcrun xcresulttool export attachments --path "$r" --output-path "$RESULTS/screenshots/${{ matrix.device }}" || true
+          ls "$RESULTS/screenshots/${{ matrix.device }}" | wc -l
+
+      - name: The Duo's displays (no supported way to unfold it; this lists what simctl sees)
+        if: always() && matrix.device == 'duo' && steps.sim.outputs.id != ''
+        continue-on-error: true
+        run: xcrun simctl io "${{ steps.sim.outputs.id }}" enumerate || true
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.device }}
           path: artifacts/screenshots
           if-no-files-found: warn
 
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && matrix.device == 'iphone'
         with:
           name: video
           path: artifacts/video
-          if-no-files-found: warn
-          retention-days: 14
-
-      - name: The Duo's displays (no supported way to unfold it; this lists what simctl sees)
-        if: always() && steps.sims.outputs.duo != ''
-        continue-on-error: true
-        run: |
-          xcrun simctl io "${{ steps.sims.outputs.duo }}" enumerate || true
+          if-no-files-found: ignore
+          retention-days: 7
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: test-results
+          name: test-results-${{ matrix.device }}
           path: |
             artifacts/*.xcresult
             build.log
-          retention-days: 14
+          retention-days: 7

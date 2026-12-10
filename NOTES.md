@@ -404,3 +404,24 @@ Run 1 ended at the job's 90-minute cap. The iPhone passed in 19 min (8 before); 
 2. Each test step has its own 40-minute limit and the job 150, so a hang fails one step and the screenshots are still saved.
 
 Run 2 (48574954030), twice: "The job was not acquired by Runner of type hosted even after multiple attempts". The macOS job waited 15 minutes for a runner and was cancelled, both times. GitHub's docs list `xcode-27` as a free standard label for public repositories (3 CPU M1), so the runners were busy; nothing is wrong in the repository. Run 1 also waited 6 minutes for its runner.
+
+Run 3 (48584129376, run by hand): **iPhone and iPad green.** All 15 UI journeys passed on each; the iPad's offline test passed on its retry. The Duo passed the 9 journeys it reached, then hit its 40-minute step limit, so its screenshots were never exported. The run took 2 h 17 min: the three devices ran one after another, and the 190 MB video upload took 15 minutes.
+
+What it showed:
+- **Card motions, cards 2 to 10, iPhone** (strips in `/home/claude/app/shots-sitting-6/pairs/iphone-cardNN-mock-over-app.png`, mock above app):
+  - Card 2: the bubble shows over the phone, then goes.
+  - Card 3: a red pulse climbs the roots.
+  - Card 4: the hand's pose differs between frames.
+  - Card 5: the red cards flash as in the mock.
+  - Card 7: the shade is pink.
+  - Cards 8, 9 and 10 draw with no visible fault. Their motions are a few points in size and cannot be judged from stills; the video is the place for them.
+  - Card 6: the manor sat on a grey box (the picture's tint showed through its clear sky), and its lamp glow is fainter than the mock's. Fix: the tint now shows only until the picture is in.
+- **Reader seam:** iPhone 0.2 points (16.0,491.9 predicted against 16.0,492.1 on the page). iPad 7 and 11 points: the cover's title is about 7 points too far right and 11 too high, because the measured widths stop short of 820 and the cover falls back to its plain layout.
+- **Side bars:** on the iPhone (402 × 778) and iPad (820 × 1128) the rule correctly says "side=no" and the bars hide. The Duo's trace was lost with its screenshots.
+- **Spotlight:** the home screen's tree has no search field. iOS 27 opens search from a Search button at the screen's foot. The test now taps that button and falls back to a swipe; the whole tree is attached.
+
+CI rewritten at the coordinator's request:
+- Three parallel jobs (iPhone, iPad, Duo), each building for its own simulator, with a 55-minute test step and a 75-minute job.
+- The Duo job is `continue-on-error`.
+- Artifacts are per device (`screenshots-<device>`, `test-results-<device>`); the iPhone keeps the video.
+- A new push no longer cancels a run under way (`cancel-in-progress: false`).
