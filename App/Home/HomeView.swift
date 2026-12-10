@@ -328,6 +328,7 @@ struct ArtDrawing: View {
                                 if card.number == 3 && playing { RootPulses(still: reduceMotion) }
                                 if card.number == 7 && playing { ReaderFoot(drawing: card.pics[0].url, still: reduceMotion) }
                                 if card.number == 10 && playing { LensGreeting(drawing: card.pics[0].url, still: reduceMotion) }
+                                if card.number == 9 && playing { ArmShake(drawing: card.pics[0].url, still: reduceMotion) }
                             }
                     }
                 }

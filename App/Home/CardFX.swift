@@ -284,3 +284,56 @@ private struct LightBand: View {
         .clipped()
     }
 }
+
+/// Loads a picture from the store or the site for a shader (a weight map), once.
+private struct ShaderPicture {
+    static func load(_ url: URL, model: AppModel) async -> Image? {
+        guard let fetcher = model.fetcher, let f = try? await fetcher.file(url, expected: nil),
+              let ui = UIImage(data: f.data) else { return nil }
+        return Image(uiImage: ui)
+    }
+}
+
+/// Card 9: every few seconds the robot arm shudders and the cuff swings, by the website's shader: the drawing is
+/// redrawn with each point moved by the arm's and the cuff's turns, weighted by the website's weight map.
+/// Until the map has loaded, and with Reduce Motion, the drawing stays still.
+struct ArmShake: View {
+    var drawing: URL
+    var still: Bool
+    @Environment(AppModel.self) private var model
+    @State private var weights: Image?
+    @State private var start = Date()
+
+    var body: some View {
+        Group {
+            if let weights, !still {
+                TimelineView(.animation) { tl in
+                    let a = CardKeys.armShake(tl.date.timeIntervalSince(start))
+                    GeometryReader { g in
+                        StoredImage(url: drawing, tint: .clear, contentMode: .fit, alt: "")
+                            .distortionEffect(
+                                ShaderLibrary.amArmShake(
+                                    .image(weights),
+                                    .float2(g.size.width, g.size.height),
+                                    .float2(CardKeys.armSize.w, CardKeys.armSize.h),
+                                    .float2(CardKeys.armJoint.0, CardKeys.armJoint.1),
+                                    .float2(CardKeys.cuffPinch.0, CardKeys.cuffPinch.1),
+                                    .float(a.theta * .pi / 180),
+                                    .float(a.phi * .pi / 180)),
+                                maxSampleOffset: CGSize(width: 40, height: 40))
+                    }
+                }
+            } else {
+                Color.clear
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .task {
+            guard !still else { return }
+            weights = await ShaderPicture.load(drawing.deletingLastPathComponent()
+                .appendingPathComponent("26-folding-arm-shirt-weights.webp"), model: model)
+            start = Date()
+        }
+    }
+}

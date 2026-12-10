@@ -77,3 +77,17 @@ final class CardKeysGreetingTests: XCTestCase {
         XCTAssertFalse(CardKeys.greeting(2, reduced: true).visible)
     }
 }
+
+final class CardKeysShakeTests: XCTestCase {
+    func testCard9MatchesTheWebsite() throws {
+        let o = try JSONSerialization.jsonObject(with: Fixture.data("shake-vectors.json")) as! [String: Any]
+        XCTAssertEqual(CardKeys.shakeLength, o["end"] as! Double, accuracy: 1e-9)
+        for x in o["v"] as! [[String: Double]] {
+            let a = CardKeys.shakeAngles(x["t"]!)
+            XCTAssertEqual(a.theta, x["th"]!, accuracy: 1e-12)
+            XCTAssertEqual(a.phi, x["ph"]!, accuracy: 1e-12)
+        }
+        XCTAssertEqual(CardKeys.armShake(0.4).phi, 0)
+        XCTAssertEqual(CardKeys.armShake(3, reduced: true).phi, 0)
+    }
+}

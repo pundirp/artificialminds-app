@@ -322,3 +322,41 @@ extension CardKeys {
                         viewfinder: 0.25 * lensFade(uc), viewfinderBandX: -280 + 560 * clamped)
     }
 }
+
+// MARK: Card 9: the robot arm shudders every few seconds and the cuff swings.
+
+extension CardKeys {
+    /// The drawing's own units (the maths is done at 1290 x 1200), the arm's joint and the cuff's pinch point.
+    public static let armSize = (w: 1290.0, h: 1200.0)
+    public static let armJoint = (1141.12, 739.93)
+    public static let cuffPinch = (183.24, 523.02)
+
+    /// The arm's and the cuff's turn in degrees, `t` seconds into one shake (the website's angles).
+    public static func shakeAngles(_ t: Double) -> (theta: Double, phi: Double) {
+        let th = 0.3 * exp(-t / 0.3) * sin(2 * .pi * 10 * t)
+        var ph = 0.0
+        if t > 0.08 { ph = 2 * exp(-(t - 0.08) / 0.9) * sin(2 * .pi * 2.2 * (t - 0.08)) }
+        return (th, ph)
+    }
+
+    /// The website's test for the end of a shake: both swings under 0.05 degrees.
+    static func shakeFinished(_ t: Double) -> Bool {
+        t > 0.08 && 0.3 * exp(-t / 0.3) < 0.05 && 2 * exp(-max(0, t - 0.08) / 0.9) < 0.05
+    }
+
+    /// How long one shake lasts, found as the website's frame loop finds it.
+    public static let shakeLength: Double = {
+        var t = 0.0
+        while !shakeFinished(t) { t += 1.0 / 240 }
+        return t
+    }()
+
+    /// The turns at `clock` seconds after the card opened: the first shake 0.5 s in, then one a second after each
+    /// ends. Still with Reduce Motion.
+    public static func armShake(_ clock: Double, reduced: Bool = false) -> (theta: Double, phi: Double) {
+        let t = clock - 0.5
+        if reduced || t < 0 { return (0, 0) }
+        let u = t.truncatingRemainder(dividingBy: shakeLength + 1.0)
+        return u < shakeLength ? shakeAngles(u) : (0, 0)
+    }
+}
