@@ -32,8 +32,9 @@ final class WidgetAndSpotlightTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         // iOS 27's home screen has a Search button at its foot; older ones open search with a swipe down.
-        let searchButton = springboard.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'search'")).firstMatch
-        if searchButton.waitForExistence(timeout: 3) { searchButton.tap() } else { springboard.swipeDown(velocity: .slow) }
+        // In iOS 27.2 it is an element identified "spotlight-pill" (seen in the home screen's tree, sitting 6).
+        let pill = springboard.descendants(matching: .any)["spotlight-pill"].firstMatch
+        if pill.waitForExistence(timeout: 3) { pill.tap() } else { springboard.swipeDown(velocity: .slow) }
         var field = springboard.searchFields.firstMatch
         if !field.waitForExistence(timeout: 5) { field = springboard.textFields.firstMatch }
         guard field.waitForExistence(timeout: 8) else {

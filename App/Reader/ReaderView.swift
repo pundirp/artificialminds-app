@@ -46,6 +46,7 @@ struct ReaderView: View {
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
     @State private var sideBars = false
     @State private var screenSize: CGSize = .zero
+    @State private var systemSideBars = false
     /// The room the app's bars take at the top and bottom, measured once, so the page's padding does not move
     /// when the bars hide on scroll.
     @State private var topInset: CGFloat = 0
@@ -61,6 +62,11 @@ struct ReaderView: View {
                 .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { e in
                     // Once only: the first measure with the bars shown. Never again, so nothing feeds back.
                     if topInset == 0 && e.top > 0 { topInset = e.top; bottomInset = e.bottom }
+                    // The system stands its bars on a side edge (the iPhone Duo closed: 382 x 620 points, narrower
+                    // than the mock's 440, sitting 6): the controls never cover the words there, so they stay shown.
+                    let side = e.leading > 20 || e.trailing > 20
+                    if side != systemSideBars { systemSideBars = side }
+                    if side { barsShown = true }
                 }
                 .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
                     // The mock's trailing column (README round 8): 440 to 999 wide and under 760 tall.
@@ -301,7 +307,7 @@ struct ReaderView: View {
             model.places.save(p)
         case .bars(let up):
             model.trace("bars \(up ? "up" : "down") side=\(sideBars ? "yes" : "no") size=\(Int(screenSize.width))x\(Int(screenSize.height))")
-            guard !sideBars else { return }
+            guard !sideBars && !systemSideBars else { return }
             withAnimation(.easeOut(duration: 0.2)) { barsShown = up }
         case .note(let t): note = t
         case .picture(let src):

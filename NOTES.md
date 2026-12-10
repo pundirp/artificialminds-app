@@ -451,3 +451,7 @@ App Review audit (Submission/AUDIT.md), engineer items done in sitting 6. All ar
 - **11:** the reader's More menu has a label. **13:** the viewer's "i" is now #666 (5.74:1).
 - **12:** an open card's motion stops after 30 seconds (8 under UI tests).
 - **4:** Send a message is left as it is, until the owner decides.
+
+Run 4 (48611583893), the first parallel run: **iPhone and Duo green, all 15 journeys each; the Duo complete for the first time.** Each job took about 29 minutes. The iPad job tested nothing (the `eval` fault); run 5 has the fix.
+- **Duo trace:** the closed Duo's window is 382 × 620 points, narrower than the mock's 440, so the side-bars rule said "side=no" and the bars hid on scroll. The system already stands its bars on the side edge there. The reader now also keeps its bars shown whenever the safe area has a side inset over 20 points. **Seam on the Duo: 0.1 points.**
+- **Spotlight:** the home screen's search is an element with the identifier `spotlight-pill` and the label "Search", not a button and not a field. The test now taps it.
