@@ -126,11 +126,43 @@ Facts read tonight:
 4. **Offline, Settings, widget, Spotlight.** Keep for offline with progress and Remove, the full-disk line, first launch offline from `Starter/` with `tools/bundle.py`, the widget on every size and the Duo, Spotlight's 188 items with thumbnails, universal links through a test links file.
 5. **Accessibility and the first TestFlight build.** VoiceOver order and jumps (O6), Reduce Motion, Smart Invert (O8), larger text, the UI journeys at every size, Xcode Cloud's workflow, internal TestFlight.
 
-## Sitting 2 (10 December 2026): first compile and CI
+## Sitting 2 (10 December 2026): first compile, CI green, first screenshots
 
-In progress. Each CI run on `main`, its failures and the fixes:
+CI is green on `main` (Linux tests; macOS build; AMCore's 48 tests, then the UI journeys, on an iPhone and an iPad simulator; the iPhone Duo too, as an optional step). Three macOS runs used of the twelve allowed.
 
-- Run 1 (48472429303, the first push): the Linux job passed (48 tests). On the Mac, `xcodegen generate`, the simulator choice and build-for-testing all succeeded at the first try (Xcode 27.2, iOS 27.2 simulators; 3 warnings, none in our Swift). AMCore's 48 tests passed on the iPhone and iPad simulators. The UI tests failed:
-  - iPhone: the app never went idle and every UI query timed out. The spindump shows `HomeView.body` re-evaluated without end, with the `onGeometryChange` action among the frames: the width kept in `@State` from `onGeometryChange` fed back into the layout. Fix: Home and Gallery read the width from a `GeometryReader` and keep no width state.
-  - iPad: "Multiple matching elements" for the tab "Latest": iOS 27's floating tab bar exposes each tab as a cell and a button. Fix: the test's tab queries take `firstMatch`.
-  - iPhone Duo (optional step): passed, but the reader screenshot was blank white. A UI-test-only trace (`-uiTesting`: AppModel.readerTrace, shown in a hidden label and attached to the result) now records what the scheme handler served and what WebKit did.
+### What CI runs on and what it found
+
+- Runner: `xcode-27` was right. The image has `/Applications/Xcode_27.2.app` and iOS 27.2 simulators (simulator runtime 24.2.8117). The picker chose an iPhone, an iPad and an iPhone Duo (the image has one). XcodeGen 2.49.0 from its release zip, `actions/checkout@v7` and `actions/upload-artifact@v7` all worked as written. Nothing in the workflow had to change.
+- `xcodegen generate` and `build-for-testing` passed on the first run, with the local-package test target in the scheme and the folder references for `Contract/` and `Starter/`. The UI code compiled with no Swift errors at all. The build shows three warnings: two from the App Intents metadata step, and one that `UIRequiresFullScreen` is deprecated (the key is now removed).
+- With `SWIFT_STRICT_CONCURRENCY: complete` (Swift 5 mode, so the findings are only warnings), the app gives **one** concurrency warning: SearchView's `hit.underlineStyle = .single` "cannot form key path that captures non-Sendable type". That is the only thing standing between the app target and Swift 6 mode. The switch is left for sitting 3, because the fix cannot be compiled here.
+- Search speed in the simulator's Debug build: 555 ms a keystroke on the CI iPad (52 ms in a release build on Linux). It must be measured in Release on a device (sitting 3).
+
+### Each failure and its fix
+
+1. Run 1, iPhone: the app never went idle and every UI query timed out. The spindump showed `HomeView.body` re-evaluated without end, with the `onGeometryChange` action among the frames: the width kept in `@State` fed back into the layout. Fix: Home and Gallery now read the width from a `GeometryReader` and keep no width state.
+2. Run 1, iPad: "Multiple matching elements" for the "Latest" tab, because iOS 27's floating tab bar exposes each tab as both a cell and a button. Fix: the test's tab queries take `firstMatch`.
+3. Run 1, Duo: the reader screenshot was blank white. Fix: the test now waits for the web view, then 6 s. A trace for UI tests only (launch argument `-uiTesting`; `AppModel.readerTrace`, read from a hidden label and attached to the result) records what the scheme handler served and what WebKit did. Run 2 shows the law essay loading whole under `amsite://`: page, CSS and pictures served from the store path; the content rule list compiles; `didFinish` fires; the body is 48,832 characters, visible, at 402x758. That answers the first half of **O1** (a page with its scripts runs under `amsite://`). `localStorage` and the secure context are still unchecked.
+4. Run 2: a picture filling its box (Home's bands, Latest's thumbnails) grew its box and spilled over the rows below it. `StoredImage` was a ZStack clipped before its frame. Fix: the tint takes the box and the picture is an overlay, clipped to it.
+
+### The screenshots (`/home/claude/app/shots-sitting-2/`, run 3)
+
+iPhone (402 points wide), iPad (820 points) and Duo: Home, Latest, Gallery, Experiments, the reader on "Artificial Minds and the Law", Search for "thermostat" (1 result, matching the website) and offline Home ("No connection. What is kept still opens."). The `*-03-reader-trace.txt` files hold the reader traces.
+
+### Differences from the mock a person would notice, by priority for sitting 3
+
+1. **The gallery is all grey boxes.** Every `-600w` size listed in `Starter/app.json` gives a 404 on the live site (for example `eight-hundred-years-on-one-stone-600w.jpg`), while the full file is there. The working-copy index is ahead of what is published. Fix on the website (publish the sizes), and make the app fall back to `file` when a size fails.
+2. **The reader shows the website's own top bar** ("← Artificial Minds", "A companion to …", the site's "…" menu) above the essay, under the app's bar, with an empty band about 100 points tall between them. `reader.css` hides `[data-site-chrome]`, but the live page carries no such attribute. The page needs it (website), or reader.css needs the page's real selectors. No Contents button appears, so reader.js's "ready" (headings) did not arrive or came with no headings. Check the bridge in a live page.
+3. **Home's gallery card** shows one big centred crop of one picture, not the mock's strip of six. The slices are cropped at the centre, not to the hand framing. This waits on `frame` and the mosaic in `app.json`. Check the band pictures against the mock again now that they no longer spill.
+4. **Bars and tabs:** iOS 27 draws Settings, Search, Back, Share and "…" as glass circles. The mock has plain icons with a hairline under the bar. Tab icons are filled and black. The mock's are outlines, with the selected tab in the app's red (the app's tint is ink, so nothing is red). On the iPad (820), the tabs float at the top as a segmented bar with the screen title on a row below. The mock keeps the tab bar at the bottom at 820 and the title in the bar. Decide whether to accept iOS 27's look or style the bars.
+5. **Latest:** no red "NEW" over the newest essay (the mock shows one; the app treats a first visit as having nothing new). "Same Camera, New Lens LoRA Fine-Tuning" runs on as one title. The mock sets "LoRA Fine-Tuning" on a second line in grey.
+6. **Home intro:** no hairline between the introduction and the list. On the iPad, the list starts about 80 points lower than in the mock, under the separate title row.
+7. **Names:** the app says "Still Point Gallery" (from the index); the mock says "Stillpoint Gallery". The index is the authority, but the owner should confirm.
+8. **Experiments and Search** match the mock closely. The Experiments sketches sit in 112x84 boxes on the iPad, where the mock's are larger.
+
+### Still wrong or unchecked
+
+- The app and widget targets are still in Swift 5 mode, and warnings are not errors yet (one warning to fix first, above).
+- Not exercised by any test yet: the widget, Spotlight, universal links, Settings' Keep rows, the picture viewer, an experiment's screen, pull to refresh, the reader's place, text size and links.
+- The Duo step runs the whole UI journey and completed in every run, but it is `continue-on-error`, so a failure there would not turn CI red.
+- The reader trace and `-uiTesting` stay in the code for now (they cost nothing without the flag). Remove them, or keep them behind DEBUG, before the first beta.
+- Commits in this sitting carry the attribution lines the brief asked for ("Claude Fable 5.2"); the model that did this sitting was Claude Opus 5.5.

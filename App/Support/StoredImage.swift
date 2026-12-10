@@ -16,19 +16,22 @@ struct StoredImage: View {
     @State private var failed = false
 
     var body: some View {
-        ZStack {
-            tint
-            if let image {
-                Image(uiImage: image)
-                    .resizable()
-                    .aspectRatio(contentMode: contentMode)
-                    .transition(.opacity.animation(.easeOut(duration: Motion.pictureFadeIn)))
-                    .accessibilityHidden(alt.isEmpty)
+        // The tint takes the box it is given and the picture is laid over it, so a filling picture
+        // is cut to the box. (As a ZStack, a filling picture made the box itself grow past its frame
+        // and spill over the next rows: Home's bands and Latest, CI run 2.)
+        tint
+            .overlay {
+                if let image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .aspectRatio(contentMode: contentMode)
+                        .transition(.opacity.animation(.easeOut(duration: Motion.pictureFadeIn)))
+                        .accessibilityHidden(alt.isEmpty)
+                }
             }
-        }
-        .clipped()
-        .accessibilityLabel(alt.isEmpty ? Text("") : Text(alt))
-        .task(id: url) { await load() }
+            .clipped()
+            .accessibilityLabel(alt.isEmpty ? Text("") : Text(alt))
+            .task(id: url) { await load() }
     }
 
     private func load() async {
