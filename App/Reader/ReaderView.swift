@@ -293,7 +293,7 @@ struct ReaderView: View {
             progress = p.progress
             model.places.save(p)
         case .bars(let up):
-            model.trace(String(format: "bars %@ side=%@ size=%.0fx%.0f", up ? "up" : "down", sideBars ? "yes" : "no", screenSize.width, screenSize.height))
+            model.trace("bars \(up ? "up" : "down") side=\(sideBars ? "yes" : "no") size=\(Int(screenSize.width))x\(Int(screenSize.height))")
             guard !sideBars else { return }
             withAnimation(.easeOut(duration: 0.2)) { barsShown = up }
         case .note(let t): note = t

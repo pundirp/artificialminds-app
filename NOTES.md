@@ -311,3 +311,14 @@ Left, in priority order:
 ## Sitting 5 (10 December 2026): local branch `sitting-5`, no CI
 
 CI is blocked by Actions billing (the owner's decision); no run is started. The work is on a local branch `sitting-5` and is **not pushed**: the standing instruction is to push only to `main`, and `main` is to stay where it is. Only what is proven on Linux (AMCore, `swift test`) is claimed. UI code is written in small commits, checked with `swiftc -parse` only, and marked "written, never compiled".
+
+### Sitting 5, step 2: commit 1043714 re-read (never compiled)
+
+Each line was checked against APIs that compiled in run 48499056303:
+- `onGeometryChange(for: CGSize.self) { $0.size } action:` is the same API that compiled with `EdgeInsets` and `Bool`, and two of these were chained on one view in run 2. Settled.
+- `Font.leading(.tight)` is the same API as `.leading(.standard)` in Theme.sans, which compiled. Settled.
+- `UIFont(name:size:)`, `NSString.size(withAttributes:)` and `ceil` on CGFloat: ReaderView already uses UIKit (UIPasteboard, UIAccessibility), which compiled. Settled.
+- `XCUIElement.debugDescription` and `XCTAttachment(string:)`: both are used elsewhere in compiled tests. Settled.
+- `String(format:)` with `%@` and Swift `String` arguments works on Darwin through bridging, but it was in no compiled code. Replaced with string interpolation.
+
+Doubt not settled: `balancedWidth` estimates the lines from one measurement, so it can still break where the page's `text-wrap: balance` does not. Only a screenshot will tell.
