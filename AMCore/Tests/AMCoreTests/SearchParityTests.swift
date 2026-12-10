@@ -127,7 +127,7 @@ final class SearchParityTests: XCTestCase {
     }
 
     func testFolding() {
-        for (s, f) in [("Ünïcödé “quotes” — dash", "unicode \"quotes\" - dash"), ("İı ß ﬁ Æ", "iı ß ﬁ æ"),
+        for (s, f) in [("Ünïcödé “quotes” \u{2014} dash", "unicode \"quotes\" - dash"), ("İı ß ﬁ Æ", "iı ß ﬁ æ"),
                        ("Jürgen’s naïve café", "jurgen's naive cafe")] {
             XCTAssertEqual(SearchText.str(SearchText.fold(s)), f, s)
         }
@@ -145,7 +145,9 @@ final class SearchParityTests: XCTestCase {
 
     /// The slowest query of the 446, each in its own pass, on a fresh engine (no correction kept from before).
     func testSpeed() {
+        let t0 = Date()
         let engine = SearchEngine(index: try! SearchIndex.decode(Fixture.data("search-index.json")))
+        print("search index read in \(Int(Date().timeIntervalSince(t0) * 1000)) ms")
         var worst = (ms: 0.0, q: "")
         var sum = 0.0
         let qs = Fixture.json("queries.json", as: Queries.self).queries
