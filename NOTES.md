@@ -462,3 +462,14 @@ Run 5 (48617533369): **green on iPhone, iPad and Duo, 16 journeys each, no retry
 - The reader's bar has bare icons and the black rule.
 - Search on the website's rules: "thermostat" gives 1 result.
 - Seam: iPhone 0.2 points, Duo 0.1, iPad 7 and 11 (see run 3).
+
+Run 6 (48619645888): **green on all three devices.**
+- **Duo:** the reader's bars now stay shown on the side edge while scrolling, with bare icons, as the mock wants.
+- **Spotlight:** tapping `spotlight-pill` opens search with its field focused, but the field lives in Spotlight's own process, so the test found none. The test now looks in `com.apple.Spotlight` and otherwise types into the focused field. This is checked by the next run, not yet seen.
+
+Pictures for the owner (`/home/claude/app/shots-sitting-6/pairs/`):
+- `OVERVIEW-1-iphone-tour.png`: Home, an open card, Latest, the gallery, the viewer, the reader.
+- `OVERVIEW-2-three-devices.png`: Home on iPhone, Duo and iPad.
+- `OVERVIEW-3-first-launch-offline.png`: the bundle at work with no connection.
+- `iphone-cardNN-mock-over-app.png`: the card motions, mock above and app below.
+- `duo-rail-options.png`: the Duo rail question.
