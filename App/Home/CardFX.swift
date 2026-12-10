@@ -84,3 +84,39 @@ private struct BubbleShape: Shape {
         return path
     }
 }
+
+/// The site's one red, as the canvases of cards 3 and 5 read it.
+private let fxRed = (r: 195.0 / 255, g: 38.0 / 255, b: 28.0 / 255)
+
+/// Soft red dots, each a radial gradient (the website's `dot`: 0.95, 0.8 and 0.26 of its strength at 0, 28 and
+/// 50 percent of its radius, nothing at the edge).
+private func drawDots(_ dots: [CardKeys.Dot], in ctx: GraphicsContext) {
+    for d in dots {
+        let c = CGPoint(x: d.x, y: d.y)
+        let g = Gradient(stops: [
+            .init(color: Color(red: fxRed.r, green: fxRed.g, blue: fxRed.b).opacity(d.a * 0.95), location: 0),
+            .init(color: Color(red: fxRed.r, green: fxRed.g, blue: fxRed.b).opacity(d.a * 0.8), location: 0.28),
+            .init(color: Color(red: fxRed.r, green: fxRed.g, blue: fxRed.b).opacity(d.a * 0.26), location: 0.5),
+            .init(color: Color(red: fxRed.r, green: fxRed.g, blue: fxRed.b).opacity(0), location: 1),
+        ])
+        let rect = CGRect(x: d.x - d.r, y: d.y - d.r, width: d.r * 2, height: d.r * 2)
+        ctx.fill(Path(ellipseIn: rect), with: .radialGradient(g, center: c, startRadius: 0, endRadius: d.r))
+    }
+}
+
+/// Card 3: red signals climb the child's roots to the foot of the trunk.
+struct RootPulses: View {
+    var still: Bool
+    @State private var start = Date()
+
+    var body: some View {
+        TimelineView(.animation(paused: still)) { tl in
+            let clock = tl.date.timeIntervalSince(start)
+            Canvas { ctx, size in
+                drawDots(CardKeys.rootDots(clock, w: Double(size.width), h: Double(size.height), reduced: still), in: ctx)
+            }
+        }
+        .allowsHitTesting(false)
+        .onAppear { start = Date() }
+    }
+}

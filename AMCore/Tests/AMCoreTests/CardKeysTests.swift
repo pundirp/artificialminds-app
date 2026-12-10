@@ -20,3 +20,17 @@ final class CardKeysTests: XCTestCase {
         XCTAssertEqual(p0.dots.count, 3)
     }
 }
+
+final class CardKeysRootsTests: XCTestCase {
+    func testCard3Pulses() {
+        // A pulse leaves at once: within a second there are dots near the first route's tip.
+        let d = CardKeys.rootDots(0.6, w: 760, h: 434)
+        XCTAssertFalse(d.isEmpty)
+        XCTAssertLessThan(d.last!.x, 760 * 0.3)
+        // Never more than three heads (radius 8 u) at once over a minute.
+        for t in stride(from: 0.0, through: 60, by: 0.5) {
+            XCTAssertLessThanOrEqual(CardKeys.rootDots(t, w: 760, h: 434).filter { abs($0.r - 8) < 1e-9 }.count, 3, "at \(t)")
+        }
+        XCTAssertEqual(CardKeys.rootDots(5, w: 760, h: 434, reduced: true).count, 8)
+    }
+}
