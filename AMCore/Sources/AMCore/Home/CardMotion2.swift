@@ -258,3 +258,67 @@ extension CardKeys {
         return CardMotion.easeInOut(u <= 1 ? u : 2 - u)
     }
 }
+
+// MARK: Card 10: the greeting. The spectacles nod, the cap tips, a light crosses both lenses and the viewfinder.
+
+extension CardKeys {
+    /// The card's crop of the 1536 x 1024 hero: left, top, width, height. Positions below are hero pixels.
+    static let lensCrop = (x: 107.0, y: 144.0, w: 1348.0, h: 774.0)
+    static func lensFrac(_ x: Double, _ y: Double) -> (Double, Double) { ((x - lensCrop.x) / lensCrop.w, (y - lensCrop.y) / lensCrop.h) }
+    public static let capPivot = lensFrac(1402, 604)
+    public static let specPivot = lensFrac(178, 610)
+    /// Each lens's glass as a fraction of the picture: centre x, centre y, width, height, turn in degrees.
+    public static let lensGlass: [(Double, Double, Double, Double, Double)] = [(457.6, 669.8, 156, 138, -74), (1087.6, 670.5, 135, 152, -6.4)].map {
+        let c = lensFrac($0.0, $0.1); return (c.0, c.1, 2 * $0.2 / lensCrop.w, 2 * $0.3 / lensCrop.h, $0.4)
+    }
+    /// The viewfinder's glass: left, top, width, height as fractions, and its corner radius in hero pixels.
+    public static let viewfinder = (lensFrac(941, 266).0, lensFrac(941, 266).1, 94 / lensCrop.w, 58 / lensCrop.h, 6.0)
+    public static let lensSlant = 40.0
+
+    public struct Greeting: Equatable, Sendable {
+        /// Whether the moving layer shows at all, and its opacity (it fades in and out while the moves are tiny).
+        public var visible: Bool
+        public var layer: Double
+        /// Degrees: the cap turns anticlockwise (its brim dips), the spectacles clockwise. Positive is clockwise.
+        public var cap: Double
+        public var spec: Double
+        public var specPatch: Double
+        /// The light on the lenses and on the viewfinder (opacity), and where its band is, percent of the glass.
+        public var glass: Double
+        public var bandX: Double
+        public var viewfinder: Double
+        public var viewfinderBandX: Double
+        public static let rest = Greeting(visible: false, layer: 0, cap: 0, spec: 0, specPatch: 0, glass: 0, bandX: -140,
+                                          viewfinder: 0, viewfinderBandX: -280)
+    }
+
+    static func lensSmooth(_ x: Double) -> Double { x * x * x * (x * (x * 6 - 15) + 10) }
+    static func lensBump(_ u: Double) -> Double {
+        if u <= 0 || u >= 1 { return 0 }
+        return u < 0.42 ? lensSmooth(u / 0.42) : lensSmooth((1 - u) / 0.58)
+    }
+    static func lensFade(_ u: Double) -> Double {
+        if u <= 0 || u >= 1 { return 0 }
+        return u < 0.25 ? lensSmooth(u / 0.25) : u > 0.75 ? lensSmooth((1 - u) / 0.25) : 1
+    }
+
+    /// The greeting at `clock` seconds after the card opened (the website's card10 pose: the first greeting 0.3 s
+    /// in, then one every cycle, 3 s of rest between). Nothing with Reduce Motion.
+    public static func greeting(_ clock: Double, reduced: Bool = false) -> Greeting {
+        if reduced { return .rest }
+        let d = 2.3, specD = d * 0.86
+        let capAt = 0.95, specAt = 0.0
+        let total = max(capAt + d, specAt + specD), cycle = total + 3
+        let edge = 0.06 * min(d, specD)
+        var t = clock - 0.3
+        if t < 0 { return .rest }
+        t = t.truncatingRemainder(dividingBy: cycle)
+        guard t > 0 && t < total else { return .rest }
+        let uc = (t - capAt) / d, us = (t - specAt) / specD
+        let clamped = min(1, max(0, uc))
+        return Greeting(visible: true, layer: min(1, t / edge, (total - t) / edge),
+                        cap: -2 * lensBump(uc), spec: 2 * lensBump(us), specPatch: min(1, 4 * lensBump(us)),
+                        glass: 0.35 * lensFade(uc), bandX: -140 + 280 * clamped,
+                        viewfinder: 0.25 * lensFade(uc), viewfinderBandX: -280 + 560 * clamped)
+    }
+}

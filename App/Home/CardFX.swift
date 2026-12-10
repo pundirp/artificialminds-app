@@ -206,3 +206,81 @@ struct ReaderFoot: View {
         .onAppear { start = Date() }
     }
 }
+
+/// Card 10: the greeting. Over the drawing lie its two patches, the spectacles and the cap (the website's cut
+/// pictures); the spectacles nod about the arm's bend, the cap tips about its back edge, and a soft light crosses
+/// the glass of both lenses and the viewfinder. The layer shows only while a greeting is under way. Nothing is
+/// drawn or fetched with Reduce Motion.
+struct LensGreeting: View {
+    var drawing: URL
+    var still: Bool
+    @State private var start = Date()
+
+    private func part(_ name: String) -> URL {
+        drawing.deletingLastPathComponent().appendingPathComponent("27-lora-camera-\(name)-700.webp")
+    }
+
+    var body: some View {
+        if still {
+            Color.clear
+        } else {
+            TimelineView(.animation) { tl in
+                let g = CardKeys.greeting(tl.date.timeIntervalSince(start))
+                GeometryReader { geo in
+                    let w = geo.size.width, h = geo.size.height
+                    ZStack(alignment: .topLeading) {
+                        StoredImage(url: drawing, tint: .clear, contentMode: .fit, alt: "")
+                        StoredImage(url: part("cap-patch"), tint: .clear, contentMode: .fit, alt: "")
+                        StoredImage(url: part("spec-patch"), tint: .clear, contentMode: .fit, alt: "").opacity(g.specPatch)
+                        StoredImage(url: part("spec"), tint: .clear, contentMode: .fit, alt: "")
+                            .rotationEffect(.degrees(g.spec), anchor: UnitPoint(x: CardKeys.specPivot.0, y: CardKeys.specPivot.1))
+                        StoredImage(url: part("cap"), tint: .clear, contentMode: .fit, alt: "")
+                            .rotationEffect(.degrees(g.cap), anchor: UnitPoint(x: CardKeys.capPivot.0, y: CardKeys.capPivot.1))
+                        ForEach(0..<CardKeys.lensGlass.count, id: \.self) { i in
+                            let gl = CardKeys.lensGlass[i]
+                            LightBand(x: g.bandX, turn: CardKeys.lensSlant - gl.4)
+                                .frame(width: w * gl.2, height: h * gl.3)
+                                .mask(Ellipse().fill(RadialGradient(colors: [.black, .black, .clear], center: .center,
+                                                                    startRadius: 0, endRadius: min(w * gl.2, h * gl.3) / 2)))
+                                .rotationEffect(.degrees(gl.4))
+                                .position(x: w * gl.0, y: h * gl.1)
+                                .blendMode(.screen)
+                                .opacity(g.glass)
+                        }
+                        let vf = CardKeys.viewfinder
+                        LightBand(x: g.viewfinderBandX, turn: CardKeys.lensSlant)
+                            .frame(width: w * vf.2, height: h * vf.3)
+                            .clipShape(RoundedRectangle(cornerRadius: w * vf.4 / 1348))
+                            .offset(x: w * vf.0, y: h * vf.1)
+                            .blendMode(.screen)
+                            .opacity(g.viewfinder)
+                    }
+                    .frame(width: w, height: h, alignment: .topLeading)
+                    .opacity(g.visible ? g.layer : 0)
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onAppear { start = Date() }
+        }
+    }
+}
+
+/// A soft white band, 55 percent of its box wide and tall enough to cross it when turned, moved `x` percent
+/// of its own width across (the website's .cardfx-lens-band).
+private struct LightBand: View {
+    var x: Double
+    var turn: Double
+
+    var body: some View {
+        GeometryReader { g in
+            let bw = g.size.width * 0.55
+            LinearGradient(colors: [.white.opacity(0), .white.opacity(0.9), .white.opacity(0)], startPoint: .leading, endPoint: .trailing)
+                .frame(width: bw, height: g.size.height * 2.4)
+                .offset(x: bw * x / 100)
+                .rotationEffect(.degrees(turn))
+                .position(x: g.size.width / 2, y: g.size.height / 2)
+        }
+        .clipped()
+    }
+}

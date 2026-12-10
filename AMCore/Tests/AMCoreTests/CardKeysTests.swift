@@ -60,3 +60,20 @@ final class CardKeysReaderTests: XCTestCase {
         XCTAssertEqual(CardKeys.readerPivot.0, (755 - 376) / 994.0, accuracy: 1e-12)
     }
 }
+
+final class CardKeysGreetingTests: XCTestCase {
+    func testCard10MatchesTheWebsite() throws {
+        let v = try JSONSerialization.jsonObject(with: Fixture.data("greeting-vectors.json")) as! [[String: Any]]
+        for x in v {
+            let t = x["t"] as! Double
+            let g = CardKeys.greeting(t)
+            guard let p = x["p"] as? [String: Double] else { XCTAssertFalse(g.visible, "at \(t)"); continue }
+            XCTAssertTrue(g.visible, "at \(t)")
+            for (k, got) in [("layer", g.layer), ("cap", g.cap), ("spec", g.spec), ("specPatch", g.specPatch), ("glass", g.glass),
+                             ("bandX", g.bandX), ("viewfinder", g.viewfinder), ("viewfinderBandX", g.viewfinderBandX)] {
+                XCTAssertEqual(got, p[k]!, accuracy: 1e-9, "\(k) at \(t)")
+            }
+        }
+        XCTAssertFalse(CardKeys.greeting(2, reduced: true).visible)
+    }
+}
