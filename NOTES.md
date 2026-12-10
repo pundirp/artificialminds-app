@@ -425,3 +425,11 @@ CI rewritten at the coordinator's request:
 - The Duo job is `continue-on-error`.
 - Artifacts are per device (`screenshots-<device>`, `test-results-<device>`); the iPhone keeps the video.
 - A new push no longer cancels a run under way (`cancel-in-progress: false`).
+
+### For the owner: the Duo's side rail (picture: `/home/claude/app/shots-sitting-6/pairs/duo-rail-options.png`)
+
+On the iPhone Duo closed, and on any phone held sideways, the tabs stand in a column at the right edge. There are two ways to draw that column:
+- **A. The system's rail (what the app does now).** iOS 27 draws glass circles with icons only, Settings and Search as two more circles, and the clock above them. It costs nothing: it follows the system's look, Dynamic Type, VoiceOver, the pointer and every future iOS change by itself. The tabs carry no words, though their icons are standard.
+- **B. The mock's column.** Bare outline icons with their names under them (Home, Latest, Gallery, Experiments), Search and Settings labelled at the top, a hairline at its left edge, the selected tab in red on a pale square. It matches the mock and the website's quiet look, and the words help a first-time reader. But the app must then draw the column itself for windows 440 to 999 points wide and under 760 tall. That means about one day's work, tests at every size, and keeping it right by hand when Apple changes the rail.
+
+My recommendation is A for 1.0 (App Review and future iOS versions favour the system's bars), with B kept as a design option for 1.1. The decision is the owner's.
