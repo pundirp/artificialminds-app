@@ -190,3 +190,26 @@ Run 1 (48481102349): green the first time. All 8 UI journeys passed on iPhone, i
 Run 2 (48483753545): green. The band slices now crop as the website's do (checked against the mock at 402: the subway pair, the child at his desk, all six gallery cells). The machine restarted during this run; nothing was lost. On the iPhone the reader screenshot caught the cover: the first network load of the essay took longer than the fixed 6-second wait (the trace ends "state: slow"). The test now waits for the trace to say "state: shown" (up to 45 s).
 
 Run 3 (48486080443): green. The reader is shown on all three devices ("state: shown"). Run 4 adds a trace of the bridge's messages and a test that scrolls the essay, to check that the bars hide and the place is saved.
+
+Run 4 (48488540172): red on the iPhone only, and not because of the app. The simulator's launcher died on the first launch ("Mach error -308 (ipc/mig) server died"). xcodebuild restarted it and the other 7 journeys passed; the iPad and Duo passed all 8. The bridge trace shows reader.js working in the live page: `ready` arrives (so the place is restored) and `bars` arrives on every scroll. On the iPhone the bars hide while scrolling down, as in the mock. Fix for CI: each test step first boots its simulator and waits (`simctl bootstatus -b`), and runs with `-retry-tests-on-failure -test-iterations 2`. Run 5 checks it.
+
+### Sitting 3: what matches the mock now, and what does not (priority order for sitting 4)
+
+Matches (pairs in `/home/claude/app/shots-sitting-3/pairs/`, mock left, app right, 42 pairs on iPhone 402, iPad 820 and Duo 466):
+- Home bands on all three: the website's crops for every slice, the gallery's six cells, the closed titles with the website's breaks, the intro with its close control and the hairline. The open card has its red line and number, the website's drawing, the words, the date, Read, and Also in this project; a tap on the drawing or title opens the piece. On the iPad, the list sits beside the open card, as in the mock.
+- Gallery: Today's picture, The Collection, the rows, the model's name in the website's colours, no grey boxes (the original file stands in for each missing size).
+- Viewer: Close, the picture with its name, the title with the "i" and the dots under it, arrows, "n of 99" and its line.
+- Reader: the site's top bar and dots are gone from the first frame, Contents lists the chapters and appendix and jumps, the bars hide on scroll, the slow bar and "This did not load." with Try again.
+- Latest: the red NEW and "Same Camera, New Lens" over "LoRA Fine-Tuning". Search, Settings and Send a message are as in the mock (Send is switched off: `MessageView.sendingEnabled = false`).
+
+Still different, in priority order:
+1. **Duo reader after a scroll:** the screenshot is white below the status bar. Either the swipe went past the page's end or the web view lost its drawing when the bars hid in the side-rail layout. Check this first in sitting 4 (the iPhone and iPad are fine).
+2. **Card motions are not played:** the open card fades; it does not glide from the slice (700 ms) or unroll on first paint, and the CardFX animations are not built (the index has no `motion` yet).
+3. **iPad and Duo bars are the system's (iOS 27), not the mock's.** On the iPad the tabs float at the top with the screen title on a row below; the mock has them at the bottom with the title in the bar. On the Duo the system puts a rail at the right with icons only, where the mock has labels. Bar buttons are glass circles; the mock has plain icons with a hairline under the bar. Kept as the system draws them, as briefed; the colours and the red selection do match.
+4. **The status bar shows** over every screen (the mock, being a web page, has none); and the iPhone's open card scrolls under the bar instead of leaving band 1 in view above it.
+5. **Viewer from the Gallery tab** opens at Today's picture (10 of 99) when Today's picture is tapped, as it should. The mock's screenshot is of picture 1, so the pair differs by picture only.
+6. **Settings sizes:** "All essays and experiments" reads 4.8 MB and the gallery row shows no size. The index carries page bytes only; the mock's 25 MB and 44 MB count pictures, which `app.json` does not list yet.
+7. **Search** shows "1 result" and the page group. The mock has no count line and sorts its groups differently: the app keeps the website's search rules (parity-tested), the mock does not.
+8. **Text sizes** in Settings and Latest run about 5 percent larger than the mock (Dynamic Type's default body on the simulator).
+
+Needed from the owner: decide whether Send a message should post from the app (it needs the message service's address and a change to the privacy label) or open Safari as plan v2 says; approve the draft words ("This test build does not send messages yet.", "Appendix", "Save to Photos", "About this picture").

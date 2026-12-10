@@ -85,7 +85,9 @@ jobs:
           TEST_RUNNER_AM_DEVICE: iphone     # the UI tests name their screenshots by it
         run: |
           set -o pipefail
-          xcodebuild test-without-building \
+          # Boot first and wait: in sitting 3, run 4, the simulator's launcher died on the first launch.
+          xcrun simctl bootstatus "${{ steps.sims.outputs.iphone }}" -b
+          xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sims.outputs.iphone }}" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/iphone.xcresult"
@@ -96,7 +98,8 @@ jobs:
           TEST_RUNNER_AM_DEVICE: ipad
         run: |
           set -o pipefail
-          xcodebuild test-without-building \
+          xcrun simctl bootstatus "${{ steps.sims.outputs.ipad }}" -b
+          xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sims.outputs.ipad }}" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipad.xcresult"
@@ -107,7 +110,8 @@ jobs:
         env:
           TEST_RUNNER_AM_DEVICE: duo
         run: |
-          xcodebuild test-without-building \
+          xcrun simctl bootstatus "${{ steps.sims.outputs.duo }}" -b
+          xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sims.outputs.duo }}" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/duo.xcresult" \
