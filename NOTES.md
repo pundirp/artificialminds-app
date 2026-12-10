@@ -280,3 +280,30 @@ Run 2 (48499056303): green on all three devices, with no test failing even once.
 - **Cover hand-over:** the picture sits where the page puts it to within a few points. The cover's title broke its lines differently from the page's balanced title, and its line spacing was looser. The cover now balances its lines and sets the title tight. Seam distances from the trace: iPhone offline 0.2 points; iPad 7 and 11 points; iPhone online 24 points (the page's title moved down after its fonts arrived).
 - **Duo:** no line now runs under the side edge (the side safe area is kept). The test could not turn the Duo: setting the orientation changed nothing, so "turned" shots are upright. In the reader the controls were hidden after a scroll, against the trailing-column rule; run 3 traces the window size the rule sees.
 - **Video:** `simctl io recordVideo` works on the runner. 430 s of the iPhone run, 186 MB (artifact `video`; a 110-second clip of Home and the reader is in `video/`).
+
+Run 3 (48504332572): **not started.** GitHub refused both jobs: "recent account payments have failed or your spending limit needs to be increased". The account's Actions budget is used up, so CI on `main` shows red for this run. Run 2 (48499056303) is the last green build. The commit after it (1043714: the balanced cover title, the side-bars trace, the Spotlight tree) has not been compiled. It changes only ReaderView.swift and WidgetAndSpotlightTests.swift, and both pass `swiftc -parse`. Runs used in sitting 4: 3 of 10 (one cancelled, one green, one refused by billing).
+
+**Needed from the owner before any further run:** raise the Actions spending limit or fix the payment method (GitHub, Settings, Billing and plans). Then re-run CI on `main` (Actions, CI, Run workflow).
+
+### Sitting 4: what is done, and what is left (priority order for sitting 5)
+
+Done and seen running in CI (run 2):
+- Offline end to end.
+- The first launch offline.
+- The widget's view at three sizes.
+- Home's opening (frames), card 4's hand and card 6's lamp (frames).
+- The reader's cover holding the picture in place.
+- The Duo reader clear of the side edge.
+- The video.
+- The icon check.
+
+Done and not seen running: the TestFlight workflow (it needs the secrets and must not be run by me), and the dark and tinted icons (only the light one shows in screenshots).
+
+Left, in priority order:
+1. Re-run CI once billing is fixed, to compile 1043714 and read the side-bars trace and Spotlight's tree.
+2. Duo: in the reader, the controls were hidden after a scroll where the mock keeps them on the side edge. Turning the Duo from a test did not work, and nothing can unfold it in CI. Check both by hand on the owner's Mac.
+3. Card motions still not native: cards 2, 3, 5, 7, 8, 9, 10. The band's picture fades rather than gliding from the slice to the open drawing.
+4. The cover's title: check the balanced lines against the page on the next run. The cover does not draw the page's companion line, which appears at the hand-over.
+5. Offline Home against the mock: the mock puts "No connection" above the bar with a "Keep for offline" link, shows Continue reading, and sets back the bands not kept. The app's line is under the bar, with no link and no set-back bands.
+6. Spotlight from the home screen, the widget on a real home screen, and the App Group shared between app and widget: these need a signed build on a device or on the owner's Mac.
+7. Settings shows no size for the gallery row (app.json has no picture sizes). The progress counts files, not bytes.
