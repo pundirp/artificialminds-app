@@ -35,7 +35,8 @@ struct PhoneGlow: View {
                     Bubble(dots: s.dots)
                         .frame(width: bubbleW, height: bubbleH)
                         .shadow(color: Color(red: 17/255, green: 17/255, blue: 17/255).opacity(0.3), radius: 1.5, x: 1, y: 1.5)
-                        .position(x: x, y: h * ph.tip / 100 - bubbleH / 2 + s.bubbleDrop)
+                        // The tail's tip (55 of the svg's 56 units down) sits at `tip` percent of the picture.
+                        .position(x: x, y: h * ph.tip / 100 - bubbleH * 55 / 56 + bubbleH / 2 + s.bubbleDrop)
                         .opacity(s.bubble)
                 }
             }
@@ -56,9 +57,9 @@ private struct Bubble: View {
                 BubbleShape().fill(Color.white)
                 ForEach(0..<min(3, dots.count), id: \.self) { i in
                     Circle()
-                        .fill(Color(red: 17/255, green: 17/255, blue: 17/255))
+                        .fill(Color(red: 195/255, green: 38/255, blue: 28/255))   // --bubble-dot, the site's red
                         .frame(width: 8.8 * k, height: 8.8 * k)
-                        .position(x: (30 + 20 * CGFloat(i)) * k, y: 22 * k + CGFloat(dots[i].lift) * k / 3)
+                        .position(x: (30 + 20 * CGFloat(i)) * k, y: 22 * k + CGFloat(dots[i].lift) * k)   // the lift is in the svg's own units
                         .opacity(dots[i].opacity)
                 }
             }
