@@ -307,3 +307,7 @@ Left, in priority order:
 5. Offline Home against the mock: the mock puts "No connection" above the bar with a "Keep for offline" link, shows Continue reading, and sets back the bands not kept. The app's line is under the bar, with no link and no set-back bands.
 6. Spotlight from the home screen, the widget on a real home screen, and the App Group shared between app and widget: these need a signed build on a device or on the owner's Mac.
 7. Settings shows no size for the gallery row (app.json has no picture sizes). The progress counts files, not bytes.
+
+## Sitting 5 (10 December 2026): local branch `sitting-5`, no CI
+
+CI is blocked by Actions billing (the owner's decision); no run is started. The work is on a local branch `sitting-5` and is **not pushed**: the standing instruction is to push only to `main`, and `main` is to stay where it is. Only what is proven on Linux (AMCore, `swift test`) is claimed. UI code is written in small commits, checked with `swiftc -parse` only, and marked "written, never compiled".
