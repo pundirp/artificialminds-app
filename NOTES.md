@@ -498,3 +498,20 @@ Scope from the owner, mid-sitting: version 1 is the ten projects, their pages an
    - taps the result and checks that the reader opens.
 
    This separates "not indexed" from "indexed but not shown by the simulator's Spotlight".
+5. **Visual pass, run 48631921512 against the mock** (63 pairs, iPhone, iPad and Duo). Fixed means fixed in the code; it is seen only from the next run on.
+
+| Screen | Difference | Fixed, or why not |
+|---|---|---|
+| Reader, all | The black rule sat about 62 points below the bar, and the page started 62 points too low, leaving a white band. The bars' height was measured from the screen's top but applied from the stack's top, which is under the status bar | Fixed: `barTop` = the bar's bottom less the stack's top (traced as "stack top …") |
+| Reader failed | The 5-second shot caught the slow line; "This did not load." came later (the test's 10-second wait passed) | Test now waits for the line, then shoots, and records how long it took |
+| Home, Latest, Gallery, Experiments | Settings and Search were glass circles; the mock has bare icons and a hairline under the bar | Fixed: `.sharedBackgroundVisibility(.hidden)`, as on the reader, and a hairline |
+| Offline, every tab | The mock's line has "Keep for offline" under it | Fixed: the link opens Settings. Not done: the mock's set-back of bands not kept, and Continue reading on Home |
+| Settings | "All essays and experiments 4.8 MB" (pages only) and no size for the gallery | Fixed: sizes measured on the live site and bundled (`Starter/keep-sizes.json`: 29 MB and 44 MB), used until the index lists files |
+| About in the reader | Its form could not post | Fixed: hidden in the reader, with one line pointing to Settings |
+| Experiments | The mock shows "Next" and each experiment's length ("About a minute") | Not done: the lengths come from the mock's rebuilt experiments, which are not on the live site |
+| Tab bar | Labels about 10 points; the mock's are about 13 | The system's bar; kept |
+| Latest, Settings | Text about 5 percent larger than the mock | Dynamic Type's default; kept |
+| iPad Home | The open band's red line is missing in the list | To check in the next run |
+| Duo | The system rail with icons only | Provisional option A |
+
+Also: the stale `UIRequiresFullScreen` key is gone from the committed Info.plist, the two stray `stab-map-*.log` files are deleted, and the iPad's closed Home columns carry the button trait (audit 11).

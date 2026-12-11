@@ -71,14 +71,25 @@ struct PillButtonStyle: ButtonStyle {
 
 /// "No connection. What is kept still opens." at the top of every tab while offline.
 struct OfflineLine: View {
+    @Environment(AppModel.self) private var model
     var body: some View {
-        Text(Words.offlineLine)
-            .font(Theme.sans(15))
-            .foregroundStyle(Theme.inkSoft)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Layout.side)
-            .padding(.vertical, 10)
-            .background(Theme.tint)
-            .accessibilityAddTraits(.isStaticText)
+        // The mock: the line, centred, with "Keep for offline" under it, which opens Settings (sitting 7).
+        VStack(spacing: 2) {
+            Text(Words.offlineLine)
+                .font(Theme.sans(15))
+                .foregroundStyle(Theme.inkSoft)
+            Button(Words.keepForOffline) { model.showSettings = true }
+                .font(Theme.sans(15))
+                .underline()
+                .foregroundStyle(Theme.ink)
+                .buttonStyle(.plain)
+                .frame(minHeight: 30)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Layout.side)
+        .padding(.top, 8)
+        .padding(.bottom, 2)
+        .background(Theme.tint)
     }
 }

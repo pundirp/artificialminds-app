@@ -215,13 +215,20 @@ final class JourneyTests: XCTestCase {
         guard openFromLatest("How Attention Works") else { return XCTFail("no law essay in Latest") }
         sleep(5)
         shot("08-reader-slow")
+        let t = app.staticTexts["reader-trace"].firstMatch
+        note("08-reader-slow-trace", t.exists ? t.label : "no trace label")
     }
 
     func testReaderFailed() {
         launch(["-uiTestingNetFail"])
         guard openFromLatest("How Attention Works") else { return XCTFail("no law essay in Latest") }
-        sleep(5)
+        // The line comes when WebKit gives up (in sitting 6 runs, after the 5-second shot): wait for it, then take it.
+        let start = Date()
+        let shown = app.staticTexts["This did not load."].waitForExistence(timeout: 20)
+        sleep(1)
         shot("08-reader-failed")
-        XCTAssertTrue(app.staticTexts["This did not load."].waitForExistence(timeout: 10))
+        let t = app.staticTexts["reader-trace"].firstMatch
+        note("08-reader-failed-trace", "line after \(Int(Date().timeIntervalSince(start))) s\n" + (t.exists ? t.label : "no trace label"))
+        XCTAssertTrue(shown)
     }
 }

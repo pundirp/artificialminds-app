@@ -137,7 +137,7 @@ struct KeepRow: View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0) }) {
+                if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
                     Text(kept ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                 }

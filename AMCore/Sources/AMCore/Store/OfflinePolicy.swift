@@ -108,6 +108,26 @@ public enum OfflinePolicy {
         return Array(essays.sorted { $0.date! > $1.date! }.prefix(FetchPolicy.newestCount))
     }
 
+    /// The size the Settings row shows: from the index when it lists every page's files, else the size measured
+    /// on the live site and bundled (`Starter/keep-sizes.json`), else what the index can tell (pages alone).
+    /// Sitting 7: schema 1 lists pages without their pictures, so the index alone says 4.8 MB where keeping
+    /// everything takes some 29 MB; a size shown before keeping must not be a fifth of the truth (Guideline 4.2.3).
+    public static func size(of set: KeepSet, index: ContentIndex, measured: [KeepSet: Int]) -> Int? {
+        let pages = index.pieces.filter { $0.status.isShown && ($0.kind == .essay || $0.kind == .experiment) }
+        let indexKnows = set == .essaysAndExperiments && !pages.isEmpty && pages.allSatisfy { !$0.files.isEmpty }
+        if indexKnows { return size(of: set, index: index) }
+        return measured[set] ?? size(of: set, index: index)
+    }
+
+    /// Reads `Starter/keep-sizes.json`.
+    public static func measuredSizes(_ data: Data) -> [KeepSet: Int] {
+        guard let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return [:] }
+        var out: [KeepSet: Int] = [:]
+        if let n = o["essaysAndExperiments"] as? Int, n > 0 { out[.essaysAndExperiments] = n }
+        if let n = o["galleryPictures"] as? Int, n > 0 { out[.galleryPictures] = n }
+        return out
+    }
+
     /// The size the Settings row shows before anything is fetched. Nil when the index cannot tell
     /// (picture files carry no sizes in schema 1 yet).
     public static func size(of set: KeepSet, index: ContentIndex) -> Int? {

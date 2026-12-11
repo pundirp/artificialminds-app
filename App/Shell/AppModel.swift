@@ -60,6 +60,9 @@ final class AppModel {
     /// Home's pictures, framing and title lines (Starter/home-art.json) until the index carries them.
     @ObservationIgnored let homeArt = AppPaths.homeArt
     /// Where each essay's page sets its title and picture (Starter/covers.json), for the reader's cover.
+    /// The keep sets' sizes measured on the live site (Starter/keep-sizes.json, sitting 7), for Settings.
+    @ObservationIgnored let measuredKeepSizes: [KeepSet: Int] = Bundle.main.url(forResource: "keep-sizes", withExtension: "json", subdirectory: "Starter")
+        .flatMap { try? Data(contentsOf: $0) }.map(OfflinePolicy.measuredSizes) ?? [:]
     @ObservationIgnored let coverPlan: CoverPlan = Bundle.main.url(forResource: "covers", withExtension: "json", subdirectory: "Starter")
         .flatMap { try? Data(contentsOf: $0) }.flatMap { try? CoverPlan.decode($0) } ?? CoverPlan()
 

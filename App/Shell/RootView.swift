@@ -90,6 +90,8 @@ struct TabScreen<Content: View>: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
+                // The mock's hairline under the bar.
+                Rectangle().fill(Theme.hair).frame(height: 1).accessibilityHidden(true)
                 if !model.online { OfflineLine() }
                 content()
             }
@@ -100,6 +102,8 @@ struct TabScreen<Content: View>: View {
                     Button { model.showSettings = true } label: { Image(systemName: "gearshape") }
                         .accessibilityLabel(Words.settings)
                 }
+                // The mock's bare icons, not glass circles (as the reader's bar since sitting 5).
+                .sharedBackgroundVisibility(.hidden)
                 ToolbarItem(placement: .principal) {
                     if serifTitle {
                         Text(title).font(Theme.serif(28, relativeTo: .title2)).foregroundStyle(Theme.ink)
@@ -114,6 +118,7 @@ struct TabScreen<Content: View>: View {
                     Button { model.showSearch = true } label: { Image(systemName: "magnifyingglass") }
                         .accessibilityLabel(Words.search)
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
         }
     }

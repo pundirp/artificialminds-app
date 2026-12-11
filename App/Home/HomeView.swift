@@ -550,6 +550,7 @@ struct HomeColumns: View {
                 .onTapGesture { withAnimation(Theme.change()) { open = isOpen ? nil : card.id } }
                 .accessibilityElement(children: isOpen ? .contain : .combine)
                 .accessibilityLabel(isOpen ? Text("") : Text("\(card.number). \(card.piece.title)"))
+                .accessibilityAddTraits(isOpen ? [] : .isButton)   // App Review audit, item 11
             }
         }
         .padding(.horizontal, 24)

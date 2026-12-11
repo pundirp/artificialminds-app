@@ -50,6 +50,9 @@ struct ReaderView: View {
     /// The room the app's bars take at the top and bottom, measured once, so the page's padding does not move
     /// when the bars hide on scroll.
     @State private var topInset: CGFloat = 0
+    @State private var stackTop: CGFloat = 0
+    /// The bars' height inside this stack: their bottom edge on the screen less where the stack starts.
+    private var barTop: CGFloat { topInset > 0 ? max(0, topInset - max(0, stackTop)) : 0 }
     @State private var bottomInset: CGFloat = 0
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
 
@@ -80,7 +83,7 @@ struct ReaderView: View {
             } else if let url = pageURL {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
-                            insets: EdgeInsets(top: topInset, leading: 0, bottom: bottomInset + 16, trailing: 0),
+                            insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
                             jump: jump, onEvent: handle)
                     .id(attempt)
                     // Only top and bottom: on the iPhone Duo closed, and any phone on its side, the status bar and
@@ -100,14 +103,22 @@ struct ReaderView: View {
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace")
             }
-            if barsShown && topInset > 0 {
+            if barsShown && barTop > 0 {
                 // The mock's black rule under the reader's bar, the full width (sitting 5).
                 Rectangle().fill(Theme.ink).frame(height: 2)
                     .frame(maxWidth: .infinity)
-                    .offset(y: topInset - 2)
-                    .ignoresSafeArea(edges: .top)
+                    .offset(y: barTop - 2)
                     .accessibilityHidden(true)
             }
+        }
+        // Where this stack starts on the screen: under the status bar, not at the screen's top (sitting 7: the
+        // rule and the page sat 62 points too low on the iPhone, because the bars' height was measured from the
+        // screen's top and applied from the stack's).
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { y in
+            // Only a settled place: while the reader slides up from the bottom its top is far down the screen.
+            guard y >= 0, y < 200, abs(y - stackTop) > 0.5 else { return }
+            stackTop = y
+            model.trace("stack top \(Int(y)), bars \(Int(topInset))")
         }
         .navigationBarBackButtonHidden(true)
         .toolbar(barsShown ? .visible : .hidden, for: .navigationBar)
@@ -177,7 +188,7 @@ struct ReaderView: View {
     /// The boxes the cover draws in, in the web view's points: where the page set them once it says so (`landed`),
     /// else where the mock measured the page sets them (Starter/covers.json), else a plain column.
     private func coverBoxes(width: CGFloat) -> (title: CGRect, fontSize: CGFloat, lineHeight: CGFloat, picture: CGRect?, pictureURL: URL?) {
-        let top = topInset
+        let top = barTop
         let plan = pageURL.flatMap { model.coverPlan.placement(for: $0, width: Double(width)) }
         var title = CGRect(x: 16, y: top + 16, width: width - 32, height: 80)
         var fs: CGFloat = 34, lh: CGFloat = 38
