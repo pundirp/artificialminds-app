@@ -130,6 +130,18 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $ONLY
 
+      - name: Release build for a device, unsigned (what the TestFlight archive compiles)
+        if: always() && matrix.device == 'ipad' && steps.sim.outputs.id != ''
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED-release" \
+            CODE_SIGNING_ALLOWED=NO | tee release-build.log | grep -E "error:|warning: |\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED" release-build.log || { echo "::error::The Release build for a device failed: the TestFlight archive would fail too."; exit 1; }
+
       - name: Export screenshots
         if: always()
         run: |

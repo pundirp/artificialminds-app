@@ -52,9 +52,19 @@ jobs:
           umask 077
           KEY_DIR="$RUNNER_TEMP/asc"
           mkdir -p "$KEY_DIR"
-          printf '%s\n' "$ASC_KEY_P8" > "$KEY_DIR/AuthKey_$ASC_KEY_ID.p8"
-          echo "ASC_KEY_PATH=$KEY_DIR/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
-          echo "Key written ($(wc -c < "$KEY_DIR/AuthKey_$ASC_KEY_ID.p8") bytes)."
+          # Pasted secrets can carry stray spaces, carriage returns or blank lines: take them off (sitting 7).
+          KID="$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')"
+          ISS="$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]')"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' > "$KEY_DIR/AuthKey_$KID.p8"
+          echo "::add-mask::$KID"
+          echo "::add-mask::$ISS"
+          echo "ASC_KEY_PATH=$KEY_DIR/AuthKey_$KID.p8" >> "$GITHUB_ENV"
+          echo "ASC_KID=$KID" >> "$GITHUB_ENV"
+          echo "ASC_ISS=$ISS" >> "$GITHUB_ENV"
+          echo "Key written ($(wc -c < "$KEY_DIR/AuthKey_$KID.p8") bytes)."
+
+      - name: Check the key with Apple (prints facts, never the key)
+        run: ASC_KEY_ID="$ASC_KID" ASC_ISSUER_ID="$ASC_ISS" python3 tools/asc-key-check.py "$ASC_KEY_PATH"
 
       - name: Generate the Xcode project
         run: |
@@ -71,8 +81,8 @@ jobs:
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$ASC_KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tee archive.log
+            -authenticationKeyID "$ASC_KID" \
+            -authenticationKeyIssuerID "$ASC_ISS" | tee archive.log
 
       - name: Export and upload to App Store Connect
         run: |
@@ -84,8 +94,8 @@ jobs:
             -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$ASC_KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tee export.log
+            -authenticationKeyID "$ASC_KID" \
+            -authenticationKeyIssuerID "$ASC_ISS" | tee export.log
           echo "Uploaded build $BUILD_NUMBER. It appears in TestFlight after Apple's processing (usually 10 to 30 minutes)."
 
       - name: Remove the key

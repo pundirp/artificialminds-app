@@ -48,21 +48,27 @@ final class WidgetAndSpotlightTests: XCTestCase {
         let pill = springboard.descendants(matching: .any)["spotlight-pill"].firstMatch
         if pill.waitForExistence(timeout: 3) { pill.tap() } else { springboard.swipeDown(velocity: .slow) }
         // The keyboard's first-use tip ("Speed up your typing ...") covers the results; dismiss it (seen in run 48631921512).
-        let tip = spotlight.buttons["Continue"].firstMatch
+        // Spotlight's process may not be running (the Duo, run 48695171127: querying it then fails the test with
+        // kAXErrorServerNotFound). Ask it only once it runs.
+        let spotlightUp = spotlight.wait(for: .runningForeground, timeout: 5) || spotlight.state == .runningBackground
+        let tip = spotlightUp ? spotlight.buttons["Continue"].firstMatch : springboard.buttons["Continue"].firstMatch
         if tip.waitForExistence(timeout: 3) { tip.tap() }
         let query = "Who Killed Aldous Finch"
-        let field = [spotlight.searchFields.firstMatch, spotlight.textFields.firstMatch,
-                     springboard.searchFields.firstMatch, springboard.textFields.firstMatch]
-            .first { $0.waitForExistence(timeout: 3) }
-        if let field { field.typeText(query) } else { spotlight.typeText(query) }
+        let places = (spotlightUp ? [spotlight.searchFields.firstMatch, spotlight.textFields.firstMatch] : [])
+            + [springboard.searchFields.firstMatch, springboard.textFields.firstMatch]
+        let field = places.first { $0.waitForExistence(timeout: 3) }
+        if let field { field.typeText(query) } else if spotlightUp { spotlight.typeText(query) } else {
+            note("16-spotlight-count", "Spotlight's search did not open")
+            return
+        }
         if tip.waitForExistence(timeout: 2) { tip.tap() }
         sleep(5)
         shot("16-spotlight")
         // The app's item: its title, in Spotlight's process or the home screen's.
         let titled = NSPredicate(format: "label CONTAINS %@", "Who Killed Aldous Finch?")
-        var hit = spotlight.descendants(matching: .any).matching(titled).firstMatch
+        var hit = (spotlightUp ? spotlight : springboard).descendants(matching: .any).matching(titled).firstMatch
         if !hit.exists { hit = springboard.descendants(matching: .any).matching(titled).firstMatch }
-        if !hit.exists {
+        if !hit.exists && spotlightUp {
             // The app's results may sit below the web's: put the keyboard away and look again.
             spotlight.swipeDown(velocity: .slow)
             sleep(2)
@@ -70,7 +76,7 @@ final class WidgetAndSpotlightTests: XCTestCase {
             hit = spotlight.descendants(matching: .any).matching(titled).firstMatch
         }
         note("16-spotlight-count", "app item shown: \(hit.exists)")
-        note("16-spotlight-tree", spotlight.debugDescription)
+        note("16-spotlight-tree", spotlightUp ? spotlight.debugDescription : springboard.debugDescription)
         guard hit.exists, hit.isHittable else { return }
         hit.tap()
         // The app opens the essay: the reader's trace appears and names the page.
