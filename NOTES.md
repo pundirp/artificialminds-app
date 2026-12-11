@@ -722,3 +722,13 @@ Left:
 | A Likely Story, 1 line (0.4 s frame) | +0.3 | **+4.0** | +0.2 |
 
 - **iPad, A Likely Story:** in that frame the cover also shows a different crop of the hero, and the Contents column is still sliding in. So the cover was laid out for a wider web view at that instant. The trace taken at the hand-over has the cover 0.6 points from the page. Not proven in pixels at the hand-over moment; the law essay's iPad hand-over frame is +0.5.
+
+### TestFlight attempts, 11 December 2026 (after the owner fixed ASC_KEY_ID)
+
+- **Runs 48799162774, 48802705245, 48803624218:** the key check passes.
+  - ASC_KEY_ID has 10 characters, ASC_ISSUER_ID is a 36-character UUID, and the .p8 reads cleanly.
+  - The App Store Connect API answers 200 for apps (one record exists for org.artificial-minds.app), bundle IDs, certificates, profiles and users. Only an Admin key can read users, so this key has the access signing needs.
+- **The archive still fails:** xcodebuild's own login to Apple (`/xcbuild/.../listTeams.action`) answers 401 "Authentication failed". Then: "No profiles for 'org.artificial-minds.app' were found".
+- **Open:**
+  - (1) Agreements to accept: the Program License Agreement on developer.apple.com, and the agreements under Business in App Store Connect.
+  - (2) Or sign without xcodebuild's login: create the distribution certificate and the App Store profiles through the REST API, which works, and archive with manual signing.
