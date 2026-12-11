@@ -789,3 +789,28 @@ Left:
 | P03 Privacy and About lose their links | yes | Fixed: only the home link is hidden, not its whole line |
 | P04 bundle stale | yes | Fixed: today's pages, Home's pictures, and the site's own -600w copies |
 | P05 to P08 | n/a | Left: script-filled link; sticky cards not checked; SVG labels (site); a clock (not a defect) |
+
+### Testers A, B, C: my part (reader and loading), on sitting-13 at 41826f8
+
+| Item | Verified | Result |
+|---|---|---|
+| A02 text under the status bar; A03 text under the floating controls in landscape | yes (A's shots) | Fixed: a paper band under the live top safe area (status bar, plus the bar when shown), with a 10-point fade and no line. Rotation-proof. Not yet seen on a simulator |
+| A06 cover jump on the SE | build 7 only | Settled since sitting 9: covers measured on today's pages at 25 widths, 375 and 320 included |
+| A07 orphan "Law" | yes | Fixed: `text-wrap: balance` on the moved line |
+| A01, A04, A05, A10, A11 | n/a | The second fixer's area. My d605c8a already holds A04, A05, A10, A11 (told the coordinator), plus a UI test for A01 |
+| B-01, B-02 place lost on a turn or a column change | yes (code: offset kept) | Fixed: reader.js keeps the place by content (path and fraction) on every width change |
+| B-03 white area after a Contents jump on the 13-inch | no | Left: to check on the next run |
+| B-04 no bar after a search landing; Escape does nothing | yes (a jump hides the bars) | Fixed: a jump does not hide the bars; at the top they always show; Escape goes back |
+| B-05 Share does nothing on iPad | yes (code: ShareLink in a hidden-background toolbar group) | Fixed: Share presents the share sheet as a sheet |
+| B-13 experiment off centre on the 13-inch | partly | The line's gap is fixed; the centring is the site's page |
+| B-18 essay text at AX3 | no | A trace and a screenshot at AX3 (`testReaderAtAX3`); the factor is capped at 1.35 by design |
+| B-23, C-02 experiments blank | yes (no states) | Fixed: the spinner after 2.5 s; "This did not load." and "Try again" on a failure or after 40 s. The 10-second blank online: the first load of an uncached page; the spinner now shows it |
+| B-25, C-14 About's sentence | yes: the reader layer wrote it (sitting 7) | Fixed: the sentence is gone; About's write section (heading, form) is hidden in the reader, and its heading is no longer offered in Contents |
+| C-01 universal links | yes (no file on the site) | File ready: `Website/apple-app-site-association` (`tools/aasa.py`), listing exactly the app's pages, their old and moved addresses, Home and `/site-map/site-map.html#q=*`. Everything else stays with Safari. Routes: essay → reader; chapter anchor → reader at the anchor; stillpoint.html → Gallery tab; collection.html → Gallery, `#id` → that picture's viewer; experiment → experiment screen; moved or earlier address → the piece; Home → Home; `#q=` or `?q=` → search. An address not listed never opens the app. Not verifiable in CI: needs a signed build, with the file live |
+| C-03 cover for good after the network returns | yes (no time limit) | Fixed: after 40 s, "This did not load." and "Try again" |
+| C-04 first visit's Try again does not recover | yes | Cause: the site has no app.json (1.1). A Release build always bundles the index, so this screen appears only under the test switch. Left |
+| C-08 no offline line on a dead network | yes (only NWPath) | Fixed: a failed page or experiment marks the app offline and asks the site every 5 s |
+| C-09 no sign of loading | yes (a linear bar drawn as a still rule) | Fixed: a spinning indicator |
+| C-10 share header | yes | Fixed for the reader and experiments: LPLinkMetadata with the title and the piece's picture. The viewer already uses a SharePreview with the picture and the title (cf22332) |
+
+Strings used for these states, all already in the app: "This did not load.", "Try again", "No connection. What is kept still opens.", "Keep for offline". No new words.
