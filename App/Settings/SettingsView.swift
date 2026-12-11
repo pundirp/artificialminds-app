@@ -35,9 +35,11 @@ struct SettingsView: View {
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
                     SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)
-                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays).settingsRow()
-                    KeepRow(set: .galleryPictures, title: Words.keepGallery).settingsRow()
-                    if let p = model.keepProgress {
+                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, changed: refreshKept).settingsRow()
+                    KeepRow(set: .galleryPictures, title: Words.keepGallery, changed: refreshKept).settingsRow()
+                    // Only while something the reader asked to keep is being kept (blind C-15: "Keeping, 0 of 4 files"
+                    // showed for the app's own small keeping, when nothing had been asked).
+                    if let p = model.keepProgress, anyKept {
                         Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
                             .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                             .padding(.top, 10)
@@ -49,7 +51,12 @@ struct SettingsView: View {
                         .padding(.top, 10)
                         .accessibilityIdentifier("kept-size")
                     if let index = model.index {
-                        let bytes = OfflinePolicy.newest(index).compactMap(\.bytes).reduce(0, +)
+                        // What the app keeps by itself, counted as "On this device now" counts it: with nothing asked
+                        // for, everything on the device is the app's own keeping, pictures included (blind C-18: "19 MB"
+                        // beside "1.0 MB"); with sets kept, what is on the device beyond them.
+                        let pages = OfflinePolicy.newest(index).compactMap(\.bytes).reduce(0, +)
+                        let asked = keptSets.compactMap { OfflinePolicy.size(of: $0, index: index, measured: model.measuredKeepSizes) }.reduce(0, +)
+                        let bytes = max(pages, model.keptBytes - asked)
                         Text(Words.keptByItself(Words.megabytes(bytes)))
                             .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                             .padding(.vertical, 14)
@@ -86,10 +93,24 @@ struct SettingsView: View {
                         .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
                         .accessibilityAddTraits(.isHeader)
                 }
-                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.fontWeight(.semibold) }   // the mock's word
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }.fontWeight(.semibold)   // the mock's word
+                        .keyboardShortcut(.cancelAction)                  // Escape closes Settings (B-19)
+                }
+                .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
             }
         }
         .tint(Theme.ink)
+        .task { await refreshKeptAsync() }
+    }
+
+    @State private var keptSets: [KeepSet] = []
+    private var anyKept: Bool { !keptSets.isEmpty }
+
+    private func refreshKept() { Task { await refreshKeptAsync() } }
+    private func refreshKeptAsync() async {
+        guard let ledger = await model.fetcher?.currentLedger() else { return }
+        keptSets = [KeepSet.essaysAndExperiments, .galleryPictures].filter { ledger.keep.contains($0) }
     }
 }
 
@@ -133,6 +154,7 @@ struct KeepRow: View {
     @Environment(AppModel.self) private var model
     var set: KeepSet
     var title: String
+    var changed: () -> Void = {}
     @State private var kept = false
 
     var body: some View {
@@ -145,20 +167,30 @@ struct KeepRow: View {
                 }
             }
             Spacer()
+            // The pill is drawn inside the button's label, so the whole 44-point pill is what a finger hits (blind B-20,
+            // C-17: the hit area was the word alone, 36 by 18).
             if kept {
-                Button(Words.remove, role: .destructive) { change(false) }
-                    .font(Theme.sans(15, weight: .semibold))
-                    .padding(.horizontal, 14).frame(minHeight: 44)
-                    .background(Capsule().fill(Theme.tint))
+                Button(role: .destructive) { change(false) } label: { pill(Words.remove) }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Theme.red)
             } else {
-                Button(Words.keep) { change(true) }.disabled(!model.online)
-                    .font(Theme.sans(15, weight: .semibold))
+                Button { change(true) } label: { pill(Words.keep) }
+                    .buttonStyle(.plain)
                     .foregroundStyle(Theme.ink)
-                    .padding(.horizontal, 14).frame(minHeight: 44)
-                    .background(Capsule().fill(Theme.tint))
+                    .disabled(!model.online)
+                    .opacity(model.online ? 1 : 0.4)
             }
         }
         .task { kept = await model.fetcher?.currentLedger().keep.contains(set) ?? false }
+    }
+
+    private func pill(_ word: String) -> some View {
+        Text(word)
+            .font(Theme.sans(15, weight: .semibold))
+            .padding(.horizontal, 14)
+            .frame(minWidth: 64, minHeight: 44)
+            .background(Capsule().fill(Theme.tint))
+            .contentShape(Capsule())
     }
 
     private func change(_ on: Bool) {
@@ -166,6 +198,7 @@ struct KeepRow: View {
         Task {
             await model.fetcher?.updateLedger { l in if on { l.keep.insert(set) } else { l.keep.remove(set) } }
             kept = on
+            changed()
             model.planKeeping()
         }
     }

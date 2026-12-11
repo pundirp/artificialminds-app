@@ -8,7 +8,7 @@ struct SearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var expanded = Set<URL>()
-    @FocusState private var fieldFocused: Bool
+    @State private var fieldFocused = false
 
     /// The column the project number hangs in (search.js `--hang`), and the gap after it.
     private let hang: CGFloat = 34
@@ -60,7 +60,11 @@ struct SearchView: View {
                         .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
                         .accessibilityAddTraits(.isHeader)
                 }
-                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.fontWeight(.semibold) }   // the mock's word
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }.fontWeight(.semibold)   // the mock's word
+                        .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
+                }
+                .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
             }
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -72,16 +76,15 @@ struct SearchView: View {
         let count = SearchWords.count(status)
         return HStack(spacing: 8) {
             InkIcon("am-search", size: 22).foregroundStyle(Theme.grey).accessibilityHidden(true)
-            TextField(SearchWords.placeholder, text: $model.searchQuery)
-                .font(Theme.serif(19))
-                .foregroundStyle(Theme.ink)
-                .focused($fieldFocused)
-                .submitLabel(.search)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .onSubmit { results = model.search?.search(model.searchQuery, pass: .entered) ?? .empty }
-                .accessibilityLabel(SearchWords.label)
-                .accessibilityIdentifier("search-field")
+            // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose
+            // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
+            // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
+            PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
+                             label: SearchWords.label) {
+                results = model.search?.search(model.searchQuery, pass: .entered) ?? .empty
+                fieldFocused = false
+            }
+            .frame(minHeight: 44)
             if !count.isEmpty {
                 Text(count)
                     .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
@@ -90,6 +93,10 @@ struct SearchView: View {
                     .lineLimit(1)
                     .fixedSize()
                     .accessibilityAddTraits(.updatesFrequently)
+            }
+            if !count.isEmpty && !model.searchQuery.isEmpty {
+                // The count and Clear read as two things, not "8 RESULTS CLEAR" in one run (blind C-16).
+                Rectangle().fill(Theme.hair).frame(width: 1, height: 18).padding(.horizontal, 2).accessibilityHidden(true)
             }
             if !model.searchQuery.isEmpty {
                 Button { model.searchQuery = ""; fieldFocused = true } label: {
@@ -220,5 +227,70 @@ struct SearchView: View {
         var ok = CharacterSet.urlFragmentAllowed; ok.insert("%")
         if f.unicodeScalars.allSatisfy({ ok.contains($0) }) { c.percentEncodedFragment = f } else { c.fragment = f }
         if let u = c.url { model.open(u) }
+    }
+}
+
+/// The search field as a UITextField with no shortcuts bar (no AutoFill chip), no capitals, no corrections, the house
+/// serif at 19 points, Return labelled Search.
+struct PlainSearchField: UIViewRepresentable {
+    @Binding var text: String
+    @Binding var focused: Bool
+    var placeholder: String
+    var label: String
+    var onSubmit: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UITextField {
+        let f = UITextField()
+        f.delegate = context.coordinator
+        f.font = UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 19) ?? .systemFont(ofSize: 19))
+        f.adjustsFontForContentSizeCategory = true
+        f.textColor = UIColor(Theme.ink)
+        f.tintColor = UIColor(Theme.ink)
+        f.placeholder = placeholder
+        f.returnKeyType = .search
+        f.autocapitalizationType = .none
+        f.autocorrectionType = .no
+        f.spellCheckingType = .no
+        f.smartQuotesType = .no
+        f.smartDashesType = .no
+        f.textContentType = nil
+        f.inputAssistantItem.leadingBarButtonGroups = []
+        f.inputAssistantItem.trailingBarButtonGroups = []
+        f.accessibilityLabel = label
+        f.accessibilityIdentifier = "search-field"
+        f.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        f.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        f.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        return f
+    }
+
+    func updateUIView(_ f: UITextField, context: Context) {
+        context.coordinator.parent = self
+        if f.text != text { f.text = text }
+        let want = focused
+        if want && !f.isFirstResponder && f.window != nil {
+            DispatchQueue.main.async { f.becomeFirstResponder() }
+        } else if !want && f.isFirstResponder {
+            DispatchQueue.main.async { f.resignFirstResponder() }
+        }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: PlainSearchField
+        init(_ parent: PlainSearchField) { self.parent = parent }
+
+        @objc func changed(_ f: UITextField) { parent.text = f.text ?? "" }
+
+        func textFieldDidBeginEditing(_ f: UITextField) { if !parent.focused { parent.focused = true } }
+        func textFieldDidEndEditing(_ f: UITextField) { if parent.focused { parent.focused = false } }
+
+        func textFieldShouldReturn(_ f: UITextField) -> Bool {
+            parent.onSubmit()
+            f.resignFirstResponder()
+            return false
+        }
     }
 }

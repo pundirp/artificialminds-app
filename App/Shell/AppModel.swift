@@ -36,6 +36,8 @@ final class AppModel {
     /// The Home band at the top of the screen, kept across a turn of the phone, which swaps Home's layout (tester A04).
     /// Not observed: scrolling writes it, and nothing redraws because of it.
     @ObservationIgnored var homeTopCard: String?
+    /// A tap on the tab already shown: that tab goes back to its top (blind A09).
+    var backToTop = BackToTop(tab: .home, count: 0)
 
     /// UI tests only (launch argument `-uiTesting`): what the reader's web view did, shown in a
     /// hidden label the tests read, because CI has no other window into WebKit (sitting 2).
@@ -284,4 +286,13 @@ struct ExperimentTarget: Identifiable, Hashable { var pieceID: String; var id: S
 /// Every request fails as if there were no connection (UI tests only).
 struct NoNetworkClient: HTTPClient {
     func send(_ request: HTTPRequest) async throws -> HTTPResponse { throw NetError.offline }
+}
+
+
+/// A request from the tab bar: the tab `tab` goes back to its top. `count` makes every tap a new request.
+struct BackToTop: Equatable {
+    var tab: AppTab
+    var count: Int
+    /// The id of the empty mark at the top of a tab's list.
+    static let anchor = "back-to-top"
 }

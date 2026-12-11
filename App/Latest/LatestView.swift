@@ -2,29 +2,55 @@ import SwiftUI
 import AMCore
 
 /// Latest: every piece by date under month headings, "New" since the last visit, undated last.
+/// On a phone, rows ruled by hairlines. From 700 points wide (an iPad, a wide window), the rows are the website's cards
+/// (sitting 13's card look, as on the Experiments tab), two or three to a line under each month, in a column no wider
+/// than 1100 points, so a title and its drawing stay together (blind B-12: phone rows stretched across 1032 points).
 struct LatestView: View {
     @Environment(AppModel.self) private var model
     @AppStorage("latestLastVisit") private var lastVisitText = ""
     @State private var sections: [LatestSection] = []
+    @State private var needsConnection = false
 
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(sections.enumerated()), id: \.offset) { _, section in
-                    if let h = section.heading {
-                        SmallCapsLabel(text: h).padding(.top, 24).padding(.bottom, 6)
-                            .accessibilityAddTraits(.isHeader)
-                    } else {
-                        Rectangle().fill(Theme.hair).frame(height: 1).padding(.top, 24)
+        GeometryReader { g in
+            let width = g.size.width.rounded()
+            let wide = width >= 700
+            let columns = width >= 1100 ? 3 : 2
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        Color.clear.frame(height: 0).id(BackToTop.anchor)
+                        ForEach(Array(sections.enumerated()), id: \.offset) { _, section in
+                            if let h = section.heading {
+                                SmallCapsLabel(text: h).padding(.top, 24).padding(.bottom, wide ? 10 : 6)
+                                    .accessibilityAddTraits(.isHeader)
+                            } else {
+                                Rectangle().fill(Theme.hair).frame(height: 1).padding(.top, 24)
+                            }
+                            if wide {
+                                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: columns),
+                                          alignment: .leading, spacing: 12) {
+                                    ForEach(section.rows) { row in
+                                        LatestRow(row: row, card: true, needsConnection: $needsConnection)
+                                    }
+                                }
+                            } else {
+                                ForEach(Array(section.rows.enumerated()), id: \.element.id) { i, row in
+                                    if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
+                                    LatestRow(row: row, card: false, needsConnection: $needsConnection)
+                                }
+                            }
+                        }
                     }
-                    ForEach(Array(section.rows.enumerated()), id: \.element.id) { i, row in
-                        if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
-                        LatestRow(row: row)
-                    }
+                    .frame(maxWidth: wide ? 1100 : .infinity, alignment: .leading)
+                    .padding(.horizontal, Layout.side)
+                    .padding(.bottom, 24)
+                    .frame(maxWidth: .infinity)
+                }
+                .onChange(of: model.backToTop) { _, r in
+                    if r.tab == .latest { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
                 }
             }
-            .padding(.horizontal, Layout.side)
-            .padding(.bottom, 24)
         }
         .onAppear {
             guard let index = model.index else { return }
@@ -33,49 +59,88 @@ struct LatestView: View {
         .onDisappear {
             lastVisitText = TodaysPicture.localDay(Date(), calendar: .current).description
         }
+        // A set-back piece (offline, not kept) says why it does not open (blind C-07), in the app's words for it.
+        .alert(Words.needsConnection, isPresented: $needsConnection) {
+            Button(Words.ok, role: .cancel) {}
+        }
     }
 }
 
 struct LatestRow: View {
     @Environment(AppModel.self) private var model
     var row: LatestSection.Row
+    /// The website's card (wide windows) or the phone's ruled row.
+    var card: Bool
+    @Binding var needsConnection: Bool
     @State private var kept = true
 
     var body: some View {
+        let setBack = Availability.of(isKept: kept, online: model.online) == .setBack
         Button {
-            if model.online || kept { model.go(LinkRouter(index: model.index!).route(row.piece.url)) }
+            if setBack { needsConnection = true; return }
+            model.go(LinkRouter(index: model.index!).route(row.piece.url))
         } label: {
-            HStack(alignment: .top, spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
-                    if row.isNew { SmallCapsLabel(text: Words.new, color: Theme.red) }
-                    else if row.isUpdated { SmallCapsLabel(text: Words.updated) }
-                    // The title in the website's lines: the second line in the softer ink, as the mock sets
-                    // "Same Camera, New Lens" over "LoRA Fine-Tuning".
-                    if let lines = model.homeArt.lines(for: row.piece.url) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
-                                Text(l.text).font(Theme.serif(21, relativeTo: .title3))
-                                    .foregroundStyle(i == 0 ? Theme.ink : Theme.inkSoft)
-                                    .multilineTextAlignment(.leading)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
-                        .accessibilityElement(children: .combine)
-                    } else {
-                        Text(row.piece.title).font(Theme.serif(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                            .multilineTextAlignment(.leading)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if let pic = row.piece.listPicture {
-                    StoredImage(url: pic.url, alt: "").frame(width: 112, height: 84).accessibilityHidden(true)
-                }
-            }
-            .padding(.vertical, 18)
-            .contentShape(Rectangle())
+            if card { cardLabel } else { rowLabel }
         }
         .buttonStyle(.plain)
-        .opacity(Availability.of(isKept: kept, online: model.online) == .setBack ? Availability.setBackOpacity : 1)
+        .opacity(setBack ? Availability.setBackOpacity : 1)
+        .accessibilityHint(setBack ? Text(Words.needsConnection) : Text(""))
         .task(id: model.online) { kept = await model.isKept(row.piece) }
+    }
+
+    private var rowLabel: some View {
+        HStack(alignment: .top, spacing: 16) {
+            words.frame(maxWidth: .infinity, alignment: .leading)
+            if let pic = row.piece.listPicture {
+                StoredImage(url: pic.url, alt: "").frame(width: 112, height: 84).accessibilityHidden(true)
+            }
+        }
+        .padding(.vertical, 18)
+        .contentShape(Rectangle())
+    }
+
+    /// The card: the drawing on the website's pale tile at the left, the words beside it.
+    private var cardLabel: some View {
+        HStack(alignment: .top, spacing: 14) {
+            ZStack {
+                RoundedRectangle(cornerRadius: SiteCard.tileCorner).fill(SiteCard.tile)
+                if let pic = row.piece.listPicture {
+                    StoredImage(url: pic.url, tint: .clear, contentMode: .fit, alt: "")
+                        .padding(8)
+                }
+            }
+            .frame(width: 132, height: 99)
+            .accessibilityHidden(true)
+            words
+                .padding(.top, 6)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, minHeight: 115, alignment: .topLeading)
+        .siteCard()
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if row.isNew { SmallCapsLabel(text: Words.new, color: Theme.red) }
+            else if row.isUpdated { SmallCapsLabel(text: Words.updated) }
+            // The title in the website's lines: the second line in the softer ink, as the mock sets
+            // "Same Camera, New Lens" over "LoRA Fine-Tuning".
+            if let lines = model.homeArt.lines(for: row.piece.url) {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
+                        Text(l.text).font(Theme.serif(21, relativeTo: .title3))
+                            .foregroundStyle(i == 0 ? Theme.ink : Theme.inkSoft)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            } else {
+                Text(row.piece.title).font(Theme.serif(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }

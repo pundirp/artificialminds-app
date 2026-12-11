@@ -16,8 +16,10 @@ struct GalleryView: View {
         GeometryReader { g in
             let side = CGFloat(Layout.side)
             let inner = max(100, g.size.width.rounded() - side * 2)
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
+                    Color.clear.frame(height: 0).id(BackToTop.anchor)
                     if let today {
                         TodayBlock(picture: today, width: inner)
                             .padding(.top, 20)
@@ -51,6 +53,10 @@ struct GalleryView: View {
                     .padding(.bottom, 28)
                 }
                 .padding(.horizontal, side)
+            }
+            .onChange(of: model.backToTop) { _, r in
+                if r.tab == .gallery { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+            }
             }
         }
     }

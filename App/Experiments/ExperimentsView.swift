@@ -8,8 +8,10 @@ struct ExperimentsView: View {
 
     var body: some View {
         let groups = model.index.map(ExperimentList.groups) ?? []
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
+                Color.clear.frame(height: 0).id(BackToTop.anchor)
                 ForEach(Array(groups.enumerated()), id: \.offset) { _, g in
                     // The essay as the website's short card (its "From the essay" link), then the experiments as its
                     // cards under "The five experiments" (sitting 13: the site's card look).
@@ -17,6 +19,7 @@ struct ExperimentsView: View {
                         SmallCapsLabel(text: Words.fromTheEssay).padding(.top, 18).padding(.bottom, 8)
                         Button { model.go(.reader(pieceID: essay.id, fragment: nil)) } label: { ArticleCard(piece: essay) }
                             .buttonStyle(.plain)
+                            .frame(maxWidth: 560, alignment: .leading)   // a short card, not a bar across an iPad (B-12)
                             .accessibilityLabel(Text("\(Words.fromTheEssay): \(essay.title)"))
                     }
                     SmallCapsLabel(text: g.experiments.count == 5 ? Words.fiveExperiments : Words.Tab.experiments)
@@ -33,12 +36,18 @@ struct ExperimentsView: View {
                     }
                 }
             }
+            .frame(maxWidth: 1100, alignment: .leading)
             .padding(.horizontal, Layout.side)
             .padding(.bottom, 24)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
                 let c = w >= 900 ? 5 : w >= 600 ? 3 : 2
                 if c != columns { columns = c }
             }
+            .frame(maxWidth: .infinity)
+        }
+        .onChange(of: model.backToTop) { _, r in
+            if r.tab == .experiments { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+        }
         }
     }
 }

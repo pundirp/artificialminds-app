@@ -65,7 +65,16 @@ final class ListsTests: XCTestCase {
         XCTAssertEqual(Layout.bandHeight(width: 402), 402 * 0.174, accuracy: 0.001)
         XCTAssertEqual(Layout.bandHeight(width: 320), 62)
         let rows = GalleryGrid.rows(Fixture.index.pictures, width: 402)
-        XCTAssertEqual(rows.count, 50)
+        // 99 pictures in two columns: 48 rows of two, then the last three together (no picture alone in a row).
+        XCTAssertEqual(rows.count, 49)
         XCTAssertEqual(rows.flatMap(\.pictureIDs).count, 99)
+        XCTAssertEqual(rows.last?.pictureIDs.count, 3)
+        XCTAssertTrue(rows.allSatisfy { $0.pictureIDs.count > 1 })
+        // Each row fills the width: the sum of its pictures' widths and gaps is the width.
+        let byID = Dictionary(Fixture.index.pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        for r in rows {
+            let w = r.pictureIDs.compactMap { byID[$0]?.aspect }.reduce(0, +) * r.height + 2 * Double(r.pictureIDs.count - 1)
+            XCTAssertEqual(w, 402, accuracy: 0.5)
+        }
     }
 }

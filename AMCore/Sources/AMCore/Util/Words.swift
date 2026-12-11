@@ -60,6 +60,15 @@ public enum Words {
     /// Technical design, section 18 (draft, for the owner's approval).
     public static let deviceFull = "Not enough space on this device."
 
+    // The picture viewer's Save to Photos (fix-shell, 11 December 2026). NEW STRINGS, for the owner's approval.
+    public static let savedToPhotos = "Saved to Photos"
+    public static let alreadySaved = "Already saved to Photos."
+    public static let saveAgain = "Save again"
+    public static let photosNotAllowed = "Not saved: Photos access is off."
+    public static let notSaved = "Not saved."
+    public static let cancel = "Cancel"
+    public static let ok = "OK"
+
     public static let openInSafari = "Open in Safari"
     public static let sendMessage = "Send a message"
     public static let privacyPolicy = "Privacy policy"
