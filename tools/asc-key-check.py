@@ -50,7 +50,7 @@ def attempt(iss):
             print("app records with bundle ID org.artificial-minds.app:", len(data.get("data", [])))
             # What signing needs (sitting 12): the key must reach Certificates, Identifiers & Profiles.
             for api in ["/v1/bundleIds?filter[identifier]=org.artificial-minds.app&limit=5", "/v1/certificates?limit=1",
-                         "/v1/profiles?limit=1"]:
+                         "/v1/profiles?limit=1", "/v1/users?limit=1"]:
                 q = urllib.request.Request("https://api.appstoreconnect.apple.com" + api, headers={"Authorization": "Bearer " + token})
                 try:
                     with urllib.request.urlopen(q, timeout=30) as r2:
