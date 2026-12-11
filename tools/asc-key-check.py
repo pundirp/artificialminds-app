@@ -48,6 +48,19 @@ def attempt(iss):
             data = json.load(r)
             print("Apple accepts the key: HTTP %d" % r.status)
             print("app records with bundle ID org.artificial-minds.app:", len(data.get("data", [])))
+            # What signing needs (sitting 12): the key must reach Certificates, Identifiers & Profiles.
+            for path in ["/v1/bundleIds?filter[identifier]=org.artificial-minds.app&limit=5", "/v1/certificates?limit=1",
+                         "/v1/profiles?limit=1"]:
+                q = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, headers={"Authorization": "Bearer " + token})
+                try:
+                    with urllib.request.urlopen(q, timeout=30) as r2:
+                        n = len(json.load(r2).get("data", []))
+                        print("signing access %s: HTTP %d, %d items" % (path.split("?")[0], r2.status, n))
+                except urllib.error.HTTPError as e2:
+                    d2 = ""
+                    try: d2 = "; ".join(x.get("detail", x.get("title", "")) for x in json.load(e2).get("errors", []))
+                    except Exception: pass
+                    print("signing access %s: HTTP %d %s" % (path.split("?")[0], e2.code, d2[:200]))
             return True
     except urllib.error.HTTPError as e:
         detail = ""
