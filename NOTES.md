@@ -567,3 +567,17 @@ Not yet done:
   - Send a message opening Safari.
 - **Spotlight: built, not shown working.** The app's trace says "spotlight: indexed 188 items": Core Spotlight accepted every item. The simulator's home-screen search, given the essay's exact title, showed only web results and Siri suggestions, with no app section. The app's own `CSSearchQuery` never reported back within 30 s. Showing Spotlight results needs a signed build on a device (TestFlight). No more CI time goes into it; check it by hand on the first TestFlight build.
 - **TestFlight 48699202939, 48699435808, 48699836452:** Apple answered 401. The new key-check step (`tools/asc-key-check.py`, which prints facts and never a value) shows the key and Key ID are well formed, but `ASC_ISSUER_ID` holds 10 characters with no hyphens where Apple's Issuer ID is a 36-character UUID. The owner must paste the Issuer ID from Users and Access, Integrations, App Store Connect API. The workflow now trims pasted secrets, lower-cases the issuer, and stops within a minute when Apple refuses the key.
+- **CI 48699436712: green on all three devices**, and the new Release build for a device (unsigned, what the TestFlight archive compiles) passed. The Duo's Spotlight test no longer fails. The first reader fix was wrong: the rule crossed the picture.
+- **CI 48704051355: green on all three devices.** The reader now sits under its bar as in the mock: the rule is right under the bar, and the companion line right under the rule. Seam: iPhone 0.2 points; Duo 24 (the cover's title, which fades over the page there). "This did not load." comes 8 s after opening with every request failing, and the shot now shows it.
+
+Pictures (`/home/claude/app/shots-sitting-7/pairs/`; all screenshots of the last runs are in `../app/`):
+- `OVERVIEW-1-reader-under-its-bar.png`: the mock, the reader at the start and at the end of this sitting, and the failed state.
+- `OVERVIEW-2-search-concordance.png`: the mock, the old search, and the new search in the website's layout.
+- `OVERVIEW-3-settings-offline-bars.png`: Settings with the measured sizes, the offline line with Keep for offline, the bare bar icons with the hairline, and Send a message in Safari.
+
+Left, in priority order, for sitting 8:
+1. TestFlight: the owner fixes `ASC_ISSUER_ID`, then run the workflow and fix whatever signing says.
+2. On the first TestFlight build, check what CI cannot: Spotlight, the widget on a home screen, the App Group, and Safari's About page.
+3. Offline Home and Latest: set back the pieces not kept, and show Continue reading (the mock's).
+4. The iPad's open band in the list: check its red line.
+5. Fence the test switches with `#if DEBUG` (audit 23).
