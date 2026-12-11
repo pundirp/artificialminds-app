@@ -5,7 +5,9 @@ import json, os, plistlib, subprocess, sys
 
 which = sys.argv[1]
 rts = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "available", "-j"]))["runtimes"]
-ios = [r for r in rts if r.get("platform") == "iOS" and r.get("isAvailable", True)]
+import re
+ios = [r for r in rts if r.get("platform") == "iOS" and r.get("isAvailable", True)
+       and re.search(r"iOS-\d+-\d+(-\d+)?$", r["identifier"])]   # not the device-specific runtimes
 ios.sort(key=lambda r: [int(x) for x in r["version"].split(".")])
 rt = ios[-1]
 rows = []

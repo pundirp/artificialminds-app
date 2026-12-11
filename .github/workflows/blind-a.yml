@@ -70,7 +70,7 @@ jobs:
           bash .github/blind-a/run-passes.sh "$ID" "${{ steps.clock.outputs.start }}" 51
 
       - name: The app as a user starts it (no test switch), screenshots and video
-        if: always()
+        if: always() && steps.sim.outputs.id != ''
         continue-on-error: true
         timeout-minutes: 3
         run: |
