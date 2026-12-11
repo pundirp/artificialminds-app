@@ -21,8 +21,13 @@ struct StoredImage: View {
     var alt: String = ""
     /// Tried when `url` is missing on the site or is not a picture (the original file of a gallery picture).
     var fallback: URL? = nil
+    /// Tried after `fallback`: the gallery's small copy for the viewer, which is kept on the device (blind C-06).
+    var moreFallbacks: [URL] = []
+    /// Shown in the box, instead of nothing, when no address gave a picture (the viewer offline: blind C-06).
+    var failedText: String? = nil
 
     @State private var image: UIImage?
+    @State private var loadedURL: URL?
     @State private var failed = false
 
     var body: some View {
@@ -41,16 +46,28 @@ struct StoredImage: View {
                         .accessibilityHidden(alt.isEmpty)
                 }
             }
+            .overlay {
+                if image == nil, failed, let failedText {
+                    Text(failedText).font(Theme.serif(17)).foregroundStyle(Theme.inkSoft)
+                        .multilineTextAlignment(.center).padding(16)
+                        .accessibilityIdentifier("picture-failed")
+                }
+            }
             .clipped()
             .accessibilityLabel(alt.isEmpty ? Text("") : Text(alt))
-            .task(id: url) { await load() }
+            // Tried again when the connection comes back, so a picture that failed offline arrives by itself.
+            .task(id: LoadKey(url: url, online: model.online)) { await load() }
     }
+
+    private struct LoadKey: Equatable { var url: URL?; var online: Bool }
 
     private func load() async {
         guard let fetcher = model.fetcher else { return }
+        if image != nil, loadedURL == url { return }
         var tries: [(URL, String?)] = []
         if let url, !MissingPictures.urls.contains(url) { tries.append((url, hash)) }
         if let fallback, fallback != url { tries.append((fallback, nil)) }
+        for u in moreFallbacks where u != url && u != fallback { tries.append((u, nil)) }
         for (u, h) in tries {
             if Task.isCancelled { return }
             do {
@@ -60,6 +77,8 @@ struct StoredImage: View {
                 let img = await Task.detached(priority: .userInitiated) { UIImage(data: data)?.preparingForDisplay() }.value
                 if let img {
                     withAnimation(.easeOut(duration: Motion.pictureFadeIn)) { image = img }
+                    loadedURL = u
+                    failed = false
                     return
                 }
                 MissingPictures.urls.insert(u)
