@@ -12,6 +12,8 @@ enum TestSwitch {
     static let widgets = has("-uiTestingWidgets")
     static let firstLaunch = has("-uiTestingFirstLaunch")
     static let freshFolder = has("-uiTestingFreshFolder")
+    /// Under `-uiTesting` the app opens on Home at its top unless this asks it to come back where it was left (C-21).
+    static let restore = has("-uiTestingRestore")
 #else
     static let uiTesting = false
     static let offline = false
@@ -20,5 +22,6 @@ enum TestSwitch {
     static let widgets = false
     static let firstLaunch = false
     static let freshFolder = false
+    static let restore = false
 #endif
 }

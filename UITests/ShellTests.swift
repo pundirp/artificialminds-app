@@ -452,6 +452,50 @@ final class ShellTests: XCTestCase {
         sleep(2)
     }
 
+    /// C-21: quit and open again: the same tab, and the gallery at the row that was at the top.
+    func testC21ComesBackWhereLeft() {
+        launch(["-uiTestingRestore"])
+        tab("Gallery").tap()
+        sleep(3)
+        for _ in 0..<6 { app.swipeUp(velocity: .slow) }
+        sleep(2)
+        shot("C21-1-before-quit")
+        app.terminate()
+        sleep(2)
+        app = XCUIApplication()
+        app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingRestore"]
+        app.launch()
+        XCTAssertTrue(tab("Gallery").waitForExistence(timeout: 40))
+        sleep(4)
+        shot("C21-2-after-relaunch")
+        XCTAssertTrue(tab("Gallery").isSelected, "the gallery tab again")
+        let today = app.buttons["gallery-today"].firstMatch
+        XCTAssertFalse(today.exists && today.isHittable, "not back at the top")
+        // Leave Home selected for the next launch that asks for the return.
+        tab("Home").tap()
+        sleep(1)
+    }
+
+    /// A20, A22: Keep: the row says Keeping while it keeps, and the sizes keep their units.
+    func testA20KeepStatesAgree() {
+        launch()
+        app.buttons["Settings"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
+        let keep = app.buttons.matching(NSPredicate(format: "label == 'Keep'")).firstMatch
+        XCTAssertTrue(keep.waitForExistence(timeout: 5))
+        keep.tap()
+        sleep(3)
+        shot("A20-1-keeping")
+        let progress = any("keep-progress")
+        note("A20-states", "progress: \(progress.exists ? progress.label : "none")\nsize: \(any("kept-size").label)")
+        XCTAssertTrue(progress.exists || app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Kept on this device'")).firstMatch.exists)
+        for _ in 0..<12 where any("keep-progress").exists { sleep(5) }
+        shot("A20-2-kept")
+        note("A20-after", "size: \(any("kept-size").label)")
+        let remove = app.buttons.matching(NSPredicate(format: "label == 'Remove'")).firstMatch
+        if remove.exists { remove.tap(); sleep(2) }
+    }
+
     // MARK: Audit
 
     private func audit(_ name: String, types: XCUIAccessibilityAuditType) {

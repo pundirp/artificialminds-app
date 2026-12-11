@@ -46,6 +46,14 @@ struct RootView: View {
         .sheet(isPresented: $model.showSettings) {
             SettingsView().environment(model)
         }
+        // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
+        .onAppear {
+            if let t = LastPlace.read(LastPlace.tab).flatMap(AppTab.init(rawValue:)) { model.tab = t }
+            if model.openHomeCard == nil { model.openHomeCard = LastPlace.read(LastPlace.homeOpen) }
+            if model.homeTopCard == nil { model.homeTopCard = LastPlace.read(LastPlace.homeTop) }
+        }
+        .onChange(of: model.tab) { _, t in LastPlace.save(t.rawValue, LastPlace.tab) }
+        .onChange(of: model.openHomeCard) { _, c in LastPlace.save(c, LastPlace.homeOpen) }
     }
 
     private var tabs: some View {

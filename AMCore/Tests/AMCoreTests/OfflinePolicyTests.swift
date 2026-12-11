@@ -54,8 +54,8 @@ final class OfflinePolicyTests: XCTestCase {
     }
 
     func testSizesAreShownAsThePhoneShowsThem() {
-        XCTAssertEqual(Words.megabytes(8_100_000), "8.1 MB")
-        XCTAssertEqual(Words.megabytes(23_800_000), "24 MB")
+        XCTAssertEqual(Words.megabytes(8_100_000), "8.1\u{00A0}MB")
+        XCTAssertEqual(Words.megabytes(23_800_000), "24\u{00A0}MB")
         XCTAssertEqual(Words.keeping("8.1 MB", of: "24 MB"), "Keeping, 8.1 MB of 24 MB")
     }
 }

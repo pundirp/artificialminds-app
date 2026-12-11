@@ -19,13 +19,20 @@ struct SearchView: View {
         let status = model.search == nil && model.searchQuery.count >= 2 ? SearchStatus.loading : results.status
         NavigationStack {
             VStack(alignment: .leading, spacing: 0) {
-                field(status: status)
-                let note = SearchWords.note(status)
-                if !note.isEmpty {
-                    Text(note).font(Theme.serif(15, relativeTo: .subheadline)).foregroundStyle(Theme.grey)
-                        .padding(.top, 8)
-                        .accessibilityAddTraits(.updatesFrequently)
+                // The field and its note on paper, over the list: results pass cleanly under them, and no cut line of a
+                // result shows above the field (blind A21).
+                VStack(alignment: .leading, spacing: 0) {
+                    field(status: status)
+                    let note = SearchWords.note(status)
+                    if !note.isEmpty {
+                        Text(note).font(Theme.serif(15, relativeTo: .subheadline)).foregroundStyle(Theme.grey)
+                            .padding(.top, 8)
+                            .accessibilityAddTraits(.updatesFrequently)
+                    }
                 }
+                .padding(.bottom, 4)
+                .background(Theme.paper)
+                .zIndex(1)
                 ScrollView {
                     // The website's concordance at a phone's width (search.js, 10 December 2026): the article's title
                     // with its project number, the context in small capitals, then each matching line, its chapter
@@ -39,9 +46,13 @@ struct SearchView: View {
                     .padding(.vertical, 6)
                 }
                 .scrollDismissesKeyboard(.interactively)
+                .clipped()
             }
+            // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
+            .frame(maxWidth: 720)
             .padding(.horizontal, Layout.side)
             .padding(.top, 8)
+            .frame(maxWidth: .infinity)
             .background(Theme.paper)
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {

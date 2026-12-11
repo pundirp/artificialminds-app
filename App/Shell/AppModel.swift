@@ -35,7 +35,7 @@ final class AppModel {
     var openHomeCard: String?
     /// The Home band at the top of the screen, kept across a turn of the phone, which swaps Home's layout (tester A04).
     /// Not observed: scrolling writes it, and nothing redraws because of it.
-    @ObservationIgnored var homeTopCard: String?
+    @ObservationIgnored var homeTopCard: String? { didSet { LastPlace.save(homeTopCard, LastPlace.homeTop) } }
     /// A tap on the tab already shown: that tab goes back to its top (blind A09).
     var backToTop = BackToTop(tab: .home, count: 0)
 
@@ -86,6 +86,15 @@ final class AppModel {
             places = p
         }
         if TestSwitch.offline { online = false }
+    }
+
+    /// "On this device now" read again while a Keep runs, so it grows with the row's "Keeping" (blind A20).
+    func refreshKeptBytes() {
+        guard let store else { return }
+        Task.detached(priority: .utility) {
+            let n = store.size()
+            await MainActor.run { self.keptBytes = n }
+        }
     }
 
     // MARK: Start and refresh
@@ -295,4 +304,18 @@ struct BackToTop: Equatable {
     var count: Int
     /// The id of the empty mark at the top of a tab's list.
     static let anchor = "back-to-top"
+}
+
+/// Where the reader left the app, kept across a quit (blind C-21): the tab, Home's top band and open card, the
+/// gallery's top row. The reader's own place is the reader's. An open picture is not reopened: the viewer covers the
+/// whole screen, and coming back to the gallery at that picture's row is the calmer return.
+enum LastPlace {
+    static let tab = "lastTab", homeTop = "lastHomeTop", homeOpen = "lastHomeOpen", galleryRow = "lastGalleryRow"
+    /// Under UI tests every launch starts on Home at its top, unless the test asks for the return.
+    static var enabled: Bool { !AppModel.uiTesting || TestSwitch.restore }
+    static func save(_ value: String?, _ key: String) {
+        guard enabled else { return }
+        UserDefaults.standard.set(value, forKey: key)
+    }
+    static func read(_ key: String) -> String? { enabled ? UserDefaults.standard.string(forKey: key) : nil }
 }

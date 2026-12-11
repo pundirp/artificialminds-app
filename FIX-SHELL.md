@@ -1,0 +1,58 @@
+# Fix shell: verdicts (second fixer, branch `fix-shell`, from cf22332)
+
+Scope: the native shell and the picture viewer (findings of /home/claude/blind/ROUND1.md, sections A, B, C).
+Verified means: seen in the tester's evidence (screenshot, video frame, tree or audit line) AND the cause found in the
+code at cf22332 (Home, Gallery and Latest code did not change between 253ceab and cf22332, apart from the icons), or
+re-seen in the green cf22332 CI run 48869488467. Proof of each fix: the UI tests in `UITests/ShellTests.swift`
+(screenshots `<device>-S<id>-...`) on this branch's workflow `.github/workflows/fix-shell.yml`.
+
+Commits: d640f03 (first engineer's shell hunks of d605c8a, taken and reviewed), f9afb0f (Home), 8f7db14 (viewer),
+eec5786 (shell, lists, settings, search, AMCore), af48ba4 (tests, workflow); later fixes are listed in their rows.
+
+| id | verified | how | verdict | commit |
+|---|---|---|---|---|
+| A01 | yes, on 253ceab | Tester A's video, run 4: the screen stood still from frame 329 to 357 (14 s at 2 fps) after the tap on band 3, then finished by itself. Not seen in cf22332's CI (card 3 after card 2 opens cleanly). The test switch only stops a card's motion 8 s after it opens; card 2 had been open 21 s, so its motion was already still, and the stand-still was not the switch stopping a motion. A person can reach the same steps (open a card, scroll, open another): treated as reachable. | FIXED (hardened): the scroll that follows an opening now starts after the new layout is known instead of in the same transaction as the closing and opening transitions. Test `testA01CardAfterCardAfterAScroll` repeats the tester's steps (with a scroll) and checks card 3 open and card 2 closed within 2 s. Cause not proven on a device: watch it on TestFlight. | f9afb0f |
+| A04 | yes | cf22332 code: the SE turned to landscape is 667 wide, so Home swaps from bands to the list-beside-card layout, a new scroll view at its top. | FIXED: the first engineer's `homeTopCard` (scrollPosition) and open card kept in the model, reviewed and kept. Test `testA04TurnKeepsThePlace`. | d640f03 |
+| A05, B-15, C-05 | yes | Titles drawn at 15 to 16 pt with 18 % extra line spacing in a band of fixed height; three lines did not fit, so SwiftUI ended them with "…". The first engineer's fix shrank the title to 72 %: on the SE that is 11 pt, smaller than the website's smallest (13 pt), and at large sizes it still cut. | FIXED my way: the title wraps as the website's `.c-title` (its size formula clamp(.77rem, 4.1vw, .94rem), tight leading, no extra spacing) and never shrinks or ends in "…"; a band whose title needs more lines grows just enough (the slice is cropped by the website's frame rule for that height). Screenshots `S A05-*` on SE, iPad, Duo. | f9afb0f |
+| A10, C-17 (X) | yes | Audit: Close 18.5 x 17.5; the 44-pt frame was outside the button's label. | FIXED (first engineer's frame inside the label, kept); test asserts 44 x 44 and records the hit-area audit. Reader Back 18x36: first engineer's. | d640f03 |
+| B-16, B-17 | yes | B19 and B02 evidence; same cause as A05, and the number column was 34 pt wide. | FIXED: titles wrap and bands grow; the number keeps its own width ("10" whole); at the accessibility sizes the title takes the band's width and the slice sits under it, so no word breaks. The iPad tab bar hiding Experiments behind a chevron at XXXL is the system's floating tab bar: LEFT (see "Left" below). Screenshots `S B16-xxxl-*`, `S B16-ax5-*`. | f9afb0f |
+| B-12 | yes | B07; cf22332's Latest still phone rows (cf22332 iPad screenshot); Experiments already cards. | FIXED: from 700 pt Latest shows the website's cards (pale tile, 1-pt border, 13-pt corners: the Experiments tab's look) two or three to a line under each month, in a column up to 1100 pt; Experiments in the same column, its "From the essay" card no longer a bar across the screen. | eec5786 |
+| B-10 | partly | B08: the sidebar's selected row grey or gone while the list scrolls. That is the system sidebar's unfocused-selection drawing; the app does not draw the sidebar. | LEFT: system behaviour, screenshot `S B10-*` for the owner. | – |
+| B-11 | yes | All tab icons were template images, and the sidebar tints templates with the tab view's tint (red). | FIXED: unselected tab icons drawn in ink and not tinted; only the selected tab's icon is a template, red in the tab bar and white on the sidebar's selected row. | eec5786 |
+| B-21 | yes (evidence) | B20: the system's floating tab bar at a 680-pt window scrolls; the app sets no width for it. | LEFT: system tab bar. Removing the sidebar toggle (`.tabBarOnly`) would make room but also removes the sidebar and changes the Duo's rail, which the owner chose (NOTES, sitting 7): owner's call. | – |
+| B-22 | yes | B09: the serif title in the bar had no shrink and was cut. | FIXED: the title shrinks (down to 60 %) before it would ever be cut. Not reproduced in CI (no narrow window in a test). | eec5786 |
+| B-06, C-12 | yes | B04 (Pro 13: 1008 to 962 px) and C's Duo pair: the note was inserted into the same column, so the picture's flexible box gave up its height. | FIXED: the viewer's boxes have heights worked out from the window alone; the note opens in the space of the arrows and the place line, which it replaces while open. Test asserts the picture's frame identical before and after. | 8f7db14 |
+| B-07 | yes | No key commands, no pull gesture in the viewer. | FIXED: left and right arrow keys, Escape, pull down to close. Tested. | 8f7db14 |
+| B-08 | yes | A SwiftUI pinch and double tap sat on a view inside the page view; the page view took the touches. | FIXED: zoom in a UIScrollView inside the picture's own box (pinch, double tap, pan while zoomed; it clips, so the picture never goes under the controls). Tested: frame grows on double tap. | 8f7db14 |
+| B-09 | yes | Controls capped at 760 pt under a 1000-pt picture. | FIXED: the controls' column is the picture's width (at least 560 pt). Tested on the 13-inch. | 8f7db14 |
+| C-06 | yes | The viewer asked for the 1200-px file, then the original; offline neither is kept, so the tint box stayed. | FIXED: the gallery's small copy (shipped and kept) stands in; with none, the app's own line "This needs a connection." in the box; the picture comes in by itself when the connection returns. Test offline on a first launch. | 8f7db14 |
+| C-11 | yes | `save` returned silently on refusal and on success; nothing remembered a save. | FIXED: "Saved to Photos" in place of "n of 99" for 3 s (and announced); a picture saved before asks first ("Already saved to Photos." Save again / Cancel); refused: "Not saved: Photos access is off." with Settings / Cancel. NEW STRINGS. Test covers all three. | 8f7db14 |
+| A08 | yes | 99 pictures in two columns left one alone. | FIXED in AMCore `GalleryGrid`: a last row of one joins the row before, which fills the width; unit test checks every row fills the width. | eec5786 |
+| A09 | yes | The system's scroll to top stops short in the gallery (its list sits in a GeometryReader). | FIXED: re-tapping the tab shown scrolls Gallery, Latest and Experiments to their top. Tested. | eec5786 |
+| A11 | yes | Tree: a button inside a button (an accessibility container wrapped round the Button). | FIXED (first engineer's line, kept); test asserts no button inside. | d640f03 |
+| B-20 | partly | Keep: 36.5 x 18 (label only) real. A/A: the audit and the tester's own frames show 44 x 44 each: false alarm (they look small because the glyphs are 14 and 20 pt). | FIXED Keep and Remove: the pill is the label (at least 64 x 44). Tested. | eec5786 |
+| C-15 | yes | `keepProgress` is also set by the app's own keeping of the newest pieces. | FIXED: the line shows only while a set the reader asked for is kept. Tested after 20 s. | eec5786 |
+| C-18 | yes | 19 MB counted the whole store (pictures, Home's drawings); 1.0 MB only the newest pages' HTML. | FIXED: the app's own share is counted as the store counts it (everything when nothing is asked; the store less the kept sets otherwise). No word changed. | eec5786 |
+| B-24 | yes | Return ran the search but kept the keyboard up. | FIXED: Return searches and puts the keyboard away. Tested. | eec5786 |
+| B-26 | yes | B13: the iPad's shortcuts bar AutoFill chip under SwiftUI's TextField. | FIXED: the field is a UITextField with no shortcuts bar groups, no content type, no corrections. Screenshot. | eec5786 |
+| C-16 | yes | Count and Clear in one run of grey small capitals. | FIXED: a hairline between them. Screenshot. | eec5786 |
+| B-19 | yes | No shortcuts anywhere. | FIXED in my area: Command-F (search), Command-comma (Settings), Escape on Settings, search and the viewer, arrows in the viewer. The reader's keys: a hook for the first engineer (below). | eec5786, 8f7db14 |
+| B-14 | yes | Three bar styles. | FIXED in my area: Settings' and search's Done bare like the tab bars' items; the viewer already bare. For the first engineer: the experiment screen's "Close" and title should match (bare item, title in small capitals Iowan 17 as the tab screens), and the reader's round glass Back (left as the owner's sitting 8 decision unless he says otherwise). | eec5786 |
+| C-07 | yes | The row's action did nothing when set back. | FIXED: an alert with the app's own words "This needs a connection." and OK; VoiceOver hint the same. Tested offline. | eec5786 |
+| C-13 | yes | Tester C's screens file: the window stays 466 x 678 with orientation 3; the app allows every orientation (Info.plist). The Duo's cover display does not turn its window: system. Its clock and the tab rail stand on the cover's side edge in every posture, which is how the system lays out that display. | LEFT, deliberate (system): it already reads as a fixed layout. Nothing for the app to change. | – |
+| A12, B-27 | yes | Audits. | Real and FIXED: text clipped on Home's titles (A05), hit areas (A10, B-20). FALSE ALARMS: "Contrast failed" on band titles, numbers and rows that sit under the translucent floating tab bar or beside a picture (ink #111 on white is 18.9:1; the audit samples the pixels under the glass); the model names on pictures (drawn on the picture in the website's colours by the owner's rule); `app-trace` (a Debug-only test label). "Dynamic Type partially unsupported" on the Iowan titles: they do scale (`Font.custom(_:size:relativeTo:)`, seen in the XXXL and AX5 screenshots); the model name is fixed by design. | f9afb0f |
+
+## NEW STRINGS, need Pundir
+- "Saved to Photos" (viewer, after a save)
+- "Already saved to Photos." with buttons "Save again" and "Cancel"
+- "Not saved: Photos access is off." with buttons "Settings" (existing word) and "Cancel"
+- "Not saved." (a save that failed for another reason)
+- "OK" (closes the alert "This needs a connection." on a set-back piece in Latest)
+Reused, not new: "This needs a connection." (viewer offline, set-back piece), "Link copied" (viewer's Copy link).
+
+## Needed from the first engineer (one line each)
+- Reader keys (B-19): a hook `ReaderView` can call: Escape and Command-[ to go back, Space / Shift-Space and down / up arrow to scroll by a screen or a line (reader.js `scrollBy`), Command-F to open search; I will not touch the reader for it.
+- Bars (B-14): the experiment screen's Close and title in the tab screens' style (bare item, Iowan small capitals 17).
+
+## Left
+- B-10 (system sidebar's unfocused selection), B-21 and the tab bar part of B-16 (the system's floating tab bar runs out of room; the only change that frees it removes the sidebar and the Duo's rail: owner's call), C-13 (system).

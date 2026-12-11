@@ -37,19 +37,14 @@ struct SettingsView: View {
                     SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)
                     KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, changed: refreshKept).settingsRow()
                     KeepRow(set: .galleryPictures, title: Words.keepGallery, changed: refreshKept).settingsRow()
-                    // Only while something the reader asked to keep is being kept (blind C-15: "Keeping, 0 of 4 files"
-                    // showed for the app's own small keeping, when nothing had been asked).
-                    if let p = model.keepProgress, anyKept {
-                        Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
-                            .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
-                            .padding(.top, 10)
-                            .accessibilityIdentifier("keep-progress")
-                    }
+                    // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
+                    // "Kept" only when it is done, so the rows and the line below agree (blind A20, C-15).
                     // What the store holds now, all of it: the reader sees the cost of what is kept.
                     Text("On this device now: \(Words.megabytes(model.keptBytes))")   // Draft words, for the owner.
                         .font(Theme.sans(15)).foregroundStyle(Theme.ink)
                         .padding(.top, 10)
                         .accessibilityIdentifier("kept-size")
+                        .onChange(of: model.keepProgress?.done) { _, _ in model.refreshKeptBytes() }
                     if let index = model.index {
                         // What the app keeps by itself, counted as "On this device now" counts it: with nothing asked
                         // for, everything on the device is the app's own keeping, pictures included (blind C-18: "19 MB"
@@ -161,7 +156,11 @@ struct KeepRow: View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
+                if kept, let p = model.keepProgress {
+                    Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
+                        .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
+                        .accessibilityIdentifier("keep-progress")
+                } else if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
                     Text(kept ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                 }

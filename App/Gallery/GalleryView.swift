@@ -7,6 +7,8 @@ import AMCore
 /// model's name in its lower right corner, as the website's catalogue does.
 struct GalleryView: View {
     @Environment(AppModel.self) private var model
+    @State private var topRow: String?
+    @State private var restored = false
 
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
@@ -34,7 +36,7 @@ struct GalleryView: View {
                     }
                     .padding(.top, 28)
                     LazyVStack(alignment: .leading, spacing: 10) {
-                        ForEach(Array(GalleryGrid.rows(pictures, width: Double(inner), gap: 10).enumerated()), id: \.offset) { _, row in
+                        ForEach(Array(GalleryGrid.rows(pictures, width: Double(inner), gap: 10).enumerated()), id: \.offset) { k, row in
                             HStack(alignment: .top, spacing: 10) {
                                 ForEach(row.pictureIDs, id: \.self) { id in
                                     if let p = byID[id] {
@@ -47,12 +49,23 @@ struct GalleryView: View {
                                     }
                                 }
                             }
+                            .id("row-\(k)")
                         }
                     }
+                    .scrollTargetLayout()
                     .padding(.top, 12)
                     .padding(.bottom, 28)
                 }
                 .padding(.horizontal, side)
+            }
+            .scrollPosition(id: Binding(get: { topRow }, set: { topRow = $0; LastPlace.save($0, LastPlace.galleryRow) }), anchor: .top)
+            .onAppear {
+                // Back at the row the reader left (C-21); the first row is the top anyway.
+                if !restored, let r = LastPlace.read(LastPlace.galleryRow), r != "row-0" {
+                    restored = true
+                    DispatchQueue.main.async { proxy.scrollTo(r, anchor: .top) }
+                }
+                restored = true
             }
             .onChange(of: model.backToTop) { _, r in
                 if r.tab == .gallery { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
