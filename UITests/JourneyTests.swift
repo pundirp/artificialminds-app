@@ -241,6 +241,8 @@ final class JourneyTests: XCTestCase {
     func testTopOfPages() {
         launch()
         guard openFromLatest("How Attention Works") else { return XCTFail("no essay 6b in Latest") }
+        usleep(400_000)
+        shot("19-top-essay-6b-cover")   // the cover, before the page (sitting 12)
         let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
         _ = shown.waitForExistence(timeout: 45)
         sleep(3)
@@ -251,6 +253,8 @@ final class JourneyTests: XCTestCase {
         sleep(2)
         // A one-line title (sitting 10: the cover's lines against the page's).
         if openFromLatest("A Likely Story") {
+            usleep(400_000)
+            shot("19-top-essay-4-cover")
             _ = shown.waitForExistence(timeout: 45)
             sleep(3)
             shot("19-top-essay-4")

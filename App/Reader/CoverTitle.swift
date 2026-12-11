@@ -15,7 +15,13 @@ struct CoverTitle: UIViewRepresentable {
     static func font(_ size: CGFloat) -> UIFont { UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size) }
 
     /// CSS puts a line's baseline at top + (line-height − (ascent + descent)) / 2 + ascent; TextKit, with a fixed
-    /// line height, at top + line-height − descent. The baseline offset is the difference.
+    /// line height, at top + line-height − descent. `draw(with:)` ignores `.baselineOffset` (sitting 11: the title sat
+    /// exactly that much high), so the drawing itself is moved down by the difference instead.
+    var drop: CGFloat {
+        let f = Self.font(size)
+        return ((f.ascender - f.descender) - lineHeight) / 2
+    }
+
     func attributed() -> NSAttributedString {
         let f = Self.font(size)
         let p = NSMutableParagraphStyle()
@@ -23,9 +29,8 @@ struct CoverTitle: UIViewRepresentable {
         p.maximumLineHeight = lineHeight
         p.alignment = centered ? .center : .left
         p.lineBreakMode = .byWordWrapping
-        let offset = (lineHeight - (f.ascender - f.descender)) / 2
         return NSAttributedString(string: text, attributes: [
-            .font: f, .paragraphStyle: p, .kern: tracking, .baselineOffset: offset,
+            .font: f, .paragraphStyle: p, .kern: tracking,
             .foregroundColor: UIColor(red: 0x11 / 255, green: 0x11 / 255, blue: 0x11 / 255, alpha: 1),
         ])
     }
@@ -57,6 +62,7 @@ struct CoverTitle: UIViewRepresentable {
     final class TitleView: UIView {
         var text = NSAttributedString()
         var wrap: CGFloat = 0
+        var drop: CGFloat = 0
         override init(frame: CGRect) {
             super.init(frame: frame)
             isOpaque = false
@@ -66,7 +72,7 @@ struct CoverTitle: UIViewRepresentable {
         }
         required init?(coder: NSCoder) { fatalError("not used") }
         override func draw(_ rect: CGRect) {
-            text.draw(with: CGRect(x: 0, y: 0, width: wrap, height: .greatestFiniteMagnitude),
+            text.draw(with: CGRect(x: 0, y: drop, width: wrap, height: .greatestFiniteMagnitude),
                       options: [.usesLineFragmentOrigin], context: nil)
         }
     }
@@ -76,10 +82,11 @@ struct CoverTitle: UIViewRepresentable {
     func updateUIView(_ v: TitleView, context: Context) {
         v.text = attributed()
         v.wrap = balancedWidth
+        v.drop = drop
         v.setNeedsDisplay()
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: TitleView, context: Context) -> CGSize? {
-        CGSize(width: balancedWidth, height: height)   // placed in the box by the caller (left or centred)
+        CGSize(width: balancedWidth, height: height + abs(drop) + 8)   // room for the last line's descenders after the drop   // placed in the box by the caller (left or centred)
     }
 }
