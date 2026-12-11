@@ -748,3 +748,4 @@ Left:
   - `org.artificial-minds.app` (id X4F2W5BKSX) has only In-App Purchase. It needs App Groups, with `group.org.artificial-minds.shared` assigned, and Associated Domains.
   - `org.artificial-minds.app.widget` is not registered. It needs registering with App Groups and the same group.
   - The App Group `group.org.artificial-minds.shared` must exist under Identifiers, App Groups.
+- **First TestFlight upload, run 48824741153: passed.** Version 1.0, build 7, uploaded with no errors. Cleanup (HTTP 204 each): deleted profiles NFHX532Y7G and WGJCX63F94, revoked certificate 848ND88RJ8. The earlier upload dispatch 48820907080 never got a runner, so it created nothing. The run's public log printed the certificate's name, which carries the account holder's name; the script now prints ids only.

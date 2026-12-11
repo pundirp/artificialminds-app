@@ -95,7 +95,7 @@ def distribution_count():
     if st != 200: fail("Listing certificates: HTTP %d %s" % (st, r.get("error", "")))
     for d in r.get("data", []):
         a = d["attributes"]
-        print("existing certificate: id %s, %s, %s, expires %s" % (d["id"], a.get("certificateType"), a.get("name"), a.get("expirationDate", "")[:10]))
+        print("existing certificate: id %s, %s, expires %s" % (d["id"], a.get("certificateType"), a.get("expirationDate", "")[:10]))
     return len(r.get("data", []))
 
 
@@ -126,7 +126,7 @@ elif cmd == "create":
     if st != 201: fail("Creating the distribution certificate: HTTP %d %s" % (st, r.get("error", "")))
     cert_id = r["data"]["id"]
     created["certificate"] = cert_id; save(created)
-    print("created certificate: id %s, %s" % (cert_id, r["data"]["attributes"].get("name")))
+    print("created certificate: id %s" % cert_id)
     der = base64.b64decode(r["data"]["attributes"]["certificateContent"])
     open(os.path.join(work, "cert.der"), "wb").write(der)
     subprocess.run(["openssl", "x509", "-inform", "der", "-in", os.path.join(work, "cert.der"),
