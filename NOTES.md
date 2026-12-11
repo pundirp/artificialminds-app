@@ -617,3 +617,29 @@ Left, in priority order, for sitting 8:
    - Found there: 6b ran to the screen's edges. Since sitting 1, reader.css had set every body's side padding to `--am-side` (0), and 6b keeps its 16-point margins on the body. Fixed: the rule applies only when the app covers a side edge (`html[data-am-side]`).
    - The search landing in that run opened the first line, which is at the page's top anyway. The landing code did not handle the text link's `prefix-,` form, and an id before `:~:`. Fixed: reader.js `find` gets the start words. The test now taps the third line.
 8. **TestFlight 48716542520:** stopped at the key check (401). `ASC_KEY_ID` still holds the 36-character Issuer ID. The owner's update has not reached the repository secret.
+9. **Run 48716814620 (376a8ac): green on iPhone, iPad and Duo.**
+   - 6b keeps its margins.
+   - The search landing opened the toddler essay at its top: the link "On that measure the toddler…" carries the prefix "On that measure the", and only "toddler" was searched, which matched the first paragraph. Fixed: reader.js `find` looks first for the prefix and start words in their order, then for every word anywhere.
+   - **About in Safari:** the test's screenshot shows Safari with the address `artificial-minds.org` and its loading bar, and a web view exists. The black and white screens were Safari still loading on a fresh simulator, not our link (the link answers 200).
+
+### Sitting 8: screen-by-screen against the mock (iPhone 402, iPad 820, Duo 382); the owner's words override the mock
+
+| Screen | Device | Difference | Fixed, or why not |
+|---|---|---|---|
+| Reader top | all | Black rule, running head, hairline, white band, companion line at the top | Fixed: none of them; the companion line comes after the date (the owner's request) |
+| Reader bar | all | Mock: Back and the tools in soft white pills; app: bare icons | Fixed: the system's grouped capsules, as the mock draws |
+| Tab bars | all | Mock: bare Settings and Search icons with a hairline; app: glass circles | Fixed: bare icons and a hairline |
+| Reader failed | Duo | Three-line cover title ran into "This did not load." | Fixed: the message follows the title's height |
+| Reader cover | iPhone, iPad | The cover glides about 60 points at the hand-over, because the covers were measured with the running head | Not fixed: re-measure covers.json (1.1) |
+| Reader on iPad | iPad | Mock: Contents open as a left column at 820; app: Contents behind its button | Not done: a design addition, about half a day |
+| Search | all | Mock: four "thermostat" sentences; app: one heading | Not a fault: the website's own search finds one line; the mock's sentences are from a rebuilt experiment that is not live |
+| Search | all | Keyboard tip sheet over the results | Fixed in CI (marked seen); on a device it is the system's once-only sheet |
+| Search | iPad | A small form sheet over the keyboard | Fixed: a full page (`presentationSizing(.page)`) |
+| Experiments list | all | Mock: "Next" and each experiment's length | Not done: the lengths come from the mock's rebuilt experiments, not the live site |
+| Experiment page | all | "← Can artificial minds feel? Search me." above the picture | Fixed: "From the essay …" after the lede (draft words) |
+| Settings | all | Gallery size blank; essays 4.8 MB | Fixed: measured, 44 MB and 29 MB |
+| Offline | all | Mock's "Keep for offline" link | Fixed. Set-back and Continue reading were already built; the tests keep everything first, so nothing shows set back |
+| Viewer | all | Mock at picture 1; app at Today's picture | Not a fault: the test opens Today's picture |
+| Tab labels, Latest text | iPhone | Labels smaller; text about 5% larger | The system's sizes; kept |
+| Duo rail | Duo | Icons only | The owner's decision (A) |
+| Send a message | all | Opens Safari | The owner's decision |

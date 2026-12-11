@@ -138,10 +138,13 @@
   }
   function find(words) {
     var ws = (words || []).map(function (w) { return String(w).toLowerCase(); });
-    var el = findBy(function (b) {
-      var t = b.textContent.toLowerCase();
-      return ws.every(function (w) { return t.indexOf(w) >= 0; });
-    });
+    /* the words in their order first (a search link's prefix and start), then every word anywhere in one block */
+    var phrase = ws.join(' ');
+    var el = findBy(function (b) { return b.textContent.replace(/\s+/g, ' ').toLowerCase().indexOf(phrase) >= 0; })
+      || findBy(function (b) {
+        var t = b.textContent.toLowerCase();
+        return ws.every(function (w) { return t.indexOf(w) >= 0; });
+      });
     if (el) {
       var d = el.closest('details');
       if (d && !d.open) d.open = true;

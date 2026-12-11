@@ -268,9 +268,13 @@ struct SiteWebView: UIViewRepresentable {
             if let f = parent.fragment, let r = f.range(of: ":~:text=") {
                 // The website's text link: "[prefix-,]start[,end][,-suffix]", each part percent-encoded (search.js
                 // rule 11). The words to find are the start; an element id before ":~:" is not needed.
+                // The prefix stays: it is what tells "On that measure the toddler" from the first "toddler" on the page
+                // (run 48716814620 landed on the first one).
                 let parts = f[r.upperBound...].split(separator: ",").map(String.init)
+                let prefix = parts.first { $0.hasSuffix("-") }.map { String($0.dropLast()) } ?? ""
                 let start = parts.first { !$0.hasSuffix("-") && !$0.hasPrefix("-") } ?? ""
-                let words = (start.removingPercentEncoding ?? start).split(separator: " ").map(String.init)
+                let text = [prefix, start].filter { !$0.isEmpty }.map { $0.removingPercentEncoding ?? $0 }.joined(separator: " ")
+                let words = text.split(separator: " ").map(String.init)
                 parent.model.trace("find \(words.count) words")
                 send(["type": "find", "words": words])
                 return
