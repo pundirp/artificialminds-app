@@ -16,34 +16,51 @@ print("leading or trailing spaces on a line:", any(l != l.strip() for l in lines
 ok = subprocess.run(["openssl", "pkey", "-in", path, "-noout"], capture_output=True).returncode == 0
 print("openssl reads it as a private key:", ok)
 print("key ID: %d characters, letters and digits only: %s" % (len(kid), bool(re.fullmatch(r"[A-Z0-9]{10}", kid))))
-print("issuer ID looks like a UUID:", bool(re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", iss)))
+UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+print("issuer ID: %d characters, %d hyphens, capital letters: %s, a UUID in small letters: %s, a UUID in any case: %s"
+      % (len(iss), iss.count("-"), any(c.isupper() for c in iss), bool(re.fullmatch(UUID, iss)),
+         bool(re.fullmatch(UUID, iss, re.I))))
+print("issuer ID equals the key ID:", iss == kid)
 if not ok:
-    sys.exit(0)
+    sys.exit(1)
 
 def b64(b): return base64.urlsafe_b64encode(b).rstrip(b"=")
-head = b64(json.dumps({"alg": "ES256", "kid": kid, "typ": "JWT"}).encode())
-now = int(time.time())
-body = b64(json.dumps({"iss": iss, "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"}).encode())
-msg = head + b"." + body
-der = subprocess.run(["openssl", "dgst", "-sha256", "-sign", path], input=msg, capture_output=True).stdout
-# DER ECDSA signature to raw r||s
-def ints(d):
-    i = 2 if d[1] < 0x80 else 2 + (d[1] & 0x7F)
-    out = []
-    for _ in range(2):
-        n = d[i + 1]; v = d[i + 2:i + 2 + n]; i += 2 + n
-        out.append(v.lstrip(b"\x00").rjust(32, b"\x00"))
-    return out[0] + out[1]
-token = (msg + b"." + b64(ints(der))).decode()
-req = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/apps?filter[bundleId]=org.artificial-minds.app",
-                             headers={"Authorization": "Bearer " + token})
-try:
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = json.load(r)
-        print("Apple accepts the key: HTTP %d" % r.status)
-        print("app records with bundle ID org.artificial-minds.app:", len(data.get("data", [])))
-except urllib.error.HTTPError as e:
-    detail = ""
-    try: detail = "; ".join(x.get("detail", x.get("title", "")) for x in json.load(e).get("errors", []))
-    except Exception: pass
-    print("Apple refuses the key: HTTP %d %s" % (e.code, detail))
+
+def attempt(iss):
+    head = b64(json.dumps({"alg": "ES256", "kid": kid, "typ": "JWT"}).encode())
+    now = int(time.time())
+    body = b64(json.dumps({"iss": iss, "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"}).encode())
+    msg = head + b"." + body
+    der = subprocess.run(["openssl", "dgst", "-sha256", "-sign", path], input=msg, capture_output=True).stdout
+    # DER ECDSA signature to raw r||s
+    def ints(d):
+        i = 2 if d[1] < 0x80 else 2 + (d[1] & 0x7F)
+        out = []
+        for _ in range(2):
+            n = d[i + 1]; v = d[i + 2:i + 2 + n]; i += 2 + n
+            out.append(v.lstrip(b"\x00").rjust(32, b"\x00"))
+        return out[0] + out[1]
+    token = (msg + b"." + b64(ints(der))).decode()
+    req = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/apps?filter[bundleId]=org.artificial-minds.app",
+                                 headers={"Authorization": "Bearer " + token})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+            print("Apple accepts the key: HTTP %d" % r.status)
+            print("app records with bundle ID org.artificial-minds.app:", len(data.get("data", [])))
+            return True
+    except urllib.error.HTTPError as e:
+        detail = ""
+        try: detail = "; ".join(x.get("detail", x.get("title", "")) for x in json.load(e).get("errors", []))
+        except Exception: pass
+        print("Apple refuses the key: HTTP %d %s" % (e.code, detail))
+        return False
+
+if attempt(iss):
+    sys.exit(0)
+if iss != iss.lower():
+    print("trying the issuer ID in small letters:")
+    if attempt(iss.lower()):
+        print("FIX: the issuer ID works in small letters; the workflow will use it so.")
+        sys.exit(3)
+sys.exit(1)

@@ -54,7 +54,7 @@ jobs:
           mkdir -p "$KEY_DIR"
           # Pasted secrets can carry stray spaces, carriage returns or blank lines: take them off (sitting 7).
           KID="$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')"
-          ISS="$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]')"
+          ISS="$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]' | tr 'A-Z' 'a-z')"   # Apple's issuer IDs are UUIDs in small letters
           printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' > "$KEY_DIR/AuthKey_$KID.p8"
           echo "::add-mask::$KID"
           echo "::add-mask::$ISS"
