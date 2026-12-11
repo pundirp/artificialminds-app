@@ -30,8 +30,6 @@ public enum Words {
     public static let todaysPicture = "Today's picture"
     public static let todaysPictureDescription = "See one picture from the Still Point Gallery each day."
     public static let fromTheEssay = "From the essay"
-    /// The website's heading over the experiments' cards (c01 to c09 pages, 11 December 2026).
-    public static let fiveExperiments = "The five experiments"
     public static let experiment = "Experiment"
 
     // Connection and failure (round 7).
