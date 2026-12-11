@@ -41,6 +41,15 @@ eec5786 (shell, lists, settings, search, AMCore), af48ba4 (tests, workflow); lat
 | C-07 | yes | The row's action did nothing when set back. | FIXED: an alert with the app's own words "This needs a connection." and OK; VoiceOver hint the same. Tested offline. | eec5786 |
 | C-13 | yes | Tester C's screens file: the window stays 466 x 678 with orientation 3; the app allows every orientation (Info.plist). The Duo's cover display does not turn its window: system. Its clock and the tab rail stand on the cover's side edge in every posture, which is how the system lays out that display. | LEFT, deliberate (system): it already reads as a fixed layout. Nothing for the app to change. | – |
 | A12, B-27 | yes | Audits. | Real and FIXED: text clipped on Home's titles (A05), hit areas (A10, B-20). FALSE ALARMS: "Contrast failed" on band titles, numbers and rows that sit under the translucent floating tab bar or beside a picture (ink #111 on white is 18.9:1; the audit samples the pixels under the glass); the model names on pictures (drawn on the picture in the website's colours by the owner's rule); `app-trace` (a Debug-only test label). "Dynamic Type partially unsupported" on the Iowan titles: they do scale (`Font.custom(_:size:relativeTo:)`, seen in the XXXL and AX5 screenshots); the model name is fixed by design. | f9afb0f |
+| A15 | yes | Same cause as B-06 (the note took height from the picture), portrait and landscape. | FIXED with B-06. | 8f7db14 |
+| A16 | yes | Copy link and Save to Photos changed nothing on screen. | FIXED: "Link copied" (existing words) and "Saved to Photos" (NEW) stand for 3 s where "n of 99" stands, and are announced to VoiceOver. | 8f7db14 |
+| A17 | yes | No pull gesture. | FIXED with B-07: a pull down of 120 pt (or a quick flick) closes. Tested. | 8f7db14 |
+| A18 | yes | Landscape on the Pro Max: title row, arrows and place line stacked under the picture took most of 440 pt. | FIXED: a phone on its side shows the picture at the full height on the left and the controls in a column at the right; nothing on the picture (test `testViewerSideways`). | 8f7db14 |
+| A20 | yes | The row read the ledger ("kept") at once while the keep loop ran; the size was read only at the end. | FIXED: the kept row says "Keeping, n of m files" until the loop ends, then "Kept on this device, …"; "On this device now" is read again as the files arrive. The separate Keeping line is gone (its words now in the row). | 9ae7a92 |
+| A22 | yes | "1.0 MB." broke between number and unit. | FIXED: a no-break space in `Words.megabytes`. The draft and developer-sounding strings in Settings are listed for Pundir below; no word changed. | 9ae7a92 |
+| A21 | yes | The list scrolled under a field with no backdrop. | FIXED: the field and its note sit on paper above the list, which is clipped. | 9ae7a92 |
+| A23 | yes | The sheet's content ran the full width. | FIXED: search's content in a column of at most 720 pt, centred. | 9ae7a92 |
+| C-21 | yes | Nothing saved the tab or places across a quit. | FIXED: the tab, Home's top band and open card, and the gallery's top row come back after a quit (UserDefaults; under UI tests only with `-uiTestingRestore`). An open picture is NOT reopened: the viewer covers the screen, so the app returns to the gallery at that picture's row. Latest and Experiments come back to their tab at the top (short lists). Tested by quit and relaunch. | 9ae7a92 |
 
 ## NEW STRINGS, need Pundir
 - "Saved to Photos" (viewer, after a save)
@@ -49,6 +58,15 @@ eec5786 (shell, lists, settings, search, AMCore), af48ba4 (tests, workflow); lat
 - "Not saved." (a save that failed for another reason)
 - "OK" (closes the alert "This needs a connection." on a set-back piece in Latest)
 Reused, not new: "This needs a connection." (viewer offline, set-back piece), "Link copied" (viewer's Copy link).
+
+## Settings: draft or developer-sounding strings (A22), for Pundir; none changed
+- "On this device now: 19 MB" (marked draft in the source). Proposal: "On this iPhone: 19 MB" (the device's own name, as Settings > General > Storage says it), or remove the line and keep the per-row sizes.
+- "Keeping, 15 of 29 files" (draft: counts files, not bytes). Proposal: "Keeping… 15 of 29".
+- "Kept on this device, 29 MB". Proposal: keep.
+- "The app also keeps the essays you open and the three newest, with small pictures for Home and the gallery: 1.0 MB." Proposal: keep (the number now agrees with the line above).
+- VoiceOver names "Smaller" and "Larger" for the two A buttons (draft since sitting 1). Proposal: "Smaller text", "Larger text".
+- VoiceOver hint "Opens in Safari" on Send a message. Proposal: keep.
+- The Photos permission line "Saves the picture you chose to your photo library." (draft since sitting 1). Proposal: keep.
 
 ## Needed from the first engineer (one line each)
 - Reader keys (B-19): a hook `ReaderView` can call: Escape and Command-[ to go back, Space / Shift-Space and down / up arrow to scroll by a screen or a line (reader.js `scrollBy`), Command-F to open search; I will not touch the reader for it.
