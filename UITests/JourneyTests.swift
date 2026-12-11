@@ -107,6 +107,19 @@ final class JourneyTests: XCTestCase {
         }
     }
 
+    /// Tester A01: band 3 opened while card 2 is open (with and without the test's animation stop).
+    func testHomeCardAfterCard() {
+        launch()
+        sleep(3)
+        for title in ["Still Point", "Can Artificial Minds Feel", "Who Learns Faster"] {
+            let b = button(containing: title)
+            if b.waitForExistence(timeout: 5) { b.tap() }
+            sleep(1)
+        }
+        sleep(2)
+        shot("20-home-card-after-card")
+    }
+
     func testTabsAndViewer() {
         launch()
         for name in ["Latest", "Gallery", "Experiments"] {

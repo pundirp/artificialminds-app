@@ -55,6 +55,9 @@ struct ReaderView: View {
     /// when the bars hide on scroll.
     @State private var topInset: CGFloat = 0
     @State private var stackTop: CGFloat = 0
+    /// The top safe area as it is now (status bar, plus the bar when it shows; it changes on a turn), for the paper
+    /// band that keeps the page's text from showing under the clock and the floating controls (tester A02, A03).
+    @State private var liveSafeTop: CGFloat = 0
     /// Where the bar ends on the screen, from the screen's top, which is also the web view's top. This stack is laid
     /// out under the bar, so its top is the bar's bottom (run 48699436712: 116 points on the iPhone, where the paper's
     /// safe area said 168 and put a 52-point white band between the bar and the page). Before the first measure: the
@@ -104,6 +107,7 @@ struct ReaderView: View {
                 .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { e in
                     // Once only: the first measure with the bars shown. Never again, so nothing feeds back.
                     if topInset == 0 && e.top > 0 { topInset = e.top; bottomInset = e.bottom }
+                    if abs(e.top - liveSafeTop) > 0.5 { liveSafeTop = e.top }
                     // The system stands its bars on a side edge (the iPhone Duo closed: 382 x 620 points, narrower
                     // than the mock's 440, sitting 6): the controls never cover the words there, so they stay shown.
                     // The iPad's Contents column is a leading inset of our own, not the system's bars (sitting 9).
@@ -145,6 +149,20 @@ struct ReaderView: View {
                     .accessibilityIdentifier("reader-trace")
             }
             // No rule under the bar (sitting 8, the owner: "no line on top"): the bar and the page meet without a line.
+            // Paper under the status bar and the floating controls, so no line of the page shows through them; a short
+            // fade at its foot, no line (tester A02, A03).
+            if pageLoaded && liveSafeTop > 0 {
+                VStack(spacing: 0) {
+                    Theme.paper.frame(height: liveSafeTop)
+                    LinearGradient(colors: [Theme.paper, Theme.paper.opacity(0)], startPoint: .top, endPoint: .bottom)
+                        .frame(height: 10)
+                    Spacer(minLength: 0)
+                }
+                .ignoresSafeArea(edges: .top)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+                .animation(.easeInOut(duration: 0.2), value: liveSafeTop)
+            }
         }
         // Where this stack starts on the screen: right under the bar (sitting 7).
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { y in

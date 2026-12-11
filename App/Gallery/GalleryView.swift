@@ -86,9 +86,8 @@ struct TodayBlock: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
+        // One element, read once: the button's own label replaces what is inside it (tester A11).
         .accessibilityLabel(Text("\(Words.todaysPicture): \(picture.title)"))
-        .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("gallery-today")
     }
 

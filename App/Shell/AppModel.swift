@@ -33,6 +33,9 @@ final class AppModel {
     var searchQuery = ""
     /// The Home card open when the reader left, so Back returns to it.
     var openHomeCard: String?
+    /// The Home band at the top of the screen, kept across a turn of the phone, which swaps Home's layout (tester A04).
+    /// Not observed: scrolling writes it, and nothing redraws because of it.
+    @ObservationIgnored var homeTopCard: String?
 
     /// UI tests only (launch argument `-uiTesting`): what the reader's web view did, shown in a
     /// hidden label the tests read, because CI has no other window into WebKit (sitting 2).

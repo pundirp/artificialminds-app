@@ -184,6 +184,7 @@ struct BandRow: View {
                 .font(Theme.serif(titleSize))
                 .lineSpacing(titleSize * 0.18)
                 .foregroundStyle(isOpen ? Theme.red : Theme.ink)
+                .minimumScaleFactor(0.72)   // the whole title on the smallest phone, never an ellipsis (tester A05)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 11)
                 .padding(.trailing, 10)
@@ -380,7 +381,9 @@ struct HomeBands: View {
                     if !introDismissed {
                         HStack(alignment: .top) {
                             HomeIntro(copy: model.index?.home ?? .fallback)
-                            Button { introDismissed = true } label: { InkIcon("am-close", size: 24) }
+                            Button { introDismissed = true } label: {
+                                InkIcon("am-close", size: 24).frame(width: 44, height: 44).contentShape(Rectangle())   // tester A10
+                            }
                                 .frame(width: 44, height: 44)
                                 .accessibilityLabel(Words.close)
                         }
@@ -406,6 +409,7 @@ struct HomeBands: View {
                             .id(card.id)
                         }
                     }
+                    .scrollTargetLayout()
                     .background(Theme.paper)
                     .clipShape(RoundedRectangle(cornerRadius: 13))
                     .overlay(RoundedRectangle(cornerRadius: 13).stroke(Theme.hair, lineWidth: 1))
@@ -413,6 +417,11 @@ struct HomeBands: View {
                     .padding(.top, 12)
                     .padding(.bottom, 24)
                 }
+            }
+            .scrollPosition(id: Binding(get: { model.homeTopCard }, set: { model.homeTopCard = $0 }), anchor: .top)
+            .onAppear {
+                // Back to the band that was at the top before the layout changed (a turn of the phone).
+                if let top = model.homeTopCard { proxy.scrollTo(top, anchor: .top) }
             }
         }
         .onAppear {
@@ -448,10 +457,12 @@ struct HomeBands: View {
         let closing = open == card.id
         if reduceMotion {
             open = closing ? nil : card.id
+            model.openHomeCard = open
             proxy.scrollTo(card.id, anchor: .top)
             return
         }
         let change = Theme.change(HomeMotion.open)
+        model.openHomeCard = closing ? nil : card.id
         if closing {
             withAnimation(change.delay(HomeMotion.closeDelay)) { open = nil }
         } else {
@@ -481,14 +492,17 @@ struct HomeSplit: View {
                                 sliceWidth: sliceWidth(card, rowWidth: listWidth, band: CGFloat(Layout.splitBandHeight),
                                                        pr: Layout.splitPicturePerBand, pr1: Layout.splitGalleryPicturePerBand, minWords: 112),
                                 titleSize: 15.75, isOpen: open == card.id)
-                            .onTapGesture { withAnimation(Theme.change()) { open = card.id } }
+                            .onTapGesture { model.openHomeCard = card.id; withAnimation(Theme.change()) { open = card.id } }
+                            .id(card.id)
                     }
                 }
+                .scrollTargetLayout()
                 .clipShape(RoundedRectangle(cornerRadius: 13))
                 .overlay(RoundedRectangle(cornerRadius: 13).stroke(Theme.hair, lineWidth: 1))
                 .padding(.top, 16)
                 .padding(.bottom, 24)
             }
+            .scrollPosition(id: Binding(get: { model.homeTopCard }, set: { model.homeTopCard = $0 }), anchor: .top)
             .frame(width: listWidth)
             ScrollView {
                 Group {
