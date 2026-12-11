@@ -1,0 +1,147 @@
+# Blind tester C: the iPhone Duo's postures and the app as a citizen of the system. Runs on pushes to blind/c only.
+name: Blind C
+
+on:
+  push:
+    branches: ['blind/c']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blind-c
+  cancel-in-progress: false
+
+jobs:
+  app:
+    name: Blind C on ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: duo
+            family: Duo
+            names: "'iPhone Duo'"
+            tests: "-only-testing:ArtificialMindsUITests/BlindCDuoTests"
+          - device: iphone
+            family: iPhone
+            names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
+            tests: "-only-testing:ArtificialMindsUITests/BlindCCitizenTests"
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      OUT: ${{ github.workspace }}/out
+      CHAN: /Users/runner/blindc-chan
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          mkdir -p "$OUT/host/explore"
+          xcrun simctl list devices available > "$OUT/host/explore/devices.txt"
+
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Choose the simulator
+        id: sim
+        run: |
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} ${{ matrix.names }})"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; [print(r, x['name'], x['udid']) for r in d for x in d[r] if x['udid']=='$id']" | tee "$OUT/host/explore/chosen.txt"
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -40; exit 1; }
+          grep -E "\*\* TEST BUILD" build.log || true
+
+      - name: What the simulator offers
+        continue-on-error: true
+        run: |
+          SIM="${{ steps.sim.outputs.id }}"; E="$OUT/host/explore"
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl help > "$E/simctl-help.txt" 2>&1
+          for v in io ui status_bar privacy openurl; do xcrun simctl help $v > "$E/simctl-help-$v.txt" 2>&1; done
+          xcrun simctl io "$SIM" enumerate > "$E/io-enumerate.txt" 2>&1
+          xcrun simctl list devicetypes -j > "$E/devicetypes.json"
+          python3 - "$E/devicetypes.json" > "$E/devicetype-chosen.txt" <<'PY'
+          import json,sys
+          for t in json.load(open(sys.argv[1]))["devicetypes"]:
+              if "Duo" in t["name"] or t["name"] in ("iPhone 17","iPhone 18"): print(json.dumps(t, indent=1))
+          PY
+          SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          grep -rniE "posture|hinge|foldable|unfold|isFolded|foldState" "$SDK/System/Library/Frameworks/UIKit.framework/Headers" 2>/dev/null | head -60 > "$E/uikit-fold.txt"
+          XCT="$(xcode-select -p)/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework"
+          grep -rniE "posture|hinge|fold|display" "$XCT/Headers" 2>/dev/null | head -60 > "$E/xctest-fold.txt"
+          ls "$(xcode-select -p)/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/" > "$E/frameworks.txt" 2>&1
+          CS=/Library/Developer/PrivateFrameworks/CoreSimulator.framework/CoreSimulator
+          [ -f "$CS" ] || CS="$(find /Library/Developer/PrivateFrameworks/CoreSimulator.framework -name CoreSimulator -type f | head -1)"
+          strings "$CS" 2>/dev/null | grep -iE "posture|hinge|fold" | sort -u | head -80 > "$E/coresim-fold.txt"
+          SK="$(xcode-select -p)/../SharedFrameworks/SimulatorKit.framework/SimulatorKit"
+          strings "$SK" 2>/dev/null | grep -iE "posture|hinge|fold" | sort -u | head -80 > "$E/simkit-fold.txt"
+          SAPP="$(xcode-select -p)/Applications/Simulator.app/Contents/MacOS/Simulator"
+          strings "$SAPP" 2>/dev/null | grep -iE "posture|hinge|fold" | sort -u | head -80 > "$E/simapp-fold.txt"
+          open -a Simulator --args -CurrentDeviceUDID "$SIM" || true
+          sleep 15
+          perl -e 'alarm shift; exec @ARGV' 20 osascript -e 'tell application "System Events" to get name of every menu bar item of menu bar 1 of process "Simulator"' > "$E/sim-menubar.txt" 2>&1
+          for m in Device Hardware Features Debug I/O Window; do
+            perl -e 'alarm shift; exec @ARGV' 20 osascript -e "tell application \"System Events\" to get name of every menu item of menu 1 of menu bar item \"$m\" of menu bar 1 of process \"Simulator\"" > "$E/sim-menu-$m.txt" 2>&1
+          done
+          xcrun simctl io "$SIM" screenshot "$E/boot.png" || true
+          wc -l "$E"/*.txt | tail -30
+
+      - name: Test
+        timeout-minutes: 46
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
+          TEST_RUNNER_BLINDC_DIR: /Users/runner/blindc-chan
+        run: |
+          SIM="${{ steps.sim.outputs.id }}"
+          mkdir -p "$CHAN" "$OUT/video"
+          xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          bash tools/blindc/helper.sh "$SIM" "$CHAN" "$OUT" &
+          HELPER=$!
+          xcrun simctl io "$SIM" recordVideo --codec=h264 --force "$OUT/video/${{ matrix.device }}.mp4" &
+          REC=$!
+          trap 'kill -INT $REC 2>/dev/null; sleep 4; kill $HELPER 2>/dev/null; bash tools/blindc/helper-restore.sh' EXIT
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$SIM" -derivedDataPath "$DERIVED" \
+            -resultBundlePath "$OUT/${{ matrix.device }}.xcresult" ${{ matrix.tests }} > test.log 2>&1 || true
+          grep -E "Test Case .*(passed|failed)|error:|Executed" test.log | tail -60
+
+      - name: Export
+        if: always()
+        run: |
+          r="$OUT/${{ matrix.device }}.xcresult"
+          mkdir -p "$OUT/att"
+          if [ -d "$r" ]; then
+            xcrun xcresulttool export attachments --path "$r" --output-path "$OUT/att" || true
+            xcrun xcresulttool get test-results tests --path "$r" > "$OUT/tests.json" 2>&1 || true
+            python3 tools/blindc/rename.py "$OUT/att"
+          fi
+          cp test.log build.log "$OUT/" 2>/dev/null || true
+          mkdir -p "$OUT/host/crash"; cp ~/Library/Logs/DiagnosticReports/*ArtificialMinds* "$OUT/host/crash/" 2>/dev/null || true
+          find ~/Library/Logs/DiagnosticReports -newer build.log -type f | head -40 > "$OUT/host/crash/all-new-reports.txt" 2>/dev/null || true
+          rm -rf "$r"
+          du -sh "$OUT"; ls "$OUT/att" | wc -l
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: blindc-${{ matrix.device }}
+          path: out
+          retention-days: 7
