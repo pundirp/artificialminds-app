@@ -200,8 +200,8 @@ final class JourneyTests: XCTestCase {
             // Safari's first launch on a fresh simulator draws black for a while (sitting 7): wait for the page.
             _ = safari.webViews.firstMatch.waitForExistence(timeout: 40)
             sleep(6)
-            note("07-message-safari", "url: " + (safari.textFields.firstMatch.exists ? String(describing: safari.textFields.firstMatch.value ?? "") : "?")
-                 + "\nbuttons: " + safari.buttons.allElementsBoundByIndex.prefix(8).map(\.label).joined(separator: ", "))
+            // Facts only, read once (a list of Safari's buttons failed as they changed under the query, sitting 8).
+            note("07-message-safari", "web view: \(safari.webViews.firstMatch.exists)")
             shot("07-message")
         }
     }
