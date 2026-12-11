@@ -100,7 +100,9 @@ struct ReaderView: View {
                     if topInset == 0 && e.top > 0 { topInset = e.top; bottomInset = e.bottom }
                     // The system stands its bars on a side edge (the iPhone Duo closed: 382 x 620 points, narrower
                     // than the mock's 440, sitting 6): the controls never cover the words there, so they stay shown.
-                    let side = e.leading > 20 || e.trailing > 20
+                    // The iPad's Contents column is a leading inset of our own, not the system's bars (sitting 9).
+                    let own = columnFits && columnOpen ? columnWidth : 0
+                    let side = e.leading - own > 20 || e.trailing > 20
                     if side != systemSideBars { systemSideBars = side }
                     if side { barsShown = true }
                 }
