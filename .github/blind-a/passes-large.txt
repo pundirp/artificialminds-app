@@ -1,0 +1,7 @@
+# name | content size category | animated | setup | test class | minutes
+quick||0|none|BlindAQuickTests|5
+ax5|UICTContentSizeCategoryAccessibilityXXXL|0|none|BlindAQuickTests|5
+xs|UICTContentSizeCategoryXS|0|none|BlindAQuickTests|5
+xxxl|UICTContentSizeCategoryXXXL|0|none|BlindAQuickTests|5
+ax3|UICTContentSizeCategoryAccessibilityXL|0|none|BlindAQuickTests|5
+a11y||0|a11y|BlindAQuickTests|6

@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [small, large]
+        size: [small]   # one device per run (runners are scarce)
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/blind
@@ -48,26 +48,26 @@ jobs:
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
       - name: Build for testing
-        timeout-minutes: 15
+        timeout-minutes: 24
         run: |
           set -o pipefail
           xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
           xcodebuild build-for-testing \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" \
-            -derivedDataPath "$DERIVED" \
-            CODE_SIGNING_ALLOWED=NO > "$RESULTS/logs/build.log" 2>&1 || { grep -E "error:" "$RESULTS/logs/build.log" | head -40; exit 1; }
+            -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/logs/build.log" 2>&1 || { grep -E "error:" "$RESULTS/logs/build.log" | head -40; exit 1; }
           tail -3 "$RESULTS/logs/build.log"
 
       - name: Passes
-        timeout-minutes: 52
+        timeout-minutes: 31
         continue-on-error: true
         run: |
           ID="${{ steps.sim.outputs.id }}"
           xcrun simctl bootstatus "$ID" -b > /dev/null
           xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          bash .github/blind-a/run-passes.sh "$ID" "${{ steps.clock.outputs.start }}" 51
+          bash .github/blind-a/run-passes.sh "$ID" "$(date +%s)" 30 ".github/blind-a/passes-${{ matrix.size }}.txt"
 
       - name: The app as a user starts it (no test switch), screenshots and video
         if: always() && steps.sim.outputs.id != ''

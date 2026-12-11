@@ -1,0 +1,2 @@
+# name | content size category | animated | setup | test class | minutes
+default||0|none|BlindATests|29
