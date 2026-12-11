@@ -76,7 +76,11 @@ class BlindCBase: XCTestCase {
     func openFromLatest(_ title: String) -> Bool {
         tab("Latest").tap()
         let row = btn(title)
-        guard row.waitForExistence(timeout: 10) else { return false }
+        if !row.waitForExistence(timeout: 6) {
+            // Latest is a lazy list: rows further down exist only once scrolled to.
+            for _ in 0..<12 where !row.exists { app.swipeUp(velocity: .slow) }
+        }
+        guard row.exists else { return false }
         for _ in 0..<12 where !row.isHittable { app.swipeUp(velocity: .slow) }
         row.tap()
         return true
