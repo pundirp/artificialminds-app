@@ -708,3 +708,17 @@ Left:
   - Duo: not read cleanly (the crop window missed the first line).
 - **What the numbers say:** Iowan Old Style's ascent plus descent is 1.35 em. The baseline offset the code sets, (line height − 1.35 × size) / 2, is −4.85 points on the iPhone (36 / 38.9) and −5.0 on the iPad (37.1 / 40.1). Those equal the measured gaps. So `draw(with:)` does not apply `.baselineOffset`, which UILabel did (the Duo matched within 0.2 points with UILabel in sitting 10).
 - **The fix, not run (the sitting's bound was one run):** in `TitleView.draw`, drop the baseline-offset attribute and translate the drawing down by (1.35 × size − line height) / 2, computed from the font as (ascender − descender − line height) / 2. Expected result: within about 0.5 points on iPhone and iPad.
+
+## Sitting 12 (11 December 2026): the cover's title, within a point
+
+- **The change:** `CoverTitle` draws with no `.baselineOffset` and moves the drawing down by ((ascender − descender) − line height) / 2. Its frame leaves room for the last line's descenders. The UI test now takes the cover of 6b and of A Likely Story 0.4 s after the tap.
+- **CI 48781544718: green on iPhone, iPad and Duo.**
+- **First-line ink top, cover against page, in points, from the pixels** (`pairs/S12-cover-title-overlay.png`, title areas at 2x, status bar masked; the Duo's screenshots are 466 points wide, not 382 as the earlier crops assumed):
+
+| Essay | iPhone | iPad | Duo |
+|---|---|---|---|
+| Law (frame 3 of the hand-over) | −0.3 | +0.5 | −0.2 |
+| 6b, 2 or 3 lines (0.4 s frame) | 0.0 | 0.0 | −0.2 (3rd line) |
+| A Likely Story, 1 line (0.4 s frame) | +0.3 | **+4.0** | +0.2 |
+
+- **iPad, A Likely Story:** in that frame the cover also shows a different crop of the hero, and the Contents column is still sliding in. So the cover was laid out for a wider web view at that instant. The trace taken at the hand-over has the cover 0.6 points from the page. Not proven in pixels at the hand-over moment; the law essay's iPad hand-over frame is +0.5.
