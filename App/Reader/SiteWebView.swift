@@ -260,6 +260,16 @@ struct SiteWebView: UIViewRepresentable {
                     let y = web?.convert(CGPoint.zero, to: nil).y ?? -1
                     parent.model.trace("head: page top \(Int(t)), scroll \(Int(body["sy"] as? Double ?? 0)), web view at \(Int(y))")
                 }
+                // A head measured before the bars' inset reached the page (the Duo: top 0, then 24) is not the page's
+                // final place: wait for the one reader.js sends once the inset is in (sitting 10).
+                if let t = body["top"] as? Double, abs(t - Double(parent.insets.top)) > 0.5 {
+                    parent.model.trace("head skipped: page top \(Int(t)), bar \(Int(parent.insets.top))")
+                    if sentTop != parent.insets.top || abs(Double(sentTop) - t) > 0.5 {
+                        sentTop = parent.insets.top
+                        send(["type": "insets", "top": parent.insets.top, "bottom": parent.insets.bottom, "side": 0])
+                    }
+                    return
+                }
                 parent.onEvent(.head(title: rect(body["title"]), picture: rect(body["picture"])))
             case "picture":
                 if let s = body["src"] as? String, let u = URL(string: s) { parent.onEvent(.picture(src: u)) }

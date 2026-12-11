@@ -245,8 +245,20 @@ final class JourneyTests: XCTestCase {
         _ = shown.waitForExistence(timeout: 45)
         sleep(3)
         shot("19-top-essay-6b")
+        let t6 = app.staticTexts["reader-trace"].firstMatch
+        note("19-top-essay-6b-trace", t6.exists ? t6.label : "no trace label")
         app.buttons["Back"].firstMatch.tap()
         sleep(2)
+        // A one-line title (sitting 10: the cover's lines against the page's).
+        if openFromLatest("A Likely Story") {
+            _ = shown.waitForExistence(timeout: 45)
+            sleep(3)
+            shot("19-top-essay-4")
+            let t4 = app.staticTexts["reader-trace"].firstMatch
+            note("19-top-essay-4-trace", t4.exists ? t4.label : "no trace label")
+            app.buttons["Back"].firstMatch.tap()
+            sleep(2)
+        }
         tab("Experiments").tap()
         let row = button(containing: "Human or Machine")
         guard row.waitForExistence(timeout: 10) else { return XCTFail("no experiment row") }
