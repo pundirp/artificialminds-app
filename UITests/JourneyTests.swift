@@ -120,7 +120,21 @@ final class JourneyTests: XCTestCase {
             today.tap()
             sleep(4)
             shot("06-viewer")
-            app.buttons["Close"].firstMatch.tap()
+            // The share sheet with the picture's preview (sitting 13).
+            let more = app.buttons["More"].firstMatch
+            if more.waitForExistence(timeout: 3) {
+                more.tap()
+                let share = app.buttons["Share"].firstMatch
+                if share.waitForExistence(timeout: 3) {
+                    share.tap()
+                    sleep(4)
+                    shot("06-viewer-share")
+                    let close = app.buttons["Close"].firstMatch
+                    if close.exists { close.tap() } else { app.swipeDown() }
+                    sleep(2)
+                }
+            }
+            if app.buttons["Close"].firstMatch.exists { app.buttons["Close"].firstMatch.tap() }
         }
     }
 
@@ -161,6 +175,10 @@ final class JourneyTests: XCTestCase {
             sleep(2)
             shot("03-reader-chapter")
         }
+        // The page's foot: its own links with the website's arrow, no site menu or share button (sitting 13).
+        for _ in 0..<40 { app.swipeUp(velocity: .fast) }
+        sleep(2)
+        shot("03-reader-foot")
     }
 
     func testSearch() {
