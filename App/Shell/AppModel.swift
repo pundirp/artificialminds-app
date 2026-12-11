@@ -312,7 +312,7 @@ struct BackToTop: Equatable {
 enum LastPlace {
     static let tab = "lastTab", homeTop = "lastHomeTop", homeOpen = "lastHomeOpen", galleryRow = "lastGalleryRow", galleryPicture = "lastGalleryPicture"
     /// Under UI tests every launch starts on Home at its top, unless the test asks for the return.
-    static var enabled: Bool { !AppModel.uiTesting || TestSwitch.restore }
+    static var enabled: Bool { !TestSwitch.uiTesting || TestSwitch.restore }
     static func save(_ value: String?, _ key: String) {
         guard enabled else { return }
         UserDefaults.standard.set(value, forKey: key)

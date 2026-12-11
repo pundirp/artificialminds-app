@@ -42,7 +42,7 @@ struct LatestView: View {
                             }
                         }
                     }
-                    .frame(maxWidth: wide ? 1100 : .infinity, alignment: .leading)
+                    .frame(maxWidth: wide ? CGFloat(1100) : CGFloat.infinity, alignment: .leading)
                     .padding(.horizontal, Layout.side)
                     .padding(.bottom, 24)
                     .frame(maxWidth: .infinity)
