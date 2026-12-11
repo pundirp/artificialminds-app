@@ -51,21 +51,35 @@ struct CoverTitle: UIViewRepresentable {
 
     var height: CGFloat { CGFloat(lines(at: balancedWidth)) * lineHeight }
 
-    func makeUIView(context: Context) -> UILabel {
-        let l = UILabel()
-        l.numberOfLines = 0
-        l.lineBreakMode = .byWordWrapping
-        l.backgroundColor = .clear
-        l.isAccessibilityElement = false
-        return l
+    /// Drawn from the top with the same layout that counted the lines (`boundingRect`, `.usesLineFragmentOrigin`).
+    /// Sitting 11: a UILabel centred its text vertically, and on the iPhone it fitted the law essay's title on one
+    /// line where this layout (and the page) needs two, so the title sat half a line low.
+    final class TitleView: UIView {
+        var text = NSAttributedString()
+        var wrap: CGFloat = 0
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            isOpaque = false
+            backgroundColor = .clear
+            contentMode = .redraw
+            isAccessibilityElement = false
+        }
+        required init?(coder: NSCoder) { fatalError("not used") }
+        override func draw(_ rect: CGRect) {
+            text.draw(with: CGRect(x: 0, y: 0, width: wrap, height: .greatestFiniteMagnitude),
+                      options: [.usesLineFragmentOrigin], context: nil)
+        }
     }
 
-    func updateUIView(_ l: UILabel, context: Context) {
-        l.attributedText = attributed()
-        l.preferredMaxLayoutWidth = balancedWidth
+    func makeUIView(context: Context) -> TitleView { TitleView(frame: .zero) }
+
+    func updateUIView(_ v: TitleView, context: Context) {
+        v.text = attributed()
+        v.wrap = balancedWidth
+        v.setNeedsDisplay()
     }
 
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UILabel, context: Context) -> CGSize? {
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: TitleView, context: Context) -> CGSize? {
         CGSize(width: balancedWidth, height: height)   // placed in the box by the caller (left or centred)
     }
 }
