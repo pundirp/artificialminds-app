@@ -1,0 +1,35 @@
+#!/bin/bash
+# Blind tester A: runs each pass in passes.txt within the job's time, each under its own alarm.
+ID="$1"; START="$2"; BUDGET_MIN="${3:-55}"
+mkdir -p "$RESULTS/logs" "$RESULTS/video"
+while IFS='|' read -r -u 3 name size anim setup cls mins; do
+  [ -z "$name" ] && continue
+  now=$(date +%s); left=$(( (START + BUDGET_MIN*60 - now) / 60 ))
+  if [ "$left" -lt 5 ]; then echo "skip $name: $left min left"; echo "$name skipped ($left min left)" >> "$RESULTS/logs/passes.txt"; continue; fi
+  t=$mins; [ "$t" -gt $((left-2)) ] && t=$((left-2))
+  echo "== pass $name ($cls) for at most $t min"
+  if [ "$setup" = "a11y" ]; then
+    xcrun simctl ui "$ID" appearance dark || true
+    xcrun simctl ui "$ID" increase_contrast enabled || true
+    xcrun simctl spawn "$ID" defaults write com.apple.Accessibility EnhancedTextLegibilityEnabled -bool YES || true
+    xcrun simctl spawn "$ID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool YES || true
+    xcrun simctl spawn "$ID" defaults write com.apple.Accessibility DarkenSystemColors -bool YES || true
+    xcrun simctl shutdown "$ID" || true; xcrun simctl boot "$ID" || true; xcrun simctl bootstatus "$ID" -b >/dev/null || true
+    xcrun simctl ui "$ID" appearance >> "$RESULTS/logs/passes.txt" 2>&1 || true
+    xcrun simctl ui "$ID" increase_contrast >> "$RESULTS/logs/passes.txt" 2>&1 || true
+  fi
+  xcrun simctl io "$ID" recordVideo --codec=h264 --force "$RESULTS/video/$name.mp4" > /dev/null 2>&1 < /dev/null &
+  REC=$!
+  s=$(date +%s)
+  TEST_RUNNER_BLIND_OUT="$RESULTS/shots" TEST_RUNNER_BLIND_PASS="$name" TEST_RUNNER_BLIND_SIZE="$size" TEST_RUNNER_BLIND_ANIM="$anim" \
+  perl -e 'alarm shift; exec @ARGV' $((t*60)) xcodebuild test-without-building \
+    -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
+    -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/xcresult/$name.xcresult" \
+    -only-testing:"ArtificialMindsUITests/$cls" \
+    -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 \
+    > "$RESULTS/logs/$name.log" 2>&1 < /dev/null
+  rc=$?
+  kill -INT $REC 2>/dev/null; sleep 3
+  echo "$name rc=$rc in $(( ($(date +%s)-s)/60 )) min" | tee -a "$RESULTS/logs/passes.txt"
+  grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" "$RESULTS/logs/$name.log" | tail -30
+done 3< <(grep -v '^#' .github/blind-a/passes.txt)

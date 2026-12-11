@@ -1,0 +1,108 @@
+# Blind tester A: iPhones (the smallest and the largest on this image), every screen, text sizes and
+# accessibility settings. Runs only on pushes to the blind/a branch. Nothing is signed; no secret is used.
+name: blind-a
+
+on:
+  push:
+    branches: ['blind/a']
+
+permissions:
+  contents: read
+
+jobs:
+  phone:
+    name: Blind A on the ${{ matrix.size }} iPhone
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [small, large]
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/blind
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the clock
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Xcode, device types and runtimes
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          mkdir -p "$RESULTS/logs"
+          { xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devicetypes; } > "$RESULTS/logs/environment.txt" 2>&1
+          xcodebuild -version
+
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create the simulator
+        id: sim
+        run: |
+          id="$(BLIND_LIST="$RESULTS/logs/devices.txt" python3 .github/blind-a/pick.py ${{ matrix.size }})"
+          cat "$RESULTS/logs/devices.txt"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO > "$RESULTS/logs/build.log" 2>&1 || { grep -E "error:" "$RESULTS/logs/build.log" | head -40; exit 1; }
+          tail -3 "$RESULTS/logs/build.log"
+
+      - name: Passes
+        timeout-minutes: 52
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl bootstatus "$ID" -b > /dev/null
+          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          bash .github/blind-a/run-passes.sh "$ID" "${{ steps.clock.outputs.start }}" 51
+
+      - name: The app as a user starts it (no test switch), screenshots and video
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          mkdir -p "$RESULTS/plain"
+          xcrun simctl ui "$ID" appearance >> "$RESULTS/plain/appearance.txt" 2>&1 || true
+          xcrun simctl io "$ID" recordVideo --codec=h264 --force "$RESULTS/plain/launch.mp4" > /dev/null 2>&1 &
+          REC=$!
+          xcrun simctl terminate "$ID" org.artificial-minds.app || true
+          xcrun simctl launch "$ID" org.artificial-minds.app || true
+          for i in 1 2 3 4 5 6 7 8; do sleep 2; xcrun simctl io "$ID" screenshot "$RESULTS/plain/launch-$i.png" > /dev/null 2>&1 || true; done
+          kill -INT $REC 2>/dev/null; sleep 3
+
+      - name: Export attachments when the direct shots are missing
+        if: always()
+        run: |
+          n=$(find "$RESULTS/shots" -name "*.png" 2>/dev/null | wc -l | tr -d ' ')
+          echo "direct shots: $n"
+          if [ "$n" -lt 5 ]; then
+            for r in "$RESULTS"/xcresult/*.xcresult; do
+              [ -d "$r" ] || continue
+              o="$RESULTS/attachments/$(basename "$r" .xcresult)"; mkdir -p "$o"
+              xcrun xcresulttool export attachments --path "$r" --output-path "$o" || true
+            done
+          fi
+          rm -rf "$RESULTS/xcresult"
+          du -sh "$RESULTS" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: blind-a-${{ matrix.size }}
+          path: blind
+          if-no-files-found: warn
+          retention-days: 7
