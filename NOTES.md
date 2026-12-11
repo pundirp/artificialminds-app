@@ -502,7 +502,7 @@ Scope from the owner, mid-sitting: version 1 is the ten projects, their pages an
 
 | Screen | Difference | Fixed, or why not |
 |---|---|---|
-| Reader, all | The black rule sat about 62 points below the bar, and the page started 62 points too low, leaving a white band. The bars' height was measured from the screen's top but applied from the stack's top, which is under the status bar | Fixed: `barTop` = the bar's bottom less the stack's top (traced as "stack top …") |
+| Reader, all | The black rule sat about 52 points below the bar, and the page started 52 points too low, leaving a white band | The paper's safe area reports the bar's bottom 52 points too low (168 against 116 on the iPhone, 138 against 86 on the iPad; traced in run 48699436712). A first fix subtracted the wrong way (the rule crossed the picture in that run). Fixed: the bar's bottom is the reader stack's top, measured on the screen before the page shows (`barTop`) |
 | Reader failed | The 5-second shot caught the slow line; "This did not load." came later (the test's 10-second wait passed) | Test now waits for the line, then shoots, and records how long it took |
 | Home, Latest, Gallery, Experiments | Settings and Search were glass circles; the mock has bare icons and a hairline under the bar | Fixed: `.sharedBackgroundVisibility(.hidden)`, as on the reader, and a hairline |
 | Offline, every tab | The mock's line has "Keep for offline" under it | Fixed: the link opens Settings. Not done: the mock's set-back of bands not kept, and Continue reading on Home |

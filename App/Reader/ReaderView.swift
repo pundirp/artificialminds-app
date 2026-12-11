@@ -51,8 +51,11 @@ struct ReaderView: View {
     /// when the bars hide on scroll.
     @State private var topInset: CGFloat = 0
     @State private var stackTop: CGFloat = 0
-    /// The bars' height inside this stack: their bottom edge on the screen less where the stack starts.
-    private var barTop: CGFloat { topInset > 0 ? max(0, topInset - max(0, stackTop)) : 0 }
+    /// Where the bar ends on the screen, from the screen's top, which is also the web view's top. This stack is laid
+    /// out under the bar, so its top is the bar's bottom (run 48699436712: 116 points on the iPhone, where the paper's
+    /// safe area said 168 and put a 52-point white band between the bar and the page). Before the first measure: the
+    /// safe area's figure.
+    private var barTop: CGFloat { stackTop > 0 ? stackTop : topInset }
     @State private var bottomInset: CGFloat = 0
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
 
@@ -108,15 +111,16 @@ struct ReaderView: View {
                 Rectangle().fill(Theme.ink).frame(height: 2)
                     .frame(maxWidth: .infinity)
                     .offset(y: barTop - 2)
+                    .ignoresSafeArea(edges: .top)
                     .accessibilityHidden(true)
             }
         }
-        // Where this stack starts on the screen: under the status bar, not at the screen's top (sitting 7: the
-        // rule and the page sat 62 points too low on the iPhone, because the bars' height was measured from the
-        // screen's top and applied from the stack's).
+        // Where this stack starts on the screen: right under the bar (sitting 7).
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { y in
-            // Only a settled place: while the reader slides up from the bottom its top is far down the screen.
-            guard y >= 0, y < 200, abs(y - stackTop) > 0.5 else { return }
+            // Only a settled place, and only before the page shows: while the reader slides up its top is further down
+            // (168, then 116 on the iPhone), and once the bars hide on scroll the stack grows upward, which must not
+            // move the page.
+            guard !pageLoaded, y > 0, y < 200, abs(y - stackTop) > 0.5 else { return }
             stackTop = y
             model.trace("stack top \(Int(y)), bars \(Int(topInset))")
         }
