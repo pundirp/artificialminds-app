@@ -581,3 +581,19 @@ Left, in priority order, for sitting 8:
 3. Offline Home and Latest: set back the pieces not kept, and show Continue reading (the mock's).
 4. The iPad's open band in the list: check its red line.
 5. Fence the test switches with `#if DEBUG` (audit 23).
+
+## Sitting 8 (11 December 2026)
+
+1. **Search content: the app already gives the website's answers.** The website's own `search.js`, run in node on the live `search-index.json`, finds:
+   - "thermostat": 1 line (the Thermostat heading in Where the Light Begins);
+   - "toddler": 8 lines on 4 pages;
+   - "consciousness": 22 lines.
+
+   AMCore gives the same. The mock's four "thermostat" sentences come from the mock's rebuilt experiment, which is not on the live site; the live index has the word twice.
+   - The full index (670 KB, format 2) is bundled as `Starter/search-index.json`, now refreshed from the live file (the privacy page's sentences had changed). It is refreshed from the site with the app's other files when online (`AppModel.baseExtra`), which is existing machinery.
+   - The website's next file adds `x` and `xh` to every page. `SearchIndexNextTests` decodes the real next file (`Fixtures/search-index-next.json`) and gets identical answers for 7 queries: the fields are ignored.
+   - Landing: a row's link is the website's (`id:~:text=…`). The reader loads the page with that fragment, so WebKit scrolls to the element and marks the text. A bare `:~:text=` link goes through reader.js `find`. The UI test now searches "toddler", taps the first sentence and takes the landing (`04-search-landed`), with its trace.
+2. **Bars, decided for consistency with the mock:** the tab screens have bare icons and a hairline (as the mock's). The reader keeps the system's capsules: the mock's reader has Back in one soft white pill and the three tools in another over the page, which iOS 27's grouped glass draws. This reverses sitting 5's bare reader icons.
+3. **The keyboard's "Speed up your typing" sheet:** CI marks it seen on each simulator before the tests (`DidShowContinuousPathIntroduction`). On a device it is the system's one-time sheet, shown once in whichever app first opens the keyboard. An app cannot turn it off.
+4. **Safari's black screen:** the address answers 200, and the app's link is right (`about.html#write-h`). The test now waits up to 40 s for Safari's web view and records Safari's address and buttons. This tells a slow first launch of Safari in the simulator apart from a wrong link.
+5. **Offline set-back and Continue reading** are built (LatestView, HomeView). The offline screenshots show no set-back because that test keeps everything first. They are not missing.
