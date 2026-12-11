@@ -73,61 +73,31 @@ jobs:
           xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl ui "$ID" appearance light || true
           mkdir -p "$OUT/video"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool true || true
           nohup xcrun simctl io "$ID" recordVideo --codec=h264 --force "$OUT/video/${{ matrix.dev }}.mp4" > /dev/null 2>&1 &
           sleep 2
 
-      - name: Tests A (environment, first launch, home, tabs, longest essay)
-        timeout-minutes: 14
-        continue-on-error: true
-        run: |
-          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/A.xcresult" \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
-            $T/test01Environment $T/test02FirstLaunch $T/test03Home $T/test04TabsAndSidebar $T/test05ReaderLongest 2>&1 | grep -E "Test Case|error|Executed" | tail -40
-
-      - name: Tests B (pieces, experiments, gallery)
-        timeout-minutes: 14
-        continue-on-error: true
-        run: |
-          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/B.xcresult" \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
-            $T/test06Pieces $T/test08Experiments $T/test09Gallery 2>&1 | grep -E "Test Case|error|Executed" | tail -40
-
-      - name: Tests C (search, settings, sizes, live)
-        timeout-minutes: 12
-        continue-on-error: true
-        run: |
-          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/C.xcresult" \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 360 \
-            $T/test10Search $T/test11Settings $T/test13SizeAX3 $T/test14LiveAnimations 2>&1 | grep -E "Test Case|error|Executed" | tail -40
-
-      - name: Tests D (dark appearance)
-        timeout-minutes: 4
+      - name: Tests, one xcodebuild per test
+        timeout-minutes: 40
         continue-on-error: true
         run: |
           ID="${{ steps.sim.outputs.id }}"
-          xcrun simctl ui "$ID" appearance dark
-          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/D.xcresult" \
-            $T/testZ1Dark 2>&1 | grep -E "Test Case|error|Executed" | tail -10
-          xcrun simctl ui "$ID" appearance light
-
-      - name: Tests E (multitasking)
-        timeout-minutes: 4
-        continue-on-error: true
-        run: |
-          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/E.xcresult" \
-            $T/testZ2Multitasking 2>&1 | grep -E "Test Case|error|Executed" | tail -10
+          C=ArtificialMindsUITests/BlindB3Tests
+          for t in test00FullScreen test10ReaderLongest test14Search test13GalleryLandscape test12Experiments test11Pieces test15Settings test16Sidebar test18SizeAX3 test17SizeXXXL testZ5NarrowWindows; do
+            echo "== $t $(date +%H:%M:%S)"
+            xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/R-$t.xcresult" \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance 330 -maximum-test-execution-time-allowance 360 \
+              -only-testing:$C/$t > "$OUT/log-$t.txt" 2>&1
+            grep -E "Test Case .*(passed|failed)|error:" "$OUT/log-$t.txt" | head -5
+          done
 
       - name: Stop the video and export attachments
         if: always()
         run: |
           pkill -INT -f recordVideo || true
           sleep 5
-          for r in A B C D E; do
+          for x in "$OUT"/R-*.xcresult; do r=$(basename "$x" .xcresult);
             [ -d "$OUT/$r.xcresult" ] || continue
             mkdir -p "$OUT/shots/$r"
             xcrun xcresulttool export attachments --path "$OUT/$r.xcresult" --output-path "$OUT/shots/$r" || echo "export $r failed"
@@ -142,6 +112,7 @@ jobs:
           path: |
             out/info
             out/shots
+            out/log-*.txt
           retention-days: 7
 
       - uses: actions/upload-artifact@v7
