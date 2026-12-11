@@ -33,6 +33,7 @@ struct ReaderView: View {
     @State private var progress: Double = 0
     @State private var note: String?
     @State private var showContents = false
+    @State private var shareTarget: ShareTarget?
     /// iPad: Contents stands as a column at the left, open from the start, as in the mock (sitting 9).
     @State private var columnOpen = true
     @State private var outerWidth: CGFloat = 0
@@ -173,6 +174,8 @@ struct ReaderView: View {
             stackTop = y
             model.trace("stack top \(Int(y)), bars \(Int(topInset))")
         }
+        // Escape goes back even while the bars are hidden (tester B-04).
+        .background { Button("") { back() }.keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true) }
         .navigationBarBackButtonHidden(true)
         .toolbar(barsShown ? .visible : .hidden, for: .navigationBar)
         .toolbar {
@@ -190,7 +193,10 @@ struct ReaderView: View {
                     } label: { InkIcon("am-contents", size: 26) }.accessibilityLabel(Words.contents)
                 }
                 if let url = pageURL, !target.withdrawn {
-                    ShareLink(item: url) { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+                    Button {
+                        Task { shareTarget = await ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
+                                                                     picture: piece?.listPicture?.url) }
+                    } label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
                     Menu {
                         Section(Words.textSize) {
                             Button("Larger") { model.textStep = min(2.0, model.textStep + 0.05) }   // Draft words.
@@ -202,6 +208,9 @@ struct ReaderView: View {
                     .accessibilityLabel(Text("More"))
                 }
             }
+        }
+        .sheet(item: $shareTarget) { t in
+            ShareSheet(url: t.url, title: t.title, image: t.image).presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showContents) {
             ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in
@@ -289,7 +298,7 @@ struct ReaderView: View {
                 VStack(spacing: 16) {
                     switch machine.state {
                     case .slow:
-                        ProgressView().progressViewStyle(.linear).tint(Theme.ink)
+                        ProgressView().progressViewStyle(.circular).tint(Theme.ink)   // a sign that moves (tester C-09)
                     case .failed(let f):
                         // The mock: the line and Try again centred under the title.
                         Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
@@ -351,6 +360,12 @@ struct ReaderView: View {
     private func watchSlow() async {
         try? await Task.sleep(for: .seconds(FetchPolicy.slowAfter))
         machine.tick(now: Date())
+        // Never a cover for good (tester C-03): after 40 s without the page, "This did not load." and Try again.
+        try? await Task.sleep(for: .seconds(40 - FetchPolicy.slowAfter))
+        if !pageLoaded {
+            machine.failed(ReaderFailure.from(URLError(.timedOut), online: model.online))
+            model.noteNetworkFailure()
+        }
     }
 
     private func handle(_ e: BridgeEvent) {
@@ -379,7 +394,9 @@ struct ReaderView: View {
                             + String(format: " (size %.1f, line %.1f, width %.0f)", Double(b.fontSize), Double(b.lineHeight), Double(webWidth)))
             }
             if pageLoaded { handOver() }
-        case .failed(let err): machine.failed(ReaderFailure.from(err, online: model.online))
+        case .failed(let err):
+            machine.failed(ReaderFailure.from(err, online: model.online))
+            model.noteNetworkFailure()
         case .place(let p):
             progress = p.progress
             model.places.save(p)

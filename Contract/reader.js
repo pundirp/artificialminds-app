@@ -75,7 +75,28 @@
       box.classList.add('am-wide');
     }
   }
-  addEventListener('resize', function () { requestAnimationFrame(fitWide); });
+  /* The place is kept by content, not by offset, when the window changes size: a turn, the iPad's Contents column
+     opening or closing (tester B-01, B-02). The place before the change is the last one read while scrolling. */
+  var keptPlace = null, lastW = 0;
+  var keepT = 0;
+  addEventListener('scroll', function () {
+    if (innerWidth !== lastW) return;
+    clearTimeout(keepT);
+    keepT = setTimeout(function () { if (innerWidth === lastW) keptPlace = currentPlace(); }, 120);
+  }, { passive: true });
+  addEventListener('resize', function () {
+    var w = innerWidth;
+    if (w !== lastW && lastW) {
+      var p = keptPlace || currentPlace();
+      keptPlace = p;
+      requestAnimationFrame(function () {
+        fitWide();
+        if (p) { jumpUntil = Date.now() + 700; applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]); keptPlace = p; }
+      });
+    } else requestAnimationFrame(fitWide);
+    lastW = w;
+  });
+  addEventListener('load', function () { lastW = innerWidth; keptPlace = currentPlace(); });
   function setInsets(i) {
     var s = document.documentElement.style;
     s.setProperty('--am-top', (i.top || 0) + 'px');
@@ -137,7 +158,9 @@
   }
 
   /* ------------------------------------------------------------ going back to a place */
+  var jumpUntil = 0;
   function scrollToEl(el, fraction) {
+    jumpUntil = Date.now() + 700;   /* a jump is not the reader scrolling: the bars stay (tester B-04) */
     var r = el.getBoundingClientRect();
     scrollTo(0, Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine));
   }
@@ -237,7 +260,7 @@
     var y = scrollY, dy = y - lastY;
     lastY = y;
     userScrolled = true;
-    if (Math.abs(dy) > 6) post('bars', { dir: dy > 0 ? 'down' : 'up', top: y < 8, end: y + innerHeight >= document.documentElement.scrollHeight - 8 });
+    if (Math.abs(dy) > 6 && Date.now() > jumpUntil) post('bars', { dir: dy > 0 ? 'down' : 'up', top: y < 8, end: y + innerHeight >= document.documentElement.scrollHeight - 8 });
     clearTimeout(placeT);
     placeT = setTimeout(function () { var p = currentPlace(); if (p) post('place', p); }, 150);
   }
@@ -339,7 +362,9 @@
 
   function ready() {
     tidyTop();
-    var heads = Array.prototype.map.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) {
+    /* headings the reader hides (About's "Send a message") are not offered in Contents (tester B-25) */
+    var shown = Array.prototype.filter.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) { return h.getClientRects().length > 0; });
+    var heads = shown.map(function (h) {
       return { id: h.id, text: h.textContent.replace(/\s+/g, ' ').trim(), level: +h.tagName.charAt(1) };
     });
     var root = document.documentElement;

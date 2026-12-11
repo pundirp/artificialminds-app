@@ -308,6 +308,19 @@ final class JourneyTests: XCTestCase {
         shot("19-top-experiment")
     }
 
+    /// Tester B-18: the essay's text follows the largest accessibility size (to the reader's ceiling of 135 percent).
+    func testReaderAtAX3() {
+        launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        guard openLawEssay() else { return XCTFail("no law essay") }
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+        _ = shown.waitForExistence(timeout: 45)
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        shot("21-reader-ax3")
+        let t = app.staticTexts["reader-trace"].firstMatch
+        note("21-reader-ax3-trace", t.exists ? t.label : "no trace label")
+    }
+
     func testReaderSlow() {
         launch(["-uiTestingNetSlow"])
         // The mock's pair uses this essay: the mock keeps the newest three by itself, so they never look slow.

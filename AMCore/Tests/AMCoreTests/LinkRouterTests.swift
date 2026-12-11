@@ -105,3 +105,12 @@ final class LinkRouterTests: XCTestCase {
         }
     }
 }
+
+final class LinkRouterSearchFragmentTests: XCTestCase {
+    func testSearchAddressWithFragment() throws {
+        let index = try IndexDecoder.decode(Fixture.data("app.json"))
+        let r = LinkRouter(index: index)
+        XCTAssertEqual(r.route(URL(string: "https://artificial-minds.org/site-map/site-map.html#q=toddler%20milk")!), .search(query: "toddler milk"))
+        XCTAssertEqual(r.route(URL(string: "https://artificial-minds.org/site-map/site-map.html?q=lora")!), .search(query: "lora"))
+    }
+}

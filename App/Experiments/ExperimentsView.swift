@@ -46,6 +46,10 @@ struct ExperimentsView: View {
 /// An experiment, full screen, under the app's own bar: Close, its name, Share (the address only).
 /// The page gets no bridge at all (mock round 9, item 4; Guideline 4.7.2).
 struct ExperimentScreen: View {
+    enum LoadState { case waiting, slow, shown, failed }
+    @State private var state = LoadState.waiting
+    @State private var attempt = 0
+    @State private var shareTarget: ShareTarget?
     @Environment(AppModel.self) private var model
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(\.dismiss) private var dismiss
@@ -56,18 +60,52 @@ struct ExperimentScreen: View {
         NavigationStack {
             Group {
                 if let piece {
-                    SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
-                                textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)), onEvent: { _ in })
+                    // The reader's states (tester C-02, B-23): a spinner after 2.5 s, "This did not load." with Try
+                    // again on a failure or after 40 s; never a blank page for good.
+                    ZStack {
+                        SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
+                                    textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
+                                    onEvent: { e in
+                                        switch e {
+                                        case .loaded: state = .shown
+                                        case .failed: state = .failed; model.noteNetworkFailure()
+                                        default: break
+                                        }
+                                    })
+                            .id(attempt)
+                            .opacity(state == .shown ? 1 : 0)
+                        switch state {
+                        case .slow: ProgressView().progressViewStyle(.circular).tint(Theme.ink)
+                        case .failed:
+                            VStack(spacing: 16) {
+                                Text(Words.didNotLoad).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
+                                Button(Words.tryAgain) { attempt += 1; state = .waiting }.buttonStyle(PillButtonStyle())
+                            }
+                        default: EmptyView()
+                        }
+                    }
+                    .task(id: attempt) {
+                        try? await Task.sleep(for: .seconds(FetchPolicy.slowAfter))
+                        if state == .waiting { state = .slow }
+                        try? await Task.sleep(for: .seconds(40 - FetchPolicy.slowAfter))
+                        if state != .shown { state = .failed; model.noteNetworkFailure() }
+                    }
                 } else {
                     Text(Words.pageWithdrawn).font(Theme.serif(19))
                 }
+            }
+            .sheet(item: $shareTarget) { t in
+                ShareSheet(url: t.url, title: t.title, image: t.image).presentationDetents([.medium, .large])
             }
             .navigationTitle(piece?.title ?? Words.experiment)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button(Words.close) { dismiss() } }
                 ToolbarItem(placement: .topBarTrailing) {
-                    if let piece { ShareLink(item: piece.url) { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share) }
+                    if let piece {
+                        Button { Task { shareTarget = await ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) } }
+                            label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+                    }
                 }
             }
         }

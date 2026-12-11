@@ -118,6 +118,24 @@ final class AppModel {
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
     }
 
+    /// A page or experiment failed to load although the system says the network is there (a dead Wi-Fi, a captive
+    /// portal: tester C-08). The app then counts as offline, so the offline line shows, and asks the site every 5 s
+    /// until it answers.
+    @ObservationIgnored private var probing = false
+    func noteNetworkFailure() {
+        guard !TestSwitch.offline, !probing else { return }
+        online = false
+        probing = true
+        Task { @MainActor in
+            defer { probing = false }
+            for _ in 0..<120 {
+                let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("favicon-brain.ico")))
+                if let r, r.status < 500 { online = true; await refresh(force: false); return }
+                try? await Task.sleep(for: .seconds(5))
+            }
+        }
+    }
+
     func refresh(force: Bool) async {
         guard !TestSwitch.offline else { return }
         let outcome = await sync.refresh(force: force)

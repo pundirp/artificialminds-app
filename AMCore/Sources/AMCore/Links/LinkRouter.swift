@@ -62,7 +62,11 @@ public struct LinkRouter: Sendable {
         }
         if path.isEmpty || path == "index.html" { return .home }
         if path == "site-map/site-map.html" {
-            let q = URLComponents(url: web, resolvingAgainstBaseURL: true)?.queryItems?.first { $0.name == "q" }?.value
+            // ?q= (older addresses) or #q= (the website's form since sitting 8).
+            var q = URLComponents(url: web, resolvingAgainstBaseURL: true)?.queryItems?.first { $0.name == "q" }?.value
+            if q == nil, let f = fragment, f.hasPrefix("q=") {
+                q = String(f.dropFirst(2)).replacingOccurrences(of: "+", with: " ").removingPercentEncoding
+            }
             return .search(query: q)
         }
 

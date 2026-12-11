@@ -138,9 +138,8 @@ struct SiteWebView: UIViewRepresentable {
     /// to another piece, not chrome.
     static let chromeCSS = """
     #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide, #share-panel, .sp-end { display: none !important; }
+    section.write, #write-h, form#msg, #e-form, #done { display: none !important; }
     html { scroll-padding-top: 70px; }
-    form#msg > *, #e-form, #done { display: none !important; }
-    form#msg::before { content: "To send a message, open Settings in the app and choose Send a message."; display: block; font-style: italic; color: #666666; }
     body { margin-top: 0 !important; }
 
     """
@@ -229,6 +228,7 @@ struct SiteWebView: UIViewRepresentable {
                     return (id, t, h["level"] as? Int ?? 2)
                 }
                 parent.onEvent(.ready(headings: heads.map { (id: $0.0, text: $0.1, level: $0.2) }))
+                parent.model.trace(String(format: "text factor %.2f", parent.textFactor))
                 send(["type": "env", "text": parent.textFactor, "textMax": parent.piece?.textCeiling ?? 1.35,
                       "insets": ["top": parent.insets.top, "bottom": parent.insets.bottom, "side": 0],
                       "reduceMotion": UIAccessibility.isReduceMotionEnabled,
@@ -246,7 +246,8 @@ struct SiteWebView: UIViewRepresentable {
             case "bars":
                 // Bars never hide while VoiceOver, Voice Control or Switch Control runs.
                 if UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning { return }
-                if let dir = body["dir"] as? String { parent.onEvent(.bars(up: dir == "up")) }
+                // At the top of the page the bars always show (tester B-04).
+                if let dir = body["dir"] as? String { parent.onEvent(.bars(up: dir == "up" || (body["top"] as? Bool ?? false))) }
             case "note":
                 let items = (body["items"] as? [String] ?? []).joined(separator: "\n\n")
                 parent.onEvent(.note(text: String(items.prefix(4000))))
