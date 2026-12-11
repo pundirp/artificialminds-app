@@ -749,3 +749,43 @@ Left:
   - `org.artificial-minds.app.widget` is not registered. It needs registering with App Groups and the same group.
   - The App Group `group.org.artificial-minds.shared` must exist under Identifiers, App Groups.
 - **First TestFlight upload, run 48824741153: passed.** Version 1.0, build 7, uploaded with no errors. Cleanup (HTTP 204 each): deleted profiles NFHX532Y7G and WGJCX63F94, revoked certificate 848ND88RJ8. The earlier upload dispatch 48820907080 never got a runner, so it created nothing. The run's public log printed the certificate's name, which carries the account holder's name; the script now prints ids only.
+
+## Sitting 13 (11 December 2026): Astra's icons, the website's card look, today's site, the reader sweep
+
+- **Icons:** green at 564374d (run 48856300666).
+  - `App/Resources/Assets.xcassets/Icons`: 28 template images, copied byte for byte from Astra's 32, 64 and 128 px files by `tools/icons-import.py`. `InkIcon` draws them in boxes of a set point size. In the tab bar and in menus, UIKit draws an image at its own size, so the icon is drawn once at 28 or 24 points (`InkIcon.uiImage`).
+  - Tabs: Home, Latest, Gallery and Experiments, with their "current" drawings when selected, tinted red.
+  - Settings, Search, the reader's Back (`am-back-short`), Contents, Share and its overflow menu (`am-menu`, which Astra maps to overflow; `am-more-options` is her native-sharing icon), Close, the viewer's i, arrows and position marker, chevrons, and the opens-outside icon on Send a message.
+  - Left on the system's: the menus' own row layout, the share sheet, and the system's Done buttons. "Try again" has no icon, so none was added. The widget shows no icon.
+- **Cards** (from cards-wip):
+  - The Experiments tab: "From the essay" as the menu's short card, then "The five experiments" as the website's cards in 2, 3 or 5 columns.
+  - Home's "Also in this project" as the short card.
+  - Values come from menu-short.css and the `.xc` rules. The card drawings are bundled (`tools/bundle-cards.py`).
+- **Today's site:**
+  - The search index is the live one; its new `x`/`xh` links are ported (`SearchIndex.Landing`). The 446 queries were regenerated with today's search.js and all equal the website's answers.
+  - Reader layer: the home link is known by its address now that its "←" is a picture. The site's share button and panel are hidden.
+  - The viewer's Share uses the system sheet with a `SharePreview` (the picture and its title), and the artist's name goes with the message.
+  - The cover measurements did not move.
+
+### Reader sweep D (ROUND1.md): verified, fixed or left
+
+| Item | Verified | Result |
+|---|---|---|
+| F01 6a title cut, line on the manor | yes (WebKit) | Fixed: tidyTop moves the line out of any clipping or absolutely placed box, lined up with the text column |
+| F02 c03 card 1 mirrored | no: the simulator shows card 1 the right way round (run 48781544718) | Left: Linux WebKit only |
+| F03 "A&text=B" links | yes | Fixed: only the first directive is read |
+| F04 home link moved into the line | yes | Fixed: the link is known by its address; am-hide children are skipped |
+| F05 page 7 has no main | yes | Fixed: article() is main, else the only article, else the body |
+| F06 the mark on a figure or table; a foreign prefix | yes | Fixed: the innermost block is marked (td, th and figcaption included); the prefix is dropped when the phrase is not found |
+| F07 wide content at the largest text | yes | Fixed by scrolling sideways: each box that sticks out scrolls inside itself (`.am-wide`). Law at 1024 and 4 at 390 are clean. Left: 6b's Figure 5 clips its own text vertically in fixed-height boxes (site) |
+| F08 page 7 pop-up under the bar | yes | Fixed: `.modal` is padded by the bar's height |
+| F09 jumps under the bar | yes | Fixed: scroll padding = the real bar + 12 |
+| F10 px-sized text | yes | Left, site change: page 7's title, standfirst, box and numbers, 6b's title, and page 5's chat labels are set in px |
+| F11 experiments have no text size | yes | Fixed: the root size times the reader's factor |
+| F12 targets under 44 pt | yes | Can be done from the app: Contents rows (44 already in the app's own sheet), the companion line's link (padding added). Site changes: 2b's map tiles, grammar-trap buttons, 9's mini links, 8 and 4's buttons, 7's chips, About's LinkedIn icon |
+| F13 no app.json; stale hashes | yes | Fixed: `tools/refresh-hashes.py` sets the bundled index to today's bytes. The 404 for app.json is silent and falls back to the bundle; nothing shows |
+| P01 7's line far from the title | yes | Left (cosmetic) |
+| P02 experiments' first gap; no space under the line | partly | The space under the line is fixed; the gap is the site's |
+| P03 Privacy and About lose their links | yes | Fixed: only the home link is hidden, not its whole line |
+| P04 bundle stale | yes | Fixed: today's pages, Home's pictures, and the site's own -600w copies |
+| P05 to P08 | n/a | Left: script-filled link; sticky cards not checked; SVG labels (site); a clock (not a defect) |
