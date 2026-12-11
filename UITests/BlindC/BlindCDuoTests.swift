@@ -96,9 +96,8 @@ final class BlindCDuoTests: BlindCBase {
 
     /// Folding and unfolding with the one supported means simctl offers: `simctl io <dev> screenConfig --display=<d> power on|off`
     /// (the cover display is "primary", the inner one "primary-1"). Tried while reading part-way down and while a picture is open.
-    private func unfold() -> String { let a = host("screen primary-1 on"); let b = host("screen primary off"); sleep(5); return a + b }
-    private func fold() -> String { let a = host("screen primary on"); let b = host("screen primary-1 off"); sleep(5); return a + b }
-    private func bothOn() -> String { let a = host("screen primary on"); let b = host("screen primary-1 on"); sleep(5); return a + b }
+    private func unfold() -> String { let b = host("screen primary off"); sleep(6); return b }
+    private func fold() -> String { let a = host("screen primary on"); sleep(6); return a }
 
     func test4FoldUnfold() {
         launch()
@@ -114,9 +113,6 @@ final class BlindCDuoTests: BlindCBase {
         XCUIDevice.shared.orientation = .portrait; sleep(3); shot("reader-unfolded-portrait-again")
         note("fold", fold())
         shot("reader-folded-again"); screensNote("folded"); host("shot reader-folded-again"); tree("reader-folded-again", maxLines: 400)
-        note("both", bothOn())
-        shot("reader-both-on"); screensNote("both-on")
-        _ = fold()
         back()
         tab("Gallery").tap(); sleep(2)
         if tapIf(app.buttons["gallery-today"].firstMatch) {

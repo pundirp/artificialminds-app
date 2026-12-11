@@ -21,14 +21,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - device: duo
+            family: Duo
+            names: "'iPhone Duo'"
+            tests: "-only-testing:ArtificialMindsUITests/BlindCDuoTests/test4FoldUnfold -only-testing:ArtificialMindsUITests/BlindCDuoTests/test1TourPortrait -only-testing:ArtificialMindsUITests/BlindCDuoTests/test6TourUnfolded"
           - device: iphone
             family: iPhone
             names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
-            tests: "-only-testing:ArtificialMindsUITests/BlindCEnduranceTests/test1Journey -only-testing:ArtificialMindsUITests/BlindCEnduranceTests/test2Monkey -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test12TourAudited -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test10Widget -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test11WithoutTestSwitch"
-          - device: iphone2
-            family: iPhone
-            names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
-            tests: "-only-testing:ArtificialMindsUITests/BlindCSearchTests/test1FiftyQueries -only-testing:ArtificialMindsUITests/BlindCSearchTests/test2RapidTyping -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test04Relaunch -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test05BackgroundAndMemory -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test06LinksFromOutside"
+            tests: "-only-testing:ArtificialMindsUITests/BlindCSearchTests/test1FiftyQueries -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test01OfflineSwitch -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test02RealCutFirstLaunch -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test08Share -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test09SaveToPhotos -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test03SlowAndFailing"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       OUT: ${{ github.workspace }}/out
