@@ -64,24 +64,29 @@ def fail(text):
 
 def bundle_ids():
     """The portal ids of the app's bundle IDs, after checking their capabilities. Stops on anything missing."""
-    out = {}
+    out, problems = {}, []
     for ident, needs in BUNDLES.items():
         st, r = call("GET", "/v1/bundleIds?filter[identifier]=%s&limit=20" % ident)
         if st != 200: fail("Reading bundle ID %s: HTTP %d %s" % (ident, st, r.get("error", "")))
         match = [d for d in r.get("data", []) if d["attributes"]["identifier"] == ident]
         if not match:
-            fail("The bundle ID %s is not registered. Register it once in the developer portal (Certificates, "
+            problems.append("The bundle ID %s is not registered. Register it once in the developer portal (Certificates, "
                  "Identifiers & Profiles, Identifiers, +), with App Groups%s." % (ident, " and Associated Domains" if len(needs) > 1 else ""))
+            continue
         bid = match[0]["id"]
         st, c = call("GET", "/v1/bundleIds/%s/bundleIdCapabilities" % bid)
         if st != 200: fail("Reading the capabilities of %s: HTTP %d %s" % (ident, st, c.get("error", "")))
         have = {d["attributes"]["capabilityType"] for d in c.get("data", [])}
         missing = [n for n in needs if n not in have]
+        print("bundle ID %s: id %s, capabilities now: %s" % (ident, bid, ", ".join(sorted(have)) or "none"))
         if missing:
-            fail("The bundle ID %s lacks %s. Turn it on once in the developer portal (Identifiers, %s), and for "
+            problems.append("The bundle ID %s lacks %s. Turn it on once in the developer portal (Identifiers, %s), and for "
                  "App Groups assign group.org.artificial-minds.shared." % (ident, ", ".join(missing), ident))
-        print("bundle ID %s: id %s, capabilities present: %s" % (ident, bid, ", ".join(needs)))
+            continue
         out[ident] = bid
+    if problems:
+        for t in problems: print("::error::" + t)
+        sys.exit(1)
     return out
 
 
