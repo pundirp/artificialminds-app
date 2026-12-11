@@ -1,0 +1,153 @@
+# Blind tester B: iPad journeys (smallest and largest iPad) on pushes to blind/b only.
+name: Blind B
+
+on:
+  push:
+    branches: ['blind/b']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blind-b
+  cancel-in-progress: false
+
+jobs:
+  ipad:
+    name: Blind B on ${{ matrix.dev }}
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dev: mini
+            prefix: "iPad mini"
+          - dev: pro13
+            prefix: "iPad Pro 13-inch"
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      OUT: ${{ github.workspace }}/out
+      TEST_RUNNER_BB_DEV: ${{ matrix.dev }}
+      T: -only-testing:ArtificialMindsUITests/BlindBTests
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode, device types, runtimes
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          mkdir -p "$OUT/info"
+          xcodebuild -version | tee "$OUT/info/xcode.txt"
+          xcrun simctl list devicetypes > "$OUT/info/devicetypes.txt"
+          xcrun simctl list runtimes > "$OUT/info/runtimes.txt"
+          xcrun simctl list devices available > "$OUT/info/devices.txt"
+          grep -i ipad "$OUT/info/devicetypes.txt" || true
+
+      - name: Generate the project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Choose the simulator
+        id: sim
+        run: |
+          id="$(python3 .github/blind-b/pick.py "${{ matrix.prefix }}" 2> "$OUT/info/chosen.txt")"
+          cat "$OUT/info/chosen.txt"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          [ -n "$id" ]
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:" build.log | head -40; exit 1; }
+          grep -E "\*\* TEST BUILD" build.log || true
+
+      - name: Prepare the simulator and start a screen video
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl bootstatus "$ID" -b
+          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl ui "$ID" appearance light || true
+          mkdir -p "$OUT/video"
+          nohup xcrun simctl io "$ID" recordVideo --codec=h264 --force "$OUT/video/${{ matrix.dev }}.mp4" > /dev/null 2>&1 &
+          sleep 2
+
+      - name: Tests A (environment, first launch, home, tabs, longest essay)
+        timeout-minutes: 14
+        continue-on-error: true
+        run: |
+          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/A.xcresult" \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
+            $T/test01Environment $T/test02FirstLaunch $T/test03Home $T/test04TabsAndSidebar $T/test05ReaderLongest 2>&1 | grep -E "Test Case|error|Executed" | tail -40
+
+      - name: Tests B (pieces, experiments, gallery)
+        timeout-minutes: 14
+        continue-on-error: true
+        run: |
+          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/B.xcresult" \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
+            $T/test06Pieces $T/test08Experiments $T/test09Gallery 2>&1 | grep -E "Test Case|error|Executed" | tail -40
+
+      - name: Tests C (search, settings, sizes, live)
+        timeout-minutes: 12
+        continue-on-error: true
+        run: |
+          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/C.xcresult" \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 360 \
+            $T/test10Search $T/test11Settings $T/test13SizeAX3 $T/test14LiveAnimations 2>&1 | grep -E "Test Case|error|Executed" | tail -40
+
+      - name: Tests D (dark appearance)
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl ui "$ID" appearance dark
+          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/D.xcresult" \
+            $T/testZ1Dark 2>&1 | grep -E "Test Case|error|Executed" | tail -10
+          xcrun simctl ui "$ID" appearance light
+
+      - name: Tests E (multitasking)
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/E.xcresult" \
+            $T/testZ2Multitasking 2>&1 | grep -E "Test Case|error|Executed" | tail -10
+
+      - name: Stop the video and export attachments
+        if: always()
+        run: |
+          pkill -INT -f recordVideo || true
+          sleep 5
+          for r in A B C D E; do
+            [ -d "$OUT/$r.xcresult" ] || continue
+            mkdir -p "$OUT/shots/$r"
+            xcrun xcresulttool export attachments --path "$OUT/$r.xcresult" --output-path "$OUT/shots/$r" || echo "export $r failed"
+            ls "$OUT/shots/$r" | wc -l
+          done
+          ls -la "$OUT/video" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: blind-b-${{ matrix.dev }}
+          path: |
+            out/info
+            out/shots
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: blind-b-video-${{ matrix.dev }}
+          path: out/video
+          retention-days: 3
+          if-no-files-found: ignore
