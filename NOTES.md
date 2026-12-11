@@ -643,3 +643,15 @@ Left, in priority order, for sitting 8:
 | Tab labels, Latest text | iPhone | Labels smaller; text about 5% larger | The system's sizes; kept |
 | Duo rail | Duo | Icons only | The owner's decision (A) |
 | Send a message | all | Opens Safari | The owner's decision |
+10. **Search landing, proven (run 48726221222, green on all three devices).** The website's link reached the reader encoded twice: `URLComponents.fragment` encoded its `%20` again. So reader.js was asked for one word, and the first "toddler" on the page won. Fixed: the link is set with `percentEncodedFragment` when it is valid as it stands, and the reader decodes until the text stops changing. The trace now says "find 4 words", and the essay opens scrolled to "On that measure the toddler wins by a mile." (`pairs/S8-search-landed-iphone.png`).
+
+Pictures for sitting 8 (`/home/claude/app/shots-sitting-7/pairs/`):
+- `S8-top-of-page-iphone.png`: the law essay before and after, 6b, and an experiment before and after;
+- `S8-top-of-page-ipad.png` and `S8-top-of-page-duo.png`;
+- `S8-search-landed-iphone.png`.
+
+Left:
+- TestFlight waits on `ASC_KEY_ID`. The check step last saw 36 characters, the Issuer ID.
+- The iPad's Contents column (a design addition).
+- Re-measuring the covers.
+- `#if DEBUG` for the test switches.
