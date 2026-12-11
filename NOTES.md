@@ -698,3 +698,13 @@ Left:
   - On the iPhone the drawn cover title sits about 19.4 points below the page's, though the computed line tops agree. 19.4 is half a line height (38.9 / 2). That points to UILabel centring its text vertically in a frame taller than the text it laid out. The likely cause: UIKit's Iowan line breaking or line count differs from the height `CoverTitle` computes.
   - The iPad's difference image is not clean enough to read to a point.
 - **Not done; the next small job (not run, because of the two-run bound):** draw the title from the top, not in a UILabel, so a mismatch in line count can never shift it. That means a UIView whose `draw(_:)` calls `attributed().draw(with:options: .usesLineFragmentOrigin)` in its bounds, with the frame height taken from the same layout. Then check the iPhone frame again.
+
+## Sitting 11 (11 December 2026): the cover's title drawn from the top
+
+- **The change:** `CoverTitle` now draws with `NSAttributedString.draw(with:options: .usesLineFragmentOrigin)` in a plain UIView, the same layout that counts the lines. The iPhone's half-line drop is gone: the cover and the page now break the law essay's title in the same places on every device.
+- **Run 48775563883: green on iPhone, iPad and Duo.** Pixels, law essay, cover frame against page frame with the status bar masked (`pairs/S11-cover-title-overlay.png`, the title areas at 2x underneath):
+  - iPhone: the cover's first ink row is 5.3 points above the page's.
+  - iPad: 5.0 points above.
+  - Duo: not read cleanly (the crop window missed the first line).
+- **What the numbers say:** Iowan Old Style's ascent plus descent is 1.35 em. The baseline offset the code sets, (line height − 1.35 × size) / 2, is −4.85 points on the iPhone (36 / 38.9) and −5.0 on the iPad (37.1 / 40.1). Those equal the measured gaps. So `draw(with:)` does not apply `.baselineOffset`, which UILabel did (the Duo matched within 0.2 points with UILabel in sitting 10).
+- **The fix, not run (the sitting's bound was one run):** in `TitleView.draw`, drop the baseline-offset attribute and translate the drawing down by (1.35 × size − line height) / 2, computed from the font as (ascender − descender − line height) / 2. Expected result: within about 0.5 points on iPhone and iPad.
