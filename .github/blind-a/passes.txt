@@ -1,4 +1,4 @@
 # name | content size category (empty = default) | animated (1 = without -uiTesting) | setup | test class | minutes
-default||0|none|BlindATests|40
-anim||1|none|BlindAQuickTests|9
+default||0|none|BlindATests|36
+anim||1|none|BlindAQuickTests|8
 ax5|UICTContentSizeCategoryAccessibilityXXXL|0|none|BlindAQuickTests|8
