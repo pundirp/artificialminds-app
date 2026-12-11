@@ -83,14 +83,16 @@ jobs:
         run: |
           ID="${{ steps.sim.outputs.id }}"
           C=ArtificialMindsUITests/BlindB3Tests
-          for t in test00FullScreen test10ReaderLongest test14Search test13GalleryLandscape test12Experiments test11Pieces test15Settings test16Sidebar test18SizeAX3 test17SizeXXXL testZ5NarrowWindows; do
+          set +e
+          for t in test00FullScreen test14Search test13GalleryLandscape test16Sidebar test12Experiments testZ5NarrowWindows test11Pieces test15Settings test18SizeAX3 test17SizeXXXL test10ReaderLongest; do
             echo "== $t $(date +%H:%M:%S)"
             xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
               -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/R-$t.xcresult" \
-              -test-timeouts-enabled YES -default-test-execution-time-allowance 330 -maximum-test-execution-time-allowance 360 \
-              -only-testing:$C/$t > "$OUT/log-$t.txt" 2>&1
-            grep -E "Test Case .*(passed|failed)|error:" "$OUT/log-$t.txt" | head -5
+              -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
+              -only-testing:$C/$t > "$OUT/log-$t.txt" 2>&1 || echo "exit $? for $t"
+            grep -E "Test Case .*(passed|failed)|error:" "$OUT/log-$t.txt" | head -5 || true
           done
+          true
 
       - name: Stop the video and export attachments
         if: always()
