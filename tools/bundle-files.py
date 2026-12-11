@@ -41,6 +41,11 @@ for pic in index.get("pictures", []):
         continue
     sizes = pic.get("sizes") or {}
     small = sizes[min(sizes, key=int)] if sizes else pic["file"]
+    try:   # the site's own small copy, published since 11 December 2026 (sweep D-P04)
+        keep(small, get(small.replace(" ", "%20")), ".jpg")
+        continue
+    except Exception:
+        pass
     im = Image.open(io.BytesIO(get(pic["file"].replace(" ", "%20")))).convert("RGB")
     im.thumbnail((600, 600))
     b = io.BytesIO(); im.save(b, "JPEG", quality=78)

@@ -38,9 +38,15 @@
   /* ------------------------------------------------------------ state */
   var env = { text: 1, insets: { top: 0, bottom: 0, side: 0 }, reduceMotion: false, assistive: false };
   var baseRoot = 0, textMax = 2, readingLine = 0, lastY = 0, userScrolled = false, appendixIds = {};
-  var BLOCKS = 'p, li, h1, h2, h3, h4, h5, h6, blockquote, figure, pre, table, dt, dd';
+  var BLOCKS = 'p, li, h1, h2, h3, h4, h5, h6, blockquote, figure, figcaption, pre, table, td, th, dt, dd';
 
-  function article() { return document.querySelector('[data-piece] main, main, article') || document.body; }
+  /* the page's text: its <main>; a page with none (7) and several <article> cards is read whole (sweep D-F05) */
+  function article() {
+    var m = document.querySelector('[data-piece] main, main');
+    if (m) return m;
+    var a = document.querySelectorAll('article');
+    return a.length === 1 ? a[0] : document.body;
+  }
 
   function setRoot(f) {
     var root = document.documentElement;
@@ -49,7 +55,27 @@
       baseRoot = parseFloat(getComputedStyle(root).fontSize) || 17;
     }
     root.style.fontSize = (baseRoot * Math.min(f, textMax)) + 'px';
+    requestAnimationFrame(fitWide);
   }
+  /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
+     outermost one that sticks out, keeps its size and scrolls sideways inside itself; nothing is cut or scaled. */
+  function fitWide() {
+    var W = document.documentElement.clientWidth;
+    var all = document.querySelectorAll('.am-wide');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('am-wide');
+    var list = document.body.querySelectorAll('*');
+    for (var j = 0; j < list.length; j++) {
+      var el = list[j], r = el.getBoundingClientRect();
+      if (!r.width || (r.right <= W + 1 && r.left >= -1)) continue;
+      if (el.closest('.am-wide') || getComputedStyle(el).position === 'fixed') continue;
+      var p = el.parentElement, pr = p ? p.getBoundingClientRect() : null;
+      if (!(pr && pr.right <= W + 1 && pr.left >= -1)) continue;
+      /* a picture or drawing cannot scroll itself: its box does */
+      var box = /^(svg|img|canvas|video|table)$/i.test(el.tagName) && p !== document.body ? p : el;
+      box.classList.add('am-wide');
+    }
+  }
+  addEventListener('resize', function () { requestAnimationFrame(fitWide); });
   function setInsets(i) {
     var s = document.documentElement.style;
     s.setProperty('--am-top', (i.top || 0) + 'px');
@@ -57,6 +83,7 @@
     s.setProperty('--am-side', (i.side || 0) + 'px');
     if (i.side > 0) document.documentElement.setAttribute('data-am-side', ''); else document.documentElement.removeAttribute('data-am-side');
     readingLine = (i.top || 0) + 16;
+    document.documentElement.style.scrollPaddingTop = ((i.top || 0) + 12) + 'px';   /* sweep D-F09: the real bar */
     /* the bars' inset can arrive after the page said where its title is (the Duo, sitting 9): say it again */
     if (headSent) requestAnimationFrame(function () { requestAnimationFrame(postHead); });
   }
@@ -138,15 +165,24 @@
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     try { el.focus({ preventScroll: true }); } catch (e) {}
   }
-  function find(words) {
+  /* the innermost block holding the words (never the figure or table around them: sweep D-F06) */
+  function findDeepest(test) {
+    var list = article().querySelectorAll(BLOCKS), hit = null;
+    for (var i = 0; i < list.length; i++) {
+      if (!test(list[i])) continue;
+      if (hit && hit.contains(list[i])) { hit = list[i]; continue; }
+      if (!hit) hit = list[i];
+    }
+    return hit;
+  }
+  function find(words, prefixCount) {
     var ws = (words || []).map(function (w) { return String(w).toLowerCase(); });
-    /* the words in their order first (a search link's prefix and start), then every word anywhere in one block */
-    var phrase = ws.join(' ');
-    var el = findBy(function (b) { return b.textContent.replace(/\s+/g, ' ').toLowerCase().indexOf(phrase) >= 0; })
-      || findBy(function (b) {
-        var t = b.textContent.toLowerCase();
-        return ws.every(function (w) { return t.indexOf(w) >= 0; });
-      });
+    var norm = function (b) { return b.textContent.replace(/\s+/g, ' ').toLowerCase(); };
+    var phrase = ws.join(' '), start = ws.slice(prefixCount || 0).join(' ');
+    /* the prefix and start in order; then the start alone (a prefix taken from the block before); then every word */
+    var el = findDeepest(function (b) { return norm(b).indexOf(phrase) >= 0; })
+      || (start && start !== phrase ? findDeepest(function (b) { return norm(b).indexOf(start) >= 0; }) : null)
+      || findDeepest(function (b) { var t = norm(b); return ws.slice(prefixCount || 0).every(function (w) { return t.indexOf(w) >= 0; }); });
     if (el) {
       var d = el.closest('details');
       if (d && !d.open) d.open = true;
@@ -154,6 +190,7 @@
     }
     return !!el;
   }
+
 
   /* ------------------------------------------------------------ from the app */
   function receive(m) {
@@ -176,7 +213,7 @@
         if (m.tint && how && how !== 'top') tint(blockAt(readingLine));
         break;
       }
-      case 'find': find(m.words); break;
+      case 'find': find(m.words, m.prefix || 0); break;
       case 'pause': document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
       case 'resume': document.documentElement.removeAttribute('data-am-paused'); break;
       case 'getSelection': sendSelection(); break;
@@ -239,7 +276,7 @@
     if (rh) {
       if (rh.hasAttribute('data-am-moved')) return;
       Array.prototype.forEach.call(rh.children, function (c) {
-        if (c.matches('button, .menu-open, .menu-fallback, .home, [data-site-chrome], #site-menu, #site-menu-all')) return;
+        if (c.matches('button, .menu-open, .menu-fallback, .home, .am-hide, [data-site-chrome], #site-menu, #site-menu-all')) return;
         var t = (c.textContent || '').replace(/\s+/g, ' ').trim();
         if (!t || /^\u2190/.test(t)) return;                     /* "← Artificial Minds": the app's bar goes home */
         /* the same link since 11 December 2026: Astra's arrow image and no "←" in its text; known by where it goes */
@@ -280,6 +317,22 @@
       var after = h1.nextElementSibling;
       if (after && /byline|sub|dek|standfirst|deck|lede/.test(after.className || '')) h1 = after;
       h1.parentNode.insertBefore(line, h1.nextSibling);
+    }
+    /* Never inside a box that clips or that lies over a picture (6a's title plate on the manor, sweep D-F01): the line
+       goes after the outermost such box. */
+    var out = null;
+    for (var a = line.parentElement; a && a !== document.body; a = a.parentElement) {
+      var cs = getComputedStyle(a);
+      if (/hidden|clip/.test(cs.overflow + cs.overflowX + cs.overflowY) || cs.position === 'absolute' || cs.position === 'fixed') out = a;
+    }
+    if (out) {
+      out.parentNode.insertBefore(line, out.nextSibling);
+      /* line it up with the page's text column below it */
+      var ps = document.querySelectorAll('p'), col = null;
+      for (var k = 0; k < ps.length && !col; k++)
+        if ((line.compareDocumentPosition(ps[k]) & Node.DOCUMENT_POSITION_FOLLOWING) && ps[k].textContent.trim()) col = ps[k];
+      var x = col ? col.getBoundingClientRect().left - line.getBoundingClientRect().left : 0;
+      if (x > 0) { line.style.paddingLeft = x + 'px'; line.style.paddingRight = x + 'px'; }
     }
   }
   /* am-top-end */
@@ -341,6 +394,7 @@
   var headSent = false;
   function headOnce() { if (headSent) return; headSent = true; postHead(); }
   addEventListener('load', function () {
+    fitWide();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(headOnce, headOnce); else headOnce();
     setTimeout(headOnce, 1200);
   });

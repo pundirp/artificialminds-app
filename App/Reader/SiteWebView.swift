@@ -80,7 +80,9 @@ struct SiteWebView: UIViewRepresentable {
                 let css = ".runhead[data-am-moved], nav.topnav[data-am-moved], p.backnav[data-am-moved] { display: none !important; } "
                     + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
                     + ".am-belongs a { color: inherit; text-decoration: none; }"
-                let src = "(function(){" + fn + "\nvar s=document.createElement('style');s.textContent=\(Self.jsString(css));(document.head||document.documentElement).appendChild(s);tidyTop();})();"
+                // The reader's text size, as the reader sets it: the root font size times the factor (sweep D-F11).
+                let size = "var r=document.documentElement;r.style.fontSize='';r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)*\(min(textFactor, 1.35)))+'px';"
+                let src = "(function(){" + fn + "\nvar s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);tidyTop();" + (textFactor > 1.001 ? size : "") + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
@@ -154,7 +156,7 @@ struct SiteWebView: UIViewRepresentable {
         try { u = new URL(a.href); } catch (e) { continue; }
         if (u.host !== 'artificial-minds.org' || !home.test(u.pathname) || u.hash) continue;
         var par = a.parentElement, alone = par && par !== document.body && par.textContent.trim() === a.textContent.trim();
-        var host = a.closest('.endlink') || (alone ? par : a);
+        var host = alone ? par : a;   // only the home link, not its whole line (sweep D-P03)
         if (alone || a.closest('.runhead, header, .topnav, .endlink, footer, nav, .masthead')) host.classList.add('am-hide');
       }
     })();
@@ -287,7 +289,9 @@ struct SiteWebView: UIViewRepresentable {
                 // rule 11). The words to find are the start; an element id before ":~:" is not needed.
                 // The prefix stays: it is what tells "On that measure the toddler" from the first "toddler" on the page
                 // (run 48716814620 landed on the first one).
-                let parts = f[r.upperBound...].split(separator: ",").map(String.init)
+                // Only the first directive: "A&text=B" holds two (6a's headings, sweep D-F03).
+                let first = f[r.upperBound...].split(separator: "&", maxSplits: 1).first.map(String.init) ?? ""
+                let parts = first.split(separator: ",").map(String.init)
                 let prefix = parts.first { $0.hasSuffix("-") }.map { String($0.dropLast()) } ?? ""
                 let start = parts.first { !$0.hasSuffix("-") && !$0.hasPrefix("-") } ?? ""
                 // Decoded until it stops changing (at most twice): a link may arrive encoded once or twice.
@@ -298,8 +302,9 @@ struct SiteWebView: UIViewRepresentable {
                 }
                 let text = [prefix, start].filter { !$0.isEmpty }.map(decoded).joined(separator: " ")
                 let words = text.split(separator: " ").map(String.init)
+                let prefixCount = prefix.isEmpty ? 0 : decoded(prefix).split(separator: " ").count
                 parent.model.trace("find \(words.count) words")
-                send(["type": "find", "words": words])
+                send(["type": "find", "words": words, "prefix": prefixCount])
                 return
             }
             guard parent.fragment == nil, let place = parent.model.places.place(for: piece.url) else { return }

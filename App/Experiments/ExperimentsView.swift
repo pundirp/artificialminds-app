@@ -47,6 +47,7 @@ struct ExperimentsView: View {
 /// The page gets no bridge at all (mock round 9, item 4; Guideline 4.7.2).
 struct ExperimentScreen: View {
     @Environment(AppModel.self) private var model
+    @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(\.dismiss) private var dismiss
     var pieceID: String
 
@@ -55,7 +56,8 @@ struct ExperimentScreen: View {
         NavigationStack {
             Group {
                 if let piece {
-                    SiteWebView(model: model, url: piece.url, piece: piece, bridge: false, onEvent: { _ in })
+                    SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
+                                textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)), onEvent: { _ in })
                 } else {
                     Text(Words.pageWithdrawn).font(Theme.serif(19))
                 }
