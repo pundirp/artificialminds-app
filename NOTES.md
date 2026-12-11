@@ -732,3 +732,19 @@ Left:
 - **Open:**
   - (1) Agreements to accept: the Program License Agreement on developer.apple.com, and the agreements under Business in App Store Connect.
   - (2) Or sign without xcodebuild's login: create the distribution certificate and the App Store profiles through the REST API, which works, and archive with manual signing.
+- **The archive step's arguments were checked and are right:** an absolute key path, the file written with a final newline (the API accepts the same file), the Key ID and Issuer ID not swapped, `-allowProvisioningUpdates` present.
+- **Way (2) is ready:** `.github/workflows/testflight-api.yml` (dispatch only) and `tools/asc-signing.py`.
+  - Mode `check` reads the account and creates nothing.
+  - Mode `upload` does the following:
+    1. Makes the certificate's private key inside the run.
+    2. Creates one Apple Distribution certificate. It stops rather than revoke anything if the team has 3 already.
+    3. Creates one App Store profile per bundle ID. The ids are written to `created.json` at once.
+    4. Imports the certificate into a temporary keychain.
+    5. Archives with manual signing, through `PROVISIONING_PROFILE_SPECIFIER: $(AM_APP_PROFILE)` and `$(AM_WIDGET_PROFILE)` in project.yml, which are empty in every other build.
+    6. Exports, and uploads with `altool` and the API key.
+    7. Always, even after a failure: deletes those profiles, revokes that certificate, and deletes the keychain.
+  - Never dispatched in `upload` mode.
+- **Check run 48809953908 found what the owner must register first (in the developer portal, Certificates, Identifiers & Profiles):**
+  - `org.artificial-minds.app` (id X4F2W5BKSX) has only In-App Purchase. It needs App Groups, with `group.org.artificial-minds.shared` assigned, and Associated Domains.
+  - `org.artificial-minds.app.widget` is not registered. It needs registering with App Groups and the same group.
+  - The App Group `group.org.artificial-minds.shared` must exist under Identifiers, App Groups.
