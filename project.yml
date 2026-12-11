@@ -52,6 +52,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.app
+        PROVISIONING_PROFILE_SPECIFIER: $(AM_APP_PROFILE)       # empty unless the API-signed TestFlight run sets it
         PRODUCT_NAME: ArtificialMinds
         TARGETED_DEVICE_FAMILY: "1,2"         # iPhone (the Duo included) and iPad; the Mac waits for 1.1
         SUPPORTS_MACCATALYST: NO
@@ -115,6 +116,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.app.widget
+        PROVISIONING_PROFILE_SPECIFIER: $(AM_WIDGET_PROFILE)    # as above
         PRODUCT_NAME: TodaysPictureWidget
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES

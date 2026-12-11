@@ -1,0 +1,155 @@
+# TestFlight with signing through the App Store Connect API (tools/asc-signing.py), for when xcodebuild's own login
+# to Apple refuses the key (NOTES.md, TestFlight attempts). Run by hand only.
+#   mode "check":  reads the account (bundle IDs, capabilities, certificates) and builds nothing. Creates nothing.
+#   mode "upload": creates one Apple Distribution certificate and one App Store profile per bundle ID, archives with
+#                  manual signing, exports, uploads, then deletes those profiles and revokes that certificate
+#                  (always, also on failure). It never touches a certificate or profile it did not create.
+# The certificate's private key is made in the run, lives only in a temporary keychain, and is never printed or kept.
+name: TestFlight (API signing)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check (creates nothing) or upload"
+        required: true
+        default: check
+        type: choice
+        options: [check, upload]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: TestFlight via API signing (${{ inputs.mode }})
+    runs-on: xcode-27
+    timeout-minutes: 75
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID_RAW: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID_RAW: ${{ secrets.ASC_ISSUER_ID }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+
+      - name: Write the API key to a private file
+        run: |
+          umask 077
+          W="$RUNNER_TEMP/asc"; mkdir -p "$W"
+          KID="$(printf '%s' "$ASC_KEY_ID_RAW" | tr -d '[:space:]')"
+          ISS="$(printf '%s' "$ASC_ISSUER_ID_RAW" | tr -d '[:space:]' | tr 'A-Z' 'a-z')"
+          echo "::add-mask::$KID"; echo "::add-mask::$ISS"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' > "$W/AuthKey_$KID.p8"
+          mkdir -p "$W/private_keys"; cp "$W/AuthKey_$KID.p8" "$W/private_keys/"
+          { echo "ASC_KEY_PATH=$W/AuthKey_$KID.p8"; echo "ASC_KEY_ID=$KID"; echo "ASC_ISSUER_ID=$ISS"; echo "SIGN_DIR=$W/signing"; } >> "$GITHUB_ENV"
+
+      - name: Check the account (creates nothing)
+        run: python3 tools/asc-signing.py check "$ASC_KEY_PATH" "$SIGN_DIR"
+
+      - name: Create the certificate and profiles (ids only in the log)
+        if: inputs.mode == 'upload'
+        id: create
+        run: python3 tools/asc-signing.py create "$ASC_KEY_PATH" "$SIGN_DIR"
+
+      - name: Temporary keychain with the new certificate; profiles installed
+        if: inputs.mode == 'upload'
+        run: |
+          set -e
+          umask 077
+          KC="$RUNNER_TEMP/am-signing.keychain-db"
+          KP="$(openssl rand -hex 24)"; P12P="$(openssl rand -hex 24)"
+          echo "::add-mask::$KP"; echo "::add-mask::$P12P"
+          # LibreSSL's pkcs12 makes the older encryption the macOS keychain reads.
+          /usr/bin/openssl pkcs12 -export -inkey "$SIGN_DIR/key.pem" -in "$SIGN_DIR/cert.pem" -out "$SIGN_DIR/cert.p12" -passout "pass:$P12P"
+          rm -f "$SIGN_DIR/key.pem" "$SIGN_DIR/csr.pem"
+          security create-keychain -p "$KP" "$KC"
+          security set-keychain-settings -lut 7200 "$KC"
+          security unlock-keychain -p "$KP" "$KC"
+          curl -fsSL -o "$SIGN_DIR/wwdr.cer" https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer && security import "$SIGN_DIR/wwdr.cer" -k "$KC" -T /usr/bin/codesign || true
+          security import "$SIGN_DIR/cert.p12" -k "$KC" -P "$P12P" -T /usr/bin/codesign -T /usr/bin/security -T /usr/bin/productbuild
+          rm -f "$SIGN_DIR/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KP" "$KC" > /dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$KC" | sed -E 's/[0-9A-F]{40}/<sha1>/'
+          for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$dir"
+            for f in "$SIGN_DIR"/*.mobileprovision; do
+              U="$(security cms -D -i "$f" | plutil -extract UUID raw -o - -)"
+              cp "$f" "$dir/$U.mobileprovision"
+            done
+          done
+          echo "AM_KEYCHAIN=$KC" >> "$GITHUB_ENV"
+          echo "AM_APP_PROFILE=$(python3 -c 'import json,os;print(json.load(open(os.environ["SIGN_DIR"]+"/profiles.json"))["org.artificial-minds.app"])')" >> "$GITHUB_ENV"
+          echo "AM_WIDGET_PROFILE=$(python3 -c 'import json,os;print(json.load(open(os.environ["SIGN_DIR"]+"/profiles.json"))["org.artificial-minds.app.widget"])')" >> "$GITHUB_ENV"
+
+      - name: Generate the Xcode project
+        if: inputs.mode == 'upload'
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Archive (manual signing)
+        if: inputs.mode == 'upload'
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ArtificialMinds.xcarchive" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=R4UBQGZ5K9 CODE_SIGN_IDENTITY="Apple Distribution" \
+            OTHER_CODE_SIGN_FLAGS="--keychain $AM_KEYCHAIN" \
+            AM_APP_PROFILE="$AM_APP_PROFILE" AM_WIDGET_PROFILE="$AM_WIDGET_PROFILE" | tee archive.log | grep -E "error:|warning: .*sign|\*\* ARCHIVE" || true
+          grep -q "\*\* ARCHIVE SUCCEEDED" archive.log
+
+      - name: Export (manual signing)
+        if: inputs.mode == 'upload'
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportManual.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>teamID</key><string>R4UBQGZ5K9</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict>
+              <key>org.artificial-minds.app</key><string>$AM_APP_PROFILE</string>
+              <key>org.artificial-minds.app.widget</key><string>$AM_WIDGET_PROFILE</string>
+            </dict>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/ArtificialMinds.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportManual.plist" -exportPath "$RUNNER_TEMP/export" | tee export.log | grep -E "error:|\*\* EXPORT" || true
+          grep -q "\*\* EXPORT SUCCEEDED" export.log
+          ls "$RUNNER_TEMP/export"/*.ipa
+
+      - name: Upload to App Store Connect (API key)
+        if: inputs.mode == 'upload'
+        run: |
+          IPA="$(ls "$RUNNER_TEMP/export"/*.ipa | head -1)"
+          export API_PRIVATE_KEYS_DIR="$RUNNER_TEMP/asc/private_keys"
+          xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" --output-format normal
+          echo "Uploaded build $BUILD_NUMBER (version from project.yml). It appears in TestFlight after Apple's processing."
+
+      - name: Remove what this run created (profiles, certificate), the keychain and the key
+        if: always()
+        run: |
+          if [ -n "$ASC_KEY_PATH" ]; then python3 tools/asc-signing.py cleanup "$ASC_KEY_PATH" "$SIGN_DIR" || CLEANUP_FAILED=1; fi
+          [ -n "$AM_KEYCHAIN" ] && security delete-keychain "$AM_KEYCHAIN" || true
+          rm -rf "$RUNNER_TEMP/asc" "$HOME/Library/MobileDevice/Provisioning Profiles"/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"/*.mobileprovision
+          [ -z "$CLEANUP_FAILED" ]
