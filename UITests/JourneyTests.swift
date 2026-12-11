@@ -321,6 +321,31 @@ final class JourneyTests: XCTestCase {
         note("21-reader-ax3-trace", t.exists ? t.label : "no trace label")
     }
 
+    /// Testers A14, C-02, B-23: The Mirror Search drawn (not a blank page) after 8 s.
+    func testMirrorSearchDrawn() {
+        launch()
+        tab("Experiments").tap()
+        let row = button(containing: "The Mirror Search")
+        guard row.waitForExistence(timeout: 10) else { return XCTFail("no Mirror Search") }
+        row.tap()
+        sleep(8)
+        shot("22-mirror-search")
+    }
+
+    /// Tester C-19: the reader as the owner sees it, with no test switch (animations running).
+    func testReaderWithoutTestSwitch() {
+        let plain = XCUIApplication()
+        plain.launch()
+        XCTAssertTrue(plain.tabBars.buttons["Latest"].firstMatch.waitForExistence(timeout: 30) || plain.buttons["Latest"].firstMatch.exists)
+        let latest = plain.tabBars.buttons["Latest"].exists ? plain.tabBars.buttons["Latest"].firstMatch : plain.buttons["Latest"].firstMatch
+        latest.tap()
+        let row = plain.buttons.matching(NSPredicate(format: "label CONTAINS %@", "How Attention Works")).firstMatch
+        guard row.waitForExistence(timeout: 10) else { return XCTFail("no 6b row") }
+        row.tap()
+        sleep(9)
+        shot("23-reader-live")
+    }
+
     func testReaderSlow() {
         launch(["-uiTestingNetSlow"])
         // The mock's pair uses this essay: the mock keeps the newest three by itself, so they never look slow.

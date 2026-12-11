@@ -228,6 +228,18 @@ final class AppModel {
         }
     }
 
+    /// Where Back from the reader returns when it closes: the search with its query, or Settings (testers C-20, A19).
+    enum ReaderReturn { case none, search, settings }
+    @ObservationIgnored var readerReturn = ReaderReturn.none
+
+    /// The reading place as the reader reads, at most every 2 s, so a quit in the reader keeps it (tester C-22).
+    @ObservationIgnored private var lastPlaceWrite = Date.distantPast
+    func placesChanged() {
+        guard Date().timeIntervalSince(lastPlaceWrite) > 2 else { return }
+        lastPlaceWrite = Date()
+        saveState()
+    }
+
     func saveState() {
         UserDefaults.standard.set(textStep, forKey: "textStep")
         if let d = try? JSONEncoder().encode(places) { try? d.write(to: AppPaths.places, options: .atomic) }

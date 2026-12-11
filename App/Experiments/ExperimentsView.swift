@@ -73,7 +73,7 @@ struct ExperimentScreen: View {
                                         }
                                     })
                             .id(attempt)
-                            .opacity(state == .shown ? 1 : 0)
+                            .opacity(state == .shown ? 1 : 0.011)
                         switch state {
                         case .slow: ProgressView().progressViewStyle(.circular).tint(Theme.ink)
                         case .failed:

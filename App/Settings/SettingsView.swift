@@ -58,7 +58,7 @@ struct SettingsView: View {
                     }
 
                     NavRow(title: "About Artificial Minds") {   // the mock's words
-                        model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
+                        model.readerReturn = .settings; model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
                     .padding(.top, 8)
                     switch Provisional.messageRoute {
@@ -72,7 +72,7 @@ struct SettingsView: View {
                             .buttonStyle(.plain)
                     }
                     NavRow(title: Words.privacyPolicy) {
-                        model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
+                        model.readerReturn = .settings; model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
                     }
                 }
                 .padding(.horizontal, CGFloat(Layout.side))

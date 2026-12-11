@@ -226,6 +226,7 @@
         break;
       case 'text': {
         var p = currentPlace();
+        jumpUntil = Date.now() + 900;   /* the text growing is not the reader scrolling: the bars stay (tester A13) */
         setRoot(m.factor || 1);
         if (p) applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
         break;

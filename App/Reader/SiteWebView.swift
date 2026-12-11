@@ -248,6 +248,9 @@ struct SiteWebView: UIViewRepresentable {
                 if UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning { return }
                 // At the top of the page the bars always show (tester B-04).
                 if let dir = body["dir"] as? String { parent.onEvent(.bars(up: dir == "up" || (body["top"] as? Bool ?? false))) }
+                // A tap on the page (not a link or picture) brings the bars back, so a reader always finds Back, also
+                // over a pop-up that stops the page from scrolling (tester C-23).
+                else if body["tap"] as? Bool == true { parent.onEvent(.bars(up: true)) }
             case "note":
                 let items = (body["items"] as? [String] ?? []).joined(separator: "\n\n")
                 parent.onEvent(.note(text: String(items.prefix(4000))))
@@ -364,6 +367,17 @@ struct SiteWebView: UIViewRepresentable {
                 }
             }
             parent.onEvent(.loaded)
+            // A page loaded while its view was barely visible can stay unpainted until it scrolls (testers A14, C-19:
+            // a blank page, its buttons in place): nudge WebKit to draw, twice.
+            for delay in [0.3, 1.2] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak webView] in
+                    guard let sv = webView?.scrollView else { return }
+                    let o = sv.contentOffset
+                    sv.setContentOffset(CGPoint(x: o.x, y: o.y + 1), animated: false)
+                    sv.setContentOffset(o, animated: false)
+                    webView?.setNeedsLayout()
+                }
+            }
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {

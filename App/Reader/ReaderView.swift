@@ -134,7 +134,7 @@ struct ReaderView: View {
                     .id(attempt)
                     // Only top and bottom: on the iPhone Duo closed, and any phone on its side, the status bar and
                     // the controls stand on a side edge, and no line of the essay may run under them (sitting 4).
-                    .opacity(pageLoaded ? 1 : 0)
+                    .opacity(pageLoaded ? 1 : 0.011)   // never quite 0: WebKit may stop drawing an invisible view (testers A14, C-19)
                     .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { webWidth = $0 }
                     .overlay(alignment: .topLeading) {
                         if !coverGone {
@@ -400,6 +400,7 @@ struct ReaderView: View {
         case .place(let p):
             progress = p.progress
             model.places.save(p)
+            model.placesChanged()
         case .bars(let up):
             model.trace("bars \(up ? "up" : "down") side=\(sideBars ? "yes" : "no") size=\(Int(screenSize.width))x\(Int(screenSize.height))")
             guard !sideBars && !systemSideBars else { return }
@@ -416,7 +417,15 @@ struct ReaderView: View {
 
     private func back() {
         model.saveState()
-        if model.readerPath.count > 1 { model.readerPath.removeLast() } else { model.readerPath = []; dismiss() }
+        if model.readerPath.count > 1 { model.readerPath.removeLast(); return }
+        let back = model.readerReturn
+        model.readerReturn = .none
+        model.readerPath = []; dismiss()
+        guard back != .none else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(450))
+            if back == .search { model.showSearch = true } else { model.showSettings = true }
+        }
     }
 }
 

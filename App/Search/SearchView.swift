@@ -208,11 +208,13 @@ struct SearchView: View {
     }
 
     private func openPage(_ page: SearchPage, fragment: String?) {
+        model.readerReturn = .search
         dismiss()
         model.open(page.url)
     }
 
     private func openPage(_ page: SearchPage, line: SearchLine) {
+        model.readerReturn = .search
         dismiss()
         guard var c = URLComponents(url: page.url, resolvingAgainstBaseURL: true) else { return }
         // The website's link is already percent-encoded: set it as such, or "%20" becomes "%2520" (sitting 8).
