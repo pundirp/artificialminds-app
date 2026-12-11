@@ -109,7 +109,11 @@ struct PictureViewer: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
-        .onChange(of: current) { _, _ in showNote = false }
+        .onChange(of: current) { _, id in
+            showNote = false
+            // The gallery comes back at this picture's row, after the viewer closes or after a quit (C-21).
+            LastPlace.save(id, LastPlace.galleryPicture)
+        }
     }
 
     /// The title row, then the space below it that holds the arrows and the place line, or the note.

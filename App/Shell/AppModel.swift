@@ -310,7 +310,7 @@ struct BackToTop: Equatable {
 /// gallery's top row. The reader's own place is the reader's. An open picture is not reopened: the viewer covers the
 /// whole screen, and coming back to the gallery at that picture's row is the calmer return.
 enum LastPlace {
-    static let tab = "lastTab", homeTop = "lastHomeTop", homeOpen = "lastHomeOpen", galleryRow = "lastGalleryRow"
+    static let tab = "lastTab", homeTop = "lastHomeTop", homeOpen = "lastHomeOpen", galleryRow = "lastGalleryRow", galleryPicture = "lastGalleryPicture"
     /// Under UI tests every launch starts on Home at its top, unless the test asks for the return.
     static var enabled: Bool { !AppModel.uiTesting || TestSwitch.restore }
     static func save(_ value: String?, _ key: String) {

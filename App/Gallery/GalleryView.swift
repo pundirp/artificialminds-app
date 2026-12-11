@@ -18,6 +18,12 @@ struct GalleryView: View {
         GeometryReader { g in
             let side = CGFloat(Layout.side)
             let inner = max(100, g.size.width.rounded() - side * 2)
+            let rows = GalleryGrid.rows(pictures, width: Double(inner), gap: 10)
+            // The row that holds a picture: the viewer's last picture is where the gallery comes back to (C-21).
+            let rowOf: (String?) -> String? = { id in
+                guard let id, let k = rows.firstIndex(where: { $0.pictureIDs.contains(id) }) else { return nil }
+                return "row-\(k)"
+            }
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -36,7 +42,7 @@ struct GalleryView: View {
                     }
                     .padding(.top, 28)
                     LazyVStack(alignment: .leading, spacing: 10) {
-                        ForEach(Array(GalleryGrid.rows(pictures, width: Double(inner), gap: 10).enumerated()), id: \.offset) { k, row in
+                        ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
                             HStack(alignment: .top, spacing: 10) {
                                 ForEach(row.pictureIDs, id: \.self) { id in
                                     if let p = byID[id] {
@@ -61,11 +67,15 @@ struct GalleryView: View {
             .scrollPosition(id: Binding(get: { topRow }, set: { topRow = $0; LastPlace.save($0, LastPlace.galleryRow) }), anchor: .top)
             .onAppear {
                 // Back at the row the reader left (C-21); the first row is the top anyway.
-                if !restored, let r = LastPlace.read(LastPlace.galleryRow), r != "row-0" {
+                if !restored, let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? LastPlace.read(LastPlace.galleryRow), r != "row-0" {
                     restored = true
                     DispatchQueue.main.async { proxy.scrollTo(r, anchor: .top) }
                 }
                 restored = true
+            }
+            .onChange(of: model.presentedPicture == nil) { _, closed in
+                // Back from the viewer at the row of the picture last shown, which may not be the one first tapped.
+                if closed, let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) { proxy.scrollTo(r, anchor: .center) }
             }
             .onChange(of: model.backToTop) { _, r in
                 if r.tab == .gallery { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }

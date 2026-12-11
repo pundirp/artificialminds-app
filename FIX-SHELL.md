@@ -49,7 +49,7 @@ eec5786 (shell, lists, settings, search, AMCore), af48ba4 (tests, workflow); lat
 | A22 | yes | "1.0 MB." broke between number and unit. | FIXED: a no-break space in `Words.megabytes`. The draft and developer-sounding strings in Settings are listed for Pundir below; no word changed. | 9ae7a92 |
 | A21 | yes | The list scrolled under a field with no backdrop. | FIXED: the field and its note sit on paper above the list, which is clipped. | 9ae7a92 |
 | A23 | yes | The sheet's content ran the full width. | FIXED: search's content in a column of at most 720 pt, centred. | 9ae7a92 |
-| C-21 | yes | Nothing saved the tab or places across a quit. | FIXED: the tab, Home's top band and open card, and the gallery's top row come back after a quit (UserDefaults; under UI tests only with `-uiTestingRestore`). An open picture is NOT reopened: the viewer covers the screen, so the app returns to the gallery at that picture's row. Latest and Experiments come back to their tab at the top (short lists). Tested by quit and relaunch. | 9ae7a92 |
+| C-21 | yes | Nothing saved the tab or places across a quit. | FIXED: the tab, Home's top band and open card, and the gallery's top row come back after a quit (UserDefaults; under UI tests only with `-uiTestingRestore`). An open picture is NOT reopened (agreed with the first engineer: no reader or viewer reopens at launch): the app returns to the Gallery at the row of the picture last shown, and closing the viewer also leaves the gallery at that row. Latest and Experiments come back to their tab at the top (short lists). Tested by quit and relaunch. | 9ae7a92 |
 
 ## NEW STRINGS, need Pundir
 - "Saved to Photos" (viewer, after a save)
