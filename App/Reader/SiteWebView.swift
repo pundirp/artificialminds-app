@@ -253,6 +253,9 @@ struct SiteWebView: UIViewRepresentable {
                     guard let a = v as? [Double], a.count == 4 else { return nil }
                     return CGRect(x: a[0], y: a[1], width: a[2], height: a[3])
                 }
+                if let lines = body["lines"] as? [Double], !lines.isEmpty {
+                    parent.model.trace("page title lines: " + lines.map { String(format: "%.1f", $0) }.joined(separator: ", "))
+                }
                 if let t = body["top"] as? Double {
                     let y = web?.convert(CGPoint.zero, to: nil).y ?? -1
                     parent.model.trace("head: page top \(Int(t)), scroll \(Int(body["sy"] as? Double ?? 0)), web view at \(Int(y))")

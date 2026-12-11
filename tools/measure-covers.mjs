@@ -14,7 +14,7 @@ const chrome = swift.split('static let chromeCSS = """')[1].split('"""')[0];
 const js = fs.readFileSync('Contract/reader.js', 'utf8');
 const tidy = js.split('/* am-top-begin */')[1].split('/* am-top-end */')[0];
 const old = JSON.parse(fs.readFileSync('Starter/covers.json', 'utf8'));
-const WIDTHS = [320, 375, 382, 390, 393, 402, 414, 430, 440, 600, 744, 768, 810, 820, 834, 1024, 1180];
+const WIDTHS = [320, 322, 330, 340, 350, 360, 375, 382, 390, 393, 402, 414, 430, 440, 560, 574, 588, 600, 744, 768, 810, 820, 834, 1024, 1180];   // 574: the iPad at 820 beside its Contents column
 const br = await webkit.launch();
 const pages = {};
 for (const url of Object.keys(old.pages)) {
@@ -31,24 +31,28 @@ for (const url of Object.keys(old.pages)) {
     const m = await p.evaluate(() => {
       const hs = [...document.querySelectorAll('h1')].filter(h => h.getBoundingClientRect().height > 0 && !h.closest('nav'));
       const h = hs[0]; if (!h) return null;
-      const r = h.getBoundingClientRect(), cs = getComputedStyle(h);
+      const b = h.getBoundingClientRect(), cs = getComputedStyle(h);
+      const pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0;
+      const r = { left: b.left + pl, top: b.top + pt, width: h.clientWidth - pl - (parseFloat(cs.paddingRight) || 0),
+                  height: h.clientHeight - pt - (parseFloat(cs.paddingBottom) || 0) };   /* the content box */
       const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.1;
+      const ls = parseFloat(cs.letterSpacing) || 0, al = /center/.test(cs.textAlign) ? 'c' : 'l';
       let pic = null, src = null;
       for (const img of document.querySelectorAll('header img, .hero img, figure img, img')) {
         const b = img.getBoundingClientRect();
-        if (b.width >= 120 && (img.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) { pic = b; src = img.currentSrc || img.src; break; }
+        if (b.width >= 120 && (img.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) { pic = b; src = [img.currentSrc, img.src].find(u => /^https?:/.test(u || '')) || null; break; }
       }
       const y = window.scrollY;
       return { t: h.textContent.replace(/\s+/g, ' ').trim(),
                ti: [[r.left, r.top + y, r.width, r.height, parseFloat(cs.fontSize), lh]],
-               p: pic ? [pic.left, pic.top + y, pic.width, pic.height] : null, src };
+               p: pic ? [pic.left, pic.top + y, pic.width, pic.height] : null, src, ls, al };
     });
     if (!m) continue;
     title = title || m.t;
     const r1 = v => Math.round(v * 10) / 10;
-    at.push({ fw: w, ti: m.ti.map(a => a.map(r1)), p: m.p ? m.p.map(r1) : null, src: m.src });
+    at.push({ fw: w, ti: m.ti.map(a => a.map(r1)), p: m.p ? m.p.map(r1) : null, src: m.src, ls: Math.round(m.ls * 100) / 100, al: m.al });
   }
-  pages[url] = { title: old.pages[url].title || title, at };
+  pages[url] = { title: title || old.pages[url].title, at };   // the page's own words, as its h1 has them
   console.log(url.replace('https://artificial-minds.org/', ''), at.length, at.find(a => a.fw === 402)?.p?.[1], at.find(a => a.fw === 402)?.ti?.[0]?.[1]);
   await p.close();
 }

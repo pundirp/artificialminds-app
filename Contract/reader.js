@@ -57,6 +57,8 @@
     s.setProperty('--am-side', (i.side || 0) + 'px');
     if (i.side > 0) document.documentElement.setAttribute('data-am-side', ''); else document.documentElement.removeAttribute('data-am-side');
     readingLine = (i.top || 0) + 16;
+    /* the bars' inset can arrive after the page said where its title is (the Duo, sitting 9): say it again */
+    if (headSent) requestAnimationFrame(function () { requestAnimationFrame(postHead); });
   }
 
   /* ------------------------------------------------------------ where the reader is */
@@ -304,6 +306,22 @@
     if (!r.width || !r.height) return null;
     return [r.left + scrollX, r.top + scrollY, r.width, r.height];
   }
+  /* the title's content box: the cover sets its lines inside it (covers.json measures the same box) */
+  function contentBox(el) {
+    var b = box(el); if (!b) return null;
+    var cs = getComputedStyle(el), pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0;
+    return [b[0] + pl, b[1] + pt, el.clientWidth - pl - (parseFloat(cs.paddingRight) || 0), el.clientHeight - pt - (parseFloat(cs.paddingBottom) || 0)];
+  }
+  /* the top of each line of the title's text, in page coordinates (for the trace of the seam) */
+  function lineTops(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var out = [], rs = r.getClientRects();
+    for (var i = 0; i < rs.length; i++) {
+      var t = Math.round((rs[i].top + scrollY) * 10) / 10;
+      if (rs[i].width > 1 && (!out.length || Math.abs(t - out[out.length - 1]) > 4)) out.push(t);
+    }
+    return out;
+  }
   function postHead() {
     var h = null, hs = document.querySelectorAll('h1');
     for (var i = 0; i < hs.length && !h; i++) if (hs[i].getBoundingClientRect().height > 0) h = hs[i];
@@ -315,7 +333,7 @@
         if (r.width >= 120 && (imgs[j].compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) pic = imgs[j];
       }
     }
-    post('head', { title: box(h), picture: box(pic), top: parseFloat(getComputedStyle(document.body, '::before').height) || 0, sy: scrollY });
+    post('head', { title: contentBox(h), picture: box(pic), lines: h ? lineTops(h) : [], top: parseFloat(getComputedStyle(document.body, '::before').height) || 0, sy: scrollY });
   }
   var headSent = false;
   function headOnce() { if (headSent) return; headSent = true; postHead(); }

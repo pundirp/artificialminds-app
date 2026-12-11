@@ -13,6 +13,10 @@ public struct CoverPlan: Sendable, Equatable {
         public var box: Box
         public var fontSize: Double
         public var lineHeight: Double
+        /// CSS letter-spacing in points, and whether the title is centred (sitting 10: the cover sets the title
+        /// with the page's own type, so nothing moves at the hand-over).
+        public var letterSpacing: Double = 0
+        public var centered: Bool = false
     }
     public struct Placement: Sendable, Equatable {
         public var title: [TitlePart]
@@ -39,7 +43,8 @@ public struct CoverPlan: Sendable, Equatable {
                     guard let r = t as? [Any] else { return nil }
                     let n = r.compactMap(HomeArt.num)
                     guard n.count == 6 else { return nil }
-                    return TitlePart(box: Box(x: n[0], y: n[1], w: n[2], h: n[3]), fontSize: n[4], lineHeight: n[5])
+                    return TitlePart(box: Box(x: n[0], y: n[1], w: n[2], h: n[3]), fontSize: n[4], lineHeight: n[5],
+                                     letterSpacing: HomeArt.num(a["ls"]) ?? 0, centered: (a["al"] as? String) == "c")
                 }
                 let p = HomeArt.box(a["p"]).map { Box(x: $0[0], y: $0[1], w: $0[2], h: $0[3]) }
                 samples.append(Sample(fw: fw, placement: Placement(title: title, picture: p,
@@ -65,7 +70,8 @@ public struct CoverPlan: Sendable, Equatable {
         func mix(_ x: Double, _ y: Double) -> Double { x + (y - x) * f }
         func mixBox(_ p: Box, _ q: Box) -> Box { Box(x: mix(p.x, q.x), y: mix(p.y, q.y), w: mix(p.w, q.w), h: mix(p.h, q.h)) }
         let title = zip(a.placement.title, b.placement.title).map { p, q in
-            TitlePart(box: mixBox(p.box, q.box), fontSize: mix(p.fontSize, q.fontSize), lineHeight: mix(p.lineHeight, q.lineHeight))
+            TitlePart(box: mixBox(p.box, q.box), fontSize: mix(p.fontSize, q.fontSize), lineHeight: mix(p.lineHeight, q.lineHeight),
+                      letterSpacing: mix(p.letterSpacing, q.letterSpacing), centered: (f < 0.5 ? p : q).centered)
         }
         let pic = a.placement.picture.flatMap { p in b.placement.picture.map { mixBox(p, $0) } }
         return Placement(title: title, picture: pic, pictureURL: (f < 0.5 ? a : b).placement.pictureURL)

@@ -223,18 +223,19 @@ struct ReaderView: View {
 
     /// The boxes the cover draws in, in the web view's points: where the page set them once it says so (`landed`),
     /// else where the mock measured the page sets them (Starter/covers.json), else a plain column.
-    private func coverBoxes(width: CGFloat) -> (title: CGRect, fontSize: CGFloat, lineHeight: CGFloat, picture: CGRect?, pictureURL: URL?) {
+    private func coverBoxes(width: CGFloat) -> (title: CGRect, fontSize: CGFloat, lineHeight: CGFloat, picture: CGRect?, pictureURL: URL?,
+                                               tracking: CGFloat, centered: Bool) {
         let top = barTop
         let plan = pageURL.flatMap { model.coverPlan.placement(for: $0, width: Double(width)) }
         var title = CGRect(x: 16, y: top + 16, width: width - 32, height: 80)
-        var fs: CGFloat = 34, lh: CGFloat = 38
+        var fs: CGFloat = 34, lh: CGFloat = 38, ls: CGFloat = 0, centered = false
         var pic: CGRect?
         var picURL = piece?.listPicture?.url
         if let plan, let t = plan.title.first {
             let all = plan.title.map(\.box)
             let minY = all.map(\.y).min()!, maxY = all.map { $0.y + $0.h }.max()!
             title = CGRect(x: t.box.x, y: minY + top, width: t.box.w, height: maxY - minY)
-            fs = t.fontSize; lh = max(t.lineHeight, t.fontSize)
+            fs = t.fontSize; lh = t.lineHeight > 0 ? t.lineHeight : fs * 1.08; ls = t.letterSpacing; centered = t.centered
             pic = plan.picture.map { CGRect(x: $0.x, y: $0.y + top, width: $0.w, height: $0.h) }
             picURL = plan.pictureURL ?? picURL
         } else if let lp = piece?.listPicture {
@@ -246,7 +247,7 @@ struct ReaderView: View {
             if let t = head.title { title = CGRect(x: t.minX, y: t.minY, width: t.width, height: t.height) }
             if let p = head.picture { pic = p }
         }
-        return (title, fs, lh, pic, picURL)
+        return (title, fs, lh, pic, picURL, ls, centered)
     }
 
     private func cover(width: CGFloat) -> some View {
@@ -262,12 +263,10 @@ struct ReaderView: View {
             // real height (sitting 8: on the Duo a three-line title ran into "This did not load.").
             VStack(alignment: .leading, spacing: 28) {
                 if let piece {
-                    // The page sets its title with text-wrap: balance; the cover balances its lines the same way.
-                    Text(piece.title)
-                        .font(Theme.serif(b.fontSize, relativeTo: .largeTitle).leading(.tight))
-                        .foregroundStyle(Theme.ink)
-                        .frame(width: balancedWidth(piece.title, fontSize: b.fontSize, box: b.title.width), alignment: .topLeading)
-                        .fixedSize(horizontal: false, vertical: true)
+                    // Set as the page sets it: its size, line height, letter spacing and balanced lines (sitting 10).
+                    CoverTitle(text: pageURL.flatMap { model.coverPlan.title(for: $0) } ?? piece.title, size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking,
+                               width: b.title.width, centered: b.centered)
+                        .frame(width: b.title.width, alignment: b.centered ? .center : .leading)
                 }
                 VStack(spacing: 16) {
                     switch machine.state {
@@ -350,6 +349,16 @@ struct ReaderView: View {
             if AppModel.uiTesting, let t {
                 let predicted = coverBoxes(width: webWidth).title
                 model.trace(String(format: "seam: title predicted %.1f,%.1f, page %.1f,%.1f", predicted.minX, predicted.minY, t.minX, t.minY))
+                // Where the cover's lines of text start (the top of their glyph box), to set beside the page's.
+                let b = coverBoxes(width: webWidth)
+                let ct = CoverTitle(text: pageURL.flatMap { model.coverPlan.title(for: $0) } ?? piece?.title ?? "",
+                                    size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking, width: b.title.width, centered: b.centered)
+                let f = CoverTitle.font(b.fontSize)
+                let tops = (0..<ct.lines(at: ct.balancedWidth)).map { i in
+                    b.title.minY + CGFloat(i) * b.lineHeight + (b.lineHeight - (f.ascender - f.descender)) / 2
+                }
+                model.trace("cover title lines: " + tops.map { String(format: "%.1f", Double($0)) }.joined(separator: ", ")
+                            + String(format: " (size %.1f, line %.1f, width %.0f)", Double(b.fontSize), Double(b.lineHeight), Double(webWidth)))
             }
             if pageLoaded { handOver() }
         case .failed(let err): machine.failed(ReaderFailure.from(err, online: model.online))
