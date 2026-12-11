@@ -35,6 +35,7 @@ struct ReaderView: View {
     @State private var showContents = false
     /// iPad: Contents stands as a column at the left, open from the start, as in the mock (sitting 9).
     @State private var columnOpen = true
+    @State private var outerWidth: CGFloat = 0
     @Environment(\.horizontalSizeClass) private var hSize
     @State private var attempt = 0
     @State private var jump: ReaderJump?
@@ -68,10 +69,10 @@ struct ReaderView: View {
     /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
     private var hasContents: Bool { !contents.chapters.isEmpty || !contents.appendix.isEmpty }
     private var columnFits: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad && hSize == .regular && screenSize.width >= 700 && hasContents
+        UIDevice.current.userInterfaceIdiom == .pad && hSize == .regular && outerWidth >= 700 && hasContents
     }
     /// The mock's width: 30 percent of the window, from 240 to 320 points.
-    private var columnWidth: CGFloat { max(240, min(320, screenSize.width * 0.3)) }
+    private var columnWidth: CGFloat { max(240, min(320, outerWidth * 0.3)) }
 
     var body: some View {
         // The iPad's column is a leading safe-area inset, so the reader's own layout (its stack's top, the bar's
@@ -89,6 +90,11 @@ struct ReaderView: View {
                     .overlay(alignment: .trailing) { Rectangle().fill(Theme.hair).frame(width: 1) }
                     .transition(.move(edge: .leading))
                 }
+            }
+            // Measured outside the inset, so the column's own width never feeds back into whether it fits (run
+            // 48735622610: measured inside, the column shrank the width below 700, closed, and opened again, for ever).
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
+                if abs(w - outerWidth) > 0.5 { outerWidth = w }
             }
     }
 
