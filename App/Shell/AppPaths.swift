@@ -7,11 +7,11 @@ enum AppPaths {
     static let appGroup = "group.org.artificial-minds.shared"
 
     /// UI tests only: `-uiTestingFirstLaunch` is a first launch of a build with nothing bundled, in an empty folder.
-    static let firstLaunch = ProcessInfo.processInfo.arguments.contains("-uiTestingFirstLaunch")
+    static let firstLaunch = TestSwitch.firstLaunch
     static let firstLaunchFolder = FileManager.default.temporaryDirectory.appendingPathComponent("first-launch-\(UUID().uuidString)")
 
     /// UI tests only: `-uiTestingFreshFolder` is a first launch with the bundle as shipped, in an empty folder.
-    static let freshFolder = ProcessInfo.processInfo.arguments.contains("-uiTestingFreshFolder")
+    static let freshFolder = TestSwitch.freshFolder
 
     static var container: URL {
         if firstLaunch || freshFolder { return firstLaunchFolder }

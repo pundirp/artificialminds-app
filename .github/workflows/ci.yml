@@ -144,6 +144,10 @@ jobs:
             -derivedDataPath "$DERIVED-release" \
             CODE_SIGNING_ALLOWED=NO | tee release-build.log | grep -E "error:|warning: |\*\* BUILD" || true
           grep -q "\*\* BUILD SUCCEEDED" release-build.log || { echo "::error::The Release build for a device failed: the TestFlight archive would fail too."; exit 1; }
+          # No test switch in a Release build (audit 23): their names must not be in the binary.
+          BIN="$DERIVED-release/Build/Products/Release-iphoneos/ArtificialMinds.app/ArtificialMinds"
+          if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
+          echo "Release binary holds no test switch."
 
       - name: Export screenshots
         if: always()

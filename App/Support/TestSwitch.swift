@@ -1,0 +1,24 @@
+import Foundation
+
+/// The UI tests' launch switches. They exist in Debug builds only: a Release build (TestFlight, the App Store) holds
+/// none of their names and every switch is off (App Review audit, item 23; sitting 9).
+enum TestSwitch {
+#if DEBUG
+    private static func has(_ name: String) -> Bool { ProcessInfo.processInfo.arguments.contains(name) }
+    static let uiTesting = has("-uiTesting")
+    static let offline = has("-uiTestingOffline")
+    static let netSlow = has("-uiTestingNetSlow")
+    static let netFail = has("-uiTestingNetFail")
+    static let widgets = has("-uiTestingWidgets")
+    static let firstLaunch = has("-uiTestingFirstLaunch")
+    static let freshFolder = has("-uiTestingFreshFolder")
+#else
+    static let uiTesting = false
+    static let offline = false
+    static let netSlow = false
+    static let netFail = false
+    static let widgets = false
+    static let firstLaunch = false
+    static let freshFolder = false
+#endif
+}

@@ -36,7 +36,7 @@ final class AppModel {
 
     /// UI tests only (launch argument `-uiTesting`): what the reader's web view did, shown in a
     /// hidden label the tests read, because CI has no other window into WebKit (sitting 2).
-    static let uiTesting = ProcessInfo.processInfo.arguments.contains("-uiTesting")
+    static let uiTesting = TestSwitch.uiTesting
     private(set) var readerTrace: [String] = []
     func trace(_ line: String) {
         guard Self.uiTesting else { return }
@@ -53,7 +53,7 @@ final class AppModel {
     @ObservationIgnored let fetcher: Fetcher?
     @ObservationIgnored let sync: IndexSync
     @ObservationIgnored let client: any HTTPClient
-    static let noNetwork = ProcessInfo.processInfo.arguments.contains("-uiTestingOffline")
+    static let noNetwork = TestSwitch.offline
     @ObservationIgnored private let monitor = NWPathMonitor()
     @ObservationIgnored private var keeping: Task<Void, Never>?
     @ObservationIgnored let spotlight = SpotlightIndexer()
@@ -80,7 +80,7 @@ final class AppModel {
         if let d = try? Data(contentsOf: AppPaths.places), let p = try? JSONDecoder().decode(PlaceBook.self, from: d) {
             places = p
         }
-        if ProcessInfo.processInfo.arguments.contains("-uiTestingOffline") { online = false }
+        if TestSwitch.offline { online = false }
     }
 
     // MARK: Start and refresh
@@ -99,7 +99,7 @@ final class AppModel {
             let constrained = path.isConstrained
             Task { @MainActor in
                 guard let self else { return }
-                if ProcessInfo.processInfo.arguments.contains("-uiTestingOffline") { return }
+                if TestSwitch.offline { return }
                 let cameBack = ok && !self.online
                 self.online = ok
                 self.lowData = constrained
@@ -116,7 +116,7 @@ final class AppModel {
     }
 
     func refresh(force: Bool) async {
-        guard !ProcessInfo.processInfo.arguments.contains("-uiTestingOffline") else { return }
+        guard !TestSwitch.offline else { return }
         let outcome = await sync.refresh(force: force)
         switch outcome {
         case .updated:

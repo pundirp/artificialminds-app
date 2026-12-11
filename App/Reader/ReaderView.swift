@@ -33,6 +33,10 @@ struct ReaderView: View {
     @State private var progress: Double = 0
     @State private var note: String?
     @State private var showContents = false
+    /// iPad: Contents stands as a column at the left, open from the start, as in the mock (sitting 9).
+    @State private var columnOpen = true
+    @State private var fullWidth: CGFloat = 0
+    @Environment(\.horizontalSizeClass) private var hSize
     @State private var attempt = 0
     @State private var jump: ReaderJump?
     /// The hand-over from the cover to the page (mock round 9, "The seam"): the page is drawn under the cover once
@@ -62,7 +66,32 @@ struct ReaderView: View {
     var piece: Piece? { target.pieceID.flatMap { model.piece($0) } }
     var pageURL: URL? { piece?.url ?? target.url }
 
+    /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
+    private var hasContents: Bool { !contents.chapters.isEmpty || !contents.appendix.isEmpty }
+    private var columnFits: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad && hSize == .regular && fullWidth >= 700 && hasContents
+    }
+    /// The mock's width: 30 percent of the window, from 240 to 320 points.
+    private var columnWidth: CGFloat { max(240, min(320, fullWidth * 0.3)) }
+
     var body: some View {
+        HStack(spacing: 0) {
+            if columnFits && columnOpen {
+                ContentsSheet(chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                    withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
+                }) { id in
+                    jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
+                }
+                .frame(width: columnWidth)
+                .overlay(alignment: .trailing) { Rectangle().fill(Theme.hair).frame(width: 1) }
+                .transition(.move(edge: .leading))
+            }
+            readerStack
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { fullWidth = $0 }
+    }
+
+    private var readerStack: some View {
         ZStack(alignment: .top) {
             Theme.paper.ignoresSafeArea()
                 .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { e in
@@ -129,7 +158,9 @@ struct ReaderView: View {
             // bare icons, as the mock's do.
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
-                    Button { showContents = true } label: { Image(systemName: "list.bullet") }.accessibilityLabel(Words.contents)
+                    Button {
+                        if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } } else { showContents = true }
+                    } label: { Image(systemName: "list.bullet") }.accessibilityLabel(Words.contents)
                 }
                 if let url = pageURL, !target.withdrawn {
                     ShareLink(item: url) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel(Words.share)
@@ -348,6 +379,8 @@ struct ContentsEntry: Identifiable, Hashable {
 struct ContentsSheet: View {
     var chapters: [ContentsEntry]
     var appendix: [ContentsEntry]
+    /// The iPad's column closes itself; the sheet is dismissed.
+    var onClose: (() -> Void)? = nil
     var go: (String) -> Void
     @Environment(\.dismiss) private var dismiss
 
@@ -357,7 +390,7 @@ struct ContentsSheet: View {
                 Text(Words.contents).font(Theme.serif(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
-                Button { dismiss() } label: {
+                Button { if let onClose { onClose() } else { dismiss() } } label: {
                     Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
                         .frame(width: 36, height: 36)
                         .background(Circle().fill(Theme.tint))

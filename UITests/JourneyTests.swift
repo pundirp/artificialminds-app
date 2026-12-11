@@ -145,7 +145,8 @@ final class JourneyTests: XCTestCase {
         note("03-reader-trace-after-scroll", trace.exists ? trace.label : "no trace label")
         let contents = app.buttons["Contents"].firstMatch
         XCTAssertTrue(contents.waitForExistence(timeout: 5), "Contents button")
-        contents.tap()
+        // On the iPad, Contents already stands open as a column (sitting 9); elsewhere the button opens the sheet.
+        if !app.buttons["The arguments"].firstMatch.exists { contents.tap() }
         sleep(2)
         shot("03-reader-contents")
         let chapter = app.buttons["The arguments"].firstMatch

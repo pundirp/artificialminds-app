@@ -37,9 +37,8 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
             do {
                 // UI tests only: the mock's ?net=slow and ?net=fail, so the reader's slow and failed states can be
                 // seen (launch arguments -uiTestingNetSlow, -uiTestingNetFail).
-                let args = ProcessInfo.processInfo.arguments
-                if args.contains("-uiTestingNetSlow") { try await Task.sleep(for: .seconds(20)) }
-                if args.contains("-uiTestingNetFail") {
+                if TestSwitch.netSlow { try await Task.sleep(for: .seconds(20)) }
+                if TestSwitch.netFail {
                     try await Task.sleep(for: .milliseconds(700))
                     throw URLError(.cannotConnectToHost)
                 }
