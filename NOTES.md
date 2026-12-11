@@ -515,3 +515,29 @@ Scope from the owner, mid-sitting: version 1 is the ten projects, their pages an
 | Duo | The system rail with icons only | Provisional option A |
 
 Also: the stale `UIRequiresFullScreen` key is gone from the committed Info.plist, the two stray `stab-map-*.log` files are deleted, and the iPad's closed Home columns carry the button trait (audit 11).
+
+### Sitting 7: what a TestFlight build the owner can hold needs
+
+What the workflow does (`.github/workflows/testflight.yml`, run by hand only, untouched this sitting):
+1. It stops, before building, if any of the three secrets is missing.
+2. It generates the project, then archives Release for `generic/platform=iOS` with automatic signing through the API key. The build number is the run number; the version is `MARKETING_VERSION` 1.0 from `project.yml`.
+3. It exports with `ExportOptions.plist` (app-store-connect, upload, team R4UBQGZ5K9), which uploads to App Store Connect.
+4. It deletes the key.
+
+Needed from the owner:
+1. A **team** App Store Connect API key with the **Admin** role, as three repository secrets: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`. The steps are in sitting 4, "TestFlight lane".
+2. The app record in App Store Connect (bundle ID `org.artificial-minds.app`, name Artificial Minds), unless it exists.
+3. The final app icon (1024 by 1024, no transparency). The stand-in is the website's brain drawing on white.
+4. Then: Actions, TestFlight, Run workflow. The build appears in TestFlight after Apple's processing (internal testers need no review).
+
+Already in place:
+- `ITSAppUsesNonExemptEncryption` NO (export compliance).
+- `UILaunchScreen`: a plain white launch, which matches the app's first frame.
+- Version 1.0, with the build number from the run.
+- The privacy manifest.
+- The privacy policy URL is live.
+
+Not yet done:
+- The test switches (`-uiTesting…`) are not fenced with `#if DEBUG` (audit 23, low).
+- The workflow uploads `archive.log` and `export.log` as public artifacts (audit 25): read one before sharing the repository's runs widely.
+- No archive has ever been tried: the first run is also the first check of signing, the App Group and the widget's registration.
