@@ -1,2 +1,4 @@
 # name | size | anim | setup | class | minutes
-default||0|none|BlindATests|36
+ax5|UICTContentSizeCategoryAccessibilityXXXL|0|none|BlindAQuickTests|9
+anim||1|none|BlindAQuickTests|9
+a11y||0|a11y|BlindAQuickTests|12
