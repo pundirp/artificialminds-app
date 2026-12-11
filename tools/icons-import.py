@@ -4,8 +4,8 @@ byte for byte (no resampling here; the app draws them in boxes of a set point si
 Usage: icons-import.py <batch-1 dir> <batch-2 dir> <Assets.xcassets>"""
 import json, os, shutil, sys
 b1, b2, cat = sys.argv[1:4]
-want = {"home", "latest", "gallery", "experiments", "search", "settings", "share", "more-options", "contents", "close",
-        "about", "copy-link", "download", "back", "next", "chevron-left", "chevron-right", "chevron-down",
+want = {"home", "latest", "gallery", "experiments", "search", "settings", "share", "menu", "contents", "close",
+        "about", "copy-link", "download", "back", "next", "back-short", "chevron-left", "chevron-right", "chevron-down",
         "position-marker", "open-external", "retry", "done", "sidebar-show", "sidebar-hide"}
 folder = os.path.join(cat, "Icons"); os.makedirs(folder, exist_ok=True)
 json.dump({"info": {"author": "xcode", "version": 1}, "properties": {"provides-namespace": False}}, open(os.path.join(folder, "Contents.json"), "w"), indent=1)

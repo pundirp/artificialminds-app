@@ -125,16 +125,16 @@ struct OpenCardPanel: View {
                 Button {
                     model.go(.reader(pieceID: other.id, fragment: nil))
                 } label: {
-                    VStack(alignment: .leading, spacing: 4) {
+                    // The website's short card, as in its menu's Read next (sitting 13).
+                    VStack(alignment: .leading, spacing: 8) {
                         SmallCapsLabel(text: Words.alsoInProject)
-                        Text(other.title).font(Theme.serif(17).italic()).foregroundStyle(Theme.ink)
+                        ArticleCard(piece: other)
                     }
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .padding(.vertical, 10)
-                    .overlay(alignment: .top) { Rectangle().fill(Theme.hair).frame(height: 1) }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.plain)
-                .padding(.top, 14)
+                .accessibilityLabel(Text("\(Words.alsoInProject): \(other.title)"))
+                .padding(.top, 18)
             }
         }
     }

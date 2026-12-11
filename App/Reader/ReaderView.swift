@@ -159,7 +159,7 @@ struct ReaderView: View {
         .toolbar(barsShown ? .visible : .hidden, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                Button { back() } label: { InkIcon("am-back", size: 26) }
+                Button { back() } label: { InkIcon("am-back-short", size: 26) }
                     .accessibilityLabel(Words.back)
             }
             // Sitting 8: the system's capsules stay here. The mock's reader draws Back in one soft white pill and the
@@ -180,7 +180,7 @@ struct ReaderView: View {
                             Button("Smaller") { model.textStep = max(1.0, model.textStep - 0.05) }  // Draft words.
                         }
                         Button(Words.copyLink) { UIPasteboard.general.url = url }
-                    } label: { InkIcon("am-more-options", size: 26) }
+                    } label: { InkIcon("am-menu", size: 26) }
                     .accessibilityLabel(Text("More"))
                 }
             }

@@ -71,6 +71,12 @@ final class JourneyTests: XCTestCase {
             for i in 1...6 { shot(String(format: "13-opening-%02d", i)); usleep(120_000) }
             sleep(2)
             shot("01-home-open")
+            // "Also in this project", the website's short card (sitting 13), further down the open card.
+            app.swipeUp(velocity: .slow)
+            sleep(2)
+            shot("01-home-open-also")
+            app.swipeDown(velocity: .slow)
+            sleep(1)
             // Card 4's hand and card 6's lamp move while their card is open.
             let manor = button(containing: "Who Killed Aldous Finch")
             if manor.waitForExistence(timeout: 3) {

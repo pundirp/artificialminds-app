@@ -135,7 +135,7 @@ struct SiteWebView: UIViewRepresentable {
     /// website will add (w6 contract), so it keeps working when that is live. The companion line stays: it is a link
     /// to another piece, not chrome.
     static let chromeCSS = """
-    #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide { display: none !important; }
+    #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide, #share-panel, .sp-end { display: none !important; }
     html { scroll-padding-top: 70px; }
     form#msg > *, #e-form, #done { display: none !important; }
     form#msg::before { content: "To send a message, open Settings in the app and choose Send a message."; display: block; font-style: italic; color: #666666; }

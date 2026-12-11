@@ -4,50 +4,41 @@ import AMCore
 /// Experiments: the essay they come from, then each experiment with its number, title, line and sketch.
 struct ExperimentsView: View {
     @Environment(AppModel.self) private var model
+    @State private var columns = 2
 
     var body: some View {
         let groups = model.index.map(ExperimentList.groups) ?? []
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(groups.enumerated()), id: \.offset) { _, g in
+                    // The essay as the website's short card (its "From the essay" link), then the experiments as its
+                    // cards under "The five experiments" (sitting 13: the site's card look).
                     if let essay = g.essay {
-                        Button { model.go(.reader(pieceID: essay.id, fragment: nil)) } label: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    SmallCapsLabel(text: Words.fromTheEssay)
-                                    Text(essay.title).font(Theme.serif(19).italic()).foregroundStyle(Theme.ink)
-                                }
-                                Spacer()
-                                InkIcon("am-chevron-right", size: 18).foregroundStyle(Theme.grey)
-                            }
-                            .padding(.vertical, 14)
-                            .overlay(alignment: .bottom) { Rectangle().fill(Theme.ink).frame(height: 1) }
-                        }
-                        .buttonStyle(.plain)
+                        SmallCapsLabel(text: Words.fromTheEssay).padding(.top, 18).padding(.bottom, 8)
+                        Button { model.go(.reader(pieceID: essay.id, fragment: nil)) } label: { ArticleCard(piece: essay) }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("\(Words.fromTheEssay): \(essay.title)"))
                     }
-                    ForEach(Array(g.experiments.enumerated()), id: \.element.id) { i, e in
-                        if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
-                        Button { model.presentedExperiment = ExperimentTarget(pieceID: e.id) } label: {
-                            HStack(alignment: .top, spacing: 14) {
-                                Text("\(i + 1)").font(Theme.serif(21)).foregroundStyle(Theme.grey).frame(width: 22, alignment: .leading)
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(e.title).font(Theme.serif(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                                    if let line = e.subtitle { Text(line).font(Theme.serif(17)).foregroundStyle(Theme.inkSoft) }
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                if let sketch = e.card {
-                                    StoredImage(url: sketch.url, tint: Theme.paper, contentMode: .fit, alt: "")
-                                        .frame(width: 112, height: 84).accessibilityHidden(true)
-                                }
+                    SmallCapsLabel(text: g.experiments.count == 5 ? Words.fiveExperiments : Words.Tab.experiments)
+                        .padding(.top, 26).padding(.bottom, 8)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: columns),
+                              alignment: .leading, spacing: 10) {
+                        ForEach(Array(g.experiments.enumerated()), id: \.element.id) { i, e in
+                            Button { model.presentedExperiment = ExperimentTarget(pieceID: e.id) } label: {
+                                ExperimentCard(piece: e, number: i + 1)
                             }
-                            .padding(.vertical, 18)
-                            .contentShape(Rectangle())
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("\(i + 1). \(e.title)"))
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }
             .padding(.horizontal, Layout.side)
+            .padding(.bottom, 24)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
+                let c = w >= 900 ? 5 : w >= 600 ? 3 : 2
+                if c != columns { columns = c }
+            }
         }
     }
 }

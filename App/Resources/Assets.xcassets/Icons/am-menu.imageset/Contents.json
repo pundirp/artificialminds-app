@@ -1,17 +1,17 @@
 {
  "images": [
   {
-   "filename": "am-more-options-32.png",
+   "filename": "am-menu-32.png",
    "idiom": "universal",
    "scale": "1x"
   },
   {
-   "filename": "am-more-options-64.png",
+   "filename": "am-menu-64.png",
    "idiom": "universal",
    "scale": "2x"
   },
   {
-   "filename": "am-more-options-128.png",
+   "filename": "am-menu-128.png",
    "idiom": "universal",
    "scale": "3x"
   }

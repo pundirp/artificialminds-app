@@ -242,6 +242,9 @@
         if (c.matches('button, .menu-open, .menu-fallback, .home, [data-site-chrome], #site-menu, #site-menu-all')) return;
         var t = (c.textContent || '').replace(/\s+/g, ' ').trim();
         if (!t || /^\u2190/.test(t)) return;                     /* "← Artificial Minds": the app's bar goes home */
+        /* the same link since 11 December 2026: Astra's arrow image and no "←" in its text; known by where it goes */
+        var href = c.getAttribute && c.getAttribute('href');
+        if (href && /^(\.\.\/|\/)?(index\.html)?$/.test(href.split('#')[0])) return;
         lines.push(c);
       });
     } else {

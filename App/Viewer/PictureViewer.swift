@@ -12,6 +12,7 @@ struct PictureViewer: View {
     var startID: String
     @State private var current: String = ""
     @State private var showNote = false
+    @State private var shareImages: [String: UIImage] = [:]
 
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
@@ -55,12 +56,22 @@ struct PictureViewer: View {
                         }
                         Menu {
                             if let link = p.url {
-                                ShareLink(item: link) { InkLabel(title: Words.share, icon: "am-share") }
+                                // The system's share sheet, with the picture and its title as its preview, and the
+                                // artist's name sent with the link, as the website's share card shows them (sitting 13).
+                                if let img = shareImages[p.id] {
+                                    ShareLink(item: link, subject: Text(p.title), message: Text(p.maker ?? ""),
+                                              preview: SharePreview(p.title, image: Image(uiImage: img))) {
+                                        InkLabel(title: Words.share, icon: "am-share")
+                                    }
+                                } else {
+                                    ShareLink(item: link, subject: Text(p.title), message: Text(p.maker ?? ""),
+                                              preview: SharePreview(p.title)) { InkLabel(title: Words.share, icon: "am-share") }
+                                }
                                 Button { UIPasteboard.general.url = link } label: { InkLabel(title: Words.copyLink, icon: "am-copy-link") }
                             }
                             Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
                         } label: {
-                            InkIcon("am-more-options", size: 22).foregroundStyle(Theme.inkSoft)
+                            InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
                                 .frame(width: 44, height: 44).contentShape(Rectangle())
                         }
                         .accessibilityLabel(Text("More"))
@@ -90,6 +101,7 @@ struct PictureViewer: View {
         }
         .background(Theme.paper.ignoresSafeArea())
         .onAppear { if current.isEmpty { current = startID } }
+        .task(id: current) { if let p = pictures.first(where: { $0.id == current }) { await loadShareImage(p) } }
     }
 
     @ViewBuilder
@@ -107,6 +119,15 @@ struct PictureViewer: View {
         } else {
             Color.clear.frame(width: 52, height: 52)
         }
+    }
+
+    /// The picture's small copy, for the share sheet's preview.
+    private func loadShareImage(_ p: Picture) async {
+        guard shareImages[p.id] == nil, let fetcher = model.fetcher else { return }
+        var f = try? await fetcher.file(p.smallFile, expected: nil)
+        if f == nil { f = try? await fetcher.file(p.file, expected: nil) }
+        guard let data = f?.data, let img = UIImage(data: data) else { return }
+        shareImages[p.id] = img
     }
 
     private func save(_ p: Picture) {

@@ -139,7 +139,7 @@ public final class SearchEngine: @unchecked Sendable {
             let heads: [Head] = p.headings.enumerated().map { i, h in
                 let near = h.near >= 0 && h.near < a.count ? a[h.near] : ""
                 let words = h.anchor.hasPrefix(":~:")
-                return Head(t: h.text, a: h.anchor, ch: h.isChapter, i: i, link: words ? near + h.anchor : (h.anchor.isEmpty ? near : h.anchor))
+                return Head(t: h.text, a: h.anchor, ch: h.isChapter, i: i, link: h.landing.map { $0.link(h.text) } ?? (words ? near + h.anchor : (h.anchor.isEmpty ? near : h.anchor)))
             }
             var chapterOf: [Int?] = []
             var cur: Int?
@@ -168,7 +168,8 @@ public final class SearchEngine: @unchecked Sendable {
                 let headId = h.flatMap { Self.idOf($0.a) } ?? ""
                 let idAnchor = s.anchor >= 0 && s.anchor < a.count ? a[s.anchor] : headId
                 var frag = ""
-                if page.kind == "pictures", let h { frag = h.a }
+                if let x = s.landing { frag = x.link(s.text) }
+                else if page.kind == "pictures", let h { frag = h.a }
                 else if s.linkWords != 0 {
                     frag = idAnchor + SearchText.directive(s.text, s.linkWords, s.prefix)
                     if idAnchor.isEmpty, let h, h.a.hasPrefix(":~:text=") { frag += "&" + h.a.dropFirst(3) }
