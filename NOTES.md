@@ -557,3 +557,13 @@ Not yet done:
 - Export: `app-store-connect`, `upload`.
 
 **Still needed from the owner before the first run:** the app record in App Store Connect (My Apps, New App: iOS, name Artificial Minds, bundle ID `org.artificial-minds.app`; the API cannot create it, and the upload fails without it), and the current agreements accepted under Business.
+
+### Sitting 7: runs
+
+- **CI 48693224362:** the build failed on one line ("ambiguous use of init(name:priority:operation:)": the Spotlight report closure returned the Task). Fixed.
+- **CI 48695171127: green on iPhone and iPad.** The Duo failed only `testSpotlight`, because it asked Spotlight's process before it ran (kAXErrorServerNotFound); fixed in the next push. The Duo job is continue-on-error. Seen in this run:
+  - Search in the new layout: "2a Where the Light Begins", its context in small capitals, the matched heading, and "1 result" and Clear inside the field.
+  - Settings with 29 MB and 44 MB.
+  - Send a message opening Safari.
+- **Spotlight: built, not shown working.** The app's trace says "spotlight: indexed 188 items": Core Spotlight accepted every item. The simulator's home-screen search, given the essay's exact title, showed only web results and Siri suggestions, with no app section. The app's own `CSSearchQuery` never reported back within 30 s. Showing Spotlight results needs a signed build on a device (TestFlight). No more CI time goes into it; check it by hand on the first TestFlight build.
+- **TestFlight 48699202939, 48699435808, 48699836452:** Apple answered 401. The new key-check step (`tools/asc-key-check.py`, which prints facts and never a value) shows the key and Key ID are well formed, but `ASC_ISSUER_ID` holds 10 characters with no hyphens where Apple's Issuer ID is a 36-character UUID. The owner must paste the Issuer ID from Users and Access, Integrations, App Store Connect API. The workflow now trims pasted secrets, lower-cases the issuer, and stops within a minute when Apple refuses the key.
