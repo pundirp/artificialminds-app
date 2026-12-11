@@ -20,7 +20,7 @@ struct PictureViewer: View {
             HStack {
                 Spacer()
                 Button { dismiss() } label: {
-                    Image(systemName: "xmark").font(.system(size: 22, weight: .regular)).foregroundStyle(Theme.ink)
+                    InkIcon("am-close", size: 28).foregroundStyle(Theme.ink)
                         .frame(width: 44, height: 44)
                 }
                 .accessibilityLabel(Words.close)
@@ -48,19 +48,19 @@ struct PictureViewer: View {
                             .frame(maxWidth: .infinity)
                         if p.note != nil {
                             Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle() } } label: {
-                                Image(systemName: "info.circle").font(.system(size: 13)).foregroundStyle(Theme.grey)
+                                InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
                                     .frame(width: 44, height: 44).contentShape(Rectangle())
                             }
                             .accessibilityLabel(Text("About this picture"))   // Draft words: for the owner's approval.
                         }
                         Menu {
                             if let link = p.url {
-                                ShareLink(item: link) { Label(Words.share, systemImage: "square.and.arrow.up") }
-                                Button { UIPasteboard.general.url = link } label: { Label(Words.copyLink, systemImage: "link") }
+                                ShareLink(item: link) { InkLabel(title: Words.share, icon: "am-share") }
+                                Button { UIPasteboard.general.url = link } label: { InkLabel(title: Words.copyLink, icon: "am-copy-link") }
                             }
-                            Button { save(p) } label: { Label("Save to Photos", systemImage: "square.and.arrow.down") }   // Draft words.
+                            Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
                         } label: {
-                            Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.inkSoft)
+                            InkIcon("am-more-options", size: 22).foregroundStyle(Theme.inkSoft)
                                 .frame(width: 44, height: 44).contentShape(Rectangle())
                         }
                         .accessibilityLabel(Text("More"))
@@ -75,9 +75,9 @@ struct PictureViewer: View {
                         .frame(maxHeight: 160)
                     }
                     HStack {
-                        arrow(to: i > 0 ? pictures[i - 1] : nil, number: i, systemImage: "arrow.left")
+                        arrow(to: i > 0 ? pictures[i - 1] : nil, number: i, systemImage: "am-back")
                         Spacer()
-                        arrow(to: i + 1 < pictures.count ? pictures[i + 1] : nil, number: i + 2, systemImage: "arrow.right")
+                        arrow(to: i + 1 < pictures.count ? pictures[i + 1] : nil, number: i + 2, systemImage: "am-next")
                     }
                     .padding(.horizontal, 12)
                     .frame(height: 56)
@@ -97,7 +97,7 @@ struct PictureViewer: View {
         if let p {
             Button { withAnimation { current = p.id } } label: {
                 VStack(spacing: 5) {
-                    Image(systemName: systemImage).font(.system(size: 17, weight: .light))
+                    InkIcon(systemImage, size: 26)
                     Text("\(number)").font(Theme.serif(15))
                 }
                 .foregroundStyle(Theme.ink)
@@ -134,8 +134,8 @@ private struct Place: View {
                 let x = count > 1 ? g.size.width * CGFloat(index) / CGFloat(count - 1) : 0
                 ZStack(alignment: .leading) {
                     Rectangle().fill(Theme.hair).frame(height: 1).offset(y: 3)
-                    Image(systemName: "triangle.fill").font(.system(size: 8)).foregroundStyle(Theme.ink)
-                        .offset(x: x - 4, y: -2)
+                    InkIcon("am-position-marker", size: 12).foregroundStyle(Theme.ink)
+                        .offset(x: x - 6, y: -3)
                 }
             }
             .frame(height: 10)

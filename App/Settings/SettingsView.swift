@@ -64,7 +64,7 @@ struct SettingsView: View {
                     switch Provisional.messageRoute {
                     case .safari:
                         // Owner's decision (NOTES, sitting 7): the About page's form, in Safari.
-                        Button { openURL(Provisional.messageFormURL) } label: { NavRowLabel(title: Words.sendMessage) }
+                        Button { openURL(Provisional.messageFormURL) } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
                             .buttonStyle(.plain)
                             .accessibilityHint("Opens in Safari")
                     case .inApp:
@@ -108,11 +108,13 @@ extension View {
 
 struct NavRowLabel: View {
     var title: String
+    /// The chevron, or the opens-outside icon for a row that leaves the app.
+    var icon = "am-chevron-right"
     var body: some View {
         HStack {
             Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
             Spacer()
-            Image(systemName: "chevron.right").font(Theme.sans(13, weight: .semibold)).foregroundStyle(Theme.grey)
+            InkIcon(icon, size: 18).foregroundStyle(Theme.grey)
         }
         .settingsRow()
         .contentShape(Rectangle())

@@ -1,0 +1,26 @@
+{
+ "images": [
+  {
+   "filename": "am-gallery-32.png",
+   "idiom": "universal",
+   "scale": "1x"
+  },
+  {
+   "filename": "am-gallery-64.png",
+   "idiom": "universal",
+   "scale": "2x"
+  },
+  {
+   "filename": "am-gallery-128.png",
+   "idiom": "universal",
+   "scale": "3x"
+  }
+ ],
+ "info": {
+  "author": "xcode",
+  "version": 1
+ },
+ "properties": {
+  "template-rendering-intent": "template"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "images": [
+  {
+   "filename": "am-chevron-right-32.png",
+   "idiom": "universal",
+   "scale": "1x"
+  },
+  {
+   "filename": "am-chevron-right-64.png",
+   "idiom": "universal",
+   "scale": "2x"
+  },
+  {
+   "filename": "am-chevron-right-128.png",
+   "idiom": "universal",
+   "scale": "3x"
+  }
+ ],
+ "info": {
+  "author": "xcode",
+  "version": 1
+ },
+ "properties": {
+  "template-rendering-intent": "template"
+ }
+}

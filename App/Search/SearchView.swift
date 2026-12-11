@@ -71,7 +71,7 @@ struct SearchView: View {
         @Bindable var model = model
         let count = SearchWords.count(status)
         return HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").foregroundStyle(Theme.grey).accessibilityHidden(true)
+            InkIcon("am-search", size: 22).foregroundStyle(Theme.grey).accessibilityHidden(true)
             TextField(SearchWords.placeholder, text: $model.searchQuery)
                 .font(Theme.serif(19))
                 .foregroundStyle(Theme.ink)

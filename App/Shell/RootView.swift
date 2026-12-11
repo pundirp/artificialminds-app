@@ -55,29 +55,30 @@ struct RootView: View {
         return TabView(selection: $model.tab) {
             Tab(value: AppTab.home) {
                 TabScreen(title: Words.appName, serifTitle: true) { HomeView() }.tint(Theme.ink)
-            } label: { AppTabLabel(title: Words.Tab.home, symbol: "house") }
+            } label: { AppTabLabel(title: Words.Tab.home, icon: "am-home", selected: model.tab == .home) }
             Tab(value: AppTab.latest) {
                 TabScreen(title: Words.Tab.latest) { LatestView() }.tint(Theme.ink)
-            } label: { AppTabLabel(title: Words.Tab.latest, symbol: "clock") }
+            } label: { AppTabLabel(title: Words.Tab.latest, icon: "am-latest", selected: model.tab == .latest) }
             Tab(value: AppTab.gallery) {
                 TabScreen(title: Words.galleryName) { GalleryView() }.tint(Theme.ink)
-            } label: { AppTabLabel(title: Words.Tab.gallery, symbol: "photo") }
+            } label: { AppTabLabel(title: Words.Tab.gallery, icon: "am-gallery", selected: model.tab == .gallery) }
             Tab(value: AppTab.experiments) {
                 TabScreen(title: Words.Tab.experiments) { ExperimentsView() }.tint(Theme.ink)
-            } label: { AppTabLabel(title: Words.Tab.experiments, symbol: "flask") }
+            } label: { AppTabLabel(title: Words.Tab.experiments, icon: "am-experiments", selected: model.tab == .experiments) }
         }
         .tabViewStyle(.sidebarAdaptable)
         .tint(Theme.red)
     }
 }
 
-/// A tab's label with the outline symbol the mock draws (the system would fill it).
+/// A tab's label with Astra's ink icon: the outline drawing, and its filled "current" drawing for the selected tab,
+/// which the bar tints in the app's red (sitting 13).
 struct AppTabLabel: View {
     var title: String
-    var symbol: String
+    var icon: String
+    var selected: Bool
     var body: some View {
-        Label(title, systemImage: symbol)
-            .environment(\.symbolVariants, .none)
+        Label { Text(title) } icon: { Image(uiImage: InkIcon.uiImage(selected ? icon + "-current" : icon, size: 28)) }
     }
 }
 
@@ -101,7 +102,7 @@ struct TabScreen<Content: View>: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { model.showSettings = true } label: { Image(systemName: "gearshape") }
+                    Button { model.showSettings = true } label: { InkIcon("am-settings", size: 26) }
                         .accessibilityLabel(Words.settings)
                 }
                 // The mock's bare icons, not glass circles (as the reader's bar since sitting 5).
@@ -117,7 +118,7 @@ struct TabScreen<Content: View>: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { model.showSearch = true } label: { Image(systemName: "magnifyingglass") }
+                    Button { model.showSearch = true } label: { InkIcon("am-search", size: 26) }
                         .accessibilityLabel(Words.search)
                 }
                 .sharedBackgroundVisibility(.hidden)

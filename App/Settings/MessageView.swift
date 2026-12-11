@@ -56,7 +56,7 @@ struct MessageView: View {
                         HStack {
                             Text(country.name).font(Theme.sans(17)).foregroundStyle(Theme.ink)
                             Spacer()
-                            Image(systemName: "chevron.down").font(Theme.sans(12)).foregroundStyle(Theme.grey)
+                            InkIcon("am-chevron-down", size: 16).foregroundStyle(Theme.grey)
                         }
                         .padding(.horizontal, 12)
                         .frame(minHeight: 44)

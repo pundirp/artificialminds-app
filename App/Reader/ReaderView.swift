@@ -159,7 +159,7 @@ struct ReaderView: View {
         .toolbar(barsShown ? .visible : .hidden, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                Button { back() } label: { Image(systemName: "chevron.left") }
+                Button { back() } label: { InkIcon("am-back", size: 26) }
                     .accessibilityLabel(Words.back)
             }
             // Sitting 8: the system's capsules stay here. The mock's reader draws Back in one soft white pill and the
@@ -169,10 +169,10 @@ struct ReaderView: View {
                 if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
                     Button {
                         if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } } else { showContents = true }
-                    } label: { Image(systemName: "list.bullet") }.accessibilityLabel(Words.contents)
+                    } label: { InkIcon("am-contents", size: 26) }.accessibilityLabel(Words.contents)
                 }
                 if let url = pageURL, !target.withdrawn {
-                    ShareLink(item: url) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel(Words.share)
+                    ShareLink(item: url) { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
                     Menu {
                         Section(Words.textSize) {
                             Button("Larger") { model.textStep = min(2.0, model.textStep + 0.05) }   // Draft words.
@@ -180,7 +180,7 @@ struct ReaderView: View {
                             Button("Smaller") { model.textStep = max(1.0, model.textStep - 0.05) }  // Draft words.
                         }
                         Button(Words.copyLink) { UIPasteboard.general.url = url }
-                    } label: { Image(systemName: "ellipsis") }
+                    } label: { InkIcon("am-more-options", size: 26) }
                     .accessibilityLabel(Text("More"))
                 }
             }
@@ -409,7 +409,7 @@ struct ContentsSheet: View {
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button { if let onClose { onClose() } else { dismiss() } } label: {
-                    Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
+                    InkIcon("am-close", size: 22).foregroundStyle(Theme.ink)
                         .frame(width: 36, height: 36)
                         .background(Circle().fill(Theme.tint))
                         .frame(width: 44, height: 44)      // a 44-point target round the 36-point circle
