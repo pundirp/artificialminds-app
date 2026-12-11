@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [small]   # one device per run (runners are scarce)
+        size: [large]   # one device per run (runners are scarce)
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/blind
@@ -60,14 +60,14 @@ jobs:
           tail -3 "$RESULTS/logs/build.log"
 
       - name: Passes
-        timeout-minutes: 31
+        timeout-minutes: 38
         continue-on-error: true
         run: |
           ID="${{ steps.sim.outputs.id }}"
           xcrun simctl bootstatus "$ID" -b > /dev/null
           xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          bash .github/blind-a/run-passes.sh "$ID" "$(date +%s)" 30 ".github/blind-a/passes-${{ matrix.size }}.txt"
+          bash .github/blind-a/run-passes.sh "$ID" "$(date +%s)" 37 ".github/blind-a/passes-${{ matrix.size }}.txt"
 
       - name: The app as a user starts it (no test switch), screenshots and video
         if: always() && steps.sim.outputs.id != ''

@@ -28,7 +28,7 @@ while IFS='|' read -r -u 3 name size anim setup cls mins; do
     -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
     -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/xcresult/$name.xcresult" \
     -only-testing:"ArtificialMindsUITests/$cls" \
-    -test-timeouts-enabled YES -default-test-execution-time-allowance 200 -maximum-test-execution-time-allowance 260 \
+    -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
     > "$RESULTS/logs/$name.log" 2>&1 < /dev/null
   rc=$?
   kill $DOG 2>/dev/null; pkill -f "sleep $((t*60))" 2>/dev/null

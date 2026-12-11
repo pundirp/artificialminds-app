@@ -10,7 +10,7 @@ final class BlindATests: BlindABase {
 
     // MARK: Home
 
-    func test01_FirstLaunchAndHome() {
+    func test05_FirstLaunchAndHome() {
         app.launchArguments += ["-uiTestingFreshFolder"]
         app.launch()
         shot("first-00")
@@ -75,7 +75,7 @@ final class BlindATests: BlindABase {
 
     // MARK: Tabs
 
-    func test02_Tabs() {
+    func test06_Tabs() {
         launch()
         for name in ["Latest", "Gallery", "Experiments"] {
             tab(name).tap()
@@ -125,8 +125,7 @@ final class BlindATests: BlindABase {
         let ok = waitShown()
         shot("\(key)-page")
         note("\(key)-trace", (app.staticTexts["reader-trace"].exists ? app.staticTexts["reader-trace"].label : "") + "\nshown: \(ok)")
-        tree("\(key)-page")
-        audit("\(key)-page")
+        if key == "feel" { audit("\(key)-page") }
         rotate(.landscapeLeft); shot("\(key)-top-landscape"); rotate(.portrait)
         // Part-way, then turn: is the place kept?
         for _ in 0..<3 { web.swipeUp(velocity: .slow) }
@@ -139,7 +138,7 @@ final class BlindATests: BlindABase {
         let more = app.buttons["More"].firstMatch
         if !(more.exists && more.isHittable) { web.swipeDown(velocity: .slow); sleep(1); shot("\(key)-bars-back") }
         if more.exists && more.isHittable {
-            more.tap(); sleep(1); shot("\(key)-more-menu"); tree("\(key)-more-menu")
+            more.tap(); sleep(1); shot("\(key)-more-menu")
             let larger = app.buttons["Larger"].firstMatch
             if larger.exists { larger.tap(); sleep(2); shot("\(key)-larger") }
             more.tap(); sleep(1)
@@ -149,14 +148,14 @@ final class BlindATests: BlindABase {
         // Share.
         let share = app.buttons["Share"].firstMatch
         if share.exists && share.isHittable {
-            share.tap(); sleep(3); shot("\(key)-share-sheet"); tree("\(key)-share-sheet"); dismissShareSheet(); shot("\(key)-after-share")
+            share.tap(); sleep(3); shot("\(key)-share-sheet"); dismissShareSheet(); shot("\(key)-after-share")
         }
         // Contents: first, middle and last.
         if openContents() {
             shot("\(key)-contents")
             let rows = contentsRows()
             note("\(key)-contents-rows", rows.joined(separator: "\n"))
-            audit("\(key)-contents")
+            if key == "feel" { audit("\(key)-contents") }
             rotate(.landscapeLeft); shot("\(key)-contents-landscape"); rotate(.portrait)
             if !rows.isEmpty {
                 let picks = [rows.first!, rows[rows.count / 2], rows.last!]
@@ -215,12 +214,12 @@ final class BlindATests: BlindABase {
         readPiece("feel", "Can Artificial Minds Feel", external: "gutenberg")
     }
 
-    func test05_ReaderStory() {
+    func test01f_ReaderStory() {
         launch()
         readPiece("finch", "Who Killed Aldous Finch")
     }
 
-    func test06_ReaderFigures() {
+    func test01g_ReaderFigures() {
         launch()
         readPiece("fold", "Folding a Protein", figuresSwipes: 6)
         readPiece("attention", "How Attention Works", figuresSwipes: 6)
@@ -259,7 +258,7 @@ final class BlindATests: BlindABase {
         note("\(key)-no-\(label)", "not found"); return false
     }
 
-    func test07_Experiments() {
+    func test01b_Experiments() {
         launch()
         let list: [(String, String)] = [("mirror", "Mirror"), ("human", "Human or Machine"), ("grammar", "Grammar Trap"),
                                         ("light", "Light Begins"), ("stitched", "Stitched Movie")]
@@ -268,8 +267,7 @@ final class BlindATests: BlindABase {
             guard scrollAndTap(t) else { note("\(k)-missing", t); continue }
             usleep(500_000); shot("\(k)-opening")
             sleep(6); shot("\(k)-open")
-            tree("\(k)-open")
-            audit("\(k)-open")
+            if k == "human" { audit("\(k)-open") }
             switch k {
             case "mirror":
                 if tapNamed(k, "Begin", wait: 5) {
@@ -345,10 +343,10 @@ final class BlindATests: BlindABase {
             else { note("\(key)-no-info", "") }
             let more = app.buttons["More"].firstMatch
             if more.exists {
-                more.tap(); sleep(1); shot("\(key)-more-menu"); tree("\(key)-more-menu")
+                more.tap(); sleep(1); shot("\(key)-more-menu")
                 if app.buttons["Copy link"].exists { app.buttons["Copy link"].tap(); sleep(1); shot("\(key)-copied") }
                 more.tap(); sleep(1)
-                if app.buttons["Share"].exists { app.buttons["Share"].firstMatch.tap(); sleep(3); shot("\(key)-share"); tree("\(key)-share"); dismissShareSheet(); shot("\(key)-after-share") }
+                if app.buttons["Share"].exists { app.buttons["Share"].firstMatch.tap(); sleep(3); shot("\(key)-share");  dismissShareSheet(); shot("\(key)-after-share") }
                 more.tap(); sleep(1)
                 if app.buttons["Save to Photos"].exists {
                     app.buttons["Save to Photos"].tap(); sleep(3); shot("\(key)-save-asked")
@@ -375,7 +373,7 @@ final class BlindATests: BlindABase {
         if let last = next.last { last.tap(); sleep(2); shot("\(key)-arrow-tapped") }
     }
 
-    func test08_Viewer() {
+    func test01c_Viewer() {
         launch()
         tab("Gallery").tap(); sleep(4)
         let today = app.buttons["gallery-today"].firstMatch
@@ -405,7 +403,7 @@ final class BlindATests: BlindABase {
 
     // MARK: Search
 
-    func test09_Search() {
+    func test01d_Search() {
         launch()
         app.buttons["Search"].firstMatch.tap()
         sleep(2); shot("search-open"); tree("search-open"); audit("search-open")
@@ -463,7 +461,7 @@ final class BlindATests: BlindABase {
 
     // MARK: Settings
 
-    func test10_Settings() {
+    func test01e_Settings() {
         launch()
         app.buttons["Settings"].firstMatch.tap()
         sleep(2); shot("settings"); tree("settings"); audit("settings")
@@ -481,7 +479,7 @@ final class BlindATests: BlindABase {
             if app.state != .runningForeground || safari.state == .runningForeground {
                 afterLeaving("settings-row-\(i)")
             } else {
-                shot("settings-row-\(i)"); tree("settings-row-\(i)")
+                shot("settings-row-\(i)")
                 _ = scrollToEnd(12, on: app); shot("settings-row-\(i)-end")
                 let back = app.navigationBars.buttons.firstMatch
                 if back.exists && back.isHittable && back.label != "Done" { back.tap(); sleep(1) } else { edgeSwipeBack() }

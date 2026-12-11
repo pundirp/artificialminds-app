@@ -28,7 +28,9 @@ class BlindABase: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         if !animated { app.launchArguments += ["-uiTesting"] }
-        app.launchArguments += ["-latestLastVisit", "", "-introDismissed", "NO"]
+        app.launchArguments += ["-latestLastVisit", ""]
+        // The intro's X writes introDismissed; an argument would mask the write, so only other tests force it.
+        if !name.contains("FirstLaunch") { app.launchArguments += ["-introDismissed", "NO"] }
         if let s = sizeArg { app.launchArguments += ["-UIPreferredContentSizeCategoryName", s] }
         addUIInterruptionMonitor(withDescription: "alerts") { [weak self] alert in
             self?.shot("interruption-alert")
