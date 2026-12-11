@@ -174,7 +174,7 @@ final class JourneyTests: XCTestCase {
         let message = button(containing: "Send a message")
         if message.waitForExistence(timeout: 5) {
             message.tap()
-            // PROVISIONAL route (NOTES, sitting 7): the About page's form opens in Safari.
+            // The owner's route (NOTES, sitting 7): the About page's form opens in Safari.
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
             _ = safari.wait(for: .runningForeground, timeout: 20)
             sleep(6)

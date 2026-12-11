@@ -541,3 +541,19 @@ Not yet done:
 - The test switches (`-uiTesting…`) are not fenced with `#if DEBUG` (audit 23, low).
 - The workflow uploads `archive.log` and `export.log` as public artifacts (audit 25): read one before sharing the repository's runs widely.
 - No archive has ever been tried: the first run is also the first check of signing, the App Group and the widget's registration.
+
+### Sitting 7: the owner's decisions (final)
+
+1. **The iPhone Duo keeps Apple's own side rail (option A).** No longer provisional.
+2. **"Send a message" opens the About page's form in Safari.** Final. The privacy label stays "Data Not Collected". The app's own form (`MessageView`) stays in the code behind `Provisional.messageRoute = .inApp`, unused.
+3. **The brain drawing is the app icon.** Approved. The icon set was checked: light, dark and tinted, each 1024 by 1024 RGB with no alpha, in one single-size set (`App/Resources/Assets.xcassets/AppIcon.appiconset`). The dark one is the drawing in light lines on black; the tinted one is grey lines on black, which the system tints. Apple forbids transparency in the light icon only; none of the three has an alpha channel.
+
+**TestFlight, checked against the workflow:**
+- Bundle IDs: `org.artificial-minds.app` and `org.artificial-minds.app.widget`.
+- Team: R4UBQGZ5K9, automatic signing.
+- App Group `group.org.artificial-minds.shared` in both entitlement files; the associated domain is in the app's.
+- Version 1.0 for both targets; the build number is the workflow's run number, passed as `CURRENT_PROJECT_VERSION` to both.
+- `ITSAppUsesNonExemptEncryption` is NO.
+- Export: `app-store-connect`, `upload`.
+
+**Still needed from the owner before the first run:** the app record in App Store Connect (My Apps, New App: iOS, name Artificial Minds, bundle ID `org.artificial-minds.app`; the API cannot create it, and the upload fails without it), and the current agreements accepted under Business.

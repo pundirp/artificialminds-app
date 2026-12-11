@@ -63,7 +63,7 @@ struct SettingsView: View {
                     .padding(.top, 8)
                     switch Provisional.messageRoute {
                     case .safari:
-                        // PROVISIONAL (NOTES, sitting 7): the About page's form, in Safari.
+                        // Owner's decision (NOTES, sitting 7): the About page's form, in Safari.
                         Button { openURL(Provisional.messageFormURL) } label: { NavRowLabel(title: Words.sendMessage) }
                             .buttonStyle(.plain)
                             .accessibilityHint("Opens in Safari")
