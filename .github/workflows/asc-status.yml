@@ -1,0 +1,19 @@
+# Read-only state of the app's builds in App Store Connect (tools/asc-status.py). Run by hand; changes nothing.
+name: App Store Connect status
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      P8: ${{ secrets.ASC_KEY_P8 }}
+      KID_RAW: ${{ secrets.ASC_KEY_ID }}
+      ISS_RAW: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          umask 077
+          printf '%s\n' "$P8" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' > "$RUNNER_TEMP/k.p8"
+          ASC_KEY_ID="$(printf '%s' "$KID_RAW" | tr -d '[:space:]')" ASC_ISSUER_ID="$(printf '%s' "$ISS_RAW" | tr -d '[:space:]' | tr A-Z a-z)" python3 tools/asc-status.py "$RUNNER_TEMP/k.p8"
+          rm -f "$RUNNER_TEMP/k.p8"
