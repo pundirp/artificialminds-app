@@ -35,7 +35,6 @@ struct ReaderView: View {
     @State private var showContents = false
     /// iPad: Contents stands as a column at the left, open from the start, as in the mock (sitting 9).
     @State private var columnOpen = true
-    @State private var fullWidth: CGFloat = 0
     @Environment(\.horizontalSizeClass) private var hSize
     @State private var attempt = 0
     @State private var jump: ReaderJump?
@@ -69,26 +68,28 @@ struct ReaderView: View {
     /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
     private var hasContents: Bool { !contents.chapters.isEmpty || !contents.appendix.isEmpty }
     private var columnFits: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad && hSize == .regular && fullWidth >= 700 && hasContents
+        UIDevice.current.userInterfaceIdiom == .pad && hSize == .regular && screenSize.width >= 700 && hasContents
     }
     /// The mock's width: 30 percent of the window, from 240 to 320 points.
-    private var columnWidth: CGFloat { max(240, min(320, fullWidth * 0.3)) }
+    private var columnWidth: CGFloat { max(240, min(320, screenSize.width * 0.3)) }
 
     var body: some View {
-        HStack(spacing: 0) {
-            if columnFits && columnOpen {
-                ContentsSheet(chapters: contents.chapters, appendix: contents.appendix, onClose: {
-                    withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
-                }) { id in
-                    jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
+        // The iPad's column is a leading safe-area inset, so the reader's own layout (its stack's top, the bar's
+        // bottom, the web view's vertical edges) is the same with or without it (sitting 9: an HStack round the
+        // reader moved the page's inset and broke the cover's seam).
+        readerStack
+            .safeAreaInset(edge: .leading, spacing: 0) {
+                if columnFits && columnOpen {
+                    ContentsSheet(chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                        withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
+                    }) { id in
+                        jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
+                    }
+                    .frame(width: columnWidth)
+                    .overlay(alignment: .trailing) { Rectangle().fill(Theme.hair).frame(width: 1) }
+                    .transition(.move(edge: .leading))
                 }
-                .frame(width: columnWidth)
-                .overlay(alignment: .trailing) { Rectangle().fill(Theme.hair).frame(width: 1) }
-                .transition(.move(edge: .leading))
             }
-            readerStack
-        }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { fullWidth = $0 }
     }
 
     private var readerStack: some View {

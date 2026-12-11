@@ -253,6 +253,10 @@ struct SiteWebView: UIViewRepresentable {
                     guard let a = v as? [Double], a.count == 4 else { return nil }
                     return CGRect(x: a[0], y: a[1], width: a[2], height: a[3])
                 }
+                if let t = body["top"] as? Double {
+                    let y = web?.convert(CGPoint.zero, to: nil).y ?? -1
+                    parent.model.trace("head: page top \(Int(t)), scroll \(Int(body["sy"] as? Double ?? 0)), web view at \(Int(y))")
+                }
                 parent.onEvent(.head(title: rect(body["title"]), picture: rect(body["picture"])))
             case "picture":
                 if let s = body["src"] as? String, let u = URL(string: s) { parent.onEvent(.picture(src: u)) }

@@ -315,7 +315,7 @@
         if (r.width >= 120 && (imgs[j].compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) pic = imgs[j];
       }
     }
-    post('head', { title: box(h), picture: box(pic) });
+    post('head', { title: box(h), picture: box(pic), top: parseFloat(getComputedStyle(document.body, '::before').height) || 0, sy: scrollY });
   }
   var headSent = false;
   function headOnce() { if (headSent) return; headSent = true; postHead(); }
