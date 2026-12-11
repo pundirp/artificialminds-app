@@ -38,7 +38,7 @@ final class BlindB3Tests: BlindBBase {
     // MARK: the longest essay, Contents
 
     func chapter(_ prefix: String) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", prefix)).firstMatch
     }
 
     func ensureContentsOpen() {
