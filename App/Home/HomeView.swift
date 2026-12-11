@@ -160,8 +160,13 @@ func closedTitle(_ card: HomeCard, _ art: HomeArt.Card?) -> String {
 }
 
 /// A closed band: number, title, and the picture's slice at the right, cropped as the website crops it.
+/// The title is never cut and never shrunk: it wraps as the website's does (`.c-title`, line height 1.18), and a band
+/// whose title needs more lines than the band has room for grows just enough to hold it (blind A05, B-15, C-05: "Who
+/// Killed Aldous Finch? / A Transformer Explainer" on the SE, the iPad mini and the Duo; B-16, B-17 at large text).
+/// At the accessibility text sizes the title takes the whole width and the slice sits under it, so no word breaks.
 struct BandRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var card: HomeCard
     var height: CGFloat
     var sliceWidth: CGFloat
@@ -170,44 +175,76 @@ struct BandRow: View {
     /// First paint: the slice is drawn from the top down once `unrolled` turns true, after `unrollDelay`.
     var unrolled = true
     var unrollDelay: Double = 0
+    /// The height the number and the title need at this width and text size (measured; it never depends on the
+    /// band's own height, so measuring it cannot feed back into the layout).
+    @State private var wordsHeight: CGFloat = 0
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
-        HStack(alignment: .top, spacing: 0) {
-            Text(card.number)
-                .font(Theme.serif(26, relativeTo: .title3))
-                .foregroundStyle(isOpen ? Theme.red : Theme.ink)
-                .frame(width: 34, alignment: .leading)
-                .padding(.leading, 12)
-                .padding(.top, 8)
-            Text(closedTitle(card, art))
-                .font(Theme.serif(titleSize))
-                .lineSpacing(titleSize * 0.18)
-                .foregroundStyle(isOpen ? Theme.red : Theme.ink)
-                .minimumScaleFactor(0.72)   // the whole title on the smallest phone, never an ellipsis (tester A05)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 11)
-                .padding(.trailing, 10)
-            Group {
-                if let art, !art.pics.isEmpty {
-                    ArtSlice(card: art)
-                } else if let pic = card.picture {
-                    StoredImage(url: pic.url, alt: "")
+        let stacked = typeSize.isAccessibilitySize
+        let rowHeight = stacked ? height : max(height, ceil(wordsHeight))
+        Group {
+            if stacked {
+                VStack(alignment: .leading, spacing: 6) {
+                    words(art)
+                    slice(art, rowHeight: rowHeight)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
                 }
+                .padding(.bottom, 8)
+            } else {
+                HStack(alignment: .top, spacing: 0) {
+                    words(art)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 }
+                    slice(art, rowHeight: rowHeight)
+                }
+                .frame(height: rowHeight, alignment: .top)
             }
-            .frame(width: sliceWidth, height: height)
-            .clipped()
-            .mask(alignment: .top) {
-                Rectangle().frame(height: unrolled ? height : 0)
-                    .animation(.timingCurve(0.2, 0.7, 0.2, 1, duration: HomeMotion.unroll).delay(unrollDelay), value: unrolled)
-            }
-            .accessibilityHidden(true)
         }
-        .frame(height: height, alignment: .top)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(card.number). \(card.piece.title)"))
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("band-\(card.number)")
+    }
+
+    private func words(_ art: HomeArt.Card?) -> some View {
+        HStack(alignment: .top, spacing: 0) {
+            Text(card.number)
+                .font(Theme.serif(26, relativeTo: .title3))
+                .foregroundStyle(isOpen ? Theme.red : Theme.ink)
+                .fixedSize()
+                .frame(minWidth: 34, alignment: .leading)
+                .padding(.leading, 12)
+                .padding(.trailing, 4)
+                .padding(.top, 8)
+            Text(closedTitle(card, art))
+                .font(Theme.serif(titleSize).leading(.tight))
+                .foregroundStyle(isOpen ? Theme.red : Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 11)
+                .padding(.bottom, 9)
+                .padding(.trailing, 10)
+                .accessibilityIdentifier("band-title-\(card.number)")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func slice(_ art: HomeArt.Card?, rowHeight: CGFloat) -> some View {
+        Group {
+            if let art, !art.pics.isEmpty {
+                ArtSlice(card: art)
+            } else if let pic = card.picture {
+                StoredImage(url: pic.url, alt: "")
+            }
+        }
+        .frame(width: sliceWidth, height: rowHeight)
+        .clipped()
+        .mask(alignment: .top) {
+            Rectangle().frame(height: unrolled ? rowHeight : 0)
+                .animation(.timingCurve(0.2, 0.7, 0.2, 1, duration: HomeMotion.unroll).delay(unrollDelay), value: unrolled)
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -386,6 +423,7 @@ struct HomeBands: View {
                             }
                                 .frame(width: 44, height: 44)
                                 .accessibilityLabel(Words.close)
+                                .accessibilityIdentifier("intro-close")
                         }
                         .padding(.horizontal, Layout.side)
                         .padding(.top, 16)
@@ -445,7 +483,8 @@ struct HomeBands: View {
     private func closedBand(_ card: HomeCard, index i: Int, proxy: ScrollViewProxy) -> some View {
         let slice: CGFloat = sliceWidth(card, rowWidth: width - 24, band: bandHeight,
                                         pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: 140)
-        let title: CGFloat = max(15, min(width * 0.041, 16))
+        // The website's closed title: clamp(.77rem, 4.1vw, .94rem) at its phone size of 17 px (index.html `.c-title`).
+        let title: CGFloat = max(13.09, min(width * 0.041, 15.98))
         return BandRow(card: card, height: bandHeight, sliceWidth: slice, titleSize: title,
                        unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i))
             .onTapGesture { toggle(card, proxy) }
@@ -467,8 +506,12 @@ struct HomeBands: View {
             withAnimation(change.delay(HomeMotion.closeDelay)) { open = nil }
         } else {
             withAnimation(change) { open = card.id }
-            // As on the website: scroll just enough to show the opened band.
-            withAnimation(change) { proxy.scrollTo(card.id, anchor: .top) }
+            // As on the website: scroll just enough to show the opened band. The scroll starts on the next turn of the
+            // run loop, once the new layout (one card closing, another opening) is known, not in the same transaction:
+            // computed together, the scroll's target and the two transitions fought, and once a band stood half drawn
+            // for 14 seconds (blind A01, run 4's video, frames 329 to 357).
+            let id = card.id
+            DispatchQueue.main.async { withAnimation(change) { proxy.scrollTo(id, anchor: .top) } }
         }
     }
 }
