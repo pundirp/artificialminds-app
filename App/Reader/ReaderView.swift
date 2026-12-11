@@ -131,9 +131,9 @@ struct ReaderView: View {
                 Button { back() } label: { Image(systemName: "chevron.left") }
                     .accessibilityLabel(Words.back)
             }
-            // The mock's bare icons, not iOS 27's glass capsules (sitting 5). UNCHECKED: the iOS 26 SDK's
-            // sharedBackgroundVisibility on ToolbarContent; remove both modifiers if it does not compile.
-            .sharedBackgroundVisibility(.hidden)
+            // Sitting 8: the system's capsules stay here. The mock's reader draws Back in one soft white pill and the
+            // three tools in another over the page, which is what iOS 27's grouped glass gives; the tab screens keep
+            // bare icons, as the mock's do.
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
                     Button { showContents = true } label: { Image(systemName: "list.bullet") }.accessibilityLabel(Words.contents)
@@ -151,7 +151,6 @@ struct ReaderView: View {
                     .accessibilityLabel(Text("More"))
                 }
             }
-            .sharedBackgroundVisibility(.hidden)
         }
         .sheet(isPresented: $showContents) {
             ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in

@@ -148,6 +148,7 @@ struct SearchView: View {
                     ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
                         Button { openPage(g.page, line: row.hit.line) } label: { rowView(row) }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("search-row")
                             .overlay(alignment: .top) { if k > 0 { Rectangle().fill(Theme.hair).frame(height: 1) } }
                     }
                     if !all {

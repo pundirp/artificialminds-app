@@ -164,6 +164,26 @@ final class JourneyTests: XCTestCase {
         sleep(1)
         shot("04-search")
         XCTAssertTrue(app.staticTexts["1 result"].waitForExistence(timeout: 5))
+        // Sentences: "toddler" finds 8 lines on 4 pages, as the website's own search does (sitting 8).
+        let field = app.textFields["search-field"]
+        field.tap()
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12) + "toddler\n")
+        XCTAssertTrue(app.staticTexts["8 results"].waitForExistence(timeout: 5))
+        let tip = app.buttons["Continue"]
+        if tip.exists { tip.tap() }
+        sleep(1)
+        shot("04-search-sentences")
+        // A sentence opens the reader at that sentence.
+        let row = app.buttons.matching(identifier: "search-row").element(boundBy: 0)
+        guard row.waitForExistence(timeout: 5) else { return XCTFail("no sentence row") }
+        let said = row.label
+        row.tap()
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+        _ = shown.waitForExistence(timeout: 45)
+        sleep(4)
+        shot("04-search-landed")
+        let t = app.staticTexts["reader-trace"].firstMatch
+        note("04-search-landed", "row: \(said)\n" + (t.exists ? t.label : "no trace label"))
     }
 
     func testSettingsAndMessage() {
@@ -177,7 +197,11 @@ final class JourneyTests: XCTestCase {
             // The owner's route (NOTES, sitting 7): the About page's form opens in Safari.
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
             _ = safari.wait(for: .runningForeground, timeout: 20)
+            // Safari's first launch on a fresh simulator draws black for a while (sitting 7): wait for the page.
+            _ = safari.webViews.firstMatch.waitForExistence(timeout: 40)
             sleep(6)
+            note("07-message-safari", "url: " + (safari.textFields.firstMatch.exists ? String(describing: safari.textFields.firstMatch.value ?? "") : "?")
+                 + "\nbuttons: " + safari.buttons.allElementsBoundByIndex.prefix(8).map(\.label).joined(separator: ", "))
             shot("07-message")
         }
     }

@@ -116,6 +116,9 @@ jobs:
           set -o pipefail
           # Boot first and wait: in sitting 3, run 4, the simulator's launcher died on the first launch.
           xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
+          # The keyboard's one-time "Speed up your typing" sheet covered search screenshots (sitting 7): mark it seen.
+          xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
           if [ "${{ matrix.device }}" = iphone ]; then
             # A screen video of the iPhone run (the card motions and the reader's hand-over).
             mkdir -p "$RESULTS/video"
