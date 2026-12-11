@@ -133,6 +133,19 @@ final class SearchParityTests: XCTestCase {
         }
     }
 
+    /// The project number search.js draws beside each article (`num`: the page's own, else its parent's).
+    func testProjectNumbers() {
+        let byID = Dictionary(Self.engine.pages.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        XCTAssertEqual(byID["artificial-minds-and-the-law"]?.number, "2b")
+        XCTAssertEqual(byID["c01-mirror-search"]?.number, "2a")
+        XCTAssertEqual(byID["stillpoint"]?.number, "1")
+        XCTAssertEqual(byID["index"]?.number, "")
+        XCTAssertEqual(byID["artificial-minds-and-the-law"]?.numberParts?.digits, "2")
+        XCTAssertEqual(byID["artificial-minds-and-the-law"]?.numberParts?.letters, "b")
+        XCTAssertNil(byID["index"]?.numberParts)
+        XCTAssertFalse(Self.engine.search("thermostat").groups.first?.page.number.isEmpty ?? true)
+    }
+
     func testStatusLinesComeFromOnePlace() {
         XCTAssertEqual(Self.engine.search("a"), .empty)
         XCTAssertEqual(SearchWords.note(.loading), "Loading the search.")

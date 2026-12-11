@@ -8,68 +8,41 @@ struct SearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var expanded = Set<URL>()
+    @FocusState private var fieldFocused: Bool
+
+    /// The column the project number hangs in (search.js `--hang`), and the gap after it.
+    private let hang: CGFloat = 34
+    private let gap: CGFloat = 10
 
     var body: some View {
         @Bindable var model = model
+        let status = model.search == nil && model.searchQuery.count >= 2 ? SearchStatus.loading : results.status
         NavigationStack {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 18) {
-                    // The note (correction, partial match, no match) and the count, worded by SearchWords; "Loading"
-                    // while the index is not in yet.
-                    let status = model.search == nil && model.searchQuery.count >= 2 ? SearchStatus.loading : results.status
-                    ForEach([SearchWords.note(status), SearchWords.count(status)].filter { !$0.isEmpty }, id: \.self) { line in
-                        Text(line).font(Theme.sans(15)).foregroundStyle(Theme.grey)
-                            .accessibilityAddTraits(.updatesFrequently)
-                    }
-                    // The mock's look: the page's name in italics over its lines, each line a row with the matched
-                    // words in bold and a chevron, hairlines between rows. Grouping and order are the website's.
-                    ForEach(Array(results.groups.enumerated()), id: \.offset) { _, g in
-                        VStack(alignment: .leading, spacing: 0) {
-                            Button { openPage(g.page, fragment: nil) } label: {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(marked(g.page.title, g.titleSpans)).font(Theme.serif(17).italic()).foregroundStyle(Theme.inkSoft)
-                                    if !g.page.context.isEmpty {
-                                        Text(g.page.context).font(Theme.serif(15).italic()).foregroundStyle(Theme.grey)
-                                    }
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.bottom, 10)
-                                .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(.isHeader)
-                            // Up to 7 lines show whole; more than 7, the first 5 and "Show N more".
-                            let all = g.hits.count <= 7 || expanded.contains(g.page.url)
-                            ForEach(Array(g.hits.prefix(all ? g.hits.count : 5).enumerated()), id: \.offset) { _, hit in
-                                Button { openPage(g.page, line: hit.line) } label: {
-                                    HStack(alignment: .center, spacing: 12) {
-                                        VStack(alignment: .leading, spacing: 4) {
-                                            Text(marked(hit.line.text, hit.spans)).font(Theme.serif(17)).foregroundStyle(Theme.ink)
-                                                .multilineTextAlignment(.leading)
-                                            if let ch = hit.line.chapter, ch != hit.line.text { SmallCapsLabel(text: ch) }
-                                        }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        Image(systemName: "chevron.right").font(Theme.sans(13)).foregroundStyle(Theme.grey)
-                                    }
-                                    .padding(.vertical, 14)
-                                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
-                                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                            }
-                            if !all {
-                                Button(SearchWords.more(g.hits.count - 5)) { expanded.insert(g.page.url) }
-                                    .font(Theme.sans(15, weight: .semibold)).foregroundStyle(Theme.ink)
-                                    .frame(minHeight: 44)
-                            }
+            VStack(alignment: .leading, spacing: 0) {
+                field(status: status)
+                let note = SearchWords.note(status)
+                if !note.isEmpty {
+                    Text(note).font(Theme.serif(15, relativeTo: .subheadline)).foregroundStyle(Theme.grey)
+                        .padding(.top, 8)
+                        .accessibilityAddTraits(.updatesFrequently)
+                }
+                ScrollView {
+                    // The website's concordance at a phone's width (search.js, 10 December 2026): the article's title
+                    // with its project number, the context in small capitals, then each matching line, its chapter
+                    // in small capitals once over a run of lines, the matched words in bold. Grouping and order are
+                    // the website's (AMCore SearchEngine), the rows are SearchLayout's.
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array(results.groups.enumerated()), id: \.offset) { i, g in
+                            group(g, first: i == 0)
                         }
                     }
+                    .padding(.vertical, 6)
                 }
-                .padding(.horizontal, Layout.side)
-                .padding(.vertical, 12)
+                .scrollDismissesKeyboard(.interactively)
             }
-            .searchable(text: $model.searchQuery, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: Text(SearchWords.placeholder))
+            .padding(.horizontal, Layout.side)
+            .padding(.top, 8)
+            .background(Theme.paper)
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
                 let q = model.searchQuery
@@ -77,7 +50,10 @@ struct SearchView: View {
                 try? await Task.sleep(for: .milliseconds(400))
                 if !Task.isCancelled { results = model.search?.search(q, pass: .paused) ?? .empty }
             }
-            .onSubmit(of: .search) { results = model.search?.search(model.searchQuery, pass: .entered) ?? .empty }
+            .task {
+                try? await Task.sleep(for: .milliseconds(350))
+                fieldFocused = true
+            }
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     SmallCapsLabel(text: Words.search, color: Theme.ink)
@@ -90,7 +66,131 @@ struct SearchView: View {
         }
     }
 
-    /// The text with the matched words underlined, as the website marks them.
+    /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it.
+    private func field(status: SearchStatus) -> some View {
+        @Bindable var model = model
+        let count = SearchWords.count(status)
+        return HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(Theme.grey).accessibilityHidden(true)
+            TextField(SearchWords.placeholder, text: $model.searchQuery)
+                .font(Theme.serif(19))
+                .foregroundStyle(Theme.ink)
+                .focused($fieldFocused)
+                .submitLabel(.search)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .onSubmit { results = model.search?.search(model.searchQuery, pass: .entered) ?? .empty }
+                .accessibilityLabel(SearchWords.label)
+                .accessibilityIdentifier("search-field")
+            if !count.isEmpty {
+                Text(count)
+                    .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
+                    .tracking(0.6)
+                    .foregroundStyle(Theme.grey)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .accessibilityAddTraits(.updatesFrequently)
+            }
+            if !model.searchQuery.isEmpty {
+                Button { model.searchQuery = ""; fieldFocused = true } label: {
+                    Text(SearchWords.clear)
+                        .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
+                        .tracking(0.6)
+                        .foregroundStyle(Theme.grey)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.leading, 12)
+        .padding(.trailing, model.searchQuery.isEmpty ? 12 : 2)
+        .frame(minHeight: 48)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
+    }
+
+    /// One article: the number large in its hanging column, the title beside it, then its rows.
+    private func group(_ g: SearchGroup, first: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button { openPage(g.page, fragment: nil) } label: {
+                HStack(alignment: .firstTextBaseline, spacing: gap) {
+                    Text(g.page.number)
+                        .font(Theme.serif(22, relativeTo: .title3))
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .frame(width: hang, alignment: .trailing)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(marked(g.page.title, g.titleSpans))
+                            .font(Theme.serif(22, relativeTo: .title3))
+                            .foregroundStyle(Theme.ink)
+                            .multilineTextAlignment(.leading)
+                        if !g.page.context.isEmpty {
+                            Text(marked(g.page.context, g.contextSpans))
+                                .font(Theme.serif(14, relativeTo: .footnote).lowercaseSmallCaps())
+                                .tracking(0.6)
+                                .foregroundStyle(Theme.grey)
+                                .multilineTextAlignment(.leading)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(.isHeader)
+            // Up to 7 lines show whole; more than 7, the first 5 and "Show N more" (search.js SHOWN + 2).
+            let all = g.hits.count <= 7 || expanded.contains(g.page.url)
+            let rows = SearchLayout.rows(Array(g.hits.prefix(all ? g.hits.count : 5)))
+            if !rows.isEmpty {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
+                        Button { openPage(g.page, line: row.hit.line) } label: { rowView(row) }
+                            .buttonStyle(.plain)
+                            .overlay(alignment: .top) { if k > 0 { Rectangle().fill(Theme.hair).frame(height: 1) } }
+                    }
+                    if !all {
+                        Button { expanded.insert(g.page.url) } label: {
+                            Text(SearchWords.more(g.hits.count - 5))
+                                .font(Theme.serif(15, relativeTo: .subheadline))
+                                .underline(color: Theme.hair)
+                                .foregroundStyle(Theme.grey)
+                                .frame(minHeight: 44)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.leading, hang + gap)
+                .padding(.top, 10)
+            }
+        }
+        .padding(.vertical, 16)
+        .overlay(alignment: .top) { if !first { Rectangle().fill(Theme.hair).frame(height: 1) } }
+    }
+
+    private func rowView(_ row: SearchLayout.Row) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            if let ch = row.chapter {
+                Text(row.chapterIsHit ? marked(ch, row.spans) : AttributedString(ch))
+                    .font(Theme.serif(15, relativeTo: .footnote).lowercaseSmallCaps())
+                    .tracking(0.6)
+                    .foregroundStyle(row.chapterIsHit ? Theme.ink : Theme.grey)
+                    .multilineTextAlignment(.leading)
+            }
+            if let t = row.text {
+                Text(marked(t, row.spans))
+                    .font(Theme.serif(17))
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.leading)
+            }
+        }
+        .padding(.vertical, 9)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    /// The text with the matched words in bold, as the website marks them.
     private func marked(_ text: String, _ spans: [MatchSpan]) -> AttributedString {
         var out = AttributedString()
         let scalars = Array(text.unicodeScalars)

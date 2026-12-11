@@ -137,7 +137,7 @@ final class AppModel {
         let old = index
         index = i
         places.reconcile(router: LinkRouter(index: i))
-        spotlight.update(old: old, new: i)
+        spotlight.update(old: old, new: i, report: Self.uiTesting ? { line in Task { @MainActor in self.trace(line) } } : nil)
         WidgetCenter.shared.reloadAllTimelines()
     }
 

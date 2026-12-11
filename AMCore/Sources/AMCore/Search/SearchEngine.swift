@@ -23,6 +23,15 @@ public struct SearchPage: Sendable, Equatable {
     /// "Experiment 3 · Can Artificial Minds Feel? Search Me." for an experiment.
     public var context: String
     public var order: Int
+    /// The project's number as the site map writes it ("2a", "6b", "1"), the parent's for an experiment; empty for a
+    /// page outside the projects. search.js's `num`, drawn large beside the title.
+    public var number: String = ""
+
+    /// The number split as search.js draws it: the digits large, the letters after them smaller ("2" and "a").
+    public var numberParts: (digits: String, letters: String)? {
+        let d = number.prefix { $0.isASCII && $0.isNumber }
+        return d.isEmpty ? nil : (String(d), String(number.dropFirst(d.count)))
+    }
 }
 
 /// A matched word: where it starts and ends in the line's text, counted in Unicode scalars.
@@ -89,6 +98,7 @@ public final class SearchEngine: @unchecked Sendable {
     struct Head { var t: String; var a: String; var ch: Bool; var i: Int; var link: String }
     struct Page {
         var id: String, title: String, url: URL, kind: String, order: Int, prose: Bool, context: String
+        var number = ""
         var ftitle: U16, fcontext: U16
         var tset: Set<String> = [], oset: Set<String> = []
         var otoks: [String] = []
@@ -138,6 +148,7 @@ public final class SearchEngine: @unchecked Sendable {
             var page = Page(id: p.id, title: p.title, url: p.url, kind: p.kind, order: order,
                             prose: p.kind != "pictures" && p.path != "404.html", context: context,
                             ftitle: SearchText.fold(p.title), fcontext: SearchText.fold(context), heads: heads)
+            page.number = p.number ?? parent?.number ?? ""
             if page.prose { npages += 1 }
             let fname = SearchText.fold(p.title + " \u{00B7} " + context)
             let fown = SearchText.fold(p.title + (p.label.map { " \u{00B7} " + $0 } ?? ""))
@@ -203,7 +214,7 @@ public final class SearchEngine: @unchecked Sendable {
                 if seen.insert(bg).inserted { pairsTable[bg, default: 0] += 1 }
             }
         }
-        pages = pagesInt.map { SearchPage(id: $0.id, title: $0.title, url: $0.url, kind: $0.kind, context: $0.context, order: $0.order) }
+        pages = pagesInt.map { SearchPage(id: $0.id, title: $0.title, url: $0.url, kind: $0.kind, context: $0.context, order: $0.order, number: $0.number) }
     }
 
     static func idOf(_ a: String) -> String? { a.isEmpty || a.hasPrefix(":~:") ? nil : a }

@@ -6,15 +6,38 @@ import AMCore
 /// app has (outside/NOTES.md, 19 to 24). Each new index is diffed; withdrawn, held and retired items
 /// are deleted by identifier. Thumbnails are the stored small pictures when the store has them.
 final class SpotlightIndexer: Sendable {
-    func update(old: ContentIndex?, new: ContentIndex) {
+    /// `report`, UI tests only: after indexing, the app asks its own Spotlight index for "Aldous" and
+    /// reports the count, so a test can tell "not indexed" from "indexed but not shown on the home screen".
+    func update(old: ContentIndex?, new: ContentIndex, report: (@Sendable (String) -> Void)? = nil) {
         let fresh = SpotlightCatalog.entries(new)
         let gone = old.map { SpotlightCatalog.deletions(old: SpotlightCatalog.entries($0), new: fresh) } ?? []
         let items = fresh.map(Self.item)
         let index = CSSearchableIndex.default()
         Task.detached(priority: .utility) {
             if !gone.isEmpty { try? await index.deleteSearchableItems(withIdentifiers: gone) }
-            try? await index.indexSearchableItems(items)
+            do {
+                try await index.indexSearchableItems(items)
+                report?("spotlight: indexed \(items.count) items")
+            } catch {
+                report?("spotlight: indexing failed: \(error.localizedDescription)")
+            }
+            if let report { Self.ask("Aldous", report: report) }
         }
+    }
+
+    /// Counts the app's own Spotlight items whose title holds `word`.
+    static func ask(_ word: String, report: @escaping @Sendable (String) -> Void) {
+        final class Found: @unchecked Sendable { var titles: [String] = [] }
+        let found = Found()
+        let context = CSSearchQueryContext()
+        context.fetchAttributes = ["title"]
+        let query = CSSearchQuery(queryString: "title == \"*\(word)*\"cd", queryContext: context)
+        query.foundItemsHandler = { items in found.titles += items.compactMap { $0.attributeSet.title } }
+        query.completionHandler = { error in
+            let tail = error.map { " error: \($0.localizedDescription)" } ?? ""
+            report("spotlight query \(word): \(found.titles.count) found \(found.titles.prefix(3))\(tail)")
+        }
+        query.start()
     }
 
     static func item(_ e: SpotlightEntry) -> CSSearchableItem {

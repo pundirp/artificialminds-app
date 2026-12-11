@@ -7,6 +7,7 @@ import AMCore
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         @Bindable var model = model
@@ -60,8 +61,16 @@ struct SettingsView: View {
                         model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
                     .padding(.top, 8)
-                    NavigationLink { MessageView() } label: { NavRowLabel(title: Words.sendMessage) }
-                        .buttonStyle(.plain)
+                    switch Provisional.messageRoute {
+                    case .safari:
+                        // PROVISIONAL (NOTES, sitting 7): the About page's form, in Safari.
+                        Button { openURL(Provisional.messageFormURL) } label: { NavRowLabel(title: Words.sendMessage) }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Opens in Safari")
+                    case .inApp:
+                        NavigationLink { MessageView() } label: { NavRowLabel(title: Words.sendMessage) }
+                            .buttonStyle(.plain)
+                    }
                     NavRow(title: Words.privacyPolicy) {
                         model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
                     }

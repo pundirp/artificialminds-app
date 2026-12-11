@@ -76,8 +76,8 @@ final class OfflineTests: XCTestCase {
             app.buttons["Back"].firstMatch.tap(); sleep(1)
         }
         app.buttons["Search"].firstMatch.tap()
-        app.searchFields.firstMatch.tap()
-        app.searchFields.firstMatch.typeText("thermostat")
+        app.textFields["search-field"].tap()
+        app.textFields["search-field"].typeText("thermostat")
         sleep(1)
         shot("10-offline-search")
         XCTAssertTrue(app.staticTexts["1 result"].waitForExistence(timeout: 5))

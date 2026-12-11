@@ -10,11 +10,12 @@ import AMCore
 /// address and the privacy label's answer are the owner's to decide first (NOTES, sitting 3).
 struct MessageView: View {
     /// Off until the owner decides on the message service and the privacy label. While off, Send checks the fields
-    /// and says that this build does not send.
+    /// and hands over to the About page's form in Safari. Unused while `Provisional.messageRoute` is `.safari`.
     static let sendingEnabled = false
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var email = ""
     @State private var phone = ""
     @State private var country = Country.list.first ?? Country(name: "United States (+1)", code: "1", region: "US")
@@ -146,7 +147,8 @@ struct MessageView: View {
         messageLine = MessageCheck.message(message)
         guard emailLine == nil, phoneLine == nil, messageLine == nil else { return }
         guard Self.sendingEnabled else {
-            formLine = "This test build does not send messages yet."   // Draft words, for the owner.
+            // Nothing is sent from the app while sending is off: the About page's form takes the message, in Safari.
+            openURL(Provisional.messageFormURL)
             return
         }
         sending = true

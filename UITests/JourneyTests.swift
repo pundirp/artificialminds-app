@@ -159,8 +159,8 @@ final class JourneyTests: XCTestCase {
     func testSearch() {
         launch()
         app.buttons["Search"].firstMatch.tap()
-        app.searchFields.firstMatch.tap()
-        app.searchFields.firstMatch.typeText("thermostat")
+        app.textFields["search-field"].tap()
+        app.textFields["search-field"].typeText("thermostat")
         sleep(1)
         shot("04-search")
         XCTAssertTrue(app.staticTexts["1 result"].waitForExistence(timeout: 5))
@@ -174,7 +174,10 @@ final class JourneyTests: XCTestCase {
         let message = button(containing: "Send a message")
         if message.waitForExistence(timeout: 5) {
             message.tap()
-            sleep(2)
+            // PROVISIONAL route (NOTES, sitting 7): the About page's form opens in Safari.
+            let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+            _ = safari.wait(for: .runningForeground, timeout: 20)
+            sleep(6)
             shot("07-message")
         }
     }

@@ -21,6 +21,14 @@ struct RootView: View {
                 FirstLaunchView(needsConnection: true)
             }
         }
+        .overlay(alignment: .topLeading) {
+            if AppModel.uiTesting {
+                // UI tests only: the app's trace (Spotlight's indexing, sitting 7), read by the tests.
+                Text(model.readerTrace.joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("app-trace")
+            }
+        }
         .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } })) {
             ReaderStack().environment(model)
         }

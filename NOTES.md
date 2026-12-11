@@ -473,3 +473,28 @@ Pictures for the owner (`/home/claude/app/shots-sitting-6/pairs/`):
 - `OVERVIEW-3-first-launch-offline.png`: the bundle at work with no connection.
 - `iphone-cardNN-mock-over-app.png`: the card motions, mock above and app below.
 - `duo-rail-options.png`: the Duo rail question.
+
+## Sitting 7 (10 December 2026)
+
+Scope from the owner, mid-sitting: version 1 is the ten projects, their pages and the gallery as the app ships and reads them today. Picking up new articles, the website's `app.json`, the universal-links file and everything marked LATER in the contract are 1.1. The goal for 1.0 is a beautiful, complete app that passes App Review.
+
+1. **`Contract/app-json-v1.md`**: the `/app.json` contract (every field with its type, meaning, a real example, and NOW or LATER; how a missing field is treated; the hash rule; `partOf` as a piece id; picture sizes; Home's cards; the universal-links file). It stays as the plan for 1.1.
+2. **Provisional defaults (the owner has not answered; each is one switch in `App/Support/Provisional.swift`):**
+   - Duo: the system's rail (option A). Nothing to change; the switch's comment records it.
+   - Send a message opens the About page's form in Safari (`about.html#write-h`). The sentence "This test build does not send messages yet." is gone. To bring back the app's own form, set `Provisional.messageRoute = .inApp`.
+   - In the reader, the About page's form (which cannot post from the app) is replaced by one line: "To send a message, open Settings in the app and choose Send a message." (draft words).
+3. **Search, in line with the website's concordance (search.js, 10 December 2026), at phone width:**
+   - The project number hangs at title size in a 34-point column beside the article's title.
+   - The context (an experiment's essay) is in small capitals.
+   - Each matching line is a row with its matched words in bold. Its chapter is in small capitals, written once over a run of lines; a matched chapter heading stands alone, in ink.
+   - A sentence over 240 characters is cut around its first match.
+   - The count and Clear sit inside the field, in grey small capitals.
+   - The field is now the app's own `TextField` (identifier `search-field`), not `.searchable`, so the count can sit in it.
+   - AMCore: `SearchPage.number` and `SearchLayout` (rows, snippet), proven by SearchLayoutTests and `testProjectNumbers`. 86 tests pass.
+4. **Spotlight, run 48631921512:** typing into the home screen's search works, but only web results showed ("Aldous Finch" on Shazam, Apple Music and Spotify), and the keyboard's first-use tip covered the lower half. The test now:
+   - dismisses the tip;
+   - types the essay's title;
+   - records the app's own Core Spotlight query (`app-trace`: "spotlight: indexed N items", "spotlight query Aldous: n found");
+   - taps the result and checks that the reader opens.
+
+   This separates "not indexed" from "indexed but not shown by the simulator's Spotlight".
