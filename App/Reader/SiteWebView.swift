@@ -100,7 +100,7 @@ struct SiteWebView: UIViewRepresentable {
         var request: URLRequest?
         if let target = SiteURL.toScheme(url) {
             var c = URLComponents(url: target, resolvingAgainstBaseURL: true)
-            if let f = fragment, !f.hasPrefix(":~:") { c?.fragment = f }
+            if let f = fragment, !f.contains(":~:") { c?.fragment = f }   // a text link goes through reader.js find (sitting 8)
             request = URLRequest(url: c?.url ?? target)
         }
         // The rule list goes in before the first load, so the page never reaches another host.
@@ -265,8 +265,13 @@ struct SiteWebView: UIViewRepresentable {
 
         func restore() {
             guard let piece = parent.piece else { return }
-            if let f = parent.fragment, f.hasPrefix(":~:text=") {
-                let words = (f.dropFirst(8).removingPercentEncoding ?? "").split(separator: " ").map(String.init)
+            if let f = parent.fragment, let r = f.range(of: ":~:text=") {
+                // The website's text link: "[prefix-,]start[,end][,-suffix]", each part percent-encoded (search.js
+                // rule 11). The words to find are the start; an element id before ":~:" is not needed.
+                let parts = f[r.upperBound...].split(separator: ",").map(String.init)
+                let start = parts.first { !$0.hasSuffix("-") && !$0.hasPrefix("-") } ?? ""
+                let words = (start.removingPercentEncoding ?? start).split(separator: " ").map(String.init)
+                parent.model.trace("find \(words.count) words")
                 send(["type": "find", "words": words])
                 return
             }

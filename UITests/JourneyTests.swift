@@ -174,7 +174,9 @@ final class JourneyTests: XCTestCase {
         sleep(1)
         shot("04-search-sentences")
         // A sentence opens the reader at that sentence.
-        let row = app.buttons.matching(identifier: "search-row").element(boundBy: 0)
+        // The third line ("On that measure the toddler wins by a mile."), far enough down the page to see the jump.
+        let rows = app.buttons.matching(identifier: "search-row")
+        let row = rows.count > 2 ? rows.element(boundBy: 2) : rows.element(boundBy: 0)
         guard row.waitForExistence(timeout: 5) else { return XCTFail("no sentence row") }
         let said = row.label
         row.tap()
