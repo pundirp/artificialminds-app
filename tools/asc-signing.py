@@ -73,7 +73,7 @@ def bundle_ids():
             fail("The bundle ID %s is not registered. Register it once in the developer portal (Certificates, "
                  "Identifiers & Profiles, Identifiers, +), with App Groups%s." % (ident, " and Associated Domains" if len(needs) > 1 else ""))
         bid = match[0]["id"]
-        st, c = call("GET", "/v1/bundleIds/%s/bundleIdCapabilities?limit=50" % bid)
+        st, c = call("GET", "/v1/bundleIds/%s/bundleIdCapabilities" % bid)
         if st != 200: fail("Reading the capabilities of %s: HTTP %d %s" % (ident, st, c.get("error", "")))
         have = {d["attributes"]["capabilityType"] for d in c.get("data", [])}
         missing = [n for n in needs if n not in have]
