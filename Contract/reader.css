@@ -3,7 +3,9 @@
    already adds to anything it pins (w6 contract); the app sets them to its bars' heights. */
 :root { color-scheme: light only; }
 html { -webkit-text-size-adjust: 100%; }
-body { padding-left: var(--am-side, 0px) !important; padding-right: var(--am-side, 0px) !important; }
+/* Only when the app covers a side edge (reader.js sets data-am-side): otherwise the page keeps its own side
+   padding (sitting 8: 6b, whose body carries its margins, ran to the screen's edges). */
+html[data-am-side] body { padding-left: var(--am-side, 0px) !important; padding-right: var(--am-side, 0px) !important; }
 body::before { content: ""; display: block; height: var(--am-top, 0px); }
 body::after { content: ""; display: block; height: var(--am-bottom, 0px); }
 /* Links that only lead home or to the site map: the app's own bars do that. */

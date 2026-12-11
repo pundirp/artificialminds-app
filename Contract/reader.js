@@ -55,6 +55,7 @@
     s.setProperty('--am-top', (i.top || 0) + 'px');
     s.setProperty('--am-bottom', (i.bottom || 0) + 'px');
     s.setProperty('--am-side', (i.side || 0) + 'px');
+    if (i.side > 0) document.documentElement.setAttribute('data-am-side', ''); else document.documentElement.removeAttribute('data-am-side');
     readingLine = (i.top || 0) + 16;
   }
 

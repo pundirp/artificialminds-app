@@ -611,3 +611,9 @@ Left, in priority order, for sitting 8:
      - the five experiments, whose "← Can artificial minds feel? Search me." becomes "From the essay Can artificial minds feel? Search me." (draft words) after the lede.
    - Checked in a browser on the live pages (before and after) for 2a, 2b, 6a, 6b, 7, 3 and three experiments. The gallery's story page (stillpoint.html) never shows in the reader: the app routes it to the native Gallery tab.
    - Known cost: the cover's predicted title and picture (Starter/covers.json) were measured with the running head present. On the essays that had one, the cover now glides up by that height (about 60 points) at the hand-over. Re-measuring the covers is a 1.1 tidy.
+7. **Run 48711485381:** the iPad is green. The iPhone failed only `testSettingsAndMessage`, on the note that listed Safari's buttons (they changed during the query); fixed. Seen:
+   - the law essay, 6b and an experiment with no line and no space at the top, and the companion line after the date (`pairs/S8-top-of-page-iphone.png`, `S8-top-of-page-ipad.png`);
+   - search: the "toddler" sentences with bold words, and "8 results" in the field.
+   - Found there: 6b ran to the screen's edges. Since sitting 1, reader.css had set every body's side padding to `--am-side` (0), and 6b keeps its 16-point margins on the body. Fixed: the rule applies only when the app covers a side edge (`html[data-am-side]`).
+   - The search landing in that run opened the first line, which is at the page's top anyway. The landing code did not handle the text link's `prefix-,` form, and an id before `:~:`. Fixed: reader.js `find` gets the start words. The test now taps the third line.
+8. **TestFlight 48716542520:** stopped at the key check (401). `ASC_KEY_ID` still holds the 36-character Issuer ID. The owner's update has not reached the repository secret.
