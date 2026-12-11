@@ -215,7 +215,10 @@ struct SearchView: View {
     private func openPage(_ page: SearchPage, line: SearchLine) {
         dismiss()
         guard var c = URLComponents(url: page.url, resolvingAgainstBaseURL: true) else { return }
-        c.fragment = line.isHeading ? line.headingID ?? line.fragment : line.fragment
+        // The website's link is already percent-encoded: set it as such, or "%20" becomes "%2520" (sitting 8).
+        let f = line.isHeading ? line.headingID ?? line.fragment : line.fragment
+        var ok = CharacterSet.urlFragmentAllowed; ok.insert("%")
+        if f.unicodeScalars.allSatisfy({ ok.contains($0) }) { c.percentEncodedFragment = f } else { c.fragment = f }
         if let u = c.url { model.open(u) }
     }
 }

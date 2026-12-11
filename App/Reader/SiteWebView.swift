@@ -273,7 +273,13 @@ struct SiteWebView: UIViewRepresentable {
                 let parts = f[r.upperBound...].split(separator: ",").map(String.init)
                 let prefix = parts.first { $0.hasSuffix("-") }.map { String($0.dropLast()) } ?? ""
                 let start = parts.first { !$0.hasSuffix("-") && !$0.hasPrefix("-") } ?? ""
-                let text = [prefix, start].filter { !$0.isEmpty }.map { $0.removingPercentEncoding ?? $0 }.joined(separator: " ")
+                // Decoded until it stops changing (at most twice): a link may arrive encoded once or twice.
+                func decoded(_ x: String) -> String {
+                    var v = x
+                    for _ in 0..<2 { guard let d = v.removingPercentEncoding, d != v else { break }; v = d }
+                    return v
+                }
+                let text = [prefix, start].filter { !$0.isEmpty }.map(decoded).joined(separator: " ")
                 let words = text.split(separator: " ").map(String.init)
                 parent.model.trace("find \(words.count) words")
                 send(["type": "find", "words": words])
