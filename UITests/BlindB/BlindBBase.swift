@@ -44,7 +44,7 @@ class BlindBBase: XCTestCase {
     }
 
     func tree(_ step: String, _ el: XCUIElement? = nil) {
-        note(step + "-tree", (el ?? app).debugDescription)
+        note(step + "-tree", (el ?? app!).debugDescription)
     }
 
     /// The accessibility audit, recorded (never failing the test).
@@ -166,7 +166,7 @@ class BlindBBase: XCTestCase {
 
     @discardableResult
     func key(_ k: String, _ mods: UInt = 0, on el: XCUIElement? = nil) -> Bool {
-        let target = el ?? app
+        let target: XCUIElement = el ?? app!
         let sel = NSSelectorFromString("typeKey:modifierFlags:")
         guard target.responds(to: sel), let imp = target.method(for: sel) else {
             note("no-typeKey", "typeKey:modifierFlags: not available on this platform")
