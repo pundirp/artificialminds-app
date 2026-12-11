@@ -670,3 +670,31 @@ Left:
   - An HStack round the reader moved the page's top inset and broke the seam; the column must be a leading `safeAreaInset`.
   - The reader takes a leading safe-area inset to mean the system's bars stand on a side edge; the column's own width must be subtracted.
   - Whether the column fits must be measured outside its inset. Measured inside, the column shrank the width under 700, closed, opened again, for ever. That kept the iPad's main thread busy and hung two runs at the 55-minute limit.
+
+## Sitting 10 (11 December 2026): the cover's title set as the page sets it
+
+- **Done:**
+  - The cover's title is now drawn by `App/Reader/CoverTitle.swift` (a UILabel) with the page's own font size, CSS line height, letter spacing, centring and `text-wrap: balance`. The baseline offset is chosen so each line's glyphs sit where CSS puts them.
+  - `tools/measure-covers.mjs` stores those values per width, including 574 (the iPad beside its Contents column) and the Duo's narrow widths.
+  - reader.js sends the title's content box and its line tops, and says again where the title is when the bars' inset arrives late. The app skips a title position taken before that inset (the Duo).
+- **CI:** runs 48763671516 and 48769367170 are green on all three devices.
+- **Traces: the page's line tops against the cover's computed line tops, in points:**
+
+| Essay | Device | Page lines | Cover lines | Largest gap |
+|---|---|---|---|---|
+| Law (2 lines) | iPhone | 369.6, 408.5 | 369.9, 408.8 | 0.3 |
+| Law (1 line, column) | iPad | 440.2 | 440.7 | 0.5 |
+| Law (2 lines) | Duo | 266.0, 304.9 | 266.4, 305.3 | 0.4 |
+| 6b (subtitle, 2 lines) | iPhone | 412.2, 451.0 | 412.6, 451.5 | 0.5 |
+| 6b (2 lines) | iPad | 498.5, 537.3 | 498.9, 537.8 | 0.5 |
+| 6b (3 lines) | Duo | 306.8, 345.7, 384.6 | 307.3, 346.2, 385.1 | 0.5 |
+| A Likely Story (1 line) | iPhone | 374.0 | 374.8 | 0.8 |
+| A Likely Story (1 line) | iPad | 442.5 | 443.1 | 0.6 |
+| A Likely Story (1 line) | Duo | 270.7 | 271.5 | 0.8 |
+
+- **The pixels, law essay (`pairs/S10-cover-title-overlay.png`, cover frame and first page frame at 50 percent, and their difference):**
+  - The hero is identical on all three devices.
+  - The Duo's title agrees within about 0.2 points.
+  - On the iPhone the drawn cover title sits about 19.4 points below the page's, though the computed line tops agree. 19.4 is half a line height (38.9 / 2). That points to UILabel centring its text vertically in a frame taller than the text it laid out. The likely cause: UIKit's Iowan line breaking or line count differs from the height `CoverTitle` computes.
+  - The iPad's difference image is not clean enough to read to a point.
+- **Not done; the next small job (not run, because of the two-run bound):** draw the title from the top, not in a UILabel, so a mismatch in line count can never shift it. That means a UIView whose `draw(_:)` calls `attributed().draw(with:options: .usesLineFragmentOrigin)` in its bounds, with the frame height taken from the same layout. Then check the iPhone frame again.
