@@ -10,6 +10,7 @@ class BlindCBase: XCTestCase {
     var step = 0
     static var seq = 0
     var audits: [String] = []
+    var netCut = false
 
     var device: String { ProcessInfo.processInfo.environment["AM_DEVICE"].flatMap { $0.isEmpty ? nil : $0 } ?? "dev" }
     var hostDir: String? { ProcessInfo.processInfo.environment["BLINDC_DIR"].flatMap { $0.isEmpty ? nil : $0 } }
@@ -24,6 +25,7 @@ class BlindCBase: XCTestCase {
     }
 
     override func tearDown() {
+        if netCut { host("net-on"); netCut = false }
         if !audits.isEmpty { note("audit-summary", audits.joined(separator: "\n")) }
         super.tearDown()
     }
@@ -111,11 +113,21 @@ class BlindCBase: XCTestCase {
         step += 1
         let screens = XCUIScreen.screens
         for (i, s) in screens.enumerated() {
-            let a = XCTAttachment(screenshot: s.screenshot())
+            let png = s.screenshot().pngRepresentation
+            let a = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
             a.name = String(format: "%@-%@-%03d-%@", device, testID, step, label) + (screens.count > 1 ? "-screen\(i)" : "")
             a.lifetime = .keepAlways
             add(a)
+            save(a.name ?? "shot", ext: "png", data: png)
         }
+    }
+
+    /// Kept on the Mac at once as well, so a run cut short by its time limit loses nothing.
+    func save(_ name: String, ext: String, data: Data) {
+        guard let dir = hostDir, !data.isEmpty else { return }
+        let u = URL(fileURLWithPath: dir).appendingPathComponent("files/\(name).\(ext)")
+        try? FileManager.default.createDirectory(at: u.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? data.write(to: u)
     }
 
     func note(_ label: String, _ text: String) {
@@ -123,6 +135,7 @@ class BlindCBase: XCTestCase {
         a.name = String(format: "%@-%@-%03d-%@", device, testID, step, label)
         a.lifetime = .keepAlways
         add(a)
+        save(a.name ?? "note", ext: "txt", data: Data(text.utf8))
     }
 
     static let typeNames: [UInt: String] = [1: "other", 2: "app", 4: "window", 5: "sheet", 7: "alert", 9: "button",
@@ -190,6 +203,8 @@ class BlindCBase: XCTestCase {
 
     @discardableResult
     func host(_ cmd: String, timeout: TimeInterval = 90) -> String {
+        if cmd == "net-off" { netCut = true }
+        if cmd == "net-on" { netCut = false }
         guard let dir = hostDir else { note("host-skipped", cmd); return "no host dir" }
         BlindCBase.seq += 1
         let id = String(format: "%05d-%@", BlindCBase.seq, UUID().uuidString.prefix(6).description)
@@ -261,3 +276,4 @@ class BlindCBase: XCTestCase {
         return copied
     }
 }
+

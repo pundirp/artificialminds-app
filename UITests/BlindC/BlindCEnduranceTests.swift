@@ -5,7 +5,7 @@ import XCTest
 final class BlindCEnduranceTests: BlindCBase {
 
     static let essays = ["Can Artificial Minds Feel", "Artificial Minds and the Law", "Who Learns Faster", "A Likely Story",
-                         "A Talking Machine of Your Own", "Who Killed Aldous Finch", "How Attention Works",
+                         "A Talking Machine of Your Own", "Aldous", "How Attention Works",
                          "The AI-Future Canon", "Your Order Is on the Truck", "Folding a Protein", "Same Camera"]
     static let experiments = ["The Mirror Search", "Human or Machine", "The Grammar Trap", "The Stitched Movie", "Where the Light Begins"]
 

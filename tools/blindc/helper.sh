@@ -94,6 +94,7 @@ run() {
         echo "try: simctl $v"; xcrun simctl $v 2>&1 | head -3; done;;
     applog) xcrun simctl spawn "$SIM" log show --last "${rest:-3m}" --style compact --predicate 'process == "ArtificialMinds"' 2>&1 | tail -400 > "$OUT/host/applog-$(date +%H%M%S).txt"; echo saved;;
     crash) mkdir -p "$OUT/host/crash"; cp ~/Library/Logs/DiagnosticReports/*ArtificialMinds* "$OUT/host/crash/" 2>/dev/null; ls "$OUT/host/crash";;
+    screen) set -- $rest; xcrun simctl io "$SIM" screenConfig --display="$1" power "$2" 2>&1; echo "rc=$?"; sleep 2; xcrun simctl io "$SIM" enumerate 2>&1 | grep -E "Device Name|Power state|Pixel Size|UI Orientation" | head -40;;
     simctl) xcrun simctl $rest 2>&1 | head -60;;
     *) echo "unknown command: $c";;
   esac

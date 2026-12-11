@@ -94,28 +94,59 @@ final class BlindCDuoTests: BlindCBase {
         closeTop()
     }
 
-    /// Folding and unfolding: every means the simulator and simctl offer, tried while reading and while a picture is open.
+    /// Folding and unfolding with the one supported means simctl offers: `simctl io <dev> screenConfig --display=<d> power on|off`
+    /// (the cover display is "primary", the inner one "primary-1"). Tried while reading part-way down and while a picture is open.
+    private func unfold() -> String { let a = host("screen primary-1 on"); let b = host("screen primary off"); sleep(5); return a + b }
+    private func fold() -> String { let a = host("screen primary on"); let b = host("screen primary-1 off"); sleep(5); return a + b }
+    private func bothOn() -> String { let a = host("screen primary on"); let b = host("screen primary-1 on"); sleep(5); return a + b }
+
     func test4FoldUnfold() {
         launch()
         XCUIDevice.shared.orientation = .portrait
-        guard openFromLatest("Who Killed Aldous Finch") else { return XCTFail("no essay 6a") }
+        guard openFromLatest("Aldous") else { return XCTFail("no essay 6a") }
         waitShown(); sleep(2)
         readerScroll(6); sleep(2)
-        shot("before-fold"); screensNote("before-fold"); host("shot before-fold")
-        for posture in ["unfold", "open", "fold", "close", "flat", "half"] {
-            let r = host("fold-try \(posture)", timeout: 120)
-            sleep(4)
-            shot("after-\(posture)"); screensNote("after-\(posture)"); host("shot after-\(posture)")
-            note("fold-\(posture)", r)
-        }
+        shot("reader-before-unfold"); screensNote("before"); tree("reader-before-unfold", maxLines: 400)
+        note("unfold", unfold())
+        shot("reader-unfolded"); screensNote("unfolded"); host("shot reader-unfolded"); tree("reader-unfolded", maxLines: 400)
+        note("reader-unfolded-state", readerState())
+        XCUIDevice.shared.orientation = .landscapeLeft; sleep(3); shot("reader-unfolded-landscape"); screensNote("unfolded-landscape")
+        XCUIDevice.shared.orientation = .portrait; sleep(3); shot("reader-unfolded-portrait-again")
+        note("fold", fold())
+        shot("reader-folded-again"); screensNote("folded"); host("shot reader-folded-again"); tree("reader-folded-again", maxLines: 400)
+        note("both", bothOn())
+        shot("reader-both-on"); screensNote("both-on")
+        _ = fold()
         back()
         tab("Gallery").tap(); sleep(2)
         if tapIf(app.buttons["gallery-today"].firstMatch) {
-            sleep(3); shot("viewer-before-fold")
-            host("fold-try unfold"); sleep(4); shot("viewer-after-unfold"); host("shot viewer-after-unfold")
-            host("fold-try fold"); sleep(4); shot("viewer-after-fold")
+            sleep(3); app.swipeLeft(); sleep(2)
+            shot("viewer-before-unfold")
+            _ = unfold(); shot("viewer-unfolded"); host("shot viewer-unfolded"); screensNote("viewer-unfolded"); tree("viewer-unfolded", maxLines: 200)
+            _ = fold(); shot("viewer-folded"); host("shot viewer-folded"); tree("viewer-folded", maxLines: 200)
             closeTop()
         }
+    }
+
+    /// Every screen on the inner display, upright and turned.
+    func test6TourUnfolded() {
+        launch()
+        _ = unfold()
+        screensNote("inner")
+        shot("inner-start")
+        tour("inner")
+        XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
+        screensNote("inner-landscape")
+        tour("innerL")
+        XCUIDevice.shared.orientation = .portrait
+        // Turning while reading part-way down on the inner display
+        if openFromLatest("Artificial Minds and the Law") {
+            waitShown(); sleep(2); readerScroll(8); sleep(2)
+            shot("inner-law-mid"); XCUIDevice.shared.orientation = .landscapeLeft; sleep(3); shot("inner-law-mid-landscape")
+            XCUIDevice.shared.orientation = .portrait; sleep(3); shot("inner-law-mid-portrait-again")
+            back()
+        }
+        _ = fold()
     }
 
     /// With the animations running, as the owner sees the app (no -uiTesting): explicit waits only.

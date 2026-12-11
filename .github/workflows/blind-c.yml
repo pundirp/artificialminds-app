@@ -24,11 +24,11 @@ jobs:
           - device: duo
             family: Duo
             names: "'iPhone Duo'"
-            tests: "-only-testing:ArtificialMindsUITests/BlindCDuoTests"
+            tests: "-only-testing:ArtificialMindsUITests/BlindCDuoTests/test4FoldUnfold -only-testing:ArtificialMindsUITests/BlindCDuoTests/test6TourUnfolded"
           - device: iphone
             family: iPhone
             names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
-            tests: "-only-testing:ArtificialMindsUITests/BlindCCitizenTests"
+            tests: "-only-testing:ArtificialMindsUITests/BlindCCitizenTests/test02RealCutFirstLaunch -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test03SlowAndFailing -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test07LinksToOutside -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test08Share -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test09SaveToPhotos"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       OUT: ${{ github.workspace }}/out
@@ -102,7 +102,7 @@ jobs:
           wc -l "$E"/*.txt | tail -30
 
       - name: Test
-        timeout-minutes: 46
+        timeout-minutes: 38
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
           TEST_RUNNER_BLINDC_DIR: /Users/runner/blindc-chan
@@ -134,6 +134,7 @@ jobs:
             python3 tools/blindc/rename.py "$OUT/att"
           fi
           cp test.log build.log "$OUT/" 2>/dev/null || true
+          cp -R "$CHAN/files" "$OUT/files" 2>/dev/null || true; ls "$OUT/files" 2>/dev/null | wc -l
           mkdir -p "$OUT/host/crash"; cp ~/Library/Logs/DiagnosticReports/*ArtificialMinds* "$OUT/host/crash/" 2>/dev/null || true
           find ~/Library/Logs/DiagnosticReports -newer build.log -type f | head -40 > "$OUT/host/crash/all-new-reports.txt" 2>/dev/null || true
           rm -rf "$r"

@@ -136,7 +136,7 @@ final class BlindCCitizenTests: BlindCBase {
         if tapIf(app.buttons["Search"].firstMatch) {
             let f = app.textFields["search-field"]; f.tap(); f.typeText("attention\n"); sleep(2); shot("realfail-search")
             let rows = app.buttons.matching(identifier: "search-row")
-            if rows.count > 0 { rows.element(boundBy: 0).tap(); sleep(15); shot("realfail-search-opened"); note("realfail-search-opened", readerState()); back() }
+            if rows.count > 0 { rows.element(boundBy: 0).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(15); shot("realfail-search-opened"); note("realfail-search-opened", readerState()); back() }
             else { tapIf(app.buttons["Done"].firstMatch, wait: 2) }
         }
         // The gallery's large picture with the network cut
