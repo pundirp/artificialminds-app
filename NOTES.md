@@ -661,3 +661,12 @@ Left:
 1. **Covers re-measured.** `tools/measure-covers.mjs` measures in WebKit on the live pages as the reader shows them (reader.css, the chrome rules and `tidyTop` applied, `--am-top` 0, text at 1), at 17 widths from 320 to 1180, and writes `Starter/covers.json`. It replaces the mock's measures, which were taken with the running head. Checked against the seams the app itself traced: law essay title 259.0 against 259.1 on the iPhone, and 424.1 against 424.4 on the iPad. The old file's widths were also out of order, which broke the interpolation between them; the new file is sorted.
 2. **Test switches only in Debug:** `App/Support/TestSwitch.swift`. Every `-uiTesting…` name exists only under `#if DEBUG`; Release has constants set to false. The CI Release build for a device (the TestFlight archive's compile) now fails if `strings` finds "-uiTesting" in the binary.
 3. **iPad Contents column, as the mock:** on an iPad at a regular width of 700 points or more, a page with Contents opens with the Contents column at its left (30 percent of the window, 240 to 320 points), with a hairline and a close button. The Contents button opens and closes it. Elsewhere it stays the sheet.
+
+### Sitting 9: result (run 48754412722, abd2ae6: green on iPhone, iPad and Duo)
+
+- **Cover.** Cover frame against page frame for the law essay (`pairs/S9-cover-frame-pairs.png`): the hero picture sits at the same place on all three devices. Title seams from the traces: iPhone 0.1 points, iPad 0.3. On the Duo the trace says 23.9 points, because the page's "head" message is sent before the Duo's 24-point top inset arrives. The page then moves down by that inset to where the cover predicted. Left: on the Duo the cover's title is drawn larger than the page's; the hero is right.
+- **Release.** The CI Release build for a device succeeds, and "Release binary holds no test switch."
+- **iPad Contents column, matching the mock** (`pairs/S9-ipad-reader-contents-column.png`). What it took, for later:
+  - An HStack round the reader moved the page's top inset and broke the seam; the column must be a leading `safeAreaInset`.
+  - The reader takes a leading safe-area inset to mean the system's bars stand on a side edge; the column's own width must be subtracted.
+  - Whether the column fits must be measured outside its inset. Measured inside, the column shrank the width under 700, closed, opened again, for ever. That kept the iPad's main thread busy and hung two runs at the 55-minute limit.
