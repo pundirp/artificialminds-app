@@ -70,6 +70,20 @@ struct SiteWebView: UIViewRepresentable {
             controller.addUserScript(WKUserScript(source: Self.chromeJS, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             controller.add(context.coordinator, contentWorld: Self.world, name: "am")
         }
+        if !bridge {
+            // An experiment gets no bridge (no handler, nothing posted), only the top of the page tidied as in the
+            // reader: reader.js's tidyTop, the one copy, and its few style rules (sitting 8).
+            if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
+                .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }),
+               let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
+                let fn = String(js[a.upperBound..<b.lowerBound])
+                let css = ".runhead[data-am-moved], nav.topnav[data-am-moved], p.backnav[data-am-moved] { display: none !important; } "
+                    + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
+                    + ".am-belongs a { color: inherit; text-decoration: none; }"
+                let src = "(function(){" + fn + "\nvar s=document.createElement('style');s.textContent=\(Self.jsString(css));(document.head||document.documentElement).appendChild(s);tidyTop();})();"
+                controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
+            }
+        }
         let web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = context.coordinator
         web.uiDelegate = context.coordinator

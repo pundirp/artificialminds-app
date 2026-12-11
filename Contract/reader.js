@@ -222,7 +222,61 @@
     }
     post('bars', { tap: true });
   }
+  /* ------------------------------------------------------------ the top of the page (sitting 8, the owner's words)
+     No running head above the page: the site's home link and menu go (the app's bar does that), and a line that
+     sits there to say what the page belongs to ("A companion to ...", "A reading list for the age of AI") moves
+     to after the date line, or, on a page with none, to the end of the title's block, in small capitals. Pages
+     with such a line today: 2a, 2b, 6a, 6b and 7. The website's page is not changed; only the reader's copy. */
+  /* am-top-begin */
+  function tidyTop() {
+    var rh = document.querySelector('.runhead'), lines = [];
+    if (rh) {
+      if (rh.hasAttribute('data-am-moved')) return;
+      Array.prototype.forEach.call(rh.children, function (c) {
+        if (c.matches('button, .menu-open, .menu-fallback, .home, [data-site-chrome], #site-menu, #site-menu-all')) return;
+        var t = (c.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!t || /^\u2190/.test(t)) return;                     /* "← Artificial Minds": the app's bar goes home */
+        lines.push(c);
+      });
+    } else {
+      /* An experiment: "← Can artificial minds feel? Search me." above its picture (nav.topnav or p.backnav). */
+      rh = document.querySelector('nav.topnav, p.backnav');
+      if (!rh || rh.hasAttribute('data-am-moved')) return;
+      var a = rh.querySelector('a');
+      if (a) {
+        a.textContent = 'From the essay ' + a.textContent.replace(/^[\s\u2190]+/, '').trim();   /* draft words */
+        lines.push(a);
+      }
+    }
+    rh.setAttribute('data-am-moved', '');
+    if (!lines.length) return;
+    var line = document.createElement('p');
+    line.className = 'am-belongs';
+    lines.forEach(function (c, i) {
+      if (i) line.appendChild(document.createTextNode(' \u00B7 '));
+      c.removeAttribute('class');
+      c.style.display = 'inline';
+      line.appendChild(c);
+    });
+    var h1 = null, hs = document.querySelectorAll('h1');
+    for (var i = 0; i < hs.length && !h1; i++) if (!hs[i].closest('nav, #site-menu, #site-menu-all')) h1 = hs[i];
+    if (!h1) { rh.parentNode.insertBefore(line, rh.nextSibling); return; }
+    var head = h1.closest('.hero-text, .page-head, .hero-plate, header, .hero') || null;
+    var date = (head || h1.parentNode).querySelector('.dateline, time, .date, .when');
+    if (date && (h1.compareDocumentPosition(date) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+      date.parentNode.insertBefore(line, date.nextSibling);
+    } else if (head && head !== rh && !head.contains(rh)) {
+      head.appendChild(line);
+    } else {
+      var after = h1.nextElementSibling;
+      if (after && /byline|sub|dek|standfirst|deck|lede/.test(after.className || '')) h1 = after;
+      h1.parentNode.insertBefore(line, h1.nextSibling);
+    }
+  }
+  /* am-top-end */
+
   function ready() {
+    tidyTop();
     var heads = Array.prototype.map.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) {
       return { id: h.id, text: h.textContent.replace(/\s+/g, ' ').trim(), level: +h.tagName.charAt(1) };
     });

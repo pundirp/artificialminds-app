@@ -597,3 +597,17 @@ Left, in priority order, for sitting 8:
 3. **The keyboard's "Speed up your typing" sheet:** CI marks it seen on each simulator before the tests (`DidShowContinuousPathIntroduction`). On a device it is the system's one-time sheet, shown once in whichever app first opens the keyboard. An app cannot turn it off.
 4. **Safari's black screen:** the address answers 200, and the app's link is right (`about.html#write-h`). The test now waits up to 40 s for Safari's web view and records Safari's address and buttons. This tells a slow first launch of Safari in the simulator apart from a wrong link.
 5. **Offline set-back and Continue reading** are built (LatestView, HomeView). The offline screenshots show no set-back because that test keeps everything first. They are not missing.
+6. **The top of every page, as the owner asked (this overrides the mock):**
+   - No line: the reader's black rule is gone. The page's running head, and the hairline under it, are hidden.
+   - No space: the page starts at its first element under the bar.
+   - The line that says what a page belongs to moves after the date line in small capitals (`.am-belongs`, .82rem, #666, .7em above). On a page with no date line it goes to the end of the title's block, or after the line under the title.
+   - The work is done in the reader's layer only (`Contract/reader.js` `tidyTop`, `Contract/reader.css`). The experiment screen, which has no bridge, gets the same function, taken from reader.js between the `am-top` markers.
+   - Pages with such a line today:
+     - 2a, "Companion to Artificial Minds and the Law": after the standfirst;
+     - 2b, "A companion to Can Artificial Minds Feel? Search Me.": after "Updated Dec 2026", the only page with a date line;
+     - 6a, "Companion to How Attention Works in a Transformer": after the subtitle;
+     - 6b, "A companion to Who Killed Aldous Finch?": after its byline;
+     - 7, "A reading list for the age of AI": at the end of the head;
+     - the five experiments, whose "← Can artificial minds feel? Search me." becomes "From the essay Can artificial minds feel? Search me." (draft words) after the lede.
+   - Checked in a browser on the live pages (before and after) for 2a, 2b, 6a, 6b, 7, 3 and three experiments. The gallery's story page (stillpoint.html) never shows in the reader: the app routes it to the native Gallery tab.
+   - Known cost: the cover's predicted title and picture (Starter/covers.json) were measured with the running head present. On the essays that had one, the cover now glides up by that height (about 60 points) at the hand-over. Re-measuring the covers is a 1.1 tidy.

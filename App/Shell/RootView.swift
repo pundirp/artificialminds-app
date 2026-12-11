@@ -40,6 +40,8 @@ struct RootView: View {
         }
         .sheet(isPresented: $model.showSearch) {
             SearchView().environment(model)
+                // iPad: a full page, as the mock's search, not a small form sheet over the keyboard (sitting 8).
+                .presentationSizing(.page)
         }
         .sheet(isPresented: $model.showSettings) {
             SettingsView().environment(model)

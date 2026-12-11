@@ -233,6 +233,25 @@ final class JourneyTests: XCTestCase {
         shot("11-upright-reader-scrolled")
     }
 
+    /// The top of the page as the owner asked (sitting 8): no line, no space, the companion line after the date.
+    /// The law essay is in testReader; here an essay whose line sits under its byline, and an experiment.
+    func testTopOfPages() {
+        launch()
+        guard openFromLatest("How Attention Works") else { return XCTFail("no essay 6b in Latest") }
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+        _ = shown.waitForExistence(timeout: 45)
+        sleep(3)
+        shot("19-top-essay-6b")
+        app.buttons["Back"].firstMatch.tap()
+        sleep(2)
+        tab("Experiments").tap()
+        let row = button(containing: "Human or Machine")
+        guard row.waitForExistence(timeout: 10) else { return XCTFail("no experiment row") }
+        row.tap()
+        sleep(10)
+        shot("19-top-experiment")
+    }
+
     func testReaderSlow() {
         launch(["-uiTestingNetSlow"])
         // The mock's pair uses this essay: the mock keeps the newest three by itself, so they never look slow.

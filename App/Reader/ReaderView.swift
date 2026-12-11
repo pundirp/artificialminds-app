@@ -106,14 +106,7 @@ struct ReaderView: View {
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace")
             }
-            if barsShown && barTop > 0 {
-                // The mock's black rule under the reader's bar, the full width (sitting 5).
-                Rectangle().fill(Theme.ink).frame(height: 2)
-                    .frame(maxWidth: .infinity)
-                    .offset(y: barTop - 2)
-                    .ignoresSafeArea(edges: .top)
-                    .accessibilityHidden(true)
-            }
+            // No rule under the bar (sitting 8, the owner: "no line on top"): the bar and the page meet without a line.
         }
         // Where this stack starts on the screen: right under the bar (sitting 7).
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { y in
@@ -225,29 +218,33 @@ struct ReaderView: View {
                     .frame(width: p.width, height: p.height)
                     .offset(x: p.minX, y: p.minY)
             }
-            if let piece {
-                // The page sets its title with text-wrap: balance; the cover balances its lines the same way.
-                Text(piece.title)
-                    .font(Theme.serif(b.fontSize, relativeTo: .largeTitle).leading(.tight))
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: balancedWidth(piece.title, fontSize: b.fontSize, box: b.title.width), alignment: .topLeading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .offset(x: b.title.minX, y: b.title.minY)
-            }
-            VStack(spacing: 16) {
-                switch machine.state {
-                case .slow:
-                    ProgressView().progressViewStyle(.linear).tint(Theme.ink)
-                case .failed(let f):
-                    // The mock: the line and Try again centred under the title.
-                    Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                    Button(Words.tryAgain) { retry() }.buttonStyle(PillButtonStyle())
-                default:
-                    EmptyView()
+            // The title, and under it the slow line or the failure, in one column: the message follows the title's
+            // real height (sitting 8: on the Duo a three-line title ran into "This did not load.").
+            VStack(alignment: .leading, spacing: 28) {
+                if let piece {
+                    // The page sets its title with text-wrap: balance; the cover balances its lines the same way.
+                    Text(piece.title)
+                        .font(Theme.serif(b.fontSize, relativeTo: .largeTitle).leading(.tight))
+                        .foregroundStyle(Theme.ink)
+                        .frame(width: balancedWidth(piece.title, fontSize: b.fontSize, box: b.title.width), alignment: .topLeading)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                VStack(spacing: 16) {
+                    switch machine.state {
+                    case .slow:
+                        ProgressView().progressViewStyle(.linear).tint(Theme.ink)
+                    case .failed(let f):
+                        // The mock: the line and Try again centred under the title.
+                        Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
+                        Button(Words.tryAgain) { retry() }.buttonStyle(PillButtonStyle())
+                    default:
+                        EmptyView()
+                    }
+                }
+                .frame(width: max(0, width - 32))
+                .offset(x: 16 - b.title.minX)
             }
-            .frame(width: max(0, width - 32))
-            .offset(x: 16, y: b.title.maxY + 28)
+            .offset(x: b.title.minX, y: b.title.minY)
         }
         .frame(width: width, alignment: .topLeading)
         .allowsHitTesting(!pageLoaded)

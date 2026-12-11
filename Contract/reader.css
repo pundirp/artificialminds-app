@@ -14,3 +14,8 @@ body::after { content: ""; display: block; height: var(--am-bottom, 0px); }
 html[data-am-paused] *, html[data-am-paused] *::before, html[data-am-paused] *::after { animation-play-state: paused !important; }
 /* Smart Invert: pictures turned back (technical design, section 13; test O8). */
 @media (inverted-colors: inverted) { img, picture, video, canvas, svg image { filter: invert(1) hue-rotate(180deg); } }
+/* The top of the page (sitting 8): no running head, no line under it, no space above the first picture; the line
+   that says what the page belongs to sits after the date line, set as the site's date line (reader.js tidyTop). */
+.runhead[data-am-moved], nav.topnav[data-am-moved], p.backnav[data-am-moved] { display: none !important; }
+.am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; }
+.am-belongs a { color: inherit; text-decoration: none; }
