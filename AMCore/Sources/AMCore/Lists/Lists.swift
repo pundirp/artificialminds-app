@@ -118,14 +118,23 @@ public enum GalleryGrid {
         var i = 0
         while i < pictures.count {
             let slice = Array(pictures[i..<min(i + n, pictures.count)])
-            let aspects = slice.reduce(0) { $0 + $1.aspect }
-            let room = width - gap * Double(slice.count - 1)
+            let aspects = slice.reduce(0) { $0 + usableAspect($1) }
+            // A width narrower than the gaps leaves no room, never less than none.
+            let room = max(0, width - gap * Double(slice.count - 1))
             var h = aspects > 0 ? room / aspects : 0
+            if !h.isFinite { h = 0 }
             // A short last row keeps the height a full row would have, so it is not blown up.
             if slice.count < n, let prev = rows.last { h = min(h, prev.height) }
             rows.append(Row(pictureIDs: slice.map(\.id), height: h))
             i += n
         }
         return rows
+    }
+
+    /// A damaged size (zero, negative or not finite) counts as a square, the default `Picture.aspect` gives a
+    /// missing height.
+    static func usableAspect(_ p: Picture) -> Double {
+        let a = p.aspect
+        return a.isFinite && a > 0 ? a : 1
     }
 }
