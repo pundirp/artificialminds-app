@@ -963,3 +963,18 @@ The screenshots 1 s after each tap show every page drawn on both devices (`/tmp/
 
 - Mine (sitting 13 and 14): none. The states use "This did not load.", "Try again", "No connection. What is kept still opens.", "Keep for offline"; the cards use the website's own "From the essay" and "The five experiments".
 - The second fixer's (NEW STRINGS, need Pundir): "Saved to Photos", "Already saved to Photos.", "Save again", "Cancel", "Not saved: Photos access is off.", "Not saved.", "OK", and the first use of "Not enough space on this device.".
+
+### Reader sweep D3 (FINDINGS3.txt, on 0f6e3fd), sitting 14
+
+Sweep D3 confirmed fixed: the companion line under the title on 2a and 2b at all 34 sizes; 6a's manor full width; Contents on 6a and 7 (995 jumps clear of the bar); Close clear of the bar on 5 and 7; the top after landscape to portrait; bars kept after a jump.
+
+| Item | Verified | Result |
+|---|---|---|
+| STOP 7's book cards and 9's network cards at the largest text | yes (Playwright at 320 and 390, factor 1.0 and 1.35) | Fixed in the reader layer: at a larger text on a narrow screen (≤ 440 pt) the card's words go under its picture (`.shelf-head` to two columns with the title row full width; `.gcard` stacked); at ≤ 340 pt 7's cards always so (the site breaks "Exhalati-on" there even at its own size). Reader.js marks a larger text with `data-am-large`. Website item stays: the cards' own layout at large text |
+| 5's clipping sheet on iPads at xxxl, left edge cut | yes (fitWide) | Fixed: a box that bleeds left, or past the right by under 24 pt, is left as the site sets it. The one-word side column at xxxl is the site's layout (listed) |
+| NEW search links: punctuation dropped, one-word lines, card lines | yes | Fixed: up to 8 words kept with their punctuation (every sign encoded); the line's id, else its chapter, is the block to look in, and with no match there the page lands on that block with nothing marked; a lone word with no block is not guessed; curly quotes folded both sides |
+| The Grammar Trap's header at 700 pt and wider | not run | Left, website (the experiment's own header layout) |
+| 9's pinned side cards off the bottom on iPads in landscape | yes (side effect of the sticky fix) | Fixed: a pinned box taller than the room under the bar scrolls inside itself |
+| Place on a turn: 8 and 10 land 40 to 90 pt under the bar | not run | Left (polish): the place is restored before the new bar height reaches the page |
+
+Website items for the coordinator (not worked round beyond the above): the index's Contents ids for 6a and 7 are not on the pages; 7's and 9's cards at large text; c03's buttons and The Grammar Trap's header at large text; px-sized text on 7, 6b and 5; SVG labels that do not scale; `?q=` addresses not in the links file.

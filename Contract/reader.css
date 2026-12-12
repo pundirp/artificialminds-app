@@ -32,3 +32,17 @@ html[data-am-paused] *, html[data-am-paused] *::before, html[data-am-paused] *::
 /* Page 5's "whole page at full size" view: its fixed Close and the view itself below the bar (sweep D2-06). */
 .clip-box { padding-top: calc(var(--am-top, 0px) + 3.6rem) !important; }
 .clip-close { top: calc(var(--am-top, 0px) + .75rem) !important; }
+
+/* Cards that set a picture beside their words, at a larger text on a narrow screen: the words go under the picture,
+   so no title breaks into letters (sweep D2-02, D2-03, D3: page 7's book cards, page 9's network cards). The site
+   itself breaks 7's titles at 320 points even at its own size, so there the rule always holds. */
+@media (max-width: 440px) {
+  html[data-am-large] .shelf-head { grid-template-columns: 2rem minmax(0, 1fr) !important; }
+  html[data-am-large] .shelf-head .shelf-title-wrap { grid-column: 1 / -1 !important; }
+  html[data-am-large] .gcard { display: block !important; }
+  html[data-am-large] .gcard .g-art { width: 100% !important; max-width: 14rem; }
+}
+@media (max-width: 340px) {
+  .shelf-head { grid-template-columns: 2rem minmax(0, 1fr) !important; }
+  .shelf-head .shelf-title-wrap { grid-column: 1 / -1 !important; }
+}

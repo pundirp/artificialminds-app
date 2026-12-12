@@ -432,8 +432,10 @@ struct SiteWebView: UIViewRepresentable {
                 let text = [prefix, start].filter { !$0.isEmpty }.map(decoded).joined(separator: " ")
                 let words = text.split(separator: " ").map(String.init)
                 let prefixCount = prefix.isEmpty ? 0 : decoded(prefix).split(separator: " ").count
-                parent.model.trace("find \(words.count) words")
-                send(["type": "find", "words": words, "prefix": prefixCount])
+                // An element id before ":~:" is the block the words are in, and where to land without them.
+                let within = String(f[..<r.lowerBound]).trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+                parent.model.trace("find \(words.count) words\(within.isEmpty ? "" : " in #" + within)")
+                send(["type": "find", "words": words, "prefix": prefixCount, "within": within])
                 return
             }
             guard let piece = parent.piece, parent.fragment == nil, let place = parent.model.places.place(for: piece.url) else { return }

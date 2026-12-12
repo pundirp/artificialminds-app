@@ -56,6 +56,7 @@
     }
     curFactor = Math.min(f, textMax);
     root.style.fontSize = (baseRoot * curFactor) + 'px';
+    if (curFactor > 1.05) root.setAttribute('data-am-large', ''); else root.removeAttribute('data-am-large');
     requestAnimationFrame(fitWide);
   }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
@@ -72,6 +73,8 @@
     for (var j = 0; j < list.length; j++) {
       var el = list[j], r = el.getBoundingClientRect();
       if (!r.width || (r.right <= W + 1 && r.left >= -1)) continue;
+      /* a box that bleeds to the left, or past the right by a little, does so by design (sweep D3: 5's torn sheet) */
+      if (r.left < -1 || r.right - W < 24) continue;
       if (el.closest('.am-wide') || getComputedStyle(el).position === 'fixed') continue;
       var p = el.parentElement, pr = p ? p.getBoundingClientRect() : null;
       if (!(pr && pr.right <= W + 1 && pr.left >= -1)) continue;
@@ -220,14 +223,29 @@
     }
     return hit;
   }
-  function find(words, prefixCount) {
+  function find(words, prefixCount, within) {
     var ws = (words || []).map(function (w) { return String(w).toLowerCase(); });
-    var norm = function (b) { return b.textContent.replace(/\s+/g, ' ').toLowerCase(); };
+    var norm = function (b) { return b.textContent.replace(/\s+/g, ' ').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').toLowerCase(); };
+    ws = ws.map(function (w) { return w.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"'); });
     var phrase = ws.join(' '), start = ws.slice(prefixCount || 0).join(' ');
-    /* the prefix and start in order; then the start alone (a prefix taken from the block before); then every word */
-    var el = findDeepest(function (b) { return norm(b).indexOf(phrase) >= 0; })
-      || (start && start !== phrase ? findDeepest(function (b) { return norm(b).indexOf(start) >= 0; }) : null)
-      || findDeepest(function (b) { var t = norm(b); return ws.slice(prefixCount || 0).every(function (w) { return t.indexOf(w) >= 0; }); });
+    /* The block the search line named (its id, or its chapter): the words are looked for there first, and with no
+       match the page lands on that block with nothing marked, never in another paragraph (sweep D3). */
+    var scope = within ? (document.getElementById(within) || headingBySlug(within)) : null;
+    if (scope && /^h[1-6]$/i.test(scope.tagName)) scope = scope.closest('section, article') || null;
+    var deep = function (test) {
+      if (!scope) return findDeepest(test);
+      var hit = test(scope) ? scope : null, list = scope.querySelectorAll(BLOCKS);
+      for (var i = 0; i < list.length; i++) if (test(list[i]) && (!hit || hit.contains(list[i]))) hit = list[i];
+      return hit;
+    };
+    var one = ws.length - (prefixCount || 0) < 2;
+    if (one && !scope && !(prefixCount > 0)) return false;   /* one word, no block named: no guess */
+    /* the prefix and start in order; then the start alone (a prefix taken from the block before); then every word,
+       but not for a line of one word, which would land on that word's first use anywhere */
+    var el = deep(function (b) { return norm(b).indexOf(phrase) >= 0; })
+      || (start && start !== phrase ? deep(function (b) { return norm(b).indexOf(start) >= 0; }) : null)
+      || (one && !scope ? null : deep(function (b) { var t = norm(b); return ws.slice(prefixCount || 0).every(function (w) { return t.indexOf(w) >= 0; }); }));
+    if (!el && scope) { scrollToEl(document.getElementById(within) || scope, 0); return false; }
     if (el) {
       var d = el.closest('details');
       if (d && !d.open) d.open = true;
@@ -259,7 +277,7 @@
         if (m.tint && how && how !== 'top') tint(blockAt(readingLine));
         break;
       }
-      case 'find': find(m.words, m.prefix || 0); break;
+      case 'find': find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
         var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
@@ -474,7 +492,13 @@
         if (cs.position === 'sticky' && !all[i].closest('.modal, .clip-box, [aria-modal]')) stickies.push([all[i], parseFloat(cs.top) || 0]);
       }
     }
-    for (var j = 0; j < stickies.length; j++) stickies[j][0].style.setProperty('top', (stickies[j][1] + top) + 'px', 'important');
+    for (var j = 0; j < stickies.length; j++) {
+      var st = stickies[j][0];
+      st.style.setProperty('top', (stickies[j][1] + top) + 'px', 'important');
+      /* a pinned box taller than the room under the bar scrolls inside itself, never off the screen (sweep D3, 9) */
+      var room = innerHeight - top - stickies[j][1] - 8;
+      if (st.getBoundingClientRect().height > room) { st.style.setProperty('max-height', room + 'px', 'important'); st.style.setProperty('overflow-y', 'auto', 'important'); }
+    }
   }
   addEventListener('load', function () {
     try { fitWide(); } catch (e) {}

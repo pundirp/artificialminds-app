@@ -263,9 +263,12 @@ struct SearchView: View {
         var f = line.isHeading ? line.headingID ?? line.fragment : line.fragment
         // A line whose link is an element id only, or nothing (the site's index gives many): the reader is also given
         // the line's first words, so it opens at the sentence and marks it (sweep D2-10).
+        // The words keep their punctuation (a comma is part of the match: sweep D3), every sign encoded; the id, or
+        // else the line's chapter, tells the reader which block to look in, and where to land if the words are not
+        // found there (sweep D3: one-word lines landed on the word's first use).
         if !line.isHeading && !f.contains(":~:text=") {
-            let words = line.text.split(whereSeparator: { $0.isWhitespace }).prefix(6)
-                .map { $0.trimmingCharacters(in: .punctuationCharacters) }.filter { !$0.isEmpty }
+            if f.isEmpty, let ch = line.chapterFragment, !ch.contains(":~:") { f = ch }
+            let words = line.text.split(whereSeparator: { $0.isWhitespace }).prefix(8).map(String.init)
             let enc = words.compactMap { $0.addingPercentEncoding(withAllowedCharacters: .alphanumerics) }.joined(separator: "%20")
             if !enc.isEmpty { f += ":~:text=" + enc }
         }
