@@ -88,6 +88,9 @@ public struct LinkRouter: Sendable {
         if let piece = piece(forKey: key) {
             return route(for: piece, fragment: fragment)
         }
+        // About's message form cannot post from the app and is hidden there; a link to it (Privacy has three) opens it
+        // in Safari, as Settings' "Send a message" does (sweep D2-11).
+        if path == "about/about.html", fragment == "write-h" { return .outside(web) }
         if readerPages.contains(path) { return .sitePage(web) }
         return .outside(web)
     }

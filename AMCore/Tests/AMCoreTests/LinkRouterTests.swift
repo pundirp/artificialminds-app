@@ -19,6 +19,7 @@ final class LinkRouterTests: XCTestCase {
         XCTAssertEqual(router.route(u("amsite://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html#"), current: law),
                        .samePage(fragment: ""))
         XCTAssertEqual(router.route(u("https://artificial-minds.org/404.html")), .home)
+        if case .outside = router.route(u("https://artificial-minds.org/about/about.html#write-h")) {} else { XCTFail("the message form opens in Safari") }
         XCTAssertEqual(router.route(u("https://artificial-minds.org/stillpoint/collection.html#eight-hundred-years-on-one-stone")),
                        .picture(id: "eight-hundred-years-on-one-stone"))
         XCTAssertEqual(router.route(u("https://artificial-minds.org/stillpoint/collection.html")), .gallery)

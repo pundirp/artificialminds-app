@@ -54,15 +54,20 @@
       root.style.fontSize = '';
       baseRoot = parseFloat(getComputedStyle(root).fontSize) || 17;
     }
-    root.style.fontSize = (baseRoot * Math.min(f, textMax)) + 'px';
+    curFactor = Math.min(f, textMax);
+    root.style.fontSize = (baseRoot * curFactor) + 'px';
     requestAnimationFrame(fitWide);
   }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
      outermost one that sticks out, keeps its size and scrolls sideways inside itself; nothing is cut or scaled. */
+  var curFactor = 1;
   function fitWide() {
     var W = document.documentElement.clientWidth;
     var all = document.querySelectorAll('.am-wide');
     for (var i = 0; i < all.length; i++) all[i].classList.remove('am-wide');
+    /* Only for a text set larger than the page's own: at its own size the page's layout is the site's, and a picture
+       that bleeds past its frame does so on purpose (sweep D2-05: 6a's manor was cut; D2-14, 5's torn edge). */
+    if (curFactor <= 1.001) return;
     var list = document.body.querySelectorAll('*');
     for (var j = 0; j < list.length; j++) {
       var el = list[j], r = el.getBoundingClientRect();
@@ -70,8 +75,10 @@
       if (el.closest('.am-wide') || getComputedStyle(el).position === 'fixed') continue;
       var p = el.parentElement, pr = p ? p.getBoundingClientRect() : null;
       if (!(pr && pr.right <= W + 1 && pr.left >= -1)) continue;
-      /* a picture or drawing cannot scroll itself: its box does */
-      var box = /^(svg|img|canvas|video|table)$/i.test(el.tagName) && p !== document.body ? p : el;
+      /* pictures and drawings are left as the site sets them; a table scrolls in its box */
+      if (/^(svg|img|canvas|video|picture)$/i.test(el.tagName) || el.closest('svg, picture, figure.hero, .hero-shot, .hero')) continue;
+      if (!(el.textContent || '').trim()) continue;
+      var box = /^table$/i.test(el.tagName) && p !== document.body ? p : el;
       box.classList.add('am-wide');
     }
   }
@@ -105,6 +112,7 @@
     if (i.side > 0) document.documentElement.setAttribute('data-am-side', ''); else document.documentElement.removeAttribute('data-am-side');
     readingLine = (i.top || 0) + 16;
     document.documentElement.style.scrollPaddingTop = ((i.top || 0) + 12) + 'px';   /* sweep D-F09: the real bar */
+    if (stickies) { try { fixSticky(); } catch (e) {} }   /* a turn changes the bar (sweep D-P06) */
     /* the bars' inset can arrive after the page said where its title is (the Duo, sitting 9): say it again */
     if (headSent) requestAnimationFrame(function () { requestAnimationFrame(postHead); });
   }
@@ -159,10 +167,24 @@
 
   /* ------------------------------------------------------------ going back to a place */
   var jumpUntil = 0;
+  /* The index's Contents ids for 6a and 7 are not on their pages (their h2s carry none: sweep D2-01); the id is the
+     heading's words, slugged, so the heading is found by them. */
+  function slug(t) { return (t || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function headingBySlug(id) {
+    var want = slug(id); if (!want) return null;
+    var hs = document.querySelectorAll('h1, h2, h3, h4');
+    for (var i = 0; i < hs.length; i++) {
+      var s = slug(hs[i].textContent);
+      if (s && (s === want || s.indexOf(want) === 0 || want.indexOf(s) === 0) && hs[i].getClientRects().length) return hs[i];
+    }
+    return null;
+  }
   function scrollToEl(el, fraction) {
     jumpUntil = Date.now() + 700;   /* a jump is not the reader scrolling: the bars stay (tester B-04) */
     var r = el.getBoundingClientRect();
-    scrollTo(0, Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine));
+    /* instant, even on pages that set scroll-behavior: smooth (4, 5, 8): a smooth jump outlived the 700 ms and hid
+       the bars, and a restore after a turn was dropped (sweep D2-08, D2-09) */
+    scrollTo({ top: Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine), behavior: 'instant' });
   }
   function findBy(test) {
     var list = article().querySelectorAll(BLOCKS);
@@ -175,8 +197,8 @@
       if (s.kind === 'path') { el = byPath(s.path); }
       else if (s.kind === 'key') { el = findBy(function (b) { return placeKey(b.textContent) === s.key; }); }
       else if (s.kind === 'quote') { el = findBy(function (b) { return quote(b.textContent).indexOf(s.quote) === 0; }); }
-      else if (s.kind === 'heading') { el = document.getElementById(s.id); }
-      else if (s.kind === 'top') { scrollTo(0, 0); return 'top'; }
+      else if (s.kind === 'heading') { el = document.getElementById(s.id) || headingBySlug(s.id); }
+      else if (s.kind === 'top') { scrollTo({ top: 0, behavior: 'instant' }); return 'top'; }
       if (el) { scrollToEl(el, s.fraction); return s.kind; }
     }
     return null;
@@ -349,10 +371,17 @@
     }
     /* Never inside a box that clips or that lies over a picture (6a's title plate on the manor, sweep D-F01): the line
        goes after the outermost such box. */
-    var out = null;
+    /* Only a box that is placed over the page, or that really cuts the line off: a page-wide sheet that clips its
+       decoration only (2a, 2b) keeps the line under the title (sweep D2-04: it went to the very end of the page). */
+    var out = null, lr = line.getBoundingClientRect();
     for (var a = line.parentElement; a && a !== document.body; a = a.parentElement) {
       var cs = getComputedStyle(a);
-      if (/hidden|clip/.test(cs.overflow + cs.overflowX + cs.overflowY) || cs.position === 'absolute' || cs.position === 'fixed') out = a;
+      if (cs.position === 'absolute' || cs.position === 'fixed') { out = a; continue; }
+      if (/hidden|clip/.test(cs.overflow + cs.overflowX + cs.overflowY)) {
+        /* the frame that holds a plate laid over its picture (6a), or a box that cuts the line off */
+        var ar = a.getBoundingClientRect();
+        if (out || lr.bottom > ar.bottom + 1 || lr.top < ar.top - 1 || lr.right > ar.right + 1 || lr.left < ar.left - 1) out = a;
+      }
     }
     if (out) {
       out.parentNode.insertBefore(line, out.nextSibling);
@@ -425,8 +454,24 @@
   }
   var headSent = false;
   function headOnce() { if (headSent) return; headSent = true; postHead(); }
+  /* Boxes the page pins while it scrolls (9's side cards, 7's shelf heads) pin below the app's bar, not under it
+     (sweep D-P06). Their own top is kept and the bar's height added to it. */
+  var stickies = null;
+  function fixSticky() {
+    var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
+    if (!stickies) {
+      stickies = [];
+      var all = document.body ? document.body.querySelectorAll('*') : [];
+      for (var i = 0; i < all.length; i++) {
+        var cs = getComputedStyle(all[i]);
+        if (cs.position === 'sticky' && !all[i].closest('.modal, .clip-box, [aria-modal]')) stickies.push([all[i], parseFloat(cs.top) || 0]);
+      }
+    }
+    for (var j = 0; j < stickies.length; j++) stickies[j][0].style.setProperty('top', (stickies[j][1] + top) + 'px', 'important');
+  }
   addEventListener('load', function () {
     try { fitWide(); } catch (e) {}
+    try { fixSticky(); } catch (e) {}
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(headOnce, headOnce); else headOnce();
     setTimeout(headOnce, 1200);
   });
@@ -444,7 +489,8 @@
     if (open && !dialogOpen) post('bars', { tap: true });
     dialogOpen = open;
   }
-  if (window.MutationObserver) {
+  function watchDialogs() {
+    if (!window.MutationObserver || !document.documentElement) return;
     new MutationObserver(function (list) {
       for (var i = 0; i < list.length; i++) {
         var t = list[i].target;
@@ -452,6 +498,7 @@
       }
     }).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['class', 'style', 'open', 'hidden'] });
   }
+  if (document.documentElement) watchDialogs(); else document.addEventListener('DOMContentLoaded', watchDialogs);
 
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('click', onClick, true);
