@@ -1,6 +1,5 @@
 # name | size | anim | setup | class | minutes
-default||0|none|BlindATests/test04_ReaderChapters|7
-default||0|none|BlindATests/test03_ReaderLongest|8
-default||0|none|BlindATests/test01f_ReaderStory|6
-ax5|UICTContentSizeCategoryAccessibilityXXXL|0|none|BlindAQuickTests/testQuickRest|8
-xs|UICTContentSizeCategoryXS|0|none|BlindAQuickTests/testQuickRest|7
+home||0|none|BlindA2Tests/testR01_Home|6
+feel||0|none|BlindA2Tests/testR02_FeelLinks|12
+exps||0|none|BlindA2Tests/testR04_Experiments|12
+endsA||0|none|BlindA2Tests/testR03_EndsA|12

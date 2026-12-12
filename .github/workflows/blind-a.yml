@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [small]   # one device per run (runners are scarce)
+        size: [small, large]
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/blind
@@ -60,29 +60,14 @@ jobs:
           tail -3 "$RESULTS/logs/build.log"
 
       - name: Passes
-        timeout-minutes: 38
+        timeout-minutes: 41
         continue-on-error: true
         run: |
           ID="${{ steps.sim.outputs.id }}"
           xcrun simctl bootstatus "$ID" -b > /dev/null
           xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          bash .github/blind-a/run-passes.sh "$ID" "$(date +%s)" 37 ".github/blind-a/passes-${{ matrix.size }}.txt"
-
-      - name: The app as a user starts it (no test switch), screenshots and video
-        if: always() && steps.sim.outputs.id != ''
-        continue-on-error: true
-        timeout-minutes: 3
-        run: |
-          ID="${{ steps.sim.outputs.id }}"
-          mkdir -p "$RESULTS/plain"
-          xcrun simctl ui "$ID" appearance >> "$RESULTS/plain/appearance.txt" 2>&1 || true
-          xcrun simctl io "$ID" recordVideo --codec=h264 --force "$RESULTS/plain/launch.mp4" > /dev/null 2>&1 &
-          REC=$!
-          xcrun simctl terminate "$ID" org.artificial-minds.app || true
-          xcrun simctl launch "$ID" org.artificial-minds.app || true
-          for i in 1 2 3 4 5 6 7 8; do sleep 2; xcrun simctl io "$ID" screenshot "$RESULTS/plain/launch-$i.png" > /dev/null 2>&1 || true; done
-          kill -INT $REC 2>/dev/null; sleep 3
+          bash .github/blind-a/run-passes.sh "$ID" "$(date +%s)" 39 ".github/blind-a/passes-${{ matrix.size }}.txt"
 
       - name: Export attachments when the direct shots are missing
         if: always()
