@@ -992,3 +992,25 @@ Website items for the coordinator (not worked round beyond the above): the index
 
   The 1-second screenshots without the switch show every page drawn on all three (`/tmp/first-paint-1s-merged.png` in the workspace). Before sitting 14: 8 to 10 s.
 - `main` moved to this notes commit on top of 0b0e1ca (notes only; 0b0e1ca is the tested code). **Frozen for the testers' retest.**
+
+## Sitting 15 (12 December 2026)
+
+Branch `sitting-15`, cut from `main` at 3336efd (frozen for the testers' retest; `main` does not move in this sitting until the coordinator says so).
+
+### Reader sweep D4 (FINDINGS4.txt, on 3336efd)
+
+Checked here in Playwright WebKit on the synced site copy, with reader.css, the chrome rules and reader.js as the reader injects them.
+
+| Item | Verified | Result |
+|---|---|---|
+| N4-01 56 files the pages load not bundled (9's SVG figures, 7's and 10's hero layers, About's globe, c09's pictures) | yes (bundle-pages followed only the HTML) | Fixed: `tools/bundle-pages.py` now crawls every page in WebKit (`tools/crawl-pages.mjs`: 5 widths and densities, the page's own text size and 1.35, scrolled to its end) and bundles every file asked for, then every other size of a picture set one of whose sizes is asked for; it stops if a page asks for a file the site copy lacks. All 57 files the sweep listed are now in `Pages/` (534 files, 32.7 MB; was 471, 30.5 MB) |
+| N4-02 the page pans sideways at the largest text (2b, 3, 4, 5, 7) | yes (the D3 rule left boxes overflowing) | Fixed: `html, body { overflow-x: clip }` (the page never pans; the experiments too), and every box of words past the right edge scrolls inside itself again; one that also bleeds left starts at the column's edge. Checked at 820, 1024 and 1180 on 2b, 3, 4, 5 and 7 at 1.35: no page scrolls sideways |
+| N4-03 a search line across several elements tints a whole section or column | yes | Fixed: a block over 60 percent of the screen, or a section or article, is never tinted; the part where the line starts is marked if small, else nothing, and the page lands there |
+| D-F01 6a's title cut at the largest text on phones | yes (the title plate grows in a frame of fixed height) | Fixed: the title plate over the manor keeps the site's own size at a larger text (`zoom` by 1/factor); it is display size already |
+| N3-01 The Grammar Trap's header squeezed at 700 pt and wider | yes: **our** layer's fault (the "From the essay" line went into the header's flex row as a third column) | Fixed: in a header laid out as a row the line goes under it, in a grid it spans the row. At 1024 the title is on one line again (53 pt high, was 160) |
+| D2-12 c03's "Machine" buttons past the edge at the largest text | yes (site's flex row) | Fixed in the experiment's style: the choices wrap at a larger text; the page is clipped, never panned |
+| D2-08 the place lost on a phone turn on 2b, 7, 8 | partly (the page settles after the restore) | Fixed: after a width change the place is put back again at 150, 400, 900 and 1600 ms unless the reader touches the page (also puts the paragraph below the new bar on 8 and 10) |
+| N3-04 7's pop-up Close floats down the card | yes (my D2 rule pinned it lower) | Fixed: the pop-up itself starts under the bar, so its sticky Close stays in the card's corner |
+| D2-13 pages end on a lone hairline | yes | Fixed: a page end that held only the home link and the share button is hidden with its rule |
+| N3-05 the experiments' companion link 33 pt high | yes | Fixed: 44-point target, as in the essays |
+| N4-04 "brain" (5) and "Pundir" (About) open at the top | by design | Left: one word with no block named is not guessed |

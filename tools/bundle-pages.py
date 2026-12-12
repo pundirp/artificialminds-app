@@ -86,6 +86,50 @@ for page in todo:
                     try: keep(fa, get(fa))
                     except Exception: missing.append(fa)
 
+# Everything the pages ask for when shown (scripts, style sheets and SVG <image> load pictures too): crawled in WebKit
+# (tools/crawl-pages.mjs). A file a page asks for that the site copy does not have stops the tool (sweep D4, N4-01).
+PW = os.environ.get("PLAYWRIGHT_INDEX", "/usr/local/lib/python3.13/dist-packages/playwright/driver/package/index.js")
+if os.path.isdir(SRC) and os.path.exists(PW):
+    import subprocess, tempfile, socket
+    port = 8700 + os.getpid() % 200
+    server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"], cwd=SRC,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        import time; time.sleep(1)
+        tmp = tempfile.mkdtemp()
+        rel = [urllib.parse.unquote(urllib.parse.urlparse(u).path).lstrip("/") for u in todo]
+        json.dump(rel, open(os.path.join(tmp, "pages.json"), "w"))
+        subprocess.run(["node", "tools/crawl-pages.mjs", PW, "http://127.0.0.1:%d/" % port, os.path.join(tmp, "pages.json"),
+                        os.path.join(tmp, "out.json")], check=True)
+        asked = json.load(open(os.path.join(tmp, "out.json")))
+    finally:
+        server.terminate()
+    added = 0
+    for path in asked:
+        a = SITE + urllib.parse.quote(path.lstrip("/"), safe="/")
+        if a in pages or a.endswith("/") or path.endswith(".ico") and "favicon" in path: continue
+        local = os.path.join(SRC, path.lstrip("/"))
+        if not os.path.isfile(local):
+            missing.append(a); continue
+        keep(a, open(local, "rb").read()); added += 1
+    print("crawl:", len(asked), "files asked for;", added, "added")
+    # Every size of a picture set whose one size a page asked for: which size WebKit picks depends on the screen, and
+    # one width and density more than the crawl tried may pick another (sweep D4: 7's hero layers at 1024).
+    sizes = 0
+    for a in list(pages):
+        path = urllib.parse.unquote(urllib.parse.urlparse(a).path).lstrip("/")
+        m = re.match(r"(.*?)-(\d{2,4})(w?)\.(webp|jpg|jpeg|png|avif)$", path)
+        if not m: continue
+        folder = os.path.join(SRC, os.path.dirname(path))
+        stem = os.path.basename(m.group(1))
+        for name in os.listdir(folder) if os.path.isdir(folder) else []:
+            if re.match(re.escape(stem) + r"-\d{2,4}w?\.(webp|jpg|jpeg|png|avif)$", name):
+                b = SITE + urllib.parse.quote(os.path.join(os.path.dirname(path), name), safe="/")
+                if b not in pages: keep(b, open(os.path.join(folder, name), "rb").read()); sizes += 1
+    print("other sizes of picture sets:", sizes)
+else:
+    sys.exit("bundle-pages: the crawl needs the site copy and Playwright (PLAYWRIGHT_INDEX)")
+
 # The index's hash and size of each page are the bundled bytes'.
 n = 0
 for p in index["pieces"]:
@@ -98,4 +142,6 @@ json.dump({"made": "tools/bundle-pages.py from " + ("the site copy" if os.path.i
            "pages": pages}, open(os.path.join(OUT, "manifest.json"), "w"), indent=0, sort_keys=True)
 total = sum(os.path.getsize(os.path.join(OUT, v["name"])) for v in pages.values())
 print(len(pages), "files,", round(total / 1e6, 1), "MB;", len(todo), "pages;", n, "index hashes set")
+real = [m for m in sorted(set(missing)) if not re.search(r"[ ,]|/a\.png$", m)]
 for m in sorted(set(missing)): print("not found:", m, file=sys.stderr)
+if real: sys.exit("bundle-pages: %d files the pages ask for are not on the site copy" % len(real))

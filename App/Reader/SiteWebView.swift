@@ -149,8 +149,10 @@ struct SiteWebView: UIViewRepresentable {
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
                 let fn = String(js[a.upperBound..<b.lowerBound])
                 let css = ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
+                    + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
+                    + (textFactor > 1.05 ? ".choices { flex-wrap: wrap !important; } " : "")   // c03's buttons at a larger text (D2-12)
                     + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
-                    + ".am-belongs a { color: inherit; text-decoration: none; }"
+                    + ".am-belongs a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; }   // 44 points (sweep N3-05)"
                 // The reader's text size, as the reader sets it: the root font size times the factor (sweep D-F11).
                 let size = "var r=document.documentElement;r.style.fontSize='';r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)*\(min(textFactor, 1.35)))+'px';"
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
@@ -249,6 +251,11 @@ struct SiteWebView: UIViewRepresentable {
         var par = a.parentElement, alone = par && par !== document.body && par.textContent.trim() === a.textContent.trim();
         var host = alone ? par : a;   // only the home link, not its whole line (sweep D-P03)
         if (alone || a.closest('.runhead, header, .topnav, .endlink, footer, nav, .masthead')) host.classList.add('am-hide');
+      }
+      // A page's end that held only the home link and the share button: its rule and space go too (sweep D2-13).
+      var ends = document.querySelectorAll('footer, .endlink');
+      for (var j = 0; j < ends.length; j++) {
+        if (!(ends[j].innerText || '').trim() && !ends[j].querySelector('img:not(.am-hide img), svg, input, button:not(.sp-endbtn)')) ends[j].classList.add('am-hide');
       }
     })();
     """

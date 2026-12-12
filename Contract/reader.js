@@ -57,6 +57,7 @@
     curFactor = Math.min(f, textMax);
     root.style.fontSize = (baseRoot * curFactor) + 'px';
     if (curFactor > 1.05) root.setAttribute('data-am-large', ''); else root.removeAttribute('data-am-large');
+    root.style.setProperty('--am-factor', String(curFactor));
     requestAnimationFrame(fitWide);
   }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
@@ -65,7 +66,7 @@
   function fitWide() {
     var W = document.documentElement.clientWidth;
     var all = document.querySelectorAll('.am-wide');
-    for (var i = 0; i < all.length; i++) all[i].classList.remove('am-wide');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('am-wide', 'am-wide-in');
     /* Only for a text set larger than the page's own: at its own size the page's layout is the site's, and a picture
        that bleeds past its frame does so on purpose (sweep D2-05: 6a's manor was cut; D2-14, 5's torn edge). */
     if (curFactor <= 1.001) return;
@@ -73,8 +74,9 @@
     for (var j = 0; j < list.length; j++) {
       var el = list[j], r = el.getBoundingClientRect();
       if (!r.width || (r.right <= W + 1 && r.left >= -1)) continue;
-      /* a box that bleeds to the left, or past the right by a little, does so by design (sweep D3: 5's torn sheet) */
-      if (r.left < -1 || r.right - W < 24) continue;
+      /* a box that bleeds only to the left does so by design; anything past the right edge scrolls inside its box, so
+         the page itself never pans sideways (sweep D4, N4-02; the page is also clipped at its edges by reader.css) */
+      if (r.right <= W + 1) continue;
       if (el.closest('.am-wide') || getComputedStyle(el).position === 'fixed') continue;
       var p = el.parentElement, pr = p ? p.getBoundingClientRect() : null;
       if (!(pr && pr.right <= W + 1 && pr.left >= -1)) continue;
@@ -83,6 +85,8 @@
       if (!(el.textContent || '').trim()) continue;
       var box = /^table$/i.test(el.tagName) && p !== document.body ? p : el;
       box.classList.add('am-wide');
+      /* one that also bled left (5's torn sheet) starts at the column's edge, so its left is not cut (sweep D3) */
+      if (box.getBoundingClientRect().left < -1) box.classList.add('am-wide-in');
     }
   }
   /* The place is kept by content, not by offset, when the window changes size: a turn, the iPad's Contents column
@@ -102,6 +106,17 @@
       requestAnimationFrame(function () {
         fitWide();
         if (p) { jumpUntil = Date.now() + 700; applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]); keptPlace = p; }
+      });
+      /* the page keeps settling after a turn (pictures of the new width, pinned boxes, wide boxes): the place is put back
+         again a few times, until the reader touches the page (sweep D2-08, D4: 2b, 7 and 8 lost it) */
+      var touched = false, mark = function () { touched = true; };
+      addEventListener('touchstart', mark, { once: true, passive: true });
+      addEventListener('wheel', mark, { once: true, passive: true });
+      [150, 400, 900, 1600].forEach(function (ms) {
+        setTimeout(function () {
+          if (touched || !p || innerWidth !== w) return;
+          jumpUntil = Date.now() + 700; applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]); keptPlace = p;
+        }, ms);
       });
     } else requestAnimationFrame(fitWide);
     lastW = w;
@@ -249,7 +264,23 @@
     if (el) {
       var d = el.closest('details');
       if (d && !d.open) d.open = true;
-      scrollToEl(el, 0); tint(el);
+      /* A block holding the line only because the line's words run across several of its parts (2a's experiment
+         cards, 7's columns) is not marked whole: the part where the line starts is marked if it is small, else nothing
+         is, and the page lands where the line starts (sweep D4, N4-03). */
+      var big = function (b) { var r = b.getBoundingClientRect(); return r.height > innerHeight * 0.6 || /^(section|article|main|body)$/i.test(b.tagName); };
+      var mark = el;
+      if (big(el)) {
+        var head = ws.slice(prefixCount || 0, (prefixCount || 0) + 3).join(' ');
+        var part = null, list = el.querySelectorAll(BLOCKS + ', a, span, div, button');
+        for (var i = 0; i < list.length && head; i++) {
+          if (norm(list[i]).indexOf(head) >= 0 && (!part || part.contains(list[i]))) part = list[i];
+        }
+        mark = part && !big(part) ? part : null;
+        scrollToEl(part || el, 0);
+      } else {
+        scrollToEl(el, 0);
+      }
+      if (mark) tint(mark);
     }
     return !!el;
   }
@@ -396,6 +427,13 @@
     }
     /* Never inside a box that clips or that lies over a picture (6a's title plate on the manor, sweep D-F01): the line
        goes after the outermost such box. */
+    /* In a header laid out as a grid or a row (The Grammar Trap), the line takes the whole width under it, never a column
+       of its own beside the title (sweep N3-01, D4: the title broke over three lines at 700 pt and wider) */
+    var pcs = line.parentElement && getComputedStyle(line.parentElement);
+    if (pcs && /grid/.test(pcs.display)) line.style.gridColumn = '1 / -1';
+    if (pcs && /flex/.test(pcs.display) && !/column/.test(pcs.flexDirection)) {
+      var row = line.parentElement; row.parentNode.insertBefore(line, row.nextSibling);   /* under the row, not in it */
+    }
     /* Only a box that is placed over the page, or that really cuts the line off: a page-wide sheet that clips its
        decoration only (2a, 2b) keeps the line under the title (sweep D2-04: it went to the very end of the page). */
     var out = null, lr = line.getBoundingClientRect();
