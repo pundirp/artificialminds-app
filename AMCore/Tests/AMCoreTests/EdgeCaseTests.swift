@@ -186,8 +186,9 @@ final class FetcherEdgeTests: XCTestCase {
         let fetcher = Fetcher(client: net, store: store)
         let body = Data(String(repeating: "x", count: 200_000).utf8)
         await net.on(page.absoluteString, .success(HTTPResponse(status: 200, body: body)))
+        let url = page
         try await withThrowingTaskGroup(of: Fetched.self) { g in
-            for _ in 0..<40 { g.addTask { try await fetcher.file(self.page, expected: nil) } }
+            for _ in 0..<40 { g.addTask { try await fetcher.file(url, expected: nil) } }
             for try await f in g { XCTAssertEqual(f.data.count, body.count) }
         }
         XCTAssertEqual(store.allHashes(), [SHA256Hex.hash(body)])
