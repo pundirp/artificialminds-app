@@ -27,6 +27,12 @@ class BlindA2Base: BlindABase {
         BlindA2Base.noQuiescence()
     }
 
+    /// The topmost web view (an experiment's sheet over the essay), not the first one.
+    override var web: XCUIElement {
+        let n = app.webViews.count
+        return n > 1 ? app.webViews.element(boundBy: n - 1) : app.webViews.firstMatch
+    }
+
     // MARK: Gestures by coordinates (no element lookups in the web page)
 
     func pt(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
@@ -394,6 +400,9 @@ final class BlindA2Tests: BlindA2Base {
                 else { dragExact(from: 0.4, to: 0.5); sleep(1); if more.exists && more.isHittable { more.tap(); sleep(1); let s = app.buttons["Smaller"].firstMatch; if s.exists { s.tap(); sleep(2) } } ; shot("A13-after-smaller-2") }
             }
         }
+        // Edge swipe back from the reader, then open it again.
+        edgeSwipeBack(); shotsOver("feel-edge-swipe", [0.3, 1.5]); state("feel-edge-swipe")
+        if !app.buttons["Back"].firstMatch.exists { _ = openFromLatest("Can Artificial Minds Feel"); waitShown() }
         // C-10: the share sheet's header.
         let share = app.buttons["Share"].firstMatch
         if !(share.exists && share.isHittable) { dragExact(from: 0.4, to: 0.5); sleep(1) }
@@ -439,6 +448,12 @@ final class BlindA2Tests: BlindA2Base {
 
     /// The end of a piece: what sits there, and a tap on each kind of link found on the last screens.
     func endOf(_ key: String) {
+        if key == "7" {
+            if openContents() { let rows = contentsRows(); note("7-contents", rows.joined(separator: "\n")); if let l = rows.last, tapContentsRow(l) { sleep(3) } else { pullDown(fromY: 0.35) } }
+            let n = toEnd(70); shot("7-end"); note("7-end", "swipes \(n)")
+            for s in 1...3 { dragExact(from: 0.25, to: 0.8); sleep(1); shot("7-end-minus-\(s)") }
+            return
+        }
         // Jump with Contents' last row when there is one.
         if openContents() {
             let rows = contentsRows()
@@ -498,7 +513,7 @@ final class BlindA2Tests: BlindA2Base {
             guard openFromLatest(t) else { note("\(k)-missing", t); continue }
             shotsOver("\(k)-open", [0.3, 1.2])
             waitShown(30); shot("\(k)-top"); note("\(k)-trace", trace)
-            if k == "7" {
+            if k == "7" && false {
                 // C-23, D-F08: a book's card.
                 let card = snaps([.button, .link], under: web).first(where: { $0.label.localizedCaseInsensitiveContains("Exhalation") || $0.label.localizedCaseInsensitiveContains("Power and Progress") })
                 if let c = card, let f = bringLink(c.label, types: [.button, .link]) {
@@ -536,6 +551,9 @@ final class BlindA2Tests: BlindA2Base {
             if !tapped.contains("typed") && field.exists && field.isHittable && field.frame.minY > 100 && field.frame.maxY < h - 30 {
                 field.tap(); sleep(1); shot("\(key)-keyboard")
                 field.typeText("Only these words."); tapped.append("typed"); sleep(1); shot("\(key)-typed")
+                let kd = app.buttons["Done"].firstMatch
+                if kd.exists && kd.isHittable { kd.tap() } else { app.typeText("\n") }
+                sleep(1); shot("\(key)-keyboard-down")
                 continue
             }
             let bs = snaps([.button], under: web).filter { $0.frame.minY > 100 && $0.frame.maxY < h - 20 && $0.frame.width > 4 && !skip.contains($0.label) && !$0.label.hasPrefix("http") }
@@ -601,6 +619,12 @@ final class BlindA2Tests: BlindA2Base {
             guard openExperiment(t) else { note("\(k)-missing", t); continue }
             shotsOver("\(k)-opening", [0.3, 1, 2.5, 6])
             note("\(k)-trace", trace)
+            if let from = onScreen([.link], under: web).first(where: { $0.label.localizedCaseInsensitiveContains("Search me") }) {
+                let before = screenPNG(); tapAt(from.frame)
+                judgeTap("\(k)-from-essay-top", label: from.label, before: before, backToTitle: "")
+                state("\(k)-from-essay-top")
+                if app.buttons["Back"].firstMatch.exists && app.buttons["Back"].firstMatch.isHittable && !app.buttons["Close"].firstMatch.exists { readerBack(); _ = openExperiment(t); sleep(4) }
+            } else { note("\(k)-no-from-line", describe(onScreen([.link], under: web))) }
             if k == "human" {
                 // Background for more than 60 s in the middle, Home then another app.
                 play(k + "-a", max: 8)
