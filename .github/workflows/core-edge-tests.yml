@@ -29,13 +29,18 @@ jobs:
         working-directory: AMCore
         shell: bash
         run: |
-          set -o pipefail
-          swift test --skip-build --parallel --skip 'SearchFuzzParityTests|HostileIndexTests|LinkEdgeTests|GalleryGridEdgeTests|MessageFormEdgeTests|FetcherEdgeTests' 2>&1 | tee ../existing.txt | grep -E "error|failed|Executed" | tail -40
+          set +e
+          swift test --skip-build --parallel --skip 'SearchFuzzParityTests|HostileIndexTests|LinkEdgeTests|GalleryGridEdgeTests|MessageFormEdgeTests|FetcherEdgeTests' > ../existing.txt 2>&1
+          code=$?
+          grep -E "error:|failed|Executed|with [0-9]+ tests" ../existing.txt | cut -c1-500 | tail -40
+          tail -15 ../existing.txt | cut -c1-500
+          exit $code
       - name: New tests, one at a time with a time limit
         if: always()
         working-directory: AMCore
         shell: bash
         run: |
+          set +e
           : > ../new.txt
           for t in LinkEdgeTests GalleryGridEdgeTests MessageFormEdgeTests FetcherEdgeTests HostileIndexTests SearchFuzzParityTests; do
             for m in $(awk -v c="$t" '$0 ~ "final class " c ":" {on=1; next} /^final class / {on=0} on && match($0, /func (test[A-Za-z0-9_]+)/) {print substr($0, RSTART+5, RLENGTH-5)}' Tests/AMCoreTests/*.swift); do
@@ -44,7 +49,7 @@ jobs:
               code=$?
               secs=$(( $(date +%s) - start ))
               if [ $code -eq 124 ]; then echo "TIMEOUT $t.$m after ${secs}s" | tee -a ../new.txt
-              elif [ $code -ne 0 ]; then echo "FAIL $t.$m (${secs}s, exit $code)" | tee -a ../new.txt; grep -E "error:|Fatal|fatal|signal|Crash|crash" ../one.txt | cut -c1-600 | head -20 | tee -a ../new.txt
+              elif [ $code -ne 0 ]; then echo "FAIL $t.$m (${secs}s, exit $code)" | tee -a ../new.txt; grep -E "error:|Fatal|fatal|signal|Crash|crash|failed" ../one.txt | cut -c1-900 | head -25 | tee -a ../new.txt; tail -8 ../one.txt | cut -c1-400
               else echo "PASS $t.$m (${secs}s)" | tee -a ../new.txt; fi
               grep -E "^(search fuzz|hostile)" ../one.txt | tee -a ../new.txt
             done
