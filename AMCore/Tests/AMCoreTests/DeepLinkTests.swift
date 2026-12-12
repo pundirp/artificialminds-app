@@ -354,6 +354,7 @@ final class DeepLinkFuzzTests: XCTestCase {
                 let sc = u.scheme?.lowercased() ?? ""
                 if !(["javascript", "data", "blob", "about", "file", ""].contains(sc) || (sc == "amsite" && !own)) { problem(s, "ignored") }
             case .gallery: break
+            case .latest, .experiments: problem(s, "a tab no link names")
             }
             if own {
                 let c = SiteURL.canonical(u)
