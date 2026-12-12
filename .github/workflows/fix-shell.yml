@@ -91,10 +91,14 @@ jobs:
           have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
           if have: print("present:", name); sys.exit(0)
           types = [t for t in d["devicetypes"] if t["name"] == name]
-          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")],
+          tid = types[0]["identifier"] if types else ""
+          # A runtime that supports this device type (the image also has a runtime made for the Duo alone).
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
                        key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
           if not types or not rts: print("cannot create", name); sys.exit(0)
-          print(subprocess.check_output(["xcrun", "simctl", "create", name, types[0]["identifier"], rts[0]["identifier"]]).decode())
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
           PY
 
       - name: Choose the simulator
