@@ -978,3 +978,17 @@ Sweep D3 confirmed fixed: the companion line under the title on 2a and 2b at all
 | Place on a turn: 8 and 10 land 40 to 90 pt under the bar | not run | Left (polish): the place is restored before the new bar height reaches the page |
 
 Website items for the coordinator (not worked round beyond the above): the index's Contents ids for 6a and 7 are not on the pages; 7's and 9's cards at large text; c03's buttons and The Grammar Trap's header at large text; px-sized text on 7, 6b and 5; SVG labels that do not scale; `?q=` addresses not in the links file.
+
+### The merged line green: run 48933066432 on 0b0e1ca; `main` moved
+
+- **Green on the iPhone SE (3rd generation), the iPad Pro 13-inch and the Duo**, 44 to 45 UI tests each (Journey 23, Shell 15, Offline 4, Widget and Spotlight 2), no failure on the iPhone and the Duo; on the iPad only `testSpotlight` failed once and passed on its retry (the simulator's Spotlight, as since sitting 7). The Release build for a device holds no test switch. AMCore on Linux: 115 tests.
+- First paint from the tap (commit = the page began to draw; shown = the test's poll of the screen's state):
+
+| Device | The Mirror Search, switch / live | 6b page shown, switch / live |
+|---|---|---|
+| iPhone SE | committed 0.4 s, shown 2.4 s / committed 0.2 s, shown 0.7 s | 2.4 s / 2.6 s (committed 0.7 s / 0.5 s) |
+| iPad Pro 13-inch | 0.3 s, 4.3 s / 0.2 s, 2.2 s | 3.7 s / 1.8 s (committed 1.9 s / 0.5 s) |
+| Duo | 0.3 s, 1.0 s / 0.3 s, 0.9 s | 0.8 s / 0.8 s |
+
+  The 1-second screenshots without the switch show every page drawn on all three (`/tmp/first-paint-1s-merged.png` in the workspace). Before sitting 14: 8 to 10 s.
+- `main` moved to this notes commit on top of 0b0e1ca (notes only; 0b0e1ca is the tested code). **Frozen for the testers' retest.**
