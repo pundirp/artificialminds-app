@@ -253,7 +253,7 @@ public struct Picture: Sendable, Equatable, Identifiable {
 
     /// The small copy the app keeps for the gallery grid and the widget.
     public var smallFile: URL { sizes.keys.sorted().first.flatMap { sizes[$0] } ?? file }
-    public var aspect: Double { height > 0 ? Double(width) / Double(height) : 1 }
+    public var aspect: Double { width > 0 && height > 0 ? Double(width) / Double(height) : 1 }
 }
 
 public struct RetiredPicture: Sendable, Equatable, Hashable {
