@@ -1,11 +1,11 @@
 # AMCore's unit tests on Linux only, for the tests/core-edge-cases branch.
-# Runs on push to tests/** branches and nothing else, so it never uses a macOS runner.
+# Runs on push to tests/** and fix/** branches and nothing else, so it never uses a macOS runner.
 # Delete this file before merging; ci.yml's "core" job runs the same tests on main.
 name: AMCore edge tests (Linux)
 
 on:
   push:
-    branches: ['tests/**']
+    branches: ['tests/**', 'fix/**']
 
 permissions:
   contents: read
