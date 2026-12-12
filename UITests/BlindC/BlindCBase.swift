@@ -96,6 +96,8 @@ class BlindCBase: XCTestCase {
     }
 
     func closeTop() {
+        let v = app.buttons["viewer-close"].firstMatch
+        if v.exists && v.isHittable { v.tap(); sleep(1); return }
         let c = app.buttons["Close"].firstMatch
         if c.waitForExistence(timeout: 3) { c.tap(); sleep(1) }
     }

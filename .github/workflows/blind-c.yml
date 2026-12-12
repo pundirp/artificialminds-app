@@ -24,11 +24,11 @@ jobs:
           - device: duo
             family: Duo
             names: "'iPhone Duo'"
-            tests: "-only-testing:ArtificialMindsUITests/BlindCDuoTests/test4FoldUnfold -only-testing:ArtificialMindsUITests/BlindCDuoTests/test1TourPortrait -only-testing:ArtificialMindsUITests/BlindCDuoTests/test6TourUnfolded"
+            groups: "BlindCSearchTests/test1FiftyQueries:600 BlindCDuoTests/test1TourPortrait:780 BlindCDuoTests/test2TourLandscape:480 BlindCDuoTests/test7NoteDoesNotMove:240 BlindCDuoTests/test5WithoutTestSwitch:240 BlindCDuoTests/test8FoldAgain:300"
           - device: iphone
             family: iPhone
             names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
-            tests: "-only-testing:ArtificialMindsUITests/BlindCSearchTests/test1FiftyQueries -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test01OfflineSwitch -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test02RealCutFirstLaunch -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test08Share -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test09SaveToPhotos -only-testing:ArtificialMindsUITests/BlindCCitizenTests/test03SlowAndFailing"
+            groups: "BlindCRetestPhone/testA1Links:600 BlindCRetestPhone/testA2Loading:1080 BlindCRetestPhone/testA3ShareAndPhotos:420 BlindCRetestPhone/testA4Misc:420 BlindCRetestPhone/testA5Relaunch:480"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       OUT: ${{ github.workspace }}/out
@@ -59,12 +59,26 @@ jobs:
         run: |
           set -o pipefail
           xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
-          xcodebuild build-for-testing \
+          # Signed to run locally (ad hoc), so the entitlements (associated domains) are in the simulator build;
+          # if that fails, the unsigned build as ci.yml makes it.
+          if xcodebuild build-for-testing \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" \
-            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -40; exit 1; }
+            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual PROVISIONING_PROFILE_SPECIFIER= > build.log 2>&1; then
+            echo "signed ad hoc" | tee "$OUT/host/explore/signing.txt"
+          else
+            grep -E "error:" build.log | head -20 | tee "$OUT/host/explore/signing.txt"
+            echo "fallback: unsigned" | tee -a "$OUT/host/explore/signing.txt"
+            xcodebuild build-for-testing \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=${{ steps.sim.outputs.id }}" \
+              -derivedDataPath "$DERIVED" \
+              CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -40; exit 1; }
+          fi
           grep -E "\*\* TEST BUILD" build.log || true
+          A="$(find "$DERIVED/Build/Products" -maxdepth 2 -name 'ArtificialMinds.app' | head -1)"
+          codesign -d --entitlements - "$A" > "$OUT/host/explore/app-entitlements.txt" 2>&1 || true
 
       - name: What the simulator offers
         continue-on-error: true
@@ -99,10 +113,30 @@ jobs:
             perl -e 'alarm shift; exec @ARGV' 20 osascript -e "tell application \"System Events\" to get name of every menu item of menu 1 of menu bar item \"$m\" of menu bar 1 of process \"Simulator\"" > "$E/sim-menu-$m.txt" 2>&1
           done
           xcrun simctl io "$SIM" screenshot "$E/boot.png" || true
+          pgrep -lf Simulator > "$E/sim-procs.txt" 2>&1 || true
+          perl -e 'alarm shift; exec @ARGV' 20 osascript -e 'tell application "System Events" to get name of every process whose background only is false' > "$E/gui-procs.txt" 2>&1 || true
+          DT="/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone Duo.simdevicetype"
+          if [ -d "$DT" ]; then
+            find "$DT" -maxdepth 3 -type f | head -40 > "$E/duo-devicetype-files.txt"
+            plutil -convert xml1 -o "$E/duo-profile.plist" "$DT/Contents/Resources/profile.plist" 2>&1 || true
+            plutil -convert xml1 -o "$E/duo-capabilities.plist" "$DT/Contents/Resources/capabilities.plist" 2>&1 || true
+          fi
+          RT="$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS']; print(r[-1]['bundlePath'])")"
+          echo "$RT" > "$E/runtime.txt"
+          for b in System/Library/PrivateFrameworks/FrontBoard.framework/FrontBoard System/Library/PrivateFrameworks/BackBoardServices.framework/BackBoardServices System/Library/CoreServices/SpringBoard.app/SpringBoard System/Library/PrivateFrameworks/SpringBoard.framework/SpringBoard; do
+            f="$RT/Contents/Resources/RuntimeRoot/$b"; [ -f "$f" ] && { echo "== $b"; strings "$f" | grep -E "[Hh]inge|[Pp]osture|[Ff]old(ed|able|State)|Unfold" | sort -u | head -40; }
+          done > "$E/runtime-hinge-strings.txt" 2>&1
+          SK2="$(xcode-select -p)/../SharedFrameworks/SimulatorKit.framework/Versions/A/SimulatorKit"
+          [ -f "$SK2" ] && strings "$SK2" | grep -E "[Hh]inge|[Pp]osture|[Ff]old" | sort -u | head -60 > "$E/simkit2-fold.txt"
+          SAPP2="$(xcode-select -p)/Applications/Simulator.app/Contents/MacOS/Simulator"
+          ls -la "$SAPP2" > "$E/simapp-path.txt" 2>&1
+          strings "$SAPP2" 2>/dev/null | grep -E "[Hh]inge|[Pp]osture|[Ff]old" | sort -u | head -60 > "$E/simapp2-fold.txt"
+          CS2="/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/CoreSimulator"
+          strings "$CS2" 2>/dev/null | grep -E "[Hh]inge|[Pp]osture|Fold|screenConfig|DisplayConfiguration" | sort -u | head -60 > "$E/coresim2-fold.txt"
           wc -l "$E"/*.txt | tail -30
 
       - name: Test
-        timeout-minutes: 38
+        timeout-minutes: 44
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
           TEST_RUNNER_BLINDC_DIR: /Users/runner/blindc-chan
@@ -117,32 +151,38 @@ jobs:
           REC=$!
           trap 'kill -INT $REC 2>/dev/null; sleep 4; kill $HELPER 2>/dev/null; bash tools/blindc/helper-restore.sh' EXIT
           set -o pipefail
-          xcodebuild test-without-building \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=$SIM" -derivedDataPath "$DERIVED" \
-            -resultBundlePath "$OUT/${{ matrix.device }}.xcresult" ${{ matrix.tests }} > test.log 2>&1 || true
-          grep -E "Test Case .*(passed|failed)|error:|Executed" test.log | tail -60
+          for g in ${{ matrix.groups }}; do
+            t="${g%%:*}"; lim="${g##*:}"; n="$(echo "$t" | tr '/' '-')"
+            echo "== $t (limit $lim s) $(date +%T)"
+            perl -e 'alarm shift; exec @ARGV' "$lim" xcodebuild test-without-building \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=$SIM" -derivedDataPath "$DERIVED" \
+              -resultBundlePath "$OUT/rb/$n.xcresult" "-only-testing:ArtificialMindsUITests/$t" > "test-$n.log" 2>&1 || echo "   ended rc=$?"
+            grep -E "Test Case .*(passed|failed)|error:|Executed" "test-$n.log" | tail -8 || true
+            bash tools/blindc/helper-restore.sh
+          done
 
       - name: Export
         if: always()
         run: |
-          r="$OUT/${{ matrix.device }}.xcresult"
-          mkdir -p "$OUT/att"
-          if [ -d "$r" ]; then
-            xcrun xcresulttool export attachments --path "$r" --output-path "$OUT/att" || true
-            xcrun xcresulttool get test-results tests --path "$r" > "$OUT/tests.json" 2>&1 || true
-            python3 tools/blindc/rename.py "$OUT/att"
-          fi
-          cp test.log build.log "$OUT/" 2>/dev/null || true
+          mkdir -p "$OUT/att" "$OUT/logs"
+          for r in "$OUT"/rb/*.xcresult; do
+            [ -d "$r" ] || continue
+            n="$(basename "$r" .xcresult)"; mkdir -p "$OUT/att/$n"
+            xcrun xcresulttool export attachments --path "$r" --output-path "$OUT/att/$n" || true
+            xcrun xcresulttool get test-results tests --path "$r" > "$OUT/logs/$n-tests.json" 2>&1 || true
+            python3 tools/blindc/rename.py "$OUT/att/$n"
+          done
+          cp test-*.log build.log "$OUT/logs/" 2>/dev/null || true
           cp -R "$CHAN/files" "$OUT/files" 2>/dev/null || true; ls "$OUT/files" 2>/dev/null | wc -l
           mkdir -p "$OUT/host/crash"; cp ~/Library/Logs/DiagnosticReports/*ArtificialMinds* "$OUT/host/crash/" 2>/dev/null || true
           find ~/Library/Logs/DiagnosticReports -newer build.log -type f | head -40 > "$OUT/host/crash/all-new-reports.txt" 2>/dev/null || true
-          rm -rf "$r"
-          du -sh "$OUT"; ls "$OUT/att" | wc -l
+          rm -rf "$OUT/rb"
+          du -sh "$OUT"
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: blindc-${{ matrix.device }}
+          name: blindc2-${{ matrix.device }}
           path: out
           retention-days: 7

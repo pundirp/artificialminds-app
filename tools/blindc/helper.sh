@@ -83,6 +83,10 @@ run() {
     menus) osa_menus;;
     menu) osa_click "$rest";;
     fold-try)
+      pgrep -lf "Simulator.app" | head -3 || true
+      pgrep -qf "Simulator.app/Contents/MacOS/Simulator" || { open -a Simulator --args -CurrentDeviceUDID "$SIM"; sleep 25; }
+      pgrep -lf "Simulator.app" | head -3
+      osa -e 'tell application "System Events" to get name of every process whose background only is false' 2>&1 | head -3
       # Every means we know of to fold or unfold the Duo: Simulator's menus, then any simctl verb that names it.
       osa_menus > "$OUT/host/menus-$(date +%H%M%S).txt"
       grep -iE "fold|posture|hinge|display|screen|open|close" "$OUT"/host/menus-*.txt | sort -u | head -60
@@ -96,6 +100,20 @@ run() {
     crash) mkdir -p "$OUT/host/crash"; cp ~/Library/Logs/DiagnosticReports/*ArtificialMinds* "$OUT/host/crash/" 2>/dev/null; ls "$OUT/host/crash";;
     screen) set -- $rest; xcrun simctl io "$SIM" screenConfig --display="$1" power "$2" 2>&1; echo "rc=$?"; sleep 2; xcrun simctl io "$SIM" enumerate 2>&1 | grep -E "Device Name|Power state|Pixel Size|UI Orientation" | head -40;;
     simctl) xcrun simctl $rest 2>&1 | head -60;;
+    swc)
+      APP="$(xcrun simctl get_app_container "$SIM" org.artificial-minds.app 2>/dev/null)"; echo "app: $APP"
+      [ -n "$APP" ] && codesign -d --entitlements - "$APP" 2>&1 | head -30
+      [ -n "$APP" ] && codesign -dv "$APP" 2>&1 | grep -E "Signature|TeamIdentifier|Identifier" | head -5
+      xcrun simctl spawn "$SIM" swcutil show 2>&1 | head -40
+      curl -sS -m 10 -o /dev/null -w 'cdn %{http_code}\n' https://app-site-association.cdn-apple.com/a/v1/artificial-minds.org;;
+    killweb)
+      ps -axo pid=,command= | grep -E "com.apple.WebKit.WebContent|WebContent.xpc" | grep -v grep | grep -i -E "CoreSimulator|simruntime|Simulator" > /tmp/wc.txt
+      echo "found: $(wc -l < /tmp/wc.txt)"; cut -c1-160 /tmp/wc.txt
+      for p in $(awk '{print $1}' /tmp/wc.txt); do kill -9 "$p" && echo "killed $p"; done;;
+    simapp)
+      open -a Simulator --args -CurrentDeviceUDID "$SIM" 2>&1; sleep 20
+      pgrep -lf Simulator | head -5
+      osa -e 'tell application "System Events" to get name of every process whose background only is false' 2>&1 | head -5;;
     *) echo "unknown command: $c";;
   esac
 }

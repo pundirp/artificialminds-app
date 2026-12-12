@@ -164,4 +164,49 @@ final class BlindCDuoTests: BlindCBase {
             back()
         }
     }
+
+    /// Retest: the picture must not move when its note opens (C-12), measured by the picture's frame, upright and turned.
+    func test7NoteDoesNotMove() {
+        launch()
+        for o in [UIDeviceOrientation.portrait, .landscapeLeft] {
+            XCUIDevice.shared.orientation = o; sleep(2)
+            tab("Gallery").tap(); sleep(2)
+            guard tapIf(app.buttons["gallery-today"].firstMatch) else { continue }
+            sleep(3)
+            for k in 0..<3 {
+                let pic = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'")).firstMatch
+                let before = pic.exists ? pic.frame : .zero
+                shot("note-o\(o.rawValue)-p\(k)-closed")
+                tapIf(any("viewer-about"), wait: 2); sleep(2)
+                let after = pic.exists ? pic.frame : .zero
+                shot("note-o\(o.rawValue)-p\(k)-open")
+                note("note-o\(o.rawValue)-p\(k)", "picture \(pic.exists ? pic.identifier : "?")\nclosed \(before)\nopen   \(after)\nnote: \(any("viewer-note").exists ? any("viewer-note").frame.debugDescription : "-")")
+                tapIf(any("viewer-about"), wait: 2); sleep(1)
+                app.swipeLeft(); sleep(2)
+            }
+            closeTop()
+        }
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    /// Retest: every means to reach the inner display. The Simulator app's menus first (osascript), then simctl.
+    func test8FoldAgain() {
+        launch()
+        guard openFromLatest("Aldous") else { return XCTFail("no essay 6a") }
+        waitShown(); sleep(2); readerScroll(5); sleep(2)
+        shot("fold-before"); screensNote("fold-before")
+        host("enumerate")
+        host("menus")
+        note("fold-menu", host("fold-try unfold"))
+        sleep(5); shot("fold-after-menu"); screensNote("fold-after-menu"); host("shot fold-after-menu")
+        // The inner display powered on beside the cover (round 1: SpringBoard crashed). Last, as it may end the test.
+        note("inner-on", host("screen primary-1 on"))
+        sleep(8); shot("fold-inner-on"); screensNote("fold-inner-on"); host("shot fold-inner-on")
+        note("cover-off", host("screen primary off"))
+        sleep(8); shot("fold-cover-off"); screensNote("fold-cover-off"); host("shot fold-cover-off")
+        note("state", "app \(app.state.rawValue)")
+        tree("fold-cover-off", maxLines: 200)
+        note("cover-on", host("screen primary on"))
+        sleep(8); shot("fold-cover-on"); screensNote("fold-cover-on"); host("shot fold-cover-on")
+    }
 }
