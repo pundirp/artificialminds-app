@@ -1014,3 +1014,5 @@ Checked here in Playwright WebKit on the synced site copy, with reader.css, the 
 | D2-13 pages end on a lone hairline | yes | Fixed: a page end that held only the home link and the share button is hidden with its rule |
 | N3-05 the experiments' companion link 33 pt high | yes | Fixed: 44-point target, as in the essays |
 | N4-04 "brain" (5) and "Pundir" (About) open at the top | by design | Left: one word with no block named is not guessed |
+
+**Run 48945261632 on 739c5dd: green on the iPhone SE, the 13-inch iPad and the Duo** (44 UI tests each, 0 failures, no retry; the Release build holds no test switch; AMCore 115 tests). `main` stays at 3336efd as asked.
