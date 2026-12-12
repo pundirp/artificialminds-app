@@ -893,3 +893,14 @@ Branch `sitting-14`, cut from `sitting-13` at 58a6d11. `main` stays at 918eb44 u
 | R-25 store size on the main actor | yes | Left for the merge: fix-shell's `refreshKeptBytes` does it off the main actor |
 | R-26 decodeURIComponent throws | yes | Fixed: try/catch |
 | Website: `?q=` not in the links file | – | For the website (listed for the coordinator) |
+
+### Runs of sitting 14
+
+- **48914440217 (39c2c36): iPad green** (every journey, the new ones included); iPhone and Duo cancelled for the next push. The timed trace said what the 8 to 9 s are:
+  - every file now came from the app in 1 to 27 ms (112 from the app, 2 from the network);
+  - but the page's first request reached the app 4.6 s (The Mirror Search) and 6.5 s (6b) after the load was asked for, and `decide` (WebKit's first callback) came 1.9 to 3.7 s after the load;
+  - a killed page process took 6.5 s to come back (`testReaderSurvivesProcessKill`).
+  So the time is WebKit starting a page process for the site on CI's simulator, not the network and not the main thread. From the tap: The Mirror Search shown at 8.1 s with the switch and 5.7 s without; 6b at 9.3 s and 10.7 s.
+- Also seen there: R-01 holds (after the kill the same reader reloads its page; one Back leaves); R-02 holds (The Mirror Search opens over essay 2a, Close returns to the essay); R-08 (Share twice: 2 of 2); R-11 (Privacy, "We do not use cookies.": found, 5 words); A13 (Larger twice, More still there); C-22 ("continue reading, A Likely Story" after a quit in the reader); B-03 (Back present after the far jump).
+- **Fix for the process start (e6e6c38): warm web views.** One web view for essays and one for experiments are made at launch, fully set up (scheme handler, rule list), with a blank page of the site's own origin (`amsite://artificial-minds.org/`), so their process is running. An open takes one, installs its scripts and loads its page in the same process; a closed page's web view goes back with a blank page; a new spare is made 2 s after one is taken.
+- **Claude Duet's core fixes, merged (12834fe, from `tests/core-all-fixes`):** an empty 200 never replaces a kept page (fd2fc99; kept with my `fetchAndKeep`, the catch serves the kept copy); `?q=` decodes "+" as a space; huge schema numbers refused and store names kept inside the store (2e2e8a6); gallery rows never negative or non-finite, a picture with no usable width is square (532fcf5, 5a57307); their edge, hostile-index and fuzz parity tests. No overlap with my fixes except the router file (different lines). Their workflow `core-edge-tests.yml` removed as its own comment asks. `swift test`: 115 tests, 0 failures.
