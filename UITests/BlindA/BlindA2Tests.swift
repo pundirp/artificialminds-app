@@ -232,6 +232,18 @@ class BlindA2Base: BlindABase {
         return true
     }
 
+    /// Taps the bar's Settings or Search and waits for its sheet (Done); one more tap if it did not come.
+    func openSheet(_ name: String) {
+        let done = app.buttons["Done"].firstMatch
+        for _ in 0..<3 {
+            let b = app.buttons[name].firstMatch
+            if b.waitForExistence(timeout: 4) && b.isHittable { b.tap() }
+            if done.waitForExistence(timeout: 4) { sleep(1); return }
+            if app.buttons["Back"].firstMatch.exists { readerBack() }
+        }
+        note("sheet-\(name)-missing", "no Done after tapping \(name)")
+    }
+
     func closeExperiment() {
         let c = app.buttons["Close"].firstMatch
         if c.exists && c.isHittable { c.tap(); sleep(2) }
@@ -308,6 +320,7 @@ final class BlindA2Tests: BlindA2Base {
         if b3.exists { b3.tap(); shotsOver("A01-card3", [0.3, 1, 2.5]) }
         // Rapid taps: three bands within a second, several times.
         for round in 0..<4 {
+            tab("Home").tap(); sleep(1)
             for _ in 0..<5 { flickDown() }
             sleep(3)
             if round % 2 == 1 { dragExact(from: 0.8, to: 0.45); sleep(1) }
@@ -505,6 +518,7 @@ final class BlindA2Tests: BlindA2Base {
 
     func testR03_EndsA() { endsOf(["2b", "3", "4", "5", "6a"]) }
     func testR03_EndsB() { endsOf(["6b", "7", "8", "9", "10"]) }
+    func testR03_EndsC() { endsOf(["8", "9", "10"]) }
 
     // MARK: The five experiments, played to their end; their links; edge swipe and pull down; the background
 
@@ -690,7 +704,12 @@ final class BlindA2Tests: BlindA2Base {
             let c = app.buttons["Copy link"].firstMatch
             if c.exists { c.tap(); shotsOver("A16-copied", [0.3, 1, 2.5]); note("A16-copy-status", viewerStatus()) } }
         // C-10: the share sheet.
-        if more.exists { more.tap(); sleep(1); let s = app.buttons["Share"].firstMatch; if s.exists { s.tap(); sleep(3); shot("C10-share-picture"); dismissShareSheet(); sleep(1) } }
+        if more.exists { more.tap(); sleep(1); let s = app.buttons["Share"].firstMatch
+            if s.exists { let t0 = Date(); s.tap()
+                let sheet = app.otherElements["ActivityListView"].firstMatch
+                let ok = sheet.waitForExistence(timeout: 12)
+                note("C10-share-picture-time", "sheet shown: \(ok) after \(Date().timeIntervalSince(t0)) s")
+                sleep(1); shot("C10-share-picture"); dismissShareSheet(); sleep(2) } }
         // C-11: first save, allowed.
         save("C11-save-1")
         note("C11-save-1-alert", springboard.alerts.firstMatch.exists ? springboard.alerts.firstMatch.debugDescription.prefix(1500).description : "no system alert")
@@ -748,6 +767,14 @@ final class BlindA2Tests: BlindA2Base {
         let a2 = springTap(["Allow Full Access", "Allow Access to All Photos", "Allow", "OK"])
         shotsOver("C11-later-after", [0.5, 1.5, 3])
         note("C11-later-result", "tapped \(a2 ?? "nothing"); \(viewerStatus())")
+        sleep(3)
+        save("C11-later-second")
+        shotsOver("C11-later-second-after", [1, 3])
+        note("C11-later-second", "\(viewerStatus()); app alert: \(app.alerts.firstMatch.exists ? app.alerts.firstMatch.debugDescription.prefix(1200).description : "none")")
+        if app.alerts.firstMatch.exists {
+            let again = app.alerts.firstMatch.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'save'")).firstMatch
+            if again.exists { again.tap(); shotsOver("C11-later-second-again", [0.5, 2]); note("C11-later-second-again", viewerStatus()) } else { app.alerts.firstMatch.buttons.firstMatch.tap() }
+        }
         // The last picture of the grid (A08) and the viewer at its end.
         app.buttons["viewer-close"].firstMatch.tap(); sleep(2)
         toEnd(40); shot("A08-grid-end")
@@ -773,7 +800,7 @@ final class BlindA2Tests: BlindA2Base {
 
     func testR06_Search() {
         launch()
-        app.buttons["Search"].firstMatch.tap(); sleep(2)
+        openSheet("Search")
         let field = searchField()
         guard field.waitForExistence(timeout: 6) else { note("no-field", ""); return }
         field.tap(); sleep(1); shot("search-keyboard")
@@ -802,7 +829,7 @@ final class BlindA2Tests: BlindA2Base {
             readerBack()
             shotsOver("\(q)-after-back", [0.5, 2]); state("C20-\(q)-after-back")
             note("C20-\(q)-field", field.exists ? "field value '\(String(describing: field.value))'" : "no search field")
-            if !field.exists { app.buttons["Search"].firstMatch.tap(); sleep(2) }
+            if !field.exists { openSheet("Search") }
         }
         // Zero results.
         let c = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'clear'")).firstMatch
@@ -822,7 +849,7 @@ final class BlindA2Tests: BlindA2Base {
         launch()
         // C-15: read a little first.
         if openFromLatest("A Likely Story") { waitShown(25); readerBack() }
-        app.buttons["Settings"].firstMatch.tap(); sleep(2)
+        openSheet("Settings")
         shot("settings"); tree("settings")
         rotate(.landscapeLeft); sleep(1); shot("settings-landscape"); rotate(.portrait); sleep(1)
         for l in ["Larger", "Larger", "Smaller", "Smaller"] { let b = app.buttons[l].firstMatch; if b.exists { b.tap(); usleep(700_000); shot("text-\(l)") } }
@@ -845,7 +872,7 @@ final class BlindA2Tests: BlindA2Base {
                 let back = app.buttons["Back"].firstMatch
                 if back.exists && back.isHittable { back.tap() } else { let nb = app.navigationBars.buttons.firstMatch; if nb.exists { nb.tap() } }
                 shotsOver("A19-\(row.prefix(5))-back", [0.5, 2]); state("A19-\(row.prefix(5))-back")
-                if !app.buttons["Done"].firstMatch.exists { app.buttons["Settings"].firstMatch.tap(); sleep(2) }
+                if !app.buttons["Done"].firstMatch.exists { openSheet("Settings") }
             }
         }
         let msg = button(containing: "Send a message")
@@ -856,7 +883,7 @@ final class BlindA2Tests: BlindA2Base {
         if about.exists && about.isHittable { about.tap(); sleep(3); edgeSwipeBack(); shotsOver("about-edge-swipe", [0.3, 1.5]); state("about-edge-swipe") }
         let done = app.buttons["Done"].firstMatch
         if done.exists { done.tap(); sleep(1) }
-        app.buttons["Settings"].firstMatch.tap(); sleep(2)
+        openSheet("Settings")
         pullDown(fromY: 0.1); shot("settings-pulled-down")
     }
 
@@ -963,7 +990,7 @@ final class BlindA2Tests: BlindA2Base {
         sleep(2)
         if openExperiment("The Stitched Movie") { shotsOver("plain-experiment", [0.5, 2, 5]); closeExperiment() }
         if openToday() { shot("plain-viewer"); app.buttons["viewer-close"].firstMatch.tap(); sleep(1) }
-        app.buttons["Search"].firstMatch.tap(); sleep(2)
+        openSheet("Search")
         let f = searchField(); if f.exists { f.tap(); f.typeText("mirror"); sleep(2); shot("plain-search") ; let d = app.buttons["Done"].firstMatch; if d.exists { d.tap() } }
         sleep(1)
         // C-21 as a user: leave from Gallery scrolled, end the app, open it.
@@ -974,40 +1001,54 @@ final class BlindA2Tests: BlindA2Base {
 
     // MARK: Text sizes and accessibility settings: every screen (the quick journey with a few more stops)
 
-    func testR12_Sizes() {
+    func testR12_Sizes() { sizesBody("") }
+
+    func sizesBody(_ tag: String) {
         launch()
         sleep(3)
-        shot("home"); rotate(.landscapeLeft); shot("home-landscape"); rotate(.portrait)
-        dragExact(from: 0.8, to: 0.3); sleep(1); shot("home-scrolled")
+        shot(tag + "home"); rotate(.landscapeLeft); shot(tag + "home-landscape"); rotate(.portrait)
+        dragExact(from: 0.8, to: 0.3); sleep(1); shot(tag + "home-scrolled")
         let b6 = band(6)
         for _ in 0..<8 where !(b6.exists && b6.isHittable) { dragExact(from: 0.8, to: 0.45) }
-        if b6.exists { b6.tap(); sleep(2); shot("home-card6") }
-        tab("Latest").tap(); sleep(2); shot("latest"); dragExact(from: 0.8, to: 0.3); sleep(1); shot("latest-scrolled")
-        tab("Gallery").tap(); sleep(2); shot("gallery"); dragExact(from: 0.8, to: 0.3); sleep(1); shot("gallery-scrolled")
-        tab("Experiments").tap(); sleep(2); shot("experiments"); dragExact(from: 0.8, to: 0.3); sleep(1); shot("experiments-scrolled")
-        if openExperiment("Human or Machine") { sleep(5); shot("experiment"); dragExact(from: 0.8, to: 0.3); sleep(1); shot("experiment-scrolled"); closeExperiment() }
+        if b6.exists { b6.tap(); sleep(2); shot(tag + "home-card6") }
+        tab("Latest").tap(); sleep(2); shot(tag + "latest"); dragExact(from: 0.8, to: 0.3); sleep(1); shot(tag + "latest-scrolled")
+        tab("Gallery").tap(); sleep(2); shot(tag + "gallery"); dragExact(from: 0.8, to: 0.3); sleep(1); shot(tag + "gallery-scrolled")
+        tab("Experiments").tap(); sleep(2); shot(tag + "experiments"); dragExact(from: 0.8, to: 0.3); sleep(1); shot(tag + "experiments-scrolled")
+        if openExperiment("Human or Machine") { sleep(5); shot(tag + "experiment"); dragExact(from: 0.8, to: 0.3); sleep(1); shot(tag + "experiment-scrolled"); closeExperiment() }
         if openToday() {
-            shot("viewer"); rotate(.landscapeLeft); shot("viewer-landscape"); rotate(.portrait)
+            shot(tag + "viewer"); rotate(.landscapeLeft); shot(tag + "viewer-landscape"); rotate(.portrait)
             let info = app.buttons["About this picture"].firstMatch
-            if info.exists { info.tap(); sleep(1); shot("viewer-info"); info.tap(); sleep(1) }
+            if info.exists { info.tap(); sleep(1); shot(tag + "viewer-info"); info.tap(); sleep(1) }
             app.buttons["viewer-close"].firstMatch.tap(); sleep(2)
         }
-        app.buttons["Search"].firstMatch.tap(); sleep(2)
+        openSheet("Search")
         let f = searchField()
-        if f.exists { f.tap(); f.typeText("mind"); sleep(2); shot("search-results")
-            rotate(.landscapeLeft); shot("search-landscape"); rotate(.portrait)
-            f.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "zqxjvw"); sleep(2); shot("search-zero")
+        if f.exists { f.tap(); f.typeText("mind"); sleep(2); shot(tag + "search-results")
+            rotate(.landscapeLeft); shot(tag + "search-landscape"); rotate(.portrait)
+            f.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "zqxjvw"); sleep(2); shot(tag + "search-zero")
             let d = app.buttons["Done"].firstMatch; if d.exists { d.tap(); sleep(1) } }
-        app.buttons["Settings"].firstMatch.tap(); sleep(2); shot("settings"); dragExact(from: 0.8, to: 0.3); sleep(1); shot("settings-scrolled")
-        rotate(.landscapeLeft); shot("settings-landscape"); rotate(.portrait)
+        openSheet("Settings"); shot(tag + "settings"); dragExact(from: 0.8, to: 0.3); sleep(1); shot(tag + "settings-scrolled")
+        rotate(.landscapeLeft); shot(tag + "settings-landscape"); rotate(.portrait)
         let d = app.buttons["Done"].firstMatch; if d.exists { d.tap(); sleep(1) }
         if openFromLatest("Can Artificial Minds Feel") {
-            shotsOver("reader-cover", [0.3, 1]); waitShown(30); shot("reader")
-            dragExact(from: 0.8, to: 0.3); sleep(1); shot("reader-scrolled")
-            rotate(.landscapeLeft); shot("reader-landscape"); rotate(.portrait)
-            if openContents() { shot("reader-contents"); pullDown(fromY: 0.35) }
+            shotsOver(tag + "reader-cover", [0.3, 1]); waitShown(30); shot(tag + "reader")
+            dragExact(from: 0.8, to: 0.3); sleep(1); shot(tag + "reader-scrolled")
+            rotate(.landscapeLeft); shot(tag + "reader-landscape"); rotate(.portrait)
+            if openContents() { shot(tag + "reader-contents"); pullDown(fromY: 0.35) }
             readerBack()
         }
-        if openFromLatest("Who Killed Aldous Finch") { waitShown(30); shot("finch-top"); readerBack() }
+        if openFromLatest("Who Killed Aldous Finch") { waitShown(30); shot(tag + "finch-top"); readerBack() }
     }
+
+    func sized(_ cats: [(String, String)]) {
+        let base = app.launchArguments
+        for (tag, cat) in cats {
+            app.terminate()
+            app.launchArguments = base + ["-UIPreferredContentSizeCategoryName", cat]
+            sizesBody(tag + "-")
+        }
+    }
+
+    func testR13a_SizesSmall() { sized([("xs", "UICTContentSizeCategoryXS"), ("xxxl", "UICTContentSizeCategoryXXXL")]) }
+    func testR13b_SizesLarge() { sized([("ax3", "UICTContentSizeCategoryAccessibilityXL"), ("ax5", "UICTContentSizeCategoryAccessibilityXXXL")]) }
 }
