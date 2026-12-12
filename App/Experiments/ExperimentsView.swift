@@ -36,7 +36,7 @@ struct ExperimentsView: View {
                                         ExperimentRowCard(piece: e, number: i + 1, tile: tile)
                                     }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel(Text("\(i + 1). \(e.title)"))
+                                    .accessibilityLabel(Text("\(i + 1). \(e.title)" + (e.subtitle.map { ". \($0)" } ?? "")))   // the line too (S-19)
                                 }
                             }
                         }

@@ -56,6 +56,12 @@ struct LatestView: View {
             guard let index = model.index else { return }
             sections = LatestList.sections(index, lastVisit: PieceDate(lastVisitText))
         }
+        // A newer index while Latest is on screen (a refresh, a pull, the connection back) reaches the list, with "New"
+        // still reckoned from the visit before this one (review S-13).
+        .onChange(of: model.index?.pieces.map { "\($0.id) \($0.url)" }) { _, _ in
+            guard let index = model.index else { return }
+            sections = LatestList.sections(index, lastVisit: PieceDate(lastVisitText))
+        }
         .onDisappear {
             lastVisitText = TodaysPicture.localDay(Date(), calendar: .current).description
         }

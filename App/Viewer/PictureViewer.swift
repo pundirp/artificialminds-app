@@ -21,14 +21,22 @@ struct PictureViewer: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     var startID: String
-    @State private var current: String = ""
+    @State private var current: String
+
+    init(startID: String) {
+        self.startID = startID
+        _current = State(initialValue: startID)   // the first frame shows the chosen picture, not picture 1 (S-22)
+    }
     @State private var showNote = false
     @State private var shareImages: [String: UIImage] = [:]
     /// A short line in place of "1 of 99" for a moment: "Saved to Photos", "Link copied".
     @State private var status: String?
     @State private var statusTask: Task<Void, Never>?
     @State private var deniedAlert = false
+    @State private var restricted = false
     @State private var againPicture: Picture?
+    /// Pictures being saved now.
+    @State private var saving = Set<String>()
 
     static let topBar: CGFloat = 56
     static let titleRow: CGFloat = 56
@@ -75,10 +83,26 @@ struct PictureViewer: View {
             }
         }
         .background(Theme.paper.ignoresSafeArea())
+        .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes the viewer (S-20)
+        // The arrow keys work with the note open too: they hang on buttons that are always there (S-21).
+        .background {
+            if pictures.indices.contains(i) {
+                Group {
+                    Button("") { if i > 0 { withAnimation { current = pictures[i - 1].id } } }
+                        .keyboardShortcut(.leftArrow, modifiers: [])
+                    Button("") { if i + 1 < pictures.count { withAnimation { current = pictures[i + 1].id } } }
+                        .keyboardShortcut(.rightArrow, modifiers: [])
+                }
+                .opacity(0).accessibilityHidden(true).allowsHitTesting(false)
+            }
+        }
         .onAppear { if current.isEmpty { current = startID } }
         .task(id: current) { if let p = pictures.first(where: { $0.id == current }) { await loadShareImage(p) } }
         .alert(Words.photosNotAllowed, isPresented: $deniedAlert) {
-            Button(Words.settings) { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }
+            // Screen Time's restriction cannot be changed in the app's settings: no Settings button then (S-32).
+            if !restricted {
+                Button(Words.settings) { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }
+            }
             Button(Words.cancel, role: .cancel) {}
         }
         .alert(Words.alreadySaved, isPresented: Binding(get: { againPicture != nil }, set: { if !$0 { againPicture = nil } }),
@@ -190,6 +214,10 @@ struct PictureViewer: View {
             .frame(height: Self.lower, alignment: .top)
             .clipped()
         }
+        // The viewer's words follow the text size up to XXL and stop there: its boxes are fixed so the picture never
+        // moves, and at the accessibility sizes the title was cut, the numbers crowded the place line and the note ran
+        // into the arrows (blind A30). The note scrolls in its space; the title takes two lines and then shrinks a little.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
     @ViewBuilder
@@ -205,7 +233,6 @@ struct PictureViewer: View {
                 .contentShape(Rectangle())
             }
             .accessibilityLabel(Text("Picture \(number)"))
-            .keyboardShortcut(key, modifiers: [])     // the arrow keys (B-07)
         } else {
             Color.clear.frame(width: 52, height: 52)
         }
@@ -232,17 +259,21 @@ struct PictureViewer: View {
 
     /// Save to Photos (blind C-11): a picture saved before asks first, so a second tap does not add a copy unasked.
     private func save(_ p: Picture) {
+        guard !saving.contains(p.id) else { return }   // a second tap while the first save runs adds nothing (S-07)
         if SavedPictures.contains(p.id) { againPicture = p } else { store(p) }
     }
 
     private func store(_ p: Picture) {
+        guard !saving.contains(p.id) else { return }
+        saving.insert(p.id)
         Task { @MainActor in
+            defer { saving.remove(p.id) }
             // Add-only: asks for NSPhotoLibraryAddUsageDescription, never for reading the library.
             let auth = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
-            guard auth == .authorized || auth == .limited else { deniedAlert = true; return }
+            guard auth == .authorized || auth == .limited else { restricted = auth == .restricted; deniedAlert = true; return }
             guard let fetcher = model.fetcher else { return }
-            var f = try? await fetcher.file(p.file, expected: nil)
-            if f == nil { f = try? await fetcher.file(p.smallFile, expected: nil) }
+            // The picture as published, never the gallery's small copy: with no connection, the app's line for it.
+            let f = try? await fetcher.file(p.file, expected: nil)
             guard let data = f?.data, UIImage(data: data) != nil else { flash(Words.needsConnection); return }
             do {
                 // The file as published, not a re-encoded copy.

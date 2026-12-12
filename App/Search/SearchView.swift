@@ -9,6 +9,7 @@ struct SearchView: View {
     @State private var results: SearchResults = .empty
     @State private var expanded = Set<URL>()
     @State private var fieldFocused = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// The column the project number hangs in (search.js `--hang`), and the gap after it.
     private let hang: CGFloat = 34
@@ -26,6 +27,7 @@ struct SearchView: View {
                     let note = SearchWords.note(status)
                     if !note.isEmpty {
                         Text(note).font(Theme.serif(15, relativeTo: .subheadline)).foregroundStyle(Theme.grey)
+                            .fixedSize(horizontal: false, vertical: true)   // wraps whole at large sizes (A29)
                             .padding(.top, 8)
                             .accessibilityAddTraits(.updatesFrequently)
                     }
@@ -63,13 +65,15 @@ struct SearchView: View {
             }
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
-                fieldFocused = true
+                // Back from a result, the query is there and the list is what the reader came back to: no keyboard over it.
+                if model.searchQuery.isEmpty { fieldFocused = true }
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     SmallCapsLabel(text: Words.search, color: Theme.ink)
                         .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
                         .accessibilityAddTraits(.isHeader)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }.fontWeight(.semibold)   // the mock's word
@@ -81,11 +85,14 @@ struct SearchView: View {
         }
     }
 
-    /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it.
+    /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it. At the
+    /// accessibility sizes the count and Clear go on their own line under the field, so the typed words always have
+    /// the field's whole width (blind A29: "136 RESULTS" filled the field and Clear broke into "C / LE").
     private func field(status: SearchStatus) -> some View {
         @Bindable var model = model
         let count = SearchWords.count(status)
-        return HStack(spacing: 8) {
+        let inside = !typeSize.isAccessibilitySize
+        let box = HStack(spacing: 8) {
             InkIcon("am-search", size: 22).foregroundStyle(Theme.grey).accessibilityHidden(true)
             // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose
             // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
@@ -96,6 +103,21 @@ struct SearchView: View {
                 fieldFocused = false
             }
             .frame(minHeight: 44)
+            if inside { countAndClear(count) }
+        }
+        .padding(.leading, 12)
+        .padding(.trailing, model.searchQuery.isEmpty || !inside ? 12 : 2)
+        .frame(minHeight: 48)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
+        return VStack(alignment: .trailing, spacing: 2) {
+            box
+            if !inside && (!count.isEmpty || !model.searchQuery.isEmpty) { countAndClear(count) }
+        }
+    }
+
+    @ViewBuilder
+    private func countAndClear(_ count: String) -> some View {
+        HStack(spacing: 8) {
             if !count.isEmpty {
                 Text(count)
                     .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
@@ -115,16 +137,13 @@ struct SearchView: View {
                         .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
                         .tracking(0.6)
                         .foregroundStyle(Theme.grey)
+                        .fixedSize()
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(.leading, 12)
-        .padding(.trailing, model.searchQuery.isEmpty ? 12 : 2)
-        .frame(minHeight: 48)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
     }
 
     /// One article: the number large in its hanging column, the title beside it, then its rows.

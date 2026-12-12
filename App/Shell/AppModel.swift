@@ -18,6 +18,13 @@ final class AppModel {
     /// Keeping for offline: files done and to do in this pass, nil when idle. And what the store holds, in bytes.
     var keepProgress: (done: Int, total: Int)?
     var keptBytes: Int = 0
+    /// The sets the running pass is fetching for: only their rows say "Keeping" (review S-03; the app's own passes for
+    /// the newest pieces or the widget belong to no row).
+    var keepingSets: Set<KeepSet> = []
+    /// Kept sets whose files did not all arrive in the last pass: their row offers Keep again (review S-05).
+    var incompleteSets: Set<KeepSet> = []
+    /// The last pass stopped because the device is full: Settings says "Not enough space on this device." (S-04).
+    var storeFull = false
 
     // Connection: "No connection. What is kept still opens." at the top of every tab.
     private(set) var online = true
@@ -190,11 +197,18 @@ final class AppModel {
         let byID = Dictionary(index.pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let widgetPictures = TodaysPicture.timeline(index: index, count: 7).compactMap { byID[$0.pictureID] }
         let alwaysExtra = baseExtra + widgetPictures.flatMap { [$0.smallFile, $0.file] }
+        // Which Keep row a file belongs to: a gallery picture (either size) or else the essays and experiments.
+        let galleryKeys = Set(galleryFiles + index.pictures.map { SiteURL.key($0.smallFile) })
+        let rowOf: @Sendable (Want) -> KeepSet? = { w in
+            w.reason == .kept ? (galleryKeys.contains(SiteURL.key(w.url)) ? .galleryPictures : .essaysAndExperiments) : nil
+        }
         keeping = Task.detached(priority: .utility) {
             // A page's pictures, style sheets and fonts are learnt when the page is stored, so a second pass
             // fetches what the first pass's pages load, and a third what their style sheets load.
             var tried = Set<String>()
             var plan: KeepPlan?
+            var missed = Set<KeepSet>()
+            await MainActor.run { self.storeFull = false }
             for _ in 0..<3 {
                 let ledger = await fetcher.currentLedger()
                 let p = OfflinePolicy.plan(index: index, ledger: ledger, stored: store.allHashes(),
@@ -202,14 +216,30 @@ final class AppModel {
                 plan = p
                 let todo = p.prefetch.filter { tried.insert(SiteURL.key($0.url)).inserted }
                 if todo.isEmpty { break }
-                await MainActor.run { self.keepProgress = (0, todo.count) }
+                let sets = Set(todo.compactMap(rowOf))
+                await MainActor.run { self.keepProgress = (0, todo.count); self.keepingSets = sets }
                 for (i, w) in todo.enumerated() {
                     if Task.isCancelled { return }
-                    do { _ = try await fetcher.file(w.url, expected: w.hash) } catch StoreError.full { return } catch {}
+                    do {
+                        _ = try await fetcher.file(w.url, expected: w.hash)
+                    } catch StoreError.full {
+                        // The device is full: say so, and leave no row "Keeping" for ever (review S-04).
+                        await MainActor.run {
+                            self.storeFull = true; self.keepProgress = nil; self.keepingSets = []
+                            self.keptBytes = store.size()
+                        }
+                        return
+                    } catch {
+                        if let set = rowOf(w) { missed.insert(set) }
+                    }
                     if i % 5 == 4 { await MainActor.run { self.keepProgress = (i + 1, todo.count) } }
                 }
             }
-            await MainActor.run { self.keepProgress = nil; self.keptBytes = store.size() }
+            let incomplete = missed
+            await MainActor.run {
+                self.keepProgress = nil; self.keepingSets = []; self.incompleteSets = incomplete
+                self.keptBytes = store.size()
+            }
             guard let plan else { return }
             // The original gallery files that stand in for missing small sizes stay (sitting 3, MissingPictures).
             let ledger = await fetcher.currentLedger()

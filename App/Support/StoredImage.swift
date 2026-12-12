@@ -63,7 +63,8 @@ struct StoredImage: View {
 
     private func load() async {
         guard let fetcher = model.fetcher else { return }
-        if image != nil, loadedURL == url { return }
+        // Loaded already, or loaded from the stand-in because the address is known to be missing (review S-31).
+        if image != nil, loadedURL == url || url.map({ MissingPictures.urls.contains($0) }) == true { return }
         var tries: [(URL, String?)] = []
         if let url, !MissingPictures.urls.contains(url) { tries.append((url, hash)) }
         if let fallback, fallback != url { tries.append((fallback, nil)) }

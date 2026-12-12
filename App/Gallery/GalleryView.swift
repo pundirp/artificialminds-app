@@ -7,8 +7,10 @@ import AMCore
 /// model's name in its lower right corner, as the website's catalogue does.
 struct GalleryView: View {
     @Environment(AppModel.self) private var model
-    @State private var topRow: String?
     @State private var restored = false
+    @State private var openedPicture: String?
+
+    private func rowID(_ row: GalleryGrid.Row) -> String { "row-" + (row.pictureIDs.first ?? "") }
 
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
@@ -22,7 +24,7 @@ struct GalleryView: View {
             // The row that holds a picture: the viewer's last picture is where the gallery comes back to (C-21).
             let rowOf: (String?) -> String? = { id in
                 guard let id, let k = rows.firstIndex(where: { $0.pictureIDs.contains(id) }) else { return nil }
-                return "row-\(k)"
+                return rowID(rows[k])
             }
             ScrollViewReader { proxy in
             ScrollView {
@@ -55,7 +57,7 @@ struct GalleryView: View {
                                     }
                                 }
                             }
-                            .id("row-\(k)")
+                            .id(rowID(row))
                         }
                     }
                     .scrollTargetLayout()
@@ -64,18 +66,32 @@ struct GalleryView: View {
                 }
                 .padding(.horizontal, side)
             }
-            .scrollPosition(id: Binding(get: { topRow }, set: { topRow = $0; LastPlace.save($0, LastPlace.galleryRow) }), anchor: .top)
+            // The row at the top is noted as its first picture's id, so it means the same place at any column count
+            // (review S-08). Noted, not driven: nothing here moves the scroll.
+            .onScrollTargetVisibilityChange(idType: String.self) { ids in
+                let ks = ids.compactMap { id in rows.firstIndex { rowID($0) == id } }
+                guard let k = ks.min() else { return }
+                LastPlace.save(rows[k].pictureIDs.first, LastPlace.galleryRow)
+            }
+            // A scroll by the reader wins over the picture last viewed (review S-08).
+            .onScrollPhaseChange { _, phase in
+                if phase == .interacting { LastPlace.save(nil, LastPlace.galleryPicture) }
+            }
             .onAppear {
-                // Back at the row the reader left (C-21); the first row is the top anyway.
-                if !restored, let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? LastPlace.read(LastPlace.galleryRow), r != "row-0" {
-                    restored = true
+                // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
+                if !restored, let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)),
+                   r != rows.first.map(rowID) {
                     DispatchQueue.main.async { proxy.scrollTo(r, anchor: .top) }
                 }
                 restored = true
             }
+            .onChange(of: model.presentedPicture?.pictureID) { _, id in if let id { openedPicture = id } }
             .onChange(of: model.presentedPicture == nil) { _, closed in
                 // Back from the viewer at the row of the picture last shown, which may not be the one first tapped.
-                if closed, let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) { proxy.scrollTo(r, anchor: .center) }
+                // Only when the viewer ended on another picture than the one tapped: a look at one picture moves nothing.
+                if closed, let last = LastPlace.read(LastPlace.galleryPicture), last != openedPicture, let r = rowOf(last) {
+                    proxy.scrollTo(r, anchor: .center)
+                }
             }
             .onChange(of: model.backToTop) { _, r in
                 if r.tab == .gallery { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }

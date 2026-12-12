@@ -195,7 +195,7 @@ struct BandRow: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(card.number). \(card.piece.title)"))
-        .accessibilityAddTraits(.isButton)
+        .accessibilityAddTraits(isOpen ? [.isButton, .isSelected] : .isButton)   // the open band is not shown by red alone (S-18)
         .accessibilityIdentifier("band-\(card.number)")
     }
 
@@ -408,6 +408,7 @@ struct HomeBands: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
+                    Color.clear.frame(height: 0).id(BackToTop.anchor)
                     if !introDismissed {
                         HStack(alignment: .top) {
                             HomeIntro(copy: model.index?.home ?? .fallback)
@@ -449,10 +450,14 @@ struct HomeBands: View {
                     .padding(.bottom, 24)
                 }
             }
-            .scrollPosition(id: Binding(get: { model.homeTopCard }, set: { model.homeTopCard = $0 }), anchor: .top)
+            .modifier(NoteHomeTop(cards: cards))
             .onAppear {
-                // Back to the band that was at the top before the layout changed (a turn of the phone).
-                if let top = model.homeTopCard { proxy.scrollTo(top, anchor: .top) }
+                // Back to the band that was at the top before the layout changed (a turn of the phone, a relaunch).
+                if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
+            }
+            .onChange(of: model.backToTop) { _, r in
+                // A tap on Home when Home is shown: back to the introduction (review S-29).
+                if r.tab == .home { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) }; model.homeTopCard = nil }
             }
         }
         .onAppear {
@@ -513,6 +518,7 @@ struct HomeBands: View {
 
 struct HomeSplit: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var cards: [HomeCard]
     var width: CGFloat
     @State private var open: String?
@@ -520,6 +526,7 @@ struct HomeSplit: View {
     var body: some View {
         let listWidth = min(400, max(300, width * 0.42))
         HStack(alignment: .top, spacing: 28) {
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
                     ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
@@ -528,7 +535,10 @@ struct HomeSplit: View {
                                 sliceWidth: sliceWidth(card, rowWidth: listWidth, band: CGFloat(Layout.splitBandHeight),
                                                        pr: Layout.splitPicturePerBand, pr1: Layout.splitGalleryPicturePerBand, minWords: 112),
                                 titleSize: 15.75, isOpen: open == card.id)
-                            .onTapGesture { model.openHomeCard = card.id; withAnimation(Theme.change()) { open = card.id } }
+                            .onTapGesture {
+                                model.openHomeCard = card.id
+                                if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }   // S-17
+                            }
                             .id(card.id)
                     }
                 }
@@ -538,7 +548,9 @@ struct HomeSplit: View {
                 .padding(.top, 16)
                 .padding(.bottom, 24)
             }
-            .scrollPosition(id: Binding(get: { model.homeTopCard }, set: { model.homeTopCard = $0 }), anchor: .top)
+            .modifier(NoteHomeTop(cards: cards))
+            .onAppear { if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } } }
+            }
             .frame(width: listWidth)
             ScrollView {
                 Group {
@@ -565,13 +577,17 @@ struct HomeSplit: View {
 
 struct HomeColumns: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var cards: [HomeCard]
     var width: CGFloat
     @State private var open: String?
 
     var body: some View {
         // The heading column goes when the open card would get less than 420 points (mock round 7).
-        let showHeading = width >= 1150
+        // The heading column stays only while the open card keeps at least 420 points beside it (review S-12: the fixed
+        // 1150 left the open card 231 points).
+        let headingWidth = min(360, width * 0.26) + 24
+        let showHeading = width - 48 - 9 * (CGFloat(Layout.sliver) + 8) - 8 - headingWidth >= 420
         let sliver = CGFloat(showHeading ? Layout.sliver : Layout.narrowSliver)
         HStack(alignment: .top, spacing: 0) {
             if showHeading {
@@ -597,10 +613,16 @@ struct HomeColumns: View {
                 .padding(.horizontal, 4)
                 .overlay(alignment: .leading) { Rectangle().fill(Theme.hair).frame(width: 1) }
                 .contentShape(Rectangle())
-                .onTapGesture { withAnimation(Theme.change()) { open = isOpen ? nil : card.id } }
+                // Only a closed column opens on a tap; a tap on the open card's words does nothing, so the ten columns
+                // never all collapse under the reader's finger (review S-11).
+                .onTapGesture {
+                    guard !isOpen else { return }
+                    model.openHomeCard = card.id
+                    if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }
+                }
                 .accessibilityElement(children: isOpen ? .contain : .combine)
                 .accessibilityLabel(isOpen ? Text("") : Text("\(card.number). \(card.piece.title)"))
-                .accessibilityAddTraits(isOpen ? [] : .isButton)   // App Review audit, item 11
+                .accessibilityAddTraits(isOpen ? .isSelected : .isButton)   // App Review audit, item 11; S-18
             }
         }
         .padding(.horizontal, 24)
@@ -679,6 +701,22 @@ struct OpenBand: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 20)
+        }
+    }
+}
+
+/// Notes which band is at the top of a Home list, for a turn of the phone and a relaunch (A04, C-21). It only notes;
+/// it never drives the scroll, so nothing fights the opening of a card (review S-10). Band 1 at the top, or no band in
+/// view (the introduction fills the screen), is noted as the top itself, so the introduction and Continue reading come
+/// back with it (review S-09).
+struct NoteHomeTop: ViewModifier {
+    @Environment(AppModel.self) private var model
+    var cards: [HomeCard]
+    func body(content: Content) -> some View {
+        content.onScrollTargetVisibilityChange(idType: String.self) { ids in
+            let order = ids.compactMap { id in cards.firstIndex { $0.id == id } }
+            guard let k = order.min(), k > 0 else { model.homeTopCard = nil; return }
+            model.homeTopCard = cards[k].id
         }
     }
 }

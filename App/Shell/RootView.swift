@@ -6,8 +6,6 @@ import AMCore
 /// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8).
 struct RootView: View {
     @Environment(AppModel.self) private var model
-    /// Bold Text turned on or off while the app runs: the tabs are drawn again with the app's fonts at the new weight.
-    @Environment(\.legibilityWeight) private var legibility
 
     var body: some View {
         @Bindable var model = model
@@ -16,7 +14,7 @@ struct RootView: View {
             case .ready where TestSwitch.widgets:
                 WidgetPreview()
             case .ready:
-                tabs.id(legibility == .bold)
+                tabs
             case .loadingName:
                 FirstLaunchView(needsConnection: false)
             case .firstVisitNeedsConnection:

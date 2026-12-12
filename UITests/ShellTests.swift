@@ -91,6 +91,28 @@ final class ShellTests: XCTestCase {
         }
     }
 
+    /// Review S-10: three bands tapped within a second, after a scroll. The screen must settle on the last one.
+    func testA01RapidTaps() throws {
+        launch()
+        sleep(2)
+        if isPad && app.windows.firstMatch.frame.width >= 600 { throw XCTSkip("bands only") }
+        band(2, tap: false)
+        app.swipeUp(velocity: .slow)
+        sleep(1)
+        for n in [2, 3, 4] {
+            let b = any("band-\(n)")
+            if b.exists && b.isHittable { b.tap() }
+            usleep(300_000)
+        }
+        usleep(500_000); shot("A01-rapid-1-half-second")
+        usleep(500_000); shot("A01-rapid-2-one-second")
+        sleep(1); shot("A01-rapid-3-two-seconds")
+        let openTitles = app.staticTexts.matching(NSPredicate(format: "label IN {'A Likely Story', 'Who Learns Faster, a Toddler or a Chatbot?', 'Can Artificial Minds Feel? Search Me.'}"))
+        note("A01-rapid", "open titles: \(openTitles.allElementsBoundByIndex.map(\.label))")
+        XCTAssertEqual(openTitles.count, 1, "one card open, drawn whole")
+        XCTAssertTrue(any("band-2").exists && any("band-3").exists, "the cards tapped before are closed again")
+    }
+
     /// A04: open card 5, scroll so bands 6 to 10 show, turn the phone and back: the place is kept.
     func testA04TurnKeepsThePlace() {
         launch()
@@ -480,6 +502,18 @@ final class ShellTests: XCTestCase {
         // Leave Home selected for the next launch that asks for the return.
         tab("Home").tap()
         sleep(1)
+        // Review S-09: Home at its top, pulled and let go, comes back at its top with the introduction.
+        for _ in 0..<4 { app.swipeDown(velocity: .fast) }
+        sleep(2)
+        app.terminate()
+        sleep(2)
+        app = XCUIApplication()
+        app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "NO", "-uiTestingRestore"]
+        app.launch()
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 40))
+        sleep(3)
+        shot("C21-3-home-top-after-relaunch")
+        XCTAssertTrue(any("intro-close").exists && any("intro-close").isHittable, "Home comes back at its top")
     }
 
     /// A20, A22: Keep: the row says Keeping while it keeps, and the sizes keep their units.

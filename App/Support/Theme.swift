@@ -89,7 +89,7 @@ struct OfflineLine: View {
                 .underline()
                 .foregroundStyle(Theme.ink)
                 .buttonStyle(.plain)
-                .frame(minHeight: 30)
+                .frame(minHeight: 44)   // a 44-point target (review S-16)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
