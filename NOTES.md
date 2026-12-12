@@ -938,6 +938,8 @@ From the tap, measured by `testFirstPaintTimes` on a fresh launch; "switch" = `-
 | iPhone | live | 0.3 s / 3.3 s (poll) | 0.8 s / 1.3 s / 1.6 s |
 | iPad | switch | 0.3 s / 2.2 s | 0.9 s / 1.5 s / 2.7 s |
 | iPad | live | 0.3 s / 1.3 s | 0.5 s / 0.9 s / 2.1 s |
+| Duo | switch | 0.4 s / 1.6 s | 1.4 s / 2.3 s / 2.9 s |
+| Duo | live | 0.4 s / 3.6 s (poll) | 0.5 s / 1.0 s / 2.3 s |
 | before (48914440217, iPad) | switch / live | 6.7 s / 8.1 s; 4.6 s / 5.7 s | 6.7 s / 9.3 s; – / 10.7 s |
 
-The screenshots 1 s after each tap show every page drawn on both devices (`/tmp/first-paint-1s-sitting14.png` in the workspace). The page's HTML is served from the app in 1 to 85 ms; WebKit's first callback now comes 0.1 to 0.7 s after the load (was 1.9 to 3.7 s), the first request 0.15 to 1.3 s (was 4.6 to 6.6 s). The Duo's figures come with the next run.
+The screenshots 1 s after each tap show every page drawn on both devices (`/tmp/first-paint-1s-sitting14.png` in the workspace). The page's HTML is served from the app in 1 to 85 ms; WebKit's first callback now comes 0.1 to 0.7 s after the load (was 1.9 to 3.7 s), the first request 0.15 to 1.3 s (was 4.6 to 6.6 s). Duo from the same run; its job failed only `testCanonCardKeepsBack` (Latest's Canon row not made on the short screen: the test now scrolls to it, 986c94b).
