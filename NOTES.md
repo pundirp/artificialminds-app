@@ -816,3 +816,80 @@ Left:
 Strings used for these states, all already in the app: "This did not load.", "Try again", "No connection. What is kept still opens.", "Keep for offline". No new words.
 - **Universal links:** the website serves `/.well-known/apple-app-site-association` since site commit 911cdfd. Its bytes equal `Website/apple-app-site-association` (sha256 starting 0538c30a). GitHub Pages serves it without a file extension. If links do not open the app on the next signed build, check this file's Content-Type first.
 - **Main moved to 918eb44**, green on iPhone, iPad and Duo (run 48899360541). Seen in that run: The Mirror Search drawn on the Duo after 8 s; 6b without the test switch shows a spinner, not a white page; the reader at AX3 uses its full 1.35; a search landing on the iPad keeps Back and the bar. The iPad still showed The Mirror Search and 6b loading at 8 to 9 s. 5ba548d shows a page once it is parsed instead of waiting for every picture.
+
+## Sitting 14 (12 December 2026)
+
+Branch `sitting-14`, cut from `sitting-13` at 58a6d11. `main` stays at 918eb44 until this branch is green on three devices.
+
+### Task 1: what the 8 to 9 s were, and the fix
+
+- **Seen first (run 48909812020, 5ba548d):** iPad green, but The Mirror Search was still all white 8 s after the tap and 6b still showed its cover and spinner 9 s after the tap (screenshots `ipad-22`, `ipad-23`). 5ba548d alone did not fix it.
+- **Cause, from the code and the live site:**
+  1. Only the law essay was bundled. Every other page, and every picture it loads, came from the network on its first open.
+  2. Every page on the live site differed from the bundled index's hash (the site republished; 17 of 17 at 01:20 UTC). A page whose hash is not in the store was fetched twice (the page, then the `?h=` retry that skips the CDN's cache), on every open, for ever, because 1.0 never gets a new index (review R-06).
+  3. The reader waited for every picture (`didFinish`), or `ready` + 3 s since 5ba548d, and the cover then waited up to 1.5 s more for the head.
+  4. Both screens kept the web view at opacity 0.011 until loaded. WebKit can leave such a view unpainted; the iPad's Mirror Search shot is a white page with no spinner, which fits a page loaded but not drawn.
+  5. Each web view had its own data store, so WebKit's processes and the rule list were set up at the tap.
+- **Fix:**
+  1. `Pages/` (app target only; the widget does not carry it): every live essay and experiment, About and Privacy, with every file they load (pictures at every srcset size, style sheets, fonts): 471 files, 30.5 MB. Made by `tools/bundle-pages.py` from the synced site copy; it also sets each piece's `hash` and `bytes` in `Starter/app.json` to the bundled bytes.
+  2. AMCore `Fetcher` has a read-only bundle tier (`BundledFile`, from `Pages/manifest.json`): a file the app carries with the index's hash (or a file with no hash) is served from the app at once, never copied into the store, never dropped by the keep loop, and never fetched by it (`Fetcher.carries`).
+  3. A kept or carried copy of a page whose newer hash the device lacks answers at once, and the network is asked behind it, at most every 10 minutes per address (`revalidate`). No page waits on the network when any copy is on the device.
+  4. Web views are never hidden by opacity: the reader's cover (paper over the whole web view) hides the page while WebKit draws it underneath; an experiment is white with the spinner over it.
+  5. The reader shows the page 0.8 s after `ready` at the latest (was 3 s).
+  6. One shared non-persistent data store; `SiteWebView.prewarm()` at launch starts WebKit's process and compiles the rule list.
+  7. Timed traces: every line carries the milliseconds since the open (`AppModel.traceOpen`); the scheme handler says where each file came from (app, store, kept copy, network) and how long it took. `-uiTestingTrace` turns the trace on without what `-uiTesting` also does (Home's motions stop after 8 s), so the app can be timed as the owner sees it.
+- **Proof:** `testFirstPaintTimes`, on a fresh launch, with and without the test switch, The Mirror Search and 6b, the time from the tap measured by the test, a screenshot 1 s after each tap. Results below.
+
+### Task 4: the bundle refreshed from the synced site (site-new = live, site commit 911cdfd, 01:25 UTC)
+
+- `tools/refresh-hashes.py`, `tools/bundle-files.py` (Home's pictures, the gallery's small copies, the law essay), `tools/bundle-cards.py` (16 drawings), then `tools/bundle-pages.py` (every page). Page bytes equal the live site's (checked on The Mirror Search and 6b: identical SHA-256).
+- Search: the site's `search-index.json` is byte-for-byte the bundled one and the test fixture. The expected answers, regenerated with the site's `search.js` (`AMCore/Tests/tools/search-expected.mjs`), equal the fixture: **446 of 446 queries equal**; `swift test` passes all 91 AMCore tests (SearchParityTests included; 3 new in BundleTierTests).
+- Covers re-measured in WebKit (`tools/measure-covers.mjs`): only 6a's title moved (15 to 24 points: the site changed 6a); `Starter/covers.json` updated. Every other page within 0.0 points.
+- **Decision for 1.0 (owner to know):** with no `app.json` on the site, the bundled index's hashes are the app's only ones, so the app shows the pages as bundled in this build. A later edit on the site reaches readers with the next build (or 1.1's `app.json`). The search index is not refreshed from the site either, so search results and the pages they land in always agree (review R-09: NOTES sitting 8 said otherwise; that was wrong).
+- The toddler essay's Figure 11 (new card markup): `testToddlerFigure11` lands on it from search ("harness saves") and takes two screenshots.
+
+### Testers' rows in my area, sitting 14 (commits 9d7087a, 39c2c36 and the next; proof in the run named under "Runs")
+
+| Item | Verified | Result |
+|---|---|---|
+| A14, B-23, C-02 experiments blank | yes: run 48909812020, iPad, The Mirror Search white at 8 s | Fixed: the page comes from the app, the web view is never hidden, the spinner over a white page while waiting. Proof: `testFirstPaintTimes` |
+| C-19 6b: cover 3 s, then white (animations running) | yes: same run, iPad, 6b still a spinner at 9 s | Fixed as above; the cover hides the page while WebKit draws it underneath. Proof: `testFirstPaintTimes` without the switch |
+| B-03 white area after a Contents jump (13-inch) | partly: the code jumps with scrollTo and only nudged WebKit after the load | Fixed: WebKit is nudged to draw 0.15 s and 0.6 s after every jump; a jump asked before `ready` waits for it. Proof: `testContentsJumpFarDown` (page 8, "The final reply"; the CI iPad is 11-inch, not 13) |
+| B-31 one frame of "← ARTIFICIAL MINDS" over a white gap | yes: the running head was hidden only when tidyTop ran at DOMContentLoaded; a long page can draw before | Fixed: `.runhead`, `nav.topnav`, `p.backnav` hidden by the document-start style (reader and experiments); tidyTop still moves the line they hold. The white gap was the hero not yet loaded: it is in the app now |
+| C-23, D-F08 Canon book card: no bar, no Back | yes (918eb44 added "a tap brings the bars back") | Fixed further: reader.js watches the page's dialogs (`aria-modal`, `dialog[open]`) and shows the bars when one opens. Proof: `testCanonCardKeepsBack` |
+| A13 More > Larger hides the bars | fixed in 918eb44 (text changes keep the bars) | Proved by `testLargerKeepsBars` (Larger twice, no scroll) |
+| C-22 place saved as the reader reads | fixed in 918eb44 (written every 2 s) | Proved by `testPlaceKeptAfterQuitInReader` (scroll, quit in the reader, relaunch: Continue reading) |
+| C-03 31 s, 40 s to an error | yes: 10 s per try, one retry, two GETs per stale page, a 40 s watchdog | Fixed: every page is in the app; 7 s to the first byte; "This did not load." with Try again after 15 s (was 40); a Try again or a Back is never counted as a failure (R-04) |
+| B-18 essay text at AX3 | yes (run 48899360541: the factor reaches 1.35) | Left as designed: the essay's text grows to the page's ceiling (1.35, from the index); the app's own text follows Dynamic Type further. Owner's call if 1.35 is too little |
+
+### Review of my line (REVIEW.txt, reader), sitting 14
+
+| Item | Verified | Result |
+|---|---|---|
+| R-01 STOP page process dies: reload routed as a link | yes (code: `.reload` fell to the router) | Fixed: reloads and back-forward of own pages load; the crash count is reset by each finished load; a third crash in a row restarts the reader with its cover, or shows Try again in an experiment. Test hook `-uiTestingKillWebOnce` (Debug only) kills the process; `testReaderSurvivesProcessKill` |
+| R-02 a second screen over the reader does nothing | yes (code: all covers on the root view) | Fixed: an experiment or picture opened from a page shows over the reader (ReaderStack presents `readerExperiment`, `readerPicture`); a reader link from an experiment closes it first; "From the essay" over its own essay just closes. `testLinksBetweenEssayAndExperiments` |
+| R-03 cold-start link, widget, Spotlight dropped | yes (code: `guard let router`) | Fixed: kept as `pendingURL` and opened when the index is in |
+| R-04 cancelled timers run on | yes | Fixed: each wait checks cancellation; a cancelled load is not a failure; only connection errors mark the app offline; no watchdog without a page |
+| R-05 stale Back to Search | yes | Fixed: any route that does not open the reader forgets where Back returns |
+| R-06 stale hashes: two GETs every open, 20 s on a dead network, keep loop again and again | yes (live site: 17 of 17 pages differed) | Fixed: pages carried in the app with the index's hash; a kept copy answers at once with the network asked behind it; the keep loop skips what the app carries |
+| R-07 a turn leaves the page under the bar or a gap | yes (code: measured once) | Fixed: for 1 s after a size change, with the bars shown, the bar's bottom is measured again and sent to the page. Not yet seen in a screenshot |
+| R-08 Share only once | yes (code: no completion handler, id = URL) | Fixed: the sheet clears itself when done; each share has a new id. `testShareTwice` |
+| R-09 search index never refreshed | yes | Decided: not refreshed in 1.0, on purpose (search and the bundled pages agree); a kept file that does not read falls back to the bundled one |
+| R-10 probe gives up, captive portal counts as online | yes | Fixed: probes with a growing pause (to 60 s) without end; online only on a 200 with an image type; probing again when the app comes back |
+| R-11 landings on About and Privacy at the top | yes (code) | Fixed: the text link stays with `.sitePage`, and restore finds it without a piece. `testSearchLandsOnPrivacy` ("cookies") |
+| R-12 the nudge saves a place | plausible | Fixed: reader.js ignores scrolls of 1.5 points or less |
+| R-13 head and insets could ping-pong | yes (code) | Fixed: the insets are sent again once, then the head is taken |
+| R-14 tidyTop could stop `ready` | yes | Fixed: try/catch round tidyTop and fitWide |
+| R-15 no rule list, no blocking | yes | Fixed: no rule list, no page ("This did not load.") |
+| R-16 a link to the open page pushes a copy | yes (AMCore test) | Fixed: `.samePage("")`, and a load of the page itself is cancelled. LinkRouterTests |
+| R-17 timers outlive the attempt | yes | Fixed: tied to the attempt |
+| R-18 Contents tap before ready lost | yes | Fixed: held until `ready` |
+| R-19 find not re-run after fonts and pictures | not run | Left: pages and pictures now come from the app, so the layout settles before `ready` in most cases |
+| R-20 Share waits on the picture | yes | Fixed: the picture only if it comes within 1 s |
+| R-21 long pasted query | yes (code) | Fixed: the first 200 characters are searched |
+| R-22 Escape in an experiment | yes | Fixed: Close has the cancel shortcut |
+| R-23 the paper band's fade over the page's top | yes (code) | Fixed: the fade shows only once the page has scrolled |
+| R-24 404 page in search results | yes | Fixed: the 404 page routes Home (LinkRouterTests) |
+| R-25 store size on the main actor | yes | Left for the merge: fix-shell's `refreshKeptBytes` does it off the main actor |
+| R-26 decodeURIComponent throws | yes | Fixed: try/catch |
+| Website: `?q=` not in the links file | – | For the website (listed for the coordinator) |

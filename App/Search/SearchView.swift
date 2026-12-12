@@ -45,7 +45,8 @@ struct SearchView: View {
             .background(Theme.paper)
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
-                let q = model.searchQuery
+                // A pasted page is not a query: the first 200 characters are searched (review R-21).
+                let q = String(model.searchQuery.prefix(200))
                 results = model.search?.search(q, pass: .typing) ?? .empty
                 try? await Task.sleep(for: .milliseconds(400))
                 if !Task.isCancelled { results = model.search?.search(q, pass: .paused) ?? .empty }
@@ -79,7 +80,7 @@ struct SearchView: View {
                 .submitLabel(.search)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .onSubmit { results = model.search?.search(model.searchQuery, pass: .entered) ?? .empty }
+                .onSubmit { results = model.search?.search(String(model.searchQuery.prefix(200)), pass: .entered) ?? .empty }
                 .accessibilityLabel(SearchWords.label)
                 .accessibilityIdentifier("search-field")
             if !count.isEmpty {
