@@ -79,7 +79,9 @@ struct ExperimentScreen: View {
                                         }
                                     })
                             .id(attempt)
-                            .opacity(state == .shown ? 1 : 0.011)
+                            // Never hidden, not even nearly: WebKit may not draw a view it thinks cannot be seen, and
+                            // the experiment then stayed white after it loaded (run 48909812020, iPad, 8 s; testers
+                            // A14, B-23, C-02). The page is white until its text comes; the spinner shows over it.
                         switch state {
                         case .slow: ProgressView().progressViewStyle(.circular).tint(Theme.ink)
                         case .failed:

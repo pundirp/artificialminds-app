@@ -151,7 +151,9 @@ struct ReaderView: View {
                     .id(attempt)
                     // Only top and bottom: on the iPhone Duo closed, and any phone on its side, the status bar and
                     // the controls stand on a side edge, and no line of the essay may run under them (sitting 4).
-                    .opacity(pageLoaded ? 1 : 0.011)   // never quite 0: WebKit may stop drawing an invisible view (testers A14, C-19)
+                    // Not hidden at all: the cover (paper, over the whole web view) hides the page while it loads, and
+                    // WebKit draws it underneath, so the page is there when the cover lifts (testers A14, C-19; run
+                    // 48909812020: 6b still a spinner at 9 s on the iPad with the page at 0.011).
                     .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { webWidth = $0 }
                     .overlay(alignment: .topLeading) {
                         if !coverGone {
