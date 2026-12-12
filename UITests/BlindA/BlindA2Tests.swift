@@ -1075,4 +1075,54 @@ final class BlindA2Tests: BlindA2Base {
 
     func testR13a_SizesSmall() { sized([("xs", "UICTContentSizeCategoryXS"), ("xxxl", "UICTContentSizeCategoryXXXL")]) }
     func testR13b_SizesLarge() { sized([("ax3", "UICTContentSizeCategoryAccessibilityXL"), ("ax5", "UICTContentSizeCategoryAccessibilityXXXL")]) }
+
+    /// D-F01, D-F04: the tops of the pieces, opened fresh (first test of its pass, so no reading place yet).
+    func testR00_Tops() {
+        launch()
+        for (k, t) in pieces where ["6a", "3", "4", "5", "6b", "2b"].contains(k) {
+            guard openFromLatest(t) else { note("\(k)-missing", t); continue }
+            shotsOver("\(k)-top", [0.4, 1.5, 3]); waitShown(30); sleep(1); shot("\(k)-top-shown")
+            if k == "6a" { rotate(.landscapeLeft); shot("6a-top-landscape"); rotate(.portrait); sleep(1) }
+            readerBack()
+        }
+    }
+
+    func testR14_Rest() {
+        launch()
+        // Where the Light Begins, played.
+        if openExperiment("Where the Light Begins") {
+            shotsOver("light-opening", [0.5, 3])
+            play("light", max: 25); toEnd(20, v: 4000); shot("light-end")
+            note("light-end-links", describe(onScreen([.link, .button], under: web)))
+            closeExperiment()
+        }
+        // C-06: offline viewer is in testR10; here the Canon's book card (C-23, D-F08).
+        if openFromLatest("The AI-Future Canon") {
+            waitShown(30)
+            for _ in 0..<3 { dragExact(from: 0.8, to: 0.25) }
+            sleep(2); shot("canon-shelf")
+            let h = screenSize().height
+            let bs = snaps([.button], under: web).filter { $0.frame.minY > 130 && $0.frame.maxY < h - 100 && $0.frame.width > 60 }
+            note("canon-buttons", describe(bs))
+            if let b = bs.first {
+                tapAt(b.frame); shotsOver("canon-card", [0.5, 2]); state("canon-card")
+                edgeSwipeBack(); shotsOver("canon-card-edge-swipe", [0.5, 2]); state("canon-card-edge-swipe")
+                if let x = onScreen([.button], under: web).first(where: { $0.label.localizedCaseInsensitiveContains("close") }) { note("canon-card-close", "\(x.frame)"); tapAt(x.frame); sleep(1); shot("canon-card-closed") }
+            }
+            readerBack()
+        }
+        endsOf(["5", "6a"])
+    }
+
+    func testR15_OfflineViewer() {
+        app.launchArguments += ["-uiTestingOffline"]
+        launch()
+        tab("Gallery").tap(); sleep(3)
+        for _ in 0..<2 { dragExact(from: 0.8, to: 0.4) }
+        sleep(2); shot("C06-grid")
+        let h = screenSize().height
+        let tiles = snaps([.button]).filter { $0.frame.minY > 130 && $0.frame.maxY < h - 100 && $0.frame.width > 80 && !["Settings", "Search"].contains($0.label) }
+        note("C06-tiles", describe(tiles))
+        if let t = tiles.first { tapAt(t.frame); shotsOver("C06-offline-viewer", [1, 4, 8]); app.swipeLeft(); sleep(3); shot("C06-offline-next") }
+    }
 }

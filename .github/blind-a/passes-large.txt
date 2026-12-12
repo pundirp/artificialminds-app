@@ -1,2 +1,2 @@
 # name | size | anim | setup | class[,class...] | minutes
-default||0|none|BlindA2Tests/testR03_EndsB,BlindA2Tests/testR04_Experiments,BlindA2Tests/testR02_FeelLinks|39
+default||0|none|BlindA2Tests/testR00_Tops,BlindA2Tests/testR03_EndsA,BlindA2Tests/testR11_Plain,BlindA2Tests/testR14_Rest|39
