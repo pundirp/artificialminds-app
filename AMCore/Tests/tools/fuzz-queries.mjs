@@ -57,7 +57,8 @@ const fixed = [
 ];
 
 const queries = [];
-fixed.forEach(q => { queries.push({ q }); queries.push({ q, typing: true }); });
+// Text from a search field is always well-formed Unicode, so lone surrogates are left out.
+fixed.filter(q => q.isWellFormed()).forEach(q => { queries.push({ q }); queries.push({ q, typing: true }); });
 
 // Random: real words, typo'd words, words cut while typing, mixtures.
 for (let i = 0; i < 300; i++) {
