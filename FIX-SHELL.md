@@ -58,42 +58,42 @@ eec5786 (shell, lists, settings, search, AMCore), af48ba4 (tests, workflow); lat
 | B-28 | yes (cf22332, tester B run 5) | Five 140-pt cards in one row at the top of the 13-inch, the rest empty. | FIXED: the Experiments tab is one column (up to 760 pt) of the website's cards laid on their side: the drawing on its pale tile at the left (up to 240 pt wide on an iPad), number, title and line beside it; the five fill the iPad's height. | 3d35d83 |
 | B-29 | yes | All icons red: the unselected ones were templates tinted by the sidebar. The filled "current" drawings were used for the selected tab only, as Astra's README says ("current variant for the selected tab and default for the others"). | FIXED (with B-11): unselected icons in ink; only the selected one is a template (red in the tab bar, white on the sidebar's red row). The filled clock: judged from the sidebar screenshot of this run (see report); not redrawn. | eec5786 |
 | B-30 | yes | Two columns at 375 left card 5 alone; 3 + 2 at 654; the essay card's 70-pt drawing beside a full-width row. | FIXED with B-28: one column at every width, so no row is uneven; the essay's card uses the same larger drawing. | 3d35d83 |
-| A29 | yes (evidence) | The count (fixed size) and Clear took the field's line at AX5; the empty-state note had no vertical room. | FIXED: at the accessibility sizes the count and Clear stand on their own line under the field, Clear never breaks, the note wraps whole. | (local) |
-| A30 | yes (evidence) | The viewer's words grew without limit inside its fixed boxes. | FIXED: the viewer's words follow the text size up to XXL (the boxes stay fixed so the picture never moves; the note scrolls in its space). | (local) |
+| A29 | yes (evidence) | The count (fixed size) and Clear took the field's line at AX5; the empty-state note had no vertical room. | FIXED: at the accessibility sizes the count and Clear stand on their own line under the field, Clear never breaks, the note wraps whole. | ff5d55e |
+| A30 | yes (evidence) | The viewer's words grew without limit inside its fixed boxes. | FIXED: the viewer's words follow the text size up to XXL (the boxes stay fixed so the picture never moves; the note scrolls in its space). | ff5d55e |
 | S-01 | – | Widget tap on a cold launch. | HANDED to the lead engineer (cold-start routing for every incoming address). | – |
 | S-02 | yes (reading) | A picture asked for from outside while a sheet or the reader is up. | HANDED to the lead engineer with S-01 (incoming-address code); not changed here. | – |
-| S-03 | yes (reading) | Every pass set the one progress, whatever it fetched. | FIXED: the pass publishes the sets its kept files belong to; only those rows say "Keeping". | (local) |
-| S-04 | yes (reading) | A full store left "Keeping" for ever; "Not enough space on this device." never shown. | FIXED: a full store ends the pass, clears the progress and shows the drafted line (not a new string). | (local) |
-| S-05 | yes (reading) | "Kept" followed the request, not the files. | FIXED: a set whose files did not all arrive reads as its size alone with Keep offered again (no new words). | (local) |
-| S-06 | yes | Same as A30. | FIXED with A30. | (local) |
-| S-07 | yes (reading) | Small-copy fallback, no guard against a second tap. | FIXED: never the small copy (offline: "This needs a connection."); a second tap while saving does nothing. No "Saving…" line (would be a new string). | (local) |
-| S-08 | yes (reading) | Last picture beat the last scroll; closing scrolled even for one picture; rows keyed by column count. | FIXED: a scroll clears the picture; rows noted by their first picture's id; closing scrolls only when the viewer ended on another picture. The scroll is noted, not driven. | (local) |
-| S-09 | yes (reading) | Band 1 noted as the place hid the introduction on return. | FIXED: band 1 at the top, or no band in view, is noted as the top itself; test `testC21…` checks the introduction after a pull and a relaunch. | (local) |
-| S-10 | yes (reading) | A live scrollPosition binding was a second driver of the scroll during card animations. | FIXED: the place is only noted (visibility of the bands), never driven; restore by one scroll on appear. Test `testA01RapidTaps` taps three bands within a second. | (local) |
-| S-11 | yes (reading) | A tap on the open column closed every card. | FIXED: only a closed column opens on a tap; the open card is kept in the model. | (local) |
-| S-12 | yes (reading) | Heading column at a fixed 1150. | FIXED: the heading stays only while the open card keeps 420 pt. | (local) |
-| S-13 | yes (reading) | Latest's sections only on appear. | FIXED: recomputed when the index changes, with "New" from the earlier visit. | (local) |
-| S-14 | yes | Same as A29. | FIXED with A29. | (local) |
+| S-03 | yes (reading) | Every pass set the one progress, whatever it fetched. | FIXED: the pass publishes the sets its kept files belong to; only those rows say "Keeping". | ff5d55e |
+| S-04 | yes (reading) | A full store left "Keeping" for ever; "Not enough space on this device." never shown. | FIXED: a full store ends the pass, clears the progress and shows the drafted line (not a new string). | ff5d55e |
+| S-05 | yes (reading) | "Kept" followed the request, not the files. | FIXED: a set whose files did not all arrive reads as its size alone with Keep offered again (no new words). | ff5d55e |
+| S-06 | yes | Same as A30. | FIXED with A30. | ff5d55e |
+| S-07 | yes (reading) | Small-copy fallback, no guard against a second tap. | FIXED: never the small copy (offline: "This needs a connection."); a second tap while saving does nothing. No "Saving…" line (would be a new string). | ff5d55e |
+| S-08 | yes (reading) | Last picture beat the last scroll; closing scrolled even for one picture; rows keyed by column count. | FIXED: a scroll clears the picture; rows noted by their first picture's id; closing scrolls only when the viewer ended on another picture. The scroll is noted, not driven. | ff5d55e |
+| S-09 | yes (reading) | Band 1 noted as the place hid the introduction on return. | FIXED: band 1 at the top, or no band in view, is noted as the top itself; test `testC21…` checks the introduction after a pull and a relaunch. | ff5d55e |
+| S-10 | yes (reading) | A live scrollPosition binding was a second driver of the scroll during card animations. | FIXED: the place is only noted (visibility of the bands), never driven; restore by one scroll on appear. Test `testA01RapidTaps` taps three bands within a second. | ff5d55e |
+| S-11 | yes (reading) | A tap on the open column closed every card. | FIXED: only a closed column opens on a tap; the open card is kept in the model. | ff5d55e |
+| S-12 | yes (reading) | Heading column at a fixed 1150. | FIXED: the heading stays only while the open card keeps 420 pt. | ff5d55e |
+| S-13 | yes (reading) | Latest's sections only on appear. | FIXED: recomputed when the index changes, with "New" from the earlier visit. | ff5d55e |
+| S-14 | yes | Same as A29. | FIXED with A29. | ff5d55e |
 | S-15 | – | C-04, Try again on the first-launch screen: the fix is in `start()` (network and loading). | LEFT for the lead engineer (network states). | – |
-| S-16 | yes | Keep for offline 30 pt. | FIXED: 44 pt. | (local) |
-| S-17 | yes | Reduce Motion only in bands. | FIXED in the split and columns layouts. | (local) |
-| S-18 | yes | Open band shown by red alone. | FIXED: selected trait. | (local) |
-| S-19 | yes | Experiments' labels without the line. | FIXED: the line is read too. | (local) |
-| S-20 | yes | No VoiceOver escape in the viewer. | FIXED: escape action. "Picture 12" names: LEFT (better names would be new words: proposal "Previous picture", "Next picture" for Pundir). | (local) |
-| S-21 | yes | Arrow keys gone while the note is open. | FIXED: the keys hang on hidden buttons that are always there. | (local) |
-| S-22 | yes | First frame showed picture 1. | FIXED: the viewer starts on the chosen picture. | (local) |
+| S-16 | yes | Keep for offline 30 pt. | FIXED: 44 pt. | ff5d55e |
+| S-17 | yes | Reduce Motion only in bands. | FIXED in the split and columns layouts. | ff5d55e |
+| S-18 | yes | Open band shown by red alone. | FIXED: selected trait. | ff5d55e |
+| S-19 | yes | Experiments' labels without the line. | FIXED: the line is read too. | ff5d55e |
+| S-20 | yes | No VoiceOver escape in the viewer. | FIXED: escape action. "Picture 12" names: LEFT (better names would be new words: proposal "Previous picture", "Next picture" for Pundir). | ff5d55e |
+| S-21 | yes | Arrow keys gone while the note is open. | FIXED: the keys hang on hidden buttons that are always there. | ff5d55e |
+| S-22 | yes | First frame showed picture 1. | FIXED: the viewer starts on the chosen picture. | ff5d55e |
 | S-23 | needs a run | Command keys while another presentation is up. | LEFT: to check on the iPad (the tab screen's toolbar is under the cover, so the keys should not fire). | – |
-| S-24 | yes | Sheet titles not capped. | FIXED: capped at XXXL. | (local) |
-| S-25 | yes | Rebuilding the tabs on Bold Text lost state. | FIXED by removing the rebuild: the app's fonts take the weight Bold Text had at launch and as each screen redraws; a full live switch would need a font helper through the environment (LEFT, small). The search field's UIKit font: LEFT. | (local) |
+| S-24 | yes | Sheet titles not capped. | FIXED: capped at XXXL. | ff5d55e |
+| S-25 | yes | Rebuilding the tabs on Bold Text lost state. | FIXED by removing the rebuild: the app's fonts take the weight Bold Text had at launch and as each screen redraws; a full live switch would need a font helper through the environment (LEFT, small). The search field's UIKit font: LEFT. | ff5d55e |
 | S-26 | – | Red "New" and red "Remove". | LEFT: owner's call ("New" in red is the mock's, approved in sitting 3; Remove is the system's destructive red). | – |
 | S-27 | – | Increase Contrast. | LEFT (polish for 1.1). | – |
 | S-28 | – | A/A as one adjustable control. | LEFT: needs words ("Smaller", "Larger" are drafts already listed). | – |
-| S-29 | yes | Re-tapping Home did not go to its top. | FIXED: Home handles the tab's re-tap. | (local) |
+| S-29 | yes | Re-tapping Home did not go to its top. | FIXED: Home handles the tab's re-tap. | ff5d55e |
 | S-30 | – | Today's picture across midnight. | LEFT (polish). | – |
-| S-31 | yes | Stand-in tiles decoded again. | FIXED. | (local) |
-| S-32 | yes | Settings button under Screen Time. | FIXED: no Settings button when restricted. | (local) |
+| S-31 | yes | Stand-in tiles decoded again. | FIXED. | ff5d55e |
+| S-32 | yes | Settings button under Screen Time. | FIXED: no Settings button when restricted. | ff5d55e |
 | S-33 | – | Note line appearing while typing. | LEFT: owner's call (tester B saw nothing move at 253ceab). | – |
-| S-34 | yes | Hygiene. | FIXED: the unused ExperimentCard removed. LEFT: WidgetPreview in Release (small), `model.index!`, cached tab bitmaps. | (local) |
+| S-34 | yes | Hygiene. | FIXED: the unused ExperimentCard removed. LEFT: WidgetPreview in Release (small), `model.index!`, cached tab bitmaps. | ff5d55e |
 | S-35 | partly | The cause of A28 is not in the code; my caps may not touch it. | LEFT open until the AX5 run's timings say whether the app goes idle. | – |
 
 ## NEW STRINGS, need Pundir
