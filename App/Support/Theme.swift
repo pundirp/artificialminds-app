@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import AMCore
 
 /// The design kit's tokens (mock app.css), drawn natively. Light only, one red.
@@ -12,15 +13,20 @@ enum Theme {
     static let red = Color(hex: Palette.red)
 
     /// The house serif: Iowan Old Style ships with iOS. Sizes follow Dynamic Type from the given style.
+    /// With Bold Text on, the house serif takes its Bold face (Iowan Old Style has Roman, Italic, Bold and Bold Italic)
+    /// and the sans its next weight up, as system text does (blind A27).
     static func serif(_ size: CGFloat, relativeTo style: Font.TextStyle = .body) -> Font {
-        .custom("Iowan Old Style", size: size, relativeTo: style)
+        let f = Font.custom("Iowan Old Style", size: size, relativeTo: style)
+        return UIAccessibility.isBoldTextEnabled ? f.bold() : f
     }
     /// The system sans at the text style nearest `size`, so it follows the reader's text size (App Review audit,
     /// item 9: fixed sizes did not grow). The default sizes of the styles are the mock's sizes.
     static func sans(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
         let style: Font.TextStyle = size <= 13 ? .footnote : size <= 15 ? .subheadline : size <= 16 ? .callout
             : size <= 17 ? .body : size <= 20 ? .title3 : .title2
-        return .system(style, weight: weight)
+        guard UIAccessibility.isBoldTextEnabled else { return .system(style, weight: weight) }
+        let heavier: Font.Weight = weight == .regular ? .semibold : weight == .semibold ? .bold : .heavy
+        return .system(style, weight: heavier)
     }
 
     /// The animation of every opening and closing on Home: 700 ms, cubic-bezier(.4, 0, .2, 1).
@@ -83,7 +89,7 @@ struct OfflineLine: View {
                 .underline()
                 .foregroundStyle(Theme.ink)
                 .buttonStyle(.plain)
-                .frame(minHeight: 30)
+                .frame(minHeight: 44)   // a 44-point target (review S-16)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)

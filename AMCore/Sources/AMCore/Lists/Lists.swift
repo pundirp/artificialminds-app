@@ -128,6 +128,16 @@ public enum GalleryGrid {
             rows.append(Row(pictureIDs: slice.map(\.id), height: h))
             i += n
         }
+        // A last row of one picture would stand alone at the left with paper beside it (blind A08: picture 99 on the
+        // iPhone): it joins the row before, which then fills the width at its own height, as every row does.
+        if rows.count > 1, rows[rows.count - 1].pictureIDs.count == 1, n > 1 {
+            let last = rows.removeLast(), prev = rows.removeLast()
+            let ids = prev.pictureIDs + last.pictureIDs
+            let byID = Dictionary(pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+            let aspects = ids.compactMap { byID[$0]?.aspect }.reduce(0, +)
+            let room = width - gap * Double(ids.count - 1)
+            rows.append(Row(pictureIDs: ids, height: aspects > 0 ? room / aspects : prev.height))
+        }
         return rows
     }
 

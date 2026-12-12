@@ -60,6 +60,15 @@ public enum Words {
     /// Technical design, section 18 (draft, for the owner's approval).
     public static let deviceFull = "Not enough space on this device."
 
+    // The picture viewer's Save to Photos (fix-shell, 11 December 2026). NEW STRINGS, for the owner's approval.
+    public static let savedToPhotos = "Saved to Photos"
+    public static let alreadySaved = "Already saved to Photos."
+    public static let saveAgain = "Save again"
+    public static let photosNotAllowed = "Not saved: Photos access is off."
+    public static let notSaved = "Not saved."
+    public static let cancel = "Cancel"
+    public static let ok = "OK"
+
     public static let openInSafari = "Open in Safari"
     public static let sendMessage = "Send a message"
     public static let privacyPolicy = "Privacy policy"
@@ -68,7 +77,8 @@ public enum Words {
     /// "8.1 MB", "24 MB": megabytes of 1,000,000 bytes, as the phone shows them.
     public static func megabytes(_ bytes: Int) -> String {
         let mb = Double(bytes) / 1_000_000
-        if mb < 10 { return String(format: "%.1f MB", mb) }
-        return "\(Int(mb.rounded())) MB"
+        // A no-break space keeps the unit with its number at the end of a line (blind A22: "1.0 / MB.").
+        if mb < 10 { return String(format: "%.1f\u{00A0}MB", mb) }
+        return "\(Int(mb.rounded()))\u{00A0}MB"
     }
 }

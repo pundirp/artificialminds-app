@@ -35,21 +35,29 @@ struct SettingsView: View {
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
                     SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)
-                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays).settingsRow()
-                    KeepRow(set: .galleryPictures, title: Words.keepGallery).settingsRow()
-                    if let p = model.keepProgress {
-                        Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
-                            .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
+                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, changed: refreshKept).settingsRow()
+                    KeepRow(set: .galleryPictures, title: Words.keepGallery, changed: refreshKept).settingsRow()
+                    // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
+                    // "Kept" only when it is done, so the rows and the line below agree (blind A20, C-15).
+                    if model.storeFull {
+                        Text(Words.deviceFull)   // drafted in sitting 1; shown now (review S-04)
+                            .font(Theme.sans(15)).foregroundStyle(Theme.ink)
                             .padding(.top, 10)
-                            .accessibilityIdentifier("keep-progress")
+                            .accessibilityIdentifier("device-full")
                     }
                     // What the store holds now, all of it: the reader sees the cost of what is kept.
                     Text("On this device now: \(Words.megabytes(model.keptBytes))")   // Draft words, for the owner.
                         .font(Theme.sans(15)).foregroundStyle(Theme.ink)
                         .padding(.top, 10)
                         .accessibilityIdentifier("kept-size")
+                        .onChange(of: model.keepProgress?.done) { _, _ in model.refreshKeptBytes() }
                     if let index = model.index {
-                        let bytes = OfflinePolicy.newest(index).compactMap(\.bytes).reduce(0, +)
+                        // What the app keeps by itself, counted as "On this device now" counts it: with nothing asked
+                        // for, everything on the device is the app's own keeping, pictures included (blind C-18: "19 MB"
+                        // beside "1.0 MB"); with sets kept, what is on the device beyond them.
+                        let pages = OfflinePolicy.newest(index).compactMap(\.bytes).reduce(0, +)
+                        let asked = keptSets.compactMap { OfflinePolicy.size(of: $0, index: index, measured: model.measuredKeepSizes) }.reduce(0, +)
+                        let bytes = max(pages, model.keptBytes - asked)
                         Text(Words.keptByItself(Words.megabytes(bytes)))
                             .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                             .padding(.vertical, 14)
@@ -85,11 +93,27 @@ struct SettingsView: View {
                     SmallCapsLabel(text: Words.settings, color: Theme.ink)
                         .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
                         .accessibilityAddTraits(.isHeader)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
                 }
-                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.fontWeight(.semibold) }   // the mock's word
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }.fontWeight(.semibold)   // the mock's word
+                        .keyboardShortcut(.cancelAction)                  // Escape closes Settings (B-19)
+                }
+                .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
             }
         }
         .tint(Theme.ink)
+        .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+        .task { await refreshKeptAsync() }
+    }
+
+    @State private var keptSets: [KeepSet] = []
+    private var anyKept: Bool { !keptSets.isEmpty }
+
+    private func refreshKept() { Task { await refreshKeptAsync() } }
+    private func refreshKeptAsync() async {
+        guard let ledger = await model.fetcher?.currentLedger() else { return }
+        keptSets = [KeepSet.essaysAndExperiments, .galleryPictures].filter { ledger.keep.contains($0) }
     }
 }
 
@@ -133,32 +157,56 @@ struct KeepRow: View {
     @Environment(AppModel.self) private var model
     var set: KeepSet
     var title: String
+    var changed: () -> Void = {}
     @State private var kept = false
+    private var incomplete: Bool { model.incompleteSets.contains(set) }
 
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
-                    Text(kept ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
+                if kept, model.keepingSets.contains(set), let p = model.keepProgress {
+                    Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
+                        .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
+                        .accessibilityIdentifier("keep-progress")
+                } else if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
+                    // "Kept" only when the files arrived; a set with files missing reads as not kept and offers Keep again
+                    // (review S-05).
+                    Text(kept && !incomplete ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                 }
             }
             Spacer()
-            if kept {
-                Button(Words.remove, role: .destructive) { change(false) }
-                    .font(Theme.sans(15, weight: .semibold))
-                    .padding(.horizontal, 14).frame(minHeight: 44)
-                    .background(Capsule().fill(Theme.tint))
-            } else {
-                Button(Words.keep) { change(true) }.disabled(!model.online)
-                    .font(Theme.sans(15, weight: .semibold))
+            // The pill is drawn inside the button's label, so the whole 44-point pill is what a finger hits (blind B-20,
+            // C-17: the hit area was the word alone, 36 by 18).
+            if kept && incomplete && !model.keepingSets.contains(set) {
+                Button { change(true) } label: { pill(Words.keep) }
+                    .buttonStyle(.plain)
                     .foregroundStyle(Theme.ink)
-                    .padding(.horizontal, 14).frame(minHeight: 44)
-                    .background(Capsule().fill(Theme.tint))
+                    .disabled(!model.online)
+                    .opacity(model.online ? 1 : 0.4)
+            } else if kept {
+                Button(role: .destructive) { change(false) } label: { pill(Words.remove) }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Theme.red)
+            } else {
+                Button { change(true) } label: { pill(Words.keep) }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Theme.ink)
+                    .disabled(!model.online)
+                    .opacity(model.online ? 1 : 0.4)
             }
         }
         .task { kept = await model.fetcher?.currentLedger().keep.contains(set) ?? false }
+    }
+
+    private func pill(_ word: String) -> some View {
+        Text(word)
+            .font(Theme.sans(15, weight: .semibold))
+            .padding(.horizontal, 14)
+            .frame(minWidth: 64, minHeight: 44)
+            .background(Capsule().fill(Theme.tint))
+            .contentShape(Capsule())
     }
 
     private func change(_ on: Bool) {
@@ -166,6 +214,7 @@ struct KeepRow: View {
         Task {
             await model.fetcher?.updateLedger { l in if on { l.keep.insert(set) } else { l.keep.remove(set) } }
             kept = on
+            changed()
             model.planKeeping()
         }
     }

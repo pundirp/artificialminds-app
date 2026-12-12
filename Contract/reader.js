@@ -260,6 +260,13 @@
         break;
       }
       case 'find': find(m.words, m.prefix || 0); break;
+      /* a key in the app (B-19): a screen less the bar, or a line */
+      case 'scroll': {
+        var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
+        var by = m.page ? Math.max(40, innerHeight - top - 48) : 48;
+        scrollBy({ top: m.down ? by : -by, behavior: 'instant' });
+        break;
+      }
       case 'pause': document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
       case 'resume': document.documentElement.removeAttribute('data-am-paused'); break;
       case 'getSelection': sendSelection(); break;

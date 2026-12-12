@@ -8,7 +8,9 @@ struct SearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var expanded = Set<URL>()
-    @FocusState private var fieldFocused: Bool
+    @State private var fieldFocused = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
 
     /// The column the project number hangs in (search.js `--hang`), and the gap after it.
     private let hang: CGFloat = 34
@@ -19,13 +21,21 @@ struct SearchView: View {
         let status = model.search == nil && model.searchQuery.count >= 2 ? SearchStatus.loading : results.status
         NavigationStack {
             VStack(alignment: .leading, spacing: 0) {
-                field(status: status)
-                let note = SearchWords.note(status)
-                if !note.isEmpty {
-                    Text(note).font(Theme.serif(15, relativeTo: .subheadline)).foregroundStyle(Theme.grey)
-                        .padding(.top, 8)
-                        .accessibilityAddTraits(.updatesFrequently)
+                // The field and its note on paper, over the list: results pass cleanly under them, and no cut line of a
+                // result shows above the field (blind A21).
+                VStack(alignment: .leading, spacing: 0) {
+                    field(status: status)
+                    let note = SearchWords.note(status)
+                    if !note.isEmpty {
+                        Text(note).font(Theme.serif(15, relativeTo: .subheadline)).foregroundStyle(Theme.grey)
+                            .fixedSize(horizontal: false, vertical: true)   // wraps whole at large sizes (A29)
+                            .padding(.top, 8)
+                            .accessibilityAddTraits(.updatesFrequently)
+                    }
                 }
+                .padding(.bottom, 4)
+                .background(Theme.paper)
+                .zIndex(1)
                 ScrollView {
                     // The website's concordance at a phone's width (search.js, 10 December 2026): the article's title
                     // with its project number, the context in small capitals, then each matching line, its chapter
@@ -39,9 +49,13 @@ struct SearchView: View {
                     .padding(.vertical, 6)
                 }
                 .scrollDismissesKeyboard(.interactively)
+                .clipped()
             }
+            // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
+            .frame(maxWidth: 720)
             .padding(.horizontal, Layout.side)
             .padding(.top, 8)
+            .frame(maxWidth: .infinity)
             .background(Theme.paper)
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
@@ -53,36 +67,62 @@ struct SearchView: View {
             }
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
-                fieldFocused = true
+                // Back from a result, the query is there and the list is what the reader came back to: no keyboard over it.
+                if model.searchQuery.isEmpty { fieldFocused = true }
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     SmallCapsLabel(text: Words.search, color: Theme.ink)
                         .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
                         .accessibilityAddTraits(.isHeader)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
                 }
-                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.fontWeight(.semibold) }   // the mock's word
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }.fontWeight(.semibold)   // the mock's word
+                        .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
+                }
+                .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
             }
             .navigationBarTitleDisplayMode(.inline)
         }
+        .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
     }
 
-    /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it.
+    /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it. At the
+    /// accessibility sizes the count and Clear go on their own line under the field, so the typed words always have
+    /// the field's whole width (blind A29: "136 RESULTS" filled the field and Clear broke into "C / LE").
     private func field(status: SearchStatus) -> some View {
         @Bindable var model = model
         let count = SearchWords.count(status)
-        return HStack(spacing: 8) {
+        let inside = !typeSize.isAccessibilitySize
+        let box = HStack(spacing: 8) {
             InkIcon("am-search", size: 22).foregroundStyle(Theme.grey).accessibilityHidden(true)
-            TextField(SearchWords.placeholder, text: $model.searchQuery)
-                .font(Theme.serif(19))
-                .foregroundStyle(Theme.ink)
-                .focused($fieldFocused)
-                .submitLabel(.search)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .onSubmit { results = model.search?.search(String(model.searchQuery.prefix(200)), pass: .entered) ?? .empty }
-                .accessibilityLabel(SearchWords.label)
-                .accessibilityIdentifier("search-field")
+            // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose
+            // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
+            // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
+            PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
+                             label: SearchWords.label, onSubmit: {
+                results = model.search?.search(String(model.searchQuery.prefix(200)), pass: .entered) ?? .empty
+                fieldFocused = false
+            }, onEscape: { dismiss() })
+            // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
+            // (fix-shell run 1: the grey box stood 120 points tall on the Duo).
+            .frame(height: fieldHeight)
+            if inside { countAndClear(count) }
+        }
+        .padding(.leading, 12)
+        .padding(.trailing, model.searchQuery.isEmpty || !inside ? 12 : 2)
+        .frame(minHeight: 48)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
+        return VStack(alignment: .trailing, spacing: 2) {
+            box
+            if !inside && (!count.isEmpty || !model.searchQuery.isEmpty) { countAndClear(count) }
+        }
+    }
+
+    @ViewBuilder
+    private func countAndClear(_ count: String) -> some View {
+        HStack(spacing: 8) {
             if !count.isEmpty {
                 Text(count)
                     .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
@@ -92,22 +132,23 @@ struct SearchView: View {
                     .fixedSize()
                     .accessibilityAddTraits(.updatesFrequently)
             }
+            if !count.isEmpty && !model.searchQuery.isEmpty {
+                // The count and Clear read as two things, not "8 RESULTS CLEAR" in one run (blind C-16).
+                Rectangle().fill(Theme.hair).frame(width: 1, height: 18).padding(.horizontal, 2).accessibilityHidden(true)
+            }
             if !model.searchQuery.isEmpty {
                 Button { model.searchQuery = ""; fieldFocused = true } label: {
                     Text(SearchWords.clear)
                         .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
                         .tracking(0.6)
                         .foregroundStyle(Theme.grey)
+                        .fixedSize()
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(.leading, 12)
-        .padding(.trailing, model.searchQuery.isEmpty ? 12 : 2)
-        .frame(minHeight: 48)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
     }
 
     /// One article: the number large in its hanging column, the title beside it, then its rows.
@@ -232,4 +273,83 @@ struct SearchView: View {
         if f.unicodeScalars.allSatisfy({ ok.contains($0) }) { c.percentEncodedFragment = f } else { c.fragment = f }
         if let u = c.url { model.open(u) }
     }
+}
+
+/// The search field as a UITextField with no shortcuts bar (no AutoFill chip), no capitals, no corrections, the house
+/// serif at 19 points, Return labelled Search.
+struct PlainSearchField: UIViewRepresentable {
+    @Binding var text: String
+    @Binding var focused: Bool
+    var placeholder: String
+    var label: String
+    var onSubmit: () -> Void
+    /// Escape while the field has the keys closes search.
+    var onEscape: () -> Void = {}
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UITextField {
+        let f = EscapeField()
+        f.onEscape = { [weak coordinator = context.coordinator] in coordinator?.parent.onEscape() }
+        f.delegate = context.coordinator
+        f.font = UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 19) ?? .systemFont(ofSize: 19))
+        f.adjustsFontForContentSizeCategory = true
+        f.textColor = UIColor(Theme.ink)
+        f.tintColor = UIColor(Theme.ink)
+        f.placeholder = placeholder
+        f.returnKeyType = .search
+        f.autocapitalizationType = .none
+        f.autocorrectionType = .no
+        f.spellCheckingType = .no
+        f.smartQuotesType = .no
+        f.smartDashesType = .no
+        f.textContentType = nil
+        f.inputAssistantItem.leadingBarButtonGroups = []
+        f.inputAssistantItem.trailingBarButtonGroups = []
+        f.accessibilityLabel = label
+        f.accessibilityIdentifier = "search-field"
+        f.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        f.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        f.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        return f
+    }
+
+    func updateUIView(_ f: UITextField, context: Context) {
+        context.coordinator.parent = self
+        if f.text != text { f.text = text }
+        let want = focused
+        if want && !f.isFirstResponder && f.window != nil {
+            DispatchQueue.main.async { f.becomeFirstResponder() }
+        } else if !want && f.isFirstResponder {
+            DispatchQueue.main.async { f.resignFirstResponder() }
+        }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: PlainSearchField
+        init(_ parent: PlainSearchField) { self.parent = parent }
+
+        @objc func changed(_ f: UITextField) { parent.text = f.text ?? "" }
+
+        func textFieldDidBeginEditing(_ f: UITextField) { if !parent.focused { parent.focused = true } }
+        func textFieldDidEndEditing(_ f: UITextField) { if parent.focused { parent.focused = false } }
+
+        func textFieldShouldReturn(_ f: UITextField) -> Bool {
+            parent.onSubmit()
+            f.resignFirstResponder()
+            return false
+        }
+    }
+}
+
+/// The search field answers Escape itself, since it holds the keys while the reader types.
+final class EscapeField: UITextField {
+    var onEscape: () -> Void = {}
+    override var keyCommands: [UIKeyCommand]? {
+        let c = UIKeyCommand(input: UIKeyCommand.inputEscape, modifierFlags: [], action: #selector(escapePressed))
+        c.wantsPriorityOverSystemBehavior = true
+        return (super.keyCommands ?? []) + [c]
+    }
+    @objc private func escapePressed() { onEscape() }
 }

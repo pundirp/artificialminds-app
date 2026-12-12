@@ -21,6 +21,13 @@ enum BridgeEvent {
     case head(title: CGRect?, picture: CGRect?)
 }
 
+/// A key's scroll: a screen or a line, down or up; the token changes with every press.
+struct KeyScroll: Equatable {
+    var page: Bool
+    var down: Bool
+    var token: Int
+}
+
 /// A request to go to a chapter of the open page.
 struct ReaderJump: Equatable {
     var id: String
@@ -40,6 +47,8 @@ struct SiteWebView: UIViewRepresentable {
     var insets: EdgeInsets = EdgeInsets()
     /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
     var jump: ReaderJump? = nil
+    /// A key asked the page to scroll (B-19).
+    var keyScroll = KeyScroll(page: false, down: true, token: 0)
     var onEvent: (BridgeEvent) -> Void
 
     static let world = WKContentWorld.world(name: "am")
@@ -201,6 +210,10 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.sentTop = insets.top
             context.coordinator.send(["type": "insets", "top": insets.top, "bottom": insets.bottom, "side": 0])
         }
+        if keyScroll.token != context.coordinator.keyToken {
+            context.coordinator.keyToken = keyScroll.token
+            context.coordinator.send(["type": "scroll", "page": keyScroll.page, "down": keyScroll.down])
+        }
         // A Contents tap before the page is ready waits for it (review R-18).
         if let jump, jump.token != context.coordinator.jumpToken, context.coordinator.isReady {
             context.coordinator.jumpToken = jump.token
@@ -292,6 +305,7 @@ struct SiteWebView: UIViewRepresentable {
         var jumpToken = 0
         var sentTop: CGFloat = -1
         var reloads = 0
+        var keyToken = 0
         /// reader.js said "ready": a jump can be sent.
         var isReady = false
         /// A head whose top did not match the bar: the insets are sent again once, then the head is taken (review R-13).

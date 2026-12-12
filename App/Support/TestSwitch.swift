@@ -17,6 +17,8 @@ enum TestSwitch {
     static let trace = has("-uiTestingTrace")
     /// WebKit's page process killed once in the reader (review R-01).
     static let killWebOnce = has("-uiTestingKillWebOnce")
+    /// Under `-uiTesting` the app opens on Home at its top unless this asks it to come back where it was left (C-21).
+    static let restore = has("-uiTestingRestore")
 #else
     static let uiTesting = false
     static let offline = false
@@ -27,5 +29,6 @@ enum TestSwitch {
     static let freshFolder = false
     static let trace = false
     static let killWebOnce = false
+    static let restore = false
 #endif
 }

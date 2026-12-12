@@ -46,13 +46,27 @@ struct RootView: View {
         .sheet(isPresented: $model.showSettings) {
             SettingsView().environment(model)
         }
+        // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
+        .onAppear {
+            if let t = LastPlace.read(LastPlace.tab).flatMap(AppTab.init(rawValue:)) { model.tab = t }
+            if model.openHomeCard == nil { model.openHomeCard = LastPlace.read(LastPlace.homeOpen) }
+            if model.homeTopCard == nil { model.homeTopCard = LastPlace.read(LastPlace.homeTop) }
+        }
+        .onChange(of: model.tab) { _, t in LastPlace.save(t.rawValue, LastPlace.tab) }
+        .onChange(of: model.openHomeCard) { _, c in LastPlace.save(c, LastPlace.homeOpen) }
     }
 
     private var tabs: some View {
         @Bindable var model = model
         // The mock's bar: outline symbols, the selected tab in the app's one red (README, "Labels the app owns").
         // Inside each tab the tint goes back to ink, so buttons and links stay black.
-        return TabView(selection: $model.tab) {
+        // A tap on the tab already shown asks that tab to go back to its top (blind A09): the system's own scroll to
+        // top stopped short in the gallery, whose list sits inside a GeometryReader.
+        let selection = Binding<AppTab>(get: { model.tab }, set: { new in
+            if new == model.tab { model.backToTop = BackToTop(tab: new, count: model.backToTop.count + 1) }
+            else { model.tab = new }
+        })
+        return TabView(selection: selection) {
             Tab(value: AppTab.home) {
                 TabScreen(title: Words.appName, serifTitle: true) { HomeView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.home, icon: "am-home", selected: model.tab == .home) }
@@ -78,7 +92,11 @@ struct AppTabLabel: View {
     var icon: String
     var selected: Bool
     var body: some View {
-        Label { Text(title) } icon: { Image(uiImage: InkIcon.uiImage(selected ? icon + "-current" : icon, size: 28)) }
+        // The selected tab's drawing is a template, so the bar tints it in the one red (and the sidebar draws it white on
+        // its red row); the others are drawn in ink, not tinted, so the sidebar no longer shows four red icons (B-11).
+        Label { Text(title) } icon: {
+            Image(uiImage: selected ? InkIcon.uiImage(icon + "-current", size: 28) : InkIcon.uiImage(icon, size: 28, colour: UIColor(Theme.ink)))
+        }
     }
 }
 
@@ -109,17 +127,26 @@ struct TabScreen<Content: View>: View {
                 .sharedBackgroundVisibility(.hidden)
                 ToolbarItem(placement: .principal) {
                     if serifTitle {
+                        // The whole name in a narrow window (B-22: "Artificial Mi…" at 375 points): it shrinks a little
+                        // before it would ever be cut.
                         Text(title).font(Theme.serif(28, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                            .lineLimit(1).minimumScaleFactor(0.6)
                             .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("bar-title")
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
                     } else {
                         SmallCapsLabel(text: title, color: Theme.ink)
                             .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+                            .lineLimit(1).minimumScaleFactor(0.6)
                             .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("bar-title")
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { model.showSearch = true } label: { InkIcon("am-search", size: 26) }
                         .accessibilityLabel(Words.search)
+                        .keyboardShortcut("f", modifiers: .command)   // B-19: Command-F opens search
                 }
                 .sharedBackgroundVisibility(.hidden)
             }

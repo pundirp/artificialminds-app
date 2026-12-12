@@ -21,6 +21,14 @@ struct InkIcon: View {
 
     /// For the places UIKit draws at the image's own size (the tab bar, menus): the icon drawn once at `size` points
     /// from its largest file, as a template, so the bar tints it.
+    /// The icon drawn once in a fixed colour, as an original image the bars do not tint (the sidebar's unselected rows).
+    static func uiImage(_ name: String, size: CGFloat, colour: UIColor) -> UIImage {
+        let t = uiImage(name, size: size)
+        let r = UIGraphicsImageRenderer(size: CGSize(width: size, height: size))
+        return r.image { _ in t.withTintColor(colour).draw(in: CGRect(x: 0, y: 0, width: size, height: size)) }
+            .withRenderingMode(.alwaysOriginal)
+    }
+
     static func uiImage(_ name: String, size: CGFloat) -> UIImage {
         guard let src = UIImage(named: name) else { return UIImage() }
         let r = UIGraphicsImageRenderer(size: CGSize(width: size, height: size))

@@ -18,6 +18,13 @@ final class AppModel {
     /// Keeping for offline: files done and to do in this pass, nil when idle. And what the store holds, in bytes.
     var keepProgress: (done: Int, total: Int)?
     var keptBytes: Int = 0
+    /// The sets the running pass is fetching for: only their rows say "Keeping" (review S-03; the app's own passes for
+    /// the newest pieces or the widget belong to no row).
+    var keepingSets: Set<KeepSet> = []
+    /// Kept sets whose files did not all arrive in the last pass: their row offers Keep again (review S-05).
+    var incompleteSets: Set<KeepSet> = []
+    /// The last pass stopped because the device is full: Settings says "Not enough space on this device." (S-04).
+    var storeFull = false
 
     // Connection: "No connection. What is kept still opens." at the top of every tab.
     private(set) var online = true
@@ -42,7 +49,9 @@ final class AppModel {
     var openHomeCard: String?
     /// The Home band at the top of the screen, kept across a turn of the phone, which swaps Home's layout (tester A04).
     /// Not observed: scrolling writes it, and nothing redraws because of it.
-    @ObservationIgnored var homeTopCard: String?
+    @ObservationIgnored var homeTopCard: String? { didSet { LastPlace.save(homeTopCard, LastPlace.homeTop) } }
+    /// A tap on the tab already shown: that tab goes back to its top (blind A09).
+    var backToTop = BackToTop(tab: .home, count: 0)
 
     /// UI tests only (launch argument `-uiTesting`): what the reader's web view did, shown in a
     /// hidden label the tests read, because CI has no other window into WebKit (sitting 2).
@@ -104,6 +113,15 @@ final class AppModel {
             places = p
         }
         if TestSwitch.offline { online = false }
+    }
+
+    /// "On this device now" read again while a Keep runs, so it grows with the row's "Keeping" (blind A20).
+    func refreshKeptBytes() {
+        guard let store else { return }
+        Task.detached(priority: .utility) {
+            let n = store.size()
+            await MainActor.run { self.keptBytes = n }
+        }
     }
 
     // MARK: Start and refresh
@@ -252,11 +270,18 @@ final class AppModel {
         let byID = Dictionary(index.pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let widgetPictures = TodaysPicture.timeline(index: index, count: 7).compactMap { byID[$0.pictureID] }
         let alwaysExtra = baseExtra + widgetPictures.flatMap { [$0.smallFile, $0.file] }
+        // Which Keep row a file belongs to: a gallery picture (either size) or else the essays and experiments.
+        let galleryKeys = Set(galleryFiles + index.pictures.map { SiteURL.key($0.smallFile) })
+        let rowOf: @Sendable (Want) -> KeepSet? = { w in
+            w.reason == .kept ? (galleryKeys.contains(SiteURL.key(w.url)) ? .galleryPictures : .essaysAndExperiments) : nil
+        }
         keeping = Task.detached(priority: .utility) {
             // A page's pictures, style sheets and fonts are learnt when the page is stored, so a second pass
             // fetches what the first pass's pages load, and a third what their style sheets load.
             var tried = Set<String>()
             var plan: KeepPlan?
+            var missed = Set<KeepSet>()
+            await MainActor.run { self.storeFull = false }
             for _ in 0..<3 {
                 let ledger = await fetcher.currentLedger()
                 let p = OfflinePolicy.plan(index: index, ledger: ledger, stored: store.allHashes(),
@@ -265,14 +290,30 @@ final class AppModel {
                 // What the app carries (Pages/) is never fetched (sitting 14).
                 let todo = p.prefetch.filter { !fetcher.carries($0.url, hash: $0.hash) && tried.insert(SiteURL.key($0.url)).inserted }
                 if todo.isEmpty { break }
-                await MainActor.run { self.keepProgress = (0, todo.count) }
+                let sets = Set(todo.compactMap(rowOf))
+                await MainActor.run { self.keepProgress = (0, todo.count); self.keepingSets = sets }
                 for (i, w) in todo.enumerated() {
                     if Task.isCancelled { return }
-                    do { _ = try await fetcher.file(w.url, expected: w.hash) } catch StoreError.full { return } catch {}
+                    do {
+                        _ = try await fetcher.file(w.url, expected: w.hash)
+                    } catch StoreError.full {
+                        // The device is full: say so, and leave no row "Keeping" for ever (review S-04).
+                        await MainActor.run {
+                            self.storeFull = true; self.keepProgress = nil; self.keepingSets = []
+                            self.keptBytes = store.size()
+                        }
+                        return
+                    } catch {
+                        if let set = rowOf(w) { missed.insert(set) }
+                    }
                     if i % 5 == 4 { await MainActor.run { self.keepProgress = (i + 1, todo.count) } }
                 }
             }
-            await MainActor.run { self.keepProgress = nil; self.keptBytes = store.size() }
+            let incomplete = missed
+            await MainActor.run {
+                self.keepProgress = nil; self.keepingSets = []; self.incompleteSets = incomplete
+                self.keptBytes = store.size()
+            }
             guard let plan else { return }
             // The original gallery files that stand in for missing small sizes stay (sitting 3, MissingPictures).
             let ledger = await fetcher.currentLedger()
@@ -314,6 +355,17 @@ final class AppModel {
         switch route {
         case .reader, .sitePage, .withdrawn: break
         default: readerReturn = .none
+        }
+        // A screen asked for while Search or Settings is up (an outside address, a result, About from Settings): the
+        // sheet goes first, then the screen comes (S-02, review R-02).
+        switch route {
+        case .reader, .sitePage, .withdrawn, .experiment, .picture, .home, .latest, .gallery, .experiments:
+            if showSearch || showSettings {
+                showSearch = false; showSettings = false
+                later { self.go(route) }
+                return
+            }
+        default: break
         }
         switch route {
         case .home: closeCovers(); tab = .home
@@ -436,4 +488,27 @@ struct ExperimentTarget: Identifiable, Hashable { var pieceID: String; var id: S
 /// Every request fails as if there were no connection (UI tests only).
 struct NoNetworkClient: HTTPClient {
     func send(_ request: HTTPRequest) async throws -> HTTPResponse { throw NetError.offline }
+}
+
+
+/// A request from the tab bar: the tab `tab` goes back to its top. `count` makes every tap a new request.
+struct BackToTop: Equatable {
+    var tab: AppTab
+    var count: Int
+    /// The id of the empty mark at the top of a tab's list.
+    static let anchor = "back-to-top"
+}
+
+/// Where the reader left the app, kept across a quit (blind C-21): the tab, Home's top band and open card, the
+/// gallery's top row. The reader's own place is the reader's. An open picture is not reopened: the viewer covers the
+/// whole screen, and coming back to the gallery at that picture's row is the calmer return.
+enum LastPlace {
+    static let tab = "lastTab", homeTop = "lastHomeTop", homeOpen = "lastHomeOpen", galleryRow = "lastGalleryRow", galleryPicture = "lastGalleryPicture"
+    /// Under UI tests every launch starts on Home at its top, unless the test asks for the return.
+    static var enabled: Bool { !TestSwitch.uiTesting || TestSwitch.restore }
+    static func save(_ value: String?, _ key: String) {
+        guard enabled else { return }
+        UserDefaults.standard.set(value, forKey: key)
+    }
+    static func read(_ key: String) -> String? { enabled ? UserDefaults.standard.string(forKey: key) : nil }
 }

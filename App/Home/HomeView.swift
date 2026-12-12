@@ -45,6 +45,9 @@ struct HomeIntro: View {
                 Text(p).font(Theme.serif(17)).lineSpacing(17 * 0.5 - 4).foregroundStyle(Theme.inkSoft)
             }
         }
+        // At the accessibility sizes the introduction grows no further than the first of them, so on a phone it stays
+        // about one screen and the ten cards follow it (blind A28: three screens at AX5).
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }
 
@@ -160,6 +163,12 @@ func closedTitle(_ card: HomeCard, _ art: HomeArt.Card?) -> String {
 }
 
 /// A closed band: number, title, and the picture's slice at the right, cropped as the website crops it.
+/// The title is never cut and never shrunk: it wraps as the website's does (`.c-title`, line height 1.18), and a band
+/// whose title needs more lines than the band has room for grows just enough to hold it (blind A05, B-15, C-05: "Who
+/// Killed Aldous Finch? / A Transformer Explainer" on the SE, the iPad mini and the Duo; B-16, B-17 at large text).
+/// A band is a compact label (the open card and the reader carry the reading): its number and title follow the text
+/// size up to the largest standard size (XXXL) and stop there, so at the accessibility sizes a title still wraps by
+/// whole words beside its slice instead of being cut to "3 Who…" (blind A24).
 struct BandRow: View {
     @Environment(AppModel.self) private var model
     var card: HomeCard
@@ -170,44 +179,65 @@ struct BandRow: View {
     /// First paint: the slice is drawn from the top down once `unrolled` turns true, after `unrollDelay`.
     var unrolled = true
     var unrollDelay: Double = 0
+    /// The height the number and the title need at this width and text size (measured; it never depends on the
+    /// band's own height, so measuring it cannot feed back into the layout).
+    @State private var wordsHeight: CGFloat = 0
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
+        let rowHeight = max(height, ceil(wordsHeight))
+        HStack(alignment: .top, spacing: 0) {
+            words(art)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 }
+            slice(art, rowHeight: rowHeight)
+        }
+        .frame(height: rowHeight, alignment: .top)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(card.number). \(card.piece.title)"))
+        .accessibilityAddTraits(isOpen ? [.isButton, .isSelected] : .isButton)   // the open band is not shown by red alone (S-18)
+        .accessibilityIdentifier("band-\(card.number)")
+    }
+
+    private func words(_ art: HomeArt.Card?) -> some View {
         HStack(alignment: .top, spacing: 0) {
             Text(card.number)
                 .font(Theme.serif(26, relativeTo: .title3))
                 .foregroundStyle(isOpen ? Theme.red : Theme.ink)
-                .frame(width: 34, alignment: .leading)
+                .fixedSize()
+                .frame(minWidth: 34, alignment: .leading)
                 .padding(.leading, 12)
+                .padding(.trailing, 8)
                 .padding(.top, 8)
             Text(closedTitle(card, art))
-                .font(Theme.serif(titleSize))
-                .lineSpacing(titleSize * 0.18)
+                .font(Theme.serif(titleSize).leading(.tight))
                 .foregroundStyle(isOpen ? Theme.red : Theme.ink)
-                .minimumScaleFactor(0.72)   // the whole title on the smallest phone, never an ellipsis (tester A05)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 11)
+                .padding(.bottom, 9)
                 .padding(.trailing, 10)
-            Group {
-                if let art, !art.pics.isEmpty {
-                    ArtSlice(card: art)
-                } else if let pic = card.picture {
-                    StoredImage(url: pic.url, alt: "")
-                }
-            }
-            .frame(width: sliceWidth, height: height)
-            .clipped()
-            .mask(alignment: .top) {
-                Rectangle().frame(height: unrolled ? height : 0)
-                    .animation(.timingCurve(0.2, 0.7, 0.2, 1, duration: HomeMotion.unroll).delay(unrollDelay), value: unrolled)
-            }
-            .accessibilityHidden(true)
+                .accessibilityIdentifier("band-title-\(card.number)")
         }
-        .frame(height: height, alignment: .top)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(card.number). \(card.piece.title)"))
-        .accessibilityAddTraits(.isButton)
+        .fixedSize(horizontal: false, vertical: true)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+
+    private func slice(_ art: HomeArt.Card?, rowHeight: CGFloat) -> some View {
+        Group {
+            if let art, !art.pics.isEmpty {
+                ArtSlice(card: art)
+            } else if let pic = card.picture {
+                StoredImage(url: pic.url, alt: "")
+            }
+        }
+        .frame(width: sliceWidth, height: rowHeight)
+        .clipped()
+        .mask(alignment: .top) {
+            Rectangle().frame(height: unrolled ? rowHeight : 0)
+                .animation(.timingCurve(0.2, 0.7, 0.2, 1, duration: HomeMotion.unroll).delay(unrollDelay), value: unrolled)
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -378,6 +408,7 @@ struct HomeBands: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
+                    Color.clear.frame(height: 0).id(BackToTop.anchor)
                     if !introDismissed {
                         HStack(alignment: .top) {
                             HomeIntro(copy: model.index?.home ?? .fallback)
@@ -386,6 +417,7 @@ struct HomeBands: View {
                             }
                                 .frame(width: 44, height: 44)
                                 .accessibilityLabel(Words.close)
+                                .accessibilityIdentifier("intro-close")
                         }
                         .padding(.horizontal, Layout.side)
                         .padding(.top, 16)
@@ -418,10 +450,14 @@ struct HomeBands: View {
                     .padding(.bottom, 24)
                 }
             }
-            .scrollPosition(id: Binding(get: { model.homeTopCard }, set: { model.homeTopCard = $0 }), anchor: .top)
+            .modifier(NoteHomeTop(cards: cards))
             .onAppear {
-                // Back to the band that was at the top before the layout changed (a turn of the phone).
-                if let top = model.homeTopCard { proxy.scrollTo(top, anchor: .top) }
+                // Back to the band that was at the top before the layout changed (a turn of the phone, a relaunch).
+                if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
+            }
+            .onChange(of: model.backToTop) { _, r in
+                // A tap on Home when Home is shown: back to the introduction (review S-29).
+                if r.tab == .home { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) }; model.homeTopCard = nil }
             }
         }
         .onAppear {
@@ -445,7 +481,8 @@ struct HomeBands: View {
     private func closedBand(_ card: HomeCard, index i: Int, proxy: ScrollViewProxy) -> some View {
         let slice: CGFloat = sliceWidth(card, rowWidth: width - 24, band: bandHeight,
                                         pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: 140)
-        let title: CGFloat = max(15, min(width * 0.041, 16))
+        // The website's closed title: clamp(.77rem, 4.1vw, .94rem) at its phone size of 17 px (index.html `.c-title`).
+        let title: CGFloat = max(13.09, min(width * 0.041, 15.98))
         return BandRow(card: card, height: bandHeight, sliceWidth: slice, titleSize: title,
                        unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i))
             .onTapGesture { toggle(card, proxy) }
@@ -467,8 +504,12 @@ struct HomeBands: View {
             withAnimation(change.delay(HomeMotion.closeDelay)) { open = nil }
         } else {
             withAnimation(change) { open = card.id }
-            // As on the website: scroll just enough to show the opened band.
-            withAnimation(change) { proxy.scrollTo(card.id, anchor: .top) }
+            // As on the website: scroll just enough to show the opened band. The scroll starts on the next turn of the
+            // run loop, once the new layout (one card closing, another opening) is known, not in the same transaction:
+            // computed together, the scroll's target and the two transitions fought, and once a band stood half drawn
+            // for 14 seconds (blind A01, run 4's video, frames 329 to 357).
+            let id = card.id
+            DispatchQueue.main.async { withAnimation(change) { proxy.scrollTo(id, anchor: .top) } }
         }
     }
 }
@@ -477,6 +518,7 @@ struct HomeBands: View {
 
 struct HomeSplit: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var cards: [HomeCard]
     var width: CGFloat
     @State private var open: String?
@@ -484,6 +526,7 @@ struct HomeSplit: View {
     var body: some View {
         let listWidth = min(400, max(300, width * 0.42))
         HStack(alignment: .top, spacing: 28) {
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
                     ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
@@ -492,7 +535,10 @@ struct HomeSplit: View {
                                 sliceWidth: sliceWidth(card, rowWidth: listWidth, band: CGFloat(Layout.splitBandHeight),
                                                        pr: Layout.splitPicturePerBand, pr1: Layout.splitGalleryPicturePerBand, minWords: 112),
                                 titleSize: 15.75, isOpen: open == card.id)
-                            .onTapGesture { model.openHomeCard = card.id; withAnimation(Theme.change()) { open = card.id } }
+                            .onTapGesture {
+                                model.openHomeCard = card.id
+                                if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }   // S-17
+                            }
                             .id(card.id)
                     }
                 }
@@ -502,7 +548,9 @@ struct HomeSplit: View {
                 .padding(.top, 16)
                 .padding(.bottom, 24)
             }
-            .scrollPosition(id: Binding(get: { model.homeTopCard }, set: { model.homeTopCard = $0 }), anchor: .top)
+            .modifier(NoteHomeTop(cards: cards))
+            .onAppear { if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } } }
+            }
             .frame(width: listWidth)
             ScrollView {
                 Group {
@@ -529,13 +577,17 @@ struct HomeSplit: View {
 
 struct HomeColumns: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var cards: [HomeCard]
     var width: CGFloat
     @State private var open: String?
 
     var body: some View {
         // The heading column goes when the open card would get less than 420 points (mock round 7).
-        let showHeading = width >= 1150
+        // The heading column stays only while the open card keeps at least 420 points beside it (review S-12: the fixed
+        // 1150 left the open card 231 points).
+        let headingWidth = min(360, width * 0.26) + 24
+        let showHeading = width - 48 - 9 * (CGFloat(Layout.sliver) + 8) - 8 - headingWidth >= 420
         let sliver = CGFloat(showHeading ? Layout.sliver : Layout.narrowSliver)
         HStack(alignment: .top, spacing: 0) {
             if showHeading {
@@ -550,6 +602,8 @@ struct HomeColumns: View {
                 let isOpen = open == card.id
                 VStack(alignment: .leading, spacing: 8) {
                     Text(card.number).font(Theme.serif(26)).foregroundStyle(isOpen ? Theme.red : Theme.ink)
+                        .lineLimit(1).minimumScaleFactor(0.5)          // "10" whole in its narrow column
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     if isOpen {
                         ScrollView { OpenCardPanel(card: card, titleSize: 28) }
                     } else if let pic = card.picture {
@@ -561,10 +615,16 @@ struct HomeColumns: View {
                 .padding(.horizontal, 4)
                 .overlay(alignment: .leading) { Rectangle().fill(Theme.hair).frame(width: 1) }
                 .contentShape(Rectangle())
-                .onTapGesture { withAnimation(Theme.change()) { open = isOpen ? nil : card.id } }
+                // Only a closed column opens on a tap; a tap on the open card's words does nothing, so the ten columns
+                // never all collapse under the reader's finger (review S-11).
+                .onTapGesture {
+                    guard !isOpen else { return }
+                    model.openHomeCard = card.id
+                    if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }
+                }
                 .accessibilityElement(children: isOpen ? .contain : .combine)
                 .accessibilityLabel(isOpen ? Text("") : Text("\(card.number). \(card.piece.title)"))
-                .accessibilityAddTraits(isOpen ? [] : .isButton)   // App Review audit, item 11
+                .accessibilityAddTraits(isOpen ? .isSelected : .isButton)   // App Review audit, item 11; S-18
             }
         }
         .padding(.horizontal, 24)
@@ -643,6 +703,22 @@ struct OpenBand: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 20)
+        }
+    }
+}
+
+/// Notes which band is at the top of a Home list, for a turn of the phone and a relaunch (A04, C-21). It only notes;
+/// it never drives the scroll, so nothing fights the opening of a card (review S-10). Band 1 at the top, or no band in
+/// view (the introduction fills the screen), is noted as the top itself, so the introduction and Continue reading come
+/// back with it (review S-09).
+struct NoteHomeTop: ViewModifier {
+    @Environment(AppModel.self) private var model
+    var cards: [HomeCard]
+    func body(content: Content) -> some View {
+        content.onScrollTargetVisibilityChange(idType: String.self) { ids in
+            let order = ids.compactMap { id in cards.firstIndex { $0.id == id } }
+            guard let k = order.min(), k > 0 else { model.homeTopCard = nil; return }
+            model.homeTopCard = cards[k].id
         }
     }
 }

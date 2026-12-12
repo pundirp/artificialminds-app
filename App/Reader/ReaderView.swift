@@ -49,6 +49,7 @@ struct ReaderView: View {
     @Environment(\.horizontalSizeClass) private var hSize
     @State private var attempt = 0
     @State private var jump: ReaderJump?
+    @State private var keyScroll = KeyScroll(page: false, down: true, token: 0)
     /// The hand-over from the cover to the page (mock round 9, "The seam"): the page is drawn under the cover once
     /// it has loaded; when it says where its title and picture are, the cover's glide there and the cover lifts.
     @State private var pageLoaded = false
@@ -147,7 +148,7 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            jump: jump, onEvent: handle)
+                            jump: jump, keyScroll: keyScroll, onEvent: handle)
                     .id(attempt)
                     // Only top and bottom: on the iPhone Duo closed, and any phone on its side, the status bar and
                     // the controls stand on a side edge, and no line of the essay may run under them (sitting 4).
@@ -198,6 +199,13 @@ struct ReaderView: View {
         }
         // Escape goes back even while the bars are hidden (tester B-04).
         .background { Button("") { back() }.keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true) }
+        // The reader's keys through the second fixer's KeyCatcher (B-19): Escape and Command-[ go back, Space and
+        // Shift-Space a screen, the arrows a line (reader.js `scroll`).
+        .background {
+            KeyCatcher(escape: { back() }, page: { down in keyScroll = KeyScroll(page: true, down: down, token: keyScroll.token + 1) },
+                       line: { down in keyScroll = KeyScroll(page: false, down: down, token: keyScroll.token + 1) })
+                .frame(width: 1, height: 1).accessibilityHidden(true)
+        }
         .navigationBarBackButtonHidden(true)
         .toolbar(barsShown ? .visible : .hidden, for: .navigationBar)
         .toolbar {
