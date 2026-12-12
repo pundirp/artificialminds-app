@@ -198,7 +198,7 @@ final class DeepSearchTextTests: XCTestCase {
         let got = SearchLayout.snippet(small, [MatchSpan(start: 0, end: 2)])
         let website = String(small.prefix(240)) + "\u{2026}"
         if got.text != website {
-            print("DEEP snippet(\"ab \" + 10 × c + \" \" + 226 × c + \" dd\", [0..<2]): app keeps \(got.text.count - 1) characters (\"\(got.text.prefix(16))…\"), website 240 (the word ending at the limit stays)")
+            print("DEEP snippet(\"ab \" + 10 × c + \" \" + 226 × c + \" dd\", [0..<2]): app keeps \(got.text.count - 1) characters (\"\(got.text)\"), website 240 (the word that ends at the limit stays)")
         }
         XCTAssertEqual(got.text, website)
         XCTAssertTrue(bad.isEmpty, "\(bad.count) of \(DeepSearch.text.cuts.count) cut lines differ, e.g. app \"\(bad.first.map { String($0.1.suffix(40)) } ?? "")\", website \"\(bad.first.map { String($0.2.suffix(40)) } ?? "")\"")
