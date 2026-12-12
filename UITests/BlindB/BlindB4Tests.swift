@@ -714,5 +714,58 @@ final class BlindB4Tests: BlindBBase {
         rotate(.landscapeLeft); sleep(2); resize(to: 600, "L-600"); narrowTour("L-600")
         setWindowed(false)
     }
+
+    // MARK: R01b the reader's Share, keys, background, Escape (split from R01)
+
+    func testR01bReaderKeys() {
+        launch()
+        guard openFromLatestTop("Your Order Is on the Truck") else { return }
+        _ = waitShown()
+        jump("Evaluation", probe: "Context window", tag: "eval")
+        web.swipeDown(velocity: .slow); sleep(1)
+        let share = app.buttons["Share"].firstMatch
+        if share.exists && share.isHittable {
+            share.tap(); burst("share", [1.0, 3.0, 6.0])
+            dismissPopover(); shot("share-dismissed")
+        }
+        let more = app.buttons["More"].firstMatch
+        if more.exists && more.isHittable { more.tap(); sleep(2); shot("more"); key(Self.esc); sleep(1); shot("more-esc"); if app.buttons["Larger"].exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.6)).tap(); sleep(1) } }
+        shot("keys-start")
+        key(" "); sleep(1); shot("key-space")
+        key(" ", Self.shift); sleep(1); shot("key-shift-space")
+        key(Self.down); key(Self.down); key(Self.down); sleep(1); shot("key-down-x3")
+        key(Self.tabKey); sleep(1); shot("key-tab-1")
+        key(Self.tabKey); sleep(1); shot("key-tab-2")
+        XCUIDevice.shared.press(.home)
+        sleep(62)
+        app.activate()
+        burst("after-background", [0.5, 3.0])
+        key(Self.esc); sleep(2); shot("after-esc"); barState("after-esc")
+    }
+
+    // MARK: R03b an experiment's essay line, confirmed with its label
+
+    func testR03bEssayLine() {
+        var lines: [String] = []
+        for (i, n) in [(0, "The Mirror Search"), (3, "The Stitched Movie")] {
+            launch()
+            goTab("Experiments"); sleep(1)
+            guard findAndTap(n, swipes: 5) else { continue }
+            sleep(6)
+            let links = web.links.allElementsBoundByIndex.prefix(30).map { "'\($0.label)' \($0.frame) hit=\($0.isHittable)" }
+            lines.append("\(n) links:\n" + links.joined(separator: "\n"))
+            let from = web.links.matching(NSPredicate(format: "label CONTAINS[c] 'search me'")).firstMatch
+            if from.exists && from.isHittable {
+                lines.append("tapping '\(from.label)' \(from.frame)")
+                from.tap(); burst("e\(i + 1)-line", [0.5, 3.0]); barState("e\(i + 1)-line")
+            } else { lines.append("no hittable search-me link") }
+            if has("Close") { app.buttons["Close"].firstMatch.tap(); sleep(2) }
+        }
+        note("essay-lines", lines.joined(separator: "\n"))
+        // the tab's own "From the essay" card
+        goTab("Experiments"); sleep(1)
+        let card = button(containing: "From the essay")
+        if card.exists && card.isHittable { card.tap(); burst("tab-from-essay", [0.5, 3.0]); barState("tab-from-essay") }
+    }
 }
 

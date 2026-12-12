@@ -1,6 +1,7 @@
 test00FullScreen
-testR06ReaderAX3
-testR05ReaderXXXL
-testR07aExperiments
-testR07bExperiments
-testR07cExperiments
+testR01bReaderKeys
+testR08aViewer
+testR09aLists
+testR09bBarsHome
+testR10SettingsSearch
+testR11Live
