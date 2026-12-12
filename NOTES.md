@@ -927,3 +927,17 @@ Checked here in Playwright WebKit on the synced site (`/tmp` script: reader.css,
 | D2-13 lone hairline at pages' ends | not run | Left (polish) |
 | D-F10, D-P07 px text, SVG labels | – | Website |
 | D-F13, D-P04 hashes and bundle stale | – | Fixed by the refresh (task 4) |
+
+### First paint with warm web views (run 48920101749, 7d8daaf: iPhone and iPad green)
+
+From the tap, measured by `testFirstPaintTimes` on a fresh launch; "switch" = `-uiTesting` (Home's motions stop after 8 s), "live" = `-uiTestingTrace` only (every motion running). "Drawn" is the app trace's moment the page committed and began to draw; "shown" is the test's poll seeing the screen's state turn to shown (experiments: the page's load finished or its text is there; the reader: the page shown under the cover).
+
+| Device | Mode | The Mirror Search: committed / shown | 6b: committed / page shown / cover lifted |
+|---|---|---|---|
+| iPhone | switch | 1.5 s / 2.7 s | 0.7 s / 2.1 s (trace) / 2.4 s |
+| iPhone | live | 0.3 s / 3.3 s (poll) | 0.8 s / 1.3 s / 1.6 s |
+| iPad | switch | 0.3 s / 2.2 s | 0.9 s / 1.5 s / 2.7 s |
+| iPad | live | 0.3 s / 1.3 s | 0.5 s / 0.9 s / 2.1 s |
+| before (48914440217, iPad) | switch / live | 6.7 s / 8.1 s; 4.6 s / 5.7 s | 6.7 s / 9.3 s; – / 10.7 s |
+
+The screenshots 1 s after each tap show every page drawn on both devices (`/tmp/first-paint-1s-sitting14.png` in the workspace). The page's HTML is served from the app in 1 to 85 ms; WebKit's first callback now comes 0.1 to 0.7 s after the load (was 1.9 to 3.7 s), the first request 0.15 to 1.3 s (was 4.6 to 6.6 s). The Duo's figures come with the next run.
