@@ -84,17 +84,12 @@ struct PictureViewer: View {
         }
         .background(Theme.paper.ignoresSafeArea())
         .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes the viewer (S-20)
-        // The arrow keys work with the note open too: they hang on buttons that are always there (S-21).
+        // Escape and the arrow keys, with the note open or not (B-07, S-21), through a UIKit key catcher.
         .background {
-            if pictures.indices.contains(i) {
-                Group {
-                    Button("") { if i > 0 { withAnimation { current = pictures[i - 1].id } } }
-                        .keyboardShortcut(.leftArrow, modifiers: [])
-                    Button("") { if i + 1 < pictures.count { withAnimation { current = pictures[i + 1].id } } }
-                        .keyboardShortcut(.rightArrow, modifiers: [])
-                }
-                .opacity(0).accessibilityHidden(true).allowsHitTesting(false)
-            }
+            KeyCatcher(escape: { dismiss() },
+                       left: { if i > 0 { withAnimation { current = pictures[i - 1].id } } },
+                       right: { if i + 1 < pictures.count { withAnimation { current = pictures[i + 1].id } } })
+                .frame(width: 1, height: 1).accessibilityHidden(true)
         }
         .onAppear { if current.isEmpty { current = startID } }
         .task(id: current) { if let p = pictures.first(where: { $0.id == current }) { await loadShareImage(p) } }
@@ -409,6 +404,9 @@ struct ZoomHost: UIViewRepresentable {
         let pull = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pull(_:)))
         pull.delegate = context.coordinator
         sv.addGestureRecognizer(pull)
+        // The scroll view's own pan waits for the pull to fail (it fails at once unless the drag is downward with the
+        // picture whole), so a pull down is not taken by it (fix-shell CI run 48906633311: the pull did nothing).
+        sv.panGestureRecognizer.require(toFail: pull)
         context.coordinator.pullRecognizer = pull
         return sv
     }

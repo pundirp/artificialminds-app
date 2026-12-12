@@ -602,6 +602,8 @@ struct HomeColumns: View {
                 let isOpen = open == card.id
                 VStack(alignment: .leading, spacing: 8) {
                     Text(card.number).font(Theme.serif(26)).foregroundStyle(isOpen ? Theme.red : Theme.ink)
+                        .lineLimit(1).minimumScaleFactor(0.5)          // "10" whole in its narrow column
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     if isOpen {
                         ScrollView { OpenCardPanel(card: card, titleSize: 28) }
                     } else if let pic = card.picture {

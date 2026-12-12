@@ -122,7 +122,6 @@ struct TabScreen<Content: View>: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { model.showSettings = true } label: { InkIcon("am-settings", size: 26) }
                         .accessibilityLabel(Words.settings)
-                        .keyboardShortcut(",", modifiers: .command)   // B-19: the system's key for Settings
                 }
                 // The mock's bare icons, not glass circles (as the reader's bar since sitting 5).
                 .sharedBackgroundVisibility(.hidden)

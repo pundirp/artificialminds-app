@@ -84,8 +84,9 @@ final class ShellTests: XCTestCase {
             XCTAssertTrue(any("band-2").exists, "card 2 is closed again")
             XCTAssertFalse(any("band-3").exists, "band 3 is open, not closed")
         } else {
-            // The list beside the open card (iPad): one card after another.
-            band(2); sleep(1); band(3); sleep(2)
+            // The list beside the open card, or the columns (iPad): one card after another.
+            button(containing: "Can Artificial Minds Feel").tap(); sleep(1)
+            button(containing: "Who Learns Faster").tap(); sleep(2)
             shot("A01-split")
             XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Who Learns Faster'")).firstMatch.exists)
         }
@@ -308,7 +309,7 @@ final class ShellTests: XCTestCase {
     private func springboardTap(_ labels: [String]) -> Bool {
         let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         for _ in 0..<10 {
-            for l in labels where sb.buttons[l].exists { sb.buttons[l].tap(); return true }
+            for l in labels where sb.buttons[l].firstMatch.exists { sb.buttons[l].firstMatch.tap(); return true }
             usleep(500_000)
         }
         return false
@@ -416,22 +417,24 @@ final class ShellTests: XCTestCase {
     func testB20SettingsAndKeys() {
         launch()
         sleep(20)   // the app's own keeping of the newest pieces runs meanwhile (C-15)
-        app.typeKey(",", modifierFlags: .command)
+        // (Command-comma is the system's: on the iPad it opened the system's Settings app. The app does not take it.)
+        app.buttons["Settings"].firstMatch.tap()
         let done = app.buttons["Done"].firstMatch
-        if !done.waitForExistence(timeout: 4) {
-            app.buttons["Settings"].firstMatch.tap()
-            XCTAssertTrue(done.waitForExistence(timeout: 5))
-        }
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
         sleep(1)
         shot("B20-1-settings")
-        let keeps = app.buttons.matching(NSPredicate(format: "label == 'Keep'"))
+        // Keep, or Remove where an earlier test kept a set (the simulator keeps its data between tests).
+        let keeps = app.buttons.matching(NSPredicate(format: "label == 'Keep' OR label == 'Remove'"))
+        XCTAssertEqual(keeps.count, 2, "two Keep rows")
         for k in 0..<keeps.count {
             let f = keeps.element(boundBy: k).frame
             note("B20-keep-\(k)", "\(f)")
             XCTAssertGreaterThanOrEqual(f.height, 44)
             XCTAssertGreaterThanOrEqual(f.width, 44)
         }
-        XCTAssertFalse(any("keep-progress").exists, "no keeping line when nothing was asked to be kept")
+        if app.buttons.matching(NSPredicate(format: "label == 'Remove'")).count == 0 {
+            XCTAssertFalse(any("keep-progress").exists, "no keeping line when nothing was asked to be kept")
+        }
         note("C18-sizes", app.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.contains("MB") }.joined(separator: "\n"))
         audit("B20-settings-hit-areas", types: .hitRegion)
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
@@ -521,6 +524,12 @@ final class ShellTests: XCTestCase {
         launch()
         app.buttons["Settings"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
+        // An earlier test may have kept both sets: remove them first, so this one starts from nothing kept.
+        sleep(2)
+        for _ in 0..<2 {
+            let r = app.buttons.matching(NSPredicate(format: "label == 'Remove'")).firstMatch
+            if r.exists { r.tap(); sleep(2) }
+        }
         let keep = app.buttons.matching(NSPredicate(format: "label == 'Keep'")).firstMatch
         XCTAssertTrue(keep.waitForExistence(timeout: 5))
         keep.tap()

@@ -83,6 +83,7 @@ struct SearchView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
         }
+        .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
     }
 
     /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it. At the
@@ -98,10 +99,10 @@ struct SearchView: View {
             // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
             PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
-                             label: SearchWords.label) {
+                             label: SearchWords.label, onSubmit: {
                 results = model.search?.search(model.searchQuery, pass: .entered) ?? .empty
                 fieldFocused = false
-            }
+            }, onEscape: { dismiss() })
             .frame(minHeight: 44)
             if inside { countAndClear(count) }
         }
@@ -268,11 +269,14 @@ struct PlainSearchField: UIViewRepresentable {
     var placeholder: String
     var label: String
     var onSubmit: () -> Void
+    /// Escape while the field has the keys closes search.
+    var onEscape: () -> Void = {}
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIView(context: Context) -> UITextField {
-        let f = UITextField()
+        let f = EscapeField()
+        f.onEscape = { [weak coordinator = context.coordinator] in coordinator?.parent.onEscape() }
         f.delegate = context.coordinator
         f.font = UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 19) ?? .systemFont(ofSize: 19))
         f.adjustsFontForContentSizeCategory = true
@@ -323,4 +327,15 @@ struct PlainSearchField: UIViewRepresentable {
             return false
         }
     }
+}
+
+/// The search field answers Escape itself, since it holds the keys while the reader types.
+final class EscapeField: UITextField {
+    var onEscape: () -> Void = {}
+    override var keyCommands: [UIKeyCommand]? {
+        let c = UIKeyCommand(input: UIKeyCommand.inputEscape, modifierFlags: [], action: #selector(escapePressed))
+        c.wantsPriorityOverSystemBehavior = true
+        return (super.keyCommands ?? []) + [c]
+    }
+    @objc private func escapePressed() { onEscape() }
 }
