@@ -308,9 +308,11 @@ final class BlindB4Tests: BlindBBase {
             shot("\(tag)-canon-top")
             let card = web.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
             let link = web.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
+            let lk = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
             var tapped = false
             for _ in 0..<30 where !tapped {
-                if card.exists && card.isHittable { card.tap(); tapped = true }
+                if lk.exists && lk.isHittable { note("\(tag)-canon-tap", "link '\(lk.label)'"); lk.tap(); tapped = true }
+                else if card.exists && card.isHittable { note("\(tag)-canon-tap", "button '\(card.label)'"); card.tap(); tapped = true }
                 else if link.exists && link.isHittable { link.tap(); tapped = true }
                 else { web.swipeUp(velocity: .default) }
             }
@@ -321,7 +323,7 @@ final class BlindB4Tests: BlindBBase {
             rotate(.portrait)
             // open again and close with its own X, if any
             if tapped {
-                if card.exists && card.isHittable { card.tap() } else if link.exists && link.isHittable { link.tap() }
+                if lk.exists && lk.isHittable { lk.tap() } else if card.exists && card.isHittable { card.tap() } else if link.exists && link.isHittable { link.tap() }
                 sleep(2); shot("\(tag)-canon-card-open-2")
                 let x = web.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'close'")).firstMatch
                 note("\(tag)-canon-x", x.exists ? "close: '\(x.label)' \(x.frame) hit=\(x.isHittable)" : "no close in page")
@@ -359,7 +361,6 @@ final class BlindB4Tests: BlindBBase {
         guard findAndTap(n, swipes: 5) else { return }
         burst("\(tag)-open", [1.0, 3.0, 8.0])
         barState("\(tag)-open")
-        note("\(tag)-webbuttons", web.buttons.allElementsBoundByIndex.prefix(40).map { "'\($0.label)' \($0.frame)" }.joined(separator: "\n"))
         switch i {
         case 0:
             _ = tapWeb("Begin", "\(tag)-begin")
@@ -370,7 +371,7 @@ final class BlindB4Tests: BlindBBase {
             _ = tapWeb("File it", "\(tag)-file-it")
             sleep(2); shot("\(tag)-after-file")
         case 1:
-            for k in 0..<10 { _ = tapWeb(k % 2 == 0 ? "Human" : "Machine", "\(tag)-answer-\(k)") }
+            for k in 0..<4 { _ = tapWeb(k % 2 == 0 ? "Human" : "Machine", "\(tag)-answer-\(k)") }
             sleep(2); shot("\(tag)-after-answers")
             _ = tapWeb("Reveal", "\(tag)-reveal", exact: false)
         case 2:
@@ -397,8 +398,8 @@ final class BlindB4Tests: BlindBBase {
             a.press(forDuration: 0.4, thenDragTo: web.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.45)))
             sleep(1); shot("\(tag)-drag-right")
         }
-        swipes(web, up: true, n: 4, v: .default); sleep(1); shot("\(tag)-mid")
-        swipes(web, up: true, n: 25); sleep(2); shot("\(tag)-end")
+        swipes(web, up: true, n: 3, v: .default); sleep(1); shot("\(tag)-mid")
+        swipes(web, up: true, n: 6); sleep(2); shot("\(tag)-end")
         rotate(isPro ? .portrait : .landscapeLeft); shot("\(tag)-rotated")
         rotate(isPro ? .landscapeLeft : .portrait)
         if i == 0 {
@@ -419,6 +420,11 @@ final class BlindB4Tests: BlindBBase {
         for i in which { playExperiment(i, experiments[i]) }
     }
     func testR07aExperiments() { experimentsRun([0, 1]) }
+    func testR07e1() { experimentsRun([0]) }
+    func testR07e2() { experimentsRun([1]) }
+    func testR07e3() { experimentsRun([2]) }
+    func testR07e4() { experimentsRun([3]) }
+    func testR07e5() { experimentsRun([4]) }
     func testR07bExperiments() { experimentsRun([2, 3]) }
     func testR07cExperiments() { experimentsRun([4]) }
 

@@ -1,7 +1,5 @@
 test00FullScreen
-testR01bReaderKeys
-testR03bEssayLine
-testR13ChromeAX3
-testR12ChromeXXXL
-testR15Narrow
-testR11Live
+testR14Audit
+testR04ReaderDefault
+testR06ReaderAX3
+testR05ReaderXXXL

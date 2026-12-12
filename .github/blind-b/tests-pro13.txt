@@ -1,7 +1,8 @@
 test00FullScreen
-testR01bReaderKeys
-testR08aViewer
-testR09aLists
-testR09bBarsHome
-testR10SettingsSearch
-testR11Live
+testR07e1
+testR07e2
+testR07e3
+testR07e4
+testR07e5
+testR13ChromeAX3
+testR12ChromeXXXL
