@@ -352,6 +352,20 @@ struct SiteWebView: UIViewRepresentable {
             return nil
         }
 
+        /// An experiment has no bridge, so no "ready": once the page is parsed and has text, it counts as loaded, rather
+        /// than waiting for its last picture (testers A14, B-23, C-02).
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            guard !parent.bridge else { return }
+            func poll(_ n: Int) {
+                webView.evaluateJavaScript("document.readyState !== 'loading' && !!document.body && document.body.innerText.length > 40") { [weak self] r, _ in
+                    guard let self else { return }
+                    if (r as? Bool) == true { self.parent.onEvent(.loaded) }
+                    else if n < 60 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { poll(n + 1) } }
+                }
+            }
+            poll(0)
+        }
+
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             if AppModel.uiTesting {
                 let model = parent.model

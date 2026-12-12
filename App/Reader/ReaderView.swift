@@ -370,7 +370,14 @@ struct ReaderView: View {
 
     private func handle(_ e: BridgeEvent) {
         switch e {
-        case .ready(let h): headings = h
+        case .ready(let h):
+            headings = h
+            // The page is parsed and its text is there: if every picture and font has not arrived 3 s later, show it
+            // anyway (testers A14, B-23, C-19: on a slow runner the full load took past the screenshot).
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(3))
+                if !pageLoaded { handle(.loaded) }
+            }
         case .loaded:
             pageLoaded = true
             if let piece { model.markOpened(piece) }
