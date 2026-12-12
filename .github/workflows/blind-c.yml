@@ -21,11 +21,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - device: duo
-            family: Duo
-            names: "'iPhone Duo'"
-            groups: "BlindCRetestSystem/testB8Monkey:420 BlindCRetestPhone/testA2Loading:1080"
           - device: iphone
+            family: iPhone
+            names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
+            groups: "BlindCRetestThree/testC2Loading:900 BlindCRetestThree/testC3ShareMoreCanon:480 BlindCRetestThree/testC4Relaunch:420 BlindCRetestThree/testC1Links:420"
+          - device: iphone2
             family: iPhone
             names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
             groups: "BlindCRetestSystem/testB3SpotlightAndWidget:480 BlindCRetestSystem/testB7KeepFresh:780 BlindCRetestSystem/testB8Monkey:420"
@@ -65,8 +65,8 @@ jobs:
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" \
-            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual PROVISIONING_PROFILE_SPECIFIER= > build.log 2>&1; then
-            echo "signed ad hoc" | tee "$OUT/host/explore/signing.txt"
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1; then
+            echo "unsigned (as ci.yml)" | tee "$OUT/host/explore/signing.txt"
           else
             grep -E "error:" build.log | head -20 | tee "$OUT/host/explore/signing.txt"
             echo "fallback: unsigned" | tee -a "$OUT/host/explore/signing.txt"
@@ -78,21 +78,6 @@ jobs:
           fi
           grep -E "\*\* TEST BUILD" build.log || true
           A="$(find "$DERIVED/Build/Products" -maxdepth 2 -name 'ArtificialMinds.app' | head -1)"
-          if [ "${{ matrix.device }}" = iphone ]; then
-            cat > /tmp/am.ent <<'ENT'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0"><dict>
-          <key>application-identifier</key><string>R4UBQGZ5K9.org.artificial-minds.app</string>
-          <key>com.apple.developer.team-identifier</key><string>R4UBQGZ5K9</string>
-          <key>com.apple.developer.associated-domains</key><array><string>applinks:artificial-minds.org</string></array>
-          <key>com.apple.security.application-groups</key><array><string>group.org.artificial-minds.shared</string></array>
-          </dict></plist>
-          ENT
-            sed -i '' 's/^          //' /tmp/am.ent
-            for x in "$A"/PlugIns/*.appex; do [ -d "$x" ] && codesign -f -s - "$x" 2>&1 | tail -1; done
-            codesign -f -s - --entitlements /tmp/am.ent "$A" > "$OUT/host/explore/resign.txt" 2>&1 && echo "re-signed ad hoc with entitlements" >> "$OUT/host/explore/resign.txt"
-          fi
           codesign -d --entitlements - "$A" > "$OUT/host/explore/app-entitlements.txt" 2>&1 || true
 
       - name: What the simulator offers

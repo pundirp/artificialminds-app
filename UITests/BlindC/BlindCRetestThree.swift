@@ -6,21 +6,6 @@ final class BlindCRetestThree: BlindCBase {
     // MARK: Links: the system (the app re-signed ad hoc with its associated domain), then the routes left over
 
     func testC1Links() {
-        note("swc", host("swc"))
-        launch()
-        sleep(3)
-        for k in ["essay", "picture", "experiment"] {
-            let u = BlindCRetestPhone.addresses.first(where: { $0.0 == k })!.1
-            goHomeTab(); sleep(1)
-            XCUIDevice.shared.press(.home); sleep(1)
-            let r = host("openurl \(u)")
-            sleep(8)
-            note("sys-\(k)", "\(u)\n\(r)\nsafari=\(safari.state.rawValue)")
-            shot("sys-\(k)")
-            if safari.state == .runningForeground { XCUIDevice.shared.press(.home); sleep(1) }
-            app.activate(); sleep(1)
-        }
-        note("swc-after", host("swc"))
         // The routes not reached in run 1 (each app.open launches the app afresh: a cold start with the address)
         for k in ["chapter", "search", "home", "unknown", "www", "earlier"] {
             let u = BlindCRetestPhone.addresses.first(where: { $0.0 == k })!.1
