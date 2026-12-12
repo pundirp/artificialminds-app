@@ -184,7 +184,7 @@ final class DeepPageAssetsTests: XCTestCase {
             for k in 0..<r.int(in: 0...25) {
                 let name = "f\(seed)-\(k)"
                 let q = r.pick(["\"", "'"])
-                let sp = r.pick(["", " ", "\n", "\r\n  "])
+                let sp = r.pick([" ", "  ", "\n", "\r\n  "])
                 let text = r.pick(["", "plain words", "\u{05E9}\u{05DC}\u{05D5}\u{05DD}", "e\u{301}\u{200B}", "\u{1F469}\u{200D}\u{1F467}", "a < b", "x\r\ny"])
                 switch r.int(8) {
                 case 0: html += "<img\(sp)alt=\(q)\(text.replacingOccurrences(of: "<", with: "&lt;"))\(q) src=\(q)\(name).webp\(q)>"; want.insert(site("a/\(name).webp"))
