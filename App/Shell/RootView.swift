@@ -13,6 +13,8 @@ struct RootView: View {
             switch model.launch {
             case .ready where TestSwitch.widgets:
                 WidgetPreview()
+            case .ready where TestSwitch.plainTabs:
+                PlainTabsProbe()
             case .ready:
                 tabs
             case .loadingName:
@@ -173,5 +175,21 @@ struct FirstLaunchView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.paper)
+    }
+}
+
+/// UI tests only (`-uiTestingPlainTabs`): the system's sidebar-adaptable tab view with the app's four tab names, plain
+/// text labels, no icons, no tint and no screens of the app: whatever its bar does at a large text size is the
+/// system's own doing (B-16).
+struct PlainTabsProbe: View {
+    var body: some View {
+        TabView {
+            Tab(Words.Tab.home, systemImage: "house") { Text(Words.Tab.home) }
+            Tab(Words.Tab.latest, systemImage: "clock") { Text(Words.Tab.latest) }
+            Tab(Words.Tab.gallery, systemImage: "photo") { Text(Words.Tab.gallery) }
+            Tab(Words.Tab.experiments, systemImage: "flask") { Text(Words.Tab.experiments) }
+        }
+        .tabViewStyle(.sidebarAdaptable)
+        .accessibilityIdentifier("plain-tabs")
     }
 }

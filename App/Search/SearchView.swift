@@ -367,7 +367,22 @@ final class EscapeField: UITextField {
         c.wantsPriorityOverSystemBehavior = true
         return (super.keyCommands ?? []) + [c]
     }
-    @objc private func escapePressed() { onEscape() }
+    private var lastEscape: CFTimeInterval = 0
+    @objc private func escapePressed() { lastEscape = CACurrentMediaTime(); onEscape() }
+    /// The press itself, should the key command not be matched (as the key catcher does; B-19).
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        if let key = presses.first?.key, key.keyCode == .keyboardEscape {
+            #if DEBUG
+            KeyCatcher.KeyView.report?("key arrived in the search field: escape")
+            #endif
+            DispatchQueue.main.async { [weak self] in
+                guard let self, CACurrentMediaTime() - self.lastEscape > 0.25 else { return }
+                self.lastEscape = CACurrentMediaTime(); self.onEscape()
+            }
+            return
+        }
+        super.pressesBegan(presses, with: event)
+    }
 }
 
 /// How much of a query is searched and kept in the field (review R-21).

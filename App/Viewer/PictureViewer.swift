@@ -28,7 +28,8 @@ struct PictureViewer: View {
         _current = State(initialValue: startID)   // the first frame shows the chosen picture, not picture 1 (S-22)
     }
     @State private var showNote = false
-    @State private var shareImages: [String: UIImage] = [:]
+    /// The share sheet asked for from the More menu.
+    @State private var shareTarget: ShareTarget?
     /// A short line in place of "1 of 99" for a moment: "Saved to Photos", "Link copied".
     @State private var status: String?
     @State private var statusTask: Task<Void, Never>?
@@ -94,7 +95,6 @@ struct PictureViewer: View {
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
         .onAppear { if current.isEmpty { current = startID } }
-        .task(id: current) { if let p = pictures.first(where: { $0.id == current }) { await loadShareImage(p) } }
         .alert(Words.photosNotAllowed, isPresented: $deniedAlert) {
             // Screen Time's restriction cannot be changed in the app's settings: no Settings button then (S-32).
             if !restricted {
@@ -159,19 +159,16 @@ struct PictureViewer: View {
                 }
                 Menu {
                     if let link = p.url {
-                        // The system's share sheet: the address alone is what is shared (Copy gives the link), and the
-                        // preview names the picture with the artist's name as its second line, the one place besides
-                        // the picture where the owner lets that name stand (blind C retest R2-C-08: Copy gave "Opus 5.5").
-                        let heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
-                        if let img = shareImages[p.id] {
-                            ShareLink(item: link, subject: Text(p.title),
-                                      preview: SharePreview(heading, image: Image(uiImage: img))) {
-                                InkLabel(title: Words.share, icon: "am-share")
-                            }
-                        } else {
-                            ShareLink(item: link, subject: Text(p.title),
-                                      preview: SharePreview(heading)) { InkLabel(title: Words.share, icon: "am-share") }
-                        }
+                        // The system's share sheet, presented by UIKit from the More button (a popover there on an
+                        // iPad): the address alone is what is shared (Copy gives the link), and the header names the
+                        // picture with the artist's name as its second line, the one place besides the picture where the
+                        // owner lets that name stand (C retest R2-C-08). Not a ShareLink: inside the menu it presented
+                        // while the menu was closing, and on the iPad mini nothing came (B retest R2-B-02).
+                        Button {
+                            var t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
+                            t.heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
+                            shareTarget = t
+                        } label: { InkLabel(title: Words.share, icon: "am-share") }
                         Button { UIPasteboard.general.url = link; flash(Words.linkCopied) } label: {
                             InkLabel(title: Words.copyLink, icon: "am-copy-link")
                         }
@@ -181,6 +178,7 @@ struct PictureViewer: View {
                     InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
+                .background { ShareAnchor(target: $shareTarget).accessibilityHidden(true) }
                 .accessibilityLabel(Text("More"))
             }
             .frame(height: Self.titleRow)
@@ -245,15 +243,6 @@ struct PictureViewer: View {
             try? await Task.sleep(for: .seconds(3))
             if !Task.isCancelled { status = nil }
         }
-    }
-
-    /// The picture's small copy, for the share sheet's preview.
-    private func loadShareImage(_ p: Picture) async {
-        guard shareImages[p.id] == nil, let fetcher = model.fetcher else { return }
-        var f = try? await fetcher.file(p.smallFile, expected: nil)
-        if f == nil { f = try? await fetcher.file(p.file, expected: nil) }
-        guard let data = f?.data, let img = UIImage(data: data) else { return }
-        shareImages[p.id] = img
     }
 
     /// Save to Photos (blind C-11): a picture saved before asks first, so a second tap does not add a copy unasked.
@@ -403,10 +392,16 @@ struct ZoomHost: UIViewRepresentable {
 
         let double = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.doubleTap(_:)))
         double.numberOfTapsRequired = 2
+        // Recognised together with any other gesture on the way (the page view's, SwiftUI's own in the picture), so
+        // none of them can swallow the second tap (blind R2-a-06, B-08 in the B retest: double tap did not zoom).
+        double.delegate = context.coordinator
         sv.addGestureRecognizer(double)
+        context.coordinator.doubleRecognizer = double
 
         let pull = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pull(_:)))
         pull.delegate = context.coordinator
+        // One finger only: two fingers are a pinch, never a pull, even when their middle moves down.
+        pull.maximumNumberOfTouches = 1
         sv.addGestureRecognizer(pull)
         // The scroll view's own pan waits for the pull to fail (it fails at once unless the drag is downward with the
         // picture whole), so a pull down is not taken by it (fix-shell CI run 48906633311: the pull did nothing).
@@ -428,10 +423,19 @@ struct ZoomHost: UIViewRepresentable {
         var host: UIHostingController<AnyView>?
         weak var scrollView: ZoomScrollView?
         weak var pullRecognizer: UIPanGestureRecognizer?
+        weak var doubleRecognizer: UITapGestureRecognizer?
 
         init(_ parent: ZoomHost) { self.parent = parent }
 
         func viewForZooming(in scrollView: UIScrollView) -> UIView? { host?.view }
+
+        /// Back at the whole picture: exactly the box again.
+        func scrollViewDidEndZooming(_ sv: UIScrollView, with view: UIView?, atScale scale: CGFloat) {
+            guard scale <= sv.minimumZoomScale + 0.001, let v = view else { return }
+            v.center = CGPoint(x: sv.bounds.width / 2, y: sv.bounds.height / 2)
+            sv.contentSize = sv.bounds.size
+            sv.contentOffset = .zero
+        }
 
         @objc func doubleTap(_ r: UITapGestureRecognizer) {
             guard let sv = scrollView, let v = host?.view else { return }
@@ -464,25 +468,33 @@ struct ZoomHost: UIViewRepresentable {
         }
 
         func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            if g === doubleRecognizer { return true }
             guard g === pullRecognizer, let sv = scrollView, let pan = g as? UIPanGestureRecognizer else { return true }
             let v = pan.velocity(in: sv)
             return sv.zoomScale <= 1.01 && v.y > 0 && v.y > abs(v.x) * 1.2
         }
 
         func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
-            g === pullRecognizer && other.view !== scrollView
+            if g === doubleRecognizer { return true }
+            return g === pullRecognizer && other.view !== scrollView
         }
     }
 }
 
 /// Keeps the picture's view the size of the box while it is not zoomed (the box changes with the window).
+/// Only when the box's size changes: a layout pass during the first frames of a zoom (zoom scale still about 1) used to
+/// put the picture back to its whole size and cancel the zoom a double tap had just started (R2-a-06).
 final class ZoomScrollView: UIScrollView {
     weak var content: UIView?
     var pulling = false
+    private var laidOutFor: CGSize = .zero
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        guard let content, zoomScale <= minimumZoomScale + 0.001, !isZooming, !pulling else { return }
+        guard let content, bounds.size != laidOutFor, !isZooming, !pulling else { return }
+        laidOutFor = bounds.size
+        if zoomScale > minimumZoomScale + 0.001 { setZoomScale(minimumZoomScale, animated: false) }
+        content.transform = .identity
         content.bounds = CGRect(origin: .zero, size: bounds.size)
         content.center = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
         contentSize = bounds.size

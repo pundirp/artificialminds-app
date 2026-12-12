@@ -45,17 +45,87 @@ struct KeyCatcher: UIViewRepresentable {
         override var inputView: UIView? { noKeyboard }
         override var inputAccessoryView: UIView? { nil }
 
+        /// The timer that takes the keys back when nothing else should have them (see `reclaim`).
+        private var keeper: Timer?
+
         override func didMoveToWindow() {
             super.didMoveToWindow()
-            guard window != nil else { return }
+            keeper?.invalidate(); keeper = nil
+            guard window != nil else { resignIfHolding(); return }
             #if DEBUG
             KeyView.watchKeyboard()
             #endif
             // Take the keys once the screen is up, unless a text field has them.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
-                guard let self, self.window != nil else { return }
-                if !(UIResponder.am_current is UITextField) { self.becomeFirstResponder() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.reclaim() }
+            // And take them back after a tap on a button, a menu or a note gave them to another view: the keys went to
+            // whatever held them then, and the arrows and Escape did nothing (blind B-07, B-19, B retest: the right
+            // arrow after "About this picture" left the picture as it was on both iPads).
+            let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated { self?.reclaim() }
             }
+            RunLoop.main.add(t, forMode: .common)
+            keeper = t
+        }
+
+        private func resignIfHolding() { if isFirstResponder { _ = resignFirstResponder() } }
+
+        /// Becomes first responder when the screen it sits on is the top one and no text is being edited.
+        func reclaim() {
+            guard let window, !isFirstResponder, !isHidden else { return }
+            // Only on the screen at the top: never under a sheet, an alert, a share sheet or a menu presented over it.
+            var top = window.rootViewController
+            while let p = top?.presentedViewController, !p.isBeingDismissed { top = p }
+            guard let topView = top?.view, isDescendant(of: topView) else { return }
+            // Only from nothing, or from a plain view or controller of this same screen (a button's tap, the hosting
+            // view): never from a text being edited, nor from a menu or anything else outside this screen.
+            if let r = UIResponder.am_current, !(r is UIWindow || r is UIApplication) {
+                if r is UITextField || r is UITextView || r is UIKeyInput { return }
+                if let v = r as? UIView {
+                    guard v.window === window, v.isDescendant(of: topView) else { return }
+                } else if let c = r as? UIViewController {
+                    guard let cv = c.viewIfLoaded, cv.window === window, cv.isDescendant(of: topView) else { return }
+                } else { return }
+            }
+            becomeFirstResponder()
+        }
+
+        // MARK: Keys that arrive as presses
+        //
+        // A key command is matched by UIKit before the press reaches a view. Should one not be matched (the simulator's
+        // synthesized keys, a key the system takes first), the press itself still comes here: the same action runs once.
+        private var lastFired: [String: CFTimeInterval] = [:]
+        private func fired(_ kind: String) { lastFired[kind] = CACurrentMediaTime() }
+
+        override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+            var handled = false
+            for press in presses {
+                guard let key = press.key else { continue }
+                #if DEBUG
+                KeyView.report?("key arrived: code \(key.keyCode.rawValue) \"\(key.charactersIgnoringModifiers.unicodeScalars.map { String($0.value, radix: 16) }.joined(separator: " "))\" modifiers \(key.modifierFlags.rawValue)")
+                #endif
+                let kind: String?
+                let action: (() -> Void)?
+                switch key.keyCode {
+                case .keyboardEscape: kind = "escape"; action = escape
+                case .keyboardLeftArrow: kind = "left"; action = left
+                case .keyboardRightArrow: kind = "right"; action = right
+                default: kind = nil; action = nil
+                }
+                if let kind, let action, key.modifierFlags.intersection([.command, .alternate, .control]).isEmpty {
+                    handled = true
+                    DispatchQueue.main.async { [weak self] in
+                        guard let self else { return }
+                        // Run only if the key command did not already run for this press.
+                        if CACurrentMediaTime() - (self.lastFired[kind] ?? 0) > 0.25 {
+                            #if DEBUG
+                            KeyView.report?("key \(kind) handled from the press")
+                            #endif
+                            self.fired(kind); action()
+                        }
+                    }
+                }
+            }
+            if !handled { super.pressesBegan(presses, with: event) }
         }
 
         #if DEBUG
@@ -101,9 +171,21 @@ struct KeyCatcher: UIViewRepresentable {
             return c
         }
 
-        @objc private func onEscape() { escape?() }
-        @objc private func onLeft() { left?() }
-        @objc private func onRight() { right?() }
+        @objc private func onEscape() {
+            fired("escape")
+            #if DEBUG
+            KeyView.report?("key escape handled by its key command")
+            #endif
+            escape?()
+        }
+        @objc private func onLeft() { fired("left"); left?() }
+        @objc private func onRight() {
+            fired("right")
+            #if DEBUG
+            KeyView.report?("key right handled by its key command")
+            #endif
+            right?()
+        }
         @objc private func onPageDown() { page?(true) }
         @objc private func onPageUp() { page?(false) }
         @objc private func onLineDown() { line?(true) }
