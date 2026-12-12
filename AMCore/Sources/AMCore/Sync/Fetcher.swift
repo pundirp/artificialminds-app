@@ -151,6 +151,9 @@ public actor Fetcher {
                 real = SHA256Hex.hash(data)
                 if real != h { provenance = .networkMismatch(real: real) }
             }
+            // An empty 200 (a dropped connection, a captive portal) is a failed fetch: never kept, never in the
+            // ledger; the catch below serves the kept copy instead, as for a network error.
+            guard !data.isEmpty else { throw NetError.other("empty answer") }
             try store.put(data)
             let kept = real
             let found: [URL]? = {
