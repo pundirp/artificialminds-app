@@ -943,3 +943,23 @@ From the tap, measured by `testFirstPaintTimes` on a fresh launch; "switch" = `-
 | before (48914440217, iPad) | switch / live | 6.7 s / 8.1 s; 4.6 s / 5.7 s | 6.7 s / 9.3 s; – / 10.7 s |
 
 The screenshots 1 s after each tap show every page drawn on both devices (`/tmp/first-paint-1s-sitting14.png` in the workspace). The page's HTML is served from the app in 1 to 85 ms; WebKit's first callback now comes 0.1 to 0.7 s after the load (was 1.9 to 3.7 s), the first request 0.15 to 1.3 s (was 4.6 to 6.6 s). Duo from the same run; its job failed only `testCanonCardKeepsBack` (Latest's Canon row not made on the short screen: the test now scrolls to it, 986c94b).
+
+### Task 3: fix-shell merged (894d0d9)
+
+- Merged `origin/fix-shell` at cb32ef5 (green in run 48925408093 on the iPhone SE, the 13-inch iPad and the Duo; its table is `FIX-SHELL.md`).
+- Conflicts and choices:
+  - HomeView and `homeTopCard`: fix-shell's whole (band titles wrap and cap, never shrink; the top band saved on change). d605c8a's A04, A05, A10, A11 are fix-shell's now.
+  - SearchView: fix-shell's UIKit field (no AutoFill bar, Return puts the keyboard away), with my 200-character cap; the field is focused only when the query is empty.
+  - Settings' two `model.readerReturn = .settings` lines (A19) survive.
+  - Sharing: the viewer keeps fix-shell's ShareLink with its preview (picture, title, the artist's name in the message); the reader and experiments keep the share sheet (it opens on the iPad, B-05, and clears itself, R-08). Both show the system's sheet with the piece's picture and title.
+- Taken over from fix-shell:
+  - S-01, cold-start addresses (widget, links, Spotlight): kept until the index is in (`pendingURL`, review R-03).
+  - S-02, a screen asked for while Search or Settings is up: the sheet goes, then the screen comes.
+  - B-19, the reader's keys through fix-shell's `KeyCatcher` (extended with `page` and `line`): Escape and Command-[ go back; Space, Shift-Space, Page Down and Page Up move a screen; the down and up arrows a line (reader.js `scroll`).
+  - B-14, the experiment screen's bar as the tab screens': bare Close and Share, the title in Iowan small capitals 17; Escape closes.
+- CI: `ci.yml` now runs on the iPhone SE (3rd generation), the iPad Pro 13-inch (M5) and the Duo, as fix-shell chose (same three jobs; a missing simulator is created; the iPhone's video is off: its upload took 15 minutes). `fix-shell.yml` stays on its own branch's pushes only.
+
+### User-visible strings new since build 7 (253ceab)
+
+- Mine (sitting 13 and 14): none. The states use "This did not load.", "Try again", "No connection. What is kept still opens.", "Keep for offline"; the cards use the website's own "From the essay" and "The five experiments".
+- The second fixer's (NEW STRINGS, need Pundir): "Saved to Photos", "Already saved to Photos.", "Save again", "Cancel", "Not saved: Photos access is off.", "Not saved.", "OK", and the first use of "Not enough space on this device.".
