@@ -63,7 +63,13 @@ public struct LinkRouter: Sendable {
         if path.isEmpty || path == "index.html" { return .home }
         if path == "site-map/site-map.html" {
             // ?q= (older addresses) or #q= (the website's form since sitting 8).
-            var q = URLComponents(url: web, resolvingAgainstBaseURL: true)?.queryItems?.first { $0.name == "q" }?.value
+            // Both are form-encoded: "+" is a space and a literal plus arrives as %2B, so "+" is turned into a
+            // space before the percent escapes are decoded (a broken escape keeps the words as sent).
+            var q = URLComponents(url: web, resolvingAgainstBaseURL: true)?.percentEncodedQueryItems?
+                .first { $0.name == "q" }?.value.map { raw in
+                    let spaced = raw.replacingOccurrences(of: "+", with: " ")
+                    return spaced.removingPercentEncoding ?? spaced
+                }
             if q == nil, let f = fragment, f.hasPrefix("q=") {
                 q = String(f.dropFirst(2)).replacingOccurrences(of: "+", with: " ").removingPercentEncoding
             }
