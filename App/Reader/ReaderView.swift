@@ -440,6 +440,8 @@ struct ReaderView: View {
             if (err as NSError).domain == NSURLErrorDomain && (err as NSError).code == NSURLErrorCancelled { return }
             machine.failed(ReaderFailure.from(err, online: model.online))
             model.noteNetworkFailure(err)
+        case .needsNewView:
+            attempt += 1
         case .processGone:
             // WebKit's page process died three times in a row: the reader starts again with its cover (review R-01).
             model.trace("reader starts again")

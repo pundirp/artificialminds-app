@@ -15,6 +15,8 @@ enum BridgeEvent {
     case failed(Error)
     /// WebKit's page process died three times in a row: start the screen again.
     case processGone
+    /// The web view was made before the rule list was ready: make it again (the screen bumps its id).
+    case needsNewView
     /// Where the page set its title and lead picture, in page points (reader.js, on load).
     case head(title: CGRect?, picture: CGRect?)
 }
@@ -41,41 +43,81 @@ struct SiteWebView: UIViewRepresentable {
     var onEvent: (BridgeEvent) -> Void
 
     static let world = WKContentWorld.world(name: "am")
-    /// One private (nothing written to disk) data store for every page, so WebKit's processes are started once
-    /// and kept warm, not started again for each page (sitting 14).
+    /// One private (nothing written to disk) data store for every page.
     @MainActor static let dataStore = WKWebsiteDataStore.nonPersistent()
-    @MainActor private static var warm: WKWebView?
     #if DEBUG
     @MainActor static var killed = false
     #endif
 
-    /// Starts WebKit's page process and compiles the rule list at launch, before any page is asked for (sitting 14:
-    /// a first open waited on both).
-    @MainActor static func prewarm() {
-        withBlockList { _ in }
-        guard warm == nil else { return }
-        let c = WKWebViewConfiguration()
-        c.websiteDataStore = dataStore
-        let w = WKWebView(frame: CGRect(x: 0, y: 0, width: 1, height: 1), configuration: c)
-        w.loadHTMLString("<!doctype html><title></title>", baseURL: nil)
-        warm = w
+    // MARK: Warm web views (sitting 14)
+    //
+    // What the first open waited on was WebKit starting a page process for the site: about 6 s on CI's simulators
+    // (run 48914440217, iPad: the page was served from the app in 7 ms, 4 to 7 s after the load was asked for; a
+    // killed process took 6.5 s to come back). So one web view for essays and one for experiments are made at launch,
+    // fully set up, with a blank page of the site's own origin loaded, so their process is running; an open takes one
+    // and loads its page in the same process, and a closed page's web view goes back to be taken again.
+
+    @MainActor private static var spare: [Bool: WKWebView] = [:]
+    @MainActor private static weak var warmModel: AppModel?
+
+    /// Makes the spare web views (after the index is in, so the scheme handler knows the pages' hashes).
+    @MainActor static func prewarm(model: AppModel) {
+        warmModel = model
+        withBlockList { _ in
+            for bridge in [true, false] where spare[bridge] == nil { spare[bridge] = makeWarm(model: model) }
+        }
     }
 
-    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
-
-    func makeUIView(context: Context) -> WKWebView {
+    @MainActor private static func makeWarm(model: AppModel) -> WKWebView? {
+        guard let fetcher = model.fetcher, let rules = compiled else { return nil }
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = Self.dataStore
-        if let fetcher = model.fetcher {
-            let handler = SiteSchemeHandler(fetcher: fetcher, index: model.index)
-            if AppModel.tracing { handler.log = { [model] in model.trace($0) } }
-            config.setURLSchemeHandler(handler, forURLScheme: SiteURL.scheme)
-        }
+        config.websiteDataStore = dataStore
+        let handler = SiteSchemeHandler(fetcher: fetcher, index: model.index)
+        if AppModel.tracing { handler.log = { [weak model] in model?.trace($0) } }
+        config.setURLSchemeHandler(handler, forURLScheme: SiteURL.scheme)
         config.allowsInlineMediaPlayback = true
         config.dataDetectorTypes = []
         config.preferences.isElementFullscreenEnabled = false
         config.defaultWebpagePreferences.preferredContentMode = .mobile
-        let controller = config.userContentController
+        config.userContentController.add(rules)
+        let web = WKWebView(frame: CGRect(x: 0, y: 0, width: 320, height: 480), configuration: config)
+        web.allowsBackForwardNavigationGestures = false      // native Back owns it
+        web.allowsLinkPreview = false
+        web.isFindInteractionEnabled = true
+        web.isOpaque = false
+        web.backgroundColor = .white
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        #if DEBUG
+        web.isInspectable = true
+        #endif
+        blank(web)
+        return web
+    }
+
+    /// A blank page of the site's own origin: the process stays the site's, so the next page needs no new one.
+    @MainActor private static func blank(_ web: WKWebView) {
+        web.loadHTMLString("<!doctype html><html><head><meta name=viewport content=\"width=device-width\"></head><body></body></html>",
+                           baseURL: URL(string: "\(SiteURL.scheme)://artificial-minds.org/"))
+    }
+
+    /// A ready web view for an essay (bridge) or an experiment, taken from the spares when there is one.
+    @MainActor private static func take(bridge: Bool, model: AppModel) -> (WKWebView, warm: Bool)? {
+        if let w = spare[bridge] {
+            spare[bridge] = nil
+            // Another one for the next open (a second essay pushed over this one), once this page is under way.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                if spare[bridge] == nil, let m = warmModel { spare[bridge] = makeWarm(model: m) }
+            }
+            return (w, true)
+        }
+        return makeWarm(model: model).map { ($0, false) }
+    }
+
+    /// The scripts for this page: reader.js, its style sheet and the site's chrome rules for an essay; for an
+    /// experiment only the top of the page tidied and its text size. Set again on every take.
+    @MainActor private func installScripts(_ controller: WKUserContentController, coordinator: Coordinator) {
+        controller.removeAllUserScripts()
+        controller.removeAllScriptMessageHandlers()
         if bridge {
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
@@ -89,9 +131,8 @@ struct SiteWebView: UIViewRepresentable {
                 controller.addUserScript(WKUserScript(source: inject, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
             }
             controller.addUserScript(WKUserScript(source: Self.chromeJS, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
-            controller.add(context.coordinator, contentWorld: Self.world, name: "am")
-        }
-        if !bridge {
+            controller.add(coordinator, contentWorld: Self.world, name: "am")
+        } else {
             // An experiment gets no bridge (no handler, nothing posted), only the top of the page tidied as in the
             // reader: reader.js's tidyTop, the one copy, and its few style rules (sitting 8).
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
@@ -110,37 +151,43 @@ struct SiteWebView: UIViewRepresentable {
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
-        let web = WKWebView(frame: .zero, configuration: config)
-        web.navigationDelegate = context.coordinator
-        web.uiDelegate = context.coordinator
-        web.allowsBackForwardNavigationGestures = false      // native Back owns it
-        web.allowsLinkPreview = false
-        web.isFindInteractionEnabled = true
-        web.isOpaque = false
-        web.backgroundColor = .white
-        web.scrollView.contentInsetAdjustmentBehavior = .never
-        #if DEBUG
-        web.isInspectable = true
-        #endif
-        context.coordinator.web = web
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let model = self.model
+        let coordinator = context.coordinator
         var request: URLRequest?
         if let target = SiteURL.toScheme(url) {
             var c = URLComponents(url: target, resolvingAgainstBaseURL: true)
             if let f = fragment, !f.contains(":~:") { c?.fragment = f }   // a text link goes through reader.js find (sitting 8)
             request = URLRequest(url: c?.url ?? target)
         }
-        // The rule list goes in before the first load, so the page never reaches another host.
-        let model = self.model
-        let coordinator = context.coordinator
-        model.trace("web view made")
-        Self.withBlockList { list in
-            model.trace("rules \(list == nil ? "none" : "on"); load \(request?.url?.absoluteString ?? "nothing")")
-            // No rule list, no page: without it an outside script could run in the app (review R-15).
-            guard let list else { coordinator.parent.onEvent(.failed(URLError(.cannotLoadFromNetwork))); return }
-            controller.add(list)
+        // The rule list goes in before the first load, so the page never reaches another host. No rule list, no page:
+        // without it an outside script could run in the app (review R-15).
+        func open(_ web: WKWebView, warm: Bool) {
+            installScripts(web.configuration.userContentController, coordinator: coordinator)
+            web.navigationDelegate = coordinator
+            web.uiDelegate = coordinator
+            coordinator.web = web
+            model.trace("web view \(warm ? "warm" : "new"); load \(request?.url?.absoluteString ?? "nothing")")
             if let request { web.load(request) }
         }
-        return web
+        if Self.compiled != nil, let (web, warm) = Self.take(bridge: bridge, model: model) {
+            open(web, warm: warm)
+            return web
+        }
+        // The rule list is not compiled yet (the first seconds after launch): a web view without a page until it is.
+        let holder = WKWebView(frame: .zero)
+        holder.backgroundColor = .white
+        holder.isOpaque = false
+        Self.withBlockList { list in
+            guard list != nil else { coordinator.parent.onEvent(.failed(URLError(.cannotLoadFromNetwork))); return }
+            model.trace("rules compiled late")
+            coordinator.parent.onEvent(.needsNewView)
+        }
+        return holder
     }
 
     func updateUIView(_ web: WKWebView, context: Context) {
@@ -196,6 +243,14 @@ struct SiteWebView: UIViewRepresentable {
     static func dismantleUIView(_ web: WKWebView, coordinator: Coordinator) {
         web.configuration.userContentController.removeAllScriptMessageHandlers()
         web.stopLoading()
+        web.navigationDelegate = nil
+        web.uiDelegate = nil
+        // Back to the spares when there is room, with a blank page of the site, so its process stays warm.
+        let bridge = coordinator.parent.bridge
+        guard web.configuration.urlSchemeHandler(forURLScheme: SiteURL.scheme) != nil, spare[bridge] == nil else { return }
+        web.configuration.userContentController.removeAllUserScripts()
+        blank(web)
+        spare[bridge] = web
     }
 
     /// Every host but the site is blocked, so the visit counter and any outside script never run in

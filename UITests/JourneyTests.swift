@@ -428,12 +428,12 @@ final class JourneyTests: XCTestCase {
         guard openFromLatest("The AI-Future Canon") else { return XCTFail("no Canon") }
         waitShown()
         let card = app.webViews.firstMatch.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
-        let link = app.webViews.firstMatch.links.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
+        let link = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
         var tapped = false
-        for _ in 0..<12 where !tapped {
+        for _ in 0..<30 where !tapped {
             if card.exists && card.isHittable { card.tap(); tapped = true }
             else if link.exists && link.isHittable { link.tap(); tapped = true }
-            else { app.webViews.firstMatch.swipeUp(velocity: .slow) }
+            else { app.webViews.firstMatch.swipeUp(velocity: .fast) }
         }
         sleep(2)
         shot("27-canon-card-open")
@@ -531,7 +531,7 @@ final class JourneyTests: XCTestCase {
             let from = app.webViews.firstMatch.links.matching(NSPredicate(format: "label CONTAINS %@", "From the essay")).firstMatch
             if from.waitForExistence(timeout: 5) {
                 from.tap()
-                let back = app.buttons["Back"].firstMatch.waitForExistence(timeout: 6)
+                let back = app.buttons["Back"].firstMatch.waitForExistence(timeout: 20)
                 sleep(2)
                 shot("31-essay-from-experiment")
                 line = "From the essay opened the essay: \(back)"

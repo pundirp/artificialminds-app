@@ -75,6 +75,7 @@ struct ExperimentScreen: View {
                                             if (err as NSError).domain == NSURLErrorDomain && (err as NSError).code == NSURLErrorCancelled { break }
                                             state = .failed; model.noteNetworkFailure(err)
                                         case .processGone: state = .failed   // never a white page (review R-01)
+                                        case .needsNewView: attempt += 1
                                         default: break
                                         }
                                     })

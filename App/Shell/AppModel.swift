@@ -133,7 +133,7 @@ final class AppModel {
 
         if let i = await sync.loadStored(starter: AppPaths.starterIndex) { apply(i) }
         // WebKit's page process and the rule list, ready before the first page is asked for (sitting 14).
-        SiteWebView.prewarm()
+        SiteWebView.prewarm(model: self)
         loadSearch()
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
         await refresh(force: true)
