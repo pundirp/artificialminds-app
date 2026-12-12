@@ -707,7 +707,7 @@ final class BlindB4Tests: BlindBBase {
         goTab("Latest"); sleep(2); shot("\(tag)-latest")
         goTab("Gallery"); sleep(2); shot("\(tag)-gallery")
         goTab("Experiments"); sleep(2); shot("\(tag)-experiments")
-        if openFromLatestTop("Your Order Is on the Truck") { _ = waitShown(); shot("\(tag)-reader"); tapContents(); shot("\(tag)-reader-contents-toggled"); back() }
+        if openFromLatestTop("Your Order Is on the Truck") { _ = waitShown(); shot("\(tag)-reader"); tapContents(); shot("\(tag)-reader-contents-toggled"); if !has("Back") { tapContents(); if !has("Back") { app.swipeDown(velocity: .fast); sleep(1) } }; back() }
         if app.buttons["Search"].exists { app.buttons["Search"].firstMatch.tap(); sleep(2); app.textFields["search-field"].typeText("lens"); sleep(2); shot("\(tag)-search"); key(Self.esc); sleep(1)
             if app.buttons["Done"].exists { app.buttons["Done"].firstMatch.tap(); sleep(1) } }
     }
@@ -772,6 +772,28 @@ final class BlindB4Tests: BlindBBase {
         goTab("Experiments"); sleep(1)
         let card = button(containing: "From the essay")
         if card.exists && card.isHittable { card.tap(); burst("tab-from-essay", [0.5, 3.0]); barState("tab-from-essay") }
+    }
+
+    func testR15bNarrow() {
+        setWindowed(true)
+        launch(); sleep(2)
+        for (i, wd) in [CGFloat(680), 520].enumerated() { resize(to: wd, "w\(Int(wd))"); narrowTour("w\(i)-\(Int(wd))") }
+        rotate(.landscapeLeft); sleep(2); resize(to: 600, "L-600"); narrowTour("L-600")
+        rotate(.portrait)
+        setWindowed(false)
+    }
+
+    func testR16Escape() {
+        launch()
+        goTab("Gallery"); sleep(2)
+        let t = app.buttons["gallery-today"].firstMatch
+        if t.exists { t.tap(); sleep(3); shot("viewer"); key(Self.esc); sleep(2); shot("viewer-after-esc"); note("viewer-esc", "viewer open after Esc: \(app.descendants(matching: .any)["viewer-close"].exists)") }
+        if app.descendants(matching: .any)["viewer-close"].exists { app.descendants(matching: .any)["viewer-close"].firstMatch.tap(); sleep(2) }
+        goTab("Experiments"); sleep(1)
+        if findAndTap("The Grammar Trap", swipes: 4) { sleep(5); key(Self.esc); sleep(2); shot("experiment-after-esc"); note("exp-esc", "Close after Esc: \(has("Close"))")
+            let sh = app.buttons["Share"].firstMatch
+            if sh.exists && sh.isHittable { sh.tap(); sleep(3); shot("experiment-share"); key(Self.esc); sleep(2); shot("experiment-share-esc") }
+        }
     }
 }
 

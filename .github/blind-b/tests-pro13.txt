@@ -1,8 +1,4 @@
 test00FullScreen
-testR07e1
-testR07e2
-testR07e3
-testR07e4
-testR07e5
-testR13ChromeAX3
-testR12ChromeXXXL
+testR16Escape
+testR14Audit
+testR04ReaderDefault

@@ -1,5 +1,4 @@
 test00FullScreen
-testR14Audit
-testR04ReaderDefault
-testR06ReaderAX3
-testR05ReaderXXXL
+testR15bNarrow
+testR16Escape
+testR07e2
