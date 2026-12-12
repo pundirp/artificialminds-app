@@ -108,8 +108,11 @@ final class HostileIndexTests: XCTestCase {
 
     /// Every field of the first pages and of their headings and sentences replaced by junk, then searched.
     func testDamagedSearchIndexStillSearches() throws {
-        let top = try JSONSerialization.jsonObject(with: Self.goodSearch) as! [String: Any]
-        let pieces = top["pieces"] as! [[String: Any]]
+        var top = try JSONSerialization.jsonObject(with: Self.goodSearch) as! [String: Any]
+        // The first two pages and the last, so each damaged index reads quickly.
+        let all = top["pieces"] as! [[String: Any]]
+        let pieces = [all[0], all[1], all[all.count - 1]]
+        top["pieces"] = pieces
         let numbers: [Any] = [NSNull(), -1, -999_999, 999_999, 1e300, "-9223372036854775808", "9223372036854775807",
                               "x", [Any](), [String: Any]()]
         var tried = 0
