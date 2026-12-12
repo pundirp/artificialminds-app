@@ -1,7 +1,6 @@
 test00FullScreen
-testR01Longest
-testR02SearchLanding
-testR03FeelLinks
-testR04ReaderDefault
-testR06ReaderAX3
-testR05ReaderXXXL
+testR08Viewer
+testR09ListsBars
+testR10SettingsSearch
+testR11Live
+testR07Experiments
