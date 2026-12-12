@@ -13,6 +13,12 @@ final class LinkRouterTests: XCTestCase {
                        .reader(pieceID: "2b", fragment: "ch2"))
         XCTAssertEqual(router.route(u("amsite://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html#ch2"), current: law),
                        .samePage(fragment: "ch2"))
+        // Review R-16, R-24: the open page with no fragment or "#" is nothing new; the site's 404 page goes Home.
+        XCTAssertEqual(router.route(u("amsite://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html"), current: law),
+                       .samePage(fragment: ""))
+        XCTAssertEqual(router.route(u("amsite://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html#"), current: law),
+                       .samePage(fragment: ""))
+        XCTAssertEqual(router.route(u("https://artificial-minds.org/404.html")), .home)
         XCTAssertEqual(router.route(u("https://artificial-minds.org/stillpoint/collection.html#eight-hundred-years-on-one-stone")),
                        .picture(id: "eight-hundred-years-on-one-stone"))
         XCTAssertEqual(router.route(u("https://artificial-minds.org/stillpoint/collection.html")), .gallery)

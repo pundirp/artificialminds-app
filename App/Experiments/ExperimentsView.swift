@@ -61,14 +61,20 @@ struct ExperimentScreen: View {
             Group {
                 if let piece {
                     // The reader's states (tester C-02, B-23): a spinner after 2.5 s, "This did not load." with Try
-                    // again on a failure or after 40 s; never a blank page for good.
+                    // again on a failure or after 15 s; never a blank page for good.
                     ZStack {
                         SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
                                     textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                                     onEvent: { e in
                                         switch e {
-                                        case .loaded: state = .shown
-                                        case .failed: state = .failed; model.noteNetworkFailure()
+                                        case .loaded:
+                                            if state != .shown { model.trace("state: shown") }
+                                            state = .shown
+                                        case .failed(let err):
+                                            // A load stopped by Close is not a failure (review R-04).
+                                            if (err as NSError).domain == NSURLErrorDomain && (err as NSError).code == NSURLErrorCancelled { break }
+                                            state = .failed; model.noteNetworkFailure(err)
+                                        case .processGone: state = .failed   // never a white page (review R-01)
                                         default: break
                                         }
                                     })
@@ -83,24 +89,32 @@ struct ExperimentScreen: View {
                             }
                         default: EmptyView()
                         }
+                        if AppModel.tracing {
+                            Text(model.readerTrace.joined(separator: "\n")).font(.system(size: 1)).opacity(0.01)
+                                .allowsHitTesting(false).accessibilityIdentifier("experiment-trace")
+                        }
                     }
+                    .onAppear { model.traceOpen("experiment \(piece.id)") }
                     .task(id: attempt) {
                         try? await Task.sleep(for: .seconds(FetchPolicy.slowAfter))
+                        guard !Task.isCancelled else { return }   // Try again or Close (review R-04)
                         if state == .waiting { state = .slow }
-                        try? await Task.sleep(for: .seconds(40 - FetchPolicy.slowAfter))
-                        if state != .shown { state = .failed; model.noteNetworkFailure() }
+                        try? await Task.sleep(for: .seconds(FetchPolicy.giveUpAfter - FetchPolicy.slowAfter))
+                        guard !Task.isCancelled else { return }
+                        if state != .shown { state = .failed; model.noteNetworkFailure(URLError(.timedOut)) }
                     }
                 } else {
                     Text(Words.pageWithdrawn).font(Theme.serif(19))
                 }
             }
             .sheet(item: $shareTarget) { t in
-                ShareSheet(url: t.url, title: t.title, image: t.image).presentationDetents([.medium, .large])
+                ShareSheet(url: t.url, title: t.title, image: t.image, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
             }
             .navigationTitle(piece?.title ?? Words.experiment)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { Button(Words.close) { dismiss() } }
+                // Escape closes, as in the reader (review R-22, tester B-19).
+                ToolbarItem(placement: .topBarLeading) { Button(Words.close) { dismiss() }.keyboardShortcut(.cancelAction) }
                 ToolbarItem(placement: .topBarTrailing) {
                     if let piece {
                         Button { Task { shareTarget = await ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) } }

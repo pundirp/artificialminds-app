@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Bundles every page the app opens (each live essay and experiment, About and Privacy) with the files it loads
+(pictures at every srcset size, style sheets and the fonts they name) into Pages/, so the first open of any
+piece is drawn from the app itself, with no wait on the network (sitting 14: The Mirror Search and 6b took 8 to 9 s
+on a first open; testers A14, B-23, C-02). The app serves these files read-only from its bundle (Fetcher's bundle
+tier); they are never copied into the store, so the keep loop cannot drop them and they cost no space twice.
+
+Also sets each piece's `hash` and `bytes` in Starter/app.json to the bundled page's bytes: the app serves a bundled
+page only when its hash is the one the index gives.
+
+Source: a local copy of the website (default /home/claude/web2/site-new, which must be synced with the live site),
+else the live site. Usage (from the repository root): tools/bundle-pages.py [site folder]
+Writes Pages/manifest.json: {"made": ..., "pages": {"<address>": {"name": "<file>", "hash": "<sha256>"}}}
+"""
+import hashlib, json, os, re, shutil, sys, urllib.parse, urllib.request
+
+SITE = "https://artificial-minds.org/"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/web2/site-new"
+OUT = "Pages"
+EXTRA = [SITE + "about/about.html", SITE + "privacy/privacy.html"]
+
+def get(url):
+    path = urllib.parse.unquote(urllib.parse.urlparse(url).path).lstrip("/")
+    local = os.path.join(SRC, path)
+    if os.path.isfile(local):
+        return open(local, "rb").read()
+    req = urllib.request.Request(url.replace(" ", "%20"), headers={"User-Agent": "artificial-minds-app-bundle"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        print("from the live site:", url, file=sys.stderr)
+        return r.read()
+
+def ext_of(url):
+    return os.path.splitext(urllib.parse.urlparse(url).path)[1].lower() or ".html"
+
+def clean(u):
+    return u.split("#")[0]
+
+shutil.rmtree(OUT, ignore_errors=True)
+os.makedirs(OUT)
+pages = {}
+
+def keep(address, data):
+    name = hashlib.sha256(address.encode()).hexdigest()[:20] + ext_of(address)
+    open(os.path.join(OUT, name), "wb").write(data)
+    pages[address] = {"name": name, "hash": hashlib.sha256(data).hexdigest()}
+
+def page_files(page, html):
+    urls = set()
+    for m in re.finditer(r'\s(?:src|data-full|data-layers|data-src|poster)\s*=\s*"([^"]+)"', html):
+        urls.add(m.group(1))
+    for m in re.finditer(r'srcset\s*=\s*"([^"]+)"', html):
+        urls.update(c.strip().split()[0] for c in m.group(1).split(",") if c.strip())
+    for m in re.finditer(r'<link\b[^>]*>', html):
+        tag = m.group(0)
+        if re.search(r'rel="(stylesheet|preload|icon)"', tag):
+            h = re.search(r'href="([^"]+)"', tag)
+            if h: urls.add(h.group(1))
+    for m in re.finditer(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', html):   # inline styles
+        urls.add(m.group(1))
+    out = []
+    for u in urls:
+        if u.startswith("data:") or u.startswith("#"): continue
+        a = clean(urllib.parse.urljoin(page, u))
+        if a.startswith(SITE) and "zgo" not in a: out.append(a)
+    return sorted(set(out))
+
+index = json.load(open("Starter/app.json"))
+todo = [p["url"] for p in index["pieces"]
+        if p.get("status", "live") == "live" and p.get("kind") in ("essay", "experiment")] + EXTRA
+missing = []
+for page in todo:
+    data = get(page)
+    keep(page, data)
+    for a in page_files(page, data.decode("utf-8", "replace")):
+        if a in pages: continue
+        try:
+            d = get(a)
+        except Exception as e:
+            missing.append(a); continue
+        keep(a, d)
+        if a.endswith(".css"):
+            for f in re.findall(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', d.decode("utf-8", "replace")):
+                if f.startswith("data:"): continue
+                fa = clean(urllib.parse.urljoin(a, f))
+                if fa.startswith(SITE) and fa not in pages:
+                    try: keep(fa, get(fa))
+                    except Exception: missing.append(fa)
+
+# The index's hash and size of each page are the bundled bytes'.
+n = 0
+for p in index["pieces"]:
+    b = pages.get(p["url"])
+    if b:
+        p["hash"] = b["hash"]; p["bytes"] = os.path.getsize(os.path.join(OUT, b["name"])); n += 1
+json.dump(index, open("Starter/app.json", "w"), ensure_ascii=False, indent=1)
+
+json.dump({"made": "tools/bundle-pages.py from " + ("the site copy" if os.path.isdir(SRC) else "the live site"),
+           "pages": pages}, open(os.path.join(OUT, "manifest.json"), "w"), indent=0, sort_keys=True)
+total = sum(os.path.getsize(os.path.join(OUT, v["name"])) for v in pages.values())
+print(len(pages), "files,", round(total / 1e6, 1), "MB;", len(todo), "pages;", n, "index hashes set")
+for m in sorted(set(missing)): print("not found:", m, file=sys.stderr)

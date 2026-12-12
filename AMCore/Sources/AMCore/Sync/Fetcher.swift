@@ -7,8 +7,10 @@ public enum Provenance: Sendable, Equatable {
     /// Fetched, but its hash did not match the index even after the cache-busting retry. Served
     /// and kept under its real hash; the next index settles it.
     case networkMismatch(real: String)
-    /// The network failed and an older kept copy (by address) was served.
+    /// An older kept copy (by address) was served: the network failed, or it is asked behind the copy.
     case staleStore
+    /// The app's own bundled copy (Pages/).
+    case bundle
 }
 
 public struct Fetched: Sendable {
@@ -18,15 +20,47 @@ public struct Fetched: Sendable {
     public var provenance: Provenance
 }
 
+/// A file the app carries in its own bundle (Pages/, tools/bundle-pages.py): where it is and its hash.
+public struct BundledFile: Sendable, Equatable {
+    public var file: URL
+    public var hash: String
+    public init(file: URL, hash: String) { self.file = file; self.hash = hash }
+
+    /// Reads `manifest.json` in a bundled folder: {"pages": {"<address>": {"name": ..., "hash": ...}}}, by address key.
+    public static func manifest(in folder: URL) -> [String: BundledFile] {
+        guard let d = try? Data(contentsOf: folder.appendingPathComponent("manifest.json")),
+              let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let pages = o["pages"] as? [String: [String: String]] else { return [:] }
+        var out: [String: BundledFile] = [:]
+        for (address, v) in pages {
+            guard let u = URL(string: address), let name = v["name"], let h = v["hash"] else { continue }
+            out[SiteURL.key(u)] = BundledFile(file: folder.appendingPathComponent(name), hash: h)
+        }
+        return out
+    }
+}
+
 /// The device's copy first; the network only for what is missing (technical design, section 3).
 public actor Fetcher {
     let client: HTTPClient
     let store: FileStore
     var ledger: Ledger
     let ledgerURL: URL?
+    /// Pages and their files carried in the app (read-only; never copied into the store, never dropped).
+    let bundle: [String: BundledFile]
+    /// When each address was last asked of the network behind a copy served at once, so it is asked at most every
+    /// 10 minutes.
+    var revalidated: [String: Date] = [:]
 
-    public init(client: HTTPClient, store: FileStore, ledger: Ledger = Ledger(), ledgerURL: URL? = nil) {
-        self.client = client; self.store = store; self.ledger = ledger; self.ledgerURL = ledgerURL
+    public init(client: HTTPClient, store: FileStore, ledger: Ledger = Ledger(), ledgerURL: URL? = nil,
+                bundle: [String: BundledFile] = [:]) {
+        self.client = client; self.store = store; self.ledger = ledger; self.ledgerURL = ledgerURL; self.bundle = bundle
+    }
+
+    /// True when the app carries this file as the index wants it (the keep loop need not fetch it).
+    public nonisolated func carries(_ url: URL, hash: String?) -> Bool {
+        guard let b = bundle[SiteURL.key(url)] else { return false }
+        return hash == nil || b.hash == hash
     }
 
     public func currentLedger() -> Ledger { ledger }
@@ -70,11 +104,44 @@ public actor Fetcher {
         if let h = expected, let d = store.data(h) {
             return Fetched(data: d, hash: h, mimeType: mime, provenance: .store)
         }
+        // The app's own copy, when it is the one the index wants (or the index names no hash): at once, with no
+        // network (sitting 14: a first open waited 8 to 9 s on the network).
+        if let b = bundle[key], expected == nil || expected == b.hash, let d = try? Data(contentsOf: b.file) {
+            return Fetched(data: d, hash: b.hash, mimeType: mime, provenance: .bundle)
+        }
         // Not listed with a hash: a copy kept by address answers at once; it is refreshed when the
         // index lists the file or the page that loads it changes.
         if expected == nil, let h = ledger.files[key], let d = store.data(h) {
             return Fetched(data: d, hash: h, mimeType: mime, provenance: .store)
         }
+        // Listed with a hash the device lacks, but an earlier copy is kept (or carried): that copy answers at once,
+        // and the network is asked behind it, so the next open has the newer one (sitting 14: never a blank page
+        // for seconds while a page that is already here is fetched again).
+        if expected != nil {
+            let kept: (Data, String)? = {
+                if let h = ledger.files[key], let d = store.data(h) { return (d, h) }
+                if let b = bundle[key], let d = try? Data(contentsOf: b.file) { return (d, b.hash) }
+                return nil
+            }()
+            if let (d, h) = kept {
+                revalidate(url, expected: expected)
+                return Fetched(data: d, hash: h, mimeType: mime, provenance: .staleStore)
+            }
+        }
+        do {
+            return try await fetchAndKeep(url, expected: expected)
+        } catch let e as NetError {
+            if let h = ledger.files[key], let d = store.data(h) {
+                return Fetched(data: d, hash: h, mimeType: mime, provenance: .staleStore)
+            }
+            throw e
+        }
+    }
+
+    /// The network's copy, checked against the index's hash (one cache-busting retry), kept under its real hash.
+    func fetchAndKeep(_ url: URL, expected: String?) async throws -> Fetched {
+        let key = SiteURL.key(url)
+        let mime = MIME.type(for: url)
         do {
             var data = try await get(url)
             var real = SHA256Hex.hash(data)
@@ -96,12 +163,15 @@ public actor Fetcher {
                 if let found { l.assets[key] = found }
             }
             return Fetched(data: data, hash: real, mimeType: mime, provenance: provenance)
-        } catch let e as NetError {
-            if let h = ledger.files[key], let d = store.data(h) {
-                return Fetched(data: d, hash: h, mimeType: mime, provenance: .staleStore)
-            }
-            throw e
         }
+    }
+
+    /// Fetches the file behind a copy already served, at most every 10 minutes per address; failures are quiet.
+    func revalidate(_ url: URL, expected: String?) {
+        let key = SiteURL.key(url)
+        if let t = revalidated[key], Date().timeIntervalSince(t) < FetchPolicy.indexInterval { return }
+        revalidated[key] = Date()
+        Task { _ = try? await self.fetchAndKeep(url, expected: expected) }
     }
 
     /// One GET with one retry. A 404 or 410 is not retried.

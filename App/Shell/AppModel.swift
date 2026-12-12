@@ -28,6 +28,13 @@ final class AppModel {
     var readerPath: [ReaderTarget] = []
     var presentedPicture: PictureTarget?
     var presentedExperiment: ExperimentTarget?
+    /// An experiment or picture opened from a link inside the reader: presented over the reader, so Close returns to
+    /// the essay (review R-02: one presenter at the root could not show a second screen over the first).
+    var readerExperiment: ExperimentTarget?
+    var readerPicture: PictureTarget?
+    /// An address that arrived before the index was loaded (a cold start from a link, the widget or Spotlight):
+    /// opened once the index is in (review R-03, S-01).
+    @ObservationIgnored private var pendingURL: URL?
     var showSearch = false
     var showSettings = false
     var searchQuery = ""
@@ -40,11 +47,23 @@ final class AppModel {
     /// UI tests only (launch argument `-uiTesting`): what the reader's web view did, shown in a
     /// hidden label the tests read, because CI has no other window into WebKit (sitting 2).
     static let uiTesting = TestSwitch.uiTesting
+    /// The trace is on under -uiTesting, and under -uiTestingTrace alone (the app with its motions running).
+    static let tracing = TestSwitch.uiTesting || TestSwitch.trace
     private(set) var readerTrace: [String] = []
+    /// When the last reader or experiment was asked for: every trace line carries the milliseconds since then.
+    @ObservationIgnored private var traceZero = Date.distantPast
     func trace(_ line: String) {
-        guard Self.uiTesting else { return }
-        readerTrace.append(line)
-        if readerTrace.count > 40 { readerTrace.removeFirst(readerTrace.count - 40) }
+        guard Self.tracing else { return }
+        readerTrace.append((traceZero == .distantPast ? "" : "[\(Int(Date().timeIntervalSince(traceZero) * 1000)) ms] ") + line)
+        if readerTrace.count > 60 { readerTrace.removeFirst(readerTrace.count - 60) }
+    }
+    /// A reader or experiment was asked for (the tap): the trace's clock starts again.
+    func traceOpen(_ what: String) {
+        guard Self.tracing else { return }
+        // Asked for once by the tap's route and again when the screen appears: the first one counts.
+        if Date().timeIntervalSince(traceZero) < 1.5 { return }
+        traceZero = Date()
+        trace("open \(what)")
     }
 
     // Reading: the Aa step, 1.0 to 2.0 in steps of 0.05, kept in the app's own defaults
@@ -78,7 +97,8 @@ final class AppModel {
         let s = try? FileStore(root: AppPaths.store)
         client = c
         store = s
-        fetcher = s.map { Fetcher(client: c, store: $0, ledger: Ledger.load(from: AppPaths.ledger), ledgerURL: AppPaths.ledger) }
+        fetcher = s.map { Fetcher(client: c, store: $0, ledger: Ledger.load(from: AppPaths.ledger), ledgerURL: AppPaths.ledger,
+                                  bundle: AppPaths.bundledPages) }
         sync = IndexSync(client: c, folder: AppPaths.index)
         if let d = try? Data(contentsOf: AppPaths.places), let p = try? JSONDecoder().decode(PlaceBook.self, from: d) {
             places = p
@@ -112,6 +132,8 @@ final class AppModel {
         monitor.start(queue: DispatchQueue(label: "am.path"))
 
         if let i = await sync.loadStored(starter: AppPaths.starterIndex) { apply(i) }
+        // WebKit's page process and the rule list, ready before the first page is asked for (sitting 14).
+        SiteWebView.prewarm()
         loadSearch()
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
         await refresh(force: true)
@@ -122,22 +144,53 @@ final class AppModel {
     /// portal: tester C-08). The app then counts as offline, so the offline line shows, and asks the site every 5 s
     /// until it answers.
     @ObservationIgnored private var probing = false
-    func noteNetworkFailure() {
+    func noteNetworkFailure(_ error: Error? = nil) {
         guard !TestSwitch.offline, !probing else { return }
+        // Only a failure of the connection counts: not a 404, not a load the reader cancelled (review R-04).
+        if let error, !Self.isConnectionFailure(error) { return }
         online = false
         probing = true
+        probedOffline = true
         Task { @MainActor in
             defer { probing = false }
-            for _ in 0..<120 {
-                let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("favicon-brain.ico")))
-                if let r, r.status < 500 { online = true; await refresh(force: false); return }
-                try? await Task.sleep(for: .seconds(5))
+            // Asked again with a growing pause (5 s to a minute) for as long as it takes, not given up after ten
+            // minutes (review R-10). Online only when the site's own icon comes back: a captive portal's login page
+            // answers 200 too.
+            var pause = 5.0
+            while !Task.isCancelled {
+                if let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("favicon-brain.ico"))),
+                   r.status == 200, (r.headers["content-type"] ?? "").contains("icon") || (r.headers["content-type"] ?? "").hasPrefix("image/") {
+                    online = true; probedOffline = false
+                    await refresh(force: false)
+                    return
+                }
+                try? await Task.sleep(for: .seconds(pause))
+                pause = min(60, pause * 1.5)
             }
         }
+    }
+    /// Marked offline by the probe, not by the system's path: the probe starts again when the app comes back.
+    @ObservationIgnored private var probedOffline = false
+
+    static func isConnectionFailure(_ error: Error) -> Bool {
+        if let n = error as? NetError {
+            switch n { case .offline, .timeout: return true; default: return false }
+        }
+        if let u = error as? URLError {
+            switch u.code {
+            case .cancelled, .fileDoesNotExist, .badURL, .unsupportedURL, .resourceUnavailable: return false
+            default: return true
+            }
+        }
+        let ns = error as NSError
+        if ns.domain == NSURLErrorDomain { return ns.code != NSURLErrorCancelled }
+        if ns.domain == "WebKitErrorDomain" { return false }   // a navigation WebKit stopped (frame load interrupted)
+        return true
     }
 
     func refresh(force: Bool) async {
         guard !TestSwitch.offline else { return }
+        if probedOffline && !probing { noteNetworkFailure() }   // back in the app: ask the site again (review R-10)
         let outcome = await sync.refresh(force: force)
         switch outcome {
         case .updated:
@@ -162,19 +215,21 @@ final class AppModel {
         index = i
         places.reconcile(router: LinkRouter(index: i))
         var report: (@Sendable (String) -> Void)?
-        if Self.uiTesting {
+        if Self.tracing {
             report = { line in
                 Task { @MainActor [weak self] () -> Void in self?.trace(line) }
                 return
             }
         }
         spotlight.update(old: old, new: i, report: report)
+        if let u = pendingURL { pendingURL = nil; open(u) }
         WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func loadSearch() {
-        let kept = try? Data(contentsOf: AppPaths.index.appendingPathComponent("search-index.json"))
-        if let d = kept ?? AppPaths.starterSearch, let s = try? SearchIndex.decode(d) { search = SearchEngine(index: s) }
+        // A kept file that no longer reads falls back to the bundled one (review R-09).
+        let kept = (try? Data(contentsOf: AppPaths.index.appendingPathComponent("search-index.json"))).flatMap { try? SearchIndex.decode($0) }
+        if let s = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) { search = SearchEngine(index: s) }
     }
 
     private func refreshSearchIndex() async {
@@ -207,7 +262,8 @@ final class AppModel {
                 let p = OfflinePolicy.plan(index: index, ledger: ledger, stored: store.allHashes(),
                                            alwaysExtra: alwaysExtra, lowData: lowData, online: online)
                 plan = p
-                let todo = p.prefetch.filter { tried.insert(SiteURL.key($0.url)).inserted }
+                // What the app carries (Pages/) is never fetched (sitting 14).
+                let todo = p.prefetch.filter { !fetcher.carries($0.url, hash: $0.hash) && tried.insert(SiteURL.key($0.url)).inserted }
                 if todo.isEmpty { break }
                 await MainActor.run { self.keepProgress = (0, todo.count) }
                 for (i, w) in todo.enumerated() {
@@ -248,25 +304,91 @@ final class AppModel {
     // MARK: Going places
 
     func open(_ url: URL) {
-        guard let router else { return }
+        guard let router else { pendingURL = url; return }
         go(router.route(url))
     }
 
     func go(_ route: Route) {
+        // Where Back returns from the reader (search, Settings) holds only for a route that opens the reader; any
+        // other route forgets it, so a later essay's Back does not open Search out of nowhere (review R-05).
         switch route {
-        case .home: tab = .home; readerPath = []
-        case .latest: tab = .latest
-        case .gallery: tab = .gallery; readerPath = []
-        case .experiments: tab = .experiments
-        case .search(let q): searchQuery = q ?? ""; showSearch = true
-        case .reader(let id, let fragment): readerPath.append(ReaderTarget(pieceID: id, url: nil, fragment: fragment))
-        case .sitePage(let url): readerPath.append(ReaderTarget(pieceID: nil, url: url, fragment: nil))
-        case .experiment(let id): presentedExperiment = ExperimentTarget(pieceID: id)
-        case .picture(let id): presentedPicture = PictureTarget(pictureID: id)
-        case .withdrawn(let title): readerPath.append(ReaderTarget(pieceID: nil, url: nil, fragment: nil, withdrawn: true, withdrawnTitle: title))
+        case .reader, .sitePage, .withdrawn: break
+        default: readerReturn = .none
+        }
+        switch route {
+        case .home: closeCovers(); tab = .home
+        case .latest: closeCovers(); tab = .latest
+        case .gallery: closeCovers(); tab = .gallery
+        case .experiments: closeCovers(); tab = .experiments
+        case .search(let q):
+            searchQuery = q ?? ""
+            if coverUp { closeCovers(); later { self.showSearch = true } } else { showSearch = true }
+        case .reader(let id, let fragment):
+            traceOpen("reader \(id)")
+            pushReader(ReaderTarget(pieceID: id, url: nil, fragment: fragment))
+        case .sitePage(let url):
+            // The text link stays with the page (About, Privacy: review R-11).
+            var bare = URLComponents(url: url, resolvingAgainstBaseURL: false)
+            let fragment = bare?.percentEncodedFragment
+            bare?.fragment = nil
+            pushReader(ReaderTarget(pieceID: nil, url: bare?.url ?? url, fragment: fragment))
+        case .withdrawn(let title):
+            pushReader(ReaderTarget(pieceID: nil, url: nil, fragment: nil, withdrawn: true, withdrawnTitle: title))
+        case .experiment(let id):
+            traceOpen("experiment \(id)")
+            let x = ExperimentTarget(pieceID: id)
+            if !readerPath.isEmpty {
+                // Over the reader, so Close returns to the essay (review R-02: "The Mirror Search" in essay 2a).
+                if readerExperiment != nil || readerPicture != nil { readerExperiment = nil; readerPicture = nil; later { self.readerExperiment = x } }
+                else { readerExperiment = x }
+            } else if presentedExperiment != nil || presentedPicture != nil {
+                presentedExperiment = nil; presentedPicture = nil
+                later { self.presentedExperiment = x }
+            } else { presentedExperiment = x }
+        case .picture(let id):
+            let p = PictureTarget(pictureID: id)
+            if !readerPath.isEmpty {
+                if readerExperiment != nil { readerExperiment = nil; later { self.readerPicture = p } } else { readerPicture = p }
+            } else if presentedExperiment != nil {
+                presentedExperiment = nil
+                later { self.presentedPicture = p }
+            } else { presentedPicture = p }
         case .samePage: break
         case .outside(let url): UIApplication.shared.open(url)
         case .ignore: break
+        }
+    }
+
+    /// The reader, its experiment or picture, and an experiment or picture shown on their own.
+    private var coverUp: Bool { !readerPath.isEmpty || presentedExperiment != nil || presentedPicture != nil }
+
+    private func closeCovers() {
+        readerExperiment = nil; readerPicture = nil
+        presentedExperiment = nil; presentedPicture = nil
+        readerPath = []
+    }
+
+    /// After a cover has gone: SwiftUI presents one screen at a time from a view (review R-02).
+    private func later(_ f: @escaping @MainActor () -> Void) {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(450))
+            f()
+        }
+    }
+
+    /// Opens a page in the reader from wherever the reader's link came. From an experiment or picture shown over the
+    /// reader, the link to the essay under it ("From the essay …") just closes it; another page closes it, then opens.
+    private func pushReader(_ t: ReaderTarget) {
+        if readerExperiment != nil || readerPicture != nil {
+            let under = readerPath.last?.pieceID
+            readerExperiment = nil; readerPicture = nil
+            if t.pieceID != nil, t.pieceID == under, t.fragment == nil || t.fragment?.hasPrefix("experiments") == true { return }
+            later { self.readerPath.append(t) }
+        } else if presentedExperiment != nil || presentedPicture != nil {
+            presentedExperiment = nil; presentedPicture = nil
+            later { self.readerPath.append(t) }
+        } else {
+            readerPath.append(t)
         }
     }
 

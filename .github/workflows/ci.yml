@@ -44,7 +44,7 @@ jobs:
     # simulator: sharing build products between jobs is fragile, and the build is about 6 of the 40 minutes.
     name: App on ${{ matrix.device }}
     runs-on: xcode-27
-    timeout-minutes: 75
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
@@ -109,7 +109,7 @@ jobs:
 
       - name: Test
         if: steps.sim.outputs.id != ''
-        timeout-minutes: 55     # a hang fails this step alone; the screenshots are still exported
+        timeout-minutes: 72     # a hang fails this step alone; the screenshots are still exported
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}     # the UI tests name their screenshots by it
         run: |

@@ -44,6 +44,13 @@ enum AppPaths {
         }
     }
 
+    /// Every page the app opens and the files it loads, carried in the app (Pages/, tools/bundle-pages.py),
+    /// served read-only from the bundle (sitting 14). None under the first-launch test switch.
+    static var bundledPages: [String: BundledFile] {
+        guard !firstLaunch, let dir = Bundle.main.url(forResource: "Pages", withExtension: nil) else { return [:] }
+        return BundledFile.manifest(in: dir)
+    }
+
     /// Home's pictures, framing and title lines until the index carries them (tools/home-art.py).
     static var homeArt: HomeArt {
         Bundle.main.url(forResource: "home-art", withExtension: "json", subdirectory: "Starter")

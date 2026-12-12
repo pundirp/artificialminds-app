@@ -13,6 +13,8 @@ enum BridgeEvent {
     case navigate(Route)
     case loaded
     case failed(Error)
+    /// WebKit's page process died three times in a row: start the screen again.
+    case processGone
     /// Where the page set its title and lead picture, in page points (reader.js, on load).
     case head(title: CGRect?, picture: CGRect?)
 }
@@ -39,15 +41,34 @@ struct SiteWebView: UIViewRepresentable {
     var onEvent: (BridgeEvent) -> Void
 
     static let world = WKContentWorld.world(name: "am")
+    /// One private (nothing written to disk) data store for every page, so WebKit's processes are started once
+    /// and kept warm, not started again for each page (sitting 14).
+    @MainActor static let dataStore = WKWebsiteDataStore.nonPersistent()
+    @MainActor private static var warm: WKWebView?
+    #if DEBUG
+    @MainActor static var killed = false
+    #endif
+
+    /// Starts WebKit's page process and compiles the rule list at launch, before any page is asked for (sitting 14:
+    /// a first open waited on both).
+    @MainActor static func prewarm() {
+        withBlockList { _ in }
+        guard warm == nil else { return }
+        let c = WKWebViewConfiguration()
+        c.websiteDataStore = dataStore
+        let w = WKWebView(frame: CGRect(x: 0, y: 0, width: 1, height: 1), configuration: c)
+        w.loadHTMLString("<!doctype html><title></title>", baseURL: nil)
+        warm = w
+    }
 
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = .nonPersistent()
+        config.websiteDataStore = Self.dataStore
         if let fetcher = model.fetcher {
             let handler = SiteSchemeHandler(fetcher: fetcher, index: model.index)
-            if AppModel.uiTesting { handler.log = { [model] in model.trace($0) } }
+            if AppModel.tracing { handler.log = { [model] in model.trace($0) } }
             config.setURLSchemeHandler(handler, forURLScheme: SiteURL.scheme)
         }
         config.allowsInlineMediaPlayback = true
@@ -77,12 +98,15 @@ struct SiteWebView: UIViewRepresentable {
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }),
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
                 let fn = String(js[a.upperBound..<b.lowerBound])
-                let css = ".runhead[data-am-moved], nav.topnav[data-am-moved], p.backnav[data-am-moved] { display: none !important; } "
+                let css = ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
                     + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
                     + ".am-belongs a { color: inherit; text-decoration: none; }"
                 // The reader's text size, as the reader sets it: the root font size times the factor (sweep D-F11).
                 let size = "var r=document.documentElement;r.style.fontSize='';r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)*\(min(textFactor, 1.35)))+'px';"
-                let src = "(function(){" + fn + "\nvar s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);tidyTop();" + (textFactor > 1.001 ? size : "") + "})();"
+                // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
+                let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
+                controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
+                let src = "(function(){" + fn + "\ntidyTop();" + (textFactor > 1.001 ? size : "") + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
@@ -107,9 +131,13 @@ struct SiteWebView: UIViewRepresentable {
         }
         // The rule list goes in before the first load, so the page never reaches another host.
         let model = self.model
+        let coordinator = context.coordinator
+        model.trace("web view made")
         Self.withBlockList { list in
             model.trace("rules \(list == nil ? "none" : "on"); load \(request?.url?.absoluteString ?? "nothing")")
-            if let list { controller.add(list) }
+            // No rule list, no page: without it an outside script could run in the app (review R-15).
+            guard let list else { coordinator.parent.onEvent(.failed(URLError(.cannotLoadFromNetwork))); return }
+            controller.add(list)
             if let request { web.load(request) }
         }
         return web
@@ -126,9 +154,13 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.sentTop = insets.top
             context.coordinator.send(["type": "insets", "top": insets.top, "bottom": insets.bottom, "side": 0])
         }
-        if let jump, jump.token != context.coordinator.jumpToken {
+        // A Contents tap before the page is ready waits for it (review R-18).
+        if let jump, jump.token != context.coordinator.jumpToken, context.coordinator.isReady {
             context.coordinator.jumpToken = jump.token
             context.coordinator.send(["type": "goto", "steps": [["kind": "heading", "id": jump.id]], "tint": true])
+            // A long jump on a large screen could leave the reading area unpainted for seconds (tester B-03, iPad
+            // Pro 13): nudge WebKit to draw where the page now is.
+            context.coordinator.nudge(after: [0.15, 0.6])
         }
     }
 
@@ -205,6 +237,10 @@ struct SiteWebView: UIViewRepresentable {
         var jumpToken = 0
         var sentTop: CGFloat = -1
         var reloads = 0
+        /// reader.js said "ready": a jump can be sent.
+        var isReady = false
+        /// A head whose top did not match the bar: the insets are sent again once, then the head is taken (review R-13).
+        var insetsResent = false
 
         init(parent: SiteWebView) { self.parent = parent }
 
@@ -223,6 +259,7 @@ struct SiteWebView: UIViewRepresentable {
             if type != "place" && type != "layout" { parent.model.trace("bridge \(type)") }
             switch type {
             case "ready":
+                isReady = true
                 let heads = (body["headings"] as? [[String: Any]] ?? []).compactMap { h -> (String, String, Int)? in
                     guard let id = h["id"] as? String, let t = h["text"] as? String else { return nil }
                     return (id, t, h["level"] as? Int ?? 2)
@@ -235,6 +272,24 @@ struct SiteWebView: UIViewRepresentable {
                       "assistive": UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning,
                       "platform": "ios"])
                 restore()
+                // A jump asked for while the page was loading (review R-18).
+                if let jump = parent.jump, jump.token != jumpToken {
+                    jumpToken = jump.token
+                    send(["type": "goto", "steps": [["kind": "heading", "id": jump.id]], "tint": true])
+                }
+                #if DEBUG
+                // UI tests only: WebKit's page process killed once, 2 s after the page is ready, as iOS does to an app
+                // in the background (review R-01).
+                if TestSwitch.killWebOnce && !SiteWebView.killed, let web {
+                    SiteWebView.killed = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak web] in
+                        guard let web else { return }
+                        self.parent.model.trace("killing the page process")
+                        let sel = NSSelectorFromString("_killWebContentProcess")
+                        if web.responds(to: sel) { _ = web.perform(sel) }
+                    }
+                }
+                #endif
             case "place":
                 guard let piece = parent.piece, let key = body["key"] as? String else { return }
                 let place = ReadingPlace(url: SiteURL.key(piece.url), pageHash: piece.hash, key: key,
@@ -268,7 +323,8 @@ struct SiteWebView: UIViewRepresentable {
                 }
                 // A head measured before the bars' inset reached the page (the Duo: top 0, then 24) is not the page's
                 // final place: wait for the one reader.js sends once the inset is in (sitting 10).
-                if let t = body["top"] as? Double, abs(t - Double(parent.insets.top)) > 0.5 {
+                if let t = body["top"] as? Double, abs(t - Double(parent.insets.top)) > 0.5, !insetsResent {
+                    insetsResent = true
                     parent.model.trace("head skipped: page top \(Int(t)), bar \(Int(parent.insets.top))")
                     if sentTop != parent.insets.top || abs(Double(sentTop) - t) > 0.5 {
                         sentTop = parent.insets.top
@@ -287,7 +343,7 @@ struct SiteWebView: UIViewRepresentable {
         }
 
         func restore() {
-            guard let piece = parent.piece else { return }
+            // About and Privacy have no piece, but a search landing on them is found as on any page (review R-11).
             if let f = parent.fragment, let r = f.range(of: ":~:text=") {
                 // The website's text link: "[prefix-,]start[,end][,-suffix]", each part percent-encoded (search.js
                 // rule 11). The words to find are the start; an element id before ":~:" is not needed.
@@ -311,7 +367,7 @@ struct SiteWebView: UIViewRepresentable {
                 send(["type": "find", "words": words, "prefix": prefixCount])
                 return
             }
-            guard parent.fragment == nil, let place = parent.model.places.place(for: piece.url) else { return }
+            guard let piece = parent.piece, parent.fragment == nil, let place = parent.model.places.place(for: piece.url) else { return }
             let steps: [[String: Any]] = RestoreStep.ladder(for: place, currentPageHash: piece.hash).map { s in
                 switch s {
                 case .path(let p, let f): return ["kind": "path", "path": p, "fraction": f]
@@ -333,13 +389,18 @@ struct SiteWebView: UIViewRepresentable {
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
             guard let url = action.request.url else { return .cancel }
             parent.model.trace("decide \(action.navigationType.rawValue) main=\(action.targetFrame?.isMainFrame ?? false) \(url.absoluteString.prefix(120))")
-            // The first load and the page's own sub-frames of the site load normally.
-            if action.navigationType == .other || action.targetFrame?.isMainFrame == false {
+            // The first load, the page's own sub-frames, and a reload of the page (after WebKit's process died: review
+            // R-01; was routed as a link, cancelled, and a second copy of the page pushed) load normally.
+            if action.navigationType == .other || action.navigationType == .reload || action.navigationType == .backForward
+                || action.targetFrame?.isMainFrame == false {
                 return SiteURL.isOwn(url) || url.scheme == "about" ? .allow : .cancel
             }
             guard let router = parent.model.router else { return .cancel }
             let route = router.route(url, current: parent.piece)
-            if case .samePage = route { return .allow }
+            if case .samePage(let f) = route {
+                // The page itself with no place in it: nothing to do, not a reload (review R-16).
+                return f.isEmpty && !url.absoluteString.contains("#") ? .cancel : .allow
+            }
             parent.onEvent(.navigate(route))
             return .cancel
         }
@@ -355,19 +416,22 @@ struct SiteWebView: UIViewRepresentable {
         /// An experiment has no bridge, so no "ready": once the page is parsed and has text, it counts as loaded, rather
         /// than waiting for its last picture (testers A14, B-23, C-02).
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            parent.model.trace("commit")
             guard !parent.bridge else { return }
             func poll(_ n: Int) {
                 webView.evaluateJavaScript("document.readyState !== 'loading' && !!document.body && document.body.innerText.length > 40") { [weak self] r, _ in
                     guard let self else { return }
-                    if (r as? Bool) == true { self.parent.onEvent(.loaded) }
-                    else if n < 60 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { poll(n + 1) } }
+                    if (r as? Bool) == true { self.parent.model.trace("text there"); self.parent.onEvent(.loaded) }
+                    else if n < 160 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { poll(n + 1) } }
                 }
             }
             poll(0)
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            if AppModel.uiTesting {
+            parent.model.trace("didFinish")
+            reloads = 0   // counted per crash in a row, not for the web view's whole life (review R-01)
+            if AppModel.tracing {
                 let model = parent.model
                 let probe = "[location.href, document.readyState, document.body ? document.body.innerText.length : -1, document.documentElement.outerHTML.length, document.body ? getComputedStyle(document.body).opacity + '/' + getComputedStyle(document.body).visibility : '-', innerWidth + 'x' + innerHeight].join(' | ')"
                 webView.evaluateJavaScript(probe, in: nil, in: .page) { result in
@@ -383,13 +447,18 @@ struct SiteWebView: UIViewRepresentable {
             parent.onEvent(.loaded)
             // A page loaded while its view was barely visible can stay unpainted until it scrolls (testers A14, C-19:
             // a blank page, its buttons in place): nudge WebKit to draw, twice.
-            for delay in [0.3, 1.2] {
-                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak webView] in
-                    guard let sv = webView?.scrollView else { return }
+            nudge(after: [0.3, 1.2])
+        }
+
+        /// Moves the page by one point and back, which makes WebKit draw what is in view.
+        func nudge(after delays: [Double]) {
+            for delay in delays {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web] in
+                    guard let sv = web?.scrollView else { return }
                     let o = sv.contentOffset
                     sv.setContentOffset(CGPoint(x: o.x, y: o.y + 1), animated: false)
                     sv.setContentOffset(o, animated: false)
-                    webView?.setNeedsLayout()
+                    web?.setNeedsLayout()
                 }
             }
         }
@@ -405,7 +474,12 @@ struct SiteWebView: UIViewRepresentable {
 
         /// WebKit's page process died: reload and restore the place, twice at most.
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-            guard reloads < 2 else { parent.onEvent(.failed(URLError(.cannotLoadFromNetwork))); return }
+            parent.model.trace("page process ended; reload \(reloads + 1)")
+            isReady = false
+            insetsResent = false
+            // Three in a row: the screen starts again with its cover (the reader) or "This did not load." (an
+            // experiment), never a white page (review R-01).
+            guard reloads < 2 else { parent.onEvent(.processGone); return }
             reloads += 1
             webView.reload()
         }

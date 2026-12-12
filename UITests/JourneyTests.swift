@@ -321,29 +321,265 @@ final class JourneyTests: XCTestCase {
         note("21-reader-ax3-trace", t.exists ? t.label : "no trace label")
     }
 
-    /// Testers A14, C-02, B-23: The Mirror Search drawn (not a blank page) after 8 s.
-    func testMirrorSearchDrawn() {
-        launch()
-        tab("Experiments").tap()
-        let row = button(containing: "The Mirror Search")
-        guard row.waitForExistence(timeout: 10) else { return XCTFail("no Mirror Search") }
-        row.tap()
-        sleep(8)
-        shot("22-mirror-search")
+    /// Sitting 14: how long a first open takes to show its page, measured by the test from the tap, on a fresh launch,
+    /// with the test switch (Home's motions stop after 8 s) and without it (-uiTestingTrace only: every motion runs).
+    /// The Mirror Search (testers A14, B-23, C-02) and essay 6b (C-19), with a screenshot 1 s after each tap.
+    func testFirstPaintTimes() {
+        var lines: [String] = []
+        for withSwitch in [true, false] {
+            let a = XCUIApplication()
+            a.launchArguments = withSwitch ? ["-uiTesting", "-introDismissed", "YES"] : ["-uiTestingTrace", "-introDismissed", "YES"]
+            a.launch()
+            let mode = withSwitch ? "switch" : "live"
+            func tabButton(_ n: String) -> XCUIElement { a.tabBars.buttons[n].exists ? a.tabBars.buttons[n].firstMatch : a.buttons[n].firstMatch }
+            guard tabButton("Home").waitForExistence(timeout: 30) else { XCTFail("no Home"); continue }
+            sleep(2)
+            /// Milliseconds from the tap until the trace says `word`, polled every 50 ms; -1 if not within 20 s.
+            func until(_ id: String, _ word: String) -> Int {
+                let start = Date()
+                let el = a.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@", id, word)).firstMatch
+                while Date().timeIntervalSince(start) < 20 {
+                    if el.exists { return Int(Date().timeIntervalSince(start) * 1000) }
+                    usleep(50_000)
+                }
+                return -1
+            }
+            // The Mirror Search.
+            tabButton("Experiments").tap()
+            let row = a.buttons.matching(NSPredicate(format: "label CONTAINS %@", "The Mirror Search")).firstMatch
+            if row.waitForExistence(timeout: 10) {
+                row.tap()
+                let tapped = Date()
+                let ms = until("experiment-trace", "state: shown")
+                let left = 1.0 - Date().timeIntervalSince(tapped)
+                if left > 0 { usleep(UInt32(left * 1_000_000)) }
+                shot("24-first-paint-mirror-\(mode)-1s")
+                let t = a.staticTexts["experiment-trace"].firstMatch
+                lines.append("\(mode) mirror-search: shown \(ms) ms after the tap\n" + (t.exists ? t.label : "no trace"))
+                a.buttons["Close"].firstMatch.tap()
+                sleep(2)
+            } else { lines.append("\(mode): no Mirror Search row") }
+            // Essay 6b from Latest.
+            tabButton("Latest").tap()
+            let r6 = a.buttons.matching(NSPredicate(format: "label CONTAINS %@", "How Attention Works")).firstMatch
+            if r6.waitForExistence(timeout: 10) {
+                r6.tap()
+                let tapped = Date()
+                let page = until("reader-trace", "page shown")
+                let lifted = until("reader-trace", "cover lifted")
+                let left = 1.0 - Date().timeIntervalSince(tapped)
+                if left > 0 { usleep(UInt32(left * 1_000_000)) }
+                shot("24-first-paint-6b-\(mode)-1s")
+                let t = a.staticTexts["reader-trace"].firstMatch
+                lines.append("\(mode) 6b: page shown \(page) ms, cover lifted by \(lifted) ms after the tap (polls run one after the other)\n" + (t.exists ? t.label : "no trace"))
+            } else { lines.append("\(mode): no 6b row") }
+            a.terminate()
+        }
+        note("24-first-paint-times", lines.joined(separator: "\n\n"))
     }
 
-    /// Tester C-19: the reader as the owner sees it, with no test switch (animations running).
-    func testReaderWithoutTestSwitch() {
-        let plain = XCUIApplication()
-        plain.launch()
-        XCTAssertTrue(plain.tabBars.buttons["Latest"].firstMatch.waitForExistence(timeout: 30) || plain.buttons["Latest"].firstMatch.exists)
-        let latest = plain.tabBars.buttons["Latest"].exists ? plain.tabBars.buttons["Latest"].firstMatch : plain.buttons["Latest"].firstMatch
-        latest.tap()
-        let row = plain.buttons.matching(NSPredicate(format: "label CONTAINS %@", "How Attention Works")).firstMatch
-        guard row.waitForExistence(timeout: 10) else { return XCTFail("no 6b row") }
+    /// The toddler essay's Figure 11, new markup on the site (12 December): reached from search as a reader would.
+    func testToddlerFigure11() {
+        launch()
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"]
+        field.tap()
+        field.typeText("harness saves\n")
+        let tip = app.buttons["Continue"]
+        if tip.exists { tip.tap() }
+        let row = app.buttons.matching(identifier: "search-row").firstMatch
+        guard row.waitForExistence(timeout: 10) else { return XCTFail("no row for Figure 11") }
         row.tap()
-        sleep(9)
-        shot("23-reader-live")
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'cover lifted'")).firstMatch
+        _ = shown.waitForExistence(timeout: 30)
+        sleep(3)
+        shot("25-toddler-figure-11")
+        app.webViews.firstMatch.swipeDown(velocity: .slow)
+        sleep(2)
+        shot("25-toddler-figure-11-above")
+        let t = app.staticTexts["reader-trace"].firstMatch
+        note("25-toddler-figure-11-trace", t.exists ? t.label : "no trace label")
+    }
+
+    private func waitShown(_ timeout: TimeInterval = 30) {
+        let lifted = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'cover lifted'")).firstMatch
+        _ = lifted.waitForExistence(timeout: timeout)
+    }
+
+    /// Tester B-03: a Contents jump far down a long page draws at once, with its bar (page 8, "The final reply").
+    func testContentsJumpFarDown() {
+        launch()
+        guard openFromLatest("Your Order Is on the Truck") else { return XCTFail("no essay 8") }
+        waitShown()
+        let target = app.buttons["The final reply"].firstMatch
+        if !target.exists { app.buttons["Contents"].firstMatch.tap(); sleep(1) }
+        guard target.waitForExistence(timeout: 5) else { return XCTFail("no chapter The final reply") }
+        target.tap()
+        usleep(700_000)
+        shot("26-jump-final-reply-0.7s")
+        sleep(2)
+        shot("26-jump-final-reply-3s")
+        note("26-jump-final-reply", "Back after the jump: \(app.buttons["Back"].firstMatch.exists)")
+    }
+
+    /// Testers C-23, D-F08: a book card open in the AI-Future Canon keeps the app's bar and Back.
+    func testCanonCardKeepsBack() {
+        launch()
+        guard openFromLatest("The AI-Future Canon") else { return XCTFail("no Canon") }
+        waitShown()
+        let card = app.webViews.firstMatch.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
+        let link = app.webViews.firstMatch.links.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
+        var tapped = false
+        for _ in 0..<12 where !tapped {
+            if card.exists && card.isHittable { card.tap(); tapped = true }
+            else if link.exists && link.isHittable { link.tap(); tapped = true }
+            else { app.webViews.firstMatch.swipeUp(velocity: .slow) }
+        }
+        sleep(2)
+        shot("27-canon-card-open")
+        let back = app.buttons["Back"].firstMatch
+        note("27-canon-card", "card tapped: \(tapped); Back shown: \(back.exists && back.isHittable)")
+        XCTAssertTrue(back.exists, "Back while a Canon card is open")
+        if back.exists { back.tap(); sleep(2); shot("27-canon-after-back") }
+    }
+
+    /// Tester A13: More > Larger keeps the bars, so Larger can be pressed again at once.
+    func testLargerKeepsBars() {
+        launch()
+        guard openLawEssay() else { return XCTFail("no law essay") }
+        waitShown()
+        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        app.webViews.firstMatch.swipeDown(velocity: .slow)
+        sleep(1)
+        var presses = 0
+        for _ in 0..<2 {
+            let more = app.buttons["More"].firstMatch
+            guard more.waitForExistence(timeout: 3) else { break }
+            more.tap()
+            let larger = app.buttons["Larger"].firstMatch
+            guard larger.waitForExistence(timeout: 3) else { break }
+            larger.tap(); presses += 1
+            sleep(1)
+        }
+        shot("28-larger-twice")
+        note("28-larger", "Larger pressed \(presses) times; More still shown: \(app.buttons["More"].firstMatch.exists)")
+        XCTAssertEqual(presses, 2, "Larger twice without a scroll")
+    }
+
+    /// Tester C-22: the place is saved as the reader reads, so a quit from the reader keeps it.
+    func testPlaceKeptAfterQuitInReader() {
+        launch()
+        guard openFromLatest("A Likely Story") else { return XCTFail("no A Likely Story") }
+        waitShown()
+        for _ in 0..<4 { app.webViews.firstMatch.swipeUp(velocity: .slow) }
+        sleep(4)
+        app.terminate()
+        let again = XCUIApplication()
+        again.launchArguments = ["-uiTesting", "-introDismissed", "YES"]
+        again.launch()
+        sleep(4)
+        let cont = again.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Continue reading")).firstMatch
+        let shown = cont.waitForExistence(timeout: 8)
+        shot("29-continue-after-quit")
+        note("29-continue-after-quit", shown ? cont.label : "no Continue reading")
+    }
+
+    /// Review R-01: WebKit's page process killed under the reader (as iOS does in the background): the page comes
+    /// back in the same reader, and one Back leaves it.
+    func testReaderSurvivesProcessKill() {
+        launch(["-uiTestingKillWebOnce"])
+        guard openLawEssay() else { return XCTFail("no law essay") }
+        waitShown()
+        sleep(8)
+        shot("30-after-process-kill")
+        let t = app.staticTexts["reader-trace"].firstMatch
+        let label = t.exists ? t.label : ""
+        note("30-after-process-kill", label)
+        app.buttons["Back"].firstMatch.tap()
+        sleep(2)
+        XCTAssertFalse(app.buttons["Back"].firstMatch.exists, "one Back leaves the reader (no second copy pushed)")
+        shot("30-after-process-kill-back")
+    }
+
+    /// Review R-02: an experiment's link inside essay 2a opens it over the essay; Close returns to the essay. Then
+    /// an experiment's "From the essay" line opens the essay.
+    func testLinksBetweenEssayAndExperiments() {
+        launch()
+        guard openFromLatest("Can Artificial Minds Feel") else { return XCTFail("no essay 2a") }
+        waitShown()
+        let web = app.webViews.firstMatch
+        let link = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Mirror Search")).firstMatch
+        var tapped = false
+        for _ in 0..<40 where !tapped {
+            if link.exists && link.isHittable { link.tap(); tapped = true } else { web.swipeUp(velocity: .fast) }
+        }
+        let close = app.buttons["Close"].firstMatch
+        let opened = close.waitForExistence(timeout: 6)
+        sleep(2)
+        shot("31-experiment-from-essay")
+        if opened { close.tap(); sleep(2) }
+        let backToEssay = app.buttons["Back"].firstMatch.exists
+        shot("31-after-close")
+        var line = ""
+        app.buttons["Back"].firstMatch.tap()
+        sleep(2)
+        tab("Experiments").tap()
+        let row = button(containing: "The Mirror Search")
+        if row.waitForExistence(timeout: 10) {
+            row.tap()
+            sleep(3)
+            let from = app.webViews.firstMatch.links.matching(NSPredicate(format: "label CONTAINS %@", "From the essay")).firstMatch
+            if from.waitForExistence(timeout: 5) {
+                from.tap()
+                let back = app.buttons["Back"].firstMatch.waitForExistence(timeout: 6)
+                sleep(2)
+                shot("31-essay-from-experiment")
+                line = "From the essay opened the essay: \(back)"
+            } else { line = "no From the essay link" }
+        }
+        note("31-links", "link tapped: \(tapped); experiment opened: \(opened); Back to the essay after Close: \(backToEssay); \(line)")
+        XCTAssertTrue(opened, "The Mirror Search opens from the essay")
+        XCTAssertTrue(backToEssay, "Close returns to the essay")
+    }
+
+    /// Review R-08: Share, close the sheet, Share again: the sheet comes again.
+    func testShareTwice() {
+        launch()
+        guard openLawEssay() else { return XCTFail("no law essay") }
+        waitShown()
+        var shown = 0
+        for i in 1...2 {
+            app.buttons["Share"].firstMatch.tap()
+            let sheet = app.otherElements["ActivityListView"].firstMatch
+            let close = app.buttons["Close"].firstMatch
+            if sheet.waitForExistence(timeout: 5) || close.waitForExistence(timeout: 1) { shown += 1 }
+            sleep(1)
+            shot("32-share-\(i)")
+            if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
+            sleep(2)
+        }
+        note("32-share", "share sheet shown \(shown) of 2 times")
+        XCTAssertEqual(shown, 2)
+    }
+
+    /// Review R-11: a search landing on the Privacy page opens at the sentence.
+    func testSearchLandsOnPrivacy() {
+        launch()
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"]
+        field.tap()
+        field.typeText("cookies\n")
+        let tip = app.buttons["Continue"]
+        if tip.exists { tip.tap() }
+        let row = app.buttons.matching(identifier: "search-row").firstMatch
+        guard row.waitForExistence(timeout: 10) else { return note("33-privacy-landing", "no row for cookies") }
+        let said = row.label
+        row.tap()
+        waitShown()
+        sleep(3)
+        shot("33-privacy-landing")
+        let t = app.staticTexts["reader-trace"].firstMatch
+        note("33-privacy-landing", "row: \(said)\n" + (t.exists ? t.label : "no trace"))
     }
 
     func testReaderSlow() {

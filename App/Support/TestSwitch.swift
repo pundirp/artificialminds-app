@@ -12,6 +12,11 @@ enum TestSwitch {
     static let widgets = has("-uiTestingWidgets")
     static let firstLaunch = has("-uiTestingFirstLaunch")
     static let freshFolder = has("-uiTestingFreshFolder")
+    /// The trace alone, without what -uiTesting also does (the Home cards' motions stop after 8 s): the app as the
+    /// owner sees it, timed (sitting 14).
+    static let trace = has("-uiTestingTrace")
+    /// WebKit's page process killed once in the reader (review R-01).
+    static let killWebOnce = has("-uiTestingKillWebOnce")
 #else
     static let uiTesting = false
     static let offline = false
@@ -20,5 +25,7 @@ enum TestSwitch {
     static let widgets = false
     static let firstLaunch = false
     static let freshFolder = false
+    static let trace = false
+    static let killWebOnce = false
 #endif
 }

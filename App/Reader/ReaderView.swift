@@ -7,12 +7,21 @@ struct ReaderStack: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        @Bindable var model = model
         NavigationStack(path: Binding(get: { Array(model.readerPath.dropFirst()) },
                                       set: { model.readerPath = Array(model.readerPath.prefix(1)) + $0 })) {
             Group {
                 if let first = model.readerPath.first { ReaderView(target: first) }
             }
             .navigationDestination(for: ReaderTarget.self) { ReaderView(target: $0) }
+        }
+        // An experiment or picture opened from a link in the page shows over the reader; Close returns to the essay
+        // (review R-02).
+        .fullScreenCover(item: $model.readerExperiment) { t in
+            ExperimentScreen(pieceID: t.pieceID).environment(model)
+        }
+        .fullScreenCover(item: $model.readerPicture) { t in
+            PictureViewer(startID: t.pictureID).environment(model)
         }
     }
 }
@@ -51,6 +60,8 @@ struct ReaderView: View {
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
     @State private var sideBars = false
     @State private var screenSize: CGSize = .zero
+    /// After a turn, until this time, the bar's bottom is measured again (review R-07).
+    @State private var remeasureUntil = Date.distantPast
     @State private var systemSideBars = false
     /// The room the app's bars take at the top and bottom, measured once, so the page's padding does not move
     /// when the bars hide on scroll.
@@ -107,7 +118,7 @@ struct ReaderView: View {
             Theme.paper.ignoresSafeArea()
                 .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { e in
                     // Once only: the first measure with the bars shown. Never again, so nothing feeds back.
-                    if topInset == 0 && e.top > 0 { topInset = e.top; bottomInset = e.bottom }
+                    if (topInset == 0 || (Date() < remeasureUntil && barsShown)) && e.top > 0 { topInset = e.top; bottomInset = e.bottom }
                     if abs(e.top - liveSafeTop) > 0.5 { liveSafeTop = e.top }
                     // The system stands its bars on a side edge (the iPhone Duo closed: 382 x 620 points, narrower
                     // than the mock's 440, sitting 6): the controls never cover the words there, so they stay shown.
@@ -118,6 +129,12 @@ struct ReaderView: View {
                     if side { barsShown = true }
                 }
                 .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+                    // A turn: the bar's height changes (no status bar on its side), so where the page starts is
+                    // measured again for a second, with the bars shown (review R-07).
+                    if screenSize != .zero && (abs(size.width - screenSize.width) > 1 || abs(size.height - screenSize.height) > 1) {
+                        remeasureUntil = Date().addingTimeInterval(1.0)
+                        barsShown = true
+                    }
                     // The mock's trailing column (README round 8): 440 to 999 wide and under 760 tall.
                     let side = size.width >= 440 && size.width < 1000 && size.height < 760
                     screenSize = size
@@ -144,7 +161,7 @@ struct ReaderView: View {
                     }
                     .ignoresSafeArea(edges: .vertical)
             }
-            if AppModel.uiTesting {
+            if AppModel.tracing {
                 Text(model.readerTrace.joined(separator: "\n") + "\nstate: \(String(describing: machine.state))")
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace")
@@ -155,8 +172,11 @@ struct ReaderView: View {
             if pageLoaded && liveSafeTop > 0 {
                 VStack(spacing: 0) {
                     Theme.paper.frame(height: liveSafeTop)
+                    // The fade only once the page has scrolled: at the top it would wash out the page's first 10
+                    // points, the picture's or the title's top (review R-23).
                     LinearGradient(colors: [Theme.paper, Theme.paper.opacity(0)], startPoint: .top, endPoint: .bottom)
                         .frame(height: 10)
+                        .opacity(progress > 0.001 ? 1 : 0)
                     Spacer(minLength: 0)
                 }
                 .ignoresSafeArea(edges: .top)
@@ -170,7 +190,7 @@ struct ReaderView: View {
             // Only a settled place, and only before the page shows: while the reader slides up its top is further down
             // (168, then 116 on the iPhone), and once the bars hide on scroll the stack grows upward, which must not
             // move the page.
-            guard !pageLoaded, y > 0, y < 200, abs(y - stackTop) > 0.5 else { return }
+            guard !pageLoaded || (Date() < remeasureUntil && barsShown), y > 0, y < 200, abs(y - stackTop) > 0.5 else { return }
             stackTop = y
             model.trace("stack top \(Int(y)), bars \(Int(topInset))")
         }
@@ -210,7 +230,7 @@ struct ReaderView: View {
             }
         }
         .sheet(item: $shareTarget) { t in
-            ShareSheet(url: t.url, title: t.title, image: t.image).presentationDetents([.medium, .large])
+            ShareSheet(url: t.url, title: t.title, image: t.image, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showContents) {
             ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in
@@ -224,6 +244,7 @@ struct ReaderView: View {
                 .presentationDetents([.fraction(0.4), .large])
         }
         .task(id: attempt) { await watchSlow() }
+        .onAppear { model.traceOpen("reader \(piece?.id ?? pageURL?.lastPathComponent ?? "")") }
         .userActivity(ReaderActivity.type, isActive: piece != nil) { activity in
             guard let piece else { return }
             activity.title = piece.title
@@ -344,6 +365,7 @@ struct ReaderView: View {
         Task {
             try? await Task.sleep(for: .milliseconds(atTop && !reduce ? 240 : 0))
             withAnimation(.easeOut(duration: 0.15)) { coverGone = true; machine.pageReady() }
+            model.trace("cover lifted")
         }
     }
 
@@ -358,13 +380,18 @@ struct ReaderView: View {
     }
 
     private func watchSlow() async {
+        // Nothing to wait for without a page (the withdrawn screen: review R-04).
+        guard !target.withdrawn, pageURL != nil else { return }
         try? await Task.sleep(for: .seconds(FetchPolicy.slowAfter))
+        // A cancelled wait (Try again, or the reader closed) ends here, never marks the new attempt or the app (R-04).
+        guard !Task.isCancelled else { return }
         machine.tick(now: Date())
-        // Never a cover for good (tester C-03): after 40 s without the page, "This did not load." and Try again.
-        try? await Task.sleep(for: .seconds(40 - FetchPolicy.slowAfter))
+        // Never a cover for good (tester C-03): after 15 s without the page, "This did not load." and Try again.
+        try? await Task.sleep(for: .seconds(FetchPolicy.giveUpAfter - FetchPolicy.slowAfter))
+        guard !Task.isCancelled else { return }
         if !pageLoaded {
             machine.failed(ReaderFailure.from(URLError(.timedOut), online: model.online))
-            model.noteNetworkFailure()
+            model.noteNetworkFailure(URLError(.timedOut))
         }
     }
 
@@ -372,18 +399,23 @@ struct ReaderView: View {
         switch e {
         case .ready(let h):
             headings = h
-            // The page is parsed and its text is there: if every picture and font has not arrived 3 s later, show it
-            // anyway (testers A14, B-23, C-19: on a slow runner the full load took past the screenshot).
+            // The page is parsed and its text is there: if every picture has not arrived 0.8 s later, show it anyway
+            // (testers A14, B-23, C-19; sitting 14: was 3 s, a wait the owner saw as a blank page). The pages are in
+            // the app now, so the full load is usually first.
+            let a = attempt
             Task { @MainActor in
-                try? await Task.sleep(for: .seconds(3))
-                if !pageLoaded { handle(.loaded) }
+                try? await Task.sleep(for: .milliseconds(800))
+                // Only for the same attempt (review R-17).
+                if !pageLoaded && a == attempt { model.trace("shown before every picture"); handle(.loaded) }
             }
         case .loaded:
+            if !pageLoaded { model.trace("page shown") }
             pageLoaded = true
             if let piece { model.markOpened(piece) }
             if head != nil { handOver() }
-            // If the page never says where its title is, hand over anyway.
-            Task { try? await Task.sleep(for: .milliseconds(1500)); handOver() }
+            // If the page never says where its title is, hand over anyway (the same attempt only: review R-17).
+            let a = attempt
+            Task { try? await Task.sleep(for: .milliseconds(1500)); if a == attempt { handOver() } }
         case .head(let t, let p):
             head = (t, p)
             if AppModel.uiTesting, let t {
@@ -402,8 +434,14 @@ struct ReaderView: View {
             }
             if pageLoaded { handOver() }
         case .failed(let err):
+            // A load WebKit stopped because the reader closed or moved on is not a failure (review R-04).
+            if (err as NSError).domain == NSURLErrorDomain && (err as NSError).code == NSURLErrorCancelled { return }
             machine.failed(ReaderFailure.from(err, online: model.online))
-            model.noteNetworkFailure()
+            model.noteNetworkFailure(err)
+        case .processGone:
+            // WebKit's page process died three times in a row: the reader starts again with its cover (review R-01).
+            model.trace("reader starts again")
+            retry()
         case .place(let p):
             progress = p.progress
             model.places.save(p)
@@ -415,7 +453,7 @@ struct ReaderView: View {
         case .note(let t): note = t
         case .picture(let src):
             if let id = model.index?.pictures.first(where: { $0.file == SiteURL.toWeb(src) || $0.sizes.values.contains { $0 == SiteURL.toWeb(src) } })?.id {
-                model.presentedPicture = PictureTarget(pictureID: id)
+                model.go(.picture(id: id))
             }
         case .selection: break
         case .navigate(let route): model.go(route)

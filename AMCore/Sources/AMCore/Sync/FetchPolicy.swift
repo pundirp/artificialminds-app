@@ -2,8 +2,12 @@ import Foundation
 
 /// The numbers and rules of fetching, from the technical design (sections 2, 3 and 8).
 public enum FetchPolicy {
-    /// Seconds to the first byte before a request counts as failed.
-    public static let firstByteTimeout: TimeInterval = 10
+    /// Seconds to the first byte before a request counts as failed (sitting 14: was 10; with one retry a dead
+    /// network then took 20 s a file, tester C-03).
+    public static let firstByteTimeout: TimeInterval = 7
+    /// A reader or experiment page not shown by then shows "This did not load." and Try again (sitting 14: was 40 s,
+    /// too long for a person to look at a cover, tester C-03). Every page is in the app, so this is a page that is not.
+    public static let giveUpAfter: TimeInterval = 15
     /// Retries after a failed request (so two tries in all).
     public static let retries = 1
     /// The index is asked for at most this often (the site's cache time).

@@ -57,10 +57,13 @@ public struct LinkRouter: Sendable {
         let fragment = web.fragment.flatMap { $0.isEmpty ? nil : $0 }
             ?? url.absoluteString.components(separatedBy: "#").dropFirst().first.flatMap { $0.isEmpty ? nil : $0 }
 
-        if let current, SiteURL.key(current.url) == key, let fragment {
-            return .samePage(fragment: fragment)
+        // The page already open: a place on it, or (no fragment, or "#") nothing at all, never a second copy of it
+        // (review R-16: page 7's href="#" link).
+        if let current, SiteURL.key(current.url) == key {
+            return .samePage(fragment: fragment ?? "")
         }
-        if path.isEmpty || path == "index.html" { return .home }
+        // The site's "not found" page is in its search index; it has nothing to read, so it goes Home (review R-24).
+        if path.isEmpty || path == "index.html" || path == "404.html" { return .home }
         if path == "site-map/site-map.html" {
             // ?q= (older addresses) or #q= (the website's form since sitting 8).
             var q = URLComponents(url: web, resolvingAgainstBaseURL: true)?.queryItems?.first { $0.name == "q" }?.value

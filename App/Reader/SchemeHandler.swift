@@ -32,6 +32,7 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
         let log = self.log
         // UNCHECKED: WKURLSchemeTask is not Sendable; it is only touched on the main actor below.
         nonisolated(unsafe) let unsafeTask = task
+        let asked = Date()
         running[id] = Task { @MainActor in
             defer { self.running[id] = nil }
             do {
@@ -50,7 +51,7 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
                     "Cache-Control": "no-store",
                     "Access-Control-Allow-Origin": "amsite://artificial-minds.org",
                 ])!
-                log?("served \(web.lastPathComponent) \(f.mimeType) \(f.data.count) bytes")
+                log?("served \(web.lastPathComponent) \(f.data.count) bytes from \(f.provenance.word) in \(Int(Date().timeIntervalSince(asked) * 1000)) ms")
                 unsafeTask.didReceive(response)
                 unsafeTask.didReceive(f.data)
                 unsafeTask.didFinish()
@@ -64,5 +65,18 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
 
     func webView(_ webView: WKWebView, stop task: any WKURLSchemeTask) {
         running.removeValue(forKey: ObjectIdentifier(task))?.cancel()
+    }
+}
+
+private extension Provenance {
+    /// For the trace: where a file came from.
+    var word: String {
+        switch self {
+        case .store: return "store"
+        case .bundle: return "app"
+        case .network: return "network"
+        case .networkMismatch: return "network (other hash)"
+        case .staleStore: return "kept copy"
+        }
     }
 }

@@ -260,6 +260,9 @@
   function onScroll() {
     var y = scrollY, dy = y - lastY;
     lastY = y;
+    /* the app's one-point nudge that makes WebKit draw (and its way back) is not reading: no place is saved for it,
+       so an essay only opened does not take "Continue reading" (review R-12) */
+    if (Math.abs(dy) <= 1.5) return;
     userScrolled = true;
     if (Math.abs(dy) > 6 && Date.now() > jumpUntil) post('bars', { dir: dy > 0 ? 'down' : 'up', top: y < 8, end: y + innerHeight >= document.documentElement.scrollHeight - 8 });
     clearTimeout(placeT);
@@ -271,7 +274,9 @@
       var href = a.getAttribute('href') || '';
       /* footnote marks open the app's note sheet */
       if (href.charAt(0) === '#' && (a.closest('sup') || a.getAttribute('role') === 'doc-noteref')) {
-        var note = document.getElementById(decodeURIComponent(href.slice(1)));
+        var id = href.slice(1);
+        try { id = decodeURIComponent(id); } catch (e) {}   /* a stray % (review R-26) */
+        var note = document.getElementById(id);
         if (note) {
           e.preventDefault();
           var links = Array.prototype.map.call(note.querySelectorAll('a[href]'), function (l) { return { text: l.textContent, href: l.href }; });
@@ -362,7 +367,8 @@
   /* am-top-end */
 
   function ready() {
-    tidyTop();
+    /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
+    try { tidyTop(); } catch (e) {}
     /* headings the reader hides (About's "Send a message") are not offered in Contents (tester B-25) */
     var shown = Array.prototype.filter.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) { return h.getClientRects().length > 0; });
     var heads = shown.map(function (h) {
@@ -420,10 +426,32 @@
   var headSent = false;
   function headOnce() { if (headSent) return; headSent = true; postHead(); }
   addEventListener('load', function () {
-    fitWide();
+    try { fitWide(); } catch (e) {}
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(headOnce, headOnce); else headOnce();
     setTimeout(headOnce, 1200);
   });
+
+  /* A pop-up of the page's own (page 7's book cards: role=dialog, aria-modal) stops the page from scrolling, so the
+     bars could never come back by scrolling: when one opens, the bars show, so Back is always there (testers C-23,
+     D-F08). Only changes on dialogs and the body are looked at. */
+  var dialogOpen = false;
+  function checkDialog() {
+    var open = false, ds = document.querySelectorAll('[aria-modal="true"], dialog[open]');
+    for (var i = 0; i < ds.length && !open; i++) {
+      var cs = getComputedStyle(ds[i]);
+      open = cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.05 && ds[i].getClientRects().length > 0;
+    }
+    if (open && !dialogOpen) post('bars', { tap: true });
+    dialogOpen = open;
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i].target;
+        if (t === document.body || (t.matches && t.matches('[aria-modal], dialog, .modal, .modal-backdrop'))) { setTimeout(checkDialog, 60); return; }
+      }
+    }).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['class', 'style', 'open', 'hidden'] });
+  }
 
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('click', onClick, true);

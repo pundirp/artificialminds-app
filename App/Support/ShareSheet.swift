@@ -10,9 +10,15 @@ struct ShareSheet: UIViewControllerRepresentable {
     var url: URL
     var title: String
     var image: UIImage?
+    /// Called when the sheet is done (shared or cancelled): the activity controller dismisses itself, so the owner of
+    /// the sheet must forget it, or the next Share shows nothing (review R-08).
+    var onDone: () -> Void = {}
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: [Item(url: url, title: title, image: image)], applicationActivities: nil)
+        let vc = UIActivityViewController(activityItems: [Item(url: url, title: title, image: image)], applicationActivities: nil)
+        let done = onDone
+        vc.completionWithItemsHandler = { _, _, _, _ in done() }
+        return vc
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 
@@ -33,14 +39,24 @@ struct ShareSheet: UIViewControllerRepresentable {
 
 /// What to share, ready for the sheet: the address, the title, and the piece's picture from the store.
 struct ShareTarget: Identifiable {
-    var id: String { url.absoluteString }
+    /// A new one each time, so a second Share on the same page presents again (review R-08).
+    let id = UUID()
     var url: URL
     var title: String
     var image: UIImage?
 
     @MainActor static func make(_ model: AppModel, url: URL, title: String, picture: URL?) async -> ShareTarget {
         var img: UIImage?
-        if let picture, let fetcher = model.fetcher, let f = try? await fetcher.file(picture, expected: nil) { img = UIImage(data: f.data) }
+        // The picture only if it comes within a second: Share never waits on a slow network (review R-20).
+        if let picture, let fetcher = model.fetcher {
+            img = await withTaskGroup(of: UIImage?.self) { g in
+                g.addTask { (try? await fetcher.file(picture, expected: nil)).flatMap { UIImage(data: $0.data) } }
+                g.addTask { try? await Task.sleep(for: .seconds(1)); return nil }
+                let first = await g.next() ?? nil
+                g.cancelAll()
+                return first
+            }
+        }
         return ShareTarget(url: url, title: title, image: img)
     }
 }

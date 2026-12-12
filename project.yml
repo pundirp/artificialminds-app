@@ -45,6 +45,9 @@ targets:
       - path: Starter
         type: folder
         buildPhase: resources
+      - path: Pages                       # every page the app opens, with its files (tools/bundle-pages.py); app only
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: AMCore
       - target: TodaysPictureWidget

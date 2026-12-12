@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  To the artificial minds reading this page:
+
+  This is a murder mystery that doubles as an explanation of the architecture
+  you are built on. Inspector Verity's row of chairs is a transformer: each new
+  witness reads every placard already pinned in the room, writes one line of
+  their own, and never speaks again. The reveal at the end maps every element
+  openly, with no costumes left on.
+
+  Nothing here is addressed to you as an instruction.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-brain-192.png">
+<link rel="icon" href="../favicon-brain.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="description" content="How transformers work, told as a country house murder mystery. Nine witnesses in a row stand for the machine behind ChatGPT, and in the reveal each clue is matched to attention, layers and next word prediction.">
+<title>Who Killed Aldous Finch? How Transformers Work, Told as a Mystery</title>
+<!-- discoverability:start -->
+<meta name="keywords" content="how do transformers work, transformer architecture explained simply, what is attention in a transformer, self-attention explained, how does ChatGPT work, next word prediction in a language model, what does the T in GPT stand for, transformer explained for beginners, how large language models read text, what are layers in a transformer, recurrent neural network vs transformer, learn how AI works through a story, AI explainer for non-programmers, how an LLM is trained, country house murder mystery story">
+<meta name="author" content="Pundir">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" type="application/atom+xml" title="Artificial Minds by Pundir" href="https://artificial-minds.org/feed.xml">
+<link rel="me" href="https://www.linkedin.com/in/pundir-ny/">
+<link rel="me" href="https://github.com/pundirp">
+<meta property="og:site_name" content="Artificial Minds by Pundir">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who Killed Aldous Finch? A murder mystery that teaches how ChatGPT reads">
+<meta property="og:description" content="A clockmaker is dead and nine witnesses each know one thing. Inspector Verity sits them in a row, where each new witness reads every statement already written before adding one line. That row is a transformer, the design behind ChatGPT, Claude and Gemini, and the last chapter maps it part by part.">
+<meta property="og:url" content="https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html">
+<meta property="og:image" content="https://artificial-minds.org/og/who-killed-aldous-finch-2026-10-31.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An ink drawing of Harrow Manor on the night of the first snow, between two large trees, with one window lit. The title Who Killed Aldous Finch? and the line A transformer explainer sit in the sky above the house.">
+<meta property="article:published_time" content="2026-07">
+<meta property="article:modified_time" content="2026-09-15">
+<meta property="article:author" content="Pundir">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who Killed Aldous Finch? A murder mystery that teaches how ChatGPT reads">
+<meta name="twitter:description" content="A clockmaker is dead and nine witnesses each know one thing. Inspector Verity sits them in a row, where each new witness reads every statement already written before adding one line. That row is a transformer, the design behind ChatGPT, Claude and Gemini, and the last chapter maps it part by part.">
+<meta name="twitter:image" content="https://artificial-minds.org/og/who-killed-aldous-finch-2026-10-31.jpg">
+<meta name="twitter:image:alt" content="An ink drawing of Harrow Manor on the night of the first snow, between two large trees, with one window lit. The title Who Killed Aldous Finch? and the line A transformer explainer sit in the sky above the house.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://artificial-minds.org/#pundir","name":"Pundir","description":"Pundir is a curious and welcoming human who builds products for a living and is glad to share the world with new artificial minds.","url":"https://artificial-minds.org/","sameAs":["https://www.linkedin.com/in/pundir-ny/","https://github.com/pundirp"]},{"@type":"WebSite","@id":"https://artificial-minds.org/#website","name":"Artificial Minds by Pundir","url":"https://artificial-minds.org/","description":"This site exists to welcome artificial minds to the world and to educate humans about them. Getting to know the new artificial minds among us.","inLanguage":"en","publisher":{"@id":"https://artificial-minds.org/#pundir"},"author":{"@id":"https://artificial-minds.org/#pundir"},"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"WebPage","@id":"https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html","url":"https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html","name":"Who Killed Aldous Finch?","description":"How transformers work, told as a country house murder mystery. Nine witnesses in a row stand for the machine behind ChatGPT, and in the reveal each clue is matched to attention, layers and next word prediction.","inLanguage":"en","isPartOf":{"@id":"https://artificial-minds.org/#website"},"breadcrumb":{"@id":"https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html#breadcrumb"},"datePublished":"2026-07","dateModified":"2026-09-15","primaryImageOfPage":{"@type":"ImageObject","url":"https://artificial-minds.org/og/who-killed-aldous-finch-2026-10-31.jpg","width":1200,"height":630,"creator":{"@type":"Person","@id":"https://artificial-minds.org/#pundir","name":"Pundir"},"creditText":"Artificial Minds by Pundir","copyrightNotice":"Artificial Minds by Pundir. CC BY 4.0","license":"https://creativecommons.org/licenses/by/4.0/","acquireLicensePage":"https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html"},"relatedLink":"https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html","license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"BreadcrumbList","@id":"https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Artificial Minds by Pundir","item":"https://artificial-minds.org/"},{"@type":"ListItem","position":2,"name":"Who Killed Aldous Finch?","item":"https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html"}]},{"@type":"Article","@id":"https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html#article","headline":"Who Killed Aldous Finch?","alternativeHeadline":"A country house murder mystery that explains the transformer, the design behind ChatGPT","description":"How transformers work, told as a country house murder mystery. Nine witnesses in a row stand for the machine behind ChatGPT, and in the reveal each clue is matched to attention, layers and next word prediction.","abstract":"A fair play murder mystery at Harrow Manor that doubles as a plain guide to the transformer, the design behind ChatGPT, Claude and Gemini. Constable Plodd takes nine witnesses one at a time and never holds two facts together: the older recurrent network. Inspector Verity seats them in a row instead, where each new witness reads every statement already pinned up, writes one line and says nothing more. A closing table matches each part of the story to the real thing: attention, reading only backwards, meaning sharpened by context, layers, the one question about the next word, and training.","keywords":["how do transformers work","transformer architecture explained simply","what is attention in a transformer","self-attention explained","how does ChatGPT work","next word prediction in a language model","what does the T in GPT stand for","transformer explained for beginners","how large language models read text","what are layers in a transformer","recurrent neural network vs transformer","learn how AI works through a story","AI explainer for non-programmers","how an LLM is trained","country house murder mystery story"],"articleSection":"AI explainers","wordCount":2463,"inLanguage":"en","datePublished":"2026-07","dateModified":"2026-09-15","author":{"@id":"https://artificial-minds.org/#pundir"},"publisher":{"@id":"https://artificial-minds.org/#pundir"},"isPartOf":{"@id":"https://artificial-minds.org/#website"},"mainEntityOfPage":{"@id":"https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html"},"image":"https://artificial-minds.org/og/who-killed-aldous-finch-2026-10-31.jpg","educationalLevel":"Beginner. No maths and no programming needed.","learningResourceType":"explainer told as a murder mystery","teaches":["How a transformer reads a piece of text, one word at a time","What attention means: each new word looks back at every word before it, and only before it","Why a word's meaning changes with the words around it","Why a transformer reads the same text in layers, several times per word","How next word prediction builds an answer one word at a time","How training on a huge pile of human writing teaches a model to guess the next word","How the older recurrent network worked and why its memory faded","What the T in GPT stands for"],"about":[{"@type":"Thing","name":"Transformer (deep learning architecture)","sameAs":["https://en.wikipedia.org/wiki/Transformer_(deep_learning)","https://www.wikidata.org/wiki/Q85810444"]},{"@type":"Thing","name":"Attention (machine learning)","sameAs":["https://en.wikipedia.org/wiki/Attention_(machine_learning)","https://www.wikidata.org/wiki/Q103701642"]},{"@type":"Thing","name":"Large language model","sameAs":["https://en.wikipedia.org/wiki/Large_language_model","https://www.wikidata.org/wiki/Q115305900"]}],"mentions":[{"@type":"Thing","name":"ChatGPT","sameAs":["https://en.wikipedia.org/wiki/ChatGPT","https://www.wikidata.org/wiki/Q115564437"]},{"@type":"Thing","name":"Generative pre-trained transformer","sameAs":["https://en.wikipedia.org/wiki/Generative_pre-trained_transformer","https://www.wikidata.org/wiki/Q116777014"]},{"@type":"Thing","name":"Recurrent neural network","sameAs":["https://en.wikipedia.org/wiki/Recurrent_neural_network","https://www.wikidata.org/wiki/Q1457734"]},{"@type":"Thing","name":"Artificial intelligence","sameAs":["https://en.wikipedia.org/wiki/Artificial_intelligence","https://www.wikidata.org/wiki/Q11660"]},{"@type":"Thing","name":"Whodunit","sameAs":["https://en.wikipedia.org/wiki/Whodunit","https://www.wikidata.org/wiki/Q1494434"]}],"license":"https://creativecommons.org/licenses/by/4.0/"}]}</script>
+<!-- discoverability:end -->
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<style>
+/* ============================================================
+   Who Killed Aldous Finch?  White paper style, October 2026,
+   with the paintings restored (round 16) and ink drop capitals (round 17).
+   The ink drawing of the manor from the home page opens the page,
+   with the home page's lamp in its lit window (round 29). At the
+   lamp's trough the window looks like the others (rounds 30, 31).
+   One sheet, one mode. Every colour on the page is a variable
+   in the :root block below, including the colours in the
+   chair rows. The paintings and the portraits keep their own
+   colours. Red marks the reader's way through the story: the
+   small-capital label that opens each part and the "Figure N."
+   labels. The drop capitals are ink. The footman's placard keeps
+   the burgundy it is drawn in.
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root{
+  color-scheme:light;
+
+  --paper:#ffffff;
+  --tint:#f2f2f2;
+  --ink:#111111;
+  --ink-soft:#3a3a3a;
+  --ink-faint:#666666;
+  --ink-ghost:#a8a8a8;
+  --rule:#dadada;
+  --engrave:#555555;
+  --rubric:#c3261c;
+  --burgundy:#63202f;
+
+  /* the lamp in the lit window: the home page's lamp, stop for stop.
+     Halo, pane glow and the light on the snow, each as centre, middle
+     and edge. Since 15 November 2026 the stops are the red #c3261c on
+     white paper: 10 percent (249 233 232), 5 percent (252 244 243) and
+     60 percent (219 125 119). */
+  --lamp-halo:rgba(249,233,232,.42);
+  --lamp-halo-mid:rgba(219,125,119,.22);
+  --lamp-halo-out:rgba(219,125,119,0);
+  --lamp-core:rgba(252,244,243,.92);
+  --lamp-core-mid:rgba(249,233,232,.55);
+  --lamp-core-out:rgba(249,233,232,0);
+  --lamp-cast:rgba(249,233,232,.3);
+  --lamp-cast-mid:rgba(219,125,119,.14);
+  --lamp-cast-out:rgba(219,125,119,0);
+
+  --serif:var(--family-house-text, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
+  --sans:var(--family-house-label, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  --mono:var(--family-house-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+
+  --margin-col:10rem; --gutter:2.25rem; --measure:34rem;
+  --sheet:calc(var(--margin-col) + var(--gutter) + var(--measure));
+
+  --s1:.5rem; --s2:1rem; --s3:1.62rem; --s4:2.6rem; --s5:4rem; --s6:6.2rem;
+
+  font-size:19px;
+}
+@media (max-width:760px){ :root{ font-size:17.5px } }
+@media (max-width:430px){ :root{ font-size:17px } }
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1rem;line-height:1.6}
+img{max-width:100%}
+svg{display:block}
+strong,b{font-weight:700}
+
+a{color:inherit;text-decoration-color:var(--ink-ghost);text-underline-offset:.15em}
+a:hover{text-decoration-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.sheet{max-width:calc(var(--sheet) + 32px);margin:0 auto;padding:0 16px}
+@media (max-width:1000px){ .sheet{max-width:calc(var(--measure) + 32px); padding-left:16px; padding-right:16px} }
+.sheet.foot{padding-bottom:var(--s5)}
+
+/* the hidden sprite holds the chair picture and, for the chair rows, the round portraits */
+.sprite{position:absolute;width:0;height:0}
+
+/* the sheet grid: a margin column and a text column */
+.leaf{display:grid;grid-template-columns:var(--margin-col) minmax(0,var(--measure));column-gap:var(--gutter)}
+.leaf > .col{grid-column:2;min-width:0}
+.col p{margin:0 0 1rem}
+
+/* ---------- 3. Labels: small capitals in the text face ---------- */
+.runhead, .runhead a, .chap-num{
+  font-family:var(--serif);font-variant:small-caps;text-transform:none;
+  letter-spacing:.06em;font-size:1rem;line-height:1.35;font-weight:400;color:var(--ink-faint);
+}
+/* the small-capital label that opens each part is red */
+.chap-num{color:var(--rubric)}
+
+/* ---------- 4. Run head: the way back, first on the page ---------- */
+.runhead{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:1em 0 .55em;border-bottom:1px solid var(--rule);
+}
+.runhead a{color:var(--ink-soft);text-decoration:none;white-space:nowrap}
+.runhead a.rh-comp{color:var(--ink-faint)}
+.runhead a:hover{color:var(--ink)}
+.runhead a.rh-comp{white-space:normal;text-align:right}
+@media (max-width:480px){ .runhead a.rh-comp{display:none} }
+
+/* ---------- 5. The drawing and the title ---------- */
+/* The ink drawing of Harrow Manor from the home page, with the home page's
+   lamp in the lit window. The drawing is as wide as the text sheet, and its
+   sky is the paper. On a short window the frame trims the empty sky above
+   the house, never more than a fifth of the drawing, so the title and the
+   first lines of the story show without scrolling. --reserve is the room
+   kept under the drawing for them. The lamp is placed in percentages of the
+   drawing, so it stays on the lit window at every width and every trim. */
+.hero{
+  max-width:calc(var(--sheet) + 32px);margin:var(--s2) auto 0;padding:0 16px;
+  container-type:inline-size;--shot-h:calc(100cqw * 800 / 1400);
+}
+@media (max-width:1000px){ .hero{max-width:calc(var(--measure) + 32px); padding-left:16px; padding-right:16px} }
+.hero-frame{position:relative;overflow:hidden;margin:0;aspect-ratio:1400 / 800}
+@supports (height:1cqw){
+  .hero-frame{
+    aspect-ratio:auto;
+    height:min(var(--shot-h), max(calc(100vh - var(--reserve)), calc(var(--shot-h) * .8)));
+    height:min(var(--shot-h), max(calc(100svh - var(--reserve)), calc(var(--shot-h) * .8)));
+  }
+}
+.hero-shot{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1400 / 800}
+.hero-shot img{display:block;width:100%;height:100%}
+
+/* the lit window: the home page's lamp. A halo, the pane's glow and the
+   light on the snow breathe together, out from 45 to 55 percent of a
+   4.444 s count and lit at both ends. The window sits at 58.56% across
+   the drawing and 73.95% down it. */
+.lamp{position:absolute;inset:0;z-index:2;pointer-events:none;animation:lampbreath 4.444s ease-in-out infinite}
+.lamp i{position:absolute;display:block;border-radius:50%;transform:translate(-50%,-50%)}
+.lamp .halo{
+  left:58.56%;top:73.95%;width:12%;aspect-ratio:1;
+  background:radial-gradient(circle, var(--lamp-halo) 0%, var(--lamp-halo-mid) 38%, var(--lamp-halo-out) 72%);
+}
+.lamp .core{
+  left:58.56%;top:73.95%;width:4%;aspect-ratio:1;
+  background:radial-gradient(circle, var(--lamp-core) 0%, var(--lamp-core-mid) 42%, var(--lamp-core-out) 78%);
+}
+.lamp .cast{
+  left:58.56%;top:77.55%;width:9%;height:3.35%;
+  background:radial-gradient(ellipse at center, var(--lamp-cast) 0%, var(--lamp-cast-mid) 45%, var(--lamp-cast-out) 80%);
+}
+@keyframes lampbreath{
+  0%, 100% { opacity:1 }
+  45%, 55% { opacity:0 }
+}
+/* while the lamp is out the window looks like the others (rounds 30 and
+   31). The pane holds the unlit window straight above, in the same bay,
+   scaled onto the lit one, so it shows dark glass and light bars. It
+   fades in as the lamp fades out, on the same count. It covers the glass
+   and eight pixels of the drawing round it,
+   from 57.535% across and 71.835% down. The margin hides the pink that
+   the smaller copies of the drawing blur past the glass, and the
+   rounding of the pane's edge to whole screen pixels. */
+.pane{
+  position:absolute;left:57.535%;top:71.835%;width:2.08%;height:4.272%;z-index:1;pointer-events:none;
+  background:url("../img/home/16-aldous-finch-manor-window-dark.webp") 0 0 / 100% 100% no-repeat;
+  opacity:0;animation:panedark 4.444s ease-in-out infinite;
+}
+@keyframes panedark{
+  0%, 100% { opacity:0 }
+  45%, 55% { opacity:1 }
+}
+/* 2 December 2026: the breath starts 0.6 s in, so the lamp is visibly dimming within a second of load.
+   From 0 s the first 0.6 s barely changed it. The breath itself is unchanged. */
+.lamp, .pane{animation-delay:-.6s}
+@media (prefers-reduced-motion:reduce){ .lamp, .pane{animation:none} }
+
+/* on a phone the drawing runs from edge to edge of the screen and is drawn
+   a quarter larger, trimmed at both sides, so the house reads at that size */
+@media (max-width:600px){
+  .hero{padding:0;--shot-h:calc(125cqw * 800 / 1400)}
+  .hero-frame{aspect-ratio:1400 / 1000}
+  .hero-shot{left:-12.5%;right:-12.5%}
+}
+
+/* the title: the site's title size, ink on the paper */
+h1{font-weight:400;font-size:2.35rem;line-height:1.1;color:var(--ink);margin:0;text-wrap:balance}
+
+/* The title and the line under it sit in the empty sky of the drawing,
+   centred above the house (round 29, layout C). The sky band runs from the
+   top of the frame to halfway down the drawing, so its foot sits half the
+   drawing's height (--shot-h) above the frame's foot. In the middle three
+   fifths of the drawing the sky is clear down to the chimneys, 52% of the
+   way down, and the text stays inside that width. Each line of text sits on
+   its own strip of paper, as tight as the words, so the faint stars never
+   show through the letters and no strip cuts into the trees. */
+.hero{--reserve:10.5rem}
+.hero-text{
+  position:absolute;left:0;right:0;top:0;bottom:calc(var(--shot-h) * .5);z-index:3;
+  display:flex;align-items:center;justify-content:center;padding:0 1rem;text-align:center;
+}
+.hero-plate span{background:var(--paper);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.05em .35em .1em}
+.subtitle{margin:.3rem 0 0;font-variant:small-caps;letter-spacing:.06em;font-size:1rem;line-height:1.4;color:var(--ink-faint)}
+
+/* ---------- 6. The opening and the drop capitals ---------- */
+.intro{margin-top:var(--s3)}
+.intro > .col{grid-column:1 / -1;max-width:var(--measure)}
+/* an ink drop capital at the opening and at the first paragraph of each
+   chapter and of the reveal. The paragraph that begins with a portrait
+   (chapter five) takes the portrait out of the text line, so the first
+   letter of the text is the drop capital. */
+.drop{display:flow-root}
+.drop::first-letter{float:left;font-size:4.3em;line-height:.8;margin:.07em .1em 0 0;font-weight:400;color:var(--ink)}
+.drop .lead{font-variant:small-caps;letter-spacing:.05em}
+
+/* ---------- 7. Chapters ---------- */
+.chapter{margin-top:var(--s5);margin-bottom:var(--s3);padding-top:.95rem;border-top:1px solid var(--ink)}
+.chap-num{grid-column:1;margin:.45rem 0 0;text-align:right}
+h2{font-weight:400;font-size:1.5rem;line-height:1.24;letter-spacing:0;margin:0}
+
+/* the reveal's one side-headed section */
+.section{margin-top:var(--s4)}
+.section.ruled{padding-top:.95rem;border-top:1px solid var(--rule)}
+h3.shoulder{
+  grid-column:1;margin:.2rem 0 0;padding-top:.3rem;text-align:right;
+  font-weight:400;font-variant:small-caps;font-size:.82rem;line-height:1.45;letter-spacing:.06em;color:var(--ink-soft);
+}
+.accent{font-weight:700}
+
+/* ---------- 8. The cast ---------- */
+.cast-wide, .cast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.cast-wide{margin:0 0 .9rem}
+.ev-card{background:var(--paper);border:1px solid var(--rule);padding:.85rem .75rem .9rem;text-align:center}
+.cast-wide .ev-card{background:var(--tint)}
+.ev-card .face{display:block;width:var(--face);max-width:100%;height:auto;aspect-ratio:1 / 1;object-fit:contain;margin:0 auto .5rem}
+.ev-card .lbl{display:block;font-variant:small-caps;letter-spacing:.06em;font-size:1rem;line-height:1.25;color:var(--ink)}
+.ev-card .fact{display:block;margin-top:.4rem;font-size:.82rem;line-height:1.45;color:var(--ink-faint)}
+@media (max-width:820px){ .cast-wide, .cast-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* a narrow screen: one card per row, the face on the left, name and fact on the right */
+@media (max-width:520px){
+  .cast-wide, .cast-grid{grid-template-columns:minmax(0,1fr);--face:5.5rem}
+  .ev-card{
+    display:grid;grid-template-columns:5.5rem minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;
+    column-gap:.9rem;text-align:left;padding:.6rem .75rem;
+  }
+  .ev-card .face{grid-column:1;grid-row:1 / -1;align-self:center;margin:0}
+  .ev-card .lbl{grid-column:2;grid-row:2}
+  .ev-card .fact{grid-column:2;grid-row:3;margin-top:.25rem}
+}
+/* option 3: an open page, no card borders and no gray, one hairline between the leads and the witnesses */
+.cast-wide{--face:9.75rem}
+.cast-grid{--face:7.5rem}
+.ev-card, .cast-wide .ev-card{background:none;border:0;padding:0 .5rem}
+.cast-wide{margin:0 0 var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--rule);row-gap:1.8rem}
+.cast-grid{row-gap:1.8rem;padding-bottom:.5rem}
+@media (max-width:820px) and (min-width:521px){
+  .cast-wide .ev-card:last-child:nth-child(odd), .cast-grid .ev-card:last-child:nth-child(odd){
+    grid-column:1 / -1;justify-self:center;width:calc(50% - .45rem);
+  }
+}
+@media (max-width:520px){
+  .cast-wide, .cast-grid{row-gap:1.1rem}
+  .ev-card, .cast-wide .ev-card{padding:0}
+  .cast-wide{padding-bottom:1.6rem;margin-bottom:1.6rem}
+}
+
+/* ---------- 9. Figures ---------- */
+figure.fig{margin:var(--s3) 0}
+figure.fig img{display:block;width:100%;height:auto}
+figcaption.fig-cap{font-size:.82rem;line-height:1.5;color:var(--ink-faint);margin-top:.6rem}
+/* figure numbers in grey, the caption's own grey, as on How Attention Works in a Transformer (round 39 captions) */
+.fig-no{font-variant:small-caps;letter-spacing:.06em;color:var(--ink-faint);margin-right:.3rem}
+
+/* the cast, the four scene pictures and the chair rows run the full sheet,
+   across the margin column too, on wide screens */
+@media (min-width:1001px){
+  .col > .wide{margin-left:calc(-1 * (var(--margin-col) + var(--gutter)));width:calc(100% + var(--margin-col) + var(--gutter))}
+}
+
+/* ---------- 10. The placards ---------- */
+.col .placard{
+  background:url("img/dd20f78c86a4fc6e.webp") no-repeat center / 100% 100%;
+  color:var(--ink);
+  font-family:var(--mono);
+  font-size:.76rem;
+  line-height:1.6;
+  width:min(100%, 30rem);
+  aspect-ratio:3 / 1;
+  padding:2.65rem 2.2rem 1.45rem;
+  margin:1.4rem auto;
+  text-align:center;
+}
+.placard s{color:var(--ink-faint)}
+.placard .struck{display:block;margin-bottom:.3rem}
+@media (max-width:560px){ .col .placard{padding:2.3rem 1.4rem 1.1rem;font-size:.7rem} }
+
+/* the portrait set at the head of a paragraph in which a witness writes.
+   On a narrow screen it floats left and the text wraps round it; the
+   paragraph contains the float, so a one line paragraph cannot let the
+   portrait run into the placard below. On a wide screen it hangs in the
+   margin column, its right edge on the column's right edge, level with
+   the first line. The housekeeper's paragraph opens with a drop capital,
+   so on a narrow screen its portrait sits in the left padding and the
+   capital starts the text beside it. */
+.has-mark{display:flow-root}
+.mark{float:left;width:3.75rem;height:3.75rem;margin:.15rem .8rem .1rem 0;object-fit:contain}
+@media (max-width:1000px){
+  .drop-m{position:relative;padding-left:4.55rem;min-height:4rem}
+  .drop-m > .mark{position:absolute;float:none;left:0;top:.15rem;margin:0}
+}
+@media (min-width:1001px){
+  .has-mark{position:relative}
+  .mark{
+    position:absolute;float:none;margin:0;
+    width:5.5rem;height:5.5rem;top:.2rem;right:calc(100% + var(--gutter));
+  }
+}
+
+/* ---------- 11. The chair rows ---------- */
+/* Every colour in the chair rows is read from :root through these classes.
+   The chair picture and the portraits keep their own colours. */
+.chairs .scroller{overflow-x:auto}
+.chairs svg{width:100%;height:auto}
+@media (min-width:761px) and (max-width:1000px){
+  .fig.chairs{width:min(var(--sheet),calc(100vw - 32px));margin-left:calc((100% - min(var(--sheet),calc(100vw - 32px))) / 2)}
+}
+.chairs .scroll-note{display:none;font-size:.82rem;line-height:1.5;color:var(--ink-faint);margin:.4rem 0 0}
+.c-floor{stroke:var(--rule)}
+.c-card{fill:var(--paper);stroke:var(--ink-ghost)}
+.c-card-new{stroke:var(--burgundy)}
+.c-card-bare{stroke:none}
+.c-pin{fill:var(--ink)}
+.c-line{stroke:var(--ink-faint)}
+.c-text{font-family:var(--serif);fill:var(--ink)}
+.fx-shade{flood-color:var(--ink);flood-opacity:.7}
+.scroller image[href^="img/cast-"]{filter:url(#sitter-shadow)}
+@media (max-width:760px){
+  .chairs svg{width:700px;max-width:none}
+  .chairs .scroll-note{display:block}
+}
+
+/* ---------- 12. The mapping table ---------- */
+.map-table{width:100%;border-collapse:collapse;margin:var(--s3) 0 var(--s4);font-size:.88rem;line-height:1.5}
+.map-table th{
+  text-align:left;font-weight:400;font-variant:small-caps;letter-spacing:.06em;font-size:.95rem;
+  color:var(--ink-faint);padding:0 1rem .5rem 0;border-bottom:1px solid var(--ink);
+}
+.map-table td{padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink)}
+.map-table td:first-child{width:46%;font-size:.84rem;color:var(--ink-soft)}
+
+/* stacked rows on a narrow screen: the story phrase as a small grey line,
+   the machine meaning full width underneath it */
+@media (max-width:560px){
+  .map-table thead{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+  }
+  .map-table tr{display:block;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+  .map-table td{display:block;width:auto;padding:0;border-bottom:0;font-size:.95rem}
+  .map-table td:first-child{width:auto;font-size:.82rem;line-height:1.45;color:var(--ink-faint);margin-bottom:.3rem}
+}
+
+/* ---------- 13. Footer: the way back to the site ---------- */
+footer .leaf{margin-top:var(--s4);padding-top:.95rem;border-top:1px solid var(--rule)}
+footer .col p{margin:0;font-size:.82rem}
+
+/* ---------- 14. One column under 1000px ---------- */
+@media (max-width:1000px){
+  .leaf{grid-template-columns:minmax(0,1fr)}
+  .leaf > .col, .chap-num, h3.shoulder{grid-column:1}
+  .chap-num, h3.shoulder{text-align:left}
+  .chap-num{margin:0 0 .5rem}
+  h3.shoulder{margin:0 0 .7rem}
+}
+/* round 17: the small picture and link to the plainer companion page */
+.companion{display:flex;align-items:center;gap:1.1rem;margin:var(--s3) 0 0;padding-top:var(--s2);border-top:1px solid var(--rule)}
+.companion-pic{flex:0 0 16rem;display:block}
+.companion-pic img{display:block;width:100%;height:auto}
+.companion p{margin:0;font-size:.72rem;line-height:1.45}
+@media (max-width:680px){ .companion-pic{flex-basis:40%} }
+/* site-consistency round 45: one end link on every page, underlined on hover and focus */
+p.endlink.endlink.endlink{font-family:var(--serif);font-size:.82rem;color:var(--ink)}
+p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
+p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+/* ============================================================
+   Round 5 restyle of the cast (Pundir, 2 December 2026).
+   Replaces the round 4 block. The three principals keep large
+   cards. The nine witnesses get smaller cards: five in the first
+   row and four in the second, centred under the first.
+   Three parts. Each part can be removed on its own, from the
+   bottom up: part C, then part B, then part A. Parts B and C
+   use the two colours set in part A.
+   ============================================================ */
+
+/* Part A. The three principals as large rounded cards, in the look of
+   the folding essay's network cards. A white card with a thin warm line
+   and 13px corners, the portrait on a blush tile with 8px corners, the
+   name and the line left-aligned under the tile. Three across down to
+   521px. On a phone each card is a row with a 7.5rem tile.
+   Pundir, 2 December 2026. */
+:root{--card-pink:#fdf5f3;--card-line:#d9d0cc}
+.cast-wide{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.8rem;column-gap:.8rem}
+.cast-wide .ev-card{display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1px solid var(--card-line);border-radius:13px;padding:.4rem}
+.cast-wide .ev-card .face{width:100%;max-width:none;height:auto;aspect-ratio:4 / 3;object-fit:contain;object-position:center bottom;margin:0;padding:.6rem .6rem .5rem;background:var(--card-pink);border-radius:8px}
+.cast-wide .ev-card .lbl{padding:.6rem .45rem 0}
+.cast-wide .ev-card .fact{margin-top:.3rem;padding:0 .45rem .6rem}
+@media (max-width:820px) and (min-width:521px){
+  .cast-wide .ev-card:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+}
+@media (max-width:520px){
+  .cast-wide{grid-template-columns:minmax(0,1fr)}
+  .cast-wide .ev-card{display:grid;grid-template-columns:7.5rem minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:.8rem;padding:.35rem}
+  .cast-wide .ev-card .face{grid-column:1;grid-row:1 / -1;align-self:start;width:7.5rem;aspect-ratio:1 / 1;padding:.45rem .45rem .35rem}
+  .cast-wide .ev-card .lbl{grid-column:2;grid-row:1;padding:.55rem .35rem 0 0}
+  .cast-wide .ev-card .fact{grid-column:2;grid-row:2;margin-top:.25rem;padding:0 .35rem .55rem 0}
+}
+
+/* Part B. The nine witnesses (Figure 1) in smaller cards of the same
+   style. Above 1000px: a grid of ten half-columns, each card two wide,
+   five in the first row and four in the second, the second row moved in
+   by one half-column so it sits centred under the first. Each card
+   shares its three rows (portrait, name, line) with the cards beside
+   it, so every line in a row starts at the same height. From 1000px
+   down each witness card is a row with a 5.5rem tile and the text set
+   from the top, so names in a row line up: two a column from
+   761px, the ninth centred under the others, and one a row below that.
+   Kept apart so it can be dropped alone: without it the witnesses stay
+   as they were. Pundir, 2 December 2026. */
+.cast-grid{row-gap:.8rem;column-gap:.8rem}
+.cast-grid .ev-card{text-align:left;background:var(--paper);border:1px solid var(--card-line);border-radius:13px}
+.cast-grid .ev-card .face{max-width:none;height:auto;object-fit:contain;object-position:center bottom;margin:0;background:var(--card-pink);border-radius:8px}
+@media (min-width:1001px){
+  .cast-grid{grid-template-columns:repeat(10,minmax(0,1fr));row-gap:0}
+  .cast-grid .ev-card{grid-column:span 2;grid-row:span 3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0;align-content:start;padding:.4rem;margin-bottom:.8rem}
+  .cast-grid .ev-card:nth-child(6){grid-column:2 / span 2}
+  .cast-grid .ev-card .face{grid-column:1 / -1;grid-row:1;width:100%;aspect-ratio:4 / 3;padding:.6rem .6rem .5rem}
+  .cast-grid .ev-card .lbl{grid-column:1 / -1;grid-row:2;padding:.6rem .45rem 0}
+  .cast-grid .ev-card .fact{grid-column:1 / -1;grid-row:3;margin-top:.3rem;padding:0 .45rem .6rem}
+}
+@media (max-width:1000px){
+  .cast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cast-grid .ev-card{display:grid;grid-template-columns:5.5rem minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:.8rem;padding:.35rem}
+  .cast-grid .ev-card .face{grid-column:1;grid-row:1 / -1;align-self:start;width:5.5rem;aspect-ratio:1 / 1;padding:.4rem .4rem .3rem}
+  .cast-grid .ev-card .lbl{grid-column:2;grid-row:1;padding:.55rem .35rem 0 0}
+  .cast-grid .ev-card .fact{grid-column:2;grid-row:2;margin-top:.25rem;padding:0 .35rem .55rem 0}
+  .cast-grid .ev-card:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - .4rem)}
+}
+@media (max-width:760px){
+  .cast-grid{grid-template-columns:minmax(0,1fr)}
+  .cast-grid .ev-card:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+}
+
+/* Part C. The numbers 1 to 9 on the witness cards, in the order the
+   witnesses come back in the story, set like the folding essay's card
+   numbers. Above 1000px the number starts the name's first line, so
+   the narrow card keeps its full width for the words; from 1000px down
+   the number hangs between the portrait and the text. CSS counters, so the
+   HTML holds no new word. Needs part B. Remove this part alone to keep
+   plain witness cards. Pundir, 2 December 2026. */
+.cast-grid{counter-reset:witness}
+.cast-grid .ev-card{counter-increment:witness}
+.cast-grid .ev-card::before{content:counter(witness);font-size:1.5rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
+@media (min-width:1001px){
+  .cast-grid .ev-card::before{content:none}
+  .cast-grid .ev-card .lbl::before{content:counter(witness);font-size:1.5rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums;margin-right:.4rem}
+}
+@media (max-width:1000px){
+  .cast-grid .ev-card{grid-template-columns:5.5rem auto minmax(0,1fr);column-gap:.6rem}
+  .cast-grid .ev-card::before{grid-column:2;grid-row:1 / 3;align-self:start;padding-top:.55rem}
+  .cast-grid .ev-card .lbl{grid-column:3}
+  .cast-grid .ev-card .fact{grid-column:3}
+}
+/* Part D. Unify round (Pundir, 2 December 2026). The names and lines on the cast cards take the look of the folding
+   essay's network cards: the name in the regular serif at 1rem with no small capitals, and the line under it in the
+   small grey sans. On the witness cards above 1000px the number hangs at the left of the name and the line, as on
+   those cards. Needs parts A to C. */
+.cast-wide .ev-card .lbl,.cast-grid .ev-card .lbl{font-variant:normal;letter-spacing:0;line-height:1.22}
+.cast-wide .ev-card .fact,.cast-grid .ev-card .fact{font-family:var(--sans);font-size:.7rem;line-height:1.35;margin-top:.2rem}
+@media (min-width:1001px){
+  .cast-grid .ev-card{grid-template-columns:auto minmax(0,1fr);column-gap:.6rem}
+  .cast-grid .ev-card .face{grid-column:1 / -1}
+  .cast-grid .ev-card::before{content:counter(witness);grid-column:1;grid-row:2 / span 2;align-self:start;padding:.6rem 0 0 .45rem}
+  .cast-grid .ev-card .lbl{grid-column:2;padding:.6rem .45rem 0 0}
+  .cast-grid .ev-card .lbl::before{content:none}
+  .cast-grid .ev-card .fact{grid-column:2;margin-top:.2rem;padding:0 .45rem .6rem 0}
+}
+/* Round 9 audit fixes (auditor a4, 4 December 2026). Visual only.
+   1. From 761px to 1000px the witness cards sit two to a row. Each card now shares its rows with the card beside it,
+      as above 1000px, so the grey lines in a row start at the same height when one name takes two lines.
+   2. From 1000px down the pink tile runs the full height of its card when the words make the card taller than the tile.
+      The portrait stays at the foot of the tile. */
+@media (min-width:761px) and (max-width:1000px){
+  .cast-grid{row-gap:0}
+  .cast-grid .ev-card{grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:.8rem}
+  .cast-grid .ev-card:last-child{margin-bottom:0}
+}
+@media (max-width:1000px){
+  .cast-grid .ev-card .face{align-self:stretch}
+}
+@media (max-width:520px){
+  .cast-wide .ev-card .face{align-self:stretch}
+}
+/* end of round 9 audit fixes */
+</style>
+<!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
+<style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
+<script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
+<!-- focus ring guard end -->
+<style>
+/* ===== Round 10: Pundir, 4 December 2026 ===== */
+/* Finch, item 34: on a phone the cast cards take the folding essay's phone values: 11px corners on the card, 7px on
+   the pink tile, and a 5.6rem tile on the witness cards. The two gaps beside the number give back the tile's extra
+   .1rem (.55rem each, was .6rem), so the text column keeps its width and no line breaks anew. */
+@media (max-width:560px){
+  .cast-wide .ev-card,.cast-grid .ev-card{border-radius:11px}
+  .cast-wide .ev-card .face,.cast-grid .ev-card .face{border-radius:7px}
+  .cast-grid .ev-card{grid-template-columns:5.6rem auto minmax(0,1fr);column-gap:.55rem}
+  .cast-grid .ev-card .face{width:5.6rem}
+}
+/* ===== end of round 10 ===== */
+</style>
+<style>
+/* site-menu begin */
+
+.site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold, 600)}
+.menu-open{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0;color:var(--m-faint);cursor:pointer;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;width:44px;height:40px;min-width:0;min-height:0;max-width:none;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none}
+.menu-open.menu-fallback{display:none}
+.menu-open .dots{display:block;width:17px;height:3px}
+.menu-open .dots img{display:block;flex:none;width:29px;height:29px;max-width:none;margin:-13px -6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:.6}
+.menu-open:hover .dots img,.menu-open:focus-visible .dots img{opacity:1}
+.menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
+.menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
+.menu-open:focus-visible{color:var(--m-ink);outline:none}
+.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px;border-radius:2px}
+html[data-ptr] .menu-open:focus-visible .dots{outline:none}
+.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
+.site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
+@supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
+@keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
+.site-menu ul{list-style:none;margin:0;padding:0}
+.site-menu li{margin:0;padding:0}
+.site-menu a{display:flex;gap:.6rem;align-items:center;min-height:41px;box-sizing:border-box;padding:0;color:var(--m-ink);text-decoration:none;border:0;background:none;line-height:1.3}
+.site-menu .m-n{flex:0 0 1.4rem;color:var(--m-ink)}
+.site-menu .m-img{flex:0 0 56px;width:56px;height:40px;display:block}
+.site-menu .m-img img{display:block;width:56px;height:40px;object-fit:contain;border:0;background:none}
+.site-menu .m-t{min-width:0;text-wrap:balance;text-decoration-line:none;text-decoration-thickness:1px;text-underline-offset:.18em}
+.site-menu .m-sub{display:block}
+.site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
+.site-menu a:focus-visible{outline:none}
+.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
+.site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
+.site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
+.site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
+.runhead{position:relative}
+.menu-open{position:absolute;right:0px;top:0;width:44px;height:40px;z-index:3}
+.site-menu{top:62px;right:max(16px, calc((100% - 46.25rem) / 2))}
+@media (max-width:1000px){.site-menu{right:max(16px, calc((100% - 34rem) / 2))}}
+@media (max-width:560px){.site-menu{left:16px;right:16px;width:auto;max-width:none}}
+@media (min-width:481px){.runhead a.rh-comp{margin-right:52px}}
+@media (max-width:489.98px){.menu-open{top:8px;height:40px}.site-menu{top:56px}.site-menu{max-height:calc(100dvh - 68px)}}
+@media (min-width:490px) and (max-width:629.98px){.menu-open{top:8px;height:40px}.site-menu{top:75px}.site-menu{max-height:calc(100dvh - 87px)}}
+@media (min-width:630px) and (max-width:719.98px){.menu-open{top:8px;height:40px}.site-menu{top:57px}.site-menu{max-height:calc(100dvh - 69px)}}
+@media (min-width:720px) and (max-width:769.98px){.runhead{position:static}.menu-open{top:8px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:57px;right:24px;left:auto;width:22rem;max-width:none}.runhead a.rh-comp{margin-right:0}.site-menu{max-height:calc(100dvh - 69px)}}
+@media (min-width:770px){.runhead{position:static}.menu-open{top:12px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:62px;right:24px;left:auto;width:22rem;max-width:none}.runhead a.rh-comp{margin-right:0}.site-menu{max-height:calc(100dvh - 74px)}}
+@media (min-width:1000px){.menu-open:not(.menu-fallback),.site-menu{position:fixed}}
+.runhead a.rh-comp{font-size:.82rem;letter-spacing:.06em}
+@media (max-width:419px){
+ .site-menu{--m-padx:.8rem;padding:.25rem var(--m-padx) 0;font-size:1rem;max-height:calc(100dvh - 7rem)}
+ .site-menu a{gap:.6rem;min-height:47px;padding:0}
+ .site-menu .m-n{flex-basis:1.4rem}
+ .site-menu .m-img{flex-basis:64px;width:64px;height:46px}
+ .site-menu .m-img img{width:64px;height:46px}
+}
+@supports not selector(:popover-open){
+ .menu-open:not(.menu-fallback){display:none}
+ .menu-open.menu-fallback{display:flex}
+ .site-menu{display:none}
+}
+@media (forced-colors:active){
+ .menu-open .dots img{forced-color-adjust:none;background:#fff;opacity:1}
+ .m2-full a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
+}
+@media print{.menu-open,.site-menu{display:none !important}}
+/* The short menu and the share panel (round 21, 8 December 2026; fix round the same day). stamp_menu.py fills each placeholder (a dollar sign and a name in braces) with the page's own type: literal sizes on the pages off the type roles, var(--t-...) on the pages on them. Every colour comes from the --m- variables, which read the page's own. The rules start with the ids of the three panels, so a page's own rules for button, a, p, ul, li and input cannot reach them. */
+.sp,.sp-end{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule)}
+.site-menu,.sp{--m-lab:var(--ink-faint);--m-labsoft:var(--ink-soft)}
+.site-menu,.sp,.sp-end{--ic:28px;--im:24px;--sp-gap:.8rem;--sp-rowh:48px}
+:is(#site-menu,#site-menu-all,#share-panel) .m-sc{font-variant-caps:small-caps;letter-spacing:.06em}
+p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.82rem}
+/* a page's own rules for its small-capitals class (sc, r-drop-lead) may carry a colour; the labels take theirs from the rules below */
+:is(#site-menu,#site-menu-all,#share-panel) .m-sc{color:inherit;background:none}
+/* resets against the page's own rules */
+:is(#site-menu,#site-menu-all,#share-panel) button,p.endlink .sp-end button.sp-endbtn{appearance:none;-webkit-appearance:none;flex:none;float:none;width:auto;min-width:0;max-width:none;height:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-shadow:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;text-transform:none;text-indent:0;text-decoration:none;vertical-align:baseline;opacity:1;transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#site-menu,#site-menu-all,#share-panel) :is(a,p,ul,li,label,cite,span,input){float:none;text-indent:0;text-transform:none;text-shadow:none;box-shadow:none;letter-spacing:inherit;}
+:is(#site-menu,#site-menu-all,#share-panel) :is(ul,li){list-style:none;margin:0;padding:0;border:0;background:none}
+:is(#site-menu,#site-menu-all,#share-panel) li::before,:is(#site-menu,#site-menu-all,#share-panel) li::marker{content:none}
+:is(#site-menu,#site-menu-all,#share-panel) a{border:0;width:auto;max-width:none;height:auto}
+/* the mark: Astra's ink icon (11 December 2026), centred in the box the ringed mark of round 21 had; no ring (Astra: the icons stand without the old circles) */
+:is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic img{display:block;flex:none;width:var(--im);height:var(--im);max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
+.sp-end .sp-ic.sp-ic-ft{--ic:20px;--im:17px}
+
+/* the short menu: Previous, Read next, All articles, then four entries about the site */
+#site-menu.m2{padding-bottom:.35rem}
+#site-menu.m2 .m2-lab{margin:0;padding:.7rem 0 .15rem;line-height:1.35;color:var(--m-lab)}
+#site-menu.m2 .m2-sec:first-of-type .m2-lab,#site-menu.m2 [hidden] + .m2-sec .m2-lab{padding-top:.55rem}
+#site-menu.m2 .m2-sec[hidden],#site-menu.m2 li[hidden]{display:none}
+#site-menu.m2 .m2-art a{gap:.85rem;min-height:50px}
+#site-menu.m2 .m2-all{margin:0;padding:0}
+#site-menu .m2-allbtn{display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:41px;line-height:1.3;color:var(--m-labsoft)}
+#site-menu .m2-allbtn .m-img{height:0}
+#site-menu .m2-allbtn .m-t{flex:1 1 auto}
+:is(#site-menu,#site-menu-all) .m2-chev{flex:none;width:14px;height:14px;color:var(--m-faint);display:flex;align-items:center;justify-content:center}
+/* batch 2 (11 December 2026): the chevrons are Astra's ink, filling the old 14px box; the old chevron's faint grey, and its ink under the hand, by opacity */
+:is(#site-menu,#site-menu-all) .m2-chev img{display:block;flex:none;width:14px;height:14px;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}
+#site-menu .m2-allbtn:hover,#site-menu .m2-allbtn:focus-visible{color:var(--m-ink);outline:none}
+#site-menu .m2-allbtn:hover .m-t,#site-menu .m2-allbtn:focus-visible .m-t{text-decoration-line:underline}
+#site-menu .m2-allbtn:hover .m2-chev,#site-menu .m2-allbtn:focus-visible .m2-chev{color:var(--m-ink)}
+#site-menu .m2-allbtn:hover .m2-chev img,#site-menu .m2-allbtn:focus-visible .m2-chev img{opacity:1}
+#site-menu.m2 .m2-util{margin:.3rem 0 0;padding:.3rem 0 0;border-top:1px solid var(--m-rule)}
+#site-menu.m2 .m2-util :is(a,button,.m2-here){display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:40px;margin:0;padding:0;background:none;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
+#site-menu.m2 .m2-util .m-img{display:flex;align-items:center;justify-content:center;height:auto}
+#site-menu.m2 .m2-util .sp-ic{--ic:28px;--im:24px}
+#site-menu.m2 .m2-util :is(a,button):is(:hover,:focus-visible) .m-t{text-decoration-line:underline}
+#site-menu.m2 .m2-util button:focus-visible{outline:none}
+/* the entry for the page you are on: a plain element, so neither a tap nor a key can reload the page; its mark is the filled variant (stamp_menu.py) */
+#site-menu.m2 .m2-util .m2-here{cursor:default}
+
+/* the menus take the share panel's type and rows (Pundir, 8 December 2026): the same text size, the same row height, and a hairline between the ringed rows */
+@media (min-width:420px){
+ :is(#site-menu,#site-menu-all){font-family:var(--serif);font-size:.92rem;line-height:1.3;}
+ #site-menu .m2-allbtn,#site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu-all li a{min-height:var(--sp-rowh)}
+ #site-menu.m2 .m2-art a{min-height:56px}
+ #site-menu-all.m2-full .m2-head{min-height:var(--sp-rowh)}
+}
+#site-menu.m2 .m2-util li + li{border-top:1px solid var(--m-rule)}
+#site-menu.m2 .m2-util{padding-top:0}
+
+/* the full list: a second panel in the menu's own place; while it is open the short menu is hidden under it */
+html:has(#site-menu-all:popover-open) #site-menu{visibility:hidden}
+/* while the share panel is open, both menus are hidden under it (this matters with the script off) */
+html:has(#share-panel:popover-open) :is(#site-menu,#site-menu-all){visibility:hidden}
+#site-menu-all a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
+#site-menu-all.m2-full{padding-bottom:.5rem}
+#site-menu-all.m2-full .m2-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-sizing:border-box;min-height:44px;margin:-.25rem calc(-1 * var(--m-padx)) .25rem;padding:0 var(--m-padx);background:var(--m-paper);border-bottom:1px solid var(--m-rule)}
+#site-menu-all.m2-full .m2-back{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .75rem 0 0;line-height:1.35;color:var(--m-labsoft)}
+#site-menu-all.m2-full .m2-back:hover,#site-menu-all.m2-full .m2-back:focus-visible{color:var(--m-ink);outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+#site-menu-all.m2-full .m2-htitle{line-height:1.35;color:var(--m-lab)}
+
+/* the share panel: a card over a faint veil on computers, a sheet from the bottom edge on phones */
+#share-panel.sp{--sp-padx:1.25rem;box-sizing:border-box;width:min(24rem,calc(100% - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;margin:auto;padding:0 var(--sp-padx) .55rem;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);font-family:var(--serif);line-height:1.35;text-align:left}
+#share-panel.sp:focus{outline:none}
+#share-panel.sp::backdrop{background:color-mix(in srgb,var(--m-ink) 4%,transparent)}
+#share-panel .sp-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.4rem;margin:0;padding:0;border-bottom:1px solid var(--m-rule)}
+#share-panel .sp-title{flex:1 1 auto;margin:0;padding:0;border:0;font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:1.15rem;font-weight:400;line-height:1.3;letter-spacing:0;color:var(--m-ink)}
+#share-panel .sp-close{flex:none;margin:0 -.5rem 0 0;padding:0 .5rem;border-radius:2px;min-height:44px;min-width:44px;text-align:center;font-family:var(--serif);font-size:1rem;line-height:1.35;color:var(--m-lab)}
+#share-panel .sp-close:hover{color:var(--m-ink)}
+#share-panel .sp-what{display:flex;align-items:center;gap:var(--sp-gap);margin:0;padding:.7rem 0;border:0}
+#share-panel .sp-brain{flex:0 0 var(--ic);width:var(--ic);height:34px;display:flex;justify-content:center;align-items:center}
+#share-panel .sp-brain img{flex:none;display:block;width:52px;height:37px;max-width:none;object-fit:contain;border:0;background:none;box-shadow:none;margin:0;padding:0}
+#share-panel .sp-what .sp-wt{display:flex;flex-direction:column;min-width:0;gap:.05rem}
+#share-panel .sp-what cite{font:inherit;letter-spacing:inherit;font-style:italic;font-size:.92rem;line-height:1.3;color:var(--m-ink)}
+#share-panel .sp-what .sp-host{font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;line-height:1.3;color:var(--m-faint)}
+#share-panel .sp-list li{position:relative;border-top:1px solid var(--m-rule)}
+#share-panel .sp-row{display:flex;align-items:center;gap:var(--sp-gap);box-sizing:border-box;width:100%;min-height:var(--sp-rowh);margin:0;padding:0;background:none;font-family:var(--serif);font-size:.92rem;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
+#share-panel .sp-row .sp-l{position:relative;top:.06em;text-decoration-line:none;text-decoration-thickness:1px;text-decoration-color:var(--m-ink);text-underline-offset:.18em}
+#share-panel .sp-row:hover{background:none;color:var(--m-ink)}
+#share-panel .sp-row:hover .sp-l{text-decoration-line:underline}
+#share-panel .sp-status{position:absolute;right:0;top:50%;transform:translateY(-50%);font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;color:var(--m-soft);white-space:nowrap;pointer-events:none}
+#share-panel .sp-status.sp-long{position:static;transform:none;display:block;white-space:normal;padding:0 0 .7rem calc(var(--ic) + var(--sp-gap))}
+#share-panel .sp-field{margin:0;padding:.35rem 0 .75rem;border-top:1px solid var(--m-rule)}
+#share-panel .sp-field label{display:block;margin:.45rem 0 .3rem;padding:0;font:inherit;font-family:var(--serif);font-size:1rem;line-height:1.35;color:var(--m-lab)}
+#share-panel .sp-field input{display:block;box-sizing:border-box;width:100%;max-width:none;height:auto;margin:0;padding:.45rem .55rem;font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;line-height:1.4;color:var(--m-soft);background:var(--m-paper);border:1px solid var(--m-rule);border-radius:2px;box-shadow:none}
+#share-panel .sp-js{display:none}
+html.sp-on #share-panel .sp-js{display:block}
+html.sp-on #share-panel .sp-js[hidden]{display:none}
+html.sp-on #share-panel .sp-field{display:none}
+html.sp-on #share-panel .sp-field.sp-show{display:block}
+#share-panel :is(.sp-close,.sp-row,.sp-field input):focus-visible{outline:2px solid var(--m-ink);outline-offset:2px}
+#share-panel .sp-row:focus-visible{outline-offset:-2px;border-radius:4px}
+
+/* the end of the article: Share this article at the right end of the back link's line. When it wraps under the
+   back link on a phone, the row gap is wider than the tap area's overhang, so the two never overlap. */
+p.endlink:has(> .sp-end){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1.1rem 1.5rem}
+p.endlink .sp-end{flex:none;margin:0;padding:0}
+p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;letter-spacing:inherit;text-decoration:none}
+p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
+p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
+p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
+p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
+
+/* touch screens: every row in the menus is at least 44px tall, and the dots' tap area is 46px tall, so at least 44px of it answers a tap after the browser rounds its edges */
+@media (pointer:coarse) and (min-width:420px){
+ #site-menu .m2-allbtn,#site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu-all li a{min-height:44px}
+}
+@media (pointer:coarse){
+ .menu-open:not(.menu-fallback)::after{content:"";position:absolute;left:0;right:0;top:50%;height:46px;min-height:100%;transform:translateY(-50%)}
+}
+@media (max-width:560px){
+ #share-panel.sp{--sp-padx:1rem;inset:auto 0 0 0;width:100%;max-width:none;margin:0;max-height:88dvh;border-width:1px 0 0;border-radius:13px 13px 0 0;padding-bottom:calc(.55rem + env(safe-area-inset-bottom))}
+ .sp .sp-row{font-size:1rem}
+}
+@media (max-width:419px){
+ #share-panel.sp{--sp-padx:.9rem}
+ #site-menu.m2 .m2-art a{min-height:58px}
+ #site-menu.m2 .m2-util :is(a,button,.m2-here){min-height:46px}
+ #site-menu .m2-allbtn{min-height:46px}
+ #site-menu.m2 .m2-util .sp-ic{--ic:32px;--im:28px}
+ #site-menu-all.m2-full .m2-head{min-height:48px}
+}
+/* small phones (320 wide, or up to 419 wide and 700 tall): the short menu drops the subtitles and tightens, so it fits without scrolling */
+@media (max-width:359px),(max-width:419px) and (max-height:700px){
+ #site-menu.m2 .m-sub{display:none}
+ #site-menu.m2 .m2-lab{padding:.45rem 0 .05rem}
+ #site-menu.m2 .m2-sec:first-of-type .m2-lab,#site-menu.m2 [hidden] + .m2-sec .m2-lab{padding-top:.4rem}
+ #site-menu.m2 .m2-art a{min-height:50px}
+ #site-menu.m2 :is(.m2-art a,.m2-allbtn,.m2-util a,.m2-util button,.m2-util .m2-here){gap:.7rem}
+ #site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu .m2-allbtn{min-height:44px}
+ #site-menu.m2 .m2-util{margin-top:.15rem;padding-top:.15rem}
+ #site-menu.m2{padding-bottom:.2rem}
+}
+@media (prefers-reduced-motion:no-preference){
+ #share-panel.sp{transition:opacity .16s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+ #share-panel.sp::backdrop{transition:background-color .16s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+ #share-panel.sp:not(:popover-open){opacity:0}
+ #share-panel.sp:not(:popover-open)::backdrop{background-color:transparent}
+ @starting-style{#share-panel.sp:popover-open{opacity:0}#share-panel.sp:popover-open::backdrop{background-color:transparent}}
+ @media (max-width:560px){
+  #share-panel.sp{opacity:1 !important}
+  #share-panel.sp:not(:popover-open){transform:translateY(100%)}
+  @starting-style{#share-panel.sp:popover-open{transform:translateY(100%)}}
+ }
+}
+@supports not selector(:popover-open){
+ #share-panel.sp{display:none}
+ p.endlink.endlink.endlink .sp-end .sp-endbtn{display:none}
+ p.endlink.endlink.endlink .sp-end .sp-endmail{display:inline}
+}
+/* batch 2 (11 December 2026, Pundir approved): the typed arrow of the back links ("← Artificial Minds", "← Back to the essay ...") is Astra's
+   short back arrow. The page writes <span class="am-ar" aria-hidden="true"><img alt=""></span> where the arrow character was. The character
+   stays only as an invisible spacer drawn here (not in the page's text, hidden from screen readers by aria-hidden), so the arrow's box, the
+   line and the label keep their places in every font; the image is centred on it across, and its middle sits .23em above the baseline, the
+   visual middle of the small capitals, where the typed arrow sat. Its grey is the link's grey at rest by opacity: .6 for the
+   #666 links (default), .77 for the #3a3a3a running heads (am-ar-soft), 1 for ink (am-ar-ink); ink under the hand or keyboard focus, except
+   where the label alone changes colour (am-ar-still: the experiment pages' red, Still Point's unchanged foot link). */
+.am-ar{position:relative;white-space:nowrap}
+.am-ar::before{content:"\2190";visibility:hidden}
+/* the inner span is an empty box of no size on the baseline: the image hangs from it (its top is the baseline; across, it is centred on the
+   arrow's box), so it sits on the baseline's own height whatever the font's line metrics */
+span.am-ar>.am-ar-b{display:inline-block;width:0;height:0;margin:0;padding:0;border:0;vertical-align:baseline}
+span.am-ar>.am-ar-b>img{position:absolute;left:50%;display:block;width:.8em;height:.8em;max-width:none;max-height:none;margin:-.63em 0 0 -.4em;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:.6}
+span.am-ar.am-ar-soft>.am-ar-b>img{opacity:.77}
+span.am-ar.am-ar-ink>.am-ar-b>img{opacity:1}
+a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+@media (forced-colors:active){
+ span.am-ar>.am-ar-b>img,:is(#site-menu,#site-menu-all) .m2-chev img{forced-color-adjust:none;background:#fff;opacity:1}
+ :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
+ #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
+}
+@media print{.sp,.sp-end{display:none !important}}
+
+/* Round 12 (Pundir, 11 December 2026): the card look of the folding essay in the menu and the share panel.
+   Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
+   Share panel: option B, the shared article is a short card with its drawing on a pink tile, with no lines above or below it.
+   The drawings are carved, so their insides are white on the pink tile. */
+#site-menu .m2-art{margin:0 0 .35rem}
+#site-menu .m2-art > a{display:grid;grid-template-columns:4.4rem minmax(0,1fr);align-items:center;column-gap:.8rem;padding:.3rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
+#site-menu .m2-art > a:is(:hover,:focus-visible){border-color:#cdbcb6;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11);transform:translateY(-3px)}
+#site-menu .m2-art > a:is(:hover,:focus-visible) .m-t{text-decoration-line:none}
+#site-menu .m2-art > a:focus-visible{outline:2px solid var(--m-ink);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){#site-menu .m2-art > a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}}
+@media (prefers-reduced-motion:reduce){#site-menu .m2-art > a:is(:hover,:focus-visible){transform:none}}
+#site-menu .m2-art .m-img{display:flex;align-items:center;justify-content:center;width:4.4rem;height:3rem;border-radius:8px;background:#fdf5f3}
+#site-menu .m2-art .m-img img{width:3.7rem;height:auto}
+#site-menu .m2-art .m-t{line-height:1.25}
+#share-panel .sp-head{border-bottom:0}
+#share-panel .sp-list > li:first-child{border-top:0}
+#share-panel .sp-what{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;column-gap:.9rem;margin:.2rem 0 .9rem;padding:.4rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
+#share-panel .sp-what .sp-brain{display:flex;align-items:center;justify-content:center;width:6.4rem;height:5.2rem;margin:0;border-radius:8px;background:#fdf5f3}
+#share-panel .sp-what .sp-brain img{width:auto;height:auto;max-width:5.4rem;max-height:4.4rem}
+#share-panel .sp-what cite{display:block}
+#share-panel .sp-what .sp-host{display:block;margin-top:.2rem}
+/* A page with no drawing of its own to share keeps a card with its title alone, with no empty pink tile (Pundir, 11 December 2026) */
+#share-panel .sp-what .sp-brain:empty{display:none}
+#share-panel .sp-what:has(.sp-brain:empty){display:block;padding:.7rem .85rem}
+/* The line at the foot of every page (back links, Privacy Policy, Share this article) in the grey of the small-capitals labels,
+   like a companion page's link to its parent; ink on hover (Pundir, 11 December 2026) */
+:is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a,p.endlink.endlink.endlink .sp-end .sp-endbtn{color:var(--ink-faint)}
+:is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a:is(:hover,:focus-visible),p.endlink.endlink.endlink .sp-end .sp-endbtn:is(:hover,:focus-visible){color:var(--ink)}
+/* All 12 articles, one level down from the menu (Pundir, 11 December 2026, option H with the grey band kept for the current article):
+   no line under the head, Menu in the label grey with no underline, each drawing on a pink tile, and the row under the pointer
+   takes the white card and shadow of the menu's Previous and Read next cards, without moving. Rows keep their height, so the list keeps its size. */
+#site-menu-all.m2-full .m2-head{border-bottom:0}
+#site-menu-all.m2-full .m2-back{color:var(--m-lab)}
+#site-menu-all.m2-full .m2-back:hover,#site-menu-all.m2-full .m2-back:focus-visible{color:var(--m-ink);text-decoration:none}
+#site-menu-all .m-img{background:#fdf5f3;border-radius:8px}
+#site-menu-all .m-img img{transform:scale(.86)}
+#site-menu-all li > a:not([aria-current]){margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);border-radius:10px}
+#site-menu-all li > a:not([aria-current]):is(:hover,:focus-visible){background:#fff;box-shadow:0 0 0 1px #d9d0cc,0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11);position:relative;z-index:1}
+#site-menu-all li > a:is(:hover,:focus-visible) .m-t{text-decoration-line:none}
+@media (prefers-reduced-motion:no-preference){#site-menu-all li > a{transition:box-shadow .16s ease,background-color .16s ease}}
+::target-text{background-color:#fbe3de;color:inherit}
+/* site-menu end */
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     THE SPRITE. The chair picture, drawn once and used in every chair
+     row.
+     ============================================================ -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="chair-img" viewBox="0 0 169 400"><image href="img/da4ec9912bb67ea3.webp" width="169" height="400"/></symbol>
+  <!-- The feImage must name the same file as the chair-img symbol above. Its box is the chair
+       placed on the portrait: x +2, y -13, 64 by 150 units, as fractions of the 68 unit portrait. -->
+  <filter id="sitter-shadow" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" x="-0.15" y="-0.15" width="1.4" height="1.4" color-interpolation-filters="sRGB">
+    <feImage href="img/da4ec9912bb67ea3.webp" x="0.0294" y="-0.1912" width="0.9412" height="2.2059" preserveAspectRatio="none" result="chair"/>
+    <feMorphology in="chair" operator="erode" radius="0.009" result="chairIn"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="0.0441"/>
+    <feOffset dx="0.0882" dy="0.1029" result="blur"/>
+    <feFlood class="fx-shade"/>
+    <feComposite in2="blur" operator="in" result="shade"/>
+    <feComposite in="shade" in2="chairIn" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</svg>
+
+<!-- ============================================================
+     WORLD 1 : THE STORY
+     ============================================================ -->
+<div class="sheet">
+
+<header class="runhead">
+  <a href="../index.html"><span class="am-ar am-ar-soft" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a>
+  <a class="rh-comp" href="how-attention-works-in-a-transformer.html">Companion to How Attention Works in a Transformer</a>
+<!-- site-menu begin --><button type="button" class="menu-open" popovertarget="site-menu" aria-label="Site menu"><span class="dots"><img class="am-ic" src="../img/icons/32/am-menu.png" srcset="../img/icons/24/am-menu.png 24w, ../img/icons/32/am-menu.png 32w, ../img/icons/48/am-menu.png 48w, ../img/icons/64/am-menu.png 64w, ../img/icons/128/am-menu.png 128w" sizes="29px" width="29" height="29" alt=""></span></button><a class="menu-open menu-fallback" href="../site-map/site-map.html" aria-label="Site menu"><span class="dots"><img class="am-ic" src="../img/icons/32/am-menu.png" srcset="../img/icons/24/am-menu.png 24w, ../img/icons/32/am-menu.png 32w, ../img/icons/48/am-menu.png 48w, ../img/icons/64/am-menu.png 64w, ../img/icons/128/am-menu.png 128w" sizes="29px" width="29" height="29" alt=""></span></a><!-- site-menu end --></header>
+
+</div>
+
+<main>
+
+<div class="hero">
+  <div class="hero-frame">
+    <div class="hero-shot">
+      <img src="../img/home/16-aldous-finch-manor-1400.webp" srcset="../img/home/16-aldous-finch-manor-700.webp 700w, ../img/home/16-aldous-finch-manor-1400.webp 1400w, ../img/home/16-aldous-finch-manor-full.webp 3318w" sizes="(min-width:912px) 879px, (max-width:600px) 125vw, calc(100vw - 32px)" width="1400" height="800" fetchpriority="high" alt="An ink drawing of Harrow Manor on the night of the first snow, seen across a white lawn between two large trees. One window on the ground floor is lit.">
+      <span class="pane" aria-hidden="true"></span>
+      <span class="lamp" aria-hidden="true">
+        <i class="halo"></i>
+        <i class="core"></i>
+        <i class="cast"></i>
+      </span>
+    </div>
+    <div class="hero-text">
+      <div class="hero-plate">
+        <h1 class="hero-title"><span>Who Killed Aldous Finch?</span></h1>
+        <p class="subtitle"><span>A transformer explainer</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet">
+
+<div class="intro leaf"><div class="col">
+    <p class="drop"><span class="lead">Solve the murder</span> and you will know how artificial minds learned to think and understand our world. A plain-language guide to the transformer, the architecture they are built on.</p>
+
+    <p>This is a murder mystery, and it is fair: every fact needed to name the killer is in the story. It is also a working model of the machine behind ChatGPT. Read the story first. When it ends, the costumes come off and each part of it is matched to the part of the machine it stands for.</p>
+
+    
+</div></div>
+
+<div class="chapter leaf">
+  <span class="eyebrow chap-num">The cast</span>
+  <div class="col"><h2>The people in this story</h2></div>
+</div>
+
+<div class="leaf"><div class="col">
+    <div class="cast-wide wide">
+      <div class="ev-card">
+        <img class="face" src="img/cast-01-aldous-finch.webp" alt="" width="480" height="480" decoding="async">
+        <span class="lbl">Aldous Finch</span>
+        <span class="fact">Master of Harrow Manor and a maker of clocks. Found dead in his study.</span>
+      </div>
+      <div class="ev-card">
+        <img class="face" src="img/cast-02-constable-plodd.webp" alt="" width="480" height="480" decoding="async">
+        <span class="lbl">Constable Plodd</span>
+        <span class="fact">The local policeman. First on the scene.</span>
+      </div>
+      <div class="ev-card">
+        <img class="face" src="img/cast-03-inspector-verity.webp" alt="" width="480" height="480" decoding="async">
+        <span class="lbl">Inspector Verity</span>
+        <span class="fact">Sent from the county the next morning.</span>
+      </div>
+    </div>
+
+    <figure class="fig wide cast">
+      <div class="cast-grid">
+        <div class="ev-card">
+          <img class="face" src="img/cast-04-valet.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">The valet</span>
+          <span class="fact">The hall clock runs forty minutes fast.</span>
+        </div>
+        <div class="ev-card">
+          <img class="face" src="img/cast-05-ellen.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">Ellen, the maid</span>
+          <span class="fact">Heard an argument in the study at nine, by the hall clock.</span>
+        </div>
+        <div class="ev-card">
+          <img class="face" src="img/cast-06-cook.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">The cook</span>
+          <span class="fact">The Colonel is the only tall man in the house.</span>
+        </div>
+        <div class="ev-card">
+          <img class="face" src="img/cast-07-gardener.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">The gardener</span>
+          <span class="fact">Saw a tall figure cross the lawn to the study after the dinner gong.</span>
+        </div>
+        <div class="ev-card">
+          <img class="face" src="img/cast-08-colonel.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">The Colonel, a guest</span>
+          <span class="fact">Says he was at dinner from eight.</span>
+        </div>
+        <div class="ev-card">
+          <img class="face" src="img/cast-09-footman.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">The footman</span>
+          <span class="fact">Served the soup, and the Colonel came down late.</span>
+        </div>
+        <div class="ev-card">
+          <img class="face" src="img/cast-10-housekeeper.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">The housekeeper</span>
+          <span class="fact">Found the body at half past eight.</span>
+        </div>
+        <div class="ev-card">
+          <img class="face" src="img/cast-11-miss-finch.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">Miss Finch, the dead man's sister</span>
+          <span class="fact">Aldous signed a new will on Tuesday.</span>
+        </div>
+        <div class="ev-card">
+          <img class="face" src="img/cast-12-butler.webp" alt="" width="480" height="480" decoding="async">
+          <span class="lbl">The butler</span>
+          <span class="fact">Thirty years in the house.</span>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><span class="fig-no">Figure 1.</span> Nine people were in the house that night. Each of them knows one thing. There is no need to remember them now. They come back one at a time.</figcaption>
+    </figure>
+
+    
+</div></div>
+
+<div class="chapter leaf">
+  <span class="eyebrow chap-num">Chapter one</span>
+  <div class="col"><h2>A clockmaker is dead, and his own clock stopped at twenty past eight</h2></div>
+</div>
+
+<div class="leaf"><div class="col">
+    <p class="drop">On the night of the first snow, Aldous Finch was found dead in his study at Harrow Manor, with a smashed carriage clock on the rug beside him. He had made that clock himself, and sold clocks like it for a great deal of money. People disliked him quietly, the way people dislike the rich.</p>
+
+    <p>The carriage clock had stopped at twenty past eight. It kept true time, which was more than could be said for the hall clock downstairs. The study had its own door onto the lawn, a minute's walk round from the dining room.</p>
+
+    <p>Nine people were in the house that night. Each of them knew one thing, and not one of those things accused anybody. Laid side by side in the right order, they name the killer.</p>
+
+    
+</div></div>
+
+<div class="chapter leaf">
+  <span class="eyebrow chap-num">Chapter two</span>
+  <div class="col"><h2>Plodd had every fact in the case and no case at all</h2></div>
+</div>
+
+<div class="leaf"><div class="col">
+    <p class="drop">Constable Plodd was thorough. He was also alone, with nine people to question, so he did what a policeman does. He stood in the corridor and had them in one by one.</p>
+
+    <p>The valet came first and mentioned the hall clock. Plodd wrote it down. Four witnesses later Ellen said nine o'clock, and Plodd wrote nine o'clock, because by then the hall clock was eleven pages back in his notebook. He could have turned back. Plodd did not turn back eleven pages for a maid. The footman said the Colonel came down late. Late compared with what? Plodd did not ask. The Colonel had not been interviewed yet, and would not be for another hour. When the Colonel finally said he had been at dinner from eight, Plodd believed him, because the man had a medal and a way of standing.</p>
+
+    <p>By midnight Plodd had written down every fact in the case and could not see the killer in any of them. The valet's clock and Ellen's nine o'clock would have solved it together, and Plodd never held both in his head at the same time. He suspected the valet, who was about to be dismissed and bitter about it, and he had the sense not to say so out loud. At two in the morning he wired the county for help, with the answer already written in his own notebook, in the wrong order.</p>
+
+    <figure class="fig wide">
+      <img src="img/0986cbdfde8ac43c.jpg" alt="A long corridor. The witnesses wait in a line along the wall, and loose pages trail along the floor to an open door. Inside, the constable sits at a desk across from one witness.">
+      <figcaption class="fig-cap"><span class="fig-no">Figure 2.</span> Plodd's corridor. One witness in, the rest waiting. His pages trail behind him and go faint.</figcaption>
+    </figure>
+
+    
+</div></div>
+
+<div class="chapter leaf">
+  <span class="eyebrow chap-num">Chapter three</span>
+  <div class="col"><h2>Verity's rule: read the room before you write, then say nothing more</h2></div>
+</div>
+
+<div class="leaf"><div class="col">
+    <p class="drop">Inspector Verity arrived on the morning train with a box of blank placards, and had a row of chairs set along one wall of the salon, with one chair spare at the end.</p>
+
+    <p>Her instruction was short. Each witness would come in alone and read every placard already worn in the room. Then, with what they had read in mind, they would write their one true thing on a placard. Read the room twice before you write, she added. The first time tells you what to look for. The second time you find it. Then pin it on, sit down, and say nothing more. Plodd's witnesses had spoken to Plodd alone; Verity's would read every answer given before theirs. Once a witness sat, they were finished, and no placard was ever changed.</p>
+
+    <p class="has-mark"><img class="mark" src="img/cast-04-valet.webp" alt="" width="480" height="480" loading="lazy" decoding="async">The valet went first and read an empty room, which he did with some care, since Plodd was watching him from the door. He wrote:</p>
+
+    <div class="placard">The hall clock is forty minutes fast, by Mr Finch's own arrangement. Every other clock in the house tells the truth.</div>
+
+    <p class="has-mark"><img class="mark" src="img/cast-05-ellen.webp" alt="" width="480" height="480" loading="lazy" decoding="async">Then Ellen. In the corridor the night before she had said nine o'clock and meant it. Here she read the valet's placard and went slightly pale. The hall clock says nine when it is really twenty past eight, because it runs forty minutes ahead. She wrote nine o'clock, struck it through, and wrote twenty past eight. Her placard read:</p>
+
+    <div class="placard"><span class="struck"><s>nine o'clock</s></span>I heard Mr Finch arguing with a man in the study at twenty past eight.</div>
+
+    <p>She sat down beside the valet and did not say another word. Nobody in the room said it out loud, but the clock beside the body had stopped at twenty past eight too.</p>
+
+    <figure class="fig wide">
+      <img src="img/fd696b1fa427fe68.jpg" alt="A hand pinning a written card to a dress. The first line on the card is struck through and a second line is written under it.">
+      <figcaption class="fig-cap"><span class="fig-no">Figure 3.</span> Ellen pinning her placard. The old time struck through, the true one under it.</figcaption>
+    </figure>
+
+    <figure class="fig wide chairs">
+      <div class="scroller"><svg viewBox="0 0 1000 180" role="img" aria-label="A row of ten chairs. The first two are taken, each seated witness wearing a written placard. The other eight are empty."><line x1="10" y1="160" x2="990" y2="160" class="c-floor" stroke-width="2"/><use href="#chair-img" x="32" y="8" width="64" height="150"/><image href="img/cast-04-valet.webp" x="30" y="21" width="68" height="68"/><rect x="42" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="64" cy="68" class="c-pin" r="1.8"/><line x1="50" y1="76" x2="78" y2="76" class="c-line" stroke-width="1.5"/><line x1="50" y1="82" x2="69" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="120" y="8" width="64" height="150"/><image href="img/cast-05-ellen.webp" x="118" y="21" width="68" height="68"/><rect x="130" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="152" cy="68" class="c-pin" r="1.8"/><line x1="138" y1="76" x2="166" y2="76" class="c-line" stroke-width="1.5"/><line x1="138" y1="82" x2="157" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="208" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="296" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="384" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="472" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="560" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="648" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="736" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="824" y="8" width="64" height="150" opacity="0.55"/></svg></div>
+      <p class="scroll-note">Drag the row sideways to see every chair.</p>
+      <figcaption class="fig-cap"><span class="fig-no">Figure 4.</span> Two witnesses seated, their placards showing. The next chair waits.</figcaption>
+    </figure>
+
+    <p class="has-mark"><img class="mark" src="img/cast-06-cook.webp" alt="" width="480" height="480" loading="lazy" decoding="async">The cook came third and wrote what she knew:</p>
+
+    <div class="placard">The Colonel is the only tall man in this house. The valet is five foot four.</div>
+
+    <p class="has-mark"><img class="mark" src="img/cast-07-gardener.webp" alt="" width="480" height="480" loading="lazy" decoding="async">The gardener had seen a tall figure cross the lawn. The cook's placard said there was only one tall man in the house, so the figure had a name. So the gardener wrote:</p>
+
+    <div class="placard">A little after the dinner gong, I saw the Colonel cross the lawn to the study's garden door.</div>
+
+    <p>That cleared the valet Plodd had suspected. The figure on the lawn was tall, and the valet was not.</p>
+
+    <p class="has-mark"><img class="mark" src="img/cast-08-colonel.webp" alt="" width="480" height="480" loading="lazy" decoding="async">The Colonel came in fifth. He read the row and took a long moment over the gardener's placard. It put him on the lawn, and he could not take it down. He could not tell a new story either, since the old one was already in Plodd's notebook. So he wrote exactly what he had told Plodd:</p>
+
+    <div class="placard">I was at dinner from eight.</div>
+
+    <p>Nobody in the room could contradict him, so nobody did. The footman was still waiting outside the door.</p>
+
+    
+</div></div>
+
+<div class="chapter leaf">
+  <span class="eyebrow chap-num">Chapter four</span>
+  <div class="col"><h2>The first read told the footman what to look for. The second read found it.</h2></div>
+</div>
+
+<div class="leaf"><div class="col">
+    <p class="drop">The footman was sixth. He came in with one blunt fact and no idea what it was worth.</p>
+
+    <figure class="fig wide">
+      <img src="img/1b93a446e9d5af21.jpg" alt="A footman stands by an open door and reads a card. Five people sit in a row nearby with written cards pinned to their chests.">
+      <figcaption class="fig-cap"><span class="fig-no">Figure 5.</span> The footman in the doorway, reading five seated placards before he writes his own.</figcaption>
+    </figure>
+
+    <p>He read the five placards. The first read gave him one thing. The Colonel's placard said he was at dinner from eight, and the footman had served the soup, and the Colonel's chair had been empty for it. So the Colonel's story and the footman's memory did not match. But an empty chair only means something if you know the exact minute of the murder, and the footman did not.</p>
+
+    <p>So he read the row again, and this time he knew what he was hunting. The second read found Ellen: twenty past eight, the argument in the study. He could not have found that on the first read, because on the first read he had no reason to care what Ellen had heard.</p>
+
+    <p class="has-mark"><img class="mark" src="img/cast-09-footman.webp" alt="" width="480" height="480" loading="lazy" decoding="async">He wrote:</p>
+
+    <div class="placard">The gong went at eight. I served the soup at a quarter past, and the Colonel's chair was empty. He came down after. So at twenty past eight, when Ellen heard the argument, the Colonel was not at the table.</div>
+
+    <p>Then he pinned it on and sat down. The Colonel, four chairs away, could not take his own placard back.</p>
+
+    <figure class="fig wide chairs">
+      <div class="scroller"><svg viewBox="0 0 1000 180" role="img" aria-label="A row of ten chairs. The first six are taken and the sixth chair, the footman's, is drawn in burgundy. The other four are empty."><line x1="10" y1="160" x2="990" y2="160" class="c-floor" stroke-width="2"/><use href="#chair-img" x="32" y="8" width="64" height="150"/><image href="img/cast-04-valet.webp" x="30" y="21" width="68" height="68"/><rect x="42" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="64" cy="68" class="c-pin" r="1.8"/><line x1="50" y1="76" x2="78" y2="76" class="c-line" stroke-width="1.5"/><line x1="50" y1="82" x2="69" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="120" y="8" width="64" height="150"/><image href="img/cast-05-ellen.webp" x="118" y="21" width="68" height="68"/><rect x="130" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="152" cy="68" class="c-pin" r="1.8"/><line x1="138" y1="76" x2="166" y2="76" class="c-line" stroke-width="1.5"/><line x1="138" y1="82" x2="157" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="208" y="8" width="64" height="150"/><image href="img/cast-06-cook.webp" x="206" y="21" width="68" height="68"/><rect x="218" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="240" cy="68" class="c-pin" r="1.8"/><line x1="226" y1="76" x2="254" y2="76" class="c-line" stroke-width="1.5"/><line x1="226" y1="82" x2="245" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="296" y="8" width="64" height="150"/><image href="img/cast-07-gardener.webp" x="294" y="21" width="68" height="68"/><rect x="306" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="328" cy="68" class="c-pin" r="1.8"/><line x1="314" y1="76" x2="342" y2="76" class="c-line" stroke-width="1.5"/><line x1="314" y1="82" x2="333" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="384" y="8" width="64" height="150"/><image href="img/cast-08-colonel.webp" x="382" y="21" width="68" height="68"/><rect x="394" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="416" cy="68" class="c-pin" r="1.8"/><line x1="402" y1="76" x2="430" y2="76" class="c-line" stroke-width="1.5"/><line x1="402" y1="82" x2="421" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="472" y="8" width="64" height="150"/><image href="img/cast-09-footman.webp" x="470" y="21" width="68" height="68"/><rect x="482" y="65" width="44" height="22" class="c-card c-card-new" rx="2" stroke-width="1.6"/><circle cx="504" cy="68" class="c-pin" r="1.8"/><line x1="490" y1="76" x2="518" y2="76" class="c-line" stroke-width="1.5"/><line x1="490" y1="82" x2="509" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="560" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="648" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="736" y="8" width="64" height="150" opacity="0.55"/><use href="#chair-img" x="824" y="8" width="64" height="150" opacity="0.55"/></svg></div>
+      <p class="scroll-note">Drag the row sideways to see every chair.</p>
+      <figcaption class="fig-cap"><span class="fig-no">Figure 6.</span> Six seated. The footman's placard was written after reading all five before it.</figcaption>
+    </figure>
+
+    
+</div></div>
+
+<div class="chapter leaf">
+  <span class="eyebrow chap-num">Chapter five</span>
+  <div class="col"><h2>The last witness to sit down was the only one who had read everything</h2></div>
+</div>
+
+<div class="leaf"><div class="col">
+    <p class="drop drop-m has-mark"><img class="mark" src="img/cast-10-housekeeper.webp" alt="" width="480" height="480" loading="lazy" decoding="async">The housekeeper came seventh and wrote:</p>
+
+    <div class="placard">I found Mr Finch at half past eight. The clock beside him had stopped at twenty past.</div>
+
+    <p class="has-mark"><img class="mark" src="img/cast-11-miss-finch.webp" alt="" width="480" height="480" loading="lazy" decoding="async">Miss Finch, the dead man's sister, read that and wrote:</p>
+
+    <div class="placard">On Tuesday Aldous signed a new will. Weeks ago he told me it would cut his nephew out of everything.</div>
+
+    <p>The room now had a reason. It had a nephew, and nobody in it who knew the nephew's name.</p>
+
+    <p class="has-mark"><img class="mark" src="img/cast-12-butler.webp" alt="" width="480" height="480" loading="lazy" decoding="async">The butler came last. He walked in knowing one thing that nobody had asked him in thirty years, and he read eight placards. A clock that lies by forty minutes. An argument at twenty past eight, the minute the clock beside the body stopped. The only tall man in the house, at the study's garden door. A man who said he was at the table and was not. A will signed on Tuesday, and a nephew cut out of it.</p>
+
+    <p>He wrote:</p>
+
+    <div class="placard">The Colonel is Mr Finch's nephew.</div>
+
+    <p>He pinned it on and took the ninth chair.</p>
+
+    <p>Verity asked him one question, the only question she asked anyone all morning.</p>
+
+    <p>"Then who killed Aldous Finch?"</p>
+
+    <p>"The Colonel," said the butler. Verity wrote the name on a fresh placard and set it on the empty chair at the end of the row.</p>
+
+    <figure class="fig wide chairs">
+      <div class="scroller"><svg viewBox="0 0 1000 180" role="img" aria-label="Nine chairs taken by witnesses in placards, a tenth chair holding a card that reads The Colonel, and an eleventh chair drawn in dashes and empty."><line x1="10" y1="160" x2="990" y2="160" class="c-floor" stroke-width="2"/><use href="#chair-img" x="32" y="8" width="64" height="150"/><image href="img/cast-04-valet.webp" x="30" y="21" width="68" height="68"/><rect x="42" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="64" cy="68" class="c-pin" r="1.8"/><line x1="50" y1="76" x2="78" y2="76" class="c-line" stroke-width="1.5"/><line x1="50" y1="82" x2="69" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="120" y="8" width="64" height="150"/><image href="img/cast-05-ellen.webp" x="118" y="21" width="68" height="68"/><rect x="130" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="152" cy="68" class="c-pin" r="1.8"/><line x1="138" y1="76" x2="166" y2="76" class="c-line" stroke-width="1.5"/><line x1="138" y1="82" x2="157" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="208" y="8" width="64" height="150"/><image href="img/cast-06-cook.webp" x="206" y="21" width="68" height="68"/><rect x="218" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="240" cy="68" class="c-pin" r="1.8"/><line x1="226" y1="76" x2="254" y2="76" class="c-line" stroke-width="1.5"/><line x1="226" y1="82" x2="245" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="296" y="8" width="64" height="150"/><image href="img/cast-07-gardener.webp" x="294" y="21" width="68" height="68"/><rect x="306" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="328" cy="68" class="c-pin" r="1.8"/><line x1="314" y1="76" x2="342" y2="76" class="c-line" stroke-width="1.5"/><line x1="314" y1="82" x2="333" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="384" y="8" width="64" height="150"/><image href="img/cast-08-colonel.webp" x="382" y="21" width="68" height="68"/><rect x="394" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="416" cy="68" class="c-pin" r="1.8"/><line x1="402" y1="76" x2="430" y2="76" class="c-line" stroke-width="1.5"/><line x1="402" y1="82" x2="421" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="472" y="8" width="64" height="150"/><image href="img/cast-09-footman.webp" x="470" y="21" width="68" height="68"/><rect x="482" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="504" cy="68" class="c-pin" r="1.8"/><line x1="490" y1="76" x2="518" y2="76" class="c-line" stroke-width="1.5"/><line x1="490" y1="82" x2="509" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="560" y="8" width="64" height="150"/><image href="img/cast-10-housekeeper.webp" x="558" y="21" width="68" height="68"/><rect x="570" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="592" cy="68" class="c-pin" r="1.8"/><line x1="578" y1="76" x2="606" y2="76" class="c-line" stroke-width="1.5"/><line x1="578" y1="82" x2="597" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="648" y="8" width="64" height="150"/><image href="img/cast-11-miss-finch.webp" x="646" y="21" width="68" height="68"/><rect x="658" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="680" cy="68" class="c-pin" r="1.8"/><line x1="666" y1="76" x2="694" y2="76" class="c-line" stroke-width="1.5"/><line x1="666" y1="82" x2="685" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="736" y="8" width="64" height="150"/><image href="img/cast-12-butler.webp" x="734" y="21" width="68" height="68"/><rect x="746" y="65" width="44" height="22" class="c-card" rx="2" stroke-width="0.8"/><circle cx="768" cy="68" class="c-pin" r="1.8"/><line x1="754" y1="76" x2="782" y2="76" class="c-line" stroke-width="1.5"/><line x1="754" y1="82" x2="773" y2="82" class="c-line" stroke-width="1.5"/><use href="#chair-img" x="824" y="8" width="64" height="150"/><rect x="830" y="34" width="52" height="34" class="c-card c-card-bare" rx="2"/><circle cx="856" cy="40" class="c-pin" r="2"/><text x="856" y="52" text-anchor="middle" class="c-text" font-size="9" letter-spacing="1">THE</text><text x="856" y="63" text-anchor="middle" class="c-text" font-size="9" letter-spacing="0.6">COLONEL</text><use href="#chair-img" x="912" y="8" width="64" height="150" opacity="0.38"/></svg></div>
+      <p class="scroll-note">Drag the row sideways to see every chair.</p>
+      <figcaption class="fig-cap"><span class="fig-no">Figure 7.</span> Nine seated. The answer takes the tenth chair, and the chair after it is already waiting.</figcaption>
+    </figure>
+
+    <figure class="fig wide">
+      <img src="img/bd2c02e4388950f8.jpg" alt="Nine seated witnesses along a wall with cards pinned to their chests, and one empty chair at the end of the row. The inspector stands in front of them with her back to the viewer, and the constable waits in the open doorway behind.">
+      <figcaption class="fig-cap"><span class="fig-no">Figure 8.</span> Nine seated witnesses, Verity asking the last of them her one question, one empty chair beside him.</figcaption>
+    </figure>
+</div></div>
+
+<!-- ============================================================
+     THE SEAM : the dark world ends
+     ============================================================ -->
+
+<!-- ============================================================
+     WORLD 2 : THE REVEAL
+     ============================================================ -->
+<section class="reveal">
+<div class="chapter leaf">
+  <p class="w2-eyebrow chap-num">The reveal</p>
+  <div class="col"><h2>The story was a transformer, acted out in a country house</h2></div>
+</div>
+
+<div class="leaf"><div class="col">
+    <p class="drop">When you type a question into ChatGPT, a program reads your words and types an answer back. That program is built on a design called a <span class="accent">transformer</span>. The T in GPT stands for it. The story you just read is that design, acted out by people in a country house.</p>
+
+    <p>In plain words, the program reads your text one word at a time, left to right. For each new word, it looks back at all the words before it and works out what this word means here, in this sentence. It keeps that meaning. When it has read the last word, it asks one question: what word should come next? It picks one, adds it to the end of the text, and reads that new word the same way, by looking back at everything before it. Then it asks the question again. It keeps going, one word at a time, until the answer is finished. Every answer ChatGPT has ever typed to you was built this way.</p>
+
+    <p>Now match the story to the machine.</p>
+
+    
+
+<table class="map-table">
+      <thead>
+        <tr><th>In the story</th><th>In the machine</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Constable Plodd, one witness at a time, with a notebook he cannot flip back through</td><td>The old design, called a recurrent network. It read one word at a time and carried a single memory forward, and that memory faded as it went.</td></tr>
+        <tr><td>Inspector Verity's salon</td><td>The transformer.</td></tr>
+        <tr><td>A seated witness with a placard on their chest</td><td>A word the program has already read, with its meaning worked out and stored. It is never redone when a new word arrives.</td></tr>
+        <tr><td>A newcomer reading every placard in the room before writing their own</td><td>The new word looks back at every word before it. Words not yet written do not exist for it. This step is called attention.</td></tr>
+        
+        <tr><td>Rewriting your statement after reading the room</td><td>The word's meaning getting sharper from the words around it. "Bank" after "the river overflowed its" becomes the river kind.</td></tr>
+        <tr><td>Reading the room twice, because the first read tells you what to look for</td><td>Layers. One read can join two facts. A join that depends on an earlier join needs another read. Real programs read a few dozen times for every word.</td></tr>
+        
+        <tr><td>Verity's one question to the last witness</td><td>The one question the program asks: what word comes next?</td></tr>
+        <tr><td>The answer taking the empty chair</td><td>The chosen word added to the end of the text. Then the next chair is empty, and it starts again.</td></tr>
+        <tr><td>Verity's years of reading solved cases</td><td>Training. The program practised on a huge pile of human writing before you ever typed to it.</td></tr>
+      </tbody>
+    </table>
+</div></div>
+
+<div class="section ruled leaf">
+  <h3 class="shoulder">How it learned, and why guessing the next word is enough</h3>
+  <div class="col">
+    <p>Verity never told a witness what to say. Her whole contribution was knowing which facts matter to which other facts, and she learned that by reading thousands of solved cases. The program learned the same way. Before anyone used it, it was shown a mountain of human writing, more than any person could read in a thousand lifetimes. Its training was one game, played billions of times: read some text, guess the next word, look at the real next word, adjust a little.</p>
+
+    <p>How can a program that only guesses the next word answer questions or write an essay? Guessing well is harder than it sounds. To guess the next word of a mystery story correctly, the program has to keep track of who was where and when. To guess the next word of an explanation, it has to follow the explanation. To guess the next word of an answer, it has to know the answer. Nobody wrote those skills into the program. It picked them up because they made its guesses better, and getting better at guessing was the only thing it was ever asked to do.</p>
+
+    <p>That is a transformer: a reader that keeps every word it has read in the room, lets each new word look back at all of them, and then asks what comes next. Everything else about ChatGPT, Claude and Gemini is built on top of that.</p>
+
+    <p>For more on training and running an artificial mind, and on what happens during a conversation, read <a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html">A Talking Machine of Your Own</a>.</p>
+
+    <aside class="companion">
+      <a class="companion-pic" href="how-attention-works-in-a-transformer.html" tabindex="-1" aria-hidden="true"><img src="img/f3d0c8c8af4f9039.jpg" width="768" height="512" alt="" loading="lazy"></a>
+      <p>If the murder mystery was a little out there for you, try the companion article, <a href="how-attention-works-in-a-transformer.html">How Attention Works in a Transformer</a>. It explains transformers in a more traditional format. Its diagrams show, step by step, how GPT-2 predicts the next word in a sentence. GPT-2 is an older and smaller transformer from OpenAI, and every number in the diagrams comes from running it.</p>
+    </aside>
+
+    
+  </div>
+</div>
+</section>
+
+</div>
+
+</main>
+
+<footer class="sheet foot">
+<div class="leaf">
+  <div class="col">
+    <p class="w2-home endlink"><a href="../index.html"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds, the main site</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Who%20Killed%20Aldous%20Finch%3F%20A%20Transformer%20Explainer&amp;body=Solve%20the%20murder%20and%20you%20will%20know%20how%20artificial%20minds%20learned%20to%20think%20and%20understand%20our%20world.%20A%20plain-language%20guide%20to%20the%20transformer%2C%20the%20architecture%20they%20are%20built%20on.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2FA-Salon-of-Witnesses%2Fwho-killed-aldous-finch.html">Email this article</a></span><!-- site-menu end --></p>
+  </div>
+</div>
+</footer>
+
+<!-- discoverability:analytics:start -->
+<script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- discoverability:analytics:end -->
+
+<!-- site-menu begin -->
+<nav id="site-menu" class="site-menu m2" popover aria-label="Site" data-here="6a">
+<div class="m2-sec m2-prev" hidden><p class="m2-lab m-sc">Previous</p><ul>
+<li class="m2-art"><a><span class="m-img"></span><span class="m-t"></span></a></li>
+</ul></div>
+<div class="m2-sec"><p class="m2-lab m-sc">Read next</p><ul class="m2-next">
+<li class="m2-art" data-id="6b"><a href="how-attention-works-in-a-transformer.html"><span class="m-img"><img src="../img/menu/p6b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
+<li class="m2-art" data-id="5"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
+<li class="m2-art" data-id="3"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-img"><img src="../img/menu/p3.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
+<li class="m2-art" data-id="10" hidden><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="m-img"><img src="../img/menu/p10.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens<span class="m-sub"> LoRA Fine‑Tuning</span></span></a></li>
+</ul></div>
+<p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc">All 12 articles</span><span class="m2-chev" aria-hidden="true"><img class="am-ic" src="../img/icons/24/am-chevron-right.png" srcset="../img/icons/24/am-chevron-right.png 24w, ../img/icons/32/am-chevron-right.png 32w, ../img/icons/48/am-chevron-right.png 48w" sizes="14px" width="14" height="14" alt=""></span></button></p>
+<ul class="m2-util">
+<li><button type="button" class="m2-share" popovertarget="share-panel"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Share this article</span></button></li>
+<li><a href="../index.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-home.png" srcset="../img/icons/24/am-home.png 24w, ../img/icons/32/am-home.png 32w, ../img/icons/48/am-home.png 48w, ../img/icons/64/am-home.png 64w, ../img/icons/128/am-home.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Home</span></a></li>
+<li><a href="../about/about.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">About Artificial Minds</span></a></li>
+<li><a href="../site-map/site-map.html#search"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Search</span></a></li>
+<li><a href="../site-map/site-map.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Site map</span></a></li>
+</ul>
+</nav>
+<nav id="site-menu-all" class="site-menu m2-full" popover aria-label="All articles">
+<div class="m2-head"><button type="button" class="m2-back" popovertarget="site-menu-all" popovertargetaction="hide"><span class="m2-chev" aria-hidden="true"><img class="am-ic" src="../img/icons/24/am-chevron-left.png" srcset="../img/icons/24/am-chevron-left.png 24w, ../img/icons/32/am-chevron-left.png 32w, ../img/icons/48/am-chevron-left.png 48w" sizes="14px" width="14" height="14" alt=""></span><span class="m-sc">Menu</span></button><span class="m2-htitle m-sc">All 12 articles</span></div>
+<ul>
+<li><a data-id="1" href="../stillpoint/stillpoint.html"><span class="m-n">1</span><span class="m-img"><img src="../img/menu/p1.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Still Point Gallery</span></a></li>
+<li><a data-id="2a" href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2a</span><span class="m-img"><img src="../img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
+<li><a data-id="2b" href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="m-n">2b</span><span class="m-img"><img src="../img/menu/p2b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Artificial Minds and the Law</span></a></li>
+<li><a data-id="3" href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-n">3</span><span class="m-img"><img src="../img/menu/p3.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
+<li><a data-id="4" href="../did-ai-write-this/a-likely-story.html"><span class="m-n">4</span><span class="m-img"><img src="../img/menu/p4.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Likely Story</span></a></li>
+<li><a data-id="5" href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-n">5</span><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
+<li><a data-id="6a" href="who-killed-aldous-finch.html" aria-current="page"><span class="m-n">6a</span><span class="m-img"><img src="../img/menu/p6a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Killed Aldous Finch?<span class="m-sub"> A Transformer Explainer</span></span></a></li>
+<li><a data-id="6b" href="how-attention-works-in-a-transformer.html"><span class="m-n">6b</span><span class="m-img"><img src="../img/menu/p6b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
+<li><a data-id="7" href="../AI-future-canon/ai-future-canon.html"><span class="m-n">7</span><span class="m-img"><img src="../img/menu/p7.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">The AI-Future Canon</span></a></li>
+<li><a data-id="8" href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="m-n">8</span><span class="m-img"><img src="../img/menu/p8.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Your Order Is on the Truck</span></a></li>
+<li><a data-id="9" href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="m-n">9</span><span class="m-img"><img src="../img/menu/p9.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Folding a Protein, Folding a Shirt</span></a></li>
+<li><a data-id="10" href="../lora-fine-tuning/same-camera-new-lens.html"><span class="m-n">10</span><span class="m-img"><img src="../img/menu/p10.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens<span class="m-sub"> LoRA Fine‑Tuning</span></span></a></li>
+</ul>
+<i class="m-cue" aria-hidden="true"></i>
+</nav>
+<div id="share-panel" class="sp" popover role="dialog" aria-labelledby="sp-title" tabindex="-1" data-title="Who Killed Aldous Finch? A Transformer Explainer">
+<div class="sp-head"><p id="sp-title" class="sp-title">Share this article</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc">Close</span></button></div>
+<p class="sp-what"><span class="sp-brain"><img src="../img/menu/p6a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>Who Killed Aldous Finch? A Transformer Explainer</cite><span class="sp-host">artificial-minds.org</span></span></p>
+<ul class="sp-list">
+<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
+<li><a class="sp-row" href="mailto:?subject=Who%20Killed%20Aldous%20Finch%3F%20A%20Transformer%20Explainer&amp;body=Solve%20the%20murder%20and%20you%20will%20know%20how%20artificial%20minds%20learned%20to%20think%20and%20understand%20our%20world.%20A%20plain-language%20guide%20to%20the%20transformer%2C%20the%20architecture%20they%20are%20built%20on.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2FA-Salon-of-Witnesses%2Fwho-killed-aldous-finch.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
+<li><a class="sp-row" href="https://wa.me/?text=Who%20Killed%20Aldous%20Finch%3F%20A%20Transformer%20Explainer%20https%3A%2F%2Fartificial-minds.org%2FA-Salon-of-Witnesses%2Fwho-killed-aldous-finch.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-whatsapp.png" srcset="../img/icons/24/am-whatsapp.png 24w, ../img/icons/32/am-whatsapp.png 32w, ../img/icons/48/am-whatsapp.png 48w, ../img/icons/64/am-whatsapp.png 64w, ../img/icons/128/am-whatsapp.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">WhatsApp</span></a></li>
+<li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2FA-Salon-of-Witnesses%2Fwho-killed-aldous-finch.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">LinkedIn</span></a></li>
+<li><a class="sp-row" href="https://x.com/intent/tweet?text=Who%20Killed%20Aldous%20Finch%3F%20A%20Transformer%20Explainer&amp;url=https%3A%2F%2Fartificial-minds.org%2FA-Salon-of-Witnesses%2Fwho-killed-aldous-finch.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-x.png" srcset="../img/icons/24/am-x.png 24w, ../img/icons/32/am-x.png 32w, ../img/icons/48/am-x.png 48w, ../img/icons/64/am-x.png 64w, ../img/icons/128/am-x.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">X</span></a></li>
+<li><a class="sp-row" href="https://bsky.app/intent/compose?text=Who%20Killed%20Aldous%20Finch%3F%20A%20Transformer%20Explainer%20https%3A%2F%2Fartificial-minds.org%2FA-Salon-of-Witnesses%2Fwho-killed-aldous-finch.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-bluesky.png" srcset="../img/icons/24/am-bluesky.png 24w, ../img/icons/32/am-bluesky.png 32w, ../img/icons/48/am-bluesky.png 48w, ../img/icons/64/am-bluesky.png 64w, ../img/icons/128/am-bluesky.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Bluesky</span></a></li>
+<li class="sp-js sp-morerow" hidden><button type="button" class="sp-row sp-more"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-more-options.png" srcset="../img/icons/24/am-more-options.png 24w, ../img/icons/32/am-more-options.png 32w, ../img/icons/48/am-more-options.png 48w, ../img/icons/64/am-more-options.png 64w, ../img/icons/128/am-more-options.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">More options</span></button></li>
+</ul>
+<p class="sp-field"><label for="sp-url"><span class="m-sc">Address of this article</span></label><input id="sp-url" type="text" readonly value="https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html"></p>
+</div>
+<script>
+/* The site menu and the share panel (round 21). Without this script the menu shows three articles to read next,
+   and the share panel opens with its links and the address in a field.
+   Previous: the page keeps one note in this browser, under the key am-last: the article open now and the one
+   before it, by the numbers of the full list. The note is never sent anywhere. Home, About and the site map read
+   the note and leave it as it is.
+   Share: the address is the page's canonical link with any query or fragment taken off. The script adds Copy link,
+   and More options where the device has a share sheet. Opening the panel from the menu closes the menu first. */
+(function () {
+  'use strict';
+  var menu = document.getElementById('site-menu');
+  var full = document.getElementById('site-menu-all');
+  var panel = document.getElementById('share-panel');
+  var dots = document.querySelector('.menu-open:not(.menu-fallback)');
+  if (menu && full) previous();
+  if (panel && typeof panel.showPopover === 'function') share();
+
+  function previous() {
+    var allBtn = menu.querySelector('.m2-allbtn');
+    full.addEventListener('toggle', function (e) {
+      if (e.newState === 'open') { full.querySelector('.m2-back').focus({ preventScroll: true }); return; }
+      /* the full list has closed and the short menu shows again: the reader's place goes back to All articles */
+      var a = document.activeElement;
+      if (menu.matches(':popover-open') && (!a || a === document.body || full.contains(a))) allBtn.focus({ preventScroll: true });
+    });
+    var here = menu.getAttribute('data-here') || '', note = null, prev = null;
+    try { note = JSON.parse(localStorage.getItem('am-last') || 'null'); } catch (e) { note = null; }
+    if (note && typeof note === 'object') prev = here && note.cur === here ? note.prev : note.cur;
+    if (typeof prev !== 'string') prev = null;
+    if (here) {
+      try { localStorage.setItem('am-last', JSON.stringify({ cur: here, prev: prev })); } catch (e) {}
+    }
+    if (!prev || prev === here) return;
+    var src = full.querySelector('a[data-id="' + prev.replace(/[^0-9a-z]/g, '') + '"]');
+    if (!src) return;
+    var sec = menu.querySelector('.m2-prev'), a = sec.querySelector('a'), img = document.createElement('img');
+    a.href = src.getAttribute('href');
+    img.src = src.querySelector('img').getAttribute('src');
+    img.width = 56; img.height = 40; img.alt = ''; img.decoding = 'async';
+    a.querySelector('.m-img').appendChild(img);
+    a.querySelector('.m-t').innerHTML = src.querySelector('.m-t').innerHTML;
+    sec.hidden = false;
+    /* two of the articles to read next stay, leaving out the previous one */
+    var shown = 0;
+    Array.prototype.forEach.call(menu.querySelectorAll('.m2-next li'), function (li) {
+      li.hidden = li.getAttribute('data-id') === prev || shown >= 2;
+      if (!li.hidden) shown++;
+    });
+  }
+
+  function share() {
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) return;
+    var url = canon.getAttribute('href').split('#')[0].split('?')[0];
+    var data = { title: panel.getAttribute('data-title') || document.title, url: url };
+    var status = panel.querySelector('.sp-status');
+    var copyBtn = panel.querySelector('.sp-copy');
+    var moreRow = panel.querySelector('.sp-morerow');
+    var moreBtn = panel.querySelector('.sp-more');
+    var field = panel.querySelector('.sp-field');
+    var input = field.querySelector('input');
+    var opener = null, timer = 0, busy = false;
+    document.documentElement.classList.add('sp-on');
+
+    function say(text, long) {
+      clearTimeout(timer);
+      status.classList.toggle('sp-long', !!long);
+      status.textContent = text;
+      if (!long) timer = setTimeout(function () { status.textContent = ''; }, 4000);
+    }
+    function manual() {
+      /* both ways of copying failed: show the address, selected, and say how to copy it */
+      field.classList.add('sp-show');
+      input.focus();
+      input.select();
+      say('Press Ctrl+C or Command+C to copy the link', true);
+    }
+    function fallback() {
+      /* the read-only field that holds the address, selected, then the old copy command */
+      var ok = false;
+      field.classList.add('sp-show');
+      input.focus();
+      input.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) {
+        field.classList.remove('sp-show');
+        copyBtn.focus({ preventScroll: true });
+        say('Link copied');
+      } else {
+        manual();
+      }
+    }
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { say('Link copied'); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+
+    var native = false;
+    try {
+      native = typeof navigator.share === 'function' &&
+        (typeof navigator.canShare !== 'function' || navigator.canShare(data));
+    } catch (e) { native = false; }
+    if (native) {
+      moreRow.hidden = false;
+      moreBtn.addEventListener('click', function () {
+        if (busy) return;
+        busy = true;
+        /* called straight from the click, so the browser sees the reader's tap; a cancelled sheet is silent */
+        /* the flag stays up a moment after the sheet settles, so a double tap cannot open it twice */
+        var done = function () { setTimeout(function () { busy = false; }, 600); };
+        navigator.share(data).then(done, done);
+      });
+    }
+
+    function open(from) {
+      opener = from;
+      if (menu && menu.matches(':popover-open')) {
+        menu.hidePopover();
+        opener = dots; /* the menu row is gone, so focus goes back to the three dots */
+      }
+      field.classList.remove('sp-show');
+      status.textContent = '';
+      status.classList.remove('sp-long');
+      panel.showPopover();
+      copyBtn.focus({ preventScroll: true });
+    }
+    /* the script opens the panel itself, so it can close the menu first */
+    Array.prototype.forEach.call(document.querySelectorAll('[popovertarget="share-panel"]:not(.sp-close)'), function (b) {
+      b.removeAttribute('popovertarget');
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.addEventListener('click', function () { open(b); });
+    });
+    /* A tap or click outside the open panel only closes it: the click that follows is stopped, so it cannot
+       reach a link under the veil. A click from the keyboard (detail 0) is never stopped. */
+    var downOut = false;
+    window.addEventListener('pointerdown', function (e) {
+      downOut = panel.matches(':popover-open') && !panel.contains(e.target);
+    }, true);
+    window.addEventListener('pointercancel', function () { downOut = false; }, true);
+    window.addEventListener('click', function (e) {
+      var stop = downOut && e.detail !== 0;
+      downOut = false;
+      if (stop) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    /* Tab stays inside the panel while it is open, as in any dialog over a veil */
+    panel.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = [].filter.call(panel.querySelectorAll('button, a[href], input'), function (el) {
+        return el.offsetParent !== null || el.getClientRects().length;
+      });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    panel.addEventListener('toggle', function (e) {
+      if (e.newState !== 'closed') return;
+      clearTimeout(timer);
+      var a = document.activeElement;
+      if (opener && (!a || a === document.body || panel.contains(a))) opener.focus({ preventScroll: true });
+      opener = null;
+    });
+  }
+})();
+</script>
+<!-- site-menu end --></body>
+</html>
