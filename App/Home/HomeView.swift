@@ -45,9 +45,9 @@ struct HomeIntro: View {
                 Text(p).font(Theme.serif(17)).lineSpacing(17 * 0.5 - 4).foregroundStyle(Theme.inkSoft)
             }
         }
-        // At the accessibility sizes the introduction grows no further than the first of them, so on a phone it stays
-        // about one screen and the ten cards follow it (blind A28: three screens at AX5).
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        // The introduction grows no further than XXXL, as the bands do: at AX1 it still took about two screens of the
+        // SE before the first card (blind A28, still in the A retest).
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }
 

@@ -132,6 +132,11 @@ struct ExperimentScreen: View {
                                             state = .failed; model.noteNetworkFailure(err)
                                         case .processGone: state = .failed   // never a white page (review R-01)
                                         case .needsNewView: attempt += 1
+                                        // A link in the experiment ("From the essay", "Back to the essay", another page):
+                                        // the route it names (tester A retest R2-a-01: every such tap did nothing, the
+                                        // event was dropped here).
+                                        case .navigate(let route):
+                                            model.nextReaderAtTop = true; model.go(route); model.nextReaderAtTop = false
                                         default: break
                                         }
                                     })

@@ -46,6 +46,8 @@ final class AppModel {
     /// opened once the index is in (review R-03, S-01).
     @ObservationIgnored private var pendingURL: URL?
     var showSearch = false
+    /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
+    var curtain = false
     var showSettings = false
     var searchQuery = ""
     /// The Home card open when the reader left, so Back returns to it.
@@ -389,8 +391,17 @@ final class AppModel {
         switch route {
         case .reader, .sitePage, .withdrawn, .experiment, .picture, .home, .latest, .gallery, .experiments:
             if showSearch || showSettings {
+                // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
+                // them (tester A retest R2-a-02: Home for half a second before a search result's reader).
+                switch route {
+                case .reader, .sitePage, .withdrawn, .experiment, .picture: curtain = true
+                default: break
+                }
                 showSearch = false; showSettings = false
-                later { self.go(route) }
+                later {
+                    self.go(route)
+                    Task { @MainActor in try? await Task.sleep(for: .milliseconds(700)); self.curtain = false }
+                }
                 return
             }
         default: break
@@ -458,7 +469,12 @@ final class AppModel {
 
     /// Opens a page in the reader from wherever the reader's link came. From an experiment or picture shown over the
     /// reader, the link to the essay under it ("From the essay …") just closes it; another page closes it, then opens.
+    /// Set by a page's link just before `go`: the reader it opens starts at the top (R2-a-07).
+    @ObservationIgnored var nextReaderAtTop = false
+
     private func pushReader(_ t: ReaderTarget) {
+        var t = t
+        if nextReaderAtTop { t.atTop = true; nextReaderAtTop = false }
         if readerExperiment != nil || readerPicture != nil {
             let under = readerPath.last?.pieceID
             readerExperiment = nil; readerPicture = nil
@@ -508,6 +524,9 @@ struct ReaderTarget: Hashable {
     var fragment: String?
     var withdrawn = false
     var withdrawnTitle: String?
+    /// Opened from a link in another page: at its top, as the website opens it, not at a place kept from an earlier
+    /// read (tester A retest R2-a-07).
+    var atTop = false
 }
 
 struct PictureTarget: Identifiable, Hashable { var pictureID: String; var id: String { pictureID } }

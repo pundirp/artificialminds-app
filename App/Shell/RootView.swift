@@ -21,6 +21,9 @@ struct RootView: View {
                 FirstLaunchView(needsConnection: true)
             }
         }
+        .overlay {
+            if model.curtain { Theme.paper.ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true) }
+        }
         .overlay(alignment: .topLeading) {
             if AppModel.uiTesting {
                 // UI tests only: the app's trace (Spotlight's indexing, sitting 7), read by the tests.

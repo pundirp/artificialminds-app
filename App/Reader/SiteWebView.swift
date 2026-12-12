@@ -43,6 +43,8 @@ struct SiteWebView: UIViewRepresentable {
     var piece: Piece?
     var bridge: Bool
     var fragment: String? = nil
+    /// Opened from another page's link: no kept place is put back (R2-a-07).
+    var atTop = false
     var textFactor: Double = 1
     var insets: EdgeInsets = EdgeInsets()
     /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
@@ -348,6 +350,10 @@ struct SiteWebView: UIViewRepresentable {
                       "assistive": UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning,
                       "platform": "ios"])
                 restore()
+                // The page is shown 0.8 s after "ready" when its last picture is still on its way, before WebKit's
+                // didFinish and its nudges: the essay could then stay white under the bars until a scroll (testers C-19
+                // and A retest R2-a-09, "Can Artificial Minds Feel?" on the SE). Nudged as the cover lifts and after.
+                nudge(after: [0.9, 1.4, 2.2, 3.5])
                 // A jump asked for while the page was loading (review R-18).
                 if let jump = parent.jump, jump.token != jumpToken {
                     jumpToken = jump.token
@@ -461,7 +467,7 @@ struct SiteWebView: UIViewRepresentable {
                 }
                 return
             }
-            guard let piece = parent.piece, parent.fragment == nil, let place = parent.model.places.place(for: piece.url) else { return }
+            guard let piece = parent.piece, parent.fragment == nil, !parent.atTop, let place = parent.model.places.place(for: piece.url) else { return }
             let steps: [[String: Any]] = RestoreStep.ladder(for: place, currentPageHash: piece.hash).map { s in
                 switch s {
                 case .path(let p, let f): return ["kind": "path", "path": p, "fraction": f]
@@ -544,15 +550,24 @@ struct SiteWebView: UIViewRepresentable {
             nudge(after: [0.3, 1.2])
         }
 
-        /// Moves the page by one point and back, which makes WebKit draw what is in view.
+            /// Moves the page by one point, and back on the next frame, which makes WebKit work out what is in view and
+        /// draw it: a move and its undo in the same turn of the run loop could cancel out before WebKit saw either
+        /// (R2-a-09: a white page until the reader scrolled). A scroll the reader is making is left alone.
         func nudge(after delays: [Double]) {
             for delay in delays {
                 DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web] in
-                    guard let sv = web?.scrollView else { return }
+                    guard let web, web.window != nil else { return }
+                    let sv = web.scrollView
+                    guard !sv.isDragging, !sv.isDecelerating, !sv.isTracking else { return }
                     let o = sv.contentOffset
-                    sv.setContentOffset(CGPoint(x: o.x, y: o.y + 1), animated: false)
-                    sv.setContentOffset(o, animated: false)
-                    web?.setNeedsLayout()
+                    let maxY = max(0, sv.contentSize.height - sv.bounds.height + sv.adjustedContentInset.bottom)
+                    let dy: CGFloat = o.y + 1 <= maxY ? 1 : -1
+                    sv.setContentOffset(CGPoint(x: o.x, y: o.y + dy), animated: false)
+                    web.setNeedsLayout()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak web] in
+                        guard let sv = web?.scrollView, !sv.isDragging, !sv.isDecelerating, !sv.isTracking else { return }
+                        if abs(sv.contentOffset.y - (o.y + dy)) < 0.5 { sv.setContentOffset(o, animated: false) }
+                    }
                 }
             }
         }

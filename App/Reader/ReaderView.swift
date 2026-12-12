@@ -158,7 +158,7 @@ struct ReaderView: View {
             if target.withdrawn {
                 plainLine(target.withdrawnTitle == nil ? Words.pageWithdrawn : Words.essayWithdrawn, title: target.withdrawnTitle)
             } else if let url = pageURL {
-                SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment,
+                SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
                             jump: jump, keyScroll: keyScroll, onEvent: handle)
@@ -380,7 +380,7 @@ struct ReaderView: View {
     /// fragment the page is not at its top, so there is nothing to glide to: the cover only fades.
     private func handOver() {
         guard !coverGone else { return }
-        let atTop = target.fragment == nil && (piece.flatMap { model.places.place(for: $0.url) } == nil)
+        let atTop = target.fragment == nil && (target.atTop || piece.flatMap { model.places.place(for: $0.url) } == nil)
         let reduce = UIAccessibility.isReduceMotionEnabled
         if atTop && head != nil && !reduce {
             withAnimation(.easeInOut(duration: 0.22)) { landed = true }
@@ -481,7 +481,7 @@ struct ReaderView: View {
                 model.go(.picture(id: id))
             }
         case .selection: break
-        case .navigate(let route): model.go(route)
+        case .navigate(let route): model.nextReaderAtTop = true; model.go(route); model.nextReaderAtTop = false
         }
     }
 

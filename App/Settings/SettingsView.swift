@@ -157,8 +157,14 @@ struct KeepRow: View {
     /// The essays and experiments row in 1.0: the app carries them all, so there is nothing to keep or remove.
     private var carried: Bool { self.set == .essaysAndExperiments && model.carriedBytes > 0 }
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
-        HStack {
+        // At the accessibility sizes the pill goes under the words, which then have the row's width and wrap by whole
+        // words (tester A retest R2-a-10: "The gallery' / s pictures" beside the pill at AX5 on the SE).
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
+        layout {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
                 if carried {
@@ -177,7 +183,8 @@ struct KeepRow: View {
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                 }
             }
-            Spacer()
+            .fixedSize(horizontal: false, vertical: true)
+            if !typeSize.isAccessibilitySize { Spacer() }
             // The pill is drawn inside the button's label, so the whole 44-point pill is what a finger hits (blind B-20,
             // C-17: the hit area was the word alone, 36 by 18).
             if carried {

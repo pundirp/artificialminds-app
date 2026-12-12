@@ -295,4 +295,22 @@ final class RetestCTests: XCTestCase {
         note("R2C03", "start \(start) MB, kept \(kept) MB, after Remove \(after) MB\n\(rows)")
         if kept > start + 10 { XCTAssertLessThan(after, start + 3, "Remove frees what Keep took") }
     }
+
+    /// Tester A retest R2-a-02: between the search sheet going and the reader coming, paper, not Home.
+    func testR2a02SearchResultNoFlash() {
+        launch()
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("toddler\n")
+        let row = app.buttons.matching(identifier: "search-row").firstMatch
+        guard row.waitForExistence(timeout: 10) else { return XCTFail("no result row") }
+        row.tap()
+        for (i, ms) in [250, 500, 750].enumerated() {
+            usleep(useconds_t((i == 0 ? ms : 250) * 1000))
+            shot("R2a02-\(ms)ms")
+        }
+        XCTAssertTrue(app.staticTexts["reader-trace"].firstMatch.waitForExistence(timeout: 10), "the reader came")
+    }
 }

@@ -225,10 +225,18 @@
     }
     return null;
   }
-  function tint(el) {
+  function tint(el, hold) {
     if (!el) return;
     el.setAttribute('data-am-tint', '');
-    setTimeout(function () { el.removeAttribute('data-am-tint'); }, 1600);
+    var off = function () { el.removeAttribute('data-am-tint'); };
+    if (hold) {
+      /* a search landing stays marked until the reader touches the page, as the website's highlighted line stays
+         (tester A retest R2-a-04: gone 1.6 s after landing, before anyone could see it) */
+      setTimeout(function () {
+        addEventListener('touchstart', off, { once: true, passive: true });
+        addEventListener('wheel', off, { once: true, passive: true });
+      }, 1500);
+    } else setTimeout(off, 1600);
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     try { el.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -284,7 +292,7 @@
       } else {
         scrollToEl(el, 0);
       }
-      if (mark) tint(mark);
+      if (mark) tint(mark, true);
     }
     return !!el;
   }
