@@ -45,25 +45,19 @@ struct SettingsView: View {
                             .padding(.top, 10)
                             .accessibilityIdentifier("device-full")
                     }
-                    // What the store holds now, all of it: the reader sees the cost of what is kept.
-                    Text("On this device now: \(Words.megabytes(model.keptBytes))")   // Draft words, for the owner.
+                    // Everything on the device for reading: what the app carries (every essay and experiment, with
+                    // their files) and what it has fetched (Home's and the gallery's pictures, the gallery kept at
+                    // full size). The rows above add up to it (blind C-18, C retest R2-C-03).
+                    Text("On this device now: \(Words.megabytes(model.keptBytes + model.carriedBytes))")   // Draft words, for the owner.
                         .font(Theme.sans(15)).foregroundStyle(Theme.ink)
                         .padding(.top, 10)
+                        .padding(.bottom, 14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
                         .accessibilityIdentifier("kept-size")
                         .onChange(of: model.keepProgress?.done) { _, _ in model.refreshKeptBytes() }
-                    if let index = model.index {
-                        // What the app keeps by itself, counted as "On this device now" counts it: with nothing asked
-                        // for, everything on the device is the app's own keeping, pictures included (blind C-18: "19 MB"
-                        // beside "1.0 MB"); with sets kept, what is on the device beyond them.
-                        let pages = OfflinePolicy.newest(index).compactMap(\.bytes).reduce(0, +)
-                        let asked = keptSets.compactMap { OfflinePolicy.size(of: $0, index: index, measured: model.measuredKeepSizes) }.reduce(0, +)
-                        let bytes = max(pages, model.keptBytes - asked)
-                        Text(Words.keptByItself(Words.megabytes(bytes)))
-                            .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
-                            .padding(.vertical, 14)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
-                    }
+                    // "The app also keeps the essays you open and the three newest, …" is not shown in 1.0: every essay
+                    // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
 
                     NavRow(title: "About Artificial Minds") {   // the mock's words
                         model.readerReturn = .settings; model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
@@ -160,12 +154,19 @@ struct KeepRow: View {
     var changed: () -> Void = {}
     @State private var kept = false
     private var incomplete: Bool { model.incompleteSets.contains(set) }
+    /// The essays and experiments row in 1.0: the app carries them all, so there is nothing to keep or remove.
+    private var carried: Bool { self.set == .essaysAndExperiments && model.carriedBytes > 0 }
 
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                if kept, model.keepingSets.contains(set), let p = model.keepProgress {
+                if carried {
+                    // Every essay and experiment is in the app itself (sitting 14): kept, with nothing to fetch or remove.
+                    Text(Words.kept(Words.megabytes(model.carriedBytes)))
+                        .font(Theme.sans(15)).foregroundStyle(Theme.grey)
+                        .accessibilityIdentifier("keep-carried")
+                } else if kept, model.keepingSets.contains(set), let p = model.keepProgress {
                     Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
                         .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                         .accessibilityIdentifier("keep-progress")
@@ -179,7 +180,9 @@ struct KeepRow: View {
             Spacer()
             // The pill is drawn inside the button's label, so the whole 44-point pill is what a finger hits (blind B-20,
             // C-17: the hit area was the word alone, 36 by 18).
-            if kept && incomplete && !model.keepingSets.contains(set) {
+            if carried {
+                EmptyView()
+            } else if kept && incomplete && !model.keepingSets.contains(set) {
                 Button { change(true) } label: { pill(Words.keep) }
                     .buttonStyle(.plain)
                     .foregroundStyle(Theme.ink)

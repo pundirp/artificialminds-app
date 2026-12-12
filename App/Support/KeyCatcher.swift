@@ -33,15 +33,48 @@ struct KeyCatcher: UIViewRepresentable {
 
         override var canBecomeFirstResponder: Bool { true }
 
+        /// No keyboard, ever, for this view (blind C retest R2-C-01: with this view holding the keys, a tap on "More"
+        /// raised the software keyboard with no text field anywhere, and the viewer's picture shrank to make room).
+        /// An empty input view of no height stands where the system would put its keyboard.
+        private let noKeyboard: UIView = {
+            let v = UIView(frame: .zero)
+            v.autoresizingMask = []
+            v.isUserInteractionEnabled = false
+            return v
+        }()
+        override var inputView: UIView? { noKeyboard }
+        override var inputAccessoryView: UIView? { nil }
+
         override func didMoveToWindow() {
             super.didMoveToWindow()
             guard window != nil else { return }
+            #if DEBUG
+            KeyView.watchKeyboard()
+            #endif
             // Take the keys once the screen is up, unless a text field has them.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
                 guard let self, self.window != nil else { return }
                 if !(UIResponder.am_current is UITextField) { self.becomeFirstResponder() }
             }
         }
+
+        #if DEBUG
+        /// UI tests only: what holds the keys when a keyboard is about to show (R2-C-01's cause), read by the tests
+        /// through the app's trace.
+        static var watching = false
+        static var report: ((String) -> Void)?
+        static func watchKeyboard() {
+            guard TestSwitch.uiTesting, !watching else { return }
+            watching = true
+            NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { n in
+                let h = (n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect)?.height ?? -1
+                MainActor.assumeIsolated {
+                    let r = UIResponder.am_current.map { String(describing: type(of: $0)) } ?? "none"
+                    report?("keyboard will show, height \(Int(h)), first responder \(r)")
+                }
+            }
+        }
+        #endif
 
         override var keyCommands: [UIKeyCommand]? {
             var out: [UIKeyCommand] = []

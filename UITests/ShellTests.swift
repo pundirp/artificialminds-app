@@ -429,7 +429,8 @@ final class ShellTests: XCTestCase {
         shot("B20-1-settings")
         // Keep, or Remove where an earlier test kept a set (the simulator keeps its data between tests).
         let keeps = app.buttons.matching(NSPredicate(format: "label == 'Keep' OR label == 'Remove'"))
-        XCTAssertEqual(keeps.count, 2, "two Keep rows")
+        // One row to keep since sitting 16: every essay and experiment is in the app (its row says so, with no button).
+        XCTAssertEqual(keeps.count, 1, "one Keep row, the gallery's")
         for k in 0..<keeps.count {
             let f = keeps.element(boundBy: k).frame
             note("B20-keep-\(k)", "\(f)")

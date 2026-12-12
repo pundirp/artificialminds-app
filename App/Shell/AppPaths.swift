@@ -51,6 +51,15 @@ enum AppPaths {
         return BundledFile.manifest(in: dir)
     }
 
+    /// The bytes of every file the app carries in Pages/ (the size key only: no file timestamps are read).
+    static func carriedBytes() -> Int {
+        guard !firstLaunch, let dir = Bundle.main.url(forResource: "Pages", withExtension: nil),
+              let e = FileManager.default.enumerator(at: dir, includingPropertiesForKeys: [.fileSizeKey]) else { return 0 }
+        var n = 0
+        for case let u as URL in e { n += (try? u.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0 }
+        return n
+    }
+
     /// Home's pictures, framing and title lines until the index carries them (tools/home-art.py).
     static var homeArt: HomeArt {
         Bundle.main.url(forResource: "home-art", withExtension: "json", subdirectory: "Starter")

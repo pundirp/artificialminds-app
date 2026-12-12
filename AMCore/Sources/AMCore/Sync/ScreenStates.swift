@@ -62,7 +62,14 @@ public struct ReaderStateMachine: Sendable, Equatable {
     public mutating func tick(now: Date) {
         if state == .cover, now.timeIntervalSince(openedAt) >= FetchPolicy.slowAfter { state = .slow }
     }
-    public mutating func pageReady() { if state == .cover || state == .slow { state = .shown } }
+    /// The page arrived: shown, even after "This did not load." was up (blind C retest R2-C-02: a page that arrives is
+    /// shown, whatever message is up). Only a withdrawn piece stays as it is.
+    public mutating func pageReady() {
+        switch state {
+        case .cover, .slow, .failed: state = .shown
+        default: break
+        }
+    }
     public mutating func failed(_ f: ReaderFailure) { if state != .shown { state = .failed(f) } }
     public mutating func withdrawn(title: String?) { state = .withdrawn(title: title) }
     public mutating func retry(now: Date) { state = .cover; openedAt = now }

@@ -22,6 +22,10 @@ final class WidgetAndSpotlightTests: XCTestCase {
         _ = app.staticTexts["Today's picture"].waitForExistence(timeout: 30)
         sleep(8)
         shot("15-widget")
+        // C retest R2-C-12: with nothing kept and no App Group, the widget draws the bundled small copy.
+        let b = app.staticTexts["widget-bundle-only"].firstMatch
+        note("15-widget-bundle-only", b.exists ? b.label : "no label")
+        XCTAssertTrue(b.exists && b.label.contains("picture "), "the widget has a picture from the bundle alone")
     }
 
     private func note(_ name: String, _ text: String) {

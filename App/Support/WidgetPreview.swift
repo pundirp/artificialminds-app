@@ -8,6 +8,8 @@ import AMCore
 struct WidgetPreview: View {
     @Environment(AppModel.self) private var model
     @State private var entry: TodayEntry?
+    @State private var bundleOnly = "not read"
+    @State private var bundleEntry: TodayEntry?
 
     var body: some View {
         GeometryReader { g in
@@ -21,13 +23,33 @@ struct WidgetPreview: View {
                     tile(.systemMedium, CGSize(width: 364 * k, height: 170 * k), "medium")
                     tile(.systemLarge, CGSize(width: 364 * k, height: 382 * k), "large")
                     if let e = entry { Text("\u{201C}\(e.title)\u{201D}").font(.footnote).foregroundStyle(.secondary) }
+                    // The small size again, drawn from the bundle alone (no kept files, no App Group).
+                    if let b = bundleEntry {
+                        TodayView(entry: b, familyOverride: .systemSmall)
+                            .frame(width: 170 * k, height: 170 * k)
+                            .background(Color.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                            .accessibilityIdentifier("widget-small-bundle")
+                    }
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 24)
             }
         }
         .background(Color(red: 0.88, green: 0.89, blue: 0.91).ignoresSafeArea())
+        .overlay(alignment: .bottom) {
+            // What the widget draws with nothing kept and no App Group: the bundled small copy (C retest R2-C-12).
+            Text("widget from the bundle alone: \(bundleOnly)")
+                .font(.system(size: 1)).opacity(0.01)
+                .accessibilityIdentifier("widget-bundle-only")
+        }
         .task {
+            let empty = FileManager.default.temporaryDirectory.appendingPathComponent("widget-empty-\(UUID().uuidString)")
+            WidgetData.supportOverride = empty
+            if let e = WidgetData.entries(count: 1).first {
+                bundleOnly = e.image != nil ? "picture \(e.title)" : "no picture"
+                bundleEntry = e
+            } else { bundleOnly = "no entry" }
             WidgetData.supportOverride = AppPaths.support
             // The picture may not be kept yet on a fresh simulator: wait for the app's keeping to bring it.
             for _ in 0..<40 {

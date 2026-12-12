@@ -71,7 +71,9 @@ public final class URLSessionHTTPClient: HTTPClient, @unchecked Sendable {
             return HTTPResponse(status: http.statusCode, headers: headers, body: data)
         } catch let e as URLError {
             switch e.code {
-            case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff:
+            // The site out of reach counts as no connection too (blind C-08: a cut site said nothing).
+            case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff,
+                 .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed:
                 throw NetError.offline
             case .timedOut: throw NetError.timeout
             default:

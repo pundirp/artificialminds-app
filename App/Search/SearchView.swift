@@ -60,7 +60,7 @@ struct SearchView: View {
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
                 // A pasted page is not a query: the first 200 characters are searched (review R-21).
-                let q = String(model.searchQuery.prefix(200))
+                let q = String(model.searchQuery.prefix(SearchCap.characters))
                 results = model.search?.search(q, pass: .typing) ?? .empty
                 try? await Task.sleep(for: .milliseconds(400))
                 if !Task.isCancelled { results = model.search?.search(q, pass: .paused) ?? .empty }
@@ -102,7 +102,7 @@ struct SearchView: View {
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
             PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
-                results = model.search?.search(String(model.searchQuery.prefix(200)), pass: .entered) ?? .empty
+                results = model.search?.search(String(model.searchQuery.prefix(SearchCap.characters)), pass: .entered) ?? .empty
                 fieldFocused = false
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
@@ -111,7 +111,7 @@ struct SearchView: View {
             if inside { countAndClear(count) }
         }
         .padding(.leading, 12)
-        .padding(.trailing, model.searchQuery.isEmpty || !inside ? 12 : 2)
+        .padding(.trailing, model.searchQuery.isEmpty || !inside ? 12 : 6)
         .frame(minHeight: 48)
         .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
         return VStack(alignment: .trailing, spacing: 2) {
@@ -143,6 +143,7 @@ struct SearchView: View {
                         .tracking(0.6)
                         .foregroundStyle(Theme.grey)
                         .fixedSize()
+                        .padding(.horizontal, 4)          // never against the field's edge (blind C retest R2-C-05)
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
@@ -338,6 +339,18 @@ struct PlainSearchField: UIViewRepresentable {
         func textFieldDidBeginEditing(_ f: UITextField) { if !parent.focused { parent.focused = true } }
         func textFieldDidEndEditing(_ f: UITextField) { if parent.focused { parent.focused = false } }
 
+        /// The field holds what is searched: the first 200 characters (review R-21), so a longer paste is cut in the
+        /// field too, never searched in part while all of it shows (blind C retest R2-C-09).
+        func textField(_ f: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+            let now = f.text ?? ""
+            guard let r = Range(range, in: now) else { return true }
+            let next = now.replacingCharacters(in: r, with: string)
+            if next.count <= SearchCap.characters { return true }
+            f.text = String(next.prefix(SearchCap.characters))
+            parent.text = f.text ?? ""
+            return false
+        }
+
         func textFieldShouldReturn(_ f: UITextField) -> Bool {
             parent.onSubmit()
             f.resignFirstResponder()
@@ -356,3 +369,6 @@ final class EscapeField: UITextField {
     }
     @objc private func escapePressed() { onEscape() }
 }
+
+/// How much of a query is searched and kept in the field (review R-21).
+enum SearchCap { static let characters = 200 }

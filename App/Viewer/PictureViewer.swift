@@ -82,6 +82,8 @@ struct PictureViewer: View {
                 .frame(width: size.width, height: size.height)
             }
         }
+        // Nothing moves because a keyboard shows (blind C retest R2-C-01): the window's size alone sets the boxes.
+        .ignoresSafeArea(.keyboard)
         .background(Theme.paper.ignoresSafeArea())
         .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes the viewer (S-20)
         // Escape and the arrow keys, with the note open or not (B-07, S-21), through a UIKit key catcher.
@@ -157,16 +159,18 @@ struct PictureViewer: View {
                 }
                 Menu {
                     if let link = p.url {
-                        // The system's share sheet, with the picture and its title as its preview, and the
-                        // artist's name sent with the link, as the website's share card shows them (sitting 13).
+                        // The system's share sheet: the address alone is what is shared (Copy gives the link), and the
+                        // preview names the picture with the artist's name as its second line, the one place besides
+                        // the picture where the owner lets that name stand (blind C retest R2-C-08: Copy gave "Opus 5.5").
+                        let heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
                         if let img = shareImages[p.id] {
-                            ShareLink(item: link, subject: Text(p.title), message: Text(p.maker ?? ""),
-                                      preview: SharePreview(p.title, image: Image(uiImage: img))) {
+                            ShareLink(item: link, subject: Text(p.title),
+                                      preview: SharePreview(heading, image: Image(uiImage: img))) {
                                 InkLabel(title: Words.share, icon: "am-share")
                             }
                         } else {
-                            ShareLink(item: link, subject: Text(p.title), message: Text(p.maker ?? ""),
-                                      preview: SharePreview(p.title)) { InkLabel(title: Words.share, icon: "am-share") }
+                            ShareLink(item: link, subject: Text(p.title),
+                                      preview: SharePreview(heading)) { InkLabel(title: Words.share, icon: "am-share") }
                         }
                         Button { UIPasteboard.general.url = link; flash(Words.linkCopied) } label: {
                             InkLabel(title: Words.copyLink, icon: "am-copy-link")

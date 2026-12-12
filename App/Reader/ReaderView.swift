@@ -107,6 +107,19 @@ struct ReaderView: View {
                     .transition(.move(edge: .leading))
                 }
             }
+            // A swipe in from the left edge goes back, as the system's own back swipe does (blind C retest R2-C-11): the
+            // reader is a layer over the tabs whose Back is the app's own, so the system's swipe is not there. A strip
+            // 16 points wide at the edge, under the page's own margin, takes only a drag to the right.
+            .overlay(alignment: .leading) {
+                Color.clear
+                    .frame(width: 16)
+                    .contentShape(Rectangle())
+                    .gesture(DragGesture(minimumDistance: 12, coordinateSpace: .global).onEnded { v in
+                        if v.translation.width > 60 && abs(v.translation.height) < v.translation.width { back() }
+                    })
+                    .accessibilityHidden(true)
+                    .ignoresSafeArea()
+            }
             // Measured outside the inset, so the column's own width never feeds back into whether it fits (run
             // 48735622610: measured inside, the column shrank the width below 700, closed, and opened again, for ever).
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
@@ -224,8 +237,8 @@ struct ReaderView: View {
                 }
                 if let url = pageURL, !target.withdrawn {
                     Button {
-                        Task { shareTarget = await ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
-                                                                     picture: piece?.listPicture?.url) }
+                        shareTarget = ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
+                                                       picture: piece?.listPicture?.url)
                     } label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
                     Menu {
                         Section(Words.textSize) {
@@ -240,7 +253,7 @@ struct ReaderView: View {
             }
         }
         .sheet(item: $shareTarget) { t in
-            ShareSheet(url: t.url, title: t.title, image: t.image, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
+            ShareSheet(url: t.url, title: t.title, loadImage: t.loadImage, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showContents) {
             ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in
@@ -542,6 +555,8 @@ struct ContentsSheet: View {
                 .font(Theme.serif(17))
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.leading)
+                // The same space above and below a title that wraps as round a one-line title (blind C retest R2-C-04).
+                .padding(.vertical, 11)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .overlay(alignment: .bottom) { if rule { Rectangle().fill(Theme.hair).frame(height: 1) } }
                 .contentShape(Rectangle())

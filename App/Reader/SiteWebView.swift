@@ -445,6 +445,22 @@ struct SiteWebView: UIViewRepresentable {
                 send(["type": "find", "words": words, "prefix": prefixCount, "within": within])
                 return
             }
+            if let f = parent.fragment, !f.isEmpty {
+                // A chapter's address (…#ch2): the reader lands at that heading as Contents does, and again as the page
+                // settles (pictures arriving above it move it down), unless the reader has moved the page. WebKit's own
+                // jump to the anchor came before the page's layout settled and was lost (blind C retest R2-C-10: the
+                // top of the essay, or the end of chapter 1).
+                let id = f.removingPercentEncoding ?? f
+                parent.model.trace("chapter \(id)")
+                let steps: [[String: Any]] = [["kind": "heading", "id": id]]
+                send(["type": "goto", "steps": steps])
+                for ms in [60, 200, 500, 1000, 1800, 3000] {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in
+                        self?.send(["type": "goto", "steps": steps, "unlessMoved": true])
+                    }
+                }
+                return
+            }
             guard let piece = parent.piece, parent.fragment == nil, let place = parent.model.places.place(for: piece.url) else { return }
             let steps: [[String: Any]] = RestoreStep.ladder(for: place, currentPageHash: piece.hash).map { s in
                 switch s {

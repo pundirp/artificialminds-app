@@ -122,6 +122,10 @@
     lastW = w;
   });
   addEventListener('load', function () { lastW = innerWidth; keptPlace = currentPlace(); });
+  var movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
+  addEventListener('touchstart', markMoved, { passive: true });
+  addEventListener('wheel', markMoved, { passive: true });
+  addEventListener('keydown', markMoved, { passive: true });
   function setInsets(i) {
     var s = document.documentElement.style;
     s.setProperty('--am-top', (i.top || 0) + 'px');
@@ -304,6 +308,9 @@
       }
       case 'insets': setInsets(m); break;
       case 'goto': {
+        /* a chapter's address is put back as the page settles, unless the reader has moved the page since (C retest R2-C-10) */
+        if (m.unlessMoved && movedSinceGoto) break;
+        if (!m.unlessMoved) movedSinceGoto = false;
         var how = applySteps(m.steps || []);
         if (m.tint && how && how !== 'top') tint(blockAt(readingLine));
         break;
@@ -311,6 +318,7 @@
       case 'find': find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
+        movedSinceGoto = true;
         var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
         var by = m.page ? Math.max(40, innerHeight - top - 48) : 48;
         scrollBy({ top: m.down ? by : -by, behavior: 'instant' });
