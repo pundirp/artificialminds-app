@@ -104,11 +104,13 @@ final class DeepSearchPropertyTests: XCTestCase {
         XCTAssertEqual(bad, [])
     }
 
-    /// Spaces before and after an entered query, and spaces before a query in any pass, change nothing.
+    /// Spaces before and after an entered query, and spaces before a query in any pass, change nothing. (Not U+3000:
+    /// rule 2 counts every character from U+2070 on as a letter, so the website reads an ideographic space as part of
+    /// a word; the app does the same, and the spaces family checks it.)
     func testOuterSpacesChangeNothing() {
         var bad: [String] = []
         for q in DeepSearch.queries(250, seed: 3) {
-            if DeepSearch.now.search(q, pass: .entered) != DeepSearch.now.search(" \t" + q + " \n\u{3000}", pass: .entered) { bad.append("[e] " + q) }
+            if DeepSearch.now.search(q, pass: .entered) != DeepSearch.now.search(" \t" + q + " \n\u{2009}\u{A0}", pass: .entered) { bad.append("[e] " + q) }
             for p in DeepSearch.passes where DeepSearch.now.search(q, pass: p) != DeepSearch.now.search("\u{A0} \t" + q, pass: p) { bad.append("[\(p)] lead " + q) }
         }
         if let s = bad.min(by: { $0.count < $1.count }) { print("DEEP outer spaces change the answer: \"\(DeepSearch.shown(s))\"") }
@@ -166,6 +168,26 @@ final class DeepSearchPropertyTests: XCTestCase {
         XCTAssertGreaterThan(checked, 1000)
         if let s = bad.min(by: { $0.count < $1.count }) { print("DEEP the pause changes what typing showed: \"\(DeepSearch.shown(s))\"") }
         XCTAssertEqual(bad, [])
+    }
+
+    /// A short common word typed alone ("to" on the way to "token") counts only through the words it starts, in both
+    /// passes, "so the pause never changes the list" (search.js `plan`); the typing pass never corrects the word being
+    /// typed.
+    func testThePauseNeverChangesAShortCommonWordOrCorrectsTheTypedWord() {
+        let short = DeepSearch.now.sorted.filter { SearchText.isAZ($0) && (2...3).contains($0.count) && DeepSearch.now.common($0) }
+        XCTAssertGreaterThan(short.count, 30)
+        var bad: [String] = []
+        for q in short {
+            let t = DeepSearch.now.search(q, pass: .typing), p = DeepSearch.now.search(q, pass: .paused)
+            if t.groups != p.groups || t.total != p.total { bad.append(q) }
+        }
+        if let s = bad.first { print("DEEP the pause changes the list of \"\(s)\" typed alone") }
+        XCTAssertEqual(bad, [])
+        var r = DeepRandom(9)
+        for _ in 0..<400 {
+            let w = DeepSearch.typo(r.pick(DeepSearch.words.filter { $0.count >= 5 }), &r)
+            if case .results(_, let fix, _) = DeepSearch.now.search(w, pass: .typing).status { XCTAssertNil(fix, "typing corrected \(w)") }
+        }
     }
 
     /// What each pass may say: too short below two characters other than spaces; quiet only while typing; no
@@ -368,6 +390,22 @@ final class DeepSearchIndexTests: XCTestCase {
             XCTAssertEqual(p.url, URL(string: r["u"] as! String, relativeTo: SiteURL.root)!.absoluteURL, p.id)
         }
         XCTAssertEqual(idx.stems.count, (raw["stems"] as! [String: Any]).count)
+    }
+
+    /// A page whose address holds a space, an accent or a "#" stays searchable, as on the website (`new URL(p.url,
+    /// siteRoot)` takes any of them).
+    func testPageWithAnUnusualAddressIsKept() throws {
+        var top = try JSONSerialization.jsonObject(with: Fixture.data("search-index.json")) as! [String: Any]
+        var pieces = top["pieces"] as! [[String: Any]]
+        let i = pieces.firstIndex { $0["id"] as? String == "who-learns-faster-a-toddler-or-a-chatbot" }!
+        for u in ["why so much data/toddler.html", "pourquoi/tout-petit-\u{E9}t\u{E9}.html", "why-so-much-data/toddler.html?x=1#top", "100%/toddler.html"] {
+            pieces[i]["u"] = u
+            top["pieces"] = pieces
+            let idx = try SearchIndex.decode(try JSONSerialization.data(withJSONObject: top))
+            if !idx.pages.contains(where: { $0.id == "who-learns-faster-a-toddler-or-a-chatbot" }) { print("DEEP page with address \"\(u)\" is dropped from the search") }
+            XCTAssertEqual(idx.pages.count, pieces.count, u)
+            XCTAssertEqual(SearchEngine(index: idx).search("toddler", pass: .entered).countLine, "8 results", u)
+        }
     }
 
     /// Key order, spacing and fields the app does not know change nothing.
