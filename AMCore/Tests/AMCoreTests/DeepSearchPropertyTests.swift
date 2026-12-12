@@ -515,14 +515,17 @@ final class DeepSearchSpeedTests: XCTestCase {
         let e = SearchEngine(index: try! SearchIndex.decode(Fixture.data("search-index.json")))
         let ws = DeepSearch.words
         let long = ws.filter { $0.count >= 9 }.prefix(40)
-        let cases = [
-            long.map { String($0.prefix(3)) + "q" + String($0.dropFirst(4)) }.joined(separator: " "),   // 40 typos to look up
-            ws.prefix(60).joined(separator: " "),                                                     // 60 common words
-            "\"" + ws.prefix(40).joined(separator: " ") + "\"",                                       // a 40-word phrase
-            ws.prefix(20).map { "\"\($0) the\"" }.joined(separator: " "),                             // 20 phrases
-            "consciousnessmachine", "artificialmindstoddlerchatbot", "phphphphphph", "ffffffffff", "the", "the the the", "th", "e e e e e",
-            String(repeating: "toddler ", count: 200), (0..<300).map { "w\($0)x" }.joined(separator: " "),
-        ]
+        var cases: [String] = []
+        let typos: [String] = long.map { String($0.prefix(3)) + "q" + String($0.dropFirst(4)) }
+        cases.append(typos.joined(separator: " "))                                   // 40 typos to look up
+        cases.append(ws.prefix(60).joined(separator: " "))                            // 60 common words
+        cases.append("\"" + ws.prefix(40).joined(separator: " ") + "\"")              // a 40-word phrase
+        let phrases: [String] = ws.prefix(20).map { "\"" + $0 + " the\"" }
+        cases.append(phrases.joined(separator: " "))                                  // 20 phrases
+        cases += ["consciousnessmachine", "artificialmindstoddlerchatbot", "phphphphphph", "ffffffffff", "the", "the the the", "th", "e e e e e"]
+        cases.append(String(repeating: "toddler ", count: 200))
+        let numbered: [String] = (0..<300).map { "w" + String($0) + "x" }
+        cases.append(numbered.joined(separator: " "))
         var worst = (ms: 0.0, q: "")
         for q in cases {
             for p in DeepSearch.passes {
