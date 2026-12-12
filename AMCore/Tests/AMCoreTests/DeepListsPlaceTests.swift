@@ -399,7 +399,8 @@ final class DeepSpotlightTests: XCTestCase {
             ("\u{201C}Quoted.\u{201D} Then", "\u{201C}Quoted.\u{201D} Then"),
             ("\u{5E9}\u{5DC}\u{5D5}\u{5DD}. \u{5E2}\u{5D5}\u{5DC}\u{5DD}", "\u{5E9}\u{5DC}\u{5D5}\u{5DD}."),
             ("Emoji \u{1F600}. More", "Emoji \u{1F600}."),
-            ("...", "."),
+            ("...", "..."),
+            ("Wait... what", "Wait..."),
         ]
         for (s, want) in cases { XCTAssertEqual(SpotlightCatalog.firstSentence(s), want, s.debugDescription) }
     }

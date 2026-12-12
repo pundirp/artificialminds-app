@@ -306,6 +306,31 @@ final class DeepTodayTests: XCTestCase {
         }
     }
 
+    /// On a day whose midnight the clocks skip (the day starts at 01:00), the widget's next entries must still fall on
+    /// the following local midnights: adding whole days to 01:00 puts every later change an hour late, so for an hour
+    /// each night the widget shows yesterday's picture while the app shows today's.
+    func testWidgetChangesAtMidnightAfterADayThatBeganAtOne() {
+        let index = dhlFixtureIndex
+        // (zone, the first second of the day that skips midnight, its offset after the change)
+        let cases: [(String, String)] = [("America/Santiago", "2026-09-06T04:00:00Z"), ("America/Havana", "2026-03-08T05:00:00Z"),
+                                         ("America/Sao_Paulo", "2018-11-04T03:00:00Z"), ("America/Asuncion", "2023-10-01T04:00:00Z")]
+        for (zone, iso) in cases {
+            guard let c = dhlCalendar(zone) else { continue }
+            let dayStart = dhlISO(iso)
+            let now = dayStart.addingTimeInterval(10 * 3600)
+            let t = TodaysPicture.timeline(index: index, from: now, count: 4, calendar: c)
+            XCTAssertEqual(t.count, 4)
+            for i in 1..<t.count {
+                // The clocks are one hour on after the change, so local midnight comes 23 hours after the late start.
+                let want = dayStart.addingTimeInterval(Double(23 * 3600 + (i - 1) * 86400))
+                if t[i].date != want {
+                    print("DEEP \(zone), now \(now): widget entry \(i) for \(t[i].day) at \(t[i].date), local midnight is \(want)")
+                }
+                XCTAssertEqual(t[i].date, want, "\(zone) entry \(i)")
+            }
+        }
+    }
+
     /// The app shows the next picture in the order when the rotation names one the index does not hold
     /// (`today`'s own comment); the widget's timeline must name that same picture, or the widget and the
     /// app disagree that day (and the app keeps the wrong file for the widget offline).
@@ -616,9 +641,17 @@ final class DeepHomeGeometryTests: XCTestCase {
     func testSliceOfAnEmptyWindowStaysFinite() throws {
         let art = try HomeArt.decode(Fixture.data("home-art.json"))
         var firstBad: String?
-        for card in art.cards {
+        // A card the art file does not frame: the index's own card picture, cropped at its centre.
+        let plain = HomeArt.Card(number: 99, address: URL(string: "https://artificial-minds.org/new/new.html")!, closed: [], lines: [], when: nil,
+                                 kind: .one, far: 1.5, alt: "", pics: [HomeArt.Pic(url: URL(string: "https://artificial-minds.org/new/card.jpg")!,
+                                                                                    width: 1200, height: 800, alt: "", tint: nil)],
+                                 frame: nil, frames: [])
+        for card in art.cards + [plain] {
             for (w, h) in [(0.0, 0.0), (390.0, 0.0), (0.0, 70.0)] {
-                if let p = SliceFrame.single(card, w: w, h: h) {
+                // As the app's ArtSlice calls it: the gallery's six cells (each at least a point wide), else one slice.
+                let placements = card.kind == .mosaic ? (0..<card.pics.count).compactMap { SliceFrame.cell(card, index: $0, w: max(1, w), h: h) }
+                    : [SliceFrame.single(card, w: w, h: h)].compactMap { $0 }
+                for p in placements {
                     let ok = [p.scale, p.x, p.y, p.width, p.height].allSatisfy(\.isFinite)
                     if !ok && firstBad == nil { firstBad = "card \(card.number) (\(card.kind)) at \(w)x\(h): \(p)" }
                     XCTAssertTrue(ok, "card \(card.number) at \(w)x\(h): \(p)")
@@ -926,11 +959,11 @@ final class DeepCardMotionTests: XCTestCase {
         var fails = 0
         for t in ts {
             let h = CardMotion.hand(t)
-            let ok = (0...14.0).contains(h.px) && (-2.06...0).contains(h.py) && (0...0.1).contains(h.bx)
-                && (-0.9...0.06).contains(h.by) && (-0.65...0.05).contains(h.r)
+            func inside(_ x: Double, _ lo: Double, _ hi: Double) -> Bool { x.isFinite && x >= lo - 1e-9 && x <= hi + 1e-9 }
+            let ok = inside(h.px, 0, 14) && inside(h.py, -2.06, 0) && inside(h.bx, 0, 0.1) && inside(h.by, -0.9, 0.06) && inside(h.r, -0.65, 0.05)
             if !ok { if fails == 0 { print("DEEP hand(\(t)) = \(h)") }; fails += 1 }
             let l = CardMotion.lampLevel(t)
-            if !(0...1).contains(l) { if fails == 0 { print("DEEP lampLevel(\(t)) = \(l)") }; fails += 1 }
+            if !(l >= -1e-12 && l <= 1 + 1e-12) { if fails == 0 { print("DEEP lampLevel(\(t)) = \(l)") }; fails += 1 }
             if abs(CardMotion.lampLevel(t + 4.444) - l) > 1e-6 { fails += 1 }
             let later = CardMotion.hand(t + 85.8)   // 6 slides of 14.3 s and 26 bobs of 3.3 s
             if abs(later.px - h.px) > 1e-6 || abs(later.by - h.by) > 1e-6 || abs(later.r - h.r) > 1e-6 {
@@ -949,20 +982,22 @@ final class DeepCardMotionTests: XCTestCase {
         let ts = clocks(34)
         var fails = 0
         func check(_ ok: Bool, _ what: @autoclosure () -> String) { if !ok { if fails == 0 { print("DEEP \(what())") }; fails += 1 } }
+        // Within a range, allowing for the last bits of rounding.
+        func inside(_ x: Double, _ lo: Double, _ hi: Double) -> Bool { x.isFinite && x >= lo - 1e-9 && x <= hi + 1e-9 }
         for t in ts {
             let p = CardKeys.phone(t)
-            check((0...0.95).contains(p.screen) && (0...0.8).contains(p.halo) && (0...1).contains(p.bubble) && (0...2).contains(p.bubbleDrop)
-                  && p.dots.count == 3 && p.dots.allSatisfy { (0.45...1).contains($0.opacity) && (-3.4...0).contains($0.lift) }, "phone(\(t)) = \(p)")
+            check(inside(p.screen, 0, 0.95) && inside(p.halo, 0, 0.8) && inside(p.bubble, 0, 1) && inside(p.bubbleDrop, 0, 2)
+                  && p.dots.count == 3 && p.dots.allSatisfy { inside($0.opacity, 0.45, 1) && inside($0.lift, -3.4, 0) }, "phone(\(t)) = \(p)")
             let a = CardKeys.footAngle(t)
-            check((-3...2.4).contains(a), "footAngle(\(t)) = \(a)")
+            check(inside(a, -3, 2.4), "footAngle(\(t)) = \(a)")
             let l = CardKeys.readerLampLevel(t)
-            check((0...1).contains(l), "readerLampLevel(\(t)) = \(l)")
+            check(inside(l, 0, 1), "readerLampLevel(\(t)) = \(l)")
             let s = CardKeys.armShake(t)
-            check(abs(s.theta) <= 0.3 && abs(s.phi) <= 2 && s.theta.isFinite && s.phi.isFinite, "armShake(\(t)) = \(s)")
+            check(inside(s.theta, -0.3, 0.3) && inside(s.phi, -2, 2), "armShake(\(t)) = \(s)")
             let g = CardKeys.greeting(t)
-            check((0...1).contains(g.layer) && (-2...0).contains(g.cap) && (0...2).contains(g.spec) && (0...1).contains(g.specPatch)
-                  && (0...0.35).contains(g.glass) && (-140...140).contains(g.bandX) && (0...0.25).contains(g.viewfinder)
-                  && (-280...280).contains(g.viewfinderBandX), "greeting(\(t)) = \(g)")
+            check(inside(g.layer, 0, 1) && inside(g.cap, -2, 0) && inside(g.spec, 0, 2) && inside(g.specPatch, 0, 1)
+                  && inside(g.glass, 0, 0.35) && inside(g.bandX, -140, 140) && inside(g.viewfinder, 0, 0.25)
+                  && inside(g.viewfinderBandX, -280, 280), "greeting(\(t)) = \(g)")
             let ph = CardKeys.phase(t, period: 6.667, delay: -1)
             check(ph >= 0 && ph <= 1, "phase(\(t)) = \(ph)")
         }
