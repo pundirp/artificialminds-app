@@ -6,6 +6,8 @@ code at cf22332 (Home, Gallery and Latest code did not change between 253ceab an
 re-seen in the green cf22332 CI run 48869488467. Proof of each fix: the UI tests in `UITests/ShellTests.swift`
 (screenshots `<device>-S<id>-...`) on this branch's workflow `.github/workflows/fix-shell.yml`.
 
+Green run: 48925408093 on 380262c (iPhone SE 3rd gen, iPad Pro 13-inch M5, iPhone Duo; 33 UI tests each, no retry needed; Release build for a device passed with no test switch).
+
 Commits: d640f03 (first engineer's shell hunks of d605c8a, taken and reviewed), f9afb0f (Home), 8f7db14 (viewer),
 eec5786 (shell, lists, settings, search, AMCore), af48ba4 (tests, workflow); later fixes are listed in their rows.
 
