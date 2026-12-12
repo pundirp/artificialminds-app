@@ -124,6 +124,114 @@ class BlindA2Base: BlindABase {
         return nil
     }
 
+    /// How different two screenshots are: the share of sampled pixels that differ clearly (0 = same).
+    func diff(_ a: Data, _ b: Data) -> Double {
+        guard let ia = UIImage(data: a)?.cgImage, let ib = UIImage(data: b)?.cgImage else { return 1 }
+        func px(_ i: CGImage) -> [UInt8] {
+            let w = 90, h = 160
+            var buf = [UInt8](repeating: 0, count: w * h * 4)
+            let ctx = CGContext(data: &buf, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+            ctx?.draw(i, in: CGRect(x: 0, y: 0, width: w, height: h))
+            return buf
+        }
+        let pa = px(ia), pb = px(ib)
+        var n = 0
+        for i in stride(from: 0, to: pa.count, by: 4) {
+            if abs(Int(pa[i]) - Int(pb[i])) + abs(Int(pa[i + 1]) - Int(pb[i + 1])) + abs(Int(pa[i + 2]) - Int(pb[i + 2])) > 60 { n += 1 }
+        }
+        return Double(n) / Double(pa.count / 4)
+    }
+
+    /// Scrolls a native list (no momentum) until a button containing the text is hittable, waits for it to settle, taps it.
+    func settleTap(_ text: String, max: Int = 14) -> Bool {
+        let b = button(containing: text)
+        let h = screenSize().height
+        for i in 0..<max {
+            if b.exists && b.isHittable && b.frame.minY > 90 && b.frame.maxY < h - 90 {
+                sleep(1)
+                let before = screenPNG()
+                b.tap()
+                usleep(1_200_000)
+                if diff(before, screenPNG()) > 0.02 { return true }
+                if b.exists && b.isHittable { b.tap(); sleep(1) }
+                return true
+            }
+            dragExact(from: 0.75, to: i < max / 2 ? 0.4 : 0.45)
+            usleep(500_000)
+        }
+        return false
+    }
+
+    override func scrollAndTap(_ text: String, max: Int = 14) -> Bool { settleTap(text, max: max) }
+
+    override func openFromLatest(_ title: String) -> Bool {
+        tab("Latest").tap()
+        sleep(2)
+        tab("Latest").tap()   // the tab again: to the top
+        sleep(2)
+        for _ in 0..<2 { flickDown(3000) }
+        sleep(2)
+        return settleTap(title, max: 16)
+    }
+
+    override func openContents() -> Bool {
+        let c = app.buttons["Contents"].firstMatch
+        if !(c.exists && c.isHittable) { dragExact(from: 0.4, to: 0.55); sleep(1) }
+        guard c.waitForExistence(timeout: 5), c.isHittable else { return false }
+        c.tap()
+        sleep(2)
+        return true
+    }
+
+    /// Several taps in one synthesized event (XCTest's private event record), `gap` seconds apart: taps faster than
+    /// XCUITest's own (about one per second). Returns false when the private classes are not there.
+    func rapidTaps(_ points: [CGPoint], gap: Double) -> Bool {
+        guard let pathCls = NSClassFromString("XCPointerEventPath") as? NSObject.Type,
+              let recCls = NSClassFromString("XCSynthesizedEventRecord") as? NSObject.Type else { note("rapid-api", "no classes"); return false }
+        typealias InitPath = @convention(c) (AnyObject, Selector, CGPoint, Double) -> Unmanaged<AnyObject>
+        typealias Lift = @convention(c) (AnyObject, Selector, Double) -> Void
+        typealias InitRec = @convention(c) (AnyObject, Selector, NSString, Int) -> Unmanaged<AnyObject>
+        typealias AddPath = @convention(c) (AnyObject, Selector, AnyObject) -> Void
+        typealias Synth = @convention(c) (AnyObject, Selector, AnyObject, AnyObject) -> Void
+        let selInitPath = NSSelectorFromString("initForTouchAtPoint:offset:")
+        let selLift = NSSelectorFromString("liftUpAtOffset:")
+        let selInitRec = NSSelectorFromString("initWithName:interfaceOrientation:")
+        let selAdd = NSSelectorFromString("addPointerEventPath:")
+        guard pathCls.instancesRespond(to: selInitPath), pathCls.instancesRespond(to: selLift),
+              recCls.instancesRespond(to: selInitRec), recCls.instancesRespond(to: selAdd) else { note("rapid-api", "no selectors"); return false }
+        typealias Alloc = @convention(c) (AnyClass, Selector) -> Unmanaged<AnyObject>
+        let selAlloc = NSSelectorFromString("alloc")
+        func alloc(_ c: AnyClass) -> AnyObject? {
+            guard let m = class_getClassMethod(c, selAlloc) else { return nil }
+            return unsafeBitCast(method_getImplementation(m), to: Alloc.self)(c, selAlloc).takeUnretainedValue()
+        }
+        guard let recAlloc = alloc(recCls) else { return false }
+        let rec = unsafeBitCast(recCls.instanceMethod(for: selInitRec), to: InitRec.self)(recAlloc, selInitRec, "blind-rapid" as NSString, 1).takeRetainedValue()
+        for (i, p) in points.enumerated() {
+            guard let pAlloc = alloc(pathCls) else { return false }
+            let path = unsafeBitCast(pathCls.instanceMethod(for: selInitPath), to: InitPath.self)(pAlloc, selInitPath, p, Double(i) * gap).takeRetainedValue()
+            unsafeBitCast(pathCls.instanceMethod(for: selLift), to: Lift.self)(path, selLift, Double(i) * gap + 0.06)
+            unsafeBitCast(recCls.instanceMethod(for: selAdd), to: AddPath.self)(rec, selAdd, path)
+        }
+        let selSynth = NSSelectorFromString("synthesizeEvent:completion:")
+        var target: AnyObject? = nil
+        let selES = NSSelectorFromString("eventSynthesizer")
+        if XCUIDevice.shared.responds(to: selES), let es = XCUIDevice.shared.perform(selES)?.takeUnretainedValue(), es.responds(to: selSynth) { target = es }
+        if target == nil, let sess: AnyClass = NSClassFromString("XCTRunnerDaemonSession"), let m = class_getClassMethod(sess, NSSelectorFromString("sharedSession")) {
+            let shared = unsafeBitCast(method_getImplementation(m), to: Alloc.self)(sess, NSSelectorFromString("sharedSession")).takeUnretainedValue()
+            if shared.responds(to: selSynth) { target = shared }
+        }
+        guard let t = target, let tObj = t as? NSObject else { note("rapid-api", "no synthesizer"); return false }
+        let done = expectation(description: "rapid")
+        var result = "no answer"
+        let block: @convention(block) (Bool, NSError?) -> Void = { ok, err in
+            result = "ok \(ok) error \(String(describing: err))"; done.fulfill() }
+        unsafeBitCast(tObj.method(for: selSynth), to: Synth.self)(t, selSynth, rec, unsafeBitCast(block, to: AnyObject.self))
+        wait(for: [done], timeout: 10)
+        note("rapid-api-result", result)
+        return true
+    }
+
     func closeExperiment() {
         let c = app.buttons["Close"].firstMatch
         if c.exists && c.isHittable { c.tap(); sleep(2) }
@@ -138,7 +246,7 @@ class BlindA2Base: BlindABase {
 
     /// After a tap on a link: what opened, in shots at 0.5, 1.5 and 4 s; then back to where we were.
     func judgeTap(_ name: String, label: String, before: Data, backToTitle: String) {
-        shotsOver(name, [0.5, 1.5, 4])
+        shotsOver(name, [0.5, 1.5, 4, 8])
         var what = ""
         if safari.state == .runningForeground {
             what = "Safari opened"
@@ -148,10 +256,8 @@ class BlindA2Base: BlindABase {
             what = "left the app; safari state \(safari.state.rawValue)"
             sleep(2); shot(name + "-elsewhere")
             app.activate(); sleep(2)
-        } else if app.buttons["Close"].firstMatch.exists && app.buttons["Close"].firstMatch.isHittable && app.buttons["Back"].firstMatch.exists == false {
-            what = "a sheet with Close opened (bar '\(barTitle)')"
-        } else if screenPNG() == before {
-            what = "NOTHING CHANGED (dead tap?)"
+        } else if diff(before, screenPNG()) < 0.03 {
+            what = "NOTHING CHANGED (dead tap?) diff \(diff(before, screenPNG()))"
         } else {
             what = "in app, bar '\(barTitle)'"
         }
@@ -203,7 +309,7 @@ final class BlindA2Tests: BlindA2Base {
         // Rapid taps: three bands within a second, several times.
         for round in 0..<4 {
             for _ in 0..<5 { flickDown() }
-            sleep(2)
+            sleep(3)
             if round % 2 == 1 { dragExact(from: 0.8, to: 0.45); sleep(1) }
             var frames: [(Int, CGRect)] = []
             let h = screenSize().height
@@ -214,11 +320,14 @@ final class BlindA2Tests: BlindA2Base {
             let pick = Array(frames.prefix(round % 2 == 0 ? 3 : 4).suffix(3))
             note("rapid-\(round)-bands", pick.map { "\($0.0)" }.joined(separator: ","))
             let t0 = Date()
-            for (_, f) in pick { tapAt(f) }
-            note("rapid-\(round)-time", "three taps in \(Date().timeIntervalSince(t0)) s")
+            let pts = pick.map { CGPoint(x: $0.1.midX, y: $0.1.midY) }
+            if !rapidTaps(pts, gap: round < 2 ? 0.3 : 0.15) { for (_, f) in pick { tapAt(f) } }
+            note("rapid-\(round)-time", "three taps sent in \(Date().timeIntervalSince(t0)) s")
             shotsOver("rapid-\(round)", [0.3, 1.0, 2.5, 5])
             let closed = (1...10).filter { band($0).exists }
             note("rapid-\(round)-closed", "closed bands: \(closed)")
+            if app.buttons["Back"].firstMatch.exists { note("rapid-\(round)-reader", "a reader opened"); readerBack() }
+            if app.buttons["Close"].firstMatch.exists && !app.buttons["intro-close"].firstMatch.exists { closeExperiment() }
         }
         // Open and close fast: a card, Read, Back at once.
         for _ in 0..<5 { flickDown() }
@@ -400,46 +509,63 @@ final class BlindA2Tests: BlindA2Base {
     // MARK: The five experiments, played to their end; their links; edge swipe and pull down; the background
 
     func play(_ key: String, max steps: Int) {
-        let prefer = ["Begin", "Continue", "Advance →", "Skip", "Start the flicker", "Pause", "Swap with no blank", "Close the gaps", "Reveal anyway", "Put them back"]
-        let skip: Set<String> = ["Menu", "Site menu", "Share this page", "All articles", "All 12 articles", "Close", "Copy link", "More options", "", "Keep it to myself"]
+        let prefer = ["Begin", "Continue", "Advance →", "Skip", "Start the flicker", "Pause", "Swap with no blank", "Close the gaps", "Reveal", "Reveal anyway", "Put them back", "File it"]
+        let skip: Set<String> = ["Menu", "Site menu", "Share this page", "All articles", "All 12 articles", "Close", "Copy link", "More options", "", "Keep it to myself", "Email", "WhatsApp", "LinkedIn", "X", "Bluesky"]
         var tapped: [String] = []
-        var answered = 0
+        var answered = Set<Int>()
+        var tappedFrames: [CGRect] = []
         var lastScreen = Data()
         var still = 0
         for s in 0..<steps {
             let h = screenSize().height
             let field = web.textFields.firstMatch
-            if field.exists && field.isHittable && !tapped.contains("typed") {
+            if !tapped.contains("typed") && field.exists && field.isHittable && field.frame.minY > 100 && field.frame.maxY < h - 30 {
                 field.tap(); sleep(1); shot("\(key)-keyboard")
                 field.typeText("Only these words."); tapped.append("typed"); sleep(1); shot("\(key)-typed")
                 continue
             }
-            let bs = snaps([.button, .slider], under: web).filter { $0.frame.minY > 100 && $0.frame.maxY < h - 60 && $0.frame.width > 4 && !skip.contains($0.label) }
+            let bs = snaps([.button], under: web).filter { $0.frame.minY > 100 && $0.frame.maxY < h - 20 && $0.frame.width > 4 && !skip.contains($0.label) && !$0.label.hasPrefix("http") }
             var pick: (label: String, frame: CGRect)? = nil
-            if let hm = bs.first(where: { $0.label == "Human" }), let mc = bs.first(where: { $0.label == "Machine" }) {
-                pick = answered % 3 == 2 ? mc : hm; answered += 1
-            } else if let p = prefer.compactMap({ w in bs.first(where: { $0.label == w && !(w == "Begin" && tapped.contains("Begin")) }) }).first {
-                pick = p
-            } else if let p = bs.first(where: { !tapped.contains($0.label) && $0.label != "Human" && $0.label != "Machine" }) {
-                pick = p
-            } else if tapped.contains("typed"), let f = bs.first(where: { $0.label == "File it" }) { pick = f }
+            let hm = bs.filter { $0.label == "Human" || $0.label == "Machine" }
+            if !hm.isEmpty {
+                // One answer per numbered row, by the row's number.
+                let nums = snaps([.staticText], under: web).filter { Int($0.label.trimmingCharacters(in: .whitespaces)) != nil }
+                for b in hm where b.label == "Human" {
+                    let n = nums.first(where: { abs($0.frame.midY - b.frame.midY) < 18 }).flatMap { Int($0.label.trimmingCharacters(in: .whitespaces)) } ?? -1
+                    if n > 0 && !answered.contains(n) {
+                        let target = (n % 3 == 0) ? hm.first(where: { $0.label == "Machine" && abs($0.frame.midY - b.frame.midY) < 5 }) ?? b : b
+                        pick = (target.label + " \(n)", target.frame); answered.insert(n); break
+                    }
+                }
+            }
+            if pick == nil {
+                if let p = prefer.compactMap({ w in bs.first(where: { $0.label.hasPrefix(w) && (["Continue", "Advance →", "Skip"].contains(w) || !tappedFrames.contains($0.frame)) && !(w == "Begin" && tapped.contains("Begin")) && !(w == "File it" && !tapped.contains("typed")) }) }).first {
+                    pick = p
+                } else if let p = bs.first(where: { !tapped.contains($0.label) && $0.label != "Human" && $0.label != "Machine" && !prefer.contains($0.label) && $0.frame.height < 120 }) {
+                    pick = p
+                }
+            }
             if let p = pick {
-                if snaps([.slider], under: web).contains(where: { $0.frame == p.frame }) {
-                    let sl = web.sliders.matching(NSPredicate(format: "label == %@", p.label)).firstMatch
-                    if sl.exists { sl.adjust(toNormalizedSliderPosition: 0.3) }
-                } else { tapAt(p.frame) }
-                tapped.append(p.label)
+                tapAt(p.frame)
+                tapped.append(p.label); tappedFrames.append(p.frame)
+                if tappedFrames.count > 6 { tappedFrames.removeFirst() }
                 usleep(1_500_000)
-                if s % 2 == 0 { shot("\(key)-step-\(s)-\(p.label.prefix(14).replacingOccurrences(of: " ", with: "_"))") }
+                shot("\(key)-step-\(s)-\(p.label.prefix(14).replacingOccurrences(of: " ", with: "_"))")
             } else {
-                flickUp(1800); usleep(1_500_000)
+                // Sliders: move each once.
+                let sl = web.sliders.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+                if !sl.isEmpty && !tapped.contains("sliders-\(s / 6)") {
+                    for (j, x) in sl.enumerated() { x.adjust(toNormalizedSliderPosition: j == 0 ? 0.35 : 0.7) }
+                    tapped.append("sliders-\(s / 6)"); sleep(1); shot("\(key)-sliders-\(s)")
+                }
+                dragExact(from: 0.75, to: 0.4); usleep(1_000_000)
                 let d = screenPNG()
-                if d == lastScreen { still += 1; if still >= 2 { break } } else { still = 0 }
+                if diff(d, lastScreen) < 0.005 { still += 1; if still >= 2 { break } } else { still = 0 }
                 lastScreen = d
-                if s % 3 == 0 { shot("\(key)-scrolled-\(s)") }
+                if s % 2 == 0 { shot("\(key)-scrolled-\(s)") }
             }
         }
-        note("\(key)-played", tapped.joined(separator: " | "))
+        note("\(key)-played", "answered rows \(answered.sorted())\n" + tapped.joined(separator: " | "))
     }
 
     func openExperiment(_ title: String) -> Bool {

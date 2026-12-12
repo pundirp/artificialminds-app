@@ -1,7 +1,2 @@
-# name | size | anim | setup | class | minutes
-viewer||0|none|BlindA2Tests/testR05_Viewer|8
-search||0|none|BlindA2Tests/testR06_Search|6
-settings||0|none|BlindA2Tests/testR07_Settings|5
-background||0|none|BlindA2Tests/testR08_Background|5
-endsB||0|none|BlindA2Tests/testR03_EndsB|12
-home||0|none|BlindA2Tests/testR01_Home|5
+# name | size | anim | setup | class[,class...] | minutes
+default||0|none|BlindA2Tests/testR03_EndsB,BlindA2Tests/testR05_Viewer,BlindA2Tests/testR06_Search,BlindA2Tests/testR07_Settings,BlindA2Tests/testR08_Background|39
