@@ -904,3 +904,26 @@ Branch `sitting-14`, cut from `sitting-13` at 58a6d11. `main` stays at 918eb44 u
 - Also seen there: R-01 holds (after the kill the same reader reloads its page; one Back leaves); R-02 holds (The Mirror Search opens over essay 2a, Close returns to the essay); R-08 (Share twice: 2 of 2); R-11 (Privacy, "We do not use cookies.": found, 5 words); A13 (Larger twice, More still there); C-22 ("continue reading, A Likely Story" after a quit in the reader); B-03 (Back present after the far jump).
 - **Fix for the process start (e6e6c38): warm web views.** One web view for essays and one for experiments are made at launch, fully set up (scheme handler, rule list), with a blank page of the site's own origin (`amsite://artificial-minds.org/`), so their process is running. An open takes one, installs its scripts and loads its page in the same process; a closed page's web view goes back with a blank page; a new spare is made 2 s after one is taken.
 - **Claude Duet's core fixes, merged (12834fe, from `tests/core-all-fixes`):** an empty 200 never replaces a kept page (fd2fc99; kept with my `fetchAndKeep`, the catch serves the kept copy); `?q=` decodes "+" as a space; huge schema numbers refused and store names kept inside the store (2e2e8a6); gallery rows never negative or non-finite, a picture with no usable width is square (532fcf5, 5a57307); their edge, hostile-index and fuzz parity tests. No overlap with my fixes except the router file (different lines). Their workflow `core-edge-tests.yml` removed as its own comment asks. `swift test`: 115 tests, 0 failures.
+
+### Reader sweep D2 (FINDINGS2.txt), sitting 14, commit 0f6e3fd
+
+Checked here in Playwright WebKit on the synced site (`/tmp` script: reader.css, the chrome rules and reader.js as the reader injects them), at 390 and 1024: 2a and 2b keep the line under the title (2a 531 against the title at 254; before: 25,353, the page's end); 6a's line after the hero as before; no `.am-wide` at the page's own text size; the Contents ids of 6a and 7 jump (6a: 847, 2729, 11861; 7: 604, 10852, 39052; before: 0). Covers re-measured with this layer: no change.
+
+| Item | Verified | Result |
+|---|---|---|
+| D2-01 STOP Contents dead on 6a and 7 | yes (ids not on the pages) | Fixed: a missing id finds the heading whose words make it (reader.js `headingBySlug`). The index's ids are still the site's to fix (listed) |
+| D2-02 STOP 7's cards at the largest text on phones | not run here | Left, website: the card's text column beside the cover at 1.35. App option if wanted: a lower `textMax` for 7 in the bundled index |
+| D2-03 STOP 9's cards at 320, largest text | not run here | Left, website, as D2-02 (same in build 7) |
+| D2-04 companion line at the end of 2a and 2b | yes | Fixed: only a box over a picture, or one that really cuts the line, moves it |
+| D2-05 6a's manor shifted and cut | yes | Fixed: fitWide runs only above the page's own text size and never on pictures (also D2-14, 5's torn edge) |
+| D2-06 page 5's full-size view: Close under the bar | yes (site CSS: fixed at .75rem) | Fixed: `.clip-box` and `.clip-close` padded by the bar |
+| D-F08 7's pop-up Close 6 to 7 pt under the bar on phones | yes (sticky Close at .7rem) | Fixed: pop-up padded by the bar + 12, its Close pinned below the bar |
+| D2-07 top under the bar after a turn | = review R-07 | Fixed (R-07) |
+| D2-08 place lost on a turn on 2b, 7, 8; D2-09 smooth jumps hide the bars | yes (scroll-behavior: smooth) | Fixed: every jump and restore scrolls instantly |
+| D-P06 pinned boxes under the bar (9, 7) | yes | Fixed: sticky boxes pin below the bar (their own top plus the bar), again after a turn |
+| D2-10 id-only search landings | yes | Fixed: the line's first six words go with the link, so the reader finds and marks the sentence |
+| D2-11 Privacy's links to About's hidden form | yes | Fixed: `about.html#write-h` opens in Safari, as Send a message does (LinkRouterTests) |
+| D2-12 c03's buttons past the edge at xxxl | not run | Left, website (the experiment's own layout at a larger root size) |
+| D2-13 lone hairline at pages' ends | not run | Left (polish) |
+| D-F10, D-P07 px text, SVG labels | – | Website |
+| D-F13, D-P04 hashes and bundle stale | – | Fixed by the refresh (task 4) |
