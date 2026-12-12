@@ -10,6 +10,7 @@ struct SearchView: View {
     @State private var expanded = Set<URL>()
     @State private var fieldFocused = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
 
     /// The column the project number hangs in (search.js `--hang`), and the gap after it.
     private let hang: CGFloat = 34
@@ -103,7 +104,9 @@ struct SearchView: View {
                 results = model.search?.search(model.searchQuery, pass: .entered) ?? .empty
                 fieldFocused = false
             }, onEscape: { dismiss() })
-            .frame(minHeight: 44)
+            // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
+            // (fix-shell run 1: the grey box stood 120 points tall on the Duo).
+            .frame(height: fieldHeight)
             if inside { countAndClear(count) }
         }
         .padding(.leading, 12)
