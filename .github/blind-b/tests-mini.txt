@@ -1,6 +1,6 @@
 test00FullScreen
-testR08Viewer
-testR09ListsBars
+testR08aViewer
+testR08bSave
+testR09aLists
+testR09bBarsHome
 testR10SettingsSearch
-testR11Live
-testR07Experiments

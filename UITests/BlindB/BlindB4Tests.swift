@@ -409,13 +409,18 @@ final class BlindB4Tests: BlindBBase {
         if has("Close") { app.buttons["Close"].firstMatch.tap(); sleep(2) }
     }
 
-    func testR07Experiments() {
+    func experimentsRun(_ which: [Int]) {
         launch()
-        goTab("Experiments"); sleep(2); shot("tab-P")
-        rotate(.landscapeLeft); shot("tab-L")
+        goTab("Experiments"); sleep(2)
+        if which.first == 0 { shot("tab-P") }
+        rotate(.landscapeLeft)
+        if which.first == 0 { shot("tab-L") }
         if !isPro { rotate(.portrait) }
-        for (i, n) in experiments.enumerated() { playExperiment(i, n) }
+        for i in which { playExperiment(i, experiments[i]) }
     }
+    func testR07aExperiments() { experimentsRun([0, 1]) }
+    func testR07bExperiments() { experimentsRun([2, 3]) }
+    func testR07cExperiments() { experimentsRun([4]) }
 
     // MARK: R08 the viewer: note, keys, pull-down, zoom, share, Save to Photos
 
@@ -464,8 +469,7 @@ final class BlindB4Tests: BlindBBase {
         if app.alerts.firstMatch.exists { shot("\(tag)-app-alert"); let c = app.alerts.firstMatch.buttons["Cancel"].firstMatch; if c.exists { c.tap() } else { app.alerts.firstMatch.buttons.element(boundBy: 0).tap() }; sleep(1) }
     }
 
-    func testR08Viewer() {
-        app.resetAuthorizationStatus(for: .photos)
+    func testR08aViewer() {
         launch()
         goTab("Gallery"); sleep(3)
         app.swipeUp(velocity: .slow); sleep(1)
@@ -486,9 +490,6 @@ final class BlindB4Tests: BlindBBase {
             let sh = app.buttons["Share"].firstMatch
             if sh.exists && sh.isHittable { sh.tap(); sleep(3); shot("P-share"); dismissPopover(); sleep(1) }
         }
-        // Save to Photos: denied, then again, then allowed, then again
-        saveToPhotos("save-deny", choose: ["Don’t Allow", "Don't Allow"])
-        saveToPhotos("save-deny-again", choose: ["Don’t Allow", "Don't Allow"])
         // landscape
         rotate(.landscapeLeft); shot("L-open"); viewerControls("L-open")
         if about.exists && about.isHittable { about.tap(); sleep(2); shot("L-about"); viewerControls("L-about"); about.tap(); sleep(1) }
@@ -501,11 +502,18 @@ final class BlindB4Tests: BlindBBase {
         swipes(app, up: true, n: 25); sleep(2); shot("gallery-bottom")
         let last = app.scrollViews.firstMatch.buttons.allElementsBoundByIndex.filter { $0.exists && $0.isHittable && $0.frame.height > 60 }.last
         if let l = last { l.tap(); sleep(3); shot("last-open"); viewerControls("last"); key(Self.right); sleep(1); app.swipeLeft(); sleep(2); shot("last-after-next") }
+    }
+
+    func testR08bSave() {
         app.resetAuthorizationStatus(for: .photos)
-        if !app.descendants(matching: .any)["viewer-close"].exists {
-            launch(); goTab("Gallery"); sleep(2)
-            let t = app.buttons["gallery-today"].firstMatch; if t.exists { t.tap(); sleep(3) }
-        }
+        launch(); goTab("Gallery"); sleep(2)
+        let t = app.buttons["gallery-today"].firstMatch; if t.exists { t.tap(); sleep(3) }
+        shot("viewer")
+        saveToPhotos("save-deny", choose: ["Don’t Allow", "Don't Allow"])
+        saveToPhotos("save-deny-again", choose: ["Don’t Allow", "Don't Allow"])
+        app.resetAuthorizationStatus(for: .photos)
+        launch(); goTab("Gallery"); sleep(2)
+        if t.exists { t.tap(); sleep(3) }
         saveToPhotos("save-allow", choose: ["Allow", "Allow Access", "Allow Full Access", "OK"])
         saveToPhotos("save-allow-again", choose: ["Allow"])
     }
@@ -516,7 +524,7 @@ final class BlindB4Tests: BlindBBase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "\(n). ")).firstMatch
     }
 
-    func testR09ListsBars() {
+    func testR09aLists() {
         launch()
         for (o, ori) in ([("P", .portrait), ("L", .landscapeLeft)] as [(String, UIDeviceOrientation)]) {
             rotate(ori)
@@ -536,6 +544,10 @@ final class BlindB4Tests: BlindBBase {
         }
         rotate(.portrait)
         if toggle.exists && toggle.isHittable { toggle.tap(); sleep(2); shot("P-sidebar-open"); goTab("Experiments"); sleep(2); shot("P-sidebar-experiments"); app.swipeUp(); sleep(1); shot("P-sidebar-experiments-scrolled"); if toggle.exists && toggle.isHittable { toggle.tap(); sleep(2) } }
+    }
+
+    func testR09bBarsHome() {
+        launch()
         // bars: an experiment and the reader
         goTab("Experiments"); sleep(1)
         if findAndTap("The Grammar Trap", swipes: 4) { sleep(4); shot("bar-experiment"); if has("Close") { app.buttons["Close"].firstMatch.tap(); sleep(2) } }

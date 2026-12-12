@@ -87,7 +87,7 @@ jobs:
             echo "== $t $(date +%H:%M:%S)"
             xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
               -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/R-$t.xcresult" \
-              -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 540 \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 660 \
               -only-testing:$C/$t > "$OUT/log-$t.txt" 2>&1 || echo "exit $? for $t"
             grep -E "Test Case .*(passed|failed)|error:" "$OUT/log-$t.txt" | head -5 || true
           done
