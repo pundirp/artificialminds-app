@@ -313,4 +313,47 @@ final class RetestCTests: XCTestCase {
         }
         XCTAssertTrue(app.staticTexts["reader-trace"].firstMatch.waitForExistence(timeout: 10), "the reader came")
     }
+
+    /// Tester B retest B-19: Escape leaves the reader after a tap on the page has given the page the keys.
+    func testB19EscapeAfterTapOnPage() {
+        launch()
+        guard openFromLatest("Artificial Minds and the Law") else { return XCTFail("no law essay") }
+        _ = waitShown()
+        sleep(1)
+        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        sleep(1)
+        // A tap on the page's words (not a link): WebKit's view takes the keys.
+        app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)).tap()
+        sleep(1)
+        app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+        sleep(2)
+        shot("B19-escape-after-tap")
+        let gone = !app.staticTexts["reader-trace"].firstMatch.exists
+        note("B19-escape", "reader closed by Escape after a tap on the page: \(gone)")
+        XCTAssertTrue(gone, "Escape goes back")
+    }
+
+    /// Tester B retest B-02: on an iPad, closing the Contents column at "The final reply" keeps that chapter.
+    func testB02ColumnCloseKeepsPlace() throws {
+        guard isPad else { throw XCTSkip("iPad only") }
+        launch()
+        guard openFromLatest("Your Order Is on the Truck") else { return XCTFail("no essay 8") }
+        _ = waitShown()
+        let target = app.buttons["The final reply"].firstMatch
+        guard target.waitForExistence(timeout: 5) else { return XCTFail("no chapter The final reply in the column") }
+        target.tap()
+        sleep(3)
+        shot("B02-1-jumped")
+        let heading = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'The final reply'")).firstMatch
+        let before = heading.exists ? heading.frame : .zero
+        let close = app.buttons.matching(NSPredicate(format: "label == 'Close'")).firstMatch
+        guard close.exists else { return XCTFail("no Close on the column") }
+        close.tap()
+        sleep(3)
+        shot("B02-2-column-closed")
+        let after = heading.exists ? heading.frame : .zero
+        let screen = app.windows.firstMatch.frame
+        note("B02", "heading before \(before)\nafter \(after)\nscreen \(screen)")
+        XCTAssertTrue(heading.exists && after.minY > screen.minY && after.minY < screen.midY, "the chapter stays at the top")
+    }
 }

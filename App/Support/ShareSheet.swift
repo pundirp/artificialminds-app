@@ -52,6 +52,27 @@ struct ShareSheet: UIViewControllerRepresentable {
     }
 }
 
+extension ShareSheet {
+    /// The system's share sheet presented by UIKit itself from the top screen: on an iPad a popover at the Share button
+    /// (`anchor`, in the window's points), on a phone the system's own sheet, shown as soon as the system has it, never
+    /// an empty dimmed sheet of ours first (tester B retest B-05, R2-B-05; C retest R2-C-07: 3 to 10 s of a dimmed
+    /// screen with nothing on it).
+    @MainActor static func present(_ t: ShareTarget, anchor: CGRect) {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first,
+              let window = scene.keyWindow ?? scene.windows.first, var top = window.rootViewController else { return }
+        while let p = top.presentedViewController, !p.isBeingDismissed { top = p }
+        let vc = UIActivityViewController(activityItems: [Item(url: t.url, title: t.title, loadImage: t.loadImage)],
+                                          applicationActivities: nil)
+        if let pop = vc.popoverPresentationController {
+            pop.sourceView = window
+            pop.sourceRect = anchor.width > 0 ? anchor : CGRect(x: window.bounds.maxX - 60, y: window.safeAreaInsets.top + 22, width: 1, height: 1)
+            pop.permittedArrowDirections = [.up, .down]
+        }
+        top.present(vc, animated: true)
+    }
+}
+
 /// What to share: the address, the title, and a way to fetch the piece's picture from the store, small.
 struct ShareTarget: Identifiable {
     /// A new one each time, so a second Share on the same page presents again (review R-08).

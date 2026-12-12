@@ -51,6 +51,9 @@ struct SiteWebView: UIViewRepresentable {
     var jump: ReaderJump? = nil
     /// A key asked the page to scroll (B-19).
     var keyScroll = KeyScroll(page: false, down: true, token: 0)
+    /// Keys while the page holds them (a tap on the page makes WebKit's view the first responder, and the screen's own
+    /// key catcher is then out of the chain): "escape", "pageDown", "pageUp", "lineDown", "lineUp" (tester B retest B-19).
+    var onKey: ((String) -> Void)? = nil
     var onEvent: (BridgeEvent) -> Void
 
     static let world = WKContentWorld.world(name: "am")
@@ -91,7 +94,7 @@ struct SiteWebView: UIViewRepresentable {
         config.preferences.isElementFullscreenEnabled = false
         config.defaultWebpagePreferences.preferredContentMode = .mobile
         config.userContentController.add(rules)
-        let web = WKWebView(frame: CGRect(x: 0, y: 0, width: 320, height: 480), configuration: config)
+        let web = KeyedWebView(frame: CGRect(x: 0, y: 0, width: 320, height: 480), configuration: config)
         web.allowsBackForwardNavigationGestures = false      // native Back owns it
         web.allowsLinkPreview = false
         web.isFindInteractionEnabled = true
@@ -205,6 +208,7 @@ struct SiteWebView: UIViewRepresentable {
 
     func updateUIView(_ web: WKWebView, context: Context) {
         context.coordinator.parent = self
+        (web as? KeyedWebView)?.onKey = onKey
         guard bridge else { return }
         if context.coordinator.sentFactor != textFactor {
             context.coordinator.sentFactor = textFactor
@@ -592,5 +596,31 @@ struct SiteWebView: UIViewRepresentable {
             reloads += 1
             webView.reload()
         }
+    }
+}
+
+
+/// A web view that answers Escape, Command-[ and Page Down/Up itself, so they work after a tap on the page has made
+/// WebKit's own view the first responder (B-19). Space and the arrows are WebKit's own scrolling there.
+final class KeyedWebView: WKWebView {
+    var onKey: ((String) -> Void)?
+
+    override var keyCommands: [UIKeyCommand]? {
+        guard onKey != nil else { return super.keyCommands }
+        func c(_ input: String, _ name: String, _ flags: UIKeyModifierFlags = []) -> UIKeyCommand {
+            let k = UIKeyCommand(title: "", action: #selector(keyPressed(_:)), input: input, modifierFlags: flags, propertyList: name)
+            k.wantsPriorityOverSystemBehavior = true
+            return k
+        }
+        return (super.keyCommands ?? []) + [
+            c(UIKeyCommand.inputEscape, "escape"),
+            c("[", "escape", .command),
+            c(UIKeyCommand.inputPageDown, "pageDown"),
+            c(UIKeyCommand.inputPageUp, "pageUp"),
+        ]
+    }
+
+    @objc private func keyPressed(_ k: UIKeyCommand) {
+        if let name = k.propertyList as? String { onKey?(name) }
     }
 }
