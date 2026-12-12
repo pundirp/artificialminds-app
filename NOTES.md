@@ -1016,3 +1016,19 @@ Checked here in Playwright WebKit on the synced site copy, with reader.css, the 
 | N4-04 "brain" (5) and "Pundir" (About) open at the top | by design | Left: one word with no block named is not guessed |
 
 **Run 48945261632 on 739c5dd: green on the iPhone SE, the 13-inch iPad and the Duo** (44 UI tests each, 0 failures, no retry; the Release build holds no test switch; AMCore 115 tests). `main` stays at 3336efd as asked.
+
+## Sitting 16 (12 December 2026)
+
+Branch `sitting-16`, cut from `origin/sitting-15` at 2e4efa4. `main` stays at 3336efd. Work list: the testers' retests of 3336efd (`blind/c`, `blind/a`, `blind/b` RETEST.txt). From tester B's file on, the work is split: this line keeps the reader, experiments, loading, search, links, share from the reader and experiments, and routing; a second fixer (branch `fix-shell-2`) takes the viewer, Home and lists, Settings, the widget, relaunch places, audits and keys outside the reader. Fixes made here in those areas before the split are listed so the second fixer can take them over.
+
+### What "Keep for offline" means in 1.0 (for the owner and the second fixer)
+
+- Since sitting 14 every essay and experiment, with every file it loads (Pages/, 534 files, about 33 MB), is inside the app. Keeping "All essays and experiments" fetches nothing and Remove frees nothing: that row is redundant in 1.0. The "three newest" and "essays you open" that the app keeps by itself are likewise already in the app.
+- What the network still brings: the gallery's 99 pictures at full size (about 44 MB; offline the viewer shows the shipped small copy), and a newer index once the site publishes `app.json` (1.1).
+- So the one Keep that means anything in 1.0 is the gallery's. Interim on this branch (no new words): the essays row reads "Kept on this device, 33 MB" with no button; the gallery row keeps Keep and Remove, and Remove now frees its files (cause: the keep loop kept every gallery original as a "stand-in" for missing small sizes, which the site now has); "On this device now" counts what the app carries plus what it fetched, so the rows add up to it; the line "The app also keeps the essays you open and the three newest, …" is not shown (it no longer told the truth).
+- Proposal for the owner: Settings > Keep for offline shows one row, "The gallery's pictures" (Keep / Remove, its size), and "On this device now"; the essays row and the "also keeps" line go. Owner's call; nothing removed without his word.
+
+### Verdicts
+
+| Id | Verified how | Result | Commit |
+|---|---|---|---|
