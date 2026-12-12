@@ -113,6 +113,26 @@ final class GalleryGridEdgeTests: XCTestCase {
         XCTAssertEqual(GalleryGrid.rows([], width: 390), [])
         XCTAssertEqual(GalleryGrid.rows(odd, width: 390).flatMap(\.pictureIDs), odd.map(\.id), "every picture once, in order")
     }
+
+    /// A last row of one picture joins the row before it; that joined row keeps a usable height too, even at a
+    /// width narrower than its gaps, and even when the lone picture has a damaged (negative) width.
+    func testJoinedLastRowStaysUsable() {
+        for width in [0.0, 1, 2, 10, 320, 390, 768, 1024] {
+            let n = Layout.galleryColumns(width: width)
+            for count in [n + 1, 2 * n + 1] {
+                let pics = (0..<count).map { i -> Picture in
+                    i == count - 1 ? pic("p\(i)", -300, 600) : i % 2 == 1 ? pic("p\(i)", 800, 600) : pic("p\(i)", 600, 800)
+                }
+                let rows = GalleryGrid.rows(pics, width: width)
+                for r in rows {
+                    XCTAssertFalse(r.pictureIDs.isEmpty, "width \(width), \(count) pictures: an empty row")
+                    XCTAssertTrue(r.height.isFinite && r.height >= 0, "width \(width), \(count) pictures: row \(r.pictureIDs) height \(r.height)")
+                }
+                XCTAssertEqual(rows.flatMap(\.pictureIDs), pics.map(\.id), "width \(width), \(count) pictures: every picture once, in order")
+                XCTAssertGreaterThan(rows.last?.pictureIDs.count ?? 0, 1, "width \(width), \(count) pictures: the lone last picture joined the row before")
+            }
+        }
+    }
 }
 
 final class MessageFormEdgeTests: XCTestCase {

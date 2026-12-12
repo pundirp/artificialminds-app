@@ -134,9 +134,12 @@ public enum GalleryGrid {
             let last = rows.removeLast(), prev = rows.removeLast()
             let ids = prev.pictureIDs + last.pictureIDs
             let byID = Dictionary(pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-            let aspects = ids.compactMap { byID[$0]?.aspect }.reduce(0, +)
-            let room = width - gap * Double(ids.count - 1)
-            rows.append(Row(pictureIDs: ids, height: aspects > 0 ? room / aspects : prev.height))
+            let aspects = ids.compactMap { byID[$0] }.reduce(0) { $0 + usableAspect($1) }
+            // As in every row: a width narrower than the gaps leaves no room, never less than none.
+            let room = max(0, width - gap * Double(ids.count - 1))
+            var h = aspects > 0 ? room / aspects : prev.height
+            if !h.isFinite || h < 0 { h = prev.height.isFinite ? max(0, prev.height) : 0 }
+            rows.append(Row(pictureIDs: ids, height: h))
         }
         return rows
     }
