@@ -84,7 +84,8 @@ run() {
     menu) osa_click "$rest";;
     fold-try)
       pgrep -lf "Simulator.app" | head -3 || true
-      pgrep -qf "Simulator.app/Contents/MacOS/Simulator" || { open -a Simulator --args -CurrentDeviceUDID "$SIM"; sleep 25; }
+      SAPP="$(xcode-select -p)/Applications/Simulator.app"
+      pgrep -qf "Simulator.app/Contents/MacOS/Simulator" || { open "$SAPP" --args -CurrentDeviceUDID "$SIM" 2>&1; sleep 30; }
       pgrep -lf "Simulator.app" | head -3
       osa -e 'tell application "System Events" to get name of every process whose background only is false' 2>&1 | head -3
       # Every means we know of to fold or unfold the Duo: Simulator's menus, then any simctl verb that names it.
@@ -111,7 +112,7 @@ run() {
       echo "found: $(wc -l < /tmp/wc.txt)"; cut -c1-160 /tmp/wc.txt
       for p in $(awk '{print $1}' /tmp/wc.txt); do kill -9 "$p" && echo "killed $p"; done;;
     simapp)
-      open -a Simulator --args -CurrentDeviceUDID "$SIM" 2>&1; sleep 20
+      open "$(xcode-select -p)/Applications/Simulator.app" --args -CurrentDeviceUDID "$SIM" 2>&1; sleep 20
       pgrep -lf Simulator | head -5
       osa -e 'tell application "System Events" to get name of every process whose background only is false' 2>&1 | head -5;;
     *) echo "unknown command: $c";;

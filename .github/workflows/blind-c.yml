@@ -24,11 +24,11 @@ jobs:
           - device: duo
             family: Duo
             names: "'iPhone Duo'"
-            groups: "BlindCRetestSystem/testB6LiveJourney:420 BlindCRetestSystem/testB1Background:900 BlindCRetestSystem/testB2Keep:600 BlindCRetestSystem/testB3SpotlightAndWidget:480"
+            groups: "BlindCRetestThree/testC3ShareMoreCanon:540 BlindCRetestThree/testC4Relaunch:420 BlindCDuoTests/test8FoldAgain:420"
           - device: iphone
             family: iPhone
             names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
-            groups: "BlindCRetestSystem/testB4SecondHalf:1500 BlindCRetestSystem/testB5Monkey:420 BlindCRetestSystem/testB1Background:780"
+            groups: "BlindCRetestThree/testC1Links:540 BlindCRetestThree/testC2Loading:900 BlindCRetestThree/testC3ShareMoreCanon:480 BlindCRetestThree/testC4Relaunch:420"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       OUT: ${{ github.workspace }}/out
@@ -78,11 +78,27 @@ jobs:
           fi
           grep -E "\*\* TEST BUILD" build.log || true
           A="$(find "$DERIVED/Build/Products" -maxdepth 2 -name 'ArtificialMinds.app' | head -1)"
+          if [ "${{ matrix.device }}" = iphone ]; then
+            cat > /tmp/am.ent <<'ENT'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>application-identifier</key><string>R4UBQGZ5K9.org.artificial-minds.app</string>
+          <key>com.apple.developer.team-identifier</key><string>R4UBQGZ5K9</string>
+          <key>com.apple.developer.associated-domains</key><array><string>applinks:artificial-minds.org</string></array>
+          <key>com.apple.security.application-groups</key><array><string>group.org.artificial-minds.shared</string></array>
+          </dict></plist>
+          ENT
+            sed -i '' 's/^          //' /tmp/am.ent
+            for x in "$A"/PlugIns/*.appex; do [ -d "$x" ] && codesign -f -s - "$x" 2>&1 | tail -1; done
+            codesign -f -s - --entitlements /tmp/am.ent "$A" > "$OUT/host/explore/resign.txt" 2>&1 && echo "re-signed ad hoc with entitlements" >> "$OUT/host/explore/resign.txt"
+          fi
           codesign -d --entitlements - "$A" > "$OUT/host/explore/app-entitlements.txt" 2>&1 || true
 
       - name: What the simulator offers
         continue-on-error: true
         run: |
+          set +e +o pipefail
           SIM="${{ steps.sim.outputs.id }}"; E="$OUT/host/explore"
           xcrun simctl bootstatus "$SIM" -b
           xcrun simctl help > "$E/simctl-help.txt" 2>&1
@@ -106,7 +122,7 @@ jobs:
           strings "$SK" 2>/dev/null | grep -iE "posture|hinge|fold" | sort -u | head -80 > "$E/simkit-fold.txt"
           SAPP="$(xcode-select -p)/Applications/Simulator.app/Contents/MacOS/Simulator"
           strings "$SAPP" 2>/dev/null | grep -iE "posture|hinge|fold" | sort -u | head -80 > "$E/simapp-fold.txt"
-          open -a Simulator --args -CurrentDeviceUDID "$SIM" || true
+          open "$(xcode-select -p)/Applications/Simulator.app" --args -CurrentDeviceUDID "$SIM" || true
           sleep 15
           perl -e 'alarm shift; exec @ARGV' 20 osascript -e 'tell application "System Events" to get name of every menu bar item of menu bar 1 of process "Simulator"' > "$E/sim-menubar.txt" 2>&1
           for m in Device Hardware Features Debug I/O Window; do
