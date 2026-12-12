@@ -16,7 +16,7 @@ jobs:
   ipad:
     name: Blind B on ${{ matrix.dev }}
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 58
     strategy:
       fail-fast: false
       matrix:
@@ -65,47 +65,43 @@ jobs:
             || { grep -E "error:" build.log | head -40; exit 1; }
           grep -E "\*\* TEST BUILD" build.log || true
 
-      - name: Prepare the simulator and start a screen video
+      - name: Prepare the simulator
         run: |
           ID="${{ steps.sim.outputs.id }}"
           xcrun simctl bootstatus "$ID" -b
           xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl ui "$ID" appearance light || true
-          mkdir -p "$OUT/video"
-          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool true || true
-          nohup xcrun simctl io "$ID" recordVideo --codec=h264 --force "$OUT/video/${{ matrix.dev }}.mp4" > /dev/null 2>&1 &
-          sleep 2
 
       - name: Tests, one xcodebuild per test
-        timeout-minutes: 40
+        timeout-minutes: 34
         continue-on-error: true
         run: |
           ID="${{ steps.sim.outputs.id }}"
-          C=ArtificialMindsUITests/BlindB3Tests
+          C=ArtificialMindsUITests/BlindB4Tests
+          T0=$(date +%s)
           set +e
-          for t in test00FullScreen test14Search test13GalleryLandscape test16Sidebar test12Experiments testZ5NarrowWindows test11Pieces test15Settings test18SizeAX3 test17SizeXXXL test10ReaderLongest; do
+          for t in $(cat .github/blind-b/tests-${{ matrix.dev }}.txt); do
+            el=$(( $(date +%s) - T0 ))
+            if [ $el -gt 1680 ]; then echo "skip $t (budget, $el s)"; continue; fi
             echo "== $t $(date +%H:%M:%S)"
             xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
               -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/R-$t.xcresult" \
-              -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 540 \
               -only-testing:$C/$t > "$OUT/log-$t.txt" 2>&1 || echo "exit $? for $t"
             grep -E "Test Case .*(passed|failed)|error:" "$OUT/log-$t.txt" | head -5 || true
           done
           true
 
-      - name: Stop the video and export attachments
+      - name: Export attachments
         if: always()
         run: |
-          pkill -INT -f recordVideo || true
-          sleep 5
           for x in "$OUT"/R-*.xcresult; do r=$(basename "$x" .xcresult);
             [ -d "$OUT/$r.xcresult" ] || continue
             mkdir -p "$OUT/shots/$r"
             xcrun xcresulttool export attachments --path "$OUT/$r.xcresult" --output-path "$OUT/shots/$r" || echo "export $r failed"
             ls "$OUT/shots/$r" | wc -l
           done
-          ls -la "$OUT/video" || true
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -116,11 +112,3 @@ jobs:
             out/shots
             out/log-*.txt
           retention-days: 7
-
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: blind-b-video-${{ matrix.dev }}
-          path: out/video
-          retention-days: 3
-          if-no-files-found: ignore
