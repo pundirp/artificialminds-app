@@ -55,7 +55,11 @@ final class JourneyTests: XCTestCase {
     private func openFromLatest(_ title: String) -> Bool {
         tab("Latest").tap()
         let row = button(containing: title)
-        guard row.waitForExistence(timeout: 10) else { return false }
+        // On a short screen (the Duo closed) a row further down is not made until it is scrolled to.
+        if !row.waitForExistence(timeout: 6) || !row.isHittable {
+            for _ in 0..<10 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        }
+        guard row.exists else { return false }
         row.tap()
         return true
     }
