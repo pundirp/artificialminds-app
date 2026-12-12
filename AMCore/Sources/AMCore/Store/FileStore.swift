@@ -29,9 +29,20 @@ public final class FileStore: Sendable {
 
     public func path(for hash: String) -> URL { files.appendingPathComponent(hash) }
 
-    public func has(_ hash: String) -> Bool { FileManager.default.fileExists(atPath: path(for: hash).path) }
+    /// Only a content hash (64 lower-case hex characters) names a file here, so a name from the
+    /// ledger such as "../x" can never reach outside the store folder.
+    static func isHash(_ name: String) -> Bool {
+        name.utf8.count == 64 && name.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
+    }
 
-    public func data(_ hash: String) -> Data? { try? Data(contentsOf: path(for: hash)) }
+    public func has(_ hash: String) -> Bool {
+        Self.isHash(hash) && FileManager.default.fileExists(atPath: path(for: hash).path)
+    }
+
+    public func data(_ hash: String) -> Data? {
+        guard Self.isHash(hash) else { return nil }
+        return try? Data(contentsOf: path(for: hash))
+    }
 
     /// Keeps `data` and returns its real hash. When `expected` is given and differs, the file is
     /// still kept, under its real hash (the next index settles which is right).
@@ -57,17 +68,18 @@ public final class FileStore: Sendable {
     }
 
     public func remove(_ hash: String) {
+        guard Self.isHash(hash) else { return }
         try? FileManager.default.removeItem(at: path(for: hash))
     }
 
     public func allHashes() -> Set<String> {
         let names = (try? FileManager.default.contentsOfDirectory(atPath: files.path)) ?? []
-        return Set(names.filter { $0.count == 64 })
+        return Set(names.filter(Self.isHash))
     }
 
     public func size(of hashes: Set<String>? = nil) -> Int {
         // The size key only: no file timestamp APIs, so the privacy manifest declares no reason for them.
-        (hashes ?? allHashes()).reduce(0) { total, h in
+        (hashes ?? allHashes()).filter(Self.isHash).reduce(0) { total, h in
             total + ((try? path(for: h).resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
         }
     }

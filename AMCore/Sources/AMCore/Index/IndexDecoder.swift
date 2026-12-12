@@ -27,7 +27,9 @@ public enum IndexDecoder {
         let major: Int
         switch top["schema"] {
         case .number(let n)? where n.isFinite && n >= 0:
-            major = Int(n.rounded(.down))
+            // A number too large for Int (1e19, Double(Int.max)) is refused, never converted (that traps).
+            guard let m = Int(exactly: n.rounded(.down)) else { throw IndexError.missingSchema }
+            major = m
         case .string(let s)?:
             guard let m = Int(s.split(separator: ".").first ?? "") else { throw IndexError.missingSchema }
             major = m
