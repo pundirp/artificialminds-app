@@ -68,6 +68,7 @@ struct LatestView: View {
 
 struct LatestRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var row: LatestSection.Row
     /// The website's card (wide windows) or the phone's ruled row.
     var card: Bool
@@ -89,7 +90,11 @@ struct LatestRow: View {
     }
 
     private var rowLabel: some View {
-        HStack(alignment: .top, spacing: 16) {
+        // At the accessibility sizes the drawing goes under the title, which then has the whole width and wraps by
+        // whole words (blind A25: "Artificia / l Minds" beside the drawing at AX5).
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
+        return layout {
             words.frame(maxWidth: .infinity, alignment: .leading)
             if let pic = row.piece.listPicture {
                 StoredImage(url: pic.url, alt: "").frame(width: 112, height: 84).accessibilityHidden(true)
@@ -101,7 +106,9 @@ struct LatestRow: View {
 
     /// The card: the drawing on the website's pale tile at the left, the words beside it.
     private var cardLabel: some View {
-        HStack(alignment: .top, spacing: 14) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(alignment: .top, spacing: 14))
+        return layout {
             ZStack {
                 RoundedRectangle(cornerRadius: SiteCard.tileCorner).fill(SiteCard.tile)
                 if let pic = row.piece.listPicture {

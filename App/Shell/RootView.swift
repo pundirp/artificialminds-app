@@ -6,6 +6,8 @@ import AMCore
 /// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8).
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    /// Bold Text turned on or off while the app runs: the tabs are drawn again with the app's fonts at the new weight.
+    @Environment(\.legibilityWeight) private var legibility
 
     var body: some View {
         @Bindable var model = model
@@ -14,7 +16,7 @@ struct RootView: View {
             case .ready where TestSwitch.widgets:
                 WidgetPreview()
             case .ready:
-                tabs
+                tabs.id(legibility == .bold)
             case .loadingName:
                 FirstLaunchView(needsConnection: false)
             case .firstVisitNeedsConnection:
@@ -134,12 +136,14 @@ struct TabScreen<Content: View>: View {
                             .lineLimit(1).minimumScaleFactor(0.6)
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("bar-title")
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
                     } else {
                         SmallCapsLabel(text: title, color: Theme.ink)
                             .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
                             .lineLimit(1).minimumScaleFactor(0.6)
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("bar-title")
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {

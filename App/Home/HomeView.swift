@@ -45,6 +45,9 @@ struct HomeIntro: View {
                 Text(p).font(Theme.serif(17)).lineSpacing(17 * 0.5 - 4).foregroundStyle(Theme.inkSoft)
             }
         }
+        // At the accessibility sizes the introduction grows no further than the first of them, so on a phone it stays
+        // about one screen and the ten cards follow it (blind A28: three screens at AX5).
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }
 
@@ -163,10 +166,11 @@ func closedTitle(_ card: HomeCard, _ art: HomeArt.Card?) -> String {
 /// The title is never cut and never shrunk: it wraps as the website's does (`.c-title`, line height 1.18), and a band
 /// whose title needs more lines than the band has room for grows just enough to hold it (blind A05, B-15, C-05: "Who
 /// Killed Aldous Finch? / A Transformer Explainer" on the SE, the iPad mini and the Duo; B-16, B-17 at large text).
-/// At the accessibility text sizes the title takes the whole width and the slice sits under it, so no word breaks.
+/// A band is a compact label (the open card and the reader carry the reading): its number and title follow the text
+/// size up to the largest standard size (XXXL) and stop there, so at the accessibility sizes a title still wraps by
+/// whole words beside its slice instead of being cut to "3 Who…" (blind A24).
 struct BandRow: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dynamicTypeSize) private var typeSize
     var card: HomeCard
     var height: CGFloat
     var sliceWidth: CGFloat
@@ -181,25 +185,13 @@ struct BandRow: View {
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
-        let stacked = typeSize.isAccessibilitySize
-        let rowHeight = stacked ? height : max(height, ceil(wordsHeight))
-        Group {
-            if stacked {
-                VStack(alignment: .leading, spacing: 6) {
-                    words(art)
-                    slice(art, rowHeight: rowHeight)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                }
-                .padding(.bottom, 8)
-            } else {
-                HStack(alignment: .top, spacing: 0) {
-                    words(art)
-                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 }
-                    slice(art, rowHeight: rowHeight)
-                }
-                .frame(height: rowHeight, alignment: .top)
-            }
+        let rowHeight = max(height, ceil(wordsHeight))
+        HStack(alignment: .top, spacing: 0) {
+            words(art)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 }
+            slice(art, rowHeight: rowHeight)
         }
+        .frame(height: rowHeight, alignment: .top)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(card.number). \(card.piece.title)"))
@@ -215,7 +207,7 @@ struct BandRow: View {
                 .fixedSize()
                 .frame(minWidth: 34, alignment: .leading)
                 .padding(.leading, 12)
-                .padding(.trailing, 4)
+                .padding(.trailing, 8)
                 .padding(.top, 8)
             Text(closedTitle(card, art))
                 .font(Theme.serif(titleSize).leading(.tight))
@@ -228,6 +220,7 @@ struct BandRow: View {
                 .accessibilityIdentifier("band-title-\(card.number)")
         }
         .fixedSize(horizontal: false, vertical: true)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     private func slice(_ art: HomeArt.Card?, rowHeight: CGFloat) -> some View {

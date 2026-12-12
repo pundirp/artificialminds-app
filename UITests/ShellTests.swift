@@ -149,6 +149,12 @@ final class ShellTests: XCTestCase {
             sleep(1)
             shot("B16-\(tag)-3-home-end")
             audit("B16-\(tag)-clipped", types: .textClipped)
+            // A25: Latest at this size; A28: how long each step waits for the app to go idle.
+            let t0 = Date()
+            tab("Latest").tap()
+            sleep(2)
+            shot("A25-\(tag)-latest")
+            note("A28-\(tag)-idle", "Latest tap and shot took \(Date().timeIntervalSince(t0)) s (2 s of it the sleep)")
             app.terminate()
         }
     }
