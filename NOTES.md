@@ -814,3 +814,5 @@ Left:
 | C-10 share header | yes | Fixed for the reader and experiments: LPLinkMetadata with the title and the piece's picture. The viewer already uses a SharePreview with the picture and the title (cf22332) |
 
 Strings used for these states, all already in the app: "This did not load.", "Try again", "No connection. What is kept still opens.", "Keep for offline". No new words.
+- **Universal links:** the website serves `/.well-known/apple-app-site-association` since site commit 911cdfd. Its bytes equal `Website/apple-app-site-association` (sha256 starting 0538c30a). GitHub Pages serves it without a file extension. If links do not open the app on the next signed build, check this file's Content-Type first.
+- **Main moved to 918eb44**, green on iPhone, iPad and Duo (run 48899360541). Seen in that run: The Mirror Search drawn on the Duo after 8 s; 6b without the test switch shows a spinner, not a white page; the reader at AX3 uses its full 1.35; a search landing on the iPad keeps Back and the bar. The iPad still showed The Mirror Search and 6b loading at 8 to 9 s. 5ba548d shows a page once it is parsed instead of waiting for every picture.
