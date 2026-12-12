@@ -13,6 +13,61 @@ final class BlindAQuickTests: BlindABase {
         rotate(.portrait)
     }
 
+    /// The screens the full journey reaches last: experiment, viewer, search, settings.
+    func testQuickRest() {
+        launch()
+        sleep(3)
+        // An experiment.
+        tab("Experiments").tap(); sleep(1)
+        if scrollAndTap("Human or Machine") {
+            sleep(6); both("experiment")
+            web.swipeUp(velocity: .slow); sleep(1); shot("experiment-scrolled")
+            let close = app.buttons["Close"].firstMatch
+            if close.exists { close.tap(); sleep(2) }
+        }
+
+        // The viewer: Today's picture, its note and its menu, then the Save alert.
+        tab("Gallery").tap(); sleep(2)
+        for _ in 0..<4 { app.swipeDown(velocity: .fast) }
+        let today = app.buttons["gallery-today"].firstMatch
+        if today.waitForExistence(timeout: 5) {
+            today.tap(); sleep(3); both("viewer")
+            let info = app.buttons["About this picture"].firstMatch
+            if info.exists { info.tap(); sleep(1); both("viewer-info", auditToo: false); info.tap() }
+            let more = app.buttons["More"].firstMatch
+            if more.exists {
+                more.tap(); sleep(1); shot("viewer-more")
+                let save = app.buttons["Save to Photos"].firstMatch
+                if save.exists { save.tap(); sleep(3); shot("viewer-save-alert")
+                    let alert = springboard.alerts.firstMatch
+                    if alert.exists { note("save-alert", alert.debugDescription)
+                        let allow = alert.buttons.matching(NSPredicate(format: "label CONTAINS 'Allow' AND NOT (label CONTAINS 'Don')")).firstMatch
+                        if allow.exists { allow.tap() } }
+                    sleep(2); shot("viewer-after-save") }
+            }
+            app.buttons["Close"].firstMatch.tap(); sleep(2)
+        }
+
+        // Search with the keyboard up.
+        app.buttons["Search"].firstMatch.tap(); sleep(2)
+        let field = app.textFields["search-field"]
+        if field.waitForExistence(timeout: 5) {
+            field.tap(); sleep(1); shot("search-keyboard")
+            field.typeText("mind"); sleep(2); both("search-results")
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "zqxjvw"); sleep(2); shot("search-zero")
+            let done = app.buttons["Done"].firstMatch
+            if done.exists { done.tap(); sleep(1) }
+        }
+
+        // Settings.
+        app.buttons["Settings"].firstMatch.tap(); sleep(2)
+        both("settings"); tree("settings")
+        app.swipeUp(velocity: .slow); sleep(1); shot("settings-scrolled")
+        let done = app.buttons["Done"].firstMatch
+        if done.exists { done.tap(); sleep(1) }
+        shot("final")
+    }
+
     func testQuickJourney() {
         launch()
         sleep(animated ? 6 : 3)
@@ -35,7 +90,6 @@ final class BlindAQuickTests: BlindABase {
         if openFromLatest("Can Artificial Minds Feel") {
             usleep(300_000); shot("reader-cover")
             waitShown(); both("reader")
-            tree("reader")
             for _ in 0..<3 { web.swipeUp(velocity: .slow) }
             sleep(1); shot("reader-scrolled")
             if openContents() {

@@ -18,7 +18,7 @@ while IFS='|' read -r -u 3 name size anim setup cls mins; do
     xcrun simctl ui "$ID" appearance >> "$RESULTS/logs/passes.txt" 2>&1 || true
     xcrun simctl ui "$ID" increase_contrast >> "$RESULTS/logs/passes.txt" 2>&1 || true
   fi
-  xcrun simctl io "$ID" recordVideo --codec=h264 --force "$RESULTS/video/$name.mp4" > /dev/null 2>&1 < /dev/null &
+  xcrun simctl io "$ID" recordVideo --codec=h264 --force "$RESULTS/video/$name-$(date +%s).mp4" > /dev/null 2>&1 < /dev/null &
   REC=$!
   s=$(date +%s)
   ( sleep $((t*60)); pkill -9 -f "xcodebuild test-without-building"; echo "watchdog killed $name" ) &
@@ -26,13 +26,13 @@ while IFS='|' read -r -u 3 name size anim setup cls mins; do
   TEST_RUNNER_BLIND_OUT="$RESULTS/shots" TEST_RUNNER_BLIND_PASS="$name" TEST_RUNNER_BLIND_SIZE="$size" TEST_RUNNER_BLIND_ANIM="$anim" \
   xcodebuild test-without-building -enableCodeCoverage NO \
     -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
-    -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/xcresult/$name.xcresult" \
+    -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/xcresult/$name-$s.xcresult" \
     -only-testing:"ArtificialMindsUITests/$cls" \
     -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
-    > "$RESULTS/logs/$name.log" 2>&1 < /dev/null
+    > "$RESULTS/logs/$name-$s.log" 2>&1 < /dev/null
   rc=$?
   kill $DOG 2>/dev/null; pkill -f "sleep $((t*60))" 2>/dev/null
   kill -INT $REC 2>/dev/null; sleep 3
   echo "$name rc=$rc in $(( ($(date +%s)-s)/60 )) min" | tee -a "$RESULTS/logs/passes.txt"
-  grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" "$RESULTS/logs/$name.log" | tail -30
+  grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" "$RESULTS/logs/$name-$s.log" | tail -30
 done 3< <(grep -v '^#' "$PASSES")

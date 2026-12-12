@@ -1,5 +1,6 @@
 # name | size | anim | setup | class | minutes
-ax5|UICTContentSizeCategoryAccessibilityXXXL|0|none|BlindAQuickTests|9
-xs|UICTContentSizeCategoryXS|0|none|BlindAQuickTests|8
-ax3|UICTContentSizeCategoryAccessibilityXL|0|none|BlindAQuickTests|8
-xxxl|UICTContentSizeCategoryXXXL|0|none|BlindAQuickTests|8
+default||0|none|BlindATests/test04_ReaderChapters|7
+default||0|none|BlindATests/test03_ReaderLongest|8
+default||0|none|BlindATests/test01f_ReaderStory|6
+ax5|UICTContentSizeCategoryAccessibilityXXXL|0|none|BlindAQuickTests/testQuickRest|8
+xs|UICTContentSizeCategoryXS|0|none|BlindAQuickTests/testQuickRest|7

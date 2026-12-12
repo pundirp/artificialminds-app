@@ -141,12 +141,16 @@ final class BlindATests: BlindABase {
             more.tap(); sleep(1); shot("\(key)-more-menu")
             let larger = app.buttons["Larger"].firstMatch
             if larger.exists { larger.tap(); sleep(2); shot("\(key)-larger") }
-            more.tap(); sleep(1)
-            let smaller = app.buttons["Smaller"].firstMatch
-            if smaller.exists { smaller.tap(); sleep(2); shot("\(key)-smaller") } else { app.tap() }
+            if !(more.exists && more.isHittable) { web.swipeDown(velocity: .slow); sleep(1); shot("\(key)-bars-after-larger") }
+            if more.exists && more.isHittable {
+                more.tap(); sleep(1)
+                let smaller = app.buttons["Smaller"].firstMatch
+                if smaller.exists { smaller.tap(); sleep(2); shot("\(key)-smaller") }
+            } else { note("\(key)-more-gone-after-larger", "More not hittable after Larger") }
         } else { note("\(key)-more-missing", "More not hittable") }
         // Share.
         let share = app.buttons["Share"].firstMatch
+        if !(share.exists && share.isHittable) { web.swipeDown(velocity: .slow); sleep(1) }
         if share.exists && share.isHittable {
             share.tap(); sleep(3); shot("\(key)-share-sheet"); dismissShareSheet(); shot("\(key)-after-share")
         }

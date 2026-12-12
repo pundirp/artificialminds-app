@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [large]   # one device per run (runners are scarce)
+        size: [small]   # one device per run (runners are scarce)
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/blind
