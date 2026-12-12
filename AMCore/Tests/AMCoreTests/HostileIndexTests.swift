@@ -10,9 +10,9 @@ final class HostileIndexTests: XCTestCase {
     static let goodSearch = Fixture.data("search-index.json")
 
     /// Values of every kind, for putting in the place of a field.
-    static let junk: [Any] = [NSNull(), 0, -1, 1.5, 1e300, -1e300, Int64.max, "", " ", "x", "../../etc/passwd",
+    static var junk: [Any] { [NSNull(), 0, -1, 1.5, 1e300, -1e300, Int64.max, "", " ", "x", "../../etc/passwd",
                               "javascript:alert(1)", "https://evil.example/x.html", String(repeating: "a", count: 10_000),
-                              true, [Any](), [NSNull()], [String: Any](), ["nested": ["deeper": [1, 2, 3]]]]
+                              true, [Any](), [NSNull()], [String: Any](), ["nested": ["deeper": [1, 2, 3]]]] }
 
     // MARK: app.json
 
