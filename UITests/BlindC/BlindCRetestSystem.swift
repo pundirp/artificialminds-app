@@ -310,4 +310,69 @@ final class BlindCRetestSystem: BlindCBase {
         }
         tab("Home").tap(); sleep(2); shot("live-home-end")
     }
+
+    // MARK: Run 4: Keep from an empty store, and a monkey that moves about
+
+    func testB7KeepFresh() {
+        keepRun("fresh-fail", args: ["-uiTesting", "-uiTestingNetFail", "-uiTestingFreshFolder"], watch: 50)
+        keepRun("fresh-slow", args: ["-uiTesting", "-uiTestingNetSlow", "-uiTestingFreshFolder"], watch: 75)
+        keepRun("fresh-cut", args: ["-uiTesting", "-uiTestingFreshFolder"], cutAfter: 3, watch: 75)
+        // Remove, then what the device holds
+        launch(["-uiTesting"])
+        if tapIf(app.buttons["Settings"].firstMatch) {
+            sleep(2)
+            let k = app.buttons.matching(NSPredicate(format: "label == 'Keep'"))
+            if k.count > 0 { k.element(boundBy: 0).tap(); sleep(1) }
+            if k.count > 0 { k.element(boundBy: 0).tap() }
+            for _ in 0..<20 where app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Keeping'")).count > 0 { sleep(3) }
+            shot("remove-0-kept"); note("remove-0-kept", keepRows("r"))
+            for _ in 0..<2 { let r = app.buttons["Remove"].firstMatch; if r.exists { r.tap(); sleep(2); if app.alerts.firstMatch.exists || app.sheets.firstMatch.exists { shot("remove-confirm"); tree("remove-confirm", maxLines: 60) } } }
+            sleep(2); shot("remove-1-after"); note("remove-1-after", keepRows("r"))
+            tapIf(app.buttons["Done"].firstMatch, wait: 2)
+        }
+        app.terminate(); launch(["-uiTesting"])
+        if tapIf(app.buttons["Settings"].firstMatch) { sleep(3); shot("remove-2-relaunched"); note("remove-2-relaunched", keepRows("r")) }
+    }
+
+    func testB8Monkey() {
+        launch()
+        var g = SystemRandomNumberGenerator()
+        var log: [String] = []
+        let end = Date().addingTimeInterval(300)
+        var n = 0, noWay = 0
+        let places = ["Home", "Latest", "Gallery", "Experiments"]
+        while Date() < end {
+            n += 1
+            if app.state != .runningForeground { log.append("\(n): state \(app.state.rawValue)"); shot(String(format: "k-%04d-left", n)); if app.state == .notRunning { launch() } else { app.activate() }; continue }
+            let r = Int.random(in: 0..<100, using: &g)
+            let x = Double.random(in: 0.05...0.95, using: &g), y = Double.random(in: 0.12...0.9, using: &g)
+            var what = ""
+            switch r {
+            case 0..<40: app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap(); what = "tap"
+            case 40..<52: app.swipeUp(velocity: .fast); what = "up"
+            case 52..<58: app.swipeDown(velocity: .fast); what = "down"
+            case 58..<66: app.swipeLeft(); what = "left"
+            case 66..<72: app.swipeRight(); what = "right"
+            case 72..<80:
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: y)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: y)), withVelocity: .fast, thenHoldForDuration: 0.05); what = "edge"
+            case 80..<90:
+                let t = places[Int.random(in: 0..<4, using: &g)]
+                if tab(t).exists && tab(t).isHittable { tab(t).tap() }; what = "tab \(t)"
+            case 90..<95:
+                for b in ["Back", "Close", "viewer-close", "Done"] { let e = app.buttons[b].firstMatch; if e.exists && e.isHittable { e.tap(); what = "out \(b)"; break } }
+            default:
+                app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).doubleTap(); what = "double"
+            }
+            log.append(String(format: "%d %@ %.2f,%.2f", n, what, x, y))
+            if n % 10 == 0 {
+                shot(String(format: "k-%04d", n))
+                let out = ["Back", "Close", "viewer-close", "Done", "Cancel", "OK"].contains { app.buttons[$0].firstMatch.exists } || app.tabBars.firstMatch.exists
+                if !out { noWay += 1; log.append("\(n): NO WAY OUT"); tree(String(format: "k-%04d-noway", n), maxLines: 150) }
+            }
+        }
+        XCUIDevice.shared.orientation = .portrait
+        shot("k-end"); whereAmI("k-end")
+        note("monkey-log", "actions \(n), no-way-out checks \(noWay)\n" + log.joined(separator: "\n"))
+        host("crash")
+    }
 }

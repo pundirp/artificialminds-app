@@ -24,11 +24,11 @@ jobs:
           - device: duo
             family: Duo
             names: "'iPhone Duo'"
-            groups: "BlindCRetestThree/testC3ShareMoreCanon:540 BlindCRetestThree/testC4Relaunch:420 BlindCDuoTests/test8FoldAgain:420"
+            groups: "BlindCRetestSystem/testB8Monkey:420 BlindCRetestPhone/testA2Loading:1080"
           - device: iphone
             family: iPhone
             names: "'iPhone 17' 'iPhone 18' 'iPhone 17 Pro'"
-            groups: "BlindCRetestThree/testC1Links:540 BlindCRetestThree/testC2Loading:900 BlindCRetestThree/testC3ShareMoreCanon:480 BlindCRetestThree/testC4Relaunch:420"
+            groups: "BlindCRetestSystem/testB3SpotlightAndWidget:480 BlindCRetestSystem/testB7KeepFresh:780 BlindCRetestSystem/testB8Monkey:420"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       OUT: ${{ github.workspace }}/out
