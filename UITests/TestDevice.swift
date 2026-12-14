@@ -139,7 +139,12 @@ extension XCUIApplication {
     /// the result bundle's attachments here). Nothing on the iPhone and the iPad.
     func dumpOnMac(_ why: String) {
         #if targetEnvironment(macCatalyst)
-        print("AM-DUMP \(why)\n" + String(debugDescription.prefix(12000)))
+        // The menu bar's items are left out, and the tree's last part is kept when it is long: a sheet or a cover
+        // (the picture viewer) stands after the tab's own content, which filled the whole dump before.
+        let lines = debugDescription.split(separator: "\n").filter { !$0.contains("MenuItem") && !$0.contains("MenuBarItem") && !$0.contains("Menu, ") }
+        let text = lines.joined(separator: "\n")
+        let cut = text.count > 12000 ? "…\n" + String(text.suffix(12000)) : text
+        print("AM-DUMP \(why)\n" + cut)
         #endif
     }
 

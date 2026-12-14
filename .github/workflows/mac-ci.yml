@@ -18,7 +18,7 @@ jobs:
   mac:
     name: App on Mac (Catalyst)
     runs-on: xcode-27
-    timeout-minutes: 100
+    timeout-minutes: 130
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts
@@ -71,7 +71,7 @@ jobs:
           xcodebuild -help 2>&1 | grep -iE "diagnos|attach|record|screen" || true
 
       - name: Test (AMCore and the UI journeys on the Mac)
-        timeout-minutes: 60
+        timeout-minutes: 80
         env:
           TEST_RUNNER_AM_DEVICE: mac
         run: |
@@ -81,7 +81,7 @@ jobs:
           # Watch the disk while the tests run, to see what fills it. It prints straight to the log, so a full disk still shows.
           ( while true; do echo "$(date +%H:%M) $(df -h / | tail -1 | awk '{print $4}') free; $(du -sh "$RESULTS" ~/Library/Containers/org.artificial-minds.app ~/Library/Logs ~/Library/Developer/Xcode/DerivedData /private/var/folders 2>/dev/null | awk '{printf "%s %s; ", $1, $2}') vm $(sudo du -sh /private/var/vm 2>/dev/null | awk '{print $1}'); app $(ps -axo rss=,comm= | grep -i "ArtificialMinds.app/Contents/MacOS" | awk '{printf "%d MB ", $1/1024}')"; FREE=$(df -k / | tail -1 | awk '{print $4}'); if [ "$FREE" -lt 5000000 ]; then echo "low disk, biggest folders:"; sudo du -xk -d 4 / 2>/dev/null | sort -n | tail -25; fi; sleep 60; done ) 2>&1 | sed -l "s/^/AM-DISK /" &
           WATCH=$!
-          xcodebuild test-without-building $EXTRA -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 420 \
+          xcodebuild test-without-building $EXTRA -test-timeouts-enabled YES -default-test-execution-time-allowance 360 -maximum-test-execution-time-allowance 480 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/mac.xcresult" 2>&1 | tee test.log | grep -E "Test Case .*(failed|skipped)|UITests.*passed|error|Error|Failed|failed to|Unable|crash|Restarting|\*\* TEST" || true
@@ -89,7 +89,7 @@ jobs:
           grep -cE "Test Case .*passed" test.log || true
           echo "== last lines of the test log"; tail -40 test.log | cut -c1-300 || true
           # Each UI test's start with its scrolls and viewer notes, in order, so a list that did not move has a name.
-          grep -E "AM-SCROLL|AM-VIEWER|AM-CLICKS|Test Case .*UITests.*started" test.log | uniq -c | cut -c1-260 | head -400 || true
+          grep -E "AM-SCROLL|AM-VIEWER|AM-KEEP|AM-CLICKS|Test Case .*UITests.*started" test.log | uniq -c | cut -c1-260 | head -400 || true
           awk '/AM-DUMP/{n=400} n>0{print; n--}' test.log | head -6000 || true
           # Why a run fails is often outside any one test (a runner that never launched): keep the result's own summary.
           xcrun xcresulttool get test-results summary --path "$RESULTS/mac.xcresult" 2>&1 | grep -E '"failureText"|"testIdentifierString"' | head -80 || true

@@ -241,6 +241,7 @@ final class ShellTests: XCTestCase {
                 print("AM-VIEWER no note after About: " + parts.map { "\($0.identifier) \($0.elementType.rawValue) \($0.frame)" }.joined(separator: "; "))
                 let texts = app.staticTexts.allElementsBoundByIndex.suffix(12).map { "\($0.label.prefix(60)) \($0.frame)" }
                 print("AM-VIEWER last texts: " + texts.joined(separator: " | "))
+                app.dumpOnMac("no viewer-note after About")
             }
             XCTAssertTrue(any("viewer-note").exists)
             about.tap()

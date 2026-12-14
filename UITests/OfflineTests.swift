@@ -27,6 +27,7 @@ final class OfflineTests: XCTestCase {
     private func show(_ name: String) { TestDevice.show(name, in: app) }
 
     func test1KeepEverything() {
+        executionTimeAllowance = 420   // keeping everything can take minutes
         app.launch()
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
         TestDevice.openSettings(in: app)
@@ -44,11 +45,24 @@ final class OfflineTests: XCTestCase {
         #endif
         // Wait until keeping ends: the progress line has gone for 10 seconds (at most 6 minutes).
         var quiet = 0
+        #if targetEnvironment(macCatalyst)
+        // On the Mac the progress line was not found and the test ended 10 seconds into keeping (run 49393092839:
+        // the essay then needed a connection). Keeping has ended when both rows offer Remove.
+        let removes = app.buttons.matching(NSPredicate(format: "label == 'Remove'"))
+        for second in 0..<360 {
+            if removes.count >= 2 { break }
+            if second % 30 == 0 { print("AM-KEEP \(second) s: Remove \(removes.count), Keep \(keep.count), progress \(progress.exists)") }
+            sleep(1)
+        }
+        print("AM-KEEP ended: Remove \(removes.count), Keep \(keep.count)")
+        #else
         for _ in 0..<360 {
             quiet = progress.exists ? 0 : quiet + 1
             if quiet >= 10 { break }
             sleep(1)
         }
+        #endif
+        _ = quiet
         shot("09-settings-kept")
         let size = app.descendants(matching: .any)["kept-size"]
         let note = XCTAttachment(string: size.exists ? size.label : "no size line")
