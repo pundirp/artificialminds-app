@@ -105,13 +105,16 @@ struct KeyCatcher: UIViewRepresentable {
                 #endif
                 let kind: String?
                 let action: (() -> Void)?
+                let mods = key.modifierFlags.intersection([.command, .alternate, .control])
                 switch key.keyCode {
                 case .keyboardEscape: kind = "escape"; action = escape
                 case .keyboardLeftArrow: kind = "left"; action = left
                 case .keyboardRightArrow: kind = "right"; action = right
+                // Command-[ is the reader's other Back (its key command, matched only for real keys).
+                case .keyboardOpenBracket where mods == .command && page != nil: kind = "escape"; action = escape
                 default: kind = nil; action = nil
                 }
-                if let kind, let action, key.modifierFlags.intersection([.command, .alternate, .control]).isEmpty {
+                if let kind, let action, mods.isEmpty || key.keyCode == .keyboardOpenBracket {
                     handled = true
                     DispatchQueue.main.async { [weak self] in
                         guard let self else { return }

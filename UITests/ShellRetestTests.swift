@@ -220,7 +220,8 @@ final class ShellRetestTests: XCTestCase {
         // 2.5 to 3.5 s of it on the CI's simulators with the sheet already up at the first look (runs 48966743799 and
         // 49368820228), so it is only noted.
         let appTime = shareTraceTime()
-        print("V-share: test clock \(String(format: "%.2f", shareTime)) s, app \(appTime.map { "\($0) ms" } ?? "no trace")")
+        print("V-share: test clock \(String(format: "%.2f", shareTime)) s, app \(appTime.map { "\($0) ms" } ?? "no trace"); "
+              + traceLines("share ").suffix(3).joined(separator: " | "))
         XCTAssertNotNil(appTime, "the app's trace holds the press of Share and the sheet's arrival")
         if let appTime { XCTAssertLessThan(appTime, 3000, "within 3 s") }
     }

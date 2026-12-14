@@ -202,6 +202,11 @@ struct ReaderView: View {
                 Text("state: \(String(describing: machine.state))\n" + model.readerTrace.joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace")
+                // The keys alone, newest last: the whole trace is cut at its start's 2,200 characters, so its newest
+                // lines, the keys, were never read (B-19's test).
+                Text(model.readerTrace.filter { $0.contains("key") }.suffix(8).joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01)
+                    .accessibilityIdentifier("reader-keys")
             }
             // No rule under the bar (sitting 8, the owner: "no line on top"): the bar and the page meet without a line.
             // Paper under the status bar and the floating controls, so no line of the page shows through them; a short

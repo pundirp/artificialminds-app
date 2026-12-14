@@ -158,6 +158,7 @@ struct ShareAnchor: UIViewRepresentable {
                 } else { onDone() }
                 return
             }
+            ShareAnchor.report?("share presenting at \(ShareAnchor.clock()) ms, after \(tries) waits for the menu")
             let vc = UIActivityViewController(activityItems: [ShareSheet.Item(url: t.url, title: t.title, heading: t.heading, loadImage: t.loadImage)],
                                               applicationActivities: nil)
             let done = onDone

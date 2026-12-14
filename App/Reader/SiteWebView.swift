@@ -634,13 +634,18 @@ final class KeyedWebView: WKWebView {
     /// command, as KeyCatcher found): the same as the key command. The page's own "key" message may also come for it;
     /// the reader takes one Escape per 0.4 s.
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-        if onKey != nil, let key = presses.first?.key, key.keyCode == .keyboardEscape,
-           key.modifierFlags.intersection([.command, .alternate, .control]).isEmpty {
-            #if DEBUG
-            KeyCatcher.KeyView.report?("key escape handled from the web view's press")
-            #endif
-            onKey?("escape")
-            return
+        #if DEBUG
+        for p in presses { if let k = p.key { KeyCatcher.KeyView.report?("key arrived at the web view: code \(k.keyCode.rawValue) modifiers \(k.modifierFlags.rawValue)") } }
+        #endif
+        if onKey != nil, let key = presses.first?.key {
+            let mods = key.modifierFlags.intersection([.command, .alternate, .control])
+            if (key.keyCode == .keyboardEscape && mods.isEmpty) || (key.keyCode == .keyboardOpenBracket && mods == .command) {
+                #if DEBUG
+                KeyCatcher.KeyView.report?("key escape handled from the web view's press")
+                #endif
+                onKey?("escape")
+                return
+            }
         }
         super.pressesBegan(presses, with: event)
     }

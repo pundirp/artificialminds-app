@@ -106,7 +106,9 @@ final class AppListsTests: XCTestCase {
         if !(app.keyboards.firstMatch.exists) { field.tap() }
         field.typeText("thermostat")
         let group = app.buttons.matching(identifier: "search-group").firstMatch
-        XCTAssertTrue(group.waitForExistence(timeout: 10), "Search: a result shows")
+        // 30 s: on a fresh folder the Starter's search index is read first; the Duo's first test of a run took longer
+        // than 10 s (narrow run 49390093125), every later search there showed at once.
+        XCTAssertTrue(group.waitForExistence(timeout: 30), "Search: a result shows")
         sleep(1)
         let keys = app.keyboards.firstMatch
         let win = app.windows.firstMatch.frame
