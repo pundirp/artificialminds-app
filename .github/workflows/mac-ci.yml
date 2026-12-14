@@ -76,7 +76,7 @@ jobs:
           xcrun xcresulttool get test-results summary --path "$RESULTS/mac.xcresult" 2>&1 | head -120 || true
           grep -qE "\*\* TEST (EXECUTE )?SUCCEEDED" test.log   # test-without-building says EXECUTE
 
-      - name: UI journeys alone (DIAGNOSTIC: the full run listed only AMCore's 308 tests)
+      - name: "UI journeys alone (diagnostic, the full run listed only AMCore tests)"
         if: always()
         timeout-minutes: 40
         env:
