@@ -67,7 +67,10 @@ jobs:
           xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/mac.xcresult" 2>&1 | tee test.log | grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" || true
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/mac.xcresult" 2>&1 | tee test.log | grep -E "Test Case .*(failed|skipped)|UITests.*passed|error|Error|Failed|failed to|Unable|crash|Restarting|\*\* TEST" || true
+          grep -cE "Test Case .*passed" test.log || true
+          # Why a run fails is often outside any one test (a runner that never launched): keep the result's own summary.
+          xcrun xcresulttool get test-results summary --path "$RESULTS/mac.xcresult" 2>&1 | head -120 || true
           grep -q "\*\* TEST SUCCEEDED" test.log
 
       - name: Release build for the Mac, unsigned (what an App Store archive compiles)
