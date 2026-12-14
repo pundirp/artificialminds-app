@@ -123,3 +123,15 @@ final class DeepStressStoreTests: XCTestCase {
         XCTAssertEqual(leftovers, [], "temporary files of atomic writes left beside the ledger")
     }
 }
+
+/// A deliberate data race, run only with DEEP_STRESS_CANARY=1: proves the TSan build reports races at all, so a clean
+/// TSan run means no race was seen, not that the sanitizer was off.
+final class DeepStressCanaryTests: XCTestCase {
+    func testSanitizerCanary() {
+        guard ProcessInfo.processInfo.environment["DEEP_STRESS_CANARY"] == "1" else { return }
+        final class Racy: @unchecked Sendable { var n = 0 }
+        let r = Racy()
+        DispatchQueue.concurrentPerform(iterations: 8) { _ in for _ in 0..<10_000 { r.n += 1 } }
+        print("DEEP canary: \(r.n) of 80000")
+    }
+}

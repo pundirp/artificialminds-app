@@ -152,6 +152,10 @@ jobs:
         shell: bash
         run: |
           set +e
+          DEEP_STRESS_CANARY=1 swift test --skip-build --sanitize=thread --scratch-path .build-thread --filter "AMCoreTests.DeepStressCanaryTests" > ../one.txt 2>&1
+          echo "canary exit=$? reports=$(grep -c 'WARNING: ThreadSanitizer' ../one.txt)"
+          grep -E "^DEEP " ../one.txt
+          grep -A14 "WARNING: ThreadSanitizer" ../one.txt | swift demangle --simplified | cut -c1-250 | head -16
           for small in 1 0; do
             for m in testConcurrentPutsOfTheSameFilesNeverFail testPutRemoveReadAtOnce; do
               start=$(date +%s)
