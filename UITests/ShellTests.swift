@@ -577,6 +577,7 @@ final class ShellTests: XCTestCase {
         }
         let keep = app.buttons.matching(NSPredicate(format: "label == 'Keep'")).firstMatch
         XCTAssertTrue(keep.waitForExistence(timeout: 5))
+        if !keep.exists { app.dumpOnMac("no Keep in Settings") }
         keep.tap()
         sleep(3)
         shot("A20-1-keeping")

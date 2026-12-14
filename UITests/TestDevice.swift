@@ -131,6 +131,7 @@ extension XCUIElement {
         let amount: CGFloat = velocity.rawValue >= XCUIGestureVelocity.fast.rawValue ? 900 : 300
         let dy = towardEnd ? -amount : amount
         let sel = NSSelectorFromString("scrollByDeltaX:deltaY:")
+        print("AM-SCROLL by wheel: \(target.responds(to: sel)), dy \(dy), target exists \(target.exists)")
         if target.responds(to: sel), let m = target.method(for: sel) {
             typealias Scroll = @convention(c) (AnyObject, Selector, CGFloat, CGFloat) -> Void
             unsafeBitCast(m, to: Scroll.self)(target, sel, 0, dy)

@@ -68,7 +68,7 @@ final class JourneyTests: XCTestCase {
         if !row.waitForExistence(timeout: 6) || !row.isHittable {
             for _ in 0..<10 where !(row.exists && row.isHittable) { app.swipeUpOrScroll(velocity: .slow) }
         }
-        guard row.exists else { return false }
+        guard row.exists else { app.dumpOnMac("no Latest row \(title)"); return false }
         row.tap()
         return true
     }
@@ -209,6 +209,7 @@ final class JourneyTests: XCTestCase {
     func testSearch() {
         launch()
         app.buttons["Search"].firstMatch.tap()
+        if !app.textFields["search-field"].waitForExistence(timeout: 5) { app.dumpOnMac("no search field after Search") }
         app.textFields["search-field"].tap()
         app.textFields["search-field"].typeText("thermostat")
         sleep(1)
@@ -430,6 +431,7 @@ final class JourneyTests: XCTestCase {
         guard openFromLatest("Your Order Is on the Truck") else { return XCTFail("no essay 8") }
         waitShown()
         let target = app.buttons["The final reply"].firstMatch
+        if !app.buttons["Contents"].firstMatch.exists { app.dumpOnMac("no Contents in the reader") }
         if !target.exists { app.buttons["Contents"].firstMatch.tap(); sleep(1) }
         guard target.waitForExistence(timeout: 5) else { return XCTFail("no chapter The final reply") }
         target.tap()
@@ -539,6 +541,7 @@ final class JourneyTests: XCTestCase {
         let backToEssay = app.buttons["Back"].firstMatch.exists
         shot("31-after-close")
         var line = ""
+        if !app.buttons["Back"].firstMatch.exists { app.dumpOnMac("no Back in the reader") }
         app.buttons["Back"].firstMatch.tap()
         sleep(2)
         tab("Experiments").tap()
