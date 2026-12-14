@@ -37,6 +37,7 @@ final class JourneyTests: XCTestCase {
 
     /// A tab's button (TestDevice.tab: the iPad's doubled tabs, the Mac's sidebar).
     private func tab(_ name: String) -> XCUIElement { TestDevice.tab(name, in: app) }
+    private func show(_ name: String) { TestDevice.show(name, in: app) }
 
     /// Puts a sheet away: Close where it has one; else a pull down, or Escape on the Mac, which has no pull down.
     private func dismissSheet() {
@@ -62,7 +63,7 @@ final class JourneyTests: XCTestCase {
     private func openLawEssay() -> Bool { openFromLatest("Artificial Minds and the Law") }
 
     private func openFromLatest(_ title: String) -> Bool {
-        tab("Latest").tap()
+        show("Latest")
         let row = button(containing: title)
         // On a short screen (the Duo closed) a row further down is not made until it is scrolled to.
         if !row.waitForExistence(timeout: 6) || !row.isHittable {
@@ -136,11 +137,11 @@ final class JourneyTests: XCTestCase {
     func testTabsAndViewer() {
         launch()
         for name in ["Latest", "Gallery", "Experiments"] {
-            tab(name).tap()
+            show(name)
             sleep(4)
             shot("02-\(name.lowercased())")
         }
-        tab("Gallery").tap()
+        show("Gallery")
         let today = app.buttons["gallery-today"].firstMatch
         if today.waitForExistence(timeout: 5) {
             today.tap()
@@ -208,7 +209,7 @@ final class JourneyTests: XCTestCase {
 
     func testSearch() {
         launch()
-        app.buttons["Search"].firstMatch.tap()
+        TestDevice.openSearch(in: app)
         if !app.textFields["search-field"].waitForExistence(timeout: 5) { app.dumpOnMac("no search field after Search") }
         app.textFields["search-field"].tap()
         app.textFields["search-field"].typeText("thermostat")
@@ -241,7 +242,7 @@ final class JourneyTests: XCTestCase {
 
     func testSettingsAndMessage() {
         launch()
-        app.buttons["Settings"].firstMatch.tap()
+        TestDevice.openSettings(in: app)
         sleep(2)
         shot("07-settings")
         let message = button(containing: "Send a message")
@@ -319,7 +320,7 @@ final class JourneyTests: XCTestCase {
             app.buttons["Back"].firstMatch.tap()
             sleep(2)
         }
-        tab("Experiments").tap()
+        show("Experiments")
         let row = button(containing: "Human or Machine")
         guard row.waitForExistence(timeout: 10) else { return XCTFail("no experiment row") }
         row.tap()
@@ -400,7 +401,7 @@ final class JourneyTests: XCTestCase {
     /// The toddler essay's Figure 11, new markup on the site (12 December): reached from search as a reader would.
     func testToddlerFigure11() {
         launch()
-        app.buttons["Search"].firstMatch.tap()
+        TestDevice.openSearch(in: app)
         let field = app.textFields["search-field"]
         field.tap()
         field.typeText("harness saves\n")
@@ -544,7 +545,7 @@ final class JourneyTests: XCTestCase {
         if !app.buttons["Back"].firstMatch.exists { app.dumpOnMac("no Back in the reader") }
         app.buttons["Back"].firstMatch.tap()
         sleep(2)
-        tab("Experiments").tap()
+        show("Experiments")
         let row = button(containing: "The Mirror Search")
         if row.waitForExistence(timeout: 10) {
             row.tap()
@@ -588,7 +589,7 @@ final class JourneyTests: XCTestCase {
     /// Review R-11: a search landing on the Privacy page opens at the sentence.
     func testSearchLandsOnPrivacy() {
         launch()
-        app.buttons["Search"].firstMatch.tap()
+        TestDevice.openSearch(in: app)
         let field = app.textFields["search-field"]
         field.tap()
         field.typeText("cookies\n")

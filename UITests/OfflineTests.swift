@@ -23,11 +23,12 @@ final class OfflineTests: XCTestCase {
     }
 
     private func tab(_ name: String) -> XCUIElement { TestDevice.tab(name, in: app) }
+    private func show(_ name: String) { TestDevice.show(name, in: app) }
 
     func test1KeepEverything() {
         app.launch()
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
-        app.buttons["Settings"].firstMatch.tap()
+        TestDevice.openSettings(in: app)
         let keep = app.buttons["Keep"]
         XCTAssertTrue(keep.firstMatch.waitForExistence(timeout: 10))
         // Both rows: all essays and experiments, and the gallery's pictures.
@@ -52,11 +53,11 @@ final class OfflineTests: XCTestCase {
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
         sleep(4)
         shot("10-offline-home")
-        tab("Latest").tap(); sleep(3)
+        show("Latest"); sleep(3)
         shot("10-offline-latest")
-        tab("Gallery").tap(); sleep(5)
+        show("Gallery"); sleep(5)
         shot("10-offline-gallery")
-        tab("Latest").tap()
+        show("Latest")
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Artificial Minds and the Law")).firstMatch
         if row.waitForExistence(timeout: 10) {
             row.tap()
@@ -69,7 +70,7 @@ final class OfflineTests: XCTestCase {
             t.name = "\(device)-10-offline-reader-trace"; t.lifetime = .keepAlways; add(t)
             app.buttons["Back"].firstMatch.tap(); sleep(1)
         }
-        app.buttons["Search"].firstMatch.tap()
+        TestDevice.openSearch(in: app)
         app.textFields["search-field"].tap()
         app.textFields["search-field"].typeText("thermostat")
         sleep(1)
@@ -85,9 +86,9 @@ final class OfflineTests: XCTestCase {
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
         sleep(5)
         shot("18-fresh-offline-home")
-        tab("Gallery").tap(); sleep(5)
+        show("Gallery"); sleep(5)
         shot("18-fresh-offline-gallery")
-        tab("Latest").tap()
+        show("Latest")
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Artificial Minds and the Law")).firstMatch
         if row.waitForExistence(timeout: 10) {
             row.tap()

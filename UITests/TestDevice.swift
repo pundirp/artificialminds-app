@@ -44,6 +44,37 @@ enum TestDevice {
         #endif
     }
 
+    /// Shows a section: a tap on its tab on the iPhone, the iPad and the Duo; on the Mac the Go menu's Command-1 to
+    /// Command-4, since CI's clicks on the sidebar did not choose a tab (run 49306228173) while the keys did (M3).
+    static func show(_ name: String, in app: XCUIApplication) {
+        #if targetEnvironment(macCatalyst)
+        let order = ["Home", "Latest", "Gallery", "Experiments"]
+        if let i = order.firstIndex(of: name) {
+            app.typeKey("\(i + 1)", modifierFlags: .command)
+            return
+        }
+        #endif
+        tab(name, in: app).tap()
+    }
+
+    /// Opens Search: the bar's button on the iPhone, the iPad and the Duo; Command-F (Go menu) on the Mac.
+    static func openSearch(in app: XCUIApplication) {
+        #if targetEnvironment(macCatalyst)
+        app.typeKey("f", modifierFlags: .command)
+        #else
+        app.buttons["Search"].firstMatch.tap()
+        #endif
+    }
+
+    /// Opens Settings: the bar's button on the iPhone, the iPad and the Duo; Command-comma (the app menu) on the Mac.
+    static func openSettings(in app: XCUIApplication) {
+        #if targetEnvironment(macCatalyst)
+        app.typeKey(",", modifierFlags: .command)
+        #else
+        app.buttons["Settings"].firstMatch.tap()
+        #endif
+    }
+
     /// The picture for a shot: the whole screen on the iPhone, the iPad and the Duo; on the Mac the app's window, not
     /// the desktop around it (`screen: true` takes the whole screen there too, for another app such as Safari).
     static func screenshot(_ app: XCUIApplication, screen: Bool = false) -> XCUIScreenshot {

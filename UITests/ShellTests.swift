@@ -48,6 +48,7 @@ final class ShellTests: XCTestCase {
     }
 
     private func tab(_ name: String) -> XCUIElement { TestDevice.tab(name, in: app) }
+    private func show(_ name: String) { TestDevice.show(name, in: app) }
 
     private func launch(_ extra: [String] = []) {
         app.launchArguments += extra
@@ -185,7 +186,7 @@ final class ShellTests: XCTestCase {
             audit("B16-\(tag)-clipped", types: clippedText)
             // A25: Latest at this size; A28: how long each step waits for the app to go idle.
             let t0 = Date()
-            tab("Latest").tap()
+            show("Latest")
             sleep(2)
             shot("A25-\(tag)-latest")
             note("A28-\(tag)-idle", "Latest tap and shot took \(Date().timeIntervalSince(t0)) s (2 s of it the sleep)")
@@ -208,7 +209,7 @@ final class ShellTests: XCTestCase {
     }
 
     private func openViewer() -> Bool {
-        tab("Gallery").tap()
+        show("Gallery")
         let today = any("gallery-today")
         guard today.waitForExistence(timeout: 15) else { app.dumpOnMac("no gallery-today"); return false }
         today.tap()
@@ -396,7 +397,7 @@ final class ShellTests: XCTestCase {
     /// is one element.
     func testA08GalleryEndTopAndToday() {
         launch()
-        tab("Gallery").tap()
+        show("Gallery")
         let today = any("gallery-today")
         XCTAssertTrue(today.waitForExistence(timeout: 15))
         XCTAssertEqual(today.buttons.count, 0, "Today's picture holds no second button")
@@ -404,7 +405,7 @@ final class ShellTests: XCTestCase {
         for _ in 0..<40 { app.swipeUpOrScroll(velocity: .fast) }
         sleep(2)
         shot("A08-1-gallery-end")
-        tab("Gallery").tap()
+        show("Gallery")
         sleep(2)
         shot("A09-1-after-retap")
         XCTAssertTrue(today.isHittable, "back at Today's picture")
@@ -413,15 +414,15 @@ final class ShellTests: XCTestCase {
     /// B-12: Latest and Experiments on a wide screen; C-07: a set-back piece, tapped with no connection, says why.
     func testB12ListsAndC07() {
         launch()
-        tab("Latest").tap(); sleep(4)
+        show("Latest"); sleep(4)
         shot("B12-1-latest")
-        tab("Experiments").tap(); sleep(4)
+        show("Experiments"); sleep(4)
         shot("B12-2-experiments")
         // The iPad turned; the Mac's window already shows the wide lists (its shape is in MacTests).
         if isPad {
             turn(.landscapeLeft)
             sleep(3)
-            tab("Latest").tap(); sleep(2)
+            show("Latest"); sleep(2)
             shot("B12-3-latest-landscape")
             turn(.portrait)
             sleep(2)
@@ -431,7 +432,7 @@ final class ShellTests: XCTestCase {
         app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingOffline", "-uiTestingFreshFolder"]
         app.launch()
         _ = tab("Home").waitForExistence(timeout: 40)
-        tab("Latest").tap(); sleep(3)
+        show("Latest"); sleep(3)
         shot("C07-1-latest-offline")
         let row = button(containing: "A Likely Story")
         for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUpOrScroll(velocity: .slow) }
@@ -451,7 +452,7 @@ final class ShellTests: XCTestCase {
         launch()
         sleep(20)   // the app's own keeping of the newest pieces runs meanwhile (C-15)
         // (Command-comma is the system's: on the iPad it opened the system's Settings app. The app does not take it.)
-        app.buttons["Settings"].firstMatch.tap()
+        TestDevice.openSettings(in: app)
         let done = app.buttons["Done"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         sleep(1)
@@ -481,7 +482,7 @@ final class ShellTests: XCTestCase {
         let byKey = field.waitForExistence(timeout: 4)
         note("B19-command-f", "search opened by Command-F: \(byKey)")
         if isMac { XCTAssertTrue(byKey, "Command-F opens search on the Mac") }
-        if !byKey { app.buttons["Search"].firstMatch.tap() }
+        if !byKey { TestDevice.openSearch(in: app) }
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         sleep(1)
         shot("B26-1-search-empty")
@@ -518,7 +519,7 @@ final class ShellTests: XCTestCase {
         // On the Mac the sidebar may already stand open, and its toggle would hide it: press it only if the tabs are not shown.
         if toggle.exists && !(isMac && tab("Experiments").isHittable) { toggle.tap(); sleep(2) }
         shot("B11-1-sidebar")
-        tab("Experiments").tap(); sleep(2)
+        show("Experiments"); sleep(2)
         app.swipeUpOrScroll(velocity: .slow); sleep(1)
         shot("B10-1-sidebar-after-scroll")
         turn(.portrait)
@@ -528,7 +529,7 @@ final class ShellTests: XCTestCase {
     /// C-21: quit and open again: the same tab, and the gallery at the row that was at the top.
     func testC21ComesBackWhereLeft() {
         launch(["-uiTestingRestore"])
-        tab("Gallery").tap()
+        show("Gallery")
         sleep(3)
         for _ in 0..<6 { app.swipeUpOrScroll(velocity: .slow) }
         sleep(2)
@@ -545,7 +546,7 @@ final class ShellTests: XCTestCase {
         let today = app.buttons["gallery-today"].firstMatch
         XCTAssertFalse(today.exists && today.isHittable, "not back at the top")
         // Leave Home selected for the next launch that asks for the return.
-        tab("Home").tap()
+        show("Home")
         sleep(1)
         // Review S-09: Home at its top, pulled and let go, comes back at its top with the introduction.
         for _ in 0..<4 { app.swipeDownOrScroll(velocity: .fast) }
@@ -567,7 +568,7 @@ final class ShellTests: XCTestCase {
     /// A20, A22: Keep: the row says Keeping while it keeps, and the sizes keep their units.
     func testA20KeepStatesAgree() {
         launch()
-        app.buttons["Settings"].firstMatch.tap()
+        TestDevice.openSettings(in: app)
         XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
         // An earlier test may have kept both sets: remove them first, so this one starts from nothing kept.
         sleep(2)
