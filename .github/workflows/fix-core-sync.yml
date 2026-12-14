@@ -1,0 +1,134 @@
+# AMCore's unit tests on Linux only, for fix/hunt-core-sync. It never uses a macOS runner. A second job runs every
+# test class (DeepStress per test) under ThreadSanitizer, as tests/hunt-sanitizers did, and counts reports.
+# The deep tests live in Tests/AMCoreTests/Deep*.swift and run one at a time with a time limit, so a crash or hang
+# names its test. Delete this file before merging; ci.yml's "core" job runs every AMCore test on main.
+name: Fix core-sync (Linux)
+
+on:
+  push:
+    branches: ['fix/hunt-core-sync']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fix-core-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        working-directory: AMCore
+        shell: bash
+        run: swift build --build-tests 2>&1 | grep -v "^\[" | tail -40
+      - name: Existing tests
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          deep=$(cat Tests/AMCoreTests/Deep*.swift 2>/dev/null | sed -n 's/^final class \([A-Za-z0-9_]*\):.*/\1/p' | paste -sd'|')
+          if [ -n "$deep" ]; then swift test --skip-build --parallel --skip "$deep" > ../existing.txt 2>&1; else swift test --skip-build --parallel > ../existing.txt 2>&1; fi
+          code=$?
+          grep -E "error:|failed|Fatal|signal" ../existing.txt | cut -c1-500 | tail -40
+          grep -cE "^\[[0-9]+/[0-9]+\] Testing" ../existing.txt | sed 's/^/tests run: /'
+          tail -5 ../existing.txt | cut -c1-500
+          exit $code
+      - name: Deep tests, one at a time with a time limit
+        if: always()
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          : > ../new.txt
+          for f in Tests/AMCoreTests/Deep*.swift; do
+            [ -e "$f" ] || continue
+            for t in $(sed -n 's/^final class \([A-Za-z0-9_]*\):.*/\1/p' "$f"); do
+              for m in $(awk -v c="$t" '$0 ~ "final class " c ":" {on=1; next} /^final class / {on=0} on && match($0, /func (test[A-Za-z0-9_]+)/) {print substr($0, RSTART+5, RLENGTH-5)}' "$f"); do
+                start=$(date +%s)
+                timeout 300 swift test --skip-build --filter "AMCoreTests.$t/$m" > ../one.txt 2>&1
+                code=$?
+                secs=$(( $(date +%s) - start ))
+                if [ $code -eq 124 ]; then echo "TIMEOUT $t.$m after ${secs}s" | tee -a ../new.txt
+                elif [ $code -ne 0 ]; then echo "FAIL $t.$m (${secs}s, exit $code)" | tee -a ../new.txt; grep -E "error:|Fatal|fatal|signal|Crash|crash" ../one.txt | cut -c1-900 | head -25 | tee -a ../new.txt
+                else echo "PASS $t.$m (${secs}s)" | tee -a ../new.txt; fi
+                grep -E "^DEEP " ../one.txt | cut -c1-400 | head -20 | tee -a ../new.txt
+              done
+            done
+          done
+          echo "summary: $(grep -c '^PASS' ../new.txt) pass, $(grep -c '^FAIL' ../new.txt) fail, $(grep -c '^TIMEOUT' ../new.txt) timeout"
+          cat ../new.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: The finding tests, 15 times each (timing)
+        if: always()
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          for tg in DeepStressIndexSyncTests/testAnOlderAnswerArrivingLastDoesNotReplaceTheNewerIndex DeepStressFetcherTests/testAnOlderAnswerArrivingLastDoesNotReplaceTheNewerCopy DeepStressKeepTests/testReadersOpeningEssaysWhileKeepPassesRun DeepStressStoreTests/testPutRemoveReadAtOnce; do
+            pass=0; fail=0
+            for i in $(seq 1 15); do
+              if timeout 300 swift test --skip-build --filter "AMCoreTests.$tg" > ../rep.txt 2>&1; then pass=$((pass+1)); else fail=$((fail+1)); grep -E "error:" ../rep.txt | cut -c1-400 | head -3; fi
+            done
+            echo "REPEAT $tg: $pass pass, $fail fail"
+          done
+
+  tsan:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 170
+    env:
+      TSAN_OPTIONS: "halt_on_error=0:report_signal_unsafe=0:second_deadlock_stack=1:history_size=4"
+      DEEP_STRESS_SMALL: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build with --sanitize=thread
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift build --build-tests --sanitize=thread --scratch-path .build-thread 2>&1 | grep -v "^\[" | tail -60
+      - name: Every test class under TSan (DeepStress per test), reports with test names
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          sym=$(command -v llvm-symbolizer || ls /usr/bin/llvm-symbolizer* 2>/dev/null | head -1)
+          [ -n "$sym" ] && export TSAN_OPTIONS="$TSAN_OPTIONS:external_symbolizer_path=$sym"
+          : > ../sum.txt; : > ../reports.txt
+          targets=()
+          for f in Tests/AMCoreTests/*.swift; do
+            base=$(basename "$f")
+            for t in $(sed -n -E 's/^(final )?class ([A-Za-z0-9_]+): XCTestCase.*/\2/p' "$f"); do
+              case "$base" in
+                DeepStress*)
+                  for m in $(awk -v c="$t" '$0 ~ "class " c ":" {on=1; next} /^(final )?class / {on=0} on && match($0, /func (test[A-Za-z0-9_]+)/) {print substr($0, RSTART+5, RLENGTH-5)}' "$f"); do
+                    targets+=("AMCoreTests.$t/$m")
+                  done ;;
+                *) targets+=("AMCoreTests.$t/") ;;
+              esac
+            done
+          done
+          echo "targets: ${#targets[@]}"
+          for tg in "${targets[@]}"; do
+            start=$(date +%s)
+            case "$tg" in *DeepStress*) lim=900 ;; *) lim=1500 ;; esac
+            timeout $lim swift test --skip-build --sanitize=thread --scratch-path .build-thread --filter "$tg" > ../one.txt 2>&1
+            code=$?
+            secs=$(( $(date +%s) - start ))
+            n=$(grep -cE "WARNING: ThreadSanitizer" ../one.txt)
+            tests=$(grep -cE "^Test Case '.*' started" ../one.txt)
+            if [ $code -eq 124 ]; then st=TIMEOUT; elif [ $code -ne 0 ]; then st="FAIL(exit $code)"; else st=PASS; fi
+            echo "$st $tg tests=$tests reports=$n ${secs}s" | tee -a ../sum.txt
+            if [ $code -ne 0 ] && [ $code -ne 124 ]; then
+              grep -E "error:|Fatal|fatal error|signal|Crash" ../one.txt | grep -v "WARNING: ThreadSanitizer" | cut -c1-600 | head -12
+            fi
+            grep -E "^DEEP " ../one.txt | cut -c1-300 | head -8
+            if [ "$n" -gt 0 ]; then grep -A40 "WARNING: ThreadSanitizer" ../one.txt | swift demangle --simplified | cut -c1-300 | head -80 | tee -a ../reports.txt; fi
+          done
+          echo "==== TSAN SUMMARY"
+          grep -v "^PASS .* reports=0 " ../sum.txt | head -80
+          echo "targets run: $(wc -l < ../sum.txt), tests: $(sed -n 's/.* tests=\([0-9]*\) .*/\1/p' ../sum.txt | awk '{s+=$1} END {print s+0}'), with reports: $(grep -vc ' reports=0 ' ../sum.txt), total reports: $(sed -n 's/.* reports=\([0-9]*\) .*/\1/p' ../sum.txt | awk '{s+=$1} END {print s+0}'), fail: $(grep -c '^FAIL' ../sum.txt), timeout: $(grep -c '^TIMEOUT' ../sum.txt)"
