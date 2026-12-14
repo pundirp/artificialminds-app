@@ -1,0 +1,131 @@
+# Hunt: AMCore's whole test suite (existing and Deep*) under ThreadSanitizer, AddressSanitizer and
+# UndefinedBehaviorSanitizer on Linux, plus the DeepStress* tests one at a time without a sanitizer.
+# Every sanitizer report is printed with the test that was running. Branch tests/hunt-sanitizers only; never merge.
+name: Hunt sanitizers (Linux)
+
+on:
+  push:
+    branches: ['tests/hunt-sanitizers']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hunt-sanitizers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plain:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        working-directory: AMCore
+        shell: bash
+        run: swift build --build-tests 2>&1 | grep -v "^\[" | tail -60
+      - name: DeepStress tests, one at a time with a time limit
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          : > ../new.txt
+          for f in Tests/AMCoreTests/DeepStress*.swift; do
+            for t in $(sed -n 's/^final class \([A-Za-z0-9_]*\): XCTestCase.*/\1/p' "$f"); do
+              for m in $(awk -v c="$t" '$0 ~ "final class " c ":" {on=1; next} /^final class / {on=0} on && match($0, /func (test[A-Za-z0-9_]+)/) {print substr($0, RSTART+5, RLENGTH-5)}' "$f"); do
+                start=$(date +%s)
+                timeout 300 swift test --skip-build --filter "AMCoreTests.$t/$m" > ../one.txt 2>&1
+                code=$?
+                secs=$(( $(date +%s) - start ))
+                if [ $code -eq 124 ]; then echo "TIMEOUT $t.$m after ${secs}s" | tee -a ../new.txt
+                elif [ $code -ne 0 ]; then echo "FAIL $t.$m (${secs}s, exit $code)" | tee -a ../new.txt; grep -E "error:|Fatal|fatal|signal|Crash|crash" ../one.txt | cut -c1-900 | head -25 | tee -a ../new.txt
+                else echo "PASS $t.$m (${secs}s)" | tee -a ../new.txt; fi
+                grep -E "^DEEP " ../one.txt | cut -c1-500 | head -20 | tee -a ../new.txt
+              done
+            done
+          done
+          echo "summary: $(grep -c '^PASS' ../new.txt) pass, $(grep -c '^FAIL' ../new.txt) fail, $(grep -c '^TIMEOUT' ../new.txt) timeout"
+
+  sanitize:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        san: [thread, address, undefined]
+    env:
+      TSAN_OPTIONS: "halt_on_error=0:report_signal_unsafe=0:second_deadlock_stack=1:history_size=4"
+      ASAN_OPTIONS: "detect_leaks=0:halt_on_error=1:detect_stack_use_after_return=0"
+      UBSAN_OPTIONS: "print_stacktrace=1:halt_on_error=0"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Toolchain
+        shell: bash
+        run: |
+          swift --version
+          ls /usr/bin/llvm-symbolizer* 2>/dev/null; command -v llvm-symbolizer || echo "no llvm-symbolizer on PATH"
+          nproc
+      - name: Build with --sanitize=${{ matrix.san }}
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift build --build-tests --sanitize=${{ matrix.san }} --scratch-path .build-${{ matrix.san }} 2>&1 | grep -v "^\[" | tail -60
+      - name: Every test class under ${{ matrix.san }} (DeepStress per test), reports with test names
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          san=${{ matrix.san }}
+          sym=$(command -v llvm-symbolizer || ls /usr/bin/llvm-symbolizer* 2>/dev/null | head -1)
+          if [ -n "$sym" ]; then
+            export TSAN_OPTIONS="$TSAN_OPTIONS:external_symbolizer_path=$sym"
+            export ASAN_OPTIONS="$ASAN_OPTIONS:external_symbolizer_path=$sym"
+            export UBSAN_OPTIONS="$UBSAN_OPTIONS:external_symbolizer_path=$sym"
+          fi
+          : > ../sum.txt; : > ../reports.txt
+          targets=()
+          for f in Tests/AMCoreTests/*.swift; do
+            base=$(basename "$f")
+            for t in $(sed -n -E 's/^(final )?class ([A-Za-z0-9_]+): XCTestCase.*/\2/p' "$f"); do
+              case "$base" in
+                DeepStress*)
+                  for m in $(awk -v c="$t" '$0 ~ "class " c ":" {on=1; next} /^(final )?class / {on=0} on && match($0, /func (test[A-Za-z0-9_]+)/) {print substr($0, RSTART+5, RLENGTH-5)}' "$f"); do
+                    targets+=("AMCoreTests.$t/$m")
+                  done ;;
+                *) targets+=("AMCoreTests.$t/") ;;
+              esac
+            done
+          done
+          echo "targets: ${#targets[@]}"
+          for tg in "${targets[@]}"; do
+            start=$(date +%s)
+            case "$tg" in *DeepStress*) lim=900 ;; *) lim=1500 ;; esac
+            timeout $lim swift test --skip-build --sanitize=$san --scratch-path .build-$san --filter "$tg" > ../one.txt 2>&1
+            code=$?
+            secs=$(( $(date +%s) - start ))
+            n=$(grep -cE "WARNING: ThreadSanitizer|ERROR: AddressSanitizer|runtime error:|ERROR: LeakSanitizer" ../one.txt)
+            tests=$(grep -cE "^Test Case '.*' started" ../one.txt)
+            if [ $code -eq 124 ]; then st=TIMEOUT; elif [ $code -ne 0 ]; then st="FAIL(exit $code)"; else st=PASS; fi
+            echo "$st $tg tests=$tests reports=$n ${secs}s" | tee -a ../sum.txt
+            if [ $code -ne 0 ] && [ $code -ne 124 ]; then
+              grep -E "error:|Fatal|fatal error|signal|Crash" ../one.txt | grep -v "WARNING: ThreadSanitizer" | cut -c1-600 | head -12
+            fi
+            if [ $code -eq 124 ]; then grep -E "^Test Case '.*' started" ../one.txt | tail -1 | sed 's/^/  last started: /'; fi
+            grep -E "^DEEP " ../one.txt | cut -c1-400 | head -12
+            if [ "$n" -gt 0 ]; then
+              awk -v tg="$tg" '
+                /^Test Case .* started/ { cur=$0; sub(/^Test Case \x27/, "", cur); sub(/\x27 started.*/, "", cur) }
+                /WARNING: ThreadSanitizer|ERROR: AddressSanitizer|runtime error:|ERROR: LeakSanitizer/ {
+                  k++; if (k <= 8) { print "==== REPORT " k " in " (cur == "" ? tg : cur); left=70 } }
+                left > 0 { print; left--; if ($0 ~ /^SUMMARY: /) left=0 }
+              ' ../one.txt | swift demangle --simplified | cut -c1-400 | tee -a ../reports.txt
+            fi
+          done
+          echo "==== SUMMARY for $san"
+          cat ../sum.txt | grep -v "^PASS .* reports=0 " | head -80
+          echo "classes/tests run: $(wc -l < ../sum.txt), with reports: $(grep -vc ' reports=0 ' ../sum.txt), fail: $(grep -c '^FAIL' ../sum.txt), timeout: $(grep -c '^TIMEOUT' ../sum.txt)"
+          echo "==== distinct report headlines"
+          grep -E "WARNING: ThreadSanitizer|ERROR: AddressSanitizer|runtime error:|^SUMMARY: " ../reports.txt | sed 's/(pid=[0-9]*)//; s/ #[0-9]* / /' | sort | uniq -c | sort -rn | head -40
