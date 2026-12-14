@@ -15,14 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  core:
+  live:
+    # No container: the Swift image has no curl.
     runs-on: ubuntu-24.04
-    container: swift:6.4.3-noble
-    timeout-minutes: 60
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - name: Live files (data.js, piece 4's card picture)
         shell: bash
         run: |
@@ -32,9 +30,20 @@ jobs:
             code=$(curl -sS -L -A "artificial-minds-app-bundle" -o "$f" -w "%{http_code} %{content_type}" "$u")
             echo "LIVE $u: $code $(wc -c < "$f") bytes sha256 $(sha256sum "$f" | cut -c1-64)"
           done
-          echo "index gallery hash: $(grep -A4 '"gallery"' Starter/app.json | grep hash)"
+          python3 -c 'import json; g=json.load(open("Starter/app.json"))["gallery"]; print("index gallery:", g["hash"], g["bytes"])'
+          echo "--- tools/gallery-from-site.py on the live data.js (0 changes: the bundled records are the site's)"
+          python3 tools/gallery-from-site.py /tmp/data.js && git status --short Starter
           base64 -w 76 /tmp/11-writing-ink-hands-700.webp | sed 's/^/B64 /'
           echo "B64 END"
+
+  core:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Build
         working-directory: AMCore
         shell: bash
