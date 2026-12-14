@@ -49,12 +49,13 @@ final class OfflineTests: XCTestCase {
         // On the Mac the progress line was not found and the test ended 10 seconds into keeping (run 49393092839:
         // the essay then needed a connection). Keeping has ended when both rows offer Remove.
         let removes = app.buttons.matching(NSPredicate(format: "label == 'Remove'"))
+        let keeps = app.buttons.matching(NSPredicate(format: "label == 'Keep'"))
         for second in 0..<360 {
             if removes.count >= 2 { break }
-            if second % 30 == 0 { print("AM-KEEP \(second) s: Remove \(removes.count), Keep \(keep.count), progress \(progress.exists)") }
+            if second % 30 == 0 { print("AM-KEEP \(second) s: Remove \(removes.count), Keep \(keeps.count), progress \(progress.exists)") }
             sleep(1)
         }
-        print("AM-KEEP ended: Remove \(removes.count), Keep \(keep.count)")
+        print("AM-KEEP ended: Remove \(removes.count), Keep \(keeps.count)")
         #else
         for _ in 0..<360 {
             quiet = progress.exists ? 0 : quiet + 1
