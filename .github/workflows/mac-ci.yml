@@ -88,10 +88,11 @@ jobs:
           kill $WATCH 2>/dev/null; pkill -f "sleep 60" 2>/dev/null || true
           grep -cE "Test Case .*passed" test.log || true
           echo "== last lines of the test log"; tail -40 test.log | cut -c1-300 || true
-          grep -E "AM-SCROLL|AM-CLICKS" test.log | sort | uniq -c | head -20 || true
+          # Each UI test's start with its scrolls and viewer notes, in order, so a list that did not move has a name.
+          grep -E "AM-SCROLL|AM-VIEWER|AM-CLICKS|Test Case .*UITests.*started" test.log | uniq -c | cut -c1-260 | head -400 || true
           awk '/AM-DUMP/{n=400} n>0{print; n--}' test.log | head -6000 || true
           # Why a run fails is often outside any one test (a runner that never launched): keep the result's own summary.
-          xcrun xcresulttool get test-results summary --path "$RESULTS/mac.xcresult" 2>&1 | head -120 || true
+          xcrun xcresulttool get test-results summary --path "$RESULTS/mac.xcresult" 2>&1 | grep -E '"failureText"|"testIdentifierString"' | head -80 || true
           grep -qE "\*\* TEST (EXECUTE )?SUCCEEDED" test.log   # test-without-building says EXECUTE
 
       - name: Release build for the Mac, unsigned (what an App Store archive compiles)

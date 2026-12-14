@@ -483,16 +483,25 @@ final class JourneyTests: XCTestCase {
         sleep(1)
         var presses = 0
         for _ in 0..<2 {
-            let more = app.buttons["More"].firstMatch
-            guard more.waitForExistence(timeout: 3) else { break }
+            // On the Mac the More menu is a pop-up button and its items are menu items (run 49375033539 pressed none).
+            let more = TestDevice.isMac ? app.descendants(matching: .any)["More"].firstMatch : app.buttons["More"].firstMatch
+            guard more.waitForExistence(timeout: 3) else { app.dumpOnMac("no More in the reader"); break }
             more.tap()
-            let larger = app.buttons["Larger"].firstMatch
-            guard larger.waitForExistence(timeout: 3) else { break }
-            larger.tap(); presses += 1
+            let larger = TestDevice.isMac ? app.menuItems["Larger"].firstMatch : app.buttons["Larger"].firstMatch
+            guard larger.waitForExistence(timeout: 3) else { app.dumpOnMac("no Larger in More"); break }
+            if TestDevice.isMac {
+                // A click on a pop-up menu's item waited past its limit in MacTests' M3, so the menu, once seen to
+                // hold Larger, closes with Escape and Command-plus (the View menu's Larger) does the press.
+                app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+                app.typeKey("+", modifierFlags: .command)
+            } else {
+                larger.tap()
+            }
+            presses += 1
             sleep(1)
         }
         shot("28-larger-twice")
-        note("28-larger", "Larger pressed \(presses) times; More still shown: \(app.buttons["More"].firstMatch.exists)")
+        note("28-larger", "Larger pressed \(presses) times; More still shown: \(app.descendants(matching: .any)["More"].firstMatch.exists)")
         XCTAssertEqual(presses, 2, "Larger twice without a scroll")
     }
 

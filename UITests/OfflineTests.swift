@@ -33,9 +33,16 @@ final class OfflineTests: XCTestCase {
         let keep = app.buttons["Keep"]
         XCTAssertTrue(keep.firstMatch.waitForExistence(timeout: 10))
         // Both rows: all essays and experiments, and the gallery's pictures.
+        #if targetEnvironment(macCatalyst)
+        // On the Mac a button in the settings sheet may not count as hittable (run 49375033539 kept nothing), so
+        // each row's Keep is pressed while one shows, twice at most.
+        for _ in 0..<2 where keep.firstMatch.exists { keep.firstMatch.tap(); sleep(2) }
+        let progress = app.descendants(matching: .any)["keep-progress"]
+        #else
         while keep.firstMatch.exists && keep.firstMatch.isHittable { keep.firstMatch.tap(); sleep(1) }
-        // Wait until keeping ends: the progress line has gone for 10 seconds (at most 6 minutes).
         let progress = app.staticTexts["keep-progress"]
+        #endif
+        // Wait until keeping ends: the progress line has gone for 10 seconds (at most 6 minutes).
         var quiet = 0
         for _ in 0..<360 {
             quiet = progress.exists ? 0 : quiet + 1
@@ -43,7 +50,7 @@ final class OfflineTests: XCTestCase {
             sleep(1)
         }
         shot("09-settings-kept")
-        let size = app.staticTexts["kept-size"]
+        let size = app.descendants(matching: .any)["kept-size"]
         let note = XCTAttachment(string: size.exists ? size.label : "no size line")
         note.name = "\(device)-09-kept-size"; note.lifetime = .keepAlways; add(note)
     }

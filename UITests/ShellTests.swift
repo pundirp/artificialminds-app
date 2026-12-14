@@ -236,7 +236,12 @@ final class ShellTests: XCTestCase {
             XCTAssertEqual(before.origin.y, after.origin.y, accuracy: 0.5, "the picture does not move")
             XCTAssertEqual(before.width, after.width, accuracy: 0.5, "the picture does not shrink")
             XCTAssertEqual(before.height, after.height, accuracy: 0.5)
-            if !any("viewer-note").exists { app.dumpOnMac("no viewer-note after About") }
+            if isMac && !any("viewer-note").exists {
+                let parts = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer'")).allElementsBoundByIndex
+                print("AM-VIEWER no note after About: " + parts.map { "\($0.identifier) \($0.elementType.rawValue) \($0.frame)" }.joined(separator: "; "))
+                let texts = app.staticTexts.allElementsBoundByIndex.suffix(12).map { "\($0.label.prefix(60)) \($0.frame)" }
+                print("AM-VIEWER last texts: " + texts.joined(separator: " | "))
+            }
             XCTAssertTrue(any("viewer-note").exists)
             about.tap()
             sleep(1)

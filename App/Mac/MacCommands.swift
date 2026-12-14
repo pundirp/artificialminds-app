@@ -60,7 +60,7 @@ struct MacCommands: Commands {
         // system's Find goes in MacAppDelegate (App/Mac/MacAppDelegate.swift), so Command-F has one item.
         CommandMenu("Go") {                                                     // Draft words.
             ForEach(Array(AppTab.allCases.enumerated()), id: \.element) { i, tab in
-                Button(tab.title) { model.go(tab.route) }
+                Button(tab.title) { choose(tab) }
                     .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: .command)
                     .disabled(!model.isReady)
             }
@@ -76,6 +76,22 @@ struct MacCommands: Commands {
             Button(Words.sendMessage) { model.sendMessage() }
             Button(Words.privacyPolicy) { model.open(AppModel.privacyURL) }
                 .disabled(!model.isReady)
+        }
+    }
+}
+#endif
+
+#if targetEnvironment(macCatalyst)
+extension MacCommands {
+    /// A Go item for the tab already shown, with nothing over it, takes that tab back to its top, as a second tap on
+    /// the iPad's tab does (blind A09). The sidebar sends no second press for the row already chosen, so the Go menu
+    /// and its Command-1 to Command-4 are the Mac's way back to the top.
+    func choose(_ tab: AppTab) {
+        let covered = !model.readerPath.isEmpty || model.presentedExperiment != nil || model.presentedPicture != nil
+        if model.tab == tab && !covered && !model.showSearch && !model.showSettings {
+            model.backToTop = BackToTop(tab: tab, count: model.backToTop.count + 1)
+        } else {
+            model.go(tab.route)
         }
     }
 }
