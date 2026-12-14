@@ -3,6 +3,10 @@ import SwiftUI
 import ImageIO
 import AMCore
 
+/// On the Mac (Catalyst) another of Apple's frameworks also has a type named Picture, so the plain name was ambiguous
+/// there (Mac CI run 49212361665). This file is in both the app and the widget, so the name means AMCore's in both.
+typealias Picture = AMCore.Picture
+
 // Today's picture: the entry, what the widget reads and the view. Shared by the widget and, for its screenshots in
 // the UI tests, the app (`-uiTestingWidgets`), so the pictures CI takes are of this very code.
 

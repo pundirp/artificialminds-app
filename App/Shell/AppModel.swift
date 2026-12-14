@@ -504,8 +504,11 @@ final class AppModel {
         textStep = min(2.0, max(1.0, ((textStep * 20).rounded() + Double(steps)) / 20))
     }
     func resetTextStep() { textStep = 1.0 }
-    var canMakeTextLarger: Bool { textStep < 2.0 - 0.001 }
-    var canMakeTextSmaller: Bool { textStep > 1.0 + 0.001 }
+    /// While a picture is open, Command-plus, minus and 0 zoom the picture (the viewer's keys), so the View menu's
+    /// text-size items step aside then, and the two never fight over the same keys on the Mac.
+    var pictureOpen: Bool { presentedPicture != nil || readerPicture != nil }
+    var canMakeTextLarger: Bool { !pictureOpen && textStep < 2.0 - 0.001 }
+    var canMakeTextSmaller: Bool { !pictureOpen && textStep > 1.0 + 0.001 }
 
     func piece(_ id: String) -> Piece? { index?.pieces.first { $0.id == id } }
 

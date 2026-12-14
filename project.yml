@@ -163,6 +163,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.app.uitests
         TEST_TARGET_NAME: ArtificialMinds
+        GENERATE_INFOPLIST_FILE: YES          # a signed (ad-hoc) Mac test runner needs an Info.plist; the base says NO
         TARGETED_DEVICE_FAMILY: "1,2,6"
         SUPPORTS_MACCATALYST: YES
         SWIFT_VERSION: "5.0"
