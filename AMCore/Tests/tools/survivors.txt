@@ -1,0 +1,106 @@
+# Mutants that survived run 49212734575 (651 mutants, main e4c40d9), with a verdict: a = equivalent or no
+# behaviour a user can see, b = a missing test (DeepMutationTests.swift kills the ones it covers).
+Index/IndexDecoder.swift:29:46:LCR:c65fc0	a equivalent
+Index/IndexDecoder.swift:193:32:ROR:b4bdc4	b zero bytes
+Index/IndexDecoder.swift:193:35:CONST:5bc168	b zero bytes
+Links/LinkRouter.swift:63:56:LCR:5c2777	a equivalent
+Links/LinkRouter.swift:64:12:LCR:5c2777	b moved same page
+Links/LinkRouter.swift:82:69:BOOL:7706d9	a equivalent
+Links/LinkRouter.swift:140:55:ROR:280427	b gallery fallback
+Links/SiteURL.swift:23:83:BOOL:7706d9	a equivalent
+Links/SiteURL.swift:29:11:IFF:5b08bb	b bare host
+Links/SiteURL.swift:35:94:BOOL:7706d9	a equivalent
+Links/SiteURL.swift:50:82:BOOL:7706d9	a equivalent
+Links/SiteURL.swift:78:8:DEL:98453b	a equivalent
+Links/SiteURL.swift:81:50:CONST:84adf5	b end escape
+Links/SiteURL.swift:81:50:CONST:d4f521	b end escape
+Links/SiteURL.swift:81:52:ROR:a4e96a	b end escape
+Lists/Lists.swift:57:94:ROR:a4e96a	a equivalent
+Lists/Lists.swift:102:27:ROR:280427	b orphan experiments
+Lists/Lists.swift:102:79:ROR:280427	a equivalent
+Lists/Lists.swift:126:28:ROR:2bb586	a equivalent
+Lists/Lists.swift:135:73:ROR:2bb586	a equivalent
+Lists/Lists.swift:135:75:CONST:cc3a84	a equivalent
+Lists/Lists.swift:142:28:ROR:2bb586	a equivalent
+Lists/Lists.swift:143:15:IFF:e48435	a equivalent
+Lists/Lists.swift:143:27:LCR:5c2777	a equivalent
+Lists/Lists.swift:143:32:ROR:a4e96a	a equivalent
+Lists/Lists.swift:143:65:MINMAX:6e4245	a equivalent
+Lists/Lists.swift:153:26:LCR:c65fc0	a equivalent
+Lists/Lists.swift:153:31:ROR:2bb586	a equivalent
+Place/ReadingPlace.swift:27:67:BOOL:673b47	b inBack default
+Place/ReadingPlace.swift:51:15:IFF:7cebb6	a equivalent
+Place/ReadingPlace.swift:51:25:ROR:b4bdc4	a equivalent
+Place/ReadingPlace.swift:108:54:CONST:235b29	a equivalent
+Place/ReadingPlace.swift:108:59:CONST:18881d	a equivalent
+Place/ReadingPlace.swift:129:59:ROR:2bb586	a equivalent
+Place/ReadingPlace.swift:131:93:BOOL:7706d9	b unknown kind
+Place/ReadingPlace.swift:145:64:ROR:2bb586	a equivalent
+Search/SearchEngine.swift:176:26:IFF:a97a61	b search: sentence with own anchor and no link words (no parity vector)
+Search/SearchEngine.swift:438:90:ROR:a4e96a	a equivalent
+Search/SearchEngine.swift:485:8:DEL:59ab18	b search: lock (needs TSan)
+Search/SearchEngine.swift:489:8:DEL:59ab18	b search: lock (needs TSan)
+Search/SearchEngine.swift:635:27:ROR:2bb586	a equivalent
+Search/SearchEngine.swift:734:39:ROR:a4e96a	a equivalent
+Search/SearchEngine.swift:835:19:ROR:2bb586	a equivalent
+Search/SearchEngine.swift:934:59:BOOL:673b47	a equivalent
+Store/FileStore.swift:17:71:BOOL:7706d9	a equivalent
+Store/FileStore.swift:18:68:BOOL:7706d9	a equivalent
+Store/FileStore.swift:27:8:DEL:68d5d9	b backup (Apple only)
+Store/FileStore.swift:52:11:IFF:d3dad9	a equivalent
+Store/FileStore.swift:62:12:DEL:65b0fb	b race tmp cleanup (untested, low)
+Store/FileStore.swift:63:15:IFF:d4070e	b disk-full via put
+Store/FileStore.swift:63:15:IFN:ddd7cb	b disk-full via put
+Store/FileStore.swift:66:8:DEL:68d5d9	b backup (Apple only)
+Store/FileStore.swift:98:33:BOOL:7706d9	b backup (Apple only)
+Store/FileStore.swift:98:8:DEL:906472	b backup (Apple only)
+Store/FileStore.swift:99:8:DEL:223b57	b backup (Apple only)
+Store/FileStore.swift:105:11:IFF:26c82d	b disk-full
+Store/FileStore.swift:105:11:IFN:59f78b	b disk-full
+Store/FileStore.swift:105:21:ROR:280427	b disk-full
+Store/FileStore.swift:105:43:LCR:c65fc0	b disk-full
+Store/FileStore.swift:105:54:ROR:280427	b disk-full
+Store/FileStore.swift:105:93:BOOL:7706d9	b disk-full
+Store/FileStore.swift:106:11:IFF:b870f1	b disk-full
+Store/FileStore.swift:106:11:IFN:c32c49	b disk-full
+Store/FileStore.swift:106:21:ROR:280427	b disk-full
+Store/FileStore.swift:106:43:LCR:c65fc0	b disk-full
+Store/FileStore.swift:106:54:ROR:280427	b disk-full
+Store/FileStore.swift:106:78:BOOL:7706d9	b disk-full
+Store/FileStore.swift:108:15:BOOL:673b47	b disk-full
+Store/OfflinePolicy.swift:46:12:DEL:08a3ad	a equivalent
+Store/OfflinePolicy.swift:47:12:DEL:6433b3	b newest image
+Store/OfflinePolicy.swift:69:62:ROR:2bb586	a equivalent
+Store/OfflinePolicy.swift:114:116:CONST:5bc168	a equivalent
+Store/OfflinePolicy.swift:115:46:ROR:2bb586	a equivalent
+Store/OfflinePolicy.swift:123:60:LCR:c65fc0	b size rule
+Store/OfflinePolicy.swift:123:72:ROR:280427	b size rule
+Store/OfflinePolicy.swift:123:82:LCR:5c2777	b size rule
+Store/OfflinePolicy.swift:123:93:ROR:280427	b size rule
+Store/OfflinePolicy.swift:124:29:ROR:280427	b size rule
+Store/OfflinePolicy.swift:124:57:NEG:45377d	b size rule
+Store/OfflinePolicy.swift:125:11:IFF:01cc12	b size rule
+Store/OfflinePolicy.swift:133:58:CONST:5bc168	a equivalent
+Store/OfflinePolicy.swift:134:51:ROR:2bb586	a equivalent
+Store/OfflinePolicy.swift:134:53:CONST:5bc168	a equivalent
+Store/OfflinePolicy.swift:148:65:CONST:5bc168	a equivalent
+Sync/Fetcher.swift:90:17:ROR:2bb586	a equivalent
+Sync/Fetcher.swift:171:19:IFF:ffe4b7	b css learning
+Sync/Fetcher.swift:171:19:IFN:250dee	b css learning
+Sync/Fetcher.swift:171:24:ROR:280427	b css learning
+Sync/Fetcher.swift:185:65:ROR:a4e96a	a equivalent
+Sync/IndexSync.swift:11:33:BOOL:673b47	a equivalent
+Sync/IndexSync.swift:62:42:BOOL:673b47	a equivalent
+Sync/IndexSync.swift:68:8:DEL:e5814a	b folder
+Sync/IndexSync.swift:68:90:BOOL:7706d9	b folder
+Sync/IndexSync.swift:81:25:DEL:fda827	a equivalent
+Sync/IndexSync.swift:90:109:ROR:b4bdc4	b same moment
+Sync/IndexSync.swift:94:8:DEL:02977a	b throttle persisted
+Sync/IndexSync.swift:107:36:DEL:02977a	a equivalent
+Sync/IndexSync.swift:117:83:NEG:45377d	a equivalent
+Sync/IndexSync.swift:118:74:DEL:02977a	b etag persisted
+Sync/IndexSync.swift:127:8:DEL:556176	a equivalent
+Sync/IndexSync.swift:128:8:DEL:02977a	b etag persisted
+Today/TodaysPicture.swift:49:21:MINMAX:6e4245	b two retired
+Today/TodaysPicture.swift:92:21:ROR:b4bdc4	a equivalent
+Today/TodaysPicture.swift:111:16:ROR:2bb586	a equivalent

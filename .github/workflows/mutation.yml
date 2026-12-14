@@ -17,7 +17,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The full run (651 mutants, about 55 minutes in 8 shards): only when the commit message says [mutate].
   mutate:
+    if: contains(github.event.head_commit.message, '[mutate]')
     runs-on: ubuntu-24.04
     container: swift:6.4.3-noble
     timeout-minutes: 200
@@ -94,3 +96,55 @@ jobs:
           done < ../all.txt
           echo "SUMMARY shard $SHARD: $(grep -c ' KILLED' ../res.txt) killed (phase 1 or 2), $(grep -c ' TIMEOUT ' ../res.txt) timeout, $(grep -c ' SURVIVED ' ../res.txt) survived, $(grep -c ' BUILD-FAIL ' ../res.txt) build-fail, $(grep -c ' NOT-RUN ' ../res.txt) not run"
           grep " SURVIVED " ../res.txt
+
+  # Every survivor of the full run (Tests/tools/survivors.txt) against the DeepMutation tests alone: they pass on the
+  # code as it is, and each mutant they were written for now fails them ("NOW-KILLED").
+  verify:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Python
+        shell: bash
+        run: command -v python3 || (apt-get update -qq && apt-get install -y -qq python3 > /dev/null)
+      - name: DeepMutation tests on the code as it is
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          swift build --build-tests > ../bb.txt 2>&1; echo "build exit $?"; grep -E "error" ../bb.txt | head -20
+          swift test --skip-build --filter "AMCoreTests\.DeepMutation" > ../base.txt 2>&1
+          code=$?
+          grep -E "Test Case .* (passed|failed|skipped)|error:|DEEP " ../base.txt | sed 's/^/  /' | cut -c1-300
+          echo "BASELINE exit $code"
+          exit $code
+      - name: Survivors against the new tests
+        working-directory: AMCore
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set +e
+          i=0
+          grep -v '^#' Tests/tools/survivors.txt > ../surv.txt
+          while IFS=$'\t' read -r id verdict; do
+            i=$((i + 1))
+            [ $(( (i - 1) % 4 )) -eq "$SHARD" ] || continue
+            file=$(echo "$id" | cut -d: -f1)
+            cp "Sources/AMCore/$file" ../orig.swift
+            python3 Tests/tools/mutate.py apply "$id"
+            if ! timeout 900 swift build --build-tests > ../build.txt 2>&1; then status=BUILD-FAIL
+            else
+              timeout 300 swift test --skip-build --filter "AMCoreTests\.DeepMutation" > ../t.txt 2>&1
+              c=$?
+              if [ $c -eq 0 ]; then status=STILL-ALIVE; elif [ $c -eq 124 ]; then status=NOW-KILLED-TIMEOUT; else status=NOW-KILLED; fi
+            fi
+            cp ../orig.swift "Sources/AMCore/$file"
+            echo "VERIFY $status $id ($verdict)"
+            if [ "$status" = NOW-KILLED ]; then grep -E "error: " ../t.txt | head -1 | sed 's/^.*error: /    by: /' | cut -c1-200; fi
+          done < ../surv.txt
