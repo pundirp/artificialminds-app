@@ -1085,6 +1085,42 @@ final class DeepCardMotionTests: XCTestCase {
         XCTAssertLessThan(jump, 2 * replay + 0.001, "one frame after a day's jump replays the whole gap")
     }
 
+    /// SAN-4: after the clock jumps (hours in the background with card 3 or 5 open), the next frame starts a fresh
+    /// run on a whole 30 s of the clock instead of replaying the gap: the same frame whichever caller drew before,
+    /// frames after it carry on from it, and a clock that is not finite draws nothing and returns.
+    func testAJumpRestartsTheRunAndEveryCallerAgrees() {
+        for jump in [3_600.0, 86_400.0, 3e7] {
+            _ = CardKeys.latticeLevels(-1e9); _ = CardKeys.latticeLevels(10)
+            let viaCard = CardKeys.latticeLevels(10 + jump)
+            XCTAssertEqual(CardKeys.latticeCheckpoint.load { _ in true }?.origin, 10 + jump - (10 + jump).truncatingRemainder(dividingBy: 30))
+            _ = CardKeys.latticeLevels(-1e9)
+            XCTAssertEqual(CardKeys.latticeLevels(10 + jump), viaCard, "the frame after a \(jump) s jump depends on the clock alone")
+            var t = 10 + jump
+            for _ in 0..<600 {   // then 10 s at 60 frames a second, each carried on from the last: no restart
+                t += 1.0 / 60
+                let l = CardKeys.latticeLevels(t)
+                XCTAssertTrue(l.allSatisfy { $0 >= 0 && $0 <= 0.8 + 1e-12 })
+            }
+            XCTAssertEqual(CardKeys.latticeCheckpoint.load { _ in true }?.origin, 10 + jump - (10 + jump).truncatingRemainder(dividingBy: 30))
+            XCTAssertEqual(CardKeys.latticeLevels(t).filter { $0 > 0.05 }.count > 0, true, "cards still flash after the jump")
+
+            _ = CardKeys.rootDots(-1e9, w: 390, h: 260); _ = CardKeys.rootDots(10, w: 390, h: 260)
+            let roots = CardKeys.rootDots(10 + jump, w: 390, h: 260)
+            _ = CardKeys.rootDots(-1e9, w: 390, h: 260)
+            XCTAssertEqual(CardKeys.rootDots(10 + jump, w: 390, h: 260), roots)
+            XCTAssertNotEqual(CardKeys.rootCheckpoint.load { _ in true }?.origin, 0)
+        }
+        // Before any jump, frames equal the run from the opening (origin 0), as the checkpoint tests check in full.
+        _ = CardKeys.latticeLevels(-1e9)
+        for k in 0..<200 { _ = CardKeys.latticeLevels(Double(k) * 0.55) }
+        XCTAssertEqual(CardKeys.latticeCheckpoint.load { _ in true }?.origin, 0)
+        // Not finite: nothing drawn, and the call returns (an infinite clock used to step for ever).
+        XCTAssertEqual(CardKeys.latticeLevels(.infinity), Array(repeating: 0, count: CardKeys.latticeCards.count))
+        XCTAssertEqual(CardKeys.latticeLevels(-.infinity), Array(repeating: 0, count: CardKeys.latticeCards.count))
+        XCTAssertEqual(CardKeys.rootDots(.infinity, w: 390, h: 260), [])
+        XCTAssertEqual(CardKeys.rootDots(.nan, w: 390, h: 260), [])
+    }
+
     /// Card 8's wind under any frame rhythm the app gives it (0 to 0.25 s, the app's clamp): finite, bounded, a frame
     /// of no time changes nothing, and two winds fed alike stay alike.
     func testGustUnderAnyFrameRhythm() {
