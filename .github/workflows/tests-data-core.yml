@@ -1,0 +1,86 @@
+# fix/hunt-tests-data only (delete before merging): AMCore on Linux after the data changes, the live files this fix
+# needs (the site is reachable from a GitHub runner, not from the fixer's machine), and the new data tests on the
+# base's data (they must fail there).
+name: tests-data core (Linux)
+
+on:
+  push:
+    branches: [fix/hunt-tests-data]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-data-core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Live files (data.js, piece 4's card picture)
+        shell: bash
+        run: |
+          set +e
+          for u in https://artificial-minds.org/stillpoint/data.js https://artificial-minds.org/img/home/11-writing-ink-hands-700.webp; do
+            f="/tmp/$(basename "$u")"
+            code=$(curl -sS -L -A "artificial-minds-app-bundle" -o "$f" -w "%{http_code} %{content_type}" "$u")
+            echo "LIVE $u: $code $(wc -c < "$f") bytes sha256 $(sha256sum "$f" | cut -c1-64)"
+          done
+          echo "index gallery hash: $(grep -A4 '"gallery"' Starter/app.json | grep hash)"
+          base64 -w 76 /tmp/11-writing-ink-hands-700.webp | sed 's/^/B64 /'
+          echo "B64 END"
+      - name: Build
+        working-directory: AMCore
+        shell: bash
+        run: swift build --build-tests 2>&1 | grep -v "^\[" | tail -40
+      - name: Every AMCore test but the deep ones
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          deep=$(cat Tests/AMCoreTests/Deep*.swift 2>/dev/null | sed -n 's/^final class \([A-Za-z0-9_]*\):.*/\1/p' | paste -sd'|')
+          swift test --skip-build --parallel --skip "$deep" > ../existing.txt 2>&1
+          code=$?
+          grep -E "error:|failed|Fatal|signal" ../existing.txt | cut -c1-700 | tail -60
+          grep -cE "^\[[0-9]+/[0-9]+\] Testing" ../existing.txt | sed 's/^/tests run: /'
+          tail -5 ../existing.txt | cut -c1-500
+          swift test --skip-build --filter BundledDataTests 2>&1 | grep -E "Test Case|error:" | cut -c1-600
+          exit $code
+      - name: Deep tests, one at a time with a time limit
+        if: always()
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          : > ../new.txt
+          for f in Tests/AMCoreTests/Deep*.swift; do
+            [ -e "$f" ] || continue
+            for t in $(sed -n 's/^final class \([A-Za-z0-9_]*\):.*/\1/p' "$f"); do
+              for m in $(awk -v c="$t" '$0 ~ "final class " c ":" {on=1; next} /^final class / {on=0} on && match($0, /func (test[A-Za-z0-9_]+)/) {print substr($0, RSTART+5, RLENGTH-5)}' "$f"); do
+                start=$(date +%s)
+                timeout 300 swift test --skip-build --filter "AMCoreTests.$t/$m" > ../one.txt 2>&1
+                code=$?
+                secs=$(( $(date +%s) - start ))
+                if [ $code -eq 124 ]; then echo "TIMEOUT $t.$m after ${secs}s" | tee -a ../new.txt
+                elif [ $code -ne 0 ]; then echo "FAIL $t.$m (${secs}s, exit $code)" | tee -a ../new.txt; grep -E "error:|Fatal|fatal|signal|Crash|crash" ../one.txt | cut -c1-900 | head -25 | tee -a ../new.txt
+                else echo "PASS $t.$m (${secs}s)" | tee -a ../new.txt; fi
+              done
+            done
+          done
+          echo "summary: $(grep -c '^PASS' ../new.txt) pass, $(grep -c '^FAIL' ../new.txt) fail, $(grep -c '^TIMEOUT' ../new.txt) timeout"
+      - name: The new data tests on the data before this fix (must fail)
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          git config --global --add safe.directory "$PWD"
+          git checkout fb45311 -- Starter/app.json Starter/gallery-marks.json Starter/files/manifest.json
+          git checkout e4c40d9 -- Pages/manifest.json
+          cd AMCore && swift test --skip-build --filter BundledDataTests 2>&1 | grep -E "Test Case|error:" | cut -c1-900 | head -40
+          cd .. && git checkout HEAD -- Starter Pages
