@@ -61,16 +61,32 @@ jobs:
           ls "$DERIVED/Build/Products" "$DERIVED/Build/Products/Debug-maccatalyst"
           for x in "$DERIVED"/Build/Products/*.xctestrun; do echo "== $x"; plutil -p "$x" | grep -E "BlueprintName|IsUITestBundle|TestHostPath|UITargetAppPath|ProductModuleName" || true; done
 
+      - name: Free disk space (run 49337083565 ran out of disk 47 minutes into the tests)
+        run: |
+          df -h / | tail -1
+          # The Mac tests need no simulators, and the iOS step below only compiles for the simulator SDK.
+          xcrun simctl runtime delete all 2>/dev/null || true
+          rm -rf ~/Library/Developer/CoreSimulator/Caches ~/Library/Developer/Xcode/iOS\ DeviceSupport 2>/dev/null || true
+          df -h / | tail -1
+          xcodebuild -help 2>&1 | grep -iE "diagnos|attach|record|screen" || true
+
       - name: Test (AMCore and the UI journeys on the Mac)
         timeout-minutes: 60
         env:
           TEST_RUNNER_AM_DEVICE: mac
         run: |
           set -o pipefail
-          xcodebuild test-without-building -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 420 \
+          EXTRA=""
+          if xcodebuild -help 2>&1 | grep -q -- "-collect-test-diagnostics"; then EXTRA="-collect-test-diagnostics never"; fi
+          # Watch the disk while the tests run, to see what fills it.
+          ( while true; do echo "$(date +%H:%M) $(df -h / | tail -1 | awk '{print $4}') free; $(du -sh "$RESULTS" ~/Library/Containers/org.artificial-minds.app ~/Library/Logs ~/Library/Developer/Xcode/DerivedData /private/var/folders 2>/dev/null | awk '{printf "%s %s; ", $1, $2}')"; FREE=$(df -k / | tail -1 | awk '{print $4}'); if [ "$FREE" -lt 5000000 ]; then echo "low disk, biggest folders:"; sudo du -xk -d 4 / 2>/dev/null | sort -n | tail -25; fi; sleep 120; done ) > disk.log 2>&1 &
+          WATCH=$!
+          xcodebuild test-without-building $EXTRA -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 420 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/mac.xcresult" 2>&1 | tee test.log | grep -E "Test Case .*(failed|skipped)|UITests.*passed|error|Error|Failed|failed to|Unable|crash|Restarting|\*\* TEST" || true
+          kill $WATCH 2>/dev/null || true
+          echo "== disk during the tests"; cat disk.log || true
           grep -cE "Test Case .*passed" test.log || true
           echo "== last lines of the test log"; tail -40 test.log | cut -c1-300 || true
           grep -E "AM-SCROLL|AM-CLICKS" test.log | sort | uniq -c | head -20 || true
