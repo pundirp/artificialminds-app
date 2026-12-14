@@ -1,0 +1,181 @@
+# ui-matrix hunt (branch tests/hunt-ui-matrix only): the app's UI tests on devices and settings ci.yml does not cover.
+# One build for testing, then one job per cell running test-without-building on its own simulator: the new
+# UITests/HuntDeviceTests first, then the existing UI tests that assert something (the long screenshot-only ones are
+# skipped to keep each job under 45 minutes). Each cell prints a PASS/FAIL table into its log and the run's summary.
+name: Hunt UI matrix
+
+on:
+  push:
+    branches: [tests/hunt-ui-matrix]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: hunt-ui-matrix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build for testing
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode and runtimes
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          xcrun simctl list runtimes
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          id="$(python3 .github/hunt/sim.py newest 'iPhone 17' 'iPhone 18 Pro')"
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$id" -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|\*\* (TEST )?BUILD" || true
+          grep -q "\*\* TEST BUILD SUCCEEDED" build.log || { grep -B2 -A8 "error:" build.log | head -80; exit 1; }
+          ls DerivedData/Build/Products
+          tar -C DerivedData/Build -czf products.tgz Products
+          ls -l products.tgz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hunt-products
+          path: products.tgz
+          retention-days: 1
+
+  cell:
+    name: ${{ matrix.cell }}
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - cell: se-ax5
+            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            runtime: newest
+            family: iphone
+            size: accessibility-extra-extra-extra-large
+            args: "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL"
+          - cell: ipad-air11-landscape
+            devices: "'iPad Air 11-inch (M4)' 'iPad (A16)'"
+            runtime: newest
+            family: ipad
+            orientation: landscape
+          - cell: se-ios27.0-de-24h
+            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            runtime: oldest
+            family: iphone
+            locale: de_DE
+          - cell: iphone17e-rtl
+            devices: "'iPhone 17e' 'iPhone 17'"
+            runtime: newest
+            family: iphone
+            rtl: "yes"
+            args: "-AppleTextDirection YES -NSForceRightToLeftWritingDirection YES"
+          - cell: ipad-mini-ios27.0
+            devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
+            runtime: oldest
+            family: ipad
+          - cell: se-landscape
+            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            runtime: newest
+            family: iphone
+            orientation: landscape
+          - cell: iphone17-dark
+            devices: "'iPhone 17' 'iPhone 18 Pro'"
+            runtime: newest
+            family: iphone
+            appearance: dark
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+      - name: Fetch the build
+        run: |
+          aid="$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[] | select(.name=="hunt-products") | .id' | head -1)"
+          echo "artifact $aid"
+          gh api "repos/${{ github.repository }}/actions/artifacts/$aid/zip" > products.zip
+          unzip -q products.zip || mv products.zip products.tgz
+          mkdir -p DerivedData/Build
+          tar -C DerivedData/Build -xzf products.tgz
+          ls DerivedData/Build/Products
+      - name: Simulator for this cell
+        id: sim
+        run: |
+          id="$(python3 .github/hunt/sim.py ${{ matrix.runtime }} ${{ matrix.devices }})"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$id" || true
+          xcrun simctl bootstatus "$id" -b
+          S="xcrun simctl spawn $id"
+          $S defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          $S defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          reboot=no
+          if [ -n "${{ matrix.locale }}" ]; then
+            $S defaults write -g AppleLanguages -array de-DE en
+            $S defaults write -g AppleLocale -string "${{ matrix.locale }}"
+            $S defaults write -g AppleICUForce24HourTime -bool true
+            reboot=yes
+          fi
+          if [ "${{ matrix.rtl }}" = yes ]; then
+            $S defaults write -g AppleTextDirection -bool true
+            $S defaults write -g NSForceRightToLeftWritingDirection -bool true
+            reboot=yes
+          fi
+          if [ $reboot = yes ]; then
+            xcrun simctl shutdown "$id"; xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+          fi
+          [ -n "${{ matrix.size }}" ] && xcrun simctl ui "$id" content_size "${{ matrix.size }}"
+          [ -n "${{ matrix.appearance }}" ] && xcrun simctl ui "$id" appearance "${{ matrix.appearance }}"
+          echo "content size: $(xcrun simctl ui "$id" content_size)  appearance: $(xcrun simctl ui "$id" appearance)"
+          $S defaults read -g AppleLocale || true
+          $S defaults read -g AppleLanguages || true
+          $S defaults read -g NSForceRightToLeftWritingDirection || true
+          xcrun simctl list devices | grep "$id"
+      - name: Test
+        timeout-minutes: 37
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.family }}
+          TEST_RUNNER_HUNT_CELL: ${{ matrix.cell }}
+          TEST_RUNNER_HUNT_ORIENTATION: ${{ matrix.orientation }}
+          TEST_RUNNER_HUNT_ARGS: ${{ matrix.args }}
+        run: |
+          set -o pipefail
+          RUN="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
+          echo "xctestrun: $RUN"
+          U=ArtificialMindsUITests
+          SKIP=""
+          for t in JourneyTests/testCardMotions JourneyTests/testHome JourneyTests/testHomeCardAfterCard JourneyTests/testReader \
+                   JourneyTests/testFirstPaintTimes JourneyTests/testTopOfPages JourneyTests/testReaderAtAX3 \
+                   JourneyTests/testReaderSlow JourneyTests/testReaderFailed JourneyTests/testDuoPostures \
+                   WidgetAndSpotlightTests/testSpotlight ShellTests/testB16LargeTextHome ShellTests/testC11SaveToPhotos \
+                   ShellTests/testA20KeepStatesAgree; do SKIP="$SKIP -skip-testing:$U/$t"; done
+          xcodebuild test-without-building -xctestrun "$RUN" \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -only-testing:$U $SKIP \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 300 \
+            -resultBundlePath "results-${{ matrix.cell }}.xcresult" 2>&1 | tee test.log
+      - name: PASS/FAIL table
+        if: always()
+        run: |
+          [ -f test.log ] || { echo "no test log"; exit 0; }
+          python3 .github/hunt/table.py "${{ matrix.cell }}" test.log | tee table.md
+          cat table.md >> "$GITHUB_STEP_SUMMARY"
+          r="results-${{ matrix.cell }}.xcresult"
+          if [ -d "$r" ]; then
+            echo "--- xcresult summary"
+            xcrun xcresulttool get test-results summary --path "$r" 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({k:d.get(k) for k in ("result","totalTestCount","passedTests","failedTests","skippedTests","devicesAndConfigurations")}, indent=1)); [print("FAILURE", f.get("testIdentifierString"), "|", (f.get("failureText") or "")[:300]) for f in d.get("testFailures", [])]' || true
+          fi

@@ -1,0 +1,433 @@
+import XCTest
+import UIKit
+
+/// The ui-matrix hunt (branch tests/hunt-ui-matrix): checks aimed at what breaks from one device or setting to another.
+/// The workflow .github/workflows/hunt-ui-matrix.yml runs them on each cell (smallest iPhone at AX5, iPads, landscape,
+/// the oldest runtime, dark mode, right-to-left, a German region with 24-hour time) before the existing UI tests.
+///
+/// Settings come from the test runner's environment (TEST_RUNNER_HUNT_* in the workflow):
+///   HUNT_CELL         the cell's name, printed on every line
+///   HUNT_ORIENTATION  "landscape" to run turned (left as it is at the end, so the next classes run turned too)
+///   HUNT_ARGS         extra launch arguments, space separated
+/// Every finding is printed as a line starting "HUNT[" so the workflow can grep it from the log.
+final class HuntDeviceTests: XCTestCase {
+    var app: XCUIApplication!
+
+    private var env: [String: String] { ProcessInfo.processInfo.environment }
+    private var cell: String { env["HUNT_CELL"].flatMap { $0.isEmpty ? nil : $0 } ?? "local" }
+    private var landscape: Bool { env["HUNT_ORIENTATION"] == "landscape" }
+    private var extraArgs: [String] { (env["HUNT_ARGS"] ?? "").split(separator: " ").map(String.init) }
+    private var homeOrientation: UIDeviceOrientation { landscape ? .landscapeLeft : .portrait }
+
+    override func setUp() {
+        continueAfterFailure = true
+        XCUIDevice.shared.orientation = homeOrientation
+        app = XCUIApplication()
+        app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES"] + extraArgs
+        say("device \(env["SIMULATOR_DEVICE_NAME"] ?? "?") runtime \(env["SIMULATOR_RUNTIME_VERSION"] ?? "?") args \(extraArgs)")
+    }
+
+    override func tearDown() {
+        XCUIDevice.shared.orientation = homeOrientation
+        super.tearDown()
+    }
+
+    // MARK: Helpers
+
+    private func say(_ text: String) {
+        let line = "HUNT[\(cell)] \(name): \(text)"
+        print(line)
+        XCTContext.runActivity(named: line) { _ in }
+    }
+
+    private func fail(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        say("FAIL " + text)
+        XCTFail(text, file: file, line: line)
+    }
+
+    private func check(_ ok: Bool, _ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        if !ok { fail(text, file: file, line: line) }
+    }
+
+    private func tab(_ name: String) -> XCUIElement {
+        let inBar = app.tabBars.buttons[name]
+        return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
+    }
+
+    private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func button(containing text: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    private func launch(_ extra: [String] = []) {
+        app.launchArguments += extra
+        app.launch()
+        check(tab("Home").waitForExistence(timeout: 45), "the Home tab appears after launch")
+    }
+
+    private var window: CGRect { app.windows.firstMatch.frame }
+
+    /// Swipes up until the element is hittable, at most `swipes` times.
+    @discardableResult
+    private func reach(_ e: XCUIElement, swipes: Int = 10) -> Bool {
+        _ = e.waitForExistence(timeout: 8)
+        var i = 0
+        while !(e.exists && e.isHittable) && i < swipes {
+            app.swipeUp(velocity: .slow)
+            i += 1
+        }
+        return e.exists && e.isHittable
+    }
+
+    /// Mean and spread (standard deviation) of the luminance of a picture, 0 to 255, at 96 x 96.
+    private func stats(_ image: UIImage) -> (mean: Double, sd: Double) {
+        let n = 96
+        var px = [UInt8](repeating: 0, count: n * n * 4)
+        let ok: Bool = px.withUnsafeMutableBytes { buf -> Bool in
+            guard let cg = image.cgImage,
+                  let ctx = CGContext(data: buf.baseAddress, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            ctx.draw(cg, in: CGRect(x: 0, y: 0, width: n, height: n))
+            return true
+        }
+        guard ok else { return (-1, -1) }
+        var sum = 0.0, sq = 0.0
+        for i in 0..<(n * n) {
+            let l = 0.299 * Double(px[4 * i]) + 0.587 * Double(px[4 * i + 1]) + 0.114 * Double(px[4 * i + 2])
+            sum += l
+            sq += l * l
+        }
+        let m = sum / Double(n * n)
+        return (m, max(0, sq / Double(n * n) - m * m).squareRoot())
+    }
+
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = "hunt-\(cell)-\(name)"
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func screenStats(_ label: String) -> (mean: Double, sd: Double) {
+        let s = stats(XCUIScreen.main.screenshot().image)
+        say(String(format: "screen %@ luminance mean %.1f sd %.1f", label, s.mean, s.sd))
+        return s
+    }
+
+    private struct Item {
+        let type: XCUIElement.ElementType
+        let label: String
+        let id: String
+        let frame: CGRect
+        let inScroll: Bool
+        let inWeb: Bool
+    }
+
+    private func items() -> (root: CGRect, list: [Item]) {
+        guard let snap = try? app.snapshot() else { return (.zero, []) }
+        var out: [Item] = []
+        func walk(_ s: XCUIElementSnapshot, scroll: Bool, web: Bool) {
+            let t = s.elementType
+            out.append(Item(type: t, label: s.label, id: s.identifier, frame: s.frame, inScroll: scroll, inWeb: web))
+            let sc = scroll || t == .scrollView || t == .collectionView || t == .table
+            let w = web || t == .webView
+            for c in s.children { walk(c, scroll: sc, web: w) }
+        }
+        walk(snap, scroll: false, web: false)
+        return (snap.frame, out)
+    }
+
+    private func describe(_ i: Item) -> String {
+        let f = i.frame
+        return "\(i.type.rawValue) '\(i.label.prefix(50))' id='\(i.id)' [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]"
+    }
+
+    /// Elements off the window's edges, and controls on top of each other, on the screen shown now.
+    /// Fails for anything outside a scroll view (the bars, the sheet chrome) and for anything wider than the window;
+    /// what straddles an edge inside a scroll view is only reported.
+    private func geometry(_ screen: String) {
+        let (root, all) = items()
+        let w = window.width > 0 ? window : root
+        say("geometry \(screen): window \(Int(w.width))x\(Int(w.height)), \(all.count) elements")
+        let kinds: Set<XCUIElement.ElementType> = [.button, .staticText, .image, .textField, .searchField, .switch, .link, .slider]
+        let shown = all.filter { kinds.contains($0.type) && !$0.inWeb && $0.frame.width > 1 && $0.frame.height > 1
+            && !$0.id.contains("trace") }
+        var bad = 0, soft = 0
+        for i in shown {
+            let f = i.frame
+            let onScreen = f.maxX > w.minX && f.minX < w.maxX && f.maxY > w.minY && f.minY < w.maxY
+            guard onScreen else { continue }
+            let outX = f.minX < w.minX - 2 || f.maxX > w.maxX + 2
+            let outY = f.minY < w.minY - 2 || f.maxY > w.maxY + 2
+            let wider = f.width > w.width + 2
+            if wider || ((outX || outY) && !i.inScroll) {
+                bad += 1
+                if bad <= 12 { fail("\(screen): off the window: \(describe(i))") }
+            } else if outX && i.inScroll {
+                soft += 1
+                if soft <= 8 { say("\(screen): straddles a side edge inside a scroll view: \(describe(i))") }
+            }
+        }
+        // Controls and words outside scroll views (the bars) must not lie over each other.
+        let chrome = shown.filter { !$0.inScroll && ($0.type == .button || $0.type == .staticText || $0.type == .textField
+            || $0.type == .searchField) }
+        var overlaps = 0
+        for a in 0..<chrome.count {
+            for b in (a + 1)..<max(a + 1, chrome.count) {
+                let fa = chrome[a].frame.insetBy(dx: 1, dy: 1), fb = chrome[b].frame.insetBy(dx: 1, dy: 1)
+                guard fa.intersects(fb), !fa.contains(fb), !fb.contains(fa) else { continue }
+                let x = fa.intersection(fb)
+                let smaller = min(fa.width * fa.height, fb.width * fb.height)
+                guard smaller > 0, x.width * x.height > 0.3 * smaller else { continue }
+                overlaps += 1
+                if overlaps <= 8 { fail("\(screen): overlap: \(describe(chrome[a])) AND \(describe(chrome[b]))") }
+            }
+        }
+        say("geometry \(screen): \(bad) off the window, \(soft) straddling in scroll views, \(overlaps) overlaps")
+    }
+
+    private func audit(_ screen: String) {
+        var lines: [String] = []
+        do {
+            try app.performAccessibilityAudit(for: [.textClipped]) { issue in
+                var l = issue.compactDescription
+                if let e = issue.element { l += " | '\(e.label.prefix(50))' id='\(e.identifier)'" }
+                lines.append(l)
+                return true
+            }
+        } catch { lines.append("audit threw: \(error)") }
+        say("text-clipped audit \(screen): \(lines.count) issues" + (lines.isEmpty ? "" : "; " + lines.prefix(6).joined(separator: "; ")))
+    }
+
+    // MARK: Tests
+
+    /// Every tab reachable, its main control hittable, the bar's Settings and Search hittable, nothing off the window
+    /// or on top of something else (most telling at AX5 on the smallest iPhone and on a phone on its side).
+    func test01EveryTabAndItsMainControl() {
+        launch()
+        sleep(2)
+        let mains: [(String, () -> XCUIElement)] = [
+            ("Home", { self.button(containing: "Can Artificial Minds Feel") }),
+            ("Latest", { self.button(containing: "Artificial Minds and the Law") }),
+            ("Gallery", { self.app.buttons["gallery-today"].firstMatch }),
+            ("Experiments", { self.button(containing: "Human or Machine") }),
+        ]
+        for (name, main) in mains {
+            let t = tab(name)
+            check(t.waitForExistence(timeout: 10), "\(name) tab exists")
+            check(t.exists && t.isHittable, "\(name) tab is hittable (frame \(t.exists ? "\(t.frame)" : "none"))")
+            if t.exists { t.tap() }
+            sleep(2)
+            shot("01-\(name.lowercased())")
+            for (bar, e) in [("Settings", app.buttons["Settings"].firstMatch), ("Search", app.buttons["Search"].firstMatch)] {
+                check(e.exists && e.isHittable, "\(name): the bar's \(bar) button is hittable (exists \(e.exists))")
+            }
+            geometry(name)
+            audit(name)
+            let s = screenStats(name)
+            check(s.mean > 120, "\(name): the screen is light (the app is light only); mean luminance \(Int(s.mean))")
+            let m = main()
+            let ok = reach(m, swipes: 12)
+            check(ok, "\(name): its main control is reached and hittable (exists \(m.exists))")
+            if ok { say("\(name) main control at \(m.frame)") }
+        }
+    }
+
+    /// Settings, Search and an experiment: each opens, its own controls are reachable, and it closes again.
+    func test02SheetsAndCovers() {
+        launch()
+        sleep(2)
+        // Settings.
+        app.buttons["Settings"].firstMatch.tap()
+        let done = app.buttons["Done"].firstMatch
+        check(done.waitForExistence(timeout: 8) && done.isHittable, "Settings: Done is hittable")
+        shot("02-settings")
+        let keep = app.buttons.matching(NSPredicate(format: "label IN {'Keep', 'Remove', 'Stop'}")).firstMatch
+        check(reach(keep, swipes: 6), "Settings: a Keep row's button is reached")
+        let privacy = button(containing: "Privacy policy")
+        check(reach(privacy, swipes: 8), "Settings: Privacy policy is reached")
+        _ = screenStats("settings")
+        if !done.isHittable { for _ in 0..<8 where !done.isHittable { app.swipeDown(velocity: .slow) } }
+        if done.exists && done.isHittable { done.tap() } else { fail("Settings: Done no longer hittable after scrolling") }
+        sleep(2)
+        check(!app.buttons["Done"].firstMatch.exists, "Settings closes with Done")
+
+        // Search.
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"]
+        check(field.waitForExistence(timeout: 8) && field.isHittable, "Search: the field is hittable")
+        if field.exists {
+            field.tap()
+            field.typeText("thermostat")
+            let count = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'result'")).firstMatch
+            check(count.waitForExistence(timeout: 10), "Search: a result count shows")
+            say("search count line: '\(count.exists ? count.label : "none")'")
+            let row = app.buttons.matching(identifier: "search-row").firstMatch
+            check(row.waitForExistence(timeout: 5), "Search: a result row shows")
+            if row.exists { say("search row frame \(row.frame), window \(window)") }
+            shot("02-search")
+        }
+        let sDone = app.buttons["Done"].firstMatch
+        check(sDone.exists && sDone.isHittable, "Search: Done is hittable with the keyboard up")
+        if sDone.exists && sDone.isHittable { sDone.tap() } else { app.swipeDown(velocity: .fast) }
+        sleep(2)
+
+        // An experiment.
+        tab("Experiments").tap()
+        let row = button(containing: "Human or Machine")
+        if reach(row, swipes: 10) {
+            row.tap()
+            let close = app.buttons["Close"].firstMatch
+            check(close.waitForExistence(timeout: 15) && close.isHittable, "Experiment: Close is hittable")
+            sleep(6)
+            shot("02-experiment")
+            let web = app.webViews.firstMatch
+            if web.exists {
+                let s = stats(web.screenshot().image)
+                say(String(format: "experiment page luminance mean %.1f sd %.1f, frame %@", s.mean, s.sd, "\(web.frame)"))
+                check(s.sd > 1.5, "Experiment: the page is not blank (sd \(s.sd))")
+            } else { fail("Experiment: no web view") }
+            geometry("experiment")
+            if close.exists && close.isHittable { close.tap() }
+            check(tab("Experiments").waitForExistence(timeout: 8), "Experiment: Close returns to the tabs")
+        } else { fail("Experiments: no Human or Machine row") }
+    }
+
+    private func readerShown() -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+    }
+
+    private func readerPage(_ label: String) {
+        let web = app.webViews.firstMatch
+        guard web.exists else { return fail("reader \(label): no web view") }
+        let f = web.frame, w = window
+        say("reader \(label): web view \(f), window \(w)")
+        check(f.minX >= w.minX - 1 && f.maxX <= w.maxX + 1, "reader \(label): the page stays inside the window sideways")
+        check(f.width >= min(w.width, 400) * 0.5, "reader \(label): the page is not squeezed (width \(Int(f.width)))")
+        let s = stats(web.screenshot().image)
+        say(String(format: "reader %@: page luminance mean %.1f sd %.1f", label, s.mean, s.sd))
+        check(s.sd > 1.5, "reader \(label): the page is not blank (sd \(String(format: "%.2f", s.sd)))")
+        check(s.mean > 120, "reader \(label): the page is light (mean \(Int(s.mean)))")
+    }
+
+    private func backVisible() -> XCUIElement {
+        let back = app.buttons["Back"].firstMatch
+        if !(back.exists && back.isHittable) {
+            app.webViews.firstMatch.swipeDown(velocity: .slow)
+            sleep(1)
+        }
+        return back
+    }
+
+    /// The reader opens, scrolls and returns, and keeps its page through a turn and back (iPad landscape, phones).
+    func test03ReaderOpensScrollsTurnsAndReturns() {
+        launch()
+        tab("Latest").tap()
+        let row = button(containing: "Artificial Minds and the Law")
+        guard reach(row, swipes: 10) else { return fail("Latest: no law essay row") }
+        row.tap()
+        check(readerShown().waitForExistence(timeout: 45), "reader: the page is shown within 45 s")
+        sleep(3)
+        shot("03-reader")
+        readerPage("opened")
+        geometry("reader")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            say("reader: Contents column shown: \(app.buttons["The arguments"].firstMatch.exists) (window width \(Int(window.width)))")
+        }
+        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        sleep(2)
+        shot("03-reader-scrolled")
+        readerPage("scrolled")
+
+        // A turn and back.
+        let other: UIDeviceOrientation = landscape ? .portrait : .landscapeLeft
+        XCUIDevice.shared.orientation = other
+        sleep(4)
+        shot("03-reader-turned")
+        readerPage("turned")
+        geometry("reader turned")
+        let backTurned = backVisible()
+        check(backTurned.exists && backTurned.isHittable, "reader turned: Back is reachable")
+        XCUIDevice.shared.orientation = homeOrientation
+        sleep(4)
+        shot("03-reader-turned-back")
+        readerPage("turned back")
+        let trace = app.staticTexts["reader-trace"].firstMatch
+        if trace.exists { say("reader trace tail: " + String(trace.label.suffix(400)).replacingOccurrences(of: "\n", with: " | ")) }
+
+        let back = backVisible()
+        check(back.exists && back.isHittable, "reader: Back is reachable after scrolling and turning")
+        if back.exists && back.isHittable { back.tap() }
+        sleep(2)
+        check(!readerShown().exists, "reader: Back leaves the reader")
+        check(tab("Latest").exists && tab("Latest").isHittable, "reader: back on the tabs, Latest hittable")
+        geometry("Latest after reader")
+    }
+
+    /// The gallery's picture viewer opens with its controls inside the window and closes.
+    func test04Viewer() {
+        launch()
+        tab("Gallery").tap()
+        let today = app.buttons["gallery-today"].firstMatch
+        guard reach(today, swipes: 2) else { return fail("Gallery: Today's picture not hittable") }
+        let s = stats(today.screenshot().image)
+        say(String(format: "gallery today luminance mean %.1f sd %.1f", s.mean, s.sd))
+        check(s.sd > 1.5, "Gallery: Today's picture is drawn (sd \(s.sd))")
+        today.tap()
+        let close = any("viewer-close")
+        check(close.waitForExistence(timeout: 8) && close.isHittable, "viewer: Close is hittable")
+        sleep(3)
+        shot("04-viewer")
+        geometry("viewer")
+        let more = app.buttons["More"].firstMatch
+        say("viewer: More exists \(more.exists) hittable \(more.exists && more.isHittable) frame \(more.exists ? "\(more.frame)" : "-")")
+        if close.exists && close.isHittable { close.tap() }
+        check(today.waitForExistence(timeout: 8), "viewer: Close returns to the gallery")
+    }
+
+    /// A cold launch with no connection and nothing kept: the bundled Starter shows Home, Latest, the gallery's
+    /// picture, the newest essay and search.
+    func test05ColdLaunchOfflineFromTheStarter() {
+        launch(["-uiTestingOffline", "-uiTestingFreshFolder"])
+        sleep(3)
+        check(app.staticTexts["No connection. What is kept still opens."].waitForExistence(timeout: 10), "offline line shows")
+        shot("05-offline-home")
+        check(reach(button(containing: "Can Artificial Minds Feel"), swipes: 4), "offline Home: card 2 is there")
+        let home = screenStats("offline home")
+        check(home.sd > 1.5, "offline Home is drawn")
+        tab("Gallery").tap()
+        let today = app.buttons["gallery-today"].firstMatch
+        if reach(today, swipes: 2) {
+            sleep(2)
+            let s = stats(today.screenshot().image)
+            say(String(format: "offline gallery today luminance mean %.1f sd %.1f", s.mean, s.sd))
+            check(s.sd > 1.5, "offline Gallery: Today's picture is drawn from the Starter (sd \(s.sd))")
+            check(!any("picture-failed").exists, "offline Gallery: no failed picture")
+        } else { fail("offline Gallery: Today's picture not hittable") }
+        tab("Latest").tap()
+        let row = button(containing: "Artificial Minds and the Law")
+        if reach(row, swipes: 10) {
+            row.tap()
+            check(readerShown().waitForExistence(timeout: 30), "offline: the bundled essay is shown")
+            sleep(3)
+            readerPage("offline")
+            let back = backVisible()
+            if back.exists && back.isHittable { back.tap() }
+            sleep(2)
+        } else { fail("offline Latest: no law essay row") }
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"]
+        if field.waitForExistence(timeout: 8) {
+            field.tap()
+            field.typeText("thermostat")
+            let count = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'result'")).firstMatch
+            check(count.waitForExistence(timeout: 10), "offline Search: a result count shows")
+            say("offline search count line: '\(count.exists ? count.label : "none")'")
+            check(app.buttons.matching(identifier: "search-row").firstMatch.waitForExistence(timeout: 5),
+                  "offline Search: the bundled index finds 'thermostat'")
+        } else { fail("offline Search: no field") }
+    }
+}
