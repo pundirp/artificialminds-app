@@ -2,6 +2,31 @@ import Foundation
 import XCTest
 @testable import AMCore
 
+/// Prints to standard error every 15 s while a stress test runs (unbuffered, so a run killed by its time limit still
+/// shows whether it was making progress or stuck).
+final class DeepTicker: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stopped = false
+
+    init(_ label: String, _ count: @escaping @Sendable () -> Int) {
+        let start = Date()
+        let t = Thread { [self] in
+            while true {
+                Thread.sleep(forTimeInterval: 15)
+                if isStopped { return }
+                FileHandle.standardError.write(Data("DEEP progress \(label): \(count()) operations after \(Int(Date().timeIntervalSince(start))) s\n".utf8))
+            }
+        }
+        t.start()
+    }
+
+    var isStopped: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
+    func end() { lock.lock(); stopped = true; lock.unlock() }
+}
+
+/// Smaller files when DEEP_STRESS_SMALL=1 (the store's SHA-256 is plain Swift, very slow under TSan).
+let deepStressSmall = ProcessInfo.processInfo.environment["DEEP_STRESS_SMALL"] == "1"
+
 /// The file store and the ledger file from many threads at once (run under TSan and ASan).
 final class DeepStressStoreTests: XCTestCase {
     /// 64 threads put the same eight files at once: no put fails, each file is stored once and whole, nothing is left
@@ -9,10 +34,14 @@ final class DeepStressStoreTests: XCTestCase {
     func testConcurrentPutsOfTheSameFilesNeverFail() throws {
         let store = try FileStore(root: tempDir())
         var r = DeepRNG(21)
-        let payloads = (0..<8).map { i in Data((0..<(1000 + i * 40_000)).map { _ in UInt8(truncatingIfNeeded: r.next()) }) }
+        let payloads = (0..<8).map { i in Data((0..<(1000 + i * (deepStressSmall ? 1000 : 40_000))).map { _ in UInt8(truncatingIfNeeded: r.next()) }) }
         let errors = DeepBox<[String]>([])
+        let done = DeepBox<Int>(0)
+        let ticker = DeepTicker("same files") { done.value }
+        defer { ticker.end() }
         DispatchQueue.concurrentPerform(iterations: 64) { t in
             for k in 0..<8 {
+                defer { done.update { $0 += 1 } }
                 let p = payloads[(k + t) % 8]
                 do { let h = try store.put(p); if h != SHA256Hex.hash(p) { errors.update { $0.append("wrong hash") } } } catch {
                     errors.update { $0.append("put failed: \(error)") }
@@ -32,9 +61,11 @@ final class DeepStressStoreTests: XCTestCase {
     func testPutRemoveReadAtOnce() throws {
         let store = try FileStore(root: tempDir())
         var r = DeepRNG(22)
-        let payloads = (0..<6).map { i in Data((0..<(500 + i * 20_000)).map { _ in UInt8(truncatingIfNeeded: r.next()) }) }
+        let payloads = (0..<6).map { i in Data((0..<(500 + i * (deepStressSmall ? 500 : 20_000))).map { _ in UInt8(truncatingIfNeeded: r.next()) }) }
         let hashes = payloads.map(SHA256Hex.hash)
         let partial = DeepBox<Int>(0), putErrors = DeepBox<[String]>([]), ops = DeepBox<Int>(0)
+        let ticker = DeepTicker("put/remove/read") { ops.value }
+        defer { ticker.end() }
         DispatchQueue.concurrentPerform(iterations: 32) { t in
             var g = DeepRNG(UInt64(200 + t))
             for _ in 0..<400 {

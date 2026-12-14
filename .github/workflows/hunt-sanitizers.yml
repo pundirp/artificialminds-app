@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   plain:
+    if: ${{ !contains(github.event.head_commit.message, '[store-only]') }}
     runs-on: ubuntu-24.04
     container: swift:6.4.3-noble
     timeout-minutes: 60
@@ -48,6 +49,7 @@ jobs:
           echo "summary: $(grep -c '^PASS' ../new.txt) pass, $(grep -c '^FAIL' ../new.txt) fail, $(grep -c '^TIMEOUT' ../new.txt) timeout"
 
   sanitize:
+    if: ${{ !contains(github.event.head_commit.message, '[store-only]') }}
     runs-on: ubuntu-24.04
     container: swift:6.4.3-noble
     timeout-minutes: 170
@@ -129,3 +131,34 @@ jobs:
           echo "classes/tests run: $(wc -l < ../sum.txt), with reports: $(grep -vc ' reports=0 ' ../sum.txt), fail: $(grep -c '^FAIL' ../sum.txt), timeout: $(grep -c '^TIMEOUT' ../sum.txt)"
           echo "==== distinct report headlines"
           grep -E "WARNING: ThreadSanitizer|ERROR: AddressSanitizer|runtime error:|^SUMMARY: " ../reports.txt | sed 's/(pid=[0-9]*)//; s/ #[0-9]* / /' | sort | uniq -c | sort -rn | head -40
+
+  # Follow-up for run 49213318329, where the two FileStore stress tests hit their 900 s limit under TSan only:
+  # progress lines every 15 s say whether they were stuck or slow; the small-file variant must finish.
+  tsan-store:
+    if: ${{ contains(github.event.head_commit.message, '[store-only]') }}
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 90
+    env:
+      TSAN_OPTIONS: "halt_on_error=0:report_signal_unsafe=0:second_deadlock_stack=1:history_size=4:external_symbolizer_path=/usr/bin/llvm-symbolizer"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build with --sanitize=thread
+        working-directory: AMCore
+        shell: bash
+        run: swift build --build-tests --sanitize=thread --scratch-path .build-thread 2>&1 | grep -v "^\[" | tail -40
+      - name: Store stress under TSan, small files then full size, with progress
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          for small in 1 0; do
+            for m in testConcurrentPutsOfTheSameFilesNeverFail testPutRemoveReadAtOnce; do
+              start=$(date +%s)
+              DEEP_STRESS_SMALL=$small timeout 1200 swift test --skip-build --sanitize=thread --scratch-path .build-thread --filter "AMCoreTests.DeepStressStoreTests/$m" > ../one.txt 2>&1
+              code=$?
+              echo "small=$small $m exit=$code $(( $(date +%s) - start ))s reports=$(grep -c 'WARNING: ThreadSanitizer' ../one.txt)"
+              grep -E "^DEEP |error:" ../one.txt | cut -c1-300 | head -100
+              grep -A40 "WARNING: ThreadSanitizer" ../one.txt | swift demangle --simplified | cut -c1-300 | head -120
+            done
+          done
