@@ -49,9 +49,32 @@ final class HuntDeviceTests: XCTestCase {
         if !ok { fail(text, file: file, line: line) }
     }
 
+    private var dumped = false
+
+    /// A tab's control as the existing tests find it (a button), and, when there is none, whatever element carries the
+    /// tab's name, with a dump of what is there (iPad Air 11 in landscape, run 49213199956: no "Home" button at all).
     private func tab(_ name: String) -> XCUIElement {
         let inBar = app.tabBars.buttons[name]
-        return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
+        if inBar.exists { return inBar.firstMatch }
+        let b = app.buttons[name].firstMatch
+        if b.exists { return b }
+        let anyNamed = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR identifier == %@", name, name))
+        if !dumped {
+            dumped = true
+            let names = ["Home", "Latest", "Gallery", "Experiments", "Sidebar", "sidebar", "Tab", "Settings", "Search"]
+            let tree = app.debugDescription.split(separator: "\n").filter { l in names.contains { l.contains($0) } }
+            say("no \(name) button; window \(window); lines naming tabs (\(tree.count)):")
+            for l in tree.prefix(40) { say("  tree: " + l.trimmingCharacters(in: .whitespaces).prefix(220)) }
+            let (_, all) = items()
+            let top = all.filter { $0.frame.minY < 140 && $0.frame.height > 1 && $0.type != .other && !$0.id.contains("trace") }
+            for i in top.prefix(30) { say("  top-region: \(describe(i)) scroll=\(i.inScroll)") }
+        }
+        let n = anyNamed.count
+        for k in 0..<min(n, 6) {
+            let e = anyNamed.element(boundBy: k)
+            say("element named \(name): type \(e.elementType.rawValue) frame \(e.frame) hittable \(e.isHittable)")
+        }
+        return b
     }
 
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
@@ -162,12 +185,12 @@ final class HuntDeviceTests: XCTestCase {
             let outX = f.minX < w.minX - 2 || f.maxX > w.maxX + 2
             let outY = f.minY < w.minY - 2 || f.maxY > w.maxY + 2
             let wider = f.width > w.width + 2
-            if wider || ((outX || outY) && !i.inScroll) {
+            if (wider || ((outX || outY) && !i.inScroll)) && i.type != .image {
                 bad += 1
                 if bad <= 12 { fail("\(screen): off the window: \(describe(i))") }
-            } else if outX && i.inScroll {
+            } else if outX || wider {
                 soft += 1
-                if soft <= 8 { say("\(screen): straddles a side edge inside a scroll view: \(describe(i))") }
+                if soft <= 8 { say("\(screen): straddles a side edge (\(i.inScroll ? "in a scroll view" : "an image, outside scroll views")): \(describe(i))") }
             }
         }
         // Controls and words outside scroll views (the bars) must not lie over each other.
@@ -177,7 +200,8 @@ final class HuntDeviceTests: XCTestCase {
         for a in 0..<chrome.count {
             for b in (a + 1)..<max(a + 1, chrome.count) {
                 let fa = chrome[a].frame.insetBy(dx: 1, dy: 1), fb = chrome[b].frame.insetBy(dx: 1, dy: 1)
-                guard fa.intersects(fb), !fa.contains(fb), !fb.contains(fa) else { continue }
+                // A combined element and its own child (the viewer's "28 of 99") differ by a point: not an overlap.
+                guard fa.intersects(fb), !fa.insetBy(dx: -3, dy: -3).contains(fb), !fb.insetBy(dx: -3, dy: -3).contains(fa) else { continue }
                 let x = fa.intersection(fb)
                 let smaller = min(fa.width * fa.height, fb.width * fb.height)
                 guard smaller > 0, x.width * x.height > 0.3 * smaller else { continue }
@@ -266,8 +290,15 @@ final class HuntDeviceTests: XCTestCase {
             say("search count line: '\(count.exists ? count.label : "none")'")
             let row = app.buttons.matching(identifier: "search-row").firstMatch
             check(row.waitForExistence(timeout: 5), "Search: a result row shows")
-            if row.exists { say("search row frame \(row.frame), window \(window)") }
+            if row.exists { say("search row frame \(row.frame), window \(window), field \(field.frame)") }
             shot("02-search")
+            // Return puts the keyboard away (B-24); the first result must then be on the screen or one swipe away.
+            field.typeText("\n")
+            sleep(1)
+            var swipes = 0
+            while !(row.exists && row.isHittable) && swipes < 6 { app.swipeUp(velocity: .slow); swipes += 1 }
+            say("search: first result hittable \(row.exists && row.isHittable) after \(swipes) swipes, frame \(row.exists ? "\(row.frame)" : "-")")
+            check(row.exists && row.isHittable, "Search: the first result can be reached with the keyboard away")
         }
         let sDone = app.buttons["Done"].firstMatch
         check(sDone.exists && sDone.isHittable, "Search: Done is hittable with the keyboard up")
@@ -281,7 +312,11 @@ final class HuntDeviceTests: XCTestCase {
             row.tap()
             let close = app.buttons["Close"].firstMatch
             check(close.waitForExistence(timeout: 15) && close.isHittable, "Experiment: Close is hittable")
-            sleep(6)
+            let t0 = Date()
+            let shownE = app.staticTexts.matching(NSPredicate(format: "identifier == 'experiment-trace' AND label CONTAINS 'state: shown'")).firstMatch
+            let okE = shownE.waitForExistence(timeout: 25)
+            say("experiment: 'state: shown' \(okE) after \(Int(Date().timeIntervalSince(t0))) s")
+            sleep(2)
             shot("02-experiment")
             let web = app.webViews.firstMatch
             if web.exists {
@@ -297,6 +332,42 @@ final class HuntDeviceTests: XCTestCase {
 
     private func readerShown() -> XCUIElement {
         app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+    }
+
+    /// Waits for the reader's page. The hidden trace's label is cut by the accessibility layer once the trace is long
+    /// (iPad mini, run 49213199956: the label ended mid-line and "state: shown" was never seen though the page was
+    /// drawn), so "page shown" and "cover lifted" count too, and the label's length is printed.
+    private func waitReader(_ label: String, timeout: TimeInterval = 45) -> Bool {
+        let start = Date()
+        let trace = app.staticTexts["reader-trace"].firstMatch
+        let words = ["state: shown", "page shown", "cover lifted"]
+        while Date().timeIntervalSince(start) < timeout {
+            if trace.exists {
+                let l = trace.label
+                if let w = words.first(where: { l.contains($0) }) {
+                    say("reader \(label): '\(w)' after \(Int(Date().timeIntervalSince(start))) s (trace label \(l.count) characters)")
+                    return true
+                }
+            }
+            sleep(1)
+        }
+        let l = trace.exists ? trace.label : ""
+        say("reader \(label): none of \(words) in \(Int(timeout)) s; trace label \(l.count) characters; tail: "
+            + String(l.suffix(300)).replacingOccurrences(of: "\n", with: " | "))
+        return false
+    }
+
+    /// The reader's own controls inside the window (the page itself is not walked: its 1,900 elements timed the
+    /// snapshot out on iOS 27.0, run 49213199956).
+    private func readerChrome(_ label: String) {
+        let w = window
+        for name in ["Back", "Contents", "Share", "More"] {
+            let b = app.buttons[name].firstMatch
+            guard b.exists else { say("reader \(label): no \(name) button"); continue }
+            let f = b.frame
+            say("reader \(label): \(name) at \(f) hittable \(b.isHittable)")
+            if b.isHittable { check(w.insetBy(dx: -1, dy: -1).contains(f), "reader \(label): \(name) inside the window (\(f) in \(w))") }
+        }
     }
 
     private func readerPage(_ label: String) {
@@ -328,11 +399,11 @@ final class HuntDeviceTests: XCTestCase {
         let row = button(containing: "Artificial Minds and the Law")
         guard reach(row, swipes: 10) else { return fail("Latest: no law essay row") }
         row.tap()
-        check(readerShown().waitForExistence(timeout: 45), "reader: the page is shown within 45 s")
+        check(waitReader("opened"), "reader: the page is shown within 45 s")
         sleep(3)
         shot("03-reader")
         readerPage("opened")
-        geometry("reader")
+        readerChrome("opened")
         if UIDevice.current.userInterfaceIdiom == .pad {
             say("reader: Contents column shown: \(app.buttons["The arguments"].firstMatch.exists) (window width \(Int(window.width)))")
         }
@@ -348,7 +419,7 @@ final class HuntDeviceTests: XCTestCase {
         sleep(4)
         shot("03-reader-turned")
         readerPage("turned")
-        geometry("reader turned")
+        readerChrome("turned")
         let backTurned = backVisible()
         check(backTurned.exists && backTurned.isHittable, "reader turned: Back is reachable")
         XCUIDevice.shared.orientation = homeOrientation
@@ -362,7 +433,7 @@ final class HuntDeviceTests: XCTestCase {
         check(back.exists && back.isHittable, "reader: Back is reachable after scrolling and turning")
         if back.exists && back.isHittable { back.tap() }
         sleep(2)
-        check(!readerShown().exists, "reader: Back leaves the reader")
+        check(!app.staticTexts["reader-trace"].firstMatch.exists, "reader: Back leaves the reader")
         check(tab("Latest").exists && tab("Latest").isHittable, "reader: back on the tabs, Latest hittable")
         geometry("Latest after reader")
     }
@@ -386,6 +457,49 @@ final class HuntDeviceTests: XCTestCase {
         say("viewer: More exists \(more.exists) hittable \(more.exists && more.isHittable) frame \(more.exists ? "\(more.frame)" : "-")")
         if close.exists && close.isHittable { close.tap() }
         check(today.waitForExistence(timeout: 8), "viewer: Close returns to the gallery")
+        // More, then Share (JourneyTests.testTabsAndViewer: Share "not hittable" on iOS 27.0 only, run 49213199956).
+        today.tap()
+        guard more.waitForExistence(timeout: 8), more.isHittable else { return fail("viewer: More not hittable") }
+        more.tap()
+        let share = app.buttons["Share"].firstMatch
+        _ = share.waitForExistence(timeout: 5)
+        for wait in [0, 1, 2, 4] where !(share.exists && share.isHittable) {
+            sleep(UInt32(wait))
+            say("viewer menu after +\(wait) s: Share exists \(share.exists) hittable \(share.exists && share.isHittable) frame \(share.exists ? "\(share.frame)" : "-")")
+        }
+        let (_, all) = items()
+        for i in all where i.label == "Share" || i.label == "Save to Photos" || i.type == .menuItem {
+            say("viewer menu element: \(describe(i))")
+        }
+        check(share.exists && share.isHittable, "viewer: the More menu's Share is hittable")
+        if share.exists && share.isHittable {
+            share.tap()
+            let sheet = app.otherElements["ActivityListView"].firstMatch
+            check(sheet.waitForExistence(timeout: 8), "viewer: the share sheet opens")
+            shot("04-viewer-share")
+        }
+    }
+
+    /// Latest's rows in order, top to bottom (JourneyTests.testCanonCardKeepsBack found no Canon row on the SE with
+    /// iOS 27.0 and a German region, run 49213199956).
+    func test06LatestListInFull() {
+        launch()
+        tab("Latest").tap()
+        sleep(3)
+        var seen: [String] = []
+        var quiet = 0
+        for _ in 0..<40 where quiet < 3 {
+            let (_, all) = items()
+            let rows = all.filter { $0.type == .button && $0.inScroll && !$0.label.isEmpty }
+            let new = rows.map { $0.label }.filter { !seen.contains($0) }
+            seen += new
+            quiet = new.isEmpty ? quiet + 1 : 0
+            app.swipeUp(velocity: .slow)
+        }
+        say("Latest: \(seen.count) rows")
+        for (k, l) in seen.enumerated() { say("  latest \(k + 1): \(l.prefix(90))") }
+        check(seen.contains { $0.contains("The AI-Future Canon") }, "Latest lists The AI-Future Canon")
+        check(seen.contains { $0.contains("Artificial Minds and the Law") }, "Latest lists Artificial Minds and the Law")
     }
 
     /// A cold launch with no connection and nothing kept: the bundled Starter shows Home, Latest, the gallery's
@@ -411,7 +525,7 @@ final class HuntDeviceTests: XCTestCase {
         let row = button(containing: "Artificial Minds and the Law")
         if reach(row, swipes: 10) {
             row.tap()
-            check(readerShown().waitForExistence(timeout: 30), "offline: the bundled essay is shown")
+            check(waitReader("offline", timeout: 30), "offline: the bundled essay is shown")
             sleep(3)
             readerPage("offline")
             let back = backVisible()

@@ -59,43 +59,50 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
+        # Run 2: the findings of run 49213199956 again, with controls, and only the tests that matter for each.
         include:
-          - cell: se-ax5
-            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
-            runtime: newest
-            family: iphone
-            size: accessibility-extra-extra-extra-large
-            args: "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL"
           - cell: ipad-air11-landscape
             devices: "'iPad Air 11-inch (M4)' 'iPad (A16)'"
             runtime: newest
             family: ipad
             orientation: landscape
+            only: "HuntDeviceTests ShellTests/testA04TurnKeepsThePlace ShellTests/testB10Sidebar"
+          - cell: ipad-mini-ios27.0
+            devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
+            runtime: oldest
+            family: ipad
+            only: "HuntDeviceTests ShellTests/testA04TurnKeepsThePlace JourneyTests/testTabsAndViewer"
           - cell: se-ios27.0-de-24h
             devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
             runtime: oldest
             family: iphone
             locale: de_DE
+            only: "HuntDeviceTests JourneyTests/testCanonCardKeepsBack JourneyTests/testTabsAndViewer"
+          - cell: se-ios27.2-de-24h
+            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            runtime: newest
+            family: iphone
+            locale: de_DE
+            only: "HuntDeviceTests/test04Viewer HuntDeviceTests/test06LatestListInFull JourneyTests/testCanonCardKeepsBack JourneyTests/testTabsAndViewer"
+          - cell: se-ios27.0-en
+            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            runtime: oldest
+            family: iphone
+            only: "HuntDeviceTests/test04Viewer HuntDeviceTests/test06LatestListInFull JourneyTests/testCanonCardKeepsBack JourneyTests/testTabsAndViewer"
           - cell: iphone17e-rtl
             devices: "'iPhone 17e' 'iPhone 17'"
             runtime: newest
             family: iphone
             rtl: "yes"
             args: "-AppleTextDirection YES -NSForceRightToLeftWritingDirection YES"
-          - cell: ipad-mini-ios27.0
-            devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
-            runtime: oldest
-            family: ipad
-          - cell: se-landscape
+            only: "HuntDeviceTests/test01EveryTabAndItsMainControl HuntDeviceTests/test04Viewer JourneyTests/testShareTwice ShellTests/testB12ListsAndC07 ShellTests/testB20SettingsAndKeys ShellTests/testC06ViewerOffline ShellTests/testC21ComesBackWhereLeft ShellTests/testViewerSideways WidgetAndSpotlightTests/testWidgetSizes"
+          - cell: se-ax5
             devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
             runtime: newest
             family: iphone
-            orientation: landscape
-          - cell: iphone17-dark
-            devices: "'iPhone 17' 'iPhone 18 Pro'"
-            runtime: newest
-            family: iphone
-            appearance: dark
+            size: accessibility-extra-extra-extra-large
+            args: "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL"
+            only: "HuntDeviceTests/test02SheetsAndCovers HuntDeviceTests/test06LatestListInFull"
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -123,21 +130,16 @@ jobs:
           S="xcrun simctl spawn $id"
           $S defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           $S defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          reboot=no
           if [ -n "${{ matrix.locale }}" ]; then
             $S defaults write -g AppleLanguages -array de-DE en
             $S defaults write -g AppleLocale -string "${{ matrix.locale }}"
             $S defaults write -g AppleICUForce24HourTime -bool true
-            reboot=yes
           fi
           if [ "${{ matrix.rtl }}" = yes ]; then
             $S defaults write -g AppleTextDirection -bool true
             $S defaults write -g NSForceRightToLeftWritingDirection -bool true
-            reboot=yes
           fi
-          if [ $reboot = yes ]; then
-            xcrun simctl shutdown "$id"; xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
-          fi
+          # No reboot (it took 10 minutes in run 49213199956): the app reads the global defaults at each launch.
           [ -n "${{ matrix.size }}" ] && xcrun simctl ui "$id" content_size "${{ matrix.size }}"
           [ -n "${{ matrix.appearance }}" ] && xcrun simctl ui "$id" appearance "${{ matrix.appearance }}"
           echo "content size: $(xcrun simctl ui "$id" content_size)  appearance: $(xcrun simctl ui "$id" appearance)"
@@ -163,9 +165,12 @@ jobs:
                    JourneyTests/testReaderSlow JourneyTests/testReaderFailed JourneyTests/testDuoPostures \
                    WidgetAndSpotlightTests/testSpotlight ShellTests/testB16LargeTextHome ShellTests/testC11SaveToPhotos \
                    ShellTests/testA20KeepStatesAgree; do SKIP="$SKIP -skip-testing:$U/$t"; done
+          ONLY="-only-testing:$U"
+          if [ -n "${{ matrix.only }}" ]; then ONLY=""; SKIP=""; for t in ${{ matrix.only }}; do ONLY="$ONLY -only-testing:$U/$t"; done; fi
+          echo "tests: $ONLY $SKIP"
           xcodebuild test-without-building -xctestrun "$RUN" \
             -destination "id=${{ steps.sim.outputs.id }}" \
-            -only-testing:$U $SKIP \
+            $ONLY $SKIP \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 300 \
             -resultBundlePath "results-${{ matrix.cell }}.xcresult" 2>&1 | tee test.log
       - name: PASS/FAIL table
@@ -177,5 +182,5 @@ jobs:
           r="results-${{ matrix.cell }}.xcresult"
           if [ -d "$r" ]; then
             echo "--- xcresult summary"
-            xcrun xcresulttool get test-results summary --path "$r" 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({k:d.get(k) for k in ("result","totalTestCount","passedTests","failedTests","skippedTests","devicesAndConfigurations")}, indent=1)); [print("FAILURE", f.get("testIdentifierString"), "|", (f.get("failureText") or "")[:300]) for f in d.get("testFailures", [])]' || true
+            xcrun xcresulttool get test-results summary --path "$r" 2>&1 | head -c 20000 > summary.json; head -c 300 summary.json; echo; python3 -c 'import json,sys; d=json.load(open("summary.json")); print(json.dumps({k:d.get(k) for k in ("result","totalTestCount","passedTests","failedTests","skippedTests","devicesAndConfigurations")}, indent=1)); [print("FAILURE", f.get("testIdentifierString"), "|", (f.get("failureText") or "")[:300]) for f in d.get("testFailures", [])]' || true
           fi
