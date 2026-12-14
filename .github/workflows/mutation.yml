@@ -34,8 +34,9 @@ jobs:
         working-directory: AMCore
         shell: bash
         run: |
+          set +e
           start=$(date +%s)
-          swift build --build-tests 2>&1 | grep -E "error|warning: unre" | head -20
+          swift build --build-tests > ../bb.txt 2>&1; echo "build exit $?"; grep -E "error" ../bb.txt | head -20
           echo "baseline build $(( $(date +%s) - start ))s"
           start=$(date +%s)
           swift test --skip-build --skip "$(python3 Tests/tools/mutate.py tests Sync/Fetcher.swift | tail -1)" > ../base.txt 2>&1
