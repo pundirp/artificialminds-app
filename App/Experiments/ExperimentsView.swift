@@ -201,6 +201,7 @@ struct ExperimentScreen: View {
                 .sharedBackgroundVisibility(.hidden)
             }
             .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+            .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes (hunt app-review-3)
         }
     }
 }

@@ -86,7 +86,7 @@ struct SiteWebView: UIViewRepresentable {
         guard let fetcher = model.fetcher, let rules = compiled else { return nil }
         let config = WKWebViewConfiguration()
         config.websiteDataStore = dataStore
-        let handler = SiteSchemeHandler(fetcher: fetcher, index: model.index)
+        let handler = SiteSchemeHandler(fetcher: fetcher, index: { [weak model] in model?.index })
         if AppModel.tracing { handler.log = { [weak model] in model?.trace($0) } }
         config.setURLSchemeHandler(handler, forURLScheme: SiteURL.scheme)
         config.allowsInlineMediaPlayback = true

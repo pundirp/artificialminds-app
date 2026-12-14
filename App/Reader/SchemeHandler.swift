@@ -5,21 +5,19 @@ import AMCore
 /// missing (technical design, section 3). Offline and online are one path.
 final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
     let fetcher: Fetcher
-    /// Hashes the index gives, by address key, so a stored copy answers without the network.
-    let hashes: [String: String]
+    /// The index as it is now, read on every request: the warm web views live as long as the app, and the hashes copied
+    /// at launch went stale after an index update (hunt app-review-8).
+    private let currentIndex: @MainActor () -> ContentIndex?
+    /// The index's hashes by address key, so a stored copy answers without the network; built again when the index
+    /// changes.
+    private var hashes = IndexHashes()
     private var running: [ObjectIdentifier: Task<Void, Never>] = [:]
     /// UI tests only: one line per answer (see AppModel.trace).
     var log: (@MainActor (String) -> Void)?
 
-    init(fetcher: Fetcher, index: ContentIndex?) {
+    init(fetcher: Fetcher, index: @escaping @MainActor () -> ContentIndex?) {
         self.fetcher = fetcher
-        var h: [String: String] = [:]
-        for p in index?.pieces ?? [] {
-            if let x = p.hash { h[SiteURL.key(p.url)] = x }
-            for f in p.files { if let x = f.hash { h[SiteURL.key(f.url)] = x } }
-            if let c = p.companion, let x = c.hash { h[SiteURL.key(c.url)] = x }
-        }
-        hashes = h
+        self.currentIndex = index
     }
 
     func webView(_ webView: WKWebView, start task: any WKURLSchemeTask) {
@@ -27,7 +25,8 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
             task.didFailWithError(URLError(.unsupportedURL)); return
         }
         let id = ObjectIdentifier(task)
-        let expected = hashes[SiteURL.key(web)]
+        // WebKit asks on the main thread.
+        let expected = MainActor.assumeIsolated { hashes.expected(for: web, in: currentIndex()) }
         let fetcher = self.fetcher
         let log = self.log
         // UNCHECKED: WKURLSchemeTask is not Sendable; it is only touched on the main actor below.

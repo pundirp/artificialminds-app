@@ -34,7 +34,8 @@ struct RootView: View {
                     .accessibilityIdentifier("app-trace")
             }
         }
-        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } })) {
+        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } }),
+                         onDismiss: { ReaderDismissal.run() }) {
             ReaderStack().environment(model)
         }
         .fullScreenCover(item: $model.presentedExperiment) { target in

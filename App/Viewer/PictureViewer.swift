@@ -355,6 +355,8 @@ private struct PictureFace: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // The picture and the model's name drawn on it keep their colours under Smart Invert (hunt app-review-5).
+            .accessibilityIgnoresInvertColors()
             .accessibilityElement()
             .accessibilityLabel(picture.title)
             .accessibilityAddTraits(.isImage)
@@ -381,6 +383,7 @@ struct ZoomHost: UIViewRepresentable {
         sv.clipsToBounds = true
         sv.backgroundColor = .clear
         sv.contentInsetAdjustmentBehavior = .never
+        sv.accessibilityIgnoresInvertColors = true     // the zoomed picture too, under Smart Invert (app-review-5)
         sv.delegate = context.coordinator
         let host = UIHostingController(rootView: content)
         host.view.backgroundColor = .clear
