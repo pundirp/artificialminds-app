@@ -185,7 +185,8 @@ struct ReaderView: View {
                     .ignoresSafeArea(edges: .vertical)
             }
             if AppModel.tracing {
-                Text(model.readerTrace.joined(separator: "\n") + "\nstate: \(String(describing: machine.state))")
+                // The state first: the accessibility layer cuts a long label at about 2,200 characters (ui-matrix hunt).
+                Text("state: \(String(describing: machine.state))\n" + model.readerTrace.joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace")
             }

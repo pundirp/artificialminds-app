@@ -143,8 +143,8 @@ final class ShellTests: XCTestCase {
         let close = any("intro-close")
         if close.waitForExistence(timeout: 5) {
             note("A10-close-frame", "\(close.frame)")
-            XCTAssertGreaterThanOrEqual(close.frame.width, 44)
-            XCTAssertGreaterThanOrEqual(close.frame.height, 44)
+            XCTAssertGreaterThanOrEqual(close.frame.width, 44 - 0.5)   // @3x rounding, as B20
+            XCTAssertGreaterThanOrEqual(close.frame.height, 44 - 0.5)
         }
         audit("A10-home-hit-areas", types: .hitRegion)
         for _ in 0..<3 { app.swipeUp(velocity: .slow) }
@@ -197,6 +197,48 @@ final class ShellTests: XCTestCase {
         return nil
     }
 
+    /// The viewer's arrow to the next picture: of the "Picture N" buttons, the one with the higher number.
+    private func nextArrow() -> XCUIElement? {
+        let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '"))
+        var best: (Int, XCUIElement)?
+        for k in 0..<min(arrows.count, 4) {
+            let e = arrows.element(boundBy: k)
+            if let n = Int(e.label.dropFirst("Picture ".count)), n > (best?.0 ?? -1) { best = (n, e) }
+        }
+        return best?.1
+    }
+
+    /// The viewer opened by the picture's lasting address, as a link or the widget opens it.
+    private func openPicture(_ id: String) -> Bool {
+        app.terminate()
+        sleep(2)
+        app.open(URL(string: "https://artificial-minds.org/stillpoint/collection.html#\(id)")!)
+        let up = any("viewer-close").waitForExistence(timeout: 30)
+        sleep(3)
+        return up && shownPicture()?.identifier == "viewer-picture-\(id)"
+    }
+
+    /// A picture with no note has no "About this picture"; one with a note opens it, with its words. Night Wearing
+    /// Jasmine's note is empty in the index: its About button opened an empty space, which failed B06 on every device
+    /// on 14 December, the day it was Today's picture (run 49211965742).
+    func testB06NoteOnlyWhereThereIsOne() {
+        launch()
+        XCTAssertTrue(openPicture("night-wearing-jasmine"), "the viewer opens at Night Wearing Jasmine")
+        shot("B06-4-no-note")
+        XCTAssertFalse(any("viewer-about").exists, "no About for a picture whose note is empty")
+        XCTAssertTrue(openPicture("eight-hundred-years-on-one-stone"), "the viewer opens at Eight Hundred Years on One Stone")
+        let about = any("viewer-about")
+        XCTAssertTrue(about.waitForExistence(timeout: 5), "About for a picture with a note")
+        if about.exists {
+            about.tap()
+            sleep(1)
+            shot("B06-5-note")
+            let text = any("viewer-note")
+            XCTAssertTrue(text.exists, "the note opens")
+            XCTAssertTrue(text.exists && text.label.contains("lichen"), "with its words (\(text.exists ? text.label.prefix(40) : "none"))")
+        }
+    }
+
     private func openViewer() -> Bool {
         tab("Gallery").tap()
         let today = app.buttons["gallery-today"].firstMatch
@@ -211,6 +253,13 @@ final class ShellTests: XCTestCase {
     func testB06ViewerNoteZoomKeys() {
         launch()
         XCTAssertTrue(openViewer())
+        // Today's picture may have no note (19 of the 99 have none, and then no "About this picture"): step on to the
+        // next picture that has one. Main's run 49211965742 failed here on every device on such a day.
+        for _ in 0..<8 where !any("viewer-about").waitForExistence(timeout: 2) {
+            guard let next = nextArrow() else { break }
+            next.tap()
+            sleep(2)
+        }
         guard let pic = shownPicture() else { XCTFail("no picture in the viewer"); return }
         let before = pic.frame
         shot("B06-1-before-note")
@@ -434,8 +483,9 @@ final class ShellTests: XCTestCase {
         for k in 0..<keeps.count {
             let f = keeps.element(boundBy: k).frame
             note("B20-keep-\(k)", "\(f)")
-            XCTAssertGreaterThanOrEqual(f.height, 44)
-            XCTAssertGreaterThanOrEqual(f.width, 44)
+            // Half a point of slack: on a @3x iPhone a 44-point frame reads back as 43.99999999999997 (ui-matrix hunt).
+            XCTAssertGreaterThanOrEqual(f.height, 44 - 0.5)
+            XCTAssertGreaterThanOrEqual(f.width, 44 - 0.5)
         }
         if app.buttons.matching(NSPredicate(format: "label == 'Remove'")).count == 0 {
             XCTAssertFalse(any("keep-progress").exists, "no keeping line when nothing was asked to be kept")
