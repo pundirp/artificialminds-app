@@ -17,7 +17,7 @@ Links/SiteURL.swift:81:50:CONST:d4f521	b end escape
 Links/SiteURL.swift:81:52:ROR:a4e96a	b end escape
 Lists/Lists.swift:57:94:ROR:a4e96a	a equivalent
 Lists/Lists.swift:102:27:ROR:280427	b orphan experiments
-Lists/Lists.swift:102:79:ROR:280427	a equivalent
+Lists/Lists.swift:102:79:ROR:280427	b orphan experiments
 Lists/Lists.swift:126:28:ROR:2bb586	a equivalent
 Lists/Lists.swift:135:73:ROR:2bb586	a equivalent
 Lists/Lists.swift:135:75:CONST:cc3a84	a equivalent
@@ -48,7 +48,7 @@ Store/FileStore.swift:17:71:BOOL:7706d9	a equivalent
 Store/FileStore.swift:18:68:BOOL:7706d9	a equivalent
 Store/FileStore.swift:27:8:DEL:68d5d9	b backup (Apple only)
 Store/FileStore.swift:52:11:IFF:d3dad9	a equivalent
-Store/FileStore.swift:62:12:DEL:65b0fb	b race tmp cleanup (untested, low)
+Store/FileStore.swift:62:12:DEL:65b0fb	b a failed write leaves its temporary file
 Store/FileStore.swift:63:15:IFF:d4070e	b disk-full via put
 Store/FileStore.swift:63:15:IFN:ddd7cb	b disk-full via put
 Store/FileStore.swift:66:8:DEL:68d5d9	b backup (Apple only)

@@ -146,5 +146,5 @@ jobs:
             fi
             cp ../orig.swift "Sources/AMCore/$file"
             echo "VERIFY $status $id ($verdict)"
-            if [ "$status" = NOW-KILLED ]; then grep -E "error: " ../t.txt | head -1 | sed 's/^.*error: /    by: /' | cut -c1-200; fi
+            if [ "$status" = NOW-KILLED ]; then grep -E "error: .*(XCTAssert|XCTUnwrap|Throw|failed)|Fatal error|out of range" ../t.txt | grep -v "DEEP " | sed 's/^.*error: /    by: /' | cut -c1-200 | head -3; fi
           done < ../surv.txt
