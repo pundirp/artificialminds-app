@@ -91,6 +91,16 @@ jobs:
           lipo -info "$BIN" || true
           if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
 
+      - name: The iPhone and iPad app still builds (the Mac work changes shared files; ci.yml tests iOS after merge)
+        if: always()
+        timeout-minutes: 20
+        run: |
+          set -o pipefail
+          xcodebuild build -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DERIVED-ios" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee ios-build.log | grep -E "error:|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED" ios-build.log
+
       - name: Export screenshots
         if: always()
         run: |
