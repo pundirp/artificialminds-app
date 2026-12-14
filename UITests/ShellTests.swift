@@ -408,11 +408,15 @@ final class ShellTests: XCTestCase {
         let row = button(containing: "A Likely Story")
         for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
         row.tap()
+        // Every essay is in the app (Pages/), so with nothing kept and no connection it still opens: no row is set
+        // back and no "This needs a connection." (hunt app-review-1; C-07's alert is for a piece the app lacks).
         let alert = app.alerts.firstMatch
-        XCTAssertTrue(alert.waitForExistence(timeout: 4), "a set-back piece says it needs a connection")
+        XCTAssertFalse(alert.waitForExistence(timeout: 3), "a bundled essay is not set back offline")
         shot("C07-2-tapped")
         note("C07-alert", alert.exists ? alert.label : "")
         if alert.buttons.firstMatch.exists { alert.buttons.firstMatch.tap() }
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+        XCTAssertTrue(shown.waitForExistence(timeout: 30), "the bundled essay opens with nothing kept and no connection")
     }
 
     // MARK: Settings, Search, keys
