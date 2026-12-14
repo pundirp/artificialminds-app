@@ -669,7 +669,8 @@ final class LiveSiteTests: XCTestCase {
         var newestLine: [String] = []
         for p in OfflinePolicy.newest(index) { newestLine.append(p.id + " " + (p.date?.description ?? "-") + " " + String(p.bytes ?? 0)) }
         say("OFFLINE", "newest three: \(newestLine)")
-        let keptEssays = plan1.retain.filter { $0.reason == .kept || $0.reason == .newest }
+        let galleryKeys = Set(index.pictures.flatMap { [SiteURL.key($0.file)] + $0.sizes.values.map { SiteURL.key($0) } })
+        let keptEssays = plan1.retain.filter { ($0.reason == .kept || $0.reason == .newest) && !galleryKeys.contains(SiteURL.key($0.url)) }
         let essaysLive = Set(keptEssays.map { SiteURL.key($0.url) }).count
         let essaysBytes = Dictionary(keptEssays.map { (SiteURL.key($0.url), sizeOf($0)) }, uniquingKeysWith: { a, _ in a }).values.reduce(0, +)
         let measured = OfflinePolicy.measuredSizes((try? Data(contentsOf: Self.root.appendingPathComponent("Starter/keep-sizes.json"))) ?? Data())

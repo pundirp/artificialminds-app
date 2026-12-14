@@ -28,10 +28,13 @@ jobs:
           for u in https://artificial-minds.org/app.json https://artificial-minds.org/search-index.json \
                    https://artificial-minds.org/.well-known/apple-app-site-association \
                    https://www.artificial-minds.org/.well-known/apple-app-site-association \
+                   https://app-site-association.cdn-apple.com/a/v1/artificial-minds.org \
                    https://artificial-minds.org/stillpoint/collection.html https://artificial-minds.org/sitemap.xml; do
             echo "== $u"
             curl -sS -o /dev/null -D - -A "AMCore-live-check/1.0" "$u" | grep -iE "^(HTTP|content-type|location|etag|cache-control|last-modified|content-length)"
           done
+          echo "== Apple's CDN copy of the links file"
+          curl -sS -A "AMCore-live-check/1.0" https://app-site-association.cdn-apple.com/a/v1/artificial-minds.org | head -c 600; echo
       - name: Build
         working-directory: AMCore
         shell: bash
@@ -49,3 +52,12 @@ jobs:
           echo "---- other output"
           grep -vE "^LIVE " ../live.txt | grep -E "error|Fatal|fatal|signal|passed|failed|skipped" | cut -c1-600 | tail -30
           echo "exit $code"
+      - name: Proofs with no network (each fails on purpose while its finding stands)
+        if: always()
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set +e
+          swift test --skip-build --filter "AMCoreTests.HuntLiveSiteProofTests" > ../proof.txt 2>&1
+          grep -E "error:|passed|failed|Executed" ../proof.txt | cut -c1-2000 | head -80
+          exit 0
