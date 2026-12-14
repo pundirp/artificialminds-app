@@ -6,7 +6,7 @@ import PackageDescription
 
 let package = Package(
     name: "AMCore",
-    platforms: [.iOS("26.0"), .macOS("26.0")],
+    platforms: [.iOS("26.0"), .macCatalyst("26.0"), .macOS("26.0")],
     products: [
         .library(name: "AMCore", targets: ["AMCore"]),
     ],

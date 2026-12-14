@@ -1,0 +1,110 @@
+# TEMPORARY (Mac app work, Dec 2026): builds and tests the Mac Catalyst app on pushes to mac/** branches, one macOS
+# job per push. ci.yml does not run on branch pushes without a pull request. Delete this file before merging; ci.yml
+# carries the same Mac job for main.
+name: Mac app (branch)
+
+on:
+  push:
+    branches: ['mac/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-ci-${{ github.ref }}
+  cancel-in-progress: true    # only the newest push on a mac/ branch is worth a runner
+
+jobs:
+  mac:
+    name: App on Mac (Catalyst)
+    runs-on: xcode-27
+    timeout-minutes: 75
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/artifacts
+      # Ad-hoc signing ("Sign to Run Locally"): a Mac app must be signed to launch, and CI has no profile, so the
+      # test build swaps in entitlements without the app group and associated domains (ci/mac-test.entitlements).
+      ADHOC: >-
+        CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
+        AM_MAC_APP_ENTITLEMENTS=ci/mac-test.entitlements AM_MAC_WIDGET_ENTITLEMENTS=ci/mac-test.entitlements
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode on this image
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          sw_vers
+
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Build for testing (Mac Catalyst, Debug)
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
+            -derivedDataPath "$DERIVED" $ADHOC 2>&1 | tee build.log | grep -E "error:|warning: .*(unavailable|deprecated)|\*\* (TEST )?BUILD" || true
+          grep -q "\*\* TEST BUILD SUCCEEDED" build.log || { grep -E "error:" build.log | sort -u | head -150; exit 1; }
+
+      - name: Check the Mac app's bundle
+        run: |
+          APP="$DERIVED/Build/Products/Debug-maccatalyst/ArtificialMinds.app"
+          ls "$APP/Contents"
+          plutil -p "$APP/Contents/Info.plist" | grep -E "CFBundleIdentifier|UIDeviceFamily|LSMinimumSystemVersion|CFBundleIconName"
+          ls "$APP/Contents/PlugIns" || true
+          codesign -d --entitlements - "$APP" 2>&1 | head -20 || true
+
+      - name: Test (AMCore and the UI journeys on the Mac)
+        timeout-minutes: 45
+        env:
+          TEST_RUNNER_AM_DEVICE: mac
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/mac.xcresult" 2>&1 | tee test.log | grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" || true
+          grep -q "\*\* TEST SUCCEEDED" test.log
+
+      - name: Release build for the Mac, unsigned (what an App Store archive compiles)
+        if: always()
+        timeout-minutes: 20
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination 'generic/platform=macOS,variant=Mac Catalyst' \
+            -derivedDataPath "$DERIVED-release" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee release-build.log | grep -E "error:|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED" release-build.log || { echo "::error::The Mac Release build failed."; exit 1; }
+          BIN="$DERIVED-release/Build/Products/Release-maccatalyst/ArtificialMinds.app/Contents/MacOS/ArtificialMinds"
+          lipo -info "$BIN" || true
+          if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          mkdir -p "$RESULTS/screenshots/mac"
+          [ -d "$RESULTS/mac.xcresult" ] && xcrun xcresulttool export attachments --path "$RESULTS/mac.xcresult" --output-path "$RESULTS/screenshots/mac" || true
+          ls "$RESULTS/screenshots/mac" | wc -l
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-mac
+          path: artifacts/screenshots
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: logs-mac
+          path: |
+            build.log
+            test.log
+            release-build.log
+          retention-days: 7
