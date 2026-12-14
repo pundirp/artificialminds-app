@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   cells:
-    name: Build, then the SE on 27.0 and the iPad Air 11 on 27.2
+    name: Build, then the cells one after another
     runs-on: xcode-27
     timeout-minutes: 45
     steps:
@@ -62,9 +62,8 @@ jobs:
             python3 .github/hunt/table.py "$name" "test-$name.log" | tee -a table.md
             xcrun simctl shutdown "$id" || true
           }
-          cell se-ios27.0 oldest iphone "'iPhone SE (3rd generation)' 'iPhone 17e'" \
-            AppListsTests HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test10LatestOfflineAndOnline \
-            JourneyTests/testCanonCardKeepsBack ShellTests/testA04TurnKeepsThePlace OfflineTests/test4FirstLaunchOfflineWithTheBundle
-          cell ipad-air11-ios27.2 newest ipad "'iPad Air 11-inch (M4)' 'iPad (A16)'" \
-            AppListsTests HuntDeviceTests/test07LatestByShortDrags JourneyTests/testCanonCardKeepsBack ShellTests/testA04TurnKeepsThePlace
+          # Run 3: A04 on the SE (run 2's SE A04 stopped at the test's own read of band 5, which a phone draws open in
+          # its place), on 27.0 and 27.2.
+          cell se-ios27.0 oldest iphone "'iPhone SE (3rd generation)' 'iPhone 17e'" ShellTests/testA04TurnKeepsThePlace
+          cell se-ios27.2 newest iphone "'iPhone SE (3rd generation)' 'iPhone 17e'" ShellTests/testA04TurnKeepsThePlace
           cat table.md >> "$GITHUB_STEP_SUMMARY"

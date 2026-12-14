@@ -136,12 +136,14 @@ final class ShellTests: XCTestCase {
         shot("A04-3-after")
         let topAfter = (1...10).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
         note("A04-top-after", "\(String(describing: topAfter))")
-        print("A04 top band after the turn: \(String(describing: topAfter)); band 5 open: \(any("band-5").isSelected)")
+        // On a phone the open card is drawn in place of its band, so band 5 may not be there to ask.
+        let fiveOpen = any("band-5").exists && any("band-5").isSelected
+        print("A04 top band after the turn: \(String(describing: topAfter)); band 5 open in the list: \(fiveOpen)")
         if isPad && topBefore == 1 {
             // The list beside the card fits a full-screen iPad (ten 86-point bands), so it has no place to lose: band 1
             // is in view before the turn too (hunt ui-matrix-2's failures on the iPad mini and Air 11). The place kept
             // is the open card.
-            XCTAssertTrue(any("band-5").exists && any("band-5").isSelected, "card 5 is still open after the turn")
+            XCTAssertTrue(fiveOpen, "card 5 is still open after the turn")
         } else {
             XCTAssertFalse(any("band-1").exists && any("band-1").isHittable, "Home is not back at its top")
         }
