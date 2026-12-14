@@ -595,7 +595,6 @@ final class HuntDeviceTests: XCTestCase {
     /// (iOS 27.0: no August heading and no Canon row on the SE in run 49235900671, while 27.2 lists both.)
     func test07LatestByShortDrags() throws {
         try matrixOnly()
-        try known("ui-matrix-1", when: oldestRuntime, "Latest loses a month's rows on iOS 27.0 (iPad mini run 49319324606)")
         launch()
         _ = latestScan("Latest by short drags")
         app.buttons["Search"].firstMatch.tap()
@@ -697,7 +696,6 @@ final class HuntDeviceTests: XCTestCase {
     /// a list that loses a section when the newer index arrives from one that never has it.
     func test10LatestOfflineAndOnline() throws {
         try matrixOnly()
-        try known("ui-matrix-1", when: oldestRuntime, "Latest loses a month's rows on iOS 27.0 (iPad mini run 49319324606)")
         launch(["-uiTestingOffline", "-uiTestingFreshFolder"])
         _ = latestScan("Latest offline")
         app.terminate()
