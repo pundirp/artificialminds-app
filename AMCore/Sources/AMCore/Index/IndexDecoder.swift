@@ -39,7 +39,7 @@ public enum IndexDecoder {
         guard major == ContentIndex.supportedSchema else { throw IndexError.unsupportedSchema(major) }
 
         let siteText = top["site"]?.string ?? "https://\(ContentIndex.siteHost)/"
-        guard let site = URL(string: siteText), site.host?.lowercased() == ContentIndex.siteHost else {
+        guard let site = URL(string: siteText), SiteURL.isOwn(site) else {
             throw IndexError.wrongSite(siteText)
         }
 
@@ -80,7 +80,7 @@ public enum IndexDecoder {
         }
         var gallery: GalleryData?
         if let g = top["gallery"], let u = onSite(g["url"], site) {
-            gallery = GalleryData(url: u, data: onSite(g["data"], site), hash: hex(g["hash"]), bytes: g["bytes"]?.int)
+            gallery = GalleryData(url: u, data: onSite(g["data"], site), hash: hex(g["hash"]), bytes: size(g["bytes"]))
         }
         var rotation: Rotation?
         if let r = top["rotation"], let s = r["start"]?.string.flatMap(PieceDate.init), s.precision == .day,
@@ -120,7 +120,7 @@ public enum IndexDecoder {
         p.status = PieceStatus(o["status"]?.string)
         p.lang = o["lang"]?.string
         p.hash = hex(o["hash"])
-        p.bytes = o["bytes"]?.int
+        p.bytes = size(o["bytes"])
         p.chapters = chapters(o["chapters"])
         p.appendix = chapters(o["appendix"])
         p.experiments = o["experiments"]?.array?.compactMap { $0.string } ?? []
@@ -130,7 +130,7 @@ public enum IndexDecoder {
         default: break
         }
         if let g = o["gallery"], let u = onSite(g["url"], site) {
-            p.companion = .init(url: u, title: g["title"]?.string, hash: hex(g["hash"]), bytes: g["bytes"]?.int)
+            p.companion = .init(url: u, title: g["title"]?.string, hash: hex(g["hash"]), bytes: size(g["bytes"]))
         }
         p.files = o["files"]?.array?.compactMap { fileRef($0, site: site) } ?? []
         p.text = o["text"].flatMap { fileRef($0, site: site) }
@@ -171,7 +171,7 @@ public enum IndexDecoder {
     static func fileRef(_ o: JSONValue, site: URL) -> FileRef? {
         if o.string != nil { return onSite(o, site).map { FileRef(url: $0, hash: nil, bytes: nil) } }
         guard let u = onSite(o["url"], site) else { return nil }
-        return FileRef(url: u, hash: hex(o["hash"]), bytes: o["bytes"]?.int)
+        return FileRef(url: u, hash: hex(o["hash"]), bytes: size(o["bytes"]))
     }
 
     /// An absolute or site-relative address on the site's own host, as https. Anything else is nil.
@@ -181,8 +181,16 @@ public enum IndexDecoder {
         return SiteURL.canonical(u)
     }
 
+    /// 64 ASCII hex digits, lower-cased. (Character.isHexDigit also says yes to fullwidth digits and letters.)
     static func hex(_ v: JSONValue?) -> String? {
-        guard let s = v?.string?.lowercased(), s.count == 64, s.allSatisfy({ $0.isHexDigit }) else { return nil }
-        return s
+        guard let s = v?.string, s.utf8.count == 64,
+              s.utf8.allSatisfy({ (48...57).contains($0) || (65...70).contains($0) || (97...102).contains($0) }) else { return nil }
+        return s.lowercased()
+    }
+
+    /// A size in bytes: a whole number, never negative (a negative size is treated as missing).
+    static func size(_ v: JSONValue?) -> Int? {
+        guard let n = v?.int, n >= 0 else { return nil }
+        return n
     }
 }

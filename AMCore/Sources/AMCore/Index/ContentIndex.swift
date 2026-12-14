@@ -98,14 +98,19 @@ public struct PieceDate: Sendable, Equatable, Hashable, Comparable, CustomString
     public init?(_ text: String) {
         let head = text.prefix(10)
         let parts = head.split(separator: "-", omittingEmptySubsequences: false)
-        guard let first = parts.first, first.count == 4, let y = Int(first) else { return nil }
+        // ASCII digits only: Int() alone would read "+026" as the year 26 and "+1" as January.
+        func number(_ s: Substring, digits: Int) -> Int? {
+            guard s.utf8.count == digits, s.utf8.allSatisfy({ (48...57).contains($0) }) else { return nil }
+            return Int(s)
+        }
+        guard let first = parts.first, let y = number(first, digits: 4) else { return nil }
         year = y; month = 1; day = 1; precision = .year
         if parts.count >= 2 {
-            guard parts[1].count == 2, let m = Int(parts[1]), (1...12).contains(m) else { return nil }
+            guard let m = number(parts[1], digits: 2), (1...12).contains(m) else { return nil }
             month = m; precision = .month
         }
         if parts.count >= 3 {
-            guard parts[2].count == 2, let d = Int(parts[2]), (1...31).contains(d) else { return nil }
+            guard let d = number(parts[2], digits: 2), (1...31).contains(d) else { return nil }
             day = d; precision = .day
         }
     }

@@ -17,7 +17,10 @@ public enum JSONValue: Sendable, Equatable, Decodable {
         else if let n = try? c.decode(Double.self) { self = .number(n) }
         else if let s = try? c.decode(String.self) { self = .string(s) }
         else if let a = try? c.decode([JSONValue].self) { self = .array(a) }
-        else { self = .object(try c.decode([String: JSONValue].self)) }
+        else if let o = try? c.decode([String: JSONValue].self) { self = .object(o) }
+        // Valid JSON no Swift type holds (a number past Double's range, such as 1e400) reads as null, so one odd
+        // field never makes the whole document unreadable.
+        else { self = .null }
     }
 
     public subscript(key: String) -> JSONValue? {
@@ -34,7 +37,8 @@ public enum JSONValue: Sendable, Equatable, Decodable {
     public var int: Int? {
         switch self {
         case .number(let n) where n.isFinite && n.rounded() == n && abs(n) < 1e15: return Int(n)
-        case .string(let s): return Int(s)
+        // The same limit as the number form, so "bytes": "9223372036854775807" is no size either.
+        case .string(let s): return Int(s).flatMap { $0.magnitude < 1_000_000_000_000_000 ? $0 : nil }
         default: return nil
         }
     }
