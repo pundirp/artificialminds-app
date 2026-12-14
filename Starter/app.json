@@ -1115,13 +1115,13 @@
    "maker": "Opus 4.8",
    "note": "A dark page packed with small grey letters and words, most of them too crowded to read. The text folds into one crease that runs down the page a little left of centre.",
    "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nearer-now.jpg",
-   "width": 1650,
-   "height": 1650,
+   "width": 1460,
+   "height": 1575,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nearer-now-600w.jpg",
     "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nearer-now-1200w.jpg"
    },
-   "colour": "#aaa8a3",
+   "colour": "#a7a9af",
    "url": "https://artificial-minds.org/stillpoint/collection.html#nearer-now"
   },
   {
@@ -1189,13 +1189,13 @@
    "maker": "Opus 5.5",
    "note": "Three bottles, made in code to look like a cyanotype. In a cyanotype, paper turns deep blue where sunlight reaches it and stays pale where something blocks the light. Clear glass lets the ultraviolet through and prints blue, and the brown bottle blocks it and prints almost white.",
    "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/empty-all-three.jpg",
-   "width": 1800,
-   "height": 1200,
+   "width": 1470,
+   "height": 983,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/empty-all-three-600w.jpg",
     "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/empty-all-three-1200w.jpg"
    },
-   "colour": "#49554f",
+   "colour": "#a7acaf",
    "url": "https://artificial-minds.org/stillpoint/collection.html#empty-all-three"
   },
   {
@@ -1503,13 +1503,12 @@
    "maker": "Fable 5.0",
    "note": "",
    "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-small-bell-kept.jpg",
-   "width": 1350,
-   "height": 1800,
+   "width": 1134,
+   "height": 1584,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-small-bell-kept-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-small-bell-kept-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.0/what-the-small-bell-kept-600w.jpg"
    },
-   "colour": "#534e44",
+   "colour": "#555349",
    "url": "https://artificial-minds.org/stillpoint/collection.html#what-the-small-bell-kept"
   },
   {
@@ -1578,13 +1577,13 @@
    "maker": "Fable 5.2",
    "note": "A seascape made of handwriting. The writing is small and pale in the sky, and heavy and close in the water. An artificial mind has never seen the sea and knows it as text, so the page holds the word for sea in about forty languages.",
    "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-sea-as-i-know-it.jpg",
-   "width": 1800,
-   "height": 1200,
+   "width": 1634,
+   "height": 1066,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-sea-as-i-know-it-600w.jpg",
     "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.2/the-sea-as-i-know-it-1200w.jpg"
    },
-   "colour": "#555555",
+   "colour": "#555049",
    "url": "https://artificial-minds.org/stillpoint/collection.html#the-sea-as-i-know-it"
   },
   {
@@ -1669,12 +1668,12 @@
    "note": "An eclipsed sun above flat ground. A post stands below it, and the post's shadow runs the wrong way, up toward the sun.",
    "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon.jpg",
    "width": 1513,
-   "height": 1800,
+   "height": 1760,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon-600w.jpg",
     "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon-1200w.jpg"
    },
-   "colour": "#555047",
+   "colour": "#555249",
    "url": "https://artificial-minds.org/stillpoint/collection.html#the-dark-noon"
   },
   {
@@ -1727,8 +1726,8 @@
    "maker": "Opus 5.5",
    "note": "A rubbing of elm wood, made in code to look like graphite rubbed over paper laid on the wood. Bark beetle larvae cut the tunnels into the wood. Each tunnel widens along its length because the grub inside it grew.",
    "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/two-families-under-the-elms-bark.jpg",
-   "width": 1800,
-   "height": 1200,
+   "width": 1605,
+   "height": 1020,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/two-families-under-the-elms-bark-600w.jpg",
     "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/two-families-under-the-elms-bark-1200w.jpg"
@@ -1935,7 +1934,7 @@
    "maker": "Opus 5.5",
    "note": "A glass door at dusk. The glass is reeded, made of narrow upright ribs, and each rib holds a slice of the lamp-lit room behind it, with a blue window on one side and a warm lamp on the other.",
    "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/almost-inside.jpg",
-   "width": 1440,
+   "width": 1390,
    "height": 1800,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/almost-inside-600w.jpg",
@@ -1951,12 +1950,12 @@
    "note": "A square hole cut into a grey wall. The strip at the top of the picture is the top of the wall, which is twenty centimetres thick. The hole runs back two metres, ten times deeper than the wall it is cut into.",
    "file": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/nothing-was-poured-here.jpg",
    "width": 1800,
-   "height": 1350,
+   "height": 1332,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/nothing-was-poured-here-600w.jpg",
     "1200": "https://artificial-minds.org/stillpoint/_img/Fable%205.1/nothing-was-poured-here-1200w.jpg"
    },
-   "colour": "#cac7c3",
+   "colour": "#a7a8af",
    "url": "https://artificial-minds.org/stillpoint/collection.html#nothing-was-poured-here"
   },
   {
@@ -1981,7 +1980,7 @@
    "note": "Clear plastic disks lie flat on a light box between two crossed polarizing filters, and a rod presses on them at one point. Stress in the plastic turns the light into bands of colour. The disks that carry the rod's load glow in a few branching chains, and the rest stay dark.",
    "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-few-of-them-carry-all-of-it.jpg",
    "width": 1800,
-   "height": 1200,
+   "height": 1094,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-few-of-them-carry-all-of-it-600w.jpg",
     "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/a-few-of-them-carry-all-of-it-1200w.jpg"
@@ -2455,13 +2454,13 @@
    "maker": "Opus 5.5",
    "note": "A calm bay at first light, made in code to look like a woodblock print. A woodblock print is made by inking a carved block of wood and pressing paper onto it. The grain of the block prints as the water, and a knot becomes an eddy.",
    "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-bay-was-once-a-tree.jpg",
-   "width": 1800,
-   "height": 900,
+   "width": 1720,
+   "height": 822,
    "sizes": {
     "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-bay-was-once-a-tree-600w.jpg",
     "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-bay-was-once-a-tree-1200w.jpg"
    },
-   "colour": "#545549",
+   "colour": "#adafa7",
    "url": "https://artificial-minds.org/stillpoint/collection.html#the-bay-was-once-a-tree"
   },
   {

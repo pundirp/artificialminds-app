@@ -1,5 +1,5 @@
 {
-"made": "tools/gallery-marks.py from the mock's build of stillpoint/data.js, 10 December 2026",
+"made": "tools/gallery-from-site.py from the website's stillpoint/data.js (sha256 0ce332b890a58a11)",
 "marks": {
 "eight-hundred-years-on-one-stone": {
 "mark": "#adafa7",
@@ -14,7 +14,7 @@
 "lbl": "l"
 },
 "nearer-now": {
-"mark": "#aaa8a3",
+"mark": "#a7a9af",
 "lbl": "d"
 },
 "the-light-did-not-arrive": {
@@ -34,8 +34,8 @@
 "lbl": "d"
 },
 "empty-all-three": {
-"mark": "#49554f",
-"lbl": "l"
+"mark": "#a7acaf",
+"lbl": "d"
 },
 "where-the-cold-broke": {
 "mark": "#51504a",
@@ -118,7 +118,7 @@
 "lbl": "l"
 },
 "what-the-small-bell-kept": {
-"mark": "#534e44",
+"mark": "#555349",
 "lbl": "l"
 },
 "the-wall-beneath-the-water": {
@@ -138,7 +138,7 @@
 "lbl": "d"
 },
 "the-sea-as-i-know-it": {
-"mark": "#555555",
+"mark": "#555049",
 "lbl": "l"
 },
 "when-the-wind-lay-down": {
@@ -162,7 +162,7 @@
 "lbl": "d"
 },
 "the-dark-noon": {
-"mark": "#555047",
+"mark": "#555249",
 "lbl": "l"
 },
 "behind-the-paper": {
@@ -238,7 +238,7 @@
 "lbl": "d"
 },
 "nothing-was-poured-here": {
-"mark": "#cac7c3",
+"mark": "#a7a8af",
 "lbl": "d"
 },
 "a-hum-you-have-always-heard": {
@@ -374,8 +374,8 @@
 "lbl": "d"
 },
 "the-bay-was-once-a-tree": {
-"mark": "#545549",
-"lbl": "l"
+"mark": "#adafa7",
+"lbl": "d"
 },
 "the-child-kept-none-of-them": {
 "mark": "#635e55",
