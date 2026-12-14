@@ -399,6 +399,13 @@ struct ReaderView: View {
                 }
             }
             .offset(x: 16, y: stateY)
+            if AppModel.tracing && coverStateHeight > 0 {
+                // UI tests only: where the line would sit under the title, and where it is placed (app-review-2).
+                Text(String(format: "cover state: under the title %.0f, placed %.0f, height %.0f, window %.0f",
+                            Double(under), Double(stateY), Double(coverStateHeight), Double(height)))
+                    .font(.system(size: 1)).opacity(0.01)
+                    .accessibilityIdentifier("cover-state-trace")
+            }
         }
         .frame(width: width, alignment: .topLeading)
         .allowsHitTesting(!pageLoaded)

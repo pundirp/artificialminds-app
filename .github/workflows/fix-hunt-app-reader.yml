@@ -58,23 +58,24 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
+        # Run 3: the reader-state placement with its trace, and Back to Search and Settings once the bars are shown.
         include:
           - cell: se-ios27.0
             devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
             runtime: oldest
             family: iphone
-            only: "HuntDeviceTests/test04Viewer HuntDeviceTests/test08ViewerShareByPlace HuntDeviceTests/test09NoKeyboardWithoutAField JourneyTests/testTabsAndViewer RetestCTests/testR2C01MoreRaisesNoKeyboard ReaderFixTests JourneyTests/testReaderFailed JourneyTests/testReaderSlow RetestCTests/testR2C02LatePageShown RetestCTests/testR2C11EdgeSwipeBack ShellTests/testViewerSideways"
+            only: "ReaderFixTests JourneyTests/testReaderFailed RetestCTests/testR2C02LatePageShown"
           - cell: ipad-mini-ios27.0
             devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
             runtime: oldest
             family: ipad
-            only: "HuntDeviceTests/test04Viewer HuntDeviceTests/test08ViewerShareByPlace HuntDeviceTests/test09NoKeyboardWithoutAField JourneyTests/testTabsAndViewer RetestCTests/testR2C01MoreRaisesNoKeyboard ReaderFixTests JourneyTests/testReaderFailed JourneyTests/testReaderSlow RetestCTests/testR2C02LatePageShown RetestCTests/testR2C11EdgeSwipeBack"
+            only: "ReaderFixTests"
           - cell: ipad-air11-landscape
             devices: "'iPad Air 11-inch (M4)' 'iPad (A16)'"
             runtime: newest
             family: ipad
             orientation: landscape
-            only: "HuntDeviceTests/test04Viewer HuntDeviceTests/test08ViewerShareByPlace HuntDeviceTests/test09NoKeyboardWithoutAField ReaderFixTests RetestCTests/testR2C01MoreRaisesNoKeyboard"
+            only: "HuntDeviceTests/test09NoKeyboardWithoutAField ReaderFixTests"
     env:
       GH_TOKEN: ${{ github.token }}
     steps:

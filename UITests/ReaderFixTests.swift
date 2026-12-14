@@ -58,6 +58,18 @@ final class ReaderFixTests: XCTestCase {
         return f.minY >= w.minY - 1 && f.maxY <= w.maxY + 1 && f.minX >= w.minX - 1 && f.maxX <= w.maxX + 1
     }
 
+    /// The reader's Back, brought back by a pull down on the page (the bars hide on a scroll and come back on the way
+    /// up). No tap on the page: it could land on a link.
+    private func showBack() -> Bool {
+        let back = app.buttons["Back"].firstMatch
+        for _ in 0..<4 where !(back.exists && back.isHittable) {
+            app.webViews.firstMatch.swipeDown(velocity: .slow)
+            sleep(1)
+        }
+        say("Back exists \(back.exists) hittable \(back.exists && back.isHittable)")
+        return back.exists && back.isHittable
+    }
+
     /// Turned on its side (on a phone the window is then 320 to 440 points tall), a failed load shows "This did not
     /// load." and Try again inside the window, and Try again can be pressed (app-review-2: both sat under the screen).
     func testFailedStateInsideTheWindowSideways() {
@@ -70,6 +82,8 @@ final class ReaderFixTests: XCTestCase {
         XCTAssertTrue(shown, "the failure line comes")
         let again = app.buttons["Try again"].firstMatch
         say("window \(window), line \(line.exists ? "\(line.frame)" : "-"), Try again \(again.exists ? "\(again.frame)" : "-")")
+        let placed = app.staticTexts["cover-state-trace"].firstMatch
+        say(placed.exists ? placed.label : "no cover-state-trace")
         XCTAssertTrue(shown && inside(line), "the failure line is inside the window")
         XCTAssertTrue(again.exists && inside(again), "Try again is inside the window")
         XCTAssertTrue(again.exists && again.isHittable, "Try again can be pressed")
@@ -93,6 +107,8 @@ final class ReaderFixTests: XCTestCase {
         let spinner = app.activityIndicators.firstMatch
         let shown = spinner.waitForExistence(timeout: 12)
         say("window \(window), spinner \(spinner.exists ? "\(spinner.frame)" : "-")")
+        let placed = app.staticTexts["cover-state-trace"].firstMatch
+        say(placed.exists ? placed.label : "no cover-state-trace")
         XCTAssertTrue(shown, "the spinner comes")
         XCTAssertTrue(shown && inside(spinner), "the spinner is inside the window")
     }
@@ -111,9 +127,11 @@ final class ReaderFixTests: XCTestCase {
         let row = app.buttons.matching(identifier: "search-row").firstMatch
         guard row.waitForExistence(timeout: 10) else { return XCTFail("no search row for thermostat") }
         row.tap()
-        let back = app.buttons["Back"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 30), "the reader opens with Back")
+        // The result lands on its sentence, a scroll that hides the bars: Back comes back with a pull down or a tap.
+        XCTAssertTrue(app.staticTexts["reader-trace"].firstMatch.waitForExistence(timeout: 30), "the reader opens")
         sleep(3)
+        let back = app.buttons["Back"].firstMatch
+        XCTAssertTrue(showBack(), "the reader's Back can be reached")
         back.tap()
         let again = app.textFields["search-field"]
         let returned = again.waitForExistence(timeout: 6)
@@ -128,8 +146,9 @@ final class ReaderFixTests: XCTestCase {
         let about = app.buttons["About Artificial Minds"].firstMatch
         XCTAssertTrue(about.waitForExistence(timeout: 8), "Settings opens")
         about.tap()
-        XCTAssertTrue(back.waitForExistence(timeout: 30), "About opens in the reader")
+        XCTAssertTrue(app.staticTexts["reader-trace"].firstMatch.waitForExistence(timeout: 30), "About opens in the reader")
         sleep(3)
+        XCTAssertTrue(showBack(), "the reader's Back can be reached")
         back.tap()
         let settingsBack = about.waitForExistence(timeout: 6)
         say("Settings back after Back: \(settingsBack)")
