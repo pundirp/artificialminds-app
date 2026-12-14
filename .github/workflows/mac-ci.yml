@@ -76,19 +76,6 @@ jobs:
           xcrun xcresulttool get test-results summary --path "$RESULTS/mac.xcresult" 2>&1 | head -120 || true
           grep -qE "\*\* TEST (EXECUTE )?SUCCEEDED" test.log   # test-without-building says EXECUTE
 
-      - name: "UI journeys alone (diagnostic, the full run listed only AMCore tests)"
-        if: always()
-        timeout-minutes: 40
-        env:
-          TEST_RUNNER_AM_DEVICE: mac
-        run: |
-          xcodebuild test-without-building -only-testing:ArtificialMindsUITests \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/mac-ui.xcresult" > ui.log 2>&1 || true
-          grep -vE "CoreData|persistence|PersistentStore|NSUnderlying|accounts-service|AddressBook|contactsd|^\s*$" ui.log | tail -150
-          xcrun xcresulttool get test-results summary --path "$RESULTS/mac-ui.xcresult" 2>&1 | head -80 || true
-
       - name: Release build for the Mac, unsigned (what an App Store archive compiles)
         if: always()
         timeout-minutes: 20
