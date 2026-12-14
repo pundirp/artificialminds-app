@@ -15,6 +15,8 @@ struct ReaderStack: View {
             }
             .navigationDestination(for: ReaderTarget.self) { ReaderView(target: $0) }
         }
+        // A reader opened again before the last one's cover was gone: what its Back asked for no longer holds.
+        .onAppear { ReaderDismissal.then = nil }
         // An experiment or picture opened from a link in the page shows over the reader; Close returns to the essay
         // (review R-02).
         .fullScreenCover(item: $model.readerExperiment, onDismiss: { model.dismissed(.readerExperiment) }) { t in
@@ -78,6 +80,10 @@ struct ReaderView: View {
     /// safe area's figure.
     private var barTop: CGFloat { stackTop > 0 ? stackTop : topInset }
     @State private var bottomInset: CGFloat = 0
+    /// The cover title's drawn height and the slow line's or the failure's, so the line can sit under the title and
+    /// still inside the window (hunt app-review-2).
+    @State private var coverTitleHeight: CGFloat = 0
+    @State private var coverStateHeight: CGFloat = 0
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
 
     var piece: Piece? { target.pieceID.flatMap { model.piece($0) } }
@@ -178,7 +184,7 @@ struct ReaderView: View {
                     .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { webWidth = $0 }
                     .overlay(alignment: .topLeading) {
                         if !coverGone {
-                            GeometryReader { g in cover(width: g.size.width) }
+                            GeometryReader { g in cover(width: g.size.width, height: g.size.height) }
                                 .transition(.opacity)
                         }
                     }
@@ -275,7 +281,21 @@ struct ReaderView: View {
                 .presentationDetents([.fraction(0.4), .large])
         }
         .task(id: attempt) { await watchSlow() }
-        .onAppear { model.traceOpen("reader \(piece?.id ?? pageURL?.lastPathComponent ?? "")") }
+        .onAppear {
+            model.traceOpen("reader \(piece?.id ?? pageURL?.lastPathComponent ?? "")")
+            if Self.assistiveTechRunning { barsShown = true }
+        }
+        // The bars never hide while VoiceOver or Switch Control runs (SiteWebView drops the page's "bars" messages
+        // then), and when one is turned on with the bars hidden they come back, so Back is always there (hunt
+        // app-review-3: turned on after a scroll, the bars stayed hidden for good).
+        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.voiceOverStatusDidChangeNotification)) { _ in
+            showBarsForAssistiveTech()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.switchControlStatusDidChangeNotification)) { _ in
+            showBarsForAssistiveTech()
+        }
+        // VoiceOver's two-finger scrub goes back, as the system's own Back does (hunt app-review-3).
+        .accessibilityAction(.escape) { back() }
         .userActivity(ReaderActivity.type, isActive: piece != nil) { activity in
             guard let piece else { return }
             activity.title = piece.title
@@ -329,8 +349,16 @@ struct ReaderView: View {
         return (title, fs, lh, pic, picURL, ls, centered)
     }
 
-    private func cover(width: CGFloat) -> some View {
+    private func cover(width: CGFloat, height: CGFloat) -> some View {
         let b = coverBoxes(width: width)
+        // The slow line or the failure goes under the title (sitting 8: it follows the title's real height, so on the
+        // Duo a three-line title never runs into "This did not load."), but never below the window's foot: on a phone
+        // on its side, or a short iPad window, the title starts 360 to 560 points down (Starter/covers.json) and the
+        // spinner, the line and Try again were off the screen, with a blank-looking reader (hunt app-review-2).
+        let under = b.title.minY + (piece != nil ? coverTitleHeight + 28 : 0)
+        let foot = height - bottomInset - 16 - coverStateHeight
+        let lifted = under > foot
+        let stateY = max(barTop + 8, min(under, foot))
         return ZStack(alignment: .topLeading) {
             Theme.paper
             if let p = b.picture, let u = b.pictureURL {
@@ -338,31 +366,47 @@ struct ReaderView: View {
                     .frame(width: p.width, height: p.height)
                     .offset(x: p.minX, y: p.minY)
             }
-            // The title, and under it the slow line or the failure, in one column: the message follows the title's
-            // real height (sitting 8: on the Duo a three-line title ran into "This did not load.").
-            VStack(alignment: .leading, spacing: 28) {
-                if let piece {
-                    // Set as the page sets it: its size, line height, letter spacing and balanced lines (sitting 10).
-                    CoverTitle(text: pageURL.flatMap { model.coverPlan.title(for: $0) } ?? piece.title, size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking,
-                               width: b.title.width, centered: b.centered)
-                        .frame(width: b.title.width, alignment: b.centered ? .center : .leading)
-                }
-                VStack(spacing: 16) {
-                    switch machine.state {
-                    case .slow:
-                        ProgressView().progressViewStyle(.circular).tint(Theme.ink)   // a sign that moves (tester C-09)
-                    case .failed(let f):
-                        // The mock: the line and Try again centred under the title.
-                        Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                        Button(Words.tryAgain) { retry() }.buttonStyle(PillButtonStyle())
-                    default:
-                        EmptyView()
+            if let piece {
+                // Set as the page sets it: its size, line height, letter spacing and balanced lines (sitting 10).
+                CoverTitle(text: pageURL.flatMap { model.coverPlan.title(for: $0) } ?? piece.title, size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking,
+                           width: b.title.width, centered: b.centered)
+                    .frame(width: b.title.width, alignment: b.centered ? .center : .leading)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+                        if abs(h - coverTitleHeight) > 0.5 { coverTitleHeight = h }
                     }
-                }
-                .frame(width: max(0, width - 32))
-                .offset(x: 16 - b.title.minX)
+                    .offset(x: b.title.minX, y: b.title.minY)
             }
-            .offset(x: b.title.minX, y: b.title.minY)
+            VStack(spacing: 16) {
+                switch machine.state {
+                case .slow:
+                    ProgressView().progressViewStyle(.circular).tint(Theme.ink)   // a sign that moves (tester C-09)
+                case .failed(let f):
+                    // The mock: the line and Try again centred under the title.
+                    Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
+                        .multilineTextAlignment(.center)
+                    Button(Words.tryAgain) { retry() }.buttonStyle(PillButtonStyle())
+                default:
+                    EmptyView()
+                }
+            }
+            .frame(width: max(0, width - 32))
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+                if abs(h - coverStateHeight) > 0.5 { coverStateHeight = h }
+            }
+            // Lifted over the picture: on paper of its own, so it reads (its size is measured without it).
+            .background {
+                if lifted && coverStateHeight > 0 {
+                    RoundedRectangle(cornerRadius: 14).fill(Theme.paper.opacity(0.94)).padding(-12)
+                }
+            }
+            .offset(x: 16, y: stateY)
+            if AppModel.tracing && coverStateHeight > 0 {
+                // UI tests only: where the line would sit under the title, and where it is placed (app-review-2).
+                Text(String(format: "cover state: under the title %.0f, placed %.0f, height %.0f, window %.0f",
+                            Double(under), Double(stateY), Double(coverStateHeight), Double(height)))
+                    .font(.system(size: 1)).opacity(0.01)
+                    .accessibilityIdentifier("cover-state-trace")
+            }
         }
         .frame(width: width, alignment: .topLeading)
         .allowsHitTesting(!pageLoaded)
@@ -493,17 +537,42 @@ struct ReaderView: View {
         }
     }
 
+    private static var assistiveTechRunning: Bool {
+        UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning
+    }
+
+    private func showBarsForAssistiveTech() {
+        model.trace("assistive technology changed: bars shown")
+        withAnimation(.easeOut(duration: 0.2)) { barsShown = true }
+    }
+
     private func back() {
         model.saveState()
         if model.readerPath.count > 1 { model.readerPath.removeLast(); return }
         let back = model.readerReturn
         model.readerReturn = .none
-        model.readerPath = []; dismiss()
-        guard back != .none else { return }
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(450))
-            if back == .search { model.showSearch = true } else { model.showSettings = true }
+        // Search or Settings comes back once the reader's cover has gone, from the cover's onDismiss (RootView), not
+        // after a fixed 450 ms: a sheet asked for while the cover is still going away is dropped, now and then on a slow
+        // device (hunt app-review-6).
+        if back != .none {
+            let model = model
+            ReaderDismissal.then = { if back == .search { model.showSearch = true } else { model.showSettings = true } }
         }
+        model.readerPath = []; dismiss()
+    }
+}
+
+/// What Back from the first page opens once the reader's cover is gone: set by Back, run by the cover's onDismiss in
+/// RootView, forgotten when a reader opens again (hunt app-review-6).
+@MainActor
+enum ReaderDismissal {
+    static var then: (@MainActor () -> Void)?
+
+    /// The cover is gone: run what Back asked for, once.
+    static func run() {
+        let f = then
+        then = nil
+        f?()
     }
 }
 

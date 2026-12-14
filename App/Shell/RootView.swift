@@ -35,7 +35,7 @@ struct RootView: View {
             }
         }
         .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } }),
-                         onDismiss: { model.dismissed(.reader) }) {
+                         onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
             ReaderStack().environment(model)
         }
         .fullScreenCover(item: $model.presentedExperiment, onDismiss: { model.dismissed(.experiment) }) { target in

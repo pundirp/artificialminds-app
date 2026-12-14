@@ -45,6 +45,9 @@ struct StoredImage: View {
                     Image(uiImage: image)
                         .resizable()
                         .aspectRatio(contentMode: contentMode)
+                        // Artwork keeps its colours under Smart Invert (hunt app-review-5): every picture the app
+                        // draws (gallery, viewer, Home, Latest, the reader's cover) comes through here.
+                        .accessibilityIgnoresInvertColors()
                         .transition(.opacity.animation(.easeOut(duration: Motion.pictureFadeIn)))
                         .accessibilityHidden(alt.isEmpty)
                 }

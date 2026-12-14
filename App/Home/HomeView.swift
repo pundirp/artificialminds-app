@@ -415,6 +415,8 @@ struct ArtDrawing: View {
                     }
                 }
             }
+            // The drawings and their motions keep their colours under Smart Invert (hunt app-review-5).
+            .accessibilityIgnoresInvertColors()
     }
 
     private func tile(_ i: Int) -> some View {
