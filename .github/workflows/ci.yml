@@ -14,7 +14,7 @@ name: CI
 # on the newest iOS runtime. The iPhone's video is off (its upload took 15 minutes).
 on:
   push:
-    branches: [main, fix-shell-2]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

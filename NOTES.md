@@ -1032,3 +1032,21 @@ Branch `sitting-16`, cut from `origin/sitting-15` at 2e4efa4. `main` stays at 33
 
 | Id | Verified how | Result | Commit |
 |---|---|---|---|
+
+## Sitting 17 (14 December 2026): every line joined on `main`
+
+No code changed in this sitting. Three lines of work had run side by side for two days and are now one:
+
+- **The retest fixes** (sitting 16 and `fix-shell-2`, 12 December): answers to the three testers' retests of 3336efd. Both fixers stopped mid-work when their allowance ran out, so the verdict tables above and in `FIX-SHELL.md` ("Retest round") were never written. What each commit claims is in its message (8991a70, 9828c8b, faad654, 1f7849c). No tester has checked those claims again.
+- **The deep tests of AMCore** (`tests/deep-*`, `fix/deep-*`, joined as `fix/core-deep-all`, on `main` since 14 December at e4c40d9): 192 new tests and the fixes they asked for.
+- **The hunts** (`tests/hunt-*`: the live site, mutation testing, sanitizers, a matrix of devices and settings) and their fixes (`fix/hunt-core-assets`, `-core-sync`, `-tests-data`, `-app-model`, `-app-lists`, `-app-reader`), joined with the two lines above as `fix/hunt-all`.
+
+`main` is now `fix/hunt-all` at 2ef74f0 plus this commit. This commit removes the two workflows that existed for one branch each (`hunt-all.yml`, `fix-shell.yml`), sets `ci.yml` back to pushes on `main`, and adds this section. The proof for the code is run 49405681793 on 2ef74f0 (same code, the branch's copy of the workflow).
+
+Kept as branches, not on `main`: `tests/hunt-live-site`, `tests/hunt-mutation`, `tests/hunt-sanitizers`, `tests/hunt-ui-matrix` (the hunting tools and their workflows; each can be run again from its branch), and `mac/catalyst` with `mac/diag` (the Mac version, version 1.1, still in work on 14 December and cut from e4c40d9: it needs `main` merged into it before it can come back).
+
+Open before the next TestFlight build, in order:
+
+1. The pages in `Pages/` and the search index are the website at site commit 911cdfd (12 December). The website has published three times since (the card look on the "All 12 articles" list, menu cards that keep still on hover, and new wording in 32 passages across 12 articles at 5dcf979). Refresh the bundle (`tools/bundle-pages.py`) from the live site.
+2. One reader sweep in WebKit and one short recheck on each device family of the retest's rows, by testers who have not seen the fixes.
+3. The words: every string new since build 7 listed for the owner.
