@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import LinkPresentation
+import ImageIO
 import AMCore
 
 /// The system's share sheet with a header that names what is shared: the piece's title and its picture
@@ -9,13 +10,15 @@ import AMCore
 struct ShareSheet: UIViewControllerRepresentable {
     var url: URL
     var title: String
-    var image: UIImage?
+    /// The piece's picture for the header, fetched while the sheet is already up: the sheet never waits for it
+    /// (blind C retest R2-C-07: a dimmed screen for 10 s before the sheet came).
+    var loadImage: (@Sendable () async -> UIImage?)?
     /// Called when the sheet is done (shared or cancelled): the activity controller dismisses itself, so the owner of
     /// the sheet must forget it, or the next Share shows nothing (review R-08).
     var onDone: () -> Void = {}
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        let vc = UIActivityViewController(activityItems: [Item(url: url, title: title, image: image)], applicationActivities: nil)
+        let vc = UIActivityViewController(activityItems: [Item(url: url, title: title, loadImage: loadImage)], applicationActivities: nil)
         let done = onDone
         vc.completionWithItemsHandler = { _, _, _, _ in done() }
         return vc
@@ -23,40 +26,121 @@ struct ShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 
     final class Item: NSObject, UIActivityItemSource {
-        let url: URL, title: String, image: UIImage?
-        init(url: URL, title: String, image: UIImage?) { self.url = url; self.title = title; self.image = image }
+        let url: URL, title: String
+        /// The header's words when they are not the title alone (a picture: its title, then the artist's name).
+        let heading: String?
+        let loadImage: (@Sendable () async -> UIImage?)?
+        init(url: URL, title: String, heading: String? = nil, loadImage: (@Sendable () async -> UIImage?)?) {
+            self.url = url; self.title = title; self.heading = heading; self.loadImage = loadImage
+        }
         func activityViewControllerPlaceholderItem(_ c: UIActivityViewController) -> Any { url }
         func activityViewController(_ c: UIActivityViewController, itemForActivityType t: UIActivity.ActivityType?) -> Any? { url }
         func activityViewController(_ c: UIActivityViewController, subjectForActivityType t: UIActivity.ActivityType?) -> String { title }
         func activityViewControllerLinkMetadata(_ c: UIActivityViewController) -> LPLinkMetadata? {
             let m = LPLinkMetadata()
-            m.originalURL = url; m.url = url; m.title = title
-            if let image { let p = NSItemProvider(object: image); m.imageProvider = p; m.iconProvider = p }
+            m.originalURL = url; m.url = url; m.title = heading ?? title
+            if let loadImage {
+                // Loaded when the sheet asks for it, not before the sheet is shown.
+                let p = NSItemProvider()
+                p.registerObject(ofClass: UIImage.self, visibility: .all) { done in
+                    Task { done(await loadImage(), nil) }
+                    return nil
+                }
+                m.imageProvider = p
+                m.iconProvider = p
+            }
             return m
         }
     }
 }
 
-/// What to share, ready for the sheet: the address, the title, and the piece's picture from the store.
+/// What to share: the address, the title, and a way to fetch the piece's picture from the store, small.
 struct ShareTarget: Identifiable {
     /// A new one each time, so a second Share on the same page presents again (review R-08).
     let id = UUID()
     var url: URL
     var title: String
-    var image: UIImage?
+    var loadImage: (@Sendable () async -> UIImage?)?
+    /// The header's words, if not the title alone.
+    var heading: String? = nil
 
-    @MainActor static func make(_ model: AppModel, url: URL, title: String, picture: URL?) async -> ShareTarget {
-        var img: UIImage?
-        // The picture only if it comes within a second: Share never waits on a slow network (review R-20).
+    @MainActor static func make(_ model: AppModel, url: URL, title: String, picture: URL?) -> ShareTarget {
+        var load: (@Sendable () async -> UIImage?)?
         if let picture, let fetcher = model.fetcher {
-            img = await withTaskGroup(of: UIImage?.self) { g in
-                g.addTask { (try? await fetcher.file(picture, expected: nil)).flatMap { UIImage(data: $0.data) } }
-                g.addTask { try? await Task.sleep(for: .seconds(1)); return nil }
-                let first = await g.next() ?? nil
-                g.cancelAll()
-                return first
+            load = {
+                // The picture only if it comes within a second (review R-20), cut to a thumbnail as it is read.
+                await withTaskGroup(of: UIImage?.self) { g in
+                    g.addTask { (try? await fetcher.file(picture, expected: nil)).flatMap { ShareTarget.thumbnail($0.data) } }
+                    g.addTask { try? await Task.sleep(for: .seconds(1)); return nil }
+                    let first = await g.next() ?? nil
+                    g.cancelAll()
+                    return first
+                }
             }
         }
-        return ShareTarget(url: url, title: title, image: img)
+        return ShareTarget(url: url, title: title, loadImage: load)
+    }
+
+    static func thumbnail(_ data: Data) -> UIImage? {
+        guard let src = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                                     kCGImageSourceThumbnailMaxPixelSize: 600,
+                                     kCGImageSourceCreateThumbnailWithTransform: true]
+        return CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary).map { UIImage(cgImage: $0) }
+    }
+}
+
+/// The share sheet presented by UIKit itself, from a small anchor view placed on the button that asked for it: on an
+/// iPad a popover pointing at that button, on an iPhone the system's sheet. Used by the picture viewer, whose Share sits
+/// in the More menu: a ShareLink there presented while the menu was still going away and, on the iPad mini, nothing
+/// came at all (blind B retest R2-B-02: nothing 3 s after Share).
+struct ShareAnchor: UIViewRepresentable {
+    /// Set to present; cleared when the sheet is done.
+    @Binding var target: ShareTarget?
+
+    func makeUIView(context: Context) -> AnchorView {
+        let v = AnchorView()
+        v.isUserInteractionEnabled = false
+        v.isAccessibilityElement = false
+        v.backgroundColor = .clear
+        return v
+    }
+
+    func updateUIView(_ v: AnchorView, context: Context) {
+        v.onDone = { target = nil }
+        if let t = target, v.shown != t.id {
+            v.shown = t.id
+            v.present(t, tries: 0)
+        }
+    }
+
+    final class AnchorView: UIView {
+        var shown: UUID?
+        var onDone: () -> Void = {}
+
+        /// Presents from the controller at the top of this window once nothing is being presented or dismissed there
+        /// (the menu that asked may still be closing); gives up after about 2 s rather than present twice.
+        func present(_ t: ShareTarget, tries: Int) {
+            guard let window else { onDone(); return }
+            var top = window.rootViewController
+            while let p = top?.presentedViewController { top = p }
+            guard let top else { onDone(); return }
+            if top.isBeingPresented || top.isBeingDismissed || top is UIActivityViewController {
+                if tries < 20 {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in self?.present(t, tries: tries + 1) }
+                } else { onDone() }
+                return
+            }
+            let vc = UIActivityViewController(activityItems: [ShareSheet.Item(url: t.url, title: t.title, heading: t.heading, loadImage: t.loadImage)],
+                                              applicationActivities: nil)
+            let done = onDone
+            vc.completionWithItemsHandler = { _, _, _, _ in done() }
+            if let pop = vc.popoverPresentationController {
+                pop.sourceView = self
+                pop.sourceRect = bounds
+                pop.permittedArrowDirections = [.down, .up]
+            }
+            top.present(vc, animated: true)
+        }
     }
 }

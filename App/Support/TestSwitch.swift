@@ -19,6 +19,11 @@ enum TestSwitch {
     static let killWebOnce = has("-uiTestingKillWebOnce")
     /// Under `-uiTesting` the app opens on Home at its top unless this asks it to come back where it was left (C-21).
     static let restore = has("-uiTestingRestore")
+    /// The site does not answer while the system says the network is there (C-08: a site cut, a dead Wi-Fi).
+    static let siteDown = has("-uiTestingSiteDown")
+    /// A bare system tab view with the app's four tab names and nothing else: what the system itself does with them at
+    /// a large text size (blind B-16: Experiments behind a chevron at XXXL and AX3 on the iPad mini).
+    static let plainTabs = has("-uiTestingPlainTabs")
 #else
     static let uiTesting = false
     static let offline = false
@@ -30,5 +35,7 @@ enum TestSwitch {
     static let trace = false
     static let killWebOnce = false
     static let restore = false
+    static let siteDown = false
+    static let plainTabs = false
 #endif
 }

@@ -53,12 +53,26 @@ enum WidgetData {
                 }
             }
         }
-        // UNCHECKED: bundled small pictures are named by picture id under Starter/pictures (tools/bundle.py).
-        if let u = Bundle.main.url(forResource: p.id, withExtension: "jpg", subdirectory: "Starter/pictures") {
-            return downsampled(u, maxPixels: 700)
+        // The small copy bundled with the app and the widget (Starter/files, named in its manifest by address): the
+        // picture shows before the app has kept anything, and in a build without the App Group (blind C retest
+        // R2-C-12: a blank tile; the old look-up asked for Starter/pictures, which no build has).
+        if let name = bundledNames[SiteURL.key(p.smallFile)] ?? bundledNames[SiteURL.key(p.file)],
+           let dir = Bundle.main.url(forResource: "files", withExtension: nil, subdirectory: "Starter") {
+            return downsampled(dir.appendingPathComponent(name), maxPixels: 700)
         }
         return nil
     }
+
+    /// Starter/files/manifest.json: address to file name, keyed as the store keys addresses.
+    static let bundledNames: [String: String] = {
+        guard let dir = Bundle.main.url(forResource: "files", withExtension: nil, subdirectory: "Starter"),
+              let d = try? Data(contentsOf: dir.appendingPathComponent("manifest.json")),
+              let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let files = o["files"] as? [String: String] else { return [:] }
+        var out: [String: String] = [:]
+        for (address, name) in files { if let u = URL(string: address) { out[SiteURL.key(u)] = name } }
+        return out
+    }()
 
     static func downsampled(_ url: URL, maxPixels: Int) -> UIImage? {
         guard let src = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }

@@ -47,6 +47,7 @@ struct LatestView: View {
                     .padding(.bottom, 24)
                     .frame(maxWidth: .infinity)
                 }
+                .remembersScroll(LastPlace.latestOffset)
                 .onChange(of: model.backToTop) { _, r in
                     if r.tab == .latest { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
                 }

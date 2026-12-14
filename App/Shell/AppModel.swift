@@ -18,6 +18,9 @@ final class AppModel {
     /// Keeping for offline: files done and to do in this pass, nil when idle. And what the store holds, in bytes.
     var keepProgress: (done: Int, total: Int)?
     var keptBytes: Int = 0
+    /// What the app carries for reading (Pages/: every essay and experiment with every file they load), read once at
+    /// launch. Settings counts it as on the device (blind C retest R2-C-03).
+    var carriedBytes: Int = 0
     /// The sets the running pass is fetching for: only their rows say "Keeping" (review S-03; the app's own passes for
     /// the newest pieces or the widget belong to no row).
     var keepingSets: Set<KeepSet> = []
@@ -43,6 +46,8 @@ final class AppModel {
     /// opened once the index is in (review R-03, S-01).
     @ObservationIgnored private var pendingURL: URL?
     var showSearch = false
+    /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
+    var curtain = false
     var showSettings = false
     var searchQuery = ""
     /// The Home card open when the reader left, so Back returns to it.
@@ -84,7 +89,7 @@ final class AppModel {
     @ObservationIgnored let fetcher: Fetcher?
     @ObservationIgnored let sync: IndexSync
     @ObservationIgnored let client: any HTTPClient
-    static let noNetwork = TestSwitch.offline
+    static let noNetwork = TestSwitch.offline || TestSwitch.siteDown
     @ObservationIgnored private let monitor = NWPathMonitor()
     @ObservationIgnored private var keeping: Task<Void, Never>?
     @ObservationIgnored let spotlight = SpotlightIndexer()
@@ -113,6 +118,9 @@ final class AppModel {
             places = p
         }
         if TestSwitch.offline { online = false }
+        #if DEBUG
+        KeyCatcher.KeyView.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } }
+        #endif
     }
 
     /// "On this device now" read again while a Keep runs, so it grows with the row's "Keeping" (blind A20).
@@ -135,6 +143,10 @@ final class AppModel {
             await fetcher.seed(files)
         }
         keptBytes = store?.size() ?? 0
+        Task.detached(priority: .utility) {
+            let n = AppPaths.carriedBytes()
+            await MainActor.run { self.carriedBytes = n }
+        }
         monitor.pathUpdateHandler = { [weak self] path in
             let ok = path.status == .satisfied
             let constrained = path.isConstrained
@@ -154,8 +166,19 @@ final class AppModel {
         SiteWebView.prewarm(model: self)
         loadSearch()
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
+        openPending()
         await refresh(force: true)
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
+        openPending()
+    }
+
+    /// An address that came in at launch opens once the tabs are on screen, not over the name screen they replace: a
+    /// picture opened from the widget on a cold start was in the tree but the screen still showed the name (blind C
+    /// retest R2-C-13).
+    private func openPending() {
+        guard launch == .ready, router != nil, let u = pendingURL else { return }
+        pendingURL = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.open(u) }
     }
 
     /// A page or experiment failed to load although the system says the network is there (a dead Wi-Fi, a captive
@@ -214,7 +237,12 @@ final class AppModel {
         case .updated:
             if let i = await sync.current { apply(i) }
             await refreshSearchIndex()
-        case .rejected, .failed, .skipped, .unchanged:
+        case .failed(let e):
+            // The site did not answer although the system says the network is there (the site cut, a dead Wi-Fi): the
+            // offline line says so (blind C-08, still in the C retest: with every page in the app nothing else fails
+            // in front of the reader, so nothing ever said it). A 404 or a refused file is not a lost connection.
+            if Self.isConnectionFailure(e) { noteNetworkFailure(e) }
+        case .rejected, .skipped, .unchanged:
             break
         }
         planKeeping()
@@ -240,7 +268,7 @@ final class AppModel {
             }
         }
         spotlight.update(old: old, new: i, report: report)
-        if let u = pendingURL { pendingURL = nil; open(u) }
+        openPending()
         WidgetCenter.shared.reloadAllTimelines()
     }
 
@@ -317,7 +345,9 @@ final class AppModel {
             guard let plan else { return }
             // The original gallery files that stand in for missing small sizes stay (sitting 3, MissingPictures).
             let ledger = await fetcher.currentLedger()
-            let standIns = Set(galleryFiles.compactMap { ledger.files[$0] })
+            // Only a picture with no small size of its own needs its original as a stand-in: every other original goes
+            // when the gallery's Keep is removed (blind C retest R2-C-03: Remove freed nothing, 55 MB stayed).
+            let standIns = Set(index.pictures.filter { $0.sizes.isEmpty }.compactMap { ledger.files[SiteURL.key($0.file)] })
             for h in plan.drop where !standIns.contains(h) { store.remove(h) }
             let forget = plan.forget
             await fetcher.updateLedger { l in for id in forget { l.opened.removeValue(forKey: id) } }
@@ -345,7 +375,7 @@ final class AppModel {
     // MARK: Going places
 
     func open(_ url: URL) {
-        guard let router else { pendingURL = url; return }
+        guard let router, launch == .ready else { pendingURL = url; return }
         go(router.route(url))
     }
 
@@ -361,8 +391,17 @@ final class AppModel {
         switch route {
         case .reader, .sitePage, .withdrawn, .experiment, .picture, .home, .latest, .gallery, .experiments:
             if showSearch || showSettings {
+                // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
+                // them (tester A retest R2-a-02: Home for half a second before a search result's reader).
+                switch route {
+                case .reader, .sitePage, .withdrawn, .experiment, .picture: curtain = true
+                default: break
+                }
                 showSearch = false; showSettings = false
-                later { self.go(route) }
+                later {
+                    self.go(route)
+                    Task { @MainActor in try? await Task.sleep(for: .milliseconds(700)); self.curtain = false }
+                }
                 return
             }
         default: break
@@ -430,7 +469,12 @@ final class AppModel {
 
     /// Opens a page in the reader from wherever the reader's link came. From an experiment or picture shown over the
     /// reader, the link to the essay under it ("From the essay …") just closes it; another page closes it, then opens.
+    /// Set by a page's link just before `go`: the reader it opens starts at the top (R2-a-07).
+    @ObservationIgnored var nextReaderAtTop = false
+
     private func pushReader(_ t: ReaderTarget) {
+        var t = t
+        if nextReaderAtTop { t.atTop = true; nextReaderAtTop = false }
         if readerExperiment != nil || readerPicture != nil {
             let under = readerPath.last?.pieceID
             readerExperiment = nil; readerPicture = nil
@@ -480,6 +524,9 @@ struct ReaderTarget: Hashable {
     var fragment: String?
     var withdrawn = false
     var withdrawnTitle: String?
+    /// Opened from a link in another page: at its top, as the website opens it, not at a place kept from an earlier
+    /// read (tester A retest R2-a-07).
+    var atTop = false
 }
 
 struct PictureTarget: Identifiable, Hashable { var pictureID: String; var id: String { pictureID } }
@@ -504,6 +551,7 @@ struct BackToTop: Equatable {
 /// whole screen, and coming back to the gallery at that picture's row is the calmer return.
 enum LastPlace {
     static let tab = "lastTab", homeTop = "lastHomeTop", homeOpen = "lastHomeOpen", galleryRow = "lastGalleryRow", galleryPicture = "lastGalleryPicture"
+    static let latestOffset = "lastLatestOffset", experimentsOffset = "lastExperimentsOffset"
     /// Under UI tests every launch starts on Home at its top, unless the test asks for the return.
     static var enabled: Bool { !TestSwitch.uiTesting || TestSwitch.restore }
     static func save(_ value: String?, _ key: String) {

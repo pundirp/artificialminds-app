@@ -45,6 +45,7 @@ struct ExperimentsView: View {
                     .padding(.bottom, 24)
                     .frame(maxWidth: .infinity)
                 }
+                .remembersScroll(LastPlace.experimentsOffset)
                 .onChange(of: model.backToTop) { _, r in
                     if r.tab == .experiments { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
                 }
@@ -131,6 +132,11 @@ struct ExperimentScreen: View {
                                             state = .failed; model.noteNetworkFailure(err)
                                         case .processGone: state = .failed   // never a white page (review R-01)
                                         case .needsNewView: attempt += 1
+                                        // A link in the experiment ("From the essay", "Back to the essay", another page):
+                                        // the route it names (tester A retest R2-a-01: every such tap did nothing, the
+                                        // event was dropped here).
+                                        case .navigate(let route):
+                                            model.nextReaderAtTop = true; model.go(route); model.nextReaderAtTop = false
                                         default: break
                                         }
                                     })
@@ -166,7 +172,7 @@ struct ExperimentScreen: View {
                 }
             }
             .sheet(item: $shareTarget) { t in
-                ShareSheet(url: t.url, title: t.title, image: t.image, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
+                ShareSheet(url: t.url, title: t.title, loadImage: t.loadImage, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
             }
             .navigationTitle(piece?.title ?? Words.experiment)
             .navigationBarTitleDisplayMode(.inline)
@@ -187,7 +193,7 @@ struct ExperimentScreen: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     if let piece {
-                        Button { Task { shareTarget = await ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) } }
+                        Button { shareTarget = ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) }
                             label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
                     }
                 }

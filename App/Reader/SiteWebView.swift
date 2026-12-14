@@ -43,6 +43,8 @@ struct SiteWebView: UIViewRepresentable {
     var piece: Piece?
     var bridge: Bool
     var fragment: String? = nil
+    /// Opened from another page's link: no kept place is put back (R2-a-07).
+    var atTop = false
     var textFactor: Double = 1
     var insets: EdgeInsets = EdgeInsets()
     /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
@@ -149,8 +151,10 @@ struct SiteWebView: UIViewRepresentable {
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
                 let fn = String(js[a.upperBound..<b.lowerBound])
                 let css = ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
+                    + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
+                    + (textFactor > 1.05 ? ".choices { flex-wrap: wrap !important; } " : "")   // c03's buttons at a larger text (D2-12)
                     + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
-                    + ".am-belongs a { color: inherit; text-decoration: none; }"
+                    + ".am-belongs a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; }   // 44 points (sweep N3-05)"
                 // The reader's text size, as the reader sets it: the root font size times the factor (sweep D-F11).
                 let size = "var r=document.documentElement;r.style.fontSize='';r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)*\(min(textFactor, 1.35)))+'px';"
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
@@ -250,6 +254,11 @@ struct SiteWebView: UIViewRepresentable {
         var host = alone ? par : a;   // only the home link, not its whole line (sweep D-P03)
         if (alone || a.closest('.runhead, header, .topnav, .endlink, footer, nav, .masthead')) host.classList.add('am-hide');
       }
+      // A page's end that held only the home link and the share button: its rule and space go too (sweep D2-13).
+      var ends = document.querySelectorAll('footer, .endlink');
+      for (var j = 0; j < ends.length; j++) {
+        if (!(ends[j].innerText || '').trim() && !ends[j].querySelector('img:not(.am-hide img), svg, input, button:not(.sp-endbtn)')) ends[j].classList.add('am-hide');
+      }
     })();
     """
 
@@ -341,6 +350,10 @@ struct SiteWebView: UIViewRepresentable {
                       "assistive": UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning,
                       "platform": "ios"])
                 restore()
+                // The page is shown 0.8 s after "ready" when its last picture is still on its way, before WebKit's
+                // didFinish and its nudges: the essay could then stay white under the bars until a scroll (testers C-19
+                // and A retest R2-a-09, "Can Artificial Minds Feel?" on the SE). Nudged as the cover lifts and after.
+                nudge(after: [0.9, 1.4, 2.2, 3.5])
                 // A jump asked for while the page was loading (review R-18).
                 if let jump = parent.jump, jump.token != jumpToken {
                     jumpToken = jump.token
@@ -438,7 +451,23 @@ struct SiteWebView: UIViewRepresentable {
                 send(["type": "find", "words": words, "prefix": prefixCount, "within": within])
                 return
             }
-            guard let piece = parent.piece, parent.fragment == nil, let place = parent.model.places.place(for: piece.url) else { return }
+            if let f = parent.fragment, !f.isEmpty {
+                // A chapter's address (…#ch2): the reader lands at that heading as Contents does, and again as the page
+                // settles (pictures arriving above it move it down), unless the reader has moved the page. WebKit's own
+                // jump to the anchor came before the page's layout settled and was lost (blind C retest R2-C-10: the
+                // top of the essay, or the end of chapter 1).
+                let id = f.removingPercentEncoding ?? f
+                parent.model.trace("chapter \(id)")
+                let steps: [[String: Any]] = [["kind": "heading", "id": id]]
+                send(["type": "goto", "steps": steps])
+                for ms in [60, 200, 500, 1000, 1800, 3000] {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in
+                        self?.send(["type": "goto", "steps": steps, "unlessMoved": true])
+                    }
+                }
+                return
+            }
+            guard let piece = parent.piece, parent.fragment == nil, !parent.atTop, let place = parent.model.places.place(for: piece.url) else { return }
             let steps: [[String: Any]] = RestoreStep.ladder(for: place, currentPageHash: piece.hash).map { s in
                 switch s {
                 case .path(let p, let f): return ["kind": "path", "path": p, "fraction": f]
@@ -521,15 +550,24 @@ struct SiteWebView: UIViewRepresentable {
             nudge(after: [0.3, 1.2])
         }
 
-        /// Moves the page by one point and back, which makes WebKit draw what is in view.
+            /// Moves the page by one point, and back on the next frame, which makes WebKit work out what is in view and
+        /// draw it: a move and its undo in the same turn of the run loop could cancel out before WebKit saw either
+        /// (R2-a-09: a white page until the reader scrolled). A scroll the reader is making is left alone.
         func nudge(after delays: [Double]) {
             for delay in delays {
                 DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web] in
-                    guard let sv = web?.scrollView else { return }
+                    guard let web, web.window != nil else { return }
+                    let sv = web.scrollView
+                    guard !sv.isDragging, !sv.isDecelerating, !sv.isTracking else { return }
                     let o = sv.contentOffset
-                    sv.setContentOffset(CGPoint(x: o.x, y: o.y + 1), animated: false)
-                    sv.setContentOffset(o, animated: false)
-                    web?.setNeedsLayout()
+                    let maxY = max(0, sv.contentSize.height - sv.bounds.height + sv.adjustedContentInset.bottom)
+                    let dy: CGFloat = o.y + 1 <= maxY ? 1 : -1
+                    sv.setContentOffset(CGPoint(x: o.x, y: o.y + dy), animated: false)
+                    web.setNeedsLayout()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak web] in
+                        guard let sv = web?.scrollView, !sv.isDragging, !sv.isDecelerating, !sv.isTracking else { return }
+                        if abs(sv.contentOffset.y - (o.y + dy)) < 0.5 { sv.setContentOffset(o, animated: false) }
+                    }
                 }
             }
         }

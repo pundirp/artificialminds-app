@@ -544,6 +544,8 @@ final class JourneyTests: XCTestCase {
         note("31-links", "link tapped: \(tapped); experiment opened: \(opened); Back to the essay after Close: \(backToEssay); \(line)")
         XCTAssertTrue(opened, "The Mirror Search opens from the essay")
         XCTAssertTrue(backToEssay, "Close returns to the essay")
+        // Tester A retest R2-a-01: the link was a dead tap; this test noted it and asserted nothing.
+        XCTAssertTrue(line.hasSuffix("true"), "From the essay opens the essay")
     }
 
     /// Review R-08: Share, close the sheet, Share again: the sheet comes again.

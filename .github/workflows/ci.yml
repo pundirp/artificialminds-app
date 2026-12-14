@@ -14,7 +14,7 @@ name: CI
 # on the newest iOS runtime. The iPhone's video is off (its upload took 15 minutes).
 on:
   push:
-    branches: [main]
+    branches: [main, fix-shell-2]
   pull_request:
   workflow_dispatch:
 
@@ -158,6 +158,44 @@ jobs:
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $ONLY
+
+      - name: The iPad mini's checks (the smallest iPad; testers' B-16, R2-B-02, R2-B-07)
+        if: always() && matrix.device == 'ipad' && steps.sim.outputs.id != ''
+        timeout-minutes: 30
+        continue-on-error: true
+        env:
+          TEST_RUNNER_AM_DEVICE: ipadmini
+        run: |
+          set -o pipefail
+          MINI="$(python3 - <<'PY'
+          import json, re, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          for rt, xs in d["devices"].items():
+              for x in xs:
+                  if "iOS" in rt and x.get("isAvailable") and x["name"].startswith("iPad mini"):
+                      print(x["udid"]); raise SystemExit
+          types = sorted([t for t in d["devicetypes"] if t["name"].startswith("iPad mini")], key=lambda t: t["name"])
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          for t in reversed(types):
+              for r in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", [])):
+                      print(subprocess.check_output(["xcrun", "simctl", "create", t["name"], t["identifier"], r["identifier"]], text=True).strip())
+                      raise SystemExit
+          PY
+          )"
+          echo "mini: $MINI"
+          [ -n "$MINI" ] || exit 0
+          xcrun simctl boot "$MINI" || true
+          xcrun simctl bootstatus "$MINI" -b
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$MINI" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipadmini.xcresult" \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testHomeWordsFit \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testTabBarAtLargeText \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testViewerZoomKeysShare
+          mkdir -p "$RESULTS/screenshots/ipadmini"
+          xcrun xcresulttool export attachments --path "$RESULTS/ipadmini.xcresult" --output-path "$RESULTS/screenshots/ipadmini" || true
 
       - name: Release build for a device, unsigned (what the TestFlight archive compiles)
         if: always() && matrix.device == 'ipad' && steps.sim.outputs.id != ''
