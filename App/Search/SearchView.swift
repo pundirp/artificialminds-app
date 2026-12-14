@@ -12,6 +12,9 @@ struct SearchView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
 
+    /// The largest text size of the field, its count and its note (hunt ui-matrix-5).
+    static let headerCap = DynamicTypeSize.accessibility1
+
     /// The column the project number hangs in (search.js `--hang`), and the gap after it.
     private let hang: CGFloat = 34
     private let gap: CGFloat = 10
@@ -34,6 +37,10 @@ struct SearchView: View {
                     }
                 }
                 .padding(.bottom, 4)
+                // At the largest sizes the field, its count and its note stop growing at the first accessibility size, so
+                // with the keyboard up the results still begin above it on a small phone (hunt ui-matrix-5: at AX5 on
+                // the SE the first result began at y 809 in a 667-point window). The results keep the reader's size.
+                .dynamicTypeSize(...SearchView.headerCap)
                 .background(Theme.paper)
                 .zIndex(1)
                 ScrollView {
@@ -106,8 +113,9 @@ struct SearchView: View {
                 fieldFocused = false
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
-            // (fix-shell run 1: the grey box stood 120 points tall on the Duo).
-            .frame(height: fieldHeight)
+            // (fix-shell run 1: the grey box stood 120 points tall on the Duo), up to the header's cap (body: 28 points
+            // at accessibility1 against 17 at the standard size).
+            .frame(height: min(fieldHeight, 44 * 28 / 17))
             if inside { countAndClear(count) }
         }
         .padding(.leading, 12)
@@ -183,6 +191,7 @@ struct SearchView: View {
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("search-group")
             // Up to 7 lines show whole; more than 7, the first 5 and "Show N more" (search.js SHOWN + 2).
             let all = g.hits.count <= 7 || expanded.contains(g.page.url)
             let rows = SearchLayout.rows(Array(g.hits.prefix(all ? g.hits.count : 5)))
@@ -296,8 +305,9 @@ struct PlainSearchField: UIViewRepresentable {
         let f = EscapeField()
         f.onEscape = { [weak coordinator = context.coordinator] in coordinator?.parent.onEscape() }
         f.delegate = context.coordinator
-        f.font = UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 19) ?? .systemFont(ofSize: 19))
-        f.adjustsFontForContentSizeCategory = true
+        context.coordinator.size = PlainSearchField.category(context.environment.dynamicTypeSize)
+        f.font = PlainSearchField.font(context.coordinator.size)
+        f.adjustsFontForContentSizeCategory = false   // set from SwiftUI's size in updateUIView
         f.textColor = UIColor(Theme.ink)
         f.tintColor = UIColor(Theme.ink)
         f.placeholder = placeholder
@@ -320,6 +330,12 @@ struct PlainSearchField: UIViewRepresentable {
 
     func updateUIView(_ f: UITextField, context: Context) {
         context.coordinator.parent = self
+        // The size SwiftUI gives this field (capped with the header, hunt ui-matrix-5), not the system's own.
+        let size = PlainSearchField.category(context.environment.dynamicTypeSize)
+        if size != context.coordinator.size {
+            context.coordinator.size = size
+            f.font = PlainSearchField.font(size)
+        }
         if f.text != text { f.text = text }
         let want = focused
         if want && !f.isFirstResponder && f.window != nil {
@@ -329,9 +345,34 @@ struct PlainSearchField: UIViewRepresentable {
         }
     }
 
+    /// The house serif at 19 points, scaled as body text at this size.
+    static func font(_ size: UIContentSizeCategory) -> UIFont {
+        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 19) ?? .systemFont(ofSize: 19),
+                                                      compatibleWith: UITraitCollection(preferredContentSizeCategory: size))
+    }
+
+    static func category(_ size: DynamicTypeSize) -> UIContentSizeCategory {
+        switch size {
+        case .xSmall: .extraSmall
+        case .small: .small
+        case .medium: .medium
+        case .large: .large
+        case .xLarge: .extraLarge
+        case .xxLarge: .extraExtraLarge
+        case .xxxLarge: .extraExtraExtraLarge
+        case .accessibility1: .accessibilityMedium
+        case .accessibility2: .accessibilityLarge
+        case .accessibility3: .accessibilityExtraLarge
+        case .accessibility4: .accessibilityExtraExtraLarge
+        case .accessibility5: .accessibilityExtraExtraExtraLarge
+        @unknown default: .large
+        }
+    }
+
     @MainActor
     final class Coordinator: NSObject, UITextFieldDelegate {
         var parent: PlainSearchField
+        var size: UIContentSizeCategory = .large
         init(_ parent: PlainSearchField) { self.parent = parent }
 
         @objc func changed(_ f: UITextField) { parent.text = f.text ?? "" }

@@ -18,28 +18,14 @@ struct LatestView: View {
             let columns = width >= 1100 ? 3 : 2
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
+                    // A plain stack, one view per month keyed by its heading, with the rows inside it (hunt ui-matrix-1:
+                    // on iOS 27.0 the LazyVStack, whose months were keyed by their place and spilled a heading and rows
+                    // each into it, left out a month that holds one piece: "August 2026" and the Canon on the SE, the row
+                    // under "July 2026" on the iPad mini). The list is a few dozen rows, as Experiments' and Home's are.
+                    VStack(alignment: .leading, spacing: 0) {
                         Color.clear.frame(height: 0).id(BackToTop.anchor)
-                        ForEach(Array(sections.enumerated()), id: \.offset) { _, section in
-                            if let h = section.heading {
-                                SmallCapsLabel(text: h).padding(.top, 24).padding(.bottom, wide ? 10 : 6)
-                                    .accessibilityAddTraits(.isHeader)
-                            } else {
-                                Rectangle().fill(Theme.hair).frame(height: 1).padding(.top, 24)
-                            }
-                            if wide {
-                                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: columns),
-                                          alignment: .leading, spacing: 12) {
-                                    ForEach(section.rows) { row in
-                                        LatestRow(row: row, card: true, needsConnection: $needsConnection)
-                                    }
-                                }
-                            } else {
-                                ForEach(Array(section.rows.enumerated()), id: \.element.id) { i, row in
-                                    if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
-                                    LatestRow(row: row, card: false, needsConnection: $needsConnection)
-                                }
-                            }
+                        ForEach(sections, id: \.key) { section in
+                            LatestMonth(section: section, wide: wide, columns: columns, needsConnection: $needsConnection)
                         }
                     }
                     .frame(maxWidth: wide ? CGFloat(1100) : CGFloat.infinity, alignment: .leading)
@@ -71,6 +57,60 @@ struct LatestView: View {
             Button(Words.ok, role: .cancel) {}
         }
     }
+}
+
+/// One month: its heading (or the undated section's rule), then its rows, ruled on a phone and in cards two or three to
+/// a line from 700 points wide. The cards' lines are plain stacks, not a LazyVGrid (the grid nested in the list lost its
+/// one card on iOS 27.0, hunt ui-matrix-1).
+struct LatestMonth: View {
+    var section: LatestSection
+    var wide: Bool
+    var columns: Int
+    @Binding var needsConnection: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if let h = section.heading {
+                SmallCapsLabel(text: h).padding(.top, 24).padding(.bottom, wide ? 10 : 6)
+                    .accessibilityAddTraits(.isHeader)
+            } else {
+                Rectangle().fill(Theme.hair).frame(height: 1).padding(.top, 24)
+            }
+            if wide {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(lines, id: \.first!.id) { line in
+                        HStack(alignment: .top, spacing: 12) {
+                            ForEach(line) { row in
+                                LatestRow(row: row, card: true, needsConnection: $needsConnection)
+                                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                            }
+                            // A short last line keeps the cards' width.
+                            ForEach(line.count..<columns, id: \.self) { _ in
+                                Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
+                            }
+                        }
+                    }
+                }
+            } else {
+                ForEach(Array(section.rows.enumerated()), id: \.element.id) { i, row in
+                    if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
+                    LatestRow(row: row, card: false, needsConnection: $needsConnection)
+                }
+            }
+        }
+    }
+
+    /// The rows in lines of `columns`, in reading order.
+    private var lines: [[LatestSection.Row]] {
+        stride(from: 0, to: section.rows.count, by: max(1, columns)).map {
+            Array(section.rows[$0..<min($0 + max(1, columns), section.rows.count)])
+        }
+    }
+}
+
+extension LatestSection {
+    /// The month's own id: its heading, unique in the list (LatestList makes one section a month), or the undated one.
+    var key: String { heading ?? "undated" }
 }
 
 struct LatestRow: View {
