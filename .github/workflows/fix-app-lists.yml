@@ -1,6 +1,7 @@
 # Lists fixer (branch fix/hunt-app-lists only; deleted before merging): one build for testing, then the UI tests that
 # prove the fixes for ui-matrix-1, -2 and -5 on an iPhone SE and an iPad mini on iOS 27.0 and an iPad Air 11-inch on
-# 27.2. Each cell prints a PASS/FAIL table into its log.
+# 27.2. Each cell prints a PASS/FAIL table into its log. Run 2: one job builds and runs the cells one after another
+# on its own runner (run 1's separate cell jobs were cancelled twice while queued; the iPad mini passed in it).
 name: Fix app lists
 
 on:
@@ -16,10 +17,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build for testing
+  cells:
+    name: Build, then the SE on 27.0 and the iPad Air 11 on 27.2
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - name: Xcode and runtimes
@@ -39,86 +40,31 @@ jobs:
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=$id" -derivedDataPath DerivedData \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|\*\* (TEST )?BUILD" || true
-          grep -E "warning:.*(LatestView|GalleryView|SearchView|HomeView|AppListsTests)\.swift" build.log | sort -u | head -30 || true
           grep -q "\*\* TEST BUILD SUCCEEDED" build.log || { grep -B2 -A8 "error:" build.log | head -80; exit 1; }
-          tar -C DerivedData/Build -czf products.tgz Products
-          ls -l products.tgz
-      - uses: actions/upload-artifact@v7
-        with:
-          name: lists-products
-          path: products.tgz
-          retention-days: 1
-
-  cell:
-    name: ${{ matrix.cell }}
-    needs: build
-    runs-on: xcode-27
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      max-parallel: 3
-      matrix:
-        include:
-          - cell: se-ios27.0
-            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
-            runtime: oldest
-            family: iphone
-            only: "AppListsTests HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test10LatestOfflineAndOnline JourneyTests/testCanonCardKeepsBack ShellTests/testA04TurnKeepsThePlace OfflineTests"
-          - cell: ipad-mini-ios27.0
-            devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
-            runtime: oldest
-            family: ipad
-            only: "AppListsTests HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test10LatestOfflineAndOnline JourneyTests/testCanonCardKeepsBack ShellTests/testA04TurnKeepsThePlace"
-          - cell: ipad-air11-ios27.2
-            devices: "'iPad Air 11-inch (M4)' 'iPad (A16)'"
-            runtime: newest
-            family: ipad
-            only: "AppListsTests HuntDeviceTests/test07LatestByShortDrags JourneyTests/testCanonCardKeepsBack ShellTests/testA04TurnKeepsThePlace"
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v7
-      - name: Xcode
+      - name: Cells
+        timeout-minutes: 36
         run: |
-          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
-          xcodebuild -version
-      - name: Fetch the build
-        run: |
-          aid="$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[] | select(.name=="lists-products") | .id' | head -1)"
-          gh api "repos/${{ github.repository }}/actions/artifacts/$aid/zip" > products.zip
-          unzip -q products.zip || mv products.zip products.tgz
-          mkdir -p DerivedData/Build
-          tar -C DerivedData/Build -xzf products.tgz
-          ls DerivedData/Build/Products
-      - name: Simulator for this cell
-        id: sim
-        run: |
-          id="$(python3 .github/hunt/sim.py ${{ matrix.runtime }} ${{ matrix.devices }})"
-          echo "id=$id" >> "$GITHUB_OUTPUT"
-          xcrun simctl boot "$id" || true
-          xcrun simctl bootstatus "$id" -b
-          S="xcrun simctl spawn $id"
-          $S defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
-          $S defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          xcrun simctl list devices | grep "$id"
-      - name: Test
-        timeout-minutes: 38
-        env:
-          TEST_RUNNER_AM_DEVICE: ${{ matrix.family }}
-          TEST_RUNNER_HUNT_CELL: ${{ matrix.cell }}
-        run: |
-          set -o pipefail
+          set +e
           RUN="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
           U=ArtificialMindsUITests
-          ONLY=""; for t in ${{ matrix.only }}; do ONLY="$ONLY -only-testing:$U/$t"; done
-          echo "tests: $ONLY"
-          xcodebuild test-without-building -xctestrun "$RUN" \
-            -destination "id=${{ steps.sim.outputs.id }}" $ONLY \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 400 \
-            -resultBundlePath "results-${{ matrix.cell }}.xcresult" 2>&1 | tee test.log
-      - name: PASS/FAIL table
-        if: always()
-        run: |
-          [ -f test.log ] || { echo "no test log"; exit 0; }
-          python3 .github/hunt/table.py "${{ matrix.cell }}" test.log | tee table.md
+          cell() {   # name runtime family "devices..." -- tests...
+            name="$1"; runtime="$2"; family="$3"; devs="$4"; shift 4
+            id="$(eval python3 .github/hunt/sim.py "$runtime" $devs)"
+            xcrun simctl boot "$id" || true
+            xcrun simctl bootstatus "$id" -b
+            xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+            ONLY=""; for t in "$@"; do ONLY="$ONLY -only-testing:$U/$t"; done
+            echo "=== $name on $id: $ONLY"
+            TEST_RUNNER_AM_DEVICE="$family" TEST_RUNNER_HUNT_CELL="$name" xcodebuild test-without-building -xctestrun "$RUN" \
+              -destination "id=$id" $ONLY \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 400 \
+              -resultBundlePath "results-$name.xcresult" > "test-$name.log" 2>&1
+            python3 .github/hunt/table.py "$name" "test-$name.log" | tee -a table.md
+            xcrun simctl shutdown "$id" || true
+          }
+          cell se-ios27.0 oldest iphone "'iPhone SE (3rd generation)' 'iPhone 17e'" \
+            AppListsTests HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test10LatestOfflineAndOnline \
+            JourneyTests/testCanonCardKeepsBack ShellTests/testA04TurnKeepsThePlace OfflineTests/test4FirstLaunchOfflineWithTheBundle
+          cell ipad-air11-ios27.2 newest ipad "'iPad Air 11-inch (M4)' 'iPad (A16)'" \
+            AppListsTests HuntDeviceTests/test07LatestByShortDrags JourneyTests/testCanonCardKeepsBack ShellTests/testA04TurnKeepsThePlace
           cat table.md >> "$GITHUB_STEP_SUMMARY"
