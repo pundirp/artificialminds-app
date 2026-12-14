@@ -56,7 +56,8 @@ final class DeepScreenStateTests: XCTestCase {
                     if before == .cover && now.timeIntervalSince(openedAt) >= FetchPolicy.slowAfter { want = .slow }
                 case 1:
                     m.pageReady(); events.append("ready")
-                    if before == .cover || before == .slow { want = .shown }
+                    // A page that arrives after a failure is shown (sitting 16, R2-C-02).
+                    switch before { case .cover, .slow, .failed: want = .shown; default: break }
                 case 2:
                     let f = r.pick([ReaderFailure.didNotLoad, .needsConnection])
                     m.failed(f); events.append("failed(\(f))")

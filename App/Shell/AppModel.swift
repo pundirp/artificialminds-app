@@ -378,7 +378,10 @@ final class AppModel {
                 for (i, w) in todo.enumerated() {
                     if Task.isCancelled { await self.keepEnded(generation); return }
                     do {
-                        _ = try await fetcher.file(w.url, expected: w.hash)
+                        // The Fetcher now serves a file it could not keep and says so in notKept (hunt app-review-4):
+                        // a full device ends the pass here as before.
+                        let got = try await fetcher.file(w.url, expected: w.hash)
+                        if case .full? = got.notKept { throw StoreError.full }
                     } catch StoreError.full {
                         // The device is full: say so, and leave no row "Keeping" for ever (review S-04).
                         await MainActor.run {
