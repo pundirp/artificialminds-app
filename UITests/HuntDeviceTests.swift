@@ -554,8 +554,8 @@ final class HuntDeviceTests: XCTestCase {
     /// Latest read in short drags that stop dead (no fling), so no row can be skipped between two looks; every
     /// month heading must have its row under it. Then the same piece through Search. (iOS 27.0: no Canon row on the
     /// SE in runs 49213199956 and 49229317730, while 27.2 lists it.)
-    func test07LatestByShortDrags() {
-        launch()
+    /// Latest's rows and month headings in order, read in short drags that stop dead (no fling).
+    private func latestScan(_ label: String) -> [String] {
         tab("Latest").tap()
         sleep(3)
         var order: [String] = []
@@ -575,7 +575,7 @@ final class HuntDeviceTests: XCTestCase {
             for i in shown {
                 let kind: String = i.type == .button ? "row " : "heading "
                 let tag: String = kind + String(i.label.prefix(60))
-                if !order.contains(tag) { order.append(tag); added = true; say("step \(step): \(tag) at y \(Int(i.frame.minY))") }
+                if !order.contains(tag) { order.append(tag); added = true; say("\(label) step \(step): \(tag) at y \(Int(i.frame.minY))") }
             }
             quiet = added ? 0 : quiet + 1
             let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
@@ -583,15 +583,23 @@ final class HuntDeviceTests: XCTestCase {
             from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.4)
             step += 1
         }
-        say("Latest by short drags: \(order.filter { $0.hasPrefix("row ") }.count) rows, \(order.filter { $0.hasPrefix("heading ") }.count) headings after \(step) drags")
+        say("\(label): \(order.filter { $0.hasPrefix("row ") }.count) rows, \(order.filter { $0.hasPrefix("heading ") }.count) headings after \(step) drags")
         for (k, h) in order.enumerated() where h.hasPrefix("heading ") {
             let next = k + 1 < order.count ? order[k + 1] : "end"
-            check(next.hasPrefix("row "), "Latest: \(h) has a row under it (next: \(next))")
+            check(next.hasPrefix("row "), "\(label): \(h) has a row under it (next: \(next))")
         }
         for title in ["The AI-Future Canon", "Who Killed Aldous Finch", "A Talking Machine of Your Own", "Still Point Gallery",
                       "Artificial Minds and the Law"] {
-            check(order.contains { $0.contains(title) }, "Latest by short drags lists \(title)")
+            check(order.contains { $0.contains(title) }, "\(label) lists \(title)")
         }
+        return order
+    }
+
+    /// Latest read in short drags; every month heading must have its row under it. Then the same piece through Search.
+    /// (iOS 27.0: no August heading and no Canon row on the SE in run 49235900671, while 27.2 lists both.)
+    func test07LatestByShortDrags() {
+        launch()
+        _ = latestScan("Latest by short drags")
         app.buttons["Search"].firstMatch.tap()
         let field = app.textFields["search-field"]
         if field.waitForExistence(timeout: 8) {
@@ -602,7 +610,11 @@ final class HuntDeviceTests: XCTestCase {
             var labels: [String] = []
             for k in 0..<min(rows.count, 8) { labels.append(String(rows.element(boundBy: k).label.prefix(70))) }
             say("search 'Canon': \(rows.count) rows: \(labels)")
-            check(labels.contains { $0.contains("AI-Future Canon") }, "Search finds The AI-Future Canon")
+            let count = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'result'")).firstMatch
+            say("search 'Canon' count line: '\(count.exists ? count.label : "none")'")
+            let (_, all) = items()
+            for i in all where i.label.localizedCaseInsensitiveContains("canon") { say("  search 'Canon' element: \(describe(i))") }
+            check(all.contains { $0.label.contains("AI-Future Canon") }, "Search shows The AI-Future Canon")
         } else { fail("Search: no field") }
     }
 
@@ -617,9 +629,14 @@ final class HuntDeviceTests: XCTestCase {
         let more = app.buttons["More"].firstMatch
         guard more.waitForExistence(timeout: 8) else { return fail("viewer: no More") }
         sleep(2)
+        let before = Set(items().list.map { "\($0.type.rawValue) \($0.label)" })
         more.tap()
         let share = app.buttons["Share"].firstMatch
-        guard share.waitForExistence(timeout: 5) else { return fail("viewer: no Share in the menu") }
+        guard share.waitForExistence(timeout: 5) else {
+            say("viewer: More hittable \(more.isHittable) frame \(more.frame), window \(window)")
+            for i in items().list where !before.contains("\(i.type.rawValue) \(i.label)") { say("  new after More: \(describe(i))") }
+            return fail("viewer: no Share in the menu")
+        }
         sleep(2)
         let hittable = share.isHittable
         let f = share.frame
@@ -637,5 +654,58 @@ final class HuntDeviceTests: XCTestCase {
         say("viewer: pressing Share's place opens the share sheet: \(opened)")
         shot("08-viewer-share-by-place")
         check(opened, "viewer: pressing the More menu's Share opens the share sheet (hittable said \(hittable))")
+    }
+
+    /// The on-screen keyboard on screens that take hardware keys through KeyCatcher (a hidden first responder): the
+    /// viewer, the reader, Settings. On iOS 27.0 a keyboard stood over the viewer's More menu (run 49235900671).
+    func test09NoKeyboardWithoutAField() {
+        launch()
+        sleep(2)
+        func keyboard(_ screen: String) {
+            let k = app.keyboards.firstMatch
+            let up = k.waitForExistence(timeout: 2)
+            say("keyboard on \(screen): \(up) \(up ? "frame \(k.frame)" : "") window \(window)")
+            check(!up, "no on-screen keyboard on \(screen)")
+        }
+        keyboard("Home")
+        tab("Gallery").tap()
+        let today = app.buttons["gallery-today"].firstMatch
+        if reach(today, swipes: 2) {
+            today.tap()
+            sleep(3)
+            keyboard("the viewer")
+            let close = any("viewer-close")
+            if close.exists && close.isHittable { close.tap() } else { app.swipeDown(velocity: .fast) }
+            sleep(2)
+            keyboard("Gallery after the viewer")
+        } else { fail("Gallery: Today's picture not hittable") }
+        app.buttons["Settings"].firstMatch.tap()
+        sleep(3)
+        keyboard("Settings")
+        let done = app.buttons["Done"].firstMatch
+        if done.exists && done.isHittable { done.tap() }
+        sleep(2)
+        tab("Latest").tap()
+        let row = button(containing: "Artificial Minds and the Law")
+        if reach(row, swipes: 6) {
+            row.tap()
+            _ = waitReader("keyboard", timeout: 30)
+            sleep(2)
+            keyboard("the reader")
+        } else { fail("Latest: no law essay row") }
+    }
+
+    /// Latest from the bundled Starter alone (no connection, a fresh folder), against Latest with the connection: tells
+    /// a list that loses a section when the newer index arrives from one that never has it.
+    func test10LatestOfflineAndOnline() {
+        launch(["-uiTestingOffline", "-uiTestingFreshFolder"])
+        _ = latestScan("Latest offline")
+        app.terminate()
+        app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES"] + extraArgs
+        launch(["-uiTestingFreshFolder"])
+        _ = latestScan("Latest online, fresh folder")
+        sleep(20)
+        _ = latestScan("Latest online after 20 s")
     }
 }

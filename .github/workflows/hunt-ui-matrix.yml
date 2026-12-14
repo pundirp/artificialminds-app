@@ -59,35 +59,35 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        # Run 3: the sidebar's rows as tabs on the wide iPad; Latest read in short drags and the viewer's Share
-        # pressed where it is drawn, on iOS 27.0 with 27.2 controls; the turn on the iPad mini on both runtimes.
+        # Run 4 (last): the keyboard over KeyCatcher screens and Latest offline against online, on iOS 27.0 with a 27.2
+        # control and a second iPhone; the viewer's More menu on the wide iPad.
         include:
+          - cell: se-ios27.0-en
+            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            runtime: oldest
+            family: iphone
+            only: "HuntDeviceTests/test09NoKeyboardWithoutAField HuntDeviceTests/test10LatestOfflineAndOnline HuntDeviceTests/test07LatestByShortDrags"
+          - cell: iphone17pro-ios27.0
+            devices: "'iPhone 17 Pro' 'iPhone 17'"
+            runtime: oldest
+            family: iphone
+            only: "HuntDeviceTests/test09NoKeyboardWithoutAField HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace"
+          - cell: ipad-mini-ios27.0
+            devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
+            runtime: oldest
+            family: ipad
+            only: "HuntDeviceTests/test09NoKeyboardWithoutAField HuntDeviceTests/test10LatestOfflineAndOnline HuntDeviceTests/test08ViewerShareByPlace"
+          - cell: se-ios27.2-en
+            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            runtime: newest
+            family: iphone
+            only: "HuntDeviceTests/test09NoKeyboardWithoutAField HuntDeviceTests/test10LatestOfflineAndOnline"
           - cell: ipad-air11-landscape
             devices: "'iPad Air 11-inch (M4)' 'iPad (A16)'"
             runtime: newest
             family: ipad
             orientation: landscape
-            only: "HuntDeviceTests/test01EveryTabAndItsMainControl HuntDeviceTests/test02SheetsAndCovers HuntDeviceTests/test03ReaderOpensScrollsTurnsAndReturns HuntDeviceTests/test04Viewer HuntDeviceTests/test05ColdLaunchOfflineFromTheStarter HuntDeviceTests/test07LatestByShortDrags"
-          - cell: ipad-mini-ios27.0
-            devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
-            runtime: oldest
-            family: ipad
-            only: "HuntDeviceTests/test01EveryTabAndItsMainControl HuntDeviceTests/test02SheetsAndCovers HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace"
-          - cell: ipad-mini-ios27.2
-            devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
-            runtime: newest
-            family: ipad
-            only: "ShellTests/testA04TurnKeepsThePlace HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace"
-          - cell: se-ios27.0-en
-            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
-            runtime: oldest
-            family: iphone
-            only: "HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace JourneyTests/testCanonCardKeepsBack"
-          - cell: se-ios27.2-en
-            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
-            runtime: newest
-            family: iphone
-            only: "HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace JourneyTests/testCanonCardKeepsBack"
+            only: "HuntDeviceTests/test08ViewerShareByPlace HuntDeviceTests/test09NoKeyboardWithoutAField"
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
