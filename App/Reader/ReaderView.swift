@@ -42,7 +42,8 @@ struct ReaderView: View {
     @State private var progress: Double = 0
     @State private var note: String?
     @State private var showContents = false
-    @State private var shareTarget: ShareTarget?
+    /// Where the Share button is, for the iPad's popover (B-05).
+    @State private var shareAnchor: CGRect = .zero
     /// iPad: Contents stands as a column at the left, open from the start, as in the mock (sitting 9).
     @State private var columnOpen = true
     @State private var outerWidth: CGFloat = 0
@@ -161,7 +162,13 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            jump: jump, keyScroll: keyScroll, onEvent: handle)
+                            jump: jump, keyScroll: keyScroll, onKey: { k in
+                                switch k {
+                                case "escape": back()
+                                case "pageDown", "pageUp": keyScroll = KeyScroll(page: true, down: k == "pageDown", token: keyScroll.token + 1)
+                                default: break
+                                }
+                            }, onEvent: handle)
                     .id(attempt)
                     // Only top and bottom: on the iPhone Duo closed, and any phone on its side, the status bar and
                     // the controls stand on a side edge, and no line of the essay may run under them (sitting 4).
@@ -237,9 +244,12 @@ struct ReaderView: View {
                 }
                 if let url = pageURL, !target.withdrawn {
                     Button {
-                        shareTarget = ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
-                                                       picture: piece?.listPicture?.url)
-                    } label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+                        ShareSheet.present(ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
+                                                            picture: piece?.listPicture?.url), anchor: shareAnchor)
+                    } label: {
+                        InkIcon("am-share", size: 26)
+                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
+                    }.accessibilityLabel(Words.share)
                     Menu {
                         Section(Words.textSize) {
                             Button("Larger") { model.textStep = min(2.0, model.textStep + 0.05) }   // Draft words.
@@ -251,9 +261,6 @@ struct ReaderView: View {
                     .accessibilityLabel(Text("More"))
                 }
             }
-        }
-        .sheet(item: $shareTarget) { t in
-            ShareSheet(url: t.url, title: t.title, loadImage: t.loadImage, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showContents) {
             ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in

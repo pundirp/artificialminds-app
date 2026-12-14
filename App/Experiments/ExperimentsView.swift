@@ -105,7 +105,7 @@ struct ExperimentScreen: View {
     enum LoadState { case waiting, slow, shown, failed }
     @State private var state = LoadState.waiting
     @State private var attempt = 0
-    @State private var shareTarget: ShareTarget?
+    @State private var shareAnchor: CGRect = .zero
     @Environment(AppModel.self) private var model
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(\.dismiss) private var dismiss
@@ -121,6 +121,7 @@ struct ExperimentScreen: View {
                     ZStack {
                         SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
                                     textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
+                                    onKey: { k in if k == "escape" { dismiss() } },
                                     onEvent: { e in
                                         switch e {
                                         case .loaded:
@@ -171,9 +172,6 @@ struct ExperimentScreen: View {
                     Text(Words.pageWithdrawn).font(Theme.serif(19))
                 }
             }
-            .sheet(item: $shareTarget) { t in
-                ShareSheet(url: t.url, title: t.title, loadImage: t.loadImage, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
-            }
             .navigationTitle(piece?.title ?? Words.experiment)
             .navigationBarTitleDisplayMode(.inline)
             // The tab screens' bar (B-14): bare items, the title in Iowan small capitals 17.
@@ -193,8 +191,11 @@ struct ExperimentScreen: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     if let piece {
-                        Button { shareTarget = ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) }
-                            label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+                        Button { ShareSheet.present(ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url), anchor: shareAnchor) }
+                            label: {
+                                InkIcon("am-share", size: 26)
+                                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
+                            }.accessibilityLabel(Words.share)
                     }
                 }
                 .sharedBackgroundVisibility(.hidden)

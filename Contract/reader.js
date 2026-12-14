@@ -93,8 +93,14 @@
      opening or closing (tester B-01, B-02). The place before the change is the last one read while scrolling. */
   var keptPlace = null, lastW = 0;
   var keepT = 0;
+  /* Only the reader's own scrolling (a finger, a wheel, a key, and the glide after a finger) or the app's jumps move the
+     kept place. A scroll WebKit makes by itself as the page gets shorter (the iPad's Contents column closing at "The final
+     reply": the page clamped into the appendix, tester B retest B-02) is not a place the reader chose. */
+  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; };
+  ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, byUser, { passive: true }); });
   addEventListener('scroll', function () {
     if (innerWidth !== lastW) return;
+    if (Date.now() > userUntil && Date.now() > jumpUntil) return;
     clearTimeout(keepT);
     keepT = setTimeout(function () { if (innerWidth === lastW) keptPlace = currentPlace(); }, 120);
   }, { passive: true });
@@ -326,7 +332,7 @@
       case 'find': find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
-        movedSinceGoto = true;
+        movedSinceGoto = true; byUser();
         var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
         var by = m.page ? Math.max(40, innerHeight - top - 48) : 48;
         scrollBy({ top: m.down ? by : -by, behavior: 'instant' });
