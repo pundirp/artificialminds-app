@@ -365,10 +365,18 @@ final class JourneyTests: XCTestCase {
                 }
                 return -1
             }
-            // The Mirror Search.
-            tabButton("Experiments").tap()
+            // The Mirror Search. Not on the Mac: there each poll of the trace over the experiment's web page ran past
+            // XCTest's query limit (run 49355437640), so the essay below is the Mac's measure.
+            #if targetEnvironment(macCatalyst)
+            let measureExperiment = false
+            #else
+            let measureExperiment = true
+            #endif
+            if measureExperiment { tabButton("Experiments").tap() }
             let row = a.buttons.matching(NSPredicate(format: "label CONTAINS %@", "The Mirror Search")).firstMatch
-            if row.waitForExistence(timeout: 10) {
+            if !measureExperiment {
+                lines.append("\(mode): the Mirror Search is not measured on the Mac")
+            } else if row.waitForExistence(timeout: 10) {
                 row.tap()
                 let tapped = Date()
                 let ms = until("experiment-trace", "state: shown")

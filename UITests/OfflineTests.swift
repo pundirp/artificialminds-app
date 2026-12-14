@@ -63,7 +63,9 @@ final class OfflineTests: XCTestCase {
         if row.waitForExistence(timeout: 10) {
             row.tap()
             let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
-            XCTAssertTrue(shown.waitForExistence(timeout: 30), "the kept essay opens with no connection")
+            let opened = shown.waitForExistence(timeout: 30)
+            if !opened { app.dumpOnMac("the kept essay did not open offline") }
+            XCTAssertTrue(opened, "the kept essay opens with no connection")
             sleep(3)
             shot("10-offline-reader")
             let trace = app.staticTexts["reader-trace"].firstMatch

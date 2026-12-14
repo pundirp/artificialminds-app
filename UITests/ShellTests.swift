@@ -236,6 +236,7 @@ final class ShellTests: XCTestCase {
             XCTAssertEqual(before.origin.y, after.origin.y, accuracy: 0.5, "the picture does not move")
             XCTAssertEqual(before.width, after.width, accuracy: 0.5, "the picture does not shrink")
             XCTAssertEqual(before.height, after.height, accuracy: 0.5)
+            if !any("viewer-note").exists { app.dumpOnMac("no viewer-note after About") }
             XCTAssertTrue(any("viewer-note").exists)
             about.tap()
             sleep(1)

@@ -100,13 +100,10 @@ enum TestDevice {
         #endif
     }
 
-    /// The picture for a shot: the whole screen on the iPhone, the iPad and the Duo; on the Mac the app's window, not
-    /// the desktop around it (`screen: true` takes the whole screen there too, for another app such as Safari).
+    /// The picture for a shot: the whole screen.
     static func screenshot(_ app: XCUIApplication, screen: Bool = false) -> XCUIScreenshot {
-        #if targetEnvironment(macCatalyst)
-        let window = app.windows.firstMatch
-        if !screen && window.exists { return window.screenshot() }
-        #endif
+        // On the Mac the window nearly fills the runner's 1024 by 768 screen, so the screen is taken there too: asking
+        // for the window is a query, and over an experiment's web page a query ran past its limit (run 49355437640).
         return XCUIScreen.main.screenshot()
     }
 
