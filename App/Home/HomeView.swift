@@ -748,9 +748,8 @@ struct OpenBand: View {
 }
 
 /// Notes which band is at the top of a Home list, for a turn of the phone and a relaunch (A04, C-21). It only notes;
-/// it never drives the scroll, so nothing fights the opening of a card (review S-10). Band 1 at the top, or no band in
-/// view (the introduction fills the screen), is noted as the top itself, so the introduction and Continue reading come
-/// back with it (review S-09).
+/// it never drives the scroll, so nothing fights the opening of a card (review S-10). Band 1 at the top is noted as
+/// the top itself, so the introduction and Continue reading come back with it (review S-09).
 struct NoteHomeTop: ViewModifier {
     @Environment(AppModel.self) private var model
     var cards: [HomeCard]
@@ -762,10 +761,16 @@ struct NoteHomeTop: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onAppear { appeared = Date() }
+            // A layout going away (a turn of an iPad from the list beside the card to the columns, which have no list)
+            // notes nothing more (hunt ui-matrix-2).
+            .onDisappear { appeared = .distantFuture }
             .onScrollTargetVisibilityChange(idType: String.self) { ids in
                 guard Date().timeIntervalSince(appeared) > 1.0 else { return }
+                // No band in view at all is a list being taken down or not laid out, not a place: the place noted stays
+                // (hunt ui-matrix-2). Scrolling up to the introduction passes band 1, which notes the top.
                 let order = ids.compactMap { id in cards.firstIndex { $0.id == id } }
-                guard let k = order.min(), k > 0 else { model.homeTopCard = nil; return }
+                guard let k = order.min() else { return }
+                guard k > 0 else { model.homeTopCard = nil; return }
                 model.homeTopCard = cards[k].id
             }
     }
