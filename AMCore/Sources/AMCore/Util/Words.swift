@@ -78,7 +78,9 @@ public enum Words {
     public static func megabytes(_ bytes: Int) -> String {
         let mb = Double(bytes) / 1_000_000
         // A no-break space keeps the unit with its number at the end of a line (blind A22: "1.0 / MB.").
-        if mb < 10 { return String(format: "%.1f\u{00A0}MB", mb) }
+        // Round to tenths before choosing the format, so 9.95 MB and up shows "10 MB", never "10.0 MB".
+        let tenths = (mb * 10).rounded()
+        if tenths < 100 { return String(format: "%.1f\u{00A0}MB", tenths / 10) }
         return "\(Int(mb.rounded()))\u{00A0}MB"
     }
 }
