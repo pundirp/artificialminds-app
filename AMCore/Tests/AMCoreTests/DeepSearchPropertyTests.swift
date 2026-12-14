@@ -565,6 +565,7 @@ final class DeepSearchSpeedTests: XCTestCase {
         let numbered: [String] = (0..<300).map { "w" + String($0) + "x" }
         cases.append(numbered.joined(separator: " "))
         var worst = (ms: 0.0, q: "")
+        _ = e.search("warm", pass: .entered)   // the first search's one-time costs are not a query's
         for q in cases {
             for p in DeepSearch.passes {
                 let t0 = Date()
@@ -578,15 +579,22 @@ final class DeepSearchSpeedTests: XCTestCase {
         print("slowest worst case: \(Int(worst.ms)) ms (\(worst.q.prefix(60)))")
     }
 
-    /// Every two-letter start typed alone (the field's first results: up to 120 longer words each).
+    /// Every two-letter start typed alone (the field's first results: up to 120 longer words each). The engine is
+    /// made and warmed first (its first search pays for loading the index, which is not a query's cost: "aa" took
+    /// 1.9 s under ASan for that alone), and each start's cost is the median of three, so one slow moment on a shared
+    /// runner is not a slow query.
     func testEveryTwoLetterStartIsQuick() {
         let letters = Array("abcdefghijklmnopqrstuvwxyz")
+        _ = DeepSearch.now.search("zz", pass: .typing)
         var total = 0.0, worst = (ms: 0.0, q: "")
         for a in letters { for b in letters {
             let q = String([a, b])
-            let t0 = Date()
-            _ = DeepSearch.now.search(q, pass: .typing)
-            let ms = Date().timeIntervalSince(t0) * 1000
+            let runs = (0..<3).map { _ -> Double in
+                let t0 = Date()
+                _ = DeepSearch.now.search(q, pass: .typing)
+                return Date().timeIntervalSince(t0) * 1000
+            }.sorted()
+            let ms = runs[1]
             total += ms
             if ms > worst.ms { worst = (ms, q) }
         } }

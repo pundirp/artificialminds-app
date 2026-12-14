@@ -1047,18 +1047,21 @@ final class DeepCardMotionTests: XCTestCase {
 
     /// Card 5 is drawn every frame from the time the card has been open. A frame must cost about the same at fifteen
     /// minutes as in the first seconds; replaying every flash since the card opened makes each frame slower the longer
-    /// it stays open (the website steps its flashes frame by frame).
+    /// it stays open (the website steps its flashes frame by frame). Measured as ratios of medians, so a slow machine
+    /// (the simulator runner, a sanitizer build) slows both sides alike: a second of frames at 15 minutes against a
+    /// second of frames at 5 s, and one frame after the clock jumps 15 minutes (the app back from the background with
+    /// the card open, SAN-4) against replaying the card's first two minutes.
     func testLatticeFrameCostDoesNotGrowWhileTheCardStaysOpen() {
-        func cost(_ t: Double) -> Double {
-            let s = Date()
-            _ = CardKeys.latticeLevels(t)
-            return Date().timeIntervalSince(s)
-        }
-        _ = cost(1)
-        let early = (0..<5).map { _ in cost(5) }.min()!
-        let late = cost(900)
-        if late > 0.05 { print(String(format: "DEEP latticeLevels: %.2f ms a frame 5 s after opening, %.1f ms after 15 minutes", early * 1000, late * 1000)) }
-        XCTAssertLessThan(late, 0.05, "a frame at 15 minutes takes \(late) s")
+        let open = { _ = CardKeys.latticeLevels(-1e9) }
+        let draw = { (t: Double) in _ = CardKeys.latticeLevels(t) }
+        let early = DeepFrameCost.secondOfFrames(from: 5, open: open, draw)
+        let late = DeepFrameCost.secondOfFrames(from: 900, open: open, draw)
+        let replay = DeepFrameCost.median { open(); return DeepFrameCost.time { draw(120) } }
+        let jump = DeepFrameCost.median { open(); draw(5); return DeepFrameCost.time { draw(900.5) } }
+        print(String(format: "DEEP latticeLevels: a second of frames %.2f ms at 5 s, %.2f ms at 15 minutes; one frame after a 15-minute jump %.2f ms, replaying 2 minutes %.2f ms",
+                     early * 1000, late * 1000, jump * 1000, replay * 1000))
+        XCTAssertLessThan(late, 4 * early + 0.002, "frames at 15 minutes cost \(late / max(early, 1e-9))x those at 5 s")
+        XCTAssertLessThan(jump, 2 * replay + 0.001, "one frame after a 15-minute jump replays the whole gap")
         // The levels themselves stay in range all the while.
         for t in stride(from: 0.0, through: 120, by: 0.83) {
             let l = CardKeys.latticeLevels(t)
@@ -1067,18 +1070,19 @@ final class DeepCardMotionTests: XCTestCase {
         }
     }
 
-    /// Card 3 likewise replays every pulse since the card opened.
+    /// Card 3 likewise replays every pulse since the card opened: frames at 2 hours against frames at 5 s, and one
+    /// frame after a day's jump against replaying the first two minutes.
     func testRootPulseFrameCostDoesNotGrowWhileTheCardStaysOpen() {
-        func cost(_ t: Double) -> Double {
-            let s = Date()
-            _ = CardKeys.rootDots(t, w: 390, h: 260)
-            return Date().timeIntervalSince(s)
-        }
-        _ = cost(1)
-        let early = (0..<5).map { _ in cost(5) }.min()!
-        let late = cost(7200)
-        if late > 0.05 { print(String(format: "DEEP rootDots: %.2f ms a frame 5 s after opening, %.1f ms after 2 hours", early * 1000, late * 1000)) }
-        XCTAssertLessThan(late, 0.05, "a frame at 2 hours takes \(late) s")
+        let open = { _ = CardKeys.rootDots(-1e9, w: 390, h: 260) }
+        let draw = { (t: Double) in _ = CardKeys.rootDots(t, w: 390, h: 260) }
+        let early = DeepFrameCost.secondOfFrames(from: 5, open: open, draw)
+        let late = DeepFrameCost.secondOfFrames(from: 7200, open: open, draw)
+        let replay = DeepFrameCost.median { open(); return DeepFrameCost.time { draw(120) } }
+        let jump = DeepFrameCost.median { open(); draw(5); return DeepFrameCost.time { draw(86_405.5) } }
+        print(String(format: "DEEP rootDots: a second of frames %.2f ms at 5 s, %.2f ms at 2 hours; one frame after a day's jump %.2f ms, replaying 2 minutes %.2f ms",
+                     early * 1000, late * 1000, jump * 1000, replay * 1000))
+        XCTAssertLessThan(late, 4 * early + 0.002, "frames at 2 hours cost \(late / max(early, 1e-9))x those at 5 s")
+        XCTAssertLessThan(jump, 2 * replay + 0.001, "one frame after a day's jump replays the whole gap")
     }
 
     /// Card 8's wind under any frame rhythm the app gives it (0 to 0.25 s, the app's clamp): finite, bounded, a frame
@@ -1109,5 +1113,29 @@ final class DeepCardMotionTests: XCTestCase {
         }
         XCTAssertLessThan(most, 2.5); XCTAssertLessThanOrEqual(mostTilt, 0.5 + 1e-9); XCTAssertLessThanOrEqual(mostBreath, 1.9 + 1e-9)
         XCTAssertLessThan(mostApron, 24); XCTAssertLessThan(mostAwning, 24)
+    }
+}
+
+/// Frame costs for the card-motion tests, as medians, so one slow moment on a shared machine does not fail a test.
+enum DeepFrameCost {
+    static func time(_ f: () -> Void) -> Double { let s = Date(); f(); return Date().timeIntervalSince(s) }
+
+    /// The median of five measurements.
+    static func median(_ measure: () -> Double) -> Double {
+        let xs = (0..<5).map { _ in measure() }.sorted()
+        return xs[xs.count / 2]
+    }
+
+    /// The median cost of one second of frames (60 a second) over five seconds from `from`, the card opened and then
+    /// drawn every half second up to `from` (each frame carrying on from the last, as on screen).
+    static func secondOfFrames(from: Double, open: () -> Void, _ draw: (Double) -> Void) -> Double {
+        open()
+        var t = 0.0
+        while t < from { draw(t); t += 0.5 }
+        var second = from - 1
+        return median {
+            second += 1
+            return time { for k in 0..<60 { draw(second + Double(k) / 60) } }
+        }
     }
 }
