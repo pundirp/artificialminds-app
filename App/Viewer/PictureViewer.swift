@@ -137,6 +137,13 @@ struct PictureViewer: View {
         }
     }
 
+    /// The picture's note, or nil when it has no words: 19 of the 99 pictures carry an empty note, and their "About
+    /// this picture" opened an empty space (ShellTests.testB06NoteOnlyWhereThereIsOne).
+    static func noteText(_ p: Picture) -> String? {
+        guard let n = p.note, !n.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return n
+    }
+
     /// The title row, then the space below it that holds the arrows and the place line, or the note.
     private func controls(_ pictures: [Picture], _ i: Int) -> some View {
         let p = pictures[i]
@@ -149,7 +156,7 @@ struct PictureViewer: View {
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                     .frame(maxWidth: .infinity)
-                if p.note != nil {
+                if Self.noteText(p) != nil {
                     Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle() } } label: {
                         InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
                             .frame(width: 44, height: 44).contentShape(Rectangle())
@@ -184,7 +191,7 @@ struct PictureViewer: View {
             .frame(height: Self.titleRow)
 
             ZStack(alignment: .top) {
-                if showNote, let note = p.note {
+                if showNote, let note = Self.noteText(p) {
                     ScrollView {
                         Text(note).font(Theme.serif(16)).lineSpacing(4).foregroundStyle(Theme.inkSoft)
                             .frame(maxWidth: 640, alignment: .leading)
