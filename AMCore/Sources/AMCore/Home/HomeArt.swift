@@ -129,7 +129,9 @@ public enum SliceFrame {
         if fill { sMin = max(sMin, w / ((ink[2] - ink[0]) * nw), h / ((ink[3] - ink[1]) * nh)) }
         let s = max(fill ? max(h / sh, w / sw) : min(h / sh, w / sw), sMin)
         let cx0 = (sub[0] + sub[2]) / 2, cy0 = (sub[1] + sub[3]) / 2
-        let hx = w / (2 * s * nw), hy = h / (2 * s * nh)
+        // An empty window (0 wide or high, as during layout) gives scale 0: the window then holds the whole
+        // picture, so centre it rather than divide by zero into NaN.
+        let hx = s > 0 ? w / (2 * s * nw) : .infinity, hy = s > 0 ? h / (2 * s * nh) : .infinity
         let cx = (2 * hx >= ink[2] - ink[0]) ? (ink[0] + ink[2]) / 2 : clamp(cx0, ink[0] + hx, ink[2] - hx)
         let cy = (2 * hy >= ink[3] - ink[1]) ? (ink[1] + ink[3]) / 2 : clamp(cy0, ink[1] + hy, ink[3] - hy)
         return SlicePlacement(scale: s, x: w / 2 - s * cx * nw, y: h / 2 - s * cy * nh, width: nw * s, height: nh * s)

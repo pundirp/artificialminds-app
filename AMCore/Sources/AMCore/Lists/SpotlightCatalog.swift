@@ -52,7 +52,8 @@ public enum SpotlightCatalog {
                 }
             }
         }
-        for pic in index.pictures where pic.retired == nil {
+        // Retired by its own date or named in the index's top-level `retired` list: taken out of the gallery.
+        for pic in index.pictures where TodaysPicture.isShown(pic, in: index) {
             let u = pic.url ?? pic.file
             out.append(SpotlightEntry(id: u.absoluteString, domain: .picture, title: pic.title, line: "Still Point Gallery",
                                       hiddenText: pic.note, thumbnail: pic.smallFile, url: u, focus: pic.focus))

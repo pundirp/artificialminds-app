@@ -13,7 +13,7 @@ public enum TodaysPicture {
     /// The rotation to use: the published one, else the stand-in from the pictures' order.
     public static func rotation(for index: ContentIndex) -> Rotation? {
         if let r = index.rotation, !r.ids.isEmpty { return r }
-        let pics = index.pictures.filter { $0.retired == nil }
+        let pics = index.pictures.filter { isShown($0, in: index) }
         guard !pics.isEmpty else { return nil }
         return Rotation(start: fallbackStart, ids: shuffled(pics.map(\.id), seed: fallbackSeed))
     }
@@ -28,15 +28,26 @@ public enum TodaysPicture {
     /// The picture for the reader's today, by their own calendar and time zone.
     public static func today(index: ContentIndex, now: Date = Date(), calendar: Calendar = .current) -> Picture? {
         guard let r = rotation(for: index) else { return nil }
-        let day = localDay(now, calendar: calendar)
+        return picture(on: localDay(now, calendar: calendar), rotation: r, index: index)
+    }
+
+    /// Whether a picture may be shown: not retired by its own date, and not in the index's top-level `retired`
+    /// list (app-json-v1: "pictures taken out of the gallery; the app drops them").
+    public static func isShown(_ picture: Picture, in index: ContentIndex) -> Bool {
+        picture.retired == nil && !index.retired.contains { $0.id == picture.id }
+    }
+
+    /// The picture shown on a calendar day: the rotation's id, else, when the pictures do not hold it or it is
+    /// retired (taken out between files), the next one in the order that can be shown. The app and the widget
+    /// both go through here, so they always agree.
+    static func picture(on day: PieceDate, rotation r: Rotation, index: ContentIndex) -> Picture? {
         let want = id(on: day, rotation: r)
-        if let p = index.pictures.first(where: { $0.id == want }) { return p }
-        // An id the pictures do not hold (retired between files): the next one in the order that exists.
+        func shown(_ id: String) -> Picture? { index.pictures.first { $0.id == id && isShown($0, in: index) } }
+        if let p = shown(want) { return p }
         let ids = r.ids
         guard let at = ids.firstIndex(of: want) else { return nil }
         for i in 1..<max(ids.count, 2) {
-            let id = ids[(at + i) % ids.count]
-            if let p = index.pictures.first(where: { $0.id == id }) { return p }
+            if let p = shown(ids[(at + i) % ids.count]) { return p }
         }
         return nil
     }
@@ -54,9 +65,15 @@ public enum TodaysPicture {
         var out: [Entry] = []
         let startOfToday = calendar.startOfDay(for: now)
         for i in 0..<count {
-            guard let midnight = calendar.date(byAdding: .day, value: i, to: startOfToday) else { break }
-            let day = localDay(midnight, calendar: calendar)
-            out.append(Entry(date: i == 0 ? now : midnight, day: day, pictureID: id(on: day, rotation: r)))
+            // Whole days added to a day that began at 01:00 (its midnight skipped by a clock change) land at
+            // 01:00; the start of that later day is its real midnight, when today() changes.
+            guard let later = calendar.date(byAdding: .day, value: i, to: startOfToday) else { break }
+            let midnight = calendar.startOfDay(for: later)
+            let date = i == 0 ? now : midnight
+            let day = localDay(date, calendar: calendar)
+            // The picture today() shows then (a missing or retired id moves on to the next), else the bare id.
+            let pick = picture(on: day, rotation: r, index: index)?.id ?? id(on: day, rotation: r)
+            out.append(Entry(date: date, day: day, pictureID: pick))
         }
         return out
     }

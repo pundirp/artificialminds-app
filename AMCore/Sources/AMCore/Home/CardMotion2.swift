@@ -95,21 +95,28 @@ extension CardKeys {
                 return Dot(x: p.0, y: p.1, r: 8 * u, a: 0.4)
             }
         }
-        func dur(_ r: Int) -> Double { 4 + 2 * routes[r].cum.last! / maxLen }
-        // The launches up to now.
-        var flights: [(route: Int, t0: Double)] = []
-        var next = 0.0, launched = 0
-        while next <= clock {
-            let inAir = flights.filter { next < $0.t0 + dur($0.route) }
+        let durs = routes.indices.map { 4 + 2 * routes[$0].cum.last! / maxLen }
+        func dur(_ r: Int) -> Double { durs[r] }
+        // The launches up to now, carried on from the last frame's when it can be (see `RootRun`).
+        var run = rootCheckpoint.load { $0.durs == durs && $0.clock <= clock } ?? RootRun(durs: durs)
+        while run.next <= clock {
+            let next = run.next
+            // A flight landed by now has landed for every later launch and every later clock, so it is dropped
+            // (only when the drawing below would also read it as landed, so no value changes).
+            run.flights.removeAll { !(next < $0.t0 + dur($0.route)) && (next - $0.t0) / dur($0.route) >= 1 }
+            let inAir = run.flights.filter { next < $0.t0 + dur($0.route) }
             if inAir.count >= 3 {
-                next = inAir.map { $0.t0 + dur($0.route) }.min()!
+                run.next = inAir.map { $0.t0 + dur($0.route) }.min()!
                 continue
             }
-            let r = rootOrder[launched % rootOrder.count]
-            flights.append((r, next))
-            launched += 1
-            next += 2.0 + Double(launched % 3) * 0.6
+            let r = rootOrder[run.launched % rootOrder.count]
+            run.flights.append((r, next))
+            run.launched += 1
+            run.next += 2.0 + Double(run.launched % 3) * 0.6
         }
+        run.clock = clock
+        rootCheckpoint.save(run)
+        let flights = run.flights
         func smooth(_ t: Double) -> Double { let t = min(1, max(0, t)); return t * t * (3 - 2 * t) }
         var dots: [Dot] = []
         for f in flights {
@@ -169,7 +176,7 @@ extension CardKeys {
 
     /// A small seeded generator, so the flashes are the same every time the card opens (the website uses
     /// Math.random; the rhythm, not the order, is what the reader sees).
-    struct Seeded {
+    struct Seeded: Sendable {
         var s: UInt64
         mutating func next() -> Double {
             s = s &* 6364136223846793005 &+ 1442695040888963407
@@ -182,27 +189,70 @@ extension CardKeys {
     /// 3.4 s (up over 30 percent, held to 55, then down), chosen as the farthest from the lit ones of six picked,
     /// five already part-lit at the start. With `reduced`, none (the website draws nothing then).
     public static func latticeLevels(_ clock: Double, reduced: Bool = false) -> [Double] {
-        let n = latticeCards.count
-        var out = Array(repeating: 0.0, count: n)
+        var out = Array(repeating: 0.0, count: latticeCards.count)
         if reduced { return out }
-        let centres = latticeCards.map { p -> (Double, Double) in
-            let xs = stride(from: 0, to: p.count, by: 2).map { p[$0] }, ys = stride(from: 1, to: p.count, by: 2).map { p[$0] }
-            return ((xs.min()! + xs.max()!) / 2, (ys.min()! + ys.max()!) / 2)
-        }
-        var rng = Seeded(s: 20261202)
-        var lit: [(k: Int, t0: Double, dur: Double)] = []
         func ease(_ f: Double) -> Double { f < 0.5 ? 2 * f * f : 1 - pow(-2 * f + 2, 2) / 2 }
         func level(_ u: Double) -> Double {
             if u < 0.3 { return ease(u / 0.3) }
             if u < 0.55 { return 1 }
             return 1 - ease((u - 0.55) / 0.45)
         }
-        func pick(at t: Double) -> Int {
-            let on = Set(lit.filter { t < $0.t0 + $0.dur }.map(\.k))
+        // The flashes up to now, carried on from the last frame's when it can be (see `LatticeRun`).
+        var run = latticeCheckpoint.load { $0.clock <= clock } ?? LatticeRun.start()
+        while run.next <= clock {
+            let t = run.next
+            let k = run.pick(at: t)
+            if k >= 0 { let dur = run.rng.between(2.2, 3.4); run.lit.append((k, t, dur)) }
+            run.next += run.rng.between(0.2, 0.55)
+        }
+        run.clock = clock
+        latticeCheckpoint.save(run)
+        for l in run.lit {
+            let u = (clock - l.t0) / l.dur
+            if u >= 0 && u < 1 { out[l.k] = max(out[l.k], 0.8 * level(u)) }
+        }
+        return out
+    }
+
+    static let latticeCentres: [(Double, Double)] = latticeCards.map { p in
+        let xs = stride(from: 0, to: p.count, by: 2).map { p[$0] }, ys = stride(from: 1, to: p.count, by: 2).map { p[$0] }
+        return ((xs.min()! + xs.max()!) / 2, (ys.min()! + ys.max()!) / 2)
+    }
+
+    /// The lattice's simulation, stepped flash by flash from the card's opening. Each frame used to replay every
+    /// flash since then, so a frame grew slower the longer the card stayed open; now finished flashes are
+    /// dropped and each frame carries on from the last one's run (`latticeCheckpoint`), so a frame costs the
+    /// same at any time. Every value is the same as the full replay's.
+    struct LatticeRun: Sendable {
+        var rng = Seeded(s: 20261202)
+        var lit: [(k: Int, t0: Double, dur: Double)] = []
+        var next = 0.0
+        /// The clock this run was stepped to: it is good for that clock and every later one.
+        var clock = -Double.infinity
+
+        static func start() -> LatticeRun {
+            var run = LatticeRun()
+            for _ in 0..<5 {
+                let k = run.pick(at: 0)
+                if k >= 0 {
+                    let dur = run.rng.between(2.2, 3.4)
+                    let t0 = -run.rng.next() * 0.8 * dur
+                    run.lit.append((k, t0, dur))
+                }
+            }
+            return run
+        }
+
+        /// The next card to light at `t`: of six picked, the farthest from the lit ones.
+        mutating func pick(at t: Double) -> Int {
+            // Steps come in time order, so a flash over by `t` is over for every later step and clock: drop it,
+            // but only when the final level test (`u < 1`) also reads it as over, so no value changes.
+            lit.removeAll { !(t < $0.t0 + $0.dur) && (t - $0.t0) / $0.dur >= 1 }
+            let n = CardKeys.latticeCards.count, centres = CardKeys.latticeCentres
             var best = -1, bestD = -1.0
             for _ in 0..<6 {
                 let k = min(n - 1, Int(rng.next() * Double(n)))
-                if on.contains(k) { continue }
+                if lit.contains(where: { $0.k == k && t < $0.t0 + $0.dur }) { continue }
                 var d = Double.infinity
                 for l in lit where t < l.t0 + l.dur {
                     d = min(d, pow(centres[l.k].0 - centres[k].0, 2) + pow(centres[l.k].1 - centres[k].1, 2))
@@ -211,21 +261,38 @@ extension CardKeys {
             }
             return best
         }
-        for _ in 0..<5 {
-            let k = pick(at: 0)
-            if k >= 0 { let dur = rng.between(2.2, 3.4); lit.append((k, -rng.next() * 0.8 * dur, dur)) }
-        }
-        var next = 0.0
-        while next <= clock {
-            let k = pick(at: next)
-            if k >= 0 { lit.append((k, next, rng.between(2.2, 3.4))) }
-            next += rng.between(0.2, 0.55)
-        }
-        for l in lit {
-            let u = (clock - l.t0) / l.dur
-            if u >= 0 && u < 1 { out[l.k] = max(out[l.k], 0.8 * level(u)) }
-        }
-        return out
+    }
+    static let latticeCheckpoint = Checkpoint<LatticeRun>()
+}
+
+/// Card 3's launches, stepped from the card's opening (as `LatticeRun`): landed flights are dropped and each
+/// frame carries on from the last one's run, so a frame costs the same however long the card has been open.
+struct RootRun: Sendable {
+    /// Each route's flight time, which depends on the drawing's shape: a run is only carried on at the same.
+    var durs: [Double]
+    var flights: [(route: Int, t0: Double)] = []
+    var next = 0.0, launched = 0
+    var clock = -Double.infinity
+}
+
+extension CardKeys {
+    static let rootCheckpoint = Checkpoint<RootRun>()
+}
+
+/// One saved simulation state, shared by every caller (the card draws on the main thread, the tests anywhere).
+final class Checkpoint<State: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var state: State?
+
+    func load(where usable: (State) -> Bool) -> State? {
+        lock.lock(); defer { lock.unlock() }
+        guard let s = state, usable(s) else { return nil }
+        return s
+    }
+
+    func save(_ s: State) {
+        lock.lock(); defer { lock.unlock() }
+        state = s
     }
 }
 

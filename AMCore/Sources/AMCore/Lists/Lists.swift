@@ -89,7 +89,9 @@ public enum ExperimentList {
         var groups: [ExperimentGroup] = []
         var used = Set<String>()
         for essay in shown where !essay.experiments.isEmpty {
-            let list = essay.experiments.compactMap { slug in exps.first { $0.id == slug } }
+            // An essay that names one experiment twice lists it once (SwiftUI needs each id once).
+            var named = Set<String>()
+            let list = essay.experiments.filter { named.insert($0).inserted }.compactMap { slug in exps.first { $0.id == slug } }
             list.forEach { used.insert($0.id) }
             if !list.isEmpty { groups.append(ExperimentGroup(essay: essay, experiments: list)) }
         }
