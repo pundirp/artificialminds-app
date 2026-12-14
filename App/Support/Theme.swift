@@ -22,11 +22,17 @@ enum Theme {
     /// The system sans at the text style nearest `size`, so it follows the reader's text size (App Review audit,
     /// item 9: fixed sizes did not grow). The default sizes of the styles are the mock's sizes.
     static func sans(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        let heavier: Font.Weight = weight == .regular ? .semibold : weight == .semibold ? .bold : .heavy
+        #if targetEnvironment(macCatalyst)
+        // The Mac idiom's text styles are the Mac's own, smaller sizes (body 13, subheadline 11) and the Mac has no
+        // Dynamic Type to follow: the mock's size itself, so the sans stays in step with the serif as on the iPhone.
+        return .system(size: size, weight: UIAccessibility.isBoldTextEnabled ? heavier : weight)
+        #else
         let style: Font.TextStyle = size <= 13 ? .footnote : size <= 15 ? .subheadline : size <= 16 ? .callout
             : size <= 17 ? .body : size <= 20 ? .title3 : .title2
         guard UIAccessibility.isBoldTextEnabled else { return .system(style, weight: weight) }
-        let heavier: Font.Weight = weight == .regular ? .semibold : weight == .semibold ? .bold : .heavy
         return .system(style, weight: heavier)
+        #endif
     }
 
     /// The animation of every opening and closing on Home: 700 ms, cubic-bezier(.4, 0, .2, 1).

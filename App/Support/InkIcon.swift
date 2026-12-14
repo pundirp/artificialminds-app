@@ -41,6 +41,7 @@ struct InkLabel: View {
     var title: String
     var icon: String
     var body: some View {
-        Label { Text(title) } icon: { Image(uiImage: InkIcon.uiImage(icon, size: 24)) }
+        // A Mac menu draws an item's image at its own size, and the Mac's menu icons are 16 points; iPhone menus take 24.
+        Label { Text(title) } icon: { Image(uiImage: InkIcon.uiImage(icon, size: Platform.isMac ? 16 : 24)) }
     }
 }

@@ -87,6 +87,12 @@ enum WidgetData {
 
 struct TodayView: View {
     @Environment(\.widgetFamily) private var systemFamily
+    #if targetEnvironment(macCatalyst)
+    /// False on the Mac's desktop while another window is in front: the system takes the container's white away and
+    /// draws the widget dimmed over the wallpaper, so the view's own white goes too, or it would stand as a bright plate.
+    /// UNCHECKED (Mac): not built, and not yet seen on a Mac desktop.
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
+    #endif
     var entry: TodayEntry
     /// Set only by the app's preview of the widget (the environment's family cannot be set outside WidgetKit).
     var familyOverride: WidgetFamily? = nil
@@ -97,7 +103,11 @@ struct TodayView: View {
             let fit = WidgetFit.fit(pictureWidth: entry.pictureSize.width, pictureHeight: entry.pictureSize.height,
                                     boxWidth: g.size.width, boxHeight: g.size.height, focus: entry.focus)
             ZStack {
+                #if targetEnvironment(macCatalyst)
+                if showsBackground { Color.white }
+                #else
                 Color.white
+                #endif
                 if let image = entry.image {
                     switch fit {
                     case .fill(_, let ox, let oy):

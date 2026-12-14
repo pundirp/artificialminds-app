@@ -187,8 +187,15 @@ struct ExperimentScreen: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     if let piece {
+                        #if targetEnvironment(macCatalyst)
+                        // The Mac: the system's share menu, anchored to this button (a share sheet inside a sheet has
+                        // no popover anchor on the Mac). UNCHECKED (Mac): ShareLink in a toolbar on Catalyst.
+                        ShareLink(item: piece.url, subject: Text(piece.title), preview: SharePreview(piece.title)) { InkIcon("am-share", size: 26) }
+                            .accessibilityLabel(Words.share)
+                        #else
                         Button { Task { shareTarget = await ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) } }
                             label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+                        #endif
                     }
                 }
                 .sharedBackgroundVisibility(.hidden)

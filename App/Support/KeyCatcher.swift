@@ -12,6 +12,9 @@ struct KeyCatcher: UIViewRepresentable {
     /// up (the down and up arrows), and Command-[ for Back.
     var page: ((_ down: Bool) -> Void)?
     var line: ((_ down: Bool) -> Void)?
+    /// The picture viewer's zoom on the Mac (Command-+, Command-- and Command-0 for the whole picture, as Preview and
+    /// Photos have them): +1 in, -1 out, 0 back. Nil everywhere else, so the iPad's keys are unchanged.
+    var zoom: ((_ step: Int) -> Void)? = nil
 
     func makeUIView(context: Context) -> KeyView {
         let v = KeyView()
@@ -21,7 +24,7 @@ struct KeyCatcher: UIViewRepresentable {
     }
 
     func updateUIView(_ v: KeyView, context: Context) {
-        v.escape = escape; v.left = left; v.right = right; v.page = page; v.line = line
+        v.escape = escape; v.left = left; v.right = right; v.page = page; v.line = line; v.zoom = zoom
     }
 
     final class KeyView: UIView {
@@ -30,6 +33,7 @@ struct KeyCatcher: UIViewRepresentable {
         var right: (() -> Void)?
         var page: ((Bool) -> Void)?
         var line: ((Bool) -> Void)?
+        var zoom: ((Int) -> Void)?
 
         override var canBecomeFirstResponder: Bool { true }
 
@@ -59,6 +63,13 @@ struct KeyCatcher: UIViewRepresentable {
                 out.append(command(UIKeyCommand.inputUpArrow, #selector(onLineUp)))
             }
             if escape != nil && page != nil { out.append(command("[", #selector(onEscape), .command)) }
+            if zoom != nil {
+                // "=" is the key that carries "+"; both are offered, as Mac apps do.
+                out.append(command("+", #selector(onZoomIn), .command))
+                out.append(command("=", #selector(onZoomIn), .command))
+                out.append(command("-", #selector(onZoomOut), .command))
+                out.append(command("0", #selector(onZoomReset), .command))
+            }
             return out
         }
 
@@ -75,6 +86,9 @@ struct KeyCatcher: UIViewRepresentable {
         @objc private func onPageUp() { page?(false) }
         @objc private func onLineDown() { line?(true) }
         @objc private func onLineUp() { line?(false) }
+        @objc private func onZoomIn() { zoom?(1) }
+        @objc private func onZoomOut() { zoom?(-1) }
+        @objc private func onZoomReset() { zoom?(0) }
     }
 }
 

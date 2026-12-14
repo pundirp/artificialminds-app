@@ -103,7 +103,8 @@ struct SearchView: View {
             PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
                 results = model.search?.search(String(model.searchQuery.prefix(200)), pass: .entered) ?? .empty
-                fieldFocused = false
+                // A Mac has no keyboard on the screen to put away: the field keeps the keys, as a Mac search field does.
+                if !Platform.isMac { fieldFocused = false }
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
             // (fix-shell run 1: the grey box stood 120 points tall on the Duo).
@@ -340,7 +341,7 @@ struct PlainSearchField: UIViewRepresentable {
 
         func textFieldShouldReturn(_ f: UITextField) -> Bool {
             parent.onSubmit()
-            f.resignFirstResponder()
+            if !Platform.isMac { f.resignFirstResponder() }
             return false
         }
     }
