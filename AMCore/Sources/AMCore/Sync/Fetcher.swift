@@ -147,9 +147,19 @@ public actor Fetcher {
             var real = SHA256Hex.hash(data)
             var provenance = Provenance.network
             if let h = expected, h != real {
-                data = try await get(FetchPolicy.cacheBusting(url, hash: h))
-                real = SHA256Hex.hash(data)
-                if real != h { provenance = .networkMismatch(real: real) }
+                do {
+                    let retried = try await get(FetchPolicy.cacheBusting(url, hash: h))
+                    guard !retried.isEmpty else { throw NetError.other("empty answer") }
+                    data = retried
+                    real = SHA256Hex.hash(data)
+                    if real != h { provenance = .networkMismatch(real: real) }
+                } catch let e as NetError {
+                    // The retry failed, but the first answer arrived whole (say the page was edited after the index
+                    // was built): serve and keep it, marked as a mismatch, rather than lose it. An empty first answer
+                    // is still a failed fetch (the guard below never keeps one).
+                    guard !data.isEmpty else { throw e }
+                    provenance = .networkMismatch(real: real)
+                }
             }
             // An empty 200 (a dropped connection, a captive portal) is a failed fetch: never kept, never in the
             // ledger; the catch below serves the kept copy instead, as for a network error.
