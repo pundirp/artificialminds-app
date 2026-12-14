@@ -58,6 +58,9 @@ final class HuntDeviceTests: XCTestCase {
         if inBar.exists { return inBar.firstMatch }
         let b = app.buttons[name].firstMatch
         if b.exists { return b }
+        // At 1000 pt and wider the tabs are the sidebar's rows (cells), not buttons (run 49229317730).
+        let cell = app.cells[name].firstMatch
+        if cell.exists { return cell }
         let anyNamed = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR identifier == %@", name, name))
         if !dumped {
             dumped = true
@@ -86,7 +89,10 @@ final class HuntDeviceTests: XCTestCase {
     private func launch(_ extra: [String] = []) {
         app.launchArguments += extra
         app.launch()
-        check(tab("Home").waitForExistence(timeout: 45), "the Home tab appears after launch")
+        let home = app.buttons["Home"].firstMatch, homeRow = app.cells["Home"].firstMatch
+        var up = false
+        for _ in 0..<45 where !up { up = home.exists || homeRow.exists; if !up { sleep(1) } }
+        check(up, "the Home tab appears after launch")
     }
 
     private var window: CGRect { app.windows.firstMatch.frame }
@@ -543,5 +549,93 @@ final class HuntDeviceTests: XCTestCase {
             check(app.buttons.matching(identifier: "search-row").firstMatch.waitForExistence(timeout: 5),
                   "offline Search: the bundled index finds 'thermostat'")
         } else { fail("offline Search: no field") }
+    }
+
+    /// Latest read in short drags that stop dead (no fling), so no row can be skipped between two looks; every
+    /// month heading must have its row under it. Then the same piece through Search. (iOS 27.0: no Canon row on the
+    /// SE in runs 49213199956 and 49229317730, while 27.2 lists it.)
+    func test07LatestByShortDrags() {
+        launch()
+        tab("Latest").tap()
+        sleep(3)
+        var order: [String] = []
+        var quiet = 0
+        var step = 0
+        let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                      "November", "December"]
+        let win = window
+        while step < 60 && quiet < 4 {
+            let (_, all) = items()
+            let shown = all.filter { i in
+                let low = i.label.lowercased()
+                return i.inScroll && !i.label.isEmpty && i.frame.height > 1 && i.frame.intersects(win) &&
+                    ((i.type == .button) || (i.type == .staticText && months.contains { low.hasPrefix($0.lowercased() + " ") }))
+            }.sorted { $0.frame.minY < $1.frame.minY }
+            var added = false
+            for i in shown {
+                let kind: String = i.type == .button ? "row " : "heading "
+                let tag: String = kind + String(i.label.prefix(60))
+                if !order.contains(tag) { order.append(tag); added = true; say("step \(step): \(tag) at y \(Int(i.frame.minY))") }
+            }
+            quiet = added ? 0 : quiet + 1
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.50))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.4)
+            step += 1
+        }
+        say("Latest by short drags: \(order.filter { $0.hasPrefix("row ") }.count) rows, \(order.filter { $0.hasPrefix("heading ") }.count) headings after \(step) drags")
+        for (k, h) in order.enumerated() where h.hasPrefix("heading ") {
+            let next = k + 1 < order.count ? order[k + 1] : "end"
+            check(next.hasPrefix("row "), "Latest: \(h) has a row under it (next: \(next))")
+        }
+        for title in ["The AI-Future Canon", "Who Killed Aldous Finch", "A Talking Machine of Your Own", "Still Point Gallery",
+                      "Artificial Minds and the Law"] {
+            check(order.contains { $0.contains(title) }, "Latest by short drags lists \(title)")
+        }
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"]
+        if field.waitForExistence(timeout: 8) {
+            field.tap()
+            field.typeText("Canon")
+            let rows = app.buttons.matching(identifier: "search-row")
+            _ = rows.firstMatch.waitForExistence(timeout: 8)
+            var labels: [String] = []
+            for k in 0..<min(rows.count, 8) { labels.append(String(rows.element(boundBy: k).label.prefix(70))) }
+            say("search 'Canon': \(rows.count) rows: \(labels)")
+            check(labels.contains { $0.contains("AI-Future Canon") }, "Search finds The AI-Future Canon")
+        } else { fail("Search: no field") }
+    }
+
+    /// The viewer's More menu: when Share reports not hittable (iOS 27.0), press where it is drawn and see whether the
+    /// share sheet opens, to tell a menu that cannot be used from an accessibility report that is wrong.
+    func test08ViewerShareByPlace() {
+        launch()
+        tab("Gallery").tap()
+        let today = app.buttons["gallery-today"].firstMatch
+        guard reach(today, swipes: 2) else { return fail("Gallery: Today's picture not hittable") }
+        today.tap()
+        let more = app.buttons["More"].firstMatch
+        guard more.waitForExistence(timeout: 8) else { return fail("viewer: no More") }
+        sleep(2)
+        more.tap()
+        let share = app.buttons["Share"].firstMatch
+        guard share.waitForExistence(timeout: 5) else { return fail("viewer: no Share in the menu") }
+        sleep(2)
+        let hittable = share.isHittable
+        let f = share.frame
+        say("viewer menu: Share hittable \(hittable) frame \(f), window \(window)")
+        let (_, all) = items()
+        for i in all where i.frame.intersects(f) && i.frame.height > 1 && i.type != .application && i.type != .window {
+            say("  under Share's place: \(describe(i))")
+        }
+        let w = window
+        let point = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+            .withOffset(CGVector(dx: f.midX - w.minX, dy: f.midY - w.minY))
+        point.tap()
+        let sheet = app.otherElements["ActivityListView"].firstMatch
+        let opened = sheet.waitForExistence(timeout: 8)
+        say("viewer: pressing Share's place opens the share sheet: \(opened)")
+        shot("08-viewer-share-by-place")
+        check(opened, "viewer: pressing the More menu's Share opens the share sheet (hittable said \(hittable))")
     }
 }

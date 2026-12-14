@@ -59,50 +59,35 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        # Run 2: the findings of run 49213199956 again, with controls, and only the tests that matter for each.
+        # Run 3: the sidebar's rows as tabs on the wide iPad; Latest read in short drags and the viewer's Share
+        # pressed where it is drawn, on iOS 27.0 with 27.2 controls; the turn on the iPad mini on both runtimes.
         include:
           - cell: ipad-air11-landscape
             devices: "'iPad Air 11-inch (M4)' 'iPad (A16)'"
             runtime: newest
             family: ipad
             orientation: landscape
-            only: "HuntDeviceTests ShellTests/testA04TurnKeepsThePlace ShellTests/testB10Sidebar"
+            only: "HuntDeviceTests/test01EveryTabAndItsMainControl HuntDeviceTests/test02SheetsAndCovers HuntDeviceTests/test03ReaderOpensScrollsTurnsAndReturns HuntDeviceTests/test04Viewer HuntDeviceTests/test05ColdLaunchOfflineFromTheStarter HuntDeviceTests/test07LatestByShortDrags"
           - cell: ipad-mini-ios27.0
             devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
             runtime: oldest
             family: ipad
-            only: "HuntDeviceTests ShellTests/testA04TurnKeepsThePlace JourneyTests/testTabsAndViewer"
-          - cell: se-ios27.0-de-24h
-            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
-            runtime: oldest
-            family: iphone
-            locale: de_DE
-            only: "HuntDeviceTests JourneyTests/testCanonCardKeepsBack JourneyTests/testTabsAndViewer"
-          - cell: se-ios27.2-de-24h
-            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            only: "HuntDeviceTests/test01EveryTabAndItsMainControl HuntDeviceTests/test02SheetsAndCovers HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace"
+          - cell: ipad-mini-ios27.2
+            devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
             runtime: newest
-            family: iphone
-            locale: de_DE
-            only: "HuntDeviceTests/test04Viewer HuntDeviceTests/test06LatestListInFull JourneyTests/testCanonCardKeepsBack JourneyTests/testTabsAndViewer"
+            family: ipad
+            only: "ShellTests/testA04TurnKeepsThePlace HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace"
           - cell: se-ios27.0-en
             devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
             runtime: oldest
             family: iphone
-            only: "HuntDeviceTests/test04Viewer HuntDeviceTests/test06LatestListInFull JourneyTests/testCanonCardKeepsBack JourneyTests/testTabsAndViewer"
-          - cell: iphone17e-rtl
-            devices: "'iPhone 17e' 'iPhone 17'"
-            runtime: newest
-            family: iphone
-            rtl: "yes"
-            args: "-AppleTextDirection YES -NSForceRightToLeftWritingDirection YES"
-            only: "HuntDeviceTests/test01EveryTabAndItsMainControl HuntDeviceTests/test04Viewer JourneyTests/testShareTwice ShellTests/testB12ListsAndC07 ShellTests/testB20SettingsAndKeys ShellTests/testC06ViewerOffline ShellTests/testC21ComesBackWhereLeft ShellTests/testViewerSideways WidgetAndSpotlightTests/testWidgetSizes"
-          - cell: se-ax5
+            only: "HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace JourneyTests/testCanonCardKeepsBack"
+          - cell: se-ios27.2-en
             devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
             runtime: newest
             family: iphone
-            size: accessibility-extra-extra-extra-large
-            args: "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL"
-            only: "HuntDeviceTests/test02SheetsAndCovers HuntDeviceTests/test06LatestListInFull"
+            only: "HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace JourneyTests/testCanonCardKeepsBack"
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
