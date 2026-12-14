@@ -57,6 +57,9 @@ jobs:
           plutil -p "$APP/Contents/Info.plist" | grep -E "CFBundleIdentifier|UIDeviceFamily|LSMinimumSystemVersion|CFBundleIconName"
           ls "$APP/Contents/PlugIns" || true
           codesign -d --entitlements - "$APP" 2>&1 | head -20 || true
+          # Which test bundles the run will use (run 49221521412 ran AMCore's 308 tests and no UI tests).
+          ls "$DERIVED/Build/Products" "$DERIVED/Build/Products/Debug-maccatalyst"
+          for x in "$DERIVED"/Build/Products/*.xctestrun; do echo "== $x"; plutil -p "$x" | grep -E "BlueprintName|IsUITestBundle|TestHostPath|UITargetAppPath|ProductModuleName" || true; done
 
       - name: Test (AMCore and the UI journeys on the Mac)
         timeout-minutes: 45
@@ -71,7 +74,7 @@ jobs:
           grep -cE "Test Case .*passed" test.log || true
           # Why a run fails is often outside any one test (a runner that never launched): keep the result's own summary.
           xcrun xcresulttool get test-results summary --path "$RESULTS/mac.xcresult" 2>&1 | head -120 || true
-          grep -q "\*\* TEST SUCCEEDED" test.log
+          grep -qE "\*\* TEST (EXECUTE )?SUCCEEDED" test.log   # test-without-building says EXECUTE
 
       - name: Release build for the Mac, unsigned (what an App Store archive compiles)
         if: always()
