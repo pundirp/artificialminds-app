@@ -59,10 +59,7 @@ jobs:
       max-parallel: 3
       matrix:
         include:
-          - cell: iphone17pro-ios27.2
-            devices: "'iPhone 17 Pro' 'iPhone 17'"
-            runtime: newest
-            family: iphone
+          # iphone17pro-ios27.2 passed all 11 in run 49319600749 (job 151776815795); the SE cell was cancelled unrun.
           - cell: se-ios27.0
             devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
             runtime: oldest
