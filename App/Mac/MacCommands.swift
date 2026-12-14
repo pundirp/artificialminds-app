@@ -9,7 +9,7 @@ import AMCore
 /// the same tap does: a sheet goes first, the reader or a picture closes, then the screen comes.
 ///
 /// Shortcuts, checked against the app's own keys (App/Support/KeyCatcher.swift: Escape, the arrows, Space, Shift-Space,
-/// Page Up and Down, Command-[ in the reader): Command-1 to 4 (the tabs), Command-F (Search), Command-R (Refresh),
+/// Page Up and Down, Command-[ in the reader): Command-1 to 4 (the tabs) and Command-F (Search) in Go, Command-R (Refresh),
 /// Command-plus, Command-minus and Command-0 (text size), Command-comma (Settings). None of them is the reader's.
 ///
 /// Words: "Go", "Refresh" and "Actual Size" are Draft words, for the owner's approval (the Mac's usual menu words).
@@ -28,16 +28,6 @@ struct MacCommands: Commands {
         CommandGroup(replacing: .appSettings) {
             Button(Words.settings + "…") { model.openSettings() }
                 .keyboardShortcut(",", modifiers: .command)
-                .disabled(!model.isReady)
-        }
-
-        // Edit: the app's Search in the place of the system's Find, with Command-F, as on the iPad (B-19). The system's
-        // Find would only search inside a page, and its Command-F would clash with Search.
-        // UNCHECKED (Mac): that `.textEditing` is the group holding Find on Mac Catalyst (it is on macOS). If Find stays,
-        // Edit shows two Command-F items; then remove the system's Find group with UIMenuBuilder instead.
-        CommandGroup(replacing: .textEditing) {
-            Button(Words.search + "…") { model.openSearch() }
-                .keyboardShortcut("f", modifiers: .command)
                 .disabled(!model.isReady)
         }
 
@@ -64,13 +54,20 @@ struct MacCommands: Commands {
             Divider()
         }
 
-        // Go: the four tabs, in the bar's order, Command-1 to Command-4.
+        // Go: the four tabs, in the bar's order, Command-1 to Command-4, then the app's Search with Command-F, as on the
+        // iPad (B-19). Search stood in Edit in place of the system's Find, but CI's accessibility dump (run 49235745828)
+        // showed that `CommandGroup(replacing: .textEditing)` neither added it nor removed Find on Mac Catalyst. The
+        // system's Find goes in MacAppDelegate (App/Mac/MacAppDelegate.swift), so Command-F has one item.
         CommandMenu("Go") {                                                     // Draft words.
             ForEach(Array(AppTab.allCases.enumerated()), id: \.element) { i, tab in
                 Button(tab.title) { model.go(tab.route) }
                     .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: .command)
                     .disabled(!model.isReady)
             }
+            Divider()
+            Button(Words.search + "…") { model.openSearch() }
+                .keyboardShortcut("f", modifiers: .command)
+                .disabled(!model.isReady)
         }
 
         // Help: the website's pages the app already links to from Settings (Send a message, the privacy policy), not

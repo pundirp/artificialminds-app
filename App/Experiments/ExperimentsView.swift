@@ -169,38 +169,49 @@ struct ExperimentScreen: View {
                 ShareSheet(url: t.url, title: t.title, image: t.image, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
             }
             .navigationTitle(piece?.title ?? Words.experiment)
+#if targetEnvironment(macCatalyst)
+            // The Mac: the app's own bar (App/Mac/MacBar.swift), as the tab screens'.
+            .macBar { closeButton } title: { titleView(piece) } trailing: { shareButton(piece) }
+#else
             .navigationBarTitleDisplayMode(.inline)
             // The tab screens' bar (B-14): bare items, the title in Iowan small capitals 17.
             .toolbar {
-                // Escape closes, as in the reader (review R-22, tester B-19).
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { dismiss() } label: { Text(Words.close).font(Theme.serif(17, relativeTo: .body)).foregroundStyle(Theme.ink) }
-                        .keyboardShortcut(.cancelAction)
-                }
+                ToolbarItem(placement: .topBarLeading) { closeButton }
                 .sharedBackgroundVisibility(.hidden)
-                ToolbarItem(placement: .principal) {
-                    SmallCapsLabel(text: piece?.title ?? Words.experiment, color: Theme.ink)
-                        .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                        .lineLimit(1).minimumScaleFactor(0.6)
-                        .accessibilityAddTraits(.isHeader)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    if let piece {
-                        #if targetEnvironment(macCatalyst)
-                        // The Mac: the system's share menu, anchored to this button (a share sheet inside a sheet has
-                        // no popover anchor on the Mac). UNCHECKED (Mac): ShareLink in a toolbar on Catalyst.
-                        ShareLink(item: piece.url, subject: Text(piece.title), preview: SharePreview(piece.title)) { InkIcon("am-share", size: 26) }
-                            .accessibilityLabel(Words.share)
-                        #else
-                        Button { Task { shareTarget = await ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) } }
-                            label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
-                        #endif
-                    }
-                }
+                ToolbarItem(placement: .principal) { titleView(piece) }
+                ToolbarItem(placement: .topBarTrailing) { shareButton(piece) }
                 .sharedBackgroundVisibility(.hidden)
             }
+#endif
             .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+        }
+    }
+
+    /// Escape closes, as in the reader (review R-22, tester B-19).
+    private var closeButton: some View {
+        Button { dismiss() } label: { Text(Words.close).font(Theme.serif(17, relativeTo: .body)).foregroundStyle(Theme.ink) }
+            .keyboardShortcut(.cancelAction)
+    }
+
+    private func titleView(_ piece: Piece?) -> some View {
+        SmallCapsLabel(text: piece?.title ?? Words.experiment, color: Theme.ink)
+            .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+            .lineLimit(1).minimumScaleFactor(0.6)
+            .accessibilityAddTraits(.isHeader)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+
+    @ViewBuilder private func shareButton(_ piece: Piece?) -> some View {
+        if let piece {
+            #if targetEnvironment(macCatalyst)
+            // The Mac: the system's share menu, anchored to this button (a share sheet inside a sheet has
+            // no popover anchor on the Mac). UNCHECKED (Mac): ShareLink in a toolbar on Catalyst.
+            ShareLink(item: piece.url, subject: Text(piece.title), preview: SharePreview(piece.title)) { InkIcon("am-share", size: 26) }
+                .accessibilityLabel(Words.share)
+            #else
+            Button { Task { shareTarget = await ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) } }
+                label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+            #endif
         }
     }
 }

@@ -208,47 +208,19 @@ struct ReaderView: View {
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
         .navigationBarBackButtonHidden(true)
+#if targetEnvironment(macCatalyst)
+        // The Mac: the app's own bar (App/Mac/MacBar.swift), which never hides there.
+        .macBar { backButton } title: { EmptyView() } trailing: { readerTools }
+#else
         .toolbar(barsShown ? .visible : .hidden, for: .navigationBar)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button { back() } label: { InkIcon("am-back-short", size: 26) }
-                    .accessibilityLabel(Words.back)
-            }
+            ToolbarItem(placement: .topBarLeading) { backButton }
             // Sitting 8: the system's capsules stay here. The mock's reader draws Back in one soft white pill and the
             // three tools in another over the page, which is what iOS 27's grouped glass gives; the tab screens keep
             // bare icons, as the mock's do.
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
-                    Button {
-                        if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } } else { showContents = true }
-                    } label: { InkIcon("am-contents", size: 26) }.accessibilityLabel(Words.contents)
-                }
-                if let url = pageURL, !target.withdrawn {
-                    #if targetEnvironment(macCatalyst)
-                    // The Mac: the system's share menu, anchored to this button. The share sheet below is presented
-                    // inside a sheet, and on the Mac the activity controller needs a popover anchor of its own.
-                    // UNCHECKED (Mac): ShareLink in a toolbar on Catalyst.
-                    let shareTitle = piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent
-                    ShareLink(item: url, subject: Text(shareTitle), preview: SharePreview(shareTitle)) { InkIcon("am-share", size: 26) }
-                        .accessibilityLabel(Words.share)
-                    #else
-                    Button {
-                        Task { shareTarget = await ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
-                                                                     picture: piece?.listPicture?.url) }
-                    } label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
-                    #endif
-                    Menu {
-                        Section(Words.textSize) {
-                            Button("Larger") { model.textStep = min(2.0, model.textStep + 0.05) }   // Draft words.
-                                .disabled(model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)) >= (piece?.textCeiling ?? 1.35))
-                            Button("Smaller") { model.textStep = max(1.0, model.textStep - 0.05) }  // Draft words.
-                        }
-                        Button(Words.copyLink) { UIPasteboard.general.url = url }
-                    } label: { InkIcon("am-menu", size: 26) }
-                    .accessibilityLabel(Text("More"))
-                }
-            }
+            ToolbarItemGroup(placement: .topBarTrailing) { readerTools }
         }
+#endif
         .sheet(item: $shareTarget) { t in
             ShareSheet(url: t.url, title: t.title, image: t.image, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
         }
@@ -561,5 +533,45 @@ struct ContentsSheet: View {
         }
         .buttonStyle(.plain)
         .macHover(cornerRadius: 4)
+    }
+}
+
+extension ReaderView {
+    var backButton: some View {
+        Button { back() } label: { InkIcon("am-back-short", size: 26) }
+            .accessibilityLabel(Words.back)
+    }
+
+    /// Contents, Share and the menu with text size and Copy Link.
+    @ViewBuilder var readerTools: some View {
+        if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
+            Button {
+                if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } } else { showContents = true }
+            } label: { InkIcon("am-contents", size: 26) }.accessibilityLabel(Words.contents)
+        }
+        if let url = pageURL, !target.withdrawn {
+            #if targetEnvironment(macCatalyst)
+            // The Mac: the system's share menu, anchored to this button. The share sheet below is presented
+            // inside a sheet, and on the Mac the activity controller needs a popover anchor of its own.
+            // UNCHECKED (Mac): ShareLink in a toolbar on Catalyst.
+            let shareTitle = piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent
+            ShareLink(item: url, subject: Text(shareTitle), preview: SharePreview(shareTitle)) { InkIcon("am-share", size: 26) }
+                .accessibilityLabel(Words.share)
+            #else
+            Button {
+                Task { shareTarget = await ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
+                                                             picture: piece?.listPicture?.url) }
+            } label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+            #endif
+            Menu {
+                Section(Words.textSize) {
+                    Button("Larger") { model.textStep = min(2.0, model.textStep + 0.05) }   // Draft words.
+                        .disabled(model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)) >= (piece?.textCeiling ?? 1.35))
+                    Button("Smaller") { model.textStep = max(1.0, model.textStep - 0.05) }  // Draft words.
+                }
+                Button(Words.copyLink) { UIPasteboard.general.url = url }
+            } label: { InkIcon("am-menu", size: 26) }
+            .accessibilityLabel(Text("More"))
+        }
     }
 }

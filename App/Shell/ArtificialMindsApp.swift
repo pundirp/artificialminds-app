@@ -7,6 +7,10 @@ import AMCore
 struct ArtificialMindsApp: App {
     @State private var model = AppModel()
     @Environment(\.scenePhase) private var scenePhase
+#if targetEnvironment(macCatalyst)
+    // Mac: the menu bar items that SwiftUI's commands cannot remove (App/Mac/MacAppDelegate.swift).
+    @UIApplicationDelegateAdaptor(MacAppDelegate.self) private var macDelegate
+#endif
 
     var body: some Scene {
         WindowGroup {

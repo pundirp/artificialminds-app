@@ -4,8 +4,8 @@ import XCTest
 /// per finding of the blind round, each with the screenshots that prove it. Names: `<device>-S<id>-<what>`.
 ///
 /// On the Mac (Mac Catalyst) the tests that turn the device are skipped, the others follow the iPad where its window
-/// is as large (each says so), and the keys are asserted, since the Mac's keyboard reaches the app. The swipes stay:
-/// UNCHECKED (Mac) whether XCUITest's swipes on Catalyst scroll the app's lists.
+/// is as large (each says so), and the keys are asserted, since the Mac's keyboard reaches the app. A swipe is the
+/// mouse wheel on the Mac (`swipeUpOrScroll`, UITests/TestDevice.swift).
 final class ShellTests: XCTestCase {
     var app: XCUIApplication!
 
@@ -65,7 +65,7 @@ final class ShellTests: XCTestCase {
     @discardableResult
     private func band(_ n: Int, tap: Bool = true) -> XCUIElement {
         let b = any("band-\(n)")
-        for _ in 0..<12 where !(b.exists && b.isHittable) { app.swipeUp(velocity: .slow) }
+        for _ in 0..<12 where !(b.exists && b.isHittable) { app.swipeUpOrScroll(velocity: .slow) }
         if tap && b.exists { b.tap() }
         return b
     }
@@ -81,7 +81,7 @@ final class ShellTests: XCTestCase {
         if !(isPad || isMac) || app.windows.firstMatch.frame.width < 600 {
             band(1); sleep(2)
             band(2); sleep(2)
-            app.swipeUp(velocity: .slow)
+            app.swipeUpOrScroll(velocity: .slow)
             sleep(1)
             band(3)
             usleep(300_000); shot("A01-01-tap")
@@ -107,7 +107,7 @@ final class ShellTests: XCTestCase {
         // The Mac follows the iPad: from 600 points its window shows the list or the columns, not the bands.
         if (isPad || isMac) && app.windows.firstMatch.frame.width >= 600 { throw XCTSkip("bands only") }
         band(2, tap: false)
-        app.swipeUp(velocity: .slow)
+        app.swipeUpOrScroll(velocity: .slow)
         sleep(1)
         for n in [2, 3, 4] {
             let b = any("band-\(n)")
@@ -130,7 +130,7 @@ final class ShellTests: XCTestCase {
         launch()
         sleep(2)
         band(5); sleep(2)
-        app.swipeUp(velocity: .slow); sleep(1)
+        app.swipeUpOrScroll(velocity: .slow); sleep(1)
         shot("A04-1-before")
         let topBefore = (1...10).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
         note("A04-top-before", "\(String(describing: topBefore))")
@@ -157,10 +157,10 @@ final class ShellTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(close.frame.height, 44)
         }
         audit("A10-home-hit-areas", types: .hitRegion)
-        for _ in 0..<3 { app.swipeUp(velocity: .slow) }
+        for _ in 0..<3 { app.swipeUpOrScroll(velocity: .slow) }
         sleep(1)
         shot("A05-2-home-lower")
-        for _ in 0..<4 { app.swipeUp(velocity: .slow) }
+        for _ in 0..<4 { app.swipeUpOrScroll(velocity: .slow) }
         sleep(1)
         shot("A05-3-home-end")
         audit("A12-home-all", types: .all)
@@ -176,10 +176,10 @@ final class ShellTests: XCTestCase {
             _ = tab("Home").waitForExistence(timeout: 40)
             sleep(3)
             shot("B16-\(tag)-1-home")
-            for _ in 0..<3 { app.swipeUp(velocity: .slow) }
+            for _ in 0..<3 { app.swipeUpOrScroll(velocity: .slow) }
             sleep(1)
             shot("B16-\(tag)-2-home-lower")
-            for _ in 0..<5 { app.swipeUp(velocity: .slow) }
+            for _ in 0..<5 { app.swipeUpOrScroll(velocity: .slow) }
             sleep(1)
             shot("B16-\(tag)-3-home-end")
             audit("B16-\(tag)-clipped", types: clippedText)
@@ -209,8 +209,8 @@ final class ShellTests: XCTestCase {
 
     private func openViewer() -> Bool {
         tab("Gallery").tap()
-        let today = app.buttons["gallery-today"].firstMatch
-        guard today.waitForExistence(timeout: 10) else { return false }
+        let today = any("gallery-today")
+        guard today.waitForExistence(timeout: 15) else { app.dumpOnMac("no gallery-today"); return false }
         today.tap()
         sleep(3)
         return any("viewer-close").waitForExistence(timeout: 5)
@@ -397,11 +397,11 @@ final class ShellTests: XCTestCase {
     func testA08GalleryEndTopAndToday() {
         launch()
         tab("Gallery").tap()
-        let today = app.buttons["gallery-today"].firstMatch
-        XCTAssertTrue(today.waitForExistence(timeout: 10))
+        let today = any("gallery-today")
+        XCTAssertTrue(today.waitForExistence(timeout: 15))
         XCTAssertEqual(today.buttons.count, 0, "Today's picture holds no second button")
         note("A11-today", today.debugDescription)
-        for _ in 0..<40 { app.swipeUp(velocity: .fast) }
+        for _ in 0..<40 { app.swipeUpOrScroll(velocity: .fast) }
         sleep(2)
         shot("A08-1-gallery-end")
         tab("Gallery").tap()
@@ -434,10 +434,11 @@ final class ShellTests: XCTestCase {
         tab("Latest").tap(); sleep(3)
         shot("C07-1-latest-offline")
         let row = button(containing: "A Likely Story")
-        for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUpOrScroll(velocity: .slow) }
         row.tap()
         let alert = TestDevice.alert(in: app)   // on the Mac it may stand as a sheet on the window
         XCTAssertTrue(alert.waitForExistence(timeout: 4), "a set-back piece says it needs a connection")
+        if !alert.exists { app.dumpOnMac("no alert after the set-back piece (row exists \(row.exists))") }
         shot("C07-2-tapped")
         note("C07-alert", alert.exists ? alert.label : "")
         if alert.buttons.firstMatch.exists { alert.buttons.firstMatch.tap() }
@@ -518,7 +519,7 @@ final class ShellTests: XCTestCase {
         if toggle.exists && !(isMac && tab("Experiments").isHittable) { toggle.tap(); sleep(2) }
         shot("B11-1-sidebar")
         tab("Experiments").tap(); sleep(2)
-        app.swipeUp(velocity: .slow); sleep(1)
+        app.swipeUpOrScroll(velocity: .slow); sleep(1)
         shot("B10-1-sidebar-after-scroll")
         turn(.portrait)
         sleep(2)
@@ -529,7 +530,7 @@ final class ShellTests: XCTestCase {
         launch(["-uiTestingRestore"])
         tab("Gallery").tap()
         sleep(3)
-        for _ in 0..<6 { app.swipeUp(velocity: .slow) }
+        for _ in 0..<6 { app.swipeUpOrScroll(velocity: .slow) }
         sleep(2)
         shot("C21-1-before-quit")
         app.terminate()
@@ -547,7 +548,7 @@ final class ShellTests: XCTestCase {
         tab("Home").tap()
         sleep(1)
         // Review S-09: Home at its top, pulled and let go, comes back at its top with the introduction.
-        for _ in 0..<4 { app.swipeDown(velocity: .fast) }
+        for _ in 0..<4 { app.swipeDownOrScroll(velocity: .fast) }
         sleep(2)
         app.terminate()
         sleep(2)

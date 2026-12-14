@@ -80,3 +80,65 @@ enum TestDevice {
         #endif
     }
 }
+
+extension XCUIApplication {
+    /// On the Mac, the screen's elements printed to the test log when an expected one is missing (CI cannot download
+    /// the result bundle's attachments here). Nothing on the iPhone and the iPad.
+    func dumpOnMac(_ why: String) {
+        #if targetEnvironment(macCatalyst)
+        print("AM-DUMP \(why)\n" + String(debugDescription.prefix(12000)))
+        #endif
+    }
+
+    /// The page's web content, to swipe or to search in. On the Mac a WKWebView may not stand as a web view in the
+    /// accessibility tree (run 49228516099 found none), so there the window stands in when no web view is found.
+    var webPage: XCUIElement {
+        let web = webViews.firstMatch
+        #if targetEnvironment(macCatalyst)
+        if !web.exists { return windows.firstMatch }
+        #endif
+        return web
+    }
+}
+
+extension XCUIElement {
+    /// A swipe up (to see what is further down) on the iPhone, the iPad and the Duo. On the Mac the application has no
+    /// hit point to swipe on (run 49228516099), and a mouse drag does not scroll, so there it is the mouse wheel over
+    /// the window (or over this element): `scrollByDeltaX:deltaY:`, XCTest's Mac scroll, found at run time since the
+    /// Catalyst headers leave it out. Without it, a drag on the window.
+    func swipeUpOrScroll(velocity: XCUIGestureVelocity = .default) {
+        #if targetEnvironment(macCatalyst)
+        macScroll(towardEnd: true, velocity: velocity)
+        #else
+        swipeUp(velocity: velocity)
+        #endif
+    }
+
+    /// A swipe down (back toward the top); the mouse wheel the other way on the Mac.
+    func swipeDownOrScroll(velocity: XCUIGestureVelocity = .default) {
+        #if targetEnvironment(macCatalyst)
+        macScroll(towardEnd: false, velocity: velocity)
+        #else
+        swipeDown(velocity: velocity)
+        #endif
+    }
+
+    #if targetEnvironment(macCatalyst)
+    private func macScroll(towardEnd: Bool, velocity: XCUIGestureVelocity) {
+        let target: XCUIElement = (self as? XCUIApplication)?.windows.firstMatch ?? self
+        // A wheel turned toward the user (negative) shows what is further down, as on macOS without natural scrolling.
+        // UNCHECKED (Mac): the sign under XCTest's synthesized events; the first run's screenshots tell.
+        let amount: CGFloat = velocity.rawValue >= XCUIGestureVelocity.fast.rawValue ? 900 : 300
+        let dy = towardEnd ? -amount : amount
+        let sel = NSSelectorFromString("scrollByDeltaX:deltaY:")
+        if target.responds(to: sel), let m = target.method(for: sel) {
+            typealias Scroll = @convention(c) (AnyObject, Selector, CGFloat, CGFloat) -> Void
+            unsafeBitCast(m, to: Scroll.self)(target, sel, 0, dy)
+        } else if towardEnd {
+            target.swipeUp(velocity: velocity)
+        } else {
+            target.swipeDown(velocity: velocity)
+        }
+    }
+    #endif
+}

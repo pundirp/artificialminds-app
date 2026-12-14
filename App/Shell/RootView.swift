@@ -127,43 +127,55 @@ struct TabScreen<Content: View>: View {
                 content()
             }
             .background(Theme.paper)
+#if targetEnvironment(macCatalyst)
+            // The Mac: the app draws its bar (App/Mac/MacBar.swift), since the Mac idiom would move these items into
+            // the window's toolbar without their names and without the title.
+            .macBar { settingsButton } title: { titleView } trailing: { searchButton }
+#else
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { model.showSettings = true } label: { InkIcon("am-settings", size: 26) }
-                        .accessibilityLabel(Words.settings)
-                }
+                ToolbarItem(placement: .topBarLeading) { settingsButton }
                 // The mock's bare icons, not glass circles (as the reader's bar since sitting 5).
                 .sharedBackgroundVisibility(.hidden)
-                ToolbarItem(placement: .principal) {
-                    if serifTitle {
-                        // The whole name in a narrow window (B-22: "Artificial Mi…" at 375 points): it shrinks a little
-                        // before it would ever be cut.
-                        Text(title).font(Theme.serif(28, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                            .lineLimit(1).minimumScaleFactor(0.6)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("bar-title")
-                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
-                    } else {
-                        SmallCapsLabel(text: title, color: Theme.ink)
-                            .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                            .lineLimit(1).minimumScaleFactor(0.6)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("bar-title")
-                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
-                    }
-                }
+                ToolbarItem(placement: .principal) { titleView }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { model.showSearch = true } label: { InkIcon("am-search", size: 26) }
-                        .accessibilityLabel(Words.search)
-                        // On the Mac, Command-F is the Edit menu's Search (App/Mac/MacCommands.swift): one menu item,
-                        // not also four bar buttons (one per tab) with the same key.
-#if !targetEnvironment(macCatalyst)
+                    searchButton
                         .keyboardShortcut("f", modifiers: .command)   // B-19: Command-F opens search
-#endif
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
+#endif
+        }
+    }
+
+    private var settingsButton: some View {
+        Button { model.showSettings = true } label: { InkIcon("am-settings", size: 26) }
+            .accessibilityLabel(Words.settings)
+    }
+
+    /// On the Mac, Command-F is the Edit menu's Search (App/Mac/MacCommands.swift): one menu item, not also four bar
+    /// buttons (one per tab) with the same key.
+    private var searchButton: some View {
+        Button { model.showSearch = true } label: { InkIcon("am-search", size: 26) }
+            .accessibilityLabel(Words.search)
+    }
+
+    @ViewBuilder private var titleView: some View {
+        if serifTitle {
+            // The whole name in a narrow window (B-22: "Artificial Mi…" at 375 points): it shrinks a little
+            // before it would ever be cut.
+            Text(title).font(Theme.serif(28, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                .lineLimit(1).minimumScaleFactor(0.6)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("bar-title")
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
+        } else {
+            SmallCapsLabel(text: title, color: Theme.ink)
+                .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+                .lineLimit(1).minimumScaleFactor(0.6)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("bar-title")
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
         }
     }
 }

@@ -5,8 +5,8 @@ import XCTest
 /// screenshot of each kept as an attachment named `<device>-<screen>`, the names the mock's screenshots carry, so CI's
 /// pictures pair with the mock's (tools/pairs.py). CI exports the attachments from the .xcresult bundles as PNG files.
 ///
-/// The swipes stay as they are on the Mac. UNCHECKED (Mac): whether XCUITest's swipes on Catalyst scroll SwiftUI's
-/// lists and WebKit's pages as a trackpad would; the Mac's large window shows most rows without a scroll anyway.
+/// On the Mac a swipe is the mouse wheel (`swipeUpOrScroll`, UITests/TestDevice.swift), and the window stands in for
+/// a web view the accessibility tree does not show (`webPage`).
 final class JourneyTests: XCTestCase {
     var app: XCUIApplication!
 
@@ -45,7 +45,7 @@ final class JourneyTests: XCTestCase {
         #if targetEnvironment(macCatalyst)
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         #else
-        app.swipeDown()
+        app.swipeDownOrScroll()
         #endif
     }
 
@@ -66,7 +66,7 @@ final class JourneyTests: XCTestCase {
         let row = button(containing: title)
         // On a short screen (the Duo closed) a row further down is not made until it is scrolled to.
         if !row.waitForExistence(timeout: 6) || !row.isHittable {
-            for _ in 0..<10 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+            for _ in 0..<10 where !(row.exists && row.isHittable) { app.swipeUpOrScroll(velocity: .slow) }
         }
         guard row.exists else { return false }
         row.tap()
@@ -85,10 +85,10 @@ final class JourneyTests: XCTestCase {
             sleep(2)
             shot("01-home-open")
             // "Also in this project", the website's short card (sitting 13), further down the open card.
-            app.swipeUp(velocity: .slow)
+            app.swipeUpOrScroll(velocity: .slow)
             sleep(2)
             shot("01-home-open-also")
-            app.swipeDown(velocity: .slow)
+            app.swipeDownOrScroll(velocity: .slow)
             sleep(1)
             // Card 4's hand and card 6's lamp move while their card is open.
             let manor = button(containing: "Who Killed Aldous Finch")
@@ -181,11 +181,11 @@ final class JourneyTests: XCTestCase {
         let trace = app.staticTexts["reader-trace"].firstMatch
         note("03-reader-trace", trace.exists ? trace.label : "no trace label")
         // Scroll the essay: the bars hide as in the mock, and the place is saved.
-        app.webViews.firstMatch.swipeUp(velocity: .slow)
-        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        app.webPage.swipeUpOrScroll(velocity: .slow)
+        app.webPage.swipeUpOrScroll(velocity: .slow)
         sleep(2)
         shot("03-reader-scrolled")
-        app.webViews.firstMatch.swipeDown(velocity: .slow)
+        app.webPage.swipeDownOrScroll(velocity: .slow)
         sleep(2)
         note("03-reader-trace-after-scroll", trace.exists ? trace.label : "no trace label")
         let contents = app.buttons["Contents"].firstMatch
@@ -201,7 +201,7 @@ final class JourneyTests: XCTestCase {
             shot("03-reader-chapter")
         }
         // The page's foot: its own links with the website's arrow, no site menu or share button (sitting 13).
-        for _ in 0..<40 { app.swipeUp(velocity: .fast) }
+        for _ in 0..<40 { app.swipeUpOrScroll(velocity: .fast) }
         sleep(2)
         shot("03-reader-foot")
     }
@@ -282,7 +282,7 @@ final class JourneyTests: XCTestCase {
         let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
         _ = shown.waitForExistence(timeout: 45)
         sleep(2)
-        app.webViews.firstMatch.swipeUp(velocity: .slow)
+        app.webPage.swipeUpOrScroll(velocity: .slow)
         sleep(2)
         shot("11-turned-reader-scrolled")
         XCUIDevice.shared.orientation = .portrait
@@ -332,7 +332,7 @@ final class JourneyTests: XCTestCase {
         guard openLawEssay() else { return XCTFail("no law essay") }
         let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
         _ = shown.waitForExistence(timeout: 45)
-        app.swipeUp(velocity: .slow)
+        app.swipeUpOrScroll(velocity: .slow)
         sleep(3)
         shot("21-reader-ax3")
         let t = app.staticTexts["reader-trace"].firstMatch
@@ -412,7 +412,7 @@ final class JourneyTests: XCTestCase {
         _ = shown.waitForExistence(timeout: 30)
         sleep(3)
         shot("25-toddler-figure-11")
-        app.webViews.firstMatch.swipeDown(velocity: .slow)
+        app.webPage.swipeDownOrScroll(velocity: .slow)
         sleep(2)
         shot("25-toddler-figure-11-above")
         let t = app.staticTexts["reader-trace"].firstMatch
@@ -445,13 +445,13 @@ final class JourneyTests: XCTestCase {
         launch()
         guard openFromLatest("The AI-Future Canon") else { return XCTFail("no Canon") }
         waitShown()
-        let card = app.webViews.firstMatch.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
-        let link = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
+        let card = app.webPage.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
+        let link = app.webPage.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
         var tapped = false
         for _ in 0..<30 where !tapped {
             if card.exists && card.isHittable { card.tap(); tapped = true }
             else if link.exists && link.isHittable { link.tap(); tapped = true }
-            else { app.webViews.firstMatch.swipeUp(velocity: .fast) }
+            else { app.webPage.swipeUpOrScroll(velocity: .fast) }
         }
         sleep(2)
         shot("27-canon-card-open")
@@ -466,8 +466,8 @@ final class JourneyTests: XCTestCase {
         launch()
         guard openLawEssay() else { return XCTFail("no law essay") }
         waitShown()
-        app.webViews.firstMatch.swipeUp(velocity: .slow)
-        app.webViews.firstMatch.swipeDown(velocity: .slow)
+        app.webPage.swipeUpOrScroll(velocity: .slow)
+        app.webPage.swipeDownOrScroll(velocity: .slow)
         sleep(1)
         var presses = 0
         for _ in 0..<2 {
@@ -489,7 +489,7 @@ final class JourneyTests: XCTestCase {
         launch()
         guard openFromLatest("A Likely Story") else { return XCTFail("no A Likely Story") }
         waitShown()
-        for _ in 0..<4 { app.webViews.firstMatch.swipeUp(velocity: .slow) }
+        for _ in 0..<4 { app.webPage.swipeUpOrScroll(velocity: .slow) }
         sleep(4)
         app.terminate()
         let again = XCUIApplication()
@@ -525,11 +525,11 @@ final class JourneyTests: XCTestCase {
         launch()
         guard openFromLatest("Can Artificial Minds Feel") else { return XCTFail("no essay 2a") }
         waitShown()
-        let web = app.webViews.firstMatch
+        let web = app.webPage
         let link = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Mirror Search")).firstMatch
         var tapped = false
         for _ in 0..<40 where !tapped {
-            if link.exists && link.isHittable { link.tap(); tapped = true } else { web.swipeUp(velocity: .fast) }
+            if link.exists && link.isHittable { link.tap(); tapped = true } else { web.swipeUpOrScroll(velocity: .fast) }
         }
         let close = app.buttons["Close"].firstMatch
         let opened = close.waitForExistence(timeout: 6)
@@ -546,7 +546,7 @@ final class JourneyTests: XCTestCase {
         if row.waitForExistence(timeout: 10) {
             row.tap()
             sleep(3)
-            let from = app.webViews.firstMatch.links.matching(NSPredicate(format: "label CONTAINS %@", "From the essay")).firstMatch
+            let from = app.webPage.links.matching(NSPredicate(format: "label CONTAINS %@", "From the essay")).firstMatch
             if from.waitForExistence(timeout: 5) {
                 from.tap()
                 let back = app.buttons["Back"].firstMatch.waitForExistence(timeout: 20)
@@ -575,7 +575,7 @@ final class JourneyTests: XCTestCase {
             let close = app.buttons["Close"].firstMatch
             if close.exists { close.tap() } else if TestDevice.isMac {
                 app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])   // a menu or popover goes on Escape
-            } else { app.swipeDown(velocity: .fast) }
+            } else { app.swipeDownOrScroll(velocity: .fast) }
             sleep(2)
         }
         note("32-share", "share sheet shown \(shown) of 2 times")
