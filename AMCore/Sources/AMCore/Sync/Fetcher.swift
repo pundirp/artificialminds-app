@@ -18,6 +18,17 @@ public struct Fetched: Sendable {
     public var hash: String
     public var mimeType: String
     public var provenance: Provenance
+    /// Set when the file came from the network but could not be kept on the device (say the device is full): the data
+    /// is whole and is served all the same, but it is not in the store or the ledger. The app shows the store's problem
+    /// (`.full`: "Not enough space on this device.") rather than a connection message, and the keep loop stops on
+    /// `.full` as it did when this was thrown.
+    public var notKept: StoreError? = nil
+}
+
+/// A moment in a fetcher's history, taken with the ledger a keep plan is made from (`ledgerForKeeping`), so that
+/// `drop` can leave alone what was stored, served or chosen after the plan was made.
+public struct KeepMark: Sendable, Equatable {
+    let step: UInt64
 }
 
 /// A file the app carries in its own bundle (Pages/, tools/bundle-pages.py): where it is and its hash.
@@ -51,6 +62,15 @@ public actor Fetcher {
     /// When each address was last asked of the network behind a copy served at once, so it is asked at most every
     /// 10 minutes.
     var revalidated: [String: Date] = [:]
+    /// Counts the fetcher's steps (fetches begun, files stored or served, ledger changes).
+    var steps: UInt64 = 0
+    /// The step at which each stored hash was last stored or served.
+    var touched: [String: UInt64] = [:]
+    /// The step at which an opened piece or a Keep choice was last added or changed.
+    var choicesChanged: UInt64 = 0
+    /// For each address key, the step at which the fetch whose answer is in the ledger began: an older fetch that
+    /// answers after a newer one leaves the ledger to the newer one (SAN-3).
+    var written: [String: UInt64] = [:]
 
     public init(client: HTTPClient, store: FileStore, ledger: Ledger = Ledger(), ledgerURL: URL? = nil,
                 bundle: [String: BundledFile] = [:]) {
@@ -66,8 +86,41 @@ public actor Fetcher {
     public func currentLedger() -> Ledger { ledger }
 
     public func updateLedger(_ change: @Sendable (inout Ledger) -> Void) {
+        let before = ledger
         change(&ledger)
+        steps += 1
+        if !ledger.keep.isSubset(of: before.keep) || ledger.opened.contains(where: { before.opened[$0.key] != $0.value }) {
+            choicesChanged = steps
+        }
+        for (k, h) in ledger.files where before.files[k] != h { touched[h] = steps }
         if let ledgerURL { try? ledger.save(to: ledgerURL) }
+    }
+
+    func touch(_ hash: String) {
+        steps += 1
+        touched[hash] = steps
+    }
+
+    /// The ledger to plan keeping from (`OfflinePolicy.plan`), and a mark of this moment to give `drop`.
+    public func ledgerForKeeping() -> (ledger: Ledger, mark: KeepMark) {
+        (ledger, KeepMark(step: steps))
+    }
+
+    /// Removes from the store the hashes a keep plan drops, safely against the reader (SAN-1, SAN-5). Skipped are:
+    /// every hash this fetcher stored or served after `mark` (a page the reader is opening, a fetch that just landed),
+    /// every hash the ledger came to name after `mark`, and everything when an opened piece or a Keep choice was added
+    /// since `mark` (a newer plan decides then; markOpened starts one). Runs on the fetcher's actor, so a drop never
+    /// lands between a fetch's store and its ledger entry. Returns the hashes removed.
+    @discardableResult
+    public func drop(_ hashes: Set<String>, plannedAt mark: KeepMark) -> Set<String> {
+        guard choicesChanged <= mark.step else { return [] }
+        var removed = Set<String>()
+        for h in hashes where (touched[h] ?? 0) <= mark.step {
+            store.remove(h)
+            touched[h] = nil
+            removed.insert(h)
+        }
+        return removed
     }
 
     /// Puts files the app bundles (Starter/files) into the store under their addresses, unless the store already
@@ -81,6 +134,7 @@ public actor Fetcher {
             let key = SiteURL.key(f.url)
             if let h = ledger.files[key], store.has(h) { continue }
             guard let h = try? store.put(f.data) else { continue }
+            touch(h)
             kept[key] = h
             let mime = MIME.type(for: f.url)
             if mime == "text/html", let t = String(data: f.data, encoding: .utf8) { learnt[key] = PageAssets.fromHTML(t, page: f.url) }
@@ -102,6 +156,7 @@ public actor Fetcher {
         let key = SiteURL.key(url)
         let mime = MIME.type(for: url)
         if let h = expected, let d = store.data(h) {
+            touch(h)
             return Fetched(data: d, hash: h, mimeType: mime, provenance: .store)
         }
         // The app's own copy, when it is the one the index wants (or the index names no hash): at once, with no
@@ -112,6 +167,7 @@ public actor Fetcher {
         // Not listed with a hash: a copy kept by address answers at once; it is refreshed when the
         // index lists the file or the page that loads it changes.
         if expected == nil, let h = ledger.files[key], let d = store.data(h) {
+            touch(h)
             return Fetched(data: d, hash: h, mimeType: mime, provenance: .store)
         }
         // Listed with a hash the device lacks, but an earlier copy is kept (or carried): that copy answers at once,
@@ -124,6 +180,7 @@ public actor Fetcher {
                 return nil
             }()
             if let (d, h) = kept {
+                touch(h)
                 revalidate(url, expected: expected)
                 return Fetched(data: d, hash: h, mimeType: mime, provenance: .staleStore)
             }
@@ -132,6 +189,7 @@ public actor Fetcher {
             return try await fetchAndKeep(url, expected: expected)
         } catch let e as NetError {
             if let h = ledger.files[key], let d = store.data(h) {
+                touch(h)
                 return Fetched(data: d, hash: h, mimeType: mime, provenance: .staleStore)
             }
             throw e
@@ -142,6 +200,8 @@ public actor Fetcher {
     func fetchAndKeep(_ url: URL, expected: String?) async throws -> Fetched {
         let key = SiteURL.key(url)
         let mime = MIME.type(for: url)
+        steps += 1
+        let began = steps
         do {
             var data = try await get(url)
             var real = SHA256Hex.hash(data)
@@ -164,7 +224,20 @@ public actor Fetcher {
             // An empty 200 (a dropped connection, a captive portal) is a failed fetch: never kept, never in the
             // ledger; the catch below serves the kept copy instead, as for a network error.
             guard !data.isEmpty else { throw NetError.other("empty answer") }
-            try store.put(data)
+            // A store that cannot keep the file (the device is full) must not cost the reader the bytes that arrived
+            // (app-review-4): they are served, marked as not kept, and left out of the ledger.
+            do {
+                try store.put(data)
+            } catch let e as StoreError {
+                return Fetched(data: data, hash: real, mimeType: mime, provenance: provenance, notKept: e)
+            }
+            touch(real)
+            // An older fetch of this address answering after a newer one has written the ledger: the file is served
+            // (and stays in the store until a keep pass drops it), but the ledger keeps the newer answer (SAN-3).
+            if let w = written[key], w > began, ledger.files[key] != nil {
+                return Fetched(data: data, hash: real, mimeType: mime, provenance: provenance)
+            }
+            written[key] = began
             let kept = real
             let found: [URL]? = {
                 if mime == "text/html" { return String(data: data, encoding: .utf8).map { PageAssets.fromHTML($0, page: url) } }

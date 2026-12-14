@@ -60,6 +60,12 @@ public actor IndexSync {
     public private(set) var current: ContentIndex?
     /// True when `current` came from the copy bundled with the app.
     public private(set) var fromStarter = false
+    /// Refreshes can overlap (launch, the scene becoming active, the connection coming back, pull to refresh), and
+    /// their answers can arrive in any order. Each request is numbered; `settled` is the newest whose answer was kept
+    /// or confirmed the kept copy (200 or 304). An answer to an older request than that is ignored, so an older index
+    /// never replaces a newer one (SAN-2).
+    var sent = 0
+    var settled = 0
 
     public init(client: HTTPClient, folder: URL, address: URL = IndexSync.address) {
         self.client = client
@@ -92,6 +98,8 @@ public actor IndexSync {
         }
         meta.lastAttempt = now
         saveMeta()
+        sent += 1
+        let number = sent
         var headers: [String: String] = ["Accept": "application/json"]
         // The ETag is only worth sending when the copy it describes is still on the device.
         if let e = meta.etag, !fromStarter, current != nil { headers["If-None-Match"] = e }
@@ -103,7 +111,10 @@ public actor IndexSync {
         } catch {
             return .failed(.other(String(describing: error)))
         }
+        // A newer request has already settled the index: this older answer says nothing newer.
+        if number < settled, response.status == 200 || response.status == 304 { return .unchanged }
         if response.status == 304 {
+            settled = number
             meta.lastSuccess = now; saveMeta()
             return .unchanged
         }
@@ -115,12 +126,14 @@ public actor IndexSync {
 
         let old = current
         if let oldData = try? Data(contentsOf: dataURL), oldData == response.body, !fromStarter {
+            settled = number
             meta.etag = response.headers["etag"]; meta.lastSuccess = now; saveMeta()
             return .unchanged
         }
         do { try response.body.write(to: dataURL, options: .atomic) } catch {
             return .failed(.other("could not keep the index"))
         }
+        settled = number
         current = fresh
         fromStarter = false
         meta.etag = response.headers["etag"]
