@@ -60,8 +60,7 @@ public struct LinkRouter: Sendable {
         // The page already open: a place on it, or (no fragment, or "#") nothing at all, never a second copy of it
         // (review R-16: page 7's href="#" link).
         // An old address of the open page (its `was`, or a listed move that leads to it) is the same page.
-        if let current, SiteURL.key(current.url) == key || current.was.contains(where: { SiteURL.key($0) == key })
-            || piece(forKey: key)?.id == current.id {
+        if let current, SiteURL.key(current.url) == key {
             return .samePage(fragment: fragment ?? "")
         }
         // The site's "not found" page is in its search index; it has nothing to read, so it goes Home (review R-24).
