@@ -125,7 +125,7 @@ final class DeepStressCheckpointTests: XCTestCase {
 
     /// What two callers in turn cost: while one card's clock is behind the other's, every one of its frames replays
     /// from the opening. And what one frame costs after the wall clock jumps forward (a time zone or clock change
-    /// while a card plays). Reported as DEEP lines; fails only past a second a frame in turn, or a minute after a jump.
+    /// while a card plays). Reported as DEEP lines; fails only past a second a frame.
     func testFrameCostWithTwoCallersAndClockJumps() {
         func time(_ f: () -> Void) -> Double { let s = Date(); f(); return Date().timeIntervalSince(s) }
         var worstTurn = 0.0, worstAlone = 0.0
@@ -146,26 +146,23 @@ final class DeepStressCheckpointTests: XCTestCase {
             _ = Self.roots(10, 390, 260)
             let rd = time { _ = CardKeys.rootDots(10 + jump, w: 390, h: 260) }
             report.append(String(format: "jump %.0f s: lattice %.1f ms, roots %.1f ms", jump, l * 1000, rd * 1000))
-            // The cost after a long jump is SAN-4 (a frame replays every flash since the card opened: about 1.3 s after
-            // a day on a CI core, far more under a sanitizer), fixed outside AMCore's Checkpoint, so it is reported
-            // here, and only a frame that takes a minute (a hang) fails.
-            XCTAssertLessThan(l, 60, "one lattice frame after a \(jump) s jump")
-            XCTAssertLessThan(rd, 60, "one root frame after a \(jump) s jump")
+            XCTAssertLessThan(l, 1.0, "one lattice frame after a \(jump) s jump")
+            XCTAssertLessThan(rd, 1.0, "one root frame after a \(jump) s jump")
         }
         print("DEEP checkpoint clock jumps: " + report.joined(separator: "; "))
-        // Two cards in turn cost under half a millisecond a frame on a CI core; a second leaves room for a slow
-        // machine or a sanitizer.
         XCTAssertLessThan(worstTurn, 1.0)
     }
 
-    /// A clock that is not a number draws nothing and leaves the next frame right. (An infinite clock, never produced
-    /// by a TimelineView, does not return: the loop has no bound, and a thread left spinning in it would grow without
-    /// limit for the rest of a serial test run, so it is not called here; see SAN-4.)
+    /// A clock that is not a number draws nothing and leaves the next frame right. An infinite clock (never produced
+    /// by a TimelineView, but the loop has no bound) is reported if it does not return.
     func testNonFiniteClocks() {
         XCTAssertEqual(CardKeys.latticeLevels(.nan), Array(repeating: 0, count: CardKeys.latticeCards.count))
         XCTAssertEqual(CardKeys.rootDots(.nan, w: 390, h: 260), [])
         let want = Self.lattice(7.25)
         _ = CardKeys.latticeLevels(.nan)
         XCTAssertEqual(CardKeys.latticeLevels(7.25), want)
+        let returned = deepStressWithin(3) { _ = CardKeys.latticeLevels(.infinity) }
+        let returnedRoots = deepStressWithin(3) { _ = CardKeys.rootDots(.infinity, w: 390, h: 260) }
+        print("DEEP checkpoint infinite clock: lattice \(returned ? "returns" : "never returns (3 s)"), roots \(returnedRoots ? "returns" : "never returns (3 s)")")
     }
 }

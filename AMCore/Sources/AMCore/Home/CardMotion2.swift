@@ -97,9 +97,13 @@ extension CardKeys {
         }
         let durs = routes.indices.map { 4 + 2 * routes[$0].cum.last! / maxLen }
         func dur(_ r: Int) -> Double { durs[r] }
-        // The launches up to now, carried on from the last frame's when it can be (see `RootRun`).
-        var run = rootCheckpoint.load { $0.durs == durs && $0.clock <= clock } ?? RootRun(durs: durs)
-        while run.next <= clock {
+        // The launches up to now, carried on from the last frame's when it can be (see `RootRun`), or from a fresh
+        // run when the clock jumped far ahead (see `CardKeys.restart`).
+        guard clock.isFinite else { return [] }
+        var run = rootCheckpoint.load { $0.durs == durs && $0.clock <= clock - $0.origin } ?? RootRun(durs: durs)
+        if let origin = restart(clock, from: run.origin, next: run.next) { run = RootRun(durs: durs); run.origin = origin }
+        let local = clock - run.origin
+        while run.next <= local {
             let next = run.next
             // A flight landed by now has landed for every later launch and every later clock, so it is dropped
             // (only when the drawing below would also read it as landed, so no value changes).
@@ -114,13 +118,13 @@ extension CardKeys {
             run.launched += 1
             run.next += 2.0 + Double(run.launched % 3) * 0.6
         }
-        run.clock = clock
+        run.clock = local
         rootCheckpoint.save(run)
         let flights = run.flights
         func smooth(_ t: Double) -> Double { let t = min(1, max(0, t)); return t * t * (3 - 2 * t) }
         var dots: [Dot] = []
         for f in flights {
-            let p = (clock - f.t0) / dur(f.route)
+            let p = (local - f.t0) / dur(f.route)
             guard p >= 0, p < 1 else { continue }
             let env = smooth(p / 0.1) * (1 - smooth((p - 0.86) / 0.14))
             let s = p * routes[f.route].cum.last!
@@ -197,18 +201,22 @@ extension CardKeys {
             if u < 0.55 { return 1 }
             return 1 - ease((u - 0.55) / 0.45)
         }
-        // The flashes up to now, carried on from the last frame's when it can be (see `LatticeRun`).
-        var run = latticeCheckpoint.load { $0.clock <= clock } ?? LatticeRun.start()
-        while run.next <= clock {
+        // The flashes up to now, carried on from the last frame's when it can be (see `LatticeRun`), or from a fresh
+        // run when the clock jumped far ahead (see `CardKeys.restart`).
+        guard clock.isFinite else { return out }
+        var run = latticeCheckpoint.load { $0.clock <= clock - $0.origin } ?? LatticeRun.start()
+        if let origin = restart(clock, from: run.origin, next: run.next) { run = LatticeRun.start(); run.origin = origin }
+        let local = clock - run.origin
+        while run.next <= local {
             let t = run.next
             let k = run.pick(at: t)
             if k >= 0 { let dur = run.rng.between(2.2, 3.4); run.lit.append((k, t, dur)) }
             run.next += run.rng.between(0.2, 0.55)
         }
-        run.clock = clock
+        run.clock = local
         latticeCheckpoint.save(run)
         for l in run.lit {
-            let u = (clock - l.t0) / l.dur
+            let u = (local - l.t0) / l.dur
             if u >= 0 && u < 1 { out[l.k] = max(out[l.k], 0.8 * level(u)) }
         }
         return out
@@ -222,13 +230,15 @@ extension CardKeys {
     /// The lattice's simulation, stepped flash by flash from the card's opening. Each frame used to replay every
     /// flash since then, so a frame grew slower the longer the card stayed open; now finished flashes are
     /// dropped and each frame carries on from the last one's run (`latticeCheckpoint`), so a frame costs the
-    /// same at any time. Every value is the same as the full replay's.
+    /// same at any time. Every value is the same as the full replay's, until the clock jumps far ahead (`restart`).
     struct LatticeRun: Sendable {
         var rng = Seeded(s: 20261202)
         var lit: [(k: Int, t0: Double, dur: Double)] = []
         var next = 0.0
         /// The clock this run was stepped to: it is good for that clock and every later one.
         var clock = -Double.infinity
+        /// The card's clock at this run's own 0 (its times are counted from there): 0, or where a restart began.
+        var origin = 0.0
 
         static func start() -> LatticeRun {
             var run = LatticeRun()
@@ -273,10 +283,25 @@ struct RootRun: Sendable {
     var flights: [(route: Int, t0: Double)] = []
     var next = 0.0, launched = 0
     var clock = -Double.infinity
+    var origin = 0.0
 }
 
 extension CardKeys {
     static let rootCheckpoint = Checkpoint<RootRun>()
+
+    /// The most simulated time one frame replays (`maxReplay`), and the steps a restart lines up on (`restartStep`).
+    static let maxReplay = 120.0, restartStep = 30.0
+
+    /// Where a fresh run should start, when stepping a run (counted from `origin`, its next step at `next`) on to
+    /// `clock` would replay more than `maxReplay` seconds: the clock jumped (the app came back after hours with a
+    /// card still open, the wall clock changed). The fresh run starts on a whole `restartStep` of the clock, so
+    /// frames after a jump are the same whichever caller drew first, and one frame replays under 30 s. Frames that
+    /// step on in time are never restarted, so they equal the full replay from the card's opening, as before; a card
+    /// plays for 30 s, well inside `maxReplay`. nil: carry the run on.
+    static func restart(_ clock: Double, from origin: Double, next: Double) -> Double? {
+        guard clock - origin - next > maxReplay else { return nil }
+        return clock - clock.truncatingRemainder(dividingBy: restartStep)
+    }
 }
 
 /// One saved simulation state, shared by every caller (the card draws on the main thread, the tests anywhere).
