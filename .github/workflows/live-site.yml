@@ -1,0 +1,51 @@
+# Hunt "live-site": AMCore's own logic against the published website (LiveSiteTests, only with AM_LIVE=1).
+# Linux only, on this branch only. Delete before any merge.
+name: Live site check (Linux)
+
+on:
+  push:
+    branches: ['tests/hunt-live-site']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Headers of the files Apple and the app ask for
+        shell: bash
+        run: |
+          set +e
+          command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl >/dev/null)
+          for u in https://artificial-minds.org/app.json https://artificial-minds.org/search-index.json \
+                   https://artificial-minds.org/.well-known/apple-app-site-association \
+                   https://www.artificial-minds.org/.well-known/apple-app-site-association \
+                   https://artificial-minds.org/stillpoint/collection.html https://artificial-minds.org/sitemap.xml; do
+            echo "== $u"
+            curl -sS -o /dev/null -D - -A "AMCore-live-check/1.0" "$u" | grep -iE "^(HTTP|content-type|location|etag|cache-control|last-modified|content-length)"
+          done
+      - name: Build
+        working-directory: AMCore
+        shell: bash
+        run: swift build --build-tests 2>&1 | grep -v "^\[" | tail -40
+      - name: Live site
+        working-directory: AMCore
+        shell: bash
+        env:
+          AM_LIVE: "1"
+        run: |
+          set +e
+          timeout 2400 swift test --skip-build --filter "AMCoreTests.LiveSiteTests" > ../live.txt 2>&1
+          code=$?
+          grep -E "^LIVE " ../live.txt | cut -c1-600
+          echo "---- other output"
+          grep -vE "^LIVE " ../live.txt | grep -E "error|Fatal|fatal|signal|passed|failed|skipped" | cut -c1-600 | tail -30
+          echo "exit $code"
