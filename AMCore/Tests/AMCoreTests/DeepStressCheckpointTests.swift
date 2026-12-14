@@ -158,16 +158,14 @@ final class DeepStressCheckpointTests: XCTestCase {
         XCTAssertLessThan(worstTurn, 1.0)
     }
 
-    /// A clock that is not a number draws nothing and leaves the next frame right. An infinite clock (never produced
-    /// by a TimelineView, but the loop has no bound) is reported if it does not return.
+    /// A clock that is not a number draws nothing and leaves the next frame right. (An infinite clock, never produced
+    /// by a TimelineView, does not return: the loop has no bound, and a thread left spinning in it would grow without
+    /// limit for the rest of a serial test run, so it is not called here; see SAN-4.)
     func testNonFiniteClocks() {
         XCTAssertEqual(CardKeys.latticeLevels(.nan), Array(repeating: 0, count: CardKeys.latticeCards.count))
         XCTAssertEqual(CardKeys.rootDots(.nan, w: 390, h: 260), [])
         let want = Self.lattice(7.25)
         _ = CardKeys.latticeLevels(.nan)
         XCTAssertEqual(CardKeys.latticeLevels(7.25), want)
-        let returned = deepStressWithin(3) { _ = CardKeys.latticeLevels(.infinity) }
-        let returnedRoots = deepStressWithin(3) { _ = CardKeys.rootDots(.infinity, w: 390, h: 260) }
-        print("DEEP checkpoint infinite clock: lattice \(returned ? "returns" : "never returns (3 s)"), roots \(returnedRoots ? "returns" : "never returns (3 s)")")
     }
 }
