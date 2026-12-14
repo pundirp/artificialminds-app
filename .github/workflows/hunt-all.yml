@@ -54,9 +54,9 @@ jobs:
     name: App on ${{ matrix.device }}
     if: contains(github.event.head_commit.message, '[full]')
     runs-on: xcode-27
-    # The Test step's 95 minutes, the iPad's mini (30) and Release build (25) steps after it, the build before it (about
-    # 9) and the exports: 175 (was 100 with a 72-minute Test step, which the UI suite outgrew in run 49368820228).
-    timeout-minutes: 175
+    # The Test step's 110 minutes, the iPad's mini (30) and Release build (25) steps after it, the build before it (9 to
+    # 14 minutes) and the exports: 190 (was 100 with a 72-minute Test step, which the UI suite outgrew in run 49368820228).
+    timeout-minutes: 190
     strategy:
       fail-fast: false
       matrix:
@@ -144,8 +144,9 @@ jobs:
 
       - name: Test
         if: steps.sim.outputs.id != ''
-        timeout-minutes: 95     # a hang fails this step alone; the screenshots are still exported. About 75 minutes of
-                                # tests on the iPhone and the Duo once green (run 49368820228 ran out at 72).
+        timeout-minutes: 110    # a hang fails this step alone; the screenshots are still exported. About 75 minutes of
+                                # tests on the iPhone and the Duo once green (run 49368820228 ran out at 72), and a slow
+                                # runner takes a third longer (the Duo in run 49390093125).
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}     # the UI tests name their screenshots by it
         run: |

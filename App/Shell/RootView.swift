@@ -32,6 +32,10 @@ struct RootView: View {
                 Text(model.readerTrace.joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace")
+                // The keys alone, newest last (the whole trace's label is cut at its start's 2,200 characters).
+                Text(model.readerTrace.filter { $0.contains("key") }.suffix(8).joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("app-trace-keys")
             }
         }
         .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } }),

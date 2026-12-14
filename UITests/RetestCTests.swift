@@ -317,7 +317,7 @@ final class RetestCTests: XCTestCase {
     /// Tester B retest B-19: Escape, or Command-[, leaves the reader after a tap on the page has given the page the keys.
     /// XCUITest's Escape has not reached an app in the simulator since fix-shell measured it (commit 380262c: the key
     /// catcher saw the arrows, never Escape), so Command-[, the reader's other Back key, is pressed when Escape did not
-    /// go back. Asserted when a key reached the reader (its "reader-keys" trace); a simulator that delivers neither key
+    /// go back. Asserted when a key reached the reader (its "reader-trace-keys" trace); a simulator that delivers neither key
     /// skips with what it saw.
     func testB19EscapeAfterTapOnPage() throws {
         launch()
@@ -330,7 +330,7 @@ final class RetestCTests: XCTestCase {
         app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)).tap()
         sleep(1)
         let reader = app.staticTexts["reader-trace"].firstMatch
-        let keyTrace = app.staticTexts["reader-keys"].firstMatch
+        let keyTrace = app.staticTexts["reader-trace-keys"].firstMatch
         func keys() -> String { keyTrace.exists ? keyTrace.label : "" }
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         var gone = reader.waitForNonExistence(timeout: 3)
@@ -343,7 +343,12 @@ final class RetestCTests: XCTestCase {
             if !gone { seen = keys() }
         }
         shot("B19-escape-after-tap")
-        let line = gone ? "B19 reader closed by \(how) after a tap on the page"
+        if gone {
+            // The reader's keys, as the app's own trace kept them once the reader had gone.
+            let k = app.staticTexts["app-trace-keys"].firstMatch
+            seen = k.waitForExistence(timeout: 3) ? k.label : "no app-trace-keys"
+        }
+        let line = gone ? "B19 reader closed by \(how) after a tap on the page; keys: \(seen.split(separator: "\n").joined(separator: " | "))"
                         : "B19 reader still open after Escape and Command-[; keys seen: \(seen.split(separator: "\n").joined(separator: " | "))"
         print(line)
         note("B19-escape", line)
