@@ -1,0 +1,115 @@
+# fix/hunt-app-model only: build the app once for testing, then run the UI tests these fixes touch on two
+# simulators (iPhone 17 Pro on the newest iOS, iPhone SE on the oldest). Prints a PASS/FAIL table per cell.
+# Delete before merging (with .github/hunt/).
+name: fix-app-model UI
+
+on:
+  push:
+    branches: [fix/hunt-app-model]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fix-app-model-ui-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build for testing
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode and runtimes
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          xcrun simctl list runtimes
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          id="$(python3 .github/hunt/sim.py newest 'iPhone 17 Pro' 'iPhone 17')"
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$id" -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|\*\* (TEST )?BUILD" || true
+          grep -q "\*\* TEST BUILD SUCCEEDED" build.log || { grep -B2 -A8 "error:" build.log | head -120; exit 1; }
+          grep -E "AppModel.swift.*warning:|KeepPass.swift.*warning:|RootView.swift.*warning:|StoredImage.swift.*warning:" build.log | sort -u | head -40 || true
+          tar -C DerivedData/Build -czf products.tgz Products
+          ls -l products.tgz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fix-app-model-products
+          path: products.tgz
+          retention-days: 1
+
+  cell:
+    name: ${{ matrix.cell }}
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - cell: iphone17pro-ios27.2
+            devices: "'iPhone 17 Pro' 'iPhone 17'"
+            runtime: newest
+            family: iphone
+          - cell: se-ios27.0
+            devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
+            runtime: oldest
+            family: iphone
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+      - name: Fetch the build
+        run: |
+          aid="$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[] | select(.name=="fix-app-model-products") | .id' | head -1)"
+          gh api "repos/${{ github.repository }}/actions/artifacts/$aid/zip" > products.zip
+          unzip -q products.zip || mv products.zip products.tgz
+          mkdir -p DerivedData/Build
+          tar -C DerivedData/Build -xzf products.tgz
+      - name: Simulator
+        id: sim
+        run: |
+          id="$(python3 .github/hunt/sim.py ${{ matrix.runtime }} ${{ matrix.devices }})"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$id" || true
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl list devices | grep "$id"
+      - name: Test
+        timeout-minutes: 38
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.family }}
+        run: |
+          set -o pipefail
+          RUN="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
+          U=ArtificialMindsUITests
+          ONLY=""
+          for t in OfflineTests ShellTests/testB12ListsAndC07 ShellTests/testC06ViewerOffline \
+                   RetestCTests/testR2a02SearchResultNoFlash RetestCTests/testR2C03KeepAndRemove \
+                   JourneyTests/testSearch JourneyTests/testLinksBetweenEssayAndExperiments; do ONLY="$ONLY -only-testing:$U/$t"; done
+          xcodebuild test-without-building -xctestrun "$RUN" \
+            -destination "id=${{ steps.sim.outputs.id }}" $ONLY \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 \
+            -resultBundlePath "results-${{ matrix.cell }}.xcresult" 2>&1 | tee test.log
+      - name: PASS/FAIL table
+        if: always()
+        run: |
+          [ -f test.log ] || { echo "no test log"; exit 0; }
+          python3 .github/hunt/table.py "${{ matrix.cell }}" test.log | tee table.md
+          cat table.md >> "$GITHUB_STEP_SUMMARY"
+          grep -E "LATEST-OFFLINE" test.log | head -5 || true
