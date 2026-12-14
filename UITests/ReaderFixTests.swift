@@ -114,22 +114,25 @@ final class ReaderFixTests: XCTestCase {
     }
 
     /// Back from a page opened from Search brings Search back once the reader has gone (app-review-6: presented 450 ms
-    /// after the dismissal began, and dropped now and then). Opening the result itself is AppModel's half of
-    /// app-review-6 (fix/hunt-app-model): on the base alone the reader does not come (run 49355632745).
+    /// after the dismissal began, and dropped now and then). The word is one only essays hold: "thermostat", used
+    /// before, is found only in the experiment "Where the Light Begins" (the search index's kind "experiment"), which
+    /// opens as an experiment screen, not in the reader, so the reader never came (hunt-all run 49368820228).
     func testBackReturnsToSearch() {
         launch()
         app.buttons["Search"].firstMatch.tap()
         let field = app.textFields["search-field"]
         XCTAssertTrue(field.waitForExistence(timeout: 8), "Search opens")
         field.tap()
-        field.typeText("thermostat\n")
+        field.typeText("toddler\n")
         let tip = app.buttons["Continue"]
         if tip.exists { tip.tap() }
         let row = app.buttons.matching(identifier: "search-row").firstMatch
-        guard row.waitForExistence(timeout: 10) else { return XCTFail("no search row for thermostat") }
+        guard row.waitForExistence(timeout: 10) else { return XCTFail("no search row for toddler") }
+        say("result: \(row.label)")
         row.tap()
         // The result lands on its sentence, a scroll that hides the bars: Back comes back with a pull down.
         guard app.staticTexts["reader-trace"].firstMatch.waitForExistence(timeout: 30) else {
+            say("experiment screen instead: \(app.staticTexts["experiment-trace"].firstMatch.exists)")
             return XCTFail("the reader did not open from the search result")
         }
         sleep(3)

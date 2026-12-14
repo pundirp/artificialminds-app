@@ -7,7 +7,8 @@ as the technical design's section 4 lists them, as built in sitting 1. Every mes
 Page to app: `ready` (piece, exp, headings [{id, text, level}], markers {end, siteChrome, interactive}),
 `place` (key, path, quote, headingId, fraction, progress, inBack), `bars` (dir up or down, top, end; or tap),
 `note` (heading, items, links), `picture` (src, alt, width, height, rect), `selection` (quote up to 300
-characters, fragment), `layout` (height), `error` (message, source).
+characters, fragment), `layout` (height), `error` (message, source), `key` (key: "escape", for Escape or
+Command-[ pressed while the page holds the keys; the app goes back).
 
 App to page (through `window.__amReceive`, visible only in the "am" world): `env` (text, textMax,
 insets, reduceMotion, assistive, platform), `text` (factor), `insets` (top, bottom, side), `goto`

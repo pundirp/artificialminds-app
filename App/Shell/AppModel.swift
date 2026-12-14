@@ -125,6 +125,7 @@ final class AppModel {
         #if DEBUG
         KeyCatcher.KeyView.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } }
         #endif
+        if Self.tracing { ShareAnchor.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } } }
     }
 
     /// "On this device now" read again while a Keep runs, so it grows with the row's "Keeping" (blind A20).

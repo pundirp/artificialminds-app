@@ -423,6 +423,9 @@ struct SiteWebView: UIViewRepresentable {
                 if let s = body["src"] as? String, let u = URL(string: s) { parent.onEvent(.picture(src: u)) }
             case "selection":
                 if let q = body["quote"] as? String { parent.onEvent(.selection(quote: String(q.prefix(300)), fragment: body["fragment"] as? String ?? "")) }
+            case "key":
+                // Escape or Command-[ the page received while it held the keys (B-19): the app's key commands missed it.
+                if body["key"] as? String == "escape" { parent.onKey?("escape") }
             default:
                 break
             }
@@ -621,6 +624,24 @@ final class KeyedWebView: WKWebView {
     }
 
     @objc private func keyPressed(_ k: UIKeyCommand) {
+        #if DEBUG
+        KeyCatcher.KeyView.report?("key \(k.propertyList as? String ?? "?") handled by the web view's key command")
+        #endif
         if let name = k.propertyList as? String { onKey?(name) }
+    }
+
+    /// An Escape press that WebKit's own view passed on unanswered (a key the simulator synthesizes matches no key
+    /// command, as KeyCatcher found): the same as the key command. The page's own "key" message may also come for it;
+    /// the reader takes one Escape per 0.4 s.
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        if onKey != nil, let key = presses.first?.key, key.keyCode == .keyboardEscape,
+           key.modifierFlags.intersection([.command, .alternate, .control]).isEmpty {
+            #if DEBUG
+            KeyCatcher.KeyView.report?("key escape handled from the web view's press")
+            #endif
+            onKey?("escape")
+            return
+        }
+        super.pressesBegan(presses, with: event)
     }
 }

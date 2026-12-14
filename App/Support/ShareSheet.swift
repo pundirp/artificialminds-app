@@ -119,6 +119,12 @@ struct ShareAnchor: UIViewRepresentable {
     /// Set to present; cleared when the sheet is done.
     @Binding var target: ShareTarget?
 
+    /// UI tests: when the sheet has come, in the app's trace (set by AppModel), so a test times the app's own part
+    /// from the press to the sheet, not XCUITest's tap and its waits around it.
+    @MainActor static var report: ((String) -> Void)?
+    /// Milliseconds on the system's clock, for the trace's "share asked" and "share presented" lines.
+    static func clock() -> Int { Int(ProcessInfo.processInfo.systemUptime * 1000) }
+
     func makeUIView(context: Context) -> AnchorView {
         let v = AnchorView()
         v.isUserInteractionEnabled = false
@@ -161,7 +167,7 @@ struct ShareAnchor: UIViewRepresentable {
                 pop.sourceRect = bounds
                 pop.permittedArrowDirections = [.down, .up]
             }
-            top.present(vc, animated: true)
+            top.present(vc, animated: true) { ShareAnchor.report?("share presented at \(ShareAnchor.clock()) ms") }
         }
     }
 }

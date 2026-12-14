@@ -132,6 +132,17 @@
   addEventListener('touchstart', markMoved, { passive: true });
   addEventListener('wheel', markMoved, { passive: true });
   addEventListener('keydown', markMoved, { passive: true });
+  /* Escape and Command-[ while the page holds the keys (a tap on the words makes WebKit's view the first responder):
+     the app goes back (tester B retest B-19). The app's own key commands do not see a key the simulator synthesizes,
+     nor, now and then, one WebKit takes first; the page always gets it. Not while a field of the page is being typed
+     in, and not when the page has used the key itself (a pop-up closing). */
+  addEventListener('keydown', function (e) {
+    var back = e.key === 'Escape' || (e.key === '[' && e.metaKey && !e.altKey && !e.ctrlKey);
+    if (!back || e.defaultPrevented) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))) return;
+    post('key', { key: 'escape' });
+  });
   function setInsets(i) {
     var s = document.documentElement.style;
     s.setProperty('--am-top', (i.top || 0) + 'px');

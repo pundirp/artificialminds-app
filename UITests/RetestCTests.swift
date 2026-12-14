@@ -325,11 +325,15 @@ final class RetestCTests: XCTestCase {
         // A tap on the page's words (not a link): WebKit's view takes the keys.
         app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)).tap()
         sleep(1)
+        let keysBefore = trace().split(separator: "\n").filter { $0.contains("key") || $0.contains("first responder") }
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
-        sleep(2)
+        let gone = app.staticTexts["reader-trace"].firstMatch.waitForNonExistence(timeout: 4)
         shot("B19-escape-after-tap")
-        let gone = !app.staticTexts["reader-trace"].firstMatch.exists
-        note("B19-escape", "reader closed by Escape after a tap on the page: \(gone)")
+        // Which way the key came (the web view's key command or press, the page's "key" message, the key catcher).
+        let keys = trace().split(separator: "\n").filter { $0.contains("key") || $0.contains("bridge key") }
+        print("B19 reader closed by Escape after a tap on the page: \(gone)\nB19 before: \(keysBefore.suffix(4).joined(separator: " | "))"
+              + "\nB19 after: \(keys.suffix(8).joined(separator: " | "))")
+        note("B19-escape", "reader closed by Escape after a tap on the page: \(gone)\n" + keys.joined(separator: "\n"))
         XCTAssertTrue(gone, "Escape goes back")
     }
 

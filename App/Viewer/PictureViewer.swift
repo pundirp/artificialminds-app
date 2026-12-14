@@ -174,6 +174,7 @@ struct PictureViewer: View {
                         Button {
                             var t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
                             t.heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
+                            model.trace("share asked at \(ShareAnchor.clock()) ms")
                             shareTarget = t
                         } label: { InkLabel(title: Words.share, icon: "am-share") }
                         Button { UIPasteboard.general.url = link; flash(Words.linkCopied) } label: {

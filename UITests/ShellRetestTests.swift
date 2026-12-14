@@ -83,6 +83,16 @@ final class ShellRetestTests: XCTestCase {
         return any("viewer-close").waitForExistence(timeout: 5)
     }
 
+    /// Milliseconds from "share asked" to "share presented" in the app's trace (the last pair), if both are there.
+    private func shareTraceTime() -> Int? {
+        func ms(_ word: String) -> Int? {
+            guard let line = traceLines(word).last, let r = line.range(of: word + " at ") else { return nil }
+            return Int(line[r.upperBound...].prefix { $0.isNumber })
+        }
+        guard let asked = ms("share asked"), let shown = ms("share presented"), shown >= asked else { return nil }
+        return shown - asked
+    }
+
     private func shareSheetShown() -> Bool {
         app.otherElements["ActivityListView"].firstMatch.exists || app.collectionViews["ActivityListView"].firstMatch.exists
             || app.otherElements["PopoverDismissRegion"].firstMatch.exists
@@ -190,9 +200,8 @@ final class ShellRetestTests: XCTestCase {
                 if !closedByEscape { dismissShareSheet() }
             }
         }
-        note("V-share", "share sheet after \(String(format: "%.1f", shareTime)) s (−1: not within 6 s)")
+        note("V-share", "share sheet after \(String(format: "%.1f", shareTime)) s by the test's clock (−1: not within 6 s)")
         XCTAssertGreaterThanOrEqual(shareTime, 0, "Share shows the share sheet")
-        XCTAssertLessThan(shareTime, 3, "within 3 s")
 
         // Escape closes the viewer.
         sleep(1)
@@ -204,6 +213,16 @@ final class ShellRetestTests: XCTestCase {
         if device != "duo" { XCTAssertNotEqual(first, second, "the right arrow key shows the next picture") }
         if !traceLines("key arrived: code 41").isEmpty { XCTAssertTrue(closed, "Escape arrived, so it closes the viewer") }
         if any("viewer-close").exists { any("viewer-close").tap(); sleep(2) }
+
+        // Within 3 s: the app's own time from the press of Share to the sheet in place (its trace: "share asked at",
+        // "share presented at", milliseconds of the system clock), read once the viewer is closed. The test's clock above
+        // also holds XCUITest's tap, which finds the button, checks for interruptions and waits for the app to settle:
+        // 2.5 to 3.5 s of it on the CI's simulators with the sheet already up at the first look (runs 48966743799 and
+        // 49368820228), so it is only noted.
+        let appTime = shareTraceTime()
+        print("V-share: test clock \(String(format: "%.2f", shareTime)) s, app \(appTime.map { "\($0) ms" } ?? "no trace")")
+        XCTAssertNotNil(appTime, "the app's trace holds the press of Share and the sheet's arrival")
+        if let appTime { XCTAssertLessThan(appTime, 3000, "within 3 s") }
     }
 
     // MARK: Keys outside the reader

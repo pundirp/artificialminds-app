@@ -7,7 +7,10 @@ import UIKit
 ///
 /// Settings come from the test runner's environment (TEST_RUNNER_HUNT_* in a workflow):
 ///   HUNT_CELL         the cell's name, printed on every line. Set by a device-matrix run; the long scans
-///                     (test02, test07, test10) run only then, so ci.yml's three devices stay inside their time.
+///                     (test02, test07, test10) and the tours that JourneyTests, OfflineTests and RetestCTests
+///                     already make on ci.yml's devices (test01, test03, test05, test09: 4 to 6 minutes a device in
+///                     run 49368820228) run only then, so ci.yml's three devices stay inside their time. test04 and
+///                     test08 (the viewer's controls and Share by place, ui-matrix-3 and -4) run everywhere.
 ///   HUNT_ORIENTATION  "landscape" to run turned (left as it is at the end, so the next classes run turned too)
 ///   HUNT_ARGS         extra launch arguments, space separated
 /// Every finding is printed as a line starting "HUNT[" so a workflow can grep it from the log.
@@ -52,7 +55,7 @@ final class HuntDeviceTests: XCTestCase {
         if !ok { fail(text, file: file, line: line) }
     }
 
-    /// The long scans run in a device-matrix run only (HUNT_CELL set).
+    /// The long scans and tours run in a device-matrix run only (HUNT_CELL set).
     private func matrixOnly() throws {
         if env["HUNT_CELL"]?.isEmpty ?? true { throw XCTSkip("a long scan: runs in a device-matrix run only (HUNT_CELL)") }
     }
@@ -254,7 +257,8 @@ final class HuntDeviceTests: XCTestCase {
 
     /// Every tab reachable, its main control hittable, the bar's Settings and Search hittable, nothing off the window
     /// or on top of something else (most telling at AX5 on the smallest iPhone and on a phone on its side).
-    func test01EveryTabAndItsMainControl() {
+    func test01EveryTabAndItsMainControl() throws {
+        try matrixOnly()
         launch()
         sleep(2)
         let mains: [(String, () -> XCUIElement)] = [
@@ -419,7 +423,8 @@ final class HuntDeviceTests: XCTestCase {
     }
 
     /// The reader opens, scrolls and returns, and keeps its page through a turn and back (iPad landscape, phones).
-    func test03ReaderOpensScrollsTurnsAndReturns() {
+    func test03ReaderOpensScrollsTurnsAndReturns() throws {
+        try matrixOnly()
         launch()
         tab("Latest").tap()
         let row = button(containing: "Artificial Minds and the Law")
@@ -508,7 +513,8 @@ final class HuntDeviceTests: XCTestCase {
 
     /// A cold launch with no connection and nothing kept: the bundled Starter shows Home, Latest, the gallery's
     /// picture, the newest essay and search.
-    func test05ColdLaunchOfflineFromTheStarter() {
+    func test05ColdLaunchOfflineFromTheStarter() throws {
+        try matrixOnly()
         launch(["-uiTestingOffline", "-uiTestingFreshFolder"])
         sleep(3)
         check(app.staticTexts["No connection. What is kept still opens."].waitForExistence(timeout: 10), "offline line shows")
@@ -655,7 +661,8 @@ final class HuntDeviceTests: XCTestCase {
 
     /// The on-screen keyboard on screens that take hardware keys through KeyCatcher (a hidden first responder): the
     /// viewer, the reader, Settings. On iOS 27.0 a keyboard stood over the viewer's More menu (run 49235900671).
-    func test09NoKeyboardWithoutAField() {
+    func test09NoKeyboardWithoutAField() throws {
+        try matrixOnly()
         launch()
         sleep(2)
         func keyboard(_ screen: String) {

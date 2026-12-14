@@ -117,10 +117,14 @@ final class AppListsTests: XCTestCase {
         say("window \(win) field \(field.frame) keyboard \(keys.frame) first result \(group.frame) " +
             "first line \(row.exists ? "\(row.frame)" : "none")")
         XCTAssertLessThan(group.frame.minY, top, "the first result begins above the keyboard")
-        // The field and its count leave at least 200 points of results above the keys on the SE (the capped field and
-        // count give back about 90 points of the 137-point field and 60-point count line at AX5).
+        // On a short window: the capped field and count take about 145 points from the field's top to the first result
+        // at AX5 (98 to 242 on the SE, 90 to 234 on the Duo; uncapped, the 137-point field and the 60-point count line alone
+        // made about 200), and the results keep at least 40% of the height above the keys. That is 208 of 451 points on the
+        // SE; the Duo's keyboard is 245 points high, not 216, which leaves 184 of 418 with the same field (run
+        // 49368820228), so a fixed 200 points measured the keyboard, not the field.
         if win.height <= 700 {
-            XCTAssertGreaterThanOrEqual(top - group.frame.minY, 200, "room for the results above the keyboard")
+            XCTAssertLessThanOrEqual(group.frame.minY - field.frame.minY, 170, "the field and its count stop growing")
+            XCTAssertGreaterThanOrEqual(top - group.frame.minY, 0.4 * (top - win.minY), "room for the results above the keyboard")
         }
         XCTAssertLessThanOrEqual(field.frame.height, 80, "the field stops growing at the first accessibility size")
     }

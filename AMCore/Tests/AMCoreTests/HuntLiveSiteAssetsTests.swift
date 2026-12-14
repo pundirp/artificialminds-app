@@ -70,10 +70,37 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
              "step-0", "step-1", "step-2", "step-3", "step-4"].map { "folding-a-protein-folding-a-shirt/folding-art/fig-\($0).webp" })
 
     /// Files Pages/ carries that no page names in its HTML or CSS: the site's icons, and files a script loads by
-    /// building the address (About's globe, 8's hero weights; live-site-1).
+    /// building the address (About's globe, 8's hero weights; live-site-1). PageAssets reads no script (live-site-2:
+    /// a url( in a script is not a load), so each of these is named here with the reason.
     static func loadedOtherwise(_ path: String) -> Bool {
         ["favicon-brain.ico", "icon-brain-192.png"].contains(path) || path.hasPrefix("about/globe-")
             || path.contains("hero-truck-weights") || path.hasSuffix("00-hero-weights.webp")
+            || scriptBuilt.contains(path)
+    }
+
+    /// Hero layers whose addresses the page's own script builds at run time, so no HTML or CSS names them:
+    /// - The AI-Future Canon's hero (the foot and the lamp): `fileFor(name)` puts the layer's name into the address of
+    ///   the hero size WebKit picked from the <picture>'s srcset (768, 1024, 1536 or 1774), so all four sizes of each
+    ///   layer can load.
+    /// - Same Camera, New Lens's hero greeting: `url(attr, suffix)` turns the hero's src "lora-art/hero.webp" into
+    ///   hero-cap, hero-cap-patch, hero-spec and hero-spec-patch.
+    static let scriptBuilt: Set<String> = Set(
+        ["cuff", "foot", "lamp", "patch"].flatMap { layer in
+            ["768", "1024", "1536", "1774"].map { "AI-future-canon/hero/ai-future-canon-reader-\(layer)-\($0).webp" }
+        } + ["cap", "cap-patch", "spec", "spec-patch"].map { "lora-fine-tuning/lora-art/hero-\($0).webp" })
+
+    /// Another size of a picture set one of whose sizes a page names: tools/bundle-pages.py bundles every size of such
+    /// a set (which size WebKit picks depends on the screen), e.g. img/home/24-toddler-boy-and-robot-1400.webp beside
+    /// the -700 a page's srcset names. `found` is every file the pages and style sheets name.
+    static func otherSizeOfAFoundSet(_ path: String, found: Set<String>) -> Bool {
+        guard let stem = sizeStem(path) else { return false }
+        return found.contains { $0 != path && sizeStem($0) == stem }
+    }
+
+    /// "folder/name" of "folder/name-700.webp" (the bundler's own pattern: 2 to 4 digits, an optional w).
+    static func sizeStem(_ path: String) -> String? {
+        guard let r = path.range(of: #"-[0-9]{2,4}w?\.(webp|jpg|jpeg|png|avif)$"#, options: .regularExpression) else { return nil }
+        return String(path[..<r.lowerBound])
     }
 
     /// Every bundled page (Pages/ and the Starter essay): each file PageAssets finds is one the bundle carries or
@@ -112,8 +139,10 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
         var unfound: [String] = []
         for (addr, _) in pm["pages"] as! [String: [String: String]] {
             let u = URL(string: addr)!
-            if MIME.type(for: u) == "text/html" || found.contains(SiteURL.key(u)) || Self.loadedOtherwise(SiteURL.relativePath(u)) { continue }
-            unfound.append(SiteURL.relativePath(u))
+            let path = SiteURL.relativePath(u)
+            if MIME.type(for: u) == "text/html" || found.contains(SiteURL.key(u)) || Self.loadedOtherwise(path)
+                || Self.otherSizeOfAFoundSet(path, found: foundPaths) { continue }
+            unfound.append(path)
         }
         XCTAssertEqual(unfound.sorted(), [], "files Pages/ carries that no bundled page or style sheet names any more")
     }

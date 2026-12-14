@@ -170,7 +170,14 @@ struct ReaderView: View {
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
                             jump: jump, keyScroll: keyScroll, onKey: { k in
                                 switch k {
-                                case "escape": back()
+                                case "escape":
+                                    // One press can come by two ways (the web view's key command or press, and the
+                                    // page's own "key" message): one Back for it.
+                                    model.trace("key escape from the page")
+                                    let now = Date().timeIntervalSinceReferenceDate
+                                    guard now - ReaderDismissal.lastKeyBack > 0.4 else { return }
+                                    ReaderDismissal.lastKeyBack = now
+                                    back()
                                 case "pageDown", "pageUp": keyScroll = KeyScroll(page: true, down: k == "pageDown", token: keyScroll.token + 1)
                                 default: break
                                 }
@@ -567,6 +574,8 @@ struct ReaderView: View {
 @MainActor
 enum ReaderDismissal {
     static var then: (@MainActor () -> Void)?
+    /// When a key from the page last went back (one Back for one press that arrives by two ways, B-19).
+    static var lastKeyBack: TimeInterval = 0
 
     /// The cover is gone: run what Back asked for, once.
     static func run() {

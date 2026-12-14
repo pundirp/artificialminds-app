@@ -26,6 +26,9 @@ concurrency:
 jobs:
   core:
     name: AMCore on Linux
+    # This branch only: the full run starts when the pushed commit's message holds [full] (macOS runners are scarce;
+    # hunt-all-narrow.yml runs the classes being fixed for other pushes).
+    if: contains(github.event.head_commit.message, '[full]')
     runs-on: ubuntu-24.04
     container: swift:6.4.3-noble
     timeout-minutes: 20
@@ -33,7 +36,12 @@ jobs:
       - uses: actions/checkout@v7
       - name: Test AMCore
         working-directory: AMCore
-        run: swift test --parallel 2>&1 | tee ../core-tests.txt
+        # bash with pipefail: under the container's default sh the step took tee's status, so a failing test left the
+        # job green (hunt-all run 49368820228: HuntLiveSiteAssetsTests failed and the job passed).
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | tee ../core-tests.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -44,8 +52,11 @@ jobs:
     # One job per device, in parallel (free on a public repository; sitting 6). Each builds for its own
     # simulator: sharing build products between jobs is fragile, and the build is about 6 of the 40 minutes.
     name: App on ${{ matrix.device }}
+    if: contains(github.event.head_commit.message, '[full]')
     runs-on: xcode-27
-    timeout-minutes: 100
+    # The Test step's 95 minutes, the iPad's mini (30) and Release build (25) steps after it, the build before it (about
+    # 9) and the exports: 175 (was 100 with a 72-minute Test step, which the UI suite outgrew in run 49368820228).
+    timeout-minutes: 175
     strategy:
       fail-fast: false
       matrix:
@@ -133,7 +144,8 @@ jobs:
 
       - name: Test
         if: steps.sim.outputs.id != ''
-        timeout-minutes: 72     # a hang fails this step alone; the screenshots are still exported
+        timeout-minutes: 95     # a hang fails this step alone; the screenshots are still exported. About 75 minutes of
+                                # tests on the iPhone and the Duo once green (run 49368820228 ran out at 72).
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}     # the UI tests name their screenshots by it
         run: |
