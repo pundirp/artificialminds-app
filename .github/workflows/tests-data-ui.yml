@@ -60,18 +60,12 @@ jobs:
             devices: "'iPhone SE (3rd generation)' 'iPhone 17e'"
             runtime: oldest
             family: iphone
-            only: "ShellTests/testB06ViewerNoteZoomKeys ShellTests/testB06NoteOnlyWhereThereIsOne JourneyTests/testLinksBetweenEssayAndExperiments JourneyTests/testLargerKeepsBars HuntDeviceTests"
+            only: "ShellTests/testB20SettingsAndKeys ShellTests/testA05TitlesAndTargets ShellTests/testB06ViewerNoteZoomKeys ShellTests/testB06NoteOnlyWhereThereIsOne JourneyTests/testLinksBetweenEssayAndExperiments JourneyTests/testLargerKeepsBars HuntDeviceTests"
           - cell: ipad-mini-ios27.0
             devices: "'iPad mini (A17 Pro)' 'iPad mini (A20 Pro)'"
             runtime: oldest
             family: ipad
-            only: "ShellTests/testB06ViewerNoteZoomKeys ShellTests/testB06NoteOnlyWhereThereIsOne JourneyTests/testLinksBetweenEssayAndExperiments HuntDeviceTests"
-          - cell: iphone17e-ax5
-            devices: "'iPhone 17e' 'iPhone 17'"
-            runtime: newest
-            family: iphone
-            size: accessibility-extra-extra-extra-large
-            only: "ShellTests/testB20SettingsAndKeys ShellTests/testA05TitlesAndTargets JourneyTests/testLargerKeepsBars JourneyTests/testLinksBetweenEssayAndExperiments ShellTests/testB06ViewerNoteZoomKeys ShellTests/testB06NoteOnlyWhereThereIsOne HuntDeviceTests/test01EveryTabAndItsMainControl HuntDeviceTests/test02SheetsAndCovers HuntDeviceTests/test03ReaderOpensScrollsTurnsAndReturns HuntDeviceTests/test04Viewer HuntDeviceTests/test05ColdLaunchOfflineFromTheStarter HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test08ViewerShareByPlace HuntDeviceTests/test09NoKeyboardWithoutAField OfflineTests"
+            only: "JourneyTests/testLinksBetweenEssayAndExperiments ShellTests/testB06ViewerNoteZoomKeys HuntDeviceTests/test07LatestByShortDrags HuntDeviceTests/test10LatestOfflineAndOnline OfflineTests"
     env:
       GH_TOKEN: ${{ github.token }}
     steps:

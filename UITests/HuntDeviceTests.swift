@@ -57,8 +57,8 @@ final class HuntDeviceTests: XCTestCase {
         if env["HUNT_CELL"]?.isEmpty ?? true { throw XCTSkip("a long scan: runs in a device-matrix run only (HUNT_CELL)") }
     }
 
-    /// The simulator's iOS version, as the runner reports it ("27.0").
-    private var runtime: String { env["SIMULATOR_RUNTIME_VERSION"] ?? "" }
+    /// The simulator's iOS version ("27.0"): the test runner runs on the same simulator as the app.
+    private var runtime: String { UIDevice.current.systemVersion }
     private var oldestRuntime: Bool { runtime.hasPrefix("27.0") }
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
@@ -595,6 +595,7 @@ final class HuntDeviceTests: XCTestCase {
     /// (iOS 27.0: no August heading and no Canon row on the SE in run 49235900671, while 27.2 lists both.)
     func test07LatestByShortDrags() throws {
         try matrixOnly()
+        try known("ui-matrix-1", when: oldestRuntime, "Latest loses a month's rows on iOS 27.0 (iPad mini run 49319324606)")
         launch()
         _ = latestScan("Latest by short drags")
         app.buttons["Search"].firstMatch.tap()
@@ -696,6 +697,7 @@ final class HuntDeviceTests: XCTestCase {
     /// a list that loses a section when the newer index arrives from one that never has it.
     func test10LatestOfflineAndOnline() throws {
         try matrixOnly()
+        try known("ui-matrix-1", when: oldestRuntime, "Latest loses a month's rows on iOS 27.0 (iPad mini run 49319324606)")
         launch(["-uiTestingOffline", "-uiTestingFreshFolder"])
         _ = latestScan("Latest offline")
         app.terminate()

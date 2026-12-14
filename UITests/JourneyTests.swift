@@ -574,8 +574,13 @@ final class JourneyTests: XCTestCase {
             let shownE = app.staticTexts.matching(NSPredicate(format: "identifier == 'experiment-trace' AND label CONTAINS 'state: shown'")).firstMatch
             _ = shownE.waitForExistence(timeout: 20)
             sleep(2)
-            let page = app.webViews.firstMatch
-            let from = page.links.matching(NSPredicate(format: "label CONTAINS %@", "From the essay")).firstMatch
+            // The experiment's own web view: on iPad the essay's web view stays in the tree under the Latest tab and
+            // comes first, so webViews.firstMatch is not the experiment (iPad mini, tests-data run 49319324606).
+            let fromLabel = NSPredicate(format: "elementType == %d AND label CONTAINS %@",
+                                        XCUIElement.ElementType.link.rawValue, "From the essay")
+            let page = app.webViews.containing(fromLabel).firstMatch
+            let from = app.links.matching(fromLabel).firstMatch
+            _ = from.waitForExistence(timeout: 10)
             if scrollIntoView(from, in: page, steps: 20) {
                 from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
                 let back = app.buttons["Back"].firstMatch.waitForExistence(timeout: 20)
