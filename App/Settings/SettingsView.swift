@@ -74,7 +74,8 @@ struct SettingsView: View {
                         // Owner's decision (NOTES, sitting 7): the About page's form, in Safari.
                         Button { openURL(Provisional.messageFormURL) } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
                             .buttonStyle(.plain)
-                            .accessibilityHint("Opens in Safari")
+                            // The Mac opens it in the reader's default browser, which may not be Safari.
+                            .accessibilityHint(Platform.isMac ? "Opens in your web browser" : "Opens in Safari")   // Mac: draft words.
                     case .inApp:
                         NavigationLink { MessageView() } label: { NavRowLabel(title: Words.sendMessage) }
                             .buttonStyle(.plain)

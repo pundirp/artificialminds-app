@@ -1,8 +1,12 @@
 import XCTest
 
-/// Every screen of the app as UI tests, at the simulators CI chooses (an iPhone, an iPad and the iPhone Duo), with a
+/// Every screen of the app as UI tests, at the simulators CI chooses (an iPhone, an iPad and the iPhone Duo) and on the
+/// Mac (Mac Catalyst, where taps are clicks and the shots are of the app's window), with a
 /// screenshot of each kept as an attachment named `<device>-<screen>`, the names the mock's screenshots carry, so CI's
 /// pictures pair with the mock's (tools/pairs.py). CI exports the attachments from the .xcresult bundles as PNG files.
+///
+/// The swipes stay as they are on the Mac. UNCHECKED (Mac): whether XCUITest's swipes on Catalyst scroll SwiftUI's
+/// lists and WebKit's pages as a trackpad would; the Mac's large window shows most rows without a scroll anyway.
 final class JourneyTests: XCTestCase {
     var app: XCUIApplication!
 
@@ -13,14 +17,12 @@ final class JourneyTests: XCTestCase {
         app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "NO"]
     }
 
-    /// "iphone", "ipad" or "duo": CI says which (TEST_RUNNER_AM_DEVICE); otherwise the idiom.
-    private var device: String {
-        if let d = ProcessInfo.processInfo.environment["AM_DEVICE"], !d.isEmpty { return d }
-        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
-    }
+    /// "iphone", "ipad", "duo" or "mac": CI says which (TEST_RUNNER_AM_DEVICE); otherwise the idiom (TestDevice).
+    private var device: String { TestDevice.name }
 
-    private func shot(_ name: String) {
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+    /// `screen: true` takes the whole screen on the Mac too, for another app (Safari); elsewhere it changes nothing.
+    private func shot(_ name: String, screen: Bool = false) {
+        let a = XCTAttachment(screenshot: TestDevice.screenshot(app, screen: screen))
         a.name = "\(device)-\(name)"
         a.lifetime = .keepAlways
         add(a)
@@ -33,11 +35,18 @@ final class JourneyTests: XCTestCase {
         add(t)
     }
 
-    /// A tab's button. On the iPad (iOS 27) the floating tab bar exposes each tab twice, as a cell
-    /// and as a button, so the query takes the first match (sitting 2, CI run 1).
-    private func tab(_ name: String) -> XCUIElement {
-        let inBar = app.tabBars.buttons[name]
-        return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
+    /// A tab's button (TestDevice.tab: the iPad's doubled tabs, the Mac's sidebar).
+    private func tab(_ name: String) -> XCUIElement { TestDevice.tab(name, in: app) }
+
+    /// Puts a sheet away: Close where it has one; else a pull down, or Escape on the Mac, which has no pull down.
+    private func dismissSheet() {
+        let close = app.buttons["Close"].firstMatch
+        if close.exists { close.tap(); return }
+        #if targetEnvironment(macCatalyst)
+        app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+        #else
+        app.swipeDown()
+        #endif
     }
 
     private func launch(_ extra: [String] = []) {
@@ -146,8 +155,7 @@ final class JourneyTests: XCTestCase {
                     share.tap()
                     sleep(4)
                     shot("06-viewer-share")
-                    let close = app.buttons["Close"].firstMatch
-                    if close.exists { close.tap() } else { app.swipeDown() }
+                    dismissSheet()
                     sleep(2)
                 }
             }
@@ -238,15 +246,17 @@ final class JourneyTests: XCTestCase {
         let message = button(containing: "Send a message")
         if message.waitForExistence(timeout: 5) {
             message.tap()
-            // The owner's route (NOTES, sitting 7): the About page's form opens in Safari.
-            let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+            // The owner's route (NOTES, sitting 7): the About page's form opens in Safari (the Mac's own Safari there).
+            let safari = XCUIApplication(bundleIdentifier: TestDevice.isMac ? "com.apple.Safari" : "com.apple.mobilesafari")
             _ = safari.wait(for: .runningForeground, timeout: 20)
             // Safari's first launch on a fresh simulator draws black for a while (sitting 7): wait for the page.
             _ = safari.webViews.firstMatch.waitForExistence(timeout: 40)
             sleep(6)
             // Facts only, read once (a list of Safari's buttons failed as they changed under the query, sitting 8).
             note("07-message-safari", "web view: \(safari.webViews.firstMatch.exists)")
-            shot("07-message")
+            shot("07-message", screen: true)
+            // On the Mac, Safari would stay in front of the next test's window: quit it.
+            if TestDevice.isMac { safari.terminate() }
         }
     }
 
@@ -261,6 +271,9 @@ final class JourneyTests: XCTestCase {
     /// The iPhone Duo closed, upright and turned (the simulator cannot be unfolded from a test: NOTES, sitting 4).
     func testDuoPostures() throws {
         guard device == "duo" else { throw XCTSkip("Duo only") }
+        #if targetEnvironment(macCatalyst)
+        throw XCTSkip("Duo only: the Mac has no orientation")
+        #else
         launch()
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(3)
@@ -275,6 +288,7 @@ final class JourneyTests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         sleep(3)
         shot("11-upright-reader-scrolled")
+        #endif
     }
 
     /// The top of the page as the owner asked (sitting 8): no line, no space, the companion line after the date.
@@ -335,7 +349,7 @@ final class JourneyTests: XCTestCase {
             a.launchArguments = withSwitch ? ["-uiTesting", "-introDismissed", "YES"] : ["-uiTestingTrace", "-introDismissed", "YES"]
             a.launch()
             let mode = withSwitch ? "switch" : "live"
-            func tabButton(_ n: String) -> XCUIElement { a.tabBars.buttons[n].exists ? a.tabBars.buttons[n].firstMatch : a.buttons[n].firstMatch }
+            func tabButton(_ n: String) -> XCUIElement { TestDevice.tab(n, in: a) }
             guard tabButton("Home").waitForExistence(timeout: 30) else { XCTFail("no Home"); continue }
             sleep(2)
             /// Milliseconds from the tap until the trace says `word`, polled every 50 ms; -1 if not within 20 s.
@@ -554,12 +568,14 @@ final class JourneyTests: XCTestCase {
         var shown = 0
         for i in 1...2 {
             app.buttons["Share"].firstMatch.tap()
-            let sheet = app.otherElements["ActivityListView"].firstMatch
-            let close = app.buttons["Close"].firstMatch
-            if sheet.waitForExistence(timeout: 5) || close.waitForExistence(timeout: 1) { shown += 1 }
+            // The activity view, or on the Mac the share menu (TestDevice.shareSheetShown).
+            if TestDevice.shareSheetShown(in: app) { shown += 1 }
             sleep(1)
             shot("32-share-\(i)")
-            if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
+            let close = app.buttons["Close"].firstMatch
+            if close.exists { close.tap() } else if TestDevice.isMac {
+                app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])   // a menu or popover goes on Escape
+            } else { app.swipeDown(velocity: .fast) }
             sleep(2)
         }
         note("32-share", "share sheet shown \(shown) of 2 times")

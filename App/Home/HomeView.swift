@@ -416,6 +416,7 @@ struct HomeBands: View {
                                 InkIcon("am-close", size: 24).frame(width: 44, height: 44).contentShape(Rectangle())   // tester A10
                             }
                                 .frame(width: 44, height: 44)
+                                .macHover()
                                 .accessibilityLabel(Words.close)
                                 .accessibilityIdentifier("intro-close")
                         }

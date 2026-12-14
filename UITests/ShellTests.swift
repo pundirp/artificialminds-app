@@ -2,29 +2,39 @@ import XCTest
 
 /// The second fixer's checks (branch fix-shell, 11 December 2026): the native shell and the picture viewer, one test
 /// per finding of the blind round, each with the screenshots that prove it. Names: `<device>-S<id>-<what>`.
+///
+/// On the Mac (Mac Catalyst) the tests that turn the device are skipped, the others follow the iPad where its window
+/// is as large (each says so), and the keys are asserted, since the Mac's keyboard reaches the app. The swipes stay:
+/// UNCHECKED (Mac) whether XCUITest's swipes on Catalyst scroll the app's lists.
 final class ShellTests: XCTestCase {
     var app: XCUIApplication!
 
     override func setUp() {
         continueAfterFailure = true
-        XCUIDevice.shared.orientation = .portrait
+        turn(.portrait)
         app = XCUIApplication()
         app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "NO"]
     }
 
     override func tearDown() {
-        XCUIDevice.shared.orientation = .portrait
+        turn(.portrait)
         super.tearDown()
     }
 
-    private var device: String {
-        if let d = ProcessInfo.processInfo.environment["AM_DEVICE"], !d.isEmpty { return d }
-        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
+    private var device: String { TestDevice.name }
+    /// The iPad alone; never the Mac (TestDevice.isPad). Where the Mac follows the iPad, the test says `isPad || isMac`.
+    private var isPad: Bool { TestDevice.isPad }
+    private var isMac: Bool { TestDevice.isMac }
+
+    /// Turns the phone or the tablet. The Mac has no orientation: nothing happens there.
+    private func turn(_ orientation: UIDeviceOrientation) {
+        #if !targetEnvironment(macCatalyst)
+        XCUIDevice.shared.orientation = orientation
+        #endif
     }
-    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
     private func shot(_ name: String) {
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        let a = XCTAttachment(screenshot: TestDevice.screenshot(app))
         a.name = "\(device)-S\(name)"
         a.lifetime = .keepAlways
         add(a)
@@ -37,10 +47,7 @@ final class ShellTests: XCTestCase {
         add(t)
     }
 
-    private func tab(_ name: String) -> XCUIElement {
-        let inBar = app.tabBars.buttons[name]
-        return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
-    }
+    private func tab(_ name: String) -> XCUIElement { TestDevice.tab(name, in: app) }
 
     private func launch(_ extra: [String] = []) {
         app.launchArguments += extra
@@ -70,7 +77,8 @@ final class ShellTests: XCTestCase {
     func testA01CardAfterCardAfterAScroll() {
         launch()
         sleep(2)
-        if !isPad || app.windows.firstMatch.frame.width < 600 {
+        // The Mac follows the iPad: its window decides between the bands and the list beside the open card.
+        if !(isPad || isMac) || app.windows.firstMatch.frame.width < 600 {
             band(1); sleep(2)
             band(2); sleep(2)
             app.swipeUp(velocity: .slow)
@@ -96,7 +104,8 @@ final class ShellTests: XCTestCase {
     func testA01RapidTaps() throws {
         launch()
         sleep(2)
-        if isPad && app.windows.firstMatch.frame.width >= 600 { throw XCTSkip("bands only") }
+        // The Mac follows the iPad: from 600 points its window shows the list or the columns, not the bands.
+        if (isPad || isMac) && app.windows.firstMatch.frame.width >= 600 { throw XCTSkip("bands only") }
         band(2, tap: false)
         app.swipeUp(velocity: .slow)
         sleep(1)
@@ -116,7 +125,8 @@ final class ShellTests: XCTestCase {
     }
 
     /// A04: open card 5, scroll so bands 6 to 10 show, turn the phone and back: the place is kept.
-    func testA04TurnKeepsThePlace() {
+    func testA04TurnKeepsThePlace() throws {
+        if isMac { throw XCTSkip("the Mac does not turn") }
         launch()
         sleep(2)
         band(5); sleep(2)
@@ -124,10 +134,10 @@ final class ShellTests: XCTestCase {
         shot("A04-1-before")
         let topBefore = (1...10).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
         note("A04-top-before", "\(String(describing: topBefore))")
-        XCUIDevice.shared.orientation = .landscapeLeft
+        turn(.landscapeLeft)
         sleep(3)
         shot("A04-2-landscape")
-        XCUIDevice.shared.orientation = .portrait
+        turn(.portrait)
         sleep(3)
         shot("A04-3-after")
         let topAfter = (1...10).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
@@ -172,7 +182,7 @@ final class ShellTests: XCTestCase {
             for _ in 0..<5 { app.swipeUp(velocity: .slow) }
             sleep(1)
             shot("B16-\(tag)-3-home-end")
-            audit("B16-\(tag)-clipped", types: .textClipped)
+            audit("B16-\(tag)-clipped", types: clippedText)
             // A25: Latest at this size; A28: how long each step waits for the app to go idle.
             let t0 = Date()
             tab("Latest").tap()
@@ -245,12 +255,17 @@ final class ShellTests: XCTestCase {
         XCTAssertGreaterThan(zoomed.width, before.width * 1.5, "double tap zooms")
         pic.doubleTap()
         sleep(1)
+        #if targetEnvironment(macCatalyst)
+        // A pinch is a trackpad's on the Mac, which XCUITest does not make; the double click above zooms.
+        note("B08-pinch", "no pinch on the Mac")
+        #else
         pic.pinch(withScale: 2.2, velocity: 2)
         sleep(1)
         shot("B08-2-pinch")
         note("B08-pinch", "after pinch \(pic.frame)")
         pic.doubleTap()
         sleep(1)
+        #endif
         // B-07: the right arrow key goes to the next picture, the left one back.
         let first = shownPicture()?.identifier ?? ""
         app.typeKey(XCUIKeyboardKey.rightArrow, modifierFlags: [])
@@ -267,10 +282,13 @@ final class ShellTests: XCTestCase {
         sleep(2)
         shot("B07-2-escape")
         // XCUITest's synthetic Escape does not reach an app in the simulator (the same key catcher receives the arrow
-        // keys), so Escape is recorded here, not asserted; close by the button if it is still open.
+        // keys), so Escape is recorded here, not asserted; close by the button if it is still open. The Mac's keyboard
+        // does reach the app, so there it is asserted.
         note("B07-escape", "viewer closed by Escape: \(!any("viewer-close").exists)")
+        if isMac { XCTAssertFalse(any("viewer-close").exists, "Escape closes the viewer on the Mac") }
         if any("viewer-close").exists { any("viewer-close").tap(); sleep(2) }
-        // Pull down closes.
+        // Pull down closes (a touch gesture: on the Mac, Escape and Close do it, so it is not tried there).
+        #if !targetEnvironment(macCatalyst)
         XCTAssertTrue(openViewer())
         if let p = shownPicture() {
             let start = p.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
@@ -279,13 +297,15 @@ final class ShellTests: XCTestCase {
             shot("B07-3-pulled-down")
             XCTAssertFalse(any("viewer-close").exists, "a pull down closes the viewer")
         }
+        #endif
     }
 
     /// The viewer turned on its side (a phone): the controls beside the picture, never on it.
-    func testViewerSideways() {
+    func testViewerSideways() throws {
+        if isMac { throw XCTSkip("the Mac does not turn; its window's shape is in MacTests") }
         launch()
         XCTAssertTrue(openViewer())
-        XCUIDevice.shared.orientation = .landscapeLeft
+        turn(.landscapeLeft)
         sleep(3)
         shot("B06-3-sideways")
         if let pic = shownPicture(), app.buttons["More"].firstMatch.exists {
@@ -293,7 +313,7 @@ final class ShellTests: XCTestCase {
             note("B06-sideways", "picture \(pic.frame)\nmore \(more)")
             XCTAssertFalse(pic.frame.intersects(more), "no control on the picture")
         }
-        XCUIDevice.shared.orientation = .portrait
+        turn(.portrait)
         sleep(2)
     }
 
@@ -305,7 +325,8 @@ final class ShellTests: XCTestCase {
         sleep(3)
         shot("C06-1-offline-today")
         XCTAssertFalse(any("picture-failed").exists, "the small copy stands in")
-        app.swipeLeft()
+        // The next picture: a swipe on a phone or tablet, the right arrow key on the Mac (B-07).
+        if isMac { app.typeKey(XCUIKeyboardKey.rightArrow, modifierFlags: []) } else { app.swipeLeft() }
         sleep(3)
         shot("C06-2-offline-next")
     }
@@ -329,7 +350,12 @@ final class ShellTests: XCTestCase {
     }
 
     /// C-11: Save to Photos says it saved; a second save asks first; a refusal says so and offers Settings.
-    func testC11SaveToPhotos() {
+    func testC11SaveToPhotos() throws {
+        // The Mac asks for Photos in a system window of its own, not the home screen's alert, and an ad hoc signed
+        // test build may not be asked at all: the springboard steps below have no Mac counterpart.
+        #if targetEnvironment(macCatalyst)
+        throw XCTSkip("the Photos permission is asked by the system, not the springboard, on the Mac")
+        #else
         launch()
         XCTAssertTrue(openViewer())
         saveToPhotos()
@@ -361,6 +387,7 @@ final class ShellTests: XCTestCase {
         shot("C11-3-refused")
         note("C11-refused", denied.label)
         if denied.buttons["Cancel"].exists { denied.buttons["Cancel"].tap() }
+        #endif
     }
 
     // MARK: Gallery, Latest, Experiments
@@ -390,12 +417,13 @@ final class ShellTests: XCTestCase {
         shot("B12-1-latest")
         tab("Experiments").tap(); sleep(4)
         shot("B12-2-experiments")
+        // The iPad turned; the Mac's window already shows the wide lists (its shape is in MacTests).
         if isPad {
-            XCUIDevice.shared.orientation = .landscapeLeft
+            turn(.landscapeLeft)
             sleep(3)
             tab("Latest").tap(); sleep(2)
             shot("B12-3-latest-landscape")
-            XCUIDevice.shared.orientation = .portrait
+            turn(.portrait)
             sleep(2)
         }
         app.terminate()
@@ -408,7 +436,7 @@ final class ShellTests: XCTestCase {
         let row = button(containing: "A Likely Story")
         for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
         row.tap()
-        let alert = app.alerts.firstMatch
+        let alert = TestDevice.alert(in: app)   // on the Mac it may stand as a sheet on the window
         XCTAssertTrue(alert.waitForExistence(timeout: 4), "a set-back piece says it needs a connection")
         shot("C07-2-tapped")
         note("C07-alert", alert.exists ? alert.label : "")
@@ -444,12 +472,14 @@ final class ShellTests: XCTestCase {
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         sleep(2)
         note("B19-settings-escape", "Settings closed by Escape: \(!app.buttons["Done"].firstMatch.exists)")
+        if isMac { XCTAssertFalse(app.buttons["Done"].firstMatch.exists, "Escape closes Settings on the Mac") }
         if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(2) }
         // Command-F opens search; Return searches and puts the keyboard away; Escape closes.
         app.typeKey("f", modifierFlags: .command)
         let field = app.textFields["search-field"]
         let byKey = field.waitForExistence(timeout: 4)
         note("B19-command-f", "search opened by Command-F: \(byKey)")
+        if isMac { XCTAssertTrue(byKey, "Command-F opens search on the Mac") }
         if !byKey { app.buttons["Search"].firstMatch.tap() }
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         sleep(1)
@@ -462,31 +492,35 @@ final class ShellTests: XCTestCase {
         sleep(2)
         shot("B24-1-after-return")
         XCTAssertEqual(app.keyboards.count, 0, "Return puts the keyboard away")
-        if !isPad {
-            XCUIDevice.shared.orientation = .landscapeLeft
+        // A phone turned (the Mac does not turn).
+        if !isPad && !isMac {
+            turn(.landscapeLeft)
             sleep(2)
             shot("B24-2-landscape")
-            XCUIDevice.shared.orientation = .portrait
+            turn(.portrait)
             sleep(2)
         }
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         sleep(2)
         note("B19-search-escape", "search closed by Escape: \(!field.exists)")
+        if isMac { XCTAssertFalse(field.exists, "Escape closes search on the Mac") }
     }
 
     /// B-10, B-11: the iPad's sidebar, its icons and its selection while a list scrolls.
     func testB10Sidebar() throws {
-        guard isPad else { throw XCTSkip("iPad only") }
+        // The Mac follows the iPad: its tabs stand in the sidebar too, only it is not turned.
+        guard isPad || isMac else { throw XCTSkip("iPad and Mac only") }
         launch()
-        XCUIDevice.shared.orientation = .landscapeLeft
+        turn(.landscapeLeft)
         sleep(3)
         let toggle = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'sidebar'")).firstMatch
-        if toggle.exists { toggle.tap(); sleep(2) }
+        // On the Mac the sidebar may already stand open, and its toggle would hide it: press it only if the tabs are not shown.
+        if toggle.exists && !(isMac && tab("Experiments").isHittable) { toggle.tap(); sleep(2) }
         shot("B11-1-sidebar")
         tab("Experiments").tap(); sleep(2)
         app.swipeUp(velocity: .slow); sleep(1)
         shot("B10-1-sidebar-after-scroll")
-        XCUIDevice.shared.orientation = .portrait
+        turn(.portrait)
         sleep(2)
     }
 
@@ -556,6 +590,16 @@ final class ShellTests: XCTestCase {
     }
 
     // MARK: Audit
+
+    /// The clipped-text audit. UNCHECKED (Mac): XCTest marks the text audits unavailable on macOS and may on Catalyst
+    /// too, so the Mac runs every audit it has and the note records them all.
+    private var clippedText: XCUIAccessibilityAuditType {
+        #if targetEnvironment(macCatalyst)
+        return .all
+        #else
+        return .textClipped
+        #endif
+    }
 
     private func audit(_ name: String, types: XCUIAccessibilityAuditType) {
         var lines: [String] = []

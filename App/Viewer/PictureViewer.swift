@@ -43,6 +43,12 @@ struct PictureViewer: View {
     /// The arrows (56), the place line and its count (about 36) and a margin: also the note's space.
     static let lower: CGFloat = 112
 
+    /// Where Photos access is turned back on. The Mac keeps it in System Settings, Privacy & Security, Photos, not in
+    /// the app's own settings. UNCHECKED (Mac): the pane's address opens System Settings from the sandboxed app.
+    @MainActor static var photosSettings: String {
+        Platform.isMac ? "x-apple.systempreferences:com.apple.preference.security?Privacy_Photos" : UIApplication.openSettingsURLString
+    }
+
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
         let i = pictures.firstIndex { $0.id == current } ?? 0
@@ -88,7 +94,9 @@ struct PictureViewer: View {
         .background {
             KeyCatcher(escape: { dismiss() },
                        left: { if i > 0 { withAnimation { current = pictures[i - 1].id } } },
-                       right: { if i + 1 < pictures.count { withAnimation { current = pictures[i + 1].id } } })
+                       right: { if i + 1 < pictures.count { withAnimation { current = pictures[i + 1].id } } },
+                       // The Mac: Command-+, Command-- and Command-0 zoom the picture shown, for a mouse with no pinch.
+                       zoom: Platform.isMac ? { step in NotificationCenter.default.post(name: ZoomHost.keyZoom, object: step) } : nil)
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
         .onAppear { if current.isEmpty { current = startID } }
@@ -96,7 +104,7 @@ struct PictureViewer: View {
         .alert(Words.photosNotAllowed, isPresented: $deniedAlert) {
             // Screen Time's restriction cannot be changed in the app's settings: no Settings button then (S-32).
             if !restricted {
-                Button(Words.settings) { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }
+                Button(Words.settings) { if let u = URL(string: Self.photosSettings) { openURL(u) } }
             }
             Button(Words.cancel, role: .cancel) {}
         }
@@ -114,6 +122,7 @@ struct PictureViewer: View {
                 InkIcon("am-close", size: 28).foregroundStyle(Theme.ink)
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }
+            .macHover()
             .accessibilityLabel(Words.close)
             .accessibilityIdentifier("viewer-close")
             .keyboardShortcut(.cancelAction)     // Escape (B-07, B-19)
@@ -152,6 +161,7 @@ struct PictureViewer: View {
                         InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
                             .frame(width: 44, height: 44).contentShape(Rectangle())
                     }
+                    .macHover()
                     .accessibilityLabel(Text("About this picture"))   // Draft words: for the owner's approval.
                     .accessibilityIdentifier("viewer-about")
                 }
@@ -173,10 +183,15 @@ struct PictureViewer: View {
                         }
                     }
                     Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
+                    #if targetEnvironment(macCatalyst)
+                    // The Mac: the file as published into Downloads, as Safari's "Save Image to Downloads".
+                    Button { saveToDownloads(p) } label: { InkLabel(title: "Save to Downloads", icon: "am-download") }   // Draft words.
+                    #endif
                 } label: {
                     InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
+                .macHover()
                 .accessibilityLabel(Text("More"))
             }
             .frame(height: Self.titleRow)
@@ -227,6 +242,7 @@ struct PictureViewer: View {
                 .frame(width: 52, height: 52)
                 .contentShape(Rectangle())
             }
+            .macHover()
             .accessibilityLabel(Text("Picture \(number)"))
         } else {
             Color.clear.frame(width: 52, height: 52)
@@ -282,6 +298,26 @@ struct PictureViewer: View {
             }
         }
     }
+
+    #if targetEnvironment(macCatalyst)
+    /// The Mac only: the picture as published into the Downloads folder, under its title, never over another file.
+    private func saveToDownloads(_ p: Picture) {
+        guard !saving.contains(p.id) else { return }
+        saving.insert(p.id)
+        Task { @MainActor in
+            defer { saving.remove(p.id) }
+            guard let fetcher = model.fetcher else { return }
+            let f = try? await fetcher.file(p.file, expected: nil)
+            guard let data = f?.data, UIImage(data: data) != nil else { flash(Words.needsConnection); return }
+            do {
+                _ = try DownloadsFolder.write(data, name: p.title, ext: p.file.pathExtension)
+                flash("Saved to Downloads")   // Draft words.
+            } catch {
+                flash(Words.notSaved)
+            }
+        }
+    }
+    #endif
 }
 
 /// The pictures saved to Photos from this app, by id, so a second save asks first.
@@ -371,10 +407,15 @@ private struct PictureFace: View {
 
 /// A UIScrollView that zooms the picture inside its own box (pinch, double tap), and a pull down that closes the viewer
 /// while the picture is not zoomed. The box clips the zoomed picture, so it never spills over the controls.
+/// On the Mac: a trackpad's pinch and a double click zoom as on the iPad; Command with the scroll wheel and Command-+,
+/// Command-- and Command-0 zoom too, for a mouse; there is no pull (Close and Escape close the viewer).
 struct ZoomHost: UIViewRepresentable {
     var content: AnyView
     var isCurrent: Bool
     var onPullDown: () -> Void
+
+    /// Posted by the viewer's zoom keys on the Mac, with the step (+1, -1, 0) as the object; the picture shown answers.
+    static let keyZoom = Notification.Name("am.viewer.keyZoom")
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -401,6 +442,20 @@ struct ZoomHost: UIViewRepresentable {
         double.numberOfTapsRequired = 2
         sv.addGestureRecognizer(double)
 
+        #if targetEnvironment(macCatalyst)
+        // The Mac has no pull: dragging a picture with the mouse is not how a Mac closes a view, and the scroll view's
+        // pan then waits on nothing a trackpad's scrolling might never reach. Command with the wheel or a two-finger
+        // scroll zooms instead, for a mouse that has no pinch. UNCHECKED (Mac): scroll events reach a pan recognizer
+        // that allows scroll types and no touch types.
+        let wheel = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.wheelZoom(_:)))
+        wheel.allowedScrollTypesMask = .all
+        wheel.allowedTouchTypes = []
+        wheel.delegate = context.coordinator
+        sv.addGestureRecognizer(wheel)
+        context.coordinator.wheelRecognizer = wheel
+        NotificationCenter.default.addObserver(context.coordinator, selector: #selector(Coordinator.keyZoom(_:)),
+                                               name: Self.keyZoom, object: nil)
+        #else
         let pull = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pull(_:)))
         pull.delegate = context.coordinator
         sv.addGestureRecognizer(pull)
@@ -408,6 +463,7 @@ struct ZoomHost: UIViewRepresentable {
         // picture whole), so a pull down is not taken by it (fix-shell CI run 48906633311: the pull did nothing).
         sv.panGestureRecognizer.require(toFail: pull)
         context.coordinator.pullRecognizer = pull
+        #endif
         return sv
     }
 
@@ -424,6 +480,7 @@ struct ZoomHost: UIViewRepresentable {
         var host: UIHostingController<AnyView>?
         weak var scrollView: ZoomScrollView?
         weak var pullRecognizer: UIPanGestureRecognizer?
+        weak var wheelRecognizer: UIPanGestureRecognizer?
 
         init(_ parent: ZoomHost) { self.parent = parent }
 
@@ -459,7 +516,39 @@ struct ZoomHost: UIViewRepresentable {
             }
         }
 
+        #if targetEnvironment(macCatalyst)
+        /// Command with the wheel or a two-finger scroll zooms about the pointer: the point under it stays under it.
+        /// UNCHECKED (Mac): which way of turning the wheel zooms in.
+        @objc func wheelZoom(_ g: UIPanGestureRecognizer) {
+            guard g.state == .changed || g.state == .ended, let sv = scrollView, let v = host?.view else { return }
+            let dy = g.translation(in: sv).y
+            g.setTranslation(.zero, in: sv)
+            let scale = min(sv.maximumZoomScale, max(sv.minimumZoomScale, sv.zoomScale * exp(dy / 300)))
+            guard abs(scale - sv.zoomScale) > 0.0001 else { return }
+            let inPicture = g.location(in: v)                    // the picture's own points, before the zoom
+            let inSV = g.location(in: sv)
+            let onScreen = CGPoint(x: inSV.x - sv.contentOffset.x, y: inSV.y - sv.contentOffset.y)
+            sv.setZoomScale(scale, animated: false)
+            let maxX = max(0, sv.contentSize.width - sv.bounds.width), maxY = max(0, sv.contentSize.height - sv.bounds.height)
+            sv.contentOffset = CGPoint(x: min(maxX, max(0, inPicture.x * scale - onScreen.x)),
+                                       y: min(maxY, max(0, inPicture.y * scale - onScreen.y)))
+        }
+
+        /// Command-+, Command-- and Command-0 from the viewer's keys: only the picture shown answers, about the middle of
+        /// what shows.
+        @objc func keyZoom(_ n: Notification) {
+            guard parent.isCurrent, let step = n.object as? Int, let sv = scrollView, let v = host?.view else { return }
+            if step == 0 { sv.setZoomScale(1, animated: true); return }
+            let scale = min(sv.maximumZoomScale, max(sv.minimumZoomScale, sv.zoomScale * (step > 0 ? 1.5 : 1 / 1.5)))
+            let mid = sv.convert(CGPoint(x: sv.bounds.midX, y: sv.bounds.midY), to: v)
+            let w = sv.bounds.width / scale, h = sv.bounds.height / scale
+            sv.zoom(to: CGRect(x: mid.x - w / 2, y: mid.y - h / 2, width: w, height: h), animated: true)
+        }
+        #endif
+
         func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            // The Mac's wheel zooms only with Command held; a plain scroll stays the scroll view's.
+            if g === wheelRecognizer { return g.modifierFlags.contains(.command) }
             guard g === pullRecognizer, let sv = scrollView, let pan = g as? UIPanGestureRecognizer else { return true }
             let v = pan.velocity(in: sv)
             return sv.zoomScale <= 1.01 && v.y > 0 && v.y > abs(v.x) * 1.2

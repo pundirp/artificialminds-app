@@ -6,6 +6,8 @@ import AMCore
 /// The system's share sheet with a header that names what is shared: the piece's title and its picture
 /// (LPLinkMetadata), not only the site's address and a compass (tester C-10). Presented as a sheet, so it also opens on
 /// the iPad, where a ShareLink in the reader's bar showed nothing (tester B-05).
+/// Not used on the Mac: there the activity controller must be a popover anchored to its button, so the reader and the
+/// experiment screen use a ShareLink instead.
 struct ShareSheet: UIViewControllerRepresentable {
     var url: URL
     var title: String

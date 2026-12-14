@@ -82,10 +82,11 @@ struct ReaderView: View {
     var piece: Piece? { target.pieceID.flatMap { model.piece($0) } }
     var pageURL: URL? { piece?.url ?? target.url }
 
-    /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
+    /// The column shows on an iPad, or in a Mac window, at a regular width of 700 points or more, when the page has
+    /// Contents.
     private var hasContents: Bool { !contents.chapters.isEmpty || !contents.appendix.isEmpty }
     private var columnFits: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad && hSize == .regular && outerWidth >= 700 && hasContents
+        Platform.isLargeIdiom && hSize == .regular && outerWidth >= 700 && hasContents
     }
     /// The mock's width: 30 percent of the window, from 240 to 320 points.
     private var columnWidth: CGFloat { max(240, min(320, outerWidth * 0.3)) }
@@ -223,10 +224,19 @@ struct ReaderView: View {
                     } label: { InkIcon("am-contents", size: 26) }.accessibilityLabel(Words.contents)
                 }
                 if let url = pageURL, !target.withdrawn {
+                    #if targetEnvironment(macCatalyst)
+                    // The Mac: the system's share menu, anchored to this button. The share sheet below is presented
+                    // inside a sheet, and on the Mac the activity controller needs a popover anchor of its own.
+                    // UNCHECKED (Mac): ShareLink in a toolbar on Catalyst.
+                    let shareTitle = piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent
+                    ShareLink(item: url, subject: Text(shareTitle), preview: SharePreview(shareTitle)) { InkIcon("am-share", size: 26) }
+                        .accessibilityLabel(Words.share)
+                    #else
                     Button {
                         Task { shareTarget = await ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
                                                                      picture: piece?.listPicture?.url) }
                     } label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+                    #endif
                     Menu {
                         Section(Words.textSize) {
                             Button("Larger") { model.textStep = min(2.0, model.textStep + 0.05) }   // Draft words.
@@ -460,7 +470,9 @@ struct ReaderView: View {
             model.placesChanged()
         case .bars(let up):
             model.trace("bars \(up ? "up" : "down") side=\(sideBars ? "yes" : "no") size=\(Int(screenSize.width))x\(Int(screenSize.height))")
-            guard !sideBars && !systemSideBars else { return }
+            // A Mac window keeps its bar while the page scrolls, as the Mac's own reading apps do; hiding it would move
+            // the window's title bar contents with every scroll.
+            guard !sideBars && !systemSideBars && !Platform.isMac else { return }
             withAnimation(.easeOut(duration: 0.2)) { barsShown = up }
         case .note(let t): note = t
         case .picture(let src):
@@ -517,6 +529,7 @@ struct ContentsSheet: View {
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel(Words.close)
+                .macHover(cornerRadius: 22)
             }
             .padding(.horizontal, CGFloat(Layout.side))
             .padding(.top, 22)
@@ -547,5 +560,6 @@ struct ContentsSheet: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .macHover(cornerRadius: 4)
     }
 }

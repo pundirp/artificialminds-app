@@ -2,14 +2,13 @@ import XCTest
 
 /// The widget's view at its three sizes (drawn by the app from the widget's own code, `-uiTestingWidgets`) and the
 /// app's items in Spotlight, searched from the home screen. Neither asserts on what the system draws: they record it.
+/// On the Mac the widget's view runs as elsewhere (the app draws it); Spotlight is skipped, as the Mac has no home screen.
 final class WidgetAndSpotlightTests: XCTestCase {
-    private var device: String {
-        if let d = ProcessInfo.processInfo.environment["AM_DEVICE"], !d.isEmpty { return d }
-        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
-    }
+    private var device: String { TestDevice.name }
 
-    private func shot(_ name: String) {
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+    /// The screen, or on the Mac the app's window (TestDevice.screenshot).
+    private func shot(_ name: String, _ app: XCUIApplication) {
+        let a = XCTAttachment(screenshot: TestDevice.screenshot(app))
         a.name = "\(device)-\(name)"
         a.lifetime = .keepAlways
         add(a)
@@ -21,7 +20,7 @@ final class WidgetAndSpotlightTests: XCTestCase {
         app.launch()
         _ = app.staticTexts["Today's picture"].waitForExistence(timeout: 30)
         sleep(8)
-        shot("15-widget")
+        shot("15-widget", app)
     }
 
     private func note(_ name: String, _ text: String) {
@@ -32,7 +31,11 @@ final class WidgetAndSpotlightTests: XCTestCase {
 
     /// The journey: the app indexes, the home screen's search finds the essay by its title, a tap opens it in the reader.
     /// It records each step and asserts nothing the system draws (sitting 7).
-    func testSpotlight() {
+    func testSpotlight() throws {
+        // The Mac has no home screen to search from, and its Spotlight is another app XCUITest does not reach.
+        #if targetEnvironment(macCatalyst)
+        throw XCTSkip("Spotlight from the home screen: the Mac has no home screen")
+        #else
         let app = XCUIApplication()
         app.launchArguments += ["-uiTesting"]
         app.launch()
@@ -63,7 +66,7 @@ final class WidgetAndSpotlightTests: XCTestCase {
         }
         if tip.waitForExistence(timeout: 2) { tip.tap() }
         sleep(5)
-        shot("16-spotlight")
+        shot("16-spotlight", app)
         // The app's item: its title, in Spotlight's process or the home screen's.
         let titled = NSPredicate(format: "label CONTAINS %@", "Who Killed Aldous Finch?")
         var hit = (spotlightUp ? spotlight : springboard).descendants(matching: .any).matching(titled).firstMatch
@@ -72,7 +75,7 @@ final class WidgetAndSpotlightTests: XCTestCase {
             // The app's results may sit below the web's: put the keyboard away and look again.
             spotlight.swipeDown(velocity: .slow)
             sleep(2)
-            shot("16-spotlight-scrolled")
+            shot("16-spotlight-scrolled", app)
             hit = spotlight.descendants(matching: .any).matching(titled).firstMatch
         }
         note("16-spotlight-count", "app item shown: \(hit.exists)")
@@ -83,7 +86,8 @@ final class WidgetAndSpotlightTests: XCTestCase {
         let reader = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace'")).firstMatch
         let opened = reader.waitForExistence(timeout: 30)
         sleep(4)
-        shot("16-spotlight-opened")
+        shot("16-spotlight-opened", app)
         note("16-spotlight-opened", opened ? reader.label : "the reader did not open; app state \(app.state.rawValue)")
+        #endif
     }
 }
