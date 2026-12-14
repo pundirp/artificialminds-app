@@ -63,9 +63,24 @@ public enum PlaceKey {
         return String(repeating: "0", count: 8 - s.count) + s
     }
 
+    /// reader.js `quote`: `text.replace(/\s+/g, ' ').trim().slice(0, 40)`, so worked in UTF-16 units with
+    /// JavaScript's white space, as the script counts them.
     public static func quote(_ text: String) -> String {
-        let t = text.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
-        return String(t.prefix(quoteLength))
+        var u: [UInt16] = []
+        for c in text.utf16 {
+            if MessageCheck.jsSpace.contains(c) {
+                if u.last != 0x20 { u.append(0x20) }
+            } else {
+                u.append(c)
+            }
+        }
+        if u.first == 0x20 { u.removeFirst() }
+        if u.last == 0x20 { u.removeLast() }
+        var cut = Array(u.prefix(quoteLength))
+        // slice(0, 40) can end on the first half of a surrogate pair, which a Swift string cannot hold. Dropping it
+        // keeps the quote a prefix of the script's, which is how reader.js matches a quote (indexOf(...) === 0).
+        if let l = cut.last, UTF16.isLeadSurrogate(l) { cut.removeLast() }
+        return String(decoding: cut, as: UTF16.self)
     }
 }
 

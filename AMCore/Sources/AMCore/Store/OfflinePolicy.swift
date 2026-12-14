@@ -68,7 +68,9 @@ public enum OfflinePolicy {
         var total = 0
         for (id, o) in ledger.opened.sorted(by: { $0.value.at > $1.value.at }) {
             guard !withdrawn.contains(id), let p = shown.first(where: { $0.id == id }) else { forget.insert(id); continue }
-            total += o.bytes
+            // A damaged index can give a negative or huge size: a negative one must not make room under the cap,
+            // and a huge one must not overflow.
+            total = sum(total, o.bytes)
             if total > FetchPolicy.openedCap { forget.insert(id); continue }
             addPage(p, .opened)
         }
@@ -83,12 +85,17 @@ public enum OfflinePolicy {
 
         // Retain by hash: the index's hash where given, else the hash the ledger kept it under.
         var keepHashes = Set<String>()
-        var seen = Set<String>()
         var retain: [Want] = []
+        var at: [String: Int] = [:]
         for w in wants {
             let key = SiteURL.key(w.url)
-            guard !seen.contains(key) else { continue }
-            seen.insert(key)
+            if let i = at[key] {
+                // A page opened earlier that is also in a Keep set is fetched ahead like any kept page (say the site
+                // has since published a newer copy): opened pages alone are left to the reader, kept ones are not.
+                if retain[i].reason == .opened && w.reason != .opened { retain[i].reason = w.reason }
+                continue
+            }
+            at[key] = retain.count
             retain.append(w)
             if let h = w.hash { keepHashes.insert(h) }
             if let h = ledger.files[key] { keepHashes.insert(h) }
@@ -137,11 +144,19 @@ public enum OfflinePolicy {
             var total = 0
             for p in pages {
                 guard let b = p.bytes else { return nil }
-                total += b + p.files.reduce(0) { $0 + ($1.bytes ?? 0) }
+                total = sum(total, b)
+                for f in p.files { total = sum(total, f.bytes ?? 0) }
             }
             return total
         case .galleryPictures:
             return nil
         }
+    }
+
+    /// A running total of sizes from the index: a negative size counts as 0, and the total stops at Int.max
+    /// instead of overflowing (a damaged index can give "bytes": -5 or "9223372036854775807").
+    static func sum(_ total: Int, _ bytes: Int) -> Int {
+        let (s, overflow) = max(0, total).addingReportingOverflow(max(0, bytes))
+        return overflow ? Int.max : s
     }
 }

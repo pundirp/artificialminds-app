@@ -4,18 +4,33 @@ import Foundation
 /// script), as the mock's round 9 form copies them, word for word.
 public enum MessageCheck {
     /// nil when the address will do; otherwise the line to show under the field.
+    ///
+    /// Worked in UTF-16 units, as the website's script does: its trim() and \s, its /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/,
+    /// its ".." test and its length limits (254 in all, 64 before the @) all see UTF-16 units, so an "@" or "." followed
+    /// by a combining mark still counts, and an emoji counts as two.
     public static func email(_ raw: String) -> String? {
-        let v = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let v = jsTrim(Array(raw.utf16))
         if v.isEmpty { return "Enter an email address, so Pundir can reply." }
-        let parts = v.split(separator: "@", omittingEmptySubsequences: false)
-        var ok = v.count <= 254 && parts.count == 2 && !v.contains("..") && parts[0].count <= 64 && !parts[0].isEmpty
-        ok = ok && !v.contains(where: { $0.isWhitespace })
-        if ok {
+        let at: UInt16 = 0x40, dot: UInt16 = 0x2E
+        var ok = v.count <= 254 && !v.contains(where: jsSpace.contains)
+        if ok, let i = v.firstIndex(of: at), i > 0, i <= 64, !v[(i + 1)...].contains(at) {
             // the domain: at least two dot-separated labels, none empty
-            let labels = parts[1].split(separator: ".", omittingEmptySubsequences: false)
+            let labels = v[(i + 1)...].split(separator: dot, omittingEmptySubsequences: false)
             ok = labels.count >= 2 && labels.allSatisfy { !$0.isEmpty }
+        } else {
+            ok = false
         }
+        ok = ok && !zip(v, v.dropFirst()).contains { $0 == dot && $1 == dot }
         return ok ? nil : "This does not look like an email address. An example: name@example.com"
+    }
+
+    /// JavaScript's \s and String.prototype.trim(): its WhiteSpace and LineTerminator code units.
+    static let jsSpace: Set<UInt16> = Set([0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0xA0, 0x1680, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF]
+                                          + (0x2000...0x200A).map { UInt16($0) })
+
+    static func jsTrim(_ u: [UInt16]) -> [UInt16] {
+        guard let a = u.firstIndex(where: { !jsSpace.contains($0) }), let b = u.lastIndex(where: { !jsSpace.contains($0) }) else { return [] }
+        return Array(u[a...b])
     }
 
     public struct Phone: Equatable, Sendable {

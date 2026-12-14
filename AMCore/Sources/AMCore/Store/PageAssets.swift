@@ -7,18 +7,20 @@ import Foundation
 public enum PageAssets {
     public static func fromHTML(_ html: String, page: URL) -> [URL] {
         var out: [String] = []
+        let tags = tags(in: html)
         // Attributes that hold one address.
         for attr in ["src", "poster", "data-full", "data-layers"] {
-            out += values(of: attr, in: html, tagFilter: attr == "src" ? ["img", "script", "source", "video", "audio"] : nil)
+            out += values(of: attr, in: tags, tagFilter: attr == "src" ? ["img", "script", "source", "video", "audio"] : nil)
         }
-        // srcset: every candidate.
-        for set in values(of: "srcset", in: html, tagFilter: nil) {
+        // srcset: every candidate. Any white space separates a candidate's address from its size; isWhitespace also
+        // covers a CR LF line break, which Swift reads as one Character ("\r\n" != "\n").
+        for set in values(of: "srcset", in: tags, tagFilter: nil) {
             for cand in set.split(separator: ",") {
-                if let u = cand.split(whereSeparator: { $0 == " " || $0 == "\n" || $0 == "\t" }).first { out.append(String(u)) }
+                if let u = cand.split(whereSeparator: { $0.isWhitespace }).first { out.append(String(u)) }
             }
         }
         // Style sheets (not icons, canonical or licence links).
-        for tag in matches(#"<link\b[^>]*>"#, in: html) where tag.lowercased().contains("stylesheet") {
+        for tag in tags where tagName(tag) == "link" && tag.lowercased().contains("stylesheet") {
             if let h = attribute("href", in: tag) { out.append(h) }
         }
         out += fromCSSText(html)
@@ -48,13 +50,20 @@ public enum PageAssets {
         return urls
     }
 
-    static func values(of attr: String, in html: String, tagFilter: [String]?) -> [String] {
+    /// Every start tag, whole. A quoted attribute value is read as one piece, so a ">" inside it (alt="a -> b")
+    /// does not end the tag. Possessive quantifiers keep a tag with a stray quote from backtracking at length.
+    static func tags(in html: String) -> [String] {
+        matches(#"<[a-zA-Z](?:[^>"']++|"[^"]*+"|'[^']*+')*+>"#, in: html)
+    }
+
+    static func tagName(_ tag: String) -> String {
+        tag.dropFirst().prefix { $0.isLetter || $0.isNumber || $0 == "-" }.lowercased()
+    }
+
+    static func values(of attr: String, in tags: [String], tagFilter: [String]?) -> [String] {
         var out: [String] = []
-        for tag in matches(#"<[a-zA-Z][^>]*\b"# + attr + #"\s*=\s*("[^"]*"|'[^']*')[^>]*>"#, in: html) {
-            if let f = tagFilter {
-                let name = tag.dropFirst().prefix { $0.isLetter }.lowercased()
-                if !f.contains(name) { continue }
-            }
+        for tag in tags {
+            if let f = tagFilter, !f.contains(tagName(tag)) { continue }
             if let v = attribute(attr, in: tag) { out.append(v) }
         }
         return out

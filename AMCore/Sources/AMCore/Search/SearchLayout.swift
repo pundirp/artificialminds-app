@@ -58,7 +58,8 @@ public enum SearchLayout {
         }
         var to = min(s.count, from + snip)
         if to < s.count {
-            if let sp = s[..<to].lastIndex(of: " "), sp > first.end { to = sp }
+            // lastIndexOf(' ', to) also looks at position `to` itself, so a space right at the limit keeps the last word.
+            if let sp = s[...to].lastIndex(of: " "), sp > first.end { to = sp }
             post = "\u{2026}"
         }
         let body = String(String.UnicodeScalarView(s[from..<to]))

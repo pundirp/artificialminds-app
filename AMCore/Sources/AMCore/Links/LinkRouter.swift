@@ -59,7 +59,9 @@ public struct LinkRouter: Sendable {
 
         // The page already open: a place on it, or (no fragment, or "#") nothing at all, never a second copy of it
         // (review R-16: page 7's href="#" link).
-        if let current, SiteURL.key(current.url) == key {
+        // An old address of the open page (its `was`, or a listed move that leads to it) is the same page.
+        if let current, SiteURL.key(current.url) == key || current.was.contains(where: { SiteURL.key($0) == key })
+            || piece(forKey: key)?.id == current.id {
             return .samePage(fragment: fragment ?? "")
         }
         // The site's "not found" page is in its search index; it has nothing to read, so it goes Home (review R-24).
@@ -68,14 +70,17 @@ public struct LinkRouter: Sendable {
             // ?q= (older addresses) or #q= (the website's form since sitting 8).
             // Both are form-encoded: "+" is a space and a literal plus arrives as %2B, so "+" is turned into a
             // space before the percent escapes are decoded (a broken escape keeps the words as sent).
-            var q = URLComponents(url: web, resolvingAgainstBaseURL: true)?.percentEncodedQueryItems?
-                .first { $0.name == "q" }?.value.map { raw in
-                    let spaced = raw.replacingOccurrences(of: "+", with: " ")
-                    return spaced.removingPercentEncoding ?? spaced
-                }
-            if q == nil, let f = fragment, f.hasPrefix("q=") {
-                q = String(f.dropFirst(2)).replacingOccurrences(of: "+", with: " ").removingPercentEncoding
+            // Read as site-map/search.js reads them: #q= wins over ?q= (an old ?q= address that already carries
+            // #q= keeps the #q= words), and the #q= words end at the first "&", as in a query string.
+            func words(_ raw: Substring) -> String {
+                let spaced = raw.replacingOccurrences(of: "+", with: " ")
+                return spaced.removingPercentEncoding ?? spaced
             }
+            if let f = fragment, f.hasPrefix("q=") {
+                return .search(query: words(f.dropFirst(2).prefix { $0 != "&" }))
+            }
+            let q = URLComponents(url: web, resolvingAgainstBaseURL: true)?.percentEncodedQueryItems?
+                .first { $0.name == "q" }?.value.map { words(Substring($0)) }
             return .search(query: q)
         }
 
@@ -112,16 +117,22 @@ public struct LinkRouter: Sendable {
 
     /// A piece by its address, its old addresses (`was`) or the site's list of moves.
     public func piece(forKey key: String) -> Piece? {
-        if let p = index.pieces.first(where: { SiteURL.key($0.url) == key }) { return p }
-        if let p = index.pieces.first(where: { $0.was.contains { SiteURL.key($0) == key } }) { return p }
+        if let p = pieceAt(key) { return p }
         var seen = Set<String>()
         var k = key
         while let m = index.moved.first(where: { SiteURL.key($0.old) == k }), !seen.contains(k) {
             seen.insert(k)
             k = SiteURL.key(m.new)
-            if let p = index.pieces.first(where: { SiteURL.key($0.url) == k }) { return p }
+            // A chain of moves may end at a piece's old address (`was`) as well as at its address.
+            if let p = pieceAt(k) { return p }
         }
         return nil
+    }
+
+    /// A piece whose address, or else one of whose old addresses, has this key.
+    func pieceAt(_ key: String) -> Piece? {
+        if let p = index.pieces.first(where: { SiteURL.key($0.url) == key }) { return p }
+        return index.pieces.first(where: { $0.was.contains { SiteURL.key($0) == key } })
     }
 
     var galleryPageKey: String? {
