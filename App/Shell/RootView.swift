@@ -3,7 +3,8 @@ import AMCore
 
 /// The four tabs (Home, Latest, Gallery, Experiments), Settings and Search in the top bar, and the
 /// reader, the picture viewer and an experiment over them. Under 1000 points a tab bar; from 1000
-/// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8).
+/// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8). On the Mac the menu bar moves
+/// between the tabs and opens Search and Settings too, through the model's own routes (App/Mac/MacCommands.swift).
 struct RootView: View {
     @Environment(AppModel.self) private var model
 
@@ -95,9 +96,18 @@ struct AppTabLabel: View {
         // The selected tab's drawing is a template, so the bar tints it in the one red (and the sidebar draws it white on
         // its red row); the others are drawn in ink, not tinted, so the sidebar no longer shows four red icons (B-11).
         Label { Text(title) } icon: {
-            Image(uiImage: selected ? InkIcon.uiImage(icon + "-current", size: 28) : InkIcon.uiImage(icon, size: 28, colour: UIColor(Theme.ink)))
+            Image(uiImage: selected ? InkIcon.uiImage(icon + "-current", size: Self.size) : InkIcon.uiImage(icon, size: Self.size, colour: UIColor(Theme.ink)))
         }
     }
+
+    /// UIKit draws the image at its own size. On the Mac the sidebar's rows are the Mac's (about 28 points tall, their
+    /// symbols about 18), so the drawing is smaller there; the iPhone's and iPad's bar keep 28.
+    /// UNCHECKED (Mac): 20 is a judgement from the Mac's sidebar, not measured in a build; compare with Finder's sidebar.
+#if targetEnvironment(macCatalyst)
+    static let size: CGFloat = 20
+#else
+    static let size: CGFloat = 28
+#endif
 }
 
 /// One tab's screen: the app's top bar (Settings at the left, the title, Search at the right) and
@@ -146,7 +156,11 @@ struct TabScreen<Content: View>: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { model.showSearch = true } label: { InkIcon("am-search", size: 26) }
                         .accessibilityLabel(Words.search)
+                        // On the Mac, Command-F is the Edit menu's Search (App/Mac/MacCommands.swift): one menu item,
+                        // not also four bar buttons (one per tab) with the same key.
+#if !targetEnvironment(macCatalyst)
                         .keyboardShortcut("f", modifiers: .command)   // B-19: Command-F opens search
+#endif
                 }
                 .sharedBackgroundVisibility(.hidden)
             }

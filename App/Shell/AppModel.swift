@@ -454,6 +454,59 @@ final class AppModel {
         }
     }
 
+    // MARK: Menus and shortcuts (the Mac's menu bar, MacCommands): the same routes as a tap
+
+    /// The tabs are up (not the first launch's name or its "needs a connection" screen).
+    var isReady: Bool { launch == .ready }
+
+    /// Search, as the bar's Search button opens it (the query kept): from over the reader, a picture or Settings, that
+    /// screen goes first, as `go(.search)` does for a link.
+    func openSearch() {
+        guard !showSearch else { return }
+        presentSheet { self.showSearch = true }
+    }
+
+    /// Settings, as the bar's Settings button opens it, from wherever the reader is (as `openSearch`).
+    func openSettings() {
+        guard !showSettings else { return }
+        presentSheet { self.showSettings = true }
+    }
+
+    /// One presentation at a time from the root (review R-02): the other sheet or the covers go first.
+    private func presentSheet(_ show: @escaping @MainActor () -> Void) {
+        if showSearch || showSettings {
+            showSearch = false; showSettings = false
+            later(show)
+        } else if coverUp {
+            readerReturn = .none
+            closeCovers()
+            later(show)
+        } else {
+            show()
+        }
+    }
+
+    /// Send a message, as Settings' row does it (Provisional.messageRoute): the About page's form outside the app, or
+    /// Settings, where the app's own form is.
+    func sendMessage() {
+        switch Provisional.messageRoute {
+        case .safari: UIApplication.shared.open(Provisional.messageFormURL)
+        case .inApp: openSettings()
+        }
+    }
+
+    /// The privacy policy, opened in the reader (as Settings and the message form open it).
+    static let privacyURL = URL(string: "https://artificial-minds.org/privacy/privacy.html")!
+
+    /// The Aa step moved by `steps` twentieths, kept from 1.0 to 2.0 as Settings and the reader keep it. Rounded to the
+    /// twentieth, so repeated steps never drift off the grid.
+    func stepText(_ steps: Int) {
+        textStep = min(2.0, max(1.0, ((textStep * 20).rounded() + Double(steps)) / 20))
+    }
+    func resetTextStep() { textStep = 1.0 }
+    var canMakeTextLarger: Bool { textStep < 2.0 - 0.001 }
+    var canMakeTextSmaller: Bool { textStep > 1.0 + 0.001 }
+
     func piece(_ id: String) -> Piece? { index?.pieces.first { $0.id == id } }
 
     func isKept(_ piece: Piece) async -> Bool {
@@ -472,7 +525,29 @@ final class AppModel {
     }
 }
 
-enum AppTab: String, Hashable, CaseIterable { case home, latest, gallery, experiments }
+enum AppTab: String, Hashable, CaseIterable {
+    case home, latest, gallery, experiments
+
+    /// The tab's name, as the tab bar shows it.
+    var title: String {
+        switch self {
+        case .home: Words.Tab.home
+        case .latest: Words.Tab.latest
+        case .gallery: Words.Tab.gallery
+        case .experiments: Words.Tab.experiments
+        }
+    }
+
+    /// The route that shows the tab (closing the reader, a picture or a sheet first).
+    var route: Route {
+        switch self {
+        case .home: .home
+        case .latest: .latest
+        case .gallery: .gallery
+        case .experiments: .experiments
+        }
+    }
+}
 
 struct ReaderTarget: Hashable {
     var pieceID: String?
