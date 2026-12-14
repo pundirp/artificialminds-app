@@ -17,10 +17,10 @@ struct ReaderStack: View {
         }
         // An experiment or picture opened from a link in the page shows over the reader; Close returns to the essay
         // (review R-02).
-        .fullScreenCover(item: $model.readerExperiment) { t in
+        .fullScreenCover(item: $model.readerExperiment, onDismiss: { model.dismissed(.readerExperiment) }) { t in
             ExperimentScreen(pieceID: t.pieceID).environment(model)
         }
-        .fullScreenCover(item: $model.readerPicture) { t in
+        .fullScreenCover(item: $model.readerPicture, onDismiss: { model.dismissed(.readerPicture) }) { t in
             PictureViewer(startID: t.pictureID).environment(model)
         }
     }

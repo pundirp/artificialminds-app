@@ -34,21 +34,22 @@ struct RootView: View {
                     .accessibilityIdentifier("app-trace")
             }
         }
-        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } })) {
+        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } }),
+                         onDismiss: { model.dismissed(.reader) }) {
             ReaderStack().environment(model)
         }
-        .fullScreenCover(item: $model.presentedExperiment) { target in
+        .fullScreenCover(item: $model.presentedExperiment, onDismiss: { model.dismissed(.experiment) }) { target in
             ExperimentScreen(pieceID: target.pieceID).environment(model)
         }
-        .fullScreenCover(item: $model.presentedPicture) { target in
+        .fullScreenCover(item: $model.presentedPicture, onDismiss: { model.dismissed(.picture) }) { target in
             PictureViewer(startID: target.pictureID).environment(model)
         }
-        .sheet(isPresented: $model.showSearch) {
+        .sheet(isPresented: $model.showSearch, onDismiss: { model.dismissed(.search) }) {
             SearchView().environment(model)
                 // iPad: a full page, as the mock's search, not a small form sheet over the keyboard (sitting 8).
                 .presentationSizing(.page)
         }
-        .sheet(isPresented: $model.showSettings) {
+        .sheet(isPresented: $model.showSettings, onDismiss: { model.dismissed(.settings) }) {
             SettingsView().environment(model)
         }
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
@@ -170,7 +171,7 @@ struct FirstLaunchView: View {
             Text(Words.appName).font(Theme.serif(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
             if needsConnection {
                 Text(Words.firstVisitNeedsConnection).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                Button(Words.tryAgain) { Task { await model.start() } }.buttonStyle(PillButtonStyle())
+                Button(Words.tryAgain) { Task { await model.retryFirstVisit() } }.buttonStyle(PillButtonStyle())
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
