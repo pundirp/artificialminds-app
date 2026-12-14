@@ -1,0 +1,82 @@
+import XCTest
+
+/// What every test file needs to know about the device it runs on: its name for the screenshots, whether it is the
+/// Mac, the tab buttons and the picture of the screen. On the iPhone, the iPad and the Duo each returns what the files
+/// did before (December 2026, the Mac app).
+enum TestDevice {
+    /// "iphone", "ipad", "duo" or "mac": CI says which (TEST_RUNNER_AM_DEVICE, which reaches the tests as AM_DEVICE);
+    /// otherwise the Mac by its build, the others by the idiom.
+    static var name: String {
+        if let d = ProcessInfo.processInfo.environment["AM_DEVICE"], !d.isEmpty { return d }
+        #if targetEnvironment(macCatalyst)
+        return "mac"
+        #else
+        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
+        #endif
+    }
+
+    /// The Mac app (Mac Catalyst). Known when the tests are built, so it does not hang on the runner's own idiom.
+    static var isMac: Bool {
+        #if targetEnvironment(macCatalyst)
+        return true
+        #else
+        return false
+        #endif
+    }
+
+    /// The iPad, and never the Mac (whose test runner may report the pad idiom). Tests that want the large screen say
+    /// for themselves whether the Mac follows the iPad.
+    static var isPad: Bool { !isMac && UIDevice.current.userInterfaceIdiom == .pad }
+
+    /// A tab's button. On the iPad (iOS 27) the floating tab bar exposes each tab twice, as a cell and as a button, so
+    /// the query takes the first match (sitting 2, CI run 1). On the Mac the tab view stands as a sidebar, whose tabs
+    /// may be cells, outline rows or radio buttons rather than buttons, so any of those with the tab's name will do.
+    static func tab(_ name: String, in app: XCUIApplication) -> XCUIElement {
+        #if targetEnvironment(macCatalyst)
+        // UNCHECKED (Mac): which element type the Catalyst sidebar gives its rows.
+        let kinds: [UInt] = [XCUIElement.ElementType.button, .cell, .outlineRow, .radioButton].map(\.rawValue)
+        return app.descendants(matching: .any)
+            .matching(NSPredicate(format: "elementType IN %@ AND (label == %@ OR title == %@)", kinds, name, name))
+            .firstMatch
+        #else
+        let inBar = app.tabBars.buttons[name]
+        return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
+        #endif
+    }
+
+    /// The picture for a shot: the whole screen on the iPhone, the iPad and the Duo; on the Mac the app's window, not
+    /// the desktop around it (`screen: true` takes the whole screen there too, for another app such as Safari).
+    static func screenshot(_ app: XCUIApplication, screen: Bool = false) -> XCUIScreenshot {
+        #if targetEnvironment(macCatalyst)
+        let window = app.windows.firstMatch
+        if !screen && window.exists { return window.screenshot() }
+        #endif
+        return XCUIScreen.main.screenshot()
+    }
+
+    /// An alert. On the Mac, UIKit's alert may stand as a sheet or a dialog on the window rather than an alert.
+    static func alert(in app: XCUIApplication) -> XCUIElement {
+        #if targetEnvironment(macCatalyst)
+        // UNCHECKED (Mac): which element type a Catalyst alert takes.
+        let kinds: [UInt] = [XCUIElement.ElementType.alert, .sheet, .dialog].map(\.rawValue)
+        return app.descendants(matching: .any).matching(NSPredicate(format: "elementType IN %@", kinds)).firstMatch
+        #else
+        return app.alerts.firstMatch
+        #endif
+    }
+
+    /// The share sheet. On the iPhone and the iPad, the system's activity view (or its Close button); on the Mac the
+    /// share menu Catalyst shows instead, or a popover.
+    static func shareSheetShown(in app: XCUIApplication, timeout: TimeInterval = 5) -> Bool {
+        #if targetEnvironment(macCatalyst)
+        // UNCHECKED (Mac): Catalyst's share picker is a menu of services; the activity view may come as a popover.
+        let kinds: [UInt] = [XCUIElement.ElementType.menu, .popover, .sheet].map(\.rawValue)
+        let picker = app.descendants(matching: .any).matching(NSPredicate(format: "elementType IN %@", kinds)).firstMatch
+        return picker.waitForExistence(timeout: timeout) || app.otherElements["ActivityListView"].firstMatch.exists
+        #else
+        let sheet = app.otherElements["ActivityListView"].firstMatch
+        let close = app.buttons["Close"].firstMatch
+        return sheet.waitForExistence(timeout: timeout) || close.waitForExistence(timeout: 1)
+        #endif
+    }
+}

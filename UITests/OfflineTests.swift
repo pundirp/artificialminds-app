@@ -13,22 +13,16 @@ final class OfflineTests: XCTestCase {
         app.launchArguments += ["-uiTesting"]
     }
 
-    private var device: String {
-        if let d = ProcessInfo.processInfo.environment["AM_DEVICE"], !d.isEmpty { return d }
-        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
-    }
+    private var device: String { TestDevice.name }
 
     private func shot(_ name: String) {
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        let a = XCTAttachment(screenshot: TestDevice.screenshot(app))
         a.name = "\(device)-\(name)"
         a.lifetime = .keepAlways
         add(a)
     }
 
-    private func tab(_ name: String) -> XCUIElement {
-        let inBar = app.tabBars.buttons[name]
-        return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
-    }
+    private func tab(_ name: String) -> XCUIElement { TestDevice.tab(name, in: app) }
 
     func test1KeepEverything() {
         app.launch()
