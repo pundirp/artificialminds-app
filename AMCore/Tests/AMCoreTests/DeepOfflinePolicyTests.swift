@@ -232,12 +232,13 @@ final class DeepOfflinePolicyTests: XCTestCase {
     /// That must not let the opened pages go over the 50 MB cap: what is kept is still at most 50 MB of real pages.
     func testANegativeSizeDoesNotLiftTheOpenedCap() throws {
         let i = try IndexDecoder.decode(Fixture.appJSON { top in Fixture.piece(&top, "5") { $0["bytes"] = -40_000_000 } })
-        XCTAssertEqual(i.pieces.first { $0.id == "5" }?.bytes, -40_000_000, "the index gives a negative size")
+        // The decoder now reads a negative size as missing, but a ledger saved by an older version can still hold one,
+        // so the opened page's size is set to -40 MB directly below.
         let t = Date(timeIntervalSince1970: 1_800_000_000)
         var l = Ledger()
         // As the app's markOpened does: the piece's bytes from the index.
         for (k, id) in ["4", "5", "6a", "7"].enumerated() {
-            let bytes = id == "5" ? (i.pieces.first { $0.id == "5" }!.bytes ?? 0) : 30_000_000
+            let bytes = id == "5" ? -40_000_000 : 30_000_000
             l.opened[id] = .init(at: t.addingTimeInterval(Double(-k * 60)), bytes: bytes)
         }
         let plan = OfflinePolicy.plan(index: i, ledger: l, stored: [])
