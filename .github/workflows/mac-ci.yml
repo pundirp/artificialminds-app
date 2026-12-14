@@ -68,13 +68,13 @@ jobs:
         run: |
           set -o pipefail
           # DIAGNOSTIC ROUND (temporary): only the journeys that fail on the Mac, once each, with their element dumps.
-          ONLY="-only-testing:ArtificialMindsUITests/JourneyTests/testSearch -only-testing:ArtificialMindsUITests/JourneyTests/testReader -only-testing:ArtificialMindsUITests/JourneyTests/testContentsJumpFarDown -only-testing:ArtificialMindsUITests/JourneyTests/testLinksBetweenEssayAndExperiments -only-testing:ArtificialMindsUITests/ShellTests/testA20KeepStatesAgree -only-testing:ArtificialMindsUITests/ShellTests/testB06ViewerNoteZoomKeys -only-testing:ArtificialMindsUITests/ShellTests/testB12ListsAndC07"
+          ONLY="-only-testing:ArtificialMindsUITests/MacTests/testM0ClickProbe"
           xcodebuild test-without-building $ONLY \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/mac.xcresult" 2>&1 | tee test.log | grep -E "Test Case .*(failed|skipped)|UITests.*passed|error|Error|Failed|failed to|Unable|crash|Restarting|\*\* TEST" || true
           grep -cE "Test Case .*passed" test.log || true
-          grep -E "AM-SCROLL" test.log | sort | uniq -c | head -20 || true
+          grep -E "AM-SCROLL|AM-PROBE" test.log | sort | uniq -c | head -20 || true
           awk '/AM-DUMP/{n=400} n>0{print; n--}' test.log | head -6000 || true
           # Why a run fails is often outside any one test (a runner that never launched): keep the result's own summary.
           xcrun xcresulttool get test-results summary --path "$RESULTS/mac.xcresult" 2>&1 | head -120 || true
