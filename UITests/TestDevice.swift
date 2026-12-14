@@ -180,22 +180,37 @@ extension XCUIElement {
     }
 
     #if targetEnvironment(macCatalyst)
+    /// A turn of the mouse wheel over the element's middle. It goes through a coordinate, which needs no hit point:
+    /// run 49355437640 found no hit point for the reader's web view, and a wheel sent to the window left Latest's
+    /// list where it was. For the whole app it turns over the middle of the first scroll view, else the window's.
     private func macScroll(towardEnd: Bool, velocity: XCUIGestureVelocity) {
-        let target: XCUIElement = (self as? XCUIApplication)?.windows.firstMatch ?? self
-        // A wheel turned toward the user (negative) shows what is further down, as on macOS without natural scrolling.
-        // UNCHECKED (Mac): the sign under XCTest's synthesized events; the first run's screenshots tell.
+        var area: XCUIElement = self
+        if let app = self as? XCUIApplication {
+            let list = app.scrollViews.firstMatch
+            area = list.exists ? list : app.windows.firstMatch
+        }
+        // A wheel turned toward the user (negative) shows what is further down.
         let amount: CGFloat = velocity.rawValue >= XCUIGestureVelocity.fast.rawValue ? 900 : 300
         let dy = towardEnd ? -amount : amount
         let sel = NSSelectorFromString("scrollByDeltaX:deltaY:")
-        print("AM-SCROLL by wheel: \(target.responds(to: sel)), dy \(dy), target exists \(target.exists)")
-        if target.responds(to: sel), let m = target.method(for: sel) {
+        let middle = area.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        // Whether the list moved, read from its first text (not inside a web page, whose texts are slow to query).
+        let watch = area.elementType != .webView
+        let marker = area.staticTexts.firstMatch
+        let before = watch && marker.exists ? marker.frame.minY : .nan
+        if middle.responds(to: sel), let m = middle.method(for: sel) {
             typealias Scroll = @convention(c) (AnyObject, Selector, CGFloat, CGFloat) -> Void
-            unsafeBitCast(m, to: Scroll.self)(target, sel, 0, dy)
+            unsafeBitCast(m, to: Scroll.self)(middle, sel, 0, dy)
+        } else if area.responds(to: sel), let m = area.method(for: sel) {
+            typealias Scroll = @convention(c) (AnyObject, Selector, CGFloat, CGFloat) -> Void
+            unsafeBitCast(m, to: Scroll.self)(area, sel, 0, dy)
         } else if towardEnd {
-            target.swipeUp(velocity: velocity)
+            middle.press(forDuration: 0.05, thenDragTo: area.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)))
         } else {
-            target.swipeDown(velocity: velocity)
+            middle.press(forDuration: 0.05, thenDragTo: area.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)))
         }
+        let after = watch && marker.exists ? marker.frame.minY : .nan
+        print("AM-SCROLL coordinate \(middle.responds(to: sel)), dy \(dy), area \(area.elementType.rawValue), moved \(before) -> \(after)")
     }
     #endif
 }
