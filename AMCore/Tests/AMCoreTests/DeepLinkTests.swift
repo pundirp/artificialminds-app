@@ -364,7 +364,9 @@ final class DeepLinkFuzzTests: XCTestCase {
             let cur = r.pick(index.pieces)
             let b = router.route(u, current: cur)
             if case .samePage = b {
-                if !own || SiteURL.key(cur.url) != SiteURL.key(u) { problem(s, "samePage on \(cur.id)") }
+                // The open piece under any of its addresses, old ones included (R-16: never a second copy).
+                let isCur = SiteURL.key(cur.url) == SiteURL.key(u) || router.piece(forKey: SiteURL.key(u))?.id == cur.id
+                if !own || !isCur { problem(s, "samePage on \(cur.id)") }
             } else if own && SiteURL.key(cur.url) == SiteURL.key(u) {
                 problem(s, "the open page \(cur.id) gave \(b)")
             } else if b != a { problem(s, "on \(cur.id) gave \(b) not \(a)") }

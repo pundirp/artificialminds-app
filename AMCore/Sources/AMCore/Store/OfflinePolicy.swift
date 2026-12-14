@@ -58,7 +58,7 @@ public enum OfflinePolicy {
             if let t = p.text { add(t.url, t.hash, t.bytes, .always) }
         }
         if let g = index.gallery, let d = g.data { add(d, nil, nil, .always) }
-        for pic in index.pictures where pic.retired == nil { add(pic.smallFile, nil, nil, .always) }
+        for pic in index.pictures where TodaysPicture.isShown(pic, in: index) { add(pic.smallFile, nil, nil, .always) }
 
         // The three newest essays.
         for p in newest(index) { addPage(p, .newest) }
@@ -80,7 +80,7 @@ public enum OfflinePolicy {
             for p in shown where p.kind == .essay || p.kind == .experiment { addPage(p, .kept) }
         }
         if ledger.keep.contains(.galleryPictures) {
-            for pic in index.pictures where pic.retired == nil { add(pic.file, nil, nil, .kept) }
+            for pic in index.pictures where TodaysPicture.isShown(pic, in: index) { add(pic.file, nil, nil, .kept) }
         }
 
         // Retain by hash: the index's hash where given, else the hash the ledger kept it under.
