@@ -59,13 +59,13 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
     /// Files the bundled pages load that Pages/ does not carry yet: the SVG pictures of live-site-1, which the page
     /// bundler (tools/bundle-pages.py, not in this repo) has to add. Once it does, they drop out of `missing` and
     /// this list only allows them.
-    static let liveOnly: Set<String> = [
+    static let liveOnly: Set<String> = Set([
         "A-Salon-of-Witnesses/img/99e946c2f758cada.webp",
         "A-Salon-of-Witnesses/img/da4ec9912bb67ea3.webp",
         "can-artificial-minds-feel/room-base.jpg",
         "can-artificial-minds-feel/room-top-row.jpg",
         "can-artificial-minds-feel/sketch-04-stitched-movie.webp",
-    ].union(["arm-red", "arm", "cam", "dog-big", "dog-small", "dog", "earth-red", "earth", "eye", "fold-red", "ink-photo",
+    ]).union(["arm-red", "arm", "cam", "dog-big", "dog-small", "dog", "earth-red", "earth", "eye", "fold-red", "ink-photo",
              "ink-red", "noise-red", "noise", "run-0", "run-1", "run-2", "run-3", "scan", "scene-noisy", "scene", "scroll",
              "step-0", "step-1", "step-2", "step-3", "step-4"].map { "folding-a-protein-folding-a-shirt/folding-art/fig-\($0).webp" })
 
@@ -103,7 +103,9 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
                 }
             }
         }
-        print("DEEP bundled pages: \(pages) pages, \(found.count) files found, \(Self.liveOnly.subtracting(found.map { SiteURL.relativePath(URL(string: $0)!) }).count) listed live-only files no longer found")
+        let foundPaths: Set<String> = Set(found.compactMap { URL(string: $0) }.map { SiteURL.relativePath($0) })
+        let nowBundled = Self.liveOnly.subtracting(foundPaths).count
+        print("DEEP bundled pages: \(pages) pages, \(found.count) files found; \(nowBundled) listed live-only files not found")
         XCTAssertGreaterThan(pages, 10)
         XCTAssertEqual(missing.sorted(), [], "files PageAssets finds that the bundle lacks and that are not listed live-only (a 404 or a new gap)")
 
