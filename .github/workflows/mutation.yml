@@ -1,0 +1,95 @@
+# Mutation testing of AMCore on Linux, for the tests/hunt-mutation branch only (never main; delete before merging).
+# Each shard builds once, then for each of its mutants: applies it (AMCore/Tests/tools/mutate.py), builds
+# incrementally, runs the mutant file's own test classes, and when they all pass runs every other test but the long
+# search ones. Each result is a line "MUT <status> <id> <seconds>" in the job log:
+#   KILLED (a test failed or crashed), TIMEOUT (a test hung: counted as killed), SURVIVED, BUILD-FAIL.
+name: AMCore mutation (Linux)
+
+on:
+  push:
+    branches: ['tests/hunt-mutation']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mutate:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Python
+        shell: bash
+        run: command -v python3 || (apt-get update -qq && apt-get install -y -qq python3 > /dev/null)
+      - name: Baseline build and tests
+        working-directory: AMCore
+        shell: bash
+        run: |
+          start=$(date +%s)
+          swift build --build-tests 2>&1 | grep -E "error|warning: unre" | head -20
+          echo "baseline build $(( $(date +%s) - start ))s"
+          start=$(date +%s)
+          swift test --skip-build --skip "$(python3 Tests/tools/mutate.py tests Sync/Fetcher.swift | tail -1)" > ../base.txt 2>&1
+          echo "baseline tests exit $? in $(( $(date +%s) - start ))s"; tail -3 ../base.txt
+      - name: Mutants
+        working-directory: AMCore
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 8
+          BUDGET: 10200
+        run: |
+          set +e
+          t0=$(date +%s)
+          python3 Tests/tools/mutate.py selected > ../all.txt
+          echo "mutants in all: $(wc -l < ../all.txt)"
+          : > ../res.txt
+          i=0
+          while read -r id; do
+            i=$((i + 1))
+            [ $(( (i - 1) % SHARDS )) -eq "$SHARD" ] || continue
+            if [ $(( $(date +%s) - t0 )) -gt "$BUDGET" ]; then echo "MUT NOT-RUN $id 0" | tee -a ../res.txt; continue; fi
+            file=$(echo "$id" | cut -d: -f1)
+            start=$(date +%s)
+            cp "Sources/AMCore/$file" ../orig.swift
+            python3 Tests/tools/mutate.py apply "$id"
+            if ! timeout 900 swift build --build-tests > ../build.txt 2>&1; then
+              status=BUILD-FAIL
+            else
+              f1=$(python3 Tests/tools/mutate.py tests "$id" | head -1)
+              f2=$(python3 Tests/tools/mutate.py tests "$id" | tail -1)
+              timeout 300 swift test --skip-build --filter "AMCoreTests\\.($f1)/" > ../t1.txt 2>&1
+              c=$?
+              if [ $c -eq 124 ]; then status=TIMEOUT
+              elif [ $c -ne 0 ]; then status=KILLED
+              else
+                if [[ "$file" == Search/* ]]; then
+                  timeout 900 swift test --skip-build --filter "AMCoreTests\\.($f2)/" --skip "DeepSearchSpeedTests" > ../t2.txt 2>&1
+                else
+                  timeout 600 swift test --skip-build --skip "$f2" > ../t2.txt 2>&1
+                fi
+                c=$?
+                if [ $c -eq 124 ]; then status=TIMEOUT
+                elif [ $c -ne 0 ]; then status=KILLED2
+                else status=SURVIVED; fi
+              fi
+            fi
+            cp ../orig.swift "Sources/AMCore/$file"
+            echo "MUT $status $id $(( $(date +%s) - start ))" | tee -a ../res.txt
+            if [ "$status" = SURVIVED ]; then python3 Tests/tools/mutate.py show "$id" | sed 's/^/    /' | cut -c1-300; fi
+            if [ "$status" = KILLED ] || [ "$status" = KILLED2 ]; then
+              t=../t1.txt; [ "$status" = KILLED2 ] && t=../t2.txt
+              grep -E "error: |Fatal error" "$t" | head -2 | sed 's/^/    by: /' | cut -c1-260
+            fi
+          done < ../all.txt
+          echo "SUMMARY shard $SHARD: $(grep -c ' KILLED' ../res.txt) killed (phase 1 or 2), $(grep -c ' TIMEOUT ' ../res.txt) timeout, $(grep -c ' SURVIVED ' ../res.txt) survived, $(grep -c ' BUILD-FAIL ' ../res.txt) build-fail, $(grep -c ' NOT-RUN ' ../res.txt) not run"
+          grep " SURVIVED " ../res.txt
