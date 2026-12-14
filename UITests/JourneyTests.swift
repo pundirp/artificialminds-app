@@ -11,6 +11,7 @@ final class JourneyTests: XCTestCase {
     var app: XCUIApplication!
 
     override func setUp() {
+        TestDevice.useMacClicks()   // taps are clicks on the Mac (UITests/TestDevice.swift)
         continueAfterFailure = true
         app = XCUIApplication()
         // A first visit every time: Latest shows "New" on the newest piece, Home shows its introduction.

@@ -44,6 +44,31 @@ enum TestDevice {
         #endif
     }
 
+    /// On the Mac, every `tap()` in the tests becomes a mouse click. CI's probe (run 49324760760) showed XCUITest's
+    /// taps reaching nothing in the Mac app (the sidebar, the bar's Search) while `click`, XCTest's Mac click, chose
+    /// Latest and opened Search. The Catalyst headers leave `click` out, so its code is put in place of `tap`'s at run
+    /// time, once, for elements and for coordinates. Nothing on the iPhone, the iPad and the Duo.
+    static func useMacClicks() {
+        #if targetEnvironment(macCatalyst)
+        _ = macClicksInstalled
+        #endif
+    }
+
+    #if targetEnvironment(macCatalyst)
+    private static let macClicksInstalled: Void = {
+        for cls in [XCUIElement.self, XCUICoordinate.self] as [AnyClass] {
+            for (from, to) in [("tap", "click"), ("doubleTap", "doubleClick")] {
+                guard let tap = class_getInstanceMethod(cls, NSSelectorFromString(from)),
+                      let click = class_getInstanceMethod(cls, NSSelectorFromString(to)) else {
+                    print("AM-CLICKS no \(to) on \(cls)")
+                    continue
+                }
+                method_setImplementation(tap, method_getImplementation(click))
+            }
+        }
+    }()
+    #endif
+
     /// Shows a section: a tap on its tab on the iPhone, the iPad and the Duo; on the Mac the Go menu's Command-1 to
     /// Command-4, since CI's clicks on the sidebar did not choose a tab (run 49306228173) while the keys did (M3).
     static func show(_ name: String, in app: XCUIApplication) {

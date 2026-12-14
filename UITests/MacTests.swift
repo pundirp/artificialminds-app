@@ -14,6 +14,7 @@ final class MacTests: XCTestCase {
     ]
 
     override func setUp() {
+        TestDevice.useMacClicks()   // taps are clicks on the Mac (UITests/TestDevice.swift)
         continueAfterFailure = true
         app = XCUIApplication()
         app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES"]
@@ -136,38 +137,6 @@ final class MacTests: XCTestCase {
     }
 
     // MARK: Keys and menus
-
-    /// TEMPORARY probe (December 2026): which kind of click reaches the app on CI's Mac. Run 49306228173 showed taps on
-    /// the sidebar's Latest and on Search doing nothing while the keys worked. Each try prints whether Latest was chosen.
-    func testM0ClickProbe() {
-        launch()
-        sleep(3)
-        let latest = tab("Latest")
-        func chosen() -> String {
-            let title = app.staticTexts.matching(NSPredicate(format: "identifier == 'bar-title'")).firstMatch
-            return "selected \(latest.isSelected), title \(title.exists ? title.label : "-"), hittable \(latest.isHittable), frame \(latest.frame)"
-        }
-        func reset() { app.typeKey("1", modifierFlags: .command); sleep(2) }
-        print("AM-PROBE start: \(chosen())")
-        latest.tap(); sleep(2); print("AM-PROBE tap: \(chosen())"); reset()
-        latest.tap(); sleep(1); latest.tap(); sleep(2); print("AM-PROBE tap twice: \(chosen())"); reset()
-        let sel = NSSelectorFromString("click")
-        print("AM-PROBE responds to click: \(latest.responds(to: sel))")
-        if latest.responds(to: sel) { latest.perform(sel); sleep(2); print("AM-PROBE click: \(chosen())"); reset() }
-        latest.press(forDuration: 0.3); sleep(2); print("AM-PROBE press 0.3: \(chosen())"); reset()
-        latest.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(2); print("AM-PROBE coordinate tap: \(chosen())"); reset()
-        let w = app.windows.firstMatch
-        let f = latest.frame, wf = w.frame
-        w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX - wf.minX, dy: f.midY - wf.minY)).tap(); sleep(2)
-        print("AM-PROBE window offset tap: \(chosen())"); reset()
-        latest.staticTexts.firstMatch.tap(); sleep(2); print("AM-PROBE tap on its text: \(chosen())"); reset()
-        // The bar's Search button.
-        let search = app.buttons["Search"].firstMatch
-        print("AM-PROBE search \(search.exists) \(search.frame) hittable \(search.exists && search.isHittable)")
-        search.tap(); sleep(2); print("AM-PROBE search tap: field \(app.textFields["search-field"].exists)")
-        if !app.textFields["search-field"].exists, search.responds(to: sel) { search.perform(sel); sleep(2); print("AM-PROBE search click: field \(app.textFields["search-field"].exists)") }
-        if !app.textFields["search-field"].exists { search.press(forDuration: 0.3); sleep(2); print("AM-PROBE search press: field \(app.textFields["search-field"].exists)") }
-    }
 
     /// The Go menu (App/Mac and App/Shell, another branch): Command-1 to Command-4 show Home, Latest, Gallery and
     /// Experiments, and the menu's own item does too. Skipped until the menu is there.

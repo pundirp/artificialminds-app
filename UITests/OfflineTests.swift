@@ -8,6 +8,7 @@ final class OfflineTests: XCTestCase {
     var app: XCUIApplication!
 
     override func setUp() {
+        TestDevice.useMacClicks()   // taps are clicks on the Mac (UITests/TestDevice.swift)
         continueAfterFailure = true
         app = XCUIApplication()
         app.launchArguments += ["-uiTesting"]
