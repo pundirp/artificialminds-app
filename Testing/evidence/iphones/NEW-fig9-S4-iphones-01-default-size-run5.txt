@@ -1,0 +1,123 @@
+Run 49517147347 (run 5). NEW-fig9 at the default text size, and S4-iphones-01 at the default size, pass fig9 on both phones.
+
+== Pro Max
+S4I t=21.2 note 0001-testF1_Fig9-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=42.3 note 0002-testF1_Fig9-fig9-row: Four Harry Potter books, taken in at once, Pre-training, the slow outer loop, adjusts the weights a little after every guess.
+S4I t=46.2 fig9-row revealTap at y 342 after 0 drags, frame (66.0, 288.3333333333333, 352.0, 108.66666666666669)
+S4I t=56.6 shot 0003-testF1_Fig9-fig9-landed
+S4I t=99.1 fig9 figure in view true after 40 s, frame (16.0, 206.0, 408.0, 409.0)
+S4I t=100.8 shot 0004-testF1_Fig9-fig9-figure
+S4I t=121.4 shot 0005-testF1_Fig9-fig9-figure-after-sideways-drag
+S4I t=123.9 note 0006-testF1_Fig9-fig9-figure: screen (440.0, 956.0) window (0.0, 0.0, 440.0, 956.0) / image (16.0, 206.0, 408.0, 409.0) whole on screen true / image width / screen width 0.927 / image
+### NOTE 0006-testF1_Fig9-fig9-figure.txt
+screen (440.0, 956.0) window (0.0, 0.0, 440.0, 956.0)
+image (16.0, 206.0, 408.0, 409.0) whole on screen true
+image width / screen width 0.927
+image label: 'A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next word, and the last card is a red question mark. A
+title: 'A slow loop builds a fast one' (16.0, 168.0, 313.0, 26.0)
+caption: 'Figure 9.Pre-training, the slow outer loop, adjusts the weights a little after every guess. In the fast inner loop, our model drafts a third report in the same style as the two in view, and its weights stay as 
+after a sideways drag: image (16.0, 206.0, 408.0, 409.0), screen change 0.0009027777777777777
+######## END fig9
+@@ 0003-testF1_Fig9-fig9-landed.png 1320x2868 | ink% by tenth from the top: 01 00 01 00 00 02 01 00 00 00 | white 70% re
+   [208 038 888x028] Four Harry Potter books, taken in
+   [248 038 185x016] at once
+   [287 037 553x020] Here the model pulls ahead.
+   [569 193 726x018] OW MUCH CAN a model keep in view at
+   [599 192 709x016] once? Our model holds close to 100,000
+   [628 190 726x018] words, about one long novel. The newest
+   [657 037 847x018] chatbots hold about 750,000 words, about eight
+   [686 037 178x014] novels.3,7,8
+   [734 035 881x018] A user can paste the first four Harry Potter books,
+   [763 037 916x016] close to half a million words, into one of the newest
+   [792 037 908x018] chatbots. A person reading eight hours a day would
+   [821 037 842x019] need about four days to get through them.4 The
+   [851 037 887x014] chatbot takes them all in at once. A minute or two
+   [880 037 855x018] later it can answer a question about any page, or
+   [910 036 632x018] write a new scene in the same style.
+   [968 037 800x014] FouR DAYS OF READING, TAKEN IN AT
+@@ 0004-testF1_Fig9-fig9-figure.png 1320x2868 | ink% by tenth from the top: 01 00 00 00 00 00 00 00 02 00 | white 68% re
+   looks like: 0003-testF1_Fig9-fig9-landed.png (11)
+   [125 036 592x018] pre-training builds a fast learner.'
+   [183 035 704x013] A SLOW LOOP BUILDS A FAST ONE
+   [263 446 039x006] next
+   [261 515 044x008] word
+   [317 312 378x008] OUTER LOOP: PRE-TRAINING
+   [335 325 351x011] reads text, guesses each next word,
+   [348 280 441x011] adjusts the weights a little after every guess
+   [378 402 192x008] INNER LOOP
+   [395 381 237x012] in-context learning
+   [495 190 106x010] style guide
+   [495 363 173x010] two good reports
+   [541 526 167x011] the weights stay
+   [554 529 133x011] as they were
+   [594 253 493x011] the weights change slowly, over trillions of words
+   [802 237 636x018] But I do think that anything that's in the
+   [831 238 675x018] weights, it's a hazy recollection of what you
+   [859 238 684x018] read ayear ago. Anything that you give it as
+   [888 238 579x018] a context at test time is directly in the
+   [916 238 268x018] working memory.
+
+== SE
+S4I t=33.6 note 0001-testF1_Fig9-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=58.5 note 0002-testF1_Fig9-fig9-row: Four Harry Potter books, taken in at once, Pre-training, the slow outer loop, adjusts the weights a little after every guess.
+S4I t=62.6 fig9-row revealTap at y 308 after 0 drags, frame (66.0, 242.5, 287.0, 132.0)
+S4I t=73.6 shot 0003-testF1_Fig9-fig9-landed
+S4I t=115.2 fig9 figure in view true after 37 s, frame (16.0, 236.2978515625, 343.0, 344.34375)
+S4I t=116.4 shot 0004-testF1_Fig9-fig9-figure
+S4I t=131.3 shot 0005-testF1_Fig9-fig9-figure-after-sideways-drag
+S4I t=133.4 note 0006-testF1_Fig9-fig9-figure: screen (375.0, 667.0) window (0.0, 0.0, 375.0, 667.0) / image (16.0, 236.2978515625, 343.0, 344.34375) whole on screen true / image width / screen width 
+### NOTE 0006-testF1_Fig9-fig9-figure.txt
+screen (375.0, 667.0) window (0.0, 0.0, 375.0, 667.0)
+image (16.0, 236.2978515625, 343.0, 344.34375) whole on screen true
+image width / screen width 0.915
+image label: 'A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next word, and the last card is a red question mark. A
+title: 'A slow loop builds a fast one' (16.0, 199.2607421875, 304.0, 25.025390625)
+caption: 'Figure 9.Pre-training, the slow outer loop, adjusts the weights a little after every guess. In the fast inner loop, our model drafts a third report in the same style as the two in view, and its weights stay as 
+after a sideways drag: image (16.0, 236.2978515625, 343.0, 344.34375), screen change 0.0
+######## END fig9
+@@ 0003-testF1_Fig9-fig9-landed.png 750x1334 | ink% by tenth from the top: 02 00 03 01 00 00 00 05 02 00 | white 73% red
+   [186 044 551x022] 3 ' IN A CONVERSATION
+   [233 045 745x038] Four Harry Potter books,
+   [281 044 474x029] taken in at once
+   [342 044 630x029] Here the model pulls ahead.
+   [434 080 200x017] A CHILD
+   [474 082 870x020] Holds about four things in mind at once. Needs days
+   [505 082 644x020] to read a long book, and keeps the gist.
+   [558 082 285x018] OuR MODEL
+   [598 082 833x020] Holds about a whole novel in its working memory,
+   [629 082 813x020] and the newest chatbots hold about eight. Uses a
+   [661 082 450x020] new example straight away.
+   [735 221 671x026] OW MUCH CAN a model keep in
+   [775 218 622x020] view at once? Our model holds
+   [817 220 689x023] close to 100,000 words, about one
+   [857 044 878x026] long novel. The newest chatbots hold about
+   [898 045 702x026] 750,000 words, about eight novels.
+   [898 754 058x013] 3,7,8
+   [964 041 862x026] A user can paste the first four Harry Potter
+@@ 0004-testF1_Fig9-fig9-figure.png 750x1334 | ink% by tenth from the top: 02 00 00 00 01 00 00 00 00 00 | white 66% red
+   looks like: 0003-testF1_Fig9-fig9-landed.png (12)
+   [123 045 768x026] spotting patterns in whatever text it is
+   [164 045 820x026] shown. The slow learning of pre-training
+   [205 044 401x020] builds a fast learner.
+   [204 452 029x011] 24
+   [286 041 804x017] A SLOW LOOP BUILDS A FAST ONE
+   [389 385 027x009] the
+   [390 448 038x008] next
+   [388 516 044x009] word
+   [455 314 373x010] OUTER LOOP: PRE-TRAINING
+   [477 328 346x013] reads text, guesses each next word,
+   [492 294 424x013] djusts the weights a little after every guess
+   [528 404 189x010] INNER LOOP
+   [549 382 234x014] in-context learning
+   [669 194 105x013] style guide
+   [669 365 172x012] two good reports
+   [667 630 137x013] a third report
+   [681 617 169x013] in the same style
+   [724 526 164x014] the weights stay
+   [740 529 132x013] as they were
+   [788 256 486x014] the weights chaztge slowly. over trillions of words
+   [875 044 884x020] F I G U RE 9. Pre-training, the slow outer loop, adjusts
+   [907 044 880x020] the weights a little after every guess. In the fast inner
+   [938 044 888x020] loop, our model drafts a third report in the same style
+   [969 044 866x020] as the two in view, and its weights stay as they were.
+

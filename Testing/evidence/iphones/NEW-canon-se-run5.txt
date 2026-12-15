@@ -1,0 +1,99 @@
+Run 49517147347 (run 5), SE. NEW-canon (pass canonways) and the Canon in the plain journey (pass plain, no -uiTesting).
+
+S4I t=57.2 note 0001-testK2_CanonWays-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=80.0 note 0002-testK2_CanonWays-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=140.3 tapPage k3-card exists true
+S4I t=161.7 note 0003-testK2_CanonWays-k3-card-found: 'Open details for Exhalation: Stories' (16.0, 2.0, 343.0, 479.0)
+S4I t=162.8 k3 card tapped at (16.0, 2.0, 343.0, 479.0)
+S4I t=163.5 shot 0004-testK2_CanonWays-k3-open-0.5s
+S4I t=165.7 shot 0005-testK2_CanonWays-k3-open-1.5s
+S4I t=167.5 shot 0006-testK2_CanonWays-k3-open-3.0s
+S4I t=184.5 note 0007-testK2_CanonWays-k3-open-state: modal Close in the page: (306.0, 83.0, 36.0, 36.0) hittable true
+S4I t=193.3 note 0008-testK2_CanonWays-k3-open-state: app 4 safari 1 bar 'latest' / buttons: Back, Close, Contents, Share, More, Search(hidden), Settings(hidden) / reader-trace: bars down side=no size
+S4I t=198.6 shot 0009-testK2_CanonWays-k3-after-edge-swipe-0.5s
+S4I t=200.2 shot 0010-testK2_CanonWays-k3-after-edge-swipe-2.0s
+S4I t=205.0 note 0011-testK2_CanonWays-k3-after-edge-swipe-state: app 4 safari 1 bar 'latest' / buttons: Search, Settings(hidden) / (no trace)
+S4I t=221.5 note 0012-testK2_CanonWays-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=270.9 tapPage k5-card exists true
+S4I t=277.0 note 0013-testK2_CanonWays-k5-card-found: 'Open details for Exhalation: Stories' (16.0, 141.0, 343.0, 479.0)
+S4I t=278.2 k5 card tapped at (16.0, 141.0, 343.0, 479.0)
+S4I t=279.0 shot 0014-testK2_CanonWays-k5-open-0.5s
+S4I t=280.1 shot 0015-testK2_CanonWays-k5-open-1.5s
+S4I t=281.8 shot 0016-testK2_CanonWays-k5-open-3.0s
+S4I t=285.0 note 0017-testK2_CanonWays-k5-open-state: modal Close in the page: (306.0, 83.0, 36.0, 36.0) hittable true
+S4I t=291.4 note 0018-testK2_CanonWays-k5-open-state: app 4 safari 1 bar 'latest' / buttons: Back, Close, Contents, Share, More, Search(hidden), Settings(hidden) / reader-trace: -reader-lamp-768.webp 
+S4I t=293.1 shot 0019-testK2_CanonWays-k5-backdrop-0.5s
+S4I t=294.9 shot 0020-testK2_CanonWays-k5-backdrop-2.0s
+S4I t=311.0 note 0021-testK2_CanonWays-k5-after-backdrop-state: app 4 safari 1 bar 'latest' / buttons: Back, Close, Contents, Share, More, Search(hidden), Settings(hidden) / reader-trace: ebp 636 byte
+S4I t=328.2 note 0022-testK2_CanonWays-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=387.8 tapPage k6-landscape-card exists true
+@@ 0004-testK2_CanonWays-k3-open-0.5s.png 750x1334 | ink% by tenth from the top: 02 00 34 04 00 00 00 00 00 00 | white 68% red 0permille dark 3% yellow 0permille
+@@ 0005-testK2_CanonWays-k3-open-1.5s.png 750x1334 | ink% by tenth from the top: 02 00 34 04 00 00 00 00 00 00 | white 68% red 0permille dark 3% yellow 0permille
+   looks like: 0004-testK2_CanonWays-k3-open-0.5s.png (0)
+@@ 0006-testK2_CanonWays-k3-open-3.0s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0004-testK2_CanonWays-k3-open-0.5s.png (51), 0005-testK2_CanonWays-k3-open-1.5s.png (51)
+@@ 0009-testK2_CanonWays-k3-after-edge-swipe-0.5s.png 750x1334 | ink% by tenth from the top: 02 00 02 00 01 06 00 01 00 03 | white 79% red 1permille dark 0% yellow 0permi
+   looks like: 0004-testK2_CanonWays-k3-open-0.5s.png (20), 0005-testK2_CanonWays-k3-open-1.5s.png (20), 0006-testK2_CanonWays-k3-open-3.0s.png (60)
+@@ 0010-testK2_CanonWays-k3-after-edge-swipe-2.0s.png 750x1334 | ink% by tenth from the top: 02 00 02 00 01 06 00 01 00 03 | white 79% red 1permille dark 0% yellow 0permi
+   looks like: 0009-testK2_CanonWays-k3-after-edge-swipe-0.5s.png (0), 0004-testK2_CanonWays-k3-open-0.5s.png (20), 0005-testK2_CanonWays-k3-open-1.5s.png (20)
+@@ 0014-testK2_CanonWays-k5-open-0.5s.png 750x1334 | ink% by tenth from the top: 02 00 22 33 35 06 00 00 00 00 | white 70% red 0permille dark 8% yellow 0permille
+   looks like: 0004-testK2_CanonWays-k3-open-0.5s.png (26), 0005-testK2_CanonWays-k3-open-1.5s.png (26), 0009-testK2_CanonWays-k3-after-edge-swipe-0.5s.png (30)
+@@ 0015-testK2_CanonWays-k5-open-1.5s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0006-testK2_CanonWays-k3-open-3.0s.png (0), 0014-testK2_CanonWays-k5-open-0.5s.png (41), 0004-testK2_CanonWays-k3-open-0.5s.png (51)
+@@ 0016-testK2_CanonWays-k5-open-3.0s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0006-testK2_CanonWays-k3-open-3.0s.png (0), 0015-testK2_CanonWays-k5-open-1.5s.png (0), 0014-testK2_CanonWays-k5-open-0.5s.png (41)
+@@ 0019-testK2_CanonWays-k5-backdrop-0.5s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0006-testK2_CanonWays-k3-open-3.0s.png (0), 0015-testK2_CanonWays-k5-open-1.5s.png (0), 0016-testK2_CanonWays-k5-open-3.0s.png (0)
+@@ 0020-testK2_CanonWays-k5-backdrop-2.0s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0006-testK2_CanonWays-k3-open-3.0s.png (0), 0015-testK2_CanonWays-k5-open-1.5s.png (0), 0016-testK2_CanonWays-k5-open-3.0s.png (0)
+@@ 0006-testK2_CanonWays-k3-open-3.0s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 6
+   looks like: 0004-testK2_CanonWays-k3-open-0.5s.png (51), 0005-testK2_CanonWays-k3-open-1.5s.png (51)
+   [167 388 229x008] IIAIIONAI •CSI StIii•
+   [221 285 386x029] ExHALATIO
+   [373 456 090x011] STO*lfS
+   [494 282 448x031] 7Eb ChiANG
+   [625 230 365x014] PREDICTIVE POWER
+   [658 697 073x016] 8790
+   [698 230 254x014] PREPARATION
+   [732 697 073x016] 8790
+   [814 113 642x017] FIcTION TOP 10. #I' FICTION
+   [850 113 084x014] 2019
+   [886 114 566x029] Exhalation: Stories
+   [940 113 284x026] by Ted Chiang
+@@ 0010-testK2_CanonWays-k3-after-edge-swipe-2.0s.png 750x1334 | ink% by tenth from the top: 02 00 02 00 01 06 00 01 00 
+   looks like: 0009-testK2_CanonWays-k3-after-edge-swipe-0.5s.png (0), 0004-testK2_CanonWays-k3-open-0.5s.png (20), 0005
+   [059 424 147x011] LATEST
+   [112 058 273x014] AUGUST 2026
+   [178 058 532x024] The AI-Future Canon
+   [366 058 201x018] JULY 2026
+   [434 058 473x024] Who Killed Aldous
+   [477 060 538x024] Finch? A Transformer
+   [520 060 236x032] Explainer
+   [626 058 210x017] JUNE 2026
+   [693 058 533x032] A Talking Machine of
+   [738 058 249x023] Your Own
+   [937 158 071x010] Home
+   [937 336 079x010] Latest
+   [937 512 090x014] Gallery
+   [937 692 160x014] Experiments
+(k3: the edge swipe with the card open leaves the Canon to Latest. k5: the 'backdrop' tap at 50% x, 10% y landed on the card's top edge, not on the backdrop: the card stayed, harness. k6 landscape and k4 Escape were not reached: the pass ran out of time.)
+
+== plain journey (no -uiTesting, animations on):
+S4I t=201.8 shot 0039-testP1_Plain-plain-canon
+S4I t=217.0 note 0040-testP1_Plain-plain-canon-card-found: 'Open details for Exhalation: Stories' (16.0, 141.0, 343.0, 479.0)
+S4I t=220.1 shot 0041-testP1_Plain-plain-canon-open-0.5s
+S4I t=221.2 shot 0042-testP1_Plain-plain-canon-open-1.5s
+S4I t=222.9 shot 0043-testP1_Plain-plain-canon-open-3.0s
+S4I t=225.4 note 0044-testP1_Plain-plain-canon-open-state: modal Close in the page: (306.0, 83.0, 36.0, 36.0) hittable true
+S4I t=231.7 note 0045-testP1_Plain-plain-canon-open-state: app 4 safari 1 bar 'latest' / buttons: Back, Close, Contents, Share, More, Search(hidden), Settings(hidden) / (no trace)
+S4I t=235.1 shot 0046-testP1_Plain-plain-canon-closed
+@@ 0039-testP1_Plain-plain-canon.png 750x1334 | ink% by tenth from the top: 02 00 22 33 35 06 00 00 00 00 | white 70% red 0permille dark 8% yellow 0permille
+   looks like: 0017-testP1_Plain-plain-feel-0-1.5s.png (26), 0018-testP1_Plain-plain-feel-0-2.5s.png (26), 0019-testP1_Plain-plain-feel-0-4.0s.png (26)
+@@ 0041-testP1_Plain-plain-canon-open-0.5s.png 750x1334 | ink% by tenth from the top: 02 22 33 33 33 33 07 02 00 01 | white 62% red 0permille dark 13% yellow 0permille
+   looks like: 0039-testP1_Plain-plain-canon.png (24), 0017-testP1_Plain-plain-feel-0-1.5s.png (38), 0018-testP1_Plain-plain-feel-0-2.5s.png (38)
+@@ 0042-testP1_Plain-plain-canon-open-1.5s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0041-testP1_Plain-plain-canon-open-0.5s.png (22), 0039-testP1_Plain-plain-canon.png (41), 0017-testP1_Plain-plain-feel-0-1.5s.png (52)
+@@ 0043-testP1_Plain-plain-canon-open-3.0s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0042-testP1_Plain-plain-canon-open-1.5s.png (0), 0041-testP1_Plain-plain-canon-open-0.5s.png (22), 0039-testP1_Plain-plain-canon.png (41)
+@@ 0046-testP1_Plain-plain-canon-closed.png 750x1334 | ink% by tenth from the top: 02 00 22 33 35 06 00 00 00 00 | white 70% red 0permille dark 8% yellow 0permille
+   looks like: 0039-testP1_Plain-plain-canon.png (0), 0041-testP1_Plain-plain-canon-open-0.5s.png (24), 0017-testP1_Plain-plain-feel-0-1.5s.png (26)

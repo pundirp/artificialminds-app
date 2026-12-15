@@ -1,0 +1,36 @@
+Run 49517147347 (run 5), Pro Max, pass viewer (Still Point Gallery viewer).
+
+S4I t=16.8 note 0001-testL4_Viewer-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=43.7 note 0003-testL4_Viewer-viewer-keyboard-at-open: keyboard false
+S4I t=44.0 note 0004-testL4_Viewer-viewer-texts: 'Close' 384,68 44x44 / 'Opus 5.5' 362,572 53x12 / 'About this picture' 332,760 44x44 / 'More' 384,760 44x44 / '“They Found the Light Themselves”' 29,768 277x27 / 'Picture
+S4I t=55.5 note 0007-testL4_Viewer-A17-pull-down-fresh-state: app 4 safari 1 bar 'still point gallery' / buttons: Search, Settings / (no trace)
+S4I t=107.1 note 0012-testL4_Viewer-R2C01-more-keyboard: keyboard with the More menu open: false
+S4I t=115.6 note 0013-testL4_Viewer-A16-copy-status: status 'Link copied'
+S4I t=116.2 note 0014-testL4_Viewer-A16-copied-texts: 'Close' 384,68 44x44 / 'Opus 5.5' 362,572 53x12 / 'About this picture' 332,760 44x44 / 'More' 384,760 44x44 / '“They Found the Light Themselves”' 29,768 277x27 / 'Picture
+S4I t=124.1 note 0016-testL4_Viewer-R2C08-clipboard: https://artificial-minds.org/stillpoint/collection.html#they-found-the-light-themselves / END / 
+S4I t=136.9 note 0023-testL4_Viewer-R2B02-viewer-share-time: shots: 0.5 s asked, taken at 0.83 s; 1.0 s asked, taken at 1.17 s; 2.0 s asked, taken at 2.01 s; 3.0 s asked, taken at 3.27 s; 5.0 s asked, taken at 5.01 s; 8.0
+S4I t=149.0 note 0025-testL4_Viewer-R2a06-double-tap-diff: screen change 0.6490972222222222 / picture frames before: (22.0, 137.0, 396.0, 303.6666666666667); (22.0, 581.3333333333333, 216.0, 216.0000000000001); (248.0, 58
+S4I t=172.3 note 0032-testL4_Viewer-A17-pull-down-state: app 4 safari 1 bar 'still point gallery' / buttons: Close, More, viewer-close, Search(hidden), Settings(hidden) / (no trace)
+S4I t=189.7 note 0033-testL4_Viewer-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=211.6 note 0035-testL4_Viewer-R2a05-viewer-after-restart-texts: 'Close' 384,68 44x44 / 'Opus 5.5' 362,572 53x12 / 'About this picture' 332,760 44x44 / 'More' 384,760 44x44 / '“They Found the Light Themselves”' 29,768 277x27 / 'Picture
+S4I t=212.0 note 0036-testL4_Viewer-R2a05-keyboard: keyboard false
+S4I t=216.3 note 0038-testL4_Viewer-R2a05-more-keyboard: keyboard false
+
+@@ 0002-testL4_Viewer-viewer.png 1320x2868 | ink% by tenth from the top: 01 00 07 93 93 93 23 00 00 00 | white 65% red 0permille dark 29% yellow 0permille
+@@ 0005-testL4_Viewer-A17-pull-down-fresh-0.3s.png 1320x2868 | ink% by tenth from the top: 01 52 90 90 54 00 42 48 67 54 | white 31% red 0permille dark 32% yellow 0permil
+   looks like: 0002-testL4_Viewer-viewer.png (99)
+@@ 0006-testL4_Viewer-A17-pull-down-fresh-1.5s.png 1320x2868 | ink% by tenth from the top: 01 52 90 90 54 00 42 48 67 54 | white 31% red 0permille dark 32% yellow 0permil
+   looks like: 0005-testL4_Viewer-A17-pull-down-fresh-0.3s.png (0), 0002-testL4_Viewer-viewer.png (99)
+@@ 0024-testL4_Viewer-R2a06-double-tap.png 1320x2868 | ink% by tenth from the top: 01 00 07 93 93 93 23 00 00 00 | white 65% red 0permille dark 29% yellow 0permille
+   looks like: 0002-testL4_Viewer-viewer.png (0), 0011-testL4_Viewer-R2C01-more-menu.png (0), 0015-testL4_Viewer-A16-copied-1.5s.png (0)
+@@ 0026-testL4_Viewer-R2a06-double-tap-again.png 1320x2868 | ink% by tenth from the top: 01 62 93 93 93 91 93 85 00 00 | white 35% red 0permille dark 58% yellow 0permille
+   looks like: 0009-testL4_Viewer-A15-info-landscape.png (62), 0010-testL4_Viewer-A18-landscape.png (63), 0020-testL4_Viewer-R2B02-viewer-share-3.0s.png (69)
+@@ 0027-testL4_Viewer-B08-pinch-in.png 1320x2868 | ink% by tenth from the top: 01 62 93 93 93 91 93 85 00 00 | white 35% red 0permille dark 58% yellow 0permille
+   looks like: 0026-testL4_Viewer-R2a06-double-tap-again.png (0), 0009-testL4_Viewer-A15-info-landscape.png (62), 0010-testL4_Viewer-A18-landscape.png (63)
+@@ 0028-testL4_Viewer-B08-pinch-out.png 1320x2868 | ink% by tenth from the top: 01 62 93 93 93 91 93 85 00 00 | white 35% red 0permille dark 58% yellow 0permille
+   looks like: 0026-testL4_Viewer-R2a06-double-tap-again.png (0), 0027-testL4_Viewer-B08-pinch-in.png (0), 0009-testL4_Viewer-A15-info-landscape.png (62)
+@@ 0030-testL4_Viewer-A17-pull-down-0.3s.png 1320x2868 | ink% by tenth from the top: 01 00 00 00 00 62 93 85 00 00 | white 73% red 0permille dark 22% yellow 0permille
+   looks like: 0020-testL4_Viewer-R2B02-viewer-share-3.0s.png (85), 0002-testL4_Viewer-viewer.png (86), 0011-testL4_Viewer-R2C01-more-menu.png (86)
+@@ 0031-testL4_Viewer-A17-pull-down-1.5s.png 1320x2868 | ink% by tenth from the top: 01 00 00 00 00 62 93 85 00 00 | white 73% red 0permille dark 22% yellow 0permille
+   looks like: 0030-testL4_Viewer-A17-pull-down-0.3s.png (0), 0020-testL4_Viewer-R2B02-viewer-share-3.0s.png (85), 0002-testL4_Viewer-viewer.png (86)
+(double tap: the picture grows from the middle third of the screen to rows 1 to 7 of 10, screen change 0.65; pinch in and out after that: no change; a fresh pull-down closes the viewer, the state note shows the gallery)

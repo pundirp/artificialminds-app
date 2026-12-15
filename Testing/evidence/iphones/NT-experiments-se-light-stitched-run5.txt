@@ -1,0 +1,251 @@
+Run 49517147347 (run 5), SE. NT-experiments: Where the Light Begins (pass light) and The Stitched Movie (pass stitched) played to their end.
+
+== light
+S4I t=28.1 note 0001-testE2_Light-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=54.1 shot 0002-testE2_Light-light-opening-0.5s
+S4I t=56.2 shot 0003-testE2_Light-light-opening-1.5s
+S4I t=57.9 shot 0004-testE2_Light-light-opening-3.0s
+S4I t=61.1 shot 0005-testE2_Light-light-opening-6.0s
+S4I t=68.5 note 0006-testE2_Light-light-opened-state: app 4 safari 1 bar 'experiments' / buttons: Close, Share, Search(hidden), Settings(hidden) / experiment-trace: s from app in 117 ms / [772 ms] served ink-06-bee.webp 
+S4I t=79.7 shot 0007-testE2_Light-light-from-essay-top-0.5s
+S4I t=80.8 shot 0008-testE2_Light-light-from-essay-top-1.5s
+S4I t=83.5 shot 0009-testE2_Light-light-from-essay-top-4.0s
+S4I t=87.6 shot 0010-testE2_Light-light-from-essay-top-8.0s
+S4I t=91.0 note 0011-testE2_Light-light-from-essay-top-result: tapped 'From the essay Can artificial minds feel? Search me.': in app, bar 'experiments' / reader-trace: 90 bytes from app in 58 ms / [1792 ms] served am-hom
+S4I t=91.2 shot 0012-testE2_Light-light-from-essay-top-judged
+S4I t=105.1 note 0013-testE2_Light-light-from-essay-top-state: app 4 safari 1 bar 'experiments' / buttons: Back, Contents, Share, More, Search(hidden), Settings(hidden) / reader-trace: 90 bytes from app in 58 ms / [1792 
+S4I t=143.2 shot 0014-testE2_Light-light-column
+S4I t=147.1 note 0015-testE2_Light-light-column-frames: Adult: (107.0, 164.72003173828125, 30.0, 16.0159912109375) / Infant: (107.0, 201.75701904296875, 33.0, 16.0159912109375) / Dog: (107.0, 239.7950439453125, 24.0, 16.
+S4I t=150.3 shot 0016-testE2_Light-light-line-fish
+S4I t=150.8 note 0017-testE2_Light-light-line-fish-texts: 'Drag the red line up or down to where experience begins. Then drag the marker to where artificial minds belong. Both can be moved at any time.' 19,14 330x81 / 'n
+S4I t=154.2 shot 0018-testE2_Light-light-mark-dog
+S4I t=154.8 note 0019-testE2_Light-light-mark-dog-texts: 'Drag the red line up or down to where experience begins. Then drag the marker to where artificial minds belong. Both can be moved at any time.' 19,14 330x81 / 'n
+S4I t=158.1 shot 0020-testE2_Light-light-line-worm
+S4I t=158.6 note 0021-testE2_Light-light-line-worm-texts: 'Drag the red line up or down to where experience begins. Then drag the marker to where artificial minds belong. Both can be moved at any time.' 19,14 330x81 / 'n
+S4I t=161.9 shot 0022-testE2_Light-light-mark-stone
+S4I t=162.3 note 0023-testE2_Light-light-mark-stone-texts: 'Drag the red line up or down to where experience begins. Then drag the marker to where artificial minds belong. Both can be moved at any time.' 19,14 330x81 / '
+S4I t=165.3 shot 0024-testE2_Light-light-mark-adult
+S4I t=165.7 note 0025-testE2_Light-light-mark-adult-texts: 'Drag the red line up or down to where experience begins. Then drag the marker to where artificial minds belong. Both can be moved at any time.' 19,14 330x81 / '
+S4I t=169.5 shot 0026-testE2_Light-light-drag-bee-to-crow
+S4I t=173.2 shot 0027-testE2_Light-light-read-0
+S4I t=180.6 shot 0028-testE2_Light-light-read-2
+S4I t=187.9 shot 0029-testE2_Light-light-read-4
+S4I t=191.8 shot 0030-testE2_Light-light-end
+S4I t=192.3 note 0031-testE2_Light-light-end-texts: 'Nothing in this experiment says that an artificial mind feels. Nothing in it says that an artificial mind does not. Both claims go further than anyone can show
+S4I t=224.5 note 0032-testE2_Light-light-no-end-link: 
+S4I t=227.8 shot 0033-testE2_Light-light-done
+== stitched
+S4I t=23.7 note 0001-testE1_Stitched-launch-args: -uiTesting -latestLastVisit  -introDismissed NO / boldText=false reduceMotion=false darker=false
+S4I t=54.2 shot 0002-testE1_Stitched-stitched-opening-0.5s
+S4I t=56.0 shot 0003-testE1_Stitched-stitched-opening-1.5s
+S4I t=57.6 shot 0004-testE1_Stitched-stitched-opening-3.0s
+S4I t=60.7 shot 0005-testE1_Stitched-stitched-opening-6.0s
+S4I t=72.9 note 0006-testE1_Stitched-stitched-opened-state: app 4 safari 1 bar 'experiments' / buttons: Close, Share, Search(hidden), Settings(hidden) / experiment-trace: ie.webp 77796 bytes from app in 45 ms / [677 ms] 
+S4I t=74.0 shot 0007-testE1_Stitched-stitched-share-0.5s
+S4I t=74.4 shot 0008-testE1_Stitched-stitched-share-1.0s
+S4I t=75.8 shot 0009-testE1_Stitched-stitched-share-2.0s
+S4I t=76.3 shot 0010-testE1_Stitched-stitched-share-3.0s
+S4I t=78.3 shot 0011-testE1_Stitched-stitched-share-5.0s
+S4I t=81.3 shot 0012-testE1_Stitched-stitched-share-8.0s
+S4I t=83.2 note 0013-testE1_Stitched-stitched-share-time: shots: 0.5 s asked, taken at 0.66 s; 1.0 s asked, taken at 1.02 s; 2.0 s asked, taken at 2.01 s; 3.0 s asked, taken at 3.00 s; 5.0 s asked, taken at 5.01 s; 8.0
+S4I t=101.4 shot 0014-testE1_Stitched-stitched-from-essay-top-0.5s
+S4I t=102.6 shot 0015-testE1_Stitched-stitched-from-essay-top-1.5s
+S4I t=105.2 shot 0016-testE1_Stitched-stitched-from-essay-top-4.0s
+S4I t=109.4 shot 0017-testE1_Stitched-stitched-from-essay-top-8.0s
+S4I t=114.4 note 0018-testE1_Stitched-stitched-from-essay-top-result: tapped 'From the essay Can artificial minds feel? Search me.': in app, bar 'experiments' / reader-trace: 916 bytes from app in 68 ms / [2064 ms] serve
+S4I t=114.6 shot 0019-testE1_Stitched-stitched-from-essay-top-judged
+S4I t=127.1 note 0020-testE1_Stitched-stitched-from-essay-top-state: app 4 safari 1 bar 'experiments' / buttons: Back, Contents, Share, More, Search(hidden), Settings(hidden) / reader-trace: 916 bytes from app in 68 ms /
+S4I t=192.8 shot 0021-testE1_Stitched-stitched-Start_the_flicker-1.0s
+S4I t=195.1 shot 0022-testE1_Stitched-stitched-Start_the_flicker-3.0s
+S4I t=198.3 shot 0023-testE1_Stitched-stitched-Start_the_flicker-6.0s
+S4I t=202.5 shot 0024-testE1_Stitched-stitched-flicker-10s
+S4I t=205.4 shot 0025-testE1_Stitched-stitched-Swap_with_no_blank-1.0s
+S4I t=207.6 shot 0026-testE1_Stitched-stitched-Swap_with_no_blank-3.0s
+S4I t=210.7 shot 0027-testE1_Stitched-stitched-Swap_with_no_blank-6.0s
+S4I t=213.7 shot 0028-testE1_Stitched-stitched-Pause-1.0s
+S4I t=214.3 note 0029-testE1_Stitched-stitched-after-flicker: 'Resume' 19,149 130x45 / 'Put the blank back' 155,149 201x45 / 'looking 0:20' 25,201 89x18 / 'The pictures alternate a little under once a second, with a plai
+S4I t=267.9 shot 0030-testE1_Stitched-stitched-Close_the_gaps-1.0s
+S4I t=270.1 shot 0031-testE1_Stitched-stitched-Close_the_gaps-3.0s
+S4I t=272.1 shot 0032-testE1_Stitched-stitched-Close_the_gaps-5.0s
+S4I t=275.9 shot 0033-testE1_Stitched-stitched-read-0
+S4I t=283.7 shot 0034-testE1_Stitched-stitched-read-2
+S4I t=291.1 shot 0035-testE1_Stitched-stitched-read-4
+S4I t=298.7 shot 0036-testE1_Stitched-stitched-read-6
+S4I t=298.9 shot 0037-testE1_Stitched-stitched-end
+S4I t=299.4 note 0038-testE1_Stitched-stitched-end-links: '1 The Mirror Search' 0,311 120x177 / '2 Human or Machine?' 0,311 120x177 / '3 The Grammar Trap' 0,311 120x177 / '5 Where the Light Begins' 236,311 120x177 / '  
+S4I t=302.3 shot 0039-testE1_Stitched-stitched-end-landscape
+S4I t=327.5 shot 0040-testE1_Stitched-stitched-end-back-to-essay-0.5s
+S4I t=328.6 shot 0041-testE1_Stitched-stitched-end-back-to-essay-1.5s
+S4I t=331.3 shot 0042-testE1_Stitched-stitched-end-back-to-essay-4.0s
+S4I t=335.4 shot 0043-testE1_Stitched-stitched-end-back-to-essay-8.0s
+S4I t=338.6 note 0044-testE1_Stitched-stitched-end-back-to-essay-result: tapped 'Back to the essay': in app, bar 'experiments' / reader-trace: ng 1916 bytes from app in 96 ms / [1218 ms] served am-chevron-left.png 512 by
+S4I t=338.9 shot 0045-testE1_Stitched-stitched-end-back-to-essay-judged
+S4I t=351.0 note 0046-testE1_Stitched-stitched-end-back-to-essay-state: app 4 safari 1 bar 'experiments' / buttons: Back, Contents, Share, More, Search(hidden), Settings(hidden) / reader-trace: ng 1916 bytes from app in 
+S4I t=354.1 shot 0047-testE1_Stitched-stitched-end-back-to-essay-later
+S4I t=359.5 shot 0048-testE1_Stitched-stitched-done
+@@ 0018-testE2_Light-light-mark-dog.png 750x1334 | ink% by tenth from the top: 02 00 00 00 02 00 00 00 00 05 | white 31%
+   [052 086 109x020] Close
+   [058 274 521x011] WHERE THE LIGHT BEGINS
+   [113 052 816x026] minds belong. Both can be moved at any time.
+   [251 286 076x013] Adult
+   [307 288 082x013] Infant
+   [364 288 055x016] Dog
+   [380 734 121x013] Artificial
+   [404 753 086x013] minds
+   [420 288 073x013] Crow
+   [476 288 057x013] Fish
+   [532 288 053x012] Bee
+   [588 288 084x012] Worm
+   [643 288 148x013] Bacterium
+   [700 286 170x013] Thermostat
+   [757 288 084x013] Stone
+   [893 114 473x019] Where the red line is placed
+   [928 117 672x023] From the fish up. The bee is out.
+   [976 116 748x019] Bees learn human faces and tell them apart.
+@@ 0020-testE2_Light-light-line-worm.png 750x1334 | ink% by tenth from the top: 02 00 00 00 02 01 00 00 00 06 | white 30
+   [052 086 109x020] Close
+   [058 274 521x011] WHERE THE LIGHT BEGINS
+   [113 052 816x026] minds belong. Both can be moved at any time.
+   [251 286 076x013] Adult
+   [307 288 082x013] Infant
+   [364 288 055x016] Dog
+   [380 734 121x013] Artificial
+   [404 753 086x013] minds
+   [420 288 073x013] Crow
+   [476 288 057x013] Fish
+   [532 288 053x012] Bee
+   [588 288 084x012] Worm
+   [643 288 148x013] Bacterium
+   [700 286 170x013] Thermostat
+   [757 288 084x013] Stone
+   [893 114 473x019] Where the red line is placed
+   [928 117 758x023] From the worm up. The bacterium is
+   [964 114 078x017] out.
+@@ 0022-testE2_Light-light-mark-stone.png 750x1334 | ink% by tenth from the top: 02 00 00 00 01 01 00 01 00 06 | white 3
+   [052 086 109x020] Close
+   [058 274 521x011] WHERE THE LIGHT BEGINS
+   [113 052 816x026] minds belong. Both can be moved at any time.
+   [251 286 076x013] Adult
+   [307 288 082x013] Infant
+   [364 288 055x016] Dog
+   [420 288 073x013] Crow
+   [476 288 057x013] Fish
+   [532 288 053x012] Bee
+   [588 288 084x012] Worm
+   [643 288 148x013] Bacterium
+   [700 286 170x013] Thermostat
+   [757 288 084x013] Stone
+   [773 734 121x013] Artificial
+   [796 753 086x013] minds
+   [893 114 473x019] Where the red line is placed
+   [928 117 758x023] From the worm up. The bacterium is
+   [964 114 078x017] out.
+@@ 0030-testE2_Light-light-end.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 00 01 00 00 00 | white 74% red 
+   [052 086 109x020] Close
+   [058 274 521x011] WHERE THE LIGHT BEGINS
+   [110 053 798x025] Nothing in this experiment says that an
+   [151 053 862x026] artificial mind feels. Nothing in it says that
+   [192 053 849x026] an artificial mind does not. Both claims go
+   [233 053 770x026] further than anyone can show, and the
+   [275 053 889x026] marker in the column is a guess, held by the
+   [316 052 428x026] person who placed it.
+   [516 052 486x014] THE FIVE EXPERIMENTS
+   [735 317 198x015] The Stitched
+   [735 658 257x020] Where the Light
+   [736 006 192x014] ie Grammar
+   [760 318 094x014] Movie
+   [760 658 102x019] Begins
+   [787 658 180x014] You are here
+   [874 117 776x017] BACK TO THE ESSAY, AT CHAPTER FOUR
+@@ 0021-testE1_Stitched-stitched-Start_the_flicker-1.0s.png 750x1334 | ink% by tenth from the top: 02 07 58 00 00 00 06 
+   [052 086 109x020] Close
+   [059 274 461x011] THE STITCHED MOVIE
+   [110 164 051x026] lll
+   [249 160 104x014] Pause
+   [248 497 345x019] Swap with no blank
+   [312 069 230x010] LOOKING O:00
+   [356 053 818x020] The pictures alternate a little under once a second, with a
+   [390 050 363x020] plain page between them.
+   [628 053 805x038] III Human vision has gaps,
+   [673 054 701x029] and none of them show
+   [748 053 873x026] Human eyes do not glide smoothly across a
+   [789 054 752x026] scene. They jump about three times a
+   [830 054 857x026] second, roughly a hundred thousand times
+   [871 053 821x026] a day, and vision is turned down hard for
+   [913 053 890x026] fifty to a hundred milliseconds around every
+   [955 050 114x025] jump.
+@@ 0024-testE1_Stitched-stitched-flicker-10s.png 750x1334 | ink% by tenth from the top: 02 00 58 00 00 00 06 00 00 00 | 
+   [052 086 109x020] Close
+   [059 274 461x011] THE STITCHED MOVIE
+   [249 160 104x014] Pause
+   [248 497 345x019] Swap with no blank
+   [312 069 230x010] LOOKING O:10
+   [356 053 818x020] The pictures alternate a little under once a second, with a
+   [390 050 363x020] plain page between them.
+   [628 053 805x038] III Human vision has gaps,
+   [673 054 701x029] and none of them show
+   [748 053 873x026] Human eyes do not glide smoothly across a
+   [789 054 752x026] scene. They jump about three times a
+   [830 054 857x026] second, roughly a hundred thousand times
+   [871 053 821x026] a day, and vision is turned down hard for
+   [913 053 890x026] fifty to a hundred milliseconds around every
+   [955 050 114x025] jump.
+@@ 0030-testE1_Stitched-stitched-Close_the_gaps-1.0s.png 750x1334 | ink% by tenth from the top: 02 17 25 00 04 00 29 29 
+   [052 086 109x020] Close
+   [059 274 461x011] THE STITCHED MOVIE
+   [120 084 163x012] Two DAYS
+   [269 085 757x021] From inside: evening, then morning. No gap,
+   [301 085 481x017] and no seam where one was.
+   [395 084 592x012] TEN MINUTES OF A CONVERSATION
+   [520 085 768x021] From inside, if there is an inside: eight bursts
+   [552 085 785x021] running straight into each other. Far less clock
+   [584 085 458x022] time, and just as unbroken.
+   [690 337 328x015] Put the clock back
+   [762 053 850x022] Closing the gaps added nothing, because the film
+   [796 053 878x022] never had gaps in it. A record made only of what
+   [829 052 546x022] was there cannot show a gap.
+@@ 0037-testE1_Stitched-stitched-end.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 04 00 00 00 00 | white 75
+   [052 086 109x020] Close
+   [059 274 461x011] THE STITCHED MOVIE
+   [110 066 086x008] Ayy//.
+   [110 318 137x009] yyi i.
+   [110 568 216x008] iAyVVJ &VI
+   [132 052 785x020] him,' the mtrror observation ts Erdmann & Dodge (1898).
+   [164 053 740x020] Change blindness in the wild.. Stmons & Levin (1998).
+   [195 053 866x020] Sleep-onset amnesia ts well documented and the phrasing above
+   [227 052 725x020] is deltberately conservative. Nothtng here claims that
+   [259 052 790x020] consciousness is an tlluston. Only its conttnutty is at issue.
+   [427 052 486x014] THE FIVE EXPERIMENTS
+   [646 006 192x014] ie Grammar
+   [646 317 198x015] The Stitched
+   [646 658 257x020] Where the Light
+   [670 318 094x014] Movie
+   [670 658 102x019] Begins
+   [697 318 180x014] You are here
+   [784 117 552x017] BACK TO THE ESSAY, AT THE
+   [821 054 272x011] EXPERIMENTS
+@@ 0042-testE1_Stitched-stitched-end-back-to-essay-4.0s.png 750x1334 | ink% by tenth from the top: 02 00 01 00 00 00 02 
+   [167 042 368x014] THE EXPERIMENTS
+   [212 044 845x029] Four experiments a reader can run on
+   [249 044 246x022] themselves
+   [303 044 834x026] Each experiment takes a few minutes and
+   [344 044 856x026] runs in the browser. Together they test the
+   [386 044 884x026] argument of chapters one and two. The first
+   [427 045 846x020] searches for the watcher. The second sorts
+   [468 044 907x026] human reports from machine ones. The third
+   [509 044 806x020] takes the word I out of a sentence to see
+   [550 042 790x020] what is left. The fourth checks whether
+   [592 044 892x026] experience really runs unbroken. The rest of
+   [633 044 881x026] the essay assumes at least the first has been
+   [674 044 102x020] tried.
+   [762 416 252x014] ExpERIMENT
+   [790 413 410x022] The Mirror Search
+   [831 414 297x017] Try to catch the one
+   [855 416 268x017] doing the reading.
+   [917 416 252x014] ExpERIMENT
+   [945 414 456x022] Human or Machine?
+### NOTE 0029-testE1_Stitched-stitched-after-flicker.txt
+'Resume' 19,149 130x45
+'Put the blank back' 155,149 201x45
+'looking 0:20' 25,201 89x18
+'The pictures alternate a little under once a second, with a plain page between them.' 19,233 309x43

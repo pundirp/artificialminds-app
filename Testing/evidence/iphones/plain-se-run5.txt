@@ -1,0 +1,234 @@
+Run 49517147347 (run 5), SE, pass plain: no -uiTesting switch, animations running (fresh-eyes journey).
+
+S4I t=17.5 shot 0001-testP1_Plain-plain-launch-0.3s
+S4I t=18.3 shot 0002-testP1_Plain-plain-launch-1.0s
+S4I t=20.3 shot 0003-testP1_Plain-plain-launch-2.0s
+S4I t=22.8 shot 0004-testP1_Plain-plain-launch-4.0s
+S4I t=27.1 shot 0005-testP1_Plain-plain-launch-8.0s
+S4I t=34.6 shot 0006-testP1_Plain-ref-home
+S4I t=48.4 shot 0007-testP1_Plain-plain-card2-0.2s
+S4I t=48.9 shot 0008-testP1_Plain-plain-card2-0.6s
+S4I t=49.8 shot 0009-testP1_Plain-plain-card2-1.2s
+S4I t=51.8 shot 0010-testP1_Plain-plain-card2-3.0s
+S4I t=74.3 shot 0011-testP1_Plain-plain-card7-0.2s
+S4I t=74.8 shot 0012-testP1_Plain-plain-card7-0.6s
+S4I t=75.6 shot 0013-testP1_Plain-plain-card7-1.2s
+S4I t=77.5 shot 0014-testP1_Plain-plain-card7-3.0s
+S4I t=92.2 shot 0015-testP1_Plain-plain-feel-0-0.3s
+S4I t=93.0 shot 0016-testP1_Plain-plain-feel-0-0.8s
+S4I t=93.8 shot 0017-testP1_Plain-plain-feel-0-1.5s
+S4I t=95.0 shot 0018-testP1_Plain-plain-feel-0-2.5s
+S4I t=96.6 shot 0019-testP1_Plain-plain-feel-0-4.0s
+S4I t=99.7 shot 0020-testP1_Plain-plain-feel-0-7.0s
+S4I t=103.9 shot 0021-testP1_Plain-plain-feel-0-scrolled
+S4I t=124.0 shot 0022-testP1_Plain-plain-search
+S4I t=130.5 plain-row revealTap at y 339 after 0 drags, frame (66.0, 307.0, 287.0, 64.5)
+S4I t=131.7 shot 0023-testP1_Plain-plain-landing-0.1s
+S4I t=132.0 shot 0024-testP1_Plain-plain-landing-0.2s
+S4I t=132.6 shot 0025-testP1_Plain-plain-landing-0.5s
+S4I t=133.0 shot 0026-testP1_Plain-plain-landing-0.8s
+S4I t=133.6 shot 0027-testP1_Plain-plain-landing-1.2s
+S4I t=134.9 shot 0028-testP1_Plain-plain-landing-2.0s
+S4I t=137.0 shot 0029-testP1_Plain-plain-landing-4.0s
+S4I t=140.2 shot 0030-testP1_Plain-plain-landing-7.0s
+S4I t=143.1 shot 0031-testP1_Plain-plain-back-to-search-0.5s
+S4I t=144.7 shot 0032-testP1_Plain-plain-back-to-search-2.0s
+S4I t=160.8 shot 0033-testP1_Plain-plain-experiment-0.5s
+S4I t=161.9 shot 0034-testP1_Plain-plain-experiment-1.5s
+S4I t=163.5 shot 0035-testP1_Plain-plain-experiment-3.0s
+S4I t=166.6 shot 0036-testP1_Plain-plain-experiment-6.0s
+S4I t=182.1 shot 0037-testP1_Plain-plain-viewer
+S4I t=184.9 shot 0038-testP1_Plain-plain-viewer-next
+S4I t=201.8 shot 0039-testP1_Plain-plain-canon
+S4I t=210.7 tapPage plain-canon-card exists true
+S4I t=217.0 note 0040-testP1_Plain-plain-canon-card-found: 'Open details for Exhalation: Stories' (16.0, 141.0, 343.0, 479.0)
+S4I t=218.3 plain-canon card tapped at (16.0, 141.0, 343.0, 479.0)
+S4I t=220.1 shot 0041-testP1_Plain-plain-canon-open-0.5s
+S4I t=221.2 shot 0042-testP1_Plain-plain-canon-open-1.5s
+S4I t=222.9 shot 0043-testP1_Plain-plain-canon-open-3.0s
+S4I t=225.4 note 0044-testP1_Plain-plain-canon-open-state: modal Close in the page: (306.0, 83.0, 36.0, 36.0) hittable true
+S4I t=231.7 note 0045-testP1_Plain-plain-canon-open-state: app 4 safari 1 bar 'latest' / buttons: Back, Close, Contents, Share, More, Search(hidden), Settings(hidden) / (no trace)
+S4I t=235.1 shot 0046-testP1_Plain-plain-canon-closed
+S4I t=238.7 shot 0047-testP1_Plain-plain-home-end
+@@ 0001-testP1_Plain-plain-launch-0.3s.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 07 00 00 00 00 | white 96% red 0permille dark 0% yellow 0permille
+@@ 0002-testP1_Plain-plain-launch-1.0s.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 07 00 00 00 00 | white 96% red 0permille dark 0% yellow 0permille
+   looks like: 0001-testP1_Plain-plain-launch-0.3s.png (5)
+@@ 0003-testP1_Plain-plain-launch-2.0s.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 07 00 00 00 00 | white 96% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testP1_Plain-plain-launch-1.0s.png (0), 0001-testP1_Plain-plain-launch-0.3s.png (5)
+@@ 0004-testP1_Plain-plain-launch-4.0s.png 750x1334 | ink% by tenth from the top: 04 00 10 10 06 03 02 01 19 01 | white 60% red 0permille dark 0% yellow 0permille
+   looks like: 0001-testP1_Plain-plain-launch-0.3s.png (20), 0002-testP1_Plain-plain-launch-1.0s.png (21), 0003-testP1_Plain-plain-launch-2.0s.png (21)
+@@ 0005-testP1_Plain-plain-launch-8.0s.png 750x1334 | ink% by tenth from the top: 04 00 10 10 06 03 02 01 19 01 | white 60% red 0permille dark 0% yellow 0permille
+   looks like: 0004-testP1_Plain-plain-launch-4.0s.png (0), 0001-testP1_Plain-plain-launch-0.3s.png (20), 0002-testP1_Plain-plain-launch-1.0s.png (21)
+@@ 0006-testP1_Plain-ref-home.png 750x1334 | ink% by tenth from the top: 04 00 10 10 06 03 02 01 19 01 | white 60% red 0permille dark 0% yellow 0permille
+   looks like: 0004-testP1_Plain-plain-launch-4.0s.png (0), 0005-testP1_Plain-plain-launch-8.0s.png (0), 0001-testP1_Plain-plain-launch-0.3s.png (20)
+@@ 0007-testP1_Plain-plain-card2-0.2s.png 750x1334 | ink% by tenth from the top: 04 13 05 00 00 00 00 00 02 01 | white 81% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testP1_Plain-plain-launch-1.0s.png (11), 0003-testP1_Plain-plain-launch-2.0s.png (11), 0001-testP1_Plain-plain-launch-0.3s.png (13)
+@@ 0008-testP1_Plain-plain-card2-0.6s.png 750x1334 | ink% by tenth from the top: 04 00 02 21 12 03 01 00 00 10 | white 64% red 0permille dark 0% yellow 0permille
+   looks like: 0001-testP1_Plain-plain-launch-0.3s.png (19), 0002-testP1_Plain-plain-launch-1.0s.png (20), 0003-testP1_Plain-plain-launch-2.0s.png (20)
+@@ 0009-testP1_Plain-plain-card2-1.2s.png 750x1334 | ink% by tenth from the top: 04 00 02 21 12 03 01 00 00 10 | white 64% red 0permille dark 0% yellow 0permille
+   looks like: 0008-testP1_Plain-plain-card2-0.6s.png (0), 0001-testP1_Plain-plain-launch-0.3s.png (19), 0002-testP1_Plain-plain-launch-1.0s.png (20)
+@@ 0010-testP1_Plain-plain-card2-3.0s.png 750x1334 | ink% by tenth from the top: 04 00 02 21 12 03 01 00 00 10 | white 64% red 0permille dark 0% yellow 0permille
+   looks like: 0008-testP1_Plain-plain-card2-0.6s.png (0), 0009-testP1_Plain-plain-card2-1.2s.png (0), 0001-testP1_Plain-plain-launch-0.3s.png (19)
+@@ 0011-testP1_Plain-plain-card7-0.2s.png 750x1334 | ink% by tenth from the top: 04 01 10 13 00 00 00 00 05 01 | white 74% red 0permille dark 0% yellow 0permille
+   looks like: 0007-testP1_Plain-plain-card2-0.2s.png (10), 0002-testP1_Plain-plain-launch-1.0s.png (13), 0003-testP1_Plain-plain-launch-2.0s.png (13)
+@@ 0012-testP1_Plain-plain-card7-0.6s.png 750x1334 | ink% by tenth from the top: 04 00 01 07 09 02 00 00 12 04 | white 68% red 0permille dark 0% yellow 0permille
+   looks like: 0008-testP1_Plain-plain-card2-0.6s.png (15), 0009-testP1_Plain-plain-card2-1.2s.png (15), 0010-testP1_Plain-plain-card2-3.0s.png (15)
+@@ 0013-testP1_Plain-plain-card7-1.2s.png 750x1334 | ink% by tenth from the top: 04 00 01 07 09 02 00 00 12 04 | white 68% red 0permille dark 0% yellow 0permille
+   looks like: 0012-testP1_Plain-plain-card7-0.6s.png (0), 0008-testP1_Plain-plain-card2-0.6s.png (15), 0009-testP1_Plain-plain-card2-1.2s.png (15)
+@@ 0014-testP1_Plain-plain-card7-3.0s.png 750x1334 | ink% by tenth from the top: 04 00 01 07 09 02 00 00 12 04 | white 68% red 0permille dark 0% yellow 0permille
+   looks like: 0012-testP1_Plain-plain-card7-0.6s.png (0), 0013-testP1_Plain-plain-card7-1.2s.png (0), 0008-testP1_Plain-plain-card2-0.6s.png (15)
+@@ 0015-testP1_Plain-plain-feel-0-0.3s.png 750x1334 | ink% by tenth from the top: 02 00 00 04 00 01 00 00 01 01 | white 79% red 1permille dark 0% yellow 0permille
+   looks like: 0002-testP1_Plain-plain-launch-1.0s.png (8), 0003-testP1_Plain-plain-launch-2.0s.png (8), 0001-testP1_Plain-plain-launch-0.3s.png (10)
+@@ 0016-testP1_Plain-plain-feel-0-0.8s.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 14 00 00 00 00 | white 93% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testP1_Plain-plain-launch-1.0s.png (2), 0003-testP1_Plain-plain-launch-2.0s.png (2), 0001-testP1_Plain-plain-launch-0.3s.png (7)
+@@ 0017-testP1_Plain-plain-feel-0-1.5s.png 750x1334 | ink% by tenth from the top: 02 00 10 14 01 14 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0016-testP1_Plain-plain-feel-0-0.8s.png (6), 0002-testP1_Plain-plain-launch-1.0s.png (9), 0003-testP1_Plain-plain-launch-2.0s.png (9)
+@@ 0018-testP1_Plain-plain-feel-0-2.5s.png 750x1334 | ink% by tenth from the top: 02 00 10 14 01 14 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0017-testP1_Plain-plain-feel-0-1.5s.png (0), 0016-testP1_Plain-plain-feel-0-0.8s.png (6), 0002-testP1_Plain-plain-launch-1.0s.png (9)
+@@ 0019-testP1_Plain-plain-feel-0-4.0s.png 750x1334 | ink% by tenth from the top: 02 00 10 14 01 14 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0017-testP1_Plain-plain-feel-0-1.5s.png (0), 0018-testP1_Plain-plain-feel-0-2.5s.png (0), 0016-testP1_Plain-plain-feel-0-0.8s.png (6)
+@@ 0020-testP1_Plain-plain-feel-0-7.0s.png 750x1334 | ink% by tenth from the top: 02 00 10 14 01 14 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0017-testP1_Plain-plain-feel-0-1.5s.png (0), 0018-testP1_Plain-plain-feel-0-2.5s.png (0), 0019-testP1_Plain-plain-feel-0-4.0s.png (0)
+@@ 0021-testP1_Plain-plain-feel-0-scrolled.png 750x1334 | ink% by tenth from the top: 02 00 10 14 01 14 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0017-testP1_Plain-plain-feel-0-1.5s.png (0), 0018-testP1_Plain-plain-feel-0-2.5s.png (0), 0019-testP1_Plain-plain-feel-0-4.0s.png (0)
+@@ 0022-testP1_Plain-plain-search.png 750x1334 | ink% by tenth from the top: 06 00 01 05 02 01 00 03 02 16 | white 56% red 0permille dark 0% yellow 0permille
+   looks like: 0001-testP1_Plain-plain-launch-0.3s.png (15), 0002-testP1_Plain-plain-launch-1.0s.png (17), 0003-testP1_Plain-plain-launch-2.0s.png (17)
+@@ 0023-testP1_Plain-plain-landing-0.1s.png 750x1334 | ink% by tenth from the top: 02 00 00 05 00 08 00 02 01 00 | white 74% red 0permille dark 0% yellow 0permille
+   looks like: 0015-testP1_Plain-plain-feel-0-0.3s.png (9), 0001-testP1_Plain-plain-launch-0.3s.png (10), 0002-testP1_Plain-plain-launch-1.0s.png (14)
+@@ 0024-testP1_Plain-plain-landing-0.2s.png 750x1334 | ink% by tenth from the top: 02 00 00 04 00 06 00 00 01 01 | white 79% red 1permille dark 0% yellow 0permille
+   looks like: 0015-testP1_Plain-plain-feel-0-0.3s.png (0), 0023-testP1_Plain-plain-landing-0.1s.png (8), 0002-testP1_Plain-plain-launch-1.0s.png (9)
+@@ 0025-testP1_Plain-plain-landing-0.5s.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 18 00 | white 77% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testP1_Plain-plain-launch-1.0s.png (9), 0003-testP1_Plain-plain-launch-2.0s.png (9), 0015-testP1_Plain-plain-feel-0-0.3s.png (9)
+@@ 0026-testP1_Plain-plain-landing-0.8s.png 750x1334 | ink% by tenth from the top: 02 00 08 04 07 11 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testP1_Plain-plain-launch-1.0s.png (9), 0003-testP1_Plain-plain-launch-2.0s.png (9), 0017-testP1_Plain-plain-feel-0-1.5s.png (9)
+@@ 0027-testP1_Plain-plain-landing-1.2s.png 750x1334 | ink% by tenth from the top: 02 00 00 08 09 00 00 02 03 00 | white 75% red 0permille dark 0% yellow 0permille
+   looks like: 0001-testP1_Plain-plain-launch-0.3s.png (11), 0002-testP1_Plain-plain-launch-1.0s.png (11), 0003-testP1_Plain-plain-launch-2.0s.png (11)
+@@ 0028-testP1_Plain-plain-landing-2.0s.png 750x1334 | ink% by tenth from the top: 02 00 00 08 09 00 00 02 03 00 | white 75% red 0permille dark 0% yellow 0permille
+   looks like: 0027-testP1_Plain-plain-landing-1.2s.png (0), 0001-testP1_Plain-plain-launch-0.3s.png (11), 0002-testP1_Plain-plain-launch-1.0s.png (11)
+@@ 0029-testP1_Plain-plain-landing-4.0s.png 750x1334 | ink% by tenth from the top: 02 03 05 07 01 02 00 01 00 01 | white 50% red 0permille dark 0% yellow 0permille
+   looks like: 0001-testP1_Plain-plain-launch-0.3s.png (16), 0027-testP1_Plain-plain-landing-1.2s.png (16), 0028-testP1_Plain-plain-landing-2.0s.png (16)
+@@ 0030-testP1_Plain-plain-landing-7.0s.png 750x1334 | ink% by tenth from the top: 02 03 05 07 01 02 00 01 00 01 | white 50% red 0permille dark 0% yellow 0permille
+   looks like: 0029-testP1_Plain-plain-landing-4.0s.png (0), 0001-testP1_Plain-plain-launch-0.3s.png (16), 0027-testP1_Plain-plain-landing-1.2s.png (16)
+@@ 0031-testP1_Plain-plain-back-to-search-0.5s.png 750x1334 | ink% by tenth from the top: 02 00 00 04 00 06 00 00 01 01 | white 79% red 1permille dark 0% yellow 0permille
+   looks like: 0015-testP1_Plain-plain-feel-0-0.3s.png (0), 0024-testP1_Plain-plain-landing-0.2s.png (0), 0023-testP1_Plain-plain-landing-0.1s.png (8)
+@@ 0032-testP1_Plain-plain-back-to-search-2.0s.png 750x1334 | ink% by tenth from the top: 06 00 01 05 02 01 00 02 00 02 | white 72% red 0permille dark 0% yellow 0permille
+   looks like: 0022-testP1_Plain-plain-search.png (7), 0002-testP1_Plain-plain-launch-1.0s.png (12), 0003-testP1_Plain-plain-launch-2.0s.png (12)
+@@ 0033-testP1_Plain-plain-experiment-0.5s.png 750x1334 | ink% by tenth from the top: 02 03 07 09 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testP1_Plain-plain-launch-1.0s.png (9), 0003-testP1_Plain-plain-launch-2.0s.png (9), 0016-testP1_Plain-plain-feel-0-0.8s.png (9)
+@@ 0034-testP1_Plain-plain-experiment-1.5s.png 750x1334 | ink% by tenth from the top: 02 03 06 08 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0033-testP1_Plain-plain-experiment-0.5s.png (1), 0002-testP1_Plain-plain-launch-1.0s.png (9), 0003-testP1_Plain-plain-launch-2.0s.png (9)
+@@ 0035-testP1_Plain-plain-experiment-3.0s.png 750x1334 | ink% by tenth from the top: 02 03 06 08 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0034-testP1_Plain-plain-experiment-1.5s.png (0), 0033-testP1_Plain-plain-experiment-0.5s.png (1), 0002-testP1_Plain-plain-launch-1.0s.png (9)
+@@ 0036-testP1_Plain-plain-experiment-6.0s.png 750x1334 | ink% by tenth from the top: 02 03 06 08 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0034-testP1_Plain-plain-experiment-1.5s.png (0), 0035-testP1_Plain-plain-experiment-3.0s.png (0), 0033-testP1_Plain-plain-experiment-0.5s.png (1)
+@@ 0037-testP1_Plain-plain-viewer.png 750x1334 | ink% by tenth from the top: 01 00 62 93 93 93 31 00 00 00 | white 58% red 0permille dark 34% yellow 0permille
+   looks like: 0017-testP1_Plain-plain-feel-0-1.5s.png (75), 0018-testP1_Plain-plain-feel-0-2.5s.png (75), 0019-testP1_Plain-plain-feel-0-4.0s.png (75)
+@@ 0038-testP1_Plain-plain-viewer-next.png 750x1334 | ink% by tenth from the top: 01 69 83 83 83 83 83 41 00 00 | white 42% red 31permille dark 16% yellow 0permille
+   looks like: 0037-testP1_Plain-plain-viewer.png (56), 0017-testP1_Plain-plain-feel-0-1.5s.png (85), 0018-testP1_Plain-plain-feel-0-2.5s.png (85)
+@@ 0039-testP1_Plain-plain-canon.png 750x1334 | ink% by tenth from the top: 02 00 22 33 35 06 00 00 00 00 | white 70% red 0permille dark 8% yellow 0permille
+   looks like: 0017-testP1_Plain-plain-feel-0-1.5s.png (26), 0018-testP1_Plain-plain-feel-0-2.5s.png (26), 0019-testP1_Plain-plain-feel-0-4.0s.png (26)
+@@ 0041-testP1_Plain-plain-canon-open-0.5s.png 750x1334 | ink% by tenth from the top: 02 22 33 33 33 33 07 02 00 01 | white 62% red 0permille dark 13% yellow 0permille
+   looks like: 0039-testP1_Plain-plain-canon.png (24), 0017-testP1_Plain-plain-feel-0-1.5s.png (38), 0018-testP1_Plain-plain-feel-0-2.5s.png (38)
+@@ 0042-testP1_Plain-plain-canon-open-1.5s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0041-testP1_Plain-plain-canon-open-0.5s.png (22), 0039-testP1_Plain-plain-canon.png (41), 0017-testP1_Plain-plain-feel-0-1.5s.png (52)
+@@ 0043-testP1_Plain-plain-canon-open-3.0s.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0042-testP1_Plain-plain-canon-open-1.5s.png (0), 0041-testP1_Plain-plain-canon-open-0.5s.png (22), 0039-testP1_Plain-plain-canon.png (41)
+@@ 0046-testP1_Plain-plain-canon-closed.png 750x1334 | ink% by tenth from the top: 02 00 22 33 35 06 00 00 00 00 | white 70% red 0permille dark 8% yellow 0permille
+   looks like: 0039-testP1_Plain-plain-canon.png (0), 0041-testP1_Plain-plain-canon-open-0.5s.png (24), 0017-testP1_Plain-plain-feel-0-1.5s.png (26)
+@@ 0047-testP1_Plain-plain-home-end.png 750x1334 | ink% by tenth from the top: 02 30 53 53 53 48 05 02 00 01 | white 62% red 0permille dark 22% yellow 0permille
+   looks like: 0042-testP1_Plain-plain-canon-open-1.5s.png (0), 0043-testP1_Plain-plain-canon-open-3.0s.png (0), 0041-testP1_Plain-plain-canon-open-0.5s.png (22)
+@@ 0015-testP1_Plain-plain-feel-0-0.3s.png 750x1334 | ink% by tenth from the top: 02 00 00 04 00 01 00 00 01 01 | white 
+   [059 424 147x011] LATEST
+   [113 058 297x024] Toddler or a
+   [156 061 220x024] Chatbot?
+   [262 062 346x015] SEPTEMBER 2026
+   [329 058 352x032] A Likely Story
+   [511 061 498x024] Can Artificial Minds
+   [554 060 412x024] Feel? Search Me.
+   [700 058 273x014] AUGUST 2026
+   [766 058 532x024] The AI-Future Canon
+   [937 158 071x010] Home
+   [937 336 079x010] Latest
+   [937 512 090x014] Gallery
+   [937 692 160x014] Experiments
+@@ 0020-testP1_Plain-plain-feel-0-7.0s.png 750x1334 | ink% by tenth from the top: 02 00 10 14 01 14 00 00 00 00 | white 
+   [486 046 828x041] Can artificial minds
+   [544 045 678x041] feel? Search me.
+@@ 0021-testP1_Plain-plain-feel-0-scrolled.png 750x1334 | ink% by tenth from the top: 02 00 10 14 01 14 00 00 00 00 | wh
+   [486 046 828x041] Can artificial minds
+   [544 045 678x041] feel? Search me.
+@@ 0023-testP1_Plain-plain-landing-0.1s.png 750x1334 | ink% by tenth from the top: 02 00 00 05 00 08 00 02 01 00 | white
+   [059 424 147x011] LATEST
+   [113 058 297x024] Toddler or a
+   [156 061 220x024] Chatbot?
+   [262 062 346x015] SEPTEMBER 2026
+   [329 058 352x032] A Likely Story
+   [511 061 498x024] Can Artificial Minds
+   [554 060 412x024] Feel? Search Me.
+   [700 058 273x014] AUGUST 2026
+   [766 058 532x024] The AI-Future Canon
+   [893 420 157x012] SEARCH
+   [888 806 106x018] Done
+@@ 0024-testP1_Plain-plain-landing-0.2s.png 750x1334 | ink% by tenth from the top: 02 00 00 04 00 06 00 00 01 01 | white
+   [059 424 147x011] LATEST
+   [113 058 297x024] Toddler or a
+   [156 061 220x024] Chatbot?
+   [262 062 346x015] SEPTEMBER 2026
+   [329 058 352x032] A Likely Story
+   [511 061 498x024] Can Artificial Minds
+   [554 060 412x024] Feel? Search Me.
+   [700 058 273x014] AUGUST 2026
+   [766 058 532x024] The AI-Future Canon
+   [937 158 071x010] Home
+   [937 336 079x010] Latest
+   [937 512 090x014] Gallery
+   [937 692 160x014] Experiments
+@@ 0025-testP1_Plain-plain-landing-0.5s.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 18 00 | white
+   [059 424 147x011] LATEST
+   [113 058 297x024] Toddler or a
+   [156 061 220x024] Chatbot?
+   [787 093 813x048] Who learns faster, a
+   [843 077 841x041] toddler or a chatbot?
+@@ 0029-testP1_Plain-plain-landing-4.0s.png 750x1334 | ink% by tenth from the top: 02 03 05 07 01 02 00 01 00 01 | white
+   [144 205 679x020] TO D D LE R A T the breakfast table
+   [185 204 617x026] points at a cup and says "more
+   [226 205 667x026] milk." Most children can put two
+   [266 042 797x026] words together like this by their second
+   [308 044 869x026] birthday, after hearing roughly nine million
+   [348 042 132x020] words.
+   [348 233 570x026] Nobody gave the toddler the
+   [389 044 321x020] internet to read.
+   [455 041 770x023] A chatbot such as ChatGPT, Claude or
+   [496 044 888x023] Gemini runs on an AI model, and the model
+   [537 044 864x020] reads trillions of words before it can hold a
+   [577 044 798x026] conversation. Sarnple efficiency is how
+   [618 044 897x026] much a learner gets out of each example. On
+   [659 044 809x026] that measure the toddler wins by a mile.
+   [725 042 822x020] The short answer is that the two learn in
+   [766 044 821x026] different ways, at different times. A child
+   [807 045 885x026] starts with a brain that evolution shaped for
+   [847 044 911x026] learning, and she learns from a world she can
+   [889 045 873x020] see and touch. A model starts from random
+   [929 044 890x026] numbers and learns from a huge pile of text.
+   [970 044 801x026] Once trained, though, the model is very
+@@ 0032-testP1_Plain-plain-back-to-search-2.0s.png 750x1334 | ink% by tenth from the top: 06 00 01 05 02 01 00 02 00 02 
+   [077 806 106x018] Done
+   [083 420 157x011] SEARCH
+   [170 096 234x025] Q toddler
+   [174 801 129x017] CLEAR
+   [176 540 206x015] 8 RESULTS
+   [267 118 606x029] 3 Who Learns Faster, a
+   [313 176 578x025] Toddler or a Chatbot?
+   [383 176 637x020] A toddler at the breakfast table
+   [419 176 753x026] points at a cup and says "more milk."
+   [480 177 757x026] Nobody gave the toddler the internet
+   [515 177 147x020] to read.
+   [577 177 752x026] On that measure the toddler wins by
+   [612 177 130x020] a mile.
+   [674 177 548x019] SLOW TO LEARN, QUICK TO
+   [709 178 205x011] CATCH ON
+   [739 177 625x026] If Amodei is right, that chatbot
+   [775 177 683x020] arrives around the toddler's third
+   [809 177 172x026] birthday.
+   [909 088 776x025] 6b How Attention Works in a
+   [955 176 317x025] Transformer

@@ -1,0 +1,64 @@
+Run 49517147347 (run 5), Pro Max, pass return.
+
+== R2-C-10: the address .../a-talking-machine-of-your-own.html#ch2 handed to the app (XCUIApplication.open, Safari not running):
+S4I t=23.5 note 0001-testL7_Return-R2C10-who: app state 4, safari state 1
+S4I t=27.0 shot 0002-testL7_Return-R2C10-chapter-address-3.0s
+S4I t=32.9 shot 0003-testL7_Return-R2C10-chapter-address-8.0s
+S4I t=41.2 shot 0004-testL7_Return-R2C10-chapter-address-16.0s
+S4I t=73.1 note 0005-testL7_Return-R2C10-chapter-address-state: app 4 safari 1 bar 'Artificial Minds' / buttons: Back, Close(hidden), Contents, Share, More, Search(hidden), Settings(hidden) / reader-t
+S4I t=74.2 note 0006-testL7_Return-R2C10-chapter-address-texts: 'Back' 27,66 30x36 / 'Contents' 264,66 40x36 / 'Share' 320,66 40x36 / 'More' 376,66 40x36 / 'Chapter 2' 16,149 103x26 / 'How does it lea
+@@ 0002-testL7_Return-R2C10-chapter-address-3.0s.png 1320x2868 | ink% by tenth from the top: 01 00 00 00 00 02 00 00 00 
+   [499 231 533x028] Artificial Minds
+@@ 0003-testL7_Return-R2C10-chapter-address-8.0s.png 1320x2868 | ink% by tenth from the top: 01 00 00 00 04 01 00 00 00 
+   looks like: 0002-testL7_Return-R2C10-chapter-address-3.0s.png (2)
+   [441 036 650x037] A Talking Machine
+   [482 039 440x029] ofYour Own
+@@ 0004-testL7_Return-R2C10-chapter-address-16.0s.png 1320x2868 | ink% by tenth from the top: 01 00 00 00 04 01 00 00 00
+   looks like: 0003-testL7_Return-R2C10-chapter-address-8.0s.png (2), 0002-testL7_Return-R2C10-chapter-address-3.0s.png 
+   [441 036 650x037] A Talking Machine
+   [482 039 440x029] ofYour Own
+   [559 496 019x008] l+•
+### NOTE 0006-testL7_Return-R2C10-chapter-address-texts.txt
+'Back' 27,66 30x36
+'Contents' 264,66 40x36
+'Share' 320,66 40x36
+'More' 376,66 40x36
+'Chapter 2' 16,149 103x26
+'How does it learn?' 16,180 220x38
+'Training happens in two big phases: pre-training and post-training. First, during pre-training, the model reads a giant chunk of the internet and absorbs how l
+'Phase one: pre-training' 16,646 208x21
+reader trace (ms after the reader opened):
+[0 ms] open reader 5
+[0 ms] open reader 5
+[4757 ms] decide -1 main=true amsite://artificial-minds.org/
+[4757 ms] decide -1 main=true amsite://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2
+[6188 ms] served a-talking-machine-of-your-own.html 3909366 bytes from app in 28 ms
+[18626 ms] commit
+[21751 ms] chapter ch2
+[21753 ms] didFinish
+[21754 ms] page shown
+[23242 ms] cover lifted
+[23322 ms] cover lifted' 153,116 132x73
+
+== R2-C-06 (-uiTestingRestore): Latest scrolled, Experiments scrolled, the viewer at picture 88 of 99; each time Home button, quit, open:
+@@ 0008-testL7_Return-relaunch-latest-before.png 1320x2868 | ink% by tenth from the top: 02 01 00 02 00 00 03 00 00 01 | white 81% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testL7_Return-R2C10-chapter-address-3.0s.png (8), 0003-testL7_Return-R2C10-chapter-address-8.0s.png (8), 0004-testL7_Return-R2C10-chapter-address-16.0
+@@ 0010-testL7_Return-relaunch-latest-after.png 1320x2868 | ink% by tenth from the top: 02 01 00 02 00 00 03 00 00 01 | white 81% red 0permille dark 0% yellow 0permille
+   looks like: 0008-testL7_Return-relaunch-latest-before.png (0), 0002-testL7_Return-R2C10-chapter-address-3.0s.png (8), 0003-testL7_Return-R2C10-chapter-address-8.0s.png
+@@ 0012-testL7_Return-relaunch-exp-before.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 00 00 01 01 00 | white 71% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testL7_Return-R2C10-chapter-address-3.0s.png (8), 0003-testL7_Return-R2C10-chapter-address-8.0s.png (8), 0004-testL7_Return-R2C10-chapter-address-16.0
+@@ 0014-testL7_Return-relaunch-exp-after.png 1320x2868 | ink% by tenth from the top: 01 00 00 00 00 00 00 01 01 00 | white 73% red 0permille dark 0% yellow 0permille
+   looks like: 0012-testL7_Return-relaunch-exp-before.png (0), 0002-testL7_Return-R2C10-chapter-address-3.0s.png (8), 0003-testL7_Return-R2C10-chapter-address-8.0s.png (8
+@@ 0016-testL7_Return-relaunch-viewer-before.png 1320x2868 | ink% by tenth from the top: 01 23 93 93 93 93 93 38 00 00 | white 44% red 25permille dark 15% yellow 0permill
+   looks like: 0004-testL7_Return-R2C10-chapter-address-16.0s.png (90), 0003-testL7_Return-R2C10-chapter-address-8.0s.png (92), 0008-testL7_Return-relaunch-latest-before.
+@@ 0018-testL7_Return-relaunch-viewer-after.png 1320x2868 | ink% by tenth from the top: 01 65 85 74 66 28 56 50 50 15 | white 21% red 5permille dark 13% yellow 2permille
+   looks like: 0016-testL7_Return-relaunch-viewer-before.png (70), 0008-testL7_Return-relaunch-latest-before.png (81), 0010-testL7_Return-relaunch-latest-after.png (81)
+S4I t=200.7 note 0017-testL7_Return-relaunch-viewer-before-texts: 'Close' 384,68 44x44 / 'Astra' 384,686 32x12 / 'About this picture' 332,760 44x44 / 'More' 384,760 44x44 / '“It Sinks In”' 117,768
+S4I t=237.7 note 0019-testL7_Return-relaunch-viewer-after-texts: 'Settings' 20,66 38x36 / 'still point gallery' 132,73 174x20 / 'Search' 382,66 38x36 / 'Fable 5.0 featuring Astra' 21,147 124x10 / 'Fab
+
+== C-21: quit while reading A Likely Story, open:
+S4I t=287.5 shot 0020-testL7_Return-C21-reading
+S4I t=311.1 shot 0021-testL7_Return-C21-after-relaunch
+S4I t=325.7 note 0022-testL7_Return-C21-after-relaunch-state: app 4 safari 1 bar 'latest' / buttons: Search, Settings / (no trace)
+S4I t=329.7 shot 0023-testL7_Return-C21-home
+S4I t=331.8 note 0024-testL7_Return-C21-continue: continue reading, A Likely Story

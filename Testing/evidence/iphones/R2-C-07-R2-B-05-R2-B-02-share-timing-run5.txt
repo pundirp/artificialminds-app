@@ -1,0 +1,114 @@
+Run 49517147347 (run 5). Share timing, screenshots taken by the test after the tap (the actual time of each shot is in the share-time note).
+
+== R2-C-07, Pro Max, law essay reader (scrolled to its notes) > Share (pass share):
+shots: 0.5 s asked, taken at 2.05 s; 1.0 s asked, taken at 3.25 s; 2.0 s asked, taken at 5.31 s; 3.0 s asked, taken at 6.17 s; 5.0 s asked, taken at 6.63 s; 8.0 s asked, taken at 8.01 s
+sheet in the tree at the end: true
+@@ 0002-testR2_Share-R2C07-reader-share-0.5s.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 | white 71% red 0permille dark 0% yellow 0permille
+@@ 0003-testR2_Share-R2C07-reader-share-1.0s.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 | white 71% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testR2_Share-R2C07-reader-share-0.5s.png (0)
+@@ 0004-testR2_Share-R2C07-reader-share-2.0s.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 | white 71% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testR2_Share-R2C07-reader-share-0.5s.png (0), 0003-testR2_Share-R2C07-reader-share-1.0s.png (0)
+@@ 0005-testR2_Share-R2C07-reader-share-3.0s.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 | white 71% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testR2_Share-R2C07-reader-share-0.5s.png (0), 0003-testR2_Share-R2C07-reader-share-1.0s.png (0), 0004-testR2_Share-R2C07-reader-share-2.0s.png (0)
+@@ 0006-testR2_Share-R2C07-reader-share-5.0s.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 | white 71% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testR2_Share-R2C07-reader-share-0.5s.png (0), 0003-testR2_Share-R2C07-reader-share-1.0s.png (0), 0004-testR2_Share-R2C07-reader-share-2.0s.png (0)
+@@ 0007-testR2_Share-R2C07-reader-share-8.0s.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 | white 92% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testR2_Share-R2C07-reader-share-0.5s.png (6), 0003-testR2_Share-R2C07-reader-share-1.0s.png (6), 0004-testR2_Share-R2C07-reader-share-2.0s.png (6)
+(the five shots from 2.05 s to 6.63 s are pixel-identical to each other: the page, no dimming, no sheet)
+@@ 0007-testR2_Share-R2C07-reader-share-8.0s.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 |
+   looks like: 0002-testR2_Share-R2C07-reader-share-0.5s.png (6), 0003-testR2_Share-R2C07-reader-share-1.0s.png (6), 000
+   [124 124 024x006] Je
+   [148 039 050x009] 115.
+   [213 039 050x009] 116.
+   [279 039 050x009] 117.
+   [364 039 050x009] 118.
+   [429 039 050x009] 119.
+   [494 039 050x009] 120.
+   [560 039 050x009] 121.
+   [625 039 050x009] 122.
+   [687 039 165x013] 123. WKI.
+   [709 124 802x013] cannot be considered a person or shield criminals." WKYf, Sep
+   [729 124 201x013] 2026. wkyt.com
+   [850 093 746x011] CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+(at 8.0 s the text of the notes is gone, 92% white, only the note numbers remain; still no sheet on screen; the sheet is in the accessibility tree after 8 s)
+
+== R2-B-05, SE, The Stitched Movie > Share (pass stitched):
+shots: 0.5 s asked, taken at 0.66 s; 1.0 s asked, taken at 1.02 s; 2.0 s asked, taken at 2.01 s; 3.0 s asked, taken at 3.00 s; 5.0 s asked, taken at 5.01 s; 8.0 s asked, taken at 8.01 s
+sheet in the tree at the end: true
+@@ 0007-testE1_Stitched-stitched-share-0.5s.png 750x1334 | ink% by tenth from the top: 02 03 06 08 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0003-testE1_Stitched-stitched-opening-1.5s.png (0), 0004-testE1_Stitched-stitched-opening-3.0s.png (0), 0005-testE1_Stitched-stitched-opening-6.0s.png (0)
+@@ 0008-testE1_Stitched-stitched-share-1.0s.png 750x1334 | ink% by tenth from the top: 02 03 06 08 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0003-testE1_Stitched-stitched-opening-1.5s.png (0), 0004-testE1_Stitched-stitched-opening-3.0s.png (0), 0005-testE1_Stitched-stitched-opening-6.0s.png (0)
+@@ 0009-testE1_Stitched-stitched-share-2.0s.png 750x1334 | ink% by tenth from the top: 02 03 06 08 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0003-testE1_Stitched-stitched-opening-1.5s.png (0), 0004-testE1_Stitched-stitched-opening-3.0s.png (0), 0005-testE1_Stitched-stitched-opening-6.0s.png (0)
+@@ 0010-testE1_Stitched-stitched-share-3.0s.png 750x1334 | ink% by tenth from the top: 02 03 06 08 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0003-testE1_Stitched-stitched-opening-1.5s.png (0), 0004-testE1_Stitched-stitched-opening-3.0s.png (0), 0005-testE1_Stitched-stitched-opening-6.0s.png (0)
+@@ 0011-testE1_Stitched-stitched-share-5.0s.png 750x1334 | ink% by tenth from the top: 02 03 06 08 00 00 00 00 00 00 | white 80% red 0permille dark 0% yellow 0permille
+   looks like: 0003-testE1_Stitched-stitched-opening-1.5s.png (0), 0004-testE1_Stitched-stitched-opening-3.0s.png (0), 0005-testE1_Stitched-stitched-opening-6.0s.png (0)
+@@ 0012-testE1_Stitched-stitched-share-8.0s.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 | white 89% red 0permille dark 0% yellow 0permille
+   looks like: 0002-testE1_Stitched-stitched-opening-0.5s.png (4), 0003-testE1_Stitched-stitched-opening-1.5s.png (7), 0004-testE1_Stitched-stitched-opening-3.0s.png (7)
+@@ 0012-testE1_Stitched-stitched-share-8.0s.png 750x1334 | ink% by tenth from the top: 02 00 00 00 00 00 00 00 00 00 | w
+   looks like: 0002-testE1_Stitched-stitched-opening-0.5s.png (4), 0003-testE1_Stitched-stitched-opening-1.5s.png (7), 0
+   [052 086 109x020] Close
+   [059 274 461x011] THE STITCHED MOVIE
+   [956 241 129x012] unseen
+(0.66 s to 5.01 s: identical to the opened experiment, no sheet; at 8.0 s the experiment's page is white, 89%, with only the bar left; run 4 showed the same white page 4 to 6.5 s after the tap)
+
+== R2-B-05, Pro Max, The Stitched Movie > Share (pass share):
+@@ 0009-testR2_Share-R2B05-experiment-share-0.5s.png 1320x2868 | ink% by tenth from the top: 01 02 06 00 00 00 00 00 00 
+   looks like: 0007-testR2_Share-R2C07-reader-share-8.0s.png (8), 0002-testR2_Share-R2C07-reader-share-0.5s.png (10), 00
+   [080 083 092x013] Close
+   [085 301 392x008] THE STITCHED MOVIE
+   [259 043 662x028] The Stitched Movie
+   [336 043 893x018] Human vision has thousands ofgaps a day, and not one of
+   [365 045 833x014] them ever shows. So the idea that humans run without
+   [393 045 772x014] breaks and machines do not is worth a second look.
+   [429 044 798x010] FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL?
+   [449 044 198x010] SEARCH ME.
+   [562 093 220x012] CoNTENTS
+   [600 205 627x014] Humans seem continuous, and artificial
+   [624 205 321x012] minds run in flashes
+   [655 203 597x016] A change in plain sight can go unseen
+   [657 093 021x010] II
+   [686 205 664x016] Human vision has gaps, and none of them
+   [688 093 034x010] III
+   [710 206 081x012] show
+   [743 093 034x010] Iv
+   [741 206 575x016] Clock time and experienced time are
+   [764 205 259x016] different lengths
+   [796 203 696x016] An artificial mind's gaps are just as invisible
+   [819 205 178x012] from inside
+   [853 092 034x010] vI
+   [850 204 660x016] The feeling of an unbroken stream cannot
+   [874 205 641x016] be what separates humans from artificial
+   [898 205 096x012] minds
+@@ 0010-testR2_Share-R2B05-experiment-share-1.0s.png 1320x2868 | ink% by tenth from the top: 01 02 04 03 03 00 00 00 00 
+   looks like: 0009-testR2_Share-R2B05-experiment-share-0.5s.png (5), 0007-testR2_Share-R2C07-reader-share-8.0s.png (8),
+   [080 083 092x013] Close
+(Pro Max: the share sheet with 'The Stitched Movie / artificial-minds.org' is on screen at 1.78 s)
+
+== R2-B-02 and R2-C-08, Pro Max viewer > More > Share (pass viewer):
+@@ 0018-testL4_Viewer-R2B02-viewer-share-1.0s.png 1320x2868 | ink% by tenth from the top: 01 00 07 93 93 93 23 00 00 00 
+   looks like: 0002-testL4_Viewer-viewer.png (0), 0011-testL4_Viewer-R2C01-more-menu.png (0), 0015-testL4_Viewer-A16-cop
+   [601 827 116x010] Opus 5.5
+   [713 552 255x013] Save to Photos
+   [754 474 234x020] Gg Copy link
+   [798 486 162x016] t Share
+   [809 071 334x021] "They Found the Li
+   [887 069 034x011] 87
+   [887 896 033x011] 89
+   [927 043 131x013] 88oF99
+@@ 0020-testL4_Viewer-R2B02-viewer-share-3.0s.png 1320x2868 | ink% by tenth from the top: 01 00 07 93 93 93 24 05 02 00 
+   looks like: 0002-testL4_Viewer-viewer.png (5), 0008-testL4_Viewer-A15-info-open.png (5), 0011-testL4_Viewer-R2C01-mor
+   [601 827 116x010] Opus 5.5
+   [668 301 494x013] They Found the Light Themselves
+   [687 301 263x013] artificial-minds.org
+   [815 571 069x010] More/
+   [816 144 120x008] Reminders
+   [816 369 063x009] Safari
+   [927 042 028x012] 8l
+   [931 175 058x010] Copy
+   [931 320 162x010] Open in Safari
+   [931 561 074x008] Add to
+   [946 528 140x010] Reading List
+(1.17 s: the More menu still shows; 3.27 s: the sheet, header 'They Found the Light Themselves / artificial-minds.org', no artist)
