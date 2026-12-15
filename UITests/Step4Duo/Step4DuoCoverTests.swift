@@ -89,4 +89,31 @@ final class Step4DuoCoverTests: Step4DuoBase {
         safari.terminate()
         host("net-on")
     }
+
+    /// Run 4 found the app not running right after its launch in two tests on the cover: launch it several ways and
+    /// note what runs. Last, a control for H5-C04: the first visit with the site reachable.
+    func test12Launch() {
+        note("launch-orientation-at-start", "device orientation \(XCUIDevice.shared.orientation.rawValue) (1 = portrait)")
+        let ways: [(String, [String], Bool)] = [("plain", plainArgs, false), ("plain-text", plainArgs + ["-textStep", "1"], false),
+                                                ("tour-args", ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "NO", "-textStep", "1"], false),
+                                                ("none", [], false), ("portrait-set-first", plainArgs, true), ("plain-again", plainArgs, false)]
+        for (k, a, turn) in ways {
+            if turn { XCUIDevice.shared.orientation = .portrait; sleep(1) }
+            app.launchArguments = a
+            app.launch()
+            let t0 = Date()
+            let home = app.buttons["Home"].firstMatch.waitForExistence(timeout: 40)
+            sleep(3)
+            note("launch-\(k)", "Home shown \(home) after \(Date().timeIntervalSince(t0)) s; state \(app.state.rawValue) (4 = foreground)")
+            shot("launch-\(k)")
+            if app.state == .runningForeground {
+                tab("Latest").tap(); sleep(2)
+                note("launch-\(k)-latest", "after a tap on Latest: state \(app.state.rawValue)")
+            } else {
+                host("applog 2m"); host("crash")
+            }
+            app.terminate(); sleep(2)
+        }
+        firstVisitOnline("duo")
+    }
 }

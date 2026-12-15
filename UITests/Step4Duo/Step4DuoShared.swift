@@ -366,9 +366,20 @@ extension Step4DuoBase {
                 whereAmI("\(tag)-e\(i)-from-line")
                 if opened { back(); sleep(1) }
             } else { note("\(tag)-e\(i)-from-line", "no From the essay link (exists \(from.exists))") }
-            // Still on the experiment? Its Share, timed, then the end link
+            // Still on the experiment? Run 4: Back from the essay gave the Experiments list. Open the experiment again.
             whereAmI("\(tag)-e\(i)-before-share")
-            if app.buttons["Close"].firstMatch.exists || app.buttons["Share"].firstMatch.exists {
+            let inExp = app.buttons["Close"].firstMatch.exists || app.buttons["Share"].firstMatch.exists
+            note("\(tag)-e\(i)-after-essay-back", "experiment still open after Back from the essay: \(inExp)")
+            if !inExp {
+                tab("Experiments").tap(); sleep(1)
+                let again = btn(name)
+                if again.waitForExistence(timeout: 6) {
+                    for _ in 0..<6 where !again.isHittable { app.swipeUp(velocity: .slow) }
+                    again.tap(); sleep(5); shot("\(tag)-e\(i)-reopened"); whereAmI("\(tag)-e\(i)-reopened")
+                    controlsNote("\(tag)-e\(i)-reopened-controls", root: app)
+                }
+            }
+            do {
                 if i == 0, tapIf(app.buttons["Share"].firstMatch, wait: 2) { waitShare("\(tag)-e\(i)") }
                 let endP = NSPredicate(format: "elementType == %d AND label CONTAINS %@", XCUIElement.ElementType.link.rawValue, "Back to the essay")
                 let end = app.links.matching(endP).firstMatch
@@ -414,7 +425,10 @@ extension Step4DuoBase {
         if tapIf(app.buttons["More"].firstMatch) {
             sleep(1)
             let share = app.buttons.matching(NSPredicate(format: "label == 'Share'")).firstMatch
-            if tapIf(share, wait: 3) {
+            // Run 4: the sheet was already up when the Share item was looked for; take it as it is.
+            let sheetUp = app.otherElements["ActivityListView"].exists || app.staticTexts["cellTitleLabel"].exists
+            if sheetUp { note("\(tag)-viewer-sheet-already-up", "a share sheet was up before Share was tapped") }
+            if sheetUp || tapIf(share, wait: 3) {
                 host("pbclear")
                 waitShareCopy("\(tag)-viewer")
             } else { note("\(tag)-viewer-share", "no Share in More"); tree("\(tag)-viewer-more2", maxLines: 120); tapAway() }

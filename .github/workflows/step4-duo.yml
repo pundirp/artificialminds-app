@@ -28,12 +28,12 @@ jobs:
             family: Duo
             names: "'iPhone Duo'"
             create: ""
-            groups: "Step4DuoCoverTests/test06Specifics:660 Step4DuoCoverTests/test08Tour:480 Step4DuoCoverTests/test11Safari:200"
+            groups: "Step4DuoCoverTests/test12Launch:400 Step4DuoCoverTests/test06Specifics:660 Step4DuoCoverTests/test04Canon:420 Step4DuoCoverTests/test08Tour:420"
           - device: iphone
             family: iPhone
             names: "'iPhone 17'"
             create: "iPhone 17"
-            groups: "Step4DuoPhoneTests/test09Widget:330 Step4DuoPhoneTests/test13Chapter:300 Step4DuoPhoneTests/test08Search:420 Step4DuoPhoneTests/test05Specifics:600"
+            groups: "Step4DuoPhoneTests/test16FirstOnline:150 Step4DuoPhoneTests/test14Viewer:300 Step4DuoPhoneTests/test17Experiments:480 Step4DuoPhoneTests/test15Safari:150 Step4DuoPhoneTests/test10Live:420"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       OUT: ${{ github.workspace }}/out
@@ -142,6 +142,20 @@ jobs:
               -destination "id=$SIM" -derivedDataPath "$DERIVED" \
               -resultBundlePath "$OUT/rb/$n.xcresult" "-only-testing:ArtificialMindsUITests/$t" > "$OUT/logs/test-$n.log" 2>&1 || echo "   ended rc=$?"
             grep -E "Test Case .*(passed|failed)|error:|Executed" "$OUT/logs/test-$n.log" | tail -8 || true
+            # When the app stops under a test: what xcodebuild said about it, and any crash report the Mac kept.
+            if grep -q "is not running\|crashed\|Crash" "$OUT/logs/test-$n.log"; then
+              echo "::group::app stop lines of $m"
+              { grep -n -i -E "crash|not running|terminat|signal|exception|launch" "$OUT/logs/test-$n.log" | grep -v "Executed" | head -40 | cut -c1-300; } || true
+              echo "::endgroup::"
+            fi
+            for c in $(ls -t ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i -E "ArtificialMinds" | head -3); do
+              if [ ! -f "$OUT/logs/seen-$c" ]; then
+                touch "$OUT/logs/seen-$c"
+                echo "::group::crash report $c"
+                python3 .github/step4-duo/crash-summary.py ~/Library/Logs/DiagnosticReports/"$c" || true
+                echo "::endgroup::"
+              fi
+            done
             bash .github/step4-duo/helper-restore.sh
             # The notes of this test, printed (the artifact cannot be fetched by the tester). Trees are cut short.
             echo "::group::notes of $m"

@@ -54,4 +54,29 @@ final class Step4DuoPhoneTests: Step4DuoBase {
 
     /// R2-C-10: the chapter address, cold and warm; the home, search and www addresses.
     func test13Chapter() { chapterCheck("ip") }
+
+    /// R2-C-08 again (run 4 found the sheet up before its Share item was looked for): the viewer's Share, then Copy.
+    func test14Viewer() {
+        launch(plainArgs + ["-textStep", "1"])
+        viewerChecks("ip2")
+    }
+
+    /// H5-C13, the iPhone side of the system's own apps: Safari turned (the site cut).
+    func test15Safari() {
+        host("net-off")
+        safari.launch(); sleep(6)
+        turnProbe(safari, "safari")
+        XCUIDevice.shared.orientation = .portrait
+        safari.terminate()
+        host("net-on")
+    }
+
+    /// H5-C04 control: the first visit with the site reachable.
+    func test16FirstOnline() { firstVisitOnline("ip") }
+
+    /// R2-a-01 end line, after the experiment is opened again; B-14 and A14 on the iPhone.
+    func test17Experiments() {
+        launch(plainArgs + ["-textStep", "1"])
+        experimentChecks("ip2", names: ["The Mirror Search", "Where the Light Begins"])
+    }
 }

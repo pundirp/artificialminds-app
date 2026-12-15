@@ -301,4 +301,22 @@ extension Step4DuoBase {
         whereAmI("\(tag)-w-opened"); controlsNote("\(tag)-w-opened")
         closeTop(); sleep(1); shot("\(tag)-w-after-close")
     }
+
+    /// H5-C04 control: the same first visit (nothing bundled, an empty folder) with the site reachable from the start.
+    /// If Home comes here, the first visit's Try again after a cut is what fails.
+    func firstVisitOnline(_ tag: String) {
+        launch(["-uiTesting", "-uiTestingFirstLaunch"], waitHome: false)
+        let t0 = Date()
+        for s in [1.0, 3.0, 8.0] { let w = s - Date().timeIntervalSince(t0); if w > 0 { usleep(UInt32(w * 1_000_000)) }; shot(String(format: "%@-first-online-%.0fs", tag, s)) }
+        let home = tab("Home").waitForExistence(timeout: 50)
+        note("\(tag)-first-online", "Home shown: \(home) after \(Date().timeIntervalSince(t0)) s; needs-connection text: \(app.staticTexts["The first visit needs a connection."].exists); Try again: \(app.buttons["Try again"].exists)")
+        shot("\(tag)-first-online-end")
+        if !home, tapIf(app.buttons["Try again"].firstMatch, wait: 2) {
+            let t1 = Date()
+            let h2 = tab("Home").waitForExistence(timeout: 40)
+            note("\(tag)-first-online-tryagain", "Home after Try again (site reachable): \(h2) after \(Date().timeIntervalSince(t1)) s")
+            shot("\(tag)-first-online-tryagain")
+        }
+        app.terminate()
+    }
 }

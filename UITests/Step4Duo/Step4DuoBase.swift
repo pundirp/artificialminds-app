@@ -22,8 +22,9 @@ class Step4DuoBase: XCTestCase {
     override func setUp() {
         continueAfterFailure = true
         app = XCUIApplication()
-        // A test cut short by its time limit can leave the device turned: start every test upright.
-        XCUIDevice.shared.orientation = .portrait
+        // A test cut short by its time limit can leave the iPhone turned: start every test upright. Not on the Duo:
+        // its cover never turns, and run 4 (the first with this line) found the app not running after its launch there.
+        if device != "duo" && XCUIDevice.shared.orientation != .portrait { XCUIDevice.shared.orientation = .portrait }
     }
 
     override func tearDown() {
