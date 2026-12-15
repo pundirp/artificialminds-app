@@ -5,17 +5,27 @@ import { PAGES, DEVICES } from './config.mjs';
 import fs from 'node:fs';
 const D = L.D; fs.mkdirSync(D + 'shots/fix', { recursive: true });
 const dv = (id) => DEVICES.find(x => x.id === id), pg = (id) => PAGES.find(x => x.id === id);
-const parts = (process.env.ONLY || 'f6,f7,f8,f10,f11,f12').split(',');
+const parts = (process.env.ONLY || 'f6,f7,f8,f10,f11,f12,fw').split(',');
 const env = (d) => ({ text: 1, textMax: 1.35, insets: { top: d.top, bottom: d.bottom, side: 0 } });
-const TX = { xs: 14 / 17, d: 1, xxxl: 1.35 };
+const TX = { xs: 14 / 17, d: 1, m: 1.18, xxxl: 1.35 };
+// TEXTS=d,m,xxxl and ALLDEV=1 widen the F7, F8, F10 and F12 measures (step 5: the site's own fixes, every size).
+const TEXTS = (process.env.TEXTS || 'd,xxxl').split(',');
+const devs = (list) => process.env.ALLDEV ? DEVICES.map(x => x.id) : list;
 const b = await L.browser();
 const out = {};
 const shots = !!process.env.SHOTS;
+// MODE=web (step 5): the plain website, no reader layer, at the same window, its root size times the factor (as the
+// reader sets it), to tell a fault of the site from one the reader makes.
+const WEB = process.env.MODE === 'web';
 async function reader(did, id, tx) {
   const d = dv(did);
   const ctx = await L.context(b, { w: d.w, h: d.h, kind: d.kind }, null);
-  const page = await L.open(ctx, pg(id).url, 'reader', env(d), null, { settle: 500 });
-  if (tx !== 'd') { await page.evaluate((f) => window.__amReceive({ v: 1, type: 'text', factor: f }), TX[tx]); await page.waitForTimeout(500); }
+  const page = await L.open(ctx, pg(id).url, WEB ? 'web' : 'reader', env(d), null, { settle: 500 });
+  if (tx !== 'd') {
+    if (WEB) await page.evaluate((f) => { const r = document.documentElement; r.style.fontSize = ''; r.style.fontSize = (parseFloat(getComputedStyle(r).fontSize) * f) + 'px'; }, TX[tx]);
+    else await page.evaluate((f) => window.__amReceive({ v: 1, type: 'text', factor: f }), TX[tx]);
+    await page.waitForTimeout(500);
+  }
   return { d, ctx, page };
 }
 // F6: Escape on 7's book pop-up; and the app's own Escape (__amEscape) with and without a pop-up
@@ -61,7 +71,7 @@ if (parts.includes('f6')) {
 // F7: 7's verdict cards inside the book pop-up
 if (parts.includes('f7')) {
   out.f7 = [];
-  for (const did of (process.env.F7DEV || 'p320,p375,p390,p430,duoC,l852,l667,m320,m375,c744,c820,c1024,c1366,i1024,i1366,foldP').split(',')) for (const tx of ['d', 'xxxl']) {
+  for (const did of devs((process.env.F7DEV || 'p320,p375,p390,p430,duoC,l852,l667,m320,m375,c744,c820,c1024,c1366,i1024,i1366,foldP').split(','))) for (const tx of TEXTS) {
     const { d, ctx, page } = await reader(did, '7', tx);
     const card = page.locator('article.card').nth(4);
     await card.scrollIntoViewIfNeeded(); await card.click(); await page.waitForTimeout(900);
@@ -93,7 +103,7 @@ if (parts.includes('f7')) {
 // F8: page 5's clipping sheet at the largest text
 if (parts.includes('f8')) {
   out.f8 = [];
-  for (const did of ['i1024', 'i1133', 'i1180', 'c1366', 'i1366', 'c1180', 'i820', 'p390']) for (const tx of ['d', 'xxxl']) {
+  for (const did of devs(['i1024', 'i1133', 'i1180', 'c1366', 'i1366', 'c1180', 'i820', 'p390'])) for (const tx of TEXTS) {
     const { d, ctx, page } = await reader(did, '5', tx);
     const m = await page.evaluate(() => {
       const f = document.getElementById('fig-clipping'); f.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -114,7 +124,7 @@ if (parts.includes('f8')) {
 // F10: 6a's title against the bar and its frame
 if (parts.includes('f10')) {
   out.f10 = [];
-  for (const d of DEVICES) for (const tx of ['d', 'xxxl']) {
+  for (const d of DEVICES) for (const tx of TEXTS) {
     const ctx = await L.context(b, { w: d.w, h: d.h, kind: d.kind }, null);
     const page = await L.open(ctx, pg('6a').url, 'reader', env(d), null, { settle: 400 });
     if (tx !== 'd') { await page.evaluate((f) => window.__amReceive({ v: 1, type: 'text', factor: f }), TX[tx]); }
@@ -154,7 +164,7 @@ if (parts.includes('f11')) {
 // F12: 6b's "GPT-2 small, as downloaded" treemap
 if (parts.includes('f12')) {
   out.f12 = [];
-  for (const did of ['p320', 'p375', 'p390', 'p430', 'm320', 'm375', 'duoC', 'l667', 'l852', 'c744', 'c1024', 'i1024', 'i1366']) for (const tx of ['d', 'xxxl']) {
+  for (const did of devs(['p320', 'p375', 'p390', 'p430', 'm320', 'm375', 'duoC', 'l667', 'l852', 'c744', 'c1024', 'i1024', 'i1366'])) for (const tx of TEXTS) {
     const { d, ctx, page } = await reader(did, '6b', tx);
     const m = await page.evaluate(() => {
       const box = document.querySelector('.pm-box'); box.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -171,6 +181,25 @@ if (parts.includes('f12')) {
     out.f12.push({ dev: did, text: tx, ...m }); console.log('f12', did, tx, JSON.stringify(m));
     await ctx.close();
   }
+}
+// FW (step 5): what fitWide still catches. Each essay at every size at the larger text: the boxes it marks .am-wide
+// (they scroll sideways inside themselves), and whether the page is wider than the screen.
+if (parts.includes('fw')) {
+  out.fw = [];
+  const ids = (process.env.FWPAGES || '2a,2b,3,4,5,6a,6b,7,8,9,10,about,privacy').split(',');
+  for (const id of ids) for (const d of DEVICES) for (const tx of TEXTS.filter(t => t !== 'd')) {
+    const { ctx, page } = await reader(d.id, id, tx);
+    await page.waitForTimeout(300);
+    const m = await page.evaluate(() => {
+      const ws = [...document.querySelectorAll('.am-wide')].map(e => (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).filter(c => !/^am-wide/.test(c)).slice(0, 2).join('.') : '')) + ' ' + Math.round(e.scrollWidth - e.clientWidth));
+      return { wide: ws, docSW: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+    });
+    out.fw.push({ page: id, dev: d.id, text: tx, ...m });
+    if (m.wide.length) console.log('fw', id, d.id, tx, JSON.stringify(m.wide));
+    await ctx.close();
+  }
+  const n = out.fw.filter(x => x.wide.length).length;
+  console.log('fw states with a box marked:', n, 'of', out.fw.length, '; boxes:', out.fw.reduce((a, x) => a + x.wide.length, 0));
 }
 fs.writeFileSync(D + 'data-fixprobe' + (process.env.ONLY ? '-' + parts.join('-') : '') + '.json', JSON.stringify(out, null, 1));
 await b.close();
