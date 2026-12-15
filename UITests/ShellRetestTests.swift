@@ -184,11 +184,12 @@ final class ShellRetestTests: XCTestCase {
         // Share, from More, twice (a popover at More on an iPad). The first share sheet after a simulator boots waits for
         // the system's sharing service to start. On the iPad mini, booted for its own CI step, it came after 18 s (run
         // 49405681793) and 30.5 s (run 49437175557), and the second sheet in the same viewer after 1.6 s; on the iPad Pro
-        // in the narrow run, 12.2 s and then 5.1 s. The app's own part was 40 to 93 ms every time, and both presses run
-        // the same code in the app. So the first sheet is held to 60 s and recorded, and the second to the limits below.
+        // in the narrow run, 12.2 s and then 5.1 s; on the mini in run 49460840330, 9.4 s and then 6.1 s. The app's own
+        // part was 21 to 93 ms every time, and both presses run the same code in the app. So the first sheet is held to
+        // 60 s and the second to 20 s, both recorded, and the app's own part to the strict limit below.
         // A second Share must work as well (review R-08).
         let firstShareTime = shareFromMore(more, wait: 60, tag: "V-6a-share-first", escape: false)
-        let shareTime = shareFromMore(more, wait: 6, tag: "V-6-share", escape: true)
+        let shareTime = shareFromMore(more, wait: 20, tag: "V-6-share", escape: true)
         note("V-share", "share sheet after \(String(format: "%.1f", firstShareTime)) s, then \(String(format: "%.1f", shareTime)) s by the test's clock (-1: not within its limit)")
         XCTAssertGreaterThanOrEqual(firstShareTime, 0, "the first Share shows the share sheet")
         XCTAssertGreaterThanOrEqual(shareTime, 0, "Share shows the share sheet")
@@ -205,12 +206,16 @@ final class ShellRetestTests: XCTestCase {
         if any("viewer-close").exists { any("viewer-close").tap(); sleep(2) }
 
         // Timed by the app's trace ("share asked at", "share presenting at", "share presented at": milliseconds of the
-        // system clock), read once the viewer is closed. The test's own clock above also holds XCUITest's tap, which finds
-        // the button, checks for interruptions and waits for the app to settle (3.2 to 5.4 s with the sheet already up at
-        // the first look, runs 48966743799, 49368820228 and 49390093125). By the trace, the app hands the sheet to UIKit
-        // 32 ms after the press and the system's share sheet then takes 2.4 to 3.1 s to come on the CI's simulators
-        // (narrow run 49398345268), well under a second on a phone. So the app's own part is held to the tester's "at
-        // once" (under 1 s: no wait for the picture, R2-C-07), and the whole to 6 s on a simulator.
+        // wall clock, ShareAnchor.clock), read once the viewer is closed. The test's own clock above also holds XCUITest's
+        // tap, which finds the button, checks for interruptions and waits for the app to settle (3.2 to 5.4 s with the
+        // sheet already up at the first look, runs 48966743799, 49368820228 and 49390093125). By the trace, the app hands
+        // the sheet to UIKit 32 ms after the press, and the system's share sheet then takes 2.4 to 3.1 s to come on the
+        // CI's simulators (narrow run 49398345268), well under a second on a phone, and 6.1 s for a second sheet on the
+        // iPad mini (run 49460840330, app part 72 ms). From "presenting" to "presented" UIKit presents and the sharing
+        // service builds the sheet; the app's only code on the way is the share item's callbacks, which return at once
+        // (the header's picture loads later, capped at 1 s, while the sheet is already up). So the app's own part is held
+        // to the tester's "at once" (under 1 s: no wait for the picture, R2-C-07) on both presses, and the system's part
+        // to 60 s for the first sheet and 20 s for the second, which a slow simulator meets and a hang does not.
         let all = shareTraceAll()
         print("V-share: test clock \(String(format: "%.2f", firstShareTime)) s and \(String(format: "%.2f", shareTime)) s, app "
               + all.map { "\($0.own) ms own, \($0.whole) ms in all" }.joined(separator: "; ") + "; "
@@ -218,10 +223,10 @@ final class ShellRetestTests: XCTestCase {
         XCTAssertEqual(all.count, 2, "the app's trace holds both presses of Share and both sheets' arrival")
         for t in all { XCTAssertLessThan(t.own, 1000, "the app hands the share sheet to the system at once") }
         if let first = all.first, all.count == 2 {
-            XCTAssertLessThan(first.whole, 60000, "the first share sheet after the simulator boots is up within 60 s")
+            XCTAssertLessThan(first.whole - first.own, 60000, "the system's first share sheet after the simulator boots is up within 60 s")
         }
         if let last = all.last, all.count == 2 {
-            XCTAssertLessThan(last.whole, 6000, "the share sheet is up within 6 s on a simulator")
+            XCTAssertLessThan(last.whole - last.own, 20000, "the system's second share sheet is up within 20 s on a simulator")
         }
     }
 

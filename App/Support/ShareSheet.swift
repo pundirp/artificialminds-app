@@ -122,8 +122,10 @@ struct ShareAnchor: UIViewRepresentable {
     /// UI tests: when the sheet has come, in the app's trace (set by AppModel), so a test times the app's own part
     /// from the press to the sheet, not XCUITest's tap and its waits around it.
     @MainActor static var report: ((String) -> Void)?
-    /// Milliseconds on the system's clock, for the trace's "share asked" and "share presented" lines.
-    static func clock() -> Int { Int(ProcessInfo.processInfo.systemUptime * 1000) }
+    /// Milliseconds on the wall clock, for the trace's "share asked" and "share presented" lines; the tests use only the
+    /// differences. ProcessInfo's systemUptime is a required-reason API (System boot time) that the privacy manifest does
+    /// not declare, so the clock reads Date (rejection audit R01; tools/check-privacy.py guards it).
+    static func clock() -> Int { Int((Date().timeIntervalSince1970 * 1000).rounded()) }
 
     func makeUIView(context: Context) -> AnchorView {
         let v = AnchorView()
