@@ -122,14 +122,16 @@ if (parts.includes('f10')) {
     const m = await page.evaluate((top) => {
       const h = document.querySelector('h1'), fr = document.querySelector('.hero-frame'), plate = document.querySelector('.hero-plate'), img = document.querySelector('.hero-shot img');
       const hr = h.getBoundingClientRect(), frr = fr.getBoundingClientRect(), pr = plate.getBoundingClientRect(), ir = img.getBoundingClientRect();
-      return { cutTop: Math.max(0, Math.round(frr.top - hr.top)), plateCut: Math.max(0, Math.round(frr.top - pr.top)), underBar: Math.max(0, Math.round(top - hr.top)), frameH: Math.round(frr.height), plateOverHouse: Math.max(0, Math.round(pr.bottom - (ir.top + ir.height * .5))) };
+      const spans = [...plate.querySelectorAll('span')].flatMap(e => [...e.getClientRects()]);
+      const sideCut = Math.max(0, ...spans.map(q => Math.round(Math.max(q.right - innerWidth, -q.left))));
+      return { sideCut, cutTop: Math.max(0, Math.round(frr.top - hr.top)), plateCut: Math.max(0, Math.round(frr.top - pr.top)), underBar: Math.max(0, Math.round(top - hr.top)), frameH: Math.round(frr.height), plateOverHouse: Math.max(0, Math.round(pr.bottom - (ir.top + ir.height * .5))) };
     }, d.top);
-    if (shots && (m.cutTop || m.underBar) || (shots && ['p320', 'l667'].includes(d.id))) { await L.band(page, d.top); await page.screenshot({ path: `${D}shots/fix/f10__${d.id}__${tx}.png` }); }
+    if (shots && (m.cutTop || m.underBar || m.sideCut) || (shots && ['p320', 'l667'].includes(d.id))) { await L.band(page, d.top); await page.screenshot({ path: `${D}shots/fix/f10__${d.id}__${tx}.png` }); }
     out.f10.push({ dev: d.id, text: tx, ...m });
-    if (m.cutTop || m.underBar || m.plateCut || process.env.ALL) console.log('f10', d.id, tx, JSON.stringify(m));
+    if (m.cutTop || m.underBar || m.plateCut || m.sideCut || process.env.ALL) console.log('f10', d.id, tx, JSON.stringify(m));
     await ctx.close();
   }
-  console.log('f10 cut states:', out.f10.filter(x => x.cutTop || x.underBar || x.plateCut).length, 'of', out.f10.length);
+  console.log('f10 cut states:', out.f10.filter(x => x.cutTop || x.underBar || x.plateCut || x.sideCut).length, 'of', out.f10.length);
 }
 // F11: the experiments' companion line: the space below it
 if (parts.includes('f11')) {

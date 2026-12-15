@@ -96,9 +96,13 @@
   function fitHero() {
     var fr = document.querySelector('.hero-frame'), band = fr && fr.querySelector('.hero-text'), plate = band && band.querySelector('.hero-plate');
     if (!plate) return;
-    fr.style.removeProperty('height');
+    fr.style.removeProperty('height'); fr.style.removeProperty('aspect-ratio');
     var need = plate.getBoundingClientRect().height + 16 - band.getBoundingClientRect().height;
-    if (need > 0.5) fr.style.setProperty('height', (fr.getBoundingClientRect().height + need) + 'px', 'important');
+    if (need > 0.5) {
+      /* the phone's frame also carries an aspect ratio, which would widen it with the height: its width stays */
+      fr.style.setProperty('aspect-ratio', 'auto', 'important');
+      fr.style.setProperty('height', (fr.getBoundingClientRect().height + need) + 'px', 'important');
+    }
   }
   /* The place is kept by content, not by offset, when the window changes size: a turn, the iPad's Contents column
      opening or closing (tester B-01, B-02). The place before the change is the last one read while scrolling. */

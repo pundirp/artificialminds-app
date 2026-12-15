@@ -58,12 +58,18 @@ html[data-am-large] .hero-frame .hero-plate { zoom: calc(1 / var(--am-factor, 1)
 
 /* Step 4 (15 December 2026), at a larger text only: the site's own layout is left as it is at its own size. */
 /* Page 7's book pop-up (S4-webkit-03): the verdict cards take as many columns as fit, the book's cover goes above the
-   words below 1000 points, and the portrait keeps the site's size beside the name, so no card runs past the screen or
-   cuts "The Builder". */
+   words below 1000 points, and below 1100 points the portrait sits beside the name at the site's size, as on the site's
+   phone cards, so no card runs past the screen, cuts "The Builder" or fills a short screen with its portrait. */
 html[data-am-large] .modal-verdicts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)) !important; }
 html[data-am-large] .modal .verdict-head { flex-wrap: wrap; }
 html[data-am-large] .modal .verdict .verdict-elder { min-width: 0; }
-@media (max-width: 680px) { html[data-am-large] .modal .verdict-face { width: calc(5rem / var(--am-factor, 1)) !important; } }
+@media (max-width: 1100px) {
+  html[data-am-large] .modal .verdict-head { flex-direction: row !important; align-items: center !important; gap: .8rem; }
+  html[data-am-large] .modal .verdict-face { width: calc(5rem / var(--am-factor, 1)) !important; aspect-ratio: 1 / 1 !important; padding: .35rem !important; }
+  html[data-am-large] .modal .verdict:nth-child(1) .verdict-face { object-position: 58.4% 100% !important; }
+  html[data-am-large] .modal .verdict:nth-child(3) .verdict-face { object-position: 55.9% 100% !important; }
+  html[data-am-large] .modal .verdict .verdict-elder { padding: 0 !important; }
+}
 @media (max-width: 1000px) {
   html[data-am-large] .modal-grid { grid-template-columns: minmax(0, 1fr) !important; }
   html[data-am-large] .modal-cover { width: 100%; max-width: 12rem; margin: 0 auto; }
