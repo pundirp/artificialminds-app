@@ -1,0 +1,238 @@
+[
+ {
+  "withinTop": 20,
+  "within": "ch1",
+  "page": "2a",
+  "dev": "c1024",
+  "i": 32,
+  "kind": "x-literal+words",
+  "sentence": "first, the artificial mind",
+  "frag": "ch1:~:text=first%2C%20the%20artificial%20mind",
+  "words": [
+   "first,",
+   "the",
+   "artificial",
+   "mind"
+  ],
+  "tinted": "first, the artificial mind",
+  "tintTag": "P",
+  "tintLen": 26,
+  "tintH": 30,
+  "tintOK": true,
+  "where": {
+   "lineTop": 106,
+   "lineBottom": 129,
+   "ok": true,
+   "found": true,
+   "sy": 2209,
+   "clear": true
+  },
+  "top": 86
+ },
+ {
+  "withinTop": -206,
+  "within": "experiments",
+  "page": "2a",
+  "dev": "c1024",
+  "i": 134,
+  "kind": "x-literal+words",
+  "sentence": "Experiment 1 The Mirror Search Try to catch the one doing the reading.",
+  "frag": "experiments:~:text=Experiment%201%20The%20Mirror%20Search%20Try%20to%20catch",
+  "words": [
+   "Experiment",
+   "1",
+   "The",
+   "Mirror",
+   "Search",
+   "Try",
+   "to",
+   "catch"
+  ],
+  "tinted": "Experiment 1 The Mirror Search Try to catch the one doing the reading.",
+  "tintTag": "A",
+  "tintLen": 71,
+  "tintH": 304,
+  "tintOK": true,
+  "where": {
+   "found": false,
+   "sy": 9201
+  },
+  "top": 86
+ },
+ {
+  "withinTop": -206,
+  "within": "experiments",
+  "page": "2a",
+  "dev": "c1024",
+  "i": 135,
+  "kind": "x-literal+words",
+  "sentence": "Experiment 2 Human or Machine?",
+  "frag": "experiments:~:text=Experiment%202%20Human%20or%20Machine%3F",
+  "words": [
+   "Experiment",
+   "2",
+   "Human",
+   "or",
+   "Machine?"
+  ],
+  "tinted": "Experiment 2 Human or Machine? Guess who wrote each one.",
+  "tintTag": "A",
+  "tintLen": 57,
+  "tintH": 304,
+  "tintOK": true,
+  "where": {
+   "found": false,
+   "sy": 9201
+  },
+  "top": 86
+ },
+ {
+  "withinTop": -527,
+  "within": "experiments",
+  "page": "2a",
+  "dev": "c1024",
+  "i": 137,
+  "kind": "x-literal+words",
+  "sentence": "Experiment 3 The Grammar Trap Take the word I out.",
+  "frag": "experiments:~:text=Experiment%203%20The%20Grammar%20Trap%20Take%20the%20word",
+  "words": [
+   "Experiment",
+   "3",
+   "The",
+   "Grammar",
+   "Trap",
+   "Take",
+   "the",
+   "word"
+  ],
+  "tinted": "Experiment 3 The Grammar Trap Take the word I out. See what is left.",
+  "tintTag": "A",
+  "tintLen": 69,
+  "tintH": 304,
+  "tintOK": true,
+  "where": {
+   "found": false,
+   "sy": 9522
+  },
+  "top": 86
+ },
+ {
+  "withinTop": -527,
+  "within": "experiments",
+  "page": "2a",
+  "dev": "c1024",
+  "i": 139,
+  "kind": "x-literal+words",
+  "sentence": "Experiment 4 The Stitched Movie Check how continuous a stream really is.",
+  "frag": "experiments:~:text=Experiment%204%20The%20Stitched%20Movie%20Check%20how%20continuous",
+  "words": [
+   "Experiment",
+   "4",
+   "The",
+   "Stitched",
+   "Movie",
+   "Check",
+   "how",
+   "continuous"
+  ],
+  "tinted": "Experiment 4 The Stitched Movie Check how continuous a stream really is.",
+  "tintTag": "A",
+  "tintLen": 73,
+  "tintH": 304,
+  "tintOK": true,
+  "where": {
+   "found": false,
+   "sy": 9522
+  },
+  "top": 86
+ },
+ {
+  "withinTop": -636,
+  "within": "s4-5",
+  "page": "2a",
+  "dev": "c1024",
+  "i": 262,
+  "kind": "x-literal+words",
+  "sentence": "Experiment 5 Where the Light Begins Draw the line where feeling starts.",
+  "frag": "s4-5:~:text=Experiment%205%20Where%20the%20Light%20Begins%20Draw%20the",
+  "words": [
+   "Experiment",
+   "5",
+   "Where",
+   "the",
+   "Light",
+   "Begins",
+   "Draw",
+   "the"
+  ],
+  "tinted": "Experiment 5 Where the Light Begins Draw the line where feeling starts. Then place the art",
+  "tintTag": "A",
+  "tintLen": 104,
+  "tintH": 221,
+  "tintOK": true,
+  "where": {
+   "found": false,
+   "sy": 16734
+  },
+  "top": 86
+ },
+ {
+  "withinTop": -303,
+  "within": "ficCol",
+  "page": "7",
+  "dev": "c1024",
+  "i": 25,
+  "kind": "x-literal+words",
+  "sentence": "Click for the full story ↗",
+  "frag": "ficCol:~:text=Click%20for%20the%20full%20story%20%E2%86%97",
+  "words": [
+   "Click",
+   "for",
+   "the",
+   "full",
+   "story",
+   "↗"
+  ],
+  "tinted": "Click for the full story ↗",
+  "tintTag": "SPAN",
+  "tintLen": 26,
+  "tintH": 19,
+  "tintOK": true,
+  "where": {
+   "lineTop": 104,
+   "lineBottom": 120,
+   "ok": true,
+   "found": true,
+   "sy": 1124,
+   "clear": true
+  },
+  "top": 86
+ },
+ {
+  "withinTop": -157,
+  "within": "nonCol",
+  "page": "7",
+  "dev": "c1024",
+  "i": 86,
+  "kind": "x-range",
+  "sentence": "90%",
+  "frag": "nonCol:~:text=90%25",
+  "words": [
+   "90%"
+  ],
+  "tinted": "90%",
+  "tintTag": "SPAN",
+  "tintLen": 3,
+  "tintH": 24,
+  "tintOK": true,
+  "where": {
+   "lineTop": 17926,
+   "lineBottom": 17942,
+   "ok": false,
+   "found": true,
+   "sy": 4934,
+   "clear": false
+  },
+  "top": 86
+ }
+]

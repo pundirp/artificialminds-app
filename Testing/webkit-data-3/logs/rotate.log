@@ -1,0 +1,65 @@
+2a phone-turn MOVED Do them in this order if  -> Wanting to persist, as a [OUT] -> Do them in this order if [in] 
+2a phone-land-first same Each experiment takes a f -> Each experiment takes a f[in] {"h1Top":357,"h1Bottom":477,"txt":"Can artificial minds feel? Search me.","barTop":101}
+2a ipad-turn MOVED The experiments -> Can artificial minds feel[OUT] -> Can artificial minds feel[OUT] 
+2a column MOVED Each experiment takes a f -> The experiments[in] -> Each experiment takes a f[in] 
+2a fold same Each experiment takes a f -> Each experiment takes a f[in] -> Each experiment takes a f[in] 
+2b phone-turn MOVED Chatbots In Jan 2026 dele -> Chatbots In Apr 2026 the [in] -> Chatbots In Jan 2026 dele[in] 
+2b phone-land-first same Chatbots No chatbot bill  -> Chatbots No chatbot bill [in] {"h1Top":354,"h1Bottom":435,"txt":"Artificial Minds and the Law","barTop":101}
+2b ipad-turn same AI personhood Michigan ha -> AI personhood Michigan ha[in] -> AI personhood Michigan ha[in] 
+2b column same Chatbots No chatbot bill  -> Chatbots No chatbot bill [in] -> Chatbots No chatbot bill [in] 
+2b fold same Chatbots No chatbot bill  -> Chatbots No chatbot bill [in] -> Chatbots No chatbot bill [in] 
+3 phone-turn same The weights stay locked,  -> The weights stay locked, [in] -> The weights stay locked, [in] 
+3 phone-land-first same The weights stay locked,  -> The weights stay locked, [in] {"h1Top":342,"h1Bottom":459,"txt":"Who learns faster, a toddler or a chatbo","barTop":101}
+3 ipad-turn same Four days of reading, tak -> Four days of reading, tak[in] -> Four days of reading, tak[in] 
+3 column same The weights stay locked,  -> The weights stay locked, [in] -> The weights stay locked, [in] 
+3 fold same The weights stay locked,  -> The weights stay locked, [in] -> The weights stay locked, [in] 
+4 phone-turn same The company that makes th -> The company that makes th[in] -> The company that makes th[in] 
+4 phone-land-first same the sentence so far The w -> the sentence so far The w[in] {"h1Top":359,"h1Bottom":398,"txt":"A Likely Story","barTop":101}
+4 ipad-turn same the sentence so far The w -> the sentence so far The w[in] -> the sentence so far The w[in] 
+4 column same the sentence so far The w -> the sentence so far The w[in] -> the sentence so far The w[in] 
+4 fold same the sentence so far The w -> the sentence so far The w[in] -> the sentence so far The w[in] 
+5 phone-turn same Figure 7. The judge is an -> Figure 7. The judge is an[in] -> Figure 7. The judge is an[in] 
+5 phone-land-first same Figure 7. The judge is an -> Figure 7. The judge is an[in] {"h1Top":378,"h1Bottom":455,"txt":"A Talking Machine of Your Own","barTop":101}
+5 ipad-turn same Scoring method two: AI fe -> Scoring method two: AI fe[in] -> Scoring method two: AI fe[in] 
+5 column MOVED Figure 7. The judge is an -> Scoring method two: AI fe[in] -> Figure 7. The judge is an[in] 
+5 fold same Figure 7. The judge is an -> Figure 7. The judge is an[in] -> Figure 7. The judge is an[in] 
+6a phone-turn same Figure 3. Ellen pinning h -> Figure 3. Ellen pinning h[in] -> Figure 3. Ellen pinning h[in] 
+6a phone-land-first same Figure 3. Ellen pinning h -> Figure 3. Ellen pinning h[in] {"h1Top":128,"h1Bottom":219,"txt":"Who Killed Aldous Finch?","barTop":101}
+6a ipad-turn same Drag the row sideways to  -> Drag the row sideways to [in] -> Drag the row sideways to [in] 
+6a column same Figure 3. Ellen pinning h -> Figure 3. Ellen pinning h[in] -> Figure 3. Ellen pinning h[in] 
+6a fold same Figure 3. Ellen pinning h -> Figure 3. Ellen pinning h[in] -> Figure 3. Ellen pinning h[in] 
+6b phone-turn same Head 3 of layer 3, enlarg -> Head 3 of layer 3, enlarg[in] -> Head 3 of layer 3, enlarg[in] 
+6b phone-land-first same Shares in the 12 heads, w -> Shares in the 12 heads, w[in] {"h1Top":396,"h1Bottom":513,"txt":"How Attention Works in a Transformer","barTop":101}
+6b ipad-turn same Shares in the 12 heads, w -> Shares in the 12 heads, w[in] -> Shares in the 12 heads, w[in] 
+6b column same Shares in the 12 heads, w -> Shares in the 12 heads, w[in] -> Shares in the 12 heads, w[in] 
+6b fold same Shares in the 12 heads, w -> Shares in the 12 heads, w[in] -> Shares in the 12 heads, w[in] 
+7 phone-turn MOVED Blood in the Machine: The -> The Technology Trap: Capi[in] -> Blood in the Machine: The[in] 
+7 phone-land-first same Weapons of Math Destructi -> Weapons of Math Destructi[in] {"h1Top":110,"h1Bottom":142,"txt":"The AI-Future Canon","barTop":101}
+7 ipad-turn MOVED Atlas of AI: Power, Polit -> The Coming Wave: Technolo[in] -> Atlas of AI: Power, Polit[in] 
+7 column same Eubanks reports from thre -> Eubanks reports from thre[in] -> Eubanks reports from thre[in] 
+7 fold same Eubanks reports from thre -> Eubanks reports from thre[in] -> Eubanks reports from thre[in] 
+8 phone-turn same To list the bakery’s late -> To list the bakery’s late[in] -> To list the bakery’s late[in] 
+8 phone-land-first same Google launched its Knowl -> Google launched its Knowl[in] {"h1Top":441,"h1Bottom":530,"txt":"Your Order Is on the Truck","barTop":101}
+8 ipad-turn same Paths through the graph -> Paths through the graph[in] -> Paths through the graph[in] 
+8 column same Google launched its Knowl -> Google launched its Knowl[in] -> Google launched its Knowl[in] 
+8 fold same Google launched its Knowl -> Google launched its Knowl[in] -> Google launched its Knowl[in] 
+9 phone-turn same The architecture is a U-N -> The architecture is a U-N[in] -> The architecture is a U-N[in] 
+9 phone-land-first same The network predicts the  -> The network predicts the [in] {"h1Top":468,"h1Bottom":604,"txt":"Folding a Protein, Folding a Shirt","barTop":101}
+9 ipad-turn same  -> [OUT] -> [OUT] 
+9 column MOVED The network predicts the  -> [in] -> The network predicts the [in] 
+9 fold same The network predicts the  -> The network predicts the [in] -> The network predicts the [in] 
+10 phone-turn same So the adapter and the pr -> So the adapter and the pr[in] -> So the adapter and the pr[in] 
+10 phone-land-first same With no adapter, Qwen wro -> With no adapter, Qwen wro[in] {"h1Top":414,"h1Bottom":534,"txt":"Same Camera, New Lens LoRA Fine‑Tuning","barTop":101}
+10 ipad-turn same Figure G. Typical length  -> Figure G. Typical length [in] -> Figure G. Typical length [in] 
+10 column same With no adapter, Qwen wro -> With no adapter, Qwen wro[in] -> With no adapter, Qwen wro[in] 
+10 fold same With no adapter, Qwen wro -> With no adapter, Qwen wro[in] -> With no adapter, Qwen wro[in] 
+about phone-turn same The essays are meant for  -> The essays are meant for [in] -> The essays are meant for [in] 
+about phone-land-first MOVED  -> The essays are meant for [in] {"h1Top":147,"h1Bottom":169,"txt":"About","barTop":101}
+about ipad-turn same About -> About[in] -> About[in] 
+about column same About -> About[in] -> About[in] 
+about fold MOVED I've been collaborating w -> About[in] -> About[in] 
+privacy phone-turn same Anonymous usage data. We  -> Anonymous usage data. We [in] -> Anonymous usage data. We [in] 
+privacy phone-land-first same Anonymous usage data. We  -> Anonymous usage data. We [in] {"h1Top":376,"h1Bottom":416,"txt":"Privacy Policy","barTop":101}
+privacy ipad-turn same What we collect -> What we collect[in] -> What we collect[in] 
+privacy column MOVED Anonymous usage data. We  -> What we do not collect[in] -> Anonymous usage data. We [in] 
+privacy fold same Anonymous usage data. We  -> Anonymous usage data. We [in] -> Anonymous usage data. We [in] 
