@@ -1,0 +1,106 @@
+# TEMPORARY (branch step2/visit-label only; removed in the branch's last commit): AMCore's tests on Linux, and on the
+# Duo and an iPad the one UI test that reads the visit label from the About page, plus the model identifier each
+# simulator reports.
+name: Visit label (temporary)
+
+on:
+  push:
+    branches: [step2/visit-label]
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: AMCore on Linux
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test AMCore
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | tee ../core-tests.txt
+          grep -E "VisitLabelTests" ../core-tests.txt | tail -20 || true
+
+  app:
+    name: Label on ${{ matrix.device }}
+    needs: core
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: duo
+            family: Duo
+            names: "'iPhone Duo'"
+          - device: ipad
+            family: iPad
+            names: "'iPad Pro 13-inch (M5)'"
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/artifacts
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+      - name: Choose the simulator
+        id: sim
+        run: |
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} ${{ matrix.names }})"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: The simulator's model identifier
+        run: |
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
+          echo "SIMULATOR_MODEL_IDENTIFIER: $(xcrun simctl getenv "${{ steps.sim.outputs.id }}" SIMULATOR_MODEL_IDENTIFIER || echo none)"
+          python3 - "${{ steps.sim.outputs.id }}" <<'PY'
+          import json, plistlib, subprocess, sys, os
+          udid = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          dev = [x for xs in d["devices"].values() for x in xs if x["udid"] == udid][0]
+          print("device:", dev["name"], dev.get("deviceTypeIdentifier"))
+          for t in d["devicetypes"]:
+              if "Duo" in t["name"] or t["identifier"] == dev.get("deviceTypeIdentifier"):
+                  p = os.path.join(t.get("bundlePath", ""), "Contents/Resources/profile.plist")
+                  m = plistlib.load(open(p, "rb")).get("modelIdentifier") if os.path.exists(p) else None
+                  print("type:", t["name"], t["identifier"], "modelIdentifier:", m)
+          PY
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|\*\* BUILD" || true
+          grep -q "\*\* TEST BUILD SUCCEEDED\|\*\* BUILD SUCCEEDED" build.log
+      - name: Test the label
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" \
+            -only-testing:ArtificialMindsUITests/VisitLabelTests 2>&1 | tee test.log | grep -E "VISITLABEL|Test Case|error|\*\* TEST" || true
+          grep -q "\*\* TEST EXECUTE SUCCEEDED\|\*\* TEST SUCCEEDED" test.log
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: label-${{ matrix.device }}
+          path: |
+            artifacts/*.xcresult
+            build.log
+            test.log
+          retention-days: 7

@@ -132,6 +132,9 @@ struct SiteWebView: UIViewRepresentable {
     @MainActor private func installScripts(_ controller: WKUserContentController, coordinator: Coordinator) {
         controller.removeAllUserScripts()
         controller.removeAllScriptMessageHandlers()
+        // Every page, essay or experiment: the app's name as the visit's source for the page's counter, in the page's own
+        // world (the owner's task of 14 December 2026; AppVisitLabel).
+        controller.addUserScript(AppVisitLabel.userScript)
         if bridge {
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
@@ -540,7 +543,7 @@ struct SiteWebView: UIViewRepresentable {
             reloads = 0   // counted per crash in a row, not for the web view's whole life (review R-01)
             if AppModel.tracing {
                 let model = parent.model
-                let probe = "[location.href, document.readyState, document.body ? document.body.innerText.length : -1, document.documentElement.outerHTML.length, document.body ? getComputedStyle(document.body).opacity + '/' + getComputedStyle(document.body).visibility : '-', innerWidth + 'x' + innerHeight].join(' | ')"
+                let probe = "[location.href, document.readyState, document.body ? document.body.innerText.length : -1, document.documentElement.outerHTML.length, document.body ? getComputedStyle(document.body).opacity + '/' + getComputedStyle(document.body).visibility : '-', innerWidth + 'x' + innerHeight, 'referrer: ' + ((window.goatcounter && window.goatcounter.referrer) || '-')].join(' | ')"
                 webView.evaluateJavaScript(probe, in: nil, in: .page) { result in
                     let line: String
                     switch result {
