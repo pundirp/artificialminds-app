@@ -26,7 +26,7 @@ while IFS='|' read -r -u 3 name size anim setup cls mins; do
   s=$(date +%s)
   ( sleep $((t*60)); pkill -9 -f "xcodebuild test-without-building"; echo "watchdog killed $name" ) &
   DOG=$!
-  TEST_RUNNER_S4_OUT="$RESULTS/shots" TEST_RUNNER_S4_PASS="$name" TEST_RUNNER_S4_SIZE="$size" TEST_RUNNER_S4_ANIM="$anim" TEST_RUNNER_AM_DEVICE=iphone \
+  TEST_RUNNER_S4_OUT="$RESULTS/shots" TEST_RUNNER_S4_CMD="${S4_CMD_DIR:-}" TEST_RUNNER_S4_PASS="$name" TEST_RUNNER_S4_SIZE="$size" TEST_RUNNER_S4_ANIM="$anim" TEST_RUNNER_AM_DEVICE=iphone \
   xcodebuild test-without-building -enableCodeCoverage NO \
     -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
     -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/xcresult/$name-$s.xcresult" \
@@ -38,4 +38,18 @@ while IFS='|' read -r -u 3 name size anim setup cls mins; do
   [ -n "$REC" ] && { kill -INT $REC 2>/dev/null; sleep 3; }
   echo "$name rc=$rc in $(( ($(date +%s)-s)/60 )) min" | tee -a "$RESULTS/logs/passes.txt"
   grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" "$RESULTS/logs/$name-$s.log" | tail -30
+  # The pass's timeline and its notes, into the job's log (the notes are the tests' text evidence).
+  echo "######## TIMELINE $name"
+  grep -E "S4I t=" "$RESULTS/logs/$name-$s.log" | cut -c1-300 || true
+  echo "######## NOTES $name"
+  for f in $(ls "$RESULTS/shots/$name"/*.txt 2>/dev/null | sort); do
+    echo "### NOTE $(basename "$f")"
+    case "$f" in
+      *-tree.txt) head -c 12000 "$f" ;;
+      *-audit.txt) head -c 20000 "$f" ;;
+      *) head -c 6000 "$f" ;;
+    esac
+    echo
+  done
+  echo "######## END $name"
 done 3< <(grep -v '^#' "$PASSES")

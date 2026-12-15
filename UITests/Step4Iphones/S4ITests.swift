@@ -34,14 +34,14 @@ final class S4ITests: S4IBase3 {
         }
         countStep("02-contents-jump")
         // 3. The companion line near the top: another essay.
-        if let f = bringLink("companion", tries: 14) {
-            tapAt(f); waitShown(30); sleep(4)
+        if tapPage("A companion to", name: "count-companion") != nil {
+            waitShown(30); sleep(4)
             countStep("03-companion-link")
-        } else { note("count-no-companion", describe(onScreen([.link], under: web))) }
+        }
         let inFeel = barTitle
         // 4. The Mirror Search link in the essay: the experiment.
-        if let f = bringLink("Mirror Search", tries: 16) {
-            tapAt(f); sleep(7)
+        if tapPage("Mirror Search", name: "count-mirror") != nil {
+            sleep(7)
             countStep("04-mirror-open")
             closeExperiment(); sleep(3)
             countStep("05-mirror-closed")
@@ -58,7 +58,7 @@ final class S4ITests: S4IBase3 {
             let rows = searchRows()
             note("count-search-rows", rows.prefix(6).map { $0.label }.joined(separator: "\n"))
             if rows.count > 1 {
-                rows[1].tap(); waitShown(30); sleep(3)
+                safeTap(rows[1], "count-row"); waitShown(30); sleep(3)
                 countStep("09-search-landing")
                 readerBack(); sleep(2)
                 countStep("10-back-to-search")
@@ -74,11 +74,12 @@ final class S4ITests: S4IBase3 {
         if openFromLatest("The AI-Future Canon") {
             waitShown(30); sleep(3)
             countStep("14-canon")
-            if let f = bringLink("Open details for", types: [.button, .other, .link], tries: 10) {
-                tapAt(f); sleep(3); countStep("15-canon-card")
-                if let x = onScreen([.button], under: web).first(where: { $0.label == "Close" }) { tapAt(x.frame); sleep(2) }
+            if tapPage("Open details for Exhalation", type: .button, name: "count-card") != nil {
+                sleep(3); countStep("15-canon-card")
+                let x = pageLink("Close", type: .button)
+                if x.exists && x.frame.height > 0 { tapAt(x.frame); sleep(2) }
                 countStep("16-canon-card-closed")
-            } else { note("count-no-card", "") }
+            }
             readerBack(); sleep(2)
         }
         // 17. About from Settings (a page of the site in the reader), 18. Back.
@@ -95,13 +96,17 @@ final class S4ITests: S4IBase3 {
         tab("Home").tap(); sleep(2)
         countStep("19-home-end")
         note("count-summary-1", countLog.joined(separator: "\n"))
+    }
 
+    func testC3_CounterReload() {
+        app.launchArguments += ["-flag.countVisits", "YES"]
         // 20. A reload: the page process killed under the reader (the page loads again).
         app.terminate()
         app.launchArguments += ["-uiTestingKillWebOnce"]
         launch()
         sleep(4)
         let h1 = countText()
+        note("count-20-home-header", h1)
         guard h1.contains("mode: dryRun") else { note("count-ABORT-2", String(h1.prefix(400))); app.terminate(); return }
         countStep("20-relaunch-home")
         closeIntro()
@@ -217,15 +222,17 @@ final class S4ITests: S4IBase3 {
             shot("\(tag)-search-results")
             let rows = searchRows()
             note("\(tag)-fig9-rows", rows.prefix(5).map { $0.label }.joined(separator: "\n"))
+            searchHeader(tag)
             if let r = rows.first {
-                r.tap()
+                note("\(tag)-fig9-row-frame", "\(r.frame) hittable \(r.isHittable) keyboard \(keyboardUp())")
+                safeTap(r, "\(tag)-fig9-row")
                 shotsOver("\(tag)-fig9-landing", [0.5, 2])
                 waitShown(30); sleep(2); shot("\(tag)-fig9-landed")
                 for i in 0..<3 { dragExact(from: 0.3, to: 0.6); sleep(1); shot("\(tag)-fig9-up-\(i)") }
                 rotate(.landscapeLeft); sleep(1); shot("\(tag)-fig9-landscape"); rotate(.portrait); sleep(1)
                 readerBack()
             }
-            typeSearch("zqxjvw"); shot("\(tag)-search-zero")
+            if typeSearch("zqxjvw") { shot("\(tag)-search-zero"); searchHeader("\(tag)-zero") }
             let d = app.buttons["Done"].firstMatch
             if d.exists && d.isHittable { d.tap(); sleep(1) }
         }
@@ -376,20 +383,29 @@ final class S4ITests: S4IBase3 {
 
     // MARK: NT-canon, NEW-canon (C-23, D-F08) and NEW-fig9 at the default size
 
+    func canonClose() -> XCUIElement { pageLink("Close", type: .button) }
+
     func openCanonCard(_ name: String) -> Bool {
-        var f = bringLink("Open details for Exhalation", types: [.button, .other, .link], tries: 12)
-        if f == nil { f = bringLink("Open details for", types: [.button, .other, .link], tries: 6) }
-        if f == nil { f = bringLink("Exhalation", types: [.staticText], tries: 6) }
-        guard let r = f else { note(name + "-no-card", describe(snaps([.button], under: web).prefix(30).map { $0 })); return false }
-        shot(name + "-card")
-        tapAt(r)
+        guard let r = tapPage("Open details for Exhalation", type: .button, name: name + "-card") else { return false }
+        say("\(name) card tapped at \(r)")
         shotsOver(name + "-open", [0.5, 1.5, 3])
-        let close = onScreen([.button], under: web).first(where: { $0.label == "Close" })
-        var closeText = "none"
-        if let c = close { closeText = "\(c.frame)" }
-        note(name + "-open-state", "modal Close in the page: " + closeText + "\n" + describe(onScreen([.button, .link], under: web)))
+        let close = canonClose()
+        let ok = close.waitForExistence(timeout: 4)
+        note(name + "-open-state", "modal Close in the page: " + (ok ? "\(close.frame) hittable \(close.isHittable)" : "none"))
         state(name + "-open")
-        return close != nil
+        return ok
+    }
+
+    /// Taps the card's Close if it is on the screen; true when it was.
+    @discardableResult
+    func tapCanonClose(_ name: String) -> Bool {
+        let x = canonClose()
+        guard x.exists else { note(name + "-no-close", ""); return false }
+        let f = x.frame
+        let s = screenSize()
+        if f.height > 0 && f.minY > 0 && f.maxY < s.height { tapAt(f); sleep(1); return true }
+        note(name + "-close-off-screen", "\(f)")
+        return false
     }
 
     func testK1_Canon() {
@@ -400,14 +416,13 @@ final class S4ITests: S4IBase3 {
         // 1. Open a book, read the card down to the elders' verdicts, Close.
         if openCanonCard("k1") {
             for i in 0..<8 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k1-card-scroll-\(i)") }
-            note("k1-card-texts", describe(onScreen([.staticText, .image], under: web)))
-            if let x = snaps([.button], under: web).first(where: { $0.label == "Close" }) {
-                note("k1-close-frame", "\(x.frame)")
-                if x.frame.minY < 0 { for _ in 0..<8 { dragExact(from: 0.3, to: 0.8) } ; sleep(1) }
-            }
+            let elders = app.images.matching(NSPredicate(format: "label CONTAINS[c] 'elder' OR identifier CONTAINS[c] 'elder'"))
+            note("k1-card-elders", "elder images \(elders.count): " + elders.allElementsBoundByIndex.prefix(8).map { "'\($0.label)' \($0.frame)" }.joined(separator: "; "))
+            let x = canonClose()
+            note("k1-close-frame", x.exists ? "\(x.frame)" : "none")
+            if x.exists && x.frame.minY < 0 { for _ in 0..<8 { dragExact(from: 0.3, to: 0.8) }; sleep(1) }
             shot("k1-card-top-again")
-            if let x = onScreen([.button], under: web).first(where: { $0.label == "Close" }) { tapAt(x.frame); shotsOver("k1-closed", [0.5, 2]); state("k1-closed") }
-            else { note("k1-close-not-on-screen", "") }
+            if tapCanonClose("k1") { shotsOver("k1-closed", [0.5, 2]); state("k1-closed"); note("k1-after-close", "Close still exists \(canonClose().exists) frame \(canonClose().exists ? "\(canonClose().frame)" : "-")") }
         }
         // 2. Open again, then the app's Back.
         if openCanonCard("k2") {
@@ -428,27 +443,29 @@ final class S4ITests: S4IBase3 {
         // 4. Open again, then Escape on a hardware keyboard.
         if openCanonCard("k4") {
             pressEscape("k4-escape")
-            if let x = onScreen([.button], under: web).first(where: { $0.label == "Close" }) { tapAt(x.frame); sleep(1) }
+            note("k4-after-escape", "Close frame \(canonClose().exists ? "\(canonClose().frame)" : "gone")")
+            tapCanonClose("k4")
         }
         // 5. A tap on the dimmed backdrop above the card.
         if openCanonCard("k5") {
-            pt(0.5, 0.06).tap(); shotsOver("k5-backdrop", [0.5, 2])
-            if let x = onScreen([.button], under: web).first(where: { $0.label == "Close" }) { tapAt(x.frame); sleep(1) }
+            pt(0.5, 0.12).tap(); shotsOver("k5-backdrop", [0.5, 2])
+            note("k5-after-backdrop", "Close frame \(canonClose().exists ? "\(canonClose().frame)" : "gone")")
+            tapCanonClose("k5")
         }
         shot("canon-after-cards")
         rotate(.landscapeLeft)
         if openCanonCard("k6-landscape") {
             for i in 0..<3 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k6-landscape-scroll-\(i)") }
-            if let x = snaps([.button], under: web).first(where: { $0.label == "Close" }) { note("k6-close", "\(x.frame)") }
+            note("k6-close", canonClose().exists ? "\(canonClose().frame)" : "none")
         }
         rotate(.portrait); sleep(1); shot("k6-portrait-again")
-        if let x = onScreen([.button], under: web).first(where: { $0.label == "Close" }) { tapAt(x.frame); sleep(1) }
+        if !tapCanonClose("k6") { for _ in 0..<8 { dragExact(from: 0.3, to: 0.8) }; tapCanonClose("k6b") }
         readerBack()
         // NEW-fig9 at the default size.
         if typeSearch("slow outer loop") {
             shot("fig9-results")
             if let r = searchRows().first {
-                r.tap()
+                safeTap(r, "fig9-row")
                 shotsOver("fig9-landing", [0.5, 2])
                 waitShown(30); sleep(2); shot("fig9-landed")
                 for i in 0..<3 { dragExact(from: 0.3, to: 0.6); sleep(1); shot("fig9-up-\(i)") }
@@ -507,7 +524,7 @@ final class S4ITests: S4IBase3 {
             f.tap(); f.typeText("toddler"); sleep(2); shot("plain-search")
             let rows = searchRows()
             if rows.count > 1 {
-                rows[1].tap()
+                safeTap(rows[1], "plain-row"); probe("R2a02-plain", 3)
                 shotsOver("plain-landing", [0.1, 0.25, 0.5, 0.8, 1.2, 2, 4, 7])
                 let back = app.buttons["Back"].firstMatch
                 if !(back.exists && back.isHittable) { dragExact(from: 0.4, to: 0.55); sleep(1) }
@@ -526,7 +543,7 @@ final class S4ITests: S4IBase3 {
         if canon.exists {
             canon.tap(); sleep(8); shot("plain-canon")
             _ = openCanonCard("plain-canon")
-            if let x = onScreen([.button], under: web).first(where: { $0.label == "Close" }) { tapAt(x.frame); sleep(1); shot("plain-canon-closed") }
+            if tapCanonClose("plain") { shot("plain-canon-closed") }
         }
         tab("Home").tap(); sleep(2); shot("plain-home-end")
     }
@@ -554,7 +571,8 @@ final class S4ITests: S4IBase3 {
             guard rows.count > 0 else { note("\(q)-no-rows", ""); continue }
             let r = rows[min(idx, rows.count - 1)]
             note("\(q)-row", r.label)
-            r.tap()
+            safeTap(r, "search-row")
+            if q == "personhood" { probe("R2a02-\(q)", 3) }
             shotsOver("\(q)-landing", [0.1, 0.25, 0.5, 0.8, 1.2, 2, 3.5])
             let s = secondsToShown(30)
             note("\(q)-shown", "shown \(s) s after the last shot\n\(trace)")
@@ -579,7 +597,7 @@ final class S4ITests: S4IBase3 {
         if typeSearch("Then who killed Aldous Finch") {
             let rows = searchRows()
             note("finch-mid-rows", rows.prefix(5).map { $0.label }.joined(separator: "\n"))
-            if let r = rows.first { r.tap(); waitShown(30); sleep(2); shot("finch-mid-landed"); readerBack() }
+            if let r = rows.first { safeTap(r, "finch-row"); waitShown(30); sleep(2); shot("finch-mid-landed"); readerBack() }
             let d = app.buttons["Done"].firstMatch
             if d.exists && d.isHittable { d.tap(); sleep(1) }
         }

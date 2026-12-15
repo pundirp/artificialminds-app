@@ -25,6 +25,7 @@ class S4IBase: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = true
+        S4IBase.started = Date()
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         if !animated { app.launchArguments += ["-uiTesting"] }
@@ -49,9 +50,17 @@ class S4IBase: XCTestCase {
 
     func seq() -> String { S4IBase.counter += 1; return String(format: "%04d", S4IBase.counter) }
 
+    static var started = Date()
+
+    /// A line in the test's output ("S4I t=<s> <file>"), which the workflow copies into the job's log.
+    func say(_ text: String) {
+        print("S4I t=\(String(format: "%.1f", Date().timeIntervalSince(S4IBase.started))) \(text)")
+    }
+
     func shot(_ name: String) {
         let s = XCUIScreen.main.screenshot()
         let file = "\(seq())-\(testTag)-\(name)"
+        say("shot \(file)")
         if let d = outDir { try? s.pngRepresentation.write(to: d.appendingPathComponent(file + ".png")) }
         let a = XCTAttachment(screenshot: s)
         a.name = "\(pass)-\(file)"
@@ -61,6 +70,7 @@ class S4IBase: XCTestCase {
 
     func note(_ name: String, _ text: String) {
         let file = "\(seq())-\(testTag)-\(name)"
+        say("note \(file): " + String(text.prefix(160)).replacingOccurrences(of: "\n", with: " / "))
         if let d = outDir { try? text.data(using: .utf8)?.write(to: d.appendingPathComponent(file + ".txt")) }
         let a = XCTAttachment(string: String(text.prefix(400_000)))
         a.name = "\(pass)-\(file)"

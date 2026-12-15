@@ -1,7 +1,7 @@
 # name | size | anim | setup | test[,test...] | minutes   (setup: none or video)
-counter||0|none|S4ITests/testC1_Counter|10
+counter||0|none|S4ITests/testC1_Counter|9
 ax5||0|none|S4ITests/testS1_AX5|8
-canon||0|none|S4ITests/testK1_Canon|7
-light||0|none|S4ITests/testE2_Light|6
-stitched||0|none|S4ITests/testE1_Stitched|6
-plain||1|video|S4ITests/testP1_Plain|7
+canon||0|none|S4ITests/testK1_Canon|8
+network||0|none|S4ITests2/testN1_Network|6
+counterreload||0|none|S4ITests/testC3_CounterReload|6
+sendmsg||0|none|S4ITests/testC2_SendMessage|3

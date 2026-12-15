@@ -12,7 +12,22 @@ Status: in progress
 
 | Run | Run id | main commit tested | What it held |
 |---|---|---|---|
-| 1 | (pending) | 94e6b42 | first batch |
+| 1 | 49464684023 | 94e6b42 | first batch (SE: counter, AX5, Canon, Light, Stitched, plain; Pro Max: search, end links, viewer, reader, Settings, audits, Send a message) |
+| 2 | (pending) | 94e6b42 | first batch again with text evidence in the log, plus network and keys |
+
+### How the evidence is read (a limit of this tester's setup)
+
+The screenshots are uploaded as the run's artifacts (`s4i-small`, `s4i-large`), but this tester cannot open them: the download of an
+artifact is redirected to a storage host (`productionresultssa*.blob.core.windows.net`) that this sandbox's network proxy refuses.
+That refusal is final and was not worked around. From run 2 on, the journeys write their evidence as text into the job's log
+instead: every step's notes (the app's own traces, the count trace, labels and frames of what is on screen, accessibility audits),
+a timeline, and, for every screenshot, the text that Apple's Vision reads on it with its place, and how much of each tenth of the
+screen is drawn (white, red, yellow, dark). Verdicts below rest on those log lines. A row that only a look at the picture can
+settle is marked NOT TESTED with this reason. The screenshots stay in the artifacts for anyone who can open them.
+
+Run 1 (no text evidence yet) gave only pass or fail: on the SE the counter journey ran past its 10 minutes and the Canon journey past
+its 7 (both harness: slow searches through long pages); AX5 stopped when a search result 774 pt tall could not be tapped as a whole
+(harness); Where the Light Begins, The Stitched Movie and the plain journey ran to their end.
 
 ## Verdict table
 

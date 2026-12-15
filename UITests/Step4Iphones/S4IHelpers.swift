@@ -126,7 +126,116 @@ class S4IBase3: S4IBase2 {
         if app.otherElements["ActivityListView"].firstMatch.exists { dismissShareSheet() }
     }
 
+    /// A command for the Mac (the workflow's host.sh): net-off, net-on, pbpaste. Its answer, or "timeout".
+    @discardableResult
+    func host(_ cmd: String, wait: Double = 45) -> String {
+        guard let d = env["S4_CMD"], !d.isEmpty else { note("host-no-channel", cmd); return "no channel" }
+        let id = String(Int(Date().timeIntervalSince1970 * 1000))
+        let root = URL(fileURLWithPath: d)
+        try? cmd.write(to: root.appendingPathComponent("cmd/\(id).cmd"), atomically: true, encoding: .utf8)
+        let out = root.appendingPathComponent("done/\(id).out")
+        let end = Date().addingTimeInterval(wait)
+        while Date() < end {
+            if let s = try? String(contentsOf: out, encoding: .utf8), s.hasSuffix("END\n") {
+                say("host \(cmd): " + String(s.replacingOccurrences(of: "\n", with: " / ").prefix(200)))
+                return s
+            }
+            usleep(300_000)
+        }
+        say("host \(cmd): timeout")
+        return "timeout"
+    }
+
+    /// What is on the screen, sampled as fast as XCUITest answers for `seconds` (R2-a-02: a flash of Home).
+    func probe(_ name: String, _ seconds: Double = 2.5) {
+        let t0 = Date()
+        var lines: [String] = []
+        while Date().timeIntervalSince(t0) < seconds {
+            let t = Date().timeIntervalSince(t0)
+            let field = searchField().exists
+            let b1 = band(1)
+            let home = b1.exists && b1.isHittable
+            let back = app.buttons["Back"].firstMatch.exists
+            let trace = app.staticTexts["reader-trace"].firstMatch
+            let st = trace.exists ? (trace.label.components(separatedBy: "state: ").dropFirst().first?.prefix(12).description ?? "?") : "-"
+            lines.append(String(format: "%.2f", t) + " search-field \(field) home-band-1-hittable \(home) back \(back) reader-state \(st)")
+        }
+        note(name + "-probe", lines.joined(separator: "\n"))
+    }
+
+    /// The texts of the app's screen (labels of static texts and buttons on screen), for the log.
+    func screenTexts(_ name: String) {
+        note(name + "-texts", describe(onScreen([.staticText, .button, .link]).filter { !$0.label.isEmpty }))
+    }
+
     func keyboardUp() -> Bool { app.keyboards.firstMatch.exists }
+
+    /// Taps an element: itself when hittable, else the middle of its part on the screen above the keyboard.
+    func safeTap(_ e: XCUIElement, _ name: String = "") {
+        guard e.exists else { note("safeTap-missing-\(name)", ""); return }
+        if e.isHittable { e.tap(); return }
+        let s = screenSize()
+        var bottom = s.height - 20
+        let kb = app.keyboards.firstMatch
+        if kb.exists { bottom = min(bottom, kb.frame.minY - 4) }
+        let f = e.frame
+        let top = max(f.minY, 60), low = min(f.maxY, bottom)
+        if low > top + 8 {
+            let x = max(10, min(s.width - 10, f.midX))
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: (top + low) / 2)).tap()
+        } else { note("safeTap-offscreen-\(name)", "\(f)") }
+    }
+
+    /// Links in the pages by label (an element query, as VisitCountTests: faster than a snapshot of a long page).
+    func pageLink(_ text: String, type: XCUIElement.ElementType = .link) -> XCUIElement {
+        let p = NSPredicate(format: "elementType == %d AND label CONTAINS %@", type.rawValue, text)
+        return app.descendants(matching: type).matching(p).firstMatch
+    }
+
+    /// As VisitCountTests: short drags until the element's middle is clear of the bars. True when it is.
+    @discardableResult
+    func scrollIntoView(_ e: XCUIElement, steps: Int = 40) -> Bool {
+        guard e.waitForExistence(timeout: 8) else { return false }
+        let w = app.windows.firstMatch.frame
+        let top = w.minY + w.height * 0.22, bottom = w.maxY - w.height * 0.22
+        for _ in 0..<steps {
+            guard e.exists else { return false }
+            let y = e.frame.midY
+            if e.frame.height <= 0 { dragExact(from: 0.8, to: 0.3); continue }
+            if y >= top, y <= bottom { return true }
+            if abs(y - (y < top ? top : bottom)) > w.height * 3 {
+                if y > bottom { flickUp(6000) } else { flickDown(6000) }
+                sleep(1)
+                continue
+            }
+            if y > bottom { dragExact(from: 0.7, to: 0.35) } else { dragExact(from: 0.35, to: 0.7) }
+        }
+        let y = e.frame.midY
+        return e.frame.height > 0 && y >= top && y <= bottom
+    }
+
+    /// Finds a page element by label, brings it into view and taps its middle. Its frame before the tap, or nil.
+    @discardableResult
+    func tapPage(_ text: String, type: XCUIElement.ElementType = .link, name: String) -> CGRect? {
+        var e = pageLink(text, type: type)
+        if !e.waitForExistence(timeout: 6) && type != .other { let o = pageLink(text, type: .other); if o.exists { e = o } }
+        say("tapPage \(name) exists \(e.exists)")
+        guard scrollIntoView(e) else { note(name + "-not-found", text); shot(name + "-not-found"); return nil }
+        let f = e.frame
+        note(name + "-found", "'\(e.label)' \(f)")
+        tapAt(f)
+        return f
+    }
+
+    /// The search sheet's count and Clear: labels and frames (A29, C-16, R2-C-05).
+    func searchHeader(_ name: String) {
+        let items = onScreen([.staticText, .button]).filter { $0.label.localizedCaseInsensitiveContains("result") || $0.label.localizedCaseInsensitiveContains("clear") }
+        var s = describe(items)
+        let f = searchField()
+        if f.exists { s += "\nfield \(f.frame) value '\(String(describing: f.value))'" }
+        s += "\nkeyboard \(keyboardUp())"
+        note(name + "-search-header", s)
+    }
 
     func openToday() -> Bool {
         tab("Gallery").tap(); sleep(2)

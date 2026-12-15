@@ -77,12 +77,38 @@ jobs:
           xcrun simctl bootstatus "$ID" -b > /dev/null
           xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          # The passes end 49 minutes after the job started, whatever the build took: the export and the upload follow.
-          bash .github/step4-iphones/run-passes.sh "$ID" "${{ steps.clock.outputs.start }}" 49 ".github/step4-iphones/passes-${{ matrix.size }}.txt"
+          # The passes end 43 minutes after the job started, whatever the build took: the reading, the export and the
+          # upload follow.
+          export S4_CMD_DIR="$RUNNER_TEMP/s4i-cmd"
+          bash .github/step4-iphones/host.sh "$ID" "$S4_CMD_DIR" "$RESULTS/logs/host.txt" &
+          HOST=$!
+          bash .github/step4-iphones/run-passes.sh "$ID" "${{ steps.clock.outputs.start }}" 43 ".github/step4-iphones/passes-${{ matrix.size }}.txt"
+          kill $HOST 2>/dev/null || true
+          echo "host commands:"; cat "$RESULTS/logs/host.txt" 2>/dev/null || true
+
+      - name: Restore the network
+        if: always()
+        timeout-minutes: 2
+        run: |
+          if [ -f /tmp/hosts.s4i.bak ]; then sudo cp /tmp/hosts.s4i.bak /etc/hosts; sudo dscacheutil -flushcache; fi
+          sudo pfctl -a com.apple/250.s4i -F all 2>/dev/null || true
+
+      - name: Read the screenshots into the log
+        if: always()
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          swiftc -O .github/step4-iphones/ocr.swift -o "$RUNNER_TEMP/s4i-ocr"
+          for d in "$RESULTS"/shots/*/; do
+            [ -d "$d" ] || continue
+            echo "######## OCR $(basename "$d")"
+            find "$d" -name "*.png" | sort | xargs "$RUNNER_TEMP/s4i-ocr" || true
+          done
+          echo "######## OCR END"
 
       - name: Export attachments when the direct shots are missing
         if: always()
-        timeout-minutes: 5
+        timeout-minutes: 4
         run: |
           n=$(find "$RESULTS/shots" -name "*.png" 2>/dev/null | wc -l | tr -d ' ')
           echo "direct shots: $n"
@@ -98,7 +124,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         if: always()
-        timeout-minutes: 6
+        timeout-minutes: 5
         with:
           name: s4i-${{ matrix.size }}
           path: s4i
