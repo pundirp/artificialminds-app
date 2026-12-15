@@ -150,15 +150,11 @@ class S4IBase3: S4IBase2 {
     func probe(_ name: String, _ seconds: Double = 2.5) {
         let t0 = Date()
         var lines: [String] = []
+        var last = ""
         while Date().timeIntervalSince(t0) < seconds {
             let t = Date().timeIntervalSince(t0)
-            let field = searchField().exists
-            let b1 = band(1)
-            let home = b1.exists && b1.isHittable
-            let back = app.buttons["Back"].firstMatch.exists
-            let trace = app.staticTexts["reader-trace"].firstMatch
-            let st = trace.exists ? (trace.label.components(separatedBy: "state: ").dropFirst().first?.prefix(12).description ?? "?") : "-"
-            lines.append(String(format: "%.2f", t) + " search-field \(field) home-band-1-hittable \(home) back \(back) reader-state \(st)")
+            let now = "search-field \(searchField().exists) back \(app.buttons["Back"].firstMatch.exists)"
+            if now != last { lines.append(String(format: "%.2f ", t) + now); last = now }
         }
         note(name + "-probe", lines.joined(separator: "\n"))
     }
@@ -250,15 +246,66 @@ class S4IBase3: S4IBase2 {
 
     /// The last link in the page whose label contains `text` (the end of a piece), brought into view; its frame.
     func lastPageLink(_ text: String, name: String) -> CGRect? {
+        // To the end first (Contents' last row, then flicks): one element query near the end costs far less than
+        // many queries while dragging through a page 30000 pt long.
+        let t0 = Date()
+        toPageEnd()
+        say("\(name) at the page end after \(Int(Date().timeIntervalSince(t0))) s")
         let p = NSPredicate(format: "elementType == %d AND label CONTAINS[c] %@", XCUIElement.ElementType.link.rawValue, text)
         let q = app.links.matching(p)
         _ = q.firstMatch.waitForExistence(timeout: 8)
-        let n = q.count
-        note(name + "-matches", "\(n) links contain '\(text)': " + q.allElementsBoundByIndex.map { "'\($0.label)' y \(Int($0.frame.minY))" }.joined(separator: "; "))
-        guard n > 0 else { return nil }
-        let e = q.element(boundBy: n - 1)
-        guard scrollIntoView(e, steps: 60) else { note(name + "-not-in-view", "\(e.frame)"); return nil }
+        let all = q.allElementsBoundByIndex
+        note(name + "-matches", "\(all.count) links contain '\(text)': " + all.map { "'\($0.label)' y \(Int($0.frame.minY))" }.joined(separator: "; "))
+        guard let e = all.last else { return nil }
+        guard scrollIntoView(e, steps: 14) else { note(name + "-not-in-view", "\(e.frame)"); return nil }
+        say("\(name) link in view after \(Int(Date().timeIntervalSince(t0))) s")
         return e.frame
+    }
+
+    /// NEW-fig9: brings the toddler essay's Figure 9 drawing into view (from wherever the reader is), then records
+    /// its frame, the screen, a sideways drag on it (no pan expected) and the trace. The drawing's labels are read
+    /// by the workflow's OCR from the shots.
+    func fig9Look(_ name: String) {
+        let img = app.images.matching(NSPredicate(format: "label CONTAINS[c] 'two loops'")).firstMatch
+        guard img.waitForExistence(timeout: 8) else { note(name + "-no-image", ""); return }
+        let t0 = Date()
+        let w = app.windows.firstMatch.frame
+        var ok = false
+        for _ in 0..<30 {
+            let f = img.frame
+            if f.minY >= w.minY + 60 && f.maxY <= w.maxY - 40 { ok = true; break }
+            let off = f.minY - (w.minY + 90)
+            if abs(off) > w.height * 2.5 { if off > 0 { flickUp(6000) } else { flickDown(6000) }; sleep(1); continue }
+            if off > 0 { dragExact(from: 0.75, to: 0.4) } else { dragExact(from: 0.4, to: 0.75) }
+            usleep(600_000)
+        }
+        let f = img.frame
+        say("\(name) figure in view \(ok) after \(Int(Date().timeIntervalSince(t0))) s, frame \(f)")
+        sleep(1)
+        shot(name + "-figure")
+        let take = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'slow loop builds'")).firstMatch
+        let cap = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH[c] 'Figure 9'")).firstMatch
+        var t = "screen \(screenSize()) window \(w)\nimage \(f) whole on screen \(ok)\nimage width / screen width \(String(format: "%.3f", f.width / max(1, w.width)))"
+        t += "\nimage label: '\(img.label.prefix(400))'"
+        t += "\ntitle: " + (take.exists ? "'\(take.label)' \(take.frame)" : "-")
+        t += "\ncaption: " + (cap.exists ? "'\(cap.label.prefix(300))' \(cap.frame)" : "-")
+        // A sideways drag on the drawing: the page should not pan.
+        let y = min(max(f.midY, w.minY + 120), w.maxY - 120)
+        let before = screenPNG()
+        let a = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: w.width * 0.85, dy: y))
+        a.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: w.width * 0.15, dy: y)))
+        sleep(1)
+        shot(name + "-figure-after-sideways-drag")
+        t += "\nafter a sideways drag: image \(img.frame), screen change \(diff(before, screenPNG()))"
+        note(name + "-figure", t)
+        // Its lower half too, if it is taller than the screen's free part.
+        if f.height > w.height * 0.6 { dragExact(from: 0.7, to: 0.4); sleep(1); shot(name + "-figure-lower") }
+    }
+
+    /// A screenshot taken by the Mac (simctl), now and later, into the pass's folder: evidence that does not depend
+    /// on the test process (used where a test may hang).
+    func hostShots(_ name: String, at seconds: [Int]) {
+        _ = host("snaps \(pass) \(name) " + seconds.map(String.init).joined(separator: ","), wait: 8)
     }
 
     /// As VisitCountTests: short drags until the element's middle is clear of the bars. True when it is.

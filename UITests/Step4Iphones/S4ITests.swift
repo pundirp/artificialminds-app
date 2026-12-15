@@ -273,6 +273,38 @@ final class S4ITests: S4IBase3 {
         tab("Gallery").tap(); sleep(2); shot("\(tag)-gallery")
     }
 
+    /// The part of the size tour that run 3 did not reach at AX5 (it ran out of time at Settings), and Figure 9 itself.
+    func sizeRest(_ tag: String) {
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", size(tag)]
+        launch()
+        sleep(2)
+        closeIntro()
+        // Settings (R2-a-10).
+        openSheet("Settings"); sleep(1); shot("\(tag)-settings"); screenTexts("\(tag)-settings")
+        for i in 0..<4 { dragExact(from: 0.8, to: 0.3); sleep(1); shot("\(tag)-settings-\(i)"); if i % 2 == 1 { screenTexts("\(tag)-settings-\(i)") } }
+        var d = app.buttons["Done"].firstMatch
+        if d.exists && d.isHittable { d.tap(); sleep(1) }
+        // NEW-fig9 at the largest size.
+        if typeSearch("slow outer loop"), let r = searchRows().first {
+            revealTap(r, "\(tag)-fig9-row")
+            waitShown(30); sleep(2); shot("\(tag)-fig9-landed")
+            fig9Look("\(tag)-fig9")
+            readerBack()
+        }
+        d = app.buttons["Done"].firstMatch
+        if d.exists && d.isHittable { d.tap(); sleep(1) }
+        // Experiments and one experiment; the Gallery and the viewer (A30).
+        tab("Experiments").tap(); sleep(2); shot("\(tag)-experiments"); screenTexts("\(tag)-experiments")
+        dragExact(from: 0.8, to: 0.3); sleep(1); shot("\(tag)-experiments-scrolled")
+        if openExperiment("Where the Light Begins") { sleep(5); shot("\(tag)-experiment"); dragExact(from: 0.8, to: 0.3); sleep(1); shot("\(tag)-experiment-scrolled"); closeExperiment() }
+        tab("Gallery").tap(); sleep(2); shot("\(tag)-gallery"); screenTexts("\(tag)-gallery")
+        if openToday() { shot("\(tag)-viewer"); screenTexts("\(tag)-viewer"); let vc = app.buttons["viewer-close"].firstMatch; if vc.exists { vc.tap(); sleep(1) } }
+        tab("Latest").tap(); sleep(2); shot("\(tag)-latest"); screenTexts("\(tag)-latest")
+    }
+
+    func testS4_AX5Rest() { sizeRest("ax5") }
+    func testS5_XXXLRest() { sizeRest("xxxl") }
+
     func testS1_AX5() { sizeTour("ax5") }
     func testS2_AX3() { sizeTour("ax3") }
     func testS3_XXXL() { sizeTour("xxxl") }
@@ -434,95 +466,98 @@ final class S4ITests: S4IBase3 {
         return false
     }
 
+    /// The Canon from a fresh start of the app (each way back gets its own, so one failure does not spoil the next).
+    @discardableResult
+    func freshCanon(_ name: String, extra: [String] = []) -> Bool {
+        app.terminate()
+        app.launchArguments += extra
+        launch()
+        closeIntro()
+        guard openFromLatest("The AI-Future Canon") else { note(name + "-no-canon", ""); return false }
+        waitShown(30); sleep(2)
+        return true
+    }
+
     func testK1_Canon() {
         launch()
         closeIntro()
         guard openFromLatest("The AI-Future Canon") else { note("no-canon", ""); return }
         waitShown(30); sleep(2); shot("canon-top")
-        // 1. Open a book, read the card down to the elders' verdicts, Close.
-        screenTexts("canon-top")
+        // 1. Open a book, read the card down to the elders' verdicts, Close: back at the same place?
+        screenTexts("k1-before-card")
         if openCanonCard("k1") {
             screenTexts("k1-card-open")
             for i in 0..<8 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k1-card-scroll-\(i)"); if i % 3 == 1 { note("k1-card-view-\(i)", describe(onScreen([.image, .staticText]))) } }
-            note("k1-card-images", "images on screen:\n" + describe(onScreen([.image])))
             screenTexts("k1-card-end")
             let x = canonClose()
             note("k1-close-frame", x.exists ? "\(x.frame)" : "none")
             if x.exists && x.frame.minY < 0 { for _ in 0..<8 { dragExact(from: 0.3, to: 0.8) }; sleep(1) }
             shot("k1-card-top-again")
-            if tapCanonClose("k1") { shotsOver("k1-closed", [0.5, 2]); state("k1-closed"); note("k1-after-close", "Close still exists \(canonClose().exists) frame \(canonClose().exists ? "\(canonClose().frame)" : "-")") }
+            if tapCanonClose("k1") { shotsOver("k1-closed", [0.5, 2]); state("k1-closed"); screenTexts("k1-after-close") }
         }
-        // 2. Open again, then the app's Back.
+        // 2. The app's Back while the card is open, then the Canon again: where does it open?
         if openCanonCard("k2") {
             let b = app.buttons["Back"].firstMatch
             note("k2-back", "Back exists \(b.exists) hittable \(b.exists && b.isHittable) frame \(b.exists ? "\(b.frame)" : "-")")
             if b.exists && b.isHittable { b.tap() } else { readerBack() }
             shotsOver("k2-after-back", [0.5, 2])
             state("k2-after-back")
-            if !app.buttons["Back"].firstMatch.exists {
-                let ok = openFromLatest("The AI-Future Canon")
-                let shown = waitShown(30)
-                sleep(2); shot("k2-reopened-canon")
-                note("k2-reopened", "opened \(ok) shown \(shown); card in the tree \(pageLink("Open details for Exhalation", type: .button).exists); modal Close \(canonClose().exists)")
-                state("k2-reopened")
+            if openFromLatest("The AI-Future Canon") {
+                waitShown(30); sleep(2); shot("k2-reopened-canon")
+                state("k2-reopened"); screenTexts("k2-reopened")
             }
         }
-        // 3. Open again, then an edge swipe.
-        if openCanonCard("k3") {
+        // 3. An edge swipe from the left while the card is open.
+        if freshCanon("k3"), openCanonCard("k3") {
             edgeSwipeBack()
             shotsOver("k3-after-edge-swipe", [0.5, 2])
             state("k3-after-edge-swipe")
-            if !app.buttons["Back"].firstMatch.exists { _ = openFromLatest("The AI-Future Canon"); waitShown(30); sleep(2) }
+            note("k3-after", "card Close in the page: \(canonClose().exists)")
         }
-        // 4. Open again, then Escape on a hardware keyboard.
-        if openCanonCard("k4") {
+        // 4. Escape on a hardware keyboard.
+        if freshCanon("k4"), openCanonCard("k4") {
             pressEscape("k4-escape")
             note("k4-after-escape", "Close frame \(canonClose().exists ? "\(canonClose().frame)" : "gone")")
-            tapCanonClose("k4")
         }
         // 5. A tap on the dimmed backdrop above the card.
-        if openCanonCard("k5") {
+        if freshCanon("k5"), openCanonCard("k5") {
             pt(0.5, 0.12).tap(); shotsOver("k5-backdrop", [0.5, 2])
             note("k5-after-backdrop", "Close frame \(canonClose().exists ? "\(canonClose().frame)" : "gone")")
-            tapCanonClose("k5")
         }
-        shot("canon-after-cards")
-        rotate(.landscapeLeft)
-        if openCanonCard("k6-landscape") {
-            for i in 0..<3 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k6-landscape-scroll-\(i)") }
-            note("k6-close", canonClose().exists ? "\(canonClose().frame)" : "none")
+        // 6. Landscape with the card open.
+        if freshCanon("k6") {
+            rotate(.landscapeLeft)
+            if openCanonCard("k6-landscape") {
+                for i in 0..<3 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k6-landscape-scroll-\(i)") }
+                note("k6-close", canonClose().exists ? "\(canonClose().frame)" : "none")
+                screenTexts("k6-landscape")
+            }
+            rotate(.portrait); sleep(1); shot("k6-portrait-again")
+            note("k6-portrait-close", canonClose().exists ? "\(canonClose().frame)" : "none")
         }
-        rotate(.portrait); sleep(1); shot("k6-portrait-again")
-        if !tapCanonClose("k6") { for _ in 0..<8 { dragExact(from: 0.3, to: 0.8) }; tapCanonClose("k6b") }
-        readerBack()
-        // NEW-fig9 at the default size.
+        // NEW-fig9 at the default size: the search landing, then the drawing itself.
+        app.terminate(); launch(); closeIntro()
         if typeSearch("slow outer loop") {
-            shot("fig9-results")
             if let r = searchRows().first {
+                note("fig9-row", r.label)
                 revealTap(r, "fig9-row")
                 shotsOver("fig9-landing", [0.5, 2])
                 waitShown(30); sleep(2); shot("fig9-landed")
                 fig9Notes("fig9")
-                for i in 0..<3 { dragExact(from: 0.3, to: 0.6); sleep(1); shot("fig9-up-\(i)") }
-                rotate(.landscapeLeft); sleep(1); shot("fig9-landscape")
-                dragExact(from: 0.3, to: 0.6); sleep(1); shot("fig9-landscape-up")
+                screenTexts("fig9-landed")
+                fig9Look("fig9")
+                rotate(.landscapeLeft); sleep(1)
+                fig9Look("fig9-landscape")
                 rotate(.portrait); sleep(1)
-                readerBack()
             }
-            let d = app.buttons["Done"].firstMatch
-            if d.exists && d.isHittable { d.tap(); sleep(1) }
         }
         // The elders' portraits offline: the app told the network is off.
-        app.terminate()
-        app.launchArguments += ["-uiTestingOffline"]
-        launch()
-        closeIntro()
-        if openFromLatest("The AI-Future Canon") {
-            waitShown(30); sleep(2); shot("offline-canon-top")
+        if freshCanon("k7", extra: ["-uiTestingOffline"]) {
+            shot("offline-canon-top")
             if openCanonCard("k7-offline") {
                 for i in 0..<8 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k7-offline-scroll-\(i)"); if i % 3 == 1 { note("k7-offline-view-\(i)", describe(onScreen([.image, .staticText]))) } }
                 let rt = app.staticTexts["reader-trace"].firstMatch
-                note("k7-offline-portraits", rt.exists ? rt.label.components(separatedBy: "\n").filter { $0.contains("elder") || $0.contains("fail") || $0.contains("not found") }.joined(separator: "\n") : "no trace")
+                note("k7-offline-portraits", rt.exists ? rt.label.components(separatedBy: "\n").filter { $0.contains("elder") || $0.contains("served") || $0.contains("fail") || $0.contains("not found") }.suffix(20).joined(separator: "\n") : "no trace")
             }
         }
     }
@@ -562,7 +597,7 @@ final class S4ITests: S4IBase3 {
             f.tap(); f.typeText("toddler"); sleep(2); shot("plain-search")
             let rows = searchRows()
             if rows.count > 1 {
-                revealTap(rows[1], "plain-row"); probe("R2a02-plain", 3)
+                revealTap(rows[1], "plain-row")
                 shotsOver("plain-landing", [0.1, 0.25, 0.5, 0.8, 1.2, 2, 4, 7])
                 let back = app.buttons["Back"].firstMatch
                 if !(back.exists && back.isHittable) { dragExact(from: 0.4, to: 0.55); sleep(1) }
@@ -613,12 +648,14 @@ final class S4ITests: S4IBase3 {
             let r = rows[min(idx, rows.count - 1)]
             note("\(q)-row", r.label)
             revealTap(r, "search-row")
-            if q == "personhood" { probe("R2a02-\(q)", 3) }
+
             shotsOver("\(q)-landing", [0.1, 0.25, 0.5, 0.8, 1.2, 2, 3.5])
             let s = secondsToShown(30)
             note("\(q)-shown", "shown \(s) s after the last shot\n\(trace)")
             sleep(3); shot("\(q)-landed-plus3s")
             sleep(4); shot("\(q)-landed-plus7s")
+            screenTexts("\(q)-landed")
+            if q == "slow outer loop" { fig9Notes("fig9-promax"); fig9Look("fig9-promax") }
             readerBack()
             shotsOver("\(q)-after-back", [0.5, 2]); state("C20-\(q)-after-back")
             note("C20-\(q)-field", field.exists ? "field value '\(String(describing: field.value))'" : "no search field")
@@ -634,6 +671,22 @@ final class S4ITests: S4IBase3 {
     func testL2_EndLinks() {
         launch()
         closeIntro()
+        // R2-a-11: the law essay's end, the link to the Feel essay; time to the page.
+        for round in 0..<2 {
+            guard openFromLatest(lawTitle) else { note("no-law", ""); break }
+            waitShown(30)
+            if let f = lastPageLink("Search Me", name: "law-end-\(round)") {
+                shot("law-end-\(round)")
+                let t0 = Date()
+                tapAt(f)
+                let s = readerStates("R2a11-\(round)", from: t0, timeout: 45)
+                note("R2a11-\(round)-time", "tap at 0; the new reader shown at \(s < 0 ? "never within 45 s" : String(format: "%.1f s", s))")
+                shot("R2a11-\(round)-shown")
+                state("R2a11-\(round)-shown")
+                readerBack()
+            }
+            if app.buttons["Back"].firstMatch.exists { readerBack() }
+        }
         // R2-a-07: land in the middle of the Finch story first.
         if typeSearch("Then who killed Aldous Finch") {
             let rows = searchRows()
@@ -650,22 +703,6 @@ final class S4ITests: S4IBase3 {
                 judgeTap("6b-end-finch", label: "Who Killed Aldous Finch", before: before, backToTitle: "")
                 sleep(3); shot("6b-end-finch-later"); state("6b-end-finch-later")
                 if app.buttons["Back"].firstMatch.exists { readerBack() }
-            }
-            if app.buttons["Back"].firstMatch.exists { readerBack() }
-        }
-        // R2-a-11: the law essay's end, the link to the Feel essay; time to the page.
-        for round in 0..<2 {
-            guard openFromLatest(lawTitle) else { note("no-law", ""); break }
-            waitShown(30)
-            if let f = lastPageLink("Search Me", name: "law-end-\(round)") {
-                shot("law-end-\(round)")
-                let t0 = Date()
-                tapAt(f)
-                let s = readerStates("R2a11-\(round)", from: t0, timeout: 45)
-                note("R2a11-\(round)-time", "tap at 0; the new reader shown at \(s < 0 ? "never within 45 s" : String(format: "%.1f s", s))")
-                shot("R2a11-\(round)-shown")
-                state("R2a11-\(round)-shown")
-                readerBack()
             }
             if app.buttons["Back"].firstMatch.exists { readerBack() }
         }
@@ -694,16 +731,6 @@ final class S4ITests: S4IBase3 {
             note("R2B04-result", "diff \(diff(before, screenPNG())); Back present \(app.buttons["Back"].firstMatch.exists)")
             if app.buttons["Back"].firstMatch.exists { readerBack() }
         }
-        // A04: card 5 open, bands 6 to 10 in view, turn and back.
-        for _ in 0..<5 { flickDown() }
-        sleep(1)
-        let b5 = band(5)
-        for _ in 0..<6 where !(b5.exists && b5.isHittable) { dragExact(from: 0.8, to: 0.5) }
-        if b5.exists { b5.tap(); sleep(2) }
-        dragExact(from: 0.8, to: 0.4); sleep(1)
-        shot("A04-before")
-        rotate(.landscapeLeft); sleep(1); shot("A04-landscape")
-        rotate(.portrait); sleep(1); shot("A04-after")
         tab("Latest").tap(); sleep(2); shot("latest"); audit("latest")
         tab("Gallery").tap(); sleep(2); shot("gallery"); audit("gallery")
         tab("Experiments").tap(); sleep(2); shot("experiments"); audit("experiments")
@@ -717,6 +744,23 @@ final class S4ITests: S4IBase3 {
         if openToday() { shot("viewer"); audit("viewer"); let vc = app.buttons["viewer-close"].firstMatch; if vc.exists { vc.tap(); sleep(1) } }
         if openFromLatest(lawTitle) { waitShown(30); shot("reader"); audit("reader"); readerBack() }
         if openExperiment("The Mirror Search") { sleep(6); shot("experiment"); audit("experiment"); closeExperiment() }
+        // A04 last (in run 3 the test stopped answering after this turn): card 5 open, bands 6 to 10 in view, turn and back.
+        // The Mac takes its own screenshots 10, 30 and 90 s after the turn, whatever the test does.
+        tab("Home").tap(); sleep(2)
+        for _ in 0..<5 { flickDown() }
+        sleep(1)
+        let b5 = band(5)
+        for _ in 0..<6 where !(b5.exists && b5.isHittable) { dragExact(from: 0.8, to: 0.5) }
+        if b5.exists { b5.tap(); sleep(2) }
+        dragExact(from: 0.8, to: 0.4); sleep(1)
+        shot("A04-before")
+        screenTexts("A04-before")
+        hostShots("A04", at: [10, 30, 90])
+        say("A04 turning to landscape")
+        rotate(.landscapeLeft); say("A04 turned"); sleep(1); shot("A04-landscape")
+        say("A04 turning back")
+        rotate(.portrait); say("A04 back in portrait"); sleep(1); shot("A04-after")
+        screenTexts("A04-after")
     }
 
     // MARK: The picture viewer (R2-a-05, R2-C-01, R2-a-06, B-08, R2-B-02, R2-C-08, A15 to A18)

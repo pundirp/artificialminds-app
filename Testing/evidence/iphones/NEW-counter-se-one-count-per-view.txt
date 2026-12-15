@@ -1,0 +1,34 @@
+Run 49473856526, job small (iPhone SE (3rd generation)), pass counter, test S4ITests/testC1_Counter. Lines copied from the job's log.
+
+### NOTE 0046-testC1_Counter-count-19-home-end.txt
+screen bar 'Artificial Minds'
+counts: 8 | count.js served: 8 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /can-artificial-minds-feel/c05-grammar-trap.html: p=/can-artificial-minds-feel/c05-grammar-trap.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /AI-future-canon/ai-future-canon.html: p=/AI-future-canon/ai-future-canon.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /about/about.html: p=/about/about.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+### NOTE 0048-testC1_Counter-count-summary-1.txt
+[00-home] counts: 0 | count.js served: 0 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 0
+[01-law-shown] counts: 1 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 1
+[02-contents-jump] counts: 1 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 1
+[03-companion-link] counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 2
+[04-mirror-open] counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 3
+[05-mirror-closed] counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 3
+[06-back-once] counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 3
+[07-back-out] counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 3
+[08-law-again] counts: 4 | count.js served: 4 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 4
+[09-search-landing] counts: 5 | count.js served: 5 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 5
+[10-back-to-search] counts: 5 | count.js served: 5 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 5
+[11-experiment] counts: 6 | count.js served: 6 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 6
+[12-experiment-closed] counts: 6 | count.js served: 6 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 6
+[13-viewer] counts: 6 | count.js served: 6 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 6
+[14-canon] counts: 7 | count.js served: 7 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 7
+[15-canon-card] counts: 7 | count.js served: 7 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 7
+[16-canon-card-closed] counts: 7 | count.js served: 7 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 7
+[17-about] counts: 8 | count.js served: 8 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 8
+[18-about-back] counts: 8 | count.js served: 8 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 8
+[19-home-end] counts: 8 | count.js served: 8 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 8

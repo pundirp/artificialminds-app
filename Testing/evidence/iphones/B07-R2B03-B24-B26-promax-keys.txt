@@ -1,0 +1,22 @@
+Run 49473856526, job large (iPhone 17 Pro Max), pass keys, test S4ITests2/testB1_Keys.
+
+######## NOTES keys
+### NOTE 0001-testB1_Keys-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO
+boldText=false reduceMotion=false darker=false
+### NOTE 0004-testB1_Keys-B07-arrows.txt
+before 'viewer-picture-they-found-the-light-themselves' after Right 'viewer-picture-it-sinks-in' after Left 'viewer-picture-they-found-the-light-themselves'
+### NOTE 0006-testB1_Keys-B07-escape.txt
+viewer-close still there: true
+### NOTE 0008-testB1_Keys-R2B03-open.txt
+Larger shown true; keyboard false
+### NOTE 0010-testB1_Keys-R2B03-escape.txt
+Larger still shown after Escape: true
+### NOTE 0012-testB1_Keys-R2B03-space.txt
+Larger still shown after Space: true
+### NOTE 0014-testB1_Keys-B26-autofill.txt
+AutoFill items: 'AutoFill' (94.33333333333333, 196.66666666666666, 83.00000000000001, 44.0); 'AutoFill' (110.33333333333333, 209.66666666666666, 50.999999999999986, 18.0)
+keyboard true
+### NOTE 0016-testB1_Keys-B24-return.txt
+keyboard after Return: false; rows 11
+######## END keys

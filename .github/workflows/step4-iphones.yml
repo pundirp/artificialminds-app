@@ -70,32 +70,32 @@ jobs:
           tail -3 "$RESULTS/logs/build.log"
 
       - name: Passes
-        timeout-minutes: 44
+        timeout-minutes: 35
         continue-on-error: true
         run: |
           ID="${{ steps.sim.outputs.id }}"
           xcrun simctl bootstatus "$ID" -b > /dev/null
           xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          # The passes end 43 minutes after the job started, whatever the build took: the reading, the export and the
-          # upload follow.
+          # The passes end 48 minutes after the job started, whatever the build took: the reading, the export and the
+          # upload follow (about 3 minutes in run 3).
           export S4_CMD_DIR="$RUNNER_TEMP/s4i-cmd"
           bash .github/step4-iphones/host.sh "$ID" "$S4_CMD_DIR" "$RESULTS/logs/host.txt" &
           HOST=$!
-          bash .github/step4-iphones/run-passes.sh "$ID" "${{ steps.clock.outputs.start }}" 43 ".github/step4-iphones/passes-${{ matrix.size }}.txt"
+          bash .github/step4-iphones/run-passes.sh "$ID" "${{ steps.clock.outputs.start }}" 48 ".github/step4-iphones/passes-${{ matrix.size }}.txt"
           kill $HOST 2>/dev/null || true
           echo "host commands:"; cat "$RESULTS/logs/host.txt" 2>/dev/null || true
 
       - name: Restore the network
         if: always()
-        timeout-minutes: 2
+        timeout-minutes: 1
         run: |
           if [ -f /tmp/hosts.s4i.bak ]; then sudo cp /tmp/hosts.s4i.bak /etc/hosts; sudo dscacheutil -flushcache; fi
           sudo pfctl -a com.apple/250.s4i -F all 2>/dev/null || true
 
       - name: Read the screenshots into the log
         if: always()
-        timeout-minutes: 6
+        timeout-minutes: 5
         continue-on-error: true
         run: |
           swiftc -O .github/step4-iphones/ocr.swift -o "$RUNNER_TEMP/s4i-ocr"
@@ -108,7 +108,7 @@ jobs:
 
       - name: Export attachments when the direct shots are missing
         if: always()
-        timeout-minutes: 4
+        timeout-minutes: 2
         run: |
           n=$(find "$RESULTS/shots" -name "*.png" 2>/dev/null | wc -l | tr -d ' ')
           echo "direct shots: $n"
@@ -124,7 +124,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         if: always()
-        timeout-minutes: 5
+        timeout-minutes: 3
         with:
           name: s4i-${{ matrix.size }}
           path: s4i

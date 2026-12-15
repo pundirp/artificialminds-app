@@ -24,7 +24,9 @@ while IFS='|' read -r -u 3 name size anim setup cls mins; do
     REC=$!
   fi
   s=$(date +%s)
-  ( sleep $((t*60)); pkill -9 -f "xcodebuild test-without-building"; echo "watchdog killed $name" ) &
+  # The alarm reads the wall clock every 5 s (in run 3 a single long sleep fired 18 minutes late).
+  ( end=$(( $(date +%s) + t*60 )); while [ "$(date +%s)" -lt "$end" ]; do sleep 5; done
+    echo "watchdog killed $name"; pkill -9 -f "xcodebuild test-without-building"; sleep 10; pkill -9 -f "xcodebuild test-without-building" ) &
   DOG=$!
   TEST_RUNNER_S4_OUT="$RESULTS/shots" TEST_RUNNER_S4_CMD="${S4_CMD_DIR:-}" TEST_RUNNER_S4_PASS="$name" TEST_RUNNER_S4_SIZE="$size" TEST_RUNNER_S4_ANIM="$anim" TEST_RUNNER_AM_DEVICE=iphone \
   xcodebuild test-without-building -enableCodeCoverage NO \
@@ -34,7 +36,7 @@ while IFS='|' read -r -u 3 name size anim setup cls mins; do
     -test-timeouts-enabled YES -default-test-execution-time-allowance $((t*60)) -maximum-test-execution-time-allowance $((t*60+60)) \
     > "$RESULTS/logs/$name-$s.log" 2>&1 < /dev/null
   rc=$?
-  kill $DOG 2>/dev/null; pkill -f "sleep $((t*60))" 2>/dev/null
+  kill $DOG 2>/dev/null
   [ -n "$REC" ] && { kill -INT $REC 2>/dev/null; sleep 3; }
   echo "$name rc=$rc in $(( ($(date +%s)-s)/60 )) min" | tee -a "$RESULTS/logs/passes.txt"
   grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" "$RESULTS/logs/$name-$s.log" | tail -30

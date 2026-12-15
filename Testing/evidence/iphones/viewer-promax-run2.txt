@@ -1,0 +1,28 @@
+Run 49473856526, job large (iPhone 17 Pro Max), pass viewer, test S4ITests/testL4_Viewer.
+
+######## NOTES viewer
+### NOTE 0001-testL4_Viewer-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO
+boldText=false reduceMotion=false darker=false
+### NOTE 0003-testL4_Viewer-viewer-keyboard-at-open.txt
+keyboard false
+### NOTE 0008-testL4_Viewer-R2C01-more-keyboard.txt
+keyboard with the More menu open: false
+### NOTE 0012-testL4_Viewer-A16-copy-status.txt
+no status
+### NOTE 0016-testL4_Viewer-R2B02-viewer-share-time.txt
+share sheet in the tree after 5.9 s (-1 = not within 15 s)
+### NOTE 0018-testL4_Viewer-R2a06-double-tap-diff.txt
+0.649375
+### NOTE 0025-testL4_Viewer-A17-pull-down-state.txt
+app 4 safari 1 bar 'still point gallery'
+buttons: Close, More, viewer-close, Search(hidden), Settings(hidden)
+(no trace)
+### NOTE 0026-testL4_Viewer-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO
+boldText=false reduceMotion=false darker=false
+### NOTE 0028-testL4_Viewer-R2a05-keyboard.txt
+keyboard false
+### NOTE 0030-testL4_Viewer-R2a05-more-keyboard.txt
+keyboard false
+######## END viewer

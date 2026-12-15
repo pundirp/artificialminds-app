@@ -1,0 +1,89 @@
+Run 49473856526, job small (iPhone SE (3rd generation)), pass network, test S4ITests2/testN1_Network. The site was cut on the Mac (hosts file and packet filter, host.sh). Served-file lines left out.
+
+######## NOTES network
+### NOTE 0001-testN1_Network-N-net-off.txt
+ALTQ related functions disabled
+cut
+END
+
+### NOTE 0005-testN1_Network-C04-first-visit-cut-texts.txt
+'counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok' 0,26 39x1
+'Artificial Minds' 69,261 236x46
+'The first visit needs a connection.' 45,331 285x26
+'Try again' 130,382 114x44
+### NOTE 0009-testN1_Network-C04-tryagain-cut-diff.txt
+screen change 0.3 to 4 s after Try again: 0.0
+### NOTE 0010-testN1_Network-C04-tryagain-cut-texts.txt
+'counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok' 0,26 39x1
+'Artificial Minds' 69,261 236x46
+'The first visit needs a connection.' 45,331 285x26
+'Try again' 130,382 114x44
+### NOTE 0011-testN1_Network-N-net-on-1.txt
+0 tables deleted.
+restored
+END
+
+### NOTE 0017-testN1_Network-C04-tryagain-back-texts.txt
+'counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok' 0,26 39x1
+'Artificial Minds' 69,261 236x46
+'The first visit needs a connection.' 45,331 285x26
+'Try again' 130,382 114x44
+### NOTE 0018-testN1_Network-C04-home.txt
+Home tab false Latest false
+### NOTE 0019-testN1_Network-N-net-off-2.txt
+ALTQ related functions disabled
+cut
+END
+
+### NOTE 0020-testN1_Network-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO -uiTestingFreshFolder
+boldText=false reduceMotion=false darker=false
+### NOTE 0022-testN1_Network-C08-home-line.txt
+no connection line
+### NOTE 0024-testN1_Network-C08-latest-line.txt
+no connection line
+### NOTE 0026-testN1_Network-C08-gallery-line.txt
+no connection line
+### NOTE 0031-testN1_Network-C03-cut-open-state.txt
+app 4 safari 1 bar 'latest'
+buttons: Back, Contents, Share, More, Search(hidden), Settings(hidden)
+### NOTE 0032-testN1_Network-C03-cut-open-texts.txt
+'Back' 23,24 30x36
+'Contents' 203,24 40x36
+'Share' 259,24 40x36
+'More' 315,24 40x36
+'Folding a Protein, Folding a Shirt' 16,420 316x101
+'Deep learning’s most famous win is a folded protein. Its most stubborn chore is a folded shirt.' 16,552 299x102
+'state: shown
+'counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok' 168,74 39x1
+### NOTE 0034-testN1_Network-C08-home-after-open-line.txt
+no connection line
+### NOTE 0035-testN1_Network-N-net-on-2.txt
+0 tables deleted.
+restored
+END
+
+### NOTE 0037-testN1_Network-C08-home-site-back-line.txt
+no connection line
+### NOTE 0038-testN1_Network-C03-back-shown.txt
+page shown after 0.5376980304718018 s (-1 = not within 40 s)
+### NOTE 0041-testN1_Network-C03-back-open-state.txt
+app 4 safari 1 bar 'latest'
+buttons: Back, Contents, Share, More, Search(hidden), Settings(hidden)
+### NOTE 0042-testN1_Network-C03-back-open-texts.txt
+'Back' 23,24 30x36
+'Contents' 203,24 40x36
+'Share' 259,24 40x36
+'More' 315,24 40x36
+'Folding a Protein, Folding a Shirt' 16,420 316x101
+'Deep learning’s most famous win is a folded protein. Its most stubborn chore is a folded shirt.' 16,552 299x102
+'state: shown
+'counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok' 168,74 39x1
+### NOTE 0043-testN1_Network-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO -uiTestingSiteDown
+boldText=false reduceMotion=false darker=false
+### NOTE 0045-testN1_Network-C08-sitedown-home-line.txt
+'No connection. What is kept still opens.' (52.0, 83.0, 271.0, 18.0)
+### NOTE 0047-testN1_Network-C08-sitedown-latest-line.txt
+'No connection. What is kept still opens.' (52.0, 83.0, 271.0, 18.0)
+######## END network

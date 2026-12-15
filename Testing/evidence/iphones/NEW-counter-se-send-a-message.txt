@@ -1,0 +1,12 @@
+Run 49473856526, job small (iPhone SE (3rd generation)), pass sendmsg, test S4ITests/testC2_SendMessage.
+
+######## NOTES sendmsg
+### NOTE 0001-testC2_SendMessage-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO
+boldText=false reduceMotion=false darker=false
+### NOTE 0002-testC2_SendMessage-count-default-header.txt
+counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok
+### NOTE 0008-testC2_SendMessage-send-message-state.txt
+app state 4 (4 = foreground), safari state 1
+settings-trace: send a message: not opened, counter off: https://artificial-minds.org/about/about.html#write-h
+######## END sendmsg

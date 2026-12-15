@@ -1,0 +1,54 @@
+Run 49473856526, job large (iPhone 17 Pro Max), pass reader, test S4ITests/testL6_Reader (served-file lines left out).
+
+######## NOTES reader
+### NOTE 0001-testL6_Reader-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO
+boldText=false reduceMotion=false darker=false
+### NOTE 0005-testL6_Reader-R2a12-edge-swipe-state.txt
+app 4 safari 1 bar 'latest'
+buttons: Search, Settings(hidden)
+(no trace)
+### NOTE 0009-testL6_Reader-R2C07-reader-share-time.txt
+share sheet in the tree after 7.6 s (-1 = not within 15 s)
+### NOTE 0011-testL6_Reader-R2C01-reader-more-keyboard.txt
+keyboard false
+### NOTE 0013-testL6_Reader-A13.txt
+More hittable after Larger: true
+### NOTE 0014-testL6_Reader-law-contents.txt
+Legal person
+In the United States
+Outside the United States
+The arguments
+What comes next
+Conclusion
+A. Key bills and laws, with their status
+B. Sources
+### NOTE 0021-testL6_Reader-back-missing.txt
+Back not hittable
+### NOTE 0025-testL6_Reader-R2C10-chapter-address-state.txt
+app 4 safari 1 bar 'Artificial Minds'
+buttons: Back, Close(hidden), Contents, Share, More, Search(hidden), Settings(hidden)
+reader-trace: in 324 ms
+[5194 ms] bridge ready
+[5194 ms] text factor 1.00
+[5195 ms] chapter ch2
+[5278 ms] didFinish
+[5280 ms] page shown
+[5286 ms] bridge head
+[5287 ms] page title lines: 412.3, 450.8
+[5287 ms] head: page top 116, scroll 0, web view at 0
+[5287 ms] seam: title predicted 16.0,417.6, page 16.0,417.6
+[5288 ms] cover title lines: 413.0, 451.5 (size 35.0, line 38.5, width 440)
+[5365 ms] finished: amsite://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2 | complete | 39343 | 3922210 | 1/visible | 440x956 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator
+[5471 ms] cover lifted
+[12011 ms] spotlight query Aldous: 1 found ["Who Killed Aldous Finch? A Transformer Explainer"]
+### NOTE 0026-testL6_Reader-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO -uiTestingRestore
+boldText=false reduceMotion=false darker=false
+### NOTE 0035-testL6_Reader-C21-after-relaunch-state.txt
+app 4 safari 1 bar 'latest'
+buttons: Search, Settings
+(no trace)
+### NOTE 0037-testL6_Reader-C21-continue.txt
+continue reading, A Likely Story
+######## END reader

@@ -1,0 +1,41 @@
+Run 49473856526, job small (iPhone SE (3rd generation)), pass ax5, test S4ITests/testS1_AX5.
+
+######## NOTES ax5
+### NOTE 0001-testS1_AX5-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
+boldText=false reduceMotion=false darker=false
+### NOTE 0005-testS1_AX5-ax5-A28.txt
+drags to the first card: 2
+### NOTE 0006-testS1_AX5-ax5-band-titles.txt
+1: 'Still Point Gallery' (66.11874999999998, 109.5, 64.0, 82.0)
+2: 'Can Artificial Minds Feel? Search Me.' (66.11874999999998, 212.5, 124.5, 82.0)
+3: 'Who Learns Faster, a Toddler or a Chatbot?' (66.11874999999998, 315.5, 151.5, 82.0)
+4: 'A Likely Story' (66.11874999999998, 418.5, 125.5, 27.5)
+5: 'A Talking Machine of Your Own' (66.11874999999998, 484.75, 151.5, 82.0)
+6: 'Who Killed Aldous Finch?
+A Transformer Explainer' (66.11874999999998, 587.75, 134.5, 109.5)
+7: 'The AI-Future Canon' (66.11874999999998, 718.75, 133.0, 55.0)
+8: 'Your Order Is on the Truck' (66.11874999999998, 794.75, 155.0, 55.0)
+9: 'Folding a Protein, Folding a Shirt' (66.0, 870.75, 160.0, 55.0)
+10: 'Same Camera, New Lens
+LoRA Fine‑Tuning' (69.11874999999998, 946.75, 133.0, 109.5)
+### NOTE 0014-testS1_AX5-ax5-fig9-rows.txt
+Four Harry Potter books, taken in at once, Pre-training, the slow outer loop, adjusts the weights a little after every guess.
+The slow learning of pre-training builds a fast learner.
+In the fast inner loop, our model drafts a third report in the same style as the two in view, and its weights stay as they were.
+### NOTE 0015-testS1_AX5-ax5-search-header.txt
+'3 results' 129,178 118x31
+'Clear' 269,172 84x44
+field (64.0, 98.0, 277.0, 72.5) value 'Optional(slow outer loop)'
+keyboard true
+### NOTE 0016-testS1_AX5-ax5-fig9-row-frame.txt
+(66.0, 642.0, 287.0, 774.0) hittable false keyboard true
+### NOTE 0017-testS1_AX5-safeTap-offscreen-ax5-fig9-row.txt
+(66.0, 642.0, 287.0, 774.0)
+### NOTE 0025-testS1_AX5-back-missing.txt
+Back not hittable
+### NOTE 0027-testS1_AX5-ax5-zero-search-header.txt
+'Clear' 269,148 84x44
+field (64.0, 86.0, 277.0, 72.0) value 'Optional(zqxjvw)'
+keyboard true
+######## END ax5

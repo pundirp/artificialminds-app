@@ -1,7 +1,6 @@
 # name | size | anim | setup | test[,test...] | minutes   (setup: none or video)
-ax5||0|none|S4ITests/testS1_AX5|7
-xxxl||0|none|S4ITests/testS3_XXXL|6
-ax3||0|none|S4ITests/testS2_AX3|6
-reader||0|none|S4ITests/testL6_Reader|6
-network||0|none|S4ITests2/testN1_Network|5
-plain||1|none|S4ITests/testP1_Plain|6
+canon||0|none|S4ITests/testK1_Canon|10
+light||0|none|S4ITests/testE2_Light|5
+stitched||0|none|S4ITests/testE1_Stitched|5
+ax5rest||0|none|S4ITests/testS4_AX5Rest|7
+plain||1|none|S4ITests/testP1_Plain|7

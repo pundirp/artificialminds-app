@@ -1,7 +1,6 @@
 # name | size | anim | setup | test[,test...] | minutes   (setup: none or video)
-endlinks||0|none|S4ITests/testL2_EndLinks|7
-audits||0|none|S4ITests/testL3_Audits|7
-light||0|none|S4ITests/testE2_Light|5
-stitched||0|none|S4ITests/testE1_Stitched|5
-canon||0|none|S4ITests/testK1_Canon|7
+endlinks||0|none|S4ITests/testL2_EndLinks|10
+search||0|none|S4ITests/testL1_Search|8
+audits||0|none|S4ITests/testL3_Audits|9
 settings||0|none|S4ITests/testL5_Settings|4
+return||0|none|S4ITests/testL7_Return|6

@@ -1,0 +1,55 @@
+Run 49473856526, job small (iPhone SE (3rd generation)), pass counterreload, test S4ITests/testC3_CounterReload. Lines copied from the job's log (served-file lines left out).
+
+######## NOTES counterreload
+### NOTE 0001-testC3_CounterReload-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO -flag.countVisits YES -uiTestingKillWebOnce
+boldText=false reduceMotion=false darker=false
+### NOTE 0002-testC3_CounterReload-count-20-home-header.txt
+counts: 0 | count.js served: 0 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+### NOTE 0003-testC3_CounterReload-count-20-relaunch-home.txt
+screen bar 'Artificial Minds'
+counts: 0 | count.js served: 0 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+### NOTE 0009-testC3_CounterReload-count-21-killweb-reader.txt
+screen bar 'latest'
+counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+count dropped (dry run) from /did-ai-write-this/a-likely-story.html: p=/did-ai-write-this/a-likely-story.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /did-ai-write-this/a-likely-story.html: p=/did-ai-write-this/a-likely-story.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+### NOTE 0011-testC3_CounterReload-count-summary-2.txt
+[20-relaunch-home] counts: 0 | count.js served: 0 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 0
+[21-killweb-reader] counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 2
+### NOTE 0012-testC3_CounterReload-launch-args.txt
+-uiTesting -latestLastVisit  -introDismissed NO -flag.countVisits YES -uiTestingNetSlow
+boldText=false reduceMotion=false darker=false
+### NOTE 0019-testC3_CounterReload-C09-slow-reader-state.txt
+app 4 safari 1 bar 'latest'
+buttons: Back, Contents, Share, More, Search(hidden), Settings(hidden)
+reader-trace: state: failed(AMCore.ReaderFailure.didNotLoad)
+[0 ms] open reader 6b
+[106 ms] web view warm; load amsite://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html
+[303 ms] decide -1 main=true amsite://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html
+[20684 ms] commit
+### NOTE 0020-testC3_CounterReload-count-22-slow-reader.txt
+screen bar 'latest'
+counts: 0 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+### NOTE 0026-testC3_CounterReload-count-23-slow-tryagain.txt
+screen bar 'latest'
+counts: 0 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+### NOTE 0028-testC3_CounterReload-slow-tryagain-shown.txt
+page shown 24.04474902153015 s after the shots (-1 = not within 50 s)
+### NOTE 0030-testC3_CounterReload-count-24-slow-tryagain-late.txt
+screen bar 'latest'
+counts: 1 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+count dropped (dry run) from /A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html: p=/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+### NOTE 0036-testC3_CounterReload-count-25-slow-experiment.txt
+screen bar 'experiments'
+counts: 2 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+count dropped (dry run) from /A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html: p=/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+count dropped (dry run) from /can-artificial-minds-feel/c05-grammar-trap.html: p=/can-artificial-minds-feel/c05-grammar-trap.html | r=Artificial Minds iPhone App 1.0, simulator | s=375 | b=0 | q= | e=false | t=(page title)
+### NOTE 0038-testC3_CounterReload-count-summary-3.txt
+[20-relaunch-home] counts: 0 | count.js served: 0 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 0
+[21-killweb-reader] counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 2
+[22-slow-reader] counts: 0 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 0
+[23-slow-tryagain] counts: 0 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 0
+[24-slow-tryagain-late] counts: 1 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 1
+[25-slow-experiment] counts: 2 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok | lines 2
+######## END counterreload

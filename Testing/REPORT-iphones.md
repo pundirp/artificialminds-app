@@ -14,7 +14,8 @@ Status: in progress
 |---|---|---|---|
 | 1 | 49464684023 | 94e6b42 | first batch (SE: counter, AX5, Canon, Light, Stitched, plain; Pro Max: search, end links, viewer, reader, Settings, audits, Send a message) |
 | 2 | 49473856526 | 94e6b42 | SE: counter, AX5, Canon, network, counter reload, Send a message; Pro Max: search, end links, reader, viewer, Settings, keys |
-| 3 | (pending) | 94e6b42 | SE: AX5, XXXL, AX3, reader, network, plain; Pro Max: end links, audits, Light, Stitched, Canon, Settings |
+| 3 | 49485420996 | 94e6b42 | SE: AX5, XXXL, AX3, reader, network, plain; Pro Max: end links, audits, Light, Stitched, Canon, Settings |
+| 4 | (pending) | 94e6b42 | SE: Canon, Light, Stitched, AX5 (rest), plain; Pro Max: end links, search, audits, Settings, return |
 
 ### How the evidence is read (a limit of this tester's setup)
 
@@ -37,6 +38,13 @@ its 7 (both harness: slow searches through long pages); AX5 stopped when a searc
 ## Could not test on simulators
 
 (filled after the runs)
+
+Run 3: Vision's text reading works (CPU). On the SE, XXXL, AX3, reader and network ran to their end; AX5 and the plain
+journey were stopped by their alarms (AX5 after Settings, the plain journey after search). On the Pro Max only two passes ran:
+end links was stopped by its alarm while it dragged through a 30000 pt page one element query at a time (harness), and the
+audits pass stopped answering right after its turn to landscape (A04) and was stopped 25 minutes later, because its alarm
+fired late; Light, Stitched, Canon and Settings got no time. Run 4 goes to the page end first, puts A04 last with
+screenshots taken by the Mac, and uses an alarm that reads the clock every 5 s.
 
 Run 2: Vision's text reading failed on the runner ("nilError" for every picture), so only the notes and the pixel figures
 reached the log; run 3 retries it on the CPU and adds, for every screenshot, which earlier screenshot of the same pass it
