@@ -207,6 +207,7 @@ struct ReaderView: View {
                 Text(model.readerTrace.filter { $0.contains("key") }.suffix(8).joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace-keys")
+                CountTraceLabel()
             }
             // No rule under the bar (sitting 8, the owner: "no line on top"): the bar and the page meet without a line.
             // Paper under the status bar and the floating controls, so no line of the page shows through them; a short

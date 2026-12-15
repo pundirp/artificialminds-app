@@ -157,6 +157,7 @@ struct ExperimentScreen: View {
                         if AppModel.tracing {
                             Text(model.readerTrace.joined(separator: "\n")).font(.system(size: 1)).opacity(0.01)
                                 .allowsHitTesting(false).accessibilityIdentifier("experiment-trace")
+                            CountTraceLabel()
                         }
                     }
                     .onAppear { model.traceOpen("experiment \(piece.id)") }

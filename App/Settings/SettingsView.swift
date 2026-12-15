@@ -65,8 +65,14 @@ struct SettingsView: View {
                     .padding(.top, 8)
                     switch Provisional.messageRoute {
                     case .safari:
-                        // Owner's decision (NOTES, sitting 7): the About page's form, in Safari.
-                        Button { openURL(Provisional.messageFormURL) } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
+                        // Owner's decision (NOTES, sitting 7): the About page's form, in Safari. With the test flag's
+                        // countVisits off (simulator builds), Safari is not opened: its visit to the live page would be
+                        // counted (Pundir, 14 December 2026); the address goes to the trace for the UI tests. A dry run
+                        // (countVisits on in a test build) does not open it either: Safari's count cannot be dropped.
+                        Button {
+                            if AppVisitCounter.mode == .on { openURL(Provisional.messageFormURL) }
+                            else { model.trace("send a message: not opened, counter \(AppVisitCounter.mode.rawValue): \(Provisional.messageFormURL.absoluteString)") }
+                        } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
                             .buttonStyle(.plain)
                             .accessibilityHint("Opens in Safari")
                     case .inApp:
@@ -75,6 +81,12 @@ struct SettingsView: View {
                     }
                     NavRow(title: Words.privacyPolicy) {
                         model.readerReturn = .settings; model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
+                    }
+                    if AppModel.tracing {
+                        // UI tests only: the trace's Send a message lines (the reader's trace label shows only in the reader).
+                        Text(model.readerTrace.filter { $0.contains("send a message") }.suffix(3).joined(separator: "\n"))
+                            .font(.system(size: 1)).opacity(0.01)
+                            .accessibilityIdentifier("settings-trace")
                     }
                 }
                 .padding(.horizontal, CGFloat(Layout.side))
