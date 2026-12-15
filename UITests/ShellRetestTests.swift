@@ -83,18 +83,6 @@ final class ShellRetestTests: XCTestCase {
         return any("viewer-close").waitForExistence(timeout: 5)
     }
 
-    /// From the last "share asked" in the app's trace: to "share presenting" (the app's own part) and to "share
-    /// presented" (the whole, with the system's sheet), in milliseconds, if all three are there.
-    private func shareTraceTimes() -> (own: Int, whole: Int)? {
-        func ms(_ word: String) -> Int? {
-            guard let line = traceLines(word).last, let r = line.range(of: word + " at ") else { return nil }
-            return Int(line[r.upperBound...].prefix { $0.isNumber })
-        }
-        guard let asked = ms("share asked"), let presenting = ms("share presenting"), let shown = ms("share presented"),
-              presenting >= asked, shown >= presenting else { return nil }
-        return (presenting - asked, shown - asked)
-    }
-
     private func shareSheetShown() -> Bool {
         app.otherElements["ActivityListView"].firstMatch.exists || app.collectionViews["ActivityListView"].firstMatch.exists
             || app.otherElements["PopoverDismissRegion"].firstMatch.exists
@@ -158,12 +146,24 @@ final class ShellRetestTests: XCTestCase {
         point.doubleTap()
         sleep(1)
         let back = pic.frame
-        pic.pinch(withScale: 2.5, velocity: 2)
+        // XCUITest's pinch puts both fingers 14 points apart and spreads them to 14 times the scale (run 49405681793's
+        // synthesized event: 14 to 35 points for 2.5). On the iPad simulators 2.5 zoomed the picture by 1.09 and ShellTests'
+        // 2.2 by 1.02, while the iPhone reached 2.38 and 2.0: worked out from those four, the iPad's pinch starts only once
+        // the fingers are about 30 points apart, so the zoom counts from there. A scale of 6 spreads the fingers to 85
+        // points, still a small pinch for a hand; the viewer's own limit is 4.
+        pic.pinch(withScale: 6, velocity: 2)
         sleep(1)
         shot("V-4-pinch")
         let pinched = pic.frame
         pic.doubleTap()
         sleep(1)
+        if pinched.width <= before.width * 1.3 {
+            // Diagnosis only, when the pinch did not zoom: a slower pinch, recorded, then back to the whole picture.
+            pic.pinch(withScale: 6, velocity: 0.5)
+            sleep(1)
+            note("V-zoom-slow", "slow pinch \(pic.frame)")
+            if pic.frame.width > before.width + 2 { pic.doubleTap(); sleep(1) }
+        }
         note("V-zoom", "keyboards with the menu: \(keyboardsWithMenu)\nbefore \(before)\ndouble tap \(zoomed)\nsecond double tap \(back)\npinch \(pinched)")
         XCTAssertEqual(keyboardsWithMenu, 0, "More raises no keyboard")
         XCTAssertGreaterThan(zoomed.width, before.width * 1.5, "a double tap zooms")
@@ -181,29 +181,15 @@ final class ShellRetestTests: XCTestCase {
         app.typeKey("a", modifierFlags: [])
         sleep(1)
 
-        // Share, from More: the sheet within 3 s (a popover at More on an iPad).
-        more.tap()
-        sleep(1)
-        let share = app.buttons["Share"].firstMatch
-        var shareTime = -1.0
-        if share.waitForExistence(timeout: 3) {
-            let t0 = Date()
-            share.tap()
-            while Date().timeIntervalSince(t0) < 6 {
-                if shareSheetShown() { shareTime = Date().timeIntervalSince(t0); break }
-                usleep(100_000)
-            }
-            shot("V-6-share")
-            if shareTime >= 0 {
-                // Escape on a share sheet: recorded (the system's sheet).
-                app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
-                sleep(2)
-                let closedByEscape = !shareSheetShown()
-                note("V-share-escape", "share sheet closed by Escape: \(closedByEscape)")
-                if !closedByEscape { dismissShareSheet() }
-            }
-        }
-        note("V-share", "share sheet after \(String(format: "%.1f", shareTime)) s by the test's clock (−1: not within 6 s)")
+        // Share, from More, twice (a popover at More on an iPad). The first share sheet in a simulator's life waits for
+        // the system's sharing service to start: on the iPad mini that CI creates fresh for its step it came after 18 s,
+        // with the app's own part 40 ms (run 49405681793); on the iPad Pro, after earlier tests had shared, 1.8 and 3.5 s.
+        // Both presses run the same code in the app, so the first is held to 30 s and recorded, and the second to the
+        // limits below. A second Share must work as well (review R-08).
+        let firstShareTime = shareFromMore(more, wait: 30, tag: "V-6a-share-first", escape: false)
+        let shareTime = shareFromMore(more, wait: 6, tag: "V-6-share", escape: true)
+        note("V-share", "share sheet after \(String(format: "%.1f", firstShareTime)) s, then \(String(format: "%.1f", shareTime)) s by the test's clock (-1: not within its limit)")
+        XCTAssertGreaterThanOrEqual(firstShareTime, 0, "the first Share shows the share sheet")
         XCTAssertGreaterThanOrEqual(shareTime, 0, "Share shows the share sheet")
 
         // Escape closes the viewer.
@@ -224,14 +210,69 @@ final class ShellRetestTests: XCTestCase {
         // 32 ms after the press and the system's share sheet then takes 2.4 to 3.1 s to come on the CI's simulators
         // (narrow run 49398345268), well under a second on a phone. So the app's own part is held to the tester's "at
         // once" (under 1 s: no wait for the picture, R2-C-07), and the whole to 6 s on a simulator.
-        let times = shareTraceTimes()
-        print("V-share: test clock \(String(format: "%.2f", shareTime)) s, app \(times.map { "\($0.own) ms own, \($0.whole) ms in all" } ?? "no trace"); "
-              + traceLines("share ").suffix(3).joined(separator: " | "))
-        XCTAssertNotNil(times, "the app's trace holds the press of Share and the sheet's arrival")
-        if let times {
-            XCTAssertLessThan(times.own, 1000, "the app hands the share sheet to the system at once")
-            XCTAssertLessThan(times.whole, 6000, "the share sheet is up within 6 s on a simulator")
+        let all = shareTraceAll()
+        print("V-share: test clock \(String(format: "%.2f", firstShareTime)) s and \(String(format: "%.2f", shareTime)) s, app "
+              + all.map { "\($0.own) ms own, \($0.whole) ms in all" }.joined(separator: "; ") + "; "
+              + traceLines("share ").suffix(6).joined(separator: " | "))
+        XCTAssertEqual(all.count, 2, "the app's trace holds both presses of Share and both sheets' arrival")
+        for t in all { XCTAssertLessThan(t.own, 1000, "the app hands the share sheet to the system at once") }
+        if let first = all.first, all.count == 2 {
+            XCTAssertLessThan(first.whole, 30000, "the first share sheet of the simulator is up within 30 s")
         }
+        if let last = all.last, all.count == 2 {
+            XCTAssertLessThan(last.whole, 6000, "the share sheet is up within 6 s on a simulator")
+        }
+    }
+
+    /// More, then Share; waits up to `wait` seconds for the system's sheet, takes a shot, closes the sheet (by Escape
+    /// first when `escape`, which is recorded). Returns the seconds by the test's clock, or -1.
+    private func shareFromMore(_ more: XCUIElement, wait: Double, tag: String, escape: Bool) -> Double {
+        more.tap()
+        sleep(1)
+        let share = app.buttons["Share"].firstMatch
+        var shareTime = -1.0
+        guard share.waitForExistence(timeout: 3) else { return shareTime }
+        let t0 = Date()
+        share.tap()
+        while Date().timeIntervalSince(t0) < wait {
+            if shareSheetShown() { shareTime = Date().timeIntervalSince(t0); break }
+            usleep(100_000)
+        }
+        shot(tag)
+        if shareTime >= 0 {
+            var closed = false
+            if escape {
+                // Escape on a share sheet: recorded (the system's sheet).
+                app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+                sleep(2)
+                closed = !shareSheetShown()
+                note("V-share-escape", "share sheet closed by Escape: \(closed)")
+            }
+            if !closed { dismissShareSheet() }
+        }
+        return shareTime
+    }
+
+    /// Every Share in the app's trace, in order: from "share asked" to "share presenting" (the app's own part) and to
+    /// "share presented" (the whole, with the system's sheet), in milliseconds.
+    private func shareTraceAll() -> [(own: Int, whole: Int)] {
+        func ms(_ line: String, _ word: String) -> Int? {
+            guard let r = line.range(of: word + " at ") else { return nil }
+            return Int(line[r.upperBound...].prefix { $0.isNumber })
+        }
+        var out: [(own: Int, whole: Int)] = []
+        var asked: Int?, presenting: Int?
+        for l in traceLines("share ") {
+            if let v = ms(l, "share asked") {
+                asked = v; presenting = nil
+            } else if let v = ms(l, "share presenting"), asked != nil {
+                presenting = v
+            } else if let v = ms(l, "share presented"), let a = asked, let p = presenting, p >= a, v >= p {
+                out.append((p - a, v - a))
+                asked = nil; presenting = nil
+            }
+        }
+        return out
     }
 
     // MARK: Keys outside the reader
@@ -351,13 +392,21 @@ final class ShellRetestTests: XCTestCase {
     }
 
     /// A01 (A retest): card 3 opened while card 2 is open, frames at 0.3, 1.0 and 2.5 s after the tap.
+    /// Bands exist in the phone's layout and in the list beside the open card (windows under 1000 points). A full-screen
+    /// iPad Pro draws Home as ten columns with no "band-N" element (run 49405681793: "band-2" not found), so there the
+    /// columns of cards 2 and 3 are tapped by their titles, as ShellTests.testA01CardAfterCardAfterAScroll does.
     func testA01Timed() {
         launch()
         sleep(2)
-        any("band-2").tap()
+        let band2 = any("band-2")
+        let bands = band2.waitForExistence(timeout: 5)
+        let card2 = bands ? band2 : app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Can Artificial Minds Feel")).firstMatch
+        XCTAssertTrue(card2.exists, "card 2 is on Home (as a band or a column)")
+        card2.tap()
         sleep(3)
-        let band3 = any("band-3")
-        for _ in 0..<6 where !(band3.exists && band3.isHittable) { app.swipeUp(velocity: .slow) }
+        let band3 = bands ? any("band-3") : app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who Learns Faster")).firstMatch
+        for _ in 0..<6 where bands && !(band3.exists && band3.isHittable) { app.swipeUp(velocity: .slow) }
+        note("A01-layout", bands ? "bands" : "columns, window \(app.windows.firstMatch.frame)")
         let t0 = Date()
         band3.tap()
         for (k, t) in [0.3, 1.0, 2.5].enumerated() {

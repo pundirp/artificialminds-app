@@ -65,7 +65,20 @@ final class WidgetAndSpotlightTests: XCTestCase {
             note("16-spotlight-count", "Spotlight's search did not open")
             return
         }
-        if tip.waitForExistence(timeout: 2) { tip.tap() }
+        // Once typing has begun, the "Continue" that matches is the keyboard's own tip, a key that the system takes away
+        // as the results come (run 49405681793 on the iPad: found, then gone while XCUITest scrolled it into view, which
+        // failed the test). It is tapped by its point where it is on the screen, and a tip gone before the tap fails
+        // nothing: this step only clears the system's tip and proves nothing about the app.
+        if tip.waitForExistence(timeout: 2) {
+            let optional = XCTExpectedFailure.Options()
+            optional.isStrict = false
+            XCTExpectFailure("the keyboard's tip may go away while it is tapped", options: optional) {
+                let f = tip.frame
+                if !f.isEmpty, springboard.windows.firstMatch.frame.contains(CGPoint(x: f.midX, y: f.midY)) {
+                    springboard.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
+                }
+            }
+        }
         sleep(5)
         shot("16-spotlight")
         // The app's item: its title, in Spotlight's process or the home screen's.

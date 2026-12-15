@@ -1,0 +1,140 @@
+# TEMPORARY, branch step1/ipad-green only: the iPad job of ci.yml narrowed to the test classes that failed on the iPad in
+# run 49405681793 (ShellRetestTests, WidgetAndSpotlightTests), on the iPad Pro 13-inch and then the iPad mini. No retries,
+# so a pass is a first-try pass. Removed in the branch's last commit before the merge.
+name: Step 1 iPad (narrow)
+
+on:
+  push:
+    branches: ['step1/ipad-green']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step1-ipad-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ipad:
+    name: iPad narrow
+    runs-on: xcode-27
+    timeout-minutes: 120
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/artifacts
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode and simulators on this image
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create the named simulator if the image lacks it
+        run: |
+          python3 - "iPad Pro 13-inch (M5)" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
+          if have: print("present:", name); sys.exit(0)
+          types = [t for t in d["devicetypes"] if t["name"] == name]
+          tid = types[0]["identifier"] if types else ""
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not types or not rts: print("cannot create", name); sys.exit(0)
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          PY
+
+      - name: Choose the simulator
+        id: sim
+        run: |
+          id="$(python3 tools/pick-simulator.py iPad 'iPad Pro 13-inch (M5)' || true)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          [ -n "$id" ] || { echo "::error::No iPad simulator on this image."; exit 1; }
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|\*\* " || true
+          grep -q "\*\* TEST BUILD SUCCEEDED" build.log
+
+      - name: Test on the iPad Pro
+        timeout-minutes: 50
+        env:
+          TEST_RUNNER_AM_DEVICE: ipad
+        run: |
+          set -o pipefail
+          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
+          xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipad.xcresult" \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests \
+            -only-testing:ArtificialMindsUITests/WidgetAndSpotlightTests
+
+      - name: Test on the iPad mini (as ci.yml's step, plus A01)
+        if: always()
+        timeout-minutes: 35
+        env:
+          TEST_RUNNER_AM_DEVICE: ipadmini
+        run: |
+          set -o pipefail
+          MINI="$(python3 - <<'PY'
+          import json, re, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          for rt, xs in d["devices"].items():
+              for x in xs:
+                  if "iOS" in rt and x.get("isAvailable") and x["name"].startswith("iPad mini"):
+                      print(x["udid"]); raise SystemExit
+          types = sorted([t for t in d["devicetypes"] if t["name"].startswith("iPad mini")], key=lambda t: t["name"])
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          for t in reversed(types):
+              for r in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", [])):
+                      print(subprocess.check_output(["xcrun", "simctl", "create", t["name"], t["identifier"], r["identifier"]], text=True).strip())
+                      raise SystemExit
+          PY
+          )"
+          echo "mini: $MINI"
+          [ -n "$MINI" ] || { echo "::error::No iPad mini."; exit 1; }
+          xcrun simctl boot "$MINI" || true
+          xcrun simctl bootstatus "$MINI" -b
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$MINI" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipadmini.xcresult" \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testHomeWordsFit \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testTabBarAtLargeText \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testViewerZoomKeysShare \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testA01Timed
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          for d in ipad ipadmini; do
+            r="$RESULTS/$d.xcresult"; mkdir -p "$RESULTS/screenshots/$d"
+            [ -d "$r" ] && xcrun xcresulttool export attachments --path "$r" --output-path "$RESULTS/screenshots/$d" || true
+          done
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-ipad-narrow
+          path: artifacts/screenshots
+          if-no-files-found: warn
+          retention-days: 7
