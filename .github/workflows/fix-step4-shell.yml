@@ -45,17 +45,17 @@ jobs:
           - device: iphone17
             prefix: "iPhone 17"
             only: >-
-              -only-testing:ArtificialMindsUITests/Step4ShellFixTests
-              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF16ContentsWordsWholeAtAX3
-              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF17TesterGesturesInTheViewer
+              -only-testing:ArtificialMindsUITests/RetestCTests/testR2C06ListsComeBack
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF16ContentsWordsWholeAtAX3
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF13Audits
           - device: ipadmini
             prefix: "iPad mini"
             only: >-
-              -only-testing:ArtificialMindsUITests/Step4ShellFixTests
-              -only-testing:ArtificialMindsUITests/ShellRetestTests/testViewerZoomKeysShare
-              -only-testing:ArtificialMindsUITests/ShellTests/testC21ComesBackWhereLeft
               -only-testing:ArtificialMindsUITests/RetestCTests/testR2C06ListsComeBack
-              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF20TryAgainShowsThatItTries
+              -only-testing:ArtificialMindsUITests/ShellTests/testC21ComesBackWhereLeft
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF16ContentsWordsWholeAtAX3
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts

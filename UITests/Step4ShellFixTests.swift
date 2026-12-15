@@ -65,9 +65,22 @@ final class Step4ShellFixTests: XCTestCase {
 
     private var screenWidth: CGFloat { app.windows.firstMatch.frame.width }
 
-    private func openFromLatest(_ title: String) -> Bool {
-        tab("Latest").tap()
+    /// The tab, at its top: a tab restored after a quit (-uiTestingRestore) comes back scrolled, and a second tap on
+    /// the tab shown takes it to its top (A09).
+    private func tabAtTop(_ name: String) {
+        tab(name).tap()
         sleep(1)
+        tab(name).tap()
+        sleep(1)
+    }
+
+    /// Measurements that assert nothing (the audits, the old behaviour) run only when asked: `TEST_RUNNER_AM_DIAG=1`.
+    private func diagnosticsOnly() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["AM_DIAG"] == "1", "diagnostics: run with TEST_RUNNER_AM_DIAG=1")
+    }
+
+    private func openFromLatest(_ title: String) -> Bool {
+        tabAtTop("Latest")
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
         if !row.waitForExistence(timeout: 6) || !row.isHittable {
             for _ in 0..<12 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
@@ -88,8 +101,8 @@ final class Step4ShellFixTests: XCTestCase {
     }
 
     private func openTodaysPicture() -> Bool {
-        tab("Gallery").tap()
-        sleep(3)
+        tabAtTop("Gallery")
+        sleep(2)
         let today = app.buttons["gallery-today"].firstMatch
         guard today.waitForExistence(timeout: 10) else { return false }
         today.tap()
@@ -99,7 +112,7 @@ final class Step4ShellFixTests: XCTestCase {
     // MARK: F1: a search result hands over to the reader with nothing of the tab under the search between
 
     func testF1SearchLandingShowsNoTabUnder() { searchLanding(old: false) }
-    func testF1SearchLandingBefore() { searchLanding(old: true) }
+    func testF1SearchLandingBefore() throws { try diagnosticsOnly(); searchLanding(old: true) }
 
     private func searchLanding(old: Bool) {
         let tag = old ? "F1-before" : "F1"
@@ -189,7 +202,7 @@ final class Step4ShellFixTests: XCTestCase {
     // MARK: F21: the viewer shows a picture at once, while the large one is still on its way
 
     func testF21ViewerPictureAtOnce() { viewerAtOnce(old: false) }
-    func testF21ViewerPictureBefore() { viewerAtOnce(old: true) }
+    func testF21ViewerPictureBefore() throws { try diagnosticsOnly(); viewerAtOnce(old: true) }
 
     private func viewerAtOnce(old: Bool) {
         let tag = old ? "F21-before" : "F21"
@@ -289,7 +302,8 @@ final class Step4ShellFixTests: XCTestCase {
 
     // MARK: F16: Contents never breaks a word at the accessibility sizes (iPad)
 
-    func testF16ContentsWordsWholeAtAX3() {
+    func testF16ContentsWordsWholeAtAX3() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the Contents column is an iPad's")
         launch(Self.base + ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
         guard openFromLatest("Your Order Is on the Truck") else { return XCTFail("no essay row") }
         XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 30), "the reader")
@@ -360,7 +374,8 @@ final class Step4ShellFixTests: XCTestCase {
 
     // MARK: F13: the accessibility audit on every screen, every issue listed (sorted in the report)
 
-    func testF13Audits() {
+    func testF13Audits() throws {
+        try diagnosticsOnly()
         launch(Self.base)
         audit("home")
         let band = any("band-2")
