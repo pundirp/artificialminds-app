@@ -36,6 +36,13 @@ final class AppModel {
     // Connection: "No connection. What is kept still opens." at the top of every tab.
     private(set) var online = true
     private(set) var lowData = false
+    /// The system's path and the site's own answer, kept apart (step 4, F3: one flag written by both lost the site's
+    /// failure whenever the system repeated that the path was up). `online` follows `link.online`.
+    @ObservationIgnored private var link = Connectivity()
+    private func setLink(_ change: (inout Connectivity) -> Void) {
+        change(&link)
+        if online != link.online { online = link.online }
+    }
 
     // Navigation
     var tab: AppTab = .home
@@ -124,7 +131,8 @@ final class AppModel {
     init() {
         // UI tests: `-uiTestingOffline` makes every request fail as with no connection, so what opens comes from
         // the store alone.
-        let c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
+        var c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
+        if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
         let s = try? FileStore(root: AppPaths.store)
         client = c
         store = s
@@ -134,7 +142,7 @@ final class AppModel {
         if let d = try? Data(contentsOf: AppPaths.places), let p = try? JSONDecoder().decode(PlaceBook.self, from: d) {
             places = p
         }
-        if TestSwitch.offline { online = false }
+        if TestSwitch.offline { online = false; link.path(false) }
         #if DEBUG
         KeyCatcher.KeyView.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } }
         #endif
@@ -179,10 +187,13 @@ final class AppModel {
             Task { @MainActor in
                 guard let self else { return }
                 if TestSwitch.offline { return }
-                let cameBack = ok && !self.online
-                self.online = ok
+                // A path that was up and is still up changes nothing (F3); one that comes back after being down gets a
+                // new try of the site, a forced one if the site had failed.
+                let siteHadFailed = self.link.siteFailed
+                var cameBack = false
+                self.setLink { cameBack = $0.path(ok) }
                 self.lowData = constrained
-                if cameBack { await self.refresh(force: false) }
+                if cameBack { await self.refresh(force: siteHadFailed) }
             }
         }
         monitor.start(queue: DispatchQueue(label: "am.path"))
@@ -201,11 +212,22 @@ final class AppModel {
     /// Try again on "The first visit needs a connection.": the index is asked for again, and nothing else of start().
     func retryFirstVisit() async {
         guard started else { await start(); return }
-        launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
+        guard !retrying else { return }
+        // A sign that it tries (step 4, F20): the button gives way to a spinner in its place, for at least 0.8 s. Before,
+        // the screen did not change at all, because `online` was already false after the first failure.
+        retrying = true
+        trace("first visit: trying")
+        let began = Date()
         await refresh(force: true)
+        let left = 0.8 - Date().timeIntervalSince(began)
+        if left > 0 { try? await Task.sleep(for: .seconds(left)) }
+        retrying = false
+        trace(String(format: "first visit: tried for %.1f s", Date().timeIntervalSince(began)))
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
     }
+    /// Try again on the first-visit screen is under way (its spinner).
+    private(set) var retrying = false
 
     /// Midnight, a time zone change, or the clock set: today's picture is another, in the app and in the widget, and
     /// the widget's next pictures to keep are others (review app-review-9). Also checked on every return to the app.
@@ -235,9 +257,49 @@ final class AppModel {
     /// picture opened from the widget on a cold start was in the tree but the screen still showed the name (blind C
     /// retest R2-C-13).
     private func openPending() {
-        guard launch == .ready, router != nil, let u = pendingURL else { return }
+        guard launch == .ready, router != nil else { return }
+        guard let u = pendingURL else { reopenLastScreen(); return }
         pendingURL = nil
+        reopened = true   // an address that came in wins over the screen left open
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.open(u) }
+    }
+
+    /// What covered the tabs, kept across a quit as "reader:<id>", "picture:<id>" or "experiment:<id>" (RootView saves
+    /// it). Step 4, F18: a quit in an essay came back to the list it was opened from, and a quit in the viewer to the
+    /// gallery; now the essay (at its kept place) or the picture comes back over the tab it was opened from.
+    var openScreenKey: String? {
+        if let id = readerPath.last?.pieceID { return "reader:" + id }
+        if let p = presentedPicture { return "picture:" + p.pictureID }
+        if let x = presentedExperiment { return "experiment:" + x.pieceID }
+        return nil
+    }
+    @ObservationIgnored private var reopened = false
+
+    private func reopenLastScreen() {
+        guard !reopened else { return }
+        reopened = true
+        guard let key = LastPlace.read(LastPlace.openScreen) else { return }
+        let parts = key.split(separator: ":", maxSplits: 1).map(String.init)
+        guard parts.count == 2 else { return }
+        let route: Route
+        switch parts[0] {
+        case "reader" where piece(parts[1]) != nil:
+            route = .reader(pieceID: parts[1], fragment: nil)
+        case "experiment" where piece(parts[1]) != nil:
+            route = .experiment(pieceID: parts[1])
+        case "picture":
+            // The picture last shown in the viewer, which a swipe may have moved on from the one it opened at.
+            let ids = Set(index?.pictures.map(\.id) ?? [])
+            let shown = LastPlace.read(LastPlace.galleryPicture)
+            guard let id = [shown, parts[1]].compactMap({ $0 }).first(where: { ids.contains($0) }) else { return }
+            route = .picture(id: id)
+        default:
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+            guard let self, !self.coverUp, !self.showSearch, !self.showSettings, self.pendingURL == nil else { return }
+            self.go(route)
+        }
     }
 
     /// A page or experiment failed to load although the system says the network is there (a dead Wi-Fi, a captive
@@ -245,12 +307,14 @@ final class AppModel {
     /// until it answers.
     @ObservationIgnored private var probing = false
     func noteNetworkFailure(_ error: Error? = nil) {
-        guard !TestSwitch.offline, !probing else { return }
+        guard !TestSwitch.offline else { return }
         // Only a failure of the connection counts: not a 404, not a load the reader cancelled (review R-04).
         if let error, !Self.isConnectionFailure(error) { return }
-        online = false
-        probing = true
+        // Offline at once, even while a probe already runs (a path that came back may have cleared the failure).
+        setLink { $0.siteDidNotAnswer() }
         probedOffline = true
+        guard !probing else { return }
+        probing = true
         Task { @MainActor in
             defer { probing = false }
             // Asked again with a growing pause (5 s to a minute) for as long as it takes, not given up after ten
@@ -260,7 +324,7 @@ final class AppModel {
             while !Task.isCancelled {
                 if let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("favicon-brain.ico"))),
                    r.status == 200, (r.headers["content-type"] ?? "").contains("icon") || (r.headers["content-type"] ?? "").hasPrefix("image/") {
-                    online = true; probedOffline = false
+                    setLink { $0.siteAnswered() }; probedOffline = false
                     await refresh(force: false)
                     return
                 }
@@ -299,6 +363,8 @@ final class AppModel {
             changed = true
             if let i = await sync.current { apply(i) }
             await refreshSearchIndex()
+            // The first visit's index came later (the probe found the site again): the tabs come (F20).
+            if launch == .firstVisitNeedsConnection, index != nil { launch = .ready; openPending() }
         case .failed(let e):
             // The site did not answer although the system says the network is there (the site cut, a dead Wi-Fi): the
             // offline line says so (blind C-08, still in the C retest: with every page in the app nothing else fails
@@ -659,6 +725,17 @@ struct ReaderTarget: Hashable {
 struct PictureTarget: Identifiable, Hashable { var pictureID: String; var id: String { pictureID } }
 struct ExperimentTarget: Identifiable, Hashable { var pieceID: String; var id: String { pieceID } }
 
+/// UI tests only (`-uiTestingPicturesSlow`): a picture answers after 20 s, everything else as usual (step 4, F21).
+struct SlowPicturesClient: HTTPClient {
+    let inner: any HTTPClient
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        if ["webp", "jpg", "jpeg", "png", "avif"].contains(request.url.pathExtension.lowercased()) {
+            try await Task.sleep(for: .seconds(20))
+        }
+        return try await inner.send(request)
+    }
+}
+
 /// Every request fails as if there were no connection (UI tests only).
 struct NoNetworkClient: HTTPClient {
     func send(_ request: HTTPRequest) async throws -> HTTPResponse { throw NetError.offline }
@@ -674,11 +751,13 @@ struct BackToTop: Equatable {
 }
 
 /// Where the reader left the app, kept across a quit (blind C-21): the tab, Home's top band and open card, the
-/// gallery's top row. The reader's own place is the reader's. An open picture is not reopened: the viewer covers the
-/// whole screen, and coming back to the gallery at that picture's row is the calmer return.
+/// gallery's top row, and the essay, picture or experiment that covered the tabs (step 4, F18; until then an open
+/// picture was not reopened, and three testers out of three expected it back). The reader's own place is the reader's.
 enum LastPlace {
     static let tab = "lastTab", homeTop = "lastHomeTop", homeOpen = "lastHomeOpen", galleryRow = "lastGalleryRow", galleryPicture = "lastGalleryPicture"
     static let latestOffset = "lastLatestOffset", experimentsOffset = "lastExperimentsOffset"
+    /// The reader, viewer or experiment over the tabs (AppModel.openScreenKey, step 4 F18).
+    static let openScreen = "lastOpenScreen"
     /// Under UI tests every launch starts on Home at its top, unless the test asks for the return.
     static var enabled: Bool { !TestSwitch.uiTesting || TestSwitch.restore }
     static func save(_ value: String?, _ key: String) {

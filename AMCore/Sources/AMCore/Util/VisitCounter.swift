@@ -1,7 +1,9 @@
 import Foundation
 
 /// The site's own visit counter inside the app's reader (the owner's decision of 14 December 2026, 21:42 New York:
-/// the reader counts visits on real devices, with the app's label).
+/// the reader counts visits on real devices, with the app's label). Version 1 ships with counting off on devices too
+/// (Pundir, 15 December 2026): `BuildFlags.countVisitsOnDevices` is false, so every build of version 1 is in mode off.
+/// The code stays for the release that sets that line to true.
 ///
 /// Every counted page carries `<script data-goatcounter="https://artificialminds.goatcounter.com/count" async
 /// src="//gc.zgo.at/count.js">`. Pages load under `amsite://artificial-minds.org/`, so the script's address resolves to
@@ -10,10 +12,10 @@ import Foundation
 /// page. The only request that leaves for the counter is the count itself, to `https://artificialminds.goatcounter.com/count?...`.
 ///
 /// Three modes, from BuildFlags:
-/// - off (simulator builds): both addresses stay blocked by the rule list and the scheme handler; count.js never runs.
+/// - off (simulator builds, and every build of version 1): both addresses stay blocked by the rule list and the scheme handler; count.js never runs.
 /// - dry run (countVisits on in a test build): count.js runs and builds the count; a hook in the page hands the count's
 ///   address to the app's trace and drops it. The count's host stays blocked by the rule list as a second guard.
-/// - on (real devices): count.js runs and the count goes to the counter.
+/// - on (real devices, once `BuildFlags.countVisitsOnDevices` is true): count.js runs and the count goes to the counter.
 public enum VisitCounter {
     public enum Mode: String, Sendable, Equatable {
         case off, dryRun, on

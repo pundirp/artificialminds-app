@@ -196,6 +196,22 @@ public actor Fetcher {
         }
     }
 
+    /// A copy of `url` already on the device, carried in the app or kept by address, with no network; nil when there
+    /// is none. For a stand-in shown at once while a larger file comes (step 4, F21: the viewer opened from the widget
+    /// stayed blank while the 1200-pixel picture was fetched, though the gallery's small copy was on the device).
+    public func localFile(_ url: URL) -> Fetched? {
+        let key = SiteURL.key(url)
+        let mime = MIME.type(for: url)
+        if let b = bundle[key], let d = try? Data(contentsOf: b.file) {
+            return Fetched(data: d, hash: b.hash, mimeType: mime, provenance: .bundle)
+        }
+        if let h = ledger.files[key], let d = store.data(h) {
+            touch(h)
+            return Fetched(data: d, hash: h, mimeType: mime, provenance: .store)
+        }
+        return nil
+    }
+
     /// The network's copy, checked against the index's hash (one cache-busting retry), kept under its real hash.
     func fetchAndKeep(_ url: URL, expected: String?) async throws -> Fetched {
         let key = SiteURL.key(url)

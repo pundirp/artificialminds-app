@@ -359,7 +359,7 @@ private struct PictureFace: View {
     var body: some View {
         StoredImage(url: picture.file(atLeast: 1200), tint: Color(css: picture.colour)?.opacity(0.12) ?? Theme.tint,
                     contentMode: .fit, alt: picture.title, fallback: picture.file, moreFallbacks: [picture.smallFile],
-                    failedText: Words.needsConnection)
+                    failedText: Words.needsConnection, standIn: picture.smallFile)
             .aspectRatio(picture.aspect, contentMode: .fit)
             .overlay(alignment: .bottomTrailing) {
                 if let maker = picture.maker, !maker.isEmpty {

@@ -9,13 +9,15 @@ final class VisitCounterTests: XCTestCase {
     }
 
     func testModes() {
-        XCTAssertEqual(VisitCounter.mode(flags(test: false)), .on, "a device build counts")
+        XCTAssertEqual(VisitCounter.mode(flags(test: false)), BuildFlags.countVisitsOnDevices ? .on : .off,
+                       "a device build counts only when the version's line turns counting on (off in version 1)")
+        XCTAssertEqual(VisitCounter.mode(flags(test: false, ["-flag.countVisits", "YES"])), .on, "the counting code still reaches mode on")
         XCTAssertEqual(VisitCounter.mode(flags(test: true)), .off, "a simulator build sends nothing")
         XCTAssertEqual(VisitCounter.mode(flags(test: true, ["-flag.countVisits", "YES"])), .dryRun,
                        "counting turned on in a simulator is a dry run unless the dry run is turned off too")
         XCTAssertEqual(VisitCounter.mode(flags(test: true, ["-flag.countVisits", "YES", "-flag.countVisitsDryRun", "NO"])), .on)
         XCTAssertEqual(VisitCounter.mode(flags(test: false, ["-flag.countVisits", "NO"])), .off)
-        XCTAssertEqual(VisitCounter.mode(flags(test: false, ["-flag.countVisitsDryRun", "YES"])), .dryRun)
+        XCTAssertEqual(VisitCounter.mode(flags(test: false, ["-flag.countVisits", "YES", "-flag.countVisitsDryRun", "YES"])), .dryRun)
         XCTAssertEqual(BuildFlags.Flag.countVisitsDryRun.argumentName, "-flag.countVisitsDryRun")
         XCTAssertEqual(BuildFlags.Flag.countVisitsDryRun.environmentName, "AM_FLAG_COUNT_VISITS_DRY_RUN")
         XCTAssertTrue(BuildFlags(isTestBuild: true).isOn(.countVisitsDryRun))

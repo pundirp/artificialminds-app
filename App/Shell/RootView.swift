@@ -65,6 +65,7 @@ struct RootView: View {
         }
         .onChange(of: model.tab) { _, t in LastPlace.save(t.rawValue, LastPlace.tab) }
         .onChange(of: model.openHomeCard) { _, c in LastPlace.save(c, LastPlace.homeOpen) }
+        .onChange(of: model.openScreenKey) { _, k in LastPlace.save(k, LastPlace.openScreen) }   // step 4, F18
     }
 
     private var tabs: some View {
@@ -176,7 +177,12 @@ struct FirstLaunchView: View {
             Text(Words.appName).font(Theme.serif(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
             if needsConnection {
                 Text(Words.firstVisitNeedsConnection).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                Button(Words.tryAgain) { Task { await model.retryFirstVisit() } }.buttonStyle(PillButtonStyle())
+                // While it tries, a spinner in the button's place, so nothing else moves (step 4, F20).
+                if model.retrying {
+                    ProgressView().frame(minWidth: 96, minHeight: 44).accessibilityIdentifier("first-visit-trying")
+                } else {
+                    Button(Words.tryAgain) { Task { await model.retryFirstVisit() } }.buttonStyle(PillButtonStyle())
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

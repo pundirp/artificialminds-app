@@ -217,6 +217,13 @@ struct LensGreeting: View {
     var still: Bool
     @State private var start = Date()
 
+    /// How the light is laid on the glass: normally. The light is white, and white laid on with the screen blend gives
+    /// exactly what white laid on normally gives (screen: s + d - s * d; over: s + d * (1 - a); a premultiplied white
+    /// has s = a), so the picture is the same, and the renderer no longer needs what lies behind the layer. Step 4, F22:
+    /// a tester saw the whole window go black once, 0.6 s after this card opened on the iPhone 17 simulator (its light
+    /// first shows 0.3 s in). Not seen again in 18 openings, 9 with the screen blend and 9 without: cause not proven.
+    static var lightBlend: BlendMode { .normal }
+
     private func part(_ name: String) -> URL {
         drawing.deletingLastPathComponent().appendingPathComponent("27-lora-camera-\(name)-700.webp")
     }
@@ -245,7 +252,7 @@ struct LensGreeting: View {
                                                                     startRadius: 0, endRadius: min(w * gl.2, h * gl.3) / 2)))
                                 .rotationEffect(.degrees(gl.4))
                                 .position(x: w * gl.0, y: h * gl.1)
-                                .blendMode(.screen)
+                                .blendMode(LensGreeting.lightBlend)
                                 .opacity(g.glass)
                         }
                         let vf = CardKeys.viewfinder
@@ -253,7 +260,7 @@ struct LensGreeting: View {
                             .frame(width: w * vf.2, height: h * vf.3)
                             .clipShape(RoundedRectangle(cornerRadius: w * vf.4 / 1348))
                             .offset(x: w * vf.0, y: h * vf.1)
-                            .blendMode(.screen)
+                            .blendMode(LensGreeting.lightBlend)
                             .opacity(g.viewfinder)
                     }
                     .frame(width: w, height: h, alignment: .topLeading)

@@ -5,6 +5,7 @@ import AMCore
 
 /// The site's visit counter in the reader (the owner's decision of 14 December 2026, 21:42): AMCore's VisitCounter
 /// with the app's build flags, the app's copy of count.js, and the scripts the page's own world gets. Read once.
+/// Version 1 is in mode off on every build (`BuildFlags.countVisitsOnDevices`, Pundir, 15 December 2026).
 @MainActor
 enum AppVisitCounter {
     static let mode: VisitCounter.Mode = VisitCounter.mode(AppBuildFlags.current)

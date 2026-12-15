@@ -24,6 +24,15 @@ enum TestSwitch {
     /// A bare system tab view with the app's four tab names and nothing else: what the system itself does with them at
     /// a large text size (blind B-16: Experiments behind a chevron at XXXL and AX3 on the iPad mini).
     static let plainTabs = has("-uiTestingPlainTabs")
+    /// Pictures from the network answer only after 20 s (step 4, F21: the viewer must not wait blank for them).
+    static let picturesSlow = has("-uiTestingPicturesSlow")
+    /// `-uiTestingOld F1,F21`: those step 4 fixes run as before them, so one run compares before and after.
+    static func old(_ fix: String) -> Bool { oldFixes.contains(fix) }
+    private static let oldFixes: Set<String> = {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-uiTestingOld"), i + 1 < a.count else { return [] }
+        return Set(a[i + 1].split(separator: ",").map(String.init))
+    }()
 #else
     static let uiTesting = false
     static let offline = false
@@ -37,5 +46,7 @@ enum TestSwitch {
     static let restore = false
     static let siteDown = false
     static let plainTabs = false
+    static let picturesSlow = false
+    static func old(_ fix: String) -> Bool { false }
 #endif
 }

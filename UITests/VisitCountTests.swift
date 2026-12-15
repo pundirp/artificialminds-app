@@ -154,6 +154,26 @@ final class VisitCountTests: XCTestCase {
         XCTAssertTrue(h.hasSuffix("rule lists: dryRun ok, off ok, on ok"), h)
     }
 
+    /// Settings > Send a message has its own switch (BuildFlags' openMessageForm), untied from counting (Pundir,
+    /// 15 December 2026). With counting turned on for a dry run, a test build still opens nothing: the row writes the
+    /// address to the trace and Safari stays closed, so no visit reaches the live site. On a device the switch is on
+    /// and the row opens Safari (AMCore's BuildFlagsTests.testSendAMessageRow); no test opens it, because that visit
+    /// would be real.
+    func testSendAMessageIsUntiedFromCounting() {
+        launch(["-flag.countVisits", "YES"])
+        app.buttons["Settings"].firstMatch.tap()
+        let message = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Send a message")).firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 8), "Settings shows Send a message")
+        message.tap()
+        let trace = app.staticTexts.matching(NSPredicate(format: "identifier == 'settings-trace' AND label CONTAINS 'send a message: not opened, openMessageForm off'")).firstMatch
+        let traced = trace.waitForExistence(timeout: 5)
+        say("settings trace: \(traced ? trace.label : "no trace line")")
+        XCTAssertTrue(traced, "with counting on in a test build, Send a message still opens nothing")
+        if traced { XCTAssertTrue(trace.label.contains("https://artificial-minds.org/about/about.html#write-h"), trace.label) }
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        XCTAssertNotEqual(safari.state, .runningForeground, "Safari stays closed")
+    }
+
     /// A dry run: one page view gives one count, with the site's path and the app's label as the source. Warm web
     /// views count nothing; a Contents jump, an experiment closed over the essay and Back count nothing more.
     func testOneViewOneCount() {

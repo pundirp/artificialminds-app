@@ -25,6 +25,9 @@ struct StoredImage: View {
     var moreFallbacks: [URL] = []
     /// Shown in the box, instead of nothing, when no address gave a picture (the viewer offline: blind C-06).
     var failedText: String? = nil
+    /// A copy already on the device (the gallery's small copy), drawn at once while `url` comes from the network, so the
+    /// viewer is never blank while it waits (step 4, F21: opened from the widget, white for 10 s). Never fetched.
+    var standIn: URL? = nil
 
     @State private var image: UIImage?
     @State private var loadedURL: URL?
@@ -71,6 +74,15 @@ struct StoredImage: View {
         guard let fetcher = model.fetcher else { return }
         // Loaded already, or loaded from the stand-in because the address is known to be missing (review S-31).
         if image != nil, loadedURL == url || url.map({ MissingPictures.urls.contains($0) }) == true { return }
+        // The stand-in first, from the device only, if nothing is drawn yet.
+        if image == nil, let s = standIn, s != url, !TestSwitch.old("F21"), let f = await fetcher.localFile(s) {
+            let data = f.data
+            if let img = await Task.detached(priority: .userInitiated, operation: { UIImage(data: data)?.preparingForDisplay() }).value {
+                if Task.isCancelled { return }
+                image = img
+                loadedURL = s
+            }
+        }
         var tries: [(URL, String?)] = []
         var noRoom = false
         if let url, !MissingPictures.urls.contains(url) { tries.append((url, hash)) }
@@ -99,6 +111,7 @@ struct StoredImage: View {
             }
         }
         full = noRoom
-        failed = true
+        // A stand-in on screen is a picture: no failure line over it.
+        if image == nil { failed = true }
     }
 }

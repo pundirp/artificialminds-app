@@ -13,6 +13,7 @@ What the app adds to the website:
 - Home, Latest, Gallery and Experiments are native screens built from the site's index, with native illustrations and motion.
 - Search (magnifying glass, top right) searches every essay, chapter and picture on the device, also offline.
 - Offline reading: the app keeps the newest essays by itself. Settings (gear, top left) > Keep for offline keeps everything, with the size shown first.
+[Out of date: every essay and experiment now ships inside the app, and only the gallery's full-size pictures are kept by Keep (NOTES, sitting 16; REJECTION-AUDIT R05). This bullet and step 4 need the owner's wording.]
 - A reader with its own bar: Contents, text size (the ... button), your place kept in each essay, footnotes in a sheet, and sharing a selected passage with a link to it.
 - A picture viewer: pinch to zoom, swipe through the collection, Share, Copy link and Save to Photos (add-only).
 - A Today's picture widget in three sizes.
@@ -27,11 +28,9 @@ How to see each feature:
 6. Spotlight: open the app once, then swipe down on the Home Screen and type "Aldous Finch".
 7. Reader: open "Artificial Minds and the Law" from Home or Latest. Tap the list button for Contents. Scroll: the bars hide and come back. Links to other websites open in Safari.
 [8. Universal links: only if the links file is live. Open https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html in Notes or Messages; it opens in the app.]
-[9. Send a message, Settings: describe what it does once decided: opens the contact page in Safari, or sends from the app.]
+[9. Send a message, Settings: decided, it opens the contact form on the About page in Safari (NOTES, sitting 7). The step needs the owner's wording.]
 
 Essays are web pages from my own site, shown inside the app's reader so they keep their maps, figures and footnotes. The reader loads only my site: every other host is blocked, so the site's anonymous visit counter does not run in the app.
-
-[Out of date since 15 December 2026: the site's own visit counter now runs in the app on devices, from the app's copy of its script, and every other outside host stays blocked (AUDIT #20). The sentence above needs the owner's new wording.]
 
 The app runs on iPhone, iPad (including Split View and Stage Manager) and iPhone Duo, folded and unfolded. It is light mode only.
 
