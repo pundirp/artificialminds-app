@@ -138,7 +138,7 @@
 "set": "owner-60"
 },
 {
-"q": "11,700,000",
+"q": "11.7 trillion",
 "page": "Who Learns Faster, a Toddler or a Chatbot?",
 "top": 1,
 "set": "owner-60"
@@ -413,7 +413,7 @@
 {
 "q": "galery",
 "set": "forgiving-dropped",
-"fixed": "Gallery"
+"fixed": "gallery"
 },
 {
 "q": "watermak",
@@ -443,7 +443,7 @@
 {
 "q": "gallerry",
 "set": "forgiving-doubled",
-"fixed": "Gallery"
+"fixed": "gallery"
 },
 {
 "q": "lichenn",
@@ -533,7 +533,7 @@
 {
 "q": "galliry",
 "set": "forgiving-vowel",
-"fixed": "Gallery"
+"fixed": "gallery"
 },
 {
 "q": "rainpoem",
@@ -1136,7 +1136,7 @@
 },
 {
 "q": "galery",
-"fixed": "Gallery",
+"fixed": "gallery",
 "page": "Still Point Gallery",
 "top": 1,
 "set": "A9"
