@@ -59,7 +59,7 @@ extension Step4DuoBase {
     func keepRows() -> String {
         var s: [String] = []
         for b in app.buttons.matching(NSPredicate(format: "label == 'Keep' OR label == 'Stop' OR label == 'Remove'")).allElementsBoundByIndex { s.append("button \(b.label) at \(Int(b.frame.minY))") }
-        for t in app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Keeping' OR label CONTAINS 'Kept' OR label CONTAINS 'MB' OR label CONTAINS 'GB' OR label CONTAINS 'space' OR label CONTAINS 'keeps'")).allElementsBoundByIndex { s.append("text \(t.label) at \(Int(t.frame.minY))") }
+        for t in app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Keeping' OR label CONTAINS 'Kept' OR label CONTAINS 'MB' OR label CONTAINS 'GB' OR label CONTAINS 'space' OR label CONTAINS 'keeps'")).allElementsBoundByIndex { let f = t.frame; s.append("text \(t.label) at \(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))") }
         return s.joined(separator: "\n")
     }
 

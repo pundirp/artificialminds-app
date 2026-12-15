@@ -90,12 +90,13 @@ extension Step4DuoBase {
         guard pics.count > index else { return false }
         let p = pics.element(boundBy: index)
         for _ in 0..<12 {
-            guard p.exists else { return false }
-            if p.isHittable { break }
+            guard let f = try? p.snapshot().frame else { return false }
+            if f.minY > 120 && f.maxY < app.windows.firstMatch.frame.maxY - 100 { break }
             app.swipeUp(velocity: .slow)
         }
-        guard p.exists else { return false }
-        p.tap()
+        // The grid is lazy and its cells move: tap where the cell was last seen, never the element again.
+        guard let f = try? p.snapshot().frame, f.height > 10 else { return false }
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
         return true
     }
 }

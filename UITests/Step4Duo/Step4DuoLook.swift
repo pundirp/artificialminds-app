@@ -30,6 +30,7 @@ struct S4Pixels {
     }
 
     /// The most common colour (in steps of 8) of a sample of the region: the paper.
+    @_optimize(speed)
     func paper(_ x0: Int, _ y0: Int, _ x1: Int, _ y1: Int, step: Int) -> (Int, Int, Int) {
         var counts: [Int: Int] = [:]
         var y = y0
@@ -49,13 +50,14 @@ struct S4Pixels {
 
     /// Ink fraction, red fraction, mean luma and the bounding box of the ink (in points) of a region given in points,
     /// with a coarse map (cols wide) when cols > 0.
+    @_optimize(speed)
     func describe(_ rectPt: CGRect?, cols: Int) -> String {
         let r = rectPt ?? CGRect(x: 0, y: 0, width: CGFloat(w) / ppp, height: CGFloat(h) / ppp)
         let x0 = max(0, Int(r.minX * ppp)), y0 = max(0, Int(r.minY * ppp))
         let x1 = min(w, Int(r.maxX * ppp)), y1 = min(h, Int(r.maxY * ppp))
         guard x1 > x0 + 4, y1 > y0 + 4 else { return "empty region \(r)" }
         let area = (x1 - x0) * (y1 - y0)
-        let step = max(1, Int((Double(area) / 160_000).squareRoot()))
+        let step = max(1, Int((Double(area) / 40_000).squareRoot()))
         let p = paper(x0, y0, x1, y1, step: step)
         let gc = max(1, cols)
         let cw = max(1, (x1 - x0) / gc)

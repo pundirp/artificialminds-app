@@ -28,12 +28,12 @@ jobs:
             family: Duo
             names: "'iPhone Duo'"
             create: ""
-            groups: "Step4DuoCoverTests/test01Turning:300 Step4DuoCoverTests/test02Counter:540 Step4DuoCoverTests/test05Fig9:480 Step4DuoCoverTests/test03CounterOff:200 Step4DuoCoverTests/test06Specifics:600"
+            groups: "Step4DuoCoverTests/test11Safari:200 Step4DuoCoverTests/test09Keep:300 Step4DuoCoverTests/test10Network:600 Step4DuoCoverTests/test07Live:600"
           - device: iphone
             family: iPhone
             names: "'iPhone 17'"
             create: "iPhone 17"
-            groups: "Step4DuoPhoneTests/test03Canon:420 Step4DuoPhoneTests/test02Network:720 Step4DuoPhoneTests/test05Specifics:600 Step4DuoPhoneTests/test12CounterMore:420"
+            groups: "Step4DuoPhoneTests/test01Turning:300 Step4DuoPhoneTests/test03Canon:480 Step4DuoPhoneTests/test02Network:720 Step4DuoPhoneTests/test06Relaunch:420 Step4DuoPhoneTests/test04Links:360"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       OUT: ${{ github.workspace }}/out

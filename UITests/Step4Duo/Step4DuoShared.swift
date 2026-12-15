@@ -36,6 +36,35 @@ extension Step4DuoBase {
         return (app.links.matching(p).firstMatch, app.webViews.containing(p).firstMatch)
     }
 
+    /// Every button and text outside the web views (sheets, bars, menus), with frames, from one snapshot.
+    func controlsNote(_ label: String, root: XCUIElement? = nil) {
+        guard let snap = try? (root ?? app).snapshot() else { return }
+        let kinds: [XCUIElement.ElementType] = [.button, .staticText, .textField, .searchField, .switch]
+        var lines: [String] = []
+        func walk(_ x: XCUIElementSnapshot) {
+            if x.elementType == .webView { return }
+            if kinds.contains(x.elementType), !(x.label.isEmpty && x.identifier.isEmpty), x.frame.width > 0 {
+                let f = x.frame
+                lines.append("\(Step4DuoBase.typeNames[x.elementType.rawValue] ?? "?")|\(x.identifier)|\(x.label.prefix(90).replacingOccurrences(of: "\n", with: " / "))|\(Int(f.minX)),\(Int(f.minY)),\(Int(f.width))x\(Int(f.height))")
+            }
+            for c in x.children { walk(c) }
+        }
+        walk(snap)
+        note(label + "-controls", lines.prefix(120).joined(separator: "\n"))
+    }
+
+    /// Every image under an element, with its label and frame, from one snapshot.
+    func snapImages(_ root: XCUIElement) -> [(String, CGRect)] {
+        guard let snap = try? root.snapshot() else { return [] }
+        var out: [(String, CGRect)] = []
+        func walk(_ x: XCUIElementSnapshot) {
+            if x.elementType == .image, x.frame.height > 30 { out.append((x.label, x.frame)) }
+            for c in x.children { walk(c) }
+        }
+        walk(snap)
+        return out
+    }
+
     func tapCentre(_ e: XCUIElement) { e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
 
     func edgeSwipe() {
@@ -101,12 +130,13 @@ extension Step4DuoBase {
             let e = w.staticTexts[n].firstMatch
             s += "\n\(n): \(e.exists ? "\(e.frame)" : "-")"
         }
-        let imgs = w.images.allElementsBoundByIndex.filter { $0.frame.height > 30 }.prefix(12).map { "\($0.label)|\(Int($0.frame.minX)),\(Int($0.frame.minY)),\(Int($0.frame.width))x\(Int($0.frame.height))" }
-        s += "\nimages: " + imgs.joined(separator: " ; ")
-        // The portraits: what the pixels inside each image frame are (a blank or broken image is all paper).
+        // One snapshot of the page instead of a query per image (the Canon page holds many covers).
         let win = app.windows.firstMatch.frame
-        let shown = w.images.allElementsBoundByIndex.filter { $0.frame.height > 30 && $0.frame.maxY > win.minY && $0.frame.minY < win.maxY }.prefix(6)
-        if !shown.isEmpty { look(label + "-images", regions: shown.map { ("\($0.label.prefix(30))", $0.frame) }, cols: 0) }
+        let all = snapImages(w)
+        s += "\nimages: " + all.prefix(14).map { "\($0.0.prefix(40))|\(Int($0.1.minX)),\(Int($0.1.minY)),\(Int($0.1.width))x\(Int($0.1.height))" }.joined(separator: " ; ")
+        // The portraits and covers on screen: what the pixels inside each image frame are (a blank image is all paper).
+        let shown = all.filter { $0.1.maxY > win.minY + 20 && $0.1.minY < win.maxY - 20 }.prefix(6)
+        if !shown.isEmpty { look(label + "-images", regions: shown.map { (String($0.0.prefix(30)), $0.1.intersection(win)) }, cols: 0) }
         s += "\nreader: \(traceTail("reader-trace", chars: 300))"
         note(label + "-modal", s)
     }
@@ -221,8 +251,9 @@ extension Step4DuoBase {
         var found = scrollIntoView(take, in: web, steps: 80)
         if !found { found = scrollIntoView(cap, in: web, steps: 40) }
         sleep(2)
-        let imgs = web.images.allElementsBoundByIndex.filter { $0.frame.height > 100 && $0.frame.maxY > 0 && $0.frame.minY < app.windows.firstMatch.frame.maxY }
-        note("\(tag)-fig9", "found: \(found)\ntake: \(take.exists ? "\(take.frame)" : "-")\ncaption: \(cap.exists ? "\(cap.label.prefix(80)) \(cap.frame)" : "-")\nimages in view: " + imgs.map { "\($0.label.prefix(60))|\($0.frame)" }.joined(separator: " ; ") + "\nwindow \(app.windows.firstMatch.frame)")
+        let winMaxY = app.windows.firstMatch.frame.maxY
+        let imgs = snapImages(web).filter { $0.1.height > 100 && $0.1.maxY > 0 && $0.1.minY < winMaxY }
+        note("\(tag)-fig9", "found: \(found)\ntake: \(take.exists ? "\(take.frame)" : "-")\ncaption: \(cap.exists ? "\(cap.label.prefix(80)) \(cap.frame)" : "-")\nimages in view: " + imgs.map { "\($0.0.prefix(60))|\($0.1)" }.joined(separator: " ; ") + "\nwindow \(app.windows.firstMatch.frame)")
         shot("\(tag)-fig9-a")
         fig9Pixels("\(tag)-fig9-a")
         // The figure's middle at the middle of the screen, then its caption
@@ -292,7 +323,7 @@ extension Step4DuoBase {
         while Date().timeIntervalSince(t0) < 14 {
             let t = Date().timeIntervalSince(t0)
             if let s = shots.first, t >= s { shots.removeFirst(); shot(String(format: "%@-share-%02.0fs", label, s)) }
-            if app.otherElements["ActivityListView"].exists || app.buttons["Copy"].exists || app.cells["Copy"].exists || app.navigationBars["UIActivityContentView"].exists {
+            if app.otherElements["ActivityListView"].exists || app.buttons["Copy"].exists || app.cells["Copy"].exists || app.navigationBars["UIActivityContentView"].exists || app.staticTexts["cellTitleLabel"].exists {
                 seen = t; break
             }
             usleep(250_000)
@@ -336,7 +367,8 @@ extension Step4DuoBase {
                 if opened { back(); sleep(1) }
             } else { note("\(tag)-e\(i)-from-line", "no From the essay link (exists \(from.exists))") }
             // Still on the experiment? Its Share, timed, then the end link
-            if app.buttons["Close"].firstMatch.exists {
+            whereAmI("\(tag)-e\(i)-before-share")
+            if app.buttons["Close"].firstMatch.exists || app.buttons["Share"].firstMatch.exists {
                 if i == 0, tapIf(app.buttons["Share"].firstMatch, wait: 2) { waitShare("\(tag)-e\(i)") }
                 let endP = NSPredicate(format: "elementType == %d AND label CONTAINS %@", XCUIElement.ElementType.link.rawValue, "Back to the essay")
                 let end = app.links.matching(endP).firstMatch
@@ -378,13 +410,15 @@ extension Step4DuoBase {
             tree("\(tag)-viewer-more", maxLines: 200)
             tapAway(); sleep(1); note("\(tag)-viewer-more-closed", "keyboard: \(app.keyboards.firstMatch.exists)")
         }
+        if !app.buttons["More"].firstMatch.exists { app.tap(); sleep(1) }
         if tapIf(app.buttons["More"].firstMatch) {
             sleep(1)
-            if tapIf(app.buttons["Share"].firstMatch, wait: 2) {
+            let share = app.buttons.matching(NSPredicate(format: "label == 'Share'")).firstMatch
+            if tapIf(share, wait: 3) {
                 host("pbclear")
                 waitShareCopy("\(tag)-viewer")
-            } else { tapAway() }
-        }
+            } else { note("\(tag)-viewer-share", "no Share in More"); tree("\(tag)-viewer-more2", maxLines: 120); tapAway() }
+        } else { note("\(tag)-viewer-more2", "no More button the second time"); whereAmI("\(tag)-viewer-more2") }
         app.swipeDown(velocity: .fast); sleep(2); shot("\(tag)-viewer-pulled-down")
         if app.buttons["viewer-close"].firstMatch.exists { closeTop() }
     }
@@ -394,16 +428,20 @@ extension Step4DuoBase {
         let t0 = Date()
         var seen = -1.0
         while Date().timeIntervalSince(t0) < 14 {
-            if app.otherElements["ActivityListView"].exists || app.buttons["Copy"].exists || app.cells["Copy"].exists { seen = Date().timeIntervalSince(t0); break }
+            if app.otherElements["ActivityListView"].exists || app.buttons["Copy"].exists || app.cells["Copy"].exists || app.staticTexts["cellTitleLabel"].exists { seen = Date().timeIntervalSince(t0); break }
             usleep(250_000)
         }
         sleep(1); shot("\(label)-share"); tree("\(label)-share", maxLines: 250)
         let copy = app.buttons["Copy"].firstMatch
         let copyCell = app.cells["Copy"].firstMatch
-        if copy.exists { copy.tap() } else if copyCell.exists { copyCell.tap() }
+        // In this system's sheet the action is a labelled cell title, not a button.
+        let copyText = app.staticTexts.matching(NSPredicate(format: "label == 'Copy' AND identifier == 'cellTitleLabel'")).firstMatch
+        var how = "none"
+        if copy.exists { copy.tap(); how = "button" } else if copyCell.exists { copyCell.tap(); how = "cell" } else if copyText.exists { tapCentre(copyText); how = "title" }
+        note("\(label)-copy-tapped", how)
         sleep(2)
         note("\(label)-share-copy", "sheet after \(seen) s\nclipboard: " + host("pbpaste"))
-        if app.otherElements["ActivityListView"].exists {
+        if app.otherElements["ActivityListView"].exists || app.staticTexts["cellTitleLabel"].exists {
             let x = app.buttons.matching(NSPredicate(format: "label == 'Close' OR identifier == 'Close'"))
             if x.count > 0 { x.element(boundBy: x.count - 1).tap() } else { app.swipeDown() }
             sleep(1)
@@ -413,9 +451,11 @@ extension Step4DuoBase {
     // MARK: The reader's own checks: Share timed, More and the keyboard, an edge swipe, Contents with long titles
 
     func readerChecks(_ tag: String) {
-        if openFromLatest("Artificial Minds and the Law") {
+        goHomeTab()
+        if !openFromLatest("Artificial Minds and the Law") { note("\(tag)-reader-start", "law essay row not found"); whereAmI("\(tag)-reader-start"); shot("\(tag)-reader-start") }
+        else {
             waitShown(); sleep(2)
-            if tapIf(app.buttons["Share"].firstMatch) { waitShare("\(tag)-law") }
+            if tapIf(app.buttons["Share"].firstMatch) { waitShare("\(tag)-law") } else { note("\(tag)-law-share", "no Share button"); whereAmI("\(tag)-law-noshare") }
             if tapIf(app.buttons["More"].firstMatch) {
                 sleep(1); shot("\(tag)-law-more"); note("\(tag)-law-more-keyboard", "keyboard: \(app.keyboards.firstMatch.exists)")
                 tree("\(tag)-law-more", maxLines: 200)
@@ -431,7 +471,7 @@ extension Step4DuoBase {
             waitShown(); sleep(2)
             app.swipeDown(velocity: .slow); sleep(1)
             if tapIf(app.buttons["Contents"].firstMatch, wait: 3) {
-                sleep(2); shot("\(tag)-toddler-contents"); tree("\(tag)-toddler-contents", maxLines: 200)
+                sleep(2); shot("\(tag)-toddler-contents"); controlsNote("\(tag)-toddler-contents")
                 closeTop()
             }
             back()
@@ -440,7 +480,7 @@ extension Step4DuoBase {
             waitShown(); sleep(2)
             app.swipeDown(velocity: .slow); sleep(1)
             if tapIf(app.buttons["Contents"].firstMatch, wait: 3) {
-                sleep(2); shot("\(tag)-truck-contents")
+                sleep(2); shot("\(tag)-truck-contents"); controlsNote("\(tag)-truck-contents")
                 app.swipeUp(velocity: .slow); sleep(1); shot("\(tag)-truck-contents-down")
                 closeTop()
             }
@@ -455,9 +495,11 @@ extension Step4DuoBase {
         sleep(2)
         let f = app.textFields["search-field"]
         guard f.waitForExistence(timeout: 4) else { shot("\(tag)-search-nofield"); return }
-        f.tap(); sleep(2); shot("\(tag)-search-focused-empty")
+        f.tap(); sleep(2); shot("\(tag)-search-focused-empty"); controlsNote("\(tag)-search-focused-empty")
+        let af = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'AutoFill'"))
+        note("\(tag)-search-autofill", "AutoFill elements: \(af.count); keyboard \(app.keyboards.firstMatch.exists)")
         f.typeText("toddler"); sleep(2); shot("\(tag)-search-typed")
-        f.typeText("\n"); sleep(2); shot("\(tag)-search-results"); tree("\(tag)-search-results", maxLines: 200)
+        f.typeText("\n"); sleep(2); shot("\(tag)-search-results"); controlsNote("\(tag)-search-results")
         // The results drag under the field
         app.swipeUp(velocity: .slow); sleep(1); shot("\(tag)-search-results-dragged")
         app.swipeDown(velocity: .slow); sleep(1)
@@ -483,7 +525,7 @@ extension Step4DuoBase {
             if clear.exists { clear.tap(); sleep(1) }
             let long = String(repeating: "machine learning minds ", count: 11) + "law"
             f.tap(); f.typeText(long + "\n"); sleep(3)
-            shot("\(tag)-search-long"); tree("\(tag)-search-long", maxLines: 120)
+            shot("\(tag)-search-long"); controlsNote("\(tag)-search-long")
             note("\(tag)-search-long", "typed \(long.count) characters; field value length \(((f.value as? String) ?? "").count)")
         }
         tapIf(app.buttons["Done"].firstMatch, wait: 2); sleep(1)
@@ -491,7 +533,7 @@ extension Step4DuoBase {
 
     func settingsLook(_ tag: String) {
         guard tapIf(app.buttons["Settings"].firstMatch) else { return }
-        sleep(2); shot("\(tag)-settings"); tree("\(tag)-settings", maxLines: 200)
+        sleep(2); shot("\(tag)-settings"); controlsNote("\(tag)-settings")
         app.swipeUp(velocity: .slow); sleep(1); shot("\(tag)-settings-down")
         tapIf(app.buttons["Done"].firstMatch, wait: 2); sleep(1)
     }

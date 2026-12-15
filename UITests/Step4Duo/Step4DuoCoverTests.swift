@@ -78,4 +78,15 @@ final class Step4DuoCoverTests: Step4DuoBase {
 
     /// H5-C04 and H5-C08 on the cover as well.
     func test10Network() { networkChecks("duo", slow: false) }
+
+    /// H5-C13, the system's side alone: Safari (one of the system's own apps) turned on the cover, the site cut.
+    func test11Safari() {
+        XCUIDevice.shared.orientation = .portrait
+        host("net-off")
+        safari.launch(); sleep(6)
+        controlsNote("safari-start", root: safari)
+        turnProbe(safari, "safari")
+        safari.terminate()
+        host("net-on")
+    }
 }

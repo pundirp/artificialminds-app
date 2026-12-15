@@ -128,7 +128,9 @@ class Step4DuoBase: XCTestCase {
             save(a.name ?? "shot", ext: "png", data: png)
             // The screenshots cannot be fetched from the runner here, so each is also measured into a text note.
             if i == 0, let px = S4Pixels(ss.image) {
-                let t = px.describe(nil, cols: 20)
+                let t0 = Date()
+                var t = px.describe(nil, cols: 20)
+                t += String(format: "\n(measured in %.2f s)", Date().timeIntervalSince(t0))
                 save(String(format: "%@-%@-%03d-%@-look", device, testID, step, label), ext: "txt", data: Data(t.utf8))
             }
         }
