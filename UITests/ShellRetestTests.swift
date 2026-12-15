@@ -181,12 +181,13 @@ final class ShellRetestTests: XCTestCase {
         app.typeKey("a", modifierFlags: [])
         sleep(1)
 
-        // Share, from More, twice (a popover at More on an iPad). The first share sheet in a simulator's life waits for
-        // the system's sharing service to start: on the iPad mini that CI creates fresh for its step it came after 18 s,
-        // with the app's own part 40 ms (run 49405681793); on the iPad Pro, after earlier tests had shared, 1.8 and 3.5 s.
-        // Both presses run the same code in the app, so the first is held to 30 s and recorded, and the second to the
-        // limits below. A second Share must work as well (review R-08).
-        let firstShareTime = shareFromMore(more, wait: 30, tag: "V-6a-share-first", escape: false)
+        // Share, from More, twice (a popover at More on an iPad). The first share sheet after a simulator boots waits for
+        // the system's sharing service to start. On the iPad mini, booted for its own CI step, it came after 18 s (run
+        // 49405681793) and 30.5 s (run 49437175557), and the second sheet in the same viewer after 1.6 s; on the iPad Pro
+        // in the narrow run, 12.2 s and then 5.1 s. The app's own part was 40 to 93 ms every time, and both presses run
+        // the same code in the app. So the first sheet is held to 60 s and recorded, and the second to the limits below.
+        // A second Share must work as well (review R-08).
+        let firstShareTime = shareFromMore(more, wait: 60, tag: "V-6a-share-first", escape: false)
         let shareTime = shareFromMore(more, wait: 6, tag: "V-6-share", escape: true)
         note("V-share", "share sheet after \(String(format: "%.1f", firstShareTime)) s, then \(String(format: "%.1f", shareTime)) s by the test's clock (-1: not within its limit)")
         XCTAssertGreaterThanOrEqual(firstShareTime, 0, "the first Share shows the share sheet")
@@ -217,7 +218,7 @@ final class ShellRetestTests: XCTestCase {
         XCTAssertEqual(all.count, 2, "the app's trace holds both presses of Share and both sheets' arrival")
         for t in all { XCTAssertLessThan(t.own, 1000, "the app hands the share sheet to the system at once") }
         if let first = all.first, all.count == 2 {
-            XCTAssertLessThan(first.whole, 30000, "the first share sheet of the simulator is up within 30 s")
+            XCTAssertLessThan(first.whole, 60000, "the first share sheet after the simulator boots is up within 60 s")
         }
         if let last = all.last, all.count == 2 {
             XCTAssertLessThan(last.whole, 6000, "the share sheet is up within 6 s on a simulator")
