@@ -1,4 +1,4 @@
-// Run 4: Human or Machine? answered by OCR position, share timings, landings, widget preview, canon edge swipe, audit of the other screens.
+// Run 5: Human or Machine? to its end (OCR parse fixed), the law end link by OCR, AX5 Settings, fig 9 at Larger max, lists on the 13-inch.
 import XCTest
 
 /// Step 4, tester "ipads": the final blind recheck on the iPad mini and the 13-inch iPad. One xcodebuild per test
@@ -278,12 +278,12 @@ final class Step4IpadsTests: Step4IpadsBase {
     func ocrItems() -> [(CGRect, String)] {
         let lines = ocrLines(XCUIScreen.main.screenshot().image).dropFirst()
         var out: [(CGRect, String)] = []
+        let rx = try! NSRegularExpression(pattern: "^\\s*(-?[0-9]+),\\s*(-?[0-9]+)\\s+([0-9]+)x\\s*([0-9]+) (.*)$")
         for l in lines {
-            let parts = l.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: true)
-            guard parts.count == 3 else { continue }
-            let xy = parts[0].split(separator: ","), wh = parts[1].split(separator: "x")
-            guard xy.count == 2, wh.count == 2, let x = Double(xy[0]), let y = Double(xy[1]), let w = Double(wh[0]), let h = Double(wh[1]) else { continue }
-            out.append((CGRect(x: x, y: y, width: w, height: h), String(parts[2]).trimmingCharacters(in: .whitespaces)))
+            let ns = l as NSString
+            guard let m = rx.firstMatch(in: l, range: NSRange(location: 0, length: ns.length)), m.numberOfRanges == 6 else { continue }
+            let v = (1...4).map { Double(ns.substring(with: m.range(at: $0))) ?? 0 }
+            out.append((CGRect(x: v[0], y: v[1], width: v[2], height: v[3]), ns.substring(with: m.range(at: 5)).trimmingCharacters(in: .whitespaces)))
         }
         return out
     }
@@ -347,6 +347,91 @@ final class Step4IpadsTests: Step4IpadsBase {
         }
         key(.escape); sleep(2); note("hm-esc", "Close after Escape: \(has("Close"))")
         if has("Close") { closeCover() }
+    }
+
+    /// Human or Machine? played to its end by OCR positions: Human in the left cards, Machine in the right ones.
+    func testC3HumanOrMachineEnd() {
+        launch()
+        guard openExperiment("Human or Machine", tag: "hm", times: [3.0]) else { return }
+        var log: [String] = []
+        var done = Set<String>()
+        var stale = 0
+        let win = app.windows.firstMatch.frame
+        for screen in 0..<16 {
+            let items = ocrItems()
+            let tally = items.first { $0.1.lowercased().contains("of 10 chosen") }?.1 ?? "-"
+            let nums = items.filter { Int($0.1) != nil && Int($0.1)! >= 1 && Int($0.1)! <= 10 && $0.0.width < 45 }
+            let answers = items.filter { ($0.1 == "Human" || $0.1 == "Machine") && $0.0.midY > 120 && $0.0.midY < win.height - 100 }
+            var tappedNow: [String] = []
+            for a in answers {
+                let left = a.0.midX < win.width / 2
+                guard a.1 == (left ? "Human" : "Machine") else { continue }
+                let num = nums.filter { abs($0.0.midY - a.0.midY) < 18 && ($0.0.midX < win.width / 2) == left && $0.0.midX < a.0.midX }.first?.1 ?? "?\(Int(a.0.midY))"
+                if done.contains(num) { continue }
+                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: a.0.midX, dy: a.0.midY)).tap()
+                done.insert(num); tappedNow.append("\(num)=\(a.1)")
+                usleep(500_000)
+            }
+            log.append("screen \(screen): tally '\(tally)', answers seen \(answers.count), tapped \(tappedNow.joined(separator: ","))")
+            if tally.lowercased().hasPrefix("10 of 10") { break }
+            if tappedNow.isEmpty { stale += 1 } else { stale = 0 }
+            if stale >= 4 && screen > 4 { break }
+            let w = app.windows.firstMatch
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)), withVelocity: .slow, thenHoldForDuration: 0.4)
+            sleep(1)
+        }
+        let after = ocrItems()
+        log.append("after: " + after.filter { $0.1.lowercased().contains("chosen") || $0.1.lowercased().hasPrefix("reveal") }.map { "\(Int($0.0.minX)),\(Int($0.0.minY)) \($0.1)" }.joined(separator: "; "))
+        note("hm-answers", log.joined(separator: "\n"))
+        look("hm-before-reveal")
+        if let r = after.first(where: { $0.1.lowercased().hasPrefix("reveal") && !$0.1.lowercased().contains("whenever") }) {
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: r.0.midX, dy: r.0.midY)).tap(); sleep(2)
+            note("hm-reveal", "tapped '\(r.1)'")
+        } else { note("hm-reveal", "no Reveal on screen") }
+        look("hm-after-reveal")
+        let w = app.windows.firstMatch
+        for i in 1...4 {
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)), withVelocity: .slow, thenHoldForDuration: 0.3)
+            sleep(1); look("hm-after-reveal-\(i)", map: i == 1)
+        }
+        for i in 1...4 {
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)), withVelocity: .slow, thenHoldForDuration: 0.3)
+            sleep(1); look("hm-after-reveal-up-\(i)", map: false)
+        }
+        if has("Close") { closeCover() }
+    }
+
+    /// The law essay's end link to the Feel essay, found by OCR (R2-a-11, R2-a-07).
+    func testR2LawLink() {
+        launch()
+        guard openFromLatestTop("Artificial Minds and the Law") else { return }
+        waitShown()
+        jump("Conclusion", probe: "Legal person", tag: "law-conclusion", times: [1.0])
+        if contentsIsOpen("Legal person") && !isPro { tapContents() }
+        let w = app.windows.firstMatch
+        var target: CGRect? = nil
+        for k in 0..<16 {
+            let items = ocrItems()
+            if let it = items.first(where: { $0.1.uppercased().contains("SEARCH ME") && $0.0.midY > 110 && $0.0.midY < w.frame.height - 60 }) {
+                target = it.0; note("law-link-found", "after \(k) drags: '\(it.1)' at \(Int(it.0.minX)),\(Int(it.0.minY))"); break
+            }
+            if items.contains(where: { $0.1.uppercased().hasPrefix("APPENDIX") || $0.1.uppercased().contains("KEY BILLS AND LAWS") && $0.0.minX > 200 }) && k > 2 { note("law-link-found", "reached the appendix after \(k) drags, no link seen"); break }
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.75)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.4)), withVelocity: .slow, thenHoldForDuration: 0.3)
+            sleep(1)
+        }
+        look("law-end-link", map: false)
+        guard let r = target else { return }
+        let start = Date()
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: r.midX, dy: r.midY)).tap()
+        var shownAt = -1.0
+        for t in [1.0, 3.0, 6.0, 10.0, 16.0, 25.0] {
+            let d = t - Date().timeIntervalSince(start)
+            if d > 0 { usleep(useconds_t(d * 1_000_000)) }
+            let tr = traceText()
+            if shownAt < 0 && tr.contains("can-artificial-minds-feel") && tr.contains("cover lifted") { shownAt = Date().timeIntervalSince(start) }
+            look(String(format: "law-to-feel-%.1fs", Date().timeIntervalSince(start)), ocr: true, map: t <= 3.0)
+        }
+        note("law-to-feel", "cover lifted seen by \(shownAt) s\n" + String(traceText().suffix(1200)))
     }
 
     func testC2GrammarTrap() {

@@ -1,6 +1,1 @@
-test00FullScreen
-testS1Shares
-testG3CanonSwipe
-testP1ExperimentsOpen
-testW1Widget
-testM2AuditRest
+test00FullScreen testC3HumanOrMachineEnd testR2LawLink testN1Lists

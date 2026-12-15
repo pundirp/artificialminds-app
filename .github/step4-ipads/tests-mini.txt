@@ -1,8 +1,1 @@
-test00FullScreen
-testC1HumanOrMachine
-testD2Offline
-testJ1Contents
-testR1Landings
-testS1Shares
-testK1Search
-testA3Ax5Settings
+test00FullScreen testC3HumanOrMachineEnd testR2LawLink testA3Ax5Settings testH2Fig9Larger
