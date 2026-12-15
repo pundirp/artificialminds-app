@@ -197,6 +197,36 @@ extension Step4DuoBase {
         host("net-on")
     }
 
+    /// R2-C-10: where the chapter address lands (the heading of chapter 2 against the window), cold and warm; then the
+    /// addresses the first round did not reach in time.
+    func chapterCheck(_ tag: String) {
+        host("net-off")
+        func headingNote(_ label: String) {
+            let h = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "How does it learn")).firstMatch
+            let c2 = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Chapter 2")).firstMatch
+            let win = app.windows.firstMatch.frame
+            note(label + "-heading", "window \(win)\nheading 'How does it learn?': \(h.exists ? "\(h.frame)" : "not found")\n'Chapter 2': \(c2.exists ? "\(c2.frame)" : "not found")\nreader: \(traceTail("reader-trace", chars: 500))")
+        }
+        app.terminate(); sleep(1)
+        app.launchArguments = plainArgs
+        app.open(URL(string: Step4DuoBase.addresses[1].1)!)
+        sleep(4); shot("\(tag)-ch-cold-4s"); headingNote("\(tag)-ch-cold-4s")
+        sleep(8); shot("\(tag)-ch-cold-12s"); headingNote("\(tag)-ch-cold-12s")
+        app.terminate(); launch(plainArgs); sleep(2)
+        app.open(URL(string: Step4DuoBase.addresses[1].1)!)
+        sleep(4); shot("\(tag)-ch-warm-4s"); headingNote("\(tag)-ch-warm-4s")
+        sleep(8); shot("\(tag)-ch-warm-12s"); headingNote("\(tag)-ch-warm-12s")
+        for (k, u) in Step4DuoBase.addresses where ["home", "search", "www"].contains(k) {
+            app.terminate(); sleep(1)
+            app.launchArguments = plainArgs
+            app.open(URL(string: u)!)
+            sleep(8); shot("\(tag)-route-\(k)-8s")
+            whereAmI("\(tag)-route-\(k)")
+            if safari.state == .runningForeground { note("\(tag)-route-\(k)-safari", "Safari in front"); safari.terminate() }
+        }
+        host("net-on")
+    }
+
     // MARK: Relaunch (R2-C-06, C-21)
 
     func relaunchCheck(_ tag: String) {
@@ -260,11 +290,15 @@ extension Step4DuoBase {
         var tapped = false
         for i in 0..<min(w.count, 8) where !tapped {
             let e = w.element(boundBy: i)
-            if e.isHittable && e.frame.width > 100 && e.frame.height > 100 { note("\(tag)-w-tapped", "\(e.label) \(e.identifier) \(e.frame)"); e.tap(); tapped = true }
+            if e.isHittable && e.frame.width > 100 && e.frame.height > 100 {
+                note("\(tag)-w-tapped", "\(e.label) \(e.identifier) \(e.frame)")
+                lookRegion("\(tag)-w-widget-pixels", e.frame, cols: 16)
+                e.tap(); tapped = true
+            }
         }
         if !tapped { note("\(tag)-w-tapped", "no widget found to tap"); return }
         for s in [1.0, 3.0, 6.0, 10.0] { sleep(s == 1.0 ? 1 : (s == 3.0 ? 2 : (s == 6.0 ? 3 : 4))); shot(String(format: "%@-w-opened-%.0fs", tag, s)) }
-        whereAmI("\(tag)-w-opened")
+        whereAmI("\(tag)-w-opened"); controlsNote("\(tag)-w-opened")
         closeTop(); sleep(1); shot("\(tag)-w-after-close")
     }
 }

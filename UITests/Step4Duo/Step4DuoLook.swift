@@ -9,7 +9,11 @@ struct S4Pixels {
     /// Pixels per point of the screenshot.
     let ppp: CGFloat
 
-    init?(_ img: UIImage) {
+    init?(_ shotImage: UIImage) {
+        // Redrawn with its orientation applied, so that a turned screen is measured the way it looks.
+        let fmt = UIGraphicsImageRendererFormat()
+        fmt.scale = shotImage.scale
+        let img = UIGraphicsImageRenderer(size: shotImage.size, format: fmt).image { _ in shotImage.draw(at: .zero) }
         guard let cg = img.cgImage else { return nil }
         let w = cg.width, h = cg.height
         var b = [UInt8](repeating: 0, count: w * h * 4)

@@ -506,7 +506,8 @@ extension Step4DuoBase {
         if landings {
             let row = app.buttons.matching(identifier: "search-row").firstMatch
             if row.waitForExistence(timeout: 4) {
-                note("\(tag)-search-row", row.label)
+                let rowLabel = row.label
+                note("\(tag)-search-row", rowLabel)
                 row.tap()
                 let t0 = Date()
                 for s in [0.2, 0.5, 0.9, 1.5, 3.0, 6.0] {
@@ -515,6 +516,16 @@ extension Step4DuoBase {
                     shot(String(format: "%@-landing-%.1fs", tag, s))
                 }
                 whereAmI("\(tag)-landing")
+                // R2-a-04: is the landed line marked? Its frame and the pixels behind it (a mark shows as a paper
+                // colour other than the page's, or as coloured ink).
+                let key = String(rowLabel.prefix(28))
+                let line = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", key)).firstMatch
+                if line.exists, let lf = try? line.snapshot().frame {
+                    let win = app.windows.firstMatch.frame
+                    let r = lf.intersection(win)
+                    note("\(tag)-landing-line", "line frame \(lf) window \(win)")
+                    if !r.isNull && r.height > 4 { lookRegion("\(tag)-landing-line", r, cols: 24); lookRegion("\(tag)-landing-line-wider", r.insetBy(dx: -8, dy: -10).intersection(win), cols: 24) }
+                } else { note("\(tag)-landing-line", "line not found in the page: \(key)") }
                 back(); sleep(2); shot("\(tag)-landing-after-back"); whereAmI("\(tag)-landing-after-back")
             }
         }

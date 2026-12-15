@@ -22,6 +22,8 @@ class Step4DuoBase: XCTestCase {
     override func setUp() {
         continueAfterFailure = true
         app = XCUIApplication()
+        // A test cut short by its time limit can leave the device turned: start every test upright.
+        XCUIDevice.shared.orientation = .portrait
     }
 
     override func tearDown() {

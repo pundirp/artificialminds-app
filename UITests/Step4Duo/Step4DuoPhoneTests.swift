@@ -51,4 +51,7 @@ final class Step4DuoPhoneTests: Step4DuoBase {
 
     /// NEW-counter: a reload, a page process killed from the Mac, and Try again (reader and experiment).
     func test12CounterMore() { counterMore("ip") }
+
+    /// R2-C-10: the chapter address, cold and warm; the home, search and www addresses.
+    func test13Chapter() { chapterCheck("ip") }
 }
