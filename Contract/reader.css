@@ -52,10 +52,6 @@ html, body { overflow-x: clip !important; }
   .shelf-head .shelf-title-wrap { grid-column: 1 / -1 !important; }
 }
 
-/* A title set over its picture in a frame of fixed height (6a's manor) keeps the site's own size at a larger text: it
-   is already display size, and grown it was cut by the frame (sweep D-F01, D4). */
-html[data-am-large] .hero-frame .hero-plate { zoom: calc(1 / var(--am-factor, 1)); }
-
 /* Step 4 (15 December 2026), at a larger text only: the site's own layout is left as it is at its own size. */
 /* Page 7's book pop-up (S4-webkit-03): the verdict cards take as many columns as fit, the book's cover goes above the
    words below 1000 points, and below 1100 points the portrait sits beside the name at the site's size, as on the site's

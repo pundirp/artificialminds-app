@@ -58,7 +58,6 @@
     root.style.fontSize = (baseRoot * curFactor) + 'px';
     if (curFactor > 1.05) root.setAttribute('data-am-large', ''); else root.removeAttribute('data-am-large');
     root.style.setProperty('--am-factor', String(curFactor));
-    try { fitHero(); } catch (e) {}
     requestAnimationFrame(fitWide);
   }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
@@ -88,20 +87,6 @@
       box.classList.add('am-wide');
       /* one that also bled left (5's torn sheet) starts at the column's edge, so its left is not cut (sweep D3) */
       if (box.getBoundingClientRect().left < -1) box.classList.add('am-wide-in');
-    }
-  }
-  /* A title set in the sky of its picture (6a's manor) whose frame is too short for it at this width: the frame grows
-     at its top by what the title needs, so the frame never cuts the title (step 4, D-F01: 23 points cut at 320 wide,
-     4 to 10 in phone landscape). The picture stays at the frame's foot; the site's own height holds where it fits. */
-  function fitHero() {
-    var fr = document.querySelector('.hero-frame'), band = fr && fr.querySelector('.hero-text'), plate = band && band.querySelector('.hero-plate');
-    if (!plate) return;
-    fr.style.removeProperty('height'); fr.style.removeProperty('aspect-ratio');
-    var need = plate.getBoundingClientRect().height + 16 - band.getBoundingClientRect().height;
-    if (need > 0.5) {
-      /* the phone's frame also carries an aspect ratio, which would widen it with the height: its width stays */
-      fr.style.setProperty('aspect-ratio', 'auto', 'important');
-      fr.style.setProperty('height', (fr.getBoundingClientRect().height + need) + 'px', 'important');
     }
   }
   /* The place is kept by content, not by offset, when the window changes size: a turn, the iPad's Contents column
@@ -135,13 +120,12 @@
   }
   addEventListener('resize', function () {
     var w = innerWidth;
-    if (w !== lastW && lastW && scrolledSinceTurn) { scrolledSinceTurn = false; lastW = w; requestAnimationFrame(function () { try { fitHero(); } catch (e) {} fitWide(); keep(); }); return; }
+    if (w !== lastW && lastW && scrolledSinceTurn) { scrolledSinceTurn = false; lastW = w; requestAnimationFrame(function () { fitWide(); keep(); }); return; }
     if (w !== lastW && lastW) {
       var p = keptPlace, pel = keptEl;
       if (!p) { p = currentPlace(); pel = p ? placeEl : null; }
       keptPlace = p; keptEl = pel;
       requestAnimationFrame(function () {
-        try { fitHero(); } catch (e) {}
         fitWide();
         if (p) putBack(p, pel);
       });
@@ -156,7 +140,7 @@
           putBack(p, pel);
         }, ms);
       });
-    } else requestAnimationFrame(function () { try { fitHero(); } catch (e) {} fitWide(); });
+    } else requestAnimationFrame(function () { fitWide(); });
     lastW = w;
   });
   addEventListener('load', function () { lastW = innerWidth; if (!keptPlace) keep(); });
@@ -656,7 +640,6 @@
     }
   }
   addEventListener('load', function () {
-    try { fitHero(); } catch (e) {}
     try { fitWide(); } catch (e) {}
     try { fixSticky(); } catch (e) {}
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(headOnce, headOnce); else headOnce();
