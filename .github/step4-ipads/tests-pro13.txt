@@ -1,6 +1,6 @@
 test00FullScreen
-testG2CanonOffline
-testJ1Contents
-testK1Search
-testF2Live
-testM1Audit
+testS1Shares
+testG3CanonSwipe
+testP1ExperimentsOpen
+testW1Widget
+testM2AuditRest

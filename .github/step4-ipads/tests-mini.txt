@@ -1,8 +1,8 @@
 test00FullScreen
 testC1HumanOrMachine
-testD1NetFail
-testE4CounterReload
 testD2Offline
-testB1Viewer
-testN1Lists
-testL1Settings
+testJ1Contents
+testR1Landings
+testS1Shares
+testK1Search
+testA3Ax5Settings

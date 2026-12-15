@@ -273,6 +273,20 @@ final class Step4IpadsTests: Step4IpadsBase {
     // MARK: C NT-experiments: Human or Machine? and The Grammar Trap played to their end, with B-23, B-14,
     // R2-B-01 (the essay line and the end link), R2-B-05 (Share)
 
+    /// OCR items of the current screen: frame in points and text.
+    func ocrItems() -> [(CGRect, String)] {
+        let lines = ocrLines(XCUIScreen.main.screenshot().image).dropFirst()
+        var out: [(CGRect, String)] = []
+        for l in lines {
+            let parts = l.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: true)
+            guard parts.count == 3 else { continue }
+            let xy = parts[0].split(separator: ","), wh = parts[1].split(separator: "x")
+            guard xy.count == 2, wh.count == 2, let x = Double(xy[0]), let y = Double(xy[1]), let w = Double(wh[0]), let h = Double(wh[1]) else { continue }
+            out.append((CGRect(x: x, y: y, width: w, height: h), String(parts[2]).trimmingCharacters(in: .whitespaces)))
+        }
+        return out
+    }
+
     func tally() -> String {
         let t = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'chosen'")).firstMatch
         return t.exists ? t.label : "no tally"
@@ -284,25 +298,35 @@ final class Step4IpadsTests: Step4IpadsBase {
         look("hm-open-3s")
         topButtons("hm-bar")
         var log: [String] = []
-        let humans = app.buttons.matching(NSPredicate(format: "label == 'Human'"))
-        let machines = app.buttons.matching(NSPredicate(format: "label == 'Machine'"))
-        log.append("Human buttons: \(humans.count), Machine buttons: \(machines.count) (in the web view: \(webButtons(NSPredicate(format: "label == 'Human'")).count)); \(tally())")
-        for i in 0..<10 {
-            let q = (i % 3 == 0) ? machines : humans
-            guard i < q.count else { log.append("\(i + 1): no button"); continue }
-            let b = q.element(boundBy: i)
-            if scrollIntoView(b, steps: 8) {
-                tapCenter(b); usleep(700_000)
-                log.append("\(i + 1): \(i % 3 == 0 ? "Machine" : "Human") at \(b.frame) -> \(tally())")
-                if i == 0 { look("hm-answer-1", map: false) }
-            } else { log.append("\(i + 1): not scrolled into view") }
+        var tapped = 0
+        for screen in 0..<14 {
+            let items = ocrItems()
+            let tally = items.first { $0.1.contains("of 10 chosen") }?.1 ?? "-"
+            let answers = items.filter { ($0.1 == "Human" || $0.1 == "Machine") && $0.0.midY > 120 && $0.0.midY < app.windows.firstMatch.frame.height - 110 }
+            let mid = app.windows.firstMatch.frame.width / 2
+            for a in answers {
+                let left = a.0.midX < mid
+                let want = left ? "Human" : "Machine"
+                guard a.1 == want else { continue }
+                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: a.0.midX, dy: a.0.midY)).tap()
+                tapped += 1
+                usleep(400_000)
+            }
+            log.append("screen \(screen): tally before '\(tally)', answers seen \(answers.count), taps so far \(tapped)")
+            if tally.hasPrefix("10 of 10") || (answers.isEmpty && screen > 3) { break }
+            let w = app.windows.firstMatch
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)), withVelocity: .slow, thenHoldForDuration: 0.4)
+            sleep(1)
         }
+        let after = ocrItems()
+        log.append("after: " + after.filter { $0.1.contains("chosen") || $0.1.hasPrefix("Reveal") }.map { "\($0.0) \($0.1)" }.joined(separator: "; "))
         note("hm-answers", log.joined(separator: "\n"))
-        let reveal = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Reveal'")).firstMatch
-        if scrollIntoView(reveal, steps: 8) { note("hm-reveal", "'\(reveal.label)'"); tapCenter(reveal); sleep(2) }
+        look("hm-before-reveal")
+        if let r = after.first(where: { $0.1.hasPrefix("Reveal") }) {
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: r.0.midX, dy: r.0.midY)).tap(); sleep(2)
+        }
         look("hm-after-reveal")
-        let score = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Your score'")).firstMatch
-        note("hm-score", score.exists ? score.label : "no score text")
+        for _ in 0..<3 { web.swipeUp(velocity: .slow); sleep(1); look("hm-after-reveal-down", map: false) }
         let end = pageLink("back to the essay")
         swipeTo(end, max: 25)
         look("hm-end", map: false)
@@ -890,5 +914,131 @@ final class Step4IpadsTests: Step4IpadsBase {
         rotate(.portrait)
         goTab("Experiments"); sleep(1)
         if findAndTap("The Mirror Search", swipes: 4) { sleep(5); look("mirror-P"); if has("Close") { closeCover() } }
+    }
+
+    // MARK: S share sheets timed by what the screen shows (B-05, R2-C-07, R2-B-05, R2-B-02, R2-C-08)
+
+    func shareTimed(_ tag: String, _ button: XCUIElement) {
+        guard button.exists && button.isHittable else { note("\(tag)-no-share", "no Share button"); return }
+        let start = Date()
+        button.tap()
+        for t in [0.5, 1.0, 2.0, 3.0, 6.0] {
+            let d = t - Date().timeIntervalSince(start)
+            if d > 0 { usleep(useconds_t(d * 1_000_000)) }
+            look(String(format: "%@-share-%.1fs", tag, Date().timeIntervalSince(start)), map: t == 1.0 || t == 6.0)
+        }
+        dismissPopover(); sleep(1)
+    }
+
+    func testS1Shares() {
+        launch()
+        if openFromLatestTop("Your Order Is on the Truck") {
+            waitShown(); sleep(2)
+            shareTimed("truck", app.buttons["Share"].firstMatch)
+            back()
+        }
+        if openFromLatestTop("Artificial Minds and the Law") {
+            waitShown(); sleep(2)
+            shareTimed("law", app.buttons["Share"].firstMatch)
+            back()
+        }
+        if openExperiment("Human or Machine", tag: "hm", times: [3.0]) {
+            sleep(2)
+            shareTimed("hm", app.buttons["Share"].firstMatch)
+            if has("Close") { closeCover() }
+        }
+        goTab("Gallery"); sleep(2)
+        let today = app.buttons["gallery-today"].firstMatch
+        if today.exists {
+            today.tap(); sleep(3)
+            let more = app.buttons["More"].firstMatch
+            if more.exists && more.isHittable {
+                more.tap(); sleep(1); look("viewer-more", map: false)
+                shareTimed("viewer", app.buttons["Share"].firstMatch)
+            }
+            closeViewer()
+        }
+    }
+
+    // MARK: W the widget as the app draws it (R2-C-12, in-app preview only)
+
+    func testW1Widget() {
+        launch(["-uiTestingWidgets"], wait: false)
+        sleep(6)
+        look("widget")
+        let b = app.staticTexts["widget-bundle-only"].firstMatch
+        note("widget-bundle-only", b.exists ? b.label : "no label")
+    }
+
+    // MARK: R reader landings: the Feel essay from Latest (C-19, R2-a-09), the law essay's end link (R2-a-11, R2-a-07)
+
+    func testR1Landings() {
+        launch()
+        for i in 1...3 {
+            guard openFromLatestTop("Can Artificial Minds Feel") else { break }
+            let start = Date()
+            for t in [0.8, 1.5, 3.5, 6.0] {
+                let d = t - Date().timeIntervalSince(start)
+                if d > 0 { usleep(useconds_t(d * 1_000_000)) }
+                look(String(format: "feel-%d-%.1fs", i, Date().timeIntervalSince(start)), ocr: t >= 3.5, map: true)
+            }
+            note("feel-\(i)-trace", String(traceText().suffix(500)))
+            back()
+        }
+        guard openFromLatestTop("Artificial Minds and the Law") else { return }
+        waitShown()
+        jump("Conclusion", probe: "Legal person", tag: "law-conclusion", times: [1.0])
+        if contentsIsOpen("Legal person") && !isPro { tapContents() }
+        let link = pageLink("Search Me")
+        var k = 0
+        while !onScreen(link) && k < 14 { web.swipeUp(velocity: .slow); k += 1 }
+        look("law-end-link", map: false)
+        if onScreen(link) {
+            let lab = link.label
+            let start = Date()
+            tapCenter(link)
+            var shownAt = -1.0
+            for t in [1.0, 3.0, 8.0, 15.0, 25.0] {
+                let d = t - Date().timeIntervalSince(start)
+                if d > 0 { usleep(useconds_t(d * 1_000_000)) }
+                if shownAt < 0 && traceText().contains("Can Artificial Minds Feel") && traceShown.exists { shownAt = Date().timeIntervalSince(start) }
+                look(String(format: "law-to-feel-%.1fs", Date().timeIntervalSince(start)), ocr: true, map: t <= 3.0)
+            }
+            note("law-to-feel", "tapped '\(lab)'; shown seen at \(shownAt) s\n" + String(traceText().suffix(900)))
+        } else { note("law-end-link", "no Search Me link on screen") }
+    }
+
+    // MARK: A3 AX5 Settings (R2-a-10) and search at AX5 count (A29)
+
+    func testA3Ax5Settings() {
+        launch(["-UIPreferredContentSizeCategoryName", ax5])
+        let settings = app.buttons["Settings"].firstMatch
+        if settings.waitForExistence(timeout: 5) && settings.isHittable {
+            settings.tap(); sleep(2); look("ax5-settings", map: false)
+            for i in 1...3 { app.swipeUp(); sleep(1); look("ax5-settings-\(i)", map: false) }
+        } else { note("ax5-settings", "Settings not reachable") }
+    }
+
+    // MARK: G3 the canon pop-up and an edge swipe; M2 the audit of the other screens
+
+    func testG3CanonSwipe() {
+        launch()
+        guard openFromLatestTop("The AI-Future Canon") else { return }
+        waitShown()
+        if openBook("Exhalation", "sw") {
+            let w = app.windows.firstMatch
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.003, dy: 0.5)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)))
+            sleep(2); modalState("sw-edge-swipe"); look("sw-edge-swipe", map: false)
+        }
+    }
+
+    func testM2AuditRest() {
+        launch()
+        goTab("Gallery"); sleep(2); audit("gallery")
+        let today = app.buttons["gallery-today"].firstMatch
+        if today.exists { today.tap(); sleep(3); audit("viewer"); closeViewer() }
+        app.buttons["Settings"].firstMatch.tap(); sleep(2); audit("settings"); if app.buttons["Done"].exists { app.buttons["Done"].firstMatch.tap(); sleep(1) }
+        app.buttons["Search"].firstMatch.tap(); sleep(2)
+        if app.textFields["search-field"].exists { app.textFields["search-field"].typeText("toddler"); sleep(2); audit("search") }
     }
 }
