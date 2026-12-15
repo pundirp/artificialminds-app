@@ -1477,6 +1477,16 @@
   @media (max-width:620px){
     figure.clip-paper{border-width:31px 28px 34px 28px;padding:.8rem .15rem 1rem}
   }
+  /* The sheet at a larger text size, 15 December 2026: from 1001px the sheet reaches past the text column
+     only as far as the screen has room, and its two columns of words stack when the sheet is narrower
+     than 46rem. Before, a larger text ran the sheet off the screen and squeezed the right column. At the
+     page's own text size nothing changes. */
+  .clip-sheetwrap{container:clipsheet / inline-size}
+  @media (min-width:1001px){
+    .section .col > .clip-sheetwrap{--clip-side:clamp(0px, (100vw - var(--sheet)) / 2 - 6px, 2.2rem);
+      margin-left:calc(-1 * (var(--margin-col) + var(--gutter) + var(--clip-side)));margin-right:calc(-1 * var(--clip-side))}
+  }
+  @container clipsheet (max-width:46rem){ .clip-paper .clip-panel{display:block;margin-top:1.1rem;padding-top:.95rem} }
 
   /* the whole page at full size, scrolled to the Navy column; the script opens it, and Escape, Close or a tap outside shuts it */
   .clip-box{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:3.6rem 16px 1.6rem;background:var(--clip-scrim)}
@@ -1627,10 +1637,9 @@ figure.mfig > .figbox{border-radius:13px}
   /* every name takes one line here, so no room is kept for a second */
   #fig-family .nm{min-height:0}
 }
-/* Figure 13: the space from the frame to the outer box is the same on all four sides (rule 8) */
-#fig-family > .figbox{padding:1rem}
-@media (max-width:1000px){#fig-family > .figbox{padding:.85rem}}
-@media (max-width:560px){#fig-family > .figbox{padding:.7rem}}
+/* Figure 13: no grey frame around the figure; the artificial intelligence box is the outermost box, as Figure 10
+   has no frame. Pundir, 15 December 2026. */
+#fig-family > .figbox{border:none;padding:0}
 @container (max-width: 519px){
   /* Figure 13 on a phone: the number and the name start level, and the two sit in the middle of the card's height */
   #fig-family .kind{grid-template-rows:1fr auto 1fr;grid-template-areas:"tile . ." "tile num txt" "tile . .";column-gap:.6rem}
@@ -1645,6 +1654,23 @@ figure.mfig > .figbox{border-radius:13px}
   #fig-family .pic{padding:.25rem .3rem}
 }
 /* ===== Round 9 audit fixes end ===== */
+
+/* ===== Round 25: figure frames, Pundir, 15 December 2026 =====
+   Nine figures lose the thin grey frame and its padding, as Figures 10 and 13 did: 1, 2, 3, 4, 5, 9, 11, 12 and 14.
+   Each drawing has its own boxes or lines, so its edges are plain, and it takes the frame's padding as width.
+   The train question keeps its frame, since it has no number and no caption.
+   On wide screens every figure caption is centred under its figure, at the width of the text. Pundir chose this on
+   15 December 2026, over a caption under the text column, which sat off centre.
+   Figure 14: the two top headings sit just above their own drawings, and the empty band above them goes.
+   Figure 11: the three single boxes take the full width of the figure, so their edges line up with the engines box. */
+#fig-tokens > .figbox, #fig-brain-model > .figbox, #fig-loop-door > .figbox, #fig-pretrain-loop > .figbox,
+#fig-loss-curve > .figbox, #fig-pipeline > .figbox, #fig-engines > .figbox, #fig-paths > .figbox,
+#fig-alphafold > .figbox{border:none;padding:0}
+@media (min-width:1001px){
+  .section .col > figure.mfig > figcaption{margin-left:auto;margin-right:auto;max-width:var(--measure)}
+}
+.fig-engines .main{width:100%}
+/* ===== end of round 25 ===== */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
@@ -1951,7 +1977,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
           </div>
       <div class="hero-text">
         <h1>A Talking Machine of <span class="amp">Your Own</span></h1>
-        <p class="byline">Is it like your brain? That, and five more plain questions about the machines that talk. Why would somebody give away one that cost $100&nbsp;million to make? And how do you run it on your own laptop?</p>
+        <p class="byline">Is it like your brain? That, and five more plain questions about the machines that talk. Why would a company give away an AI that cost $100&nbsp;million to make? And how do you run it on your own laptop?</p>
       </div>
     </div>
   </header>
@@ -2886,10 +2912,10 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
           <figure class="fig mfig fig-alphafold" id="fig-alphafold">
       <div class="figbox">
       <div class="fig-body">
-            <svg class="wide" viewBox="0 0 660 256" role="img" aria-label="AlphaFold: a chain of beads in shades of grey, the amino acids, goes into the AlphaFold model. It predicts the folded shape, a ribbon of helices and a sheet, and each bead sits at the matching spot on it. The answer key, 170,000 shapes solved in labs, feeds back into AlphaFold so its guess can be compared with a known answer.">
+            <svg class="wide" viewBox="0 16 660 240" role="img" aria-label="AlphaFold: a chain of beads in shades of grey, the amino acids, goes into the AlphaFold model. It predicts the folded shape, a ribbon of helices and a sheet, and each bead sits at the matching spot on it. The answer key, 170,000 shapes solved in labs, feeds back into AlphaFold so its guess can be compared with a known answer.">
           <defs><marker id="fig-alphafold-arrowhead-wide" viewBox="0 0 7 6" refX="5" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah" d="M0 0L7 3L0 6L2 3Z"/></marker></defs>
-          <text class="gt" x="98" y="16" text-anchor="middle">a chain of beads</text>
-          <text class="gt" x="552" y="16" text-anchor="middle">the folded shape</text>
+          <text class="gt" x="98" y="91" text-anchor="middle">a chain of beads</text>
+          <text class="gt" x="552" y="32" text-anchor="middle">the folded shape</text>
           <use href="#own-chain" x="3.50" y="100.00" width="185.01" height="24.00"/>
           <line class="flow" x1="196" y1="112" x2="238" y2="112" marker-end="url(#fig-alphafold-arrowhead-wide)"/><circle class="joint" cx="196" cy="112" r="2.5"/>
           <rect class="afbox" x="240.5" y="82.5" width="149" height="59" rx="6"/><path class="afhi" d="M246 83.5H384"/><text class="boxlab af" x="315" y="116.5" text-anchor="middle">AlphaFold</text>
@@ -2991,7 +3017,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 
   <footer class="leaf">
     <div class="col">
-      <p class="home-link endlink"><a href="../index.html"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds, the main site</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=A%20Talking%20Machine%20of%20Your%20Own&amp;body=Is%20it%20like%20your%20brain%3F%20That%2C%20and%20five%20more%20plain%20questions%20about%20the%20machines%20that%20talk.%20Why%20would%20somebody%20give%20away%20one%20that%20cost%20%24100%20million%20to%20make%3F%20And%20how%20do%20you%20run%20it%20on%20your%20own%20laptop%3F%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fartificial-mind-of-your-own%2Fa-talking-machine-of-your-own.html">Email this article</a></span><!-- site-menu end --></p>
+      <p class="home-link endlink"><a href="../index.html"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds, the main site</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=A%20Talking%20Machine%20of%20Your%20Own&amp;body=Is%20it%20like%20your%20brain%3F%20That%2C%20and%20five%20more%20plain%20questions%20about%20the%20machines%20that%20talk.%20Why%20would%20a%20company%20give%20away%20an%20AI%20that%20cost%20%24100%20million%20to%20make%3F%20And%20how%20do%20you%20run%20it%20on%20your%20own%20laptop%3F%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fartificial-mind-of-your-own%2Fa-talking-machine-of-your-own.html">Email this article</a></span><!-- site-menu end --></p>
     </div>
   </footer>
 
@@ -3264,7 +3290,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 <p class="sp-what"><span class="sp-brain"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>A Talking Machine of Your Own</cite><span class="sp-host">artificial-minds.org</span></span></p>
 <ul class="sp-list">
 <li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
-<li><a class="sp-row" href="mailto:?subject=A%20Talking%20Machine%20of%20Your%20Own&amp;body=Is%20it%20like%20your%20brain%3F%20That%2C%20and%20five%20more%20plain%20questions%20about%20the%20machines%20that%20talk.%20Why%20would%20somebody%20give%20away%20one%20that%20cost%20%24100%20million%20to%20make%3F%20And%20how%20do%20you%20run%20it%20on%20your%20own%20laptop%3F%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fartificial-mind-of-your-own%2Fa-talking-machine-of-your-own.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
+<li><a class="sp-row" href="mailto:?subject=A%20Talking%20Machine%20of%20Your%20Own&amp;body=Is%20it%20like%20your%20brain%3F%20That%2C%20and%20five%20more%20plain%20questions%20about%20the%20machines%20that%20talk.%20Why%20would%20a%20company%20give%20away%20an%20AI%20that%20cost%20%24100%20million%20to%20make%3F%20And%20how%20do%20you%20run%20it%20on%20your%20own%20laptop%3F%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fartificial-mind-of-your-own%2Fa-talking-machine-of-your-own.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
 <li><a class="sp-row" href="https://wa.me/?text=A%20Talking%20Machine%20of%20Your%20Own%20https%3A%2F%2Fartificial-minds.org%2Fartificial-mind-of-your-own%2Fa-talking-machine-of-your-own.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-whatsapp.png" srcset="../img/icons/24/am-whatsapp.png 24w, ../img/icons/32/am-whatsapp.png 32w, ../img/icons/48/am-whatsapp.png 48w, ../img/icons/64/am-whatsapp.png 64w, ../img/icons/128/am-whatsapp.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">WhatsApp</span></a></li>
 <li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2Fartificial-mind-of-your-own%2Fa-talking-machine-of-your-own.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">LinkedIn</span></a></li>
 <li><a class="sp-row" href="https://x.com/intent/tweet?text=A%20Talking%20Machine%20of%20Your%20Own&amp;url=https%3A%2F%2Fartificial-minds.org%2Fartificial-mind-of-your-own%2Fa-talking-machine-of-your-own.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-x.png" srcset="../img/icons/24/am-x.png 24w, ../img/icons/32/am-x.png 32w, ../img/icons/48/am-x.png 48w, ../img/icons/64/am-x.png 64w, ../img/icons/128/am-x.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">X</span></a></li>
