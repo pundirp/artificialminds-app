@@ -75,6 +75,19 @@ final class AppModel {
         readerTrace.append((traceZero == .distantPast ? "" : "[\(Int(Date().timeIntervalSince(traceZero) * 1000)) ms] ") + line)
         if readerTrace.count > 60 { readerTrace.removeFirst(readerTrace.count - 60) }
     }
+    /// A dry run of the visit counter (AppVisitCounter): every count a page asked to send, read back from its address
+    /// and dropped, oldest first. Kept apart from the trace, which keeps only its last 60 lines.
+    private(set) var countTrace: [String] = []
+    /// How often the scheme handler served the app's copy of count.js (traced runs only).
+    private(set) var counterScriptServed = 0
+    func noteCount(_ line: String) {
+        countTrace.append(line)
+        trace(line)
+    }
+    func noteCounterScriptServed() { counterScriptServed += 1 }
+    /// Traced runs only: WebKit compiled the rule list of each counter mode, or did not (SiteWebView.checkRuleLists).
+    private(set) var ruleCheck: [String] = []
+    func noteRuleCheck(_ line: String) { ruleCheck.append(line) }
     /// A reader or experiment was asked for (the tap): the trace's clock starts again.
     func traceOpen(_ what: String) {
         guard Self.tracing else { return }

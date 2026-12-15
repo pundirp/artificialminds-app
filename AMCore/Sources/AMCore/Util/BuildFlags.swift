@@ -12,6 +12,10 @@ public struct BuildFlags: Sendable, Equatable {
     public enum Flag: String, CaseIterable, Sendable {
         /// The page's visit counter counts the visit. Off in test builds.
         case countVisits
+        /// With countVisits on, the count is built in full and then dropped before it leaves the app: the app's trace
+        /// gets it, the counter never does (VisitCounter.Mode.dryRun). On in test builds, so a UI test that turns
+        /// counting on with `-flag.countVisits YES` sends no visit to the live counter. Off in real builds.
+        case countVisitsDryRun
 
         /// The environment variable's name: AM_FLAG_COUNT_VISITS.
         public var environmentName: String {
@@ -51,6 +55,7 @@ public struct BuildFlags: Sendable, Equatable {
     public static func defaultValue(_ flag: Flag, isTestBuild: Bool) -> Bool {
         switch flag {
         case .countVisits: return !isTestBuild
+        case .countVisitsDryRun: return isTestBuild
         }
     }
 

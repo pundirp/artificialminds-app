@@ -67,10 +67,11 @@ struct SettingsView: View {
                     case .safari:
                         // Owner's decision (NOTES, sitting 7): the About page's form, in Safari. With the test flag's
                         // countVisits off (simulator builds), Safari is not opened: its visit to the live page would be
-                        // counted (Pundir, 14 December 2026); the address goes to the trace for the UI tests.
+                        // counted (Pundir, 14 December 2026); the address goes to the trace for the UI tests. A dry run
+                        // (countVisits on in a test build) does not open it either: Safari's count cannot be dropped.
                         Button {
-                            if AppBuildFlags.current.isOn(.countVisits) { openURL(Provisional.messageFormURL) }
-                            else { model.trace("send a message: not opened, countVisits off: \(Provisional.messageFormURL.absoluteString)") }
+                            if AppVisitCounter.mode == .on { openURL(Provisional.messageFormURL) }
+                            else { model.trace("send a message: not opened, counter \(AppVisitCounter.mode.rawValue): \(Provisional.messageFormURL.absoluteString)") }
                         } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
                             .buttonStyle(.plain)
                             .accessibilityHint("Opens in Safari")

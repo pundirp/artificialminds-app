@@ -77,6 +77,7 @@ struct SiteWebView: UIViewRepresentable {
     /// Makes the spare web views (after the index is in, so the scheme handler knows the pages' hashes).
     @MainActor static func prewarm(model: AppModel) {
         warmModel = model
+        if AppModel.tracing { checkRuleLists(model: model) }
         withBlockList { _ in
             for bridge in [true, false] where spare[bridge] == nil { spare[bridge] = makeWarm(model: model) }
         }
@@ -86,8 +87,12 @@ struct SiteWebView: UIViewRepresentable {
         guard let fetcher = model.fetcher, let rules = compiled else { return nil }
         let config = WKWebViewConfiguration()
         config.websiteDataStore = dataStore
-        let handler = SiteSchemeHandler(fetcher: fetcher, index: { [weak model] in model?.index })
-        if AppModel.tracing { handler.log = { [weak model] in model?.trace($0) } }
+        let handler = SiteSchemeHandler(fetcher: fetcher, index: { [weak model] in model?.index },
+                                        counterMode: AppVisitCounter.mode, counterScript: AppVisitCounter.script)
+        if AppModel.tracing {
+            handler.log = { [weak model] in model?.trace($0) }
+            handler.onCounterScript = { [weak model] in model?.noteCounterScriptServed() }
+        }
         config.setURLSchemeHandler(handler, forURLScheme: SiteURL.scheme)
         config.allowsInlineMediaPlayback = true
         config.dataDetectorTypes = []
@@ -133,8 +138,12 @@ struct SiteWebView: UIViewRepresentable {
         controller.removeAllUserScripts()
         controller.removeAllScriptMessageHandlers()
         // Every page, essay or experiment: the app's name as the visit's source for the page's counter, in the page's own
-        // world (the owner's task of 14 December 2026; AppVisitLabel).
-        controller.addUserScript(AppVisitLabel.userScript)
+        // world (the owner's task of 14 December 2026; AppVisitLabel), and in a dry run the hook that drops the count
+        // (AppVisitCounter).
+        for script in AppVisitCounter.userScripts { controller.addUserScript(script) }
+        if AppVisitCounter.mode == .dryRun {
+            controller.add(coordinator, contentWorld: .page, name: VisitCounter.dryRunHandlerName)
+        }
         if bridge {
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
@@ -282,27 +291,34 @@ struct SiteWebView: UIViewRepresentable {
         spare[bridge] = web
     }
 
-    /// Every host but the site is blocked, so the visit counter and any outside script never run in
-    /// the app (technical design, sections 3 and 14). https on the site stays allowed for absolute
-    /// addresses a page may hold (they load from the network, not the store; see NOTES, O1).
-    static let blockRules = """
-    [{"trigger":{"url-filter":".*"},"action":{"type":"block"}},
-     {"trigger":{"url-filter":"^amsite://artificial-minds\\\\.org/"},"action":{"type":"ignore-previous-rules"}},
-     {"trigger":{"url-filter":"^https://artificial-minds\\\\.org/"},"action":{"type":"ignore-previous-rules"}},
-     {"trigger":{"url-filter":"^https://www\\\\.artificial-minds\\\\.org/"},"action":{"type":"ignore-previous-rules"}},
-     {"trigger":{"url-filter":"^about:"},"action":{"type":"ignore-previous-rules"}},
-     {"trigger":{"url-filter":"^data:"},"action":{"type":"ignore-previous-rules"}},
-     {"trigger":{"url-filter":"^blob:"},"action":{"type":"ignore-previous-rules"}}]
-    """
+    /// Every host but the site is blocked, so no outside script runs in the app (technical design, sections 3 and 14).
+    /// https on the site stays allowed for absolute addresses a page may hold (they load from the network, not the
+    /// store; see NOTES, O1). The visit counter adds at most two exact addresses, by mode (AMCore's VisitCounter): the
+    /// script `amsite://gc.zgo.at/count.js`, which the scheme handler serves from the app's copy, and on real devices
+    /// the count `https://artificialminds.goatcounter.com/count?...`.
+    @MainActor static var blockRules: String { VisitCounter.contentRules(AppVisitCounter.mode) }
     @MainActor static var compiled: WKContentRuleList?
 
     @MainActor static func withBlockList(_ then: @escaping @MainActor (WKContentRuleList?) -> Void) {
         if let compiled { then(compiled); return }
-        WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "am-site-only", encodedContentRuleList: blockRules) { list, error in
+        WKContentRuleListStore.default().compileContentRuleList(forIdentifier: VisitCounter.ruleListIdentifier(AppVisitCounter.mode), encodedContentRuleList: blockRules) { list, error in
             // UNCHECKED: the completion runs on the main thread (WebKit documents it so); asserted here.
             MainActor.assumeIsolated {
                 compiled = list
                 then(list)
+            }
+        }
+    }
+
+    /// Traced runs only: WebKit compiles the rule list of every mode, so a simulator run proves that the list a real
+    /// device compiles (mode "on") is valid, though the simulator itself uses another. Each under its own name.
+    @MainActor static func checkRuleLists(model: AppModel) {
+        for mode in [VisitCounter.Mode.off, .dryRun, .on] {
+            WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "am-check-" + mode.rawValue,
+                                                                    encodedContentRuleList: VisitCounter.contentRules(mode)) { list, error in
+                MainActor.assumeIsolated {
+                    model.noteRuleCheck(mode.rawValue + (list != nil ? " ok" : " failed: \(error.map { "\($0)" } ?? "?")"))
+                }
             }
         }
     }
@@ -339,6 +355,14 @@ struct SiteWebView: UIViewRepresentable {
 
         // MARK: Messages from reader.js; anything unknown or malformed is ignored.
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+            // A dry run's count, handed over by the page's hook and dropped: one line in the app's count trace.
+            if message.name == VisitCounter.dryRunHandlerName {
+                guard AppVisitCounter.mode == .dryRun, message.frameInfo.isMainFrame, let s = message.body as? String else { return }
+                let page = message.frameInfo.request.url.map { SiteURL.relativePath($0) } ?? "?"
+                let line = URL(string: s).flatMap(VisitCounter.count(from:))?.line ?? "not a count request: \(s.prefix(200))"
+                parent.model.noteCount("count dropped (dry run) from /\(page): \(line)")
+                return
+            }
             guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any],
                   body["v"] as? Int == 1, let type = body["type"] as? String else { return }
             if type != "place" && type != "layout" { parent.model.trace("bridge \(type)") }
@@ -543,7 +567,7 @@ struct SiteWebView: UIViewRepresentable {
             reloads = 0   // counted per crash in a row, not for the web view's whole life (review R-01)
             if AppModel.tracing {
                 let model = parent.model
-                let probe = "[location.href, document.readyState, document.body ? document.body.innerText.length : -1, document.documentElement.outerHTML.length, document.body ? getComputedStyle(document.body).opacity + '/' + getComputedStyle(document.body).visibility : '-', innerWidth + 'x' + innerHeight, 'no_onload: ' + !!(window.goatcounter && window.goatcounter.no_onload), 'referrer: ' + ((window.goatcounter && window.goatcounter.referrer) || '-')].join(' | ')"
+                let probe = "[location.href, document.readyState, document.body ? document.body.innerText.length : -1, document.documentElement.outerHTML.length, document.body ? getComputedStyle(document.body).opacity + '/' + getComputedStyle(document.body).visibility : '-', innerWidth + 'x' + innerHeight, 'no_onload: ' + !!(window.goatcounter && window.goatcounter.no_onload), 'counter: ' + typeof (window.goatcounter && window.goatcounter.count), 'referrer: ' + ((window.goatcounter && window.goatcounter.referrer) || '-')].join(' | ')"
                 webView.evaluateJavaScript(probe, in: nil, in: .page) { result in
                     let line: String
                     switch result {

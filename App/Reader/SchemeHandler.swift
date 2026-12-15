@@ -2,7 +2,9 @@ import WebKit
 import AMCore
 
 /// Serves `amsite://artificial-minds.org/...` from the device's store, fetching only what is
-/// missing (technical design, section 3). Offline and online are one path.
+/// missing (technical design, section 3). Offline and online are one path. One other address is answered: the page's
+/// visit counter script, `amsite://gc.zgo.at/count.js`, from the app's own copy, when the counter's mode runs it
+/// (AMCore's VisitCounter). Every other host is refused.
 final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
     let fetcher: Fetcher
     /// The index as it is now, read on every request: the warm web views live as long as the app, and the hashes copied
@@ -14,21 +16,48 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
     private var running: [ObjectIdentifier: Task<Void, Never>] = [:]
     /// UI tests only: one line per answer (see AppModel.trace).
     var log: (@MainActor (String) -> Void)?
+    /// UI tests only: the app's copy of count.js was served.
+    var onCounterScript: (@MainActor () -> Void)?
 
-    init(fetcher: Fetcher, index: @escaping @MainActor () -> ContentIndex?) {
+    let counterMode: VisitCounter.Mode
+    /// The app's copy of count.js (checked against its hash), nil when the mode does not run it.
+    let counterScript: Data?
+
+    init(fetcher: Fetcher, index: @escaping @MainActor () -> ContentIndex?, counterMode: VisitCounter.Mode = .off, counterScript: Data? = nil) {
         self.fetcher = fetcher
         self.currentIndex = index
+        self.counterMode = counterMode
+        self.counterScript = counterScript
     }
 
     func webView(_ webView: WKWebView, start task: any WKURLSchemeTask) {
+        // WebKit asks on the main thread.
+        let log = self.log
+        if let url = task.request.url, VisitCounter.servesScript(url, mode: counterMode) {
+            guard let data = counterScript else {
+                MainActor.assumeIsolated { log?("refused count.js: the app's copy is missing or does not match its hash") }
+                task.didFailWithError(URLError(.resourceUnavailable)); return
+            }
+            let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [
+                "Content-Type": "text/javascript; charset=utf-8",
+                "Content-Length": String(data.count),
+                "Cache-Control": "no-store",
+            ])!
+            let served = onCounterScript
+            MainActor.assumeIsolated { log?("served count.js \(data.count) bytes from the app's copy"); served?() }
+            task.didReceive(response)
+            task.didReceive(data)
+            task.didFinish()
+            return
+        }
         guard let url = task.request.url, let web = SiteURL.toWeb(url) else {
+            let what = task.request.url.map { "\($0.scheme ?? "")://\($0.host ?? "")\($0.path)" } ?? "no address"
+            MainActor.assumeIsolated { log?("refused \(what)") }
             task.didFailWithError(URLError(.unsupportedURL)); return
         }
         let id = ObjectIdentifier(task)
-        // WebKit asks on the main thread.
         let expected = MainActor.assumeIsolated { hashes.expected(for: web, in: currentIndex()) }
         let fetcher = self.fetcher
-        let log = self.log
         // UNCHECKED: WKURLSchemeTask is not Sendable; it is only touched on the main actor below.
         nonisolated(unsafe) let unsafeTask = task
         let asked = Date()
