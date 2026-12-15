@@ -47,15 +47,18 @@ final class OfflineTests: XCTestCase {
         var quiet = 0
         #if targetEnvironment(macCatalyst)
         // On the Mac the progress line was not found and the test ended 10 seconds into keeping (run 49393092839:
-        // the essay then needed a connection). Keeping has ended when both rows offer Remove.
-        let removes = app.buttons.matching(NSPredicate(format: "label == 'Remove'"))
-        let keeps = app.buttons.matching(NSPredicate(format: "label == 'Keep'"))
-        for second in 0..<360 {
-            if removes.count >= 2 { break }
-            if second % 30 == 0 { print("AM-KEEP \(second) s: Remove \(removes.count), Keep \(keeps.count), progress \(progress.exists)") }
+        // the essay then needed a connection). Remove shows as soon as keeping starts (run 49414608656), so the end
+        // is both rows reading "Kept on this device" and no "Keeping" line.
+        let keptRows = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Kept on this device'"))
+        let keepingRows = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Keeping'"))
+        for second in 0..<380 {
+            if keptRows.count >= 2 && keepingRows.count == 0 { break }
+            if second % 30 == 0 {
+                print("AM-KEEP \(second) s: kept rows \(keptRows.count), keeping \(keepingRows.firstMatch.exists ? keepingRows.firstMatch.label : "none")")
+            }
             sleep(1)
         }
-        print("AM-KEEP ended: Remove \(removes.count), Keep \(keeps.count)")
+        print("AM-KEEP ended: kept rows \(keptRows.count), keeping rows \(keepingRows.count)")
         #else
         for _ in 0..<360 {
             quiet = progress.exists ? 0 : quiet + 1
