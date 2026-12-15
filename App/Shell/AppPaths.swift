@@ -15,10 +15,24 @@ enum AppPaths {
 
     static var container: URL {
         if firstLaunch || freshFolder { return firstLaunchFolder }
-        if let u = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) { return u }
+        if let u = groupFolder { return u }
         // Not signed with the group (a unit test host, an unsigned simulator build): the app's own folder.
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
     }
+
+    /// The App Group's folder, when the app may write in it. On the Mac the system names the group's folder even for
+    /// a build not signed with the group, and the sandbox then refuses every write there: CI's ad hoc test build
+    /// kept nothing, and every kept essay asked for a connection (run 49425760922). There the folder counts only
+    /// once a folder can be made in it.
+    private static let groupFolder: URL? = {
+        guard let u = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) else { return nil }
+        #if targetEnvironment(macCatalyst)
+        let probe = u.appendingPathComponent("Library/Application Support", isDirectory: true)
+        guard (try? FileManager.default.createDirectory(at: probe, withIntermediateDirectories: true)) != nil,
+              FileManager.default.isWritableFile(atPath: probe.path) else { return nil }
+        #endif
+        return u
+    }()
 
     static var support: URL { container.appendingPathComponent("Library/Application Support/ArtificialMinds", isDirectory: true) }
     static var store: URL { support.appendingPathComponent("store", isDirectory: true) }
