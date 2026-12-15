@@ -1,0 +1,389 @@
+# NEW-fig9 on the iPhone Duo cover, default size and largest
+# Run 49477857317, job 152313741361, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test05Fig9-001-fig9-default-fig9.txt
+found: true
+take: (16.0, 388.0, 304.0, 25.0)
+caption: Figure 9.Pre-training, the slow outer loop, adjusts the weights a little after e (16.0, 790.0, 334.0, 104.0)
+images in view: A pen drawing of two loops, one inside the other. The outer |(16.0, 426.0, 350.0, 351.0)
+window (0.0, 0.0, 466.0, 678.0)
+--- duo-test05Fig9-002-fig9-default-fig9-a-fig9-region.txt
+region 16,426 350x252 pt | paper rgb(252,252,252) | ink 10.8% | red 0.61% | mean luma 239 | ink box 25,459 to 357,677 pt
+|                        |
+|                        |
+|    -.  ----+-rr        |
+|  +###---++--+-r--+++--.|
+|  ++#++-         --++- -|
+|.-###++--.---------+-#+-|
+|- -+++----------------.-|
+|-     -++++++++++-.    -|
+|-     ....-.....-.     -|
+|-        -++-+-        .|
+|-        -++-++-   -+  -|
+|-    --------.-  r-#-  .|
+|-   +++ .----.- --#+   -|
+|-.  ++- -+-++---r++r   -|
+|-  -+--+-----..-rrr--  -|
+|- .++-----+-+- -rr-+-  -|
+|- +----.------.rRRRR-- -|
+--- duo-test05Fig9-002-fig9-default-fig9-a-fig9px.txt
+image frame (16.0, 426.0, 350.0, 351.0) window (0.0, 0.0, 466.0, 678.0) | wider than window: false | left edge 16.0 right edge 366.0 | aspect 0.9971509971509972
+alt: A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next wor
+region 16,426 350x252 pt | paper rgb(252,252,252) | ink 10.8% | red 0.61% | mean luma 239 | ink box 25,459 to 357,677 pt
+|                        |
+|                        |
+|    -.  ----+-rr        |
+|  +###---++--+-r--+++--.|
+|  ++#++-         --++- -|
+|.-###++--.---------+-#+-|
+|- -+++----------------.-|
+|-     -++++++++++-.    -|
+|-     ....-.....-.     -|
+|-        -++-+-        .|
+|-        -++-++-   -+  -|
+|-    --------.-  r-#-  .|
+|-   +++ .----.- --#+   -|
+|-.  ++- -+-++---r++r   -|
+|-  -+--+-----..-rrr--  -|
+|- .++-----+-+- -rr-+-  -|
+|- +----.------.rRRRR-- -|
+--- duo-test05Fig9-003-fig9-default-fig9-b-fig9-region.txt
+region 16,319 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.43% | mean luma 240 | ink box 25,337 to 357,635 pt
+|                        |
+|    -.  ----++rR        |
+|  +###----+----r--+++--.|
+|  ++#++-         --++- -|
+|.-###++------------+-#+-|
+|- .--+----------------.-|
+|-     -++++++++++-.    -|
+|-      .  .     .      -|
+|-        -++-+-        .|
+|-        -++-++-   -+  -|
+|-    --------.-  r-#-  .|
+|-   +++ .----.- --#+   -|
+|-.  ++- -+-++---r++r   -|
+|-  -+--+-----.--rrr+-  -|
+|- .++-----+-+- -rr-+-  -|
+|- -.+-- --+--. rRRRR-. -|
+|- ++++++++++++++++++++ .|
+|-  -#---++-+.----.-#-  .|
+|-  .+.--++++++++-. +.  .|
+|-   ..--+++#-......-   -|
+|-    .-------------    -|
+|-----------+------------|
+|           .            |
+|                        |
+--- duo-test05Fig9-003-fig9-default-fig9-b-fig9px.txt
+image frame (16.0, 319.109375, 350.0, 351.3515625) window (0.0, 0.0, 466.0, 678.0) | wider than window: false | left edge 16.0 right edge 366.0 | aspect 0.996153247504058
+alt: A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next wor
+region 16,319 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.43% | mean luma 240 | ink box 25,337 to 357,635 pt
+|                        |
+|    -.  ----++rR        |
+|  +###----+----r--+++--.|
+|  ++#++-         --++- -|
+|.-###++------------+-#+-|
+|- .--+----------------.-|
+|-     -++++++++++-.    -|
+|-      .  .     .      -|
+|-        -++-+-        .|
+|-        -++-++-   -+  -|
+|-    --------.-  r-#-  .|
+|-   +++ .----.- --#+   -|
+|-.  ++- -+-++---r++r   -|
+|-  -+--+-----.--rrr+-  -|
+|- .++-----+-+- -rr-+-  -|
+|- -.+-- --+--. rRRRR-. -|
+|- ++++++++++++++++++++ .|
+|-  -#---++-+.----.-#-  .|
+|-  .+.--++++++++-. +.  .|
+|-   ..--+++#-......-   -|
+|-    .-------------    -|
+|-----------+------------|
+|           .            |
+|                        |
+--- duo-test05Fig9-004-fig9-default-fig9-c-fig9-region.txt
+region 16,163 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.43% | mean luma 240 | ink box 25,181 to 357,479 pt
+|                        |
+|    -.  ----++rR        |
+|  +###----+----r--+++--.|
+|  ++#++-         --++- -|
+|.-###++------------+-#+-|
+|- .--+----------------.-|
+|-     -++++++++++-.    -|
+|-      .  .     .      -|
+|-        -++-+-        .|
+|-        -++-++-   -+  -|
+|-    --------.-  r-#-  .|
+|-   +++ .----.- --#+   -|
+|-.  ++- -+-++---r++r   -|
+|-  -+--+-----.--rrr+-  -|
+|- .++-----+-+- -rr-+-  -|
+|- -.+-- --+--. rRRRR-. -|
+|- ++++++++++++++++++++ .|
+|-  -#---++-+.----.-#-  .|
+|-  .+.--++++++++-. +.  .|
+|-   ..--+++#-......-   -|
+|-    .-------------    -|
+|-----------+------------|
+|           .            |
+|                        |
+--- duo-test05Fig9-004-fig9-default-fig9-c-fig9px.txt
+image frame (16.0, 163.109375, 350.0, 351.3515625) window (0.0, 0.0, 466.0, 678.0) | wider than window: false | left edge 16.0 right edge 366.0 | aspect 0.996153247504058
+alt: A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next wor
+region 16,163 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.43% | mean luma 240 | ink box 25,181 to 357,479 pt
+|                        |
+|    -.  ----++rR        |
+|  +###----+----r--+++--.|
+|  ++#++-         --++- -|
+|.-###++------------+-#+-|
+|- .--+----------------.-|
+|-     -++++++++++-.    -|
+|-      .  .     .      -|
+|-        -++-+-        .|
+|-        -++-++-   -+  -|
+|-    --------.-  r-#-  .|
+|-   +++ .----.- --#+   -|
+|-.  ++- -+-++---r++r   -|
+|-  -+--+-----.--rrr+-  -|
+|- .++-----+-+- -rr-+-  -|
+|- -.+-- --+--. rRRRR-. -|
+|- ++++++++++++++++++++ .|
+|-  -#---++-+.----.-#-  .|
+|-  .+.--++++++++-. +.  .|
+|-   ..--+++#-......-   -|
+|-    .-------------    -|
+|-----------+------------|
+|           .            |
+|                        |
+--- duo-test05Fig9-005-fig9-default-fig9-after-sideways-fig9-region.txt
+region 16,163 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.43% | mean luma 240 | ink box 25,181 to 357,479 pt
+|                        |
+|    -.  ----++rR        |
+|  +###----+----r--+++--.|
+|  ++#++-         --++- -|
+|.-###++------------+-#+-|
+|- .--+----------------.-|
+|-     -++++++++++-.    -|
+|-      .  .     .      -|
+|-        -++-+-        .|
+|-        -++-++-   -+  -|
+|-    --------.-  r-#-  .|
+|-   +++ .----.- --#+   -|
+|-.  ++- -+-++---r++r   -|
+|-  -+--+-----.--rrr+-  -|
+|- .++-----+-+- -rr-+-  -|
+|- -.+-- --+--. rRRRR-. -|
+|- ++++++++++++++++++++ .|
+|-  -#---++-+.----.-#-  .|
+|-  .+.--++++++++-. +.  .|
+|-   ..--+++#-......-   -|
+|-    .-------------    -|
+|-----------+------------|
+|           .            |
+|                        |
+--- duo-test05Fig9-005-fig9-default-fig9-after-sideways-fig9px.txt
+image frame (16.0, 163.109375, 350.0, 351.3515625) window (0.0, 0.0, 466.0, 678.0) | wider than window: false | left edge 16.0 right edge 366.0 | aspect 0.996153247504058
+alt: A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next wor
+region 16,163 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.43% | mean luma 240 | ink box 25,181 to 357,479 pt
+|                        |
+|    -.  ----++rR        |
+|  +###----+----r--+++--.|
+|  ++#++-         --++- -|
+|.-###++------------+-#+-|
+|- .--+----------------.-|
+|-     -++++++++++-.    -|
+|-      .  .     .      -|
+|-        -++-+-        .|
+|-        -++-++-   -+  -|
+|-    --------.-  r-#-  .|
+|-   +++ .----.- --#+   -|
+|-.  ++- -+-++---r++r   -|
+|-  -+--+-----.--rrr+-  -|
+|- .++-----+-+- -rr-+-  -|
+|- -.+-- --+--. rRRRR-. -|
+|- ++++++++++++++++++++ .|
+|-  -#---++-+.----.-#-  .|
+|-  .+.--++++++++-. +.  .|
+|-   ..--+++#-......-   -|
+|-    .-------------    -|
+|-----------+------------|
+|           .            |
+|                        |
+--- duo-test05Fig9-005-fig9-default-fig9-after-sideways.txt
+take: (16.0, 125.0712890625, 304.0, 25.025390625) caption: (16.0, 527.4736328125, 334.0, 104.1044921875)
+--- duo-test05Fig9-007-fig9-largest-fig9.txt
+found: true
+take: (16.0, 477.666015625, 284.0, 65.064453125)
+caption: Figure 9.Pre-training, the slow outer loop, adjusts the weights a little after e (16.0, 930.1171875, 338.0, 169.169921875)
+images in view: A pen drawing of two loops, one inside the other. The outer |(16.0, 560.75, 350.0, 351.349609375)
+window (0.0, 0.0, 466.0, 678.0)
+--- duo-test05Fig9-008-fig9-largest-fig9-a-fig9-region.txt
+region 16,561 350x117 pt | paper rgb(252,252,252) | ink 11.9% | red 0.29% | mean luma 238 | ink box 28,571 to 353,678 pt
+|        .-----rr        |
+|  .+##.--+++++-R------  |
+|  +###-..-....-. --+----|
+| .###++-         -++#+--|
+|--##+++-+++-+-+-+--+-++-|
+|-   .- -+--------      -|
+|-     -+--+-------.    -|
+|-        .-----        -|
+--- duo-test05Fig9-008-fig9-largest-fig9-a-fig9px.txt
+image frame (16.0, 560.75, 350.0, 351.349609375) window (0.0, 0.0, 466.0, 678.0) | wider than window: false | left edge 16.0 right edge 366.0 | aspect 0.9961587850420532
+alt: A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next wor
+region 16,561 350x117 pt | paper rgb(252,252,252) | ink 11.9% | red 0.29% | mean luma 238 | ink box 28,571 to 353,678 pt
+|        .-----rr        |
+|  .+##.--+++++-R------  |
+|  +###-..-....-. --+----|
+| .###++-         -++#+--|
+|--##+++-+++-+-+-+--+-++-|
+|-   .- -+--------      -|
+|-     -+--+-------.    -|
+|-        .-----        -|
+--- duo-test05Fig9-009-fig9-largest-fig9-b-fig9-region.txt
+region 16,444 350x234 pt | paper rgb(252,252,252) | ink 12.3% | red 0.66% | mean luma 238 | ink box 25,454 to 357,678 pt
+|        .------r        |
+|  .+##.--+++++-R---..-  |
+|  +###-..-....-. --++---|
+| -###++-         -++#+--|
+|--##+++-+++-+++-+--+-++-|
+|-   .- -+--+-+---      -|
+|-     -+--+-------.    -|
+|-        .-----        .|
+|-        ------.    +  -|
+|-      ---+--++-   ++  -|
+|-   +++. .-.-.- rr+R   .|
+|-   +++ -+++--- ++#+   -|
+|-.  ++- -+-+----rRr--  -|
+|- .++--+----+-.+rr-+-  -|
+|- --++-.+++++. rRRRr-  -|
+|- +++----------++++++- .|
+--- duo-test05Fig9-009-fig9-largest-fig9-b-fig9px.txt
+image frame (16.0, 443.75, 350.0, 351.349609375) window (0.0, 0.0, 466.0, 678.0) | wider than window: false | left edge 16.0 right edge 366.0 | aspect 0.9961587850420532
+alt: A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next wor
+region 16,444 350x234 pt | paper rgb(252,252,252) | ink 12.3% | red 0.66% | mean luma 238 | ink box 25,454 to 357,678 pt
+|        .------r        |
+|  .+##.--+++++-R---..-  |
+|  +###-..-....-. --++---|
+| -###++-         -++#+--|
+|--##+++-+++-+++-+--+-++-|
+|-   .- -+--+-+---      -|
+|-     -+--+-------.    -|
+|-        .-----        .|
+|-        ------.    +  -|
+|-      ---+--++-   ++  -|
+|-   +++. .-.-.- rr+R   .|
+|-   +++ -+++--- ++#+   -|
+|-.  ++- -+-+----rRr--  -|
+|- .++--+----+-.+rr-+-  -|
+|- --++-.+++++. rRRRr-  -|
+|- +++----------++++++- .|
+--- duo-test05Fig9-010-fig9-largest-fig9-c-fig9-region.txt
+region 16,288 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.44% | mean luma 240 | ink box 25,298 to 357,596 pt
+|        .------r        |
+|  .+##.--+++++-R---..-  |
+|  +###-..-....-. --++---|
+| -###++-         -++#+--|
+|--##+++-+++-+++-+--+-++-|
+|-   .- -+--+-+---      -|
+|-     -+--+-------.    -|
+|-        .-----        .|
+|-        ------.    +  -|
+|-      ---+--++-   ++  -|
+|-   +++. .-.-.- rr+R   .|
+|-   +++ -+++--- ++#+   -|
+|-.  ++- -+-+----rRr--  -|
+|- .++--+----+-.+rr-+-  -|
+|- --++-.+++++. rRRRr-  -|
+|- +-....---.-..rR+RR+- -|
+|- -+#+++++-++-----+#+- .|
+|-  -+.-++#+#-+++--.+.  .|
+|-   -.+-+++#+-+---.-.  .|
+|-     ....--.          -|
+|-    --+-+++---+---    .|
+|.----------------------.|
+|                        |
+|                        |
+--- duo-test05Fig9-010-fig9-largest-fig9-c-fig9px.txt
+image frame (16.0, 287.75, 350.0, 351.349609375) window (0.0, 0.0, 466.0, 678.0) | wider than window: false | left edge 16.0 right edge 366.0 | aspect 0.9961587850420532
+alt: A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next wor
+region 16,288 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.44% | mean luma 240 | ink box 25,298 to 357,596 pt
+|        .------r        |
+|  .+##.--+++++-R---..-  |
+|  +###-..-....-. --++---|
+| -###++-         -++#+--|
+|--##+++-+++-+++-+--+-++-|
+|-   .- -+--+-+---      -|
+|-     -+--+-------.    -|
+|-        .-----        .|
+|-        ------.    +  -|
+|-      ---+--++-   ++  -|
+|-   +++. .-.-.- rr+R   .|
+|-   +++ -+++--- ++#+   -|
+|-.  ++- -+-+----rRr--  -|
+|- .++--+----+-.+rr-+-  -|
+|- --++-.+++++. rRRRr-  -|
+|- +-....---.-..rR+RR+- -|
+|- -+#+++++-++-----+#+- .|
+|-  -+.-++#+#-+++--.+.  .|
+|-   -.+-+++#+-+---.-.  .|
+|-     ....--.          -|
+|-    --+-+++---+---    .|
+|.----------------------.|
+|                        |
+|                        |
+--- duo-test05Fig9-011-fig9-largest-fig9-after-sideways-fig9-region.txt
+region 16,288 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.44% | mean luma 240 | ink box 25,298 to 357,596 pt
+|        .------r        |
+|  .+##.--+++++-R---..-  |
+|  +###-..-....-. --++---|
+| -###++-         -++#+--|
+|--##+++-+++-+++-+--+-++-|
+|-   .- -+--+-+---      -|
+|-     -+--+-------.    -|
+|-        .-----        .|
+|-        ------.    +  -|
+|-      ---+--++-   ++  -|
+|-   +++. .-.-.- rr+R   .|
+|-   +++ -+++--- ++#+   -|
+|-.  ++- -+-+----rRr--  -|
+|- .++--+----+-.+rr-+-  -|
+|- --++-.+++++. rRRRr-  -|
+|- +-....---.-..rR+RR+- -|
+|- -+#+++++-++-----+#+- .|
+|-  -+.-++#+#-+++--.+.  .|
+|-   -.+-+++#+-+---.-.  .|
+|-     ....--.          -|
+|-    --+-+++---+---    .|
+|.----------------------.|
+|                        |
+|                        |
+--- duo-test05Fig9-011-fig9-largest-fig9-after-sideways-fig9px.txt
+image frame (16.0, 287.75, 350.0, 351.349609375) window (0.0, 0.0, 466.0, 678.0) | wider than window: false | left edge 16.0 right edge 366.0 | aspect 0.9961587850420532
+alt: A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next wor
+region 16,288 350x351 pt | paper rgb(252,252,252) | ink 10.8% | red 0.44% | mean luma 240 | ink box 25,298 to 357,596 pt
+|        .------r        |
+|  .+##.--+++++-R---..-  |
+|  +###-..-....-. --++---|
+| -###++-         -++#+--|
+|--##+++-+++-+++-+--+-++-|
+|-   .- -+--+-+---      -|
+|-     -+--+-------.    -|
+|-        .-----        .|
+|-        ------.    +  -|
+|-      ---+--++-   ++  -|
+|-   +++. .-.-.- rr+R   .|
+|-   +++ -+++--- ++#+   -|
+|-.  ++- -+-+----rRr--  -|
+|- .++--+----+-.+rr-+-  -|
+|- --++-.+++++. rRRRr-  -|
+|- +-....---.-..rR+RR+- -|
+|- -+#+++++-++-----+#+- .|
+|-  -+.-++#+#-+++--.+.  .|
+|-   -.+-+++#+-+---.-.  .|
+|-     ....--.          -|
+|-    --+-+++---+---    .|
+|.----------------------.|
+|                        |
+|                        |
+--- duo-test05Fig9-011-fig9-largest-fig9-after-sideways.txt
+take: (16.0, 204.666015625, 284.0, 65.064453125) caption: (16.0, 657.1171875, 338.0, 169.169921875)

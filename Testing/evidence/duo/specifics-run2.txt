@@ -1,0 +1,193 @@
+# Reader Share timing, More, edge swipe, viewer zoom and Share, essay links in experiments, search landing
+# Run 49477857317, job 152313741361 and 152313741023, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test06Specifics-002-duo-law-share-time.txt
+share sheet seen after 9.80447506904602 s
+--- duo-test06Specifics-003-duo-law-more-closed.txt
+keyboard: false
+--- duo-test06Specifics-003-duo-law-more-keyboard.txt
+keyboard: false
+--- duo-test06Specifics-005-duo-law-edge-swipe-where.txt
+bar-title: latest
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+state: 4 safari: 1
+--- duo-test06Specifics-010-duo-viewer-doubletap.txt
+picture viewer-picture-they-found-the-light-themselves before (12.0, 128.66666666666666, 358.0, 274.66666666666663) after (-256.66666666666674, -77.33333333333337, 895.0, 686.6666666666665)
+--- duo-test06Specifics-011-duo-viewer-pinch.txt
+after pinch (-269.0, -66.47776511560275, 866.3710103937735, 664.7017807862842)
+--- duo-test06Specifics-012-duo-viewer-more-closed.txt
+keyboard: false
+--- duo-test06Specifics-012-duo-viewer-more-keyboard.txt
+keyboard: false; picture (12.0, 128.66666666666666, 358.0, 274.66666666666663)
+--- duo-test06Specifics-013-duo-viewer-share-copy.txt
+sheet after 0.4156609773635864 s
+clipboard: cmd: pbpaste
+
+--- duo-test06Specifics-018-duo-search-row.txt
+A toddler at the breakfast table points at a cup and says “more milk.”
+--- duo-test06Specifics-024-duo-landing-where.txt
+bar-title: still point gallery
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+state: 4 safari: 1
+--- duo-test06Specifics-025-duo-landing-after-back-where.txt
+bar-title: still point gallery
+Back: false
+Close: false
+viewer-close: false
+Done: true
+Contents: false
+Share: false
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: toddler
+continue: -
+state: 4 safari: 1
+--- duo-test06Specifics-026-duo-search-long.txt
+typed 256 characters; field value length 200
+--- duo-test06Specifics-035-duo-e0-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- duo-test06Specifics-042-duo-e1-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- duo-test06Specifics-003-duo-law-more-tree.txt
+         button||Larger||182,223,250x42
+         button||Smaller||182,265,250x42
+         button||Copy link||182,328,250x42
+--- duo-test06Specifics-012-duo-viewer-more-tree.txt
+         button||Save to Photos||120,390,250x42
+         button||Copy link||120,432,250x42
+         button||Share||120,474,250x42
+--- duo-test06Specifics-013-duo-viewer-share-tree.txt
+                       navbar|They Found the Light Themselves
+                              text|cellTitleLabel|Copy||14,312,82x14
+--- duo-test06Specifics-019-duo-landing-0.2s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 44.2% | red 0.12% | mean luma 168 | ink box 0,45 to 441,677 pt
+|                    |
+|     ........       |
+|     -.--.--.       |
+|..................- |
+|.##############+ -+ |
+|.############### -+.|
+|.############### .- |
+|.###############    |
+|.############### -- |
+|.###############  . |
+|.############### .. |
+|.############### .- |
+|.###############    |
+|.###############    |
+|.###############    |
+|.###############    |
+| ------             |
+| --..-..--....      |
+| .-----------.      |
+|                 .. |
+| --++-+-..-.---. --.|
+| --------------- -. |
+|.###########+### -- |
+|.##########+++## -. |
+|.########+#####+ +r-|
+|.########++###++ +R.|
+|.########+#####+ -. |
+|.########+#+++#+ --.|
+|.############### .  |
+--- duo-test06Specifics-020-duo-landing-0.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.6% | red 0.00% | mean luma 246 | ink box 33,48 to 441,385 pt
+|                    |
+|                    |
+|          ..+#.     |
+|   -#     -###+  .- |
+|   +#+   ######  -+ |
+|   +##.  ######  -+.|
+| .+###++-+#####  .- |
+| -+#+++#+######  .. |
+|  -+#-++-#####+  --.|
+|  .-+-++-++#+#-  .. |
+|                 .. |
+| ---.-....-....  -- |
+| .+++-+++-+++-+  .  |
+| --+++----+-+-+. -- |
+| --------------  .  |
+|                 .. |
+|                 ...|
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+--- duo-test06Specifics-024-duo-landing-6.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 237 | ink box 15,48 to 441,677 pt
+|                    |
+|                    |
+| +---------+---     |
+| ++-----------+. .- |
+|--+-----------.  -+ |
+|.-------------.  -+.|
+|.--.-----.-----  .- |
+|.-------------.  .. |
+|.--------------- --.|
+| ..  . ..... . . .. |
+|.--------------- .. |
+|.-------+------  -- |
+|.------------    .  |
+|.-----+--++----- -- |
+|.----.---------  .  |
+|.-.----.----..-  .. |
+|.-----------.    ...|
+|.......-......      |
+|.-------------.     |
+|--------------.     |
+|.--------------.    |
+|----------------    |
+|.--------------     |
+|.--.-----...---     |
+|.--------------.    |
+|.---------------    |
+|.----------         |
+|       .    .       |
+|--------------.     |
+--- iphone-test05Specifics-007-ip-e0-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- iphone-test05Specifics-014-ip-e1-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- iphone-test05Specifics-021-ip-e2-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- iphone-test05Specifics-023-ip-viewer-doubletap.txt
+picture viewer-picture-they-found-the-light-themselves before (12.0, 250.0, 378.0, 290.0) after (-271.66666666666674, 32.333333333333314, 945.0, 725.0)
+--- iphone-test05Specifics-024-ip-viewer-pinch.txt
+after pinch (-255.99999999999997, 44.217181786333924, 914.1219296608652, 701.3104751366427)
+--- iphone-test05Specifics-025-ip-viewer-more-keyboard.txt
+keyboard: false; picture (12.0, 250.0, 378.0, 290.0)

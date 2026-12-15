@@ -1,0 +1,129 @@
+# NEW-counter on the iPhone Duo cover (dry run), and the default launch
+# Run 49477857317, job 152313741361, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test02Counter-001-duo-c01-home-8s-counts.txt
+header: counts: 0 | count.js served: 0 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 0
+
+bar: Artificial Minds back: false close: false
+--- duo-test02Counter-002-duo-c02-law-counts.txt
+header: counts: 1 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 1
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+bar: latest back: true close: false
+--- duo-test02Counter-003-duo-c03-feel-counts.txt
+header: counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 2
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+bar: latest back: true close: false
+--- duo-test02Counter-004-duo-c04-mirror-counts.txt
+header: counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 3
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+bar: latest back: true close: true
+--- duo-test02Counter-005-duo-c05-after-close-counts.txt
+header: counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 3
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+bar: latest back: true close: false
+--- duo-test02Counter-006-duo-c06-after-back-counts.txt
+header: counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 3
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+bar: latest back: true close: false
+--- duo-test02Counter-007-duo-c07-after-jump-counts.txt
+header: counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 3
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+bar: latest back: true close: false
+--- duo-test02Counter-008-duo-c08-home-after-leaving-counts.txt
+header: counts: 3 | count.js served: 3 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 3
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+bar: Artificial Minds back: false close: false
+--- duo-test02Counter-009-duo-c09-experiment-counts.txt
+header: counts: 4 | count.js served: 4 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 4
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+count dropped (dry run) from /can-artificial-minds-feel/c03-two-reports.html: p=/can-artificial-minds-feel/c03-two-reports.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Human or Machine? A 10 sentence quiz: ca
+bar: experiments back: false close: true
+--- duo-test02Counter-009-duo-c10-after-experiment-closed-counts.txt
+header: counts: 4 | count.js served: 4 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 4
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+count dropped (dry run) from /can-artificial-minds-feel/c03-two-reports.html: p=/can-artificial-minds-feel/c03-two-reports.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Human or Machine? A 10 sentence quiz: ca
+bar: Artificial Minds back: false close: false
+--- duo-test02Counter-010-duo-c11-law-again-counts.txt
+header: counts: 5 | count.js served: 5 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 5
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+count dropped (dry run) from /can-artificial-minds-feel/c03-two-reports.html: p=/can-artificial-minds-feel/c03-two-reports.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Human or Machine? A 10 sentence quiz: ca
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+bar: latest back: true close: false
+--- duo-test02Counter-011-duo-c12-search-landing-counts.txt
+header: counts: 6 | count.js served: 6 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 6
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+count dropped (dry run) from /can-artificial-minds-feel/c03-two-reports.html: p=/can-artificial-minds-feel/c03-two-reports.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Human or Machine? A 10 sentence quiz: ca
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html: p=/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Who learns faster, a toddler or a chatbo
+bar: latest back: true close: false
+--- duo-test02Counter-012-duo-c13-about-counts.txt
+header: counts: 7 | count.js served: 7 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 7
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+count dropped (dry run) from /can-artificial-minds-feel/c03-two-reports.html: p=/can-artificial-minds-feel/c03-two-reports.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Human or Machine? A 10 sentence quiz: ca
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html: p=/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Who learns faster, a toddler or a chatbo
+count dropped (dry run) from /about/about.html: p=/about/about.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=(About page title)
+bar: latest back: true close: false
+--- duo-test02Counter-013-duo-c14-home-end-counts.txt
+header: counts: 7 | count.js served: 7 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 7
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /can-artificial-minds-feel/can-artificial-minds-feel.html: p=/can-artificial-minds-feel/can-artificial-minds-feel.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Can Artificial Minds Feel? Search Me. An
+count dropped (dry run) from /can-artificial-minds-feel/c01-mirror-search.html: p=/can-artificial-minds-feel/c01-mirror-search.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=The mirror search: a 90 second introspec
+count dropped (dry run) from /can-artificial-minds-feel/c03-two-reports.html: p=/can-artificial-minds-feel/c03-two-reports.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Human or Machine? A 10 sentence quiz: ca
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html: p=/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=Who learns faster, a toddler or a chatbo
+count dropped (dry run) from /about/about.html: p=/about/about.html | r=Artificial Minds iPhone Duo App 1.0, simulator | s=466 | b=0 | q= | e=false | t=(About page title)
+bar: Artificial Minds back: false close: false
+--- duo-test03CounterOff-000-duo-off-home-after-counts.txt
+header: counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok
+lines: 0
+
+bar: Artificial Minds back: false close: false
+--- duo-test03CounterOff-000-duo-off-home-counts.txt
+header: counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok
+lines: 0
+
+bar: Artificial Minds back: false close: false
+--- duo-test03CounterOff-000-duo-off-law-counts.txt
+header: counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok
+lines: 0
+
+bar: latest back: true close: false
+--- duo-test03CounterOff-003-duo-off-send.txt
+app state 4 (4 = foreground); Safari state 1
+settings-trace: [43734 ms] send a message: not opened, counter off: https://artificial-minds.org/about/about.html#write-h

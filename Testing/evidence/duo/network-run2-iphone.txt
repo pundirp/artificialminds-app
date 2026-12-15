@@ -1,0 +1,16 @@
+# Site cut from the Mac, fresh folder (iPhone 17)
+# Run 49477857317, job 152313741023, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test02Network-001-ip-cut-Home.txt
+offline line: false; texts: 
+--- iphone-test02Network-002-ip-cut-Latest.txt
+offline line: false; texts: 
+--- iphone-test02Network-003-ip-cut-Gallery.txt
+offline line: false; texts: 
+--- iphone-test02Network-004-ip-cut-Experiments.txt
+offline line: false; texts: 
+--- iphone-test02Network-009-ip-cut-protein-timing.txt
+first: webtext at 0.0 s; shown at 39.0 s
+trace: t.html | complete | 61556 | 446072 | 1/visible | 402x874 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [6433 ms] cover lifted / [6592 ms] served 00-hero-weights.webp 23158 bytes from app in 3 ms
+  0.0 s  webtext
+ 39.0 s  shown,webtext

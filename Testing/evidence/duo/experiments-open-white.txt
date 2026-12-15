@@ -1,0 +1,353 @@
+# Experiments opened from the tab: screen measured at 0.5, 1, 2, 3 and 5 s
+# Run 49477857317, job 152313741361 and 152313741023, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test06Specifics-029-duo-e0-open-0.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,41 to 437,208 pt
+|                    |
+| ..  .......        |
+| .-. -------.       |
+|                 .- |
+|                 -+ |
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+--- duo-test06Specifics-030-duo-e0-open-1.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,41 to 437,208 pt
+|                    |
+| ..  .......        |
+| .-. -------.       |
+|                 .- |
+|                 -+ |
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+--- duo-test06Specifics-031-duo-e0-open-2.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.9% | red 0.00% | mean luma 245 | ink box 20,41 to 437,609 pt
+|                    |
+| ..  .......        |
+| .-. -------.       |
+|                 .- |
+|                 -+ |
+| --              -+.|
+|.+-              .- |
+| +-                 |
+| +-              .- |
+| ............... .. |
+|..----.---.----     |
+|.+------+---        |
+| --.---.----        |
+|                    |
+|.--------------.    |
+|.--------------     |
+|.--------------     |
+|.-----------        |
+|..----------        |
+|.-------------      |
+|.-.----             |
+|.-------------.     |
+|.-----------        |
+| .     .            |
+|-###+               |
+|-####               |
+|-###+               |
+|                    |
+|                    |
+--- duo-test06Specifics-032-duo-e0-open-3.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.9% | red 0.00% | mean luma 245 | ink box 20,41 to 437,609 pt
+|                    |
+| ..  .......        |
+| .-. -------.       |
+|                 .- |
+|                 -+ |
+| --              -+.|
+|.+-              .- |
+| +-                 |
+| +-              .- |
+| ............... .. |
+|..----.---.----     |
+|.+------+---        |
+| --.---.----        |
+|                    |
+|.--------------.    |
+|.--------------     |
+|.--------------     |
+|.-----------        |
+|..----------        |
+|.-------------      |
+|.-.----             |
+|.-------------.     |
+|.-----------        |
+| .     .            |
+|-###+               |
+|-####               |
+|-###+               |
+|                    |
+|                    |
+--- duo-test06Specifics-033-duo-e0-open-5.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.9% | red 0.00% | mean luma 245 | ink box 20,41 to 437,609 pt
+|                    |
+| ..  .......        |
+| .-. -------.       |
+|                 .- |
+|                 -+ |
+| --              -+.|
+|.+-              .- |
+| +-                 |
+| +-              .- |
+| ............... .. |
+|..----.---.----     |
+|.+------+---        |
+| --.---.----        |
+|                    |
+|.--------------.    |
+|.--------------     |
+|.--------------     |
+|.-----------        |
+|..----------        |
+|.-------------      |
+|.-.----             |
+|.-------------.     |
+|.-----------        |
+| .     .            |
+|-###+               |
+|-####               |
+|-###+               |
+|                    |
+|                    |
+--- duo-test06Specifics-036-duo-e1-open-0.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,41 to 437,208 pt
+|                    |
+| ..  .......        |
+| .-. -.-----.       |
+|                 .- |
+|                 -+ |
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+--- duo-test06Specifics-037-duo-e1-open-1.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.2% | red 0.00% | mean luma 247 | ink box 20,41 to 437,641 pt
+|                    |
+| ..  .......        |
+| .-. -.-----.       |
+|                 .- |
+|                 -+ |
+|                 -+.|
+|                 .- |
+|                    |
+|.----------+-.   .- |
+| -+-+-++-+.-+-   .. |
+|                    |
+|.--.-...--.-..-.    |
+|.---------.----.    |
+|.---------------    |
+|.---                |
+|                    |
+|.-+-----------.     |
+| -------.-...-      |
+|.+-+--              |
+|... .  .    .       |
+|.-------------.     |
+|.---------------    |
+|.-------------+-    |
+|.---------.         |
+|                    |
+|..-....             |
+|.------.........    |
+|.-----.             |
+|                    |
+--- duo-test06Specifics-038-duo-e1-open-2.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.8% | red 0.09% | mean luma 246 | ink box 20,41 to 437,643 pt
+|                    |
+| ..  .......        |
+| .-. -.-----.       |
+|                 .- |
+| Rr              -+ |
+|rRR.             -+.|
+|--+++            .- |
+|.-+++               |
+|.----------+-.   .- |
+| -+-+-++-+.-+-   .. |
+|                    |
+|.--.-...--.-..-.    |
+|.---------.----.    |
+|.---------------    |
+|.---                |
+|.-------------      |
+|.------             |
+|                    |
+|.-------------.     |
+| -------.-----      |
+|.++++-              |
+|...    .    .       |
+|.-------------.     |
+|.---------------    |
+|.---------------    |
+|.---------.         |
+|                    |
+|......              |
+|                    |
+--- duo-test06Specifics-039-duo-e1-open-3.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.8% | red 0.09% | mean luma 246 | ink box 20,41 to 437,643 pt
+|                    |
+| ..  .......        |
+| .-. -.-----.       |
+|                 .- |
+| Rr              -+ |
+|rRR.             -+.|
+|--+++            .- |
+|.-+++               |
+|.----------+-.   .- |
+| -+-+-++-+.-+-   .. |
+|                    |
+|.--.-...--.-..-.    |
+|.---------.----.    |
+|.---------------    |
+|.---                |
+|.-------------      |
+|.------             |
+|                    |
+|.-------------.     |
+| -------.-----      |
+|.++++-              |
+|...    .    .       |
+|.-------------.     |
+|.---------------    |
+|.---------------    |
+|.---------.         |
+|                    |
+|......              |
+|                    |
+--- duo-test06Specifics-040-duo-e1-open-5.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.8% | red 0.09% | mean luma 246 | ink box 20,41 to 437,643 pt
+|                    |
+| ..  .......        |
+| .-. -.-----.       |
+|                 .- |
+| Rr              -+ |
+|rRR.             -+.|
+|--+++            .- |
+|.-+++               |
+|.----------+-.   .- |
+| -+-+-++-+.-+-   .. |
+|                    |
+|.--.-...--.-..-.    |
+|.---------.----.    |
+|.---------------    |
+|.---                |
+|.-------------      |
+|.------             |
+|                    |
+|.-------------.     |
+| -------.-----      |
+|.++++-              |
+|...    .    .       |
+|.-------------.     |
+|.---------------    |
+|.---------------    |
+|.---------.         |
+|                    |
+|......              |
+|                    |
+--- iphone-test05Specifics-001-ip-e0-open-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 33,27 to 372,93 pt
+--- iphone-test05Specifics-002-ip-e0-open-1.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 33,27 to 372,93 pt
+--- iphone-test05Specifics-003-ip-e0-open-2.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 20,27 to 377,724 pt
+--- iphone-test05Specifics-004-ip-e0-open-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 20,27 to 377,724 pt
+--- iphone-test05Specifics-005-ip-e0-open-5.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 20,27 to 377,724 pt
+--- iphone-test05Specifics-008-ip-e1-open-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 6.3% | red 0.00% | mean luma 242 | ink box 0,27 to 401,829 pt
+--- iphone-test05Specifics-009-ip-e1-open-1.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.2% | red 0.00% | mean luma 242 | ink box 0,27 to 401,829 pt
+--- iphone-test05Specifics-010-ip-e1-open-2.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.2% | red 0.00% | mean luma 242 | ink box 0,27 to 401,829 pt
+--- iphone-test05Specifics-011-ip-e1-open-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.2% | red 0.00% | mean luma 242 | ink box 0,27 to 401,829 pt
+--- iphone-test05Specifics-012-ip-e1-open-5.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.2% | red 0.00% | mean luma 242 | ink box 0,27 to 401,829 pt
+--- iphone-test05Specifics-015-ip-e2-open-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 33,27 to 372,95 pt
+--- iphone-test05Specifics-016-ip-e2-open-1.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 33,27 to 372,93 pt
+--- iphone-test05Specifics-017-ip-e2-open-2.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 5.7% | red 0.03% | mean luma 245 | ink box 20,27 to 381,839 pt
+--- iphone-test05Specifics-018-ip-e2-open-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 5.4% | red 0.02% | mean luma 246 | ink box 20,27 to 381,839 pt
+--- iphone-test05Specifics-019-ip-e2-open-5.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 5.4% | red 0.03% | mean luma 246 | ink box 20,27 to 381,839 pt
+--- duo-test06Specifics-033-duo-e0-trace.txt
+] didFinish / [1432 ms] state: shown / [1469 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html | complete | 364 | 106460 | 1/visible | 382x562 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone Duo App 1.0, simulator / [1543 ms] text there
+--- duo-test06Specifics-040-duo-e1-trace.txt
+] didFinish / [1434 ms] state: shown / [1460 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html | complete | 4628 | 138899 | 1/visible | 382x562 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone Duo App 1.0, simulator / [1545 ms] text there
+--- iphone-test05Specifics-005-ip-e0-trace.txt
+8 ms] text there / [1738 ms] state: shown / [1786 ms] didFinish / [1870 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html | complete | 364 | 106267 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator
+--- iphone-test05Specifics-012-ip-e1-trace.txt
+ / [565 ms] didFinish / [567 ms] state: shown / [628 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c03-two-reports.html | complete | 4048 | 181663 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [718 ms] text there
+--- iphone-test05Specifics-019-ip-e2-trace.txt
+ms] didFinish / [1634 ms] state: shown / [1683 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c09-stitched-movie.html | complete | 6265 | 115390 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [1722 ms] text there

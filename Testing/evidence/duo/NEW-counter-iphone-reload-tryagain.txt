@@ -1,0 +1,78 @@
+# NEW-counter on the iPhone 17: a reload, a killed page process, Try again
+# Run 49477857317, job 152313741023, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test12CounterMore-001-ip-k01-before-counts.txt
+header: counts: 1 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 1
+count dropped (dry run) from /A-Salon-of-Witnesses/who-killed-aldous-finch.html: p=/A-Salon-of-Witnesses/who-killed-aldous-finch.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=Who Killed Aldous Finch? How Transformer
+bar: latest back: true close: false
+--- iphone-test12CounterMore-001-ip-r01-killweb-counts.txt
+header: counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 2
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=Artificial Minds and the Law
+bar: latest back: true close: false
+--- iphone-test12CounterMore-001-ip-r02-killweb-later-counts.txt
+header: counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 2
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=Artificial Minds and the Law
+count dropped (dry run) from /artificial-minds-and-the-law/artificial-minds-and-the-law.html: p=/artificial-minds-and-the-law/artificial-minds-and-the-law.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=Artificial Minds and the Law
+bar: latest back: true close: false
+--- iphone-test12CounterMore-002-ip-k03-after-kill-counts.txt
+header: counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 2
+count dropped (dry run) from /A-Salon-of-Witnesses/who-killed-aldous-finch.html: p=/A-Salon-of-Witnesses/who-killed-aldous-finch.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=Who Killed Aldous Finch? How Transformer
+count dropped (dry run) from /A-Salon-of-Witnesses/who-killed-aldous-finch.html: p=/A-Salon-of-Witnesses/who-killed-aldous-finch.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=Who Killed Aldous Finch? How Transformer
+bar: latest back: true close: false
+--- iphone-test12CounterMore-005-ip-t01-slow-timing.txt
+first: spinner at 0.0 s; didNotLoad at 15.7 s; tryAgain at 15.7 s
+trace: nds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html / [21606 ms] served how-attention-works-in-a-transformer.html 753050 bytes from app in 21081 ms / [21788 ms] commit / [21790 ms] served count.js 9213 bytes from the app's copy
+  0.0 s  spinner
+  5.5 s  spinner
+  9.1 s  spinner
+ 11.2 s  spinner
+ 13.4 s  spinner
+ 15.7 s  didNotLoad,tryAgain
+ 18.8 s  didNotLoad,tryAgain
+--- iphone-test12CounterMore-005-ip-t02-before-tryagain-counts.txt
+header: counts: 0 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 0
+
+bar: latest back: true close: false
+--- iphone-test12CounterMore-009-ip-t03-tryagain-timing.txt
+first: spinner at 2.3 s; tryAgain at 16.8 s; didNotLoad at 16.8 s; webtext at 48.6 s; shown at 48.6 s
+trace: ed: amsite://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html | complete | 34909 | 770383 | 1/visible | 402x874 | no_onload: false | counter: function | referrer: Artificial Minds iPhone App 1.0, simulator
+  0.0 s  (nothing)
+  2.3 s  spinner
+  4.7 s  spinner
+  7.1 s  spinner
+ 10.3 s  spinner
+ 13.4 s  spinner
+ 16.8 s  didNotLoad,tryAgain
+ 20.7 s  didNotLoad,tryAgain
+ 26.2 s  didNotLoad,tryAgain
+ 30.0 s  didNotLoad,tryAgain
+ 33.2 s  didNotLoad,tryAgain
+ 36.6 s  didNotLoad,tryAgain
+ 38.7 s  didNotLoad,tryAgain
+ 40.6 s  didNotLoad,tryAgain
+ 42.7 s  didNotLoad,tryAgain
+ 48.6 s  shown,webtext
+ 60.1 s  shown,webtext
+--- iphone-test12CounterMore-009-ip-t04-after-tryagain-counts.txt
+header: counts: 1 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 1
+count dropped (dry run) from /A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html: p=/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=How Attention Works in a Transformer: GP
+bar: latest back: true close: false
+--- iphone-test12CounterMore-013-ip-x01-cut-timing.txt
+first: offlineLine at 0.0 s; webtext at 0.0 s
+trace: msite://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html | complete | 4628 | 138706 | 1/visible | 402x724 | no_onload: false | counter: function | referrer: Artificial Minds iPhone App 1.0, simulator / [3606 ms] text there
+  0.0 s  offlineLine,webtext
+  9.7 s  offlineLine,webtext
+--- iphone-test12CounterMore-013-ip-x02-cut-counts.txt
+header: counts: 1 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+lines: 1
+count dropped (dry run) from /can-artificial-minds-feel/c05-grammar-trap.html: p=/can-artificial-minds-feel/c05-grammar-trap.html | r=Artificial Minds iPhone App 1.0, simulator | s=402 | b=0 | q= | e=false | t=The Grammar Trap: take the word I out an
+bar: experiments back: false close: true
+--- iphone-test12CounterMore-013-ip-x03.txt
+no Try again (the experiment opened from the app's copy?)

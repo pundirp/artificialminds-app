@@ -1,0 +1,213 @@
+# H5-C13: turning the iPhone Duo cover (app, the system tab view, the home screen)
+# Run 49477857317, job 152313741361, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test01Turning-001-app-home-p.txt
+asked 1, device now 1
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+
+--- duo-test01Turning-002-app-home-l.txt
+asked 3, device now 3
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+        Device Name: primary
+        Pixel Size: {1398, 2034}
+        UI Orientation: Portrait
+        Device Name: external-0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: primary-1
+        Pixel Size: {2007, 2853}
+        UI Orientation: Portrait
+        Device Name: wireless0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: resizable
+        Pixel Size: {7680, 4320}
+        UI Orientation: Ambiguous
+
+--- duo-test01Turning-003-app-home-r.txt
+asked 4, device now 4
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+
+--- duo-test01Turning-004-app-reader-p.txt
+asked 1, device now 1
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+
+--- duo-test01Turning-005-app-reader-l.txt
+asked 3, device now 3
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+        Device Name: primary
+        Pixel Size: {1398, 2034}
+        UI Orientation: Portrait
+        Device Name: external-0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: primary-1
+        Pixel Size: {2007, 2853}
+        UI Orientation: Portrait
+        Device Name: wireless0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: resizable
+        Pixel Size: {7680, 4320}
+        UI Orientation: Ambiguous
+
+--- duo-test01Turning-006-app-reader-r.txt
+asked 4, device now 4
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+
+--- duo-test01Turning-007-plaintabs-p.txt
+asked 1, device now 1
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+
+--- duo-test01Turning-008-plaintabs-l.txt
+asked 3, device now 3
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+        Device Name: primary
+        Pixel Size: {1398, 2034}
+        UI Orientation: Portrait
+        Device Name: external-0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: primary-1
+        Pixel Size: {2007, 2853}
+        UI Orientation: Portrait
+        Device Name: wireless0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: resizable
+        Pixel Size: {7680, 4320}
+        UI Orientation: Ambiguous
+
+--- duo-test01Turning-009-plaintabs-r.txt
+asked 4, device now 4
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+
+--- duo-test01Turning-010-springboard-p.txt
+asked 1, device now 1
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+
+--- duo-test01Turning-011-springboard-l.txt
+asked 3, device now 3
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 466.0, 678.0)
+state 4
+        Device Name: primary
+        Pixel Size: {1398, 2034}
+        UI Orientation: Portrait
+        Device Name: external-0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: primary-1
+        Pixel Size: {2007, 2853}
+        UI Orientation: Portrait
+        Device Name: wireless0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: resizable
+        Pixel Size: {7680, 4320}
+        UI Orientation: Ambiguous
+
+--- duo-test01Turning-001-app-home-p-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 19.6% | red 0.09% | mean luma 235 | ink box 0,37 to 441,677 pt
+|                    |
+|    ..-----.-       |
+|    ----+-+--       |
+|..................- |
+|.-----+#########--- |
+|.-.---+#########--+.|
+|. .-- +#########-.- |
+|-----------#+-+-    |
+|.-.------.+#.-#-.-- |
+|-.------..######. . |
+|...-..--.. -#+   .. |
+|.- ------- -#+   .- |
+|.  --..--. +##+     |
+|.. ----.  ..  -+.   |
+|.-......  .+-.##-   |
+|-.........+##+++.   |
+|.- -------######-   |
+|.-.---....##++##-   |
+|-..---....######-   |
+|.-.----   ######-++.|
+|.-.+---.  +#####-RR-|
+|. .----.  ######--..|
+|. .-+-    ######--- |
+|.  .      .----..-. |
+|.- --------#.-+# -- |
+|.         +##+##.-. |
+|-.........+##+## -. |
+|.-.-----  +#++## --.|
+|-..---....+##+## .  |
+--- duo-test01Turning-002-app-home-l-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 19.6% | red 0.09% | mean luma 235 | ink box 0,37 to 441,677 pt
+|                    |
+|    ..-----.-       |
+|    ----+-+--       |
+|..................- |
+|.-----+#########--- |
+|.-.---+#########--+.|
+|. .-- +#########-.- |
+|-----------#+-+-    |
+|.-.------.+#.-#-.-- |
+|-.------..######. . |
+|...-..--.. -#+   .. |
+|.- ------- -#+   .- |
+|.  --..--. +##+     |
+|.. ----.  ..  -+.   |
+|.-......  .+-.##-   |
+|-.........+##+++.   |
+|.- -------######-   |
+|.-.---....##++##-   |
+|-..---....######-   |
+|.-.----   ######-++.|
+|.-.+---.  +#####-RR-|
+|. .----.  ######--..|
+|. .-+-    ######--- |
+|.  .      .----..-. |
+|.- --------#.-+# -- |
+|.         +##+##.-. |
+|-.........+##+## -. |
+|.-.-----  +#++## --.|
+|-..---....+##+## .  |
