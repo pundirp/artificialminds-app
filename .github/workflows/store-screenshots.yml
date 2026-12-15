@@ -112,12 +112,17 @@ jobs:
             xcrun simctl spawn "$id" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
             xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
             xcrun simctl status_bar "$id" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
-              --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
-            TEST_RUNNER_AM_SLOT="$slot" xcodebuild test-without-building \
-              -project app/ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
-              -destination "id=$id" -derivedDataPath "$DERIVED" \
-              -resultBundlePath "$RAW/$slot.xcresult" \
-              -only-testing:ArtificialMindsUITests/StoreScreenshots/testStoreScreenshots || echo "::warning::$slot: the driver reported a failure"
+              --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
+            # One retry: the first launch after a boot can time out on a slow simulator (run 3, the Duo).
+            for attempt in 1 2; do
+              rm -rf "$RAW/$slot.xcresult"
+              if TEST_RUNNER_AM_SLOT="$slot" xcodebuild test-without-building \
+                -project app/ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+                -destination "id=$id" -derivedDataPath "$DERIVED" \
+                -resultBundlePath "$RAW/$slot.xcresult" \
+                -only-testing:ArtificialMindsUITests/StoreScreenshots/testStoreScreenshots; then break; fi
+              echo "::warning::$slot: the driver reported a failure on attempt $attempt"
+            done
             mkdir -p "$RAW/$slot"
             xcrun xcresulttool export attachments --path "$RAW/$slot.xcresult" --output-path "$RAW/$slot" || true
             echo "$SHA" > "$RAW/$slot/MAIN_SHA"
