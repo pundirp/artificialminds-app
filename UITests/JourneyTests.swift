@@ -568,11 +568,14 @@ final class JourneyTests: XCTestCase {
             let y = e.frame.midY
             if e.frame.height <= 0 { web.swipeUpOrScroll(velocity: .slow); continue }   // no frame yet: read on
             if y >= top, y <= bottom { return true }
-            if TestDevice.isMac {
-                // The Mac has no swipe or drag that scrolls: the wheel, toward the element.
-                if y > bottom { web.swipeUpOrScroll(velocity: .slow) } else { web.swipeDownOrScroll(velocity: .slow) }
-                continue
-            }
+            #if targetEnvironment(macCatalyst)
+            // The Mac has no swipe or drag that scrolls: the wheel, toward the element, by about the distance to the
+            // band's middle (a fixed step of 900 points jumped over the band both ways, run 49442072978).
+            let gap = y - (top + bottom) / 2
+            web.macWheel(-max(-900, min(900, gap * 0.8)))
+            sleep(1)
+            continue
+            #endif
             // More than three screens away: a fling. Nearer: a drag of a third of the window that stops dead.
             if abs(y - (y < top ? top : bottom)) > w.height * 3 {
                 if y > bottom { web.swipeUp(velocity: .fast) } else { web.swipeDown(velocity: .fast) }

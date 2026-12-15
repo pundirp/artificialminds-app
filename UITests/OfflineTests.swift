@@ -136,12 +136,13 @@ final class OfflineTests: XCTestCase {
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
         var results: [String] = []
         for title in ["Same Camera, New Lens", "Folding a Protein", "A Likely Story"] {
-            tab("Latest").tap(); sleep(2)
+            show("Latest"); sleep(2)
             let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
-            for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+            for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUpOrScroll(velocity: .slow) }
             guard row.exists else { XCTFail("no Latest row for \(title)"); results.append("\(title): no row"); continue }
             row.tap()
-            let alert = app.alerts["This needs a connection."]
+            // On the Mac the alert stands as a sheet on the window (TestDevice.alert).
+            let alert = TestDevice.isMac ? TestDevice.alert(in: app) : app.alerts["This needs a connection."]
             let setBack = alert.waitForExistence(timeout: 3)
             XCTAssertFalse(setBack, "\(title) is in the app: it is not set back offline")
             if setBack { alert.buttons.firstMatch.tap(); results.append("\(title): set back"); continue }

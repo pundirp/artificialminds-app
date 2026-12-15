@@ -189,14 +189,20 @@ extension XCUIElement {
     /// run 49355437640 found no hit point for the reader's web view, and a wheel sent to the window left Latest's
     /// list where it was. For the whole app it turns over the middle of the first scroll view, else the window's.
     private func macScroll(towardEnd: Bool, velocity: XCUIGestureVelocity) {
+        // A wheel turned toward the user (negative) shows what is further down.
+        let amount: CGFloat = velocity.rawValue >= XCUIGestureVelocity.fast.rawValue ? 900 : 300
+        macWheel(towardEnd ? -amount : amount)
+    }
+
+    /// The Mac's wheel by a set amount (negative: further down), for a test that brings one element into a band of
+    /// the window: the usual step of 900 points jumped over that band both ways (LinksBetween, run 49442072978).
+    func macWheel(_ dy: CGFloat) {
         var area: XCUIElement = self
         if let app = self as? XCUIApplication {
             let list = app.scrollViews.firstMatch
             area = list.exists ? list : app.windows.firstMatch
         }
-        // A wheel turned toward the user (negative) shows what is further down.
-        let amount: CGFloat = velocity.rawValue >= XCUIGestureVelocity.fast.rawValue ? 900 : 300
-        let dy = towardEnd ? -amount : amount
+        let towardEnd = dy < 0
         let sel = NSSelectorFromString("scrollByDeltaX:deltaY:")
         let middle = area.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         // Whether the list moved, read from its first text (not inside a web page, whose texts are slow to query).
