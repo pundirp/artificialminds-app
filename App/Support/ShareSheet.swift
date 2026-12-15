@@ -60,6 +60,9 @@ extension ShareSheet {
     /// an empty dimmed sheet of ours first (tester B retest B-05, R2-B-05; C retest R2-C-07: 3 to 10 s of a dimmed
     /// screen with nothing on it).
     @MainActor static func present(_ t: ShareTarget, anchor: CGRect) {
+        // UI tests: the app's own part, from the press to the hand-over to UIKit, and the whole, to UIKit's "presented"
+        // (step 4, F4 and F5), on the same clock as the viewer's Share.
+        ShareAnchor.report?("share asked at \(ShareAnchor.clock()) ms")
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first,
               let window = scene.keyWindow ?? scene.windows.first, var top = window.rootViewController else { return }
@@ -71,7 +74,8 @@ extension ShareSheet {
             pop.sourceRect = anchor.width > 0 ? anchor : CGRect(x: window.bounds.maxX - 60, y: window.safeAreaInsets.top + 22, width: 1, height: 1)
             pop.permittedArrowDirections = [.up, .down]
         }
-        top.present(vc, animated: true)
+        ShareAnchor.report?("share presenting at \(ShareAnchor.clock()) ms")
+        top.present(vc, animated: true) { ShareAnchor.report?("share presented at \(ShareAnchor.clock()) ms") }
     }
 }
 

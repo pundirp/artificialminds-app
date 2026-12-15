@@ -212,6 +212,11 @@ struct ReaderView: View {
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace-keys")
                 CountTraceLabel()
+                // The newest lines, for the tests that time the end of a load or a Share (step 4): the whole trace is
+                // cut at its start's 2,200 characters, so its newest lines were never read.
+                Text(String(model.readerTrace.joined(separator: "\n").suffix(2000)))
+                    .font(.system(size: 1)).opacity(0.01)
+                    .accessibilityIdentifier("reader-trace-tail")
             }
             // No rule under the bar (sitting 8, the owner: "no line on top"): the bar and the page meet without a line.
             // Paper under the status bar and the floating controls, so no line of the page shows through them; a short
@@ -456,6 +461,8 @@ struct ReaderView: View {
         }
         Task {
             try? await Task.sleep(for: .milliseconds(atTop && !reduce ? 240 : 0))
+            // Asked twice within the glide (the page's head and its load): one lift.
+            guard !coverGone else { return }
             withAnimation(.easeOut(duration: 0.15)) { coverGone = true; machine.pageReady() }
             model.trace("cover lifted")
         }
@@ -474,16 +481,21 @@ struct ReaderView: View {
     private func watchSlow() async {
         // Nothing to wait for without a page (the withdrawn screen: review R-04).
         guard !target.withdrawn, pageURL != nil else { return }
-        try? await Task.sleep(for: .seconds(FetchPolicy.slowAfter))
-        // A cancelled wait (Try again, or the reader closed) ends here, never marks the new attempt or the app (R-04).
-        guard !Task.isCancelled else { return }
-        machine.tick(now: Date())
-        // Never a cover for good (tester C-03): after 15 s without the page, "This did not load." and Try again.
-        try? await Task.sleep(for: .seconds(FetchPolicy.giveUpAfter - FetchPolicy.slowAfter))
-        guard !Task.isCancelled else { return }
-        if !pageLoaded {
-            machine.failed(ReaderFailure.from(URLError(.timedOut), online: model.online))
-            model.noteNetworkFailure(URLError(.timedOut))
+        // Every half second until the page shows or a real error is up: the progress line at 2.5 s, and "This did not
+        // load." with Try again when the wait has gone on too long (tester C-03: never a cover for good). How long is
+        // ReaderStateMachine's: 15 s with nothing come, or 45 s after the page's first bytes (step 4, F2: a page whose
+        // files were still coming was put under the failure line at 15 s).
+        while true {
+            try? await Task.sleep(for: .milliseconds(500))
+            // A cancelled wait (Try again, or the reader closed) ends here, never marks the new attempt or the app (R-04).
+            guard !Task.isCancelled, !pageLoaded else { return }
+            if case .failed = machine.state, !machine.timedOut { return }
+            let now = Date()
+            machine.tick(now: now)
+            if machine.giveUpIfDue(ReaderFailure.from(URLError(.timedOut), online: model.online), now: now) {
+                model.trace("gave up waiting")
+                model.noteNetworkFailure(URLError(.timedOut))
+            }
         }
     }
 
@@ -500,6 +512,11 @@ struct ReaderView: View {
                 // Only for the same attempt (review R-17).
                 if !pageLoaded && a == attempt { model.trace("shown before every picture"); handle(.loaded) }
             }
+        case .arrived:
+            // The page's first bytes: a failure line the timer put up goes, and the progress line shows (F2).
+            let was = machine.state
+            machine.arrived(now: Date())
+            if was != machine.state { model.trace("bytes came: the failure line goes") }
         case .loaded:
             if !pageLoaded { model.trace("page shown") }
             pageLoaded = true

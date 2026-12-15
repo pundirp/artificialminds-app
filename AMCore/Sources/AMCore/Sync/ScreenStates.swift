@@ -53,9 +53,22 @@ public enum ReaderFailure: Sendable, Equatable {
 }
 
 /// Moves the reader from cover to page. Pure, so its timings are tested without a web view.
+///
+/// When the reader gives up (step 4, F2): 15 s after the open if nothing of the page has come, as the mock asks. Once
+/// the page's first bytes are in (WebKit committed the load), the load is alive and its files are on the way, so the
+/// reader waits for them, up to `giveUpAfterArrival` from those bytes; a failure line put up by the timer before then is
+/// taken down again when the bytes come. A real error (the load failed) stays until Try again.
 public struct ReaderStateMachine: Sendable, Equatable {
+    /// Seconds after the page's first bytes before a page still not shown counts as failed. Each file the page asks for
+    /// fails by itself within FetchPolicy's two tries of 7 s to the first byte, so a living load is shown well before.
+    public static let giveUpAfterArrival: TimeInterval = 45
+
     public private(set) var state: ReaderState = .cover
     public private(set) var openedAt: Date
+    /// When the page's first bytes came, or nil.
+    public private(set) var arrivedAt: Date?
+    /// The failure on screen was put up by the timer while the load was still running, not by an error.
+    public private(set) var timedOut = false
 
     public init(openedAt: Date) { self.openedAt = openedAt }
 
@@ -66,13 +79,33 @@ public struct ReaderStateMachine: Sendable, Equatable {
     /// shown, whatever message is up). Only a withdrawn piece stays as it is.
     public mutating func pageReady() {
         switch state {
-        case .cover, .slow, .failed: state = .shown
+        case .cover, .slow, .failed: state = .shown; timedOut = false
         default: break
         }
     }
-    public mutating func failed(_ f: ReaderFailure) { if state != .shown { state = .failed(f) } }
-    public mutating func withdrawn(title: String?) { state = .withdrawn(title: title) }
-    public mutating func retry(now: Date) { state = .cover; openedAt = now }
+    public mutating func failed(_ f: ReaderFailure) {
+        if state != .shown { state = .failed(f); timedOut = false }
+    }
+    /// The page's first bytes came: a failure the timer put up goes, and the progress line shows while the rest comes.
+    public mutating func arrived(now: Date) {
+        arrivedAt = now
+        if timedOut, case .failed = state { state = .slow }
+        timedOut = false
+    }
+    /// The timer's check: fails the wait, and returns true, when it has gone on too long (see the type's note).
+    @discardableResult
+    public mutating func giveUpIfDue(_ f: ReaderFailure, now: Date) -> Bool {
+        guard state == .cover || state == .slow else { return false }
+        let due: Bool
+        if let arrivedAt { due = now.timeIntervalSince(arrivedAt) >= Self.giveUpAfterArrival }
+        else { due = now.timeIntervalSince(openedAt) >= FetchPolicy.giveUpAfter }
+        guard due else { return false }
+        state = .failed(f)
+        timedOut = true
+        return true
+    }
+    public mutating func withdrawn(title: String?) { state = .withdrawn(title: title); timedOut = false }
+    public mutating func retry(now: Date) { state = .cover; openedAt = now; arrivedAt = nil; timedOut = false }
 }
 
 /// Whether something can open now, and how a list draws it (mock: 42% opacity when set back).
