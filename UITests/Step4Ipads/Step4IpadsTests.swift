@@ -1,3 +1,4 @@
+// Run 4: Human or Machine? answered by OCR position, share timings, landings, widget preview, canon edge swipe, audit of the other screens.
 import XCTest
 
 /// Step 4, tester "ipads": the final blind recheck on the iPad mini and the 13-inch iPad. One xcodebuild per test
