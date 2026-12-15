@@ -272,7 +272,8 @@ final class Step4ShellFixTests: XCTestCase {
 
     func testF18EssayAndViewerComeBackAfterAQuit() {
         let args = Self.base + ["-uiTestingRestore"]
-        launch(args)
+        // From nothing kept: an earlier test of the suite may have quit with a screen open (fix/ci-417334c).
+        launch(args + ["-uiTestingForgetPlace"])
         guard openFromLatest("Folding a Protein") else { return XCTFail("no essay row") }
         XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 30), "the reader")
         sleep(4)
@@ -291,13 +292,59 @@ final class Step4ShellFixTests: XCTestCase {
         sleep(2)
         let after = shownPicture()?.identifier ?? ""
         shot("F18-viewer-after-quit")
-        log("F18", "essay back: \(readerBack); viewer back: \(viewer); picture before \(before), after \(after)")
         XCTAssertTrue(viewer, "the viewer comes back after a quit")
         XCTAssertEqual(after, before, "at the same picture")
-        // Leave nothing open for the next test that asks for the return.
         if any("viewer-close").exists { any("viewer-close").tap(); sleep(2) }
+
+        // The viewer closed, a quit on the tab under it: the tab comes back, with nothing over it.
+        relaunch(args)
+        XCTAssertTrue(tab("Gallery").waitForExistence(timeout: 40), "the tabs")
+        sleep(4)
+        let coverAfterClose = app.buttons["Back"].firstMatch.exists || any("viewer-close").exists
+        shot("F18-tab-after-close-and-quit")
+        log("F18", "essay back: \(readerBack); viewer back: \(viewer); picture before \(before), after \(after); " +
+            "after a close and a quit: gallery tab \(tab("Gallery").isSelected), a screen over it \(coverAfterClose)")
+        XCTAssertFalse(coverAfterClose, "a screen closed before the quit does not come back")
+        XCTAssertTrue(tab("Gallery").isSelected, "the tab left comes back")
         tab("Home").tap()
         sleep(1)
+    }
+
+    /// An address opens the app while an essay was left open: the essay is not reopened then, and a quit later on a tab
+    /// comes back to that tab, never to the old essay (fix/ci-417334c).
+    func testF18AddressForgetsTheScreenLeftOpen() { addressForgets(old: false) }
+    func testF18AddressForgetsBefore() throws { try diagnosticsOnly(); addressForgets(old: true) }
+
+    private func addressForgets(old: Bool) {
+        let tag = old ? "F18L-before" : "F18L"
+        let args = Self.base + ["-uiTestingRestore"] + (old ? ["-uiTestingOld", "F18L"] : [])
+        launch(args + ["-uiTestingForgetPlace"])
+        guard openFromLatest("Folding a Protein") else { return XCTFail("no essay row") }
+        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 30), "the reader")
+        sleep(3)
+        app.terminate()
+        sleep(2)
+        // A cold start by the site's home address (a link in Messages or Safari): Home, the essay stays closed.
+        app = XCUIApplication()
+        app.launchArguments = args
+        app.open(URL(string: "https://artificial-minds.org/")!)
+        let home = tab("Home").waitForExistence(timeout: 40)
+        sleep(4)
+        let essayOverAddress = app.buttons["Back"].firstMatch.exists
+        shot("\(tag)-after-address")
+        relaunch(args)
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 40), "the tabs")
+        sleep(4)
+        let essayLater = app.buttons["Back"].firstMatch.exists
+        shot("\(tag)-quit-after-address")
+        log(tag, "home by address: \(home); essay over it: \(essayOverAddress); after a quit on Home: essay \(essayLater), " +
+            "Home selected \(tab("Home").isSelected)")
+        if essayLater { app.buttons["Back"].firstMatch.tap(); sleep(2) }
+        if old { return }
+        XCTAssertTrue(home, "Home opens from its address")
+        XCTAssertFalse(essayOverAddress, "the address wins over the essay left open")
+        XCTAssertFalse(essayLater, "a quit on Home comes back to Home, never to the old essay")
+        XCTAssertTrue(tab("Home").isSelected, "Home is the tab")
     }
 
     // MARK: F16: Contents never breaks a word at the accessibility sizes (iPad)

@@ -261,6 +261,9 @@ final class AppModel {
         guard let u = pendingURL else { reopenLastScreen(); return }
         pendingURL = nil
         reopened = true   // an address that came in wins over the screen left open
+        // The screen left open is not coming back, so it is forgotten: a quit later on a tab comes back to the tab, and
+        // never to that old screen (fix/ci-417334c; `-uiTestingOld F18L` keeps it, as before).
+        if !TestSwitch.old("F18L") { LastPlace.save(nil, LastPlace.openScreen) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.open(u) }
     }
 
@@ -279,6 +282,9 @@ final class AppModel {
         guard !reopened else { return }
         reopened = true
         guard let key = LastPlace.read(LastPlace.openScreen) else { return }
+        // Read once: the screen saves its key again when it opens (RootView). A screen that cannot come back (its
+        // piece gone, a sheet or an address first) leaves no key behind to come back on a later launch.
+        if !TestSwitch.old("F18L") { LastPlace.save(nil, LastPlace.openScreen) }
         let parts = key.split(separator: ":", maxSplits: 1).map(String.init)
         guard parts.count == 2 else { return }
         let route: Route
@@ -759,7 +765,16 @@ enum LastPlace {
     /// The reader, viewer or experiment over the tabs (AppModel.openScreenKey, step 4 F18).
     static let openScreen = "lastOpenScreen"
     /// Under UI tests every launch starts on Home at its top, unless the test asks for the return.
-    static var enabled: Bool { !TestSwitch.uiTesting || TestSwitch.restore }
+    static var enabled: Bool { _ = forgotten; return !TestSwitch.uiTesting || TestSwitch.restore }
+    /// `-uiTestingForgetPlace`: a test that asks for the return starts from nothing kept, whatever an earlier test of
+    /// the suite left open (a live launch keeps its place too). Debug builds only.
+    private static let forgotten: Void = {
+        guard TestSwitch.forgetPlace else { return }
+        for k in [LastPlace.tab, LastPlace.homeTop, LastPlace.homeOpen, LastPlace.galleryRow, LastPlace.galleryPicture,
+                  LastPlace.latestOffset, LastPlace.experimentsOffset, LastPlace.openScreen] {
+            UserDefaults.standard.removeObject(forKey: k)
+        }
+    }()
     static func save(_ value: String?, _ key: String) {
         guard enabled else { return }
         UserDefaults.standard.set(value, forKey: key)

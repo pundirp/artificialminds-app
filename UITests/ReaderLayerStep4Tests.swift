@@ -64,13 +64,26 @@ final class ReaderLayerStep4Tests: XCTestCase {
         return true
     }
 
-    /// A text of the page whose label holds `words`, and whether it lies on the screen below the bar.
+    /// Where the reader's bar leaves the page's words free. A bar across the top: below it (50 pt). The Duo's cover
+    /// display stands the bar in a column at the side, with the status line in it (fix/ci-417334c): the words then run
+    /// from under the safe area at the top (20 pt) to the column's left edge.
+    private func wordsArea() -> (top: CGFloat, right: CGFloat, side: Bool) {
+        let w = window
+        let back = app.buttons["Back"].firstMatch
+        if back.exists, back.frame.minX > w.midX, back.frame.minY > w.minY + 60 {
+            return (w.minY + 20, back.frame.minX, true)
+        }
+        return (w.minY + 50, w.maxX, false)
+    }
+
+    /// A text of the page whose label holds `words`, and whether it lies on the screen clear of the bar.
     private func onScreen(_ words: String) -> (found: Bool, on: Bool, frame: CGRect) {
         let texts = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", words)).allElementsBoundByIndex
         let w = window
+        let area = wordsArea()
         for t in texts {
             let f = t.frame
-            if f.minY >= w.minY + 50 && f.minY <= w.maxY - 60 && f.width > 1 { return (true, true, f) }
+            if f.minY >= area.top && f.minY <= w.maxY - 60 && f.maxX <= area.right && f.width > 1 { return (true, true, f) }
         }
         return (!texts.isEmpty, false, texts.first?.frame ?? .zero)
     }
@@ -82,7 +95,7 @@ final class ReaderLayerStep4Tests: XCTestCase {
         for wait in [3, 4] {
             sleep(UInt32(wait))
             let r = onScreen("slow outer loop")
-            say("after \(wait == 3 ? 3 : 7) s: caption found \(r.found), on screen \(r.on), at \(r.frame); window \(window)")
+            say("after \(wait == 3 ? 3 : 7) s: caption found \(r.found), on screen \(r.on), at \(r.frame); window \(window); words area \(wordsArea())")
             shot("fig9-landed-\(wait == 3 ? 3 : 7)s")
             XCTAssertTrue(r.on, "Figure 9's caption is on the screen after the landing")
         }
@@ -97,7 +110,7 @@ final class ReaderLayerStep4Tests: XCTestCase {
         for wait in [3, 4] {
             sleep(UInt32(wait))
             let r = onScreen("toddler wins by a mile")
-            say("after \(wait == 3 ? 3 : 7) s: line found \(r.found), on screen \(r.on), at \(r.frame); window \(window)")
+            say("after \(wait == 3 ? 3 : 7) s: line found \(r.found), on screen \(r.on), at \(r.frame); window \(window); words area \(wordsArea())")
             shot("toddler-landed-\(wait == 3 ? 3 : 7)s")
             XCTAssertTrue(r.on, "the toddler line is on the screen after the landing")
         }

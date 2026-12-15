@@ -19,6 +19,8 @@ enum TestSwitch {
     static let killWebOnce = has("-uiTestingKillWebOnce")
     /// Under `-uiTesting` the app opens on Home at its top unless this asks it to come back where it was left (C-21).
     static let restore = has("-uiTestingRestore")
+    /// Everything LastPlace keeps is removed at launch, so a test of the return starts from a known state.
+    static let forgetPlace = has("-uiTestingForgetPlace")
     /// The site does not answer while the system says the network is there (C-08: a site cut, a dead Wi-Fi).
     static let siteDown = has("-uiTestingSiteDown")
     /// A bare system tab view with the app's four tab names and nothing else: what the system itself does with them at
@@ -44,6 +46,7 @@ enum TestSwitch {
     static let trace = false
     static let killWebOnce = false
     static let restore = false
+    static let forgetPlace = false
     static let siteDown = false
     static let plainTabs = false
     static let picturesSlow = false

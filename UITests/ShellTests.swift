@@ -561,7 +561,8 @@ final class ShellTests: XCTestCase {
 
     /// C-21: quit and open again: the same tab, and the gallery at the row that was at the top.
     func testC21ComesBackWhereLeft() {
-        launch(["-uiTestingRestore"])
+        // From nothing kept: an earlier test of the suite may have quit with a screen open (fix/ci-417334c).
+        launch(["-uiTestingRestore", "-uiTestingForgetPlace"])
         tab("Gallery").tap()
         sleep(3)
         for _ in 0..<6 { app.swipeUp(velocity: .slow) }
