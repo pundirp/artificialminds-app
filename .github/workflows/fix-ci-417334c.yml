@@ -40,14 +40,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - device: iphone
-            family: iPhone
-            names: "'iPhone SE (3rd generation)'"
-            create: "iPhone SE (3rd generation)"
-          - device: duo
-            family: Duo
-            names: "'iPhone Duo'"
-            create: ""
+          - device: ipad
+            family: iPad
+            names: "'iPad Pro 13-inch (M5)'"
+            create: "iPad Pro 13-inch (M5)"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts
