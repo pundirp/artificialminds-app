@@ -12,7 +12,7 @@ const out = [];
 for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY || process.env.ONLY.split(',').includes(p.id)))) {
   const piece = app.pieces.find(x => x.url === p.url);
   const entries = piece ? [...(piece.chapters || []), ...(piece.appendix || [])] : [];
-  for (const did of devs) {
+  for (const did of devs) try {
     const d = DEVICES.find(x => x.id === did);
     const ctx = await L.context(b, { w: d.w, h: d.h, kind: d.kind }, null);
     const page = await L.open(ctx, p.url, 'reader', { text: 1, textMax: 1.35, insets: { top: d.top, bottom: d.bottom, side: 0 } }, null, { settle: 400 });
@@ -43,7 +43,7 @@ for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY 
     }
     console.log(p.id, did, entries.length, out.filter(x => x.page === p.id && x.dev === did && x.verdict !== 'ok').map(x => x.verdict + ':' + x.id).slice(0, 6).join(' '));
     await ctx.close();
-  }
+  } catch (e) { console.log('jumps fail', p.id, did, String(e.stack || e.message).slice(0, 400)); out.push({ page: p.id, dev: did, fatal: String(e.message).slice(0, 200) }); }
 }
 fs.writeFileSync(D + 'data-jumps.json', JSON.stringify(out, null, 1));
 await b.close();

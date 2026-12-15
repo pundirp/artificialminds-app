@@ -154,3 +154,37 @@ jobs:
           name: extras-b
           path: out
           retention-days: 7
+  publish:
+    # The artifacts cannot be fetched from the tester's workspace, so the results come back as a small folder on this
+    # branch (Testing/webkit-data/), committed by the job with [skip ci].
+    needs: [sweep, extras-a, extras-b]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: step4/test-webkit
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          path: all
+          merge-multiple: true
+      - name: Gather the results
+        run: |
+          python3 -m pip install --user --break-system-packages pillow >/dev/null
+          python3 .github/step4-webkit/publish.py all Testing/webkit-data
+          echo "branch head ${{ github.sha }}, run ${{ github.run_id }}" > Testing/webkit-data/RUN.txt
+          head -c 20000 Testing/webkit-data/summary.txt
+      - name: Commit the results to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Testing/webkit-data
+          git commit -q -m "step4 webkit: results of run ${{ github.run_id }} [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin step4/test-webkit && git push -q origin HEAD:step4/test-webkit; then echo pushed; break; fi
+            sleep 20
+          done
