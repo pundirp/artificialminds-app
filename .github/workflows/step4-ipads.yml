@@ -1,0 +1,123 @@
+# Step 4 tester "ipads": final blind check on the iPad mini and the 13-inch iPad, on pushes to step4/test-ipads only.
+# Two macOS jobs per run, each 60 minutes at most; the test step has its own limit so the screenshots always upload.
+name: Step 4 ipads
+
+on:
+  push:
+    branches: ['step4/test-ipads']
+    paths-ignore: ['Testing/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step4-ipads
+  cancel-in-progress: false
+
+jobs:
+  ipad:
+    name: Step 4 ipads on ${{ matrix.dev }}
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dev: mini
+            prefix: "iPad mini"
+          - dev: pro13
+            prefix: "iPad Pro 13-inch"
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      OUT: ${{ github.workspace }}/out
+      TEST_RUNNER_S4_DEV: ${{ matrix.dev }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode and simulators
+        timeout-minutes: 3
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          mkdir -p "$OUT/info"
+          xcodebuild -version | tee "$OUT/info/xcode.txt"
+          xcrun simctl list devices available > "$OUT/info/devices.txt"
+          git rev-parse HEAD > "$OUT/info/commit.txt"
+
+      - name: Generate the project
+        timeout-minutes: 4
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Choose the simulator
+        id: sim
+        timeout-minutes: 3
+        run: |
+          id="$(python3 .github/step4-ipads/pick.py "${{ matrix.prefix }}" 2> "$OUT/info/chosen.txt")"
+          cat "$OUT/info/chosen.txt"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          [ -n "$id" ]
+
+      - name: Build for testing
+        timeout-minutes: 20
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:" build.log | head -40; exit 1; }
+          grep -E "\*\* TEST BUILD" build.log || true
+
+      - name: Prepare the simulator
+        timeout-minutes: 4
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl bootstatus "$ID" -b
+          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl ui "$ID" appearance light || true
+
+      - name: Tests, one xcodebuild per test
+        timeout-minutes: 33
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          C=ArtificialMindsUITests/Step4IpadsTests
+          T0=$(date +%s)
+          set +e
+          for t in $(cat .github/step4-ipads/tests-${{ matrix.dev }}.txt); do
+            el=$(( $(date +%s) - T0 ))
+            if [ $el -gt 1620 ]; then echo "skip $t (budget, $el s)"; echo "$t" >> "$OUT/info/skipped.txt"; continue; fi
+            echo "== $t $(date +%H:%M:%S) after $el s"
+            perl -e 'alarm shift @ARGV; exec @ARGV' 690 \
+              xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/R-$t.xcresult" \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 630 \
+              -only-testing:$C/$t > "$OUT/log-$t.txt" 2>&1 || echo "exit $? for $t"
+            grep -E "Test Case .*(passed|failed)|error:" "$OUT/log-$t.txt" | head -5 || true
+            echo "$t $(( $(date +%s) - T0 ))" >> "$OUT/info/times.txt"
+          done
+          true
+
+      - name: Export attachments
+        if: always()
+        timeout-minutes: 6
+        run: |
+          for x in "$OUT"/R-*.xcresult; do r=$(basename "$x" .xcresult)
+            [ -d "$x" ] || continue
+            mkdir -p "$OUT/raw/$r"
+            xcrun xcresulttool export attachments --path "$x" --output-path "$OUT/raw/$r" || echo "export $r failed"
+            python3 .github/step4-ipads/rename.py "$OUT/raw/$r" "$OUT/shots/$r" || cp -R "$OUT/raw/$r" "$OUT/shots/$r"
+          done
+          tail -c 3000 "$OUT"/log-*.txt > "$OUT/info/log-tails.txt" 2>/dev/null || true
+          du -sh "$OUT/shots" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        timeout-minutes: 6
+        with:
+          name: step4-ipads-${{ matrix.dev }}
+          path: |
+            out/info
+            out/shots
+          retention-days: 7
