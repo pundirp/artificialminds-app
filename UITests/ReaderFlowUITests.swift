@@ -339,9 +339,9 @@ final class ReaderFlowUITests: XCTestCase {
 
     /// Scrolls the experiment to its end link and taps it; then either waits with no query of the screen (the app's
     /// own times, from its trace) or polls for Back as the testers did. Returns the trace's time to the cover lifted.
-    private func endLink(_ title: String, tag: String, poll: Bool, play: Bool = false) -> Int? {
+    private func endLink(_ title: String, tag: String, poll: Bool, play: Bool = false, idle: UInt32 = 0) -> Int? {
         guard openExperiment(title) else { XCTFail("\(title) did not open"); return nil }
-        sleep(2)
+        sleep(2 + idle)
         if play {
             // Human or Machine? played as the testers did: an answer for each of the ten pairs, then Reveal.
             var chosen = 0
@@ -386,16 +386,20 @@ final class ReaderFlowUITests: XCTestCase {
         return lifted
     }
 
+    /// The first essay of a launch, opened from Human or Machine?'s end link after the app and the experiment have stood
+    /// a while (the testers' journey: minutes of play first), against The Grammar Trap's link later in the launch. Runs 1
+    /// and 2 (before the spare web view was woken): the first took 4.2 and 6.1 s on the iPad mini, the later ones 2.2 to
+    /// 2.4 s, by the app's trace.
     func testF19EndLinks() {
         launch()
-        let hm = endLink("Human or Machine", tag: "F19-hm-quiet", poll: false)
+        sleep(30)
+        let hm = endLink("Human or Machine", tag: "F19-hm-first", poll: false, idle: 45)
         let gt = endLink("The Grammar Trap", tag: "F19-gt-quiet", poll: false)
-        let hm2 = endLink("Human or Machine", tag: "F19-hm-polled", poll: true)
-        let hm3 = endLink("Human or Machine", tag: "F19-hm-played", poll: true, play: true)
-        say("F19", "cover lifted after the tap, by the app's trace: Human or Machine? \(hm.map(String.init) ?? "-") ms, The Grammar Trap \(gt.map(String.init) ?? "-") ms, Human or Machine? with Back polled \(hm2.map(String.init) ?? "-") ms, played to the end with Back polled \(hm3.map(String.init) ?? "-") ms")
+        let hm2 = endLink("Human or Machine", tag: "F19-hm-played", poll: true, play: true)
+        say("F19", "cover lifted after the tap, by the app's trace: Human or Machine? first essay of the launch \(hm.map(String.init) ?? "-") ms, The Grammar Trap \(gt.map(String.init) ?? "-") ms, Human or Machine? played, Back polled \(hm2.map(String.init) ?? "-") ms")
         XCTAssertNotNil(hm, "Human or Machine?'s end link opens the essay")
         XCTAssertNotNil(gt, "The Grammar Trap's end link opens the essay")
-        if let hm { XCTAssertLessThan(hm, 5000, "Human or Machine?'s end link shows the essay within 5 s") }
-        if let gt { XCTAssertLessThan(gt, 5000, "The Grammar Trap's end link shows the essay within 5 s") }
+        if let hm { XCTAssertLessThan(hm, 3500, "the first essay of a launch, from Human or Machine?'s end link, shows within 3.5 s") }
+        if let gt { XCTAssertLessThan(gt, 3500, "The Grammar Trap's end link shows the essay within 3.5 s") }
     }
 }

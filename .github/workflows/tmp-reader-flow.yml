@@ -42,11 +42,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - device: promax
+          - device: iphone
             family: iPhone
-            names: "'iPhone 17 Pro Max'"
-            create: "iPhone 17 Pro Max"
-            tests: "-only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF4ReaderShare -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF5ExperimentShare -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap"
+            names: "'iPhone SE (3rd generation)'"
+            create: "iPhone SE (3rd generation)"
+            tests: "-only-testing:ArtificialMindsUITests/ReaderFlowUITests -only-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown -only-testing:ArtificialMindsUITests/ReaderFixTests/testFailedStateInsideTheWindowSideways -only-testing:ArtificialMindsUITests/ReaderFixTests/testSlowStateInsideTheWindowSideways -only-testing:ArtificialMindsUITests/JourneyTests/testReaderFailed -only-testing:ArtificialMindsUITests/JourneyTests/testLinksBetweenEssayAndExperiments -only-testing:ArtificialMindsUITests/JourneyTests/testFirstPaintTimes"
           - device: ipadmini
             family: "'iPad mini'"
             names: ""

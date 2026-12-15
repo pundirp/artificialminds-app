@@ -121,8 +121,24 @@ struct SiteWebView: UIViewRepresentable {
                            baseURL: URL(string: "\(SiteURL.scheme)://artificial-minds.org/"))
     }
 
+    /// When each spare last loaded its blank page.
+    @MainActor private static var spareWoken: [Bool: Date] = [:]
+
+    /// The other kind's spare, if it has stood idle for a while, loads its blank page again, so WebKit has its page
+    /// process running again by the time a link in this page opens one (step 4, F19: the first essay opened from an
+    /// experiment a minute or more after launch waited 1.4 s for WebKit to answer at all, and 4 to 6 s in all on the iPad
+    /// mini, where later essays took 2 s).
+    @MainActor private static func wakeSpare(_ bridge: Bool, model: AppModel) {
+        guard let w = spare[bridge], Date().timeIntervalSince(spareWoken[bridge] ?? .distantPast) > 20 else { return }
+        spareWoken[bridge] = Date()
+        model.trace("spare \(bridge ? "essay" : "experiment") view woken")
+        blank(w)
+    }
+
     /// A ready web view for an essay (bridge) or an experiment, taken from the spares when there is one.
     @MainActor private static func take(bridge: Bool, model: AppModel) -> (WKWebView, warm: Bool)? {
+        // Started after this page's own load has been asked for (the caller loads at once), so it never comes first.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { wakeSpare(!bridge, model: model) }
         if let w = spare[bridge] {
             spare[bridge] = nil
             // Another one for the next open (a second essay pushed over this one), once this page is under way.
@@ -536,6 +552,11 @@ struct SiteWebView: UIViewRepresentable {
             if case .samePage(let f) = route {
                 // The page itself with no place in it: nothing to do, not a reload (review R-16).
                 return f.isEmpty && !url.absoluteString.contains("#") ? .cancel : .allow
+            }
+            // A page for the reader: its spare web view wakes now, while the screen that asked goes away (F19).
+            switch route {
+            case .reader, .sitePage: SiteWebView.wakeSpare(true, model: parent.model)
+            default: break
             }
             parent.onEvent(.navigate(route))
             return .cancel
