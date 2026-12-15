@@ -1,6 +1,6 @@
 # name | size | anim | setup | test[,test...] | minutes   (setup: none or video)
-endlinks||0|none|S4ITests/testL2_EndLinks|10
-search||0|none|S4ITests/testL1_Search|8
-audits||0|none|S4ITests/testL3_Audits|9
-settings||0|none|S4ITests/testL5_Settings|4
-return||0|none|S4ITests/testL7_Return|6
+return||0|none|S4ITests/testL7_Return|7
+lawend||0|none|S4ITests/testL8_LawEnd|9
+share||0|none|S4ITests/testR2_Share|5
+viewer||0|none|S4ITests/testL4_Viewer|5
+fig9||0|none|S4ITests/testF1_Fig9|5

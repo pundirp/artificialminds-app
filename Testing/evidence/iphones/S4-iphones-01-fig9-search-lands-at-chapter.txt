@@ -1,0 +1,88 @@
+Run 49505807029 (run 4). Figure 9 of 'Who Learns Faster, a Toddler or a Chatbot?' reached from search 'slow outer loop' (the result's matched line is the figure's caption).
+Site copy b0ae0ab, search-index.json: that caption line's landing is ["ch3", "", 13, 0], that is #ch3 with a text fragment of 13 words; the figure is figure#fig-loops in ch3.
+
+== Pro Max, default text size, 7 s after the tap (pass search):
+@@ 0078-testL1_Search-slow_outer_loop-landed-plus7s.png 1320x2868 | ink% by tenth from the top: 02 00 00 00 00 02 01 00 00 00 | white 70% red 0permill
+   looks like: 0073-testL1_Search-slow_outer_loop-landing-1.2s.png (0), 0074-testL1_Search-slow_outer_loop-landing-2.0s.png (0), 0075-testL1_Search-sl
+   [027 146 086x013] 9:59
+   [207 038 888x028] Four Harry Potter books, taken in
+   [247 038 185x016] at once
+   [286 037 553x020] Here the model pulls ahead.
+   [568 193 726x018] OW MUCH CAN a model keep in view at
+   [597 192 709x016] once? Our model holds close to 100,000
+   [627 190 726x018] words, about one long novel. The newest
+   [656 037 847x018] chatbots hold about 750,000 words, about eight
+   [685 037 178x014] novels.3,7,8
+   [733 035 881x018] A user can paste the first four Harry Potter books,
+   [762 037 916x016] close to half a million words, into one of the newest
+   [791 037 908x018] chatbots. A person reading eight hours a day would
+
+== SE, AX5, after the landing (pass ax5rest):
+@@ 0010-testS4_AX5Rest-ax5-fig9-landed.png 750x1334 | ink% by tenth from the top: 02 00 06 07 05 00 00 00 00 00 | white 77% red 0permille dark 0% yell
+   looks like: 0005-testS4_AX5Rest-ax5-settings-1.png (20), 0007-testS4_AX5Rest-ax5-settings-2.png (20), 0008-testS4_AX5Rest-ax5-settings-3.png (20)
+   [008 018 101x014] Carrier
+   [008 436 125x013] 9:59AM
+   [201 044 748x029] 3 1N A CONVERSATION
+   [267 045 720x049] Four Harry Potter
+   [329 044 618x046] books, taken in
+   [402 045 285x029] at once
+   [476 045 849x038] Here the model pulls ahead.
+   [600 092 269x023] A CHILD
+   [652 094 776x029] Holds about four things in mind at
+   [695 094 836x029] once. Needs days to read a long book,
+   [737 094 410x029] and keeps the gist.
+   [808 096 382x025] OuR MODEL
+   [862 094 718x022] Holds about a whole novel in its
+   [904 093 744x029] working memory, and the newest
+
+== SE, AX5: the figure itself, brought into view by the test (about 5500 pt below the landing), and its note:
+@@ 0011-testS4_AX5Rest-ax5-fig9-figure.png 750x1334 | ink% by tenth from the top: 02 01 00 01 00 00 00 00 00 00 | white 66% red 0permille dark 0% yell
+   looks like: 0010-testS4_AX5Rest-ax5-fig9-landed.png (12), 0002-testS4_AX5Rest-ax5-settings.png (20), 0005-testS4_AX5Rest-ax5-settings-1.png (20)
+   [008 018 101x014] Carrier
+   [008 436 125x013] 9:59AM
+   [121 041 752x024] A SLOW LOOP BUILDS A
+   [175 048 301x018] FAST ONE
+   [287 516 044x009] word
+   [289 385 027x009] the
+   [290 448 038x008] next
+   [355 314 373x010] OUTER LOOP: PRE-TRAINING
+   [377 328 346x013] reads text, guesses each next word,
+   [392 294 424x013] djusts the weights a little after every guess
+   [428 404 189x010] INNER LOOP
+   [449 382 234x014] in-context learning
+   [566 630 137x013] a third report
+   [568 194 105x013] style guide
+   [568 365 172x012] two good reports
+   [580 618 167x012] in the same style
+   [624 526 164x014] the weights stay
+   [640 542 118x013] s they were
+   [688 256 486x014] the weights change slowly. over trillions of words
+   [784 044 897x028] FI G U RE 9. Pre-training, the slow outer
+   [826 044 828x029] loop, adjusts the weights a little after
+   [868 044 856x029] every guess. In the fast inner loop, our
+   [910 044 864x029] model drafts a third report in the same
+   [952 045 880x029] style as the two in view, and its weights
+### NOTE 0013-testS4_AX5Rest-ax5-fig9-figure.txt
+screen (375.0, 667.0) window (0.0, 0.0, 375.0, 667.0)
+image (16.0, 176.978515625, 343.0, 344.34375) whole on screen true
+image width / screen width 0.915
+image label: 'A pen drawing of two loops, one inside the other. The outer loop is pre-training. A stack of books and pages leads to a row of word cards that read the next word, and the last card is a red question mark. An arrow leads on to a panel of sliders, where a screwdriver moves one slider. The labels read: reads text, guesses each next word, adjusts the weights a little after every guess. Along the botto'
+title: 'A slow loop builds a fast one' (16.0, 94.896484375, 284.0, 65.06640625)
+caption: 'Figure 9.Pre-training, the slow outer loop, adjusts the weights a little after every guess. In the fast inner loop, our model drafts a third report in the same style as the two in view, and its weights stay as they were. Illustrative.' (16.0, 539.341796875, 338.0, 169.16796875)
+after a sideways drag: image (16.0, 176.978515625, 343.0, 344.34375), screen change 0.0
+
+== run 3 (49485420996), SE at XXXL, AX3, AX5: the same landing (fig9Notes: the figure's title and caption far below the screen)
+### NOTE 0036-testS1_AX5-ax5-fig9-figure.txt
+screen (375.0, 667.0)
+texts: 'A slow loop builds a fast one' (16.0, 6167.0, 284.0, 65.0)
+'Figure 9.Pre-training, the slow outer loop, adjusts the weights a little after every guess. In the fast inner loop, our ' (16.0, 6611.0, 338.0, 169.0)
+--
+### NOTE 0036-testS3_XXXL-xxxl-fig9-figure.txt
+screen (375.0, 667.0)
+texts: 'A slow loop builds a fast one' (16.0, 5940.0, 279.0, 65.0)
+'Figure 9.Pre-training, the slow outer loop, adjusts the weights a little after every guess. In the fast inner loop, our ' (16.0, 6383.0, 332.0, 166.0)
+--
+### NOTE 0022-testS2_AX3-ax3-fig9-figure.txt
+screen (375.0, 667.0)
+texts: 'A slow loop builds a fast one' (16.0, 6164.0, 284.0, 65.0)
+'Figure 9.Pre-training, the slow outer loop, adjusts the weights a little after every guess. In the fast inner loop, our ' (16.0, 6608.0, 338.0, 169.0)

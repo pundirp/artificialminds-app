@@ -1,6 +1,6 @@
 # name | size | anim | setup | test[,test...] | minutes   (setup: none or video)
-canon||0|none|S4ITests/testK1_Canon|10
-light||0|none|S4ITests/testE2_Light|5
-stitched||0|none|S4ITests/testE1_Stitched|5
-ax5rest||0|none|S4ITests/testS4_AX5Rest|7
-plain||1|none|S4ITests/testP1_Plain|7
+canonways||0|none|S4ITests/testK2_CanonWays|9
+fig9||0|none|S4ITests/testF1_Fig9|4
+light||0|none|S4ITests/testE2_Light|7
+stitched||0|none|S4ITests/testE1_Stitched|9
+plain||1|none|S4ITests/testP1_Plain|6

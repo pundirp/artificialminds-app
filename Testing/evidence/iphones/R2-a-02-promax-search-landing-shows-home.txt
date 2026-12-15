@@ -1,0 +1,101 @@
+Run 49505807029 (run 4), job large (iPhone 17 Pro Max), pass search, test S4ITests/testL1_Search.
+Each block: a screenshot's name, its pixel figures, the earlier screenshot it looks most like (mean difference, 0 = the same picture), and the text Apple's Vision reads on it ([y x wxh] in thousandths of the screen).
+Reference shots first (Home, the law essay's cover and page, Latest); then the landings, 0.1 to 3.5 s after the tap on a result.
+@@ 0002-testL1_Search-ref-home.png 1320x2868 | ink% by tenth from the top: 03 01 00 00 00 15 05 03 02 06 | white 62% red 0permille dark 0% yellow 0per
+   [027 147 084x013] 9:52
+   [075 278 439x023] Artificial Minds
+   [146 052 653x027] Getting to know the new
+   [184 052 660x027] artificial minds among us
+   [539 151 157x012] Still Point
+   [562 151 114x017] Gallery
+   [620 151 415x012] Can Artificial Minds Feel?
+@@ 0035-testL1_Search-personhood-landing-0.1s.png 1320x2868 | ink% by tenth from the top: 07 09 05 00 00 00 00 00 00 00 | white 62% red 0permille dark
+   looks like: 0017-testL1_Search-finch-landing-0.1s.png (14), 0018-testL1_Search-finch-landing-0.2s.png (14), 0019-testL1_Search-finch-landing-0.5s.p
+   [027 146 086x013] 9:56
+   [075 278 439x023] Artificial Minds
+   [146 052 653x027] Getting to know the new
+   [184 052 660x027] artificial minds among us
+   [270 431 134x008] SEARCH
+   [267 826 090x012] Done
+@@ 0036-testL1_Search-personhood-landing-0.2s.png 1320x2868 | ink% by tenth from the top: 03 01 00 00 00 15 05 03 02 06 | white 62% red 0permille dark
+   looks like: 0002-testL1_Search-ref-home.png (0), 0004-testL1_Search-ref-law-page.png (15), 0012-testL1_Search-A23-landscape.png (17)
+   [027 146 086x013] 9:56
+   [075 278 439x023] Artificial Minds
+   [146 052 653x027] Getting to know the new
+   [184 052 660x027] artificial minds among us
+   [539 151 157x012] Still Point
+   [562 151 114x017] Gallery
+@@ 0037-testL1_Search-personhood-landing-0.5s.png 1320x2868 | ink% by tenth from the top: 03 01 00 00 00 15 05 03 02 06 | white 62% red 0permille dark
+   looks like: 0002-testL1_Search-ref-home.png (0), 0036-testL1_Search-personhood-landing-0.2s.png (0), 0004-testL1_Search-ref-law-page.png (15)
+   [027 146 086x013] 9:56
+   [075 278 439x023] Artificial Minds
+   [146 052 653x027] Getting to know the new
+   [184 052 660x027] artificial minds among us
+   [539 151 157x012] Still Point
+   [562 151 114x017] Gallery
+@@ 0038-testL1_Search-personhood-landing-0.8s.png 1320x2868 | ink% by tenth from the top: 02 02 06 05 05 00 00 00 00 00 | white 83% red 0permille dark
+   looks like: 0003-testL1_Search-ref-law-cover-0.3s.png (3), 0004-testL1_Search-ref-law-page.png (11), 0012-testL1_Search-A23-landscape.png (11)
+   [027 146 086x013] 9:56
+   [423 036 581x031] Artificial Minds
+   [466 039 456x030] and the Law
+@@ 0039-testL1_Search-personhood-landing-1.2s.png 1320x2868 | ink% by tenth from the top: 02 10 41 25 06 00 00 00 00 00 | white 82% red 0permille dark
+   looks like: 0003-testL1_Search-ref-law-cover-0.3s.png (0), 0038-testL1_Search-personhood-landing-0.8s.png (3), 0004-testL1_Search-ref-law-page.png 
+   [027 146 086x013] 9:56
+   [156 500 012x007] ILI
+   [228 581 023x003] tJiJ
+   [308 600 032x004] L2al
+   [421 036 581x030] Artificial Minds
+   [464 039 456x030] and the Law
+@@ 0040-testL1_Search-personhood-landing-2.0s.png 1320x2868 | ink% by tenth from the top: 02 10 41 25 06 00 00 00 00 00 | white 82% red 0permille dark
+   looks like: 0003-testL1_Search-ref-law-cover-0.3s.png (0), 0039-testL1_Search-personhood-landing-1.2s.png (0), 0038-testL1_Search-personhood-landin
+   [027 146 086x013] 9:56
+   [156 500 012x007] ILI
+   [228 581 023x003] tJiJ
+   [308 600 032x004] L2al
+   [421 036 581x030] Artificial Minds
+   [464 039 456x030] and the Law
+@@ 0041-testL1_Search-personhood-landing-3.5s.png 1320x2868 | ink% by tenth from the top: 02 10 41 25 06 00 00 00 00 00 | white 82% red 0permille dark
+   looks like: 0003-testL1_Search-ref-law-cover-0.3s.png (0), 0039-testL1_Search-personhood-landing-1.2s.png (0), 0040-testL1_Search-personhood-landin
+   [027 146 086x013] 9:56
+   [156 500 012x007] ILI
+   [228 581 023x003] tJiJ
+   [308 600 032x004] L2al
+   [421 036 581x030] Artificial Minds
+   [464 039 456x030] and the Law
+@@ 0052-testL1_Search-toddler-landing-0.1s.png 1320x2868 | ink% by tenth from the top: 05 03 01 00 00 00 20 01 00 02 | white 18% red 0permille dark 0%
+   looks like: 0004-testL1_Search-ref-law-page.png (15), 0017-testL1_Search-finch-landing-0.1s.png (19), 0018-testL1_Search-finch-landing-0.2s.png (19
+   [027 148 083x013] 9:57
+   [075 278 439x023] Artificial Minds
+   [146 051 654x027] Getting to know the new
+   [183 051 662x027] artificial minds among us
+   [645 151 113x018] Gallery
+   [727 222 029x005] -L
+@@ 0053-testL1_Search-toddler-landing-0.2s.png 1320x2868 | ink% by tenth from the top: 03 01 00 00 00 00 15 06 03 01 | white 64% red 0permille dark 0%
+   looks like: 0002-testL1_Search-ref-home.png (11), 0036-testL1_Search-personhood-landing-0.2s.png (11), 0037-testL1_Search-personhood-landing-0.5s.p
+   [027 148 083x013] 9:57
+   [075 278 439x023] Artificial Minds
+   [146 052 653x027] Getting to know the new
+   [184 052 660x027] artificial minds among us
+   [534 050 489x013] Artificial Minds and the Law
+   [623 151 157x012] Still Point
+@@ 0054-testL1_Search-toddler-landing-0.5s.png 1320x2868 | ink% by tenth from the top: 02 00 07 01 07 00 00 00 00 00 | white 84% red 0permille dark 0%
+   looks like: 0038-testL1_Search-personhood-landing-0.8s.png (7), 0003-testL1_Search-ref-law-cover-0.3s.png (10), 0004-testL1_Search-ref-law-page.png
+   [027 146 086x013] 9:58
+   [408 143 713x035] Who learns faster, a
+   [448 128 739x030] toddler or a chatbot?
+@@ 0069-testL1_Search-slow_outer_loop-landing-0.1s.png 1320x2868 | ink% by tenth from the top: 03 01 00 00 00 00 17 06 02 01 | white 62% red 0permille
+   looks like: 0053-testL1_Search-toddler-landing-0.2s.png (7), 0052-testL1_Search-toddler-landing-0.1s.png (10), 0004-testL1_Search-ref-law-page.png 
+   [027 146 086x013] 9:58
+   [075 278 439x023] Artificial Minds
+   [146 051 654x027] Getting to know the new
+   [183 051 662x027] artificial minds among us
+   [645 151 113x018] Gallery
+   [865 150 227x018] A Likely Story
+@@ 0070-testL1_Search-slow_outer_loop-landing-0.2s.png 1320x2868 | ink% by tenth from the top: 03 01 00 00 00 00 15 00 00 00 | white 74% red 0permille
+   looks like: 0053-testL1_Search-toddler-landing-0.2s.png (4), 0069-testL1_Search-slow_outer_loop-landing-0.1s.png (8), 0004-testL1_Search-ref-law-pa
+   [027 146 086x013] 9:58
+   [075 278 439x023] Artificial Minds
+   [146 052 653x027] Getting to know the new
+   [184 052 660x027] artificial minds among us
+   [534 050 743x016] Who Learns Faster, a Toddler or a Chatbot?
+   [623 151 157x012] Still Point

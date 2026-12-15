@@ -576,8 +576,8 @@ final class S4ITests: S4IBase3 {
             for _ in 0..<6 where !(b.exists && b.isHittable) { dragExact(from: 0.8, to: 0.5) }
             if b.exists { b.tap(); shotsOver("plain-card\(n)", [0.2, 0.6, 1.2, 3]) }
         }
-        // C-19, R2-a-09: the Feel essay from Latest, three times.
-        for round in 0..<3 {
+        // C-19, R2-a-09: the Feel essay from Latest (three times in runs 3 and 4; once here, to reach the rest).
+        for round in 0..<1 {
             tab("Latest").tap(); sleep(2)
             let row = button(containing: feelTitle)
             for _ in 0..<8 where !(row.exists && row.isHittable) { dragExact(from: 0.8, to: 0.45) }
@@ -619,6 +619,130 @@ final class S4ITests: S4IBase3 {
             if tapCanonClose("plain") { shot("plain-canon-closed") }
         }
         tab("Home").tap(); sleep(2); shot("plain-home-end")
+    }
+
+    // MARK: Run 5: few element queries on long pages (each one can take a minute there on these runners)
+
+    /// Links whose label contains `text`, from one snapshot of the app: label and frame.
+    func linkSnaps(_ text: String) -> [(label: String, frame: CGRect)] {
+        snaps([.link]).filter { $0.label.localizedCaseInsensitiveContains(text) && $0.frame.width > 1 }
+    }
+
+    /// Moves the page by `dy` points (positive: the content moves up) with slow drags that leave no momentum.
+    func movePage(by dy: CGFloat) {
+        let w = app.windows.firstMatch.frame
+        var left = dy
+        while abs(left) > 4 {
+            let step = max(-w.height * 0.5, min(w.height * 0.5, left))
+            let y0 = step > 0 ? w.height * 0.75 : w.height * 0.25
+            let a = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: w.width * 0.5, dy: y0))
+            let b = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: w.width * 0.5, dy: y0 - step))
+            a.press(forDuration: 0.1, thenDragTo: b, withVelocity: .slow, thenHoldForDuration: 0.4)
+            left -= step
+        }
+        sleep(1)
+    }
+
+    /// R2-a-11: the end of "Artificial Minds and the Law", its link to the Feel essay, and the time to the page.
+    func testL8_LawEnd() {
+        launch()
+        closeIntro()
+        for round in 0..<2 {
+            guard openFromLatest(lawTitle) else { note("no-law", ""); break }
+            waitShown(30)
+            let n = toEnd(70)
+            say("law-end-\(round) at the end after \(n) flicks")
+            shot("law-end-\(round)")
+            let t0 = Date()
+            var links = linkSnaps("Search Me")
+            say("law-end-\(round) snapshot in \(Int(Date().timeIntervalSince(t0))) s")
+            note("law-end-\(round)-links", describe(links))
+            guard var f = links.last?.frame else { break }
+            let h = screenSize().height
+            if f.midY < 140 || f.midY > h - 140 {
+                movePage(by: f.midY - h / 2)
+                links = linkSnaps("Search Me")
+                note("law-end-\(round)-links-moved", describe(links))
+                guard let g = links.last?.frame else { break }
+                f = g
+            }
+            shot("law-end-\(round)-link")
+            let tap = Date()
+            tapAt(f)
+            var asked: [String] = []
+            for t in [1.0, 2, 4, 6, 8, 12, 16, 20, 25, 30] {
+                let wait = t - Date().timeIntervalSince(tap)
+                if wait > 0 { usleep(UInt32(wait * 1_000_000)) }
+                shot("R2a11-\(round)-" + String(format: "%.0f", t) + "s")
+                asked.append(String(format: "%.0f s asked, taken at %.1f s", t, Date().timeIntervalSince(tap)))
+            }
+            let traces = app.staticTexts.matching(identifier: "reader-trace").allElementsBoundByIndex.map { $0.label }
+            var lines: [String] = []
+            for (i, tr) in traces.enumerated() {
+                let keep = tr.components(separatedBy: "\n").filter { $0.hasPrefix("state:") || $0.contains("open reader") || $0.contains("cover lifted") || $0.contains("page shown") || $0.contains("didFinish") || $0.contains("fail") || $0.contains("can-artificial-minds-feel.html") }
+                lines.append("reader \(i): " + keep.suffix(10).joined(separator: " / "))
+            }
+            note("R2a11-\(round)-time", "shots: " + asked.joined(separator: "; ") + "\n" + lines.joined(separator: "\n"))
+            readerBack(); sleep(1)
+            if app.buttons["Back"].firstMatch.exists { readerBack() }
+        }
+    }
+
+    /// R2-C-07 and R2-B-05 on the Pro Max: the reader's and an experiment's share sheet, timed by screenshots.
+    func testR2_Share() {
+        launch()
+        closeIntro()
+        if openFromLatest(lawTitle) {
+            waitShown(30)
+            shareTiming("R2C07-reader-share", button: app.buttons["Share"].firstMatch)
+            readerBack()
+        }
+        if openExperiment("The Stitched Movie") {
+            sleep(6)
+            shareTiming("R2B05-experiment-share", button: app.buttons["Share"].firstMatch)
+            closeExperiment()
+        }
+    }
+
+    /// NEW-fig9 at the default text size: the search landing for the caption, then the drawing itself.
+    func testF1_Fig9() {
+        launch()
+        closeIntro()
+        if typeSearch("slow outer loop"), let r = searchRows().first {
+            note("fig9-row", r.label)
+            revealTap(r, "fig9-row")
+            waitShown(30); sleep(2); shot("fig9-landed")
+            fig9Look("fig9")
+            rotate(.landscapeLeft); sleep(2)
+            fig9Look("fig9-landscape")
+            rotate(.portrait); sleep(1)
+        }
+    }
+
+    /// NEW-canon: the ways back that run 4 did not reach, each from a fresh start.
+    func testK2_CanonWays() {
+        launch()
+        closeIntro()
+        if freshCanon("k3"), openCanonCard("k3") {
+            edgeSwipeBack()
+            shotsOver("k3-after-edge-swipe", [0.5, 2])
+            state("k3-after-edge-swipe")
+        }
+        if freshCanon("k5"), openCanonCard("k5") {
+            pt(0.5, 0.1).tap(); shotsOver("k5-backdrop", [0.5, 2])
+            state("k5-after-backdrop")
+        }
+        if freshCanon("k6") {
+            rotate(.landscapeLeft)
+            if openCanonCard("k6-landscape") {
+                for i in 0..<2 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k6-landscape-scroll-\(i)") }
+                state("k6-landscape")
+            }
+            rotate(.portrait); sleep(1); shot("k6-portrait-again"); state("k6-portrait-again")
+        }
+        if freshCanon("k4"), openCanonCard("k4") {
+            pressEscape("k4-escape")
+        }
     }
 
     // MARK: Search (R2-a-02, R2-a-04, A21, A23, B-24, B-26, C-16, C-20)

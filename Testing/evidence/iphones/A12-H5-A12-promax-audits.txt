@@ -1,0 +1,86 @@
+Run 49505807029 (run 4), job large (iPhone 17 Pro Max), pass audits, test S4ITests/testL3_Audits: XCUITest performAccessibilityAudit(.all) per screen, default text size.
+One line per issue: type | element type | label (first 60 characters) | identifier. The count-trace label is the test's own hidden label (-uiTesting), not the app's.
+== home
+audit home: 18 issues in 14 s
+   Contrast failed | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Contrast failed | 48 | 5 | 
+   Contrast failed | 48 | A Talking Machine of Your Own | band-title-5
+   Dynamic Type font sizes are partially unsupported | 48 | 2 | 
+   Dynamic Type font sizes are partially unsupported | 48 | Still Point Gallery | band-title-1
+   Dynamic Type font sizes are partially unsupported | 48 | Getting to know the new artificial minds among us | 
+   Dynamic Type font sizes are partially unsupported | 48 | Here are playful, shallow dives into deep topics, told throu | 
+   Dynamic Type font sizes are partially unsupported | 48 | 4 | 
+   Dynamic Type font sizes are partially unsupported | 48 | Who Learns Faster, a Toddler or a Chatbot? | band-title-3
+   Dynamic Type font sizes are unsupported | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Dynamic Type font sizes are partially unsupported | 48 | 1 | 
+   Dynamic Type font sizes are partially unsupported | 48 | A Likely Story | band-title-4
+   Dynamic Type font sizes are partially unsupported | 48 | A machine can write a poem about rain without ever getting w | 
+   Dynamic Type font sizes are partially unsupported | 48 | 3 | 
+   Dynamic Type font sizes are partially unsupported | 48 | Artificial Minds | bar-title
+   Dynamic Type font sizes are partially unsupported | 48 | Can Artificial Minds Feel? Search Me. | band-title-2
+== home-card-open
+audit home-card-open: 12 issues in 12 s
+   Contrast failed | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Contrast failed | 48 | 2 | 
+   Contrast failed | 48 | 6 | 
+   Dynamic Type font sizes are partially unsupported | 48 | A Talking Machine of Your Own | band-title-5
+   Dynamic Type font sizes are partially unsupported | 48 | 4 | 
+   Dynamic Type font sizes are unsupported | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Dynamic Type font sizes are partially unsupported | 48 | A Likely Story | band-title-4
+   Dynamic Type font sizes are partially unsupported | 48 | 5 | 
+   Dynamic Type font sizes are partially unsupported | 48 | Artificial Minds | bar-title
+== latest
+audit latest: 7 issues in 7 s
+   Contrast failed | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Contrast failed | 48 | How Attention Works in a Transformer | 
+   Contrast failed | 48 | Who Learns Faster, a Toddler or a Chatbot? | 
+   Dynamic Type font sizes are partially unsupported | 48 | latest | bar-title
+   Dynamic Type font sizes are unsupported | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+== gallery
+audit gallery: 10 issues in 7 s
+   Contrast failed | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Contrast failed | 48 | Opus 5.5 | 
+   Contrast failed | 48 | Opus 4.8 featuring Fable 5.2 | 
+   Dynamic Type font sizes are unsupported | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Dynamic Type font sizes are unsupported | 48 | Opus 5.5 | 
+   Dynamic Type font sizes are unsupported | 48 | Opus 4.8 featuring Fable 5.2 | 
+   Dynamic Type font sizes are unsupported | 48 | Opus 5.5 | 
+   Dynamic Type font sizes are partially unsupported | 48 | still point gallery | bar-title
+== experiments
+audit experiments: 8 issues in 8 s
+   Contrast failed | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Contrast failed | 48 | Can Artificial Minds Feel? Search Me. | 
+   Contrast failed | 48 | Where the Light Begins | 
+   Contrast failed | 48 | Draw the line where feeling starts. Then place the artificia | 
+   Dynamic Type font sizes are unsupported | 48 | counts: 0 | count.js served: 0 | mode: off | rule lists: dry | count-trace
+   Dynamic Type font sizes are partially unsupported | 48 | experiments | bar-title
+== search
+audit search: 3 issues in 9 s
+   Dynamic Type font sizes are partially unsupported | 49 | Search Artificial Minds | search-field
+   Dynamic Type font sizes are partially unsupported | 48 | search | 
+   Dynamic Type font sizes are partially unsupported | 9 | Done | 
+== search-results
+audit search-results: 11 issues in 16 s
+   Contrast failed | 9 | She looks at political mirror worlds, conspiracy culture, br | search-row
+   Contrast failed | 48 | The Next 50 | 
+   Contrast failed | 48 | Doppelganger: A Trip into the Mirror World | 
+   Contrast failed | 48 | 2a | 
+   Contrast failed | 48 | The Stitched Movie | 
+   Dynamic Type font sizes are partially unsupported | 9 | Done | 
+   Dynamic Type font sizes are partially unsupported | 48 | search | 
+   Dynamic Type font sizes are partially unsupported | 49 | Search Artificial Minds | search-field
+   Text clipped | 49 | Search Artificial Minds | search-field
+   Text clipped | 9 | What the Mirror Sees When You Leave | search-row
+== settings
+audit settings: 2 issues in 5 s
+   Dynamic Type font sizes are partially unsupported | 48 | settings | 
+   Dynamic Type font sizes are partially unsupported | 9 | Done | 
+== viewer
+audit viewer: 7 issues in 8 s
+   Contrast failed | 48 | Opus 5.5 | 
+   Dynamic Type font sizes are partially unsupported | 48 | 88 | 
+   Dynamic Type font sizes are unsupported | 48 | Opus 5.5 | 
+   Dynamic Type font sizes are partially unsupported | 48 | 89 | 
+   Dynamic Type font sizes are partially unsupported | 48 | 87 | 
+   Dynamic Type font sizes are partially unsupported | 48 | “They Found the Light Themselves” | 
+   Dynamic Type font sizes are partially unsupported | 48 |  of 99 | 

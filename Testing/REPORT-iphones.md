@@ -15,7 +15,8 @@ Status: in progress
 | 1 | 49464684023 | 94e6b42 | first batch (SE: counter, AX5, Canon, Light, Stitched, plain; Pro Max: search, end links, viewer, reader, Settings, audits, Send a message) |
 | 2 | 49473856526 | 94e6b42 | SE: counter, AX5, Canon, network, counter reload, Send a message; Pro Max: search, end links, reader, viewer, Settings, keys |
 | 3 | 49485420996 | 94e6b42 | SE: AX5, XXXL, AX3, reader, network, plain; Pro Max: end links, audits, Light, Stitched, Canon, Settings |
-| 4 | (pending) | 94e6b42 | SE: Canon, Light, Stitched, AX5 (rest), plain; Pro Max: end links, search, audits, Settings, return |
+| 4 | 49505807029 | 94e6b42 | SE: Canon, Light, Stitched, AX5 (rest), plain; Pro Max: end links, search, audits, Settings, return |
+| 5 | (pending) | 94e6b42 | SE: Canon ways back, Figure 9, Light, Stitched, plain; Pro Max: return, law essay end, share, viewer, Figure 9 |
 
 ### How the evidence is read (a limit of this tester's setup)
 
@@ -38,6 +39,11 @@ its 7 (both harness: slow searches through long pages); AX5 stopped when a searc
 ## Could not test on simulators
 
 (filled after the runs)
+
+Run 4: every pass ran until its alarm. The runners answered element queries on long pages very slowly (a launch alone
+took 20 to 60 s; on the Pro Max the end-links pass printed nothing after its launch in 10 minutes, and the audits pass stopped
+at the law essay's audit). What the passes reached before their alarms is in the table. Run 5 keeps element queries off long
+pages: one snapshot for the law essay's end link, screenshots only for timings.
 
 Run 3: Vision's text reading works (CPU). On the SE, XXXL, AX3, reader and network ran to their end; AX5 and the plain
 journey were stopped by their alarms (AX5 after Settings, the plain journey after search). On the Pro Max only two passes ran:

@@ -103,25 +103,22 @@ class S4IBase3: S4IBase2 {
         return nil
     }
 
-    /// The share sheet after a tap on Share: seconds until it is in the tree, and shots at 1 and 3 s.
+    /// The share sheet after a tap on Share: screenshots only (an element query on a long page takes seconds, which
+    /// spoiled the timing in run 3) at 0.5, 1, 2, 3, 5 and 8 s; the sheet's place in the tree is checked once at the end.
     func shareTiming(_ name: String, button: XCUIElement) {
         guard button.exists && button.isHittable else { note(name + "-no-share", "Share not hittable"); return }
         let t0 = Date()
         button.tap()
-        var shotAt1 = false, shotAt3 = false
-        var seen = -1.0
-        while Date().timeIntervalSince(t0) < 15 {
-            let e = Date().timeIntervalSince(t0)
-            if !shotAt1 && e >= 1 { shot(name + "-1s"); shotAt1 = true }
-            if !shotAt3 && e >= 3 { shot(name + "-3s"); shotAt3 = true }
-            if seen < 0 && app.otherElements["ActivityListView"].firstMatch.exists { seen = e }
-            if seen >= 0 && shotAt3 { break }
-            usleep(300_000)
+        var taken: [String] = []
+        for t in [0.5, 1, 2, 3, 5, 8] {
+            let wait = t - Date().timeIntervalSince(t0)
+            if wait > 0 { usleep(UInt32(wait * 1_000_000)) }
+            let at = Date().timeIntervalSince(t0)
+            shot(name + "-" + String(format: "%.1f", t) + "s")
+            taken.append(String(format: "%.1f s asked, taken at %.2f s", t, at))
         }
-        sleep(1)
-        shot(name + "-end")
-        note(name + "-time", "share sheet in the tree after \(String(format: "%.1f", seen)) s (-1 = not within 15 s)")
-        dismissShareSheet()
+        let inTree = app.otherElements["ActivityListView"].firstMatch.exists
+        note(name + "-time", "shots: " + taken.joined(separator: "; ") + "\nsheet in the tree at the end: \(inTree)")
         sleep(1)
         if app.otherElements["ActivityListView"].firstMatch.exists { dismissShareSheet() }
     }
