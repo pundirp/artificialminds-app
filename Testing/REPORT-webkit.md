@@ -7,6 +7,7 @@ Status: in progress
 - Site copy: pundirp/artificialminds at b0ae0abc6aa3ebd22c55963685261a8dc32f68a4 (checked out in the job).
 - Runs:
   - 1: 49464294998 on 94e6b42 (all jobs green). Its artifacts could not be downloaded here: the workspace's network proxy refuses the artifact storage host. Only the job logs' last lines were readable.
-  - 2: (started next) the same sweep, plus a job that commits a small copy of the results to this branch under `Testing/webkit-data/` with [skip ci].
+  - 2: 49467149696 on 94e6b42 (all jobs green): the whole sweep. Results under `Testing/webkit-data/`.
+  - 3: (started next) follow-up: evidence pictures, edge probes, width changes with a wheel event, Contents jumps on 10, named search lines. Results under `Testing/webkit-data-3/`.
 
-The verdict table follows once the first run is in.
+The verdict table follows once run 3 is in.

@@ -90,7 +90,8 @@ for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY 
   const lit = all.filter(x => x.kind === 'x-literal');
   const emp = all.filter(x => x.kind === 'x-empty' && x.i > 15);
   const spread = (arr, n) => arr.length ? [...new Set(Array.from({ length: n }, (_, j) => arr[Math.floor(j * (arr.length - 1) / Math.max(1, n - 1))]))] : [];
-  const prev = PREV.filter(x => x.page === p.id).map(x => x.i); const picks = [...new Set([...spread(all, PER), ...all.filter(x => prev.includes(x.i))])];
+  const prev = PREV.filter(x => x.page === p.id).map(x => x.i); let picks = [...new Set([...spread(all, PER), ...all.filter(x => prev.includes(x.i))])];
+  if (process.env.MATCH) { const re = new RegExp(process.env.MATCH); picks = all.filter(x => re.test(x.text)).slice(0, 12); }
   for (const s of picks) {
     const wd = words(s.frag);
     const log = { blocked: [], missing: [], console: [], errors: [], failed: [] };
@@ -137,5 +138,5 @@ for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY 
     await ctx.close();
   }
 }
-fs.writeFileSync(`${D}data-search-${d.id}.json`, JSON.stringify(results, null, 1));
+fs.writeFileSync(`${D}data-search-${d.id}${process.env.SUFFIX || ""}.json`, JSON.stringify(results, null, 1));
 await b.close();

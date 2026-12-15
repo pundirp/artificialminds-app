@@ -39,7 +39,7 @@ def small(p, out, W=560, q=65):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     im.save(out, quality=q)
 n = 0
-for sub in ['special', 'offline', 'search', 'verify', 'jumps']:
+for sub in ['special', 'offline', 'search', 'verify', 'jumps', 'rotate']:
     for p in glob.glob(src + 'shots/' + sub + '/*.jpg') + glob.glob(src + 'shots/' + sub + '/*.png'):
         small(p, dst + 'shots/' + sub + '/' + os.path.basename(p).rsplit('.', 1)[0] + '.jpg'); n += 1
 for p in glob.glob(src + 'evidence/*.*'):

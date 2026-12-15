@@ -11,13 +11,12 @@ env:
   SITE_SHA: b0ae0abc6aa3ebd22c55963685261a8dc32f68a4
   PW_VERSION: 1.66.0
 jobs:
-  sweep:
+  # Run 3 (follow-up): the full sweep ran in run 2 (this file at 3f3044c). This run takes evidence pictures, probes the
+  # cut edges and the sideways pan, and repeats the width changes (with a wheel event, see rotate.mjs), the Contents
+  # jumps on 10 and the search lines of 2a and 7 that D4 named.
+  follow-up:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
-    strategy:
-      fail-fast: false
-      matrix:
-        job: [0, 1, 2, 3]
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -38,7 +37,7 @@ jobs:
           python3 -m pip install --user --break-system-packages pillow >/dev/null
       - name: Keep the live site and the counter off the network
         run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
-      - name: Sweep (three shards of twelve)
+      - name: Evidence, probes, width changes, jumps on 10, named search lines
         working-directory: .github/step4-webkit
         env:
           SITE: ${{ github.workspace }}/site
@@ -46,118 +45,28 @@ jobs:
           OUT: ${{ github.workspace }}/out
         run: |
           mkdir -p "$OUT"
-          J=${{ matrix.job }}
-          for k in 0 1 2; do
-            timeout 46m node sweep.mjs $((J*3+k)) 12 > "$OUT/sweep-$((J*3+k)).log" 2>&1 &
-          done
+          (timeout 30m node evidence.mjs ev3.json > "$OUT/evidence.log" 2>&1; mkdir -p "$OUT/pa"; OUT="$OUT/pa" timeout 14m node probe.mjs probe3a.json > "$OUT/probe-a.log" 2>&1) &
+          (mkdir -p "$OUT/pb"; OUT="$OUT/pb" timeout 25m node probe.mjs probe3b.json > "$OUT/probe-b.log" 2>&1; ONLY=10 timeout 15m node jumps.mjs > "$OUT/jumps.log" 2>&1) &
+          (timeout 35m node rotate.mjs > "$OUT/rotate.log" 2>&1) &
+          (DEV=p393 ONLY=2a,7 MATCH='Experiment|Click for the full story|90%|first, the' SUFFIX=-named timeout 12m node searchland.mjs > "$OUT/search-p393-named.log" 2>&1; DEV=c1024 ONLY=2a,7 MATCH='Experiment|Click for the full story|90%|first, the' SUFFIX=-named timeout 12m node searchland.mjs > "$OUT/search-c1024-named.log" 2>&1) &
           wait || true
-          tail -n 3 "$OUT"/sweep-*.log
-          ls "$OUT/data" | wc -l
+          [ -f "$OUT/pa/data-probe.json" ] && mv "$OUT/pa/data-probe.json" "$OUT/data-probe-a.json"
+          [ -f "$OUT/pb/data-probe.json" ] && mv "$OUT/pb/data-probe.json" "$OUT/data-probe-b.json"
+          rm -rf "$OUT/pa" "$OUT/pb"
+          for f in "$OUT"/*.log; do echo "== $f"; tail -n 2 "$f" | cut -c1-300; done
       - name: Shrink the pictures
         if: always()
         run: python3 .github/step4-webkit/shrink.py out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sweep-${{ matrix.job }}
-          path: out
-          retention-days: 7
-  extras-a:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 55
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: pundirp/artificialminds
-          ref: ${{ env.SITE_SHA }}
-          path: site
-          fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install Playwright WebKit
-        working-directory: .github/step4-webkit
-        run: |
-          npm install --no-save --no-audit --no-fund playwright@${PW_VERSION}
-          npx playwright install --with-deps webkit
-          python3 -m pip install --user --break-system-packages pillow >/dev/null
-      - name: Keep the live site and the counter off the network
-        run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
-      - name: Canon pop-up, Figure 9, experiments, clip box, offline, verify
-        working-directory: .github/step4-webkit
-        env:
-          SITE: ${{ github.workspace }}/site
-          REPO: ${{ github.workspace }}
-          OUT: ${{ github.workspace }}/out
-        run: |
-          mkdir -p "$OUT"
-          (ONLY=canon timeout 30m node special.mjs > "$OUT/special-canon.log" 2>&1) &
-          (ONLY=fig9 timeout 30m node special.mjs > "$OUT/special-fig9.log" 2>&1) &
-          (ONLY=exp timeout 30m node special.mjs > "$OUT/special-exp.log" 2>&1; timeout 10m node clipbox.mjs > "$OUT/clipbox.log" 2>&1; timeout 15m node offline.mjs > "$OUT/offline.log" 2>&1) &
-          wait || true
-          timeout 14m node verify.mjs > "$OUT/verify.log" 2>&1 || true
-          for f in "$OUT"/*.log; do echo "== $f"; tail -n 2 "$f"; done
-      - name: Shrink the pictures
-        if: always()
-        run: python3 .github/step4-webkit/shrink.py out
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: extras-a
-          path: out
-          retention-days: 7
-  extras-b:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 55
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: pundirp/artificialminds
-          ref: ${{ env.SITE_SHA }}
-          path: site
-          fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install Playwright WebKit
-        working-directory: .github/step4-webkit
-        run: |
-          npm install --no-save --no-audit --no-fund playwright@${PW_VERSION}
-          npx playwright install --with-deps webkit
-          python3 -m pip install --user --break-system-packages pillow >/dev/null
-      - name: Keep the live site and the counter off the network
-        run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
-      - name: Search landings, width changes, squeezed text, Contents jumps, text scale
-        working-directory: .github/step4-webkit
-        env:
-          SITE: ${{ github.workspace }}/site
-          REPO: ${{ github.workspace }}
-          OUT: ${{ github.workspace }}/out
-        run: |
-          mkdir -p "$OUT"
-          (DEV=p393 timeout 35m node searchland.mjs > "$OUT/search-p393.log" 2>&1) &
-          (DEV=c1024 timeout 35m node searchland.mjs > "$OUT/search-c1024.log" 2>&1) &
-          (timeout 30m node rotate.mjs > "$OUT/rotate.log" 2>&1; timeout 12m node textscale.mjs > "$OUT/textscale.log" 2>&1) &
-          (timeout 30m node narrow.mjs > "$OUT/narrow.log" 2>&1; timeout 14m node jumps.mjs > "$OUT/jumps.log" 2>&1) &
-          wait || true
-          for f in "$OUT"/*.log; do echo "== $f"; tail -n 2 "$f"; done
-      - name: Shrink the pictures
-        if: always()
-        run: python3 .github/step4-webkit/shrink.py out
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: extras-b
+          name: follow-up
           path: out
           retention-days: 7
   publish:
     # The artifacts cannot be fetched from the tester's workspace, so the results come back as a small folder on this
-    # branch (Testing/webkit-data/), committed by the job with [skip ci].
-    needs: [sweep, extras-a, extras-b]
+    # branch (Testing/webkit-data-3/), committed by the job with [skip ci].
+    needs: [follow-up]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -175,14 +84,14 @@ jobs:
       - name: Gather the results
         run: |
           python3 -m pip install --user --break-system-packages pillow >/dev/null
-          python3 .github/step4-webkit/publish.py all Testing/webkit-data
-          echo "branch head ${{ github.sha }}, run ${{ github.run_id }}" > Testing/webkit-data/RUN.txt
-          head -c 20000 Testing/webkit-data/summary.txt
+          python3 .github/step4-webkit/publish.py all Testing/webkit-data-3
+          echo "branch head ${{ github.sha }}, run ${{ github.run_id }}" > Testing/webkit-data-3/RUN.txt
+          du -sh Testing/webkit-data-3
       - name: Commit the results to this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Testing/webkit-data
+          git add Testing/webkit-data-3
           git commit -q -m "step4 webkit: results of run ${{ github.run_id }} [skip ci]"
           for i in 1 2 3 4 5; do
             if git pull -q --rebase origin step4/test-webkit && git push -q origin HEAD:step4/test-webkit; then echo pushed; break; fi

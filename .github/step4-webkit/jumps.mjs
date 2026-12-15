@@ -7,7 +7,7 @@ const D = L.D;
 const app = JSON.parse(fs.readFileSync(L.REPO_DIR + 'Starter/app.json', 'utf8'));
 const devs = (process.env.DEVS || 'p390,l852,c820,c1024,c1366').split(',');
 fs.mkdirSync(D + 'shots/jumps', { recursive: true });
-const b = await L.browser();
+let b = await L.browser();
 const out = [];
 for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY || process.env.ONLY.split(',').includes(p.id)))) {
   const piece = app.pieces.find(x => x.url === p.url);
@@ -43,7 +43,7 @@ for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY 
     }
     console.log(p.id, did, entries.length, out.filter(x => x.page === p.id && x.dev === did && x.verdict !== 'ok').map(x => x.verdict + ':' + x.id).slice(0, 6).join(' '));
     await ctx.close();
-  } catch (e) { console.log('jumps fail', p.id, did, String(e.stack || e.message).slice(0, 400)); out.push({ page: p.id, dev: did, fatal: String(e.message).slice(0, 200) }); }
+  } catch (e) { console.log('jumps fail', p.id, did, String(e.message).slice(0, 300)); out.push({ page: p.id, dev: did, fatal: String(e.message).slice(0, 200) }); try { await b.close(); } catch (e2) {} b = await L.browser(); }
 }
 fs.writeFileSync(D + 'data-jumps.json', JSON.stringify(out, null, 1));
 await b.close();

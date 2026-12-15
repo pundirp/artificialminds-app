@@ -37,7 +37,9 @@ for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY 
     const targetY = Math.round(H * 0.42);
     await page.evaluate((y) => scrollTo({ top: y - 200, behavior: 'instant' }), targetY);
     await page.waitForTimeout(200);
-    for (let k = 1; k <= 10; k++) { await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), targetY - 200 + k * 20); await page.waitForTimeout(16); }
+    // Step 4: main's reader.js keeps the place only for the reader's own scrolling (touch, wheel, key), so each step is
+    // preceded by a wheel event, as a person's scroll would be (a bare scrollTo is not a place the reader chose).
+    for (let k = 1; k <= 10; k++) { await page.evaluate((y) => { dispatchEvent(new WheelEvent('wheel', { deltaY: 20 })); scrollTo({ top: y, behavior: 'instant' }); }, targetY - 200 + k * 20); await page.waitForTimeout(16); }
     await page.waitForTimeout(500);
     const steps = [await at(page, line)];
     for (let i = 1; i < seq.length; i++) {
