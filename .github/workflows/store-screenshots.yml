@@ -1,0 +1,191 @@
+# The App Store screenshots for version 1.0, on branch submission/kit only.
+#
+# The app always comes from the newest commit of main. The screenshot driver (a UI test) and the scripts come from
+# submission/kit. So one empty commit on submission/kit retakes the whole set on the main of that moment:
+#
+#   git commit --allow-empty -m "Retake the store screenshots" && git push origin submission/kit
+#
+#   shoot:  two macOS jobs. The iPhone job takes the iPhone 17 Pro set and, if the image has it, the iPhone Duo folded
+#           set; the iPad job takes the iPad Pro 13-inch (M5) set. Each builds main in Release (no test switch exists in
+#           a Release build), sets the status bar to 9:41, full battery and full signal, and runs only the driver.
+#   finish: one Linux job. It removes any alpha channel, checks every file (pixel size, PNG, no alpha, size, no hidden
+#           test label), writes Submission/screenshots/CHECK.md, uploads the set as the artifact store-screenshots and
+#           commits it to submission/kit when every check passes.
+#
+# No secret is used. Nothing is signed. Nothing is pushed anywhere but submission/kit.
+name: Store screenshots
+
+on:
+  push:
+    branches: [submission/kit]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-screenshots
+  cancel-in-progress: false
+
+jobs:
+  shoot:
+    name: Screenshots, ${{ matrix.job }}
+    runs-on: xcode-27
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: iphone
+            devices: "iphone:iPhone 17 Pro|iPhone 18 Pro|iPhone 17;duo:iPhone Duo"
+            create: iphone
+          - job: ipad
+            devices: "ipad:iPad Pro 13-inch (M5)|iPad Air 13-inch (M4)"
+            create: ipad
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RAW: ${{ github.workspace }}/raw
+    steps:
+      - name: Check out main (the app)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: app
+          persist-credentials: false
+
+      - name: Check out the driver from submission/kit
+        uses: actions/checkout@v7
+        with:
+          path: kit
+          persist-credentials: false
+
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "main: $(git -C app rev-parse HEAD)"
+
+      - name: The driver in place of the UI tests, and the project
+        working-directory: app
+        run: |
+          rm -f UITests/*.swift
+          cp ../kit/Submission/screenshot-driver/StoreScreenshots.swift UITests/
+          # The package's unit tests use @testable import, which a Release build refuses; the scheme here runs the
+          # driver alone. This edits the runner's copy of project.yml only.
+          python3 - <<'PY'
+          p = "project.yml"
+          s = open(p).read()
+          line = "        - package: AMCore/AMCoreTests\n"
+          assert line in s, "the scheme's AMCoreTests line moved"
+          open(p, "w").write(s.replace(line, ""))
+          PY
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Find or create the simulators
+        id: sims
+        run: python3 kit/Submission/screenshot-driver/simulators.py "${{ matrix.devices }}" ${{ matrix.create }} >> "$GITHUB_OUTPUT"
+
+      - name: Build main in Release for the simulator
+        run: |
+          set -o pipefail
+          first="$(echo "${{ steps.sims.outputs.list }}" | awk '{print $1}' | cut -d: -f2)"
+          [ -n "$first" ] || { echo "::error::No simulator for ${{ matrix.job }}"; exit 1; }
+          xcodebuild build-for-testing \
+            -project app/ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination "id=$first" -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|\*\* " || true
+          grep -q "\*\* TEST BUILD SUCCEEDED" build.log || { tail -80 build.log; exit 1; }
+          BIN="$DERIVED/Build/Products/Release-iphonesimulator/ArtificialMinds.app/ArtificialMinds"
+          if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
+          echo "The Release binary holds no test switch."
+
+      - name: Take the pictures
+        run: |
+          mkdir -p "$RAW"
+          SHA="$(git -C app rev-parse HEAD)"
+          for pair in ${{ steps.sims.outputs.list }}; do
+            slot="${pair%%:*}"; id="${pair#*:}"
+            echo "::group::$slot ($id)"
+            xcrun simctl boot "$id" || true
+            xcrun simctl bootstatus "$id" -b
+            xcrun simctl ui "$id" appearance light || true
+            xcrun simctl spawn "$id" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+            xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+            xcrun simctl status_bar "$id" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+              --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+            TEST_RUNNER_AM_SLOT="$slot" xcodebuild test-without-building \
+              -project app/ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+              -destination "id=$id" -derivedDataPath "$DERIVED" \
+              -resultBundlePath "$RAW/$slot.xcresult" \
+              -only-testing:ArtificialMindsUITests/StoreScreenshots/testStoreScreenshots || echo "::warning::$slot: the driver reported a failure"
+            mkdir -p "$RAW/$slot"
+            xcrun xcresulttool export attachments --path "$RAW/$slot.xcresult" --output-path "$RAW/$slot" || true
+            echo "$SHA" > "$RAW/$slot/MAIN_SHA"
+            ls "$RAW/$slot" | wc -l
+            xcrun simctl shutdown "$id" || true
+            echo "::endgroup::"
+          done
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: raw-${{ matrix.job }}
+          path: |
+            raw/
+            !raw/*.xcresult
+          if-no-files-found: warn
+          retention-days: 7
+
+  finish:
+    name: Check and commit the set
+    needs: shoot
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Fetch the pictures of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "${{ github.run_id }}" --repo "${{ github.repository }}" -p 'raw-*' -D "$RUNNER_TEMP/raw"
+
+      - name: Remove alpha and check every file
+        id: check
+        run: |
+          python3 -m pip install --quiet pillow
+          set +e
+          python3 Submission/screenshot-driver/finish.py "$RUNNER_TEMP/raw" Submission/screenshots
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat Submission/screenshots/CHECK.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: store-screenshots
+          path: Submission/screenshots
+          if-no-files-found: warn
+
+      - name: Commit the set to submission/kit
+        if: steps.check.outputs.status == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A Submission/screenshots
+          if git diff --cached --quiet; then echo "No change to the set."; exit 0; fi
+          git commit -q -m "Store screenshots from main $(grep -o '[0-9a-f]\{40\}' Submission/screenshots/CHECK.md | head -1 | cut -c1-7)"
+          for i in 1 2 3; do
+            git push origin HEAD:submission/kit && exit 0
+            git pull --rebase -q origin submission/kit
+          done
+          exit 1
+
+      - name: Fail the run if a check failed
+        if: steps.check.outputs.status != '0'
+        run: |
+          echo "::error::A screenshot check failed or no picture was taken; see CHECK.md in the store-screenshots artifact."
+          exit 1
