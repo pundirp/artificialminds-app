@@ -557,6 +557,10 @@
         /* the frame that holds a plate laid over its picture (6a), or a box that cuts the line off */
         var ar = a.getBoundingClientRect();
         if (out || lr.bottom > ar.bottom + 1 || lr.top < ar.top - 1 || lr.right > ar.right + 1 || lr.left < ar.left - 1) out = a;
+        /* a frame whose picture lies under the words, placed in it absolutely (6a since site commit aa3ec31: its title
+           band is in the frame's flow, so the band is no longer the absolute box) */
+        else for (var k = a.firstElementChild; k; k = k.nextElementSibling)
+          if (!k.contains(line) && getComputedStyle(k).position === 'absolute' && k.querySelector('img, picture')) { out = a; break; }
       }
     }
     if (out) {
