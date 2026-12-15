@@ -543,7 +543,7 @@ struct SiteWebView: UIViewRepresentable {
             reloads = 0   // counted per crash in a row, not for the web view's whole life (review R-01)
             if AppModel.tracing {
                 let model = parent.model
-                let probe = "[location.href, document.readyState, document.body ? document.body.innerText.length : -1, document.documentElement.outerHTML.length, document.body ? getComputedStyle(document.body).opacity + '/' + getComputedStyle(document.body).visibility : '-', innerWidth + 'x' + innerHeight, 'referrer: ' + ((window.goatcounter && window.goatcounter.referrer) || '-')].join(' | ')"
+                let probe = "[location.href, document.readyState, document.body ? document.body.innerText.length : -1, document.documentElement.outerHTML.length, document.body ? getComputedStyle(document.body).opacity + '/' + getComputedStyle(document.body).visibility : '-', innerWidth + 'x' + innerHeight, 'no_onload: ' + !!(window.goatcounter && window.goatcounter.no_onload), 'referrer: ' + ((window.goatcounter && window.goatcounter.referrer) || '-')].join(' | ')"
                 webView.evaluateJavaScript(probe, in: nil, in: .page) { result in
                     let line: String
                     switch result {

@@ -36,7 +36,9 @@ enum AppVisitLabel {
 
     /// The script that sets the label as the page's referrer: at document start, main frame only, in the page's own
     /// content world, where the page's count.js runs (a variable set in the app's own world is out of its sight).
+    /// With the test flag's countVisits off (simulator builds), the same script tells count.js to send no visit.
     static var userScript: WKUserScript {
-        WKUserScript(source: VisitLabel.script(label: label), injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page)
+        WKUserScript(source: VisitLabel.script(label: label, counting: AppBuildFlags.current.isOn(.countVisits)),
+                     injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page)
     }
 }

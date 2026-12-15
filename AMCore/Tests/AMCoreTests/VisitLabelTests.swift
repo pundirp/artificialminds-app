@@ -42,10 +42,16 @@ final class VisitLabelTests: XCTestCase {
     }
 
     func testScriptEncodesTheLabel() {
-        XCTAssertEqual(VisitLabel.script(label: "Artificial Minds iPad App 1.0, simulator"),
+        XCTAssertEqual(VisitLabel.script(label: "Artificial Minds iPad App 1.0, simulator", counting: true),
                        "window.goatcounter = window.goatcounter || {}; window.goatcounter.referrer = \"Artificial Minds iPad App 1.0, simulator\";")
         // Quotes, a backslash and a line break stay inside the string.
-        let s = VisitLabel.script(label: "a\"b\\c\nd</script>")
+        let s = VisitLabel.script(label: "a\"b\\c\nd</script>", counting: true)
         XCTAssertTrue(s.hasSuffix("window.goatcounter.referrer = \"a\\\"b\\\\c\\nd</script>\";"), s)
+    }
+
+    func testScriptWithCountingOff() {
+        XCTAssertEqual(VisitLabel.script(label: "Artificial Minds iPhone App 1.0, simulator", counting: false),
+                       "window.goatcounter = window.goatcounter || {}; window.goatcounter.referrer = \"Artificial Minds iPhone App 1.0, simulator\"; window.goatcounter.no_onload = true;")
+        XCTAssertFalse(VisitLabel.script(label: "x", counting: true).contains("no_onload"))
     }
 }
