@@ -103,8 +103,9 @@ jobs:
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|\*\* BUILD" || true
-          grep -q "\*\* BUILD SUCCEEDED" build.log || { grep -B2 -A6 "error:" build.log | head -120; exit 1; }
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|BUILD SUCCEEDED|BUILD FAILED" || true
+          # build-for-testing ends with "** TEST BUILD SUCCEEDED **".
+          grep -q "BUILD SUCCEEDED" build.log || { grep -B2 -A6 "error:" build.log | head -120; exit 1; }
 
       - name: Test
         timeout-minutes: 80
@@ -120,8 +121,9 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 600 \
-            ${{ matrix.only }} 2>&1 | tee test.log | grep -E "S4SHELL\||Test Case|error:|XCTAssert|failed|passed" || true
-          grep -q "\*\* TEST SUCCEEDED" test.log || { echo "::error::tests failed"; exit 1; }
+            ${{ matrix.only }} 2>&1 | tee test.log | grep -E "S4SHELL\||Test Case|error:|XCTAssert|failed|passed|SUCCEEDED|FAILED" || true
+          # test-without-building ends with "** TEST EXECUTE SUCCEEDED **" or "... FAILED **".
+          grep -q "SUCCEEDED \*\*" test.log || { echo "::error::tests failed"; exit 1; }
 
       - name: Export screenshots
         if: always()
