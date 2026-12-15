@@ -1,0 +1,2083 @@
+# R2-C-07, R2-C-01, R2-a-06, R2-C-11, R2-C-08, R2-a-02, R2-a-04, C-16, B-26, R2-C-09, experiments (R2-a-01, B-23, S4-duo-01) on the Duo cover
+# Run 49517959945, job 152449528734 (Duo), main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test06Specifics-001-duo-law-share-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 15.8% | red 0.03% | mean luma 235 | ink box 19,51 to 440,643 pt
+|                    |
+|                    |
+|     -+##++.        |
+|   -########-    --.|
+|  -##########+   -+.|
+|  ############   -+.|
+|  ############   .- |
+|  +###########   .  |
+|  .##########-   -- |
+|   .+#######-    ...|
+|       .-        ...|
+| ..              -- |
+|.                 . |
+|  +#+-+++++---.   - |
+|  ###--+----      - |
+|  -++             - |
+|                  -.|
+|  +#+             - |
+|  ###  +-         - |
+|  -#+             - |
+|   -.  -.         - |
+|  ---------------.- |
+|  +#+ -#+ -#+     - |
+|  ### ###-###     - |
+|  +## ###..++     - |
+|   +. -.-- --     - |
+|.         ---     . |
+|...              .. |
+|                    |
+(measured in 0.02 s)
+--- duo-test06Specifics-001-duo-law-share-time.txt
+share sheet seen after 6.604194641113281e-05 s
+--- duo-test06Specifics-001-duo-law-share-tree.txt
+app||Artificial Minds||0,0,466x678
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other|PopoverDismissRegion|dismiss popup||0,0,466x678
+   18||||17,261,414x383
+    other||||17,261,414x383
+     other||||17,261,415x383
+      other||||17,261,415x383
+       other||||17,261,415x383
+        other||||17,261,415x383
+         other||||17,261,0x0
+          other||||17,261,415x383
+           other||||17,261,414x383
+            other||||17,261,415x383
+             other||||17,261,415x383
+              other|ActivityListView|||17,261,415x383
+               other|ShareSheet.RemoteContainerView|||17,261,415x383
+                other||||17,261,415x383
+                 other||||17,261,415x383
+                  other||||0,0,415x383
+                   other||||0,0,415x383
+                    other||||0,0,415x383
+                     other||||0,0,415x383
+                      other||||0,0,415x383
+                       navbar|Artificial Minds and the Law|||0,0,415x113
+                        image||||33,33,64x64
+                        other|LP.CaptionBar.TopCaption|Artificial Minds and the Law||112,46,268x18
+                        other|LP.CaptionBar.BottomCaption|artificial-minds.org||112,64,268x20
+                       other||||0,0,415x383
+                        other||||0,0,415x383
+                         other|shareSheet.activity.contentView|||0,0,415x383
+                          collection|activityCollectionView|||0,0,415x383
+                           other||||0,0,415x383
+                            other||||0,0,415x153
+                           other||||0,0,415x383
+                           scroll||||25,113,363x121
+                            cell|shareCell|Safari||25,113,82x120
+                             other||||25,113,82x120
+                              other||||25,203,82x14
+                              text|cellTitleLabel|Safari||25,203,82x14
+                              text|cellTitleLabel|Apple Inc||25,203,32x30
+                              other||||25,203,82x14
+                              image|activityImageView|||33,129,66x66
+                            cell|shareCell|More||119,113,82x120
+                             other||||119,113,82x120
+                              other||||119,203,82x14
+                              text|cellTitleLabel|More||119,203,82x14
+                              text|cellTitleLabel|Apple Inc||119,203,32x30
+                              other||||119,203,82x14
+                              image|activityImageView|||127,129,66x66
+                           scroll||||25,235,363x134
+                            cell|actionGroupCell|Copy||25,235,82x134
+                             other||||25,235,82x134
+                              other||||25,323,82x14
+                              text|cellTitleLabel|Copy||25,323,82x14
+                              text|cellTitleLabel|Apple Inc||25,323,32x30
+                              other||||25,323,82x14
+                              other||||33,251,66x66
+                              image|activityImageView|copy||50,265,32x38
+                            cell|actionGroupCell|Open in Safari||119,235,82x134
+                             other||||119,235,82x134
+                              other||||119,323,82x14
+                              text|cellTitleLabel|Open in Safari||119,323,82x14
+                              text|cellTitleLabel|Apple Inc||119,323,32x30
+                              other||||119,323,82x14
+                              other||||127,251,66x66
+                              image|activityImageView|||138,263,43x43
+                            cell|actionGroupCell|Add to Reading List||213,235,82x134
+                             other||||213,235,82x134
+                              other||||213,323,82x30
+                              text|cellTitleLabel|Add to Reading List||213,323,82x30
+                              text|cellTitleLabel|Apple Inc||213,323,32x30
+                              other||||213,323,82x30
+                              other||||221,251,66x66
+                              image|activityImageView|reading list||238,273,32x22
+                           other|collectionView.footerView|||33,234,347x1
+                          other||||33,113,347x1
+                       toolbar|Toolbar|Toolbar||0,0,415x383
+                        other||||0,0,415x383
+--- duo-test06Specifics-002-duo-law-more-closed.txt
+keyboard: false
+--- duo-test06Specifics-002-duo-law-more-keyboard.txt
+keyboard: false
+--- duo-test06Specifics-002-duo-law-more-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 13.2% | red 0.00% | mean luma 237 | ink box 19,48 to 440,621 pt
+|                    |
+|                    |
+|     ++###+.        |
+|   -########+    --.|
+|  -##########-   --.|
+|  ############   -+.|
+|  ############.  .- |
+|  +###########   .  |
+|  .#########+----.. |
+|   .+######-      -.|
+|       + --.      -.|
+|       -          - |
+|.+++--++ ---      - |
+|..------ --       - |
+|-+++++-+ . .      - |
+|        .---.     . |
+|-----+++-.----.. ...|
+|----                |
+|                    |
+|--------.------.    |
+|.-------------      |
+|.-----.--.-.--      |
+|..-.-...-.-...      |
+|.--.--------.       |
+|...--.-             |
+|....-.-             |
+|.-------- -.        |
+|.........           |
+|                    |
+(measured in 0.03 s)
+--- duo-test06Specifics-002-duo-law-more-tree.txt
+app||Artificial Minds||0,0,466x678
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other||||0,0,466x678
+    other||||182,184,250x195
+     other||||182,184,250x195
+      other||||182,184,250x195
+       other||||182,184,250x195
+       collection||||182,184,250x678
+        other||||182,184,250x40
+         other||||182,184,250x40
+         text||Text size||210,196,194x15
+        cell||||182,223,250x42
+         button||Larger||182,223,250x42
+        cell||||182,265,250x42
+         button||Smaller||182,265,250x42
+        other||||206,317,202x1
+        cell||||182,328,250x42
+         button||Copy link||182,328,250x42
+        other||Vertical scroll bar, 1 page|0%|399,214,30x135
+         other||||426,217,3x129
+        other||Horizontal scroll bar, 1 page|0%|182,317,225x30
+         other||||185,344,219x3
+        other||Vertical scroll bar, 1 page|0%|399,214,30x135
+         other||||426,217,3x129
+        other||Horizontal scroll bar, 1 page|0%|182,317,225x30
+         other||||185,344,219x3
+      other||||182,184,250x195
+       other||||182,184,250x195
+        other||||182,184,250x195
+         other||||182,184,250x195
+          other||||182,184,250x195
+           other||||182,184,250x44
+         other||||182,184,250x195
+          other||||182,184,250x44
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other||||0,0,466x678
+--- duo-test06Specifics-003-duo-law-before-edge-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.1% | red 0.00% | mean luma 241 | ink box 16,27 to 440,677 pt
+|                    |
+|.------.----..-     |
+|.----+-+--+---- -   |
+|.-------------- ---.|
+|.--------------  --.|
+| ..-...-..-.-..  -+.|
+|.--------------  .- |
+|.----.-.-----.-  .  |
+|---------------- -- |
+|----+-----+----- ...|
+|.-.+---+-------. ...|
+|.-.-----       . .- |
+|.. .....            |
+|.---.----------  .+ |
+|.--------------.    |
+|....---.---.-..- .. |
+|-----+-+-------- ...|
+|.---.-----------    |
+|.-+---------+---    |
+|.--..-.---.--.-     |
+|-------+-------     |
+|.-.-------.---.     |
+|.------------.      |
+|-++---+--++-+--     |
+|.-------------      |
+|.  .                |
+|                    |
+|.-.-.               |
+| .                  |
+(measured in 0.01 s)
+--- duo-test06Specifics-004-duo-law-edge-swipe-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.1% | red 0.14% | mean luma 243 | ink box 0,45 to 440,677 pt
+|                    |
+|       ...          |
+|        -.          |
+|-------------------.|
+| .-..            --.|
+| ---.--          -+.|
+| rr              .- |
+| rr        -##+     |
+| -+--++-+  ####- -- |
+| ---.      +###.  . |
+|                 .. |
+|                 -- |
+| -----.             |
+|                    |
+| +-----    -+#+     |
+| -.-.     -####+    |
+| ----. .  +#####    |
+| -------- -#-.++    |
+|                    |
+| ---.---   .-++  ...|
+| ---.---.  +-++  -- |
+| -++-++    +#+#- .  |
+|           -+++- RR-|
+|                 -r.|
+|                 .- |
+| -----           .. |
+|               . .. |
+| +------   --+#+ --.|
+| ----      ####+    |
+(measured in 0.02 s)
+--- duo-test06Specifics-004-duo-law-edge-swipe-where.txt
+bar-title: latest
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+reader-trace: -
+app-trace: ze=382x620 / [88298 ms] bridge bars / [88298 ms] bars down side=no size=382x620 / [88384 ms] bridge bars / [88385 ms] bars down side=no size=382x620 / [88464 ms] bridge bars / [88464 ms] bars down side=no size=382x620 / [88535 ms] bridge bars / [88535 ms] bars down side=no size=382x620 / [88664 ms] bridge bars / [88664 ms] bars down side=no size=382x620 / [88781 ms] bridge bars / [88781
+state: 4 safari: 1
+--- duo-test06Specifics-005-duo-toddler-contents-controls.txt
+text|reader-trace|state: shown / [88664 ms] bridge bars / [88664 ms] bars down side=no size=382x620 / [88781 ms] b|124,24,133x73
+text|count-trace|counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok|171,24,39x1
+button||Back|404,180,28x36
+button||Contents|404,240,28x36
+button||Share|400,292,36x36
+button||More|404,344,28x36
+--- duo-test06Specifics-005-duo-toddler-contents-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 47.8% | red 0.00% | mean luma 222 | ink box 0,0 to 464,677 pt
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|#+-------++-------+#|
+|#- ..         .    +|
+|+.----        -    +|
+|+                  +|
+|+-+.-.---------    +|
+|+                  +|
+|+----.--+..        +|
+|+--+--+-           +|
+|+                  +|
+|+-+++-+--+-+-.     +|
+|+---               +|
+|+---------------   +|
+|+.----+--------    +|
+|+---------------   +|
+|+--+-++++--.       +|
+|+---------------   +|
+|#++++++++++++++++++#|
+(measured in 0.02 s)
+--- duo-test06Specifics-006-duo-truck-contents-controls.txt
+text|reader-trace|state: shown / [104 ms] web view warm; load amsite://artificial-minds.org/feeding-an-ai-agen|125,24,130x73
+text|count-trace|counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok|171,24,39x1
+button||Back|404,180,28x36
+button||Contents|404,240,28x36
+button||Share|400,292,36x36
+button||More|404,344,28x36
+--- duo-test06Specifics-006-duo-truck-contents-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 47.6% | red 0.00% | mean luma 218 | ink box 0,0 to 464,677 pt
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|####################|
+|#+-------++-------+#|
+|#- ..         .    +|
+|+.----        -    +|
+|+                  +|
+|+----.---------.   +|
+|+------.           +|
+|+                  +|
+|+--+-----------    +|
+|+-------           +|
+|+---------------   +|
+|+.----+-----+      +|
+|+-+-------         +|
+|+                  +|
+|+.------------.    +|
+|+------+-+-        +|
+|+                  +|
+|#++++++++++++++++++#|
+(measured in 0.02 s)
+--- duo-test06Specifics-007-duo-truck-contents-down-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.9% | red 0.00% | mean luma 242 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+.            .    #|
+|+-----        -    +|
+|+                --+|
+|+----.---------. --+|
+|+------.         -++|
+|+                .-+|
+|+--++----------    +|
+|+-------           +|
+|+---------------   +|
+|+.+---+--++-+      +|
+|+-+-------         +|
+|+                  +|
+|+.---+-+----+-.    +|
+|+------+--.        +|
+|+                  +|
+|+------+--------   +|
+|+-----+------      +|
+|+                  +|
+|+--------------    +|
+|+-------           +|
+|+---------------   +|
+|+---------------   +|
+|+--+-              +|
+|+                  +|
+|+------------.     +|
+|+----------.       +|
+|+                  +|
+|+--.--             +|
+(measured in 0.02 s)
+--- duo-test06Specifics-008-duo-viewer-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 31.9% | red 0.02% | mean luma 180 | ink box 13,21 to 437,621 pt
+|              ..    |
+|              .-    |
+|                    |
+|                 --.|
+|                 -- |
+|-+++++++++++++++.-+.|
+|+###############-.- |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|                    |
+|                    |
+|   .  .. .          |
+|  ---++-+-  . ..    |
+|    ----.   .       |
+| -            .-    |
+| -            ..    |
+|.---------------    |
+|rr-.                |
+|  ..                |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-009-duo-viewer-doubletap-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 48.5% | red 0.02% | mean luma 143 | ink box 13,21 to 437,621 pt
+|              ..    |
+|              .-    |
+|+###############-   |
+|+###############---.|
+|+###############--+.|
+|+###############--+.|
+|+###############-.- |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|  ---++-+-  . ..    |
+|    ----.   .       |
+| -            .-    |
+| -            ..    |
+|.---------------    |
+|rr-.                |
+|  ..                |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-009-duo-viewer-doubletap.txt
+picture viewer-picture-they-found-the-light-themselves before (12.0, 128.66666666666666, 358.0, 274.66666666666663) after (-256.66666666666674, -77.33333333333337, 895.0, 686.6666666666665)
+--- duo-test06Specifics-010-duo-viewer-pinch-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 48.5% | red 0.02% | mean luma 143 | ink box 13,21 to 437,621 pt
+|              ..    |
+|              .-    |
+|+###############-   |
+|+###############---.|
+|+###############--+.|
+|+###############--+.|
+|+###############-.- |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|  ---++-+-  . ..    |
+|    ----.   .       |
+| -            .-    |
+| -            ..    |
+|.---------------    |
+|rr-.                |
+|  ..                |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-010-duo-viewer-pinch.txt
+after pinch (-269.0, -66.47776511560275, 866.3710103937735, 664.7017807862842)
+--- duo-test06Specifics-011-duo-viewer-more-closed.txt
+keyboard: false
+--- duo-test06Specifics-011-duo-viewer-more-keyboard.txt
+keyboard: false; picture (12.0, 128.66666666666666, 358.0, 274.66666666666663)
+--- duo-test06Specifics-011-duo-viewer-more-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 32.5% | red 0.02% | mean luma 182 | ink box 13,21 to 437,621 pt
+|              ..    |
+|              .-    |
+|                    |
+|                 --.|
+|                 -+.|
+|-+++++++++++++++.-+.|
+|+###############-.- |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|     ...--..-       |
+|      -.-+-.        |
+|   . ..  .          |
+|  --------      .   |
+|    +-.       ..    |
+| -            .-    |
+| -            ..    |
+|.---------------    |
+|rr-.                |
+|  ..                |
+|                    |
+(measured in 0.02 s)
+--- duo-test06Specifics-011-duo-viewer-more-tree.txt
+app||Artificial Minds||0,0,466x678
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other||||0,0,466x678
+    other||||120,380,250x146
+     other||||120,380,250x146
+      other||||120,380,250x146
+       other||||120,380,250x146
+       collection||||120,380,250x678
+        cell||||120,390,250x42
+         button||Save to Photos||120,390,250x42
+        cell||||120,432,250x42
+         button||Copy link||120,432,250x42
+        cell||||120,474,250x42
+         button||Share||120,474,250x42
+        other||Vertical scroll bar, 1 page|0%|337,410,30x86
+         other||||364,413,3x80
+        other||Horizontal scroll bar, 1 page|0%|120,463,250x30
+         other||||123,490,244x3
+        other||Vertical scroll bar, 1 page|0%|337,410,30x86
+         other||||364,413,3x80
+        other||Horizontal scroll bar, 1 page|0%|120,463,250x30
+         other||||123,490,244x3
+      other||||120,380,250x146
+       other||||120,380,250x146
+        other||||120,380,250x146
+         other||||120,380,250x146
+          other||||120,380,250x146
+           other||||120,380,250x44
+         other||||120,380,250x146
+          other||||120,380,250x44
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other||||0,0,466x678
+--- duo-test06Specifics-011-host-pbclear.txt
+cmd: pbclear
+
+--- duo-test06Specifics-012-duo-viewer-copy-tapped.txt
+cell
+--- duo-test06Specifics-012-duo-viewer-share-copy.txt
+sheet after 0.766185998916626 s
+clipboard: cmd: pbpaste
+
+--- duo-test06Specifics-012-duo-viewer-share-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 35.4% | red 0.04% | mean luma 192 | ink box 13,21 to 437,643 pt
+|              ..    |
+|              .-    |
+|                    |
+|                 --.|
+|                 -+.|
+|-+++++++++++++++.-+.|
+|+###############-.- |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############-   |
+|+###############+   |
+|+###############+   |
+|+###############+   |
+|+###############+   |
+| .##+ -.        -   |
+| .##+ -.        -   |
+|  -+. -.        -   |
+|  --  --        -   |
+| .-------------.-   |
+| .##.+##.-#.    -   |
+| .##-###.##-    -   |
+|  ++ -#+  -     -   |
+|. --.--+----    .   |
+|...     .-.-  ..    |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-012-duo-viewer-share-tree.txt
+app||Artificial Minds||0,0,466x678
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other|PopoverDismissRegion|dismiss popup||0,0,466x678
+   18||||17,285,355x358
+    other||||17,285,355x358
+     other||||17,285,356x358
+      other||||17,285,356x358
+       other||||17,285,356x358
+        other||||17,285,356x358
+         other||||17,285,0x0
+          other||||17,285,356x358
+           other||||17,285,355x358
+            other||||17,285,356x358
+             other||||17,285,356x358
+              other|ActivityListView|||17,285,356x358
+               other|ShareSheet.RemoteContainerView|||17,285,356x358
+                other||||17,285,356x358
+                 other||||17,285,356x358
+                  other||||0,0,356x358
+                   other||||0,0,356x358
+                    other||||0,0,356x358
+                     other||||0,0,356x358
+                      other||||0,0,356x358
+                       navbar|They Found the Light Themselves
+Opus 5.5|||0,0,356x102
+                        image||||22,22,64x64
+                        other|LP.CaptionBar.TopCaption|They Found the Light Themselves Opus 5.5||101,35,233x18
+                        other|LP.CaptionBar.BottomCaption|artificial-minds.org||101,53,233x20
+                       other||||0,0,356x358
+                        other||||0,0,356x358
+                         other|shareSheet.activity.contentView|||0,0,356x358
+                          collection|activityCollectionView|||0,0,356x358
+                           other||||0,0,356x358
+                            other||||0,0,356x142
+                           other||||0,0,356x358
+                           scroll||||14,102,328x121
+                            cell|shareCell|Safari||14,102,82x120
+                             other||||14,102,82x120
+                              other||||14,192,82x14
+                              text|cellTitleLabel|Safari||14,192,82x14
+                              text|cellTitleLabel|Apple Inc||14,192,32x30
+                              other||||14,192,82x14
+                              image|activityImageView|||22,118,66x66
+                            cell|shareCell|More||96,102,82x120
+                             other||||96,102,82x120
+                              other||||96,192,82x14
+                              text|cellTitleLabel|More||96,192,82x14
+                              text|cellTitleLabel|Apple Inc||96,192,32x30
+                              other||||96,192,82x14
+                              image|activityImageView|||104,118,66x66
+                           scroll||||14,224,328x134
+                            cell|actionGroupCell|Copy||14,224,82x134
+                             other||||14,224,82x134
+                              other||||14,312,82x14
+                              text|cellTitleLabel|Copy||14,312,82x14
+                              text|cellTitleLabel|Apple Inc||14,312,32x30
+                              other||||14,312,82x14
+                              other||||22,240,66x66
+                              image|activityImageView|copy||39,254,32x38
+                            cell|actionGroupCell|Open in Safari||96,224,82x134
+                             other||||96,224,82x134
+                              other||||96,312,82x14
+                              text|cellTitleLabel|Open in Safari||96,312,82x14
+                              text|cellTitleLabel|Apple Inc||96,312,32x30
+                              other||||96,312,82x14
+                              other||||104,240,66x66
+                              image|activityImageView|||115,251,43x43
+                            cell|actionGroupCell|Add to Reading List||178,224,82x134
+                             other||||178,224,82x134
+                              other||||178,312,82x30
+                              text|cellTitleLabel|Add to Reading List||178,312,82x30
+                              text|cellTitleLabel|Apple Inc||178,312,32x30
+                              other||||178,312,82x30
+                              other||||186,240,66x66
+                              image|activityImageView|reading list||203,261,32x22
+                           other|collectionView.footerView|||22,223,312x1
+                          other||||22,102,312x1
+                       toolbar|Toolbar|Toolbar||0,0,356x358
+                        other||||0,0,356x358
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other||||0,0,466x678
+--- duo-test06Specifics-012-host-pbpaste.txt
+cmd: pbpaste
+
+--- duo-test06Specifics-013-duo-viewer-pulled-down-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 44.1% | red 0.12% | mean luma 169 | ink box 0,45 to 440,677 pt
+|                    |
+|     ........       |
+|     -.--.--.       |
+|-------------------.|
+| ##############+ -+.|
+| ############### -+.|
+| ############### .- |
+| ###############    |
+| ############### -- |
+| ###############  . |
+| ############### .. |
+| ############### -- |
+| ###############    |
+| ###############    |
+| ###############    |
+| ###############    |
+| ------             |
+| .-.---.--..-.      |
+| ------+-----.      |
+|                 ...|
+| +------..-.---. -- |
+| ---------------    |
+| ###########+### -- |
+| ############### .- |
+| ############### +r-|
+| ########+####++ +r-|
+| ########++##+++ .. |
+| ########+#+++#+ --.|
+| ###############    |
+(measured in 0.02 s)
+--- duo-test06Specifics-014-duo-search-autofill.txt
+AutoFill elements: 2; keyboard true
+--- duo-test06Specifics-014-duo-search-focused-empty-controls.txt
+text||search|171,37,62x20
+button||Done|308,30,73x36
+textfield|search-field|Search Artificial Minds|72,92,268x44
+text||Paste|40,155,38x18
+text||AutoFill|110,155,51x18
+button||Previous Page|-10,146,36x36
+button||Next Page|177,146,36x36
+button|shift|shift|4,537,59x56
+button|emoji|Emoji|73,593,46x56
+button|dictation|Dictate|348,593,46x56
+button|Search|search|394,593,69x56
+--- duo-test06Specifics-014-duo-search-focused-empty-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 23.1% | red 0.00% | mean luma 243 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+      .-.    ..   #|
+|+      ..-    --   +|
+|+                --+|
+|+..--.------     -++|
+|+ .--------.     -++|
+|+.. ...          .-+|
+|+.+-.---           +|
+|+.-----            +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+.                 +|
+|####################|
+|+-+-+-+-+-+-+-+-+-++|
+|####################|
+|#+-+-+-+-+-+-+-+-+-#|
+|#+-+-+-+-+++-+-+-+-#|
+|#+##+#+#+#+#+#+#+#+#|
+|++++-+-+-+-+-+-+-#-+|
+|#+##################|
+|+-.+-+        .+-###|
+|#++#+#+++++++++#+###|
+|####################|
+(measured in 0.01 s)
+--- duo-test06Specifics-015-duo-search-typed-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 24.9% | red 0.00% | mean luma 239 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+      .-.    ..   #|
+|+      ..-    --   +|
+|+                --+|
+|+..---   ---.--. -++|
+|+ .---   ..- ... -++|
+|+                .-+|
+|+ ----------.      +|
+|+ .----.-----      +|
+|+  -++-------      +|
+|+  ... .. . .      +|
+|+  .-----------.   +|
+|+  --------.---.   +|
+|+  -------------   +|
+|+  -+-----------   +|
+|+  ..              +|
+|+  --------+----   +|
+|+. .-.             +|
+|####################|
+|+-+-+-+-+-+-+-+-+-++|
+|####################|
+|#+-+-+-+-+-+-+-+-+-#|
+|#+-+-+-+-+++-+-+-+-#|
+|#+##+#+#+#+#+#+#+#+#|
+|++++-+-+-+-+-+-+-#-+|
+|#+##################|
+|+-.+-+        .+-###|
+|#++#+#+++++++++#+###|
+|####################|
+(measured in 0.01 s)
+--- duo-test06Specifics-016-duo-search-results-controls.txt
+text||search|171,37,62x20
+button||Done|308,30,73x36
+textfield|search-field|Search Artificial Minds|72,92,129x44
+button||Clear|310,92,44x44
+text||8 results|209,103,80x20
+button|search-group|Who Learns Faster, a Toddler or a Chatbot?|30,164,330x60
+text||Who Learns Faster, a Toddler or a Chatbot?|30,164,330x60
+text||3|51,164,12x30
+button|search-row|A toddler at the breakfast table points at a cup and says “more milk.”|74,234,286x64
+button|search-row|Nobody gave the toddler the internet to read.|74,299,286x64
+button|search-row|On that measure the toddler wins by a mile.|74,363,286x64
+button|search-row|Slow to learn, quick to catch on, If Amodei is right, that chatbot arrives around the todd|74,428,286x131
+text||Slow to learn, quick to catch on|74,437,212x41
+text||If Amodei is right, that chatbot arrives around the toddler’s third birthday.|74,428,286x131
+button|search-group|How Attention Works in a Transformer|30,592,330x60
+text||How Attention Works in a Transformer|30,592,330x60
+text||6b|39,592,24x30
+button|search-row|C. Further reading, In Who Learns Faster, a Toddler or a Chatbot?, a child and Meta’s Llam|74,662,286x134
+text||C. Further reading|74,662,286x134
+text||In Who Learns Faster, a Toddler or a Chatbot?, a child and Meta’s Llama 3.1 go side by sid|74,694,284x93
+button|search-group|Folding a Protein, Folding a Shirt|30,829,330x60
+text||Folding a Protein, Folding a Shirt|30,829,330x60
+text||9|51,829,12x30
+button|search-row|B. More on how artificial minds are built and trained, Who Learns Faster, a Toddler or a C|74,899,286x131
+text||B. More on how artificial minds are built and trained|74,908,286x41
+text||Who Learns Faster, a Toddler or a Chatbot? is about the training data of a language model.|74,952,286x69
+button|search-row|Why protein folding was solved before shirt folding, In Who Learns Faster, a Toddler or a |74,1031,286x178
+text||Why protein folding was solved before shirt folding|74,1040,250x41
+text||In Who Learns Faster, a Toddler or a Chatbot?, Jim Fan of Nvidia says it in one line: “We |74,1084,286x116
+--- duo-test06Specifics-016-duo-search-results-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.1% | red 0.00% | mean luma 243 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+      .-.    ..   #|
+|+      ..-    --   +|
+|+                --+|
+|+..---   ---.--. -++|
+|+ .---   ..- ... -++|
+|+                .-+|
+|+ ----------.      +|
+|+ .----.-----      +|
+|+  -++-------      +|
+|+  ... .. . .      +|
+|+  .-----------.   +|
+|+  --------.---.   +|
+|+  -------------   +|
+|+  -+-----------   +|
+|+  ..              +|
+|+  --------+----   +|
+|+  -+.             +|
+|+                  +|
+|+  ---------.      +|
+|+  ----            +|
+|+  -++--+----.     +|
+|+  -------+---.    +|
+|+  ---.            +|
+|+                  +|
+|+---------------   +|
+|+-+++-+++-+----    +|
+|+  -++---          +|
+|+                  +|
+(measured in 0.02 s)
+--- duo-test06Specifics-017-duo-search-results-dragged-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.9% | red 0.00% | mean luma 243 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+                  #|
+|+.-+--   ---.---   +|
+|+                --+|
+|+  --------      -++|
+|+  ------------. -++|
+|+  ------------. .-+|
+|+  -----------.    +|
+|+  ------.---.     +|
+|+  ------.         +|
+|+                  +|
+|+ -------..--..    +|
+|+ .----.------.    +|
+|+  .-+         .   +|
+|+   .          -   +|
+|+  -+-----------   +|
+|+  --..-.---.  -   +|
+|+  --------+--.-   +|
+|+  -+-----------   +|
+|+  ------.     -   +|
+|+  ----------  -   +|
+|+  -----------.-   +|
+|+  -------------   +|
+|+  -------------   +|
+|+  -------------   +|
+|+  ---+------+-    +|
+|+  --+---......    +|
+|+  ......          +|
+|+                  +|
+(measured in 0.01 s)
+--- duo-test06Specifics-017-duo-search-row.txt
+A toddler at the breakfast table points at a cup and says “more milk.”
+--- duo-test06Specifics-018-duo-landing-0.2s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 44.1% | red 0.12% | mean luma 169 | ink box 0,45 to 440,677 pt
+|                    |
+|     ........       |
+|     -.--.--.       |
+|-------------------.|
+| ##############+ -+.|
+| ############### -+.|
+| ############### .- |
+| ###############    |
+| ############### -- |
+| ###############  . |
+| ############### .. |
+| ############### -- |
+| ###############    |
+| ###############    |
+| ###############    |
+| ###############    |
+| ------             |
+| .-.---.--..-.      |
+| ------+-----.      |
+|                 ...|
+| +------..-.---. -- |
+| ---------------    |
+| ###########+### -- |
+| ############### .- |
+| ############### +r-|
+| ########+####++ +r-|
+| ########++##+++ .. |
+| ########+#+++#+ --.|
+| ###############    |
+(measured in 0.01 s)
+--- duo-test06Specifics-019-duo-landing-0.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.5% | red 0.00% | mean luma 246 | ink box 35,48 to 440,384 pt
+|                    |
+|                    |
+|           -##.     |
+|   -#     -###+  --.|
+|   +#-.  ######  -+.|
+|   +##.  ######  -+.|
+|  -+##+--+#####  .- |
+| --#+#+#+######  .  |
+| .-+#-++-#+###+  -- |
+|  .---++.++++#-  ...|
+|                 ...|
+| ---.-------...  .- |
+| .+++-+++-+++--     |
+| -+++-----+-+-+- .+ |
+| --------------     |
+|                 .. |
+|                 ...|
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- duo-test06Specifics-020-duo-landing-0.9s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.5% | red 0.00% | mean luma 246 | ink box 35,48 to 440,384 pt
+|                    |
+|                    |
+|           -##.     |
+|   -#     -###+  --.|
+|   +#-.  ######  -+.|
+|   +##.  ######  -+.|
+|  -+##+--+#####  .- |
+| --#+#+#+######  .  |
+| .-+#-++-#+###+  -- |
+|  .---++.++++#-  ...|
+|                 ...|
+| ---.-------...  .- |
+| .+++-+++-+++--     |
+| -+++-----+-+-+- .+ |
+| --------------     |
+|                 .. |
+|                 ...|
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.09 s)
+--- duo-test06Specifics-021-duo-landing-1.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 237 | ink box 16,48 to 440,677 pt
+|                    |
+|                    |
+| +------.--+-+-     |
+| ++-----------+. --.|
+|---.----------.  -+.|
+|.-------------.  -+.|
+|.--------------  .- |
+|-+.----------+.  .  |
+|---------------- -- |
+|...   ...-.  . . ...|
+|.-++----+--+-+-- ...|
+|.-------+------  .- |
+|-------------       |
+|.-----+--++---+- .+ |
+|.--------------     |
+|...-...........  .. |
+|-+---+------.    ...|
+|.-.-.....- ....     |
+|.------.------.     |
+|.------+------.     |
+|----------+--+-.    |
+|----+--------+--    |
+|.--------------     |
+|..-.-----...---     |
+|.--.-.-.-.-.---.    |
+|.---------------    |
+|--+++-----+         |
+|      ..... .       |
+|--------------.     |
+(measured in 0.02 s)
+--- duo-test06Specifics-022-duo-landing-3.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 237 | ink box 16,48 to 440,677 pt
+|                    |
+|                    |
+| +------.--+-+-     |
+| ++-----------+. --.|
+|---.----------.  -+.|
+|.-------------.  -+.|
+|.--------------  .- |
+|-+.----------+.  .  |
+|---------------- -- |
+|...   ...-.  . . ...|
+|.-++----+--+-+-- ...|
+|.-------+------  .- |
+|-------------       |
+|.-----+--++---+- .+ |
+|.--------------     |
+|...-...........  .. |
+|-+---+------.    ...|
+|.-.-.....- ....     |
+|.------.------.     |
+|.------+------.     |
+|----------+--+-.    |
+|----+--------+--    |
+|.--------------     |
+|..-.-----...---     |
+|.--.-.-.-.-.---.    |
+|.---------------    |
+|--+++-----+         |
+|      ..... .       |
+|--------------.     |
+(measured in 0.01 s)
+--- duo-test06Specifics-023-duo-landing-6.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 237 | ink box 16,48 to 440,677 pt
+|                    |
+|                    |
+| +------.--+-+-     |
+| ++-----------+. --.|
+|---.----------.  -+.|
+|.-------------.  -+.|
+|.--------------  .- |
+|-+.----------+.  .  |
+|---------------- -- |
+|...   ...-.  . . ...|
+|.-++----+--+-+-- ...|
+|.-------+------  .- |
+|-------------       |
+|.-----+--++---+- .+ |
+|.--------------     |
+|...-...........  .. |
+|-+---+------.    ...|
+|.-.-.....- ....     |
+|.------.------.     |
+|.------+------.     |
+|----------+--+-.    |
+|----+--------+--    |
+|.--------------     |
+|..-.-----...---     |
+|.--.-.-.-.-.---.    |
+|.---------------    |
+|--+++-----+         |
+|      ..... .       |
+|--------------.     |
+(measured in 0.01 s)
+--- duo-test06Specifics-023-duo-landing-line-region.txt
+region 16,42 345x133 pt | paper rgb(252,236,236) | ink 12.4% | red 0.00% | mean luma 218 | ink box 16,47 to 359,173 pt
+| +- ------------------  |
+| ++ .-----..----------  |
+|-+# -----------------++-|
+|# #----.-.------..-----.|
+|- ..++-+-+--+-+-++-++-  |
+|    ..........-... ...  |
+|+++-++-+++-++-++++++++. |
+| .        .          .. |
+|++---+---++----+----+-. |
+--- duo-test06Specifics-023-duo-landing-line-wider-region.txt
+region 8,32 361x153 pt | paper rgb(252,236,236) | ink 10.3% | red 0.00% | mean luma 223 | ink box 15,47 to 359,184 pt
+|                        |
+| .# --+-++---+-++++++-  |
+| ++.  .       .  .   ...|
+| +++-++++--+-+++-++++++.|
+|-+.+....--..........-.  |
+|    -++-+++-+-+-+--+-.  |
+|.--------------------.  |
+|.+--------------------  |
+|-+--------+----+----+.- |
+|.-..-.-.---.........-.. |
+--- duo-test06Specifics-023-duo-landing-line.txt
+line frame (16.0, 42.0, 345.0, 133.0) window (0.0, 0.0, 466.0, 678.0)
+--- duo-test06Specifics-023-duo-landing-where.txt
+bar-title: still point gallery
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+reader-trace: 0,259.5, page 16.0,259.5 / [5287 ms] cover title lines: 254.0, 291.8 (size 35.7, line 37.8, width 382) / [5287 ms] bridge head / [5287 ms] page title lines: 253.9, 291.7 / [5288 ms] head: page top 24, scroll 468, web view at 0 / [5288 ms] seam: title predicted 16.0,259.5, page 16.0,259.5 / [5288 ms] cover title lines: 254.0, 291.8 (size 35.7, line 37.8, width 382) / [5372 ms] cover l
+app-trace: 0,259.5, page 16.0,259.5 / [5287 ms] cover title lines: 254.0, 291.8 (size 35.7, line 37.8, width 382) / [5287 ms] bridge head / [5287 ms] page title lines: 253.9, 291.7 / [5288 ms] head: page top 24, scroll 468, web view at 0 / [5288 ms] seam: title predicted 16.0,259.5, page 16.0,259.5 / [5288 ms] cover title lines: 254.0, 291.8 (size 35.7, line 37.8, width 382) / [5372 ms] cover lift
+state: 4 safari: 1
+--- duo-test06Specifics-024-duo-landing-after-back-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.1% | red 0.00% | mean luma 243 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+      .-.    ..   #|
+|+      ..-    --   +|
+|+                --+|
+|+..---   ---.--. -++|
+|+ .---   ..- ... -++|
+|+                .-+|
+|+ ----------.      +|
+|+ .----.-----      +|
+|+  -++-------      +|
+|+  ... .. . .      +|
+|+  .-----------.   +|
+|+  --------.---.   +|
+|+  -------------   +|
+|+  -+-----------   +|
+|+  ..              +|
+|+  --------+----   +|
+|+  -+.             +|
+|+                  +|
+|+  ---------.      +|
+|+  ----            +|
+|+  -++--+----.     +|
+|+  -------+---.    +|
+|+  ---.            +|
+|+                  +|
+|+---------------   +|
+|+-+++-+++-+----    +|
+|+  -++---          +|
+|+                  +|
+(measured in 0.01 s)
+--- duo-test06Specifics-024-duo-landing-after-back-where.txt
+bar-title: still point gallery
+Back: false
+Close: false
+viewer-close: false
+Done: true
+Contents: false
+Share: false
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: toddler
+continue: -
+reader-trace: -
+app-trace: 0,259.5, page 16.0,259.5 / [5287 ms] cover title lines: 254.0, 291.8 (size 35.7, line 37.8, width 382) / [5287 ms] bridge head / [5287 ms] page title lines: 253.9, 291.7 / [5288 ms] head: page top 24, scroll 468, web view at 0 / [5288 ms] seam: title predicted 16.0,259.5, page 16.0,259.5 / [5288 ms] cover title lines: 254.0, 291.8 (size 35.7, line 37.8, width 382) / [5372 ms] cover lift
+state: 4 safari: 1
+--- duo-test06Specifics-025-duo-search-long-controls.txt
+text||search|171,37,62x20
+button||Done|308,30,73x36
+textfield|search-field|Search Artificial Minds|72,92,113x44
+button||Clear|310,92,44x44
+text||223 results|193,103,95x20
+button|search-group|The AI-Future Canon|30,164,330x30
+text||The AI-Future Canon|30,164,330x30
+text||7|51,164,12x30
+button|search-row|The Top Shelf, The Alignment Problem: Machine Learning and Human Values|74,204,286x88
+text||The Alignment Problem: Machine Learning and Human Values|74,204,286x88
+text||The Top Shelf|74,213,120x20
+button|search-row|Brian Christian traces the history and the unsolved problems of getting machine learning s|74,292,286x111
+button|search-row|He wants machines that are never certain what people want and must learn it by watching us|74,403,286x157
+button|search-row|He has to go back to high school to learn how to function again.|74,561,286x64
+button|search-row|He moves from biased software and systems that cheat their goals to methods that learn wha|74,625,286x134
+button||Show 7 more|74,771,88x20
+button|search-group|Who Learns Faster, a Toddler or a Chatbot?|30,836,330x60
+text||Who Learns Faster, a Toddler or a Chatbot?|30,836,330x60
+text||3|51,835,12x30
+button|search-row|Slow to learn, quick to catch on, Continual learning|74,906,286x85
+text||Slow to learn, quick to catch on|74,915,212x41
+text||Continual learning|74,959,147x23
+button|search-row|A child starts with a brain that evolution built for learning.|74,991,286x64
+button|search-row|Continual learning would let a model keep learning after release, from every conversation,|74,1056,286x111
+button|search-row|They don’t have continual learning.|74,1167,286x44
+button||Show 71 more|74,1223,96x20
+--- duo-test06Specifics-025-duo-search-long-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.9% | red 0.00% | mean luma 242 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+      .-.    ..   #|
+|+      ..-    --   +|
+|+                --+|
+|+..---- .---.--. -++|
+|+ .----. ..- ... -++|
+|+                .-+|
+|+ .-.-------.      +|
+|+ .....--..-.      +|
+|+  -----.          +|
+|+  .--.-------.    +|
+|+  --+-------..    +|
+|+  ---+---------   +|
+|+  ----+----+---   +|
+|+  -----------.    +|
+|+  ++--+---+--     +|
+|+  -----+-.        +|
+|+       .          +|
+|+  +---+--+----    +|
+|+  ---+.--+----    +|
+|+  -----+-----     +|
+|+  --+---+++-      +|
+|+  ----------.     +|
+|+  -++-+--         +|
+|+                  +|
+|+  ------------    +|
+|+  +-+--+----      +|
+|+  .  . . ..  .    +|
+|+                  +|
+(measured in 0.01 s)
+--- duo-test06Specifics-025-duo-search-long.txt
+typed 256 characters; field value length 200
+--- duo-test06Specifics-026-duo-settings-controls.txt
+text||settings|163,37,78x20
+button||Done|308,30,73x36
+text||Text size|30,101,66x20
+button||Smaller|271,90,44x44
+button||Larger|316,90,44x44
+text||keep for offline|30,168,151x20
+text||All essays and experiments|30,198,205x20
+text|keep-carried|Kept on this device, 33 MB|30,223,183x18
+text||The gallery's pictures|30,257,163x20
+text||44 MB|30,282,45x18
+button||Keep|295,257,64x44
+text|kept-size|On this device now: 43 MB|30,319,330x32
+button||About Artificial Minds|30,359,330x52
+text||About Artificial Minds|30,359,330x52
+button||Send a message|30,411,330x52
+text||Send a message|30,411,330x52
+button||Privacy policy|30,463,330x52
+text||Privacy policy|30,463,330x52
+--- duo-test06Specifics-026-duo-settings-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 247 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+      ....   ..   #|
+|+      ---.   --   +|
+|+                --+|
+|+---        . -  -++|
+|+..-.         .  -++|
+|+--------------- .-+|
+|+-------           +|
+|+.   .  ..         +|
+|+--+-+-+--.        +|
+|+---++-++-------   +|
+|+--+-----    .     +|
+|+---.        -+    +|
+|+                  +|
+|+---+-----         +|
+|+                  +|
+|+-------.      .   +|
+|+---------------   +|
+|+--.---       .-   +|
+|+------       ..   +|
+|+ . .              +|
+|+---+-         .   +|
+|+---------------   +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+(measured in 0.02 s)
+--- duo-test06Specifics-027-duo-settings-down-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 247 | ink box 0,0 to 464,677 pt
+|#+++++++++++++++++##|
+|+      ....   ..   #|
+|+      ---.   --   +|
+|+                --+|
+|+---        . -  -++|
+|+..-.         .  -++|
+|+--------------- .-+|
+|+-------           +|
+|+.   .  ..         +|
+|+--+-+-+--.        +|
+|+---++-++-------   +|
+|+--+-----    .     +|
+|+---.        -+    +|
+|+                  +|
+|+---+-----         +|
+|+                  +|
+|+-------.      .   +|
+|+---------------   +|
+|+--.---       .-   +|
+|+------       ..   +|
+|+ . .              +|
+|+---+-         .   +|
+|+---------------   +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+|+                  +|
+(measured in 0.03 s)
+--- duo-test06Specifics-028-duo-e0-open-0.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,43 to 437,208 pt
+|                    |
+| ..  -.....-.       |
+| --. ..-----        |
+|                 --.|
+|                 -+.|
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- duo-test06Specifics-029-duo-e0-open-1.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,43 to 437,208 pt
+|                    |
+| ..  -.....-.       |
+| --. ..-----        |
+|                 --.|
+|                 -+.|
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- duo-test06Specifics-030-duo-e0-open-2.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 5.0% | red 0.00% | mean luma 245 | ink box 21,43 to 437,608 pt
+|                    |
+| ..  -.....-.       |
+| --. ..-----        |
+|                 --.|
+|                 -+.|
+| --              -+.|
+|.+-              .- |
+| ++                 |
+| +-              .- |
+| ............... .. |
+|..---------.---     |
+|.+------+---        |
+| .-.-.-.----        |
+|                    |
+|.--------------.    |
+|.-------+--+-+-     |
+|.-----.--------     |
+|.-----------.       |
+|....-.....-..       |
+|.------.------      |
+|.-.----             |
+|.-+-----+-----.     |
+|.-+---------        |
+| .                  |
+|.++++               |
+|-####               |
+|.###+               |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-031-duo-e0-open-3.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 5.0% | red 0.00% | mean luma 245 | ink box 21,43 to 437,608 pt
+|                    |
+| ..  -.....-.       |
+| --. ..-----        |
+|                 --.|
+|                 -+.|
+| --              -+.|
+|.+-              .- |
+| ++                 |
+| +-              .- |
+| ............... .. |
+|..---------.---     |
+|.+------+---        |
+| .-.-.-.----        |
+|                    |
+|.--------------.    |
+|.-------+--+-+-     |
+|.-----.--------     |
+|.-----------.       |
+|....-.....-..       |
+|.------.------      |
+|.-.----             |
+|.-+-----+-----.     |
+|.-+---------        |
+| .                  |
+|.++++               |
+|-####               |
+|.###+               |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-032-duo-e0-open-5.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 5.0% | red 0.00% | mean luma 245 | ink box 21,43 to 437,608 pt
+|                    |
+| ..  -.....-.       |
+| --. ..-----        |
+|                 --.|
+|                 -+.|
+| --              -+.|
+|.+-              .- |
+| ++                 |
+| +-              .- |
+| ............... .. |
+|..---------.---     |
+|.+------+---        |
+| .-.-.-.----        |
+|                    |
+|.--------------.    |
+|.-------+--+-+-     |
+|.-----.--------     |
+|.-----------.       |
+|....-.....-..       |
+|.------.------      |
+|.-.----             |
+|.-+-----+-----.     |
+|.-+---------        |
+| .                  |
+|.++++               |
+|-####               |
+|.###+               |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-032-duo-e0-trace.txt
+] didFinish / [1983 ms] state: shown / [2111 ms] text there / [2145 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html | complete | 364 | 106460 | 1/visible | 382x562 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone Duo App 1.0, simulator
+--- duo-test06Specifics-033-duo-e0-from-line-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 5.0% | red 0.00% | mean luma 245 | ink box 21,43 to 437,608 pt
+|                    |
+| ..  -.....-.       |
+| --. ..-----        |
+|                 --.|
+|                 -+.|
+| --              -+.|
+|.+-              .- |
+| ++                 |
+| +-              .- |
+| ............... .. |
+|..---------.---     |
+|.+------+---        |
+| .-.-.-.----        |
+|                    |
+|.--------------.    |
+|.-------+--+-+-     |
+|.-----.--------     |
+|.-----------.       |
+|....-.....-..       |
+|.------.------      |
+|.-.----             |
+|.-+-----+-----.     |
+|.-+---------        |
+| .                  |
+|.++++               |
+|-####               |
+|.###+               |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-034-duo-e0-after-essay-back.txt
+experiment still open after Back from the essay: false
+--- duo-test06Specifics-034-duo-e0-before-share-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+reader-trace: -
+app-trace: 6.0,273.8, page 16.0,273.8 / [2527 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [2527 ms] bridge head / [2527 ms] page title lines: 268.2, 307.1 / [2527 ms] head: page top 24, scroll 1, web view at 0 / [2527 ms] seam: title predicted 16.0,273.8, page 16.0,273.8 / [2528 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [2596 ms] cover lift
+state: 4 safari: 1
+--- duo-test06Specifics-034-duo-e0-from-line-tapped-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.3% | red 0.06% | mean luma 243 | ink box 16,64 to 440,677 pt
+|                    |
+|                    |
+|.......             |
+| ...-.           -- |
+|--.------------  -- |
+|-+++-            -+.|
+|.--------------  .- |
+|.......-..-....  .  |
+|.------.-------  -- |
+|.-----------.--  ...|
+|.-+------+---+-  ...|
+|--------------+- .- |
+|.------.--.---..    |
+|.-.-..-.--.-.... .+ |
+|.---------------    |
+|-----++-+---+--  .. |
+|.-------------   ...|
+|                    |
+|.---------------    |
+|- --  --++---- -    |
+|- ++  .------. -    |
+|- -+  .++-+.   -    |
+|.++++++++++++++-    |
+|--+++.-----    -    |
+|-++++.--------.-    |
+|-..-. .------. -    |
+|.              -    |
+|-.R  .---.. .  -    |
+|--+-- .------- -    |
+(measured in 0.01 s)
+--- duo-test06Specifics-034-duo-e0-from-line-where.txt
+bar-title: experiments
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+reader-trace: 6.0,273.8, page 16.0,273.8 / [2527 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [2527 ms] bridge head / [2527 ms] page title lines: 268.2, 307.1 / [2527 ms] head: page top 24, scroll 1, web view at 0 / [2527 ms] seam: title predicted 16.0,273.8, page 16.0,273.8 / [2528 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [2596 ms] cover l
+app-trace: 6.0,273.8, page 16.0,273.8 / [2527 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [2527 ms] bridge head / [2527 ms] page title lines: 268.2, 307.1 / [2527 ms] head: page top 24, scroll 1, web view at 0 / [2527 ms] seam: title predicted 16.0,273.8, page 16.0,273.8 / [2528 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [2596 ms] cover lift
+state: 4 safari: 1
+--- duo-test06Specifics-034-duo-e0-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- duo-test06Specifics-035-duo-e0-reopened-controls-controls.txt
+button||Close|20,30,74x36
+text||The Mirror Search|116,37,169x20
+text||the mirror search|116,37,169x20
+text|experiment-trace|[1674 ms] served am-x.png 6498 bytes from app in 59 ms / [1674 ms] served am-bluesky.png 544|124,327,133x71
+text|count-trace|counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok|171,362,39x1
+button||Share|400,180,36x36
+--- duo-test06Specifics-035-duo-e0-reopened-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 5.0% | red 0.00% | mean luma 245 | ink box 21,43 to 437,608 pt
+|                    |
+| ..  -.....-.       |
+| --. ..-----        |
+|                 -- |
+|                 -- |
+| --              -+.|
+|.+-              .- |
+| ++                 |
+| +-              .- |
+| ............... .. |
+|..---------.---     |
+|.+------+---        |
+| .-.-.-.----        |
+|                    |
+|.--------------.    |
+|.-------+--+-+-     |
+|.-----.--------     |
+|.-----------.       |
+|....-.....-..       |
+|.------.------      |
+|.-.----             |
+|.-+-----+-----.     |
+|.-+---------        |
+| .                  |
+|.++++               |
+|-####               |
+|.###+               |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-035-duo-e0-reopened-where.txt
+bar-title: experiments
+Back: false
+Close: true
+viewer-close: false
+Done: false
+Contents: false
+Share: true
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+reader-trace: -
+app-trace: ard.webp 16974 bytes from app in 61 ms / [2026 ms] served p3.webp 6466 bytes from app in 1 ms / [2044 ms] didFinish / [2044 ms] state: shown / [2100 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html | complete | 364 | 106460 | 1/visible | 382x562 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone Duo App 1.0, simulator /
+state: 4 safari: 1
+--- duo-test06Specifics-036-duo-e0-end-line.txt
+no end link in view
+--- duo-test06Specifics-036-duo-e0-share-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.2% | red 0.04% | mean luma 245 | ink box 19,43 to 437,608 pt
+|                    |
+| ..  -.....-.       |
+| --. ..-----        |
+|                 -- |
+|                 -+ |
+| --              -+.|
+|.+-              .- |
+| ++                 |
+| +-              .- |
+| ..--------------.- |
+|.                 . |
+|  -.---+-+-.      - |
+|  .+-----+--      - |
+|                  - |
+|  . .             - |
+|  +##             - |
+|  ###  --         - |
+|  -#+             - |
+|   -.  -.         - |
+|  ---------------.- |
+|  +## +## .+-     - |
+|  ### ###-###-    - |
+|  +## +## +#-     - |
+|   -. -.-. --     - |
+|.####     ---     . |
+|-####            .. |
+|.###+               |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-036-duo-e0-share-time.txt
+share sheet seen after 3.600120544433594e-05 s
+--- duo-test06Specifics-036-duo-e0-share-tree.txt
+app||Artificial Minds||0,0,466x678
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other|PopoverDismissRegion|dismiss popup||0,0,466x678
+   18||||17,211,414x382
+    other||||17,211,414x382
+     other||||17,211,415x382
+      other||||17,211,415x382
+       other||||17,211,415x382
+        other||||17,211,415x382
+         other||||17,211,0x0
+          other||||17,211,415x382
+           other||||17,211,414x382
+            other||||17,211,415x382
+             other||||17,211,415x382
+              other|ActivityListView|||17,211,415x382
+               other|ShareSheet.RemoteContainerView|||17,211,415x382
+                other||||17,211,415x382
+                 other||||17,211,415x382
+                  other||||0,0,415x382
+                   other||||0,0,415x382
+                    other||||0,0,415x382
+                     other||||0,0,415x382
+                      other||||0,0,415x382
+                       navbar|The Mirror Search|||0,0,415x113
+                        image||||44,45,41x41
+                        other|LP.CaptionBar.TopCaption|The Mirror Search||112,46,269x18
+                        other|LP.CaptionBar.BottomCaption|artificial-minds.org||112,64,269x20
+                       other||||0,0,415x382
+                        other||||0,0,415x382
+                         other|shareSheet.activity.contentView|||0,0,415x382
+                          collection|activityCollectionView|||0,0,415x382
+                           other||||0,0,415x382
+                            other||||0,0,415x153
+                           other||||0,0,415x382
+                           scroll||||25,113,363x120
+                            cell|shareCell|Safari||25,113,82x120
+                             other||||25,113,82x120
+                              other||||25,203,82x14
+                              text|cellTitleLabel|Safari||25,203,82x14
+                              text|cellTitleLabel|Apple Inc||25,203,32x30
+                              other||||25,203,82x14
+                              image|activityImageView|||33,129,66x66
+                            cell|shareCell|More||119,113,82x120
+                             other||||119,113,82x120
+                              other||||119,203,82x14
+                              text|cellTitleLabel|More||119,203,82x14
+                              text|cellTitleLabel|Apple Inc||119,203,32x30
+                              other||||119,203,82x14
+                              image|activityImageView|||127,129,66x66
+                           scroll||||25,235,363x134
+                            cell|actionGroupCell|Copy||25,235,82x134
+                             other||||25,235,82x134
+                              other||||25,323,82x14
+                              text|cellTitleLabel|Copy||25,323,82x14
+                              text|cellTitleLabel|Apple Inc||25,323,32x30
+                              other||||25,323,82x14
+                              other||||33,251,66x66
+                              image|activityImageView|copy||50,265,32x38
+                            cell|actionGroupCell|Open in Safari||119,235,82x134
+                             other||||119,235,82x134
+                              other||||119,323,82x14
+                              text|cellTitleLabel|Open in Safari||119,323,82x14
+                              text|cellTitleLabel|Apple Inc||119,323,32x30
+                              other||||119,323,82x14
+                              other||||127,251,66x66
+                              image|activityImageView|||138,262,43x43
+                            cell|actionGroupCell|Add to Reading List||213,235,82x134
+                             other||||213,235,82x134
+                              other||||213,323,82x30
+                              text|cellTitleLabel|Add to Reading List||213,323,82x30
+                              text|cellTitleLabel|Apple Inc||213,323,32x30
+                              other||||213,323,82x30
+                              other||||221,251,66x66
+                              image|activityImageView|reading list||238,273,32x22
+                           other|collectionView.footerView|||33,234,347x1
+                          other||||33,113,347x1
+                       toolbar|Toolbar|Toolbar||0,0,415x382
+                        other||||0,0,415x382
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other||||0,0,466x678
+--- duo-test06Specifics-037-duo-e1-open-0.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,43 to 437,208 pt
+|                    |
+| ..  ........       |
+| --. ..-.---.       |
+|                 -- |
+|                 -+ |
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.03 s)
+--- duo-test06Specifics-038-duo-e1-open-1.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,43 to 437,208 pt
+|                    |
+| ..  ........       |
+| --. ..-.---.       |
+|                 -- |
+|                 -+ |
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.06 s)
+--- duo-test06Specifics-039-duo-e1-open-2.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,43 to 437,208 pt
+|                    |
+| ..  ........       |
+| --. ..-.---.       |
+|                 -- |
+|                 -+ |
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-040-duo-e1-open-3.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 37,43 to 437,371 pt
+|                    |
+| ..  ........       |
+| --. ..-.---.       |
+|                 -- |
+|                 -+ |
+|                 -+.|
+|                 .- |
+|                    |
+|                 .- |
+|                 .. |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|       .+           |
+|        -           |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- duo-test06Specifics-041-duo-e1-open-5.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.7% | red 0.08% | mean luma 246 | ink box 21,43 to 437,643 pt
+|                    |
+| ..  ........       |
+| --. ..-.---.       |
+|                 -- |
+| Rr              -+ |
+|rRR              -+.|
+|-++++            .- |
+|.-+++               |
+|.-------------   .- |
+| -+--+++++.-+-   .. |
+|                    |
+|..-.-.-..-..-...    |
+|.---------.----.    |
+|.--------+---+--    |
+|.---.               |
+|.-------------      |
+|.-.---.             |
+|                    |
+| -------.-.---      |
+| --..---.-.---      |
+|.++++-              |
+|.....  .    .       |
+|.---+---------.     |
+|.------------+--    |
+|.------+----+-+.    |
+|.---------.         |
+|                    |
+|..-...              |
+|                    |
+(measured in 0.07 s)
+--- duo-test06Specifics-041-duo-e1-trace.txt
+] text there / [4947 ms] state: shown / [5012 ms] didFinish / [5116 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html | complete | 4628 | 138899 | 1/visible | 382x562 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone Duo App 1.0, simulator
+--- duo-test06Specifics-042-duo-e1-from-line-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.7% | red 0.08% | mean luma 246 | ink box 21,43 to 437,643 pt
+|                    |
+| ..  ........       |
+| --. ..-.---.       |
+|                 -- |
+| Rr              -+ |
+|rRR              -+.|
+|-++++            .- |
+|.-+++               |
+|.-------------   .- |
+| -+--+++++.-+-   .. |
+|                    |
+|..-.-.-..-..-...    |
+|.---------.----.    |
+|.--------+---+--    |
+|.---.               |
+|.-------------      |
+|.-.---.             |
+|                    |
+| -------.-.---      |
+| --..---.-.---      |
+|.++++-              |
+|.....  .    .       |
+|.---+---------.     |
+|.------------+--    |
+|.------+----+-+.    |
+|.---------.         |
+|                    |
+|..-...              |
+|                    |
+(measured in 0.01 s)
+--- duo-test06Specifics-043-duo-e1-after-essay-back.txt
+experiment still open after Back from the essay: false
+--- duo-test06Specifics-043-duo-e1-before-share-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+reader-trace: -
+app-trace: m app in 305 ms / [3269 ms] served sketch-04-stitched-movie-r10.webp 177186 bytes from app in 305 ms / [3296 ms] bridge head / [3296 ms] page title lines: 268.2, 307.1 / [3296 ms] head: page top 24, scroll 10661, web view at 0 / [3296 ms] seam: title predicted 16.0,273.8, page 16.0,273.8 / [3297 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [3350 ms] cover lift
+state: 4 safari: 1
+--- duo-test06Specifics-043-duo-e1-from-line-tapped-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.3% | red 0.06% | mean luma 243 | ink box 16,64 to 440,677 pt
+|                    |
+|                    |
+|.......             |
+| ...-.           -- |
+|--.------------  -+.|
+|-+++-            -+.|
+|.--------------  .- |
+|.......-..-....  .  |
+|.------.-------  -- |
+|.-----------.--  ...|
+|.-+------+---+-  ...|
+|--------------+- .- |
+|.------.--.---..    |
+|.-.-..-.--.-.... .+ |
+|.---------------    |
+|-----++-+---+--  .. |
+|.-------------   ...|
+|                    |
+|.---------------    |
+|- --  --++---- -    |
+|- +-  .------. -    |
+|- -+  .++-+.   -    |
+|.++++++++++++++-    |
+|--+++.-----    -    |
+|-++++.--------.-    |
+|-- -. .------. -    |
+|.              -    |
+|--R  .---.. .  -    |
+|--R-- .------- -    |
+(measured in 0.01 s)
+--- duo-test06Specifics-043-duo-e1-from-line-where.txt
+bar-title: experiments
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+reader-trace: m app in 305 ms / [3269 ms] served sketch-04-stitched-movie-r10.webp 177186 bytes from app in 305 ms / [3296 ms] bridge head / [3296 ms] page title lines: 268.2, 307.1 / [3296 ms] head: page top 24, scroll 10661, web view at 0 / [3296 ms] seam: title predicted 16.0,273.8, page 16.0,273.8 / [3297 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [3350 ms] cover l
+app-trace: m app in 305 ms / [3269 ms] served sketch-04-stitched-movie-r10.webp 177186 bytes from app in 305 ms / [3296 ms] bridge head / [3296 ms] page title lines: 268.2, 307.1 / [3296 ms] head: page top 24, scroll 10661, web view at 0 / [3296 ms] seam: title predicted 16.0,273.8, page 16.0,273.8 / [3297 ms] cover title lines: 268.7, 307.6 (size 36.0, line 38.9, width 382) / [3350 ms] cover lift
+state: 4 safari: 1
+--- duo-test06Specifics-043-duo-e1-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- duo-test06Specifics-044-duo-e1-reopened-controls-controls.txt
+button||Close|20,30,74x36
+text||The Grammar Trap|119,37,163x20
+text||the grammar trap|119,37,163x20
+text|experiment-trace|[1556 ms] served am-email.png 4615 bytes from app in 318 ms / [1558 ms] served am-whatsapp.p|124,327,133x71
+text|count-trace|counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok|171,362,39x1
+button||Share|400,180,36x36
+--- duo-test06Specifics-044-duo-e1-reopened-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.7% | red 0.08% | mean luma 246 | ink box 21,43 to 437,643 pt
+|                    |
+| ..  ........       |
+| --. ..-.---.       |
+|                 -- |
+| Rr              -+.|
+|rRR              -+.|
+|-++++            .- |
+|.-+++               |
+|.-------------   .- |
+| -+--+++++.-+-   .. |
+|                    |
+|..-.-.-..-..-...    |
+|.---------.----.    |
+|.--------+---+--    |
+|.---.               |
+|.-------------      |
+|.-.---.             |
+|                    |
+| -------.-.---      |
+| --..---.-.---      |
+|.++++-              |
+|.....  .    .       |
+|.---+---------.     |
+|.------------+--    |
+|.------+----+-+.    |
+|.---------.         |
+|                    |
+|..-...              |
+|                    |
+(measured in 0.06 s)
+--- duo-test06Specifics-044-duo-e1-reopened-where.txt
+bar-title: experiments
+Back: false
+Close: true
+viewer-close: false
+Done: false
+Contents: false
+Share: true
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+reader-trace: -
+app-trace: ions.png 4458 bytes from app in 55 ms / [3945 ms] didFinish / [3945 ms] state: shown / [3975 ms] served p3.webp 6466 bytes from app in 30 ms / [4000 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html | complete | 4628 | 138899 | 1/visible | 382x562 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone Duo App 1.0, simulator /
+state: 4 safari: 1

@@ -1,0 +1,1104 @@
+# S4-duo-01, S4-duo-02, B-23 on the iPhone 17
+# Run 49517959945, job 152449529338 (iPhone 17), main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test17Experiments-001-ip2-e0-open-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  . |
+| --- .--------.  -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- iphone-test17Experiments-002-ip2-e0-open-1.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.03 s)
+--- iphone-test17Experiments-003-ip2-e0-open-2.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test17Experiments-004-ip2-e0-open-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+| ..                 |
+| +-                 |
+| + -                |
+| ++.                |
+| ++                 |
+|                    |
+| -----+.----------  |
+| -.  .      .       |
+| -++++++-++++-      |
+|                    |
+|                    |
+| ---+-+---+----+++- |
+| +---+-+-+-+-+---.  |
+| .---.-.-.-..---.-. |
+| --..--.----..----. |
+| -++--+--++-        |
+|                    |
+| --.-----.--------- |
+| ----.              |
+| -+-------------.   |
+| -----.---.---      |
+| -.------.----      |
+|                    |
+| #####              |
+| #####              |
+| ++++-              |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- iphone-test17Experiments-005-ip2-e0-open-5.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+| ..                 |
+| +-                 |
+| + -                |
+| ++.                |
+| ++                 |
+|                    |
+| -----+.----------  |
+| -.  .      .       |
+| -++++++-++++-      |
+|                    |
+|                    |
+| ---+-+---+----+++- |
+| +---+-+-+-+-+---.  |
+| .---.-.-.-..---.-. |
+| --..--.----..----. |
+| -++--+--++-        |
+|                    |
+| --.-----.--------- |
+| ----.              |
+| -+-------------.   |
+| -----.---.---      |
+| -.------.----      |
+|                    |
+| #####              |
+| #####              |
+| ++++-              |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- iphone-test17Experiments-005-ip2-e0-trace.txt
+tions.png 4458 bytes from app in 315 ms / [2303 ms] didFinish / [2340 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html | complete | 364 | 106267 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator
+--- iphone-test17Experiments-006-ip2-e0-from-line-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+| ..                 |
+| +-                 |
+| + -                |
+| ++.                |
+| ++                 |
+|                    |
+| -----+.----------  |
+| -.  .      .       |
+| -++++++-++++-      |
+|                    |
+|                    |
+| ---+-+---+----+++- |
+| +---+-+-+-+-+---.  |
+| .---.-.-.-..---.-. |
+| --..--.----..----. |
+| -++--+--++-        |
+|                    |
+| --.-----.--------- |
+| ----.              |
+| -+-------------.   |
+| -----.---.---      |
+| -.------.----      |
+|                    |
+| #####              |
+| #####              |
+| ++++-              |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test17Experiments-007-ip2-e0-after-essay-back.txt
+experiment still open after Back from the essay: false
+--- iphone-test17Experiments-007-ip2-e0-before-share-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: -
+app-trace: 77.3, page 16.0,377.3 / [6390 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [6390 ms] bridge head / [6390 ms] page title lines: 371.7, 410.6 / [6390 ms] head: page top 116, scroll 10283, web view at 0 / [6390 ms] seam: title predicted 16.0,377.3, page 16.0,377.3 / [6395 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [6489 ms] cover lift
+state: 4 safari: 1
+--- iphone-test17Experiments-007-ip2-e0-from-line-tapped-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.4% | red 0.00% | mean luma 246 | ink box 16,27 to 384,515 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|...        .-  .   .|
+|.-.        .- .+  ..|
+| .                . |
+|                    |
+|      -.   --.      |
+|     -.--- -++- .   |
+|     -.-#+  --+     |
+|  -+#-###-. #+-+--  |
+|  .-#####+######+-  |
+|  -############+#-  |
+|  +######++######+  |
+|  -++####++#####+-  |
+|  -+#+###+-+##+#--  |
+|      -##. .-..     |
+|                    |
+|                    |
+|.+--.-----+----+.   |
+|.----+----+------   |
+|.++--+---+-+-.      |
+|.--- --+----+.      |
+|                    |
+|          .         |
+|         --         |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.11 s)
+--- iphone-test17Experiments-007-ip2-e0-from-line-where.txt
+bar-title: experiments
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: 77.3, page 16.0,377.3 / [6390 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [6390 ms] bridge head / [6390 ms] page title lines: 371.7, 410.6 / [6390 ms] head: page top 116, scroll 10283, web view at 0 / [6390 ms] seam: title predicted 16.0,377.3, page 16.0,377.3 / [6395 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [6489 ms] cover l
+app-trace: 77.3, page 16.0,377.3 / [6390 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [6390 ms] bridge head / [6390 ms] page title lines: 371.7, 410.6 / [6390 ms] head: page top 116, scroll 10283, web view at 0 / [6390 ms] seam: title predicted 16.0,377.3, page 16.0,377.3 / [6395 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [6489 ms] cover lift
+state: 4 safari: 1
+--- iphone-test17Experiments-007-ip2-e0-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- iphone-test17Experiments-008-ip2-e0-reopened-controls-controls.txt
+button||Close|16,66,74x36
+text||The Mirror Search|116,73,169x20
+text||the mirror search|116,73,169x20
+button||Share|340,66,46x36
+text|experiment-trace|[3896 ms] served am-x.png 6498 bytes from app in 292 ms / [3896 ms] served am-bluesky.png 54|135,442,131x71
+text|count-trace|counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok|181,477,39x1
+--- iphone-test17Experiments-008-ip2-e0-reopened-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+| ..                 |
+| +-                 |
+| + -                |
+| ++.                |
+| ++                 |
+|                    |
+| -----+.----------  |
+| -.  .      .       |
+| -++++++-++++-      |
+|                    |
+|                    |
+| ---+-+---+----+++- |
+| +---+-+-+-+-+---.  |
+| .---.-.-.-..---.-. |
+| --..--.----..----. |
+| -++--+--++-        |
+|                    |
+| --.-----.--------- |
+| ----.              |
+| -+-------------.   |
+| -----.---.---      |
+| -.------.----      |
+|                    |
+| #####              |
+| #####              |
+| ++++-              |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test17Experiments-008-ip2-e0-reopened-where.txt
+bar-title: experiments
+Back: false
+Close: true
+viewer-close: false
+Done: false
+Contents: false
+Share: true
+More: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: -
+app-trace: s from app in 28 ms / [590 ms] didFinish / [591 ms] state: shown / [612 ms] served sketch-03-grammar-trap-card.webp 16974 bytes from app in 402 ms / [859 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html | complete | 364 | 106267 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator 
+state: 4 safari: 1
+--- iphone-test17Experiments-009-ip2-e0-share-01s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+| ..                 |
+| +-                 |
+| + -                |
+| ++.                |
+| ++                 |
+|                    |
+| -----+.----------  |
+| -.  .      .       |
+| -++++++-++++-      |
+|                    |
+|                    |
+| ---+-+---+----+++- |
+| +---+-+-+-+-+---.  |
+| .---.-.-.-..---.-. |
+| --..--.----..----. |
+| -++--+--++-        |
+|                    |
+| --.-----.--------- |
+| ----.              |
+| -+-------------.   |
+| -----.---.---      |
+| -.------.----      |
+|                    |
+| #####              |
+| #####              |
+| ++++-              |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test17Experiments-010-ip2-e0-share-03s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 247 | ink box 21,27 to 376,723 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+|                    |
+|                    |
+|    .            .. |
+|   .              . |
+|  -                 |
+|  -                 |
+| .-                 |
+| ++                 |
+| +--                |
+| +#                 |
+| ++                 |
+|  -                 |
+| ------.---------.  |
+| --  .      .       |
+| -++++++-++++-      |
+|  -                 |
+|  -                 |
+| -+----------.----- |
+| ++--+-+-+.+-+---.  |
+| .-...-.-.-..-.-... |
+| -+..--..---..--.-  |
+| -++--+--++-        |
+|  -                 |
+| -+.----..---.----- |
+| ---..              |
+| -+----------.-- .. |
+| -----.---.---      |
+| -.------.----      |
+|                    |
+| #####              |
+| #####              |
+| ++++-              |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.03 s)
+--- iphone-test17Experiments-011-ip2-e0-end-line.txt
+no end link in view
+--- iphone-test17Experiments-011-ip2-e0-share-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 2.0% | red 0.00% | mean luma 248 | ink box 21,27 to 400,723 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- .--------.  -- |
+| .                 .|
+| .                 .|
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| +                  |
+| +                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| +                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| -                  |
+| +                  |
+| -                  |
+| -                  |
+| -                 .|
+|  ..              ..|
+| #####              |
+| #####              |
+| ++++-              |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.08 s)
+--- iphone-test17Experiments-011-ip2-e0-share-time.txt
+share sheet seen after 3.8673609495162964 s
+--- iphone-test17Experiments-011-ip2-e0-share-tree.txt
+app||Artificial Minds||0,0,402x874
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other|PopoverDismissRegion|dismiss popup||0,0,402x874
+   18||||9,97,384x376
+    other||||9,97,384x376
+     other||||9,97,384x376
+      other||||9,97,384x376
+       other||||9,97,384x376
+        other||||9,97,384x376
+         other||||9,97,0x0
+          other||||9,97,384x376
+           other||||9,97,384x376
+            other||||9,97,384x376
+             other||||9,97,384x376
+              other|ActivityListView|||9,97,384x376
+               other|ShareSheet.RemoteContainerView|||9,97,384x376
+                other||||9,97,384x376
+                 other||||9,97,384x376
+                  other||||0,0,384x376
+                   other||||0,0,384x376
+                    other||||0,0,384x376
+                     other||||0,0,384x376
+                      other||||0,0,384x376
+                       navbar|The Mirror Search|||0,0,384x107
+                        image||||38,39,41x41
+                        other|LP.CaptionBar.TopCaption|The Mirror Search||106,40,250x18
+                        other|LP.CaptionBar.BottomCaption|artificial-minds.org||106,58,250x20
+                       other||||0,0,384x376
+                        other||||0,0,384x376
+                         other|shareSheet.activity.contentView|||0,0,384x376
+                          collection|activityCollectionView|||0,0,384x376
+                           other||||0,0,384x376
+                            other||||0,0,384x147
+                           other||||0,0,384x376
+                           scroll||||19,107,344x120
+                            cell|shareCell|Reminders||19,107,82x120
+                             other||||19,107,82x120
+                              other||||19,197,82x14
+                              text|cellTitleLabel|Reminders||19,197,82x14
+                              text|cellTitleLabel|Apple Inc||19,197,32x30
+                              other||||19,197,82x14
+                              image|activityImageView|||27,123,66x65
+                            cell|shareCell|Safari||107,107,82x120
+                             other||||107,107,82x120
+                              other||||107,197,82x14
+                              text|cellTitleLabel|Safari||107,197,82x14
+                              text|cellTitleLabel|Apple Inc||107,197,32x30
+                              other||||107,197,82x14
+                              image|activityImageView|||115,123,66x65
+                            cell|shareCell|More||195,107,82x120
+                             other||||195,107,82x120
+                              other||||195,197,82x14
+                              text|cellTitleLabel|More||195,197,82x14
+                              text|cellTitleLabel|Apple Inc||195,197,32x30
+                              other||||195,197,82x14
+                              image|activityImageView|||203,123,66x65
+                           cell|actionGroupCell|Copy||19,229,82x134
+                            other||||19,229,82x134
+                             other||||27,245,66x66
+                             image|activityImageView|copy||44,259,32x38
+                             other||||19,317,82x14
+                              text|cellTitleLabel|Copy||19,317,82x14
+                              text|cellTitleLabel|Apple Inc||19,317,32x30
+                              other||||19,317,82x14
+                           other|collectionView.footerView|||27,228,328x1
+                           cell|actionGroupCell|Open in Safari||107,229,82x134
+                            other||||107,229,82x134
+                             other||||115,245,66x66
+                             image|activityImageView|||126,256,43x43
+                             other||||107,317,82x14
+                              text|cellTitleLabel|Open in Safari||107,317,82x14
+                              text|cellTitleLabel|Apple Inc||107,317,32x30
+                              other||||107,317,82x14
+                           cell|actionGroupCell|Add to Reading List||195,229,82x134
+                            other||||195,229,82x134
+                             other||||203,245,66x66
+                             image|activityImageView|reading list||220,267,32x22
+                             other||||195,317,82x30
+                              text|cellTitleLabel|Add to Reading List||195,317,82x30
+                              text|cellTitleLabel|Apple Inc||195,317,32x30
+                              other||||195,317,82x30
+                          other||||27,107,328x1
+                       toolbar|Toolbar|Toolbar||0,0,384x376
+                        other||||0,0,384x376
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other||||0,0,402x874
+--- iphone-test17Experiments-012-ip2-e1-open-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- ----------- -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test17Experiments-013-ip2-e1-open-1.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- ----------- -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- iphone-test17Experiments-014-ip2-e1-open-2.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- ----------- -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.36 s)
+--- iphone-test17Experiments-015-ip2-e1-open-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.8% | red 0.00% | mean luma 245 | ink box 21,27 to 381,837 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- ----------- -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+| ----.--.--------   |
+| +++++++-+++-++++   |
+|         ..   -     |
+|                    |
+| --                 |
+| +--++-+-++-++-+--. |
+| +.-----.-.-------- |
+|   -. --.. -.-...-. |
+| +---++++-++-+-+++- |
+| ++-++++-++++++--   |
+| -----..-..--.-.-.  |
+| -----------------  |
+| -----++------+--   |
+|                    |
+|                    |
+|                    |
+|                    |
+| -------------      |
+| . .                |
+| --+--+--+-----++-  |
+| ++-+-------+---+   |
+| -.-..--...-...-.   |
+| -------------.-.   |
+|                    |
+| .       .----..-.--|
+|          .-..----.-|
+|     --            -|
+|                   -|
+|     .-            -|
+|                   -|
+|                    |
+(measured in 0.02 s)
+--- iphone-test17Experiments-016-ip2-e1-open-5.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 5.3% | red 0.01% | mean luma 244 | ink box 21,27 to 381,837 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- ----------- -- |
+|                    |
+|                    |
+|                    |
+|   --+-.            |
+| #####+r            |
+| ..-....            |
+|                    |
+| ----.--.--------   |
+| +++++++-+++-++++   |
+|         ..   -     |
+|                    |
+| --                 |
+| +--++-+-++-++-+--. |
+| +.-----.-.-------- |
+|   -. --.. -.-...-. |
+| +---++++-++-+-+++- |
+| ++-++++-++++++--   |
+| -----..-..--.-.-.  |
+| -----------------  |
+| -----++------+--   |
+| .                  |
+| --.-.-.-..-.--. .. |
+|  ...               |
+|                    |
+|                    |
+|                    |
+| ++--------+--      |
+|                    |
+| +-+-+---+--+-----  |
+| ---------..-..--   |
+| ----------------   |
+| -+---+---------.   |
+|                    |
+| .                ..|
+|                   -|
+|   ++.-            -|
+|   -+              -|
+|                    |
+(measured in 0.02 s)
+--- iphone-test17Experiments-016-ip2-e1-trace.txt
+didFinish / [2299 ms] state: shown / [2334 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c08-where-light-begins.html | complete | 2061 | 129948 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [2391 ms] text there
+--- iphone-test17Experiments-017-ip2-e1-from-line-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 5.3% | red 0.01% | mean luma 244 | ink box 21,27 to 381,837 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- ----------- -- |
+|                    |
+|                    |
+|                    |
+|   --+-.            |
+| #####+r            |
+| ..-....            |
+|                    |
+| ----.--.--------   |
+| +++++++-+++-++++   |
+|         ..   -     |
+|                    |
+| --                 |
+| +--++-+-++-++-+--. |
+| +.-----.-.-------- |
+|   -. --.. -.-...-. |
+| +---++++-++-+-+++- |
+| ++-++++-++++++--   |
+| -----..-..--.-.-.  |
+| -----------------  |
+| -----++------+--   |
+| .                  |
+| --.-.-.-..-.--. .. |
+|  ...               |
+|                    |
+|                    |
+|                    |
+| ++--------+--      |
+|                    |
+| +-+-+---+--+-----  |
+| ---------..-..--   |
+| ----------------   |
+| -+---+---------.   |
+|                    |
+| .                ..|
+|                   -|
+|   ++.-            -|
+|   -+              -|
+|                    |
+(measured in 0.02 s)
+--- iphone-test17Experiments-018-ip2-e1-after-essay-back.txt
+experiment still open after Back from the essay: false
+--- iphone-test17Experiments-018-ip2-e1-before-share-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: -
+app-trace: 411.1 (size 36.0, line 38.9, width 402) / [2637 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5 | complete | 29904 | 1048882 | 1/visible | 402x874 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [2637 ms] cover lifted / [2799 ms] served sketch-05-where-light-begins.webp 26014 bytes 
+state: 4 safari: 1
+--- iphone-test17Experiments-018-ip2-e1-from-line-tapped-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.7% | red 0.00% | mean luma 240 | ink box 16,27 to 384,872 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|...        .-  .   .|
+|.-.        .- .+  ..|
+| .                . |
+|..                  |
+|.--+-+--            |
+|------------------- |
+|...----..--....-.-- |
+|.----------------+. |
+|-------+-+-+---+--  |
+|.----.-..-.-..-..   |
+|..-----------.---   |
+|-------+--------.   |
+| -- --.+ -.---.---. |
+|.--.---------.----- |
+|.---.--------+----- |
+|.---+-------------  |
+| ----------.------  |
+|.-------------.---  |
+|--+----+----+------ |
+|.+-+--------------- |
+|.-.-.-.----..---.-. |
+|.+--------+----+--- |
+|.+-++-++-+---+++---.|
+|--+------           |
+|                    |
+|...-...-..----..--..|
+|.-..-.-------------.|
+|.---+-------------  |
+|.-----              |
+|.-- --              |
+| ----.  . . .       |
+| ##..------+-+--    |
+|.##  +----++-+++-+- |
+|    .----           |
+|     .--.           |
+|      -----.---.-.  |
+|    .-----------    |
+|                    |
+|.-----------------  |
+|.--------+-------+  |
+(measured in 0.01 s)
+--- iphone-test17Experiments-018-ip2-e1-from-line-where.txt
+bar-title: experiments
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: 411.1 (size 36.0, line 38.9, width 402) / [2637 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5 | complete | 29904 | 1048882 | 1/visible | 402x874 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [2637 ms] cover lifted / [2799 ms] served sketch-05-where-light-begins.webp 26014 byt
+app-trace: 411.1 (size 36.0, line 38.9, width 402) / [2637 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5 | complete | 29904 | 1048882 | 1/visible | 402x874 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [2637 ms] cover lifted / [2799 ms] served sketch-05-where-light-begins.webp 26014 bytes 
+state: 4 safari: 1
+--- iphone-test17Experiments-018-ip2-e1-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- iphone-test17Experiments-019-ip2-e1-reopened-controls-controls.txt
+button||Close|16,66,74x36
+text||Where the Light Begins|102,73,214x20
+text||where the light begins|102,73,214x20
+button||Share|340,66,46x36
+text|experiment-trace|[2202 ms] served am-about.png 3741 bytes from app in 92 ms / [2202 ms] served am-search.png |137,442,127x71
+text|count-trace|counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok|181,477,39x1
+--- iphone-test17Experiments-019-ip2-e1-reopened-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+|                    |
+|  -++         ---#- |
+|                    |
+|                  - |
+| .-- ----------- -- |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test17Experiments-019-ip2-e1-reopened-where.txt
+bar-title: experiments
+Back: false
+Close: true
+viewer-close: false
+Done: false
+Contents: false
+Share: true
+More: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: -
+app-trace: es from app in 30 ms / [356 ms] served am-more-options.png 4458 bytes from app in 30 ms / [18325 ms] didFinish / [18326 ms] state: shown / [18438 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c08-where-light-begins.html | complete | 2061 | 129948 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / 
+state: 4 safari: 1

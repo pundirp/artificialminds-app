@@ -1,0 +1,122 @@
+# H5-C13: Safari on the iPhone 17 turned (site cut)
+# Run 49517959945, job 152449529338 (iPhone 17), main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test15Safari-000-host-net-off.txt
+cmd: net-off
+No ALTQ support in kernel
+ALTQ related functions disabled
+Token : 1004690737567658669
+check: 000
+
+--- iphone-test15Safari-001-safari-p-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 17.7% | red 0.00% | mean luma 230 | ink box 13,19 to 384,872 pt
+(measured in 0.02 s)
+--- iphone-test15Safari-001-safari-p.txt
+asked 1, device now 1
+screen image (402.0, 874.0) scale 3.0
+window (0.0, 0.0, 402.0, 874.0)
+tab bar -
+status bar (0.0, 0.0, 402.0, 54.0)
+state 4
+
+--- iphone-test15Safari-002-host-orient.txt
+cmd: orient
+    Power state: On
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 0
+    Class: DisplayAdapter
+    Power state: On
+        Device Name: primary
+        Pixel Size: {1206, 2622}
+        UI Orientation: Landscape Right
+        Device Name: external-0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: wireless0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: resizable
+        Pixel Size: {7680, 4320}
+        UI Orientation: Ambiguous
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+
+--- iphone-test15Safari-002-safari-l-look.txt
+region 0,0 874x402 pt | paper rgb(252,252,252) | ink 12.5% | red 0.00% | mean luma 237 | ink box 72,11 to 797,400 pt
+(measured in 0.01 s)
+--- iphone-test15Safari-002-safari-l.txt
+asked 3, device now 3
+screen image (874.0, 402.0) scale 3.0
+window (0.0, 0.0, 874.0, 402.0)
+tab bar -
+status bar -
+state 4
+cmd: orient
+    Power state: On
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 0
+    Class: DisplayAdapter
+    Power state: On
+        Device Name: primary
+        Pixel Size: {1206, 2622}
+        UI Orientation: Landscape Right
+        Device Name: external-0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: wireless0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: resizable
+        Pixel Size: {7680, 4320}
+        UI Orientation: Ambiguous
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+    Power state: On
+
+--- iphone-test15Safari-003-host-net-on.txt
+cmd: net-on
+0 tables deleted.
+check: 200
+
+--- iphone-test15Safari-003-safari-r-look.txt
+region 0,0 874x402 pt | paper rgb(252,252,252) | ink 12.5% | red 0.00% | mean luma 237 | ink box 72,11 to 797,400 pt
+(measured in 0.01 s)
+--- iphone-test15Safari-003-safari-r.txt
+asked 4, device now 4
+screen image (874.0, 402.0) scale 3.0
+window (0.0, 0.0, 874.0, 402.0)
+tab bar -
+status bar -
+state 4
+

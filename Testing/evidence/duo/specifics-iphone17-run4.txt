@@ -1,0 +1,475 @@
+# R2-a-01, A14/B-23, R2-a-06, R2-C-01, R2-C-07, R2-C-04, R2-C-11, R2-C-08 on the iPhone 17
+# Run 49506676108, job 152410514905 (iPhone 17), main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test05Specifics-001-ip-e0-open-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-002-ip-e0-open-1.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.3% | red 0.00% | mean luma 246 | ink box 21,27 to 392,837 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-003-ip-e0-open-2.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-004-ip-e0-open-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+(measured in 0.05 s)
+--- iphone-test05Specifics-005-ip-e0-open-5.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-005-ip-e0-trace.txt
+24 ms] didFinish / [927 ms] state: shown / [1026 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html | complete | 364 | 106267 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [1051 ms] text there
+--- iphone-test05Specifics-006-ip-e0-from-line-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 4.4% | red 0.00% | mean luma 246 | ink box 21,27 to 376,723 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-007-ip-e0-before-share-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: -
+app-trace: efined | referrer: Artificial Minds iPhone App 1.0, simulator / [3052 ms] cover lifted / [3169 ms] served sketch-01-mirror-search.webp 20168 bytes from app in 143 ms / [3169 ms] served sketch-02-human-or-machine.webp 44868 bytes from app in 143 ms / [3170 ms] served sketch-03-grammar-trap.webp 48078 bytes from app in 143 ms / [3170 ms] served sketch-04-stitched-movie-r10.webp 177186 byt
+state: 4 safari: 1
+--- iphone-test05Specifics-007-ip-e0-from-line-tapped-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 8.0% | red 0.06% | mean luma 242 | ink box 16,27 to 384,869 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-007-ip-e0-from-line-where.txt
+bar-title: experiments
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: efined | referrer: Artificial Minds iPhone App 1.0, simulator / [3052 ms] cover lifted / [3169 ms] served sketch-01-mirror-search.webp 20168 bytes from app in 143 ms / [3169 ms] served sketch-02-human-or-machine.webp 44868 bytes from app in 143 ms / [3170 ms] served sketch-03-grammar-trap.webp 48078 bytes from app in 143 ms / [3170 ms] served sketch-04-stitched-movie-r10.webp 177186 
+app-trace: efined | referrer: Artificial Minds iPhone App 1.0, simulator / [3052 ms] cover lifted / [3169 ms] served sketch-01-mirror-search.webp 20168 bytes from app in 143 ms / [3169 ms] served sketch-02-human-or-machine.webp 44868 bytes from app in 143 ms / [3170 ms] served sketch-03-grammar-trap.webp 48078 bytes from app in 143 ms / [3170 ms] served sketch-04-stitched-movie-r10.webp 177186 byt
+state: 4 safari: 1
+--- iphone-test05Specifics-007-ip-e0-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- iphone-test05Specifics-008-ip-e1-open-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-009-ip-e1-open-1.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.0% | red 0.00% | mean luma 242 | ink box 0,27 to 400,829 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-010-ip-e1-open-2.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.0% | red 0.00% | mean luma 242 | ink box 0,27 to 400,829 pt
+(measured in 0.06 s)
+--- iphone-test05Specifics-011-ip-e1-open-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.0% | red 0.00% | mean luma 242 | ink box 0,27 to 400,829 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-012-ip-e1-open-5.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.0% | red 0.00% | mean luma 242 | ink box 0,27 to 400,829 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-012-ip-e1-trace.txt
+ / [606 ms] didFinish / [606 ms] state: shown / [620 ms] finished: amsite://artificial-minds.org/can-artificial-minds-feel/c03-two-reports.html | complete | 4048 | 181663 | 1/visible | 402x724 | no_onload: true | counter: undefined | referrer: Artificial Minds iPhone App 1.0, simulator / [838 ms] text there
+--- iphone-test05Specifics-013-ip-e1-from-line-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.0% | red 0.00% | mean luma 242 | ink box 0,27 to 400,829 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-014-ip-e1-before-share-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: -
+app-trace: 77.3, page 16.0,377.3 / [1713 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [1713 ms] bridge head / [1713 ms] page title lines: 371.7, 410.6 / [1713 ms] head: page top 116, scroll 10282, web view at 0 / [1713 ms] seam: title predicted 16.0,377.3, page 16.0,377.3 / [1714 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [2057 ms] cover lift
+state: 4 safari: 1
+--- iphone-test05Specifics-014-ip-e1-from-line-tapped-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 8.0% | red 0.06% | mean luma 242 | ink box 16,27 to 384,869 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-014-ip-e1-from-line-where.txt
+bar-title: experiments
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: 77.3, page 16.0,377.3 / [1713 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [1713 ms] bridge head / [1713 ms] page title lines: 371.7, 410.6 / [1713 ms] head: page top 116, scroll 10282, web view at 0 / [1713 ms] seam: title predicted 16.0,377.3, page 16.0,377.3 / [1714 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [2057 ms] cover l
+app-trace: 77.3, page 16.0,377.3 / [1713 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [1713 ms] bridge head / [1713 ms] page title lines: 371.7, 410.6 / [1713 ms] head: page top 116, scroll 10282, web view at 0 / [1713 ms] seam: title predicted 16.0,377.3, page 16.0,377.3 / [1714 ms] cover title lines: 372.2, 411.1 (size 36.0, line 38.9, width 402) / [2057 ms] cover lift
+state: 4 safari: 1
+--- iphone-test05Specifics-014-ip-e1-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- iphone-test05Specifics-015-ip-e2-open-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-016-ip-e2-open-1.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+(measured in 0.04 s)
+--- iphone-test05Specifics-017-ip-e2-open-2.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,93 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-018-ip-e2-open-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,485 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-019-ip-e2-open-5.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 0.4% | red 0.00% | mean luma 254 | ink box 35,27 to 371,485 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-019-ip-e2-trace.txt
+served am-whatsapp.png 6855 bytes from app in 474 ms / [1168 ms] served am-linkedin.png 6079 bytes from app in 474 ms / [1168 ms] served am-x.png 6498 bytes from app in 474 ms / [1168 ms] served am-bluesky.png 5440 bytes from app in 474 ms / [1168 ms] served am-more-options.png 4458 bytes from app in 474 ms
+--- iphone-test05Specifics-020-ip-e2-from-line-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 5.3% | red 0.02% | mean luma 246 | ink box 21,27 to 381,837 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-021-ip-e2-before-share-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: -
+app-trace: efined | referrer: Artificial Minds iPhone App 1.0, simulator / [2297 ms] cover lifted / [2397 ms] served sketch-01-mirror-search.webp 20168 bytes from app in 100 ms / [2397 ms] served sketch-02-human-or-machine.webp 44868 bytes from app in 100 ms / [2397 ms] served sketch-03-grammar-trap.webp 48078 bytes from app in 100 ms / [2397 ms] served sketch-04-stitched-movie-r10.webp 177186 byt
+state: 4 safari: 1
+--- iphone-test05Specifics-021-ip-e2-from-line-tapped-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 8.0% | red 0.06% | mean luma 242 | ink box 16,27 to 384,869 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-021-ip-e2-from-line-where.txt
+bar-title: experiments
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+search field: -
+continue: -
+reader-trace: efined | referrer: Artificial Minds iPhone App 1.0, simulator / [2297 ms] cover lifted / [2397 ms] served sketch-01-mirror-search.webp 20168 bytes from app in 100 ms / [2397 ms] served sketch-02-human-or-machine.webp 44868 bytes from app in 100 ms / [2397 ms] served sketch-03-grammar-trap.webp 48078 bytes from app in 100 ms / [2397 ms] served sketch-04-stitched-movie-r10.webp 177186 
+app-trace: efined | referrer: Artificial Minds iPhone App 1.0, simulator / [2297 ms] cover lifted / [2397 ms] served sketch-01-mirror-search.webp 20168 bytes from app in 100 ms / [2397 ms] served sketch-02-human-or-machine.webp 44868 bytes from app in 100 ms / [2397 ms] served sketch-03-grammar-trap.webp 48078 bytes from app in 100 ms / [2397 ms] served sketch-04-stitched-movie-r10.webp 177186 byt
+state: 4 safari: 1
+--- iphone-test05Specifics-021-ip-e2-from-line.txt
+link From the essay Can artificial minds feel? Search me.; essay opened (Back shown): true
+--- iphone-test05Specifics-022-ip-viewer-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 31.9% | red 0.02% | mean luma 180 | ink box 13,27 to 389,816 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-023-ip-viewer-doubletap-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 60.0% | red 0.02% | mean luma 115 | ink box 13,27 to 389,816 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-023-ip-viewer-doubletap.txt
+picture viewer-picture-they-found-the-light-themselves before (12.0, 250.0, 378.0, 290.0) after (-271.66666666666674, 32.333333333333314, 945.0, 725.0)
+--- iphone-test05Specifics-024-ip-viewer-pinch-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 60.0% | red 0.02% | mean luma 115 | ink box 13,27 to 389,816 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-024-ip-viewer-pinch.txt
+after pinch (-215.99999999999997, 75.20235179095224, 833.8976437649994, 639.7627425710313)
+--- iphone-test05Specifics-025-ip-viewer-more-closed.txt
+keyboard: false
+--- iphone-test05Specifics-025-ip-viewer-more-keyboard.txt
+keyboard: false; picture (12.0, 250.0, 378.0, 290.0)
+--- iphone-test05Specifics-025-ip-viewer-more-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 32.1% | red 0.02% | mean luma 179 | ink box 13,27 to 389,816 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-025-ip-viewer-more-tree.txt
+app||Artificial Minds||0,0,402x874
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other||||0,0,402x874
+    other||||140,576,250x146
+     other||||140,576,250x146
+      other||||140,576,250x146
+       other||||140,576,250x146
+       collection||||140,576,250x874
+        cell||||140,586,250x42
+         button||Save to Photos||140,586,250x42
+        cell||||140,628,250x42
+         button||Copy link||140,628,250x42
+        cell||||140,670,250x42
+         button||Share||140,670,250x42
+        other||Vertical scroll bar, 1 page|0%|357,606,30x86
+         other||||384,609,3x80
+        other||Horizontal scroll bar, 1 page|0%|140,659,200x30
+         other||||143,686,194x3
+        other||Vertical scroll bar, 1 page|0%|357,606,30x86
+         other||||384,609,3x80
+        other||Horizontal scroll bar, 1 page|0%|140,659,200x30
+         other||||143,686,194x3
+      other||||140,576,250x146
+       other||||140,576,250x146
+        other||||140,576,250x146
+         other||||140,576,250x146
+          other||||140,576,250x146
+           other||||140,576,250x44
+         other||||140,576,250x146
+          other||||140,576,250x44
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other||||0,0,402x874
+--- iphone-test05Specifics-025-ip-viewer-more2-tree.txt
+app||Artificial Minds||0,0,402x874
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other|PopoverDismissRegion|dismiss popup||0,0,402x874
+   18||||9,501,384x364
+    other||||9,501,384x364
+     other||||9,501,384x364
+      other||||9,501,384x364
+       other||||9,501,384x364
+        other||||9,501,384x364
+         other||||9,501,0x0
+          other||||9,501,384x364
+           other||||9,501,384x364
+            other||||9,501,384x364
+             other||||9,501,384x364
+              other|ActivityListView|||9,501,384x364
+               other|ShareSheet.RemoteContainerView|||9,501,384x364
+                other||||9,501,384x364
+                 other||||9,501,384x364
+                  other||||0,0,384x364
+                   other||||0,0,384x364
+                    other||||0,0,384x364
+                     other||||0,0,384x364
+                      other||||0,0,384x364
+                       navbar|They Found the Light Themselves
+Opus 5.5|||0,0,384x107
+                        image||||27,27,64x64
+                        other|LP.CaptionBar.TopCaption|They Found the Light Themselves Opus 5.5||106,40,249x18
+                        other|LP.CaptionBar.BottomCaption|artificial-minds.org||106,58,249x20
+                       other||||0,0,384x364
+                        other||||0,0,384x364
+                         other|shareSheet.activity.contentView|||0,0,384x364
+                          collection|activityCollectionView|||0,0,384x364
+                           other||||0,0,384x364
+                            other||||0,0,384x147
+                           other||||0,0,384x364
+                           scroll||||19,107,344x121
+                            cell|shareCell|Reminders||19,107,82x120
+                             other||||19,107,82x120
+                              other||||19,197,82x14
+                              text|cellTitleLabel|Reminders||19,197,82x14
+                              text|cellTitleLabel|Apple Inc||19,197,32x30
+                              other||||19,197,82x14
+                              image|activityImageView|||27,123,66x66
+                            cell|shareCell|Safari||107,107,82x120
+                             other||||107,107,82x120
+                              other||||107,197,82x14
+                              text|cellTitleLabel|Safari||107,197,82x14
+                              text|cellTitleLabel|Apple Inc||107,197,32x30
+                              other||||107,197,82x14
+                              image|activityImageView|||115,123,66x66
+                            cell|shareCell|More||195,107,82x120
+                             other||||195,107,82x120
+                              other||||195,197,82x14
+                              text|cellTitleLabel|More||195,197,82x14
+                              text|cellTitleLabel|Apple Inc||195,197,32x30
+                              other||||195,197,82x14
+                              image|activityImageView|||203,123,66x66
+                           cell|actionGroupCell|Copy||19,229,82x134
+                            other||||19,229,82x134
+                             other||||27,245,66x66
+                             image|activityImageView|copy||44,259,32x38
+                             other||||19,317,82x14
+                              text|cellTitleLabel|Copy||19,317,82x14
+                              text|cellTitleLabel|Apple Inc||19,317,32x30
+                              other||||19,317,82x14
+                           other|collectionView.footerView|||27,228,328x1
+                           cell|actionGroupCell|Open in Safari||107,229,82x134
+                            other||||107,229,82x134
+                             other||||115,245,66x66
+                             image|activityImageView|||126,257,43x43
+                             other||||107,317,82x14
+                              text|cellTitleLabel|Open in Safari||107,317,82x14
+                              text|cellTitleLabel|Apple Inc||107,317,32x30
+                              other||||107,317,82x14
+                           cell|actionGroupCell|Add to Reading List||195,229,82x134
+                            other||||195,229,82x134
+                             other||||203,245,66x66
+                             image|activityImageView|reading list||220,267,32x22
+                             other||||195,317,82x30
+                              text|cellTitleLabel|Add to Reading List||195,317,82x30
+                              text|cellTitleLabel|Apple Inc||195,317,32x30
+                              other||||195,317,82x30
+                          other||||27,107,328x1
+                       toolbar|Toolbar|Toolbar||0,0,384x364
+                        other||||0,0,384x364
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other||||0,0,402x874
+--- iphone-test05Specifics-025-ip-viewer-share.txt
+no Share in More
+--- iphone-test05Specifics-026-ip-viewer-pulled-down-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 56.8% | red 0.10% | mean luma 152 | ink box 21,27 to 381,872 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-027-ip-law-share-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 14.8% | red 0.05% | mean luma 241 | ink box 11,27 to 392,861 pt
+(measured in 0.03 s)
+--- iphone-test05Specifics-027-ip-law-share-time.txt
+share sheet seen after 4.494190216064453e-05 s
+--- iphone-test05Specifics-027-ip-law-share-tree.txt
+app||Artificial Minds||0,0,402x874
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other|PopoverDismissRegion|dismiss popup||0,0,402x874
+   18||||9,97,384x377
+    other||||9,97,384x377
+     other||||9,97,384x377
+      other||||9,97,384x377
+       other||||9,97,384x377
+        other||||9,97,384x377
+         other||||9,97,0x0
+          other||||9,97,384x377
+           other||||9,97,384x377
+            other||||9,97,384x377
+             other||||9,97,384x377
+              other|ActivityListView|||9,97,384x377
+               other|ShareSheet.RemoteContainerView|||9,97,384x377
+                other||||9,97,384x377
+                 other||||9,97,384x377
+                  other||||0,0,0x0
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other||||0,0,402x874
+--- iphone-test05Specifics-028-ip-law-more-closed.txt
+keyboard: false
+--- iphone-test05Specifics-028-ip-law-more-keyboard.txt
+keyboard: false
+--- iphone-test05Specifics-028-ip-law-more-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 14.0% | red 0.00% | mean luma 239 | ink box 16,27 to 387,861 pt
+(measured in 0.01 s)
+--- iphone-test05Specifics-028-ip-law-more-tree.txt
+app||Artificial Minds||0,0,402x874
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other||||0,0,402x874
+    other||||137,62,250x195
+     other||||137,62,250x195
+      other||||137,62,250x195
+       other||||137,62,250x195
+       collection||||137,62,250x874
+        other||||137,62,250x40
+         other||||137,62,250x40
+         text||Text size||165,74,194x15
+        cell||||137,100,250x42
+         button||Larger||137,100,250x42
+        cell||||137,142,250x42
+         button||Smaller||137,142,250x42
+        other||||161,194,202x1
+        cell||||137,205,250x42
+         button||Copy link||137,205,250x42
+        other||Vertical scroll bar, 1 page|0%|354,92,30x135
+         other||||381,95,3x129
+        other||Horizontal scroll bar, 1 page|0%|137,194,203x30
+         other||||140,221,197x3
+        other||Vertical scroll bar, 1 page|0%|354,92,30x135
+         other||||381,95,3x129
+        other||Horizontal scroll bar, 1 page|0%|137,194,203x30
+         other||||140,221,197x3
+      other||||137,62,250x195
+       other||||137,62,250x195
+        other||||137,62,250x195
+         other||||137,62,250x195
+          other||||137,62,250x195
+           other||||137,62,250x44
+         other||||137,62,250x195
+          other||||137,62,250x44
+ window||||0,0,402x874
+  other||||0,0,402x874
+   other||||0,0,402x874
+--- iphone-test05Specifics-029-ip-law-before-edge-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 6.9% | red 0.00% | mean luma 241 | ink box 16,27 to 397,872 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-030-ip-law-edge-swipe-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 8.8% | red 0.13% | mean luma 243 | ink box 21,27 to 381,851 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-030-ip-law-edge-swipe-where.txt
+bar-title: latest
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: shown
+tab Latest: selected
+tab Gallery: shown
+tab Experiments: shown
+search field: -
+continue: -
+reader-trace: -
+app-trace: ze=402x724 / [56098 ms] bridge bars / [56098 ms] bars down side=no size=402x724 / [56202 ms] bridge bars / [56202 ms] bars down side=no size=402x724 / [56315 ms] bridge bars / [56315 ms] bars down side=no size=402x724 / [56449 ms] bridge bars / [56449 ms] bars down side=no size=402x724 / [56682 ms] bridge bars / [56683 ms] bars down side=no size=402x724 / [56865 ms] bridge bars / [56866
+state: 4 safari: 1
+--- iphone-test05Specifics-031-ip-toddler-contents-controls.txt
+button||Sheet Grabber|152,411,96x23
+text||Contents|29,441,94x31
+button||Close|330,436,42x42
+button||1. The baby’s brain comes ready to learn|29,486,343x43
+button||2. 45 million words against 11,700,000 million|29,529,343x43
+button||3. Four Harry Potter books, taken in at once|29,573,343x43
+button||4. Monday’s lesson is still there on Friday|29,616,343x43
+button||Four abilities models still lack|29,660,343x43
+button||Slow to learn, quick to catch on|29,703,343x43
+text||appendix|29,768,78x19
+button||Where to read more|29,792,343x43
+button||Sources|29,835,343x43
+--- iphone-test05Specifics-031-ip-toddler-contents-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 53.8% | red 0.00% | mean luma 218 | ink box 0,0 to 400,872 pt
+(measured in 0.02 s)
+--- iphone-test05Specifics-032-ip-truck-contents-controls.txt
+button||Sheet Grabber|152,411,96x23
+text||Contents|29,441,94x31
+button||Close|330,436,42x42
+button||1. Context window: the model writes from the text it is given|29,486,343x65
+button||2. Ontology: write down what each table and code stands for|29,552,343x65
+button||3. Semantic layer: define each of the company’s numbers once|29,617,343x65
+button||4. RAG: search documents and copy the best chunks into the context|29,683,343x65
+button||5. Knowledge graph: link related records so an agent can follow the connections|29,749,343x65
+button||6. Agents and MCP: fetch one piece at a time through tools|29,815,343x65
+button||7. Guardrails: limit what the agent can read and change|29,881,343x65
+button||8. Evaluation: test the agent on past requests with known answers|29,947,343x65
+button||The final reply|29,1013,343x43
+text||appendix|29,1078,78x19
+button||A. Twelve RAG methods|29,1101,343x43
+button||B. Words to know|29,1145,343x43
+button||C. Further reading|29,1188,343x43
+button||D. Sources|29,1232,343x43
+--- iphone-test05Specifics-032-ip-truck-contents-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 54.5% | red 0.00% | mean luma 213 | ink box 0,0 to 400,872 pt
+(measured in 0.04 s)
+--- iphone-test05Specifics-033-ip-truck-contents-down-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 12.4% | red 0.00% | mean luma 241 | ink box 0,0 to 400,851 pt
+(measured in 0.04 s)

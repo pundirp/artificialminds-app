@@ -1,0 +1,84 @@
+# R2-C-10, C-01 addresses on the iPhone 17
+# Run 49506676108, job 152410514905 (iPhone 17), main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test13Chapter-000-host-net-off.txt
+cmd: net-off
+No ALTQ support in kernel
+ALTQ related functions disabled
+Token : 17319914665865451921
+check: 000
+
+--- iphone-test13Chapter-001-ip-ch-cold-4s-heading.txt
+window (0.0, 0.0, 402.0, 874.0)
+heading 'How does it learn?': (16.0, 179.0, 214.0, 37.0)
+'Chapter 2': (16.0, 149.0, 100.0, 25.0)
+reader: lines: 390.5, 427.9 / [18874 ms] head: page top 116, scroll 8680, web view at 0 / [18874 ms] seam: title predicted 16.0,395.8, page 16.0,395.8 / [18877 ms] cover title lines: 391.3, 428.7 (size 34.0, line 37.4, width 402) / [19059 ms] cover lifted / [19200 ms] bridge head / [19200 ms] page title lines: 390.5, 427.9 / [19200 ms] head: page top 116, scroll 8680, web view at 0 / [19201 ms] se
+--- iphone-test13Chapter-001-ip-ch-cold-4s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 3.8% | red 0.00% | mean luma 249 | ink box 16,27 to 384,464 pt
+(measured in 0.06 s)
+--- iphone-test13Chapter-002-ip-ch-cold-12s-heading.txt
+window (0.0, 0.0, 402.0, 874.0)
+heading 'How does it learn?': (16.0, 179.0, 214.0, 37.0)
+'Chapter 2': (16.0, 149.0, 100.0, 25.0)
+reader: lines: 390.5, 427.9 / [18874 ms] head: page top 116, scroll 8680, web view at 0 / [18874 ms] seam: title predicted 16.0,395.8, page 16.0,395.8 / [18877 ms] cover title lines: 391.3, 428.7 (size 34.0, line 37.4, width 402) / [19059 ms] cover lifted / [19200 ms] bridge head / [19200 ms] page title lines: 390.5, 427.9 / [19200 ms] head: page top 116, scroll 8680, web view at 0 / [19201 ms] se
+--- iphone-test13Chapter-002-ip-ch-cold-12s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.3% | red 0.00% | mean luma 241 | ink box 16,27 to 384,851 pt
+(measured in 0.02 s)
+--- iphone-test13Chapter-003-ip-ch-warm-4s-heading.txt
+window (0.0, 0.0, 402.0, 874.0)
+heading 'How does it learn?': (16.0, 179.0, 214.0, 37.0)
+'Chapter 2': (16.0, 149.0, 100.0, 25.0)
+reader: cover title lines: 391.3, 428.7 (size 34.0, line 37.4, width 402) / [11319 ms] bridge head / [11319 ms] page title lines: 390.5, 427.9 / [11319 ms] head: page top 116, scroll 2, web view at 0 / [11319 ms] seam: title predicted 16.0,395.8, page 16.0,395.8 / [11319 ms] cover title lines: 391.3, 428.7 (size 34.0, line 37.4, width 402) / [11331 ms] cover lifted / [11417 ms] cover lifted / [114
+--- iphone-test13Chapter-003-ip-ch-warm-4s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 3.8% | red 0.00% | mean luma 249 | ink box 16,27 to 384,528 pt
+(measured in 0.02 s)
+--- iphone-test13Chapter-004-ip-ch-warm-12s-heading.txt
+window (0.0, 0.0, 402.0, 874.0)
+heading 'How does it learn?': (16.0, 179.0, 214.0, 37.0)
+'Chapter 2': (16.0, 149.0, 100.0, 25.0)
+reader: cover title lines: 391.3, 428.7 (size 34.0, line 37.4, width 402) / [11319 ms] bridge head / [11319 ms] page title lines: 390.5, 427.9 / [11319 ms] head: page top 116, scroll 2, web view at 0 / [11319 ms] seam: title predicted 16.0,395.8, page 16.0,395.8 / [11319 ms] cover title lines: 391.3, 428.7 (size 34.0, line 37.4, width 402) / [11331 ms] cover lifted / [11417 ms] cover lifted / [114
+--- iphone-test13Chapter-004-ip-ch-warm-12s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.3% | red 0.00% | mean luma 241 | ink box 16,27 to 384,851 pt
+(measured in 0.02 s)
+--- iphone-test13Chapter-005-ip-route-home-8s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 19.3% | red 0.09% | mean luma 234 | ink box 13,27 to 389,872 pt
+(measured in 0.02 s)
+--- iphone-test13Chapter-005-ip-route-home-where.txt
+bar-title: Artificial Minds
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+search field: -
+continue: continue reading, A Talking Machine of Your Own
+reader-trace: -
+app-trace: band 10 words need 150 have 241 / band 9 words need 122 have 241 / band 8 words need 108 have 241 / band 7 words need 136 have 241 / band 6 words need 152 have 241 / band 5 words need 126 have 241 / band 4 words need 108 have 241 / band 3 words need 131 have 241 / band 2 words need 128 have 241 / band 1 words need 117 have 140 / spotlight: indexed 188 items
+state: 4 safari: 1
+--- iphone-test13Chapter-006-ip-route-search-8s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 12.2% | red 0.00% | mean luma 241 | ink box 0,0 to 400,792 pt
+(measured in 0.05 s)
+--- iphone-test13Chapter-006-ip-route-search-where.txt
+bar-title: Artificial Minds
+Back: false
+Close: false
+viewer-close: false
+Done: true
+Contents: false
+Share: false
+More: false
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+search field: toddler
+continue: continue reading, A Talking Machine of Your Own
+reader-trace: -
+app-trace: band 10 words need 150 have 241 / band 9 words need 122 have 241 / band 8 words need 108 have 241 / band 7 words need 136 have 241 / band 6 words need 152 have 241 / band 5 words need 126 have 241 / band 4 words need 108 have 241 / band 3 words need 131 have 241 / band 2 words need 128 have 241 / band 1 words need 117 have 140 / spotlight: indexed 188 items
+state: 4 safari: 1

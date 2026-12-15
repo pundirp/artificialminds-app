@@ -1,0 +1,815 @@
+# R2-a-02, R2-a-04, C-16, R2-C-05, B-26, R2-C-09 on the iPhone 17
+# Run 49506676108, job 152410514905 (iPhone 17), main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test08Search-001-ip-search-autofill.txt
+AutoFill elements: 2; keyboard true
+--- iphone-test08Search-001-ip-search-focused-empty-controls.txt
+text||search|169,89,62x20
+button||Done|312,82,73x36
+textfield|search-field|Search Artificial Minds|64,142,296x44
+text||AutoFill|43,205,51x18
+button||Previous Page|-7,196,36x36
+button||Next Page|110,196,36x36
+button|shift|shift|4,705,51x54
+button|Search|search|300,759,99x54
+button||Emoji|8,805,68x68
+button|dictation|Dictate|325,805,68x68
+button|dictation|Dictate|325,805,68x68
+--- iphone-test08Search-001-ip-search-focused-empty-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 27.3% | red 0.00% | mean luma 241 | ink box 0,0 to 400,872 pt
+|####################|
+|####################|
+|####################|
+|#------------------#|
+|-       ...     --.-|
+|.       .--.    --- |
+|                    |
+|  .- ........       |
+| .-+---------       |
+|     .              |
+| .-+-.              |
+| .   .              |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|-++++++++++++++++++-|
+|####################|
+|+-+-+-+-+-+-+++-++++|
+|+-+.+-+-+-+-+++--+++|
+|####################|
+|#+-+-++++++++-++-++#|
+|##+#+#+#+#++++++++##|
+|#+##+#+#+#+#+++++#+#|
+|++++-++++++++++++#++|
+|####################|
+|+ -.-+        -#####|
+|+ -- +        -#####|
+|####################|
+|####################|
+|+##################+|
+(measured in 0.02 s)
+--- iphone-test08Search-002-ip-search-typed-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 30.0% | red 0.00% | mean luma 236 | ink box 0,0 to 400,872 pt
+|####################|
+|####################|
+|####################|
+|#------------------#|
+|-       ...     --.-|
+|.       .--.    --- |
+|                    |
+|  . ...             |
+| .-----    ---- --- |
+|                    |
+|                    |
+|  -++-++++++--++++  |
+|   .-.-.--          |
+|   -------          |
+|     .. .. .. .     |
+|   --+-------.++-+- |
+|   -+------.+-      |
+|   ---------------- |
+|   ---+----+-+--+-  |
+|   .--.             |
+|                    |
+|   ---------++----  |
+|   -++---.-.--.--.  |
+|   .-.              |
+|   -.-.-- .--..---  |
+|   --.--..... . ..  |
+|   ---+-----------  |
+|   --+-+++++-+-+-   |
+|-++++++++++++++++++-|
+|####################|
+|+-+-+-+-+-+-+++-++++|
+|+-+.+-+-+-+-+++--+++|
+|####################|
+|#+-+-++++++++-++-++#|
+|##+#+#+#+#++++++++##|
+|#+##+#+#+#+#+++++#+#|
+|++++-++++++++++++#++|
+|####################|
+|+ -.-+        -#####|
+|+ -- +        -#####|
+|####################|
+|####################|
+|+##################+|
+(measured in 0.01 s)
+--- iphone-test08Search-003-ip-search-results-controls.txt
+text||search|169,89,62x20
+button||Done|312,82,73x36
+textfield|search-field|Search Artificial Minds|64,142,151x44
+button||Clear|324,142,50x44
+text||8 results|223,153,80x20
+button|search-group|Who Learns Faster, a Toddler or a Chatbot?|22,214,358x60
+text||Who Learns Faster, a Toddler or a Chatbot?|22,214,358x60
+text||3|43,214,12x30
+button|search-row|A toddler at the breakfast table points at a cup and says “more milk.”|66,284,314x64
+button|search-row|Nobody gave the toddler the internet to read.|66,349,314x64
+button|search-row|On that measure the toddler wins by a mile.|66,413,314x64
+button|search-row|Slow to learn, quick to catch on, If Amodei is right, that chatbot arrives around the todd|66,478,314x88
+text||Slow to learn, quick to catch on|66,487,292x20
+text||If Amodei is right, that chatbot arrives around the toddler’s third birthday.|66,478,314x88
+button|search-group|How Attention Works in a Transformer|22,598,358x60
+text||How Attention Works in a Transformer|22,598,358x60
+text||6b|31,598,24x30
+button|search-row|C. Further reading, In Who Learns Faster, a Toddler or a Chatbot?, a child and Meta’s Llam|66,669,314x134
+text||C. Further reading|66,669,314x134
+text||In Who Learns Faster, a Toddler or a Chatbot?, a child and Meta’s Llama 3.1 go side by sid|66,701,300x93
+button|search-group|Folding a Protein, Folding a Shirt|22,835,358x60
+text||Folding a Protein, Folding a Shirt|22,835,358x60
+text||9|43,835,12x30
+button|search-row|B. More on how artificial minds are built and trained, Who Learns Faster, a Toddler or a C|66,906,314x131
+text||B. More on how artificial minds are built and trained|66,915,288x41
+text||Who Learns Faster, a Toddler or a Chatbot? is about the training data of a language model.|66,959,302x69
+button|search-row|Why protein folding was solved before shirt folding, In Who Learns Faster, a Toddler or a |66,1037,314x178
+text||Why protein folding was solved before shirt folding|66,1046,291x41
+text||In Who Learns Faster, a Toddler or a Chatbot?, Jim Fan of Nvidia says it in one line: “We |66,1090,309x116
+button|search-group|Your Order Is on the Truck|22,1248,358x30
+text||Your Order Is on the Truck|22,1248,358x30
+text||8|43,1248,12x30
+button|search-row|C. Further reading, “Who Learns Faster, a Toddler or a Chatbot?” shows that a model learns|66,1288,314x134
+text||C. Further reading|66,1297,169x20
+text||“Who Learns Faster, a Toddler or a Chatbot?” shows that a model learns slowly in its weigh|66,1321,292x93
+--- iphone-test08Search-003-ip-search-results-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 12.2% | red 0.00% | mean luma 241 | ink box 0,0 to 400,792 pt
+|####################|
+|####################|
+|####################|
+|#------------------#|
+|-       ...     --.-|
+|.       .--.    --- |
+|                    |
+|  . ..              |
+| .-----    ---- --- |
+|                    |
+|                    |
+|  -++-++++++--++++  |
+|   .-.-.--          |
+|   -------          |
+|     .. .. .. .     |
+|   --+-------.++-+- |
+|   -+------.+-      |
+|   ---------------- |
+|   ---+----+-+--+-  |
+|   .--.             |
+|                    |
+|   ---------++----  |
+|   -++---.-.--.--.  |
+|   .-.              |
+|   -.-.-- .--..---  |
+|   --.--..... . ..  |
+|   ---+-----------  |
+|   --+-+++++-+-+-   |
+|                    |
+|                    |
+| ---+-+-++-+-----   |
+| ..-......  ..      |
+|   -+++-+.          |
+|                    |
+|   .-------.        |
+|   --+--+--.-++--.  |
+|   .---.----------  |
+|   .----.-.--.----  |
+|   ---------------  |
+|   --+-             |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test08Search-004-ip-search-results-dragged-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 12.7% | red 0.00% | mean luma 240 | ink box 0,0 to 400,832 pt
+|####################|
+|####################|
+|####################|
+|#------------------#|
+|-       ...     --.-|
+|.       .--.    --- |
+|                    |
+|  . ..              |
+| .-----    ---- --- |
+|                    |
+|   -+--.----------  |
+|   --+---+-+-+-+--  |
+|   ----    .   .    |
+|   .. -             |
+|                    |
+|  ...-  .   ...     |
+|  --+++---------    |
+|    ---             |
+|   .--.             |
+|   .-. ..........   |
+|   ---------+----.  |
+|   ---..-..--.      |
+|   ----.+---++-.- . |
+|   -++--++---+----- |
+|   .+-----        - |
+|                  - |
+|   --.-.----------- |
+|   ----------     - |
+|   --+-----.-++--.- |
+|   --------+--..-.- |
+|   .---+----------- |
+|   ------+------- - |
+|   ----+----------+ |
+|   --+--.         - |
+|                  - |
+|                  - |
+|  --+-+-------+-- - |
+|  ..........-..-. - |
+|   .........      - |
+|   -.---.--.      - |
+|   -+---+++-+++--   |
+|   -++----+---+---  |
+|                    |
+(measured in 0.01 s)
+--- iphone-test08Search-004-ip-search-row.txt
+A toddler at the breakfast table points at a cup and says “more milk.”
+--- iphone-test08Search-005-ip-landing-0.2s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 20.0% | red 0.10% | mean luma 233 | ink box 13,27 to 389,861 pt
+|                    |
+|  -+-         ---#- |
+|                    |
+| -.  - -...-- .   . |
+| -.  ++++++++++  .- |
+|                    |
+| ........           |
+| --------.          |
+| ------------.      |
+| ------------------ |
+|.      +#+++#####+#-|
+| - --+-+############|
+| . --- +############|
+|       +###########+|
+| .    ..... .+#--+. |
+| - ----+-+- -##  #..|
+|   -.----   +######+|
+|            -##+#+#-|
+| - -----+-.   ##+   |
+| . ------+-  .##+   |
+|   .--..--.  -###+. |
+|.-----------------+-|
+| - ------    +-  +#+|
+|             +#+-##+|
+|            +###+#++|
+| - ----+--- +##+####|
+| - -------. +#++####|
+|   .-.-     +#++####|
+|.-----------+#######|
+| + ---+-    +#######|
+|   -+----   +#######|
+|   --++-+-+++######+|
+|             ----...|
+| - ---+--+- .#+  -+-|
+| .          -##++##+|
+|             ###+##+|
+| . . . .    -+-++##-|
+| + .-----.  +#+####-|
+|   ----     +####+#-|
+|.-----      -##--##-|
+| ##R##---  --.--##+ |
+| #.###+--  -+ .-+#..|
+| . +++      .-----+-|
+(measured in 0.10 s)
+--- iphone-test08Search-006-ip-landing-0.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 13.4% | red 0.00% | mean luma 241 | ink box 13,27 to 389,707 pt
+|                    |
+|  -+-         ---#- |
+|                    |
+| -.  - -...-- .   . |
+| -.  ++++++++++  .- |
+|                    |
+| ........           |
+| --------.          |
+| ------------.      |
+| ------------------ |
+|.      +#+++#####+#-|
+| - --+-+############|
+| . --- +############|
+|       +###########+|
+| .    ..... .+#--+  |
+| - ----+-+- -#+  #..|
+|   -.----   +######+|
+|            -##+#+#-|
+| - -----+-.   ##+   |
+| . ------+-  .##+   |
+|   .--..--.  -###+. |
+|.-----------------+-|
+| - ------    +-  +#+|
+|             +#+-##+|
+|            +###+#++|
+| - ----+--- +##+####|
+| - -------. +#++####|
+|   .-.-     +#++####|
+|.-----------+#######|
+| + ---+-    +#######|
+|            .-------|
+|                    |
+|                    |
+|...         .  .  ..|
+|.--        .+ .+ .. |
+|  .        .      . |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test08Search-007-ip-landing-0.9s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 1.5% | red 0.00% | mean luma 251 | ink box 16,27 to 381,432 pt
+|                    |
+|  -+-         ---#- |
+|                    |
+| ..        -.  .    |
+|.--        .-  - ...|
+| ..         .     . |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|  --+.-..--.-.-...  |
+|  -+-++++++-++++-+  |
+|  ---+-----.+-----  |
+|  ++++--+++-+++++-  |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.03 s)
+--- iphone-test08Search-008-ip-landing-1.5s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 6.3% | red 0.00% | mean luma 248 | ink box 16,27 to 384,432 pt
+|                    |
+|  -+-         ---#- |
+|                    |
+|...        .-  .   .|
+|.-.        .- .+  ..|
+| .                . |
+|                    |
+|              -++.  |
+|    -+      .+#+++  |
+|    +#-    +++####  |
+|    +#+-  .+###+##  |
+|  .-+##+  -#######  |
+|   ++++++---++####- |
+|  --#++++#-++##++#  |
+|  -+++--++.++##+#+  |
+|   -+--#++-#++#+#-  |
+|    -- ..- .---+-   |
+|                    |
+|  --+------.----.-  |
+|  -+-+-++++-++++-+  |
+|  ---+-----.+-----  |
+|  -++++-++--+++++-  |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test08Search-009-ip-landing-3.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.6% | red 0.00% | mean luma 246 | ink box 16,27 to 384,499 pt
+|                    |
+|  -+-         ---#- |
+|                    |
+|...        .-  .   .|
+|.-.        .- .+  ..|
+| .                . |
+|                    |
+|              -##.  |
+|    -+      .+###+  |
+|    +#-    +++####. |
+|    ###-  .#######  |
+|  --+##+. -#######. |
+|  .+####++-+######- |
+|  ++#++#+#-+######  |
+|  -++#+++#.####+##. |
+|  .++++#+#-######+  |
+|    +-.-.- ----+-.  |
+|                    |
+|  --+------.----.-  |
+|  -+-+-++++-++++-+  |
+|  ---+-----.+-----  |
+|  -++++-++--+++++-  |
+|                    |
+|                    |
+|         --         |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test08Search-010-ip-landing-6.0s-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 7.6% | red 0.00% | mean luma 246 | ink box 16,27 to 384,499 pt
+|                    |
+|  -+-         ---#- |
+|                    |
+|...        .-  .   .|
+|.-.        .- .+  ..|
+| .                . |
+|                    |
+|              -##.  |
+|    -+      .+###+  |
+|    +#-    +++####. |
+|    ###-  .#######  |
+|  --+##+. -#######. |
+|  .+####++-+######- |
+|  ++#++#+#-+######  |
+|  -++#+++#.####+##. |
+|  .++++#+#-######+  |
+|    +-.-.- ----+-.  |
+|                    |
+|  --+------.----.-  |
+|  -+-+-++++-++++-+  |
+|  ---+-----.+-----  |
+|  -++++-++--+++++-  |
+|                    |
+|                    |
+|         --         |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test08Search-010-ip-landing-line-region.txt
+region 16,134 370x134 pt | paper rgb(252,236,236) | ink 12.4% | red 0.00% | mean luma 217 | ink box 16,140 to 383,265 pt
+| +. -----.--------------|
+| #+ -------.-.------.---|
+|++# +-++++-+-++-++--++  |
+|+ #-....   .    .   . ..|
+|    ++++-+-+-+-++-++++-+|
+|... ..   .-..  . . .    |
+|--+-++-++-++++-+--+++   |
+|--------------.--------.|
+--- iphone-test08Search-010-ip-landing-line-wider-region.txt
+region 8,124 386x154 pt | paper rgb(252,236,236) | ink 10.4% | red 0.00% | mean luma 223 | ink box 15,140 to 383,277 pt
+|                        |
+| -+ --+-----+-+++-++-++-|
+| +#      .  .   .-.-..  |
+|.++----+-+-+-+--+-.-+-  |
+|------------------------|
+|    -----------------.-.|
+|-++-++-++-++++-+-+++-   |
+|  .. . .-   ..... . ..  |
+|--------------.----+--- |
+--- iphone-test08Search-010-ip-landing-line.txt
+line frame (16.0, 134.0, 370.0, 134.0) window (0.0, 0.0, 402.0, 874.0)
+--- iphone-test08Search-010-ip-landing-where.txt
+bar-title: Artificial Minds
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+search field: -
+continue: continue reading, Who Learns Faster, a Toddler or a Chatbot?
+reader-trace:  0 / [17660 ms] seam: title predicted 16.0,362.9, page 16.0,362.9 / [17661 ms] cover title lines: 357.4, 395.2 (size 35.7, line 37.8, width 402) / [17662 ms] bridge head / [17662 ms] page title lines: 357.3, 395.1 / [17662 ms] head: page top 116, scroll 479, web view at 0 / [17662 ms] seam: title predicted 16.0,362.9, page 16.0,362.9 / [17664 ms] cover title lines: 357.4, 395.2 (size
+app-trace:  0 / [17660 ms] seam: title predicted 16.0,362.9, page 16.0,362.9 / [17661 ms] cover title lines: 357.4, 395.2 (size 35.7, line 37.8, width 402) / [17662 ms] bridge head / [17662 ms] page title lines: 357.3, 395.1 / [17662 ms] head: page top 116, scroll 479, web view at 0 / [17662 ms] seam: title predicted 16.0,362.9, page 16.0,362.9 / [17664 ms] cover title lines: 357.4, 395.2 (size 35
+state: 4 safari: 1
+--- iphone-test08Search-011-ip-landing-after-back-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 12.2% | red 0.00% | mean luma 241 | ink box 0,0 to 400,792 pt
+|####################|
+|####################|
+|####################|
+|#------------------#|
+|-       ...     --.-|
+|.       .--.    --- |
+|                    |
+|  . ..              |
+| .-----    ---- --- |
+|                    |
+|                    |
+|  -++-++++++--++++  |
+|   .-.-.--          |
+|   -------          |
+|     .. .. .. .     |
+|   --+-------.++-+- |
+|   -+------.+-      |
+|   ---------------- |
+|   ---+----+-+--+-  |
+|   .--.             |
+|                    |
+|   ---------++----  |
+|   -++---.-.--.--.  |
+|   .-.              |
+|   -.-.-- .--..---  |
+|   --.--..... . ..  |
+|   ---+-----------  |
+|   --+-+++++-+-+-   |
+|                    |
+|                    |
+| ---+-+-++-+-----   |
+| ..-......  ..      |
+|   -+++-+.          |
+|                    |
+|   .-------.        |
+|   --+--+--.-++--.  |
+|   .---.----------  |
+|   .----.-.--.----  |
+|   ---------------  |
+|   --+-             |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test08Search-011-ip-landing-after-back-where.txt
+bar-title: Artificial Minds
+Back: false
+Close: false
+viewer-close: false
+Done: true
+Contents: false
+Share: false
+More: false
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+search field: toddler
+continue: continue reading, Who Learns Faster, a Toddler or a Chatbot?
+reader-trace: -
+app-trace:  0 / [17660 ms] seam: title predicted 16.0,362.9, page 16.0,362.9 / [17661 ms] cover title lines: 357.4, 395.2 (size 35.7, line 37.8, width 402) / [17662 ms] bridge head / [17662 ms] page title lines: 357.3, 395.1 / [17662 ms] head: page top 116, scroll 479, web view at 0 / [17662 ms] seam: title predicted 16.0,362.9, page 16.0,362.9 / [17664 ms] cover title lines: 357.4, 395.2 (size 35
+state: 4 safari: 1
+--- iphone-test08Search-012-ip-search-long-controls.txt
+text||search|169,89,62x20
+button||Done|312,82,73x36
+textfield|search-field|Search Artificial Minds|64,142,141x44
+button||Clear|330,142,44x44
+text||223 results|213,153,95x20
+button|search-group|The AI-Future Canon|22,214,358x30
+text||The AI-Future Canon|22,214,358x30
+text||7|43,214,12x30
+button|search-row|The Top Shelf, The Alignment Problem: Machine Learning and Human Values|66,254,314x88
+text||The Alignment Problem: Machine Learning and Human Values|66,254,314x88
+text||The Top Shelf|66,263,120x20
+button|search-row|Brian Christian traces the history and the unsolved problems of getting machine learning s|66,342,314x111
+button|search-row|He wants machines that are never certain what people want and must learn it by watching us|66,453,314x134
+button|search-row|He has to go back to high school to learn how to function again.|66,588,314x64
+button|search-row|He moves from biased software and systems that cheat their goals to methods that learn wha|66,652,314x134
+button||Show 7 more|66,798,88x20
+button|search-group|Who Learns Faster, a Toddler or a Chatbot?|22,863,358x60
+text||Who Learns Faster, a Toddler or a Chatbot?|22,863,358x60
+text||3|43,862,12x30
+button|search-row|Slow to learn, quick to catch on, Continual learning|66,933,314x65
+text||Slow to learn, quick to catch on|66,942,292x20
+text||Continual learning|66,965,147x23
+button|search-row|A child starts with a brain that evolution built for learning.|66,998,314x64
+button|search-row|Continual learning would let a model keep learning after release, from every conversation,|66,1063,314x111
+button|search-row|They don’t have continual learning.|66,1174,314x44
+button||Show 71 more|66,1229,96x20
+button|search-group|Folding a Protein, Folding a Shirt|22,1294,358x60
+text||Folding a Protein, Folding a Shirt|22,1294,358x60
+text||9|43,1293,12x30
+button|search-row|How every deep learning network works|66,1364,314x59
+button|search-row|Three ways to train a deep learning network|66,1423,314x64
+button|search-row|Four sizes of deep learning network|66,1488,314x44
+button|search-row|Every deep learning network has the same five parts.|66,1532,314x64
+button|search-row|The five parts of every deep learning network.|66,1596,314x64
+button||Show 51 more|66,1673,96x20
+--- iphone-test08Search-012-ip-search-long-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 13.2% | red 0.00% | mean luma 239 | ink box 0,0 to 400,816 pt
+|####################|
+|####################|
+|####################|
+|#------------------#|
+|-       ...     --.-|
+|.       .--.    --- |
+|                    |
+|  . .. .            |
+| .---+-+-.----..--- |
+|                    |
+|                    |
+|  -++-++++-+++      |
+|                    |
+|   ------.          |
+|   -.--.--.-----.   |
+|   -------------.   |
+|   -+-+--.+--+-     |
+|   -.....   ..   .. |
+|   -----+-+-------- |
+|   ----+++--+-+--+  |
+|   --++------++-++- |
+|   --               |
+|                    |
+|   +---+-----+-+-   |
+|   ---+--+-+-+----- |
+|   ....-...---..--. |
+|    ---+----------- |
+|   ----+--++-+-+++- |
+|   ---++-+---       |
+|                    |
+|   +--------+---+-- |
+|   ----++-+-        |
+|   ---------------- |
+|   ----------+--+   |
+|   --.---------.    |
+|   --.---------.    |
+|   ----+------+---- |
+|   ----++-+-++---   |
+|   -+----           |
+|                    |
+|   -+-+-            |
+|                    |
+|                    |
+(measured in 0.02 s)
+--- iphone-test08Search-012-ip-search-long.txt
+typed 256 characters; field value length 200
+--- iphone-test08Search-013-ip-settings-controls.txt
+text||settings|161,89,78x20
+button||Done|312,82,73x36
+text||Text size|22,151,66x20
+button||Smaller|291,140,44x44
+button||Larger|336,140,44x44
+text||keep for offline|22,218,151x20
+text||All essays and experiments|22,248,205x20
+text|keep-carried|Kept on this device, 33 MB|22,273,183x18
+text||The gallery's pictures|22,307,163x20
+text||44 MB|22,332,45x18
+button||Keep|315,307,64x44
+text|kept-size|On this device now: 43 MB|22,369,358x32
+button||About Artificial Minds|22,409,358x52
+text||About Artificial Minds|22,409,358x52
+button||Send a message|22,461,358x52
+text||Send a message|22,461,358x52
+button||Privacy policy|22,513,358x52
+text||Privacy policy|22,513,358x52
+--- iphone-test08Search-013-ip-settings-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 10.1% | red 0.00% | mean luma 246 | ink box 0,0 to 400,547 pt
+|####################|
+|####################|
+|####################|
+|#------------------#|
+|-       ....    --.-|
+|.       -.--    --- |
+|                    |
+| -..           . .. |
+| --+-          - .. |
+|                    |
+|                    |
+| +-------           |
+| ----------.        |
+| -----------        |
+| +++++++++--------- |
+| -.-----..          |
+| --------.      -+- |
+| --.                |
+| ----------         |
+| .--.--..-.         |
+| ------------------ |
+| +---+---.        - |
+| --..--.-.        . |
+|                    |
+| ++-+++-          - |
+| ------------------ |
+| -.---.           . |
+| -----.           . |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
+--- iphone-test08Search-014-ip-settings-down-look.txt
+region 0,0 402x874 pt | paper rgb(252,252,252) | ink 10.1% | red 0.00% | mean luma 246 | ink box 0,0 to 400,547 pt
+|####################|
+|####################|
+|####################|
+|#------------------#|
+|-       ....    --.-|
+|.       -.--    --- |
+|                    |
+| -..           . .. |
+| --+-          - .. |
+|                    |
+|                    |
+| +-------           |
+| ----------.        |
+| -----------        |
+| +++++++++--------- |
+| -.-----..          |
+| --------.      -+- |
+| --.                |
+| ----------         |
+| .--.--..-.         |
+| ------------------ |
+| +---+---.        - |
+| --..--.-.        . |
+|                    |
+| ++-+++-          - |
+| ------------------ |
+| -.---.           . |
+| -----.           . |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+(measured in 0.01 s)
