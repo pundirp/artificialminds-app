@@ -1,6 +1,6 @@
 # Submission kit report, version 1.0 (iPhone and iPad)
 
-The kit is not complete. The screenshots in this branch were taken on `main` at 94e6b42. `main` has moved to 417334c since, with counting off and the reader fixes, so one retake on the new `main` is under way.
+The kit is complete: the screenshots, LISTING-DRAFT.md, SUBMIT-STEPS.md and this report are on `submission/kit`. Every sentence in the kit is a draft for the owner.
 
 ## The `main` commit the pictures show
 
@@ -8,7 +8,7 @@ The kit is not complete. The screenshots in this branch were taken on `main` at 
 
 ## The pictures and their check
 
-The check below is the file the workflow wrote (`Submission/screenshots/CHECK.md`), copied here unchanged.
+The check below is the file the workflow wrote (`Submission/screenshots/CHECK.md`), copied here with its heading moved one level down.
 
  Screenshot check
 
@@ -54,9 +54,16 @@ How the pictures were made:
 
 The offline screen: Settings as the app shows it on a fresh install, with nothing tapped. The header "Keep for offline", the row "All essays and experiments" marked Kept with no button (the app carries them), the row "The gallery's pictures" with its size and a Keep button, and the line "On this device now".
 
+## Since the pictures were taken
+
+- `main` moved from 94e6b42 to 417334c on 15 December. That brought counting off, the step 4 reader fixes, and small changes to Search, Experiments and the Home cards. The pictures show 94e6b42, so a screen may differ slightly from the build that is submitted. One retake on the newest `main` fixes that (see the last section).
+- The status bar in the committed set shows a full battery with a charging mark. The workflow now sets a full battery with no charging mark, so the next retake has none.
+- The run budget of five is spent. Run 1, run 2 and run 4 got no Mac runner while the test round held the Macs. Run 3 took the committed set. Run 5 took 23 of 24 pictures on 417334c; its first iPad attempt stopped when the simulator stopped answering, and the retry came back without the iPad search picture, so nothing was committed from it.
+
 ## What was not taken, and why
 
 - Screen 9, the Today's picture widget on a Home Screen. A UI test cannot place a widget on the Home Screen, and SCREENSHOTS.md rules out the test-only widget screen (`-uiTestingWidgets`). The owner can take it on his own device after adding the widget.
+- The iPhone Duo outer display, 1398 by 2034, is not committed. In run 3 the app's first launch on the Duo simulator timed out. Run 5 (49622823443) took all eight Duo pictures on `main` 417334c, and each passed the check, but that run committed nothing because one iPad picture was missing. Its artifact `store-screenshots` on the run's page holds the Duo set, which this session could not download. Apple requires Duo pictures only from April 2027.
 - The iPhone Duo inner (unfolded) display, 2007 by 2853. No command unfolds the Duo simulator in CI. Apple requires Duo pictures only from April 2027 for apps on the iOS 27.1 SDK or later.
 - The large Dynamic Island iPhone sizes. Apple scales them from the medium set when they are absent.
 
@@ -96,5 +103,5 @@ One empty commit on `submission/kit` starts the workflow, which takes the set ag
 git commit --allow-empty -m "Retake the store screenshots" && git push origin submission/kit
 ```
 
-Commits whose message holds `[skip ci]` do not start it. The run uses two macOS jobs, iPhone (with the Duo outer display when that simulator exists) and iPad.
+Commits whose message holds `[skip ci]` do not start it. The run uses two macOS jobs, iPhone (with the Duo outer display when that simulator exists) and iPad. It commits only when every iPhone and iPad picture passes, so a failed retake leaves the committed set as it is. A retake works best when no test round holds the Macs.
 
