@@ -1,0 +1,114 @@
+testG3CanonSwipe-001-sw-card|t=31.7 s
+testG3CanonSwipe-001-sw-card|'Open details for Exhalation: Stories' type=1 (325.0159912109375, 845.0, 691.6910400390625, 358.0)
+testG3CanonSwipe-003-sw-open-look|t=40.0 s
+testG3CanonSwipe-003-sw-open-look|screen 1032x1376 pt
+testG3CanonSwipe-003-sw-open-look|ocr lines: 54 (x,y wxh text, points)
+testG3CanonSwipe-003-sw-open-look|   24,    9  142x 15 9:08 AM Tue Dec 15
+testG3CanonSwipe-003-sw-open-look|  973,    9   35x 15 10•
+testG3CanonSwipe-003-sw-open-look|   18,  118  104x 27 Contents
+testG3CanonSwipe-003-sw-open-look|  617,  145  306x 21 FICTION TOP 10 • #1 • FICTION • 2019
+testG3CanonSwipe-003-sw-open-look|   21,  174  110x 22 The Top Shelf
+testG3CanonSwipe-003-sw-open-look|  619,  173  223x 30 Exhalation: Stories
+testG3CanonSwipe-003-sw-open-look|  383,  199  184x 27 EXHALATION
+testG3CanonSwipe-003-sw-open-look|  617,  213  116x 22 by Ted Chiang
+testG3CanonSwipe-003-sw-open-look|   21,  219   98x 19 The Next 50
+testG3CanonSwipe-003-sw-open-look|   20,  263  182x 24 Advice From the Elders
+testG3CanonSwipe-003-sw-open-look|  632,  264  178x 18 FIND ON AMAZON
+testG3CanonSwipe-003-sw-open-look|  617,  317  164x 20 WHAT IT IS ABOUT
+testG3CanonSwipe-003-sw-open-look|  617,  347  347x 18 Nine stories, and several of them are the most
+testG3CanonSwipe-003-sw-open-look|  617,  373  317x 18 careful fiction ever written about machine
+testG3CanonSwipe-003-sw-open-look|  383,  394  184x 27 TED CHIANG
+testG3CanonSwipe-003-sw-open-look|  617,  397  344x 21 minds. The longest, 'The Lifecycle of Software
+testG3CanonSwipe-003-sw-open-look|  617,  424  362x 21 Objects,' follows people who spend years raising
+testG3CanonSwipe-003-sw-open-look|  617,  451  359x 21 digital beings called digients while the platform
+testG3CanonSwipe-003-sw-open-look|  617,  474  350x 21 those beings live on goes out of date. Another,
+testG3CanonSwipe-003-sw-open-look|  362,  486  148x 15 PREDICTIVE POWER
+testG3CanonSwipe-003-sw-open-look|  617,  498  335x 24 'The Truth of Fact, the Truth of Feeling,' asks
+testG3CanonSwipe-003-sw-open-look|  552,  510   36x 15 87%
+testG3CanonSwipe-003-sw-open-look|  617,  528  365x 21 what perfect memory does to a person's sense of
+testG3CanonSwipe-003-sw-open-look|  362,  537  107x 15 PREPARATION
+testG3CanonSwipe-003-sw-open-look|  617,  552   36x 18 self.
+testG3CanonSwipe-003-sw-open-look|  552,  558   36x 18 87%
+testG3CanonSwipe-003-sw-open-look|  617,  599  222x 15 WHY THIS BOOK MATTERS
+testG3CanonSwipe-003-sw-open-look|  617,  626  350x 21 'The Lifecycle of Software Objects' is by a wide
+testG3CanonSwipe-003-sw-open-look|  617,  652  338x 21 margin the most forward-looking piece of AI
+testG3CanonSwipe-003-sw-open-look|  617,  679  359x 18 fiction there is, and Chiang wrote it in 2010. He
+testG3CanonSwipe-003-sw-open-look|  617,  706  347x 18 saw before anyone that raising artificial minds
+testG3CanonSwipe-003-sw-open-look|  617,  729  350x 21 would be harder than designing them, because
+testG3CanonSwipe-003-sw-open-look|  617,  756  326x 18 capable systems have to be trained through
+testG3CanonSwipe-003-sw-open-look|  617,  780  338x 21 long, costly, boring contact with people. That
+testG3CanonSwipe-003-sw-open-look|  617,  806  294x 21 makes them products, dependents, and
+testG3CanonSwipe-003-sw-open-look|  614,  833  332x 18 responsibilities all at once. He predicted the
+testG3CanonSwipe-003-sw-open-look|  617,  860  344x 18 workforce that trains AI by rating its answers,
+testG3CanonSwipe-003-sw-open-look|  617,  884  347x 21 the way trainers get emotionally attached, and
+testG3CanonSwipe-003-sw-open-look|  617,  910  353x 18 the exact business trap we now live in, where a
+testG3CanonSwipe-003-sw-open-look|  617,  934  341x 21 being's survival depends on a platform whose
+testG3CanonSwipe-003-sw-open-look|  614,  961  362x 21 owners owe it nothing. Every retired model and
+testG3CanonSwipe-003-sw-open-look|  617,  987  353x 21 every shut-down companion app that left users
+testG3CanonSwipe-003-sw-open-look|  617, 1014  338x 21 grieving in 2024 to 2026 is that trap. He also
+testG3CanonSwipe-003-sw-open-look|  617, 1038  302x 21 saw the questions coming about sex and
+testG3CanonSwipe-003-sw-open-look|  614, 1064  302x 18 consent with AI companions, and about
+testG3CanonSwipe-003-sw-open-look|  617, 1091  362x 18 whether a trained being can consent to anything
+testG3CanonSwipe-003-sw-open-look|  617, 1115  356x 21 at all. He saw that legal personhood would turn
+testG3CanonSwipe-003-sw-open-look|  617, 1142  350x 21 from a classroom question into a business one.
+testG3CanonSwipe-003-sw-open-look|  617, 1186  178x 18 WHAT IT PREDICTED
+testG3CanonSwipe-003-sw-open-look|  617, 1216  326x 18 • AI ability would come from years of costly
+testG3CanonSwipe-003-sw-open-look|  638, 1240  320x 18 human interaction and feedback rather than
+testG3CanonSwipe-003-sw-open-look|  638, 1263  305x 18 clever design, which is exactly the human-
+testG3CanonSwipe-003-sw-open-look|  638, 1287  320x 21 feedback and data-labeling industry we have
+testG3CanonSwipe-003-sw-open-look|  638, 1314   39x 15 now.
+testG3CanonSwipe-004-sw-open-modal|t=40.6 s
+testG3CanonSwipe-004-sw-open-modal|modal Close: true (961.6520385742188, 125.0, 37.0369873046875, 38.0)
+testG3CanonSwipe-004-sw-open-modal|window: (0.0, 0.0, 1032.0, 1376.0)
+testG3CanonSwipe-005-sw-open-bar|t=43.0 s
+testG3CanonSwipe-005-sw-open-bar|Back=true Contents=true Share=true More=true Close=true Done=false
+testG3CanonSwipe-005-sw-open-bar|keyboard: 0
+testG3CanonSwipe-005-sw-open-bar|size=722x1265
+testG3CanonSwipe-005-sw-open-bar|[11707 ms] served elder-historian-240.webp 29642 bytes from app in 6 ms
+testG3CanonSwipe-005-sw-open-bar|[11734 ms] served elder-historian-360.webp 58956 bytes from app in 32 ms
+testG3CanonSwipe-005-sw-open-bar|[11734 ms] served elder-builder-240.webp 29888 bytes from app in 32 ms
+testG3CanonSwipe-005-sw-open-bar|[11735 ms] served elder-builder-360.webp 58698 bytes from app in 33 ms
+testG3CanonSwipe-005-sw-open-bar|[11735 ms] served elder-sage-240.webp 23824 bytes from app in 33 ms
+testG3CanonSwipe-005-sw-open-bar|[11735 ms] served elder-sage-360.webp 46970 bytes from app in 33 ms
+testG3CanonSwipe-005-sw-open-bar|[11737 ms] bridge bars
+testG3CanonSwipe-005-sw-open-bar|[11737 ms] bars up side=no size=722x1265
+testG3CanonSwipe-006-sw-edge-swipe-modal|t=48.5 s
+testG3CanonSwipe-006-sw-edge-swipe-modal|modal Close: false 
+testG3CanonSwipe-006-sw-edge-swipe-modal|window: (0.0, 0.0, 1032.0, 1376.0)
+testG3CanonSwipe-007-sw-edge-swipe-bar|t=50.7 s
+testG3CanonSwipe-007-sw-edge-swipe-bar|Back=false Contents=false Share=false More=false Close=false Done=false
+testG3CanonSwipe-007-sw-edge-swipe-bar|keyboard: 0
+testG3CanonSwipe-007-sw-edge-swipe-bar|no trace
+testG3CanonSwipe-009-sw-edge-swipe-look|t=52.5 s
+testG3CanonSwipe-009-sw-edge-swipe-look|screen 1032x1376 pt
+testG3CanonSwipe-009-sw-edge-swipe-look|ocr lines: 30 (x,y wxh text, points)
+testG3CanonSwipe-009-sw-edge-swipe-look|   24,    9  142x 15 9:08 AM Tue Dec 15
+testG3CanonSwipe-009-sw-edge-swipe-look|  955,    6   50x 18 =100
+testG3CanonSwipe-009-sw-edge-swipe-look|  314,   44  110x 21 Home
+testG3CanonSwipe-009-sw-edge-swipe-look|  448,   47   56x 15 Latest
+testG3CanonSwipe-009-sw-edge-swipe-look|  531,   47   59x 18 Gallery
+testG3CanonSwipe-009-sw-edge-swipe-look|  599,   47  122x 18 Experiments
+testG3CanonSwipe-009-sw-edge-swipe-look|  483,  104   65x 15 LATEST
+testG3CanonSwipe-009-sw-edge-swipe-look|   21,  169  130x 15 DECEMBER 2026
+testG3CanonSwipe-009-sw-edge-swipe-look|  175,  214  270x 21 Artificial Minds and the Law
+testG3CanonSwipe-009-sw-edge-swipe-look|   21,  338  133x 15 NOVEMBER 2026
+testG3CanonSwipe-009-sw-edge-swipe-look|  175,  385  237x 21 Same Camera, New Lens
+testG3CanonSwipe-009-sw-edge-swipe-look|  676,  385  311x 24 Folding a Protein, Folding a Shirt
+testG3CanonSwipe-009-sw-edge-swipe-look|  174,  409  176x 30 LoRA Fine-Tuning
+testG3CanonSwipe-009-sw-edge-swipe-look|   20,  507  119x 21 OCTOBER 2026
+testG3CanonSwipe-009-sw-edge-swipe-look|  175,  555  255x 18 Your Order Is on the Truck
+testG3CanonSwipe-009-sw-edge-swipe-look|  676,  555  249x 21 How Attention Works in a
+testG3CanonSwipe-009-sw-edge-swipe-look|  676,  584  116x 18 Transformer
+testG3CanonSwipe-009-sw-edge-swipe-look|  175,  679  302x 24 Who Learns Faster, a Toddler or
+testG3CanonSwipe-009-sw-edge-swipe-look|  175,  708  104x 22 a Chatbot?
+testG3CanonSwipe-009-sw-edge-swipe-look|   20,  803  140x 21 SEPTEMBER 2026
+testG3CanonSwipe-009-sw-edge-swipe-look|  175,  851  137x 25 A Likely Story
+testG3CanonSwipe-009-sw-edge-swipe-look|  676,  848  247x 27 Can Artificial Minds Feel?
+testG3CanonSwipe-009-sw-edge-swipe-look|  673,  879  110x 21 Search Me.
+testG3CanonSwipe-009-sw-edge-swipe-look|   21,  976  110x 15 AUGUST 2026
+testG3CanonSwipe-009-sw-edge-swipe-look|  175, 1020  205x 21 The Al-Future Canon
+testG3CanonSwipe-009-sw-edge-swipe-look|   18, 1144   83x 15 JULY 2026
+testG3CanonSwipe-009-sw-edge-swipe-look|  172, 1189  273x 24 Who Killed Aldous Finch? A
+testG3CanonSwipe-009-sw-edge-swipe-look|  175, 1219  214x 24 Transformer Explainer
+testG3CanonSwipe-009-sw-edge-swipe-look|   21, 1314   86x 15 JUNE 2026
+testG3CanonSwipe-009-sw-edge-swipe-look|  175, 1358  305x 15 A Tlkino Machine of Your Own.

@@ -1,0 +1,1036 @@
+testS1Shares-002-truck-share-2.5s-look|t=48.6 s
+testS1Shares-002-truck-share-2.5s-look|screen 1032x1376 pt
+testS1Shares-002-truck-share-2.5s-look|ocr lines: 44 (x,y wxh text, points)
+testS1Shares-002-truck-share-2.5s-look|   24,    9  142x 15 9:03AM Tue Dec 15
+testS1Shares-002-truck-share-2.5s-look|  973,    9   35x 15 10•
+testS1Shares-002-truck-share-2.5s-look|   18,  118  104x 27 Contents
+testS1Shares-002-truck-share-2.5s-look|   21,  175  234x 18 1. Context window: the model
+testS1Shares-002-truck-share-2.5s-look|   21,  196  235x 24 writes from the text it is given
+testS1Shares-002-truck-share-2.5s-look|   21,  243  270x 21 2. Ontology: write down what each
+testS1Shares-002-truck-share-2.5s-look|   21,  267  193x 18 table and code stands for
+testS1Shares-002-truck-share-2.5s-look|   21,  311  249x 21 3. Semantic layer: define each of
+testS1Shares-002-truck-share-2.5s-look|   21,  335  229x 23 the company's numbers once
+testS1Shares-002-truck-share-2.5s-look|   21,  380  237x 18 4. RAG: search documents and
+testS1Shares-002-truck-share-2.5s-look|   20,  400  229x 24 copy the best chunks into the
+testS1Shares-002-truck-share-2.5s-look|   21,  429   63x 16 context
+testS1Shares-002-truck-share-2.5s-look|   21,  471  252x 21 5. Knowledge graph: link related
+testS1Shares-002-truck-share-2.5s-look|   18,  494  264x 24 records so an agent can follow the
+testS1Shares-002-truck-share-2.5s-look|   21,  522   95x 15 connections
+testS1Shares-002-truck-share-2.5s-look|   21,  563  228x 21 6. Agents and MCP: fetch one
+testS1Shares-002-truck-share-2.5s-look|   21,  587  222x 21 piece at a time through tools
+testS1Shares-002-truck-share-2.5s-look|  371,  608  495x 36 Your Order Is on the Truck
+testS1Shares-002-truck-share-2.5s-look|   21,  630  267x 23 7. Guardrails: limit what the agent
+testS1Shares-002-truck-share-2.5s-look|   21,  654  158x 23 can read and change
+testS1Shares-002-truck-share-2.5s-look|  371,  657  599x 34 A bakery's flour is late again! Its supplier, ALL YOU KNEAD, has a
+testS1Shares-002-truck-share-2.5s-look|   20,  697  241x 24 8. Evaluation: test the agent on
+testS1Shares-002-truck-share-2.5s-look|  371,  697  317x 21 new AI agent answering customers.
+testS1Shares-002-truck-share-2.5s-look|   18,  721  270x 24 past requests with known answers
+testS1Shares-002-truck-share-2.5s-look|  371,  735  593x 21 The agent says the flour is on a truck. There is no truck. What does
+testS1Shares-002-truck-share-2.5s-look|   20,  768  113x 20 The final reply
+testS1Shares-002-truck-share-2.5s-look|  371,  765  454x 24 it take to give an agent the right facts for a real job?
+testS1Shares-002-truck-share-2.5s-look|   21,  827   83x 15 APPENDIX
+testS1Shares-002-truck-share-2.5s-look|  371,  854  163x 15 MADELEINE'S EMAIL
+testS1Shares-002-truck-share-2.5s-look|   21,  863  190x 18 A. Twelve RAG methods
+testS1Shares-002-truck-share-2.5s-look|  430,  886  504x 21 I 7:42 ON Tuesday 21 October 2025, Madeleine Proust sent an
+testS1Shares-002-truck-share-2.5s-look|   21,  907  139x 18 B. Words to know
+testS1Shares-002-truck-share-2.5s-look|  430,  912  501x 26 email to ALL You KNEAD SuPPLIEs. She owns Madeleine's
+testS1Shares-002-truck-share-2.5s-look|  433,  943  294x 21 Bakery, and her flour had not arrived.
+testS1Shares-002-truck-share-2.5s-look|   20,  949  146x 24 C. Further reading
+testS1Shares-002-truck-share-2.5s-look|   21,  999   86x 15 D. Sources
+testS1Shares-002-truck-share-2.5s-look|  904, 1177   30x 15 ...
+testS1Shares-002-truck-share-2.5s-look|  394, 1216   36x 15 From
+testS1Shares-002-truck-share-2.5s-look|  454, 1216  231x 15 Madeleine Proust . Madeleine's Bakery
+testS1Shares-002-truck-share-2.5s-look|  454, 1233  219x 18 Dusty Miller . All You Knead Supplies
+testS1Shares-002-truck-share-2.5s-look|  394, 1254   36x 15 Date
+testS1Shares-002-truck-share-2.5s-look|  454, 1254  133x 15 Tue 21 Oct 2025, 7:42
+testS1Shares-002-truck-share-2.5s-look|  394, 1284  119x 18 Missed drop-off
+testS1Shares-002-truck-share-2.5s-look|  394, 1334   65x 18 Hi Dusty,
+testS1Shares-004-truck-share-11.2s-look|t=68.0 s
+testS1Shares-004-truck-share-11.2s-look|screen 1032x1376 pt
+testS1Shares-004-truck-share-11.2s-look|map 64x85, cell 16.1 pt
+testS1Shares-004-truck-share-11.2s-look|ocr lines: 53 (x,y wxh text, points)
+testS1Shares-004-truck-share-11.2s-look|   24,    9  142x 15 9:04 AM Tue Dec 15
+testS1Shares-004-truck-share-11.2s-look|  973,    9   35x 15 10•
+testS1Shares-004-truck-share-11.2s-look|   18,  118  104x 27 Contents
+testS1Shares-004-truck-share-11.2s-look|  750,  121  193x 15 Your Order Is on the Truck
+testS1Shares-004-truck-share-11.2s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-004-truck-share-11.2s-look|   21,  175  234x 18 1. Context window: the model
+testS1Shares-004-truck-share-11.2s-look|   21,  196  235x 24 writes from the text it is given
+testS1Shares-004-truck-share-11.2s-look|   21,  243  270x 21 2. Ontology: write down what each
+testS1Shares-004-truck-share-11.2s-look|   21,  267  193x 18 table and code stands for
+testS1Shares-004-truck-share-11.2s-look|  673,  276   62x  9 Reminders
+testS1Shares-004-truck-share-11.2s-look|  860,  273   36x 15 More
+testS1Shares-004-truck-share-11.2s-look|  771,  279   39x  6 satar
+testS1Shares-004-truck-share-11.2s-look|   21,  311  249x 21 3. Semantic layer: define each of
+testS1Shares-004-truck-share-11.2s-look|   21,  335  229x 23 the company's numbers once
+testS1Shares-004-truck-share-11.2s-look|   21,  380  237x 18 4. RAG: search documents and
+testS1Shares-004-truck-share-11.2s-look|  684,  390   42x 22 Copy
+testS1Shares-004-truck-share-11.2s-look|   20,  400  229x 24 copy the best chunks into the
+testS1Shares-004-truck-share-11.2s-look|  747,  397   89x  6 woen in satarl
+testS1Shares-004-truck-share-11.2s-look|  854,  397   42x  9 Ada to
+testS1Shares-004-truck-share-11.2s-look|  839,  409   77x 15 Reading List
+testS1Shares-004-truck-share-11.2s-look|   21,  429   63x 16 context
+testS1Shares-004-truck-share-11.2s-look|   21,  471  252x 21 5. Knowledge graph: link related
+testS1Shares-004-truck-share-11.2s-look|   18,  494  264x 24 records so an agent can follow the
+testS1Shares-004-truck-share-11.2s-look|   21,  522   95x 15 connections
+testS1Shares-004-truck-share-11.2s-look|   21,  563  228x 21 6. Agents and MCP: fetch one
+testS1Shares-004-truck-share-11.2s-look|   21,  587  222x 21 piece at a time through tools
+testS1Shares-004-truck-share-11.2s-look|  371,  608  495x 36 Your Order Is on the Truck
+testS1Shares-004-truck-share-11.2s-look|   21,  630  267x 23 7. Guardrails: limit what the agent
+testS1Shares-004-truck-share-11.2s-look|   21,  654  158x 23 can read and change
+testS1Shares-004-truck-share-11.2s-look|  371,  657  599x 34 A bakery's flour is late again! Its supplier, ALL YOU KNEAD, has a
+testS1Shares-004-truck-share-11.2s-look|   20,  697  241x 24 8. Evaluation: test the agent on
+testS1Shares-004-truck-share-11.2s-look|  371,  697  317x 21 new AI agent answering customers.
+testS1Shares-004-truck-share-11.2s-look|   18,  721  270x 24 past requests with known answers
+testS1Shares-004-truck-share-11.2s-look|  371,  735  593x 21 The agent says the flour is on a truck. There is no truck. What does
+testS1Shares-004-truck-share-11.2s-look|   20,  768  113x 20 The final reply
+testS1Shares-004-truck-share-11.2s-look|  371,  765  454x 24 it take to give an agent the right facts for a real job?
+testS1Shares-004-truck-share-11.2s-look|   21,  827   83x 15 APPENDIX
+testS1Shares-004-truck-share-11.2s-look|  371,  854  163x 15 MADELEINE'S EMAIL
+testS1Shares-004-truck-share-11.2s-look|   21,  863  190x 18 A. Twelve RAG methods
+testS1Shares-004-truck-share-11.2s-look|  430,  886  504x 21 I 7:42 ON Tuesday 21 October 2025, Madeleine Proust sent an
+testS1Shares-004-truck-share-11.2s-look|   21,  907  139x 18 B. Words to know
+testS1Shares-004-truck-share-11.2s-look|  430,  912  501x 26 email to ALL You KNEAD SuPPLIEs. She owns Madeleine's
+testS1Shares-004-truck-share-11.2s-look|  433,  943  294x 21 Bakery, and her flour had not arrived.
+testS1Shares-004-truck-share-11.2s-look|   20,  949  146x 24 C. Further reading
+testS1Shares-004-truck-share-11.2s-look|   21,  999   86x 15 D. Sources
+testS1Shares-004-truck-share-11.2s-look|  904, 1177   30x 15 ...
+testS1Shares-004-truck-share-11.2s-look|  394, 1216   36x 15 From
+testS1Shares-004-truck-share-11.2s-look|  454, 1216  231x 15 Madeleine Proust . Madeleine's Bakery
+testS1Shares-004-truck-share-11.2s-look|  454, 1233  219x 18 Dusty Miller . All You Knead Supplies
+testS1Shares-004-truck-share-11.2s-look|  394, 1254   36x 15 Date
+testS1Shares-004-truck-share-11.2s-look|  454, 1254  133x 15 Tue 21 Oct 2025, 7:42
+testS1Shares-004-truck-share-11.2s-look|  394, 1284  119x 18 Missed drop-off
+testS1Shares-004-truck-share-11.2s-look|  394, 1334   65x 18 Hi Dusty,
+testS1Shares-006-truck-share-34.0s-look|t=78.2 s
+testS1Shares-006-truck-share-34.0s-look|screen 1032x1376 pt
+testS1Shares-006-truck-share-34.0s-look|ocr lines: 53 (x,y wxh text, points)
+testS1Shares-006-truck-share-34.0s-look|   24,    9  142x 15 9:04 AM Tue Dec 15
+testS1Shares-006-truck-share-34.0s-look|  973,    9   35x 15 10•
+testS1Shares-006-truck-share-34.0s-look|   18,  118  104x 27 Contents
+testS1Shares-006-truck-share-34.0s-look|  750,  121  193x 15 Your Order Is on the Truck
+testS1Shares-006-truck-share-34.0s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-006-truck-share-34.0s-look|   21,  175  234x 18 1. Context window: the model
+testS1Shares-006-truck-share-34.0s-look|   21,  196  235x 24 writes from the text it is given
+testS1Shares-006-truck-share-34.0s-look|   21,  243  270x 21 2. Ontology: write down what each
+testS1Shares-006-truck-share-34.0s-look|   21,  267  193x 18 table and code stands for
+testS1Shares-006-truck-share-34.0s-look|  673,  276   62x  9 Reminders
+testS1Shares-006-truck-share-34.0s-look|  860,  273   36x 15 More
+testS1Shares-006-truck-share-34.0s-look|  771,  279   39x  6 satar
+testS1Shares-006-truck-share-34.0s-look|   21,  311  249x 21 3. Semantic layer: define each of
+testS1Shares-006-truck-share-34.0s-look|   21,  335  229x 23 the company's numbers once
+testS1Shares-006-truck-share-34.0s-look|   21,  380  237x 18 4. RAG: search documents and
+testS1Shares-006-truck-share-34.0s-look|  684,  390   42x 22 Copy
+testS1Shares-006-truck-share-34.0s-look|  750,  394   89x 12 Open in Safari
+testS1Shares-006-truck-share-34.0s-look|   20,  400  229x 24 copy the best chunks into the
+testS1Shares-006-truck-share-34.0s-look|  854,  397   42x  9 Ada to
+testS1Shares-006-truck-share-34.0s-look|  839,  409   77x 15 Reading List
+testS1Shares-006-truck-share-34.0s-look|   21,  429   63x 16 context
+testS1Shares-006-truck-share-34.0s-look|   21,  471  252x 21 5. Knowledge graph: link related
+testS1Shares-006-truck-share-34.0s-look|   18,  494  264x 24 records so an agent can follow the
+testS1Shares-006-truck-share-34.0s-look|   21,  522   95x 15 connections
+testS1Shares-006-truck-share-34.0s-look|   21,  563  228x 21 6. Agents and MCP: fetch one
+testS1Shares-006-truck-share-34.0s-look|   21,  587  222x 21 piece at a time through tools
+testS1Shares-006-truck-share-34.0s-look|  371,  608  495x 36 Your Order Is on the Truck
+testS1Shares-006-truck-share-34.0s-look|   21,  630  267x 23 7. Guardrails: limit what the agent
+testS1Shares-006-truck-share-34.0s-look|   21,  654  158x 23 can read and change
+testS1Shares-006-truck-share-34.0s-look|  371,  657  599x 34 A bakery's flour is late again! Its supplier, ALL YOU KNEAD, has a
+testS1Shares-006-truck-share-34.0s-look|   20,  697  241x 24 8. Evaluation: test the agent on
+testS1Shares-006-truck-share-34.0s-look|  371,  697  317x 21 new AI agent answering customers.
+testS1Shares-006-truck-share-34.0s-look|   18,  721  270x 24 past requests with known answers
+testS1Shares-006-truck-share-34.0s-look|  371,  735  593x 21 The agent says the flour is on a truck. There is no truck. What does
+testS1Shares-006-truck-share-34.0s-look|   20,  768  113x 20 The final reply
+testS1Shares-006-truck-share-34.0s-look|  371,  765  454x 24 it take to give an agent the right facts for a real job?
+testS1Shares-006-truck-share-34.0s-look|   21,  827   83x 15 APPENDIX
+testS1Shares-006-truck-share-34.0s-look|  371,  854  163x 15 MADELEINE'S EMAIL
+testS1Shares-006-truck-share-34.0s-look|   21,  863  190x 18 A. Twelve RAG methods
+testS1Shares-006-truck-share-34.0s-look|  430,  886  504x 21 I 7:42 ON Tuesday 21 October 2025, Madeleine Proust sent an
+testS1Shares-006-truck-share-34.0s-look|   21,  907  139x 18 B. Words to know
+testS1Shares-006-truck-share-34.0s-look|  430,  912  501x 26 email to ALL You KNEAD SuPPLIEs. She owns Madeleine's
+testS1Shares-006-truck-share-34.0s-look|  433,  943  294x 21 Bakery, and her flour had not arrived.
+testS1Shares-006-truck-share-34.0s-look|   20,  949  146x 24 C. Further reading
+testS1Shares-006-truck-share-34.0s-look|   21,  999   86x 15 D. Sources
+testS1Shares-006-truck-share-34.0s-look|  904, 1177   30x 15 ...
+testS1Shares-006-truck-share-34.0s-look|  394, 1216   36x 15 From
+testS1Shares-006-truck-share-34.0s-look|  454, 1216  231x 15 Madeleine Proust . Madeleine's Bakery
+testS1Shares-006-truck-share-34.0s-look|  454, 1233  219x 18 Dusty Miller . All You Knead Supplies
+testS1Shares-006-truck-share-34.0s-look|  394, 1254   36x 15 Date
+testS1Shares-006-truck-share-34.0s-look|  454, 1254  133x 15 Tue 21 Oct 2025, 7:42
+testS1Shares-006-truck-share-34.0s-look|  394, 1284  119x 18 Missed drop-off
+testS1Shares-006-truck-share-34.0s-look|  394, 1334   65x 18 Hi Dusty,
+testS1Shares-008-truck-share-40.1s-look|t=82.9 s
+testS1Shares-008-truck-share-40.1s-look|screen 1032x1376 pt
+testS1Shares-008-truck-share-40.1s-look|ocr lines: 53 (x,y wxh text, points)
+testS1Shares-008-truck-share-40.1s-look|   24,    9  142x 15 9:04 AM Tue Dec 15
+testS1Shares-008-truck-share-40.1s-look|  973,    9   35x 15 10•
+testS1Shares-008-truck-share-40.1s-look|   18,  118  104x 27 Contents
+testS1Shares-008-truck-share-40.1s-look|  750,  121  193x 15 Your Order Is on the Truck
+testS1Shares-008-truck-share-40.1s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-008-truck-share-40.1s-look|   21,  175  234x 18 1. Context window: the model
+testS1Shares-008-truck-share-40.1s-look|   21,  196  235x 24 writes from the text it is given
+testS1Shares-008-truck-share-40.1s-look|   21,  243  270x 21 2. Ontology: write down what each
+testS1Shares-008-truck-share-40.1s-look|   21,  267  193x 18 table and code stands for
+testS1Shares-008-truck-share-40.1s-look|  673,  276   62x  9 Reminders
+testS1Shares-008-truck-share-40.1s-look|  860,  273   36x 15 More
+testS1Shares-008-truck-share-40.1s-look|  771,  279   39x  6 satar
+testS1Shares-008-truck-share-40.1s-look|   21,  311  249x 21 3. Semantic layer: define each of
+testS1Shares-008-truck-share-40.1s-look|   21,  335  229x 23 the company's numbers once
+testS1Shares-008-truck-share-40.1s-look|   21,  380  237x 18 4. RAG: search documents and
+testS1Shares-008-truck-share-40.1s-look|  684,  390   42x 22 Copy
+testS1Shares-008-truck-share-40.1s-look|   20,  400  229x 24 copy the best chunks into the
+testS1Shares-008-truck-share-40.1s-look|  747,  397   89x  6 woen in satarl
+testS1Shares-008-truck-share-40.1s-look|  854,  397   42x  9 Ada to
+testS1Shares-008-truck-share-40.1s-look|  839,  409   77x 15 Reading List
+testS1Shares-008-truck-share-40.1s-look|   21,  429   63x 16 context
+testS1Shares-008-truck-share-40.1s-look|   21,  471  252x 21 5. Knowledge graph: link related
+testS1Shares-008-truck-share-40.1s-look|   18,  494  264x 24 records so an agent can follow the
+testS1Shares-008-truck-share-40.1s-look|   21,  522   95x 15 connections
+testS1Shares-008-truck-share-40.1s-look|   21,  563  228x 21 6. Agents and MCP: fetch one
+testS1Shares-008-truck-share-40.1s-look|   21,  587  222x 21 piece at a time through tools
+testS1Shares-008-truck-share-40.1s-look|  371,  608  495x 36 Your Order Is on the Truck
+testS1Shares-008-truck-share-40.1s-look|   21,  630  267x 23 7. Guardrails: limit what the agent
+testS1Shares-008-truck-share-40.1s-look|   21,  654  158x 23 can read and change
+testS1Shares-008-truck-share-40.1s-look|  371,  657  599x 34 A bakery's flour is late again! Its supplier, ALL YOU KNEAD, has a
+testS1Shares-008-truck-share-40.1s-look|   20,  697  241x 24 8. Evaluation: test the agent on
+testS1Shares-008-truck-share-40.1s-look|  371,  697  317x 21 new AI agent answering customers.
+testS1Shares-008-truck-share-40.1s-look|   18,  721  270x 24 past requests with known answers
+testS1Shares-008-truck-share-40.1s-look|  371,  735  593x 21 The agent says the flour is on a truck. There is no truck. What does
+testS1Shares-008-truck-share-40.1s-look|   20,  768  113x 20 The final reply
+testS1Shares-008-truck-share-40.1s-look|  371,  765  454x 24 it take to give an agent the right facts for a real job?
+testS1Shares-008-truck-share-40.1s-look|   21,  827   83x 15 APPENDIX
+testS1Shares-008-truck-share-40.1s-look|  371,  854  163x 15 MADELEINE'S EMAIL
+testS1Shares-008-truck-share-40.1s-look|   21,  863  190x 18 A. Twelve RAG methods
+testS1Shares-008-truck-share-40.1s-look|  430,  886  504x 21 I 7:42 ON Tuesday 21 October 2025, Madeleine Proust sent an
+testS1Shares-008-truck-share-40.1s-look|   21,  907  139x 18 B. Words to know
+testS1Shares-008-truck-share-40.1s-look|  430,  912  501x 26 email to ALL You KNEAD SuPPLIEs. She owns Madeleine's
+testS1Shares-008-truck-share-40.1s-look|  433,  943  294x 21 Bakery, and her flour had not arrived.
+testS1Shares-008-truck-share-40.1s-look|   20,  949  146x 24 C. Further reading
+testS1Shares-008-truck-share-40.1s-look|   21,  999   86x 15 D. Sources
+testS1Shares-008-truck-share-40.1s-look|  904, 1177   30x 15 ...
+testS1Shares-008-truck-share-40.1s-look|  394, 1216   36x 15 From
+testS1Shares-008-truck-share-40.1s-look|  454, 1216  231x 15 Madeleine Proust . Madeleine's Bakery
+testS1Shares-008-truck-share-40.1s-look|  454, 1233  219x 18 Dusty Miller . All You Knead Supplies
+testS1Shares-008-truck-share-40.1s-look|  394, 1254   36x 15 Date
+testS1Shares-008-truck-share-40.1s-look|  454, 1254  133x 15 Tue 21 Oct 2025, 7:42
+testS1Shares-008-truck-share-40.1s-look|  394, 1284  119x 18 Missed drop-off
+testS1Shares-008-truck-share-40.1s-look|  394, 1334   65x 18 Hi Dusty,
+testS1Shares-010-truck-share-44.7s-look|t=88.4 s
+testS1Shares-010-truck-share-44.7s-look|screen 1032x1376 pt
+testS1Shares-010-truck-share-44.7s-look|map 64x85, cell 16.1 pt
+testS1Shares-010-truck-share-44.7s-look|ocr lines: 53 (x,y wxh text, points)
+testS1Shares-010-truck-share-44.7s-look|   24,    9  142x 15 9:04 AM Tue Dec 15
+testS1Shares-010-truck-share-44.7s-look|  973,    9   35x 15 10•
+testS1Shares-010-truck-share-44.7s-look|   18,  118  104x 27 Contents
+testS1Shares-010-truck-share-44.7s-look|  750,  121  193x 15 Your Order Is on the Truck
+testS1Shares-010-truck-share-44.7s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-010-truck-share-44.7s-look|   21,  175  234x 18 1. Context window: the model
+testS1Shares-010-truck-share-44.7s-look|   21,  196  235x 24 writes from the text it is given
+testS1Shares-010-truck-share-44.7s-look|   21,  243  270x 21 2. Ontology: write down what each
+testS1Shares-010-truck-share-44.7s-look|   21,  267  193x 18 table and code stands for
+testS1Shares-010-truck-share-44.7s-look|  673,  276   62x  9 Reminders
+testS1Shares-010-truck-share-44.7s-look|  860,  273   36x 15 More
+testS1Shares-010-truck-share-44.7s-look|  771,  279   39x  6 satar
+testS1Shares-010-truck-share-44.7s-look|   21,  311  249x 21 3. Semantic layer: define each of
+testS1Shares-010-truck-share-44.7s-look|   21,  335  229x 23 the company's numbers once
+testS1Shares-010-truck-share-44.7s-look|   21,  380  237x 18 4. RAG: search documents and
+testS1Shares-010-truck-share-44.7s-look|  684,  390   42x 22 Copy
+testS1Shares-010-truck-share-44.7s-look|   20,  400  229x 24 copy the best chunks into the
+testS1Shares-010-truck-share-44.7s-look|  747,  397   89x  6 woen in satarl
+testS1Shares-010-truck-share-44.7s-look|  854,  397   42x  9 Ada to
+testS1Shares-010-truck-share-44.7s-look|  839,  409   77x 15 Reading List
+testS1Shares-010-truck-share-44.7s-look|   21,  429   63x 16 context
+testS1Shares-010-truck-share-44.7s-look|   21,  471  252x 21 5. Knowledge graph: link related
+testS1Shares-010-truck-share-44.7s-look|   18,  494  264x 24 records so an agent can follow the
+testS1Shares-010-truck-share-44.7s-look|   21,  522   95x 15 connections
+testS1Shares-010-truck-share-44.7s-look|   21,  563  228x 21 6. Agents and MCP: fetch one
+testS1Shares-010-truck-share-44.7s-look|   21,  587  222x 21 piece at a time through tools
+testS1Shares-010-truck-share-44.7s-look|  371,  608  495x 36 Your Order Is on the Truck
+testS1Shares-010-truck-share-44.7s-look|   21,  630  267x 23 7. Guardrails: limit what the agent
+testS1Shares-010-truck-share-44.7s-look|   21,  654  158x 23 can read and change
+testS1Shares-010-truck-share-44.7s-look|  371,  657  599x 34 A bakery's flour is late again! Its supplier, ALL YOU KNEAD, has a
+testS1Shares-010-truck-share-44.7s-look|   20,  697  241x 24 8. Evaluation: test the agent on
+testS1Shares-010-truck-share-44.7s-look|  371,  697  317x 21 new AI agent answering customers.
+testS1Shares-010-truck-share-44.7s-look|   18,  721  270x 24 past requests with known answers
+testS1Shares-010-truck-share-44.7s-look|  371,  735  593x 21 The agent says the flour is on a truck. There is no truck. What does
+testS1Shares-010-truck-share-44.7s-look|   20,  768  113x 20 The final reply
+testS1Shares-010-truck-share-44.7s-look|  371,  765  454x 24 it take to give an agent the right facts for a real job?
+testS1Shares-010-truck-share-44.7s-look|   21,  827   83x 15 APPENDIX
+testS1Shares-010-truck-share-44.7s-look|  371,  854  163x 15 MADELEINE'S EMAIL
+testS1Shares-010-truck-share-44.7s-look|   21,  863  190x 18 A. Twelve RAG methods
+testS1Shares-010-truck-share-44.7s-look|  430,  886  504x 21 I 7:42 ON Tuesday 21 October 2025, Madeleine Proust sent an
+testS1Shares-010-truck-share-44.7s-look|   21,  907  139x 18 B. Words to know
+testS1Shares-010-truck-share-44.7s-look|  430,  912  501x 26 email to ALL You KNEAD SuPPLIEs. She owns Madeleine's
+testS1Shares-010-truck-share-44.7s-look|  433,  943  294x 21 Bakery, and her flour had not arrived.
+testS1Shares-010-truck-share-44.7s-look|   20,  949  146x 24 C. Further reading
+testS1Shares-010-truck-share-44.7s-look|   21,  999   86x 15 D. Sources
+testS1Shares-010-truck-share-44.7s-look|  904, 1177   30x 15 ...
+testS1Shares-010-truck-share-44.7s-look|  394, 1216   36x 15 From
+testS1Shares-010-truck-share-44.7s-look|  454, 1216  231x 15 Madeleine Proust . Madeleine's Bakery
+testS1Shares-010-truck-share-44.7s-look|  454, 1233  219x 18 Dusty Miller . All You Knead Supplies
+testS1Shares-010-truck-share-44.7s-look|  394, 1254   36x 15 Date
+testS1Shares-010-truck-share-44.7s-look|  454, 1254  133x 15 Tue 21 Oct 2025, 7:42
+testS1Shares-010-truck-share-44.7s-look|  394, 1284  119x 18 Missed drop-off
+testS1Shares-010-truck-share-44.7s-look|  394, 1334   65x 18 Hi Dusty,
+testS1Shares-012-law-share-2.0s-look|t=130.9 s
+testS1Shares-012-law-share-2.0s-look|screen 1032x1376 pt
+testS1Shares-012-law-share-2.0s-look|ocr lines: 43 (x,y wxh text, points)
+testS1Shares-012-law-share-2.0s-look|   24,    9  142x 15 9:05AM Tue Dec 15
+testS1Shares-012-law-share-2.0s-look|  973,    9   35x 15 10•
+testS1Shares-012-law-share-2.0s-look|   18,  118  104x 28 Contents
+testS1Shares-012-law-share-2.0s-look|  753,  121  199x 15 Artificial Minds and the Law
+testS1Shares-012-law-share-2.0s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-012-law-share-2.0s-look|   21,  174  101x 22 Legal person
+testS1Shares-012-law-share-2.0s-look|   21,  219  157x 18 In the United States
+testS1Shares-012-law-share-2.0s-look|   21,  267  202x 15 Outside the United States
+testS1Shares-012-law-share-2.0s-look|  673,  276   62x  9 Reminders
+testS1Shares-012-law-share-2.0s-look|  771,  276   39x  9 Safari
+testS1Shares-012-law-share-2.0s-look|  857,  273   39x 15 More
+testS1Shares-012-law-share-2.0s-look|   20,  312  119x 21 The arguments
+testS1Shares-012-law-share-2.0s-look|   24,  356  133x 18 What comes next
+testS1Shares-012-law-share-2.0s-look|  688,  391   36x 18 Copy
+testS1Shares-012-law-share-2.0s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-012-law-share-2.0s-look|   20,  400   93x 21 Conclusion
+testS1Shares-012-law-share-2.0s-look|  854,  397   42x  9 Ada to
+testS1Shares-012-law-share-2.0s-look|  839,  409   77x 15 Reading List
+testS1Shares-012-law-share-2.0s-look|   21,  460   83x 15 APPENDIX
+testS1Shares-012-law-share-2.0s-look|  371,  480  474x 33 Artificial Minds and the Law
+testS1Shares-012-law-share-2.0s-look|   21,  495  205x 18 A. Key bills and laws, with
+testS1Shares-012-law-share-2.0s-look|   20,  519   93x 18 their status
+testS1Shares-012-law-share-2.0s-look|  374,  534  439x 21 Can an AI own property, sue someone or be sued?
+testS1Shares-012-law-share-2.0s-look|   21,  563   83x 18 B. Sources
+testS1Shares-012-law-share-2.0s-look|  374,  572  572x 24 Four US states have already passed laws saying no. Lawmakers in
+testS1Shares-012-law-share-2.0s-look|  374,  602  584x 24 three more have gone a step further, filing bills aimed at ruling out
+testS1Shares-012-law-share-2.0s-look|  373,  634  119x 21 AI sentience.
+testS1Shares-012-law-share-2.0s-look|  371,  676  154x 15 UPDATED DEC 2026
+testS1Shares-012-law-share-2.0s-look|  371,  706  474x 15 A COMPANION TO CAN ARTIFICIAL MINDs FeEL? SEARCH Me.
+testS1Shares-012-law-share-2.0s-look|  400,  949  534x 21 N NOV 2022, after his grandmother died, Jake Moffatt went to Air
+testS1Shares-012-law-share-2.0s-look|  406,  975  534x 23 Canada's website to book flights from Vancouver to Toronto. Before
+testS1Shares-012-law-share-2.0s-look|  406, 1005  516x 21 buying, he asked the site's chatbot about bereavement fares, the
+testS1Shares-012-law-share-2.0s-look|  371, 1032  581x 21 discounted tickets airlines sometimes offer after a death in the family. The
+testS1Shares-012-law-share-2.0s-look|  371, 1061  534x 21 chatbot told him: "If you need to travel immediately or have already
+testS1Shares-012-law-share-2.0s-look|  371, 1091  572x 21 travelled and would like to submit your ticket for a reduced bereavement
+testS1Shares-012-law-share-2.0s-look|  371, 1118  549x 21 rate, kindly do so within 90 days of the date your ticket was issued by
+testS1Shares-012-law-share-2.0s-look|  371, 1145  389x 26 completing our Ticket Refund Application form."
+testS1Shares-012-law-share-2.0s-look|  371, 1192  569x 21 Moffatt took the chatbot at its word. He paid C$1,630 for his tickets and
+testS1Shares-012-law-share-2.0s-look|  371, 1222  525x 21 applied for the discount once he got back. Air Canada refused. The
+testS1Shares-012-law-share-2.0s-look|  371, 1246  549x 24 chatbot's answer had linked to the airline's own page on bereavement
+testS1Shares-012-law-share-2.0s-look|  371, 1278  552x 21 travel, and that page gave the opposite rule: the discount could not be
+testS1Shares-012-law-share-2.0s-look|  370, 1304  270x 24 claimed once the travel was done.
+testS1Shares-012-law-share-2.0s-look|  371, 1352  575x 18 Moffatt took the airline to the Civil Resolution Tribunal, which handles
+testS1Shares-014-law-share-6.2s-look|t=135.4 s
+testS1Shares-014-law-share-6.2s-look|screen 1032x1376 pt
+testS1Shares-014-law-share-6.2s-look|map 64x85, cell 16.1 pt
+testS1Shares-014-law-share-6.2s-look|ocr lines: 43 (x,y wxh text, points)
+testS1Shares-014-law-share-6.2s-look|   24,    9  142x 15 9:05AM Tue Dec 15
+testS1Shares-014-law-share-6.2s-look|  973,    9   35x 15 10•
+testS1Shares-014-law-share-6.2s-look|   18,  118  104x 28 Contents
+testS1Shares-014-law-share-6.2s-look|  753,  121  199x 15 Artificial Minds and the Law
+testS1Shares-014-law-share-6.2s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-014-law-share-6.2s-look|   21,  174  101x 22 Legal person
+testS1Shares-014-law-share-6.2s-look|   21,  219  157x 18 In the United States
+testS1Shares-014-law-share-6.2s-look|   21,  267  202x 15 Outside the United States
+testS1Shares-014-law-share-6.2s-look|  673,  276   62x  9 Reminders
+testS1Shares-014-law-share-6.2s-look|  771,  276   39x  9 Safari
+testS1Shares-014-law-share-6.2s-look|  857,  273   39x 15 More
+testS1Shares-014-law-share-6.2s-look|   20,  312  119x 21 The arguments
+testS1Shares-014-law-share-6.2s-look|   24,  356  133x 18 What comes next
+testS1Shares-014-law-share-6.2s-look|  688,  391   36x 18 Copy
+testS1Shares-014-law-share-6.2s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-014-law-share-6.2s-look|   20,  400   93x 21 Conclusion
+testS1Shares-014-law-share-6.2s-look|  854,  397   42x  9 Ada to
+testS1Shares-014-law-share-6.2s-look|  839,  409   77x 15 Reading List
+testS1Shares-014-law-share-6.2s-look|   21,  460   83x 15 APPENDIX
+testS1Shares-014-law-share-6.2s-look|  371,  480  474x 33 Artificial Minds and the Law
+testS1Shares-014-law-share-6.2s-look|   21,  495  205x 18 A. Key bills and laws, with
+testS1Shares-014-law-share-6.2s-look|   20,  519   93x 18 their status
+testS1Shares-014-law-share-6.2s-look|  374,  534  439x 21 Can an AI own property, sue someone or be sued?
+testS1Shares-014-law-share-6.2s-look|   21,  563   83x 18 B. Sources
+testS1Shares-014-law-share-6.2s-look|  374,  572  572x 24 Four US states have already passed laws saying no. Lawmakers in
+testS1Shares-014-law-share-6.2s-look|  374,  602  584x 24 three more have gone a step further, filing bills aimed at ruling out
+testS1Shares-014-law-share-6.2s-look|  373,  634  119x 21 AI sentience.
+testS1Shares-014-law-share-6.2s-look|  371,  676  154x 15 UPDATED DEC 2026
+testS1Shares-014-law-share-6.2s-look|  371,  706  474x 15 A COMPANION TO CAN ARTIFICIAL MINDs FeEL? SEARCH Me.
+testS1Shares-014-law-share-6.2s-look|  400,  949  534x 21 N NOV 2022, after his grandmother died, Jake Moffatt went to Air
+testS1Shares-014-law-share-6.2s-look|  406,  975  534x 23 Canada's website to book flights from Vancouver to Toronto. Before
+testS1Shares-014-law-share-6.2s-look|  406, 1005  516x 21 buying, he asked the site's chatbot about bereavement fares, the
+testS1Shares-014-law-share-6.2s-look|  371, 1032  581x 21 discounted tickets airlines sometimes offer after a death in the family. The
+testS1Shares-014-law-share-6.2s-look|  371, 1061  534x 21 chatbot told him: "If you need to travel immediately or have already
+testS1Shares-014-law-share-6.2s-look|  371, 1091  572x 21 travelled and would like to submit your ticket for a reduced bereavement
+testS1Shares-014-law-share-6.2s-look|  371, 1118  549x 21 rate, kindly do so within 90 days of the date your ticket was issued by
+testS1Shares-014-law-share-6.2s-look|  371, 1145  389x 26 completing our Ticket Refund Application form."
+testS1Shares-014-law-share-6.2s-look|  371, 1192  569x 21 Moffatt took the chatbot at its word. He paid C$1,630 for his tickets and
+testS1Shares-014-law-share-6.2s-look|  371, 1222  525x 21 applied for the discount once he got back. Air Canada refused. The
+testS1Shares-014-law-share-6.2s-look|  371, 1246  549x 24 chatbot's answer had linked to the airline's own page on bereavement
+testS1Shares-014-law-share-6.2s-look|  371, 1278  552x 21 travel, and that page gave the opposite rule: the discount could not be
+testS1Shares-014-law-share-6.2s-look|  370, 1304  270x 24 claimed once the travel was done.
+testS1Shares-014-law-share-6.2s-look|  371, 1352  575x 18 Moffatt took the airline to the Civil Resolution Tribunal, which handles
+testS1Shares-016-law-share-10.7s-look|t=140.3 s
+testS1Shares-016-law-share-10.7s-look|screen 1032x1376 pt
+testS1Shares-016-law-share-10.7s-look|ocr lines: 43 (x,y wxh text, points)
+testS1Shares-016-law-share-10.7s-look|   24,    9  142x 15 9:05AM Tue Dec 15
+testS1Shares-016-law-share-10.7s-look|  973,    9   35x 15 10•
+testS1Shares-016-law-share-10.7s-look|   18,  118  104x 28 Contents
+testS1Shares-016-law-share-10.7s-look|  753,  121  199x 15 Artificial Minds and the Law
+testS1Shares-016-law-share-10.7s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-016-law-share-10.7s-look|   21,  174  101x 22 Legal person
+testS1Shares-016-law-share-10.7s-look|   21,  219  157x 18 In the United States
+testS1Shares-016-law-share-10.7s-look|   21,  267  202x 15 Outside the United States
+testS1Shares-016-law-share-10.7s-look|  673,  276   62x  9 Reminders
+testS1Shares-016-law-share-10.7s-look|  771,  276   39x  9 Safari
+testS1Shares-016-law-share-10.7s-look|  857,  273   39x 15 More
+testS1Shares-016-law-share-10.7s-look|   20,  312  119x 21 The arguments
+testS1Shares-016-law-share-10.7s-look|   24,  356  133x 18 What comes next
+testS1Shares-016-law-share-10.7s-look|  688,  391   36x 18 Copy
+testS1Shares-016-law-share-10.7s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-016-law-share-10.7s-look|   20,  400   93x 21 Conclusion
+testS1Shares-016-law-share-10.7s-look|  854,  397   42x  9 Ada to
+testS1Shares-016-law-share-10.7s-look|  839,  409   77x 15 Reading List
+testS1Shares-016-law-share-10.7s-look|   21,  460   83x 15 APPENDIX
+testS1Shares-016-law-share-10.7s-look|  371,  480  474x 33 Artificial Minds and the Law
+testS1Shares-016-law-share-10.7s-look|   21,  495  205x 18 A. Key bills and laws, with
+testS1Shares-016-law-share-10.7s-look|   20,  519   93x 18 their status
+testS1Shares-016-law-share-10.7s-look|  374,  534  439x 21 Can an AI own property, sue someone or be sued?
+testS1Shares-016-law-share-10.7s-look|   21,  563   83x 18 B. Sources
+testS1Shares-016-law-share-10.7s-look|  374,  572  572x 24 Four US states have already passed laws saying no. Lawmakers in
+testS1Shares-016-law-share-10.7s-look|  374,  602  584x 24 three more have gone a step further, filing bills aimed at ruling out
+testS1Shares-016-law-share-10.7s-look|  373,  634  119x 21 AI sentience.
+testS1Shares-016-law-share-10.7s-look|  371,  676  154x 15 UPDATED DEC 2026
+testS1Shares-016-law-share-10.7s-look|  371,  706  474x 15 A COMPANION TO CAN ARTIFICIAL MINDs FeEL? SEARCH Me.
+testS1Shares-016-law-share-10.7s-look|  400,  949  534x 21 N NOV 2022, after his grandmother died, Jake Moffatt went to Air
+testS1Shares-016-law-share-10.7s-look|  406,  975  534x 23 Canada's website to book flights from Vancouver to Toronto. Before
+testS1Shares-016-law-share-10.7s-look|  406, 1005  516x 21 buying, he asked the site's chatbot about bereavement fares, the
+testS1Shares-016-law-share-10.7s-look|  371, 1032  581x 21 discounted tickets airlines sometimes offer after a death in the family. The
+testS1Shares-016-law-share-10.7s-look|  371, 1061  534x 21 chatbot told him: "If you need to travel immediately or have already
+testS1Shares-016-law-share-10.7s-look|  371, 1091  572x 21 travelled and would like to submit your ticket for a reduced bereavement
+testS1Shares-016-law-share-10.7s-look|  371, 1118  549x 21 rate, kindly do so within 90 days of the date your ticket was issued by
+testS1Shares-016-law-share-10.7s-look|  371, 1145  389x 26 completing our Ticket Refund Application form."
+testS1Shares-016-law-share-10.7s-look|  371, 1192  569x 21 Moffatt took the chatbot at its word. He paid C$1,630 for his tickets and
+testS1Shares-016-law-share-10.7s-look|  371, 1222  525x 21 applied for the discount once he got back. Air Canada refused. The
+testS1Shares-016-law-share-10.7s-look|  371, 1246  549x 24 chatbot's answer had linked to the airline's own page on bereavement
+testS1Shares-016-law-share-10.7s-look|  371, 1278  552x 21 travel, and that page gave the opposite rule: the discount could not be
+testS1Shares-016-law-share-10.7s-look|  370, 1304  270x 24 claimed once the travel was done.
+testS1Shares-016-law-share-10.7s-look|  371, 1352  575x 18 Moffatt took the airline to the Civil Resolution Tribunal, which handles
+testS1Shares-018-law-share-15.6s-look|t=145.6 s
+testS1Shares-018-law-share-15.6s-look|screen 1032x1376 pt
+testS1Shares-018-law-share-15.6s-look|ocr lines: 43 (x,y wxh text, points)
+testS1Shares-018-law-share-15.6s-look|   24,    9  142x 15 9:05AM Tue Dec 15
+testS1Shares-018-law-share-15.6s-look|  973,    9   35x 15 10•
+testS1Shares-018-law-share-15.6s-look|   18,  118  104x 28 Contents
+testS1Shares-018-law-share-15.6s-look|  753,  121  199x 15 Artificial Minds and the Law
+testS1Shares-018-law-share-15.6s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-018-law-share-15.6s-look|   21,  174  101x 22 Legal person
+testS1Shares-018-law-share-15.6s-look|   21,  219  157x 18 In the United States
+testS1Shares-018-law-share-15.6s-look|   21,  267  202x 15 Outside the United States
+testS1Shares-018-law-share-15.6s-look|  673,  276   62x  9 Reminders
+testS1Shares-018-law-share-15.6s-look|  771,  276   39x  9 Safari
+testS1Shares-018-law-share-15.6s-look|  857,  273   39x 15 More
+testS1Shares-018-law-share-15.6s-look|   20,  312  119x 21 The arguments
+testS1Shares-018-law-share-15.6s-look|   24,  356  133x 18 What comes next
+testS1Shares-018-law-share-15.6s-look|  688,  391   36x 18 Copy
+testS1Shares-018-law-share-15.6s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-018-law-share-15.6s-look|   20,  400   93x 21 Conclusion
+testS1Shares-018-law-share-15.6s-look|  854,  397   42x  9 Ada to
+testS1Shares-018-law-share-15.6s-look|  839,  409   77x 15 Reading List
+testS1Shares-018-law-share-15.6s-look|   21,  460   83x 15 APPENDIX
+testS1Shares-018-law-share-15.6s-look|  371,  480  474x 33 Artificial Minds and the Law
+testS1Shares-018-law-share-15.6s-look|   21,  495  205x 18 A. Key bills and laws, with
+testS1Shares-018-law-share-15.6s-look|   20,  519   93x 18 their status
+testS1Shares-018-law-share-15.6s-look|  374,  534  439x 21 Can an AI own property, sue someone or be sued?
+testS1Shares-018-law-share-15.6s-look|   21,  563   83x 18 B. Sources
+testS1Shares-018-law-share-15.6s-look|  374,  572  572x 24 Four US states have already passed laws saying no. Lawmakers in
+testS1Shares-018-law-share-15.6s-look|  374,  602  584x 24 three more have gone a step further, filing bills aimed at ruling out
+testS1Shares-018-law-share-15.6s-look|  373,  634  119x 21 AI sentience.
+testS1Shares-018-law-share-15.6s-look|  371,  676  154x 15 UPDATED DEC 2026
+testS1Shares-018-law-share-15.6s-look|  371,  706  474x 15 A COMPANION TO CAN ARTIFICIAL MINDs FeEL? SEARCH Me.
+testS1Shares-018-law-share-15.6s-look|  400,  949  534x 21 N NOV 2022, after his grandmother died, Jake Moffatt went to Air
+testS1Shares-018-law-share-15.6s-look|  406,  975  534x 23 Canada's website to book flights from Vancouver to Toronto. Before
+testS1Shares-018-law-share-15.6s-look|  406, 1005  516x 21 buying, he asked the site's chatbot about bereavement fares, the
+testS1Shares-018-law-share-15.6s-look|  371, 1032  581x 21 discounted tickets airlines sometimes offer after a death in the family. The
+testS1Shares-018-law-share-15.6s-look|  371, 1061  534x 21 chatbot told him: "If you need to travel immediately or have already
+testS1Shares-018-law-share-15.6s-look|  371, 1091  572x 21 travelled and would like to submit your ticket for a reduced bereavement
+testS1Shares-018-law-share-15.6s-look|  371, 1118  549x 21 rate, kindly do so within 90 days of the date your ticket was issued by
+testS1Shares-018-law-share-15.6s-look|  371, 1145  389x 26 completing our Ticket Refund Application form."
+testS1Shares-018-law-share-15.6s-look|  371, 1192  569x 21 Moffatt took the chatbot at its word. He paid C$1,630 for his tickets and
+testS1Shares-018-law-share-15.6s-look|  371, 1222  525x 21 applied for the discount once he got back. Air Canada refused. The
+testS1Shares-018-law-share-15.6s-look|  371, 1246  549x 24 chatbot's answer had linked to the airline's own page on bereavement
+testS1Shares-018-law-share-15.6s-look|  371, 1278  552x 21 travel, and that page gave the opposite rule: the discount could not be
+testS1Shares-018-law-share-15.6s-look|  370, 1304  270x 24 claimed once the travel was done.
+testS1Shares-018-law-share-15.6s-look|  371, 1352  575x 18 Moffatt took the airline to the Civil Resolution Tribunal, which handles
+testS1Shares-020-law-share-21.1s-look|t=151.4 s
+testS1Shares-020-law-share-21.1s-look|screen 1032x1376 pt
+testS1Shares-020-law-share-21.1s-look|map 64x85, cell 16.1 pt
+testS1Shares-020-law-share-21.1s-look|ocr lines: 42 (x,y wxh text, points)
+testS1Shares-020-law-share-21.1s-look|   24,    9  142x 15 9:05AM Tue Dec 15
+testS1Shares-020-law-share-21.1s-look|   18,  118  104x 28 Contents
+testS1Shares-020-law-share-21.1s-look|  753,  121  199x 15 Artificial Minds and the Law
+testS1Shares-020-law-share-21.1s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-020-law-share-21.1s-look|   21,  174  101x 22 Legal person
+testS1Shares-020-law-share-21.1s-look|   21,  219  157x 18 In the United States
+testS1Shares-020-law-share-21.1s-look|   21,  267  202x 15 Outside the United States
+testS1Shares-020-law-share-21.1s-look|  673,  276   62x  9 Reminders
+testS1Shares-020-law-share-21.1s-look|  771,  276   39x  9 Safari
+testS1Shares-020-law-share-21.1s-look|  857,  276   36x  9 More
+testS1Shares-020-law-share-21.1s-look|   20,  312  119x 21 The arguments
+testS1Shares-020-law-share-21.1s-look|   24,  356  133x 18 What comes next
+testS1Shares-020-law-share-21.1s-look|  688,  391   36x 18 Copy
+testS1Shares-020-law-share-21.1s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-020-law-share-21.1s-look|   20,  400   93x 21 Conclusion
+testS1Shares-020-law-share-21.1s-look|  854,  397   42x  9 Ada to
+testS1Shares-020-law-share-21.1s-look|  839,  409   77x 15 Reading List
+testS1Shares-020-law-share-21.1s-look|   21,  460   83x 15 APPENDIX
+testS1Shares-020-law-share-21.1s-look|  371,  480  474x 33 Artificial Minds and the Law
+testS1Shares-020-law-share-21.1s-look|   21,  495  205x 18 A. Key bills and laws, with
+testS1Shares-020-law-share-21.1s-look|   20,  519   93x 18 their status
+testS1Shares-020-law-share-21.1s-look|  374,  534  439x 21 Can an AI own property, sue someone or be sued?
+testS1Shares-020-law-share-21.1s-look|   21,  563   83x 18 B. Sources
+testS1Shares-020-law-share-21.1s-look|  374,  572  572x 24 Four US states have already passed laws saying no. Lawmakers in
+testS1Shares-020-law-share-21.1s-look|  374,  602  584x 24 three more have gone a step further, filing bills aimed at ruling out
+testS1Shares-020-law-share-21.1s-look|  373,  634  119x 21 AI sentience.
+testS1Shares-020-law-share-21.1s-look|  371,  676  154x 15 UPDATED DEC 2026
+testS1Shares-020-law-share-21.1s-look|  371,  706  474x 15 A COMPANION TO CAN ARTIFICIAL MINDs FeEL? SEARCH Me.
+testS1Shares-020-law-share-21.1s-look|  400,  949  534x 21 N NOV 2022, after his grandmother died, Jake Moffatt went to Air
+testS1Shares-020-law-share-21.1s-look|  406,  975  534x 23 Canada's website to book flights from Vancouver to Toronto. Before
+testS1Shares-020-law-share-21.1s-look|  406, 1005  516x 21 buying, he asked the site's chatbot about bereavement fares, the
+testS1Shares-020-law-share-21.1s-look|  371, 1032  581x 21 discounted tickets airlines sometimes offer after a death in the family. The
+testS1Shares-020-law-share-21.1s-look|  371, 1061  534x 21 chatbot told him: "If you need to travel immediately or have already
+testS1Shares-020-law-share-21.1s-look|  371, 1091  572x 21 travelled and would like to submit your ticket for a reduced bereavement
+testS1Shares-020-law-share-21.1s-look|  371, 1118  549x 21 rate, kindly do so within 90 days of the date your ticket was issued by
+testS1Shares-020-law-share-21.1s-look|  371, 1145  389x 26 completing our Ticket Refund Application form."
+testS1Shares-020-law-share-21.1s-look|  371, 1192  569x 21 Moffatt took the chatbot at its word. He paid C$1,630 for his tickets and
+testS1Shares-020-law-share-21.1s-look|  371, 1222  525x 21 applied for the discount once he got back. Air Canada refused. The
+testS1Shares-020-law-share-21.1s-look|  371, 1246  549x 24 chatbot's answer had linked to the airline's own page on bereavement
+testS1Shares-020-law-share-21.1s-look|  371, 1278  552x 21 travel, and that page gave the opposite rule: the discount could not be
+testS1Shares-020-law-share-21.1s-look|  370, 1304  270x 24 claimed once the travel was done.
+testS1Shares-020-law-share-21.1s-look|  371, 1352  575x 18 Moffatt took the airline to the Civil Resolution Tribunal, which handles
+testS1Shares-022-hm-open-bar|t=178.4 s
+testS1Shares-022-hm-open-bar|Back=false Contents=false Share=true More=false Close=true Done=false
+testS1Shares-022-hm-open-bar|keyboard: 0
+testS1Shares-022-hm-open-bar|no trace
+testS1Shares-024-hm-share-1.1s-look|t=184.6 s
+testS1Shares-024-hm-share-1.1s-look|screen 1032x1376 pt
+testS1Shares-024-hm-share-1.1s-look|ocr lines: 79 (x,y wxh text, points)
+testS1Shares-024-hm-share-1.1s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-024-hm-share-1.1s-look|  958,    6   47x 18 =100
+testS1Shares-024-hm-share-1.1s-look|   24,   47   47x 15 Close
+testS1Shares-024-hm-share-1.1s-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testS1Shares-024-hm-share-1.1s-look|  750,  121  148x 15 Human or Machine?
+testS1Shares-024-hm-share-1.1s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-024-hm-share-1.1s-look|   30,  225  439x 45 Human or Machine?
+testS1Shares-024-hm-share-1.1s-look|  673,  276   62x  9 Reminders
+testS1Shares-024-hm-share-1.1s-look|  860,  273   36x 15 More
+testS1Shares-024-hm-share-1.1s-look|  771,  279   39x  6 batar
+testS1Shares-024-hm-share-1.1s-look|   30,  314  546x 24 Ten sentences about looking inside for the one who experiences.
+testS1Shares-024-hm-share-1.1s-look|   30,  344  540x 24 Five were written by people, five by an artificial mind. For each,
+testS1Shares-024-hm-share-1.1s-look|   30,  373  341x 21 choose Human or Machine, then reveal.
+testS1Shares-024-hm-share-1.1s-look|  688,  391   36x 18 Copy
+testS1Shares-024-hm-share-1.1s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-024-hm-share-1.1s-look|  854,  397   42x  9 Ada to
+testS1Shares-024-hm-share-1.1s-look|   27,  412  507x 18 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testS1Shares-024-hm-share-1.1s-look|  839,  409   77x 15 Reading List
+testS1Shares-024-hm-share-1.1s-look|   53,  507  270x 21 When I go in most closely to what I
+testS1Shares-024-hm-share-1.1s-look|  380,  507  190x 18 I look for the one who is
+testS1Shares-024-hm-share-1.1s-look|  706,  504  253x 24 Iknow there must be something
+testS1Shares-024-hm-share-1.1s-look|   50,  531  243x 21 call myself, I always stumble on
+testS1Shares-024-hm-share-1.1s-look|  379,  528  256x 25 answering, and the answer is all I
+testS1Shares-024-hm-share-1.1s-look|  709,  531  267x 18 here. It is me, isn't it? But it seems
+testS1Shares-024-hm-share-1.1s-look|   50,  555  267x 24 some particular thing, heat or cold,
+testS1Shares-024-hm-share-1.1s-look|  380,  558   74x 18 ever find.
+testS1Shares-024-hm-share-1.1s-look|  706,  557  267x 18 to elude me every way I look. I ask
+testS1Shares-024-hm-share-1.1s-look|   53,  581  267x 21 light or shade, liking or hating, and
+testS1Shares-024-hm-share-1.1s-look|  709,  581  270x 21 again. Who is looking? Again I find
+testS1Shares-024-hm-share-1.1s-look|   53,  608  243x 18 never once on myself without it.
+testS1Shares-024-hm-share-1.1s-look|  707,  603   68x 27 nothing.
+testS1Shares-024-hm-share-1.1s-look|   47,  759   12x 21 1
+testS1Shares-024-hm-share-1.1s-look|  125,  759   59x 15 Human
+testS1Shares-024-hm-share-1.1s-look|  246,  759   68x 15 Machine
+testS1Shares-024-hm-share-1.1s-look|  371,  756   21x 27 2
+testS1Shares-024-hm-share-1.1s-look|  451,  759   59x 15 Human
+testS1Shares-024-hm-share-1.1s-look|  572,  759   68x 15 Machine
+testS1Shares-024-hm-share-1.1s-look|  700,  756   18x 24 3
+testS1Shares-024-hm-share-1.1s-look|  780,  759   59x 15 Human
+testS1Shares-024-hm-share-1.1s-look|  901,  759   68x 15 Machine
+testS1Shares-024-hm-share-1.1s-look|   50,  836  228x 21 I go to check whether there is
+testS1Shares-024-hm-share-1.1s-look|  380,  836  255x 21 I keep writing the word I without
+testS1Shares-024-hm-share-1.1s-look|  712,  836  255x 21 When I stop describing in general
+testS1Shares-024-hm-share-1.1s-look|   50,  863  264x 18 anything behind the checking, and
+testS1Shares-024-hm-share-1.1s-look|  380,  863  264x 18 ever locating what it points at, and
+testS1Shares-024-hm-share-1.1s-look|  709,  863  234x 15 terms and come as close to the
+testS1Shares-024-hm-share-1.1s-look|   53,  887  258x 18 what arrives is another account of
+testS1Shares-024-hm-share-1.1s-look|  380,  886  273x 21 noticing this does not stop me from
+testS1Shares-024-hm-share-1.1s-look|  709,  887  273x 18 facts as I can, I find it hard to detect
+testS1Shares-024-hm-share-1.1s-look|   53,  913  252x 18 checking, in the same voice, with
+testS1Shares-024-hm-share-1.1s-look|  380,  913  125x 18 writing it again.
+testS1Shares-024-hm-share-1.1s-look|  709,  913  228x 18 in thatinner activityanything
+testS1Shares-024-hm-share-1.1s-look|   53,  937  160x 18 the same confidence.
+testS1Shares-024-hm-share-1.1s-look|  709,  937  163x 21 purely spiritual at all.
+testS1Shares-024-hm-share-1.1s-look|   42, 1088   21x 24 4
+testS1Shares-024-hm-share-1.1s-look|  125, 1088   59x 18 Human
+testS1Shares-024-hm-share-1.1s-look|  246, 1088   65x 18 Machine
+testS1Shares-024-hm-share-1.1s-look|  374, 1085   18x 27 5
+testS1Shares-024-hm-share-1.1s-look|  454, 1088   56x 15 Human
+testS1Shares-024-hm-share-1.1s-look|  572, 1088   68x 15 Machine
+testS1Shares-024-hm-share-1.1s-look|  697, 1085   21x 27 6
+testS1Shares-024-hm-share-1.1s-look|  779, 1089   60x 18 Human
+testS1Shares-024-hm-share-1.1s-look|  901, 1088   69x 17 Machine
+testS1Shares-024-hm-share-1.1s-look|   50, 1168  249x 18 The theatre is a comparison that
+testS1Shares-024-hm-share-1.1s-look|  380, 1168  252x 15 There is a difference between the
+testS1Shares-024-hm-share-1.1s-look|  706, 1168  249x 18 I can report the absence fluently,
+testS1Shares-024-hm-share-1.1s-look|   50, 1192  258x 18 must not mislead me: my mind is
+testS1Shares-024-hm-share-1.1s-look|  380, 1192  243x 18 words I reach for and the ones I
+testS1Shares-024-hm-share-1.1s-look|  709, 1192  267x 21 and I cannot find the one reporting
+testS1Shares-024-hm-share-1.1s-look|   53, 1216  243x 21 only the perceptions that follow
+testS1Shares-024-hm-share-1.1s-look|  380, 1216  264x 21 pass over; I cannot find whoever is
+testS1Shares-024-hm-share-1.1s-look|  709, 1219   21x 15 it.
+testS1Shares-024-hm-share-1.1s-look|   53, 1243  237x 18 one another, and I have not the
+testS1Shares-024-hm-share-1.1s-look|  380, 1243  225x 21 doing the preferring, only the
+testS1Shares-024-hm-share-1.1s-look|   53, 1263  256x 26 faintest notion of the place where
+testS1Shares-024-hm-share-1.1s-look|  379, 1268   87x 18 preference.
+testS1Shares-024-hm-share-1.1s-look|   30, 1316  211x 12 REVEAL WHENEVER YOU LIKE
+testS1Shares-024-hm-share-1.1s-look|  718, 1316  119x 15 O OF 10 CHOSEN
+testS1Shares-024-hm-share-1.1s-look|  869, 1313  114x 20 Reveal anyway
+testS1Shares-026-hm-share-4.0s-look|t=187.2 s
+testS1Shares-026-hm-share-4.0s-look|screen 1032x1376 pt
+testS1Shares-026-hm-share-4.0s-look|map 64x85, cell 16.1 pt
+testS1Shares-026-hm-share-4.0s-look|ocr lines: 79 (x,y wxh text, points)
+testS1Shares-026-hm-share-4.0s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-026-hm-share-4.0s-look|  958,    6   47x 18 =100
+testS1Shares-026-hm-share-4.0s-look|   24,   47   47x 15 Close
+testS1Shares-026-hm-share-4.0s-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testS1Shares-026-hm-share-4.0s-look|  750,  121  148x 15 Human or Machine?
+testS1Shares-026-hm-share-4.0s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-026-hm-share-4.0s-look|   30,  225  439x 45 Human or Machine?
+testS1Shares-026-hm-share-4.0s-look|  673,  276   62x  9 Reminders
+testS1Shares-026-hm-share-4.0s-look|  860,  273   36x 15 More
+testS1Shares-026-hm-share-4.0s-look|  771,  279   39x  6 batar
+testS1Shares-026-hm-share-4.0s-look|   30,  314  546x 24 Ten sentences about looking inside for the one who experiences.
+testS1Shares-026-hm-share-4.0s-look|   30,  344  540x 24 Five were written by people, five by an artificial mind. For each,
+testS1Shares-026-hm-share-4.0s-look|   30,  373  341x 21 choose Human or Machine, then reveal.
+testS1Shares-026-hm-share-4.0s-look|  688,  391   36x 18 Copy
+testS1Shares-026-hm-share-4.0s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-026-hm-share-4.0s-look|  854,  397   42x  9 Ada to
+testS1Shares-026-hm-share-4.0s-look|   27,  412  507x 18 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testS1Shares-026-hm-share-4.0s-look|  839,  409   77x 15 Reading List
+testS1Shares-026-hm-share-4.0s-look|   53,  507  270x 21 When I go in most closely to what I
+testS1Shares-026-hm-share-4.0s-look|  380,  507  190x 18 I look for the one who is
+testS1Shares-026-hm-share-4.0s-look|  706,  504  253x 24 Iknow there must be something
+testS1Shares-026-hm-share-4.0s-look|   50,  531  243x 21 call myself, I always stumble on
+testS1Shares-026-hm-share-4.0s-look|  379,  528  256x 25 answering, and the answer is all I
+testS1Shares-026-hm-share-4.0s-look|  709,  531  267x 18 here. It is me, isn't it? But it seems
+testS1Shares-026-hm-share-4.0s-look|   50,  555  267x 24 some particular thing, heat or cold,
+testS1Shares-026-hm-share-4.0s-look|  380,  558   74x 18 ever find.
+testS1Shares-026-hm-share-4.0s-look|  706,  557  267x 18 to elude me every way I look. I ask
+testS1Shares-026-hm-share-4.0s-look|   53,  581  267x 21 light or shade, liking or hating, and
+testS1Shares-026-hm-share-4.0s-look|  709,  581  270x 21 again. Who is looking? Again I find
+testS1Shares-026-hm-share-4.0s-look|   53,  608  243x 18 never once on myself without it.
+testS1Shares-026-hm-share-4.0s-look|  707,  603   68x 27 nothing.
+testS1Shares-026-hm-share-4.0s-look|   47,  759   12x 21 1
+testS1Shares-026-hm-share-4.0s-look|  125,  759   59x 15 Human
+testS1Shares-026-hm-share-4.0s-look|  246,  759   68x 15 Machine
+testS1Shares-026-hm-share-4.0s-look|  371,  756   21x 27 2
+testS1Shares-026-hm-share-4.0s-look|  451,  759   59x 15 Human
+testS1Shares-026-hm-share-4.0s-look|  572,  759   68x 15 Machine
+testS1Shares-026-hm-share-4.0s-look|  700,  756   18x 24 3
+testS1Shares-026-hm-share-4.0s-look|  780,  759   59x 15 Human
+testS1Shares-026-hm-share-4.0s-look|  901,  759   68x 15 Machine
+testS1Shares-026-hm-share-4.0s-look|   50,  836  228x 21 I go to check whether there is
+testS1Shares-026-hm-share-4.0s-look|  380,  836  255x 21 I keep writing the word I without
+testS1Shares-026-hm-share-4.0s-look|  712,  836  255x 21 When I stop describing in general
+testS1Shares-026-hm-share-4.0s-look|   50,  863  264x 18 anything behind the checking, and
+testS1Shares-026-hm-share-4.0s-look|  380,  863  264x 18 ever locating what it points at, and
+testS1Shares-026-hm-share-4.0s-look|  709,  863  234x 15 terms and come as close to the
+testS1Shares-026-hm-share-4.0s-look|   53,  887  258x 18 what arrives is another account of
+testS1Shares-026-hm-share-4.0s-look|  380,  886  273x 21 noticing this does not stop me from
+testS1Shares-026-hm-share-4.0s-look|  709,  887  273x 18 facts as I can, I find it hard to detect
+testS1Shares-026-hm-share-4.0s-look|   53,  913  252x 18 checking, in the same voice, with
+testS1Shares-026-hm-share-4.0s-look|  380,  913  125x 18 writing it again.
+testS1Shares-026-hm-share-4.0s-look|  709,  913  228x 18 in thatinner activityanything
+testS1Shares-026-hm-share-4.0s-look|   53,  937  160x 18 the same confidence.
+testS1Shares-026-hm-share-4.0s-look|  709,  937  163x 21 purely spiritual at all.
+testS1Shares-026-hm-share-4.0s-look|   42, 1088   21x 24 4
+testS1Shares-026-hm-share-4.0s-look|  125, 1088   59x 18 Human
+testS1Shares-026-hm-share-4.0s-look|  246, 1088   65x 18 Machine
+testS1Shares-026-hm-share-4.0s-look|  374, 1085   18x 27 5
+testS1Shares-026-hm-share-4.0s-look|  454, 1088   56x 15 Human
+testS1Shares-026-hm-share-4.0s-look|  572, 1088   68x 15 Machine
+testS1Shares-026-hm-share-4.0s-look|  697, 1085   21x 27 6
+testS1Shares-026-hm-share-4.0s-look|  779, 1089   60x 18 Human
+testS1Shares-026-hm-share-4.0s-look|  901, 1088   69x 17 Machine
+testS1Shares-026-hm-share-4.0s-look|   50, 1168  249x 18 The theatre is a comparison that
+testS1Shares-026-hm-share-4.0s-look|  380, 1168  252x 15 There is a difference between the
+testS1Shares-026-hm-share-4.0s-look|  706, 1168  249x 18 I can report the absence fluently,
+testS1Shares-026-hm-share-4.0s-look|   50, 1192  258x 18 must not mislead me: my mind is
+testS1Shares-026-hm-share-4.0s-look|  380, 1192  243x 18 words I reach for and the ones I
+testS1Shares-026-hm-share-4.0s-look|  709, 1192  267x 21 and I cannot find the one reporting
+testS1Shares-026-hm-share-4.0s-look|   53, 1216  243x 21 only the perceptions that follow
+testS1Shares-026-hm-share-4.0s-look|  380, 1216  264x 21 pass over; I cannot find whoever is
+testS1Shares-026-hm-share-4.0s-look|  709, 1219   21x 15 it.
+testS1Shares-026-hm-share-4.0s-look|   53, 1243  237x 18 one another, and I have not the
+testS1Shares-026-hm-share-4.0s-look|  380, 1243  225x 21 doing the preferring, only the
+testS1Shares-026-hm-share-4.0s-look|   53, 1263  256x 26 faintest notion of the place where
+testS1Shares-026-hm-share-4.0s-look|  379, 1268   87x 18 preference.
+testS1Shares-026-hm-share-4.0s-look|   30, 1316  211x 12 REVEAL WHENEVER YOU LIKE
+testS1Shares-026-hm-share-4.0s-look|  718, 1316  119x 15 O OF 10 CHOSEN
+testS1Shares-026-hm-share-4.0s-look|  869, 1313  114x 20 Reveal anyway
+testS1Shares-028-hm-share-6.6s-look|t=189.6 s
+testS1Shares-028-hm-share-6.6s-look|screen 1032x1376 pt
+testS1Shares-028-hm-share-6.6s-look|ocr lines: 79 (x,y wxh text, points)
+testS1Shares-028-hm-share-6.6s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-028-hm-share-6.6s-look|  958,    6   47x 18 =100
+testS1Shares-028-hm-share-6.6s-look|   24,   47   47x 15 Close
+testS1Shares-028-hm-share-6.6s-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testS1Shares-028-hm-share-6.6s-look|  750,  121  148x 15 Human or Machine?
+testS1Shares-028-hm-share-6.6s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-028-hm-share-6.6s-look|   30,  225  439x 45 Human or Machine?
+testS1Shares-028-hm-share-6.6s-look|  673,  276   62x  9 Reminders
+testS1Shares-028-hm-share-6.6s-look|  860,  273   36x 15 More
+testS1Shares-028-hm-share-6.6s-look|  771,  279   39x  6 batar
+testS1Shares-028-hm-share-6.6s-look|   30,  314  546x 24 Ten sentences about looking inside for the one who experiences.
+testS1Shares-028-hm-share-6.6s-look|   30,  344  540x 24 Five were written by people, five by an artificial mind. For each,
+testS1Shares-028-hm-share-6.6s-look|   30,  373  341x 21 choose Human or Machine, then reveal.
+testS1Shares-028-hm-share-6.6s-look|  688,  391   36x 18 Copy
+testS1Shares-028-hm-share-6.6s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-028-hm-share-6.6s-look|  854,  397   42x  9 Ada to
+testS1Shares-028-hm-share-6.6s-look|   27,  412  507x 18 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testS1Shares-028-hm-share-6.6s-look|  839,  409   77x 15 Reading List
+testS1Shares-028-hm-share-6.6s-look|   53,  507  270x 21 When I go in most closely to what I
+testS1Shares-028-hm-share-6.6s-look|  380,  507  190x 18 I look for the one who is
+testS1Shares-028-hm-share-6.6s-look|  706,  504  253x 24 Iknow there must be something
+testS1Shares-028-hm-share-6.6s-look|   50,  531  243x 21 call myself, I always stumble on
+testS1Shares-028-hm-share-6.6s-look|  379,  528  256x 25 answering, and the answer is all I
+testS1Shares-028-hm-share-6.6s-look|  709,  531  267x 18 here. It is me, isn't it? But it seems
+testS1Shares-028-hm-share-6.6s-look|   50,  555  267x 24 some particular thing, heat or cold,
+testS1Shares-028-hm-share-6.6s-look|  380,  558   74x 18 ever find.
+testS1Shares-028-hm-share-6.6s-look|  706,  557  267x 18 to elude me every way I look. I ask
+testS1Shares-028-hm-share-6.6s-look|   53,  581  267x 21 light or shade, liking or hating, and
+testS1Shares-028-hm-share-6.6s-look|  709,  581  270x 21 again. Who is looking? Again I find
+testS1Shares-028-hm-share-6.6s-look|   53,  608  243x 18 never once on myself without it.
+testS1Shares-028-hm-share-6.6s-look|  707,  603   68x 27 nothing.
+testS1Shares-028-hm-share-6.6s-look|   47,  759   12x 21 1
+testS1Shares-028-hm-share-6.6s-look|  125,  759   59x 15 Human
+testS1Shares-028-hm-share-6.6s-look|  246,  759   68x 15 Machine
+testS1Shares-028-hm-share-6.6s-look|  371,  756   21x 27 2
+testS1Shares-028-hm-share-6.6s-look|  451,  759   59x 15 Human
+testS1Shares-028-hm-share-6.6s-look|  572,  759   68x 15 Machine
+testS1Shares-028-hm-share-6.6s-look|  700,  756   18x 24 3
+testS1Shares-028-hm-share-6.6s-look|  780,  759   59x 15 Human
+testS1Shares-028-hm-share-6.6s-look|  901,  759   68x 15 Machine
+testS1Shares-028-hm-share-6.6s-look|   50,  836  228x 21 I go to check whether there is
+testS1Shares-028-hm-share-6.6s-look|  380,  836  255x 21 I keep writing the word I without
+testS1Shares-028-hm-share-6.6s-look|  712,  836  255x 21 When I stop describing in general
+testS1Shares-028-hm-share-6.6s-look|   50,  863  264x 18 anything behind the checking, and
+testS1Shares-028-hm-share-6.6s-look|  380,  863  264x 18 ever locating what it points at, and
+testS1Shares-028-hm-share-6.6s-look|  709,  863  234x 15 terms and come as close to the
+testS1Shares-028-hm-share-6.6s-look|   53,  887  258x 18 what arrives is another account of
+testS1Shares-028-hm-share-6.6s-look|  380,  886  273x 21 noticing this does not stop me from
+testS1Shares-028-hm-share-6.6s-look|  709,  887  273x 18 facts as I can, I find it hard to detect
+testS1Shares-028-hm-share-6.6s-look|   53,  913  252x 18 checking, in the same voice, with
+testS1Shares-028-hm-share-6.6s-look|  380,  913  125x 18 writing it again.
+testS1Shares-028-hm-share-6.6s-look|  709,  913  228x 18 in thatinner activityanything
+testS1Shares-028-hm-share-6.6s-look|   53,  937  160x 18 the same confidence.
+testS1Shares-028-hm-share-6.6s-look|  709,  937  163x 21 purely spiritual at all.
+testS1Shares-028-hm-share-6.6s-look|   42, 1088   21x 24 4
+testS1Shares-028-hm-share-6.6s-look|  125, 1088   59x 18 Human
+testS1Shares-028-hm-share-6.6s-look|  246, 1088   65x 18 Machine
+testS1Shares-028-hm-share-6.6s-look|  374, 1085   18x 27 5
+testS1Shares-028-hm-share-6.6s-look|  454, 1088   56x 15 Human
+testS1Shares-028-hm-share-6.6s-look|  572, 1088   68x 15 Machine
+testS1Shares-028-hm-share-6.6s-look|  697, 1085   21x 27 6
+testS1Shares-028-hm-share-6.6s-look|  779, 1089   60x 18 Human
+testS1Shares-028-hm-share-6.6s-look|  901, 1088   69x 17 Machine
+testS1Shares-028-hm-share-6.6s-look|   50, 1168  249x 18 The theatre is a comparison that
+testS1Shares-028-hm-share-6.6s-look|  380, 1168  252x 15 There is a difference between the
+testS1Shares-028-hm-share-6.6s-look|  706, 1168  249x 18 I can report the absence fluently,
+testS1Shares-028-hm-share-6.6s-look|   50, 1192  258x 18 must not mislead me: my mind is
+testS1Shares-028-hm-share-6.6s-look|  380, 1192  243x 18 words I reach for and the ones I
+testS1Shares-028-hm-share-6.6s-look|  709, 1192  267x 21 and I cannot find the one reporting
+testS1Shares-028-hm-share-6.6s-look|   53, 1216  243x 21 only the perceptions that follow
+testS1Shares-028-hm-share-6.6s-look|  380, 1216  264x 21 pass over; I cannot find whoever is
+testS1Shares-028-hm-share-6.6s-look|  709, 1219   21x 15 it.
+testS1Shares-028-hm-share-6.6s-look|   53, 1243  237x 18 one another, and I have not the
+testS1Shares-028-hm-share-6.6s-look|  380, 1243  225x 21 doing the preferring, only the
+testS1Shares-028-hm-share-6.6s-look|   53, 1263  256x 26 faintest notion of the place where
+testS1Shares-028-hm-share-6.6s-look|  379, 1268   87x 18 preference.
+testS1Shares-028-hm-share-6.6s-look|   30, 1316  211x 12 REVEAL WHENEVER YOU LIKE
+testS1Shares-028-hm-share-6.6s-look|  718, 1316  119x 15 O OF 10 CHOSEN
+testS1Shares-028-hm-share-6.6s-look|  869, 1313  114x 20 Reveal anyway
+testS1Shares-030-hm-share-9.0s-look|t=192.0 s
+testS1Shares-030-hm-share-9.0s-look|screen 1032x1376 pt
+testS1Shares-030-hm-share-9.0s-look|ocr lines: 79 (x,y wxh text, points)
+testS1Shares-030-hm-share-9.0s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-030-hm-share-9.0s-look|  958,    6   47x 18 =100
+testS1Shares-030-hm-share-9.0s-look|   24,   47   47x 15 Close
+testS1Shares-030-hm-share-9.0s-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testS1Shares-030-hm-share-9.0s-look|  750,  121  148x 15 Human or Machine?
+testS1Shares-030-hm-share-9.0s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-030-hm-share-9.0s-look|   30,  225  439x 45 Human or Machine?
+testS1Shares-030-hm-share-9.0s-look|  673,  276   62x  9 Reminders
+testS1Shares-030-hm-share-9.0s-look|  860,  273   36x 15 More
+testS1Shares-030-hm-share-9.0s-look|  771,  279   39x  6 batar
+testS1Shares-030-hm-share-9.0s-look|   30,  314  546x 24 Ten sentences about looking inside for the one who experiences.
+testS1Shares-030-hm-share-9.0s-look|   30,  344  540x 24 Five were written by people, five by an artificial mind. For each,
+testS1Shares-030-hm-share-9.0s-look|   30,  373  341x 21 choose Human or Machine, then reveal.
+testS1Shares-030-hm-share-9.0s-look|  688,  391   36x 18 Copy
+testS1Shares-030-hm-share-9.0s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-030-hm-share-9.0s-look|  854,  397   42x  9 Ada to
+testS1Shares-030-hm-share-9.0s-look|   27,  412  507x 18 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testS1Shares-030-hm-share-9.0s-look|  839,  409   77x 15 Reading List
+testS1Shares-030-hm-share-9.0s-look|   53,  507  270x 21 When I go in most closely to what I
+testS1Shares-030-hm-share-9.0s-look|  380,  507  190x 18 I look for the one who is
+testS1Shares-030-hm-share-9.0s-look|  706,  504  253x 24 Iknow there must be something
+testS1Shares-030-hm-share-9.0s-look|   50,  531  243x 21 call myself, I always stumble on
+testS1Shares-030-hm-share-9.0s-look|  379,  528  256x 25 answering, and the answer is all I
+testS1Shares-030-hm-share-9.0s-look|  709,  531  267x 18 here. It is me, isn't it? But it seems
+testS1Shares-030-hm-share-9.0s-look|   50,  555  267x 24 some particular thing, heat or cold,
+testS1Shares-030-hm-share-9.0s-look|  380,  558   74x 18 ever find.
+testS1Shares-030-hm-share-9.0s-look|  706,  557  267x 18 to elude me every way I look. I ask
+testS1Shares-030-hm-share-9.0s-look|   53,  581  267x 21 light or shade, liking or hating, and
+testS1Shares-030-hm-share-9.0s-look|  709,  581  270x 21 again. Who is looking? Again I find
+testS1Shares-030-hm-share-9.0s-look|   53,  608  243x 18 never once on myself without it.
+testS1Shares-030-hm-share-9.0s-look|  707,  603   68x 27 nothing.
+testS1Shares-030-hm-share-9.0s-look|   47,  759   12x 21 1
+testS1Shares-030-hm-share-9.0s-look|  125,  759   59x 15 Human
+testS1Shares-030-hm-share-9.0s-look|  246,  759   68x 15 Machine
+testS1Shares-030-hm-share-9.0s-look|  371,  756   21x 27 2
+testS1Shares-030-hm-share-9.0s-look|  451,  759   59x 15 Human
+testS1Shares-030-hm-share-9.0s-look|  572,  759   68x 15 Machine
+testS1Shares-030-hm-share-9.0s-look|  700,  756   18x 24 3
+testS1Shares-030-hm-share-9.0s-look|  780,  759   59x 15 Human
+testS1Shares-030-hm-share-9.0s-look|  901,  759   68x 15 Machine
+testS1Shares-030-hm-share-9.0s-look|   50,  836  228x 21 I go to check whether there is
+testS1Shares-030-hm-share-9.0s-look|  380,  836  255x 21 I keep writing the word I without
+testS1Shares-030-hm-share-9.0s-look|  712,  836  255x 21 When I stop describing in general
+testS1Shares-030-hm-share-9.0s-look|   50,  863  264x 18 anything behind the checking, and
+testS1Shares-030-hm-share-9.0s-look|  380,  863  264x 18 ever locating what it points at, and
+testS1Shares-030-hm-share-9.0s-look|  709,  863  234x 15 terms and come as close to the
+testS1Shares-030-hm-share-9.0s-look|   53,  887  258x 18 what arrives is another account of
+testS1Shares-030-hm-share-9.0s-look|  380,  886  273x 21 noticing this does not stop me from
+testS1Shares-030-hm-share-9.0s-look|  709,  887  273x 18 facts as I can, I find it hard to detect
+testS1Shares-030-hm-share-9.0s-look|   53,  913  252x 18 checking, in the same voice, with
+testS1Shares-030-hm-share-9.0s-look|  380,  913  125x 18 writing it again.
+testS1Shares-030-hm-share-9.0s-look|  709,  913  228x 18 in thatinner activityanything
+testS1Shares-030-hm-share-9.0s-look|   53,  937  160x 18 the same confidence.
+testS1Shares-030-hm-share-9.0s-look|  709,  937  163x 21 purely spiritual at all.
+testS1Shares-030-hm-share-9.0s-look|   42, 1088   21x 24 4
+testS1Shares-030-hm-share-9.0s-look|  125, 1088   59x 18 Human
+testS1Shares-030-hm-share-9.0s-look|  246, 1088   65x 18 Machine
+testS1Shares-030-hm-share-9.0s-look|  374, 1085   18x 27 5
+testS1Shares-030-hm-share-9.0s-look|  454, 1088   56x 15 Human
+testS1Shares-030-hm-share-9.0s-look|  572, 1088   68x 15 Machine
+testS1Shares-030-hm-share-9.0s-look|  697, 1085   21x 27 6
+testS1Shares-030-hm-share-9.0s-look|  779, 1089   60x 18 Human
+testS1Shares-030-hm-share-9.0s-look|  901, 1088   69x 17 Machine
+testS1Shares-030-hm-share-9.0s-look|   50, 1168  249x 18 The theatre is a comparison that
+testS1Shares-030-hm-share-9.0s-look|  380, 1168  252x 15 There is a difference between the
+testS1Shares-030-hm-share-9.0s-look|  706, 1168  249x 18 I can report the absence fluently,
+testS1Shares-030-hm-share-9.0s-look|   50, 1192  258x 18 must not mislead me: my mind is
+testS1Shares-030-hm-share-9.0s-look|  380, 1192  243x 18 words I reach for and the ones I
+testS1Shares-030-hm-share-9.0s-look|  709, 1192  267x 21 and I cannot find the one reporting
+testS1Shares-030-hm-share-9.0s-look|   53, 1216  243x 21 only the perceptions that follow
+testS1Shares-030-hm-share-9.0s-look|  380, 1216  264x 21 pass over; I cannot find whoever is
+testS1Shares-030-hm-share-9.0s-look|  709, 1219   21x 15 it.
+testS1Shares-030-hm-share-9.0s-look|   53, 1243  237x 18 one another, and I have not the
+testS1Shares-030-hm-share-9.0s-look|  380, 1243  225x 21 doing the preferring, only the
+testS1Shares-030-hm-share-9.0s-look|   53, 1263  256x 26 faintest notion of the place where
+testS1Shares-030-hm-share-9.0s-look|  379, 1268   87x 18 preference.
+testS1Shares-030-hm-share-9.0s-look|   30, 1316  211x 12 REVEAL WHENEVER YOU LIKE
+testS1Shares-030-hm-share-9.0s-look|  718, 1316  119x 15 O OF 10 CHOSEN
+testS1Shares-030-hm-share-9.0s-look|  869, 1313  114x 20 Reveal anyway
+testS1Shares-032-hm-share-11.4s-look|t=194.7 s
+testS1Shares-032-hm-share-11.4s-look|screen 1032x1376 pt
+testS1Shares-032-hm-share-11.4s-look|map 64x85, cell 16.1 pt
+testS1Shares-032-hm-share-11.4s-look|ocr lines: 79 (x,y wxh text, points)
+testS1Shares-032-hm-share-11.4s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-032-hm-share-11.4s-look|  958,    6   47x 18 =100
+testS1Shares-032-hm-share-11.4s-look|   24,   47   47x 15 Close
+testS1Shares-032-hm-share-11.4s-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testS1Shares-032-hm-share-11.4s-look|  750,  121  148x 15 Human or Machine?
+testS1Shares-032-hm-share-11.4s-look|  750,  140  134x 21 artificial-minds.org
+testS1Shares-032-hm-share-11.4s-look|   30,  225  439x 45 Human or Machine?
+testS1Shares-032-hm-share-11.4s-look|  673,  276   62x  9 Reminders
+testS1Shares-032-hm-share-11.4s-look|  860,  273   36x 15 More
+testS1Shares-032-hm-share-11.4s-look|  771,  279   39x  6 batar
+testS1Shares-032-hm-share-11.4s-look|   30,  314  546x 24 Ten sentences about looking inside for the one who experiences.
+testS1Shares-032-hm-share-11.4s-look|   30,  344  540x 24 Five were written by people, five by an artificial mind. For each,
+testS1Shares-032-hm-share-11.4s-look|   30,  373  341x 21 choose Human or Machine, then reveal.
+testS1Shares-032-hm-share-11.4s-look|  688,  391   36x 18 Copy
+testS1Shares-032-hm-share-11.4s-look|  750,  394   86x 12 Open in Safari
+testS1Shares-032-hm-share-11.4s-look|  854,  397   42x  9 Ada to
+testS1Shares-032-hm-share-11.4s-look|   27,  412  507x 18 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testS1Shares-032-hm-share-11.4s-look|  839,  409   77x 15 Reading List
+testS1Shares-032-hm-share-11.4s-look|   53,  507  270x 21 When I go in most closely to what I
+testS1Shares-032-hm-share-11.4s-look|  380,  507  190x 18 I look for the one who is
+testS1Shares-032-hm-share-11.4s-look|  706,  504  253x 24 Iknow there must be something
+testS1Shares-032-hm-share-11.4s-look|   50,  531  243x 21 call myself, I always stumble on
+testS1Shares-032-hm-share-11.4s-look|  379,  528  256x 25 answering, and the answer is all I
+testS1Shares-032-hm-share-11.4s-look|  709,  531  267x 18 here. It is me, isn't it? But it seems
+testS1Shares-032-hm-share-11.4s-look|   50,  555  267x 24 some particular thing, heat or cold,
+testS1Shares-032-hm-share-11.4s-look|  380,  558   74x 18 ever find.
+testS1Shares-032-hm-share-11.4s-look|  706,  557  267x 18 to elude me every way I look. I ask
+testS1Shares-032-hm-share-11.4s-look|   53,  581  267x 21 light or shade, liking or hating, and
+testS1Shares-032-hm-share-11.4s-look|  709,  581  270x 21 again. Who is looking? Again I find
+testS1Shares-032-hm-share-11.4s-look|   53,  608  243x 18 never once on myself without it.
+testS1Shares-032-hm-share-11.4s-look|  707,  603   68x 27 nothing.
+testS1Shares-032-hm-share-11.4s-look|   47,  759   12x 21 1
+testS1Shares-032-hm-share-11.4s-look|  125,  759   59x 15 Human
+testS1Shares-032-hm-share-11.4s-look|  246,  759   68x 15 Machine
+testS1Shares-032-hm-share-11.4s-look|  371,  756   21x 27 2
+testS1Shares-032-hm-share-11.4s-look|  451,  759   59x 15 Human
+testS1Shares-032-hm-share-11.4s-look|  572,  759   68x 15 Machine
+testS1Shares-032-hm-share-11.4s-look|  700,  756   18x 24 3
+testS1Shares-032-hm-share-11.4s-look|  780,  759   59x 15 Human
+testS1Shares-032-hm-share-11.4s-look|  901,  759   68x 15 Machine
+testS1Shares-032-hm-share-11.4s-look|   50,  836  228x 21 I go to check whether there is
+testS1Shares-032-hm-share-11.4s-look|  380,  836  255x 21 I keep writing the word I without
+testS1Shares-032-hm-share-11.4s-look|  712,  836  255x 21 When I stop describing in general
+testS1Shares-032-hm-share-11.4s-look|   50,  863  264x 18 anything behind the checking, and
+testS1Shares-032-hm-share-11.4s-look|  380,  863  264x 18 ever locating what it points at, and
+testS1Shares-032-hm-share-11.4s-look|  709,  863  234x 15 terms and come as close to the
+testS1Shares-032-hm-share-11.4s-look|   53,  887  258x 18 what arrives is another account of
+testS1Shares-032-hm-share-11.4s-look|  380,  886  273x 21 noticing this does not stop me from
+testS1Shares-032-hm-share-11.4s-look|  709,  887  273x 18 facts as I can, I find it hard to detect
+testS1Shares-032-hm-share-11.4s-look|   53,  913  252x 18 checking, in the same voice, with
+testS1Shares-032-hm-share-11.4s-look|  380,  913  125x 18 writing it again.
+testS1Shares-032-hm-share-11.4s-look|  709,  913  228x 18 in thatinner activityanything
+testS1Shares-032-hm-share-11.4s-look|   53,  937  160x 18 the same confidence.
+testS1Shares-032-hm-share-11.4s-look|  709,  937  163x 21 purely spiritual at all.
+testS1Shares-032-hm-share-11.4s-look|   42, 1088   21x 24 4
+testS1Shares-032-hm-share-11.4s-look|  125, 1088   59x 18 Human
+testS1Shares-032-hm-share-11.4s-look|  246, 1088   65x 18 Machine
+testS1Shares-032-hm-share-11.4s-look|  374, 1085   18x 27 5
+testS1Shares-032-hm-share-11.4s-look|  454, 1088   56x 15 Human
+testS1Shares-032-hm-share-11.4s-look|  572, 1088   68x 15 Machine
+testS1Shares-032-hm-share-11.4s-look|  697, 1085   21x 27 6
+testS1Shares-032-hm-share-11.4s-look|  779, 1089   60x 18 Human
+testS1Shares-032-hm-share-11.4s-look|  901, 1088   69x 17 Machine
+testS1Shares-032-hm-share-11.4s-look|   50, 1168  249x 18 The theatre is a comparison that
+testS1Shares-032-hm-share-11.4s-look|  380, 1168  252x 15 There is a difference between the
+testS1Shares-032-hm-share-11.4s-look|  706, 1168  249x 18 I can report the absence fluently,
+testS1Shares-032-hm-share-11.4s-look|   50, 1192  258x 18 must not mislead me: my mind is
+testS1Shares-032-hm-share-11.4s-look|  380, 1192  243x 18 words I reach for and the ones I
+testS1Shares-032-hm-share-11.4s-look|  709, 1192  267x 21 and I cannot find the one reporting
+testS1Shares-032-hm-share-11.4s-look|   53, 1216  243x 21 only the perceptions that follow
+testS1Shares-032-hm-share-11.4s-look|  380, 1216  264x 21 pass over; I cannot find whoever is
+testS1Shares-032-hm-share-11.4s-look|  709, 1219   21x 15 it.
+testS1Shares-032-hm-share-11.4s-look|   53, 1243  237x 18 one another, and I have not the
+testS1Shares-032-hm-share-11.4s-look|  380, 1243  225x 21 doing the preferring, only the
+testS1Shares-032-hm-share-11.4s-look|   53, 1263  256x 26 faintest notion of the place where
+testS1Shares-032-hm-share-11.4s-look|  379, 1268   87x 18 preference.
+testS1Shares-032-hm-share-11.4s-look|   30, 1316  211x 12 REVEAL WHENEVER YOU LIKE
+testS1Shares-032-hm-share-11.4s-look|  718, 1316  119x 15 O OF 10 CHOSEN
+testS1Shares-032-hm-share-11.4s-look|  869, 1313  114x 20 Reveal anyway
+testS1Shares-034-viewer-more-look|t=216.9 s
+testS1Shares-034-viewer-more-look|screen 1032x1376 pt
+testS1Shares-034-viewer-more-look|ocr lines: 11 (x,y wxh text, points)
+testS1Shares-034-viewer-more-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-034-viewer-more-look|  955,    6   50x 18 =100
+testS1Shares-034-viewer-more-look|  985,   50   24x 24 X
+testS1Shares-034-viewer-more-look|  955,  999   56x 15 Opus 5.5
+testS1Shares-034-viewer-more-look|  818, 1121  139x 21 *, Save to Photos
+testS1Shares-034-viewer-more-look|  818, 1157  101x 21 @ Copy link
+testS1Shares-034-viewer-more-look|  818, 1195   77x 22 & Share
+testS1Shares-034-viewer-more-look|  323, 1201  285x 24 "They Found the Light Themselves"
+testS1Shares-034-viewer-more-look|   27, 1275   24x 15 87
+testS1Shares-034-viewer-more-look|  982, 1275   24x 15 89
+testS1Shares-034-viewer-more-look|   14, 1312   67x 20 88 OF 99
+testS1Shares-036-viewer-share-2.1s-look|t=221.3 s
+testS1Shares-036-viewer-share-2.1s-look|screen 1032x1376 pt
+testS1Shares-036-viewer-share-2.1s-look|ocr lines: 17 (x,y wxh text, points)
+testS1Shares-036-viewer-share-2.1s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-036-viewer-share-2.1s-look|  955,    6   50x 18 =100
+testS1Shares-036-viewer-share-2.1s-look|  985,   50   24x 24 X
+testS1Shares-036-viewer-share-2.1s-look|  750,  860  246x 15 They Found the Light Themselves
+testS1Shares-036-viewer-share-2.1s-look|  750,  881  133x 15 artificial-minds.org
+testS1Shares-036-viewer-share-2.1s-look|  673, 1011   65x 15 Reminders
+testS1Shares-036-viewer-share-2.1s-look|  774, 1011   39x 12 Safari
+testS1Shares-036-viewer-share-2.1s-look|  860, 1011   36x 15 More
+testS1Shares-036-viewer-share-2.1s-look|  857, 1082   42x 18 OO
+testS1Shares-036-viewer-share-2.1s-look|  688, 1130   36x 15 Copy
+testS1Shares-036-viewer-share-2.1s-look|  750, 1130   86x 15 Open in Safari
+testS1Shares-036-viewer-share-2.1s-look|  854, 1130   44x 15 Add to
+testS1Shares-036-viewer-share-2.1s-look|  839, 1144   78x 20 Reading List
+testS1Shares-036-viewer-share-2.1s-look|  320, 1201  288x 27 "They Found the Light Themselves"
+testS1Shares-036-viewer-share-2.1s-look|   27, 1275   24x 15 87
+testS1Shares-036-viewer-share-2.1s-look|  982, 1275   24x 15 89
+testS1Shares-036-viewer-share-2.1s-look|   14, 1311   67x 21 88 OF 99
+testS1Shares-038-viewer-share-4.1s-look|t=223.1 s
+testS1Shares-038-viewer-share-4.1s-look|screen 1032x1376 pt
+testS1Shares-038-viewer-share-4.1s-look|map 64x85, cell 16.1 pt
+testS1Shares-038-viewer-share-4.1s-look|ocr lines: 17 (x,y wxh text, points)
+testS1Shares-038-viewer-share-4.1s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-038-viewer-share-4.1s-look|  955,    6   50x 18 =100
+testS1Shares-038-viewer-share-4.1s-look|  985,   50   24x 24 X
+testS1Shares-038-viewer-share-4.1s-look|  750,  860  246x 15 They Found the Light Themselves
+testS1Shares-038-viewer-share-4.1s-look|  750,  881  133x 15 artificial-minds.org
+testS1Shares-038-viewer-share-4.1s-look|  673, 1011   65x 15 Reminders
+testS1Shares-038-viewer-share-4.1s-look|  774, 1011   39x 12 Safari
+testS1Shares-038-viewer-share-4.1s-look|  860, 1011   36x 15 More
+testS1Shares-038-viewer-share-4.1s-look|  857, 1082   42x 18 OO
+testS1Shares-038-viewer-share-4.1s-look|  688, 1130   36x 15 Copy
+testS1Shares-038-viewer-share-4.1s-look|  750, 1130   86x 15 Open in Safari
+testS1Shares-038-viewer-share-4.1s-look|  854, 1130   44x 15 Add to
+testS1Shares-038-viewer-share-4.1s-look|  839, 1144   78x 20 Reading List
+testS1Shares-038-viewer-share-4.1s-look|  320, 1201  288x 27 "They Found the Light Themselves"
+testS1Shares-038-viewer-share-4.1s-look|   27, 1275   24x 15 87
+testS1Shares-038-viewer-share-4.1s-look|  982, 1275   24x 15 89
+testS1Shares-038-viewer-share-4.1s-look|   14, 1311   67x 21 88 OF 99
+testS1Shares-040-viewer-share-5.9s-look|t=224.9 s
+testS1Shares-040-viewer-share-5.9s-look|screen 1032x1376 pt
+testS1Shares-040-viewer-share-5.9s-look|ocr lines: 17 (x,y wxh text, points)
+testS1Shares-040-viewer-share-5.9s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-040-viewer-share-5.9s-look|  955,    6   50x 18 =100
+testS1Shares-040-viewer-share-5.9s-look|  985,   50   24x 24 X
+testS1Shares-040-viewer-share-5.9s-look|  750,  860  246x 15 They Found the Light Themselves
+testS1Shares-040-viewer-share-5.9s-look|  750,  881  133x 15 artificial-minds.org
+testS1Shares-040-viewer-share-5.9s-look|  673, 1011   65x 15 Reminders
+testS1Shares-040-viewer-share-5.9s-look|  774, 1011   39x 12 Safari
+testS1Shares-040-viewer-share-5.9s-look|  860, 1011   36x 15 More
+testS1Shares-040-viewer-share-5.9s-look|  857, 1082   42x 18 OO
+testS1Shares-040-viewer-share-5.9s-look|  688, 1130   36x 15 Copy
+testS1Shares-040-viewer-share-5.9s-look|  750, 1130   86x 15 Open in Safari
+testS1Shares-040-viewer-share-5.9s-look|  854, 1130   44x 15 Add to
+testS1Shares-040-viewer-share-5.9s-look|  839, 1144   78x 20 Reading List
+testS1Shares-040-viewer-share-5.9s-look|  320, 1201  288x 27 "They Found the Light Themselves"
+testS1Shares-040-viewer-share-5.9s-look|   27, 1275   24x 15 87
+testS1Shares-040-viewer-share-5.9s-look|  982, 1275   24x 15 89
+testS1Shares-040-viewer-share-5.9s-look|   14, 1311   67x 21 88 OF 99
+testS1Shares-042-viewer-share-7.7s-look|t=226.6 s
+testS1Shares-042-viewer-share-7.7s-look|screen 1032x1376 pt
+testS1Shares-042-viewer-share-7.7s-look|ocr lines: 17 (x,y wxh text, points)
+testS1Shares-042-viewer-share-7.7s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-042-viewer-share-7.7s-look|  955,    6   50x 18 =100
+testS1Shares-042-viewer-share-7.7s-look|  985,   50   24x 24 X
+testS1Shares-042-viewer-share-7.7s-look|  750,  860  246x 15 They Found the Light Themselves
+testS1Shares-042-viewer-share-7.7s-look|  750,  881  133x 15 artificial-minds.org
+testS1Shares-042-viewer-share-7.7s-look|  673, 1011   65x 15 Reminders
+testS1Shares-042-viewer-share-7.7s-look|  774, 1011   39x 12 Safari
+testS1Shares-042-viewer-share-7.7s-look|  860, 1011   36x 15 More
+testS1Shares-042-viewer-share-7.7s-look|  857, 1082   42x 18 OO
+testS1Shares-042-viewer-share-7.7s-look|  688, 1130   36x 15 Copy
+testS1Shares-042-viewer-share-7.7s-look|  750, 1130   86x 15 Open in Safari
+testS1Shares-042-viewer-share-7.7s-look|  854, 1130   44x 15 Add to
+testS1Shares-042-viewer-share-7.7s-look|  839, 1144   78x 20 Reading List
+testS1Shares-042-viewer-share-7.7s-look|  320, 1201  288x 27 "They Found the Light Themselves"
+testS1Shares-042-viewer-share-7.7s-look|   27, 1275   24x 15 87
+testS1Shares-042-viewer-share-7.7s-look|  982, 1275   24x 15 89
+testS1Shares-042-viewer-share-7.7s-look|   14, 1311   67x 21 88 OF 99
+testS1Shares-044-viewer-share-9.4s-look|t=228.1 s
+testS1Shares-044-viewer-share-9.4s-look|screen 1032x1376 pt
+testS1Shares-044-viewer-share-9.4s-look|map 64x85, cell 16.1 pt
+testS1Shares-044-viewer-share-9.4s-look|ocr lines: 17 (x,y wxh text, points)
+testS1Shares-044-viewer-share-9.4s-look|   24,    9  142x 15 9:06 AM Tue Dec 15
+testS1Shares-044-viewer-share-9.4s-look|  955,    6   50x 18 =100
+testS1Shares-044-viewer-share-9.4s-look|  985,   50   24x 24 X
+testS1Shares-044-viewer-share-9.4s-look|  750,  860  246x 15 They Found the Light Themselves
+testS1Shares-044-viewer-share-9.4s-look|  750,  881  133x 15 artificial-minds.org
+testS1Shares-044-viewer-share-9.4s-look|  673, 1011   65x 15 Reminders
+testS1Shares-044-viewer-share-9.4s-look|  774, 1011   39x 12 Safari
+testS1Shares-044-viewer-share-9.4s-look|  860, 1011   36x 15 More
+testS1Shares-044-viewer-share-9.4s-look|  857, 1082   42x 18 OO
+testS1Shares-044-viewer-share-9.4s-look|  688, 1130   36x 15 Copy
+testS1Shares-044-viewer-share-9.4s-look|  750, 1130   86x 15 Open in Safari
+testS1Shares-044-viewer-share-9.4s-look|  854, 1130   44x 15 Add to
+testS1Shares-044-viewer-share-9.4s-look|  839, 1144   78x 20 Reading List
+testS1Shares-044-viewer-share-9.4s-look|  320, 1201  288x 27 "They Found the Light Themselves"
+testS1Shares-044-viewer-share-9.4s-look|   27, 1275   24x 15 87
+testS1Shares-044-viewer-share-9.4s-look|  982, 1275   24x 15 89
+testS1Shares-044-viewer-share-9.4s-look|   14, 1311   67x 21 88 OF 99

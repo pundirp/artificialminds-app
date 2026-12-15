@@ -1,0 +1,237 @@
+testA3Ax5Settings-002-ax5-settings-look|t=37.2 s
+testA3Ax5Settings-002-ax5-settings-look|screen 756x1158 pt
+testA3Ax5Settings-002-ax5-settings-look|ocr lines: 54 (x,y wxh text, points)
+testA3Ax5Settings-002-ax5-settings-look|   32,   10  150x 15 10:36 AM Tue Dec 15
+testA3Ax5Settings-002-ax5-settings-look|  668,    8   50x 16 = 100
+testA3Ax5Settings-002-ax5-settings-look|  267,   45   62x 20 Home
+testA3Ax5Settings-002-ax5-settings-look|  357,   43  160x 22 Latest Gallery
+testA3Ax5Settings-002-ax5-settings-look|  264,  100  225x 30 Artificial Minds
+testA3Ax5Settings-002-ax5-settings-look|   67,  180   42x 20 Still
+testA3Ax5Settings-002-ax5-settings-look|  362,  182  349x 50 Getting to know
+testA3Ax5Settings-002-ax5-settings-look|   70,  210   52x 17 Point
+testA3Ax5Settings-002-ax5-settings-look|   70,  237   70x 17 Gallerv
+testA3Ax5Settings-002-ax5-settings-look|  586,  247  136x 52 Done ial
+testA3Ax5Settings-002-ax5-settings-look|  329,  275   95x 15 SETTINGS
+testA3Ax5Settings-002-ax5-settings-look|   24,  286   67x 32 2 C:
+testA3Ax5Settings-002-ax5-settings-look|   67,  317   22x 20 M
+testA3Ax5Settings-002-ax5-settings-look|  664,  324   52x 27 US
+testA3Ax5Settings-002-ax5-settings-look|  110,  334  192x 40 Text size
+testA3Ax5Settings-002-ax5-settings-look|   67,  344   25x 20 SE
+testA3Ax5Settings-002-ax5-settings-look|  571,  344   60x 20 A A
+testA3Ax5Settings-002-ax5-settings-look|  666,  387   37x 15 out
+testA3Ax5Settings-002-ax5-settings-look|   26,  393   65x 32 3 W
+testA3Ax5Settings-002-ax5-settings-look|   67,  424   22x 20 Fa
+testA3Ax5Settings-002-ax5-settings-look|  661,  419   32x 20 or
+testA3Ax5Settings-002-ax5-settings-look|  110,  439  402x 28 KEEP FOR OFFLINE
+testA3Ax5Settings-002-ax5-settings-look|   67,  454   22x 17 Tc
+testA3Ax5Settings-002-ax5-settings-look|  664,  454   62x 20 world
+testA3Ax5Settings-002-ax5-settings-look|  662,  486   45x 24 still
+testA3Ax5Settings-002-ax5-settings-look|  110,  498  320x 51 All essays and
+testA3Ax5Settings-002-ax5-settings-look|   26,  531   60x 29 4 A
+testA3Ax5Settings-002-ax5-settings-look|  107,  561  280x 51 experiments
+testA3Ax5Settings-002-ax5-settings-look|  661,  564   45x 22 into
+testA3Ax5Settings-002-ax5-settings-look|   27,  619   57x 28 5 A
+testA3Ax5Settings-002-ax5-settings-look|  111,  621  406x 61 Kept on this device,
+testA3Ax5Settings-002-ax5-settings-look|   67,  646   22x 22 M
+testA3Ax5Settings-002-ax5-settings-look|  661,  669   37x 20 ids
+testA3Ax5Settings-002-ax5-settings-look|   67,  676   22x 20 Yc
+testA3Ax5Settings-002-ax5-settings-look|  107,  686  145x 40 33 MB
+testA3Ax5Settings-002-ax5-settings-look|  664,  701   37x 22 his
+testA3Ax5Settings-002-ax5-settings-look|   27,  729   20x 25 6
+testA3Ax5Settings-002-ax5-settings-look|   67,  726   22x 20 W
+testA3Ax5Settings-002-ax5-settings-look|  661,  739   25x 20 h.
+testA3Ax5Settings-002-ax5-settings-look|   67,  756   22x 20 Al
+testA3Ax5Settings-002-ax5-settings-look|  110,  753  479x 58 The gallery's pictures
+testA3Ax5Settings-002-ax5-settings-look|  107,  825  146x 45 44 MB
+testA3Ax5Settings-002-ax5-settings-look|   27,  866   20x 25 7
+testA3Ax5Settings-002-ax5-settings-look|   57,  864   32x 20 TI
+testA3Ax5Settings-002-ax5-settings-look|   67,  891   42x 20 Caл.
+testA3Ax5Settings-002-ax5-settings-look|  362,  923  334x 40 Artificial Minds
+testA3Ax5Settings-002-ax5-settings-look|   27,  951   17x 27 8
+testA3Ax5Settings-002-ax5-settings-look|   67,  948  132x 20 Your Order Is
+testA3Ax5Settings-002-ax5-settings-look|   70,  978  120x 21 on the Truck
+testA3Ax5Settings-002-ax5-settings-look|  359,  991  267x 40 and the Law
+testA3Ax5Settings-002-ax5-settings-look|   27, 1038   20x 27 9
+testA3Ax5Settings-002-ax5-settings-look|   52, 1035  108x 23 Folding a
+testA3Ax5Settings-002-ax5-settings-look|   69, 1064   79x 22 Protein,
+testA3Ax5Settings-002-ax5-settings-look|   67, 1094  143x 24 Folding a Shirt
+testA3Ax5Settings-004-ax5-settings-1-look|t=44.1 s
+testA3Ax5Settings-004-ax5-settings-1-look|screen 756x1158 pt
+testA3Ax5Settings-004-ax5-settings-1-look|ocr lines: 57 (x,y wxh text, points)
+testA3Ax5Settings-004-ax5-settings-1-look|   32,   10  150x 15 10:36 AM Tue Dec 15
+testA3Ax5Settings-004-ax5-settings-1-look|  670,    7   49x 19 = 100
+testA3Ax5Settings-004-ax5-settings-1-look|  267,   45   62x 20 Home
+testA3Ax5Settings-004-ax5-settings-1-look|  357,   43  160x 22 Latest Gallery
+testA3Ax5Settings-004-ax5-settings-1-look|  264,   97  227x 33 Artificial Minds
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  180   42x 20 Still
+testA3Ax5Settings-004-ax5-settings-1-look|  362,  182  349x 50 Getting to know
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  210   55x 20 Point
+testA3Ax5Settings-004-ax5-settings-1-look|   70,  237   70x 17 Gallerv
+testA3Ax5Settings-004-ax5-settings-1-look|  586,  247  136x 52 Done ial
+testA3Ax5Settings-004-ax5-settings-1-look|  332,  275   92x 15 SETTINGS
+testA3Ax5Settings-004-ax5-settings-1-look|   25,  290   22x 27 2
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  287   22x 20 C:
+testA3Ax5Settings-004-ax5-settings-1-look|  117,  309  469x 30 ma garar y o pivcuico
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  317   22x 20 M
+testA3Ax5Settings-004-ax5-settings-1-look|  666,  324   50x 27 uS
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  344   25x 20 SE
+testA3Ax5Settings-004-ax5-settings-1-look|  107,  354  145x 41 44 MB
+testA3Ax5Settings-004-ax5-settings-1-look|  666,  387   37x 15 out
+testA3Ax5Settings-004-ax5-settings-1-look|   27,  397   17x 27 3
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  394   22x 22 W
+testA3Ax5Settings-004-ax5-settings-1-look|  119,  417  121x 55 Keep
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  424   22x 20 Fa
+testA3Ax5Settings-004-ax5-settings-1-look|  664,  422   30x 15 iOr
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  454   22x 17 Tc
+testA3Ax5Settings-004-ax5-settings-1-look|  663,  451   63x 24 world
+testA3Ax5Settings-004-ax5-settings-1-look|  662,  486   45x 24 still
+testA3Ax5Settings-004-ax5-settings-1-look|  110,  496  407x 43 On this device now:
+testA3Ax5Settings-004-ax5-settings-1-look|   26,  531   60x 29 4 A
+testA3Ax5Settings-004-ax5-settings-1-look|  107,  553  145x 44 43 MB
+testA3Ax5Settings-004-ax5-settings-1-look|  661,  564   45x 22 into
+testA3Ax5Settings-004-ax5-settings-1-look|  664,  604   20x 17 S,
+testA3Ax5Settings-004-ax5-settings-1-look|   27,  619   27x 30 5
+testA3Ax5Settings-004-ax5-settings-1-look|   65,  619   22x 20 A
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  646   20x 22 M
+testA3Ax5Settings-004-ax5-settings-1-look|  107,  644  484x 45 About Artificial Minds
+testA3Ax5Settings-004-ax5-settings-1-look|  626,  656   17x 20 >
+testA3Ax5Settings-004-ax5-settings-1-look|  664,  669   35x 17 ids
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  676   22x 20 Yc
+testA3Ax5Settings-004-ax5-settings-1-look|  664,  704   37x 20 his
+testA3Ax5Settings-004-ax5-settings-1-look|   27,  729   20x 25 6
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  726   20x 20 W
+testA3Ax5Settings-004-ax5-settings-1-look|  109,  723  373x 52 Send a message
+testA3Ax5Settings-004-ax5-settings-1-look|  654,  739   32x 17 h.
+testA3Ax5Settings-004-ax5-settings-1-look|  110,  803  312x 50 Privacy policy
+testA3Ax5Settings-004-ax5-settings-1-look|   67,  814   22x 20 Es
+testA3Ax5Settings-004-ax5-settings-1-look|   27,  866   20x 25 7
+testA3Ax5Settings-004-ax5-settings-1-look|   57,  864   32x 20 TI
+testA3Ax5Settings-004-ax5-settings-1-look|   70,  891   40x 20 Caл.
+testA3Ax5Settings-004-ax5-settings-1-look|  362,  923  334x 40 Artificial Minds
+testA3Ax5Settings-004-ax5-settings-1-look|   27,  951   20x 27 8
+testA3Ax5Settings-004-ax5-settings-1-look|   60,  948  140x 20 Your Order Is
+testA3Ax5Settings-004-ax5-settings-1-look|   70,  978  120x 21 on the Truck
+testA3Ax5Settings-004-ax5-settings-1-look|  359,  991  267x 40 and the Law
+testA3Ax5Settings-004-ax5-settings-1-look|   25, 1035  135x 29 9 Folding a
+testA3Ax5Settings-004-ax5-settings-1-look|   69, 1064   79x 22 Protein,
+testA3Ax5Settings-004-ax5-settings-1-look|   67, 1093  143x 27 Folding a Shirt
+testA3Ax5Settings-006-ax5-settings-2-look|t=49.5 s
+testA3Ax5Settings-006-ax5-settings-2-look|screen 756x1158 pt
+testA3Ax5Settings-006-ax5-settings-2-look|ocr lines: 57 (x,y wxh text, points)
+testA3Ax5Settings-006-ax5-settings-2-look|   32,   10  150x 15 10:36 AM Tue Dec 15
+testA3Ax5Settings-006-ax5-settings-2-look|  670,    7   49x 19 = 100
+testA3Ax5Settings-006-ax5-settings-2-look|  267,   45   62x 20 Home
+testA3Ax5Settings-006-ax5-settings-2-look|  357,   43  160x 22 Latest Gallery
+testA3Ax5Settings-006-ax5-settings-2-look|  264,   97  227x 33 Artificial Minds
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  180   42x 20 Still
+testA3Ax5Settings-006-ax5-settings-2-look|  362,  182  349x 50 Getting to know
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  210   55x 20 Point
+testA3Ax5Settings-006-ax5-settings-2-look|   70,  237   70x 17 Gallerv
+testA3Ax5Settings-006-ax5-settings-2-look|  586,  247  136x 52 Done ial
+testA3Ax5Settings-006-ax5-settings-2-look|  332,  275   92x 15 SETTINGS
+testA3Ax5Settings-006-ax5-settings-2-look|   25,  290   22x 27 2
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  287   22x 20 C:
+testA3Ax5Settings-006-ax5-settings-2-look|  117,  309  469x 30 ma garar y o pivcuico
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  317   22x 20 M
+testA3Ax5Settings-006-ax5-settings-2-look|  666,  324   50x 27 uS
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  344   25x 20 SE
+testA3Ax5Settings-006-ax5-settings-2-look|  107,  354  145x 41 44 MB
+testA3Ax5Settings-006-ax5-settings-2-look|  666,  387   37x 15 out
+testA3Ax5Settings-006-ax5-settings-2-look|   27,  397   17x 27 3
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  394   22x 22 W
+testA3Ax5Settings-006-ax5-settings-2-look|  119,  417  121x 55 Keep
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  424   22x 20 Fa
+testA3Ax5Settings-006-ax5-settings-2-look|  664,  422   30x 15 iOr
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  454   22x 17 Tc
+testA3Ax5Settings-006-ax5-settings-2-look|  663,  451   63x 24 world
+testA3Ax5Settings-006-ax5-settings-2-look|  662,  486   45x 24 still
+testA3Ax5Settings-006-ax5-settings-2-look|  110,  496  407x 43 On this device now:
+testA3Ax5Settings-006-ax5-settings-2-look|   26,  531   60x 29 4 A
+testA3Ax5Settings-006-ax5-settings-2-look|  107,  553  145x 44 43 MB
+testA3Ax5Settings-006-ax5-settings-2-look|  661,  564   45x 22 into
+testA3Ax5Settings-006-ax5-settings-2-look|  664,  604   20x 17 S,
+testA3Ax5Settings-006-ax5-settings-2-look|   27,  619   27x 30 5
+testA3Ax5Settings-006-ax5-settings-2-look|   65,  619   22x 20 A
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  646   20x 22 M
+testA3Ax5Settings-006-ax5-settings-2-look|  107,  644  484x 45 About Artificial Minds
+testA3Ax5Settings-006-ax5-settings-2-look|  626,  656   17x 20 >
+testA3Ax5Settings-006-ax5-settings-2-look|  664,  669   35x 17 ids
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  676   22x 20 Yc
+testA3Ax5Settings-006-ax5-settings-2-look|  664,  704   37x 20 his
+testA3Ax5Settings-006-ax5-settings-2-look|   27,  729   20x 25 6
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  726   20x 20 W
+testA3Ax5Settings-006-ax5-settings-2-look|  109,  723  373x 52 Send a message
+testA3Ax5Settings-006-ax5-settings-2-look|  654,  739   32x 17 h.
+testA3Ax5Settings-006-ax5-settings-2-look|  110,  803  312x 50 Privacy policy
+testA3Ax5Settings-006-ax5-settings-2-look|   67,  814   22x 20 Es
+testA3Ax5Settings-006-ax5-settings-2-look|   27,  866   20x 25 7
+testA3Ax5Settings-006-ax5-settings-2-look|   57,  864   32x 20 TI
+testA3Ax5Settings-006-ax5-settings-2-look|   70,  891   40x 20 Caл.
+testA3Ax5Settings-006-ax5-settings-2-look|  362,  923  334x 40 Artificial Minds
+testA3Ax5Settings-006-ax5-settings-2-look|   27,  951   20x 27 8
+testA3Ax5Settings-006-ax5-settings-2-look|   60,  948  140x 20 Your Order Is
+testA3Ax5Settings-006-ax5-settings-2-look|   70,  978  120x 21 on the Truck
+testA3Ax5Settings-006-ax5-settings-2-look|  359,  991  267x 40 and the Law
+testA3Ax5Settings-006-ax5-settings-2-look|   25, 1035  135x 29 9 Folding a
+testA3Ax5Settings-006-ax5-settings-2-look|   69, 1064   79x 22 Protein,
+testA3Ax5Settings-006-ax5-settings-2-look|   67, 1093  143x 27 Folding a Shirt
+testA3Ax5Settings-008-ax5-settings-3-look|t=54.6 s
+testA3Ax5Settings-008-ax5-settings-3-look|screen 756x1158 pt
+testA3Ax5Settings-008-ax5-settings-3-look|ocr lines: 57 (x,y wxh text, points)
+testA3Ax5Settings-008-ax5-settings-3-look|   32,   10  150x 15 10:36 AM Tue Dec 15
+testA3Ax5Settings-008-ax5-settings-3-look|  670,    7   49x 19 = 100
+testA3Ax5Settings-008-ax5-settings-3-look|  267,   45   62x 20 Home
+testA3Ax5Settings-008-ax5-settings-3-look|  357,   43  160x 22 Latest Gallery
+testA3Ax5Settings-008-ax5-settings-3-look|  264,   97  227x 33 Artificial Minds
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  180   42x 20 Still
+testA3Ax5Settings-008-ax5-settings-3-look|  362,  182  349x 50 Getting to know
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  210   55x 20 Point
+testA3Ax5Settings-008-ax5-settings-3-look|   70,  237   70x 17 Gallerv
+testA3Ax5Settings-008-ax5-settings-3-look|  586,  247  136x 52 Done ial
+testA3Ax5Settings-008-ax5-settings-3-look|  332,  275   92x 15 SETTINGS
+testA3Ax5Settings-008-ax5-settings-3-look|   25,  290   22x 27 2
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  287   22x 20 C:
+testA3Ax5Settings-008-ax5-settings-3-look|  117,  309  469x 30 ma garar y o pivcuico
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  317   22x 20 M
+testA3Ax5Settings-008-ax5-settings-3-look|  666,  324   50x 27 uS
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  344   25x 20 SE
+testA3Ax5Settings-008-ax5-settings-3-look|  107,  354  145x 41 44 MB
+testA3Ax5Settings-008-ax5-settings-3-look|  666,  387   37x 15 out
+testA3Ax5Settings-008-ax5-settings-3-look|   27,  397   17x 27 3
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  394   22x 22 W
+testA3Ax5Settings-008-ax5-settings-3-look|  119,  417  121x 55 Keep
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  424   22x 20 Fa
+testA3Ax5Settings-008-ax5-settings-3-look|  664,  422   30x 15 iOr
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  454   22x 17 Tc
+testA3Ax5Settings-008-ax5-settings-3-look|  663,  451   63x 24 world
+testA3Ax5Settings-008-ax5-settings-3-look|  662,  486   45x 24 still
+testA3Ax5Settings-008-ax5-settings-3-look|  110,  496  407x 43 On this device now:
+testA3Ax5Settings-008-ax5-settings-3-look|   26,  531   60x 29 4 A
+testA3Ax5Settings-008-ax5-settings-3-look|  107,  553  145x 44 43 MB
+testA3Ax5Settings-008-ax5-settings-3-look|  661,  564   45x 22 into
+testA3Ax5Settings-008-ax5-settings-3-look|  664,  604   20x 17 S,
+testA3Ax5Settings-008-ax5-settings-3-look|   27,  619   27x 30 5
+testA3Ax5Settings-008-ax5-settings-3-look|   65,  619   22x 20 A
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  646   20x 22 M
+testA3Ax5Settings-008-ax5-settings-3-look|  107,  644  484x 45 About Artificial Minds
+testA3Ax5Settings-008-ax5-settings-3-look|  626,  656   17x 20 >
+testA3Ax5Settings-008-ax5-settings-3-look|  664,  669   35x 17 ids
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  676   22x 20 Yc
+testA3Ax5Settings-008-ax5-settings-3-look|  664,  704   37x 20 his
+testA3Ax5Settings-008-ax5-settings-3-look|   27,  729   20x 25 6
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  726   20x 20 W
+testA3Ax5Settings-008-ax5-settings-3-look|  109,  723  373x 52 Send a message
+testA3Ax5Settings-008-ax5-settings-3-look|  654,  739   32x 17 h.
+testA3Ax5Settings-008-ax5-settings-3-look|  110,  803  312x 50 Privacy policy
+testA3Ax5Settings-008-ax5-settings-3-look|   67,  814   22x 20 Es
+testA3Ax5Settings-008-ax5-settings-3-look|   27,  866   20x 25 7
+testA3Ax5Settings-008-ax5-settings-3-look|   57,  864   32x 20 TI
+testA3Ax5Settings-008-ax5-settings-3-look|   70,  891   40x 20 Caл.
+testA3Ax5Settings-008-ax5-settings-3-look|  362,  923  334x 40 Artificial Minds
+testA3Ax5Settings-008-ax5-settings-3-look|   27,  951   20x 27 8
+testA3Ax5Settings-008-ax5-settings-3-look|   60,  948  140x 20 Your Order Is
+testA3Ax5Settings-008-ax5-settings-3-look|   70,  978  120x 21 on the Truck
+testA3Ax5Settings-008-ax5-settings-3-look|  359,  991  267x 40 and the Law
+testA3Ax5Settings-008-ax5-settings-3-look|   25, 1035  135x 29 9 Folding a
+testA3Ax5Settings-008-ax5-settings-3-look|   69, 1064   79x 22 Protein,
+testA3Ax5Settings-008-ax5-settings-3-look|   67, 1093  143x 27 Folding a Shirt

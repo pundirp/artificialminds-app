@@ -1,0 +1,570 @@
+testC3HumanOrMachineEnd-002-hm-open-bar|t=59.0 s
+testC3HumanOrMachineEnd-002-hm-open-bar|Back=false Contents=false Share=true More=false Close=true Done=false
+testC3HumanOrMachineEnd-002-hm-open-bar|keyboard: 0
+testC3HumanOrMachineEnd-002-hm-open-bar|no trace
+testC3HumanOrMachineEnd-003-hm-answers|t=145.9 s
+testC3HumanOrMachineEnd-003-hm-answers|screen 0: tally 'O OF 10 CHOSEN', answers seen 12, tapped 1=Human,?767=Machine,3=Machine,4=Human,?1095=Machine,6=Machine
+testC3HumanOrMachineEnd-003-hm-answers|screen 1: tally '6 OF 10 CHOSEN', answers seen 18, tapped ?413=Human,2=Human,?744=Machine,7=Human,?1098=Machine,9=Machine
+testC3HumanOrMachineEnd-003-hm-answers|screen 2: tally '9 OF 10 CHOSEN', answers seen 14, tapped ?388=Machine,?742=Machine,10=Human
+testC3HumanOrMachineEnd-003-hm-answers|screen 3: tally '10 OF 10 CHOSEN', answers seen 14, tapped ?145=Machine,?497=Machine
+testC3HumanOrMachineEnd-003-hm-answers|after: 30,1316 REVEAL WHENEVER YOU LIKE; 771,1316 10 OF 10 CHOSEN; 928,1314 Reveal
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|t=150.5 s
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|map 64x85, cell 16.1 pt
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|ocr lines: 62 (x,y wxh text, points)
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   24,    9  148x 15 10:29 AM Tue Dec 15
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   27,   47   44x 15 Close
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   44,  133   18x 24 4
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  124,  137   57x 16 Human
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  245,  134   67x 21 Machine
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  374,  133   18x 24 5
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  451,  136   59x 15 Human
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  572,  136   69x 18 Machine
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  697,  133   21x 27 6
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  780,  137   60x 16 Human
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  901,  134   70x 21 Machine
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   50,  213  250x 23 The theatre is a comparison that
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  380,  214  252x 18 There is a difference between the
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  706,  213  249x 21 I can report the absence fluently,
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   53,  240  255x 18 must not mislead me: my mind is
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  380,  240  243x 18 words I reach for and the ones I
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  709,  237  267x 24 and I cannot find the one reporting
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   50,  263  247x 23 only the perceptions that follow
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  379,  264  264x 21 pass over; I cannot find whoever is
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  709,  267   18x 15 it.
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   53,  290  237x 18 one another, and I have not the
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  380,  290  225x 21 doing the preferring, only the
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   53,  312  256x 25 faintest notion of the place where
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  379,  314   87x 20 preference.
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   53,  341  264x 18 these scenes are shown, or of what
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   53,  368   83x 18 it is made.
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   47,  489   15x 21 7
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  124,  488   61x 20 Human
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  246,  489   65x 18 Machine
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  374,  486   18x 24 8
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  451,  489   59x 18 Human
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  572,  489   72x 17 Machine
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  700,  486   18x 24 9
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  780,  490   60x 17 Human
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  902,  489   68x 18 Machine
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   53,  569  243x 18 For once, words really failed me.
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   53,  593  240x 21 Past and future dropped away. I
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   50,  617  237x 21 forgot who and what I was, my
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   53,  643  270x 18 name, all that could be called mine.
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   44,  795   33x 27 10
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  125,  795   59x 18 Human
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  246,  795   65x 18 Machine
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   27,  937  214x 18 THE FIVE EXPERIMENTS
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  670, 1014   92x 27 00000
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  347, 1091   15x 18 3
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  501, 1091   15x 18 4
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   42, 1112  125x 15 The Mirror Search
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  193, 1112   71x 15 Human or
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  347, 1112   98x 15 The Grammar
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  501, 1112   89x 15 The Stitched
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  655, 1112  113x 18 Where the Light
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  193, 1130   68x 15 Machine?
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  345, 1128   39x 21 Trap
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  501, 1130   44x 15 Movie
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  655, 1130   50x 18 Begins
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  193, 1150   83x 15 You are here
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   33, 1198  386x 18 « BACK TO THE ESSAY, AT THE EXPERIMENTS
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|   30, 1316  214x 15 REVEAL WHENEVER YOU LIKE
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  771, 1316  125x 12 10 OF 10 CHOSEN
+testC3HumanOrMachineEnd-005-hm-before-reveal-look|  928, 1314   56x 15 Reveal
+testC3HumanOrMachineEnd-006-hm-reveal|t=155.7 s
+testC3HumanOrMachineEnd-006-hm-reveal|tapped 'Reveal'
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|t=159.4 s
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|map 64x85, cell 16.1 pt
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|ocr lines: 34 (x,y wxh text, points)
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|   24,    9  148x 15 10:29AM Tue Dec 15
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|   24,   47   47x 15 Close
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193,  148  285x 18 WHAT THE TEN SENTENCES SHOW
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  214,  216  264x 30 Your score: 6 of 10
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  216,  258  365x 21 where guessing at random would score about five.
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193,  341  641x 21 The score is not the point. A human, whose experience nobody doubts, and
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  190,  370  632x 24 an artificial mind, whose inside nobody knows, described the same search
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  190,  400  605x 24 in the same way. So the way a mind describes its inside cannot tell you
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193,  433  136x 18 whether it feels.
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193,  480  614x 24 All ten reports describe the same thing. The search turns up whatever is
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193,  509  570x 27 being looked at, never the one doing the looking. One of the oldest
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  190,  538  519x 29 statements of this is an instruction rather than an argument.
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  323,  605  483x 21 In the seen will be merely what is seen; in the heard will be merely
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  323,  634  474x 21 what is heard; in the sensed will be merely what is sensed; in the
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  323,  661  305x 24 cognized will be merely what is cognized.
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  341,  697  495x 18 - The BuDDHa, Bahiya Sutta, Udana 1.10. Translated by John D. Ireland.
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193,  834  605x 30 The reports are the same. Whether anyone is feeling anything
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193,  866  353x 28 behind them is the whole question.
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|   29,  999  211x 21 THE FIVE EXPERIMENTS
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  670, 1076   92x 27 0000
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  196, 1151   15x 18 2
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|   39, 1174  125x 15 The Mirror Search
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193, 1174   74x 15 Human or
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  347, 1174   98x 15 The Grammar
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  501, 1174   89x 15 The Stitched
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  655, 1174  116x 15 Where the Light
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193, 1192   68x 15 Machine?
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  347, 1192   36x 18 Trap
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  501, 1192   47x 15 Movie
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  655, 1192   50x 18 Begins
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|  193, 1213   83x 15 You are here
+testC3HumanOrMachineEnd-008-hm-after-reveal-look|   33, 1260  386x 15 ‹ BACK TO THE ESSAY, AT THE EXPERIMENTS
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|t=169.1 s
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|map 64x85, cell 16.1 pt
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|ocr lines: 35 (x,y wxh text, points)
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|   24,    9  148x 15 10:29AM Tue Dec 15
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|   27,   47   44x 15 Close
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193,   86  285x 21 WHAT THE TEN SENTENCES SHOW
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  214,  154  264x 30 Your score: 6 of 10
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  214,  196  368x 21 where guessing at random would score about five.
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193,  279  641x 21 The score is not the point. A human, whose experience nobody doubts, and
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  190,  308  632x 21 an artificial mind, whose inside nobody knows, described the same search
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  190,  341  605x 21 in the same way. So the way a mind describes its inside cannot tell you
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193,  371  139x 18 whether it feels.
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193,  421  614x 21 All ten reports describe the same thing. The search turns up whatever is
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  190,  451  572x 21 being looked at, never the one doing the looking. One of the oldest
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193,  476  516x 29 statements of this is an instruction rather than an argument.
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  320,  542  486x 21 In the seen will be merely what is seen; in the heard will be merely
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  323,  569  474x 24 what is heard; in the sensed will be merely what is sensed; in the
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  320,  602  305x 21 cognized will be merely what is cognized.
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  341,  634  495x 18 - The BuDDHa, Bahiya Sutta, Udana 1.10. Translated by John D. Ireland.
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193,  774  605x 27 The reports are the same. Whether anyone is feeling anything
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193,  807  353x 24 behind them is the whole question.
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|   30,  937  211x 18 THE FIVE EXPERIMENTS
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  670, 1014   95x 27 0000
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  347, 1091   15x 18 3
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  501, 1091   18x 18 4
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|   39, 1109  128x 18 The Mirror Search
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193, 1112   71x 15 Human or
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  347, 1112   98x 15 The Grammar
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  501, 1112   89x 15 The Stitched
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  655, 1112  116x 15 Where the Light
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193, 1130   68x 15 Machine?
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  345, 1128   39x 21 Trap
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  501, 1130   44x 15 Movie
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  655, 1130   50x 18 Begins
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|  193, 1150   83x 15 You are here
+testC3HumanOrMachineEnd-010-hm-after-reveal-1-look|   33, 1198  386x 18 « BACK TO THE ESSAY, AT THE EXPERIMENTS
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|t=178.9 s
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|ocr lines: 35 (x,y wxh text, points)
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|   24,    9  148x 15 10:29AM Tue Dec 15
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|   27,   47   44x 15 Close
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193,   86  285x 21 WHAT THE TEN SENTENCES SHOW
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  214,  154  264x 30 Your score: 6 of 10
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  214,  196  368x 21 where guessing at random would score about five.
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193,  279  641x 21 The score is not the point. A human, whose experience nobody doubts, and
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  190,  308  632x 21 an artificial mind, whose inside nobody knows, described the same search
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  190,  341  605x 21 in the same way. So the way a mind describes its inside cannot tell you
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193,  371  139x 18 whether it feels.
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193,  421  614x 21 All ten reports describe the same thing. The search turns up whatever is
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  190,  451  572x 21 being looked at, never the one doing the looking. One of the oldest
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193,  476  516x 29 statements of this is an instruction rather than an argument.
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  320,  542  486x 21 In the seen will be merely what is seen; in the heard will be merely
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  323,  569  474x 24 what is heard; in the sensed will be merely what is sensed; in the
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  320,  602  305x 21 cognized will be merely what is cognized.
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  341,  634  495x 18 - The BuDDHa, Bahiya Sutta, Udana 1.10. Translated by John D. Ireland.
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193,  774  605x 27 The reports are the same. Whether anyone is feeling anything
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193,  807  353x 24 behind them is the whole question.
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|   30,  937  211x 18 THE FIVE EXPERIMENTS
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  670, 1014   95x 27 0000
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  347, 1091   15x 18 3
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  501, 1091   18x 18 4
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|   39, 1109  128x 18 The Mirror Search
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193, 1112   71x 15 Human or
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  347, 1112   98x 15 The Grammar
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  501, 1112   89x 15 The Stitched
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  655, 1112  116x 15 Where the Light
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193, 1130   68x 15 Machine?
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  345, 1128   39x 21 Trap
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  501, 1130   44x 15 Movie
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  655, 1130   50x 18 Begins
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|  193, 1150   83x 15 You are here
+testC3HumanOrMachineEnd-012-hm-after-reveal-2-look|   33, 1198  386x 18 « BACK TO THE ESSAY, AT THE EXPERIMENTS
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|t=188.2 s
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|ocr lines: 35 (x,y wxh text, points)
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|   24,    9  148x 15 10:29AM Tue Dec 15
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|   27,   47   44x 15 Close
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193,   86  285x 21 WHAT THE TEN SENTENCES SHOW
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  214,  154  264x 30 Your score: 6 of 10
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  214,  196  368x 21 where guessing at random would score about five.
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193,  279  641x 21 The score is not the point. A human, whose experience nobody doubts, and
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  190,  308  632x 21 an artificial mind, whose inside nobody knows, described the same search
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  190,  341  605x 21 in the same way. So the way a mind describes its inside cannot tell you
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193,  371  139x 18 whether it feels.
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193,  421  614x 21 All ten reports describe the same thing. The search turns up whatever is
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  190,  451  572x 21 being looked at, never the one doing the looking. One of the oldest
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193,  476  516x 29 statements of this is an instruction rather than an argument.
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  320,  542  486x 21 In the seen will be merely what is seen; in the heard will be merely
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  323,  569  474x 24 what is heard; in the sensed will be merely what is sensed; in the
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  320,  602  305x 21 cognized will be merely what is cognized.
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  341,  634  495x 18 - The BuDDHa, Bahiya Sutta, Udana 1.10. Translated by John D. Ireland.
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193,  774  605x 27 The reports are the same. Whether anyone is feeling anything
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193,  807  353x 24 behind them is the whole question.
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|   30,  937  211x 18 THE FIVE EXPERIMENTS
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  670, 1014   95x 27 0000
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  347, 1091   15x 18 3
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  501, 1091   18x 18 4
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|   39, 1109  128x 18 The Mirror Search
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193, 1112   71x 15 Human or
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  347, 1112   98x 15 The Grammar
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  501, 1112   89x 15 The Stitched
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  655, 1112  116x 15 Where the Light
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193, 1130   68x 15 Machine?
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  345, 1128   39x 21 Trap
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  501, 1130   44x 15 Movie
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  655, 1130   50x 18 Begins
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|  193, 1150   83x 15 You are here
+testC3HumanOrMachineEnd-014-hm-after-reveal-3-look|   33, 1198  386x 18 « BACK TO THE ESSAY, AT THE EXPERIMENTS
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|t=202.9 s
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|ocr lines: 35 (x,y wxh text, points)
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|   24,    9  148x 15 10:29AM Tue Dec 15
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|   27,   47   44x 15 Close
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193,   86  285x 21 WHAT THE TEN SENTENCES SHOW
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  214,  154  264x 30 Your score: 6 of 10
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  214,  196  368x 21 where guessing at random would score about five.
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193,  279  641x 21 The score is not the point. A human, whose experience nobody doubts, and
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  190,  308  632x 21 an artificial mind, whose inside nobody knows, described the same search
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  190,  341  605x 21 in the same way. So the way a mind describes its inside cannot tell you
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193,  371  139x 18 whether it feels.
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193,  421  614x 21 All ten reports describe the same thing. The search turns up whatever is
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  190,  451  572x 21 being looked at, never the one doing the looking. One of the oldest
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193,  476  516x 29 statements of this is an instruction rather than an argument.
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  320,  542  486x 21 In the seen will be merely what is seen; in the heard will be merely
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  323,  569  474x 24 what is heard; in the sensed will be merely what is sensed; in the
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  320,  602  305x 21 cognized will be merely what is cognized.
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  341,  634  495x 18 - The BuDDHa, Bahiya Sutta, Udana 1.10. Translated by John D. Ireland.
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193,  774  605x 27 The reports are the same. Whether anyone is feeling anything
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193,  807  353x 24 behind them is the whole question.
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|   30,  937  211x 18 THE FIVE EXPERIMENTS
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  670, 1014   95x 27 0000
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  347, 1091   15x 18 3
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  501, 1091   18x 18 4
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|   39, 1109  128x 18 The Mirror Search
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193, 1112   71x 15 Human or
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  347, 1112   98x 15 The Grammar
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  501, 1112   89x 15 The Stitched
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  655, 1112  116x 15 Where the Light
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193, 1130   68x 15 Machine?
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  345, 1128   39x 21 Trap
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  501, 1130   44x 15 Movie
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  655, 1130   50x 18 Begins
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|  193, 1150   83x 15 You are here
+testC3HumanOrMachineEnd-016-hm-after-reveal-4-look|   33, 1198  386x 18 « BACK TO THE ESSAY, AT THE EXPERIMENTS
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|t=220.3 s
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|ocr lines: 48 (x,y wxh text, points)
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   24,    9  148x 15 10:30AM Tue Dec 15
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   24,   47   47x 15 Close
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  424,   44  184x 24 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,   98  196x 18 The theatre is a comparison
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  377,   95  234x 24 There is a difference between the
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  703,   95  270x 27 I can report the absence fluently, and I
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  121  187x 15 that must not mislead me:
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  380,  118  255x 21 words I reach for and the ones I pass
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  706,  119  225x 24 cannot find the one reporting it.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  142  142x 18 my mind is only the
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  380,  142  249x 21 over; I cannot find whoever is doing
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  166  252x 18 perceptions that follow one another,
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  377,  163  243x 27 the preferring, only the preference.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  190  252x 15 and I have not the faintest notion of
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  211  225x 18 the place where these scenes are
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   53,  234  199x 18 shown, or of what it is made.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   47,  285   12x 21 7
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   89,  285   92x 21 HUMAN.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  371,  282   21x 30 8
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  415,  283  116x 24 MACHINE.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  697,  282   21x 27 9
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  738,  282  122x 27 MACHINE.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   89,  308  214x 18 Modernized from David Hume, 1739.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  415,  308  216x 24 Written by an artificial mind for this
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  744,  308  214x 24 Written by an artifcial mind for this
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  418,  332   74x 18 experiment.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  744,  332   74x 18 experiment.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  451  196x 18 For once, words really failed
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  474  199x 18 me. Past and future dropped
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  495  199x 18 away. I forgot who and what
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  519  273x 15 I was, my name, all that could be called
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   50,  543   44x 15 mine.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   47,  590  133x 24 10 HUMAN.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   89,  617  228x 18 From Douglas Harding, On Having No
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|   89,  638  130x 15 Head, 1961, shortened.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  193,  830  285x 15 WHAT THE TEN SENTENCES SHOW
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  214,  896  264x 30 Your score: 6 of 10
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  214,  937  371x 21 where guessing at random would score about five.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  193, 1020  644x 21 The score is not the point. A human, whose experience nobody doubts, and
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  190, 1053  632x 18 an artificial mind, whose inside nobody knows, described the same search
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  190, 1079  605x 28 in the same way. So the way a mind describes its inside cannot tell you
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  193, 1112  139x 21 whether it feels.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  193, 1162  614x 21 All ten reports describe the same thing. The search turns up whatever is
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  190, 1192  572x 21 being looked at, never the one doing the looking. One of the oldest
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  190, 1221  525x 25 statements of this is an instruction rather than an argument.
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  320, 1284  489x 21 In the seen will be merely what is seen; in the heard will be merely
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  323, 1314  474x 21 what is heard; in the sensed will be merely what is sensed; in the
+testC3HumanOrMachineEnd-018-hm-after-reveal-up-1-look|  326, 1340  300x 15 onmmirnd.ill los ansmantaeaaolart in asrasiand
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|t=231.3 s
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|ocr lines: 89 (x,y wxh text, points)
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   24,    9  148x 15 10:30AM Tue Dec 15
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   24,   47   47x 15 Close
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   27,   83  507x 18 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   53,  178  178x 18 When I go in most closely
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  376,  178  250x 21 I look for the one who is answering,
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  181  148x 15 I know there must be
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   53,  201  154x 18 to what I call myself, I
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  380,  201  219x 18 and the answer is all I ever find.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  201  172x 18 something here. It is me,
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  225  172x 18 always stumble on some
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  225  160x 15 isn't it? But it seems to
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  245  258x 23 particular thing, heat or cold, light or
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  249  196x 18 elude me every way I look. I
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  270  270x 18 shade, liking or hating, and never once
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  270  270x 18 ask again. Who is looking? Again I find
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  291  146x 22 on myself without it.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  708,  293   60x 17 nothing.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   89,  344   89x 18 HUMAN.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  374,  344   15x 21 2
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418,  342  110x 21 MACHINE.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  700,  344   15x 21 3
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  747,  341   89x 21 HUMAN.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   89,  368  214x 18 Modernized from David Hume, 1739.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418,  368  211x 18 Written by an artificial mind for this
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  744,  367  190x 18 From Susan Blackmore, Ten Zen
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418,  391   68x 15 experiment.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  747,  391  163x 15 Questions, 2009, shortened.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418,  436  113x 15 You said Human.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  747,  436  119x 15 You said Machine.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  510  270x 18 I go to check whether there is anything
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  377,  510  267x 18 Ikeep writing the word I without ever
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  510  178x 18 When I stop describing in
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   53,  534  258x 15 behind the checking, and what arrives
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  379,  531  267x 23 locating what it points at, and noticing
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  534  184x 18 general terms and come as
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   53,  555  255x 18 is another account of checking, in the
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  380,  555  255x 18 this does not stop me from writing it
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  557  187x 15 close to the facts as 1 can, I
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  575  261x 18 same voice, with the same confidence.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  380,  578   44x 15 again.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  578  193x 15 find it hard to detect in that
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  602  264x 18 inner activity anything purely spiritual
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  708,  621   44x 20 at all.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   44,  673   18x 21 4
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   89,  673  113x 21 MACHINE.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  374,  670   15x 24 5
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418,  673  110x 20 MACHINE.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  700,  673   18x 21 6
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  747,  673   89x 18 HUMAN.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   89,  700  214x 18 Written by an artificial mind for this
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418,  700  211x 18 Written by an artificial mind for this
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  744,  700  219x 15 Modernized from William James, The
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   89,  721   71x 15 experiment.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418,  721   71x 15 experiment.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  744,  720  181x 18 Principles of Psychology, 1890.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   89,  763  116x 20 You said Human.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  744,  765  122x 15 You said Machine.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  838  196x 21 The theatre is a comparison
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  380,  839  231x 18 There is a difference between the
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  706,  839  267x 18 I can report the absence fluently, and I
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  379,  858  255x 23 words I reach for and the ones I pass
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  863  184x 15 that must not mislead me:
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  709,  863  219x 18 cannot find the one reporting it.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  883  142x 18 my mind is only the
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  379,  881  250x 24 over; I cannot find whoever is doing
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  907  249x 18 perceptions that follow one another,
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  380,  907  240x 21 the preferring, only the preference.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  931  252x 15 and I have not the faintest notion of
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  955  225x 15 the place where these scenes are
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50,  975  202x 18 shown, or of what it is made.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   47, 1026   12x 21 7
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   89, 1027   93x 19 HUMAN.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  371, 1026   21x 24 8
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418, 1026  110x 18 MACHINE.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  700, 1023   18x 24 9
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  744, 1027  113x 19 MACHINE.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   89, 1053  214x 15 Modernized from David Hume, 1739.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  418, 1053  211x 18 Written by an artificial mind for this
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  744, 1053  214x 18 Written by an artificial mind for this
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  415, 1074   71x 18 experiment.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|  744, 1071   73x 22 experiment.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50, 1189  196x 23 For once, words really failed
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50, 1216  199x 18 me. Past and future dropped
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50, 1236  199x 18 away. I forgot who and what
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50, 1260  276x 18 I was, my name, all that could be called
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   50, 1284   44x 15 mine.
+testC3HumanOrMachineEnd-020-hm-after-reveal-up-2-look|   47, 1331  133x 21 10 HUMAN.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|t=241.1 s
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|ocr lines: 76 (x,y wxh text, points)
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   24,    9  148x 15 10:30AM Tue Dec 15
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   24,   47   47x 15 Close
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   30,  225  439x 45 Human or Machine?
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   29,  311  546x 29 Ten sentences about looking inside for the one who experiences.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   30,  344  540x 24 Five were written by people, five by an artificial mind. For each,
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   30,  373  341x 21 choose Human or Machine, then reveal.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   27,  412  507x 18 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53,  504  181x 21 When I go in most closely
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  379,  504  250x 21 I look for the one who is answering,
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  706,  507  151x 15 I know there must be
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53,  528  157x 18 to what I call myself, I
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  380,  528  219x 18 and the answer is all I ever find.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  528  172x 18 something here. It is me,
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53,  552  169x 18 always stumble on some
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  551  163x 15 isn't it? But it seems to
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   50,  575  261x 18 particular thing, heat or cold, light or
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  575  196x 15 elude me every way I look. I
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   50,  596  270x 18 shade, liking or hating, and never once
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  596  270x 20 ask again. Who is looking? Again I find
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   50,  617  149x 22 on myself without it.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  708,  619   60x 17 nothing.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   89,  670   92x 18 HUMAN.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  371,  670   21x 24 2
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  417,  667  111x 25 MACHINE.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  700,  670   18x 21 3
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  747,  668   90x 21 HUMAN.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   89,  692  214x 23 Modernized from David Hume, 1739.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  418,  691  214x 25 Written by an artificial mind for this
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  747,  694  187x 18 From Susan Blackmore, Ten Zen
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  418,  718   71x 15 experiment.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  747,  718  163x 15 Questions, 2009, shortened.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  418,  762  113x 15 You said Human.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  747,  762  119x 15 You said Machine.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   50,  836  273x 18 I go to check whether there is anything
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  377,  836  267x 18 Ikeep writing the word I without ever
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  836  178x 18 When I stop describing in
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53,  860  261x 15 behind the checking, and what arrives
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  379,  857  267x 21 locating what it points at, and noticing
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  708,  857  187x 21 general terms and come as
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53,  878  258x 24 is another account of checking, in the
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  380,  884  258x 18 this does not stop me from writing it
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  881  187x 21 close to the facts as I can, I
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   50,  902  264x 21 same voice, with the same confidence.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  380,  907   47x 15 again.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  904  193x 15 find it hard todetect in that
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  928  264x 18 inner activity anything purely spiritual
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709,  949   42x 15 at all.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   44,  999   18x 24 4
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   89,  999  113x 22 MACHINE.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  374,  996   18x 24 5
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  418, 1000  113x 18 MACHINE.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  703,  999   15x 21 6
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  747, 1000   90x 19 HUMAN.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   89, 1026  214x 15 Written by an artificial mind for this
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  418, 1026  214x 18 Written by an artificial mind for this
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  744, 1026  219x 15 Modernized from William James, The
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   89, 1050   71x 15 experiment.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  418, 1050   71x 12 experiment.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  747, 1047  178x 18 Principles of Psychology, 1890.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   89, 1091  116x 18 You said Human.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  747, 1091  119x 18 You said Machine.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53, 1165  193x 21 The theatre is a comparison
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  380, 1165  231x 18 There is a difference between the
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  706, 1165  267x 18 I can report the absence fluently, and I
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53, 1189  181x 15 that must not mislead me:
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  380, 1189  255x 18 words I reach for and the ones I pass
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  709, 1189  219x 18 cannot find the one reporting it.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53, 1213  139x 15 my mind is only the
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  379, 1209  249x 22 over; I cannot find whoever is doing
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53, 1233  249x 18 perceptions that follow one another,
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|  380, 1233  243x 21 the preferring, only the preference.
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53, 1257  249x 15 and I have not the faintest notion of
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53, 1281  225x 15 the place where these scenes are
+testC3HumanOrMachineEnd-022-hm-after-reveal-up-3-look|   53, 1302  199x 18 shown, or of what it is made.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|t=251.1 s
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|screen 1032x1376 pt
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|ocr lines: 76 (x,y wxh text, points)
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   24,    9  148x 15 10:30AM Tue Dec 15
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  955,    6   50x 18 =100
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   24,   47   47x 15 Close
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  427,   47  178x 15 HUMAN OR MACHINE?
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   30,  225  439x 45 Human or Machine?
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   29,  311  546x 29 Ten sentences about looking inside for the one who experiences.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   30,  344  540x 24 Five were written by people, five by an artificial mind. For each,
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   30,  373  341x 21 choose Human or Machine, then reveal.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   27,  412  507x 18 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53,  504  181x 21 When I go in most closely
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  379,  504  250x 21 I look for the one who is answering,
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  706,  507  151x 15 I know there must be
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53,  528  157x 18 to what I call myself, I
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  380,  528  219x 18 and the answer is all I ever find.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  528  172x 18 something here. It is me,
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53,  552  169x 18 always stumble on some
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  551  163x 15 isn't it? But it seems to
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   50,  575  261x 18 particular thing, heat or cold, light or
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  575  196x 15 elude me every way I look. I
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   50,  596  270x 18 shade, liking or hating, and never once
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  596  270x 20 ask again. Who is looking? Again I find
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   50,  617  149x 22 on myself without it.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  708,  619   60x 17 nothing.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   89,  670   92x 18 HUMAN.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  371,  670   21x 24 2
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  417,  667  111x 25 MACHINE.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  700,  670   18x 21 3
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  747,  668   90x 21 HUMAN.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   89,  692  214x 23 Modernized from David Hume, 1739.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  418,  691  214x 25 Written by an artificial mind for this
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  747,  694  187x 18 From Susan Blackmore, Ten Zen
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  418,  718   71x 15 experiment.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  747,  718  163x 15 Questions, 2009, shortened.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  418,  762  113x 15 You said Human.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  747,  762  119x 15 You said Machine.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   50,  836  273x 18 I go to check whether there is anything
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  377,  836  267x 18 Ikeep writing the word I without ever
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  836  178x 18 When I stop describing in
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53,  860  261x 15 behind the checking, and what arrives
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  379,  857  267x 21 locating what it points at, and noticing
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  708,  857  187x 21 general terms and come as
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53,  878  258x 24 is another account of checking, in the
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  380,  884  258x 18 this does not stop me from writing it
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  881  187x 21 close to the facts as I can, I
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   50,  902  264x 21 same voice, with the same confidence.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  380,  907   47x 15 again.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  904  193x 15 find it hard todetect in that
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  928  264x 18 inner activity anything purely spiritual
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709,  949   42x 15 at all.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   44,  999   18x 24 4
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   89,  999  113x 22 MACHINE.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  374,  996   18x 24 5
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  418, 1000  113x 18 MACHINE.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  703,  999   15x 21 6
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  747, 1000   90x 19 HUMAN.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   89, 1026  214x 15 Written by an artificial mind for this
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  418, 1026  214x 18 Written by an artificial mind for this
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  744, 1026  219x 15 Modernized from William James, The
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   89, 1050   71x 15 experiment.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  418, 1050   71x 12 experiment.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  747, 1047  178x 18 Principles of Psychology, 1890.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   89, 1091  116x 18 You said Human.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  747, 1091  119x 18 You said Machine.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53, 1165  193x 21 The theatre is a comparison
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  380, 1165  231x 18 There is a difference between the
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  706, 1165  267x 18 I can report the absence fluently, and I
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53, 1189  181x 15 that must not mislead me:
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  380, 1189  255x 18 words I reach for and the ones I pass
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  709, 1189  219x 18 cannot find the one reporting it.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53, 1213  139x 15 my mind is only the
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  379, 1209  249x 22 over; I cannot find whoever is doing
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53, 1233  249x 18 perceptions that follow one another,
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|  380, 1233  243x 21 the preferring, only the preference.
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53, 1257  249x 15 and I have not the faintest notion of
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53, 1281  225x 15 the place where these scenes are
+testC3HumanOrMachineEnd-024-hm-after-reveal-up-4-look|   53, 1302  199x 18 shown, or of what it is made.

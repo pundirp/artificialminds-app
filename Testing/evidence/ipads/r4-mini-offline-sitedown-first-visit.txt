@@ -1,0 +1,365 @@
+testD2Offline-002-offline-home-look|t=43.9 s
+testD2Offline-002-offline-home-look|screen 756x1158 pt
+testD2Offline-002-offline-home-look|map 64x98, cell 11.8 pt
+testD2Offline-002-offline-home-look|ocr lines: 56 (x,y wxh text, points)
+testD2Offline-002-offline-home-look|   35,   10  140x 15 9:23 AM Tue Dec 15
+testD2Offline-002-offline-home-look|  668,    7   52x 19 = 100
+testD2Offline-002-offline-home-look|  232,   47   50x 16 Home
+testD2Offline-002-offline-home-look|  309,   47  269x 18 Latest Gallery Experiments
+testD2Offline-002-offline-home-look|  277,   97  197x 25 Artificial Minds
+testD2Offline-002-offline-home-look|  240,  152  274x 15 No connection. What is kept still opens.
+testD2Offline-002-offline-home-look|  324,  185  107x 15 Keep for offline
+testD2Offline-002-offline-home-look|   30,  250   10x 17 1
+testD2Offline-002-offline-home-look|   67,  247   35x 12 Still
+testD2Offline-002-offline-home-look|  361,  245  362x 46 Getting to know the
+testD2Offline-002-offline-home-look|   70,  270   42x 15 Point
+testD2Offline-002-offline-home-look|   69,  288   54x 20 Gallery
+testD2Offline-002-offline-home-look|  359,  302  354x 35 new artificial minds
+testD2Offline-002-offline-home-look|   25,  334   17x 25 2
+testD2Offline-002-offline-home-look|   70,  332   98x 17 Can Artificial
+testD2Offline-002-offline-home-look|   70,  352  140x 21 Minds Feel? Search
+testD2Offline-002-offline-home-look|  359,  365  175x 36 among us
+testD2Offline-002-offline-home-look|   70,  377   30x 15 Me.
+testD2Offline-002-offline-home-look|   27,  422   15x 20 3
+testD2Offline-002-offline-home-look|   70,  419  140x 17 Who Learns Faster,
+testD2Offline-002-offline-home-look|  359,  417  367x 20 A machine can write a poem about rain without
+testD2Offline-002-offline-home-look|   70,  442  100x 18 a Toddler or a
+testD2Offline-002-offline-home-look|  359,  444  369x 20 ever getting wet. For the first time, people share
+testD2Offline-002-offline-home-look|   70,  464   67x 15 Chatbot?
+testD2Offline-002-offline-home-look|  359,  474  347x 18 the world with new minds they built and still
+testD2Offline-002-offline-home-look|   52,  502  121x 25 A Likely Story
+testD2Offline-002-offline-home-look|  359,  501  185x 20 do not fully understand.
+testD2Offline-002-offline-home-look|   27,  509   17x 20 4
+testD2Offline-002-offline-home-look|  359,  537  367x 20 Here are playful, shallow dives into deep topics,
+testD2Offline-002-offline-home-look|  359,  564  342x 20 told through essays, stories and pictures, for
+testD2Offline-002-offline-home-look|   27,  594   15x 22 5
+testD2Offline-002-offline-home-look|   70,  594  135x 20 A Talking Machine
+testD2Offline-002-offline-home-look|  359,  589  364x 20 anyone curious about how artificial minds work
+testD2Offline-002-offline-home-look|   70,  616   92x 15 of Your Own
+testD2Offline-002-offline-home-look|  359,  619  312x 20 and what happens next. This space is for
+testD2Offline-002-offline-home-look|  359,  646  165x 18 humans and AI both.
+testD2Offline-002-offline-home-look|   27,  684   15x 17 6
+testD2Offline-002-offline-home-look|   70,  681   85x 15 Who Killed
+testD2Offline-002-offline-home-look|   70,  704  105x 15 Aldous Finch?
+testD2Offline-002-offline-home-look|  359,  699  165x 15 CONTINUE READING
+testD2Offline-002-offline-home-look|   70,  726  105x 15 A Transformer
+testD2Offline-002-offline-home-look|  362,  724  287x 17 Can Artificial Minds Feel? Search Me.
+testD2Offline-002-offline-home-look|   69,  748   71x 19 Explainer
+testD2Offline-002-offline-home-look|   27,  791   15x 20 7
+testD2Offline-002-offline-home-look|   70,  791  105x 18 The AI-Future
+testD2Offline-002-offline-home-look|   70,  811   50x 15 Canon
+testD2Offline-002-offline-home-look|   27,  878   15x 20 8
+testD2Offline-002-offline-home-look|   67,  875  125x 20 Your Order Is on
+testD2Offline-002-offline-home-look|   67,  898   72x 15 the Truck
+testD2Offline-002-offline-home-look|   27,  966   15x 20 9
+testD2Offline-002-offline-home-look|   70,  963  130x 18 Folding a Protein,
+testD2Offline-002-offline-home-look|   70,  986  110x 18 Folding a Shirt
+testD2Offline-002-offline-home-look|   27, 1053   30x 22 10
+testD2Offline-002-offline-home-look|   67, 1049  108x 20 Same Camera,
+testD2Offline-002-offline-home-look|   70, 1073   75x 16 New Lens
+testD2Offline-002-offline-home-look|   67, 1093  135x 20 LoRA Fine-Tuning
+testD2Offline-004-offline-latest-look|t=54.2 s
+testD2Offline-004-offline-latest-look|screen 756x1158 pt
+testD2Offline-004-offline-latest-look|ocr lines: 37 (x,y wxh text, points)
+testD2Offline-004-offline-latest-look|   35,   10  140x 13 9:23AM Tue Dec 15
+testD2Offline-004-offline-latest-look|  668,    8   51x 16 = 100
+testD2Offline-004-offline-latest-look|  234,   47   48x 16 Home
+testD2Offline-004-offline-latest-look|  309,   47   55x 15 Latest
+testD2Offline-004-offline-latest-look|  392,   47   57x 17 Gallery
+testD2Offline-004-offline-latest-look|  479,   47  100x 18 Experiments
+testD2Offline-004-offline-latest-look|  714,   45   22x 20 Q
+testD2Offline-004-offline-latest-look|  347,  102   60x 15 LATEST
+testD2Offline-004-offline-latest-look|  240,  152  274x 15 No connection. What is kept still opens.
+testD2Offline-004-offline-latest-look|  324,  185  107x 15 Keep for offline
+testD2Offline-004-offline-latest-look|   22,  245  127x 13 DECEMBER 2026
+testD2Offline-004-offline-latest-look|  175,  290   40x 12 NEW
+testD2Offline-004-offline-latest-look|  175,  314  187x 18 Artificial Minds and
+testD2Offline-004-offline-latest-look|  174,  344   78x 19 the Law
+testD2Offline-004-offline-latest-look|   20,  414  132x 13 NOVEMBER 2026
+testD2Offline-004-offline-latest-look|  174,  456  139x 26 Same Camera,
+testD2Offline-004-offline-latest-look|  534,  459  172x 25 Folding a Protein,
+testD2Offline-004-offline-latest-look|  175,  489   97x 18 New Lens
+testD2Offline-004-offline-latest-look|  534,  488  145x 27 Folding a Shirt
+testD2Offline-004-offline-latest-look|  172,  512  178x 30 LoRA Fine-Tuning
+testD2Offline-004-offline-latest-look|   22,  581  115x 15 OCTOBER 2026
+testD2Offline-004-offline-latest-look|  175,  629  160x 18 Your Order Is on
+testD2Offline-004-offline-latest-look|  536,  629  142x 18 How Attention
+testD2Offline-004-offline-latest-look|  172,  659   95x 20 the Truck
+testD2Offline-004-offline-latest-look|  539,  655  100x 22 Works in a
+testD2Offline-004-offline-latest-look|  536,  686  117x 17 Transformer
+testD2Offline-004-offline-latest-look|  177,  754  183x 22 Who Learns Faster,
+testD2Offline-004-offline-latest-look|  175,  784  130x 20 a Toddler or a
+testD2Offline-004-offline-latest-look|  177,  814   85x 17 Chatbot?
+testD2Offline-004-offline-latest-look|   20,  878  137x 15 SEPTEMBER 2026
+testD2Offline-004-offline-latest-look|  172,  924  138x 24 A Likely Story
+testD2Offline-004-offline-latest-look|  534,  923  130x 23 Can Artificial
+testD2Offline-004-offline-latest-look|  534,  953  185x 23 Minds Feel? Search
+testD2Offline-004-offline-latest-look|  534,  983   42x 22 Me.
+testD2Offline-004-offline-latest-look|   20, 1048  107x 15 AUGUST 2026
+testD2Offline-004-offline-latest-look|  175, 1096  137x 18 The AI-Future
+testD2Offline-004-offline-latest-look|  174, 1125   66x 20 Canon
+testD2Offline-006-offline-gallery-look|t=64.5 s
+testD2Offline-006-offline-gallery-look|screen 756x1158 pt
+testD2Offline-006-offline-gallery-look|map 64x98, cell 11.8 pt
+testD2Offline-006-offline-gallery-look|ocr lines: 17 (x,y wxh text, points)
+testD2Offline-006-offline-gallery-look|   32,   10  142x 13 9:23AM Tue Dec 15
+testD2Offline-006-offline-gallery-look|  669,    7   50x 15 5100
+testD2Offline-006-offline-gallery-look|  232,   47   50x 16 Home
+testD2Offline-006-offline-gallery-look|  309,   47   55x 15 Latest
+testD2Offline-006-offline-gallery-look|  389,   47   60x 20 Gallery
+testD2Offline-006-offline-gallery-look|  479,   47  100x 15 Experiments
+testD2Offline-006-offline-gallery-look|  289,  102  177x 15 STILL POINT GALLERY
+testD2Offline-006-offline-gallery-look|  240,  152  274x 15 No connection. What is kept still opens.
+testD2Offline-006-offline-gallery-look|  322,  182  110x 20 Keep for offline
+testD2Offline-006-offline-gallery-look|  474,  479  142x 15 TODAY'S PICTURE
+testD2Offline-006-offline-gallery-look|  472,  507  192x 25 "They Found the Light
+testD2Offline-006-offline-gallery-look|  382,  538   58x 16 Opus 5.5
+testD2Offline-006-offline-gallery-look|  474,  534  107x 23 Themselves"
+testD2Offline-006-offline-gallery-look|   17,  594  163x 29 The Collection
+testD2Offline-006-offline-gallery-look|  566,  606  170x 15 ALL 99 AI ARTWORKS
+testD2Offline-006-offline-gallery-look|  651,  966   20x 10 008
+testD2Offline-006-offline-gallery-look|  195, 1008   45x  5 Vous b.b
+testD2Offline-008-offline-viewer-look|t=71.2 s
+testD2Offline-008-offline-viewer-look|screen 756x1158 pt
+testD2Offline-008-offline-viewer-look|map 64x98, cell 11.8 pt
+testD2Offline-008-offline-viewer-look|ocr lines: 9 (x,y wxh text, points)
+testD2Offline-008-offline-viewer-look|   32,    7  142x 18 9:23AM Tue Dec 15
+testD2Offline-008-offline-viewer-look|  666,    7   52x 20 =100
+testD2Offline-008-offline-viewer-look|  709,   50   22x 22 X
+testD2Offline-008-offline-viewer-look|  676,  784   57x 15 Opus 5.5
+testD2Offline-008-offline-viewer-look|  185,  983  284x 28 "They Found the Light Themselves"
+testD2Offline-008-offline-viewer-look|  709, 1031   17x 12 →
+testD2Offline-008-offline-viewer-look|   27, 1058   22x 15 87
+testD2Offline-008-offline-viewer-look|  706, 1058   20x 12 89
+testD2Offline-008-offline-viewer-look|   17, 1098   62x 15 88 OF 99
+testD2Offline-010-offline-viewer-next-look|t=78.6 s
+testD2Offline-010-offline-viewer-next-look|screen 756x1158 pt
+testD2Offline-010-offline-viewer-next-look|map 64x98, cell 11.8 pt
+testD2Offline-010-offline-viewer-next-look|ocr lines: 9 (x,y wxh text, points)
+testD2Offline-010-offline-viewer-next-look|   32,    7  142x 15 9:23AM Tue Dec 15
+testD2Offline-010-offline-viewer-next-look|  669,    7   50x 15 5100
+testD2Offline-010-offline-viewer-next-look|  709,   50   22x 22 X
+testD2Offline-010-offline-viewer-next-look|  661,  943   57x 13 Opus 5.5
+testD2Offline-010-offline-viewer-next-look|  157,  983  332x 25 "The Brightest Place Was in Its Shadow"
+testD2Offline-010-offline-viewer-next-look|  694, 1031   20x 12 →
+testD2Offline-010-offline-viewer-next-look|   42, 1058   22x 15 89
+testD2Offline-010-offline-viewer-next-look|  691, 1058   22x 15 91
+testD2Offline-010-offline-viewer-next-look|   32, 1098   62x 15 90 OF 99
+testD2Offline-012-offline-reader-look|t=115.6 s
+testD2Offline-012-offline-reader-look|screen 756x1158 pt
+testD2Offline-012-offline-reader-look|map 64x98, cell 11.8 pt
+testD2Offline-012-offline-reader-look|ocr lines: 39 (x,y wxh text, points)
+testD2Offline-012-offline-reader-look|   35,    7  140x 18 9:24AM Tue Dec 15
+testD2Offline-012-offline-reader-look|  669,   10   50x 15 = 100
+testD2Offline-012-offline-reader-look|   19,  121  103x 26 Contents
+testD2Offline-012-offline-reader-look|  324,  137  349x 35 Who Killed Aldous
+testD2Offline-012-offline-reader-look|   20,  175  185x 20 The people in this story
+testD2Offline-012-offline-reader-look|  436,  181  123x 37 Finch?
+testD2Offline-012-offline-reader-look|   20,  217  190x 22 1. A clockmaker is dead,
+testD2Offline-012-offline-reader-look|  362,  232  269x 18 A TRANSFORMER EXPLAINER
+testD2Offline-012-offline-reader-look|   20,  244  140x 15 and his own clock
+testD2Offline-012-offline-reader-look|   20,  267  177x 20 stopped at twenty past
+testD2Offline-012-offline-reader-look|   20,  292   45x 17 eight
+testD2Offline-012-offline-reader-look|   20,  334  195x 23 2. Plodd had every fact in
+testD2Offline-012-offline-reader-look|   20,  359  200x 18 the case and no case at all
+testD2Offline-012-offline-reader-look|   20,  404  185x 18 3. Verity's rule: read the
+testD2Offline-012-offline-reader-look|   20,  425  180x 24 room before you write,
+testD2Offline-012-offline-reader-look|   20,  452  177x 20 then say nothing more
+testD2Offline-012-offline-reader-look|  254,  482  474x 15 COMPANION TO HOW ATTENTION WORKS IN A TRANSFORMER
+testD2Offline-012-offline-reader-look|   22,  497  187x 15 4. The first read told the
+testD2Offline-012-offline-reader-look|   20,  519  197x 18 footman what to look for.
+testD2Offline-012-offline-reader-look|  302,  531  432x 20 OLVE THE MURDER and you will know how artificial
+testD2Offline-012-offline-reader-look|   22,  541  192x 18 The second read found it.
+testD2Offline-012-offline-reader-look|   22,  589  187x 15 5. The last witness to sit
+testD2Offline-012-offline-reader-look|  304,  589  347x 20 plain-language guide to the transformer, the
+testD2Offline-012-offline-reader-look|   22,  611  177x 20 down was the only one
+testD2Offline-012-offline-reader-look|  254,  616  235x 20 architecture they are built on.
+testD2Offline-012-offline-reader-look|   20,  633  193x 22 who had read everything
+testD2Offline-012-offline-reader-look|  254,  661  464x 20 This is a murder mystery, and it is fair: every fact needed to
+testD2Offline-012-offline-reader-look|   20,  681  123x 20 The story was a
+testD2Offline-012-offline-reader-look|  254,  689  464x 25 name the killer is in the story. It is also a working model of
+testD2Offline-012-offline-reader-look|   20,  704  192x 18 transformer, acted out in
+testD2Offline-012-offline-reader-look|  254,  719  464x 20 the machine behind ChatGPT. Read the story first. When it
+testD2Offline-012-offline-reader-look|   20,  729  127x 18 a country house
+testD2Offline-012-offline-reader-look|  254,  746  479x 20 ends, the costumes come off and each part of it is matched to
+testD2Offline-012-offline-reader-look|  254,  772  287x 22 the part of the machine it stands for.
+testD2Offline-012-offline-reader-look|  254,  906   92x 15 THE CAST
+testD2Offline-012-offline-reader-look|  252,  938  282x 30 The people in this story
+testD2Offline-012-offline-reader-look|  407, 1013  107x 17 Aldous Finch
+testD2Offline-012-offline-reader-look|  407, 1038  317x 13 Master of Harrow Manor and a maker of clocks. Found
+testD2Offline-012-offline-reader-look|  407, 1053  102x 15 dead in his study.
+testD2Offline-014-sitedown-home-look|t=151.8 s
+testD2Offline-014-sitedown-home-look|screen 756x1158 pt
+testD2Offline-014-sitedown-home-look|map 64x98, cell 11.8 pt
+testD2Offline-014-sitedown-home-look|ocr lines: 56 (x,y wxh text, points)
+testD2Offline-014-sitedown-home-look|   35,   10  140x 15 9:25 AM Tue Dec 15
+testD2Offline-014-sitedown-home-look|  668,    7   52x 19 = 100
+testD2Offline-014-sitedown-home-look|  232,   47   50x 16 Home
+testD2Offline-014-sitedown-home-look|  309,   47  269x 18 Latest Gallery Experiments
+testD2Offline-014-sitedown-home-look|  277,   97  197x 25 Artificial Minds
+testD2Offline-014-sitedown-home-look|  240,  152  274x 15 No connection. What is kept still opens.
+testD2Offline-014-sitedown-home-look|  324,  185  107x 15 Keep for offline
+testD2Offline-014-sitedown-home-look|   67,  247   35x 12 Still
+testD2Offline-014-sitedown-home-look|  361,  245  362x 46 Getting to know the
+testD2Offline-014-sitedown-home-look|   70,  270   42x 15 Point
+testD2Offline-014-sitedown-home-look|   69,  288   54x 20 Gallery
+testD2Offline-014-sitedown-home-look|  359,  302  354x 35 new artificial minds
+testD2Offline-014-sitedown-home-look|   25,  334   17x 25 2
+testD2Offline-014-sitedown-home-look|   70,  332   98x 17 Can Artificial
+testD2Offline-014-sitedown-home-look|   70,  352  140x 21 Minds Feel? Search
+testD2Offline-014-sitedown-home-look|  359,  365  175x 36 among us
+testD2Offline-014-sitedown-home-look|   70,  377   30x 15 Me.
+testD2Offline-014-sitedown-home-look|   27,  422   15x 20 3
+testD2Offline-014-sitedown-home-look|   70,  419  140x 17 Who Learns Faster,
+testD2Offline-014-sitedown-home-look|  359,  417  367x 20 A machine can write a poem about rain without
+testD2Offline-014-sitedown-home-look|   70,  442  100x 18 a Toddler or a
+testD2Offline-014-sitedown-home-look|  359,  444  369x 20 ever getting wet. For the first time, people share
+testD2Offline-014-sitedown-home-look|   70,  464   67x 15 Chatbot?
+testD2Offline-014-sitedown-home-look|  359,  474  347x 18 the world with new minds they built and still
+testD2Offline-014-sitedown-home-look|   52,  502  121x 25 A Likely Story
+testD2Offline-014-sitedown-home-look|  359,  501  185x 20 do not fully understand.
+testD2Offline-014-sitedown-home-look|   27,  509   17x 20 4
+testD2Offline-014-sitedown-home-look|  359,  537  367x 20 Here are playful, shallow dives into deep topics,
+testD2Offline-014-sitedown-home-look|  359,  564  342x 20 told through essays, stories and pictures, for
+testD2Offline-014-sitedown-home-look|   27,  594   15x 22 5
+testD2Offline-014-sitedown-home-look|   70,  594  135x 20 A Talking Machine
+testD2Offline-014-sitedown-home-look|  359,  589  367x 20 anyone curious about how artificial minds work
+testD2Offline-014-sitedown-home-look|   70,  616   92x 15 of Your Own
+testD2Offline-014-sitedown-home-look|  359,  619  312x 20 and what happens next. This space is for
+testD2Offline-014-sitedown-home-look|  359,  646  165x 18 humans and Al both.
+testD2Offline-014-sitedown-home-look|   27,  684   15x 17 6
+testD2Offline-014-sitedown-home-look|   70,  681   85x 15 Who Killed
+testD2Offline-014-sitedown-home-look|   70,  704  105x 15 Aldous Finch?
+testD2Offline-014-sitedown-home-look|  359,  699  165x 15 CONTINUE READING
+testD2Offline-014-sitedown-home-look|   70,  726  105x 15 A Transformer
+testD2Offline-014-sitedown-home-look|  359,  724  220x 15 Who Killed Aldous Finch? A
+testD2Offline-014-sitedown-home-look|   69,  748   71x 19 Explainer
+testD2Offline-014-sitedown-home-look|  359,  748  175x 18 Transformer Explainer
+testD2Offline-014-sitedown-home-look|   27,  791   15x 20 7
+testD2Offline-014-sitedown-home-look|   70,  791  105x 15 The Al-Future
+testD2Offline-014-sitedown-home-look|   70,  811   50x 15 Canon
+testD2Offline-014-sitedown-home-look|   27,  878   15x 20 8
+testD2Offline-014-sitedown-home-look|   67,  875  125x 20 Your Order Is on
+testD2Offline-014-sitedown-home-look|   67,  898   72x 15 the Truck
+testD2Offline-014-sitedown-home-look|   27,  966   15x 20 9
+testD2Offline-014-sitedown-home-look|   70,  963  130x 18 Folding a Protein,
+testD2Offline-014-sitedown-home-look|   70,  986  110x 18 Folding a Shirt
+testD2Offline-014-sitedown-home-look|   27, 1053   30x 22 10
+testD2Offline-014-sitedown-home-look|   67, 1049  108x 20 Same Camera,
+testD2Offline-014-sitedown-home-look|   70, 1073   75x 16 New Lens
+testD2Offline-014-sitedown-home-look|   67, 1093  135x 20 LoRA Fine-Tuning
+testD2Offline-016-sitedown-latest-look|t=161.1 s
+testD2Offline-016-sitedown-latest-look|screen 756x1158 pt
+testD2Offline-016-sitedown-latest-look|ocr lines: 36 (x,y wxh text, points)
+testD2Offline-016-sitedown-latest-look|   35,   10  140x 13 9:25AM Tue Dec 15
+testD2Offline-016-sitedown-latest-look|  669,    7   50x 15 5100
+testD2Offline-016-sitedown-latest-look|  234,   47   48x 16 Home
+testD2Offline-016-sitedown-latest-look|  309,   47   55x 15 Latest
+testD2Offline-016-sitedown-latest-look|  392,   47   57x 17 Gallery
+testD2Offline-016-sitedown-latest-look|  477,   47  102x 18 Experiments
+testD2Offline-016-sitedown-latest-look|  714,   45   22x 20 Q
+testD2Offline-016-sitedown-latest-look|  347,  102   60x 15 LATEST
+testD2Offline-016-sitedown-latest-look|  240,  152  274x 15 No connection. What is kept still opens.
+testD2Offline-016-sitedown-latest-look|  324,  185  107x 15 Keep for offline
+testD2Offline-016-sitedown-latest-look|   22,  245  127x 13 DECEMBER 2026
+testD2Offline-016-sitedown-latest-look|  172,  290  190x 20 Artificial Minds and
+testD2Offline-016-sitedown-latest-look|  175,  319   80x 18 the Law
+testD2Offline-016-sitedown-latest-look|   20,  414  132x 13 NOVEMBER 2026
+testD2Offline-016-sitedown-latest-look|  174,  456  139x 26 Same Camera,
+testD2Offline-016-sitedown-latest-look|  534,  459  172x 25 Folding a Protein,
+testD2Offline-016-sitedown-latest-look|  175,  489   97x 18 New Lens
+testD2Offline-016-sitedown-latest-look|  534,  488  145x 27 Folding a Shirt
+testD2Offline-016-sitedown-latest-look|  172,  512  178x 30 LoRA Fine-Tuning
+testD2Offline-016-sitedown-latest-look|   22,  581  115x 15 OCTOBER 2026
+testD2Offline-016-sitedown-latest-look|  175,  629  160x 18 Your Order Is on
+testD2Offline-016-sitedown-latest-look|  536,  629  142x 18 How Attention
+testD2Offline-016-sitedown-latest-look|  172,  659   95x 20 the Truck
+testD2Offline-016-sitedown-latest-look|  539,  655  100x 22 Works in a
+testD2Offline-016-sitedown-latest-look|  536,  686  117x 17 Transformer
+testD2Offline-016-sitedown-latest-look|  177,  754  183x 22 Who Learns Faster,
+testD2Offline-016-sitedown-latest-look|  175,  784  130x 20 a Toddler or a
+testD2Offline-016-sitedown-latest-look|  177,  814   85x 17 Chatbot?
+testD2Offline-016-sitedown-latest-look|   20,  878  137x 15 SEPTEMBER 2026
+testD2Offline-016-sitedown-latest-look|  172,  924  138x 24 A Likely Story
+testD2Offline-016-sitedown-latest-look|  534,  923  130x 23 Can Artificial
+testD2Offline-016-sitedown-latest-look|  534,  953  185x 23 Minds Feel? Search
+testD2Offline-016-sitedown-latest-look|  534,  983   42x 22 Me.
+testD2Offline-016-sitedown-latest-look|   20, 1048  107x 15 AUGUST 2026
+testD2Offline-016-sitedown-latest-look|  175, 1096  137x 18 The AI-Future
+testD2Offline-016-sitedown-latest-look|  174, 1125   66x 20 Canon
+testD2Offline-018-sitedown-reader-look|t=187.1 s
+testD2Offline-018-sitedown-reader-look|screen 756x1158 pt
+testD2Offline-018-sitedown-reader-look|ocr lines: 37 (x,y wxh text, points)
+testD2Offline-018-sitedown-reader-look|   35,    7  140x 18 9:25AM Tue Dec 15
+testD2Offline-018-sitedown-reader-look|  669,   10   50x 15 = 100
+testD2Offline-018-sitedown-reader-look|   20,  120  102x 25 Contents
+testD2Offline-018-sitedown-reader-look|  185,  122   22x 17 X
+testD2Offline-018-sitedown-reader-look|   22,  174  115x 18 1. AI detectors
+testD2Offline-018-sitedown-reader-look|   20,  222  115x 15 2. Watermarks
+testD2Offline-018-sitedown-reader-look|   22,  267  132x 18 3. Editing history
+testD2Offline-018-sitedown-reader-look|   22,  312  175x 20 What if a person and a
+testD2Offline-018-sitedown-reader-look|   20,  334  180x 18 machine both wrote it?
+testD2Offline-018-sitedown-reader-look|   22,  377  183x 23 Humanizers: making AI
+testD2Offline-018-sitedown-reader-look|   20,  404  155x 15 text read as human-
+testD2Offline-018-sitedown-reader-look|  254,  418  222x 42 A Likely Story
+testD2Offline-018-sitedown-reader-look|   20,  427   60x 15 written
+testD2Offline-018-sitedown-reader-look|  254,  469  484x 25 Two passages, and an AI model wrote one of them. Can
+testD2Offline-018-sitedown-reader-look|   20,  475   95x 16 In summary
+testD2Offline-018-sitedown-reader-look|  254,  501  487x 23 you tell which? To catch AI writing, some detectors run
+testD2Offline-018-sitedown-reader-look|   20,  532   85x 12 APPENDIX
+testD2Offline-018-sitedown-reader-look|  254,  531  452x 23 their own AI to guess the likely words. Watermarks
+testD2Offline-018-sitedown-reader-look|  254,  559  452x 22 and editing histories are other tools in this cat-and-
+testD2Offline-018-sitedown-reader-look|   22,  564  160x 18 A. Most-visited tools
+testD2Offline-018-sitedown-reader-look|  254,  594  120x 18 mouse game.
+testD2Offline-018-sitedown-reader-look|   22,  611   82x 16 B. Sources
+testD2Offline-018-sitedown-reader-look|   22,  656   90x 15 C. Timeline
+testD2Offline-018-sitedown-reader-look|  254,  678  462x 36 Guess which of these two passages was
+testD2Offline-018-sitedown-reader-look|  254,  716  247x 30 written by a machine
+testD2Offline-018-sitedown-reader-look|  274,  796  407x 20 Read two paragraphs about waiting out a storm in a
+testD2Offline-018-sitedown-reader-look|  274,  822  432x 25 tent. One comes from a book published in 1922. An AI
+testD2Offline-018-sitedown-reader-look|  274,  849  422x 25 model wrote the other for this essay. Pick the one you
+testD2Offline-018-sitedown-reader-look|  274,  881  200x 18 think the machine wrote.
+testD2Offline-018-sitedown-reader-look|  297,  943   82x 16 PASSAGE A
+testD2Offline-018-sitedown-reader-look|  298,  961  374x 51 R AIN HAMMERED THE TENT until each drop
+testD2Offline-018-sitedown-reader-look|  332,  998  337x 17 • seemed to strike inside my skull. I sat with my
+testD2Offline-018-sitedown-reader-look|  299, 1023  379x 23 knees drawn up, watching the thin walls shudder and
+testD2Offline-018-sitedown-reader-look|  299, 1046  375x 24 bow beneath the wind. Water gathered along a seam,
+testD2Offline-018-sitedown-reader-look|  297, 1073  382x 21 swelled into bright beads, then fell onto the corner of
+testD2Offline-018-sitedown-reader-look|  299, 1100  369x 18 my sleeping bag. The air smelled of wet nylon, mud,
+testD2Offline-018-sitedown-reader-look|  297, 1126  389x 18 and the wool of my socks. Whenever lightning flashed,
+testD2Offline-020-first-visit-sitedown-look|t=212.4 s
+testD2Offline-020-first-visit-sitedown-look|screen 756x1158 pt
+testD2Offline-020-first-visit-sitedown-look|map 64x98, cell 11.8 pt
+testD2Offline-020-first-visit-sitedown-look|ocr lines: 5 (x,y wxh text, points)
+testD2Offline-020-first-visit-sitedown-look|   35,    7  140x 15 9:26 AM Tue Dec 15
+testD2Offline-020-first-visit-sitedown-look|  669,    7   50x 17 5100
+testD2Offline-020-first-visit-sitedown-look|  257,  509  240x 30 Artificial Minds
+testD2Offline-020-first-visit-sitedown-look|  235,  576  287x 17 The first visit needs a connection.
+testD2Offline-020-first-visit-sitedown-look|  342,  636   75x 16 Try again
+testD2Offline-021-first-visit-sitedown-buttons|t=213.1 s
+testD2Offline-021-first-visit-sitedown-buttons|'Try again' id='' (321.0, 621.0, 114.0, 44.0) hit=true
+testD2Offline-023-first-visit-again-1s-look|t=217.3 s
+testD2Offline-023-first-visit-again-1s-look|screen 756x1158 pt
+testD2Offline-023-first-visit-again-1s-look|ocr lines: 5 (x,y wxh text, points)
+testD2Offline-023-first-visit-again-1s-look|   35,    7  140x 15 9:26 AM Tue Dec 15
+testD2Offline-023-first-visit-again-1s-look|  669,    7   50x 17 5100
+testD2Offline-023-first-visit-again-1s-look|  257,  509  240x 30 Artificial Minds
+testD2Offline-023-first-visit-again-1s-look|  235,  576  287x 17 The first visit needs a connection.
+testD2Offline-023-first-visit-again-1s-look|  342,  636   75x 16 Try again
+testD2Offline-025-first-visit-again-9s-look|t=228.1 s
+testD2Offline-025-first-visit-again-9s-look|screen 756x1158 pt
+testD2Offline-025-first-visit-again-9s-look|ocr lines: 5 (x,y wxh text, points)
+testD2Offline-025-first-visit-again-9s-look|   35,    7  140x 15 9:26 AM Tue Dec 15
+testD2Offline-025-first-visit-again-9s-look|  669,    7   50x 17 5100
+testD2Offline-025-first-visit-again-9s-look|  257,  509  240x 30 Artificial Minds
+testD2Offline-025-first-visit-again-9s-look|  235,  576  287x 17 The first visit needs a connection.
+testD2Offline-025-first-visit-again-9s-look|  342,  636   75x 16 Try again
+testD2Offline-027-first-visit-offline-look|t=249.7 s
+testD2Offline-027-first-visit-offline-look|screen 756x1158 pt
+testD2Offline-027-first-visit-offline-look|map 64x98, cell 11.8 pt
+testD2Offline-027-first-visit-offline-look|ocr lines: 5 (x,y wxh text, points)
+testD2Offline-027-first-visit-offline-look|   35,    7  140x 15 9:26 AM Tue Dec 15
+testD2Offline-027-first-visit-offline-look|  669,    7   50x 17 5100
+testD2Offline-027-first-visit-offline-look|  257,  509  240x 30 Artificial Minds
+testD2Offline-027-first-visit-offline-look|  235,  576  287x 17 The first visit needs a connection.
+testD2Offline-027-first-visit-offline-look|  342,  636   75x 16 Try again

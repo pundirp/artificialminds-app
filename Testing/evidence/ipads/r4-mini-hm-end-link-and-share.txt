@@ -1,0 +1,110 @@
+testC1HumanOrMachine-020-hm-end-link|t=165.8 s
+testC1HumanOrMachine-020-hm-end-link|tapped '  Back to the essay, at the experiments': Back after 10.0 s: yes
+testC1HumanOrMachine-023-hm-end-link-bar|t=211.0 s
+testC1HumanOrMachine-023-hm-end-link-bar|Back=true Contents=true Share=true More=true Close=true Done=false
+testC1HumanOrMachine-023-hm-end-link-bar|keyboard: 0
+testC1HumanOrMachine-023-hm-end-link-bar|8 ms] seam: title predicted 16.0,414.4, page 16.0,414.4
+testC1HumanOrMachine-023-hm-end-link-bar|[10011 ms] cover title lines: 409.2, 449.3 (size 37.1, line 40.1, width 516)
+testC1HumanOrMachine-023-hm-end-link-bar|[10167 ms] served sketch-01-mirror-search.webp 20168 bytes from app in 555 ms
+testC1HumanOrMachine-023-hm-end-link-bar|[10168 ms] served sketch-02-human-or-machine.webp 44868 bytes from app in 555 ms
+testC1HumanOrMachine-023-hm-end-link-bar|[10168 ms] served sketch-03-grammar-trap.webp 48078 bytes from app in 555 ms
+testC1HumanOrMachine-023-hm-end-link-bar|[10169 ms] served sketch-04-stitched-movie-r10.webp 177186 bytes from app in 320 ms
+testC1HumanOrMachine-023-hm-end-link-bar|[10453 ms] cover lifted
+testC1HumanOrMachine-023-hm-end-link-bar|[10495 ms] cover lifted
+testC1HumanOrMachine-035-hm-share-1s-look|t=303.0 s
+testC1HumanOrMachine-035-hm-share-1s-look|screen 756x1158 pt
+testC1HumanOrMachine-035-hm-share-1s-look|ocr lines: 41 (x,y wxh text, points)
+testC1HumanOrMachine-035-hm-share-1s-look|   35,    7  137x 18 9:21AM Tue Dec 15
+testC1HumanOrMachine-035-hm-share-1s-look|  668,    8   51x 16 = 100
+testC1HumanOrMachine-035-hm-share-1s-look|   25,   47   47x 15 Close
+testC1HumanOrMachine-035-hm-share-1s-look|  289,   50  177x 13 HUMAN OR MACHINE?
+testC1HumanOrMachine-035-hm-share-1s-look|   30,  225  332x 33 Human or Machine?
+testC1HumanOrMachine-035-hm-share-1s-look|   30,  304  546x 20 Ten sentences about looking inside for the one who experiences.
+testC1HumanOrMachine-035-hm-share-1s-look|   30,  332  539x 23 Five were written by people, five by an artificial mind. For each,
+testC1HumanOrMachine-035-hm-share-1s-look|   30,  364  337x 20 choose Human or Machine, then reveal.
+testC1HumanOrMachine-035-hm-share-1s-look|   30,  399  504x 20 FROM THE ESSAY CAN ARTIFICIAL MINDS FEEL? SEARCH ME.
+testC1HumanOrMachine-035-hm-share-1s-look|   55,  496  279x 20 When I go in most closely to what I
+testC1HumanOrMachine-035-hm-share-1s-look|  404,  494  285x 21 I look for the one who is answering,
+testC1HumanOrMachine-035-hm-share-1s-look|   52,  521  297x 20 call myself, I always stumble on some
+testC1HumanOrMachine-035-hm-share-1s-look|  407,  521  250x 18 and the answer is all I ever find.
+testC1HumanOrMachine-035-hm-share-1s-look|   52,  549  294x 20 particular thing, heat or cold, light or
+testC1HumanOrMachine-035-hm-share-1s-look|   52,  574  264x 20 shade, liking or hating, and never
+testC1HumanOrMachine-035-hm-share-1s-look|   52,  601  207x 18 once on myself without it.
+testC1HumanOrMachine-035-hm-share-1s-look|   45,  746   15x 20 1
+testC1HumanOrMachine-035-hm-share-1s-look|  130,  749   57x 15 Human
+testC1HumanOrMachine-035-hm-share-1s-look|  264,  748   67x 16 Machine
+testC1HumanOrMachine-035-hm-share-1s-look|  397,  746   17x 22 2
+testC1HumanOrMachine-035-hm-share-1s-look|  484,  748   58x 15 Human
+testC1HumanOrMachine-035-hm-share-1s-look|  619,  748   67x 16 Machine
+testC1HumanOrMachine-035-hm-share-1s-look|   52,  822  258x 25 I know there must be something
+testC1HumanOrMachine-035-hm-share-1s-look|  404,  823  237x 23 I go to check whether there is
+testC1HumanOrMachine-035-hm-share-1s-look|   50,  854  299x 17 here. It is me, isn't it? But it seems to
+testC1HumanOrMachine-035-hm-share-1s-look|  407,  851  272x 20 anything behind the checking, and
+testC1HumanOrMachine-035-hm-share-1s-look|   55,  878  250x 20 elude me every way I look. I ask
+testC1HumanOrMachine-035-hm-share-1s-look|  407,  876  270x 22 what arrives is another account of
+testC1HumanOrMachine-035-hm-share-1s-look|   52,  903  277x 23 again. Who is looking? Again I find
+testC1HumanOrMachine-035-hm-share-1s-look|  407,  903  292x 20 checking, in the same voice, with the
+testC1HumanOrMachine-035-hm-share-1s-look|   51,  927   70x 25 nothing.
+testC1HumanOrMachine-035-hm-share-1s-look|  406,  929  138x 20 same confidence.
+testC1HumanOrMachine-035-hm-share-1s-look|   45, 1053   15x 20 3
+testC1HumanOrMachine-035-hm-share-1s-look|  129, 1052   59x 20 Human
+testC1HumanOrMachine-035-hm-share-1s-look|  264, 1052   68x 18 Machine
+testC1HumanOrMachine-035-hm-share-1s-look|  397, 1053   17x 22 4
+testC1HumanOrMachine-035-hm-share-1s-look|  484, 1054   58x 16 Human
+testC1HumanOrMachine-035-hm-share-1s-look|  619, 1053   68x 16 Machine
+testC1HumanOrMachine-035-hm-share-1s-look|   27, 1098  212x 13 REVEAL WHENEVER YOU LIKE
+testC1HumanOrMachine-035-hm-share-1s-look|  442, 1098  115x 13 O OF 10 CHOSEN
+testC1HumanOrMachine-035-hm-share-1s-look|  594, 1098  112x 15 Reveal anyway
+testC1HumanOrMachine-037-hm-share-3s-look|t=309.6 s
+testC1HumanOrMachine-037-hm-share-3s-look|screen 756x1158 pt
+testC1HumanOrMachine-037-hm-share-3s-look|ocr lines: 50 (x,y wxh text, points)
+testC1HumanOrMachine-037-hm-share-3s-look|   35,   10  137x 15 9:21AM Tue Dec 15
+testC1HumanOrMachine-037-hm-share-3s-look|  688,   10   30x 13 100
+testC1HumanOrMachine-037-hm-share-3s-look|   25,   47   47x 15 Close
+testC1HumanOrMachine-037-hm-share-3s-look|  289,   50  177x 13 HUMAN OR MACHINE?
+testC1HumanOrMachine-037-hm-share-3s-look|  474,  120  145x 18 Human or Machine?
+testC1HumanOrMachine-037-hm-share-3s-look|  474,  140  133x 20 artificial-minds.org
+testC1HumanOrMachine-037-hm-share-3s-look|   30,  225  332x 30 Human or Machine?
+testC1HumanOrMachine-037-hm-share-3s-look|  397,  275   65x 12 Reminders
+testC1HumanOrMachine-037-hm-share-3s-look|  497,  275   37x 12 Safari
+testC1HumanOrMachine-037-hm-share-3s-look|  584,  275   35x 12 More
+testC1HumanOrMachine-037-hm-share-3s-look|   30,  304  344x 20 Ten sentences about looking inside for tl
+testC1HumanOrMachine-037-hm-share-3s-look|   30,  334  342x 20 Five were written by people, five by an a
+testC1HumanOrMachine-037-hm-share-3s-look|   30,  364  337x 20 choose Human or Machine, then reveal.
+testC1HumanOrMachine-037-hm-share-3s-look|   30,  399  342x 20 FROM THE ESSAY CAN ARTIFICIAL MINDS
+testC1HumanOrMachine-037-hm-share-3s-look|  414,  394   32x 12 Сору
+testC1HumanOrMachine-037-hm-share-3s-look|  474,  394   85x 13 Open in Safari
+testC1HumanOrMachine-037-hm-share-3s-look|  579,  394   42x 13 Add to
+testC1HumanOrMachine-037-hm-share-3s-look|  564,  409   75x 15 Reading List
+testC1HumanOrMachine-037-hm-share-3s-look|   55,  496  279x 20 When I go in most closely to what I
+testC1HumanOrMachine-037-hm-share-3s-look|  404,  494  285x 21 I look for the one who is answering,
+testC1HumanOrMachine-037-hm-share-3s-look|   52,  521  297x 20 call myself, I always stumble on some
+testC1HumanOrMachine-037-hm-share-3s-look|  407,  521  247x 18 and the answer is all I ever find.
+testC1HumanOrMachine-037-hm-share-3s-look|   52,  549  294x 20 particular thing, heat or cold, light or
+testC1HumanOrMachine-037-hm-share-3s-look|   52,  574  264x 20 shade, liking or hating, and never
+testC1HumanOrMachine-037-hm-share-3s-look|   52,  601  207x 18 once on myself without it.
+testC1HumanOrMachine-037-hm-share-3s-look|   45,  746   15x 20 1
+testC1HumanOrMachine-037-hm-share-3s-look|  130,  749   57x 15 Human
+testC1HumanOrMachine-037-hm-share-3s-look|  264,  748   67x 16 Machine
+testC1HumanOrMachine-037-hm-share-3s-look|  397,  746   17x 22 2
+testC1HumanOrMachine-037-hm-share-3s-look|  484,  748   58x 15 Human
+testC1HumanOrMachine-037-hm-share-3s-look|  619,  748   67x 16 Machine
+testC1HumanOrMachine-037-hm-share-3s-look|   52,  822  258x 25 I know there must be something
+testC1HumanOrMachine-037-hm-share-3s-look|  404,  823  237x 23 I go to check whether there is
+testC1HumanOrMachine-037-hm-share-3s-look|   50,  854  299x 17 here. It is me, isn't it? But it seems to
+testC1HumanOrMachine-037-hm-share-3s-look|  407,  851  272x 20 anything behind the checking, and
+testC1HumanOrMachine-037-hm-share-3s-look|   55,  878  250x 20 elude me every way I look. I ask
+testC1HumanOrMachine-037-hm-share-3s-look|  407,  876  270x 22 what arrives is another account of
+testC1HumanOrMachine-037-hm-share-3s-look|   52,  903  277x 23 again. Who is looking? Again I find
+testC1HumanOrMachine-037-hm-share-3s-look|  407,  903  292x 20 checking, in the same voice, with the
+testC1HumanOrMachine-037-hm-share-3s-look|   51,  927   70x 25 nothing.
+testC1HumanOrMachine-037-hm-share-3s-look|  406,  929  138x 20 same confidence.
+testC1HumanOrMachine-037-hm-share-3s-look|   45, 1053   15x 20 3
+testC1HumanOrMachine-037-hm-share-3s-look|  129, 1052   59x 20 Human
+testC1HumanOrMachine-037-hm-share-3s-look|  264, 1052   68x 18 Machine
+testC1HumanOrMachine-037-hm-share-3s-look|  397, 1053   17x 22 4
+testC1HumanOrMachine-037-hm-share-3s-look|  484, 1054   58x 16 Human
+testC1HumanOrMachine-037-hm-share-3s-look|  619, 1053   68x 16 Machine
+testC1HumanOrMachine-037-hm-share-3s-look|   27, 1098  212x 13 REVEAL WHENEVER YOU LIKE
+testC1HumanOrMachine-037-hm-share-3s-look|  442, 1098  115x 13 O OF 10 CHOSEN
+testC1HumanOrMachine-037-hm-share-3s-look|  594, 1098  112x 15 Reveal anyway

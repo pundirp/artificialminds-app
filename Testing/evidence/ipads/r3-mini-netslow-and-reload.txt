@@ -1,0 +1,169 @@
+testE4CounterReload-001-killweb-counts|t=56.6 s
+testE4CounterReload-001-killweb-counts|n=2
+testE4CounterReload-001-killweb-counts|counts: 2 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+testE4CounterReload-001-killweb-counts|count dropped (dry run) from /folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html: p=/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html | r=Artificial Minds iPad App 1.0, simulator | s=756 | b=0 | q= | e=false | t=Folding a Protein, Folding a Shirt: a do
+testE4CounterReload-001-killweb-counts|count dropped (dry run) from /folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html: p=/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html | r=Artificial Minds iPad App 1.0, simulator | s=756 | b=0 | q= | e=false | t=Folding a Protein, Folding a Shirt: a do
+testE4CounterReload-003-killweb-look|t=61.5 s
+testE4CounterReload-003-killweb-look|screen 756x1158 pt
+testE4CounterReload-003-killweb-look|ocr lines: 44 (x,y wxh text, points)
+testE4CounterReload-003-killweb-look|   35,   10  140x 15 7:58 AM Tue Dec 15
+testE4CounterReload-003-killweb-look|  669,   10   50x 15 = 100
+testE4CounterReload-003-killweb-look|   20,  119  103x 26 Contents
+testE4CounterReload-003-killweb-look|   20,  175  140x 20 I. How every deep
+testE4CounterReload-003-killweb-look|   20,  197  185x 25 learning network works
+testE4CounterReload-003-killweb-look|   22,  244  177x 15 II. The dozen networks
+testE4CounterReload-003-killweb-look|   20,  290  135x 20 Recognise a song
+testE4CounterReload-003-killweb-look|   20,  334  185x 20 Rank the posts in a feed
+testE4CounterReload-003-killweb-look|   22,  379  140x 18 Cool a data centre
+testE4CounterReload-003-killweb-look|   22,  422  173x 24 Check eyes for disease
+testE4CounterReload-003-killweb-look|   20,  472  192x 20 Make a picture from text
+testE4CounterReload-003-killweb-look|   22,  517  160x 18 Forecast the weather
+testE4CounterReload-003-killweb-look|  254,  513  330x 49 Folding a Protein,
+testE4CounterReload-003-killweb-look|   22,  560  178x 23 Decipher a burnt scroll
+testE4CounterReload-003-killweb-look|  254,  562  274x 42 Folding a Shirt
+testE4CounterReload-003-killweb-look|   22,  606  105x 19 Predict how a
+testE4CounterReload-003-killweb-look|   19,  631  103x 18 protein folds
+testE4CounterReload-003-killweb-look|  254,  646  397x 15 DEEP LEARNING'S MOST FAMOUS WIN IS A
+testE4CounterReload-003-killweb-look|   20,  676  100x 15 Shrink video
+testE4CounterReload-003-killweb-look|  254,  671  437x 18 FOLDED PROTEIN. ITS MOST STUBBORN CHORE
+testE4CounterReload-003-killweb-look|  254,  699  190x 18 IS A FOLDED SHIRT.
+testE4CounterReload-003-killweb-look|   22,  721  167x 20 Describe photographs
+testE4CounterReload-003-killweb-look|  254,  731  419x 20 LOOK INSIDE A DOZEN REAL DEEP LEARNING
+testE4CounterReload-003-killweb-look|  254,  759  434x 18 NETWORKS AND SEE HOW EACH ONE IS BUILT.
+testE4CounterReload-003-killweb-look|   22,  768   90x 15 Fold a shirt
+testE4CounterReload-003-killweb-look|   20,  813  170x 18 Make a quick decision
+testE4CounterReload-003-killweb-look|  254,  829   85x 15 CONTENTS
+testE4CounterReload-003-killweb-look|   20,  858  195x 20 III. Putting it all together
+testE4CounterReload-003-killweb-look|  329,  876  354x 20 How every deep learning network works
+testE4CounterReload-003-killweb-look|   20,  903  182x 20 IV. Why protein folding
+testE4CounterReload-003-killweb-look|  327,  906  337x 18 The five parts • Three ways to train • Four sizes • Six
+testE4CounterReload-003-killweb-look|   20,  926  180x 18 was solved before shirt
+testE4CounterReload-003-killweb-look|  327,  928   87x 12 architectures
+testE4CounterReload-003-killweb-look|   18,  946   61x 26 folding
+testE4CounterReload-003-killweb-look|  329,  983  180x 18 The dozen networks
+testE4CounterReload-003-killweb-look|   20, 1008   85x 12 APPENDIX
+testE4CounterReload-003-killweb-look|  329, 1013  412x 17 What each network does, what it learned from, what it predicts,
+testE4CounterReload-003-killweb-look|  327, 1035  252x 15 how it is built and where it runs today.
+testE4CounterReload-003-killweb-look|   20, 1043  182x 15 A. The technical names
+testE4CounterReload-003-killweb-look|   22, 1088  190x 15 B. More on how artificial
+testE4CounterReload-003-killweb-look|  449, 1091  160x 20 1 Recognise a song
+testE4CounterReload-003-killweb-look|   20, 1110  152x 18 minds are built and
+testE4CounterReload-003-killweb-look|  472, 1116  217x 15 Now Playing, on Google Pixel phones
+testE4CounterReload-003-killweb-look|   20, 1135   58x 16 trained
+testE4CounterReload-004-killweb-trace|t=62.0 s
+testE4CounterReload-004-killweb-trace|[11089 ms] served fig-cam.webp 18770 bytes from app in 88 ms
+testE4CounterReload-004-killweb-trace|[11089 ms] served fig-arm.webp 15932 bytes from app in 88 ms
+testE4CounterReload-004-killweb-trace|[11089 ms] served fig-arm-red.webp 24928 bytes from app in 88 ms
+testE4CounterReload-004-killweb-trace|[11269 ms] bridge ready
+testE4CounterReload-004-killweb-trace|[11270 ms] text factor 1.00
+testE4CounterReload-004-killweb-trace|[11301 ms] count dropped (dry run) from /folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html: p=/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html | r=Artificial Minds iPad App 1.0, simulator | s=756 | b=0 | q= | e=false | t=Folding a Protein, Folding a Shirt: a do
+testE4CounterReload-004-killweb-trace|[11387 ms] didFinish
+testE4CounterReload-004-killweb-trace|[11429 ms] bridge head
+testE4CounterReload-004-killweb-trace|[11429 ms] page title lines: 504.8, 550.0
+testE4CounterReload-004-killweb-trace|[11429 ms] head: page top 86, scroll 0, web view at 0
+testE4CounterReload-004-killweb-trace|[11429 ms] seam: title predicted 16.0,510.7, page 16.0,510.7
+testE4CounterReload-004-killweb-trace|[11430 ms] cover title lines: 505.2, 550.4 (size 41.1, line 45.2, width 516)
+testE4CounterReload-004-killweb-trace|[11435 ms] finished: amsite://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html | complete | 61556 | 446070 | 1/visible | 516x1158 | no_onload: false | counter: function | referrer: Artificial Minds iPad App 1.0, simulator
+testE4CounterReload-004-killweb-trace|[11790 ms] served 00-hero-weights.webp 23158 bytes from app in 0 ms
+testE4CounterReload-005-slow-3s|t=114.9 s
+testE4CounterReload-005-slow-3s|failure line: false; trace state: not shown
+testE4CounterReload-006-slow-10s|t=123.4 s
+testE4CounterReload-006-slow-10s|failure line: false; trace state: not shown
+testE4CounterReload-007-slow-17s|t=131.0 s
+testE4CounterReload-007-slow-17s|failure line: true; trace state: not shown
+testE4CounterReload-009-slow-17s-look|t=133.9 s
+testE4CounterReload-009-slow-17s-look|screen 756x1158 pt
+testE4CounterReload-009-slow-17s-look|map 64x98, cell 11.8 pt
+testE4CounterReload-009-slow-17s-look|ocr lines: 17 (x,y wxh text, points)
+testE4CounterReload-009-slow-17s-look|   35,   10  142x 15 8:00AM Tue Dec 15
+testE4CounterReload-009-slow-17s-look|  668,    7   52x 19 = 100
+testE4CounterReload-009-slow-17s-look|   20,  119  103x 26 Contents
+testE4CounterReload-009-slow-17s-look|   22,  175  137x 20 1. The big picture
+testE4CounterReload-009-slow-17s-look|   20,  222  150x 18 2. Inside each layer
+testE4CounterReload-009-slow-17s-look|   20,  267  165x 20 3. Putting it together
+testE4CounterReload-009-slow-17s-look|   22,  312   87x 15 Conclusion
+testE4CounterReload-009-slow-17s-look|   20,  369   85x 15 APPENDIX
+testE4CounterReload-009-slow-17s-look|   22,  404  172x 18 A. What we simplified
+testE4CounterReload-009-slow-17s-look|   22,  450   88x 17 B. Glossary
+testE4CounterReload-009-slow-17s-look|  254,  472  357x 30 How Attention Works
+testE4CounterReload-009-slow-17s-look|   22,  492  143x 23 C. Further reading
+testE4CounterReload-009-slow-17s-look|  252,  512  272x 30 in a Transformer
+testE4CounterReload-009-slow-17s-look|   22,  537  190x 23 D. More advanced topics
+testE4CounterReload-009-slow-17s-look|   20,  586   82x 16 E. Sources
+testE4CounterReload-009-slow-17s-look|  422,  589  152x 20 This did not load.
+testE4CounterReload-009-slow-17s-look|  462,  641   75x 18 Try again
+testE4CounterReload-010-slow-25s|t=141.8 s
+testE4CounterReload-010-slow-25s|failure line: true; trace state: not shown
+testE4CounterReload-012-slow-25s-look|t=144.7 s
+testE4CounterReload-012-slow-25s-look|screen 756x1158 pt
+testE4CounterReload-012-slow-25s-look|map 64x98, cell 11.8 pt
+testE4CounterReload-012-slow-25s-look|ocr lines: 17 (x,y wxh text, points)
+testE4CounterReload-012-slow-25s-look|   35,   10  142x 15 8:00AM Tue Dec 15
+testE4CounterReload-012-slow-25s-look|  668,    7   52x 19 = 100
+testE4CounterReload-012-slow-25s-look|   20,  119  103x 26 Contents
+testE4CounterReload-012-slow-25s-look|   22,  175  137x 20 1. The big picture
+testE4CounterReload-012-slow-25s-look|   20,  222  150x 18 2. Inside each layer
+testE4CounterReload-012-slow-25s-look|   20,  267  165x 20 3. Putting it together
+testE4CounterReload-012-slow-25s-look|   22,  312   87x 15 Conclusion
+testE4CounterReload-012-slow-25s-look|   20,  369   85x 15 APPENDIX
+testE4CounterReload-012-slow-25s-look|   22,  404  172x 18 A. What we simplified
+testE4CounterReload-012-slow-25s-look|   22,  450   88x 17 B. Glossary
+testE4CounterReload-012-slow-25s-look|  254,  472  357x 30 How Attention Works
+testE4CounterReload-012-slow-25s-look|   22,  492  143x 23 C. Further reading
+testE4CounterReload-012-slow-25s-look|  252,  512  272x 30 in a Transformer
+testE4CounterReload-012-slow-25s-look|   22,  537  190x 23 D. More advanced topics
+testE4CounterReload-012-slow-25s-look|   20,  586   82x 16 E. Sources
+testE4CounterReload-012-slow-25s-look|  422,  589  152x 20 This did not load.
+testE4CounterReload-012-slow-25s-look|  462,  641   75x 18 Try again
+testE4CounterReload-013-slow-counts|t=144.9 s
+testE4CounterReload-013-slow-counts|n=0
+testE4CounterReload-013-slow-counts|counts: 0 | count.js served: 1 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+testE4CounterReload-013-slow-counts|
+testE4CounterReload-014-slow-again-5s|t=152.5 s
+testE4CounterReload-014-slow-again-5s|failure line: false
+testE4CounterReload-015-slow-again-15s|t=162.7 s
+testE4CounterReload-015-slow-again-15s|failure line: true
+testE4CounterReload-016-slow-again-30s|t=178.0 s
+testE4CounterReload-016-slow-again-30s|failure line: true
+testE4CounterReload-018-slow-again-30s-look|t=180.9 s
+testE4CounterReload-018-slow-again-30s-look|screen 756x1158 pt
+testE4CounterReload-018-slow-again-30s-look|map 64x98, cell 11.8 pt
+testE4CounterReload-018-slow-again-30s-look|ocr lines: 17 (x,y wxh text, points)
+testE4CounterReload-018-slow-again-30s-look|   35,   10  137x 13 8:01AM Tue Dec 15
+testE4CounterReload-018-slow-again-30s-look|  668,    7   52x 19 = 100
+testE4CounterReload-018-slow-again-30s-look|   20,  119  103x 26 Contents
+testE4CounterReload-018-slow-again-30s-look|   22,  175  137x 20 1. The big picture
+testE4CounterReload-018-slow-again-30s-look|   20,  222  150x 18 2. Inside each layer
+testE4CounterReload-018-slow-again-30s-look|   20,  267  165x 20 3. Putting it together
+testE4CounterReload-018-slow-again-30s-look|   22,  312   87x 15 Conclusion
+testE4CounterReload-018-slow-again-30s-look|   20,  367   86x 18 APPENDIX
+testE4CounterReload-018-slow-again-30s-look|   22,  404  172x 18 A. What we simplified
+testE4CounterReload-018-slow-again-30s-look|   22,  450   88x 17 B. Glossary
+testE4CounterReload-018-slow-again-30s-look|  254,  472  357x 30 How Attention Works
+testE4CounterReload-018-slow-again-30s-look|   22,  492  143x 23 C. Further reading
+testE4CounterReload-018-slow-again-30s-look|  252,  512  272x 30 in a Transformer
+testE4CounterReload-018-slow-again-30s-look|   22,  537  190x 23 D. More advanced topics
+testE4CounterReload-018-slow-again-30s-look|   20,  586   82x 16 E. Sources
+testE4CounterReload-018-slow-again-30s-look|  422,  589  152x 20 This did not load.
+testE4CounterReload-018-slow-again-30s-look|  462,  641   75x 18 Try again
+testE4CounterReload-019-slow-again-counts|t=181.1 s
+testE4CounterReload-019-slow-again-counts|n=0
+testE4CounterReload-019-slow-again-counts|counts: 0 | count.js served: 2 | mode: dryRun | rule lists: dryRun ok, off ok, on ok
+testE4CounterReload-019-slow-again-counts|
+testE4CounterReload-020-slow-trace|t=181.7 s
+testE4CounterReload-020-slow-trace|band 2 words need 128 have 205
+testE4CounterReload-020-slow-trace|band 1 words need 117 have 128
+testE4CounterReload-020-slow-trace|spotlight: indexed 188 items
+testE4CounterReload-020-slow-trace|[0 ms] open reader 6b
+testE4CounterReload-020-slow-trace|[220 ms] web view warm; load amsite://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html
+testE4CounterReload-020-slow-trace|[410 ms] stack top 138, bars 0
+testE4CounterReload-020-slow-trace|[550 ms] stack top 86, bars 138
+testE4CounterReload-020-slow-trace|[642 ms] decide -1 main=true amsite://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html
+testE4CounterReload-020-slow-trace|[20955 ms] served how-attention-works-in-a-transformer.html 753050 bytes from app in 20302 ms
+testE4CounterReload-020-slow-trace|[21330 ms] commit
+testE4CounterReload-020-slow-trace|[21331 ms] served count.js 9213 bytes from the app's copy
+testE4CounterReload-020-slow-trace|[37298 ms] web view warm; load amsite://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html
+testE4CounterReload-020-slow-trace|[37484 ms] decide -1 main=true amsite://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html
+testE4CounterReload-020-slow-trace|[57905 ms] served how-attention-works-in-a-transformer.html 753050 bytes from app in 20337 ms
+testE4CounterReload-020-slow-trace|[58156 ms] commit
+testE4CounterReload-020-slow-trace|[58270 ms] served count.js 9213 bytes from the app's copy
