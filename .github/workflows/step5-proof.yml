@@ -9,6 +9,7 @@
 #   macwebkit: the same WebKit measures on macOS, where Iowan Old Style, Palatino and Georgia are the system's own
 #   fonts, as on iOS (Linux draws the 6b treemap in a fallback serif); sideways: the two ReaderFix sideways tests on
 #   the iPhone 17 Pro Max, built from main and from this branch in one job.
+# Run 3: macwebkit only (macOS has no timeout command, which ended run 2's measures at once).
 name: step5-proof
 
 on:
@@ -28,63 +29,6 @@ env:
   SITE_AFTER: aa3ec31c0f74e890370960671bc1c12b2c15b78a
 
 jobs:
-  core:
-    name: AMCore on Linux
-    runs-on: ubuntu-24.04
-    container: swift:6.4.3-noble
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-      - name: Test AMCore
-        working-directory: AMCore
-        shell: bash
-        run: |
-          set -o pipefail
-          swift test --parallel 2>&1 | tail -n 40
-
-  rotate:
-    name: WebKit 2a turns ${{ matrix.side }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 50
-    strategy:
-      fail-fast: false
-      matrix:
-        side: [before, after]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
-        if: matrix.side == 'before'
-        with:
-          ref: ${{ env.BASE_SHA }}
-          path: base
-          fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/checkout@v7
-        with:
-          repository: pundirp/artificialminds
-          ref: ${{ matrix.side == 'before' && env.SITE_BEFORE || env.SITE_AFTER }}
-          path: site
-          fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install Playwright WebKit
-        working-directory: Testing/reader-fix
-        run: |
-          npm install --no-save --no-audit --no-fund playwright@1.66.0
-          npx playwright install --with-deps webkit
-      - name: Keep the live site and the counter off the network
-        run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
-      - name: Five rounds of 2a's turns
-        working-directory: Testing/reader-fix
-        env:
-          SITE: ${{ github.workspace }}/site
-        run: |
-          W="${{ github.workspace }}"
-          [ "${{ matrix.side }}" = before ] && R="$W/base" || R="$W"
-          for i in 1 2 3 4 5; do echo "## round $i"; REPO="$R" OUT="$W/out$i/" ONLY=2a timeout 8m node rotate.mjs 2>&1 | cut -c1-200; done
-
   macwebkit:
     name: WebKit on macOS (the system's serif fonts)
     runs-on: xcode-27
@@ -138,65 +82,8 @@ jobs:
         run: |
           W="${{ github.workspace }}"
           mkdir -p "$W/out/before" "$W/out/after"
-          ( SITE="$W/sitebefore" REPO="$W/base" OUT="$W/out/before/" ALLDEV=1 TEXTS=d,m,xxxl ONLY=f7,f8,f10,f12 timeout 60m node fixprobe.mjs > "$W/out/before.txt" 2>&1 ) &
-          ( SITE="$W/site" REPO="$W" OUT="$W/out/after/" ALLDEV=1 TEXTS=d,m,xxxl ONLY=f7,f8,f10,f12 timeout 60m node fixprobe.mjs > "$W/out/after.txt" 2>&1 ) &
+          ( SITE="$W/sitebefore" REPO="$W/base" OUT="$W/out/before/" ALLDEV=1 TEXTS=d,m,xxxl ONLY=f7,f8,f10,f12 node fixprobe.mjs > "$W/out/before.txt" 2>&1 ) &
+          ( SITE="$W/site" REPO="$W" OUT="$W/out/after/" ALLDEV=1 TEXTS=d,m,xxxl ONLY=f7,f8,f10,f12 node fixprobe.mjs > "$W/out/after.txt" 2>&1 ) &
           wait || true
           for side in before after; do echo "######## $side"; cut -c1-300 "$W/out/$side.txt"; done
 
-  sideways:
-    name: Sideways tests on the Pro Max, main and branch
-    runs-on: xcode-27
-    timeout-minutes: 90
-    env:
-      DERIVED: ${{ github.workspace }}/DerivedData
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ env.BASE_SHA }}
-          path: base
-          fetch-depth: 1
-          persist-credentials: false
-      - name: Xcode
-        run: |
-          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
-          xcodebuild -version
-      - name: Create the named simulator if the image lacks it
-        run: |
-          python3 - "iPhone 17 Pro Max" <<'PY'
-          import json, re, subprocess, sys
-          name = sys.argv[1]
-          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
-          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
-          if have: print("present:", name); sys.exit(0)
-          types = [t for t in d["devicetypes"] if t["name"] == name]
-          tid = types[0]["identifier"] if types else ""
-          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
-                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
-                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
-          if not types or not rts: print("cannot create", name); sys.exit(0)
-          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
-          print(r.stdout, r.stderr)
-          PY
-      - name: Build and test, main then this branch
-        timeout-minutes: 80
-        env:
-          TEST_RUNNER_AM_DEVICE: promax
-        run: |
-          id="$(python3 tools/pick-simulator.py iPhone 'iPhone 17 Pro Max' || true)"
-          [ -n "$id" ] || { echo "::error::No simulator"; exit 1; }
-          xcrun simctl boot "$id" || true
-          for side in base branch; do
-            [ $side = base ] && D="${{ github.workspace }}/base" || D="${{ github.workspace }}"
-            echo "######## $side"
-            ( cd "$D"
-              BIN="$(sh tools/install-xcodegen.sh)"; "$BIN/xcodegen" generate --spec project.yml > /dev/null
-              xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" \
-                -derivedDataPath "$DERIVED-$side" CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -20; exit 1; }
-              xcrun simctl bootstatus "$id" -b
-              xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
-                -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$DERIVED-$side" \
-                -only-testing:ArtificialMindsUITests/ReaderFixTests/testFailedStateInsideTheWindowSideways \
-                -only-testing:ArtificialMindsUITests/ReaderFixTests/testSlowStateInsideTheWindowSideways \
-                2>&1 | grep -E "READERFIX|Test Case|error:|\*\* TEST" | cut -c1-300 ) || true
-          done
