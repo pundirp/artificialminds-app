@@ -13,7 +13,8 @@ Status: in progress
 | Run | Run id | main commit tested | What it held |
 |---|---|---|---|
 | 1 | 49464684023 | 94e6b42 | first batch (SE: counter, AX5, Canon, Light, Stitched, plain; Pro Max: search, end links, viewer, reader, Settings, audits, Send a message) |
-| 2 | (pending) | 94e6b42 | first batch again with text evidence in the log, plus network and keys |
+| 2 | 49473856526 | 94e6b42 | SE: counter, AX5, Canon, network, counter reload, Send a message; Pro Max: search, end links, reader, viewer, Settings, keys |
+| 3 | (pending) | 94e6b42 | SE: AX5, XXXL, AX3, reader, network, plain; Pro Max: end links, audits, Light, Stitched, Canon, Settings |
 
 ### How the evidence is read (a limit of this tester's setup)
 
@@ -36,3 +37,7 @@ its 7 (both harness: slow searches through long pages); AX5 stopped when a searc
 ## Could not test on simulators
 
 (filled after the runs)
+
+Run 2: Vision's text reading failed on the runner ("nilError" for every picture), so only the notes and the pixel figures
+reached the log; run 3 retries it on the CPU and adds, for every screenshot, which earlier screenshot of the same pass it
+looks most like.
