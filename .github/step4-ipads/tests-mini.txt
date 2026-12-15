@@ -1,8 +1,8 @@
 test00FullScreen
-testE1CounterDefault
-testE2CounterDry
 testC1HumanOrMachine
-testC2GrammarTrap
-testA1Tabs
-testE3CounterMore
-testA2LargeWords
+testD1NetFail
+testE4CounterReload
+testD2Offline
+testB1Viewer
+testN1Lists
+testL1Settings

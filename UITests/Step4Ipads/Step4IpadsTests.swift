@@ -274,7 +274,7 @@ final class Step4IpadsTests: Step4IpadsBase {
     // R2-B-01 (the essay line and the end link), R2-B-05 (Share)
 
     func tally() -> String {
-        let t = web.staticTexts.matching(NSPredicate(format: "label CONTAINS 'chosen'")).firstMatch
+        let t = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'chosen'")).firstMatch
         return t.exists ? t.label : "no tally"
     }
 
@@ -284,9 +284,9 @@ final class Step4IpadsTests: Step4IpadsBase {
         look("hm-open-3s")
         topButtons("hm-bar")
         var log: [String] = []
-        let humans = webButtons(NSPredicate(format: "label == 'Human'"))
-        let machines = webButtons(NSPredicate(format: "label == 'Machine'"))
-        log.append("Human buttons: \(humans.count), Machine buttons: \(machines.count); \(tally())")
+        let humans = app.buttons.matching(NSPredicate(format: "label == 'Human'"))
+        let machines = app.buttons.matching(NSPredicate(format: "label == 'Machine'"))
+        log.append("Human buttons: \(humans.count), Machine buttons: \(machines.count) (in the web view: \(webButtons(NSPredicate(format: "label == 'Human'")).count)); \(tally())")
         for i in 0..<10 {
             let q = (i % 3 == 0) ? machines : humans
             guard i < q.count else { log.append("\(i + 1): no button"); continue }
@@ -298,10 +298,10 @@ final class Step4IpadsTests: Step4IpadsBase {
             } else { log.append("\(i + 1): not scrolled into view") }
         }
         note("hm-answers", log.joined(separator: "\n"))
-        let reveal = webButtons(NSPredicate(format: "label BEGINSWITH 'Reveal'")).firstMatch
+        let reveal = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Reveal'")).firstMatch
         if scrollIntoView(reveal, steps: 8) { note("hm-reveal", "'\(reveal.label)'"); tapCenter(reveal); sleep(2) }
         look("hm-after-reveal")
-        let score = web.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Your score'")).firstMatch
+        let score = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Your score'")).firstMatch
         note("hm-score", score.exists ? score.label : "no score text")
         let end = pageLink("back to the essay")
         swipeTo(end, max: 25)
@@ -316,7 +316,7 @@ final class Step4IpadsTests: Step4IpadsBase {
         if !has("Close") { _ = openExperiment("Human or Machine", tag: "hm3", times: [2.0]) }
         let sh = app.buttons["Share"].firstMatch
         if sh.exists && sh.isHittable {
-            sh.tap(); burst("hm-share", [1.0, 3.0]); look("hm-share-6s"); buttonList("hm-share")
+            sh.tap(); sleep(1); look("hm-share-1s", map: false); sleep(2); look("hm-share-3s", map: false); sleep(3); look("hm-share-6s")
             key(.escape); sleep(1); note("hm-share-esc", "share sheet after Escape (Copy button): \(app.buttons["Copy"].exists)")
             dismissPopover()
         }
@@ -517,13 +517,17 @@ final class Step4IpadsTests: Step4IpadsBase {
     }
 
     func portraits(_ step: String) {
-        let imgs = web.images.allElementsBoundByIndex.prefix(80).filter { $0.exists && $0.frame.width > 20 && $0.frame.width < 200 && onScreen($0) }
         var s: [String] = []
-        for i in imgs.prefix(8) { s.append("'\(i.label)' \(i.frame) " + regionStats(i.frame)) }
-        note(step + "-portraits", s.isEmpty ? "no small images on screen" : s.joined(separator: "\n"))
+        for n in ["The Historian", "The Builder", "The Sage"] {
+            let t = web.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", n)).firstMatch
+            guard t.exists else { s.append("\(n): no name text"); continue }
+            let f = t.frame
+            s.append("\(n) name at \(f); above it: " + regionStats(CGRect(x: f.minX, y: f.minY - 95, width: 100, height: 90)))
+        }
+        note(step + "-portraits", s.joined(separator: "\n"))
     }
 
-    func canonTour(_ tag: String) {
+    func canonTour(_ tag: String, full: Bool) {
         guard openFromLatestTop("The AI-Future Canon") else { return }
         waitShown()
         // 1. open, read down to the verdicts, Close
@@ -532,43 +536,44 @@ final class Step4IpadsTests: Step4IpadsBase {
             while !onScreen(verdictsHeading) && k < 8 { web.swipeUp(velocity: .slow); k += 1 }
             web.swipeUp(velocity: .slow); sleep(2)
             look("\(tag)-a-verdicts"); portraits("\(tag)-a-verdicts")
-            let cb = bookCard("Exhalation")
             if modalClose.exists { tapCenter(modalClose); sleep(2) }
             modalState("\(tag)-a-closed")
+            let cb = bookCard("Exhalation")
             note("\(tag)-a-place", "card after close: " + (cb.exists ? "\(cb.frame)" : "none"))
             look("\(tag)-a-closed", map: false)
         }
-        // 2. Escape on the iPad keyboard
+        // 2. Escape on the iPad keyboard, as a key and as the escape character
         if openBook("Exhalation", "\(tag)-b") {
             key(.escape); sleep(2); modalState("\(tag)-b-esc")
+            if modalClose.exists { keyChar("\u{1b}"); sleep(2); modalState("\(tag)-b-esc-char") }
             if modalClose.exists { tapCenter(modalClose); sleep(1) }
         }
-        if tag == "off" { back(); return }
-        // 3. rotation with the pop-up open, then the app's Back
+        // 3. an edge swipe with the pop-up open
+        if openBook("Exhalation", "\(tag)-d") {
+            let w = app.windows.firstMatch
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.003, dy: 0.5)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)))
+            sleep(2); modalState("\(tag)-d-edge-swipe"); look("\(tag)-d-edge-swipe", map: false)
+            if modalClose.exists { tapCenter(modalClose); sleep(1) }
+        }
+        guard full else { if has("Back") { back() }; return }
+        // 4. rotation with the pop-up open, then the app's Back
         if openBook("Exhalation", "\(tag)-c") {
             rotate(.landscapeLeft); look("\(tag)-c-L", map: false); modalState("\(tag)-c-L")
             rotate(.portrait)
             if has("Back") { app.buttons["Back"].firstMatch.tap(); sleep(2) }
             modalState("\(tag)-c-after-back"); look("\(tag)-c-after-back", map: false)
         }
-        // 4. an edge swipe with the pop-up open
-        if !bookCard("Exhalation").exists { if openFromLatestTop("The AI-Future Canon") { waitShown() } }
-        if openBook("Exhalation", "\(tag)-d") {
-            let w = app.windows.firstMatch
-            w.coordinate(withNormalizedOffset: CGVector(dx: 0.003, dy: 0.5)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)))
-            sleep(2); modalState("\(tag)-d-edge-swipe"); look("\(tag)-d-edge-swipe", map: false)
-        }
         if has("Back") { back() }
     }
 
     func testG1Canon() {
         launch()
-        canonTour("def")
+        canonTour("def", full: true)
     }
 
     func testG2CanonOffline() {
         launch(["-uiTestingOffline"])
-        canonTour("off")
+        canonTour("off", full: false)
     }
 
     // MARK: H NEW-fig9: Figure 9 of the toddler essay, default size and the largest
