@@ -12,6 +12,8 @@ enum BridgeEvent {
     case selection(quote: String, fragment: String)
     case navigate(Route)
     case loaded
+    /// The page's first bytes are in (WebKit committed the load): the load is alive (step 4, F2).
+    case arrived
     case failed(Error)
     /// WebKit's page process died three times in a row: start the screen again.
     case processGone
@@ -551,6 +553,7 @@ struct SiteWebView: UIViewRepresentable {
         /// than waiting for its last picture (testers A14, B-23, C-02).
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
             parent.model.trace("commit")
+            parent.onEvent(.arrived)
             guard !parent.bridge else { return }
             func poll(_ n: Int) {
                 webView.evaluateJavaScript("document.readyState !== 'loading' && !!document.body && document.body.innerText.length > 40") { [weak self] r, _ in

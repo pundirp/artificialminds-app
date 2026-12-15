@@ -102,8 +102,9 @@ struct ExperimentRowCard: View {
 /// An experiment, full screen, under the app's own bar: Close, its name, Share (the address only).
 /// The page gets no bridge at all (mock round 9, item 4; Guideline 4.7.2).
 struct ExperimentScreen: View {
-    enum LoadState { case waiting, slow, shown, failed }
-    @State private var state = LoadState.waiting
+    /// The reader's states and timings (AMCore's ReaderStateMachine; step 4, F2: a page whose bytes have come is never
+    /// left under "This did not load.").
+    @State private var machine = ReaderStateMachine(openedAt: Date())
     @State private var attempt = 0
     @State private var shareAnchor: CGRect = .zero
     @Environment(AppModel.self) private var model
@@ -125,13 +126,15 @@ struct ExperimentScreen: View {
                                     onEvent: { e in
                                         switch e {
                                         case .loaded:
-                                            if state != .shown { model.trace("state: shown") }
-                                            state = .shown
+                                            if machine.state != .shown { model.trace("state: shown") }
+                                            machine.pageReady()
+                                        case .arrived:
+                                            machine.arrived(now: Date())
                                         case .failed(let err):
                                             // A load stopped by Close is not a failure (review R-04).
                                             if (err as NSError).domain == NSURLErrorDomain && (err as NSError).code == NSURLErrorCancelled { break }
-                                            state = .failed; model.noteNetworkFailure(err)
-                                        case .processGone: state = .failed   // never a white page (review R-01)
+                                            machine.failed(.didNotLoad); model.noteNetworkFailure(err)
+                                        case .processGone: machine.failed(.didNotLoad)   // never a white page (review R-01)
                                         case .needsNewView: attempt += 1
                                         // A link in the experiment ("From the essay", "Back to the essay", another page):
                                         // the route it names (tester A retest R2-a-01: every such tap did nothing, the
@@ -145,29 +148,34 @@ struct ExperimentScreen: View {
                             // Never hidden, not even nearly: WebKit may not draw a view it thinks cannot be seen, and
                             // the experiment then stayed white after it loaded (run 48909812020, iPad, 8 s; testers
                             // A14, B-23, C-02). The page is white until its text comes; the spinner shows over it.
-                        switch state {
+                        switch machine.state {
                         case .slow: ProgressView().progressViewStyle(.circular).tint(Theme.ink)
                         case .failed:
                             VStack(spacing: 16) {
                                 Text(Words.didNotLoad).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                                Button(Words.tryAgain) { attempt += 1; state = .waiting }.buttonStyle(PillButtonStyle())
+                                Button(Words.tryAgain) { machine.retry(now: Date()); attempt += 1 }.buttonStyle(PillButtonStyle())
                             }
                         default: EmptyView()
                         }
                         if AppModel.tracing {
                             Text(model.readerTrace.joined(separator: "\n")).font(.system(size: 1)).opacity(0.01)
                                 .allowsHitTesting(false).accessibilityIdentifier("experiment-trace")
+                            // The newest lines (step 4: Share timed in an experiment).
+                            Text(String(model.readerTrace.joined(separator: "\n").suffix(2000))).font(.system(size: 1)).opacity(0.01)
+                                .allowsHitTesting(false).accessibilityIdentifier("experiment-trace-tail")
                             CountTraceLabel()
                         }
                     }
                     .onAppear { model.traceOpen("experiment \(piece.id)") }
                     .task(id: attempt) {
-                        try? await Task.sleep(for: .seconds(FetchPolicy.slowAfter))
-                        guard !Task.isCancelled else { return }   // Try again or Close (review R-04)
-                        if state == .waiting { state = .slow }
-                        try? await Task.sleep(for: .seconds(FetchPolicy.giveUpAfter - FetchPolicy.slowAfter))
-                        guard !Task.isCancelled else { return }
-                        if state != .shown { state = .failed; model.noteNetworkFailure(URLError(.timedOut)) }
+                        while true {
+                            try? await Task.sleep(for: .milliseconds(500))
+                            guard !Task.isCancelled, machine.state != .shown else { return }   // Try again or Close (review R-04)
+                            if case .failed = machine.state, !machine.timedOut { return }
+                            let now = Date()
+                            machine.tick(now: now)
+                            if machine.giveUpIfDue(.didNotLoad, now: now) { model.noteNetworkFailure(URLError(.timedOut)) }
+                        }
                     }
                 } else {
                     Text(Words.pageWithdrawn).font(Theme.serif(19))
