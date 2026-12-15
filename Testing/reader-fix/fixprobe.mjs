@@ -154,7 +154,7 @@ if (parts.includes('f11')) {
 // F12: 6b's "GPT-2 small, as downloaded" treemap
 if (parts.includes('f12')) {
   out.f12 = [];
-  for (const did of ['p320', 'p375', 'p390', 'p430', 'm320', 'm375', 'duoC', 'l667', 'c744', 'i1024']) for (const tx of ['d', 'xxxl']) {
+  for (const did of ['p320', 'p375', 'p390', 'p430', 'm320', 'm375', 'duoC', 'l667', 'l852', 'c744', 'c1024', 'i1024', 'i1366']) for (const tx of ['d', 'xxxl']) {
     const { d, ctx, page } = await reader(did, '6b', tx);
     const m = await page.evaluate(() => {
       const box = document.querySelector('.pm-box'); box.scrollIntoView({ block: 'center', behavior: 'instant' });

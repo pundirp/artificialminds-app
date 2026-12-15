@@ -82,6 +82,6 @@ html[data-am-large] .modal .verdict .verdict-elder { min-width: 0; }
 @media (max-width: 1300px) {
   html[data-am-large] .clip-paper .clip-panel { display: block !important; margin-top: 1.1rem; padding-top: .95rem; }
 }
-/* Page 6b's "GPT-2 small, as downloaded" on a phone (S4-webkit-04): the drawing and its labels keep the site's own
-   size, as 6a's title does, so no box cuts its words and no label runs off the screen. */
-@media (max-width: 600px) { html[data-am-large] .pm-fig .tm-wrap { zoom: calc(1 / var(--am-factor, 1)); } }
+/* Page 6b's "GPT-2 small, as downloaded" (S4-webkit-04): the drawing and its labels keep the site's own size, as 6a's
+   title does, so no box cuts its words, no label runs off the screen and the two labels under it never overlap. */
+html[data-am-large] .pm-fig .tm-wrap { zoom: calc(1 / var(--am-factor, 1)); }
