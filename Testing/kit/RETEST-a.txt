@@ -1,0 +1,119 @@
+RETEST of commit 3336efd, family iPhones (tester a, retest round, 12 December 2026)
+
+Devices: iPhone SE (3rd generation) 375x667 pt and iPhone 17 Pro Max 440x956 pt, iOS 27.2 simulator, Xcode 27.2, GitHub xcode-27 runners.
+Branch blind/a (journeys UITests/BlindA/BlindA2Tests.swift, workflow .github/workflows/blind-a.yml).
+Runs: 48940599868 (folder r2run1), 48945320810 (r2run2), 48953502868 (r2run3), 48958549981 (r2run4), 48960627800 (r2run5).
+Screenshot sets: /home/claude/blind/a/r2runN/<small|large>/shots/, videos in r2runN/*/video/. Crops: /home/claude/blind/a/evidence2/.
+Unless a row says otherwise: launched with the -uiTesting switch, default text size, portrait. My harness turns off XCUITest's wait for the
+app to go idle, so every shot is taken at the stated time after the action, as a person would see it. One journey (r2run5 testR11_Plain, both
+phones) ran with no test switch at all, with the animations running.
+
+=====================================================================
+1. VERDICTS ON ROUND-1 ROWS (gone / still / changed)
+=====================================================================
+A01 changed. Card 3 now opens and is drawn by 2.5 s (SE and Pro Max). For about 1 s after the tap card 2 still shows as a faint ghost and card 3 is not yet drawn. r2run1/small/shots/home/0010-0012.
+A02 gone. A paper band sits under the status bar and the floating bars; no text under the clock. r2run2/large/shots/default/*Background-reader-before-background.png
+A03 gone. Landscape reader puts the controls in a side column at the right; the lines stay clear of them. r2run2/small/shots/default/*A03-landscape-partway.png
+A04 gone on the SE (card 5 open, bands 6 to 10 stay in view after landscape and back, r2run2/small *A04-*.png). Changed on the Pro Max: card 5 stays open, but the list comes back about half a screen higher and bands 6 to 10 are out of view. evidence2/A04b-promax-rotation-place-moves.png
+A05 gone. Every band title whole on both phones. r2run1/small/shots/home/0007
+A06 gone. Cover and page show the same drawing at the same place (SE r2run4 *feel-cover-0.8s / *feel-page; Pro Max r2run4 large). But see R2-a-09 for the one open where the page stayed white.
+A07 gone. "Companion to Artificial Minds and the Law" breaks "Companion to Artificial / Minds and the Law", no lone word.
+A08 gone. Pro Max: last grid row holds three pictures. r2run2/large *A08-grid-end.png
+A09 gone. Gallery tab tapped again goes to Today's picture. r2run2/large *A09-tab-again.png
+A10 gone. Intro X is 44x44 pt on both phones; audit reports no hit-area issue.
+A11 not re-checked (VoiceOver tree not dumped this round).
+A12 still. Audit on Home: Contrast failed (band titles 1-2), Dynamic Type partially unsupported (bar title, intro, band titles). r2run1/small/shots/home/0003-testR01_Home-home-audit.txt
+A13 gone. After More > Larger, More is still hittable (r2run2/small *A13-more-after-larger.txt "More hittable: true").
+A14 changed. Experiments open drawn within 3 s; before that a blank white sheet for about 1.5 s (SE). r2run2/small/shots/default/*exp0-opened-*.png
+A15 gone. The note opens under the picture; the picture keeps its size. r2run2/large *A15-info-open.png
+A16 gone. "Link copied" and "Saved to Photos" show under the arrows.
+A17 gone. Pull down closes the viewer. r2run2/large *A17-pull-down-0.3s.png
+A18 not re-checked in a way I can judge (landscape viewer shot taken, picture now fills the height; r2run2/large *A18-landscape.png) -> gone as far as seen.
+A19 gone. Back from About and from Privacy returns to Settings.
+A20 changed. No more "Keeping 15 of 29" beside "Kept"; Keep turns into "Kept on this device, 29 MB" / Remove at once. The figures disagree instead: see R2-a-03.
+A21 not judged: my drag did not scroll the results under the field.
+A22 changed. Number and unit stay together, but "13 MB." still wraps alone onto the last line; "On this device now" line still shown.
+A23 not judged (landscape search shot taken with the keyboard up).
+A24 gone at XXXL (bands wrap whole); at AX5 card titles wrap whole. The AX5 band list itself was not captured.
+A25 gone. AX5 Latest wraps whole words.
+A26 not re-checked (Contents audit not run at AX3/AX5 this round).
+A27 gone. Bold Text makes the serif and sans text heavier. evidence2/A27-se-bold-text-serif-unchanged.png (left off, middle on, right Settings on)
+A28 still. AX5 intro is still about two screens before the first card. r2run3/small/shots/sizes/*ax5-home*.png
+A29 changed. AX5 search now shows the typed query, but "136 RESULTS" runs into "CLEAR" ("136 RESULTCLEA"), and with zero results CLEAR drops below the field. evidence2/A29-se-ax5-search-count-overlaps-clear.png
+A30 gone. AX5 viewer: title, arrows and note readable. r2run3/small/shots/sizes/*ax5-viewer*.png
+
+C-02 gone. Slow or failed experiment: "This did not load. / Try again". Offline, Human or Machine opens from the bundle. r2run3/large *C02-*.png
+C-05 gone (as A05).
+C-06 gone. Offline viewer shows the small copy, also the next picture. evidence2/C06-se-offline-viewer-ok.png
+C-07 gone. Offline tap on a not-kept piece: "This needs a connection." / OK. r2run3/large *interruption-alert.png
+C-08 gone. Offline line "No connection. What is kept still opens. / Keep for offline" on Home, Latest, Gallery.
+C-09 gone. Slow essay: spinner under the title, then "This did not load. / Try again". r2run3/large *C09-*.png
+C-10 gone. Share sheet header shows the piece (picture title and thumbnail "Dyed Before It Was Cloth").
+C-11 gone. First save asks, then "Saved to Photos"; second save "Already saved to Photos." Cancel / Save again; refused: "Not saved: Photos access is off." Cancel / Settings; allowed later saves. evidence2/C11-promax-second-save-asks.png
+C-14 gone. About ends with the LinkedIn icon and "Privacy Policy"; no circular sentence.
+C-15 gone. No "Keeping, 0 of 4 files" after reading.
+C-16 gone at the default size (count and CLEAR split by a rule); at AX5 they collide again (A29).
+C-19 still, intermittent. SE, Feel essay from Latest: cover with drawing at 0.8 s, then a completely white page at 1.5 s and still 2 s after the page reported "shown", also white in landscape. Seen in 1 of 3 SE opens; not seen on the Pro Max. -> R2-a-09
+C-20 gone. Back from a search landing returns to the search with the query and results (finch, personhood, toddler).
+C-21 gone. Ending the app in Gallery, scrolled, and opening it returns there (with and without the test switch).
+C-22 gone. Killed while reading A Likely Story: Home says "Continue reading: A Likely Story".
+C-23 not re-checked: my test could not find a book card in the Canon (C-23 and D-F08 untested).
+D-F01 gone. 6a title whole at the top, portrait and landscape, SE and Pro Max; companion line under the picture. evidence2/D-F01-D-F04-se-tops-ok.png
+D-F03 gone for the landing: Finch search lines land at the line (trace "scroll 11135"). The line is not marked: R2-a-04.
+D-F04 gone. No "Artificial Minds" home link in the small-capitals line on 2b, 3, 4, 5, 6a, 6b.
+D-F08 not re-checked (see C-23).
+
+Counts (50 rows): gone 35, still 3 (A12, A28, C-19), changed 6 (A01, A04, A14, A20, A22, A29), not re-checked or not judged 6 (A11, A21, A23, A26, C-23, D-F08); A18 and A24 judged on partial views.
+
+=====================================================================
+2. NEW FINDINGS
+=====================================================================
+R2-a-01 FIX (high). Both phones. Experiments tab > any experiment (Mirror, Human or Machine, Grammar Trap seen):
+  tap the "From the essay Can artificial minds feel? Search me." line at the top, or "Back to the essay, at the experiments" at the end.
+  Expected: the essay opens. Actual: nothing for 8 s (the end link only underlines; the trace logs "decide 0 ... can-artificial-minds-feel.html#experiments").
+  The same "From the essay" line is also dead when the experiment was opened from inside the essay (SE: Human or Machine, Grammar Trap, Stitched Movie).
+  Dead taps on every experiment. evidence2/R2-a-01-se-back-to-essay-dead.png, evidence2/R2-a-01b-se-from-the-essay-dead.png; r2run4/*/shots/default/*from-essay-top-result.txt ("NOTHING CHANGED").
+R2-a-02 FIX (high, 4 of 4 landings, Pro Max). Search > tap a result: at 0.5 s the search sheet is gone and Home (intro and bands) is on screen,
+  then the reader's cover slides in. A flash of an unrelated screen. evidence2/R2-a-02-promax-search-result-flashes-home.png
+R2-a-03 FIX (high). Pro Max, Settings > Keep on "All essays and experiments": the row says "Kept on this device, 29 MB" but "On this device now"
+  stays at 13 MB, and the line below changes from "...gallery: 13 MB." to "1.0 MB."; after Remove it goes back to 13 MB. The figures contradict each other.
+  evidence2/R2-a-03-promax-keep-figures.png
+R2-a-04 FIX (medium). Pro Max, search landing (toddler, personhood, finch): the reader opens with the line near the top, but nothing marks it in the shot
+  taken a few seconds after landing (the website highlights the text). evidence2/R2-a-04-promax-landing-unmarked.png
+R2-a-05 FIX (low, seen in 1 of 2 runs). Pro Max, viewer after the app was restarted (Photos permission reset): a software keyboard is up over the viewer with no
+  text field on screen, and the picture shrinks to fit above it; it stays under the Photos prompt and the "Not saved" alert. evidence2/R2-a-05-promax-viewer-keyboard.png
+R2-a-06 FIX (medium, 2 of 2 runs, synthetic double tap). Pro Max viewer: double tap on the picture does not zoom (pinch does).
+  evidence2/R2-a-06-promax-double-tap-no-zoom.png, R2-a-06b-promax-double-tap-no-zoom-run3.png
+R2-a-07 POLISH (medium). A link from one piece to another opens the target at the reader's old place, not at its top: from the end of 6b, "Who Killed Aldous Finch?"
+  opened at "Then who killed Aldous Finch?" (where a search had landed earlier); from the end of 2b, the Feel essay opened at "Can suffering exist...".
+  The website opens such links at the top. evidence2/R2-a-07-promax-finch-opens-mid-story.png; r2run2/small *2b-end-piece-8.0s.png
+R2-a-09 STOP-or-FIX (medium, 1 of 3 SE opens). SE, Latest > "Can Artificial Minds Feel?": the cover hands over to a completely white page under the bars
+  (1.5 s, and still 2 s after the page reported "shown"; landscape also white); text appears only after a scroll, and the drawing at the top is then missing.
+  Same as round-1 C-19. evidence2/R2-a-09-se-feel-blank-after-cover.png
+R2-a-10 POLISH (high). SE AX5 Settings: "The gallery' / s pictures" (word broken at the apostrophe), "experi- / ments", Keep buttons crowd the text.
+  evidence2/R2-a-10-se-ax5-settings-word-broken.png
+R2-a-11 FIX (medium, 1 sample). Pro Max, end of "Artificial Minds and the Law" > "Can Artificial Minds Feel? Search Me.": cover and spinner for 8 s and more;
+  the page lifted only at about 23 s (trace "cover lifted 23200 ms"). evidence2/R2-a-11-promax-feel-from-law-end-slow.png
+R2-a-12 FIX (medium, synthetic swipe from x = 3 pt). SE reader: an edge swipe from the left edge does not go back; the essay stays (the same swipe pages pictures in
+  the viewer). evidence2/R2-a-12-se-edge-swipe-stays-in-reader.png
+
+Checked and fine (no finding): rapid taps on Home (three bands within 0.4 s in one synthesized event, 4 rounds per phone, also without the test switch) settle on one
+open card within 1 s, nothing left half drawn (numbers "2" and "3" overlap for a moment at 0.3 s); background 65 s in the reader and in an experiment (Home, Settings
+app, back): page still there; web process killed under the reader: white for about 3 s, then the same piece reloads and one Back leaves; external source links open
+Safari; Feel essay links to experiments 2, 3, 4 open the experiment sheet at once; Mirror Search played to "Two reports" with my line; Human or Machine answered 1 to 10;
+Copy link and Save confirmations; Dark, Increase Contrast, Reduce Motion: app stays light; text sizes XS, XXXL, AX3, AX5 on the SE across Home, Latest, Gallery,
+viewer, Experiments, search, Settings (reader only at XS and default); plain app (no switch): launch screen about 2 s, Home, cards, viewer, search, relaunch fine.
+
+=====================================================================
+3. NOT TESTED, AND WHY
+=====================================================================
+- Experiments played to the end on both phones: only The Mirror Search (both) and Human or Machine (SE) reached their end. Grammar Trap's red words were tapped
+  (3 of 4); The Stitched Movie and Where the Light Begins were not played (Light's sliders could not be moved by XCUITest: "Unable to get expected attributes for slider").
+- Feel essay links to experiments 1 and 5 (Mirror Search, Where the Light Begins): my scroll-to-link did not find them on the long page; 2, 3, 4 tested.
+- Ends of pieces: 2b, 3, 4, 6b, 7, 8 reached (2b, 3, 6b links tapped); 5, 6a, 9, 10 ends not reached in the time (the long pages cost 10 to 20 s per gesture to inspect).
+- Edge swipe back from an experiment, pull-down of an experiment sheet: not reached.
+- Canon book card (C-23, D-F08): no card found by my test.
+- Text sizes on the Pro Max; reader at XXXL/AX3/AX5 on the SE (my test did not get back into the reader after Settings).
+- C-19 / owner view of "How Attention Works" without the switch: the plain journey did not reach it (a rapid tap opened the viewer instead).
+- Photos permission "allowed later" was simulated by resetting the permission and allowing on the next ask, not through the Settings app.
+- VoiceOver, accessibility audits beyond Home (A11, A26).

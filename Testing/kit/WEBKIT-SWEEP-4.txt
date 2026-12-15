@@ -1,0 +1,145 @@
+READER SWEEP D4: the reading pages of the Artificial Minds iOS app, in Playwright WebKit on Linux
+Commit tested: 3336efdfc58c8b99126a0733fa2006cc59733fb1 (main, frozen). Folder: /home/claude/blind/d4/.
+Evidence paths below are relative to evidence/.
+
+HOW IT WAS TESTED
+- Method as in D3. Pages are now served from the repository's Pages/ folder through Pages/manifest.json, as the app's scheme
+  handler serves them. A file missing from the bundle was fetched from the site and logged (log.notBundled).
+- Search: the words are now kept with their punctuation (eight words) and the id is sent as "within". A line with no link gets
+  its chapter's link, as SearchView.openPage now does.
+- Runs:
+  - sweep: 612 loads (18 pages x 34 sizes x 3 text sizes);
+  - 218 search landings (109 on the phone p393, 109 on the iPad c1024), including all 48 lines from D3 that had words added;
+  - pop-ups, Figure 11 and the experiments' card row (special.mjs);
+  - squeezed text (narrow.mjs) and width changes (rotate.mjs);
+  - an offline run (offline.mjs: only bundled files load).
+- Pictures:
+  - contact sheets built for 320, 390, 430, the fold width, 820 and 1024 (sheets/);
+  - viewed whole: the 390 sheet with the 6b to About pages at default and largest text; the rest spot-checked;
+  - the D4 top-of-page pictures were also compared pixel by pixel with D3's. The 43 that differed were
+    looked at, and the differences were animated heroes only.
+- Not re-run this time: Contents jumps, in-page links, textscale (no reader change touches them).
+
+BUNDLE AGAINST THE SITE
+- All 471 bundled files are byte-identical to /home/claude/web2/site-new/, so the words are identical too.
+- Every reading page is bundled. Site pages not bundled: the home page, the site map, Still Point, the 404 page, essay landing
+  pages, and design/test files. That is expected.
+- New finding N4-01 (FIX): 56 files the reading pages load are NOT in the bundle. They are fetched from the network.
+  - Which files:
+    - SVG <image> figures on 9 (28 files: all folding-art/fig-*.webp);
+    - 7's hero layers (16 files);
+    - 10's hero layers (4);
+    - 8's hero weights (2);
+    - About's globe (2);
+    - c09's room-base.jpg, room-top-row.jpg and sketch-04-stitched-movie.webp;
+    - one image each on 6a and 6b.
+  - Why: tools/bundle-pages.py does not follow SVG <image href>, CSS url() or script-loaded pictures.
+  - Seen offline (bundled files only):
+    - 7: the hero shows a broken-picture "?" on the lamp;
+    - The Stitched Movie: its header sketch is a broken-picture "?";
+    - 9: the drawings inside its SVG figures are empty.
+  - Evidence: O_7_top_offline.png, O_c09_offline.png, O_9_figure_offline.png; data/*.json log.notBundled.
+  - Sure: high. Device: same (offline first launch, or the network down).
+
+=================================================================================================
+PART 1: VERDICTS ON EVERY ITEM STILL OPEN IN FINDINGS3
+=================================================================================================
+D2-02 7 cards at largest text, phones                GONE. Cover above the words at 320 and 390; no title breaks into
+                                                     letters (narrow.mjs: no hits on 7). V_7_cards_p320_xxxl.png, V_7_cards_p390_xxxl.png
+D2-03 9 cards at 320, largest text                   GONE. Picture above, words full width. V_9_cards_p320_xxxl.png
+D2-05 5 clipping sheet, iPads, largest text          CHANGED: it is no longer a scroll box, so the torn left edge is no longer
+                                                     cut. Instead, the whole PAGE is now wider than the screen (1070 in 1024,
+                                                     1092 in 1046, 1179 in 1133, 1226 in 1180) and pans sideways. See N4-02.
+                                                     V_5_clip_i1024_xxxl.png
+D2-08 place kept on a width change                   STILL (FIX, medium).
+                                                     - Phone turn and back: 10 of 13 (2b, 7, 8 lose the place).
+                                                     - Landscape, then portrait: 12 of 13 (2b).
+                                                     - iPad turn: 12 of 13 (9).
+                                                     - Contents column: 13 of 13. Fold: 13 of 13.
+                                                     data-rotate.json
+D2-10/N3-03 search landings                          CHANGED, mostly good.
+                                                     - The phone and the iPad give the same results.
+                                                     - Lines that are marked and in clear view: 57 on the phone, 57 on the
+                                                       iPad.
+                                                     - Lines that land on their named block with nothing marked (as
+                                                       designed): 40 on the phone, 38 on the iPad.
+                                                     - The comma case is fixed (2a "first, the artificial mind" is marked).
+                                                     - One-word lines no longer land on the word's first use.
+                                                     - Never a table or figure.
+                                                     - Left over: N4-03, plus two single-word lines with no block ("brain"
+                                                       on 5, "Pundir" on About). These now open at the top with nothing
+                                                       marked; on About at 390 the signature sits just below the screen.
+                                                     data-search-p393.json, data-search-c1024.json
+D2-12 c03 Machine buttons past the edge, largest     STILL (FIX). c820 597 wide in 574, i1180 1216 in 1180, l568 594 in 568.
+                                                     V_hm_c820_xxxl.png
+D2-13 pages end on a lone hairline                   STILL (POLISH). V_3_end_rule_p390.png
+N3-01 Grammar Trap header squeezed, 700 pt and wider STILL (FIX). The title still breaks over three lines at i1024.
+                                                     V_gt_i1024.png
+N3-02 9 pinned cards off the screen, iPad landscape  GONE. The card now fits (bottom 736 on a 744 screen, 812 on 820) and
+                                                     scrolls inside itself.
+N3-04 7 pop-up Close floats down the card            STILL (POLISH). Close at y 148 (320) to 225 (430); clear of the bar,
+                                                     and it works. V_7_close_floats_p320.png
+N3-05 experiments' companion link 33 pt high         STILL (POLISH).
+D-F01 6a title cut at the largest text                STILL (FIX).
+                                                     - Cut by 20-97 pt at the same 15 phone and narrow sizes as before.
+                                                     - At p320/m320 the title starts at y 0 / 12, entirely under the bar.
+                                                     - Clean at the smallest and default text.
+                                                     V_6a_p390_xxxl.png
+D-F02 c03 cards mirrored                              STILL (Linux WebKit only, app and website alike).
+D-F06 a whole paragraph tinted                        CHANGED. See N4-03 (now sometimes a whole section).
+D-F07 wide content at the largest text                CHANGED, partly WORSE. See N4-02.
+D-F10 px text does not scale (7, 6b, 5, 4; site)      STILL.
+D-F12 small targets (site's own controls)             STILL (unchanged).
+D-F13 no app.json on the site                         STILL (not re-checked; bundle now equals the site).
+D-P01 7's companion line after the numbers row        STILL.
+D-P02 experiments' first gap                          STILL (site).
+D-P05 href="#" on 7                                   STILL; harmless (the app ignores it).
+D-P07 SVG labels do not scale                         STILL.
+Re-confirmed fixed earlier:
+- 6a manor picture; the companion line on 2a and 2b;
+- Close on 5 clear of the bar; the top of the page after landscape to portrait;
+- no site menu, share panel or stray arrow anywhere (data-summary chrome-visible).
+
+=================================================================================================
+PART 2: NEW FINDINGS (0 STOP, 3 FIX, 1 POLISH)
+=================================================================================================
+N4-01 FIX   The bundle misses 56 files the pages load, so offline some pictures are broken. (Details above.)
+
+N4-02 FIX   At the largest text the page itself pans sideways on iPads and wide windows
+            The new fitWide rule skips any box that bleeds left, or right by less than 24 pt. So these boxes push the page
+            wider than the screen instead of scrolling inside themselves:
+            - 2b: i820, i1180, c1180, l956 (the map key; at i1180 the whole map);
+            - 3: Figure 5's cards at 10 sizes (foldL, i1024, i1133, c1133, c1180, c1366 ...);
+            - 4: the paper sheets at 16 sizes, including duoC and c744;
+            - 5: the clipping sheet at 4 sizes, 46 pt over;
+            - 7: i1133 (the card years).
+            On iOS the reader can then drag the whole column sideways, and the right edge of the sheet or figure is out of view.
+            In D3 only 4 (3 phone sizes), 6a, 6b, 10 and c03 overflowed.
+            Evidence: N_4_paper_i1024_xxxl.png, N_3_fig5_i1024_xxxl.png, V_5_clip_i1024_xxxl.png; data-summary.json "page-overflow".
+            Sure: high on the measure. Device: same.
+
+N4-03 FIX   A search line whose words span several elements tints a whole section or column
+            When the words are found only across the block named by the line's id, the reader marks that whole block.
+            - 2a: the experiment cards mark the 812-pt "experiments" section, and "Experiment 5 ..." marks a 1,045-pt chapter
+              section.
+            - 7: "Click for the full story" and "90%" mark the whole Fiction or Nonfiction column (4,400-5,500 pt).
+            The tint lasts 1.6 s and the page lands at the block's top. The line itself is usually on screen (2a's card 3 is
+            visible), but the "never a whole section" rule is broken.
+            4 lines on each width. Evidence: data-search-*.json (tintTag SECTION/DIV, tintH).
+
+N4-04 POLISH  Single-word search lines with no block open at the top with nothing marked
+            "brain" (5) and "Pundir" (About). This is by design ("no guess"). The About signature is just off a 390 screen.
+
+Checked and clean:
+- no script, console, missing-file or font errors (bundle-served);
+- no site chrome in the reader;
+- the words match the website apart from what the reader hides on purpose;
+- the experiments' card row and Figure 11 match D3 and the website;
+- the page 7 pop-up: Close works and Escape works.
+
+Limits:
+- Linux WebKit, not iOS.
+- Bar heights are modelled.
+- A turn is modelled as a viewport resize plus an insets message.
+- Reader keys (new) were not exercised.
+- The offline run covered 5 pages; the full list of unbundled files covers all pages.
