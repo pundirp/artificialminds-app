@@ -274,6 +274,8 @@ jobs:
       ADHOC: >-
         CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
         AM_MAC_APP_ENTITLEMENTS=ci/mac-test.entitlements AM_MAC_WIDGET_ENTITLEMENTS=ci/mac-test.entitlements
+      # The Mac has no simulator, so the test build says it is one (AppBuildFlags): no visit is counted from CI.
+      TESTBUILD: SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) AM_TEST_BUILD
     steps:
       - uses: actions/checkout@v7
 
@@ -294,7 +296,7 @@ jobs:
           xcodebuild build-for-testing \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
-            -derivedDataPath "$DERIVED" $ADHOC 2>&1 | tee build.log | grep -E "error:|warning: .*(unavailable|deprecated)|\*\* (TEST )?BUILD" || true
+            -derivedDataPath "$DERIVED" $ADHOC "$TESTBUILD" 2>&1 | tee build.log | grep -E "error:|warning: .*(unavailable|deprecated)|\*\* (TEST )?BUILD" || true
           grep -q "\*\* TEST BUILD SUCCEEDED" build.log || { grep -E "error:" build.log | sort -u | head -150; exit 1; }
 
       - name: Check the Mac app's bundle

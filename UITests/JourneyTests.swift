@@ -249,17 +249,17 @@ final class JourneyTests: XCTestCase {
         let message = button(containing: "Send a message")
         if message.waitForExistence(timeout: 5) {
             message.tap()
-            // The owner's route (NOTES, sitting 7): the About page's form opens in Safari (the Mac's own Safari there).
+            // The owner's route (NOTES, sitting 7) opens the About page's form in Safari. In a simulator build the test
+            // flag's countVisits is off, so the app does not open Safari (on the Mac too: its test build carries AM_TEST_BUILD), whose visit to the live page would be counted
+            // (Pundir, 14 December 2026): the address goes to the trace instead.
+            let trace = app.staticTexts.matching(NSPredicate(format: "identifier == 'settings-trace' AND label CONTAINS 'send a message: not opened'")).firstMatch
+            let traced = trace.waitForExistence(timeout: 5)
+            note("07-message-trace", traced ? trace.label : "no trace line")
+            XCTAssertTrue(traced, "Send a message does not open Safari in a simulator build")
+            if traced { XCTAssertTrue(trace.label.contains("https://artificial-minds.org/about/about.html#write-h"), trace.label) }
             let safari = XCUIApplication(bundleIdentifier: TestDevice.isMac ? "com.apple.Safari" : "com.apple.mobilesafari")
-            _ = safari.wait(for: .runningForeground, timeout: 20)
-            // Safari's first launch on a fresh simulator draws black for a while (sitting 7): wait for the page.
-            _ = safari.webViews.firstMatch.waitForExistence(timeout: 40)
-            sleep(6)
-            // Facts only, read once (a list of Safari's buttons failed as they changed under the query, sitting 8).
-            note("07-message-safari", "web view: \(safari.webViews.firstMatch.exists)")
-            shot("07-message", screen: true)
-            // On the Mac, Safari would stay in front of the next test's window: quit it.
-            if TestDevice.isMac { safari.terminate() }
+            XCTAssertNotEqual(safari.state, .runningForeground, "Safari stays closed")
+            shot("07-message")
         }
     }
 

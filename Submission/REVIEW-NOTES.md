@@ -31,6 +31,8 @@ How to see each feature:
 
 Essays are web pages from my own site, shown inside the app's reader so they keep their maps, figures and footnotes. The reader loads only my site: every other host is blocked, so the site's anonymous visit counter does not run in the app.
 
+[Out of date since 15 December 2026: the site's own visit counter now runs in the app on devices, from the app's copy of its script, and every other outside host stays blocked (AUDIT #20). The sentence above needs the owner's new wording.]
+
 The app runs on iPhone, iPad (including Split View and Stage Manager) and iPhone Duo, folded and unfolded. It is light mode only.
 
 Privacy policy: Settings > Privacy Policy, and https://artificial-minds.org/privacy/privacy.html.
