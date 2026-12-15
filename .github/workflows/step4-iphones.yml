@@ -1,0 +1,106 @@
+# Step 4 tester "iphones": the final blind recheck of the app on the smallest and the largest iPhone (iPhone SE (3rd
+# generation) and iPhone 17 Pro Max). Copied from blind-a.yml and renamed. Runs only on pushes to step4/test-iphones.
+# Nothing is signed; no secret is used. At most two macOS jobs, each 60 minutes or less; every test pass has its own
+# alarm, so the screenshots are always uploaded.
+name: step4-iphones
+
+on:
+  push:
+    branches: ['step4/test-iphones']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step4-iphones
+  cancel-in-progress: false
+
+jobs:
+  phone:
+    name: Step 4 iphones on the ${{ matrix.size }} iPhone
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [small, large]
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s4i
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the clock
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Xcode, device types and runtimes
+        timeout-minutes: 5
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          mkdir -p "$RESULTS/logs"
+          { xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devicetypes; } > "$RESULTS/logs/environment.txt" 2>&1
+          xcodebuild -version
+          git rev-parse HEAD > "$RESULTS/logs/commit.txt"
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create the simulator
+        id: sim
+        timeout-minutes: 5
+        run: |
+          id="$(S4_LIST="$RESULTS/logs/devices.txt" python3 .github/step4-iphones/pick.py ${{ matrix.size }})"
+          cat "$RESULTS/logs/devices.txt"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        timeout-minutes: 24
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/logs/build.log" 2>&1 || { grep -E "error:" "$RESULTS/logs/build.log" | head -40; exit 1; }
+          tail -3 "$RESULTS/logs/build.log"
+
+      - name: Passes
+        timeout-minutes: 44
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl bootstatus "$ID" -b > /dev/null
+          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          # The passes end 49 minutes after the job started, whatever the build took: the export and the upload follow.
+          bash .github/step4-iphones/run-passes.sh "$ID" "${{ steps.clock.outputs.start }}" 49 ".github/step4-iphones/passes-${{ matrix.size }}.txt"
+
+      - name: Export attachments when the direct shots are missing
+        if: always()
+        timeout-minutes: 5
+        run: |
+          n=$(find "$RESULTS/shots" -name "*.png" 2>/dev/null | wc -l | tr -d ' ')
+          echo "direct shots: $n"
+          if [ "$n" -lt 5 ]; then
+            for r in "$RESULTS"/xcresult/*.xcresult; do
+              [ -d "$r" ] || continue
+              o="$RESULTS/attachments/$(basename "$r" .xcresult)"; mkdir -p "$o"
+              xcrun xcresulttool export attachments --path "$r" --output-path "$o" || true
+            done
+          fi
+          rm -rf "$RESULTS/xcresult"
+          du -sh "$RESULTS" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        timeout-minutes: 6
+        with:
+          name: s4i-${{ matrix.size }}
+          path: s4i
+          if-no-files-found: warn
+          retention-days: 7

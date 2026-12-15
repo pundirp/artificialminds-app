@@ -1,0 +1,8 @@
+# name | size | anim | setup | test[,test...] | minutes   (setup: none or video)
+search||0|video|S4ITests/testL1_Search|7
+endlinks||0|none|S4ITests/testL2_EndLinks|7
+viewer||0|none|S4ITests/testL4_Viewer|6
+reader||0|none|S4ITests/testL6_Reader|8
+settings||0|none|S4ITests/testL5_Settings|6
+audits||0|none|S4ITests/testL3_Audits|8
+sendmsg||0|none|S4ITests/testC2_SendMessage|3
