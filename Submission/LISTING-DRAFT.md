@@ -4,7 +4,7 @@ Every sentence in this file is a draft for the owner. Each field below gives App
 
 Nothing here names the owner. The copyright line leaves his name blank. The EU trader status is not part of this kit.
 
-Before any of this is pasted, `fix/v1-counting-off` must be on `main`, and the build must come from that commit or later. Without it the app counts visits on devices, and the privacy answer and the review notes below would be wrong. Check that `AMCore/Sources/AMCore/Util/BuildFlags.swift` on `main` sets `countVisitsOnDevices` to `false`.
+`fix/v1-counting-off` reached `main` on 15 December 2026 (merge ea22e3a), so `AMCore/Sources/AMCore/Util/BuildFlags.swift` on `main` sets `countVisitsOnDevices` to `false`. The build that is submitted must come from that commit or later. An older build counts visits on devices, and the privacy answer and the review notes below would be wrong for it.
 
 ## 1. Name
 
@@ -95,11 +95,11 @@ Where each part comes from:
 - Search: `App/Search/SearchView.swift`, `JourneyTests.testSearch`.
 - Contents, text size and the kept place: `App/Reader/ReaderView.swift` (the Contents button, Smaller and Larger under More) and `LastPlace` in `App/Shell/RootView.swift`.
 - Footnotes in a sheet: `Contract/reader.js` sends a note to the app, which shows it in its note sheet.
-- Share: the reader's Share button shares the essay as a whole (`ReaderView.swift`, lines 268 to 272). Sharing a selected passage is not in 1.0 (`ReaderView.swift:548`), so the description does not claim it.
+- Share: the reader's Share button shares the essay as a whole (`ReaderView.swift`, lines 274 to 280). Sharing a selected passage is not in 1.0 (`ReaderView.swift:569`, `case .selection: break`), so the description does not claim it.
 - Save to Photos: `App/Viewer/PictureViewer.swift`, `ShellTests.testC11SaveToPhotos`.
 - The widget's three sizes: `Widget/TodaysPictureWidget.swift:22`.
 - Spotlight: `App/Spotlight/SpotlightIndexer.swift`, `WidgetAndSpotlightTests.testSpotlight`.
-- "Collects no data" is true once `fix/v1-counting-off` is on `main`.
+- "Collects no data": counting is off on `main` since merge ea22e3a, and `App/Resources/PrivacyInfo.xcprivacy` declares no collected data.
 
 ## 5. Keywords
 
@@ -218,7 +218,7 @@ Apple's steps ("Manage app privacy"), with the answer for this app. Draft for th
 5. In the dialog, select "No, we do not collect data from this app" and click Save. Apple: "You don't need to answer any further questions."
 6. Click Publish at the top right, and agree in the confirmation dialog.
 
-The product page then shows "Data Not Collected". This is true only with `fix/v1-counting-off` on `main`: `BuildFlags.countVisitsOnDevices` is false, the reader keeps the counter's addresses blocked, and `App/Resources/PrivacyInfo.xcprivacy` declares no collected data. Apple's privacy details page says web traffic in the app counts as collection: "Data collected via web traffic must be declared, unless you are enabling the user to navigate the open web." With counting off, the app only fetches pages and pictures from the owner's site, and it sends no counts.
+The product page then shows "Data Not Collected". This is true for builds from `main` at merge ea22e3a or later: `BuildFlags.countVisitsOnDevices` is false, the reader keeps the counter's addresses blocked, and `App/Resources/PrivacyInfo.xcprivacy` declares no collected data. Apple's privacy details page says web traffic in the app counts as collection: "Data collected via web traffic must be declared, unless you are enabling the user to navigate the open web." With counting off, the app only fetches pages and pictures from the owner's site, and it sends no counts.
 
 ## 13. Accessibility Nutrition Labels
 
@@ -228,11 +228,11 @@ Apple's rule for every label: "users must be able to complete all of the common 
 |---|---|---|
 | VoiceOver | Yes, only after the owner's device check | Every icon-only button has a label (R23: Settings, Search, Back, Contents, Share, Close, More, "About this picture", "Picture N", Smaller, Larger), and the icons are hidden from VoiceOver. The UI tests find controls by these labels. CHECKLIST step 22 asks the owner to read an essay and use Search with VoiceOver on a device. Without that check, answer No. |
 | Voice Control | Yes, only after the owner's device check | Voice Control uses the same labels, so "Tap Search" and "Tap Contents" have names to match. Same device check as VoiceOver. |
-| Larger Text | **No** | Apple: "You can indicate that your app supports Larger Text if users can enlarge text to at least 200% or the maximum font size for the system." The reader's text stops at 135%: `AppModel.swift:642` takes `min(textStep * dynamicTypeScale, piece?.textCeiling ?? 1.35)`, `SiteWebView.swift:174` takes `min(textFactor, 1.35)`, and no page in `Starter/app.json` raises `textMax`. Reading an essay is the main task, so the app does not earn this label. Apple also says not to count on Zoom. |
+| Larger Text | **No** | Apple: "You can indicate that your app supports Larger Text if users can enlarge text to at least 200% or the maximum font size for the system." The reader's text stops at 135%: `AppModel.swift:708` takes `min(textStep * dynamicTypeScale, piece?.textCeiling ?? 1.35)`, `SiteWebView.swift:194` takes `min(textFactor, 1.35)`, and no page in `Starter/app.json` raises `textMax`. Reading an essay is the main task, so the app does not earn this label. Apple also says not to count on Zoom. |
 | Dark Interface | **No** | The app is light only: `UIUserInterfaceStyle` is Light and the reader's CSS sets `color-scheme: light only` (R22). |
 | Differentiate Without Color Alone | Yes, the owner confirms | Apple: the common tasks must not "rely on color as the only way to convey information". The selected tab shows a filled icon as well as red, and an open band carries the selected trait (S-18). |
 | Sufficient Contrast | Yes, with one page to fix or accept | The native colours on white and on the #F2F2F2 tint: ink 18.9 and 16.9, inkSoft 11.4 and 10.2, grey 5.7 and 5.1, red 5.8 and 5.2, all above Apple's 4.5:1. The reader's CSS uses #666666 (5.7:1). One page, "Your Order Is on the Truck", has a text colour #7d7d7d at about 4.1:1. The owner either darkens it on the site or answers No. |
-| Reduced Motion | Yes, the owner confirms on a device | Apple: "If your app doesn't contain any problematic motion triggers, you may indicate that it supports Reduced Motion." Home reads Reduce Motion and keeps the card illustrations still and the transitions plain (`App/Home/HomeView.swift`, lines 357 to 665). The reader passes the setting to the pages (`SiteWebView.swift:380`). |
+| Reduced Motion | Yes, the owner confirms on a device | Apple: "If your app doesn't contain any problematic motion triggers, you may indicate that it supports Reduced Motion." Home reads Reduce Motion and keeps the card illustrations still and the transitions plain (`App/Home/HomeView.swift`, lines 357 to 665). The reader passes the setting to the pages (`SiteWebView.swift:424`). |
 | Captions | **No** | No page has video or audio, so there is nothing to caption. Apple gives the label to apps with media. |
 | Audio Descriptions | **No** | Same reason. |
 
@@ -282,14 +282,14 @@ What changed against `Submission/REVIEW-NOTES.md`:
 - Universal links (old step 8) are left out, because the links file on the live site could not be confirmed today.
 - Send a message is now step 8.
 
-Evidence for each step, on `main` (94e6b42) unless marked:
+Evidence for each step, checked on `main` at 417334c:
 
 | Step | True on main? | Evidence |
 |---|---|---|
 | Native Home, Latest, Gallery, Experiments | Yes | `App/Shell/RootView.swift` tabs; `JourneyTests.testHome`, `testTabsAndViewer`. |
 | Search, also offline | Yes | `JourneyTests.testSearch` ("thermostat" gives 1 result, "toddler" 8); `OfflineTests.test2EverythingOpensWithNoConnection`. |
 | Every essay ships; Keep for the gallery | Yes | SettingsView rows "All essays and experiments" (Kept, no button) and "The gallery's pictures" (Keep); `OfflineTests.test4FirstLaunchOfflineWithTheBundle`. |
-| Reader bar: Contents, text size, place kept, footnotes, Share | Yes | `ReaderView.swift` (Contents; More holds Smaller and Larger; Share shares the essay, lines 268 to 272); LastPlace; `Contract/reader.js` note sheet; `JourneyTests.testReader`. |
+| Reader bar: Contents, text size, place kept, footnotes, Share | Yes | `ReaderView.swift` (Contents; More holds Smaller and Larger; Share shares the essay, lines 274 to 280); LastPlace; `Contract/reader.js` note sheet; `JourneyTests.testReader`. |
 | Viewer: zoom, swipe, Share, Copy link, Save to Photos | Yes | `PictureViewer.swift` (paged TabView, More menu); `ShellTests.testC11SaveToPhotos`. |
 | 1. Band, Read, motion stops with Reduce Motion | Yes | `HomeView.swift` reduce-motion branches; `JourneyTests.testHome`. |
 | 2. Gallery viewer and its "..." menu | Yes | `JourneyTests.testTabsAndViewer` uses gallery-today, More and Share. |
@@ -298,8 +298,8 @@ Evidence for each step, on `main` (94e6b42) unless marked:
 | 5. Widget | Yes | `Widget/TodaysPictureWidget.swift:22` three families; `WidgetAndSpotlightTests.testWidgetSizes`. The Add Widget steps are iOS's own. |
 | 6. Spotlight "Aldous Finch" | Yes | `SpotlightIndexer.swift`; `WidgetAndSpotlightTests.testSpotlight`. |
 | 7. Reader, Contents, bars hide, links to Safari | Yes | `JourneyTests.testReader`; `ReaderFixTests`; R17. |
-| 8. Send a message in Safari | **Only after `fix/v1-counting-off`** | On 94e6b42 the row opens Safari only while counting is on. Commit 5abbca0 adds `openMessageForm`, which opens Safari on every device. Privacy Policy: `SettingsView.swift` opens the policy in the reader. |
-| Pages ship; other hosts blocked | **Only after `fix/v1-counting-off`** | On 94e6b42 the reader also allows the counter's addresses on devices. With the fix, version 1 is in mode off and the rule list blocks them (`VisitCounter.swift`, `SiteWebView.swift`). |
+| 8. Send a message in Safari | Yes, since merge ea22e3a | `SettingsView.swift`: the row opens the About form in Safari when `openMessageForm` is on, which it is on every device build (5abbca0). Test builds only trace it. Privacy Policy opens the policy in the reader. |
+| Pages ship; other hosts blocked | Yes, since merge ea22e3a | Version 1 is in counter mode off, so the rule list adds no counter address and blocks every host but the site (`VisitCounter.swift`, `SiteWebView.swift`). |
 | iPad Split View and Stage Manager; iPhone Duo | Yes, from the configuration | No `UIRequiresFullScreen`, iPad in all four orientations (R21); CI runs the UI tests on an iPad and the iPhone Duo (`JourneyTests` header). The owner checks the Duo folded and unfolded on his device. |
 | Light mode only | Yes | R22. |
 
