@@ -18,6 +18,9 @@ final class AppModel {
     /// Keeping for offline: files done and to do in this pass, nil when idle. And what the store holds, in bytes.
     var keepProgress: (done: Int, total: Int)?
     var keptBytes: Int = 0
+    /// What the app carries for reading (Pages/: every essay and experiment with every file they load), read once at
+    /// launch. Settings counts it as on the device (blind C retest R2-C-03).
+    var carriedBytes: Int = 0
     /// The sets the running pass is fetching for: only their rows say "Keeping" (review S-03; the app's own passes for
     /// the newest pieces or the widget belong to no row).
     var keepingSets: Set<KeepSet> = []
@@ -25,6 +28,10 @@ final class AppModel {
     var incompleteSets: Set<KeepSet> = []
     /// The last pass stopped because the device is full: Settings says "Not enough space on this device." (S-04).
     var storeFull = false
+
+    /// Today in the device's calendar and time zone. Views that show today's picture read it, so they redraw at
+    /// midnight and after a time zone change; the widget's timelines are reloaded then too (review app-review-9).
+    private(set) var today: PieceDate = TodaysPicture.localDay(Date(), calendar: .current)
 
     // Connection: "No connection. What is kept still opens." at the top of every tab.
     private(set) var online = true
@@ -43,6 +50,8 @@ final class AppModel {
     /// opened once the index is in (review R-03, S-01).
     @ObservationIgnored private var pendingURL: URL?
     var showSearch = false
+    /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
+    var curtain = false
     var showSettings = false
     var searchQuery = ""
     /// The Home card open when the reader left, so Back returns to it.
@@ -84,7 +93,7 @@ final class AppModel {
     @ObservationIgnored let fetcher: Fetcher?
     @ObservationIgnored let sync: IndexSync
     @ObservationIgnored let client: any HTTPClient
-    static let noNetwork = TestSwitch.offline
+    static let noNetwork = TestSwitch.offline || TestSwitch.siteDown
     @ObservationIgnored private let monitor = NWPathMonitor()
     @ObservationIgnored private var keeping: Task<Void, Never>?
     @ObservationIgnored let spotlight = SpotlightIndexer()
@@ -113,6 +122,10 @@ final class AppModel {
             places = p
         }
         if TestSwitch.offline { online = false }
+        #if DEBUG
+        KeyCatcher.KeyView.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } }
+        #endif
+        if Self.tracing { ShareAnchor.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } } }
     }
 
     /// "On this device now" read again while a Keep runs, so it grows with the row's "Keeping" (blind A20).
@@ -126,7 +139,15 @@ final class AppModel {
 
     // MARK: Start and refresh
 
+    /// start() runs once per launch: the scene's `.task` runs again when iOS reconnects the scene (an iPad window
+    /// closed and opened again), and a second run started the path monitor twice and indexed Spotlight again
+    /// (review app-review-7). Try again on the first-visit screen has its own path, `retryFirstVisit()`.
+    @ObservationIgnored private var started = false
+
     func start() async {
+        guard !started else { return }
+        started = true
+        watchTheClock()
         store?.sweepTemporary()
         // A first launch: the bundled pictures and the newest essay go into the store, so Home, the gallery and
         // one essay show with no connection (App Review audit, item 6). Later launches find them kept and skip.
@@ -135,6 +156,10 @@ final class AppModel {
             await fetcher.seed(files)
         }
         keptBytes = store?.size() ?? 0
+        Task.detached(priority: .utility) {
+            let n = AppPaths.carriedBytes()
+            await MainActor.run { self.carriedBytes = n }
+        }
         monitor.pathUpdateHandler = { [weak self] path in
             let ok = path.status == .satisfied
             let constrained = path.isConstrained
@@ -154,8 +179,52 @@ final class AppModel {
         SiteWebView.prewarm(model: self)
         loadSearch()
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
+        openPending()
         await refresh(force: true)
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
+        openPending()
+    }
+
+    /// Try again on "The first visit needs a connection.": the index is asked for again, and nothing else of start().
+    func retryFirstVisit() async {
+        guard started else { await start(); return }
+        launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
+        await refresh(force: true)
+        launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
+        openPending()
+    }
+
+    /// Midnight, a time zone change, or the clock set: today's picture is another, in the app and in the widget, and
+    /// the widget's next pictures to keep are others (review app-review-9). Also checked on every return to the app.
+    private func watchTheClock() {
+        let names: [Notification.Name] = [.NSCalendarDayChanged, .NSSystemTimeZoneDidChange,
+                                          UIApplication.significantTimeChangeNotification]
+        for name in names {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] n in
+                let zone = n.name == .NSSystemTimeZoneDidChange
+                MainActor.assumeIsolated { self?.clockChanged(zone: zone) }
+            }
+        }
+    }
+
+    /// `zone`: the time zone itself changed, so the widget's day boundaries move even if the date does not.
+    func clockChanged(zone: Bool = true) {
+        if zone { NSTimeZone.resetSystemTimeZone() }
+        let now = TodaysPicture.localDay(Date(), calendar: .current)
+        let newDay = now != today
+        guard newDay || zone else { return }
+        if newDay { today = now }
+        WidgetCenter.shared.reloadAllTimelines()
+        planKeeping()
+    }
+
+    /// An address that came in at launch opens once the tabs are on screen, not over the name screen they replace: a
+    /// picture opened from the widget on a cold start was in the tree but the screen still showed the name (blind C
+    /// retest R2-C-13).
+    private func openPending() {
+        guard launch == .ready, router != nil, let u = pendingURL else { return }
+        pendingURL = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.open(u) }
     }
 
     /// A page or experiment failed to load although the system says the network is there (a dead Wi-Fi, a captive
@@ -207,17 +276,26 @@ final class AppModel {
     }
 
     func refresh(force: Bool) async {
+        if TodaysPicture.localDay(Date(), calendar: .current) != today { clockChanged(zone: false) }
         guard !TestSwitch.offline else { return }
         if probedOffline && !probing { noteNetworkFailure() }   // back in the app: ask the site again (review R-10)
         let outcome = await sync.refresh(force: force)
+        var changed = false
         switch outcome {
         case .updated:
+            changed = true
             if let i = await sync.current { apply(i) }
             await refreshSearchIndex()
-        case .rejected, .failed, .skipped, .unchanged:
+        case .failed(let e):
+            // The site did not answer although the system says the network is there (the site cut, a dead Wi-Fi): the
+            // offline line says so (blind C-08, still in the C retest: with every page in the app nothing else fails
+            // in front of the reader, so nothing ever said it). A 404 or a refused file is not a lost connection.
+            if Self.isConnectionFailure(e) { noteNetworkFailure(e) }
+        case .rejected, .skipped, .unchanged:
             break
         }
-        planKeeping()
+        // With nothing new, a pass that is running finishes rather than starting again on every return to the app.
+        planKeeping(restart: changed)
     }
 
     /// Pull to refresh on Home: at least 0.9 s of the system spinner, then nothing if nothing is new.
@@ -240,7 +318,7 @@ final class AppModel {
             }
         }
         spotlight.update(old: old, new: i, report: report)
-        if let u = pendingURL { pendingURL = nil; open(u) }
+        openPending()
         WidgetCenter.shared.reloadAllTimelines()
     }
 
@@ -257,19 +335,25 @@ final class AppModel {
         search = SearchEngine(index: s)
     }
 
-    /// Fetches what the app keeps by itself, in the background, unless in Low Data Mode.
-    func planKeeping() {
+    /// Fetches what the app keeps by itself, in the background, unless in Low Data Mode. With `restart` false (a return
+    /// to the app with nothing new, an essay opened) a pass that is running is left to finish, not started again, and
+    /// "Not enough space on this device." stays until a pass ends without filling the device (review extras: every
+    /// return to the app restarted the pass and cleared that line).
+    func planKeeping(restart: Bool = true) {
         guard let index, let fetcher, let store else { return }
+        if !restart, keeping != nil { return }
         keeping?.cancel()
+        keepGeneration += 1
+        let generation = keepGeneration
         let online = self.online, lowData = self.lowData
         // Kept always: the search text, and Home's own pictures (Starter/home-art.json) until the index lists them.
         let baseExtra = [SiteURL.root.appendingPathComponent("search-index.json")] + homeArt.cards.flatMap { $0.pics.map(\.url) }
         let galleryFiles = index.pictures.map { SiteURL.key($0.file) }
-        // The widget's next seven pictures, so it has them with no connection: the small copy and, while the
-        // website's small sizes are missing, the original that stands in for it.
+        // The widget's next seven pictures, so it has them with no connection: the small copy, and the original only
+        // while the site is missing the small copy (hunt live-site-4).
         let byID = Dictionary(index.pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let widgetPictures = TodaysPicture.timeline(index: index, count: 7).compactMap { byID[$0.pictureID] }
-        let alwaysExtra = baseExtra + widgetPictures.flatMap { [$0.smallFile, $0.file] }
+        let alwaysExtra = baseExtra + KeepPass.widgetFiles(widgetPictures, missing: MissingPictures.urls)
         // Which Keep row a file belongs to: a gallery picture (either size) or else the essays and experiments.
         let galleryKeys = Set(galleryFiles + index.pictures.map { SiteURL.key($0.smallFile) })
         let rowOf: @Sendable (Want) -> KeepSet? = { w in
@@ -281,9 +365,9 @@ final class AppModel {
             var tried = Set<String>()
             var plan: KeepPlan?
             var missed = Set<KeepSet>()
-            await MainActor.run { self.storeFull = false }
             for _ in 0..<3 {
                 let ledger = await fetcher.currentLedger()
+                let learnt = KeepPass.learnt(ledger)
                 let p = OfflinePolicy.plan(index: index, ledger: ledger, stored: store.allHashes(),
                                            alwaysExtra: alwaysExtra, lowData: lowData, online: online)
                 plan = p
@@ -293,36 +377,51 @@ final class AppModel {
                 let sets = Set(todo.compactMap(rowOf))
                 await MainActor.run { self.keepProgress = (0, todo.count); self.keepingSets = sets }
                 for (i, w) in todo.enumerated() {
-                    if Task.isCancelled { return }
+                    if Task.isCancelled { await self.keepEnded(generation); return }
                     do {
-                        _ = try await fetcher.file(w.url, expected: w.hash)
+                        // The Fetcher now serves a file it could not keep and says so in notKept (hunt app-review-4):
+                        // a full device ends the pass here as before.
+                        let got = try await fetcher.file(w.url, expected: w.hash)
+                        if case .full? = got.notKept { throw StoreError.full }
                     } catch StoreError.full {
                         // The device is full: say so, and leave no row "Keeping" for ever (review S-04).
                         await MainActor.run {
                             self.storeFull = true; self.keepProgress = nil; self.keepingSets = []
                             self.keptBytes = store.size()
                         }
+                        await self.keepEnded(generation)
                         return
                     } catch {
-                        if let set = rowOf(w) { missed.insert(set) }
+                        // A file only learnt from a page that the site does not have is not owed (hunt live-site-2).
+                        if KeepPass.leavesIncomplete(error, want: w, learnt: learnt), let set = rowOf(w) { missed.insert(set) }
                     }
                     if i % 5 == 4 { await MainActor.run { self.keepProgress = (i + 1, todo.count) } }
                 }
             }
+            // A newer pass replaced this one: it owns the rows, the progress and the drop (hunt SAN-1).
+            if Task.isCancelled { await self.keepEnded(generation); return }
             let incomplete = missed
             await MainActor.run {
-                self.keepProgress = nil; self.keepingSets = []; self.incompleteSets = incomplete
+                self.keepProgress = nil; self.keepingSets = []; self.incompleteSets = incomplete; self.storeFull = false
                 self.keptBytes = store.size()
             }
-            guard let plan else { return }
-            // The original gallery files that stand in for missing small sizes stay (sitting 3, MissingPictures).
-            let ledger = await fetcher.currentLedger()
-            let standIns = Set(galleryFiles.compactMap { ledger.files[$0] })
-            for h in plan.drop where !standIns.contains(h) { store.remove(h) }
-            let forget = plan.forget
-            await fetcher.updateLedger { l in for id in forget { l.opened.removeValue(forKey: id) } }
-            await MainActor.run { self.keptBytes = store.size() }
+            if let plan, !Task.isCancelled {
+                // Deleted only what is still unwanted now, checked inside the Fetcher: an essay opened or stored since
+                // the plan stays (hunt SAN-1).
+                await KeepPass.finish(plan, index: index, alwaysExtra: alwaysExtra, fetcher: fetcher, store: store)
+                await MainActor.run { self.keptBytes = store.size() }
+            }
+            await self.keepEnded(generation)
         }
+    }
+
+    @ObservationIgnored private var keepGeneration = 0
+
+    /// A pass ended (done, cancelled, or stopped by a full device). Unless a newer pass replaced it, nothing is
+    /// "Keeping" any more, and the next return to the app may start a pass again.
+    private func keepEnded(_ generation: Int) {
+        guard generation == keepGeneration else { return }
+        keeping = nil; keepProgress = nil; keepingSets = []
     }
 
     /// Where Back from the reader returns when it closes: the search with its query, or Settings (testers C-20, A19).
@@ -345,7 +444,7 @@ final class AppModel {
     // MARK: Going places
 
     func open(_ url: URL) {
-        guard let router else { pendingURL = url; return }
+        guard let router, launch == .ready else { pendingURL = url; return }
         go(router.route(url))
     }
 
@@ -361,8 +460,18 @@ final class AppModel {
         switch route {
         case .reader, .sitePage, .withdrawn, .experiment, .picture, .home, .latest, .gallery, .experiments:
             if showSearch || showSettings {
+                // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
+                // them (tester A retest R2-a-02: Home for half a second before a search result's reader).
+                switch route {
+                case .reader, .sitePage, .withdrawn, .experiment, .picture: curtain = true
+                default: break
+                }
+                let going: Presenter = showSearch ? .search : .settings
                 showSearch = false; showSettings = false
-                later { self.go(route) }
+                later(after: going) {
+                    self.go(route)
+                    Task { @MainActor in try? await Task.sleep(for: .milliseconds(700)); self.curtain = false }
+                }
                 return
             }
         default: break
@@ -374,7 +483,10 @@ final class AppModel {
         case .experiments: closeCovers(); tab = .experiments
         case .search(let q):
             searchQuery = q ?? ""
-            if coverUp { closeCovers(); later { self.showSearch = true } } else { showSearch = true }
+            if coverUp {
+                let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
+                closeCovers(); later(after: going) { self.showSearch = true }
+            } else { showSearch = true }
         case .reader(let id, let fragment):
             traceOpen("reader \(id)")
             pushReader(ReaderTarget(pieceID: id, url: nil, fragment: fragment))
@@ -391,19 +503,23 @@ final class AppModel {
             let x = ExperimentTarget(pieceID: id)
             if !readerPath.isEmpty {
                 // Over the reader, so Close returns to the essay (review R-02: "The Mirror Search" in essay 2a).
-                if readerExperiment != nil || readerPicture != nil { readerExperiment = nil; readerPicture = nil; later { self.readerExperiment = x } }
+                if readerExperiment != nil || readerPicture != nil {
+                    let going: Presenter = readerExperiment != nil ? .readerExperiment : .readerPicture
+                    readerExperiment = nil; readerPicture = nil; later(after: going) { self.readerExperiment = x }
+                }
                 else { readerExperiment = x }
             } else if presentedExperiment != nil || presentedPicture != nil {
+                let going: Presenter = presentedExperiment != nil ? .experiment : .picture
                 presentedExperiment = nil; presentedPicture = nil
-                later { self.presentedExperiment = x }
+                later(after: going) { self.presentedExperiment = x }
             } else { presentedExperiment = x }
         case .picture(let id):
             let p = PictureTarget(pictureID: id)
             if !readerPath.isEmpty {
-                if readerExperiment != nil { readerExperiment = nil; later { self.readerPicture = p } } else { readerPicture = p }
+                if readerExperiment != nil { readerExperiment = nil; later(after: .readerExperiment) { self.readerPicture = p } } else { readerPicture = p }
             } else if presentedExperiment != nil {
                 presentedExperiment = nil
-                later { self.presentedPicture = p }
+                later(after: .experiment) { self.presentedPicture = p }
             } else { presentedPicture = p }
         case .samePage: break
         case .outside(let url): UIApplication.shared.open(url)
@@ -420,37 +536,74 @@ final class AppModel {
         readerPath = []
     }
 
-    /// After a cover has gone: SwiftUI presents one screen at a time from a view (review R-02).
-    private func later(_ f: @escaping @MainActor () -> Void) {
+    /// What presents a screen. SwiftUI presents one screen at a time from a view (review R-02), and drops a
+    /// presentation asked for while a dismissal is still animating.
+    enum Presenter: Hashable { case reader, experiment, picture, readerExperiment, readerPicture, search, settings }
+    private struct AfterDismissal { var id: Int; var presenter: Presenter; var run: @MainActor () -> Void }
+    @ObservationIgnored private var afterDismissal: [AfterDismissal] = []
+    @ObservationIgnored private var afterDismissalCount = 0
+
+    /// Runs `f` once the screen shown by `presenter` has gone: when its dismissal has finished (`dismissed`, from the
+    /// presenter's onDismiss), not after a fixed 450 ms, which a slow device could outlast (review app-review-6). If
+    /// SwiftUI never reports the dismissal, `f` still runs after 1.5 s.
+    func later(after presenter: Presenter, _ f: @escaping @MainActor () -> Void) {
+        afterDismissalCount += 1
+        let id = afterDismissalCount
+        afterDismissal.append(AfterDismissal(id: id, presenter: presenter, run: f))
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(450))
-            f()
+            try? await Task.sleep(for: .milliseconds(1500))
+            self.runAfterDismissal { $0.id == id }
         }
+    }
+
+    /// The screen shown by `presenter` has gone (its onDismiss): what waited for it comes now, one turn of the main
+    /// loop later so the presenter has settled.
+    func dismissed(_ presenter: Presenter) {
+        DispatchQueue.main.async { [weak self] in self?.runAfterDismissal { $0.presenter == presenter } }
+    }
+
+    private func runAfterDismissal(_ which: (AfterDismissal) -> Bool) {
+        let due = afterDismissal.filter(which)
+        guard !due.isEmpty else { return }
+        afterDismissal.removeAll(where: which)
+        for d in due { d.run() }
     }
 
     /// Opens a page in the reader from wherever the reader's link came. From an experiment or picture shown over the
     /// reader, the link to the essay under it ("From the essay …") just closes it; another page closes it, then opens.
+    /// Set by a page's link just before `go`: the reader it opens starts at the top (R2-a-07).
+    @ObservationIgnored var nextReaderAtTop = false
+
     private func pushReader(_ t: ReaderTarget) {
+        var t = t
+        if nextReaderAtTop { t.atTop = true; nextReaderAtTop = false }
+        // Opened as the reader starts, before its page is fetched, so a keep pass that plans meanwhile keeps the page
+        // (hunt SAN-1: marked only once the page had loaded, a pass planned in between removed it).
+        if let id = t.pieceID, let p = piece(id) { markOpened(p) }
         if readerExperiment != nil || readerPicture != nil {
             let under = readerPath.last?.pieceID
+            let going: Presenter = readerExperiment != nil ? .readerExperiment : .readerPicture
             readerExperiment = nil; readerPicture = nil
             if t.pieceID != nil, t.pieceID == under, t.fragment == nil || t.fragment?.hasPrefix("experiments") == true { return }
-            later { self.readerPath.append(t) }
+            later(after: going) { self.readerPath.append(t) }
         } else if presentedExperiment != nil || presentedPicture != nil {
+            let going: Presenter = presentedExperiment != nil ? .experiment : .picture
             presentedExperiment = nil; presentedPicture = nil
-            later { self.readerPath.append(t) }
+            later(after: going) { self.readerPath.append(t) }
         } else {
             readerPath.append(t)
         }
     }
 
-    /// The reader opened a piece: it is kept as an opened essay (technical design, section 8).
+    /// The reader opened a piece: it is kept as an opened essay (technical design, section 8). Called when the
+    /// reader is asked for and again when its page has loaded; the time is brought up to date either way. A keep pass
+    /// is started only if none is running: the pass's end checks the ledger again before it deletes (hunt SAN-1).
     func markOpened(_ piece: Piece) {
         guard let fetcher else { return }
         let id = piece.id, bytes = piece.bytes ?? 0
         Task {
             await fetcher.updateLedger { $0.opened[id] = Ledger.Opened(at: Date(), bytes: bytes) }
-            planKeeping()
+            planKeeping(restart: false)
         }
     }
 
@@ -512,9 +665,14 @@ final class AppModel {
 
     func piece(_ id: String) -> Piece? { index?.pieces.first { $0.id == id } }
 
+    /// Whether a piece opens with no connection. Every page the app carries (Pages/) does, the index's copy or an
+    /// older one, as the Fetcher serves it; so does the gallery, a screen of the app's own. Checking the store alone
+    /// set back nearly every row of Latest offline on a fresh install (hunt app-review-1).
     func isKept(_ piece: Piece) async -> Bool {
-        guard let h = piece.hash, let store else { return false }
-        if store.has(h) { return true }
+        if let router, case .gallery = router.route(piece.url) { return true }
+        if let fetcher, fetcher.carries(piece.url, hash: nil) { return true }
+        guard let store else { return false }
+        if let h = piece.hash, store.has(h) { return true }
         let ledger = await fetcher?.currentLedger()
         return ledger?.files[SiteURL.key(piece.url)].map { store.has($0) } ?? false
     }
@@ -558,6 +716,9 @@ struct ReaderTarget: Hashable {
     var fragment: String?
     var withdrawn = false
     var withdrawnTitle: String?
+    /// Opened from a link in another page: at its top, as the website opens it, not at a place kept from an earlier
+    /// read (tester A retest R2-a-07).
+    var atTop = false
 }
 
 struct PictureTarget: Identifiable, Hashable { var pictureID: String; var id: String { pictureID } }
@@ -582,6 +743,7 @@ struct BackToTop: Equatable {
 /// whole screen, and coming back to the gallery at that picture's row is the calmer return.
 enum LastPlace {
     static let tab = "lastTab", homeTop = "lastHomeTop", homeOpen = "lastHomeOpen", galleryRow = "lastGalleryRow", galleryPicture = "lastGalleryPicture"
+    static let latestOffset = "lastLatestOffset", experimentsOffset = "lastExperimentsOffset"
     /// Under UI tests every launch starts on Home at its top, unless the test asks for the return.
     static var enabled: Bool { !TestSwitch.uiTesting || TestSwitch.restore }
     static func save(_ value: String?, _ key: String) {

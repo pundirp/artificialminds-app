@@ -173,7 +173,7 @@ final class JourneyTests: XCTestCase {
             shot(String(format: "12-handover-%02d", i))
             usleep(250_000)
         }
-        // Wait until the page is shown (the hidden trace ends "state: shown"): the first load of an essay comes from
+        // Wait until the page is shown (the hidden trace starts "state: shown"): the first load of an essay comes from
         // the network, and on CI it took longer than a fixed wait once (sitting 3, run 2).
         let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
         _ = shown.waitForExistence(timeout: 45)
@@ -474,14 +474,18 @@ final class JourneyTests: XCTestCase {
     }
 
     /// Tester A13: More > Larger keeps the bars, so Larger can be pressed again at once.
+    /// The text size is kept between launches, so the test starts from the standard step. At the largest sizes (AX5 in
+    /// the ui-matrix hunt) the reader's text is already at its ceiling and Larger is off; a press on it leaves the menu
+    /// open. That is not a failure: the menu is closed and the bars must still be there.
     func testLargerKeepsBars() {
-        launch()
+        launch(["-textStep", "1"])
         guard openLawEssay() else { return XCTFail("no law essay") }
         waitShown()
         app.webPage.swipeUpOrScroll(velocity: .slow)
         app.webPage.swipeDownOrScroll(velocity: .slow)
         sleep(1)
         var presses = 0
+        var atCeiling = false
         for _ in 0..<2 {
             // On the Mac the More menu is a pop-up button and its items are menu items (run 49375033539 pressed none).
             let more = TestDevice.isMac ? app.descendants(matching: .any)["More"].firstMatch : app.buttons["More"].firstMatch
@@ -489,6 +493,14 @@ final class JourneyTests: XCTestCase {
             more.tap()
             let larger = TestDevice.isMac ? app.menuItems["Larger"].firstMatch : app.buttons["Larger"].firstMatch
             guard larger.waitForExistence(timeout: 3) else { app.dumpOnMac("no Larger in More"); break }
+            if !larger.isEnabled {
+                atCeiling = true
+                // Close the menu: Escape on the Mac, else a tap beside it (it opens from the bar's right end).
+                if TestDevice.isMac { app.typeKey(XCUIKeyboardKey.escape, modifierFlags: []) }
+                else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.6)).tap() }
+                sleep(1)
+                break
+            }
             if TestDevice.isMac {
                 // A click on a pop-up menu's item waited past its limit in MacTests' M3, so the menu, once seen to
                 // hold Larger, closes with Escape and Command-plus (the View menu's Larger) does the press.
@@ -501,8 +513,11 @@ final class JourneyTests: XCTestCase {
             sleep(1)
         }
         shot("28-larger-twice")
-        note("28-larger", "Larger pressed \(presses) times; More still shown: \(app.descendants(matching: .any)["More"].firstMatch.exists)")
-        XCTAssertEqual(presses, 2, "Larger twice without a scroll")
+        let more = TestDevice.isMac ? app.descendants(matching: .any)["More"].firstMatch : app.buttons["More"].firstMatch
+        let barsKept = more.waitForExistence(timeout: 3) && (TestDevice.isMac || more.isHittable)
+        note("28-larger", "Larger pressed \(presses) times; at the text ceiling: \(atCeiling); More still shown: \(barsKept)")
+        XCTAssertTrue(barsKept, "the bars stay after Larger")
+        if !atCeiling { XCTAssertEqual(presses, 2, "Larger twice without a scroll") }
     }
 
     /// Tester C-22: the place is saved as the reader reads, so a quit from the reader keeps it.
@@ -540,6 +555,38 @@ final class JourneyTests: XCTestCase {
         shot("30-after-process-kill-back")
     }
 
+    /// Scrolls the page until the element's middle is in the window, clear of the bars, judged by its frame (a web
+    /// link reports `isHittable` false on the iPhone SE even on the screen, and fast swipes flew past the card: main's
+    /// run 49211965742 swiped 42 times in 140 s and never tapped). Short drags that stop dead, up or down as needed.
+    @discardableResult
+    private func scrollIntoView(_ e: XCUIElement, in web: XCUIElement, steps: Int = 50) -> Bool {
+        guard e.waitForExistence(timeout: 8) else { return false }
+        let w = app.windows.firstMatch.frame
+        let top = w.minY + w.height * 0.22, bottom = w.maxY - w.height * 0.22
+        for _ in 0..<steps {
+            guard e.exists else { return false }
+            let y = e.frame.midY
+            if e.frame.height <= 0 { web.swipeUpOrScroll(velocity: .slow); continue }   // no frame yet: read on
+            if y >= top, y <= bottom { return true }
+            if TestDevice.isMac {
+                // The Mac has no swipe or drag that scrolls: the wheel, toward the element.
+                if y > bottom { web.swipeUpOrScroll(velocity: .slow) } else { web.swipeDownOrScroll(velocity: .slow) }
+                continue
+            }
+            // More than three screens away: a fling. Nearer: a drag of a third of the window that stops dead.
+            if abs(y - (y < top ? top : bottom)) > w.height * 3 {
+                if y > bottom { web.swipeUp(velocity: .fast) } else { web.swipeDown(velocity: .fast) }
+                sleep(1)
+                continue
+            }
+            let from = web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: y > bottom ? 0.7 : 0.35))
+            let to = web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: y > bottom ? 0.35 : 0.7))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        let y = e.frame.midY
+        return e.frame.height > 0 && y >= top && y <= bottom
+    }
+
     /// Review R-02: an experiment's link inside essay 2a opens it over the essay; Close returns to the essay. Then
     /// an experiment's "From the essay" line opens the essay.
     func testLinksBetweenEssayAndExperiments() {
@@ -548,40 +595,54 @@ final class JourneyTests: XCTestCase {
         waitShown()
         let web = app.webPage
         let link = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Mirror Search")).firstMatch
-        var tapped = false
-        for _ in 0..<40 where !tapped {
-            if link.exists && link.isHittable { link.tap(); tapped = true } else { web.swipeUpOrScroll(velocity: .fast) }
-        }
+        let tapped = scrollIntoView(link, in: web)
+        // By place: isHittable said no for this card on the SE even in view (main's run 49211965742). On the Mac a
+        // click on the element itself (a coordinate tap does not reach a Mac Catalyst app).
+        if tapped { if TestDevice.isMac { link.tap() } else { link.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() } }
         let close = app.buttons["Close"].firstMatch
-        let opened = close.waitForExistence(timeout: 6)
+        let opened = close.waitForExistence(timeout: 10)
         sleep(2)
         shot("31-experiment-from-essay")
         if opened { close.tap(); sleep(2) }
         let backToEssay = app.buttons["Back"].firstMatch.exists
         shot("31-after-close")
         var line = ""
-        if !app.buttons["Back"].firstMatch.exists { app.dumpOnMac("no Back in the reader") }
-        app.buttons["Back"].firstMatch.tap()
-        sleep(2)
+        if !backToEssay { app.dumpOnMac("no Back in the reader") }
+        if backToEssay { app.buttons["Back"].firstMatch.tap(); sleep(2) }
         show("Experiments")
         let row = button(containing: "The Mirror Search")
         // On the Mac a query into an experiment's web page timed out (run 49414608656), as the first-paint test
-        // found before. This half only writes a note, so the Mac stops before it.
-        if !TestDevice.isMac, row.waitForExistence(timeout: 10) {
+        // found before, so the Mac checks the essay-to-experiment half only.
+        if TestDevice.isMac {
+            line = "not checked on the Mac"
+        } else if row.waitForExistence(timeout: 10) {
+            if !row.isHittable { for _ in 0..<6 where !row.isHittable { app.swipeUp(velocity: .slow) } }
             row.tap()
-            sleep(3)
-            let from = app.webPage.links.matching(NSPredicate(format: "label CONTAINS %@", "From the essay")).firstMatch
-            if from.waitForExistence(timeout: 5) {
-                from.tap()
+            let shownE = app.staticTexts.matching(NSPredicate(format: "identifier == 'experiment-trace' AND label CONTAINS 'state: shown'")).firstMatch
+            _ = shownE.waitForExistence(timeout: 20)
+            sleep(2)
+            // The experiment's own web view: on iPad the essay's web view stays in the tree under the Latest tab and
+            // comes first, so webViews.firstMatch is not the experiment (iPad mini, tests-data run 49319324606).
+            let fromLabel = NSPredicate(format: "elementType == %d AND label CONTAINS %@",
+                                        XCUIElement.ElementType.link.rawValue, "From the essay")
+            let page = app.webViews.containing(fromLabel).firstMatch
+            let from = app.links.matching(fromLabel).firstMatch
+            _ = from.waitForExistence(timeout: 10)
+            if scrollIntoView(from, in: page, steps: 20) {
+                from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
                 let back = app.buttons["Back"].firstMatch.waitForExistence(timeout: 20)
                 sleep(2)
                 shot("31-essay-from-experiment")
                 line = "From the essay opened the essay: \(back)"
-            } else { line = "no From the essay link" }
-        }
+            } else { line = "no From the essay link in view (exists \(from.exists), frame \(from.exists ? "\(from.frame)" : "-"))" }
+        } else { line = "no Mirror Search row on Experiments" }
         note("31-links", "link tapped: \(tapped); experiment opened: \(opened); Back to the essay after Close: \(backToEssay); \(line)")
+        print("LINKS-31 link in view \(tapped) (frame \(link.exists ? "\(link.frame)" : "-")); opened \(opened); back \(backToEssay); \(line)")
+        XCTAssertTrue(tapped, "The Mirror Search's card is brought into view in the essay")
         XCTAssertTrue(opened, "The Mirror Search opens from the essay")
         XCTAssertTrue(backToEssay, "Close returns to the essay")
+        // Tester A retest R2-a-01: the link was a dead tap; this test noted it and asserted nothing.
+        if !TestDevice.isMac { XCTAssertTrue(line.hasSuffix("true"), "From the essay opens the essay: \(line)") }
     }
 
     /// Review R-08: Share, close the sheet, Share again: the sheet comes again.

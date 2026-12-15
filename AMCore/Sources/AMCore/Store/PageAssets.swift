@@ -1,7 +1,9 @@
 import Foundation
 
-/// The files a page loads from the site: its pictures (src and every srcset candidate, posters, sources), its
-/// style sheets and scripts, and the fonts and pictures a style sheet names with url(). Only addresses on the
+/// The files a page loads from the site: its pictures (src and every srcset candidate, posters, sources, SVG
+/// <image>/<feImage> href and an external <use href="file#id">), its style sheets and scripts, and the fonts and
+/// pictures its CSS names with url(): in <style> blocks and style="" attributes only, never in a script (a JS
+/// function named url) or an @supports test (`@supports (mask: url(a.png))` loads nothing). Only addresses on the
 /// site; data:, blob:, fragments and other hosts are left out. The index does not list a page's files yet
 /// (`files`, NOTES findings 4), so the app learns them from each page it stores, and keeps them with the page.
 public enum PageAssets {
@@ -23,14 +25,33 @@ public enum PageAssets {
         for tag in tags where tagName(tag) == "link" && tag.lowercased().contains("stylesheet") {
             if let h = attribute("href", in: tag) { out.append(h) }
         }
-        out += fromCSSText(html)
+        // SVG pictures: <image>/<feImage> href or xlink:href, and <use> of a symbol in another file. A same-page
+        // <use href="#id"> starts with "#" and resolve() leaves it out; "file.svg#id" keeps file.svg.
+        for tag in tags where ["image", "feimage", "use"].contains(tagName(tag)) {
+            for attr in ["href", "xlink:href"] { if let h = attribute(attr, in: tag) { out.append(h) } }
+        }
+        // CSS: only where the page has CSS.
+        for block in matches(#"<style\b[^>]*>(.*?)</style\s*>"#, in: html, group: 1, dotAll: true) { out += fromCSSText(block) }
+        for style in values(of: "style", in: tags, tagFilter: nil) {
+            out += fromCSSText(style.replacingOccurrences(of: "&quot;", with: "\"").replacingOccurrences(of: "&#39;", with: "'"))
+        }
         return resolve(out, base: page)
     }
 
     public static func fromCSS(_ css: String, sheet: URL) -> [URL] { resolve(fromCSSText(css), base: sheet) }
 
+    /// url() in CSS text, leaving out an @supports condition: it is a feature test, not a load.
     static func fromCSSText(_ css: String) -> [String] {
-        matches(#"url\(\s*['"]?([^'")]+)['"]?\s*\)"#, in: css, group: 1)
+        var text = css
+        if text.range(of: "@supports", options: .caseInsensitive) != nil {
+            text = replacing(#"@supports[^{;]*"#, in: text, with: "")
+        }
+        return matches(#"url\(\s*['"]?([^'")]+)['"]?\s*\)"#, in: text, group: 1)
+    }
+
+    static func replacing(_ pattern: String, in text: String, with template: String) -> String {
+        guard let re = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return text }
+        return re.stringByReplacingMatches(in: text, range: NSRange(location: 0, length: (text as NSString).length), withTemplate: template)
     }
 
     static func resolve(_ raw: [String], base: URL) -> [URL] {
@@ -73,8 +94,9 @@ public enum PageAssets {
         matches(#"(?:\s|^)"# + name + #"\s*=\s*(?:"([^"]*)"|'([^']*)')"#, in: tag, group: 1, alt: 2).first
     }
 
-    static func matches(_ pattern: String, in text: String, group: Int = 0, alt: Int? = nil) -> [String] {
-        guard let re = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return [] }
+    static func matches(_ pattern: String, in text: String, group: Int = 0, alt: Int? = nil, dotAll: Bool = false) -> [String] {
+        let options: NSRegularExpression.Options = dotAll ? [.caseInsensitive, .dotMatchesLineSeparators] : [.caseInsensitive]
+        guard let re = try? NSRegularExpression(pattern: pattern, options: options) else { return [] }
         let ns = text as NSString
         return re.matches(in: text, range: NSRange(location: 0, length: ns.length)).compactMap { m in
             for g in [group, alt].compactMap({ $0 }) where g < m.numberOfRanges {

@@ -45,6 +45,7 @@ struct ExperimentsView: View {
                     .padding(.bottom, 24)
                     .frame(maxWidth: .infinity)
                 }
+                .remembersScroll(LastPlace.experimentsOffset)
                 .onChange(of: model.backToTop) { _, r in
                     if r.tab == .experiments { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
                 }
@@ -104,7 +105,7 @@ struct ExperimentScreen: View {
     enum LoadState { case waiting, slow, shown, failed }
     @State private var state = LoadState.waiting
     @State private var attempt = 0
-    @State private var shareTarget: ShareTarget?
+    @State private var shareAnchor: CGRect = .zero
     @Environment(AppModel.self) private var model
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(\.dismiss) private var dismiss
@@ -120,6 +121,7 @@ struct ExperimentScreen: View {
                     ZStack {
                         SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
                                     textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
+                                    onKey: { k in if k == "escape" { dismiss() } },
                                     onEvent: { e in
                                         switch e {
                                         case .loaded:
@@ -131,6 +133,11 @@ struct ExperimentScreen: View {
                                             state = .failed; model.noteNetworkFailure(err)
                                         case .processGone: state = .failed   // never a white page (review R-01)
                                         case .needsNewView: attempt += 1
+                                        // A link in the experiment ("From the essay", "Back to the essay", another page):
+                                        // the route it names (tester A retest R2-a-01: every such tap did nothing, the
+                                        // event was dropped here).
+                                        case .navigate(let route):
+                                            model.nextReaderAtTop = true; model.go(route); model.nextReaderAtTop = false
                                         default: break
                                         }
                                     })
@@ -165,9 +172,6 @@ struct ExperimentScreen: View {
                     Text(Words.pageWithdrawn).font(Theme.serif(19))
                 }
             }
-            .sheet(item: $shareTarget) { t in
-                ShareSheet(url: t.url, title: t.title, image: t.image, onDone: { shareTarget = nil }).presentationDetents([.medium, .large])
-            }
             .navigationTitle(piece?.title ?? Words.experiment)
 #if targetEnvironment(macCatalyst)
             // The Mac: the app's own bar (App/Mac/MacBar.swift), as the tab screens'.
@@ -184,6 +188,7 @@ struct ExperimentScreen: View {
             }
 #endif
             .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+            .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes (hunt app-review-3)
         }
     }
 
@@ -209,8 +214,11 @@ struct ExperimentScreen: View {
             ShareLink(item: piece.url, subject: Text(piece.title), preview: SharePreview(piece.title)) { InkIcon("am-share", size: 26) }
                 .accessibilityLabel(Words.share)
             #else
-            Button { Task { shareTarget = await ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url) } }
-                label: { InkIcon("am-share", size: 26) }.accessibilityLabel(Words.share)
+            Button { ShareSheet.present(ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url), anchor: shareAnchor) }
+                label: {
+                    InkIcon("am-share", size: 26)
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
+                }.accessibilityLabel(Words.share)
             #endif
         }
     }

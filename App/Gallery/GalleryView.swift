@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import AMCore
 
 /// The Still Point Gallery tab, as the mock draws it: Today's picture at the top with its name, then "The
@@ -9,13 +10,29 @@ struct GalleryView: View {
     @Environment(AppModel.self) private var model
     @State private var restored = false
     @State private var openedPicture: String?
+    /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when
+    /// the app comes back, so a gallery left open shows the new day's picture (hunt app-review-9, review S-30).
+    @State private var now = Date()
+    @Environment(\.scenePhase) private var scenePhase
+
+    /// Midnight, a clock or time zone change (the system's time zone read again first), on the main thread.
+    private var dayTurns: AnyPublisher<Void, Never> {
+        let center = NotificationCenter.default
+        return Publishers.Merge3(center.publisher(for: .NSCalendarDayChanged),
+                                 center.publisher(for: UIApplication.significantTimeChangeNotification),
+                                 center.publisher(for: .NSSystemTimeZoneDidChange).map { n -> Notification in
+                                     NSTimeZone.resetSystemTimeZone(); return n })
+            .map { _ in () }
+            .receive(on: DispatchQueue.main)
+            .eraseToAnyPublisher()
+    }
 
     private func rowID(_ row: GalleryGrid.Row) -> String { "row-" + (row.pictureIDs.first ?? "") }
 
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
         let byID = Dictionary(pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        let today = model.index.flatMap { TodaysPicture.today(index: $0) }
+        let today = model.index.flatMap { TodaysPicture.today(index: $0, now: now) }
         // Width from a GeometryReader, not from state (see HomeView: that feedback hung the iPhone).
         GeometryReader { g in
             let side = CGFloat(Layout.side)
@@ -44,7 +61,9 @@ struct GalleryView: View {
                     }
                     .padding(.top, 28)
                     LazyVStack(alignment: .leading, spacing: 10) {
-                        ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
+                        // Each row keyed by its pictures, not by its place in the list, whose rows change with the width
+                        // (Latest's months keyed by place went missing on iOS 27.0, hunt ui-matrix-1).
+                        ForEach(rows, id: \.pictureIDs) { row in
                             HStack(alignment: .top, spacing: 10) {
                                 ForEach(row.pictureIDs, id: \.self) { id in
                                     if let p = byID[id] {
@@ -98,6 +117,9 @@ struct GalleryView: View {
             }
             }
         }
+        // The day's turn can be posted off the main thread; the picture is reckoned on it.
+        .onReceive(dayTurns) { _ in now = Date() }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { now = Date() } }
     }
 }
 

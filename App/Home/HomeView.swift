@@ -45,9 +45,9 @@ struct HomeIntro: View {
                 Text(p).font(Theme.serif(17)).lineSpacing(17 * 0.5 - 4).foregroundStyle(Theme.inkSoft)
             }
         }
-        // At the accessibility sizes the introduction grows no further than the first of them, so on a phone it stays
-        // about one screen and the ten cards follow it (blind A28: three screens at AX5).
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        // The introduction grows no further than XXXL, as the bands do: at AX1 it still took about two screens of the
+        // SE before the first card (blind A28, still in the A retest).
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }
 
@@ -182,14 +182,29 @@ struct BandRow: View {
     /// The height the number and the title need at this width and text size (measured; it never depends on the
     /// band's own height, so measuring it cannot feed back into the layout).
     @State private var wordsHeight: CGFloat = 0
+    /// The row's whole width, when the caller knows it: the slice then gives way so the longest word of the title fits.
+    var rowWidth: CGFloat? = nil
+    /// The width the number and the longest word of the title need side by side (measured at the current text size).
+    @State private var wordsFloor: CGFloat = 0
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
         let rowHeight = max(height, ceil(wordsHeight))
+        // The slice is narrowed when the words would otherwise break inside a word (blind B retest R2-B-07, B-16, B-17:
+        // "Still / Point / Galler / y" on the iPad mini in a 628-point window at the default size, and full screen at
+        // XXXL and AX3). The picture strip is cropped a little more; a word is never broken.
+        let shownSlice = rowWidth.map { max(0, min(sliceWidth, $0 - ceil(wordsFloor))) } ?? sliceWidth
         HStack(alignment: .top, spacing: 0) {
             words(art)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 }
-            slice(art, rowHeight: rowHeight)
+                .background(alignment: .topLeading) { wordsFloorProbe(art) }
+            slice(art, rowHeight: rowHeight, width: shownSlice)
+        }
+        .onChange(of: wordsFloor) { _, need in
+            // UI tests only: what the words need and what they have, read by the tests (R2-B-07).
+            if AppModel.uiTesting, let rowWidth {
+                model.trace("band \(card.number) words need \(Int(need.rounded(.up))) have \(Int((rowWidth - shownSlice).rounded(.down)))")
+            }
         }
         .frame(height: rowHeight, alignment: .top)
         .contentShape(Rectangle())
@@ -223,7 +238,32 @@ struct BandRow: View {
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
-    private func slice(_ art: HomeArt.Card?, rowHeight: CGFloat) -> some View {
+    /// Hidden: the number and each word of the title, unwrapped, in the same fonts and spacing as `words`; its width is
+    /// the narrowest the words column can be without breaking a word.
+    private func wordsFloorProbe(_ art: HomeArt.Card?) -> some View {
+        let longest = closedTitle(card, art).split(whereSeparator: { $0 == " " || $0 == "\n" }).map(String.init)
+        return HStack(alignment: .top, spacing: 0) {
+            Text(card.number)
+                .font(Theme.serif(26, relativeTo: .title3))
+                .fixedSize()
+                .frame(minWidth: 34, alignment: .leading)
+                .padding(.leading, 12)
+                .padding(.trailing, 8)
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(longest.enumerated()), id: \.offset) { _, w in
+                    Text(w).font(Theme.serif(titleSize).leading(.tight)).fixedSize()
+                }
+            }
+            .padding(.trailing, 10)
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .fixedSize()
+        .hidden()
+        .accessibilityHidden(true)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { wordsFloor = $0 + 1 }
+    }
+
+    private func slice(_ art: HomeArt.Card?, rowHeight: CGFloat, width sliceWidth: CGFloat) -> some View {
         Group {
             if let art, !art.pics.isEmpty {
                 ArtSlice(card: art)
@@ -375,6 +415,8 @@ struct ArtDrawing: View {
                     }
                 }
             }
+            // The drawings and their motions keep their colours under Smart Invert (hunt app-review-5).
+            .accessibilityIgnoresInvertColors()
     }
 
     private func tile(_ i: Int) -> some View {
@@ -485,7 +527,7 @@ struct HomeBands: View {
         // The website's closed title: clamp(.77rem, 4.1vw, .94rem) at its phone size of 17 px (index.html `.c-title`).
         let title: CGFloat = max(13.09, min(width * 0.041, 15.98))
         return BandRow(card: card, height: bandHeight, sliceWidth: slice, titleSize: title,
-                       unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i))
+                       unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i), rowWidth: width - 24)
             .onTapGesture { toggle(card, proxy) }
     }
 
@@ -535,7 +577,7 @@ struct HomeSplit: View {
                         BandRow(card: card, height: CGFloat(Layout.splitBandHeight),
                                 sliceWidth: sliceWidth(card, rowWidth: listWidth, band: CGFloat(Layout.splitBandHeight),
                                                        pr: Layout.splitPicturePerBand, pr1: Layout.splitGalleryPicturePerBand, minWords: 112),
-                                titleSize: 15.75, isOpen: open == card.id)
+                                titleSize: 15.75, isOpen: open == card.id, rowWidth: listWidth)
                             .onTapGesture {
                                 model.openHomeCard = card.id
                                 if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }   // S-17
@@ -709,17 +751,30 @@ struct OpenBand: View {
 }
 
 /// Notes which band is at the top of a Home list, for a turn of the phone and a relaunch (A04, C-21). It only notes;
-/// it never drives the scroll, so nothing fights the opening of a card (review S-10). Band 1 at the top, or no band in
-/// view (the introduction fills the screen), is noted as the top itself, so the introduction and Continue reading come
-/// back with it (review S-09).
+/// it never drives the scroll, so nothing fights the opening of a card (review S-10). Band 1 at the top is noted as
+/// the top itself, so the introduction and Continue reading come back with it (review S-09).
 struct NoteHomeTop: ViewModifier {
     @Environment(AppModel.self) private var model
     var cards: [HomeCard]
+    /// When this layout appeared. For a moment after, what comes into view is the layout putting the place back, not
+    /// the reader moving: it is not noted. Else the other layout's list, scrolled to the noted band but stopped short at
+    /// its end, noted its own top band, and turning back showed the list half a screen higher (blind A04 on the Pro Max
+    /// in the A retest: card 5 open, bands 6 to 10 out of view after landscape and back).
+    @State private var appeared = Date.distantFuture
     func body(content: Content) -> some View {
-        content.onScrollTargetVisibilityChange(idType: String.self) { ids in
-            let order = ids.compactMap { id in cards.firstIndex { $0.id == id } }
-            guard let k = order.min(), k > 0 else { model.homeTopCard = nil; return }
-            model.homeTopCard = cards[k].id
-        }
+        content
+            .onAppear { appeared = Date() }
+            // A layout going away (a turn of an iPad from the list beside the card to the columns, which have no list)
+            // notes nothing more (hunt ui-matrix-2).
+            .onDisappear { appeared = .distantFuture }
+            .onScrollTargetVisibilityChange(idType: String.self) { ids in
+                guard Date().timeIntervalSince(appeared) > 1.0 else { return }
+                // No band in view at all is a list being taken down or not laid out, not a place: the place noted stays
+                // (hunt ui-matrix-2). Scrolling up to the introduction passes band 1, which notes the top.
+                let order = ids.compactMap { id in cards.firstIndex { $0.id == id } }
+                guard let k = order.min() else { return }
+                guard k > 0 else { model.homeTopCard = nil; return }
+                model.homeTopCard = cards[k].id
+            }
     }
 }

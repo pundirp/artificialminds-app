@@ -14,6 +14,8 @@ struct RootView: View {
             switch model.launch {
             case .ready where TestSwitch.widgets:
                 WidgetPreview()
+            case .ready where TestSwitch.plainTabs:
+                PlainTabsProbe()
             case .ready:
                 tabs
             case .loadingName:
@@ -22,29 +24,37 @@ struct RootView: View {
                 FirstLaunchView(needsConnection: true)
             }
         }
+        .overlay {
+            if model.curtain { Theme.paper.ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true) }
+        }
         .overlay(alignment: .topLeading) {
             if AppModel.uiTesting {
                 // UI tests only: the app's trace (Spotlight's indexing, sitting 7), read by the tests.
                 Text(model.readerTrace.joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace")
+                // The keys alone, newest last (the whole trace's label is cut at its start's 2,200 characters).
+                Text(model.readerTrace.filter { $0.contains("key") }.suffix(8).joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("app-trace-keys")
             }
         }
-        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } })) {
+        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } }),
+                         onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
             ReaderStack().environment(model)
         }
-        .fullScreenCover(item: $model.presentedExperiment) { target in
+        .fullScreenCover(item: $model.presentedExperiment, onDismiss: { model.dismissed(.experiment) }) { target in
             ExperimentScreen(pieceID: target.pieceID).environment(model)
         }
-        .fullScreenCover(item: $model.presentedPicture) { target in
+        .fullScreenCover(item: $model.presentedPicture, onDismiss: { model.dismissed(.picture) }) { target in
             PictureViewer(startID: target.pictureID).environment(model)
         }
-        .sheet(isPresented: $model.showSearch) {
+        .sheet(isPresented: $model.showSearch, onDismiss: { model.dismissed(.search) }) {
             SearchView().environment(model)
                 // iPad: a full page, as the mock's search, not a small form sheet over the keyboard (sitting 8).
                 .presentationSizing(.page)
         }
-        .sheet(isPresented: $model.showSettings) {
+        .sheet(isPresented: $model.showSettings, onDismiss: { model.dismissed(.settings) }) {
             SettingsView().environment(model)
         }
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
@@ -191,10 +201,26 @@ struct FirstLaunchView: View {
             Text(Words.appName).font(Theme.serif(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
             if needsConnection {
                 Text(Words.firstVisitNeedsConnection).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                Button(Words.tryAgain) { Task { await model.start() } }.buttonStyle(PillButtonStyle())
+                Button(Words.tryAgain) { Task { await model.retryFirstVisit() } }.buttonStyle(PillButtonStyle())
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.paper)
+    }
+}
+
+/// UI tests only (`-uiTestingPlainTabs`): the system's sidebar-adaptable tab view with the app's four tab names, plain
+/// text labels, no icons, no tint and no screens of the app: whatever its bar does at a large text size is the
+/// system's own doing (B-16).
+struct PlainTabsProbe: View {
+    var body: some View {
+        TabView {
+            Tab(Words.Tab.home, systemImage: "house") { Text(Words.Tab.home) }
+            Tab(Words.Tab.latest, systemImage: "clock") { Text(Words.Tab.latest) }
+            Tab(Words.Tab.gallery, systemImage: "photo") { Text(Words.Tab.gallery) }
+            Tab(Words.Tab.experiments, systemImage: "flask") { Text(Words.Tab.experiments) }
+        }
+        .tabViewStyle(.sidebarAdaptable)
+        .accessibilityIdentifier("plain-tabs")
     }
 }

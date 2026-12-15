@@ -29,6 +29,9 @@ struct StoredImage: View {
     @State private var image: UIImage?
     @State private var loadedURL: URL?
     @State private var failed = false
+    /// The picture arrived but the device had no room to keep it (StoreError.full): the box says so, not that a
+    /// connection is needed (hunt app-review-4).
+    @State private var full = false
 
     var body: some View {
         // The tint takes the box it is given and the picture is laid over it, so a filling picture
@@ -42,13 +45,16 @@ struct StoredImage: View {
                     Image(uiImage: image)
                         .resizable()
                         .aspectRatio(contentMode: contentMode)
+                        // Artwork keeps its colours under Smart Invert (hunt app-review-5): every picture the app
+                        // draws (gallery, viewer, Home, Latest, the reader's cover) comes through here.
+                        .accessibilityIgnoresInvertColors()
                         .transition(.opacity.animation(.easeOut(duration: Motion.pictureFadeIn)))
                         .accessibilityHidden(alt.isEmpty)
                 }
             }
             .overlay {
                 if image == nil, failed, let failedText {
-                    Text(failedText).font(Theme.serif(17)).foregroundStyle(Theme.inkSoft)
+                    Text(full ? Words.deviceFull : failedText).font(Theme.serif(17)).foregroundStyle(Theme.inkSoft)
                         .multilineTextAlignment(.center).padding(16)
                         .accessibilityIdentifier("picture-failed")
                 }
@@ -66,6 +72,7 @@ struct StoredImage: View {
         // Loaded already, or loaded from the stand-in because the address is known to be missing (review S-31).
         if image != nil, loadedURL == url || url.map({ MissingPictures.urls.contains($0) }) == true { return }
         var tries: [(URL, String?)] = []
+        var noRoom = false
         if let url, !MissingPictures.urls.contains(url) { tries.append((url, hash)) }
         if let fallback, fallback != url { tries.append((fallback, nil)) }
         for u in moreFallbacks where u != url && u != fallback { tries.append((u, nil)) }
@@ -85,10 +92,13 @@ struct StoredImage: View {
                 MissingPictures.urls.insert(u)
             } catch NetError.status(let s) where s == 404 || s == 410 {
                 MissingPictures.urls.insert(u)
+            } catch StoreError.full {
+                noRoom = true
             } catch {
                 // offline or a passing failure: try the next address, and this one again next time
             }
         }
+        full = noRoom
         failed = true
     }
 }

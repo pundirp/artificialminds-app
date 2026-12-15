@@ -127,6 +127,38 @@ final class OfflineTests: XCTestCase {
         }
     }
 
+    /// Hunt app-review-1: nothing kept (a fresh folder, so only the bundle's seed is in the store) and no connection.
+    /// Latest's rows for essays the app carries in Pages/ must not be set back: each opens in the reader, with no
+    /// "This needs a connection." The seed holds only the newest essay, so these three come from the bundle alone.
+    func test5LatestOpensBundledEssaysWithNothingKept() {
+        app.launchArguments += ["-uiTestingOffline", "-uiTestingFreshFolder", "-latestLastVisit", ""]
+        app.launch()
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
+        var results: [String] = []
+        for title in ["Same Camera, New Lens", "Folding a Protein", "A Likely Story"] {
+            tab("Latest").tap(); sleep(2)
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
+            for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+            guard row.exists else { XCTFail("no Latest row for \(title)"); results.append("\(title): no row"); continue }
+            row.tap()
+            let alert = app.alerts["This needs a connection."]
+            let setBack = alert.waitForExistence(timeout: 3)
+            XCTAssertFalse(setBack, "\(title) is in the app: it is not set back offline")
+            if setBack { alert.buttons.firstMatch.tap(); results.append("\(title): set back"); continue }
+            let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+            let opened = shown.waitForExistence(timeout: 30)
+            XCTAssertTrue(opened, "\(title) opens with nothing kept and no connection")
+            results.append("\(title): \(opened ? "opened" : "did not open")")
+            shot("19-bundled-offline-\(results.count)")
+            let back = app.buttons["Back"].firstMatch
+            if back.waitForExistence(timeout: 5) { back.tap() }
+            sleep(2)
+        }
+        print("LATEST-OFFLINE " + results.joined(separator: "; "))
+        let t = XCTAttachment(string: results.joined(separator: "\n"))
+        t.name = "\(device)-19-latest-offline"; t.lifetime = .keepAlways; add(t)
+    }
+
     func test3FirstLaunchWithNoConnection() {
         app.launchArguments += ["-uiTestingOffline", "-uiTestingFirstLaunch"]
         app.launch()

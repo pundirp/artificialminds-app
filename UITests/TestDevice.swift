@@ -110,9 +110,12 @@ enum TestDevice {
     /// An alert. On the Mac, UIKit's alert may stand as a sheet or a dialog on the window rather than an alert.
     static func alert(in app: XCUIApplication) -> XCUIElement {
         #if targetEnvironment(macCatalyst)
-        // UNCHECKED (Mac): which element type a Catalyst alert takes.
-        let kinds: [UInt] = [XCUIElement.ElementType.alert, .sheet, .dialog].map(\.rawValue)
-        return app.descendants(matching: .any).matching(NSPredicate(format: "elementType IN %@", kinds)).firstMatch
+        // A Catalyst alert stands as a sheet on the window labelled "alert" (run 49425760922's dump). Other sheets,
+        // such as a presented screen, are not alerts.
+        let predicate = NSPredicate(format: "elementType == %d OR elementType == %d OR (elementType == %d AND label == 'alert')",
+                                    XCUIElement.ElementType.alert.rawValue, XCUIElement.ElementType.dialog.rawValue,
+                                    XCUIElement.ElementType.sheet.rawValue)
+        return app.descendants(matching: .any).matching(predicate).firstMatch
         #else
         return app.alerts.firstMatch
         #endif

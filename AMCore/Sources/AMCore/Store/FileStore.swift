@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(Glibc)
+import Glibc
+#endif
 
 public enum StoreError: Error, Sendable, Equatable {
     /// The device is full. Keeping stops and Settings says "Not enough space on this device."
@@ -53,10 +56,11 @@ public final class FileStore: Sendable {
         let tmp = temp.appendingPathComponent(UUID().uuidString)
         do {
             try data.write(to: tmp)
-            do {
-                try FileManager.default.moveItem(at: tmp, to: path(for: hash))
-            } catch where has(hash) {
-                try? FileManager.default.removeItem(at: tmp)   // another writer won the race: same bytes
+            // rename(2) replaces a file already under this name in one step (its bytes are the same, as the name is
+            // their hash). FileManager.moveItem refuses an existing file instead, and a remove of the same hash landing
+            // between that refusal and a second look made `put` throw for bytes it could keep (SAN-5).
+            if rename(tmp.path, path(for: hash).path) != 0 {
+                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
             }
         } catch {
             try? FileManager.default.removeItem(at: tmp)

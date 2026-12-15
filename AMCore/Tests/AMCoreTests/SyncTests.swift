@@ -145,6 +145,9 @@ final class SyncTests: XCTestCase {
         m.pageReady(); XCTAssertEqual(m.state, .shown)
         m.failed(.needsConnection); XCTAssertEqual(m.state, .shown, "a shown page never turns into an error")
         m.withdrawn(title: nil); XCTAssertEqual(m.state.message, "This page is no longer on Artificial Minds.")
+        // C retest R2-C-02: a page that arrives after "This did not load." is shown.
+        var late = ReaderStateMachine(openedAt: t)
+        late.failed(.didNotLoad); late.pageReady(); XCTAssertEqual(late.state, .shown)
         XCTAssertEqual(Availability.of(isKept: false, online: false), .setBack)
         XCTAssertEqual(Availability.of(isKept: true, online: false), .available)
     }

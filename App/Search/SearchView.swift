@@ -12,6 +12,9 @@ struct SearchView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
 
+    /// The largest text size of the field, its count and its note (hunt ui-matrix-5).
+    static let headerCap = DynamicTypeSize.accessibility1
+
     /// The column the project number hangs in (search.js `--hang`), and the gap after it.
     private let hang: CGFloat = 34
     private let gap: CGFloat = 10
@@ -34,6 +37,10 @@ struct SearchView: View {
                     }
                 }
                 .padding(.bottom, 4)
+                // At the largest sizes the field, its count and its note stop growing at the first accessibility size, so
+                // with the keyboard up the results still begin above it on a small phone (hunt ui-matrix-5: at AX5 on
+                // the SE the first result began at y 809 in a 667-point window). The results keep the reader's size.
+                .dynamicTypeSize(...SearchView.headerCap)
                 .background(Theme.paper)
                 .zIndex(1)
                 ScrollView {
@@ -60,7 +67,7 @@ struct SearchView: View {
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
                 // A pasted page is not a query: the first 200 characters are searched (review R-21).
-                let q = String(model.searchQuery.prefix(200))
+                let q = String(model.searchQuery.prefix(SearchCap.characters))
                 results = model.search?.search(q, pass: .typing) ?? .empty
                 try? await Task.sleep(for: .milliseconds(400))
                 if !Task.isCancelled { results = model.search?.search(q, pass: .paused) ?? .empty }
@@ -102,17 +109,18 @@ struct SearchView: View {
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
             PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
-                results = model.search?.search(String(model.searchQuery.prefix(200)), pass: .entered) ?? .empty
+                results = model.search?.search(String(model.searchQuery.prefix(SearchCap.characters)), pass: .entered) ?? .empty
                 // A Mac has no keyboard on the screen to put away: the field keeps the keys, as a Mac search field does.
                 if !Platform.isMac { fieldFocused = false }
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
-            // (fix-shell run 1: the grey box stood 120 points tall on the Duo).
-            .frame(height: fieldHeight)
+            // (fix-shell run 1: the grey box stood 120 points tall on the Duo), up to the header's cap (body: 28 points
+            // at accessibility1 against 17 at the standard size).
+            .frame(height: min(fieldHeight, 44 * 28 / 17))
             if inside { countAndClear(count) }
         }
         .padding(.leading, 12)
-        .padding(.trailing, model.searchQuery.isEmpty || !inside ? 12 : 2)
+        .padding(.trailing, model.searchQuery.isEmpty || !inside ? 12 : 6)
         .frame(minHeight: 48)
         .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
         return VStack(alignment: .trailing, spacing: 2) {
@@ -144,6 +152,7 @@ struct SearchView: View {
                         .tracking(0.6)
                         .foregroundStyle(Theme.grey)
                         .fixedSize()
+                        .padding(.horizontal, 4)          // never against the field's edge (blind C retest R2-C-05)
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
@@ -183,6 +192,7 @@ struct SearchView: View {
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("search-group")
             // Up to 7 lines show whole; more than 7, the first 5 and "Show N more" (search.js SHOWN + 2).
             let all = g.hits.count <= 7 || expanded.contains(g.page.url)
             let rows = SearchLayout.rows(Array(g.hits.prefix(all ? g.hits.count : 5)))
@@ -296,8 +306,9 @@ struct PlainSearchField: UIViewRepresentable {
         let f = EscapeField()
         f.onEscape = { [weak coordinator = context.coordinator] in coordinator?.parent.onEscape() }
         f.delegate = context.coordinator
-        f.font = UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 19) ?? .systemFont(ofSize: 19))
-        f.adjustsFontForContentSizeCategory = true
+        context.coordinator.size = PlainSearchField.category(context.environment.dynamicTypeSize)
+        f.font = PlainSearchField.font(context.coordinator.size)
+        f.adjustsFontForContentSizeCategory = false   // set from SwiftUI's size in updateUIView
         f.textColor = UIColor(Theme.ink)
         f.tintColor = UIColor(Theme.ink)
         f.placeholder = placeholder
@@ -320,6 +331,12 @@ struct PlainSearchField: UIViewRepresentable {
 
     func updateUIView(_ f: UITextField, context: Context) {
         context.coordinator.parent = self
+        // The size SwiftUI gives this field (capped with the header, hunt ui-matrix-5), not the system's own.
+        let size = PlainSearchField.category(context.environment.dynamicTypeSize)
+        if size != context.coordinator.size {
+            context.coordinator.size = size
+            f.font = PlainSearchField.font(size)
+        }
         if f.text != text { f.text = text }
         let want = focused
         if want && !f.isFirstResponder && f.window != nil {
@@ -329,15 +346,52 @@ struct PlainSearchField: UIViewRepresentable {
         }
     }
 
+    /// The house serif at 19 points, scaled as body text at this size.
+    static func font(_ size: UIContentSizeCategory) -> UIFont {
+        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 19) ?? .systemFont(ofSize: 19),
+                                                      compatibleWith: UITraitCollection(preferredContentSizeCategory: size))
+    }
+
+    static func category(_ size: DynamicTypeSize) -> UIContentSizeCategory {
+        switch size {
+        case .xSmall: .extraSmall
+        case .small: .small
+        case .medium: .medium
+        case .large: .large
+        case .xLarge: .extraLarge
+        case .xxLarge: .extraExtraLarge
+        case .xxxLarge: .extraExtraExtraLarge
+        case .accessibility1: .accessibilityMedium
+        case .accessibility2: .accessibilityLarge
+        case .accessibility3: .accessibilityExtraLarge
+        case .accessibility4: .accessibilityExtraExtraLarge
+        case .accessibility5: .accessibilityExtraExtraExtraLarge
+        @unknown default: .large
+        }
+    }
+
     @MainActor
     final class Coordinator: NSObject, UITextFieldDelegate {
         var parent: PlainSearchField
+        var size: UIContentSizeCategory = .large
         init(_ parent: PlainSearchField) { self.parent = parent }
 
         @objc func changed(_ f: UITextField) { parent.text = f.text ?? "" }
 
         func textFieldDidBeginEditing(_ f: UITextField) { if !parent.focused { parent.focused = true } }
         func textFieldDidEndEditing(_ f: UITextField) { if parent.focused { parent.focused = false } }
+
+        /// The field holds what is searched: the first 200 characters (review R-21), so a longer paste is cut in the
+        /// field too, never searched in part while all of it shows (blind C retest R2-C-09).
+        func textField(_ f: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+            let now = f.text ?? ""
+            guard let r = Range(range, in: now) else { return true }
+            let next = now.replacingCharacters(in: r, with: string)
+            if next.count <= SearchCap.characters { return true }
+            f.text = String(next.prefix(SearchCap.characters))
+            parent.text = f.text ?? ""
+            return false
+        }
 
         func textFieldShouldReturn(_ f: UITextField) -> Bool {
             parent.onSubmit()
@@ -355,5 +409,23 @@ final class EscapeField: UITextField {
         c.wantsPriorityOverSystemBehavior = true
         return (super.keyCommands ?? []) + [c]
     }
-    @objc private func escapePressed() { onEscape() }
+    private var lastEscape: CFTimeInterval = 0
+    @objc private func escapePressed() { lastEscape = CACurrentMediaTime(); onEscape() }
+    /// The press itself, should the key command not be matched (as the key catcher does; B-19).
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        if let key = presses.first?.key, key.keyCode == .keyboardEscape {
+            #if DEBUG
+            KeyCatcher.KeyView.report?("key arrived in the search field: escape")
+            #endif
+            DispatchQueue.main.async { [weak self] in
+                guard let self, CACurrentMediaTime() - self.lastEscape > 0.25 else { return }
+                self.lastEscape = CACurrentMediaTime(); self.onEscape()
+            }
+            return
+        }
+        super.pressesBegan(presses, with: event)
+    }
 }
+
+/// How much of a query is searched and kept in the field (review R-21).
+enum SearchCap { static let characters = 200 }

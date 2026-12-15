@@ -132,10 +132,14 @@ final class ShellTests: XCTestCase {
         launch()
         sleep(2)
         band(5); sleep(2)
-        app.swipeUpOrScroll(velocity: .slow); sleep(1)
+        // On an iPad the middle of the screen is the open card beside the list: the list itself is swiped (hunt ui-matrix-2).
+        let list = any("band-3")
+        if isPad && list.exists { list.swipeUp(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+        sleep(1)
         shot("A04-1-before")
         let topBefore = (1...10).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
         note("A04-top-before", "\(String(describing: topBefore))")
+        print("A04 window \(app.windows.firstMatch.frame) top band before the turn: \(String(describing: topBefore))")
         turn(.landscapeLeft)
         sleep(3)
         shot("A04-2-landscape")
@@ -144,7 +148,17 @@ final class ShellTests: XCTestCase {
         shot("A04-3-after")
         let topAfter = (1...10).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
         note("A04-top-after", "\(String(describing: topAfter))")
-        XCTAssertFalse(any("band-1").exists && any("band-1").isHittable, "Home is not back at its top")
+        // On a phone the open card is drawn in place of its band, so band 5 may not be there to ask.
+        let fiveOpen = any("band-5").exists && any("band-5").isSelected
+        print("A04 top band after the turn: \(String(describing: topAfter)); band 5 open in the list: \(fiveOpen)")
+        if isPad && topBefore == 1 {
+            // The list beside the card fits a full-screen iPad (ten 86-point bands), so it has no place to lose: band 1
+            // is in view before the turn too (hunt ui-matrix-2's failures on the iPad mini and Air 11). The place kept
+            // is the open card.
+            XCTAssertTrue(fiveOpen, "card 5 is still open after the turn")
+        } else {
+            XCTAssertFalse(any("band-1").exists && any("band-1").isHittable, "Home is not back at its top")
+        }
     }
 
     /// A05, B-15, C-05: every band title whole; A10, C-17: the intro's Close 44 points; the hit-area audit of Home.
@@ -155,8 +169,8 @@ final class ShellTests: XCTestCase {
         let close = any("intro-close")
         if close.waitForExistence(timeout: 5) {
             note("A10-close-frame", "\(close.frame)")
-            XCTAssertGreaterThanOrEqual(close.frame.width, 44)
-            XCTAssertGreaterThanOrEqual(close.frame.height, 44)
+            XCTAssertGreaterThanOrEqual(close.frame.width, 44 - 0.5)   // @3x rounding, as B20
+            XCTAssertGreaterThanOrEqual(close.frame.height, 44 - 0.5)
         }
         audit("A10-home-hit-areas", types: .hitRegion)
         for _ in 0..<3 { app.swipeUpOrScroll(velocity: .slow) }
@@ -209,6 +223,48 @@ final class ShellTests: XCTestCase {
         return nil
     }
 
+    /// The viewer's arrow to the next picture: of the "Picture N" buttons, the one with the higher number.
+    private func nextArrow() -> XCUIElement? {
+        let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '"))
+        var best: (Int, XCUIElement)?
+        for k in 0..<min(arrows.count, 4) {
+            let e = arrows.element(boundBy: k)
+            if let n = Int(e.label.dropFirst("Picture ".count)), n > (best?.0 ?? -1) { best = (n, e) }
+        }
+        return best?.1
+    }
+
+    /// The viewer opened by the picture's lasting address, as a link or the widget opens it.
+    private func openPicture(_ id: String) -> Bool {
+        app.terminate()
+        sleep(2)
+        app.open(URL(string: "https://artificial-minds.org/stillpoint/collection.html#\(id)")!)
+        let up = any("viewer-close").waitForExistence(timeout: 30)
+        sleep(3)
+        return up && shownPicture()?.identifier == "viewer-picture-\(id)"
+    }
+
+    /// A picture with no note has no "About this picture"; one with a note opens it, with its words. Night Wearing
+    /// Jasmine's note is empty in the index: its About button opened an empty space, which failed B06 on every device
+    /// on 14 December, the day it was Today's picture (run 49211965742).
+    func testB06NoteOnlyWhereThereIsOne() {
+        launch()
+        XCTAssertTrue(openPicture("night-wearing-jasmine"), "the viewer opens at Night Wearing Jasmine")
+        shot("B06-4-no-note")
+        XCTAssertFalse(any("viewer-about").exists, "no About for a picture whose note is empty")
+        XCTAssertTrue(openPicture("eight-hundred-years-on-one-stone"), "the viewer opens at Eight Hundred Years on One Stone")
+        let about = any("viewer-about")
+        XCTAssertTrue(about.waitForExistence(timeout: 5), "About for a picture with a note")
+        if about.exists {
+            about.tap()
+            sleep(1)
+            shot("B06-5-note")
+            let text = any("viewer-note")
+            XCTAssertTrue(text.exists, "the note opens")
+            XCTAssertTrue(text.exists && text.label.contains("lichen"), "with its words (\(text.exists ? text.label.prefix(40) : "none"))")
+        }
+    }
+
     private func openViewer() -> Bool {
         show("Gallery")
         let today = any("gallery-today")
@@ -223,6 +279,13 @@ final class ShellTests: XCTestCase {
     func testB06ViewerNoteZoomKeys() {
         launch()
         XCTAssertTrue(openViewer())
+        // Today's picture may have no note (19 of the 99 have none, and then no "About this picture"): step on to the
+        // next picture that has one. Main's run 49211965742 failed here on every device on such a day.
+        for _ in 0..<8 where !any("viewer-about").waitForExistence(timeout: 2) {
+            guard let next = nextArrow() else { break }
+            next.tap()
+            sleep(2)
+        }
         guard let pic = shownPicture() else { XCTFail("no picture in the viewer"); return }
         let before = pic.frame
         shot("B06-1-before-note")
@@ -449,12 +512,15 @@ final class ShellTests: XCTestCase {
         let row = button(containing: "A Likely Story")
         for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUpOrScroll(velocity: .slow) }
         row.tap()
+        // Every essay is in the app (Pages/), so with nothing kept and no connection it still opens: no row is set
+        // back and no "This needs a connection." (hunt app-review-1; C-07's alert is for a piece the app lacks).
         let alert = TestDevice.alert(in: app)   // on the Mac it may stand as a sheet on the window
-        XCTAssertTrue(alert.waitForExistence(timeout: 4), "a set-back piece says it needs a connection")
-        if !alert.exists { app.dumpOnMac("no alert after the set-back piece (row exists \(row.exists))") }
+        XCTAssertFalse(alert.waitForExistence(timeout: 3), "a bundled essay is not set back offline")
         shot("C07-2-tapped")
         note("C07-alert", alert.exists ? alert.label : "")
         if alert.buttons.firstMatch.exists { alert.buttons.firstMatch.tap() }
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+        XCTAssertTrue(shown.waitForExistence(timeout: 30), "the bundled essay opens with nothing kept and no connection")
     }
 
     // MARK: Settings, Search, keys
@@ -471,12 +537,14 @@ final class ShellTests: XCTestCase {
         shot("B20-1-settings")
         // Keep, or Remove where an earlier test kept a set (the simulator keeps its data between tests).
         let keeps = app.buttons.matching(NSPredicate(format: "label == 'Keep' OR label == 'Remove'"))
-        XCTAssertEqual(keeps.count, 2, "two Keep rows")
+        // One row to keep since sitting 16: every essay and experiment is in the app (its row says so, with no button).
+        XCTAssertEqual(keeps.count, 1, "one Keep row, the gallery's")
         for k in 0..<keeps.count {
             let f = keeps.element(boundBy: k).frame
             note("B20-keep-\(k)", "\(f)")
-            XCTAssertGreaterThanOrEqual(f.height, 44)
-            XCTAssertGreaterThanOrEqual(f.width, 44)
+            // Half a point of slack: on a @3x iPhone a 44-point frame reads back as 43.99999999999997 (ui-matrix hunt).
+            XCTAssertGreaterThanOrEqual(f.height, 44 - 0.5)
+            XCTAssertGreaterThanOrEqual(f.width, 44 - 0.5)
         }
         if app.buttons.matching(NSPredicate(format: "label == 'Remove'")).count == 0 {
             XCTAssertFalse(any("keep-progress").exists, "no keeping line when nothing was asked to be kept")

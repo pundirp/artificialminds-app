@@ -992,3 +992,61 @@ Website items for the coordinator (not worked round beyond the above): the index
 
   The 1-second screenshots without the switch show every page drawn on all three (`/tmp/first-paint-1s-merged.png` in the workspace). Before sitting 14: 8 to 10 s.
 - `main` moved to this notes commit on top of 0b0e1ca (notes only; 0b0e1ca is the tested code). **Frozen for the testers' retest.**
+
+## Sitting 15 (12 December 2026)
+
+Branch `sitting-15`, cut from `main` at 3336efd (frozen for the testers' retest; `main` does not move in this sitting until the coordinator says so).
+
+### Reader sweep D4 (FINDINGS4.txt, on 3336efd)
+
+Checked here in Playwright WebKit on the synced site copy, with reader.css, the chrome rules and reader.js as the reader injects them.
+
+| Item | Verified | Result |
+|---|---|---|
+| N4-01 56 files the pages load not bundled (9's SVG figures, 7's and 10's hero layers, About's globe, c09's pictures) | yes (bundle-pages followed only the HTML) | Fixed: `tools/bundle-pages.py` now crawls every page in WebKit (`tools/crawl-pages.mjs`: 5 widths and densities, the page's own text size and 1.35, scrolled to its end) and bundles every file asked for, then every other size of a picture set one of whose sizes is asked for; it stops if a page asks for a file the site copy lacks. All 57 files the sweep listed are now in `Pages/` (534 files, 32.7 MB; was 471, 30.5 MB) |
+| N4-02 the page pans sideways at the largest text (2b, 3, 4, 5, 7) | yes (the D3 rule left boxes overflowing) | Fixed: `html, body { overflow-x: clip }` (the page never pans; the experiments too), and every box of words past the right edge scrolls inside itself again; one that also bleeds left starts at the column's edge. Checked at 820, 1024 and 1180 on 2b, 3, 4, 5 and 7 at 1.35: no page scrolls sideways |
+| N4-03 a search line across several elements tints a whole section or column | yes | Fixed: a block over 60 percent of the screen, or a section or article, is never tinted; the part where the line starts is marked if small, else nothing, and the page lands there |
+| D-F01 6a's title cut at the largest text on phones | yes (the title plate grows in a frame of fixed height) | Fixed: the title plate over the manor keeps the site's own size at a larger text (`zoom` by 1/factor); it is display size already |
+| N3-01 The Grammar Trap's header squeezed at 700 pt and wider | yes: **our** layer's fault (the "From the essay" line went into the header's flex row as a third column) | Fixed: in a header laid out as a row the line goes under it, in a grid it spans the row. At 1024 the title is on one line again (53 pt high, was 160) |
+| D2-12 c03's "Machine" buttons past the edge at the largest text | yes (site's flex row) | Fixed in the experiment's style: the choices wrap at a larger text; the page is clipped, never panned |
+| D2-08 the place lost on a phone turn on 2b, 7, 8 | partly (the page settles after the restore) | Fixed: after a width change the place is put back again at 150, 400, 900 and 1600 ms unless the reader touches the page (also puts the paragraph below the new bar on 8 and 10) |
+| N3-04 7's pop-up Close floats down the card | yes (my D2 rule pinned it lower) | Fixed: the pop-up itself starts under the bar, so its sticky Close stays in the card's corner |
+| D2-13 pages end on a lone hairline | yes | Fixed: a page end that held only the home link and the share button is hidden with its rule |
+| N3-05 the experiments' companion link 33 pt high | yes | Fixed: 44-point target, as in the essays |
+| N4-04 "brain" (5) and "Pundir" (About) open at the top | by design | Left: one word with no block named is not guessed |
+
+**Run 48945261632 on 739c5dd: green on the iPhone SE, the 13-inch iPad and the Duo** (44 UI tests each, 0 failures, no retry; the Release build holds no test switch; AMCore 115 tests). `main` stays at 3336efd as asked.
+
+## Sitting 16 (12 December 2026)
+
+Branch `sitting-16`, cut from `origin/sitting-15` at 2e4efa4. `main` stays at 3336efd. Work list: the testers' retests of 3336efd (`blind/c`, `blind/a`, `blind/b` RETEST.txt). From tester B's file on, the work is split: this line keeps the reader, experiments, loading, search, links, share from the reader and experiments, and routing; a second fixer (branch `fix-shell-2`) takes the viewer, Home and lists, Settings, the widget, relaunch places, audits and keys outside the reader. Fixes made here in those areas before the split are listed so the second fixer can take them over.
+
+### What "Keep for offline" means in 1.0 (for the owner and the second fixer)
+
+- Since sitting 14 every essay and experiment, with every file it loads (Pages/, 534 files, about 33 MB), is inside the app. Keeping "All essays and experiments" fetches nothing and Remove frees nothing: that row is redundant in 1.0. The "three newest" and "essays you open" that the app keeps by itself are likewise already in the app.
+- What the network still brings: the gallery's 99 pictures at full size (about 44 MB; offline the viewer shows the shipped small copy), and a newer index once the site publishes `app.json` (1.1).
+- So the one Keep that means anything in 1.0 is the gallery's. Interim on this branch (no new words): the essays row reads "Kept on this device, 33 MB" with no button; the gallery row keeps Keep and Remove, and Remove now frees its files (cause: the keep loop kept every gallery original as a "stand-in" for missing small sizes, which the site now has); "On this device now" counts what the app carries plus what it fetched, so the rows add up to it; the line "The app also keeps the essays you open and the three newest, …" is not shown (it no longer told the truth).
+- Proposal for the owner: Settings > Keep for offline shows one row, "The gallery's pictures" (Keep / Remove, its size), and "On this device now"; the essays row and the "also keeps" line go. Owner's call; nothing removed without his word.
+
+### Verdicts
+
+| Id | Verified how | Result | Commit |
+|---|---|---|---|
+
+## Sitting 17 (14 December 2026): every line joined on `main`
+
+No code changed in this sitting. Three lines of work had run side by side for two days and are now one:
+
+- **The retest fixes** (sitting 16 and `fix-shell-2`, 12 December): answers to the three testers' retests of 3336efd. Both fixers stopped mid-work when their allowance ran out, so the verdict tables above and in `FIX-SHELL.md` ("Retest round") were never written. What each commit claims is in its message (8991a70, 9828c8b, faad654, 1f7849c). No tester has checked those claims again.
+- **The deep tests of AMCore** (`tests/deep-*`, `fix/deep-*`, joined as `fix/core-deep-all`, on `main` since 14 December at e4c40d9): 192 new tests and the fixes they asked for.
+- **The hunts** (`tests/hunt-*`: the live site, mutation testing, sanitizers, a matrix of devices and settings) and their fixes (`fix/hunt-core-assets`, `-core-sync`, `-tests-data`, `-app-model`, `-app-lists`, `-app-reader`), joined with the two lines above as `fix/hunt-all`.
+
+`main` is now `fix/hunt-all` at 2ef74f0 plus this commit. This commit removes the two workflows that existed for one branch each (`hunt-all.yml`, `fix-shell.yml`), sets `ci.yml` back to pushes on `main`, and adds this section. The proof for the code is run 49405681793 on 2ef74f0 (same code, the branch's copy of the workflow).
+
+Kept as branches, not on `main`: `tests/hunt-live-site`, `tests/hunt-mutation`, `tests/hunt-sanitizers`, `tests/hunt-ui-matrix` (the hunting tools and their workflows; each can be run again from its branch), and `mac/catalyst` with `mac/diag` (the Mac version, version 1.1, still in work on 14 December and cut from e4c40d9: it needs `main` merged into it before it can come back).
+
+Open before the next TestFlight build, in order:
+
+1. The pages in `Pages/` and the search index are the website at site commit 911cdfd (12 December). The website has published three times since (the card look on the "All 12 articles" list, menu cards that keep still on hover, and new wording in 32 passages across 12 articles at 5dcf979). Refresh the bundle (`tools/bundle-pages.py`) from the live site.
+2. One reader sweep in WebKit and one short recheck on each device family of the retest's rows, by testers who have not seen the fixes.
+3. The words: every string new since build 7 listed for the owner.
