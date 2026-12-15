@@ -87,14 +87,18 @@ jobs:
           set +e
           for t in $(cat .github/step4-ipads/tests-${{ matrix.dev }}.txt); do
             el=$(( $(date +%s) - T0 ))
-            if [ $el -gt 1620 ]; then echo "skip $t (budget, $el s)"; echo "$t" >> "$OUT/info/skipped.txt"; continue; fi
-            echo "== $t $(date +%H:%M:%S) after $el s"
-            perl -e 'alarm shift @ARGV; exec @ARGV' 690 \
+            left=$(( 1930 - el ))
+            if [ $left -lt 150 ]; then echo "skip $t (budget, $el s)"; echo "$t" >> "$OUT/info/skipped.txt"; continue; fi
+            lim=$left; [ $lim -gt 560 ] && lim=560
+            allow=$(( lim - 70 ))
+            echo "== $t $(date +%H:%M:%S) after $el s, limit $lim s"
+            perl -e 'alarm shift @ARGV; exec @ARGV' $lim \
               xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
               -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/R-$t.xcresult" \
-              -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 630 \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance $allow -maximum-test-execution-time-allowance $allow \
               -only-testing:$C/$t > "$OUT/log-$t.txt" 2>&1 || echo "exit $? for $t"
-            grep -E "Test Case .*(passed|failed)|error:" "$OUT/log-$t.txt" | head -5 || true
+            grep -aE "Test Case .*(passed|failed)|error:|exceeded|Failed to" "$OUT/log-$t.txt" | cut -c1-400 | head -12 || true
+            grep -a '^S4N|' "$OUT/log-$t.txt" | cut -c1-700 || true
             echo "$t $(( $(date +%s) - T0 ))" >> "$OUT/info/times.txt"
           done
           true

@@ -1,4 +1,7 @@
 import XCTest
+import UIKit
+import Vision
+import ImageIO
 
 /// Step 4, tester "ipads" (iPad mini and iPad Pro 13-inch): shared helpers, adapted from the blind/b harness.
 /// Screenshots and notes are attachments named i-<dev>-<test>-<seq>-<step>.
@@ -40,12 +43,145 @@ class Step4IpadsBase: XCTestCase {
         add(a)
     }
 
+    /// A text note: an attachment, and printed to the log line by line ("S4N|name|line"), because the log is the
+    /// channel that reaches the tester.
     func note(_ step: String, _ text: String) {
         seq += 1
-        let a = XCTAttachment(string: String(format: "t=%.1f s\n", Date().timeIntervalSince(started)) + text)
-        a.name = String(format: "i-%@-%@-%03d-%@", dev, testTag, seq, step)
+        let body = String(format: "t=%.1f s\n", Date().timeIntervalSince(started)) + text
+        let a = XCTAttachment(string: body)
+        let n = String(format: "i-%@-%@-%03d-%@", dev, testTag, seq, step)
+        a.name = n
         a.lifetime = .keepAlways
         add(a)
+        var count = 0
+        for line in body.split(separator: "\n", omittingEmptySubsequences: false) {
+            count += 1
+            if count > 400 { print("S4N|\(n)|(cut)"); break }
+            print("S4N|\(n)|" + String(line.prefix(600)))
+        }
+    }
+
+    // MARK: what the screen shows, as text: OCR lines with their places, a coarse map of colours, region stats
+
+    /// The screenshot drawn upright at scale 1 (points) into a fresh RGBA buffer of the given size.
+    func pixels(_ img: UIImage, crop: CGRect, cols: Int, rows: Int) -> [UInt8]? {
+        let fmt = UIGraphicsImageRendererFormat()
+        fmt.scale = 1
+        let small = UIGraphicsImageRenderer(size: CGSize(width: cols, height: rows), format: fmt).image { _ in
+            let sx = CGFloat(cols) / crop.width, sy = CGFloat(rows) / crop.height
+            img.draw(in: CGRect(x: -crop.minX * sx, y: -crop.minY * sy, width: img.size.width * sx, height: img.size.height * sy))
+        }
+        guard let cg = small.cgImage,
+              let ctx = CGContext(data: nil, width: cols, height: rows, bitsPerComponent: 8, bytesPerRow: cols * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return nil }
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: cols, height: rows))
+        guard let d = ctx.data else { return nil }
+        let p = d.bindMemory(to: UInt8.self, capacity: cols * rows * 4)
+        return Array(UnsafeBufferPointer(start: p, count: cols * rows * 4))
+    }
+
+    /// One character per cell: ' ' white, '-' paper or light tint, '+' light grey, '=' mid grey, '#' dark,
+    /// 'R' red, 'b' blue, 'o' other colour.
+    func cellChar(_ r: Int, _ g: Int, _ b: Int) -> Character {
+        let mx = max(r, g, b), mn = min(r, g, b), avg = (r + g + b) / 3
+        if r > 140 && r - g > 60 && r - b > 50 { return "R" }
+        if b > 140 && b - r > 50 { return "b" }
+        if mx - mn > 45 { return "o" }
+        if mn > 246 { return " " }
+        if mn > 225 { return "-" }
+        if avg > 190 { return "+" }
+        if avg > 110 { return "=" }
+        return "#"
+    }
+
+    /// A coarse map of the screen (about 16 pt per cell) and the OCR lines, as a note.
+    func look(_ step: String, ocr: Bool = true, map: Bool = true, cols: Int = 64) {
+        shot(step)
+        let img = XCUIScreen.main.screenshot().image
+        let sz = img.size
+        var out: [String] = ["screen \(Int(sz.width))x\(Int(sz.height)) pt"]
+        if map {
+            let rows = max(1, Int((CGFloat(cols) * sz.height / sz.width).rounded()))
+            if let px = pixels(img, crop: CGRect(origin: .zero, size: sz), cols: cols, rows: rows) {
+                out.append(String(format: "map %dx%d, cell %.1f pt", cols, rows, sz.width / CGFloat(cols)))
+                for y in 0..<rows {
+                    var line = ""
+                    for x in 0..<cols { let i = (y * cols + x) * 4; line.append(cellChar(Int(px[i]), Int(px[i + 1]), Int(px[i + 2]))) }
+                    out.append(String(format: "%4d|", Int(CGFloat(y) * sz.height / CGFloat(rows))) + line + "|")
+                }
+            }
+        }
+        if ocr { out.append(contentsOf: ocrLines(img)) }
+        note(step + "-look", out.joined(separator: "\n"))
+    }
+
+    func ocrLines(_ img: UIImage) -> [String] {
+        guard let cg = img.cgImage else { return ["ocr: no image"] }
+        let o: CGImagePropertyOrientation
+        switch img.imageOrientation {
+        case .up: o = .up
+        case .down: o = .down
+        case .left: o = .left
+        case .right: o = .right
+        case .upMirrored: o = .upMirrored
+        case .downMirrored: o = .downMirrored
+        case .leftMirrored: o = .leftMirrored
+        case .rightMirrored: o = .rightMirrored
+        @unknown default: o = .up
+        }
+        var lines: [(CGFloat, CGFloat, String)] = []
+        var err = ""
+        for level in [VNRequestTextRecognitionLevel.accurate, VNRequestTextRecognitionLevel.fast] {
+            let req = VNRecognizeTextRequest()
+            req.recognitionLevel = level
+            req.usesLanguageCorrection = false
+            let h = VNImageRequestHandler(cgImage: cg, orientation: o, options: [:])
+            do {
+                try h.perform([req])
+                let sz = img.size
+                for ob in req.results ?? [] {
+                    guard let t = ob.topCandidates(1).first else { continue }
+                    let b = ob.boundingBox
+                    let x = b.minX * sz.width, y = (1 - b.maxY) * sz.height, w = b.width * sz.width, hh = b.height * sz.height
+                    lines.append((y, x, String(format: "%5.0f,%5.0f %4.0fx%3.0f ", x, y, w, hh) + t.string))
+                }
+                err = ""
+                break
+            } catch {
+                err = "ocr error (\(level == .accurate ? "accurate" : "fast")): \(error)"
+            }
+        }
+        lines.sort { abs($0.0 - $1.0) < 5 ? $0.1 < $1.1 : $0.0 < $1.0 }
+        return (err.isEmpty ? ["ocr lines: \(lines.count) (x,y wxh text, points)"] : [err]) + lines.map { $0.2 }
+    }
+
+    /// Mean colour, white and paper fractions and spread of a region of the screen (points).
+    func regionStats(_ r: CGRect) -> String {
+        let img = XCUIScreen.main.screenshot().image
+        let c = r.intersection(CGRect(origin: .zero, size: img.size))
+        guard c.width >= 2, c.height >= 2 else { return "empty region \(r)" }
+        let cols = max(2, min(80, Int(c.width / 4))), rows = max(2, min(80, Int(c.height / 4)))
+        guard let px = pixels(img, crop: c, cols: cols, rows: rows) else { return "no pixels" }
+        var sr = 0, sg = 0, sb = 0, white = 0, red = 0, n = 0
+        var lum: [Double] = []
+        for i in stride(from: 0, to: px.count, by: 4) {
+            let r = Int(px[i]), g = Int(px[i + 1]), b = Int(px[i + 2])
+            sr += r; sg += g; sb += b; n += 1
+            if min(r, g, b) > 240 { white += 1 }
+            if r > 140 && r - g > 60 && r - b > 50 { red += 1 }
+            lum.append(Double(r + g + b) / 3)
+        }
+        let mean = lum.reduce(0, +) / Double(max(n, 1))
+        let sd = (lum.map { ($0 - mean) * ($0 - mean) }.reduce(0, +) / Double(max(n, 1))).squareRoot()
+        return String(format: "region %@: mean rgb %d,%d,%d white %.0f%% red %.0f%% sd %.1f", "\(c)", sr / max(n, 1), sg / max(n, 1), sb / max(n, 1), 100 * Double(white) / Double(max(n, 1)), 100 * Double(red) / Double(max(n, 1)), sd)
+    }
+
+    /// True when the element is in the window and has a size (no hittability check, which page links can fail).
+    func onScreen(_ e: XCUIElement) -> Bool {
+        guard e.exists else { return false }
+        let f = e.frame, w = app.windows.firstMatch.frame
+        return f.height > 0 && f.width > 0 && f.midY > w.minY + 60 && f.midY < w.maxY - 40
     }
 
     func tree(_ step: String, _ el: XCUIElement? = nil) {
@@ -209,7 +345,7 @@ class Step4IpadsBase: XCTestCase {
 
     /// As JourneyTests: short drags until the element's middle is clear of the bars.
     @discardableResult
-    func scrollIntoView(_ e: XCUIElement, steps: Int = 50) -> Bool {
+    func scrollIntoView(_ e: XCUIElement, steps: Int = 14) -> Bool {
         guard e.waitForExistence(timeout: 8) else { return false }
         let w = app.windows.firstMatch.frame
         let top = w.minY + w.height * 0.22, bottom = w.maxY - w.height * 0.22

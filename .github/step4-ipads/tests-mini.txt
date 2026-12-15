@@ -1,7 +1,8 @@
 test00FullScreen
-testE1Counter
-testA1TabsLargeText
+testE1CounterDefault
+testE2CounterDry
 testC1HumanOrMachine
 testC2GrammarTrap
-testD1Network
-testB1Viewer
+testA1Tabs
+testE3CounterMore
+testA2LargeWords

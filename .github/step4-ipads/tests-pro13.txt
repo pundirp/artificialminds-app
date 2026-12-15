@@ -1,7 +1,8 @@
 test00FullScreen
 testG1Canon
 testH1Fig9
-testF1Live
 testI1Keys
 testJ1Contents
+testF2Live
 testK1Search
+testG2CanonOffline
