@@ -1,6 +1,7 @@
 # TEMPORARY (fix/ci-417334c): runs only on pushes to that branch and is removed in the branch's last commit.
-# AMCore on Linux, then the app on the iPhone SE and the Duo as ci.yml makes them. ONLY empty runs the whole suite
-# with ci.yml's own command (the iPhone: every test; the Duo: the UI tests).
+# AMCore on Linux, then the app on the devices of the matrix as ci.yml makes them (the iPad with its mini and Release
+# build steps). ONLY empty runs the whole suite with ci.yml's own command (the iPhone and the iPad: every test; the Duo:
+# the UI tests).
 name: Fix CI 417334c
 on:
   push:
@@ -8,17 +9,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fix-ci-417334c
+  group: fix-ci-417334c-${{ github.sha }}
   cancel-in-progress: false
 env:
-  ONLY: >-
-    -only-testing:ArtificialMindsUITests/JourneyTests/testFirstPaintTimes
-    -only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests
-    -only-testing:ArtificialMindsUITests/RetestCTests/testR2C06ListsComeBack
-    -only-testing:ArtificialMindsUITests/ShellTests/testC21ComesBackWhereLeft
-    -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsBefore
-    -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen
-    -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit
+  ONLY: ""
 jobs:
   core:
     name: AMCore on Linux
@@ -41,7 +35,7 @@ jobs:
     name: App on ${{ matrix.device }}
     needs: core
     runs-on: xcode-27
-    timeout-minutes: 190
+    timeout-minutes: 250
     strategy:
       fail-fast: false
       matrix:
@@ -102,7 +96,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|BUILD SUCCEEDED|BUILD FAILED" || true
           grep -q "BUILD SUCCEEDED" build.log || { grep -B2 -A6 "error:" build.log | head -120; exit 1; }
       - name: Test
-        timeout-minutes: 120
+        timeout-minutes: 160
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
           TEST_RUNNER_AM_DIAG: "1"
@@ -116,12 +110,66 @@ jobs:
             unset TEST_RUNNER_AM_DIAG
             [ "${{ matrix.device }}" = duo ] && SEL="-only-testing:ArtificialMindsUITests"
           fi
+          set +e
           xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $SEL 2>&1 | tee test.log \
-            | grep -E "S4SHELL\||READERLAYER|Test Case .* (passed|failed|skipped)|error:|Executed|SUCCEEDED|FAILED" || true
-          grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" test.log || { echo "::error::tests failed"; exit 1; }
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $SEL > test.log 2>&1
+          code=$?
+          grep -E "S4SHELL\||READERLAYER|Test Case .* (passed|failed|skipped)|error:|Executed|SUCCEEDED|FAILED" test.log
+          echo "xcodebuild exit $code"
+          exit $code
+      - name: The iPad mini's checks (as ci.yml)
+        if: always() && matrix.device == 'ipad'
+        timeout-minutes: 30
+        continue-on-error: true
+        env:
+          TEST_RUNNER_AM_DEVICE: ipadmini
+        run: |
+          set -o pipefail
+          MINI="$(python3 - <<'PY'
+          import json, re, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          for rt, xs in d["devices"].items():
+              for x in xs:
+                  if "iOS" in rt and x.get("isAvailable") and x["name"].startswith("iPad mini"):
+                      print(x["udid"]); raise SystemExit
+          types = sorted([t for t in d["devicetypes"] if t["name"].startswith("iPad mini")], key=lambda t: t["name"])
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          for t in reversed(types):
+              for r in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", [])):
+                      print(subprocess.check_output(["xcrun", "simctl", "create", t["name"], t["identifier"], r["identifier"]], text=True).strip())
+                      raise SystemExit
+          PY
+          )"
+          echo "mini: $MINI"
+          [ -n "$MINI" ] || exit 0
+          xcrun simctl boot "$MINI" || true
+          xcrun simctl bootstatus "$MINI" -b
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$MINI" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipadmini.xcresult" \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testHomeWordsFit \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testTabBarAtLargeText \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testViewerZoomKeysShare 2>&1 | tail -30
+      - name: Release build for a device, unsigned (as ci.yml)
+        if: always() && matrix.device == 'ipad'
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          date -u
+          xcodebuild build \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED-release" \
+            CODE_SIGNING_ALLOWED=NO | tee release-build.log | grep -E "error:|warning: |\*\* BUILD|CompileSwift|SwiftCompile" | tail -40 || true
+          date -u
+          grep -q "\*\* BUILD SUCCEEDED" release-build.log || { echo "::error::The Release build for a device failed."; exit 1; }
+          BIN="$DERIVED-release/Build/Products/Release-iphoneos/ArtificialMinds.app/ArtificialMinds"
+          if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
+          echo "Release binary holds no test switch."
       - name: Export screenshots
         if: always()
         run: |
@@ -132,5 +180,7 @@ jobs:
         if: always()
         with:
           name: shots-${{ matrix.device }}
-          path: artifacts/screenshots
+          path: |
+            artifacts/screenshots
+            test.log
           retention-days: 7

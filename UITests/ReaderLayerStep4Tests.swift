@@ -61,6 +61,14 @@ final class ReaderLayerStep4Tests: XCTestCase {
             XCTFail("the reader did not open from the search result")
             return false
         }
+        // The landing itself: the reader's trace says when it asked the page to find the line. The first essay of a
+        // launch on a cold runner asked 4.3 s after the reader opened (fix/ci-417334c, run 1), so the checks count
+        // from here, as their messages say.
+        let landed = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'find '")).firstMatch
+        guard landed.waitForExistence(timeout: 30) else {
+            XCTFail("the reader never asked the page to find the line")
+            return false
+        }
         return true
     }
 

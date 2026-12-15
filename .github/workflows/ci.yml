@@ -58,9 +58,10 @@ jobs:
     # simulator: sharing build products between jobs is fragile, and the build is about 6 of the 40 minutes.
     name: App on ${{ matrix.device }}
     runs-on: xcode-27
-    # The Test step's 110 minutes, the iPad's mini (30) and Release build (25) steps after it, the build before it (9 to
-    # 14 minutes) and the exports: 190 (was 100 with a 72-minute Test step, which the UI suite outgrew in run 49368820228).
-    timeout-minutes: 190
+    # The Test step's 160 minutes, the iPad's mini (30) and Release build (25) steps after it, the build before it (9 to
+    # 14 minutes) and the exports: 250 (was 190 with a 110-minute Test step, which the suite outgrew once step 4's tests
+    # joined it: run 49597403660; before that 100 with a 72-minute Test step, outgrown in run 49368820228).
+    timeout-minutes: 250
     strategy:
       fail-fast: false
       matrix:
@@ -148,9 +149,10 @@ jobs:
 
       - name: Test
         if: steps.sim.outputs.id != ''
-        timeout-minutes: 110    # a hang fails this step alone; the screenshots are still exported. About 75 minutes of
-                                # tests on the iPhone and the Duo once green (run 49368820228 ran out at 72), and a slow
-                                # runner takes a third longer (the Duo in run 49390093125).
+        timeout-minutes: 160    # a hang fails this step alone; the screenshots are still exported. About 110 minutes
+                                # of tests on the iPhone and the Duo since step 4's tests joined (run 49597403660: the
+                                # iPhone and the iPad ran out at 110, the Duo ended at 106), and a slow runner takes a
+                                # third longer (the Duo in run 49390093125).
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}     # the UI tests name their screenshots by it
         run: |
