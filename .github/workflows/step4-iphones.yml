@@ -102,7 +102,7 @@ jobs:
           for d in "$RESULTS"/shots/*/; do
             [ -d "$d" ] || continue
             echo "######## OCR $(basename "$d")"
-            find "$d" -name "*.png" | sort | xargs "$RUNNER_TEMP/s4i-ocr" || true
+            find "$d" -name "*.png" -print0 | sort -z | xargs -0 "$RUNNER_TEMP/s4i-ocr" || true
           done
           echo "######## OCR END"
 

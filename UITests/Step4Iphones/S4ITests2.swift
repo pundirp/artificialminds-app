@@ -37,42 +37,54 @@ final class S4ITests2: S4IBase3 {
         }
         app.terminate()
 
-        // C-08 and C-03: the shipped bundle in an empty folder, the site cut.
-        app.launchArguments = app.launchArguments.filter { $0 != "-uiTestingFirstLaunch" } + ["-uiTestingFreshFolder"]
-        note("N-net-off-2", host("net-off"))
-        launch()
-        sleep(4)
-        shot("C08-home-cut"); note("C08-home-line", offlineLine())
+        // The control for C-04: the same first visit started again with the site back. Then C-03: in that build
+        // nothing is bundled, so a piece never opened needs the site; it is opened with the site cut, then back.
+        app.launch()
+        let homeCame = tab("Home").waitForExistence(timeout: 40)
+        shot("C04-control-relaunch")
+        note("C04-control", "a new first visit with the site back: Home tab within 40 s \(homeCame)")
+        screenTexts("C04-control")
         closeIntro()
-        tab("Latest").tap(); sleep(2); shot("C08-latest-cut"); note("C08-latest-line", offlineLine())
-        tab("Gallery").tap(); sleep(3); shot("C08-gallery-cut"); note("C08-gallery-line", offlineLine())
-        tab("Home").tap(); sleep(1)
-        // C-03: a piece never kept, opened with the site cut, then with the site back.
-        let title = "Folding a Protein"
-        if openFromLatest(title) {
-            shotsOver("C03-cut-open", [1, 4, 10, 20])
-            state("C03-cut-open")
-            screenTexts("C03-cut-open")
-            let alert = app.alerts.firstMatch
-            if alert.exists { note("C03-cut-alert", alert.label + " | " + alert.buttons.allElementsBoundByIndex.map { $0.label }.joined(separator: ", ")); alert.buttons.firstMatch.tap(); sleep(1) }
-            if app.buttons["Back"].firstMatch.exists { readerBack() }
-        } else { note("C03-no-row", title) }
-        tab("Home").tap(); sleep(2); shot("C08-home-after-open"); note("C08-home-after-open-line", offlineLine())
-        note("N-net-on-2", host("net-on"))
-        sleep(8)
-        shot("C08-home-site-back"); note("C08-home-site-back-line", offlineLine())
-        if openFromLatest(title) {
-            let s = secondsToShown(40)
-            note("C03-back-shown", "page shown after \(s) s (-1 = not within 40 s)")
-            shotsOver("C03-back-open", [0.5, 3])
-            state("C03-back-open")
-            screenTexts("C03-back-open")
-            if app.buttons["Back"].firstMatch.exists { readerBack() }
+        if homeCame {
+            note("N-net-off-2", host("net-off"))
+            sleep(2)
+            let title = "Folding a Protein"
+            if openFromLatest(title) {
+                shotsOver("C03-cut-open", [1, 4, 10, 20])
+                state("C03-cut-open")
+                screenTexts("C03-cut-open")
+                let alert = app.alerts.firstMatch
+                if alert.exists { note("C03-cut-alert", alert.label + " | " + alert.buttons.allElementsBoundByIndex.map { $0.label }.joined(separator: ", ")); alert.buttons.firstMatch.tap(); sleep(1) }
+                if app.buttons["Back"].firstMatch.exists { readerBack() }
+            } else { note("C03-no-row", title) }
+            tab("Home").tap(); sleep(2); shot("C08-home-cut"); note("C08-home-line", offlineLine())
+            tab("Latest").tap(); sleep(2); shot("C08-latest-cut"); note("C08-latest-line", offlineLine())
+            tab("Gallery").tap(); sleep(3); shot("C08-gallery-cut"); note("C08-gallery-line", offlineLine())
+            tab("Home").tap(); sleep(1)
+            note("N-net-on-2", host("net-on"))
+            sleep(8)
+            shot("C08-home-site-back"); note("C08-home-site-back-line", offlineLine())
+            if openFromLatest(title) {
+                let t0 = Date()
+                let s2 = readerStates("C03-back", from: t0, timeout: 40)
+                note("C03-back-shown", "after the site came back: shown at \(s2) s (-1 = not within 40 s)")
+                shotsOver("C03-back-open", [0.5, 3])
+                state("C03-back-open")
+                screenTexts("C03-back-open")
+                let tr = app.buttons["Try again"].firstMatch
+                if tr.exists && tr.isHittable {
+                    tr.tap()
+                    let s3 = readerStates("C03-back-tryagain", from: Date(), timeout: 40)
+                    note("C03-back-tryagain", "Try again: shown at \(s3) s")
+                    shot("C03-back-tryagain")
+                }
+                if app.buttons["Back"].firstMatch.exists { readerBack() }
+            }
         }
         app.terminate()
 
         // C-08 with the app's own switch for a site that does not answer.
-        app.launchArguments = app.launchArguments.filter { $0 != "-uiTestingFreshFolder" } + ["-uiTestingSiteDown"]
+        app.launchArguments = app.launchArguments.filter { $0 != "-uiTestingFirstLaunch" } + ["-uiTestingSiteDown"]
         launch()
         sleep(4)
         shot("C08-sitedown-home"); note("C08-sitedown-home-line", offlineLine())

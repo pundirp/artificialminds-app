@@ -42,7 +42,7 @@ while IFS='|' read -r -u 3 name size anim setup cls mins; do
   echo "######## TIMELINE $name"
   grep -E "S4I t=" "$RESULTS/logs/$name-$s.log" | cut -c1-300 || true
   echo "######## NOTES $name"
-  for f in $(ls "$RESULTS/shots/$name"/*.txt 2>/dev/null | sort); do
+  find "$RESULTS/shots/$name" -name "*.txt" 2>/dev/null | sort | while IFS= read -r f; do
     echo "### NOTE $(basename "$f")"
     case "$f" in
       *-tree.txt) head -c 12000 "$f" ;;

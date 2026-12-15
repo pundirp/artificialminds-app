@@ -33,18 +33,47 @@ func stats(_ img: CGImage) -> String {
     return "ink% by tenth from the top: \(inkBands) | white \(white * 100 / total)% red \(red * 1000 / total)permille dark \(dark * 100 / total)% yellow \(yellow * 1000 / total)permille"
 }
 
+/// A small grey copy of the picture (24 x 48), for telling which earlier screenshot a picture looks like.
+func thumb(_ img: CGImage) -> [UInt8] {
+    let gw = 24, gh = 48
+    var buf = [UInt8](repeating: 0, count: gw * gh)
+    guard let ctx = CGContext(data: &buf, width: gw, height: gh, bitsPerComponent: 8, bytesPerRow: gw,
+                              space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return buf }
+    ctx.draw(img, in: CGRect(x: 0, y: 0, width: gw, height: gh))
+    return buf
+}
+
+var seen: [(String, [UInt8], Int)] = []
+
 for path in CommandLine.arguments.dropFirst() {
     let name = (path as NSString).lastPathComponent
     guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
           let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else { print("@@ \(name): unreadable"); continue }
     print("@@ \(name) \(img.width)x\(img.height) | \(stats(img))")
-    let req = VNRecognizeTextRequest()
-    req.recognitionLevel = .accurate
-    req.usesLanguageCorrection = false
-    let handler = VNImageRequestHandler(cgImage: img, options: [:])
-    do { try handler.perform([req]) } catch { print("   ocr failed: \(error)"); continue }
+    let t = thumb(img)
+    let near = seen.filter { $0.2 == img.width }.map { s -> (String, Int) in
+        var d = 0
+        for i in 0..<t.count { d += abs(Int(t[i]) - Int(s.1[i])) }
+        return (s.0, d / t.count)
+    }.sorted { $0.1 < $1.1 }.prefix(3)
+    if !near.isEmpty { print("   looks like: " + near.map { "\($0.0) (\($0.1))" }.joined(separator: ", ")) }
+    seen.append((String(name.prefix(60)), t, img.width))
+    // On a virtual Mac the accurate reader can fail ("nilError"): the CPU alone, then the fast reader, then revision 1.
+    var results: [VNRecognizedTextObservation] = []
+    var errors: [String] = []
+    let tries: [(VNRequestTextRecognitionLevel, Int?)] = [(.accurate, nil), (.fast, nil), (.fast, VNRecognizeTextRequestRevision1)]
+    for (level, rev) in tries {
+        let req = VNRecognizeTextRequest()
+        req.recognitionLevel = level
+        req.usesLanguageCorrection = false
+        req.usesCPUOnly = true
+        if let r = rev { req.revision = r }
+        let handler = VNImageRequestHandler(cgImage: img, options: [:])
+        do { try handler.perform([req]); results = req.results ?? []; break } catch { errors.append("\(level.rawValue)/\(rev ?? 0): \(error)") }
+    }
+    if results.isEmpty && !errors.isEmpty { print("   ocr failed: " + errors.joined(separator: "; ")); continue }
     var lines: [(Int, Int, String)] = []
-    for o in req.results ?? [] {
+    for o in results {
         guard let c = o.topCandidates(1).first else { continue }
         let b = o.boundingBox
         let y = Int((1 - b.maxY) * 1000), x = Int(b.minX * 1000)

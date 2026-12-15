@@ -170,6 +170,34 @@ class S4IBase3: S4IBase2 {
 
     func keyboardUp() -> Bool { app.keyboards.firstMatch.exists }
 
+    /// Brings enough of an element onto the screen (clear of the bars, the search field and the keyboard) and taps the
+    /// middle of what shows: a row taller than the screen at AX5 is never "hittable" as a whole. True when tapped.
+    @discardableResult
+    func revealTap(_ e: XCUIElement, _ name: String) -> Bool {
+        guard e.waitForExistence(timeout: 6) else { note(name + "-missing", ""); return false }
+        let sf = searchField()
+        if keyboardUp() && sf.exists { sf.typeText("\n"); sleep(1) }
+        let s = screenSize()
+        for i in 0..<14 {
+            let f = e.frame
+            var bottom = s.height - 90
+            let kb = app.keyboards.firstMatch
+            if kb.exists { bottom = min(bottom, kb.frame.minY - 4) }
+            let topBound: CGFloat = sf.exists ? max(110, sf.frame.maxY + 50) : 110
+            let top = max(f.minY, topBound), low = min(f.maxY, bottom)
+            if low - top >= 44 {
+                let x = max(12, min(s.width - 12, f.midX))
+                say("\(name) revealTap at y \(Int((top + low) / 2)) after \(i) drags, frame \(f)")
+                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: (top + low) / 2)).tap()
+                return true
+            }
+            if f.minY > bottom - 44 { dragExact(from: 0.75, to: 0.4) } else { dragExact(from: 0.35, to: 0.7) }
+            usleep(700_000)
+        }
+        note(name + "-not-revealed", "\(e.frame)")
+        return false
+    }
+
     /// Taps an element: itself when hittable, else the middle of its part on the screen above the keyboard.
     func safeTap(_ e: XCUIElement, _ name: String = "") {
         guard e.exists else { note("safeTap-missing-\(name)", ""); return }
@@ -190,6 +218,47 @@ class S4IBase3: S4IBase2 {
     func pageLink(_ text: String, type: XCUIElement.ElementType = .link) -> XCUIElement {
         let p = NSPredicate(format: "elementType == %d AND label CONTAINS %@", type.rawValue, text)
         return app.descendants(matching: type).matching(p).firstMatch
+    }
+
+    /// After a tap that opens a reader: every change of each reader's state (the first line of each reader-trace label),
+    /// with the seconds since `t0`, until a reader that was under its cover or slow is shown. The seconds, or -1.
+    func readerStates(_ name: String, from t0: Date, timeout: Double = 45) -> Double {
+        var last: [Int: String] = [:]
+        var log: [String] = []
+        var wasWaiting = false
+        var shownAt = -1.0
+        while Date().timeIntervalSince(t0) < timeout {
+            let all = app.staticTexts.matching(identifier: "reader-trace").allElementsBoundByIndex
+            let t = Date().timeIntervalSince(t0)
+            for (i, e) in all.enumerated() {
+                let first = e.label.components(separatedBy: "\n").first ?? ""
+                if last[i] != first {
+                    last[i] = first
+                    log.append(String(format: "%.1f", t) + " reader \(i) of \(all.count): \(first)")
+                    if first.contains("cover") || first.contains("slow") { wasWaiting = true }
+                    if wasWaiting && first.contains("shown") && shownAt < 0 { shownAt = t }
+                }
+            }
+            if shownAt >= 0 { break }
+            usleep(300_000)
+        }
+        let tail = app.staticTexts.matching(identifier: "reader-trace").allElementsBoundByIndex.last?.label ?? ""
+        let lines = tail.components(separatedBy: "\n").filter { $0.contains("open ") || $0.contains("cover lifted") || $0.contains("served") || $0.contains("fail") }
+        note(name + "-states", log.joined(separator: "\n") + "\nshown at \(shownAt) s\ntrace lines: " + lines.suffix(12).joined(separator: "\n"))
+        return shownAt
+    }
+
+    /// The last link in the page whose label contains `text` (the end of a piece), brought into view; its frame.
+    func lastPageLink(_ text: String, name: String) -> CGRect? {
+        let p = NSPredicate(format: "elementType == %d AND label CONTAINS[c] %@", XCUIElement.ElementType.link.rawValue, text)
+        let q = app.links.matching(p)
+        _ = q.firstMatch.waitForExistence(timeout: 8)
+        let n = q.count
+        note(name + "-matches", "\(n) links contain '\(text)': " + q.allElementsBoundByIndex.map { "'\($0.label)' y \(Int($0.frame.minY))" }.joined(separator: "; "))
+        guard n > 0 else { return nil }
+        let e = q.element(boundBy: n - 1)
+        guard scrollIntoView(e, steps: 60) else { note(name + "-not-in-view", "\(e.frame)"); return nil }
+        return e.frame
     }
 
     /// As VisitCountTests: short drags until the element's middle is clear of the bars. True when it is.

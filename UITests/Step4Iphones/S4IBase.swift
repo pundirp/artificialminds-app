@@ -59,7 +59,7 @@ class S4IBase: XCTestCase {
 
     func shot(_ name: String) {
         let s = XCUIScreen.main.screenshot()
-        let file = "\(seq())-\(testTag)-\(name)"
+        let file = "\(seq())-\(testTag)-\(name)".replacingOccurrences(of: " ", with: "_")
         say("shot \(file)")
         if let d = outDir { try? s.pngRepresentation.write(to: d.appendingPathComponent(file + ".png")) }
         let a = XCTAttachment(screenshot: s)
@@ -69,7 +69,7 @@ class S4IBase: XCTestCase {
     }
 
     func note(_ name: String, _ text: String) {
-        let file = "\(seq())-\(testTag)-\(name)"
+        let file = "\(seq())-\(testTag)-\(name)".replacingOccurrences(of: " ", with: "_")
         say("note \(file): " + String(text.prefix(160)).replacingOccurrences(of: "\n", with: " / "))
         if let d = outDir { try? text.data(using: .utf8)?.write(to: d.appendingPathComponent(file + ".txt")) }
         let a = XCTAttachment(string: String(text.prefix(400_000)))

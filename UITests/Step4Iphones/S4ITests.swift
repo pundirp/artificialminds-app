@@ -58,7 +58,7 @@ final class S4ITests: S4IBase3 {
             let rows = searchRows()
             note("count-search-rows", rows.prefix(6).map { $0.label }.joined(separator: "\n"))
             if rows.count > 1 {
-                safeTap(rows[1], "count-row"); waitShown(30); sleep(3)
+                revealTap(rows[1], "count-row"); waitShown(30); sleep(3)
                 countStep("09-search-landing")
                 readerBack(); sleep(2)
                 countStep("10-back-to-search")
@@ -176,11 +176,31 @@ final class S4ITests: S4IBase3 {
 
     // MARK: NT-large-text-phones and the rows at large text (A24, A26, A28, A29, R2-a-10, R2-B-07, B-17, NEW-fig9)
 
+    /// Figure 9 in the toddler essay: its picture and caption on the screen, and the page's width against the screen's.
+    func fig9Notes(_ name: String) {
+        let caps = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'slow outer loop' OR label CONTAINS[c] 'slow loop builds' OR label CONTAINS[c] 'Figure 9'")).allElementsBoundByIndex
+        let imgs = app.images.matching(NSPredicate(format: "label CONTAINS[c] 'loop'")).allElementsBoundByIndex
+        var t = "screen \(screenSize())\n"
+        t += "texts: " + caps.prefix(6).map { "'\($0.label.prefix(120))' \($0.frame)" }.joined(separator: "\n")
+        t += "\nimages: " + imgs.prefix(6).map { "'\($0.label.prefix(160))' \($0.frame)" }.joined(separator: "\n")
+        let rt = app.staticTexts["reader-trace"].firstMatch
+        if rt.exists { t += "\ntrace: " + rt.label.components(separatedBy: "\n").filter { $0.contains("scroll") || $0.contains("fragment") || $0.contains("text factor") || $0.contains("mark") }.suffix(8).joined(separator: " / ") }
+        note(name + "-figure", t)
+    }
+
     func sizeTour(_ tag: String) {
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", size(tag)]
         launch()
         sleep(3)
         shot("\(tag)-home")
+        let b1 = band(1)
+        var a28 = "first card at launch: not in the tree"
+        if b1.exists {
+            let screens = b1.frame.minY / screenSize().height
+            a28 = "first card at launch: \(b1.frame), " + String(format: "%.2f", screens) + " screens down"
+        }
+        note("\(tag)-A28-start", a28 + "\nscreen \(screenSize())")
+        screenTexts("\(tag)-home")
         // A28: how far the first card is.
         var n = 0
         while !(band(1).exists && band(1).isHittable && band(1).frame.minY < screenSize().height - 120) && n < 8 {
@@ -200,7 +220,11 @@ final class S4ITests: S4IBase3 {
         if openFromLatest(feelTitle) {
             shotsOver("\(tag)-reader-cover", [0.5, 1.5])
             waitShown(30); shot("\(tag)-reader")
+            let rt = app.staticTexts["reader-trace"].firstMatch
+            note("\(tag)-reader-factor", rt.exists ? rt.label.components(separatedBy: "\n").filter { $0.contains("text factor") || $0.contains("page title lines") || $0.contains("cover title") || $0.contains("finished") }.joined(separator: "\n") : "no trace")
+            screenTexts("\(tag)-reader")
             for i in 0..<3 { dragExact(from: 0.8, to: 0.3); sleep(1); shot("\(tag)-reader-\(i)") }
+            screenTexts("\(tag)-reader-scrolled")
             rotate(.landscapeLeft); shot("\(tag)-reader-landscape"); rotate(.portrait); sleep(1); shot("\(tag)-reader-portrait-again")
             if openContents() {
                 shot("\(tag)-contents")
@@ -225,14 +249,16 @@ final class S4ITests: S4IBase3 {
             searchHeader(tag)
             if let r = rows.first {
                 note("\(tag)-fig9-row-frame", "\(r.frame) hittable \(r.isHittable) keyboard \(keyboardUp())")
-                safeTap(r, "\(tag)-fig9-row")
+                revealTap(r, "\(tag)-fig9-row")
                 shotsOver("\(tag)-fig9-landing", [0.5, 2])
                 waitShown(30); sleep(2); shot("\(tag)-fig9-landed")
+                fig9Notes("\(tag)-fig9")
                 for i in 0..<3 { dragExact(from: 0.3, to: 0.6); sleep(1); shot("\(tag)-fig9-up-\(i)") }
                 rotate(.landscapeLeft); sleep(1); shot("\(tag)-fig9-landscape"); rotate(.portrait); sleep(1)
                 readerBack()
             }
             if typeSearch("zqxjvw") { shot("\(tag)-search-zero"); searchHeader("\(tag)-zero") }
+            if typeSearch("model") { shot("\(tag)-search-many"); searchHeader("\(tag)-many") }
             let d = app.buttons["Done"].firstMatch
             if d.exists && d.isHittable { d.tap(); sleep(1) }
         }
@@ -414,10 +440,12 @@ final class S4ITests: S4IBase3 {
         guard openFromLatest("The AI-Future Canon") else { note("no-canon", ""); return }
         waitShown(30); sleep(2); shot("canon-top")
         // 1. Open a book, read the card down to the elders' verdicts, Close.
+        screenTexts("canon-top")
         if openCanonCard("k1") {
-            for i in 0..<8 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k1-card-scroll-\(i)") }
-            let elders = app.images.matching(NSPredicate(format: "label CONTAINS[c] 'elder' OR identifier CONTAINS[c] 'elder'"))
-            note("k1-card-elders", "elder images \(elders.count): " + elders.allElementsBoundByIndex.prefix(8).map { "'\($0.label)' \($0.frame)" }.joined(separator: "; "))
+            screenTexts("k1-card-open")
+            for i in 0..<8 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k1-card-scroll-\(i)"); if i % 3 == 1 { note("k1-card-view-\(i)", describe(onScreen([.image, .staticText]))) } }
+            note("k1-card-images", "images on screen:\n" + describe(onScreen([.image])))
+            screenTexts("k1-card-end")
             let x = canonClose()
             note("k1-close-frame", x.exists ? "\(x.frame)" : "none")
             if x.exists && x.frame.minY < 0 { for _ in 0..<8 { dragExact(from: 0.3, to: 0.8) }; sleep(1) }
@@ -431,7 +459,13 @@ final class S4ITests: S4IBase3 {
             if b.exists && b.isHittable { b.tap() } else { readerBack() }
             shotsOver("k2-after-back", [0.5, 2])
             state("k2-after-back")
-            if !app.buttons["Back"].firstMatch.exists { _ = openFromLatest("The AI-Future Canon"); waitShown(30); sleep(2); shot("k2-reopened-canon") }
+            if !app.buttons["Back"].firstMatch.exists {
+                let ok = openFromLatest("The AI-Future Canon")
+                let shown = waitShown(30)
+                sleep(2); shot("k2-reopened-canon")
+                note("k2-reopened", "opened \(ok) shown \(shown); card in the tree \(pageLink("Open details for Exhalation", type: .button).exists); modal Close \(canonClose().exists)")
+                state("k2-reopened")
+            }
         }
         // 3. Open again, then an edge swipe.
         if openCanonCard("k3") {
@@ -465,9 +499,10 @@ final class S4ITests: S4IBase3 {
         if typeSearch("slow outer loop") {
             shot("fig9-results")
             if let r = searchRows().first {
-                safeTap(r, "fig9-row")
+                revealTap(r, "fig9-row")
                 shotsOver("fig9-landing", [0.5, 2])
                 waitShown(30); sleep(2); shot("fig9-landed")
+                fig9Notes("fig9")
                 for i in 0..<3 { dragExact(from: 0.3, to: 0.6); sleep(1); shot("fig9-up-\(i)") }
                 rotate(.landscapeLeft); sleep(1); shot("fig9-landscape")
                 dragExact(from: 0.3, to: 0.6); sleep(1); shot("fig9-landscape-up")
@@ -485,7 +520,9 @@ final class S4ITests: S4IBase3 {
         if openFromLatest("The AI-Future Canon") {
             waitShown(30); sleep(2); shot("offline-canon-top")
             if openCanonCard("k7-offline") {
-                for i in 0..<8 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k7-offline-scroll-\(i)") }
+                for i in 0..<8 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("k7-offline-scroll-\(i)"); if i % 3 == 1 { note("k7-offline-view-\(i)", describe(onScreen([.image, .staticText]))) } }
+                let rt = app.staticTexts["reader-trace"].firstMatch
+                note("k7-offline-portraits", rt.exists ? rt.label.components(separatedBy: "\n").filter { $0.contains("elder") || $0.contains("fail") || $0.contains("not found") }.joined(separator: "\n") : "no trace")
             }
         }
     }
@@ -498,6 +535,7 @@ final class S4ITests: S4IBase3 {
         shotsOver("plain-launch", [0.3, 1, 2, 4, 8])
         _ = tab("Home").waitForExistence(timeout: 30)
         closeIntro()
+        sleep(3); shot("ref-home")
         for n in [2, 7] {
             let b = band(n)
             for _ in 0..<6 where !(b.exists && b.isHittable) { dragExact(from: 0.8, to: 0.5) }
@@ -524,7 +562,7 @@ final class S4ITests: S4IBase3 {
             f.tap(); f.typeText("toddler"); sleep(2); shot("plain-search")
             let rows = searchRows()
             if rows.count > 1 {
-                safeTap(rows[1], "plain-row"); probe("R2a02-plain", 3)
+                revealTap(rows[1], "plain-row"); probe("R2a02-plain", 3)
                 shotsOver("plain-landing", [0.1, 0.25, 0.5, 0.8, 1.2, 2, 4, 7])
                 let back = app.buttons["Back"].firstMatch
                 if !(back.exists && back.isHittable) { dragExact(from: 0.4, to: 0.55); sleep(1) }
@@ -553,6 +591,9 @@ final class S4ITests: S4IBase3 {
     func testL1_Search() {
         launch()
         closeIntro()
+        sleep(2); shot("ref-home")
+        if openFromLatest(lawTitle) { shotsOver("ref-law-cover", [0.3]); waitShown(30); shot("ref-law-page"); readerBack(); sleep(1); shot("ref-latest") }
+        tab("Home").tap(); sleep(2)
         openSheet("Search")
         shot("search-open")
         let field = searchField()
@@ -571,7 +612,7 @@ final class S4ITests: S4IBase3 {
             guard rows.count > 0 else { note("\(q)-no-rows", ""); continue }
             let r = rows[min(idx, rows.count - 1)]
             note("\(q)-row", r.label)
-            safeTap(r, "search-row")
+            revealTap(r, "search-row")
             if q == "personhood" { probe("R2a02-\(q)", 3) }
             shotsOver("\(q)-landing", [0.1, 0.25, 0.5, 0.8, 1.2, 2, 3.5])
             let s = secondsToShown(30)
@@ -597,36 +638,35 @@ final class S4ITests: S4IBase3 {
         if typeSearch("Then who killed Aldous Finch") {
             let rows = searchRows()
             note("finch-mid-rows", rows.prefix(5).map { $0.label }.joined(separator: "\n"))
-            if let r = rows.first { safeTap(r, "finch-row"); waitShown(30); sleep(2); shot("finch-mid-landed"); readerBack() }
+            if let r = rows.first { revealTap(r, "finch-row"); waitShown(30); sleep(2); shot("finch-mid-landed"); readerBack() }
             let d = app.buttons["Done"].firstMatch
             if d.exists && d.isHittable { d.tap(); sleep(1) }
         }
         if openFromLatest("How Attention Works") {
             waitShown(30)
-            toPageEnd(); shot("6b-end")
-            if let f = linkNearEnd("Who Killed Aldous Finch") {
+            if let f = lastPageLink("Who Killed Aldous Finch", name: "6b-end-finch") {
+                shot("6b-end")
                 let before = screenPNG(); tapAt(f)
                 judgeTap("6b-end-finch", label: "Who Killed Aldous Finch", before: before, backToTitle: "")
-                sleep(3); shot("6b-end-finch-later")
+                sleep(3); shot("6b-end-finch-later"); state("6b-end-finch-later")
                 if app.buttons["Back"].firstMatch.exists { readerBack() }
-            } else { note("6b-no-finch-link", describe(onScreen([.link], under: web))) }
+            }
             if app.buttons["Back"].firstMatch.exists { readerBack() }
         }
         // R2-a-11: the law essay's end, the link to the Feel essay; time to the page.
         for round in 0..<2 {
             guard openFromLatest(lawTitle) else { note("no-law", ""); break }
             waitShown(30)
-            toPageEnd(); shot("law-end-\(round)")
-            note("law-end-links-\(round)", describe(onScreen([.link], under: web)))
-            if let f = linkNearEnd("Search Me") ?? linkNearEnd("Can Artificial Minds Feel") {
+            if let f = lastPageLink("Search Me", name: "law-end-\(round)") {
+                shot("law-end-\(round)")
                 let t0 = Date()
                 tapAt(f)
-                shotsOver("R2a11-\(round)", [1, 3, 6, 10])
-                let s = secondsToShown(40)
-                note("R2a11-\(round)-time", "tap at 0; page shown (cover lifted) at about \(s < 0 ? -1 : Date().timeIntervalSince(t0)) s\n\(trace)")
+                let s = readerStates("R2a11-\(round)", from: t0, timeout: 45)
+                note("R2a11-\(round)-time", "tap at 0; the new reader shown at \(s < 0 ? "never within 45 s" : String(format: "%.1f s", s))")
                 shot("R2a11-\(round)-shown")
+                state("R2a11-\(round)-shown")
                 readerBack()
-            } else { note("law-no-feel-link-\(round)", "") }
+            }
             if app.buttons["Back"].firstMatch.exists { readerBack() }
         }
     }
@@ -687,6 +727,10 @@ final class S4ITests: S4IBase3 {
         guard openToday() else { note("no-today", ""); return }
         shot("viewer")
         note("viewer-keyboard-at-open", "keyboard \(keyboardUp())")
+        screenTexts("viewer")
+        // A17 first, on a picture nobody touched: pull down.
+        pullDown(fromY: 0.35); shotsOver("A17-pull-down-fresh", [0.3, 1.5]); state("A17-pull-down-fresh")
+        if !app.buttons["viewer-close"].firstMatch.exists { _ = openToday(); sleep(2) }
         let info = app.buttons["About this picture"].firstMatch
         if info.exists { info.tap(); sleep(1); shot("A15-info-open"); rotate(.landscapeLeft); sleep(1); shot("A15-info-landscape"); rotate(.portrait); sleep(1); info.tap(); sleep(1) }
         rotate(.landscapeLeft); sleep(1); shot("A18-landscape"); rotate(.portrait); sleep(1)
@@ -695,7 +739,7 @@ final class S4ITests: S4IBase3 {
             more.tap(); sleep(1); shot("R2C01-more-menu")
             note("R2C01-more-keyboard", "keyboard with the More menu open: \(keyboardUp())")
             let c = app.buttons["Copy link"].firstMatch
-            if c.exists { c.tap(); shotsOver("A16-copied", [0.3, 1, 2.5]); note("A16-copy-status", viewerStatus()) } else { pt(0.5, 0.9).tap(); sleep(1) }
+            if c.exists { c.tap(); sleep(1); note("A16-copy-status", viewerStatus()); screenTexts("A16-copied"); shotsOver("A16-copied", [1.5]); note("R2C08-clipboard", host("pbpaste")) } else { pt(0.5, 0.9).tap(); sleep(1) }
         }
         if more.exists {
             more.tap(); sleep(1)
@@ -703,9 +747,11 @@ final class S4ITests: S4IBase3 {
             if s.exists { shareTiming("R2B02-viewer-share", button: s) } else { note("viewer-no-share-item", "") }
         }
         // Zoom: double tap and pinch.
+        let picFrames = { () -> String in self.app.images.allElementsBoundByIndex.filter { $0.frame.width > 100 }.prefix(3).map { "\($0.frame)" }.joined(separator: "; ") }
         let before = screenPNG()
+        let f0 = picFrames()
         pt(0.5, 0.42).doubleTap(); sleep(1); shot("R2a06-double-tap")
-        note("R2a06-double-tap-diff", "\(diff(before, screenPNG()))")
+        note("R2a06-double-tap-diff", "screen change \(diff(before, screenPNG()))\npicture frames before: \(f0)\nafter: \(picFrames())")
         pt(0.5, 0.42).doubleTap(); sleep(1); shot("R2a06-double-tap-again")
         let pic = app.images.firstMatch
         if pic.exists { pic.pinch(withScale: 2.5, velocity: 2); sleep(1); shot("B08-pinch-in"); pic.pinch(withScale: 0.4, velocity: -2); sleep(1); shot("B08-pinch-out") }
@@ -719,6 +765,7 @@ final class S4ITests: S4IBase3 {
         closeIntro()
         if openToday() {
             shot("R2a05-viewer-after-restart")
+            screenTexts("R2a05-viewer-after-restart")
             note("R2a05-keyboard", "keyboard \(keyboardUp())")
             if more.exists { more.tap(); sleep(1); shot("R2a05-more"); note("R2a05-more-keyboard", "keyboard \(keyboardUp())"); pt(0.5, 0.9).tap(); sleep(1) }
         }
@@ -820,26 +867,33 @@ final class S4ITests: S4IBase3 {
             if openContents() { shot("R2C04-toddler-contents"); dragExact(from: 0.8, to: 0.45); sleep(1); shot("R2C04-toddler-contents-2"); pullDown(fromY: 0.35) }
             readerBack()
         }
+    }
+
+    func testL7_Return() {
         // R2-C-10: a chapter address handed to the app.
         app.terminate()
         app.open(URL(string: "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2")!)
+        sleep(1)
+        if safari.state == .runningForeground { safari.terminate(); note("R2C10-safari", "Safari came to the front and was ended at once") }
+        note("R2C10-who", "app state \(app.state.rawValue), safari state \(safari.state.rawValue)")
         shotsOver("R2C10-chapter-address", [3, 8, 16])
         state("R2C10-chapter-address")
+        screenTexts("R2C10-chapter-address")
         // C-21, R2-C-06: the place after the app is ended and opened, as shipped (-uiTestingRestore).
         app.terminate()
         app.launchArguments += ["-uiTestingRestore"]
         launch()
         closeIntro()
-        tab("Latest").tap(); sleep(2); dragExact(from: 0.8, to: 0.3); dragExact(from: 0.8, to: 0.3); sleep(1); shot("relaunch-latest-before")
+        tab("Latest").tap(); sleep(2); dragExact(from: 0.8, to: 0.3); dragExact(from: 0.8, to: 0.3); sleep(1); shot("relaunch-latest-before"); screenTexts("relaunch-latest-before")
         XCUIDevice.shared.press(.home); sleep(3); app.terminate(); sleep(1)
-        app.launch(); sleep(6); shot("relaunch-latest-after")
-        tab("Experiments").tap(); sleep(2); dragExact(from: 0.8, to: 0.4); sleep(1); shot("relaunch-exp-before")
+        app.launch(); sleep(6); shot("relaunch-latest-after"); screenTexts("relaunch-latest-after")
+        tab("Experiments").tap(); sleep(2); dragExact(from: 0.8, to: 0.4); sleep(1); shot("relaunch-exp-before"); screenTexts("relaunch-exp-before")
         XCUIDevice.shared.press(.home); sleep(3); app.terminate(); sleep(1)
-        app.launch(); sleep(6); shot("relaunch-exp-after")
+        app.launch(); sleep(6); shot("relaunch-exp-after"); screenTexts("relaunch-exp-after")
         if openToday() {
-            app.swipeLeft(); sleep(2); shot("relaunch-viewer-before")
+            app.swipeLeft(); sleep(2); shot("relaunch-viewer-before"); screenTexts("relaunch-viewer-before")
             XCUIDevice.shared.press(.home); sleep(3); app.terminate(); sleep(1)
-            app.launch(); sleep(6); shot("relaunch-viewer-after")
+            app.launch(); sleep(6); shot("relaunch-viewer-after"); screenTexts("relaunch-viewer-after")
         }
         let vc = app.buttons["viewer-close"].firstMatch
         if vc.exists && vc.isHittable { vc.tap(); sleep(1) }

@@ -162,9 +162,19 @@ class S4IBase2: S4IBase {
                 if b.exists && b.isHittable { b.tap(); sleep(1) }
                 return true
             }
+            // A row taller than the space between the bars (large text): tap the part that shows.
+            if b.exists && b.frame.height > h - 200 {
+                let top = Swift.max(b.frame.minY, 100), low = Swift.min(b.frame.maxY, h - 90)
+                if low - top >= 60 {
+                    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: b.frame.midX, dy: (top + low) / 2)).tap()
+                    sleep(1)
+                    return true
+                }
+            }
             dragExact(from: 0.75, to: i < max / 2 ? 0.4 : 0.45)
             usleep(500_000)
         }
+        print("S4I settleTap failed for '\(text)': exists \(b.exists) frame \(b.exists ? "\(b.frame)" : "-")")
         return false
     }
 
@@ -242,8 +252,9 @@ class S4IBase2: S4IBase {
     func openSheet(_ name: String) {
         let done = app.buttons["Done"].firstMatch
         for _ in 0..<3 {
-            let b = app.buttons[name].firstMatch
-            if b.waitForExistence(timeout: 4) && b.isHittable { b.tap() }
+            _ = app.buttons[name].firstMatch.waitForExistence(timeout: 4)
+            // Several tabs keep their own bar: take the one on the screen.
+            if let b = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@", name, name)).allElementsBoundByIndex.first(where: { $0.isHittable }) { b.tap() }
             if done.waitForExistence(timeout: 4) { sleep(1); return }
             if app.buttons["Back"].firstMatch.exists { readerBack() }
         }
