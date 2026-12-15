@@ -48,4 +48,7 @@ final class Step4DuoPhoneTests: Step4DuoBase {
 
     /// NEW-counter on the iPhone: the label names "iPhone" (short journey).
     func test11Counter() { counterJourney("ip", full: false) }
+
+    /// NEW-counter: a reload, a page process killed from the Mac, and Try again (reader and experiment).
+    func test12CounterMore() { counterMore("ip") }
 }

@@ -91,8 +91,11 @@ extension Step4DuoBase {
         tab("Home").tap(); sleep(2)
         shot("\(tag)-c14-home-end"); countNote("\(tag)-c14-home-end")
         app.terminate()
-        guard full else { return }
+        if full { counterMore(tag) }
+    }
 
+    /// The counter on a reload, a page process killed, and Try again (in the reader and in an experiment).
+    func counterMore(_ tag: String) {
         // 11. A reload: the page process killed once in the reader (the app's own test switch)
         launch(countArgs + ["-uiTestingKillWebOnce"])
         if openFromLatest("Artificial Minds and the Law") {

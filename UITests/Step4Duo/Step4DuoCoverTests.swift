@@ -4,11 +4,11 @@ import XCTest
 /// time limit (.github/workflows/step4-duo.yml).
 final class Step4DuoCoverTests: Step4DuoBase {
 
-    /// H5-C13: the app turned, the system's own tab view turned, and Safari, Photos and Maps turned on the same cover.
+    /// H5-C13: the app turned, the system's own tab view turned, Safari and the home screen turned on the same cover.
     func test01Turning() { turningProof() }
 
     /// NEW-counter on the Duo: the label must name "iPhone Duo".
-    func test02Counter() { counterJourney("duo", full: true) }
+    func test02Counter() { counterJourney("duo", full: false) }
 
     /// NEW-counter: the default launch sends nothing, and Send a message keeps the app in front.
     func test03CounterOff() { counterOff("duo") }

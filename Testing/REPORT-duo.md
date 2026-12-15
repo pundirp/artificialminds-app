@@ -11,7 +11,10 @@ Status: in progress
 
 | Run | id | main commit tested | jobs | counted |
 |---|---|---|---|---|
-| 1 | (pending) | 94e6b42 | Duo, iPhone 17 | yes |
+| 1 | 49464818951 | 94e6b42 | Duo (job 152270567010), iPhone 17 (job 152270566442) | yes |
+| 2 | (pending) | 94e6b42 | Duo, iPhone 17 | yes |
+
+Run 1: the build compiled and the journeys ran (iPhone 17: Canon, addresses and Keep passed; Duo: the counter with counting off and the Canon passed; others hit their own time limits or an element that left the screen). Its screenshots could not be looked at: the artifact download is redirected to a storage host that this tester's network proxy refuses, and that refusal is final. From run 2 on, every note, element frame, trace and an on-device measurement of each screenshot (paper colour, how much of the screen is ink, where the ink is, red ink, a coarse map of the screen) are printed into the job log, which can be read. Rows that need an eye on a picture and cannot be decided from those measurements are marked NOT TESTED with that reason.
 
 ## Verdict table
 

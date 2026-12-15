@@ -89,7 +89,12 @@ extension Step4DuoBase {
         while pics.count <= index && n < 10 { app.swipeUp(velocity: .slow); n += 1 }
         guard pics.count > index else { return false }
         let p = pics.element(boundBy: index)
-        for _ in 0..<12 where !p.isHittable { app.swipeUp(velocity: .slow) }
+        for _ in 0..<12 {
+            guard p.exists else { return false }
+            if p.isHittable { break }
+            app.swipeUp(velocity: .slow)
+        }
+        guard p.exists else { return false }
         p.tap()
         return true
     }

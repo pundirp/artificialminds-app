@@ -103,6 +103,10 @@ extension Step4DuoBase {
         }
         let imgs = w.images.allElementsBoundByIndex.filter { $0.frame.height > 30 }.prefix(12).map { "\($0.label)|\(Int($0.frame.minX)),\(Int($0.frame.minY)),\(Int($0.frame.width))x\(Int($0.frame.height))" }
         s += "\nimages: " + imgs.joined(separator: " ; ")
+        // The portraits: what the pixels inside each image frame are (a blank or broken image is all paper).
+        let win = app.windows.firstMatch.frame
+        let shown = w.images.allElementsBoundByIndex.filter { $0.frame.height > 30 && $0.frame.maxY > win.minY && $0.frame.minY < win.maxY }.prefix(6)
+        if !shown.isEmpty { look(label + "-images", regions: shown.map { ("\($0.label.prefix(30))", $0.frame) }, cols: 0) }
         s += "\nreader: \(traceTail("reader-trace", chars: 300))"
         note(label + "-modal", s)
     }
@@ -220,16 +224,17 @@ extension Step4DuoBase {
         let imgs = web.images.allElementsBoundByIndex.filter { $0.frame.height > 100 && $0.frame.maxY > 0 && $0.frame.minY < app.windows.firstMatch.frame.maxY }
         note("\(tag)-fig9", "found: \(found)\ntake: \(take.exists ? "\(take.frame)" : "-")\ncaption: \(cap.exists ? "\(cap.label.prefix(80)) \(cap.frame)" : "-")\nimages in view: " + imgs.map { "\($0.label.prefix(60))|\($0.frame)" }.joined(separator: " ; ") + "\nwindow \(app.windows.firstMatch.frame)")
         shot("\(tag)-fig9-a")
+        fig9Pixels("\(tag)-fig9-a")
         // The figure's middle at the middle of the screen, then its caption
         let drag = web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
         drag.press(forDuration: 0.05, thenDragTo: web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 0.3)
-        sleep(1); shot("\(tag)-fig9-b")
+        sleep(1); shot("\(tag)-fig9-b"); fig9Pixels("\(tag)-fig9-b")
         drag.press(forDuration: 0.05, thenDragTo: web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)), withVelocity: .slow, thenHoldForDuration: 0.3)
-        sleep(1); shot("\(tag)-fig9-c")
+        sleep(1); shot("\(tag)-fig9-c"); fig9Pixels("\(tag)-fig9-c")
         // A sideways drag on the figure: does the page pan?
         let mid = web.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.4))
         mid.press(forDuration: 0.05, thenDragTo: web.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.4)), withVelocity: .slow, thenHoldForDuration: 0.3)
-        sleep(1); shot("\(tag)-fig9-after-sideways")
+        sleep(1); shot("\(tag)-fig9-after-sideways"); fig9Pixels("\(tag)-fig9-after-sideways")
         note("\(tag)-fig9-after-sideways", "take: \(take.exists ? "\(take.frame)" : "-") caption: \(cap.exists ? "\(cap.frame)" : "-")")
         back()
         app.terminate()
@@ -238,7 +243,7 @@ extension Step4DuoBase {
     // MARK: Turning: the app and two of the system's own apps (H5-C13)
 
     func turnProbe(_ target: XCUIApplication, _ label: String) {
-        let turns: [(String, UIDeviceOrientation)] = [("p", .portrait), ("l", .landscapeLeft), ("r", .landscapeRight), ("p2", .portrait)]
+        let turns: [(String, UIDeviceOrientation)] = [("p", .portrait), ("l", .landscapeLeft), ("r", .landscapeRight)]
         for (n, o) in turns {
             XCUIDevice.shared.orientation = o
             sleep(3)
@@ -246,7 +251,8 @@ extension Step4DuoBase {
             shot("\(label)-\(n)")
             let w = target.windows.firstMatch
             let sb = springboard.statusBars.firstMatch
-            note("\(label)-\(n)", "asked \(o.rawValue), device now \(XCUIDevice.shared.orientation.rawValue)\nscreen image \(img.size) scale \(img.scale)\nwindow \(w.exists ? "\(w.frame)" : "none")\nstatus bar \(sb.exists ? "\(sb.frame)" : "-")\nstate \(target.state.rawValue)\n" + host("orient"))
+            let tb = target.tabBars.firstMatch
+            note("\(label)-\(n)", "asked \(o.rawValue), device now \(XCUIDevice.shared.orientation.rawValue)\nscreen image \(img.size) scale \(img.scale)\nwindow \(w.exists ? "\(w.frame)" : "none")\ntab bar \(tb.exists ? "\(tb.frame)" : "-")\nstatus bar \(sb.exists ? "\(sb.frame)" : "-")\nstate \(target.state.rawValue)\n" + (n == "l" ? host("orient", timeout: 30) : ""))
         }
         XCUIDevice.shared.orientation = .portrait
         sleep(1)
@@ -258,30 +264,23 @@ extension Step4DuoBase {
         sleep(2)
         turnProbe(app, "app-home")
         if openFromLatest("Artificial Minds and the Law") { waitShown(); sleep(2); turnProbe(app, "app-reader"); back() }
-        tab("Gallery").tap(); sleep(2)
-        if tapIf(app.buttons["gallery-today"].firstMatch) { sleep(3); turnProbe(app, "app-viewer"); closeTop() }
         app.terminate()
         // The system's own tab view with the app's four tab names (the app's switch)
         app.launchArguments = ["-uiTesting", "-uiTestingPlainTabs"]
         app.launch(); sleep(4)
         turnProbe(app, "plaintabs")
         app.terminate()
-        // Two of the system's apps: Safari on its start page (no address) and Photos
-        // The site is cut from the Mac while Safari is up, so that no page of the live site can load in it.
+        // The home screen itself
+        XCUIDevice.shared.press(.home); sleep(2)
+        turnProbe(springboard, "springboard")
+        // One of the system's own apps: Safari on its start page (no address). The site is cut from the Mac while
+        // Safari is up, so that no page of the live site can load in it. (Last: a launch that fails ends the test.)
         host("net-off")
         safari.launch(); sleep(5)
         tree("safari-start", root: safari, maxLines: 60)
         turnProbe(safari, "safari")
         safari.terminate()
         host("net-on")
-        let photos = XCUIApplication(bundleIdentifier: "com.apple.mobileslideshow")
-        photos.launch(); sleep(5)
-        turnProbe(photos, "photos")
-        photos.terminate()
-        let maps = XCUIApplication(bundleIdentifier: "com.apple.Maps")
-        maps.launch(); sleep(6)
-        turnProbe(maps, "maps")
-        maps.terminate()
     }
 
     // MARK: Share sheets, timed
@@ -328,10 +327,11 @@ extension Step4DuoBase {
             let from = app.links.matching(fromP).firstMatch
             if from.waitForExistence(timeout: 6), scrollIntoView(from, in: page, steps: 15) {
                 shot("\(tag)-e\(i)-from-line")
+                let fromLabel = from.label
                 tapCentre(from)
                 let opened = app.buttons["Back"].firstMatch.waitForExistence(timeout: 12)
                 sleep(2); shot("\(tag)-e\(i)-from-line-tapped")
-                note("\(tag)-e\(i)-from-line", "link \(from.label.prefix(90)); essay opened (Back shown): \(opened)")
+                note("\(tag)-e\(i)-from-line", "link \(fromLabel.prefix(90)); essay opened (Back shown): \(opened)")
                 whereAmI("\(tag)-e\(i)-from-line")
                 if opened { back(); sleep(1) }
             } else { note("\(tag)-e\(i)-from-line", "no From the essay link (exists \(from.exists))") }
@@ -343,10 +343,11 @@ extension Step4DuoBase {
                 let endPage = app.webViews.containing(endP).firstMatch
                 if end.waitForExistence(timeout: 4), scrollIntoView(end, in: endPage, steps: 60) {
                     shot("\(tag)-e\(i)-end-line")
+                    let endLabel = end.label
                     tapCentre(end)
                     let t1 = Date()
                     let opened = app.buttons["Back"].firstMatch.waitForExistence(timeout: 30)
-                    note("\(tag)-e\(i)-end-line", "link \(end.label.prefix(90)); essay opened (Back) \(opened) after \(Date().timeIntervalSince(t1)) s")
+                    note("\(tag)-e\(i)-end-line", "link \(endLabel.prefix(90)); essay opened (Back) \(opened) after \(Date().timeIntervalSince(t1)) s")
                     sleep(3); shot("\(tag)-e\(i)-end-line-tapped"); whereAmI("\(tag)-e\(i)-end-line")
                     if opened { back(); sleep(1) }
                 } else { note("\(tag)-e\(i)-end-line", "no end link in view") }

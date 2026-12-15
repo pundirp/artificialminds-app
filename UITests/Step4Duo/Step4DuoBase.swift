@@ -119,12 +119,18 @@ class Step4DuoBase: XCTestCase {
         step += 1
         let screens = XCUIScreen.screens
         for (i, s) in screens.enumerated() {
-            let png = s.screenshot().pngRepresentation
+            let ss = s.screenshot()
+            let png = ss.pngRepresentation
             let a = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
             a.name = String(format: "%@-%@-%03d-%@", device, testID, step, label) + (screens.count > 1 ? "-screen\(i)" : "")
             a.lifetime = .keepAlways
             add(a)
             save(a.name ?? "shot", ext: "png", data: png)
+            // The screenshots cannot be fetched from the runner here, so each is also measured into a text note.
+            if i == 0, let px = S4Pixels(ss.image) {
+                let t = px.describe(nil, cols: 20)
+                save(String(format: "%@-%@-%03d-%@-look", device, testID, step, label), ext: "txt", data: Data(t.utf8))
+            }
         }
     }
 

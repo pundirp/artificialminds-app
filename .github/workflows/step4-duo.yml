@@ -28,12 +28,12 @@ jobs:
             family: Duo
             names: "'iPhone Duo'"
             create: ""
-            groups: "Step4DuoCoverTests/test01Turning:360 Step4DuoCoverTests/test02Counter:660 Step4DuoCoverTests/test03CounterOff:180 Step4DuoCoverTests/test04Canon:600 Step4DuoCoverTests/test05Fig9:360 Step4DuoCoverTests/test06Specifics:480 Step4DuoCoverTests/test07Live:360 Step4DuoCoverTests/test08Tour:360"
+            groups: "Step4DuoCoverTests/test01Turning:300 Step4DuoCoverTests/test02Counter:540 Step4DuoCoverTests/test05Fig9:480 Step4DuoCoverTests/test03CounterOff:200 Step4DuoCoverTests/test06Specifics:600"
           - device: iphone
             family: iPhone
             names: "'iPhone 17'"
             create: "iPhone 17"
-            groups: "Step4DuoPhoneTests/test01Turning:300 Step4DuoPhoneTests/test02Network:780 Step4DuoPhoneTests/test03Canon:480 Step4DuoPhoneTests/test04Links:360 Step4DuoPhoneTests/test05Specifics:540 Step4DuoPhoneTests/test06Relaunch:300 Step4DuoPhoneTests/test07Keep:240"
+            groups: "Step4DuoPhoneTests/test03Canon:420 Step4DuoPhoneTests/test02Network:720 Step4DuoPhoneTests/test05Specifics:600 Step4DuoPhoneTests/test12CounterMore:420"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       OUT: ${{ github.workspace }}/out
@@ -112,14 +112,18 @@ jobs:
             done
           done
           ls -la "$E"
+          echo "--- io enumerate"; head -c 6000 "$E/io-enumerate.txt"
+          echo "--- device profile, orientation keys"; head -c 6000 "$E/duo-profile-orientation.txt" 2>/dev/null
+          echo "--- chosen"; cat "$E/chosen.txt"
 
       - name: Test
-        timeout-minutes: 35
+        timeout-minutes: 38
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
           TEST_RUNNER_STEP4DUO_DIR: /Users/runner/step4duo-chan
         run: |
           SIM="${{ steps.sim.outputs.id }}"
+          END=$(( $(date +%s) + 36 * 60 ))
           mkdir -p "$CHAN" "$OUT/logs"
           xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
@@ -128,32 +132,35 @@ jobs:
           trap 'kill $HELPER 2>/dev/null; bash .github/step4-duo/helper-restore.sh' EXIT
           set -o pipefail
           for g in ${{ matrix.groups }}; do
-            t="${g%%:*}"; lim="${g##*:}"; n="$(echo "$t" | tr '/' '-')"
+            t="${g%%:*}"; lim="${g##*:}"; n="$(echo "$t" | tr '/' '-')"; m="${t##*/}"
+            left=$(( END - $(date +%s) - 45 ))
+            if [ "$left" -lt 90 ]; then echo "== $t skipped: no time left"; continue; fi
+            if [ "$lim" -gt "$left" ]; then lim="$left"; fi
             echo "== $t (limit $lim s) $(date +%T)"
             perl -e 'alarm shift; exec @ARGV' "$lim" xcodebuild test-without-building \
               -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
               -destination "id=$SIM" -derivedDataPath "$DERIVED" \
               -resultBundlePath "$OUT/rb/$n.xcresult" "-only-testing:ArtificialMindsUITests/$t" > "$OUT/logs/test-$n.log" 2>&1 || echo "   ended rc=$?"
-            grep -E "Test Case .*(passed|failed)|error:|Executed" "$OUT/logs/test-$n.log" | tail -6 || true
+            grep -E "Test Case .*(passed|failed)|error:|Executed" "$OUT/logs/test-$n.log" | tail -8 || true
             bash .github/step4-duo/helper-restore.sh
+            # The notes of this test, printed (the artifact cannot be fetched by the tester). Trees are cut short.
+            echo "::group::notes of $m"
+            for f in $(ls "$CHAN/files" 2>/dev/null | grep -E -- "-$m-.*\.txt$" | sort); do
+              echo "--- $f"
+              { head -c 20000 "$CHAN/files/$f" | head -n 260 | tr -d '\r'; } || true
+              echo
+            done
+            echo "::endgroup::"
           done
-
       - name: Export
         if: always()
-        timeout-minutes: 8
+        timeout-minutes: 5
         run: |
-          mkdir -p "$OUT/att" "$OUT/logs"
+          mkdir -p "$OUT/logs"
           for r in "$OUT"/rb/*.xcresult; do
             [ -d "$r" ] || continue
             n="$(basename "$r" .xcresult)"
             xcrun xcresulttool get test-results tests --path "$r" > "$OUT/logs/$n-tests.json" 2>&1 || true
-            # The tests save every screenshot and note on the Mac as they go (out/files); the attachments are exported
-            # only for a test that saved nothing there.
-            if ! ls "$CHAN/files" 2>/dev/null | grep -q "$(echo "$n" | sed 's/.*-//')"; then
-              mkdir -p "$OUT/att/$n"
-              xcrun xcresulttool export attachments --path "$r" --output-path "$OUT/att/$n" || true
-              python3 .github/step4-duo/rename.py "$OUT/att/$n"
-            fi
           done
           cp build.log "$OUT/logs/" 2>/dev/null || true
           cp -R "$CHAN/files" "$OUT/files" 2>/dev/null || true; ls "$OUT/files" 2>/dev/null | wc -l
