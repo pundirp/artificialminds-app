@@ -58,6 +58,7 @@
     root.style.fontSize = (baseRoot * curFactor) + 'px';
     if (curFactor > 1.05) root.setAttribute('data-am-large', ''); else root.removeAttribute('data-am-large');
     root.style.setProperty('--am-factor', String(curFactor));
+    try { fitHero(); } catch (e) {}
     requestAnimationFrame(fitWide);
   }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
@@ -89,29 +90,56 @@
       if (box.getBoundingClientRect().left < -1) box.classList.add('am-wide-in');
     }
   }
+  /* A title set in the sky of its picture (6a's manor) whose frame is too short for it at this width: the frame grows
+     at its top by what the title needs, so the frame never cuts the title (step 4, D-F01: 23 points cut at 320 wide,
+     4 to 10 in phone landscape). The picture stays at the frame's foot; the site's own height holds where it fits. */
+  function fitHero() {
+    var fr = document.querySelector('.hero-frame'), band = fr && fr.querySelector('.hero-text'), plate = band && band.querySelector('.hero-plate');
+    if (!plate) return;
+    fr.style.removeProperty('height');
+    var need = plate.getBoundingClientRect().height + 16 - band.getBoundingClientRect().height;
+    if (need > 0.5) fr.style.setProperty('height', (fr.getBoundingClientRect().height + need) + 'px', 'important');
+  }
   /* The place is kept by content, not by offset, when the window changes size: a turn, the iPad's Contents column
      opening or closing (tester B-01, B-02). The place before the change is the last one read while scrolling. */
-  var keptPlace = null, lastW = 0;
+  var keptPlace = null, keptEl = null, lastW = 0;
   var keepT = 0;
   /* Only the reader's own scrolling (a finger, a wheel, a key, and the glide after a finger) or the app's jumps move the
      kept place. A scroll WebKit makes by itself as the page gets shorter (the iPad's Contents column closing at "The final
      reply": the page clamped into the appendix, tester B retest B-02) is not a place the reader chose. */
-  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; };
+  /* A touch, wheel or key after a turn whose resize WebKit has not sent yet (it can come late on a long page) starts the
+     reader's new place there: the turn then puts nothing back over it. */
+  var scrolledSinceTurn = false;
+  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; };
   ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, byUser, { passive: true }); });
+  /* The place is kept with its block itself, so a turn puts back that very block (step 4,
+     D2-08). The width is taken at the reader's first scroll if the page's "load" has not come yet (a slow picture):
+     before, no place was kept until then, and a turn could not put it back. */
+  function keep() { keptPlace = currentPlace(); keptEl = keptPlace ? placeEl : null; }
   addEventListener('scroll', function () {
+    if (!lastW) lastW = innerWidth;
     if (innerWidth !== lastW) return;
     if (Date.now() > userUntil && Date.now() > jumpUntil) return;
     clearTimeout(keepT);
-    keepT = setTimeout(function () { if (innerWidth === lastW) keptPlace = currentPlace(); }, 120);
+    keepT = setTimeout(function () { if (innerWidth === lastW) keep(); }, 120);
   }, { passive: true });
+  function putBack(p, el) {
+    jumpUntil = Date.now() + 700;
+    if (el && el.isConnected && el.getClientRects().length) scrollToEl(el, p.fraction);
+    else applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
+    keptPlace = p; keptEl = el;
+  }
   addEventListener('resize', function () {
     var w = innerWidth;
+    if (w !== lastW && lastW && scrolledSinceTurn) { scrolledSinceTurn = false; lastW = w; requestAnimationFrame(function () { try { fitHero(); } catch (e) {} fitWide(); keep(); }); return; }
     if (w !== lastW && lastW) {
-      var p = keptPlace || currentPlace();
-      keptPlace = p;
+      var p = keptPlace, pel = keptEl;
+      if (!p) { p = currentPlace(); pel = p ? placeEl : null; }
+      keptPlace = p; keptEl = pel;
       requestAnimationFrame(function () {
+        try { fitHero(); } catch (e) {}
         fitWide();
-        if (p) { jumpUntil = Date.now() + 700; applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]); keptPlace = p; }
+        if (p) putBack(p, pel);
       });
       /* the page keeps settling after a turn (pictures of the new width, pinned boxes, wide boxes): the place is put back
          again a few times, until the reader touches the page (sweep D2-08, D4: 2b, 7 and 8 lost it) */
@@ -121,13 +149,13 @@
       [150, 400, 900, 1600].forEach(function (ms) {
         setTimeout(function () {
           if (touched || !p || innerWidth !== w) return;
-          jumpUntil = Date.now() + 700; applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]); keptPlace = p;
+          putBack(p, pel);
         }, ms);
       });
-    } else requestAnimationFrame(fitWide);
+    } else requestAnimationFrame(function () { try { fitHero(); } catch (e) {} fitWide(); });
     lastW = w;
   });
-  addEventListener('load', function () { lastW = innerWidth; keptPlace = currentPlace(); });
+  addEventListener('load', function () { lastW = innerWidth; if (!keptPlace) keep(); });
   var movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
   addEventListener('touchstart', markMoved, { passive: true });
   addEventListener('wheel', markMoved, { passive: true });
@@ -136,9 +164,14 @@
      the app goes back (tester B retest B-19). The app's own key commands do not see a key the simulator synthesizes,
      nor, now and then, one WebKit takes first; the page always gets it. Not while a field of the page is being typed
      in, and not when the page has used the key itself (a pop-up closing). */
+  /* Escape while a pop-up of the page is open (7's book card) is the pop-up's: it closes and the reader stays (step 4,
+     S4-webkit-02). The site's own handler runs before this one and does not mark the key as used, so whether a pop-up
+     was open is taken when the key goes down, before any handler of the page. */
+  var escForPopup = false;
+  addEventListener('keydown', function (e) { escForPopup = e.key === 'Escape' && !!openDialog(); }, true);
   addEventListener('keydown', function (e) {
     var back = e.key === 'Escape' || (e.key === '[' && e.metaKey && !e.altKey && !e.ctrlKey);
-    if (!back || e.defaultPrevented) return;
+    if (!back || e.defaultPrevented || (e.key === 'Escape' && escForPopup)) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))) return;
     post('key', { key: 'escape' });
@@ -157,10 +190,20 @@
   }
 
   /* ------------------------------------------------------------ where the reader is */
+  /* A block's box, or for one with no block inside it, the box of its words: a heading set beside its text in a grid
+     column (2a's shoulder headings on the iPad) stretches to the whole section's height, and the reader is reading the
+     text beside it, not the heading (step 4, D2-08: 2a's place was that heading, and a turn lost it). */
+  function textBox(el) {
+    var r = el.getBoundingClientRect();
+    if (r.height < innerHeight * 0.5 || el.querySelector(BLOCKS) || !/^H[1-6]$/.test(el.tagName)) return r;
+    var g = document.createRange(); g.selectNodeContents(el);
+    var t = g.getBoundingClientRect();
+    return t.height > 0 ? t : r;
+  }
   function blockAt(y) {
     var list = article().querySelectorAll(BLOCKS), best = null;
     for (var i = 0; i < list.length; i++) {
-      var r = list[i].getBoundingClientRect();
+      var r = textBox(list[i]);
       if (r.height === 0) continue;
       if (r.top <= y && r.bottom > y) { best = list[i]; if (!list[i].querySelector(BLOCKS)) break; }
       if (r.top > y) { best = best || list[i]; break; }
@@ -192,8 +235,10 @@
     var h = headingAbove(el);
     return !!(h && appendixIds[h.id]);
   }
+  var placeEl = null;   /* the block of the last place worked out (kept beside it: a place goes to the app as data) */
   function currentPlace() {
     var el = blockAt(readingLine);
+    placeEl = el;
     if (!el) return null;
     var r = el.getBoundingClientRect(), h = headingAbove(el);
     var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -267,6 +312,35 @@
     }
     return hit;
   }
+  /* An id that names a chapter's header standing before its chapter (3's <header class="chapter" id="ch3">): the
+     chapter is every block after it, up to the next element of its kind (step 4, F14: Figure 9's caption was looked
+     for only inside the header, and the page landed on the header). The first block that holds the words, its
+     innermost part. */
+  function chapterAfter(start, test) {
+    var FOLLOW = Node.DOCUMENT_POSITION_FOLLOWING, end = null;
+    var kind = start.tagName.toLowerCase() + (start.classList[0] ? '.' + start.classList[0].replace(/[^\w-]/g, '') : '');
+    var same = article().querySelectorAll(kind);
+    for (var k = 0; k < same.length && !end; k++) if ((start.compareDocumentPosition(same[k]) & FOLLOW) && !start.contains(same[k])) end = same[k];
+    var list = article().querySelectorAll(BLOCKS), hit = null;
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (!(start.compareDocumentPosition(b) & FOLLOW) || start.contains(b)) continue;
+      if (end && !(b.compareDocumentPosition(end) & FOLLOW)) break;
+      if (hit && !hit.contains(b)) break;
+      if (test(b)) hit = b;
+    }
+    return hit;
+  }
+  /* A search landing is put back as the page settles (pictures above it arriving push it down), until the reader moves
+     the page, as a chapter's address is (step 4, F15: the line was below the screen 3 and 7 s after the landing). */
+  var holdT = [];
+  function holdLanding(el) {
+    holdT.forEach(clearTimeout); holdT = [];
+    movedSinceGoto = false;
+    var again = function () { if (!movedSinceGoto && el.isConnected) scrollToEl(el, 0); };
+    [150, 400, 800, 1500, 2500, 4000, 6000].forEach(function (ms) { holdT.push(setTimeout(again, ms)); });
+    if (document.readyState !== 'complete') addEventListener('load', function () { requestAnimationFrame(again); }, { once: true });
+  }
   function find(words, prefixCount, within) {
     var ws = (words || []).map(function (w) { return String(w).toLowerCase(); });
     var norm = function (b) { return b.textContent.replace(/\s+/g, ' ').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').toLowerCase(); };
@@ -280,7 +354,7 @@
       if (!scope) return findDeepest(test);
       var hit = test(scope) ? scope : null, list = scope.querySelectorAll(BLOCKS);
       for (var i = 0; i < list.length; i++) if (test(list[i]) && (!hit || hit.contains(list[i]))) hit = list[i];
-      return hit;
+      return hit || chapterAfter(scope, test);
     };
     var one = ws.length - (prefixCount || 0) < 2;
     if (one && !scope && !(prefixCount > 0)) return false;   /* one word, no block named: no guess */
@@ -306,8 +380,10 @@
         }
         mark = part && !big(part) ? part : null;
         scrollToEl(part || el, 0);
+        holdLanding(part || el);
       } else {
         scrollToEl(el, 0);
+        holdLanding(el);
       }
       if (mark) tint(mark, true);
     }
@@ -572,6 +648,7 @@
     }
   }
   addEventListener('load', function () {
+    try { fitHero(); } catch (e) {}
     try { fitWide(); } catch (e) {}
     try { fixSticky(); } catch (e) {}
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(headOnce, headOnce); else headOnce();
@@ -582,15 +659,31 @@
      bars could never come back by scrolling: when one opens, the bars show, so Back is always there (testers C-23,
      D-F08). Only changes on dialogs and the body are looked at. */
   var dialogOpen = false;
-  function checkDialog() {
-    var open = false, ds = document.querySelectorAll('[aria-modal="true"], dialog[open]');
-    for (var i = 0; i < ds.length && !open; i++) {
+  function openDialog() {
+    var ds = document.querySelectorAll('[aria-modal="true"], dialog[open]');
+    for (var i = 0; i < ds.length; i++) {
       var cs = getComputedStyle(ds[i]);
-      open = cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.05 && ds[i].getClientRects().length > 0;
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.05 && ds[i].getClientRects().length > 0) return ds[i];
     }
+    return null;
+  }
+  function checkDialog() {
+    var open = !!openDialog();
     if (open && !dialogOpen) post('bars', { tap: true });
     dialogOpen = open;
   }
+  /* The app's own Escape (its key command takes the key before the page sees it, on a device with a keyboard) asks
+     here first: with a pop-up of the page open, the key goes to the page, which closes it, and the app stays on the
+     page. True when the page used the key (step 4, S4-webkit-02). */
+  window.__amEscape = function () {
+    var d = openDialog();
+    if (!d) return false;
+    var state = function () { return [d.className, d.hidden, d.open, d.getAttribute('style'), !!openDialog()].join('|'); };
+    var was = state(), t = document.activeElement || document.body;
+    var ev = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true });
+    t.dispatchEvent(ev);
+    return ev.defaultPrevented || state() !== was;
+  };
   function watchDialogs() {
     if (!window.MutationObserver || !document.documentElement) return;
     new MutationObserver(function (list) {

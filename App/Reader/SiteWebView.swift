@@ -169,7 +169,9 @@ struct SiteWebView: UIViewRepresentable {
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
                     + (textFactor > 1.05 ? ".choices { flex-wrap: wrap !important; } " : "")   // c03's buttons at a larger text (D2-12)
                     + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
-                    + ".am-belongs a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; }   // 44 points (sweep N3-05)"
+                    // 44 points (sweep N3-05). This note stays outside the string: inside it, the CSS parser dropped
+                    // the rule after it, the line's space below (step 4, S4-webkit-01).
+                    + ".am-belongs a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; } "
                 // The reader's text size, as the reader sets it: the root font size times the factor (sweep D-F11).
                 let size = "var r=document.documentElement;r.style.fontSize='';r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)*\(min(textFactor, 1.35)))+'px';"
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
@@ -220,7 +222,15 @@ struct SiteWebView: UIViewRepresentable {
 
     func updateUIView(_ web: WKWebView, context: Context) {
         context.coordinator.parent = self
-        (web as? KeyedWebView)?.onKey = onKey
+        // Escape asks the page first: a pop-up of the page that is open (7's book card) takes it and closes, and the
+        // reader stays (step 4, S4-webkit-02). Without one, the reader goes back as before.
+        let coordinator = context.coordinator
+        (web as? KeyedWebView)?.onKey = onKey.map { pass in
+            { key in
+                guard key == "escape", self.bridge else { pass(key); return }
+                coordinator.escape { used in if !used { pass(key) } }
+            }
+        }
         guard bridge else { return }
         if context.coordinator.sentFactor != textFactor {
             context.coordinator.sentFactor = textFactor
@@ -351,6 +361,22 @@ struct SiteWebView: UIViewRepresentable {
             guard let web, let data = try? JSONSerialization.data(withJSONObject: m),
                   let json = String(data: data, encoding: .utf8) else { return }
             web.evaluateJavaScript("window.__amReceive && window.__amReceive(\(json))", in: nil, in: SiteWebView.world) { _ in }
+        }
+
+        /// Escape from the app's key command or the web view's press: the page closes its open pop-up with it, if it
+        /// has one (reader.js `__amEscape`); `done(true)` when the page used the key.
+        func escape(_ done: @escaping (Bool) -> Void) {
+            guard let web else { done(false); return }
+            let model = parent.model
+            web.evaluateJavaScript("window.__amEscape ? window.__amEscape() : false", in: nil, in: SiteWebView.world) { result in
+                // WebKit calls back on the main thread.
+                MainActor.assumeIsolated {
+                    var used = false
+                    if case .success(let v) = result { used = (v as? Bool) == true }
+                    if used { model.trace("key escape closed the page's pop-up") }
+                    done(used)
+                }
+            }
         }
 
         // MARK: Messages from reader.js; anything unknown or malformed is ignored.
