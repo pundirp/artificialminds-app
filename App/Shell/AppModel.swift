@@ -628,12 +628,15 @@ final class AppModel {
     /// One presentation at a time from the root (review R-02): the other sheet or the covers go first.
     private func presentSheet(_ show: @escaping @MainActor () -> Void) {
         if showSearch || showSettings {
+            let going: Presenter = showSearch ? .search : .settings
             showSearch = false; showSettings = false
-            later(show)
+            later(after: going, show)
         } else if coverUp {
+            // As go(.search) waits for the cover that goes (main's later(after:), review app-review-6).
+            let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
             readerReturn = .none
             closeCovers()
-            later(show)
+            later(after: going, show)
         } else {
             show()
         }
