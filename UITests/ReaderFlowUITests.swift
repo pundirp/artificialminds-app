@@ -150,7 +150,11 @@ final class ReaderFlowUITests: XCTestCase {
         say("F2-try-again", String(format: "after Try again: failure line gone at once %@; loads in the trace %ld; new bytes at %.1f s; 3 s later failure line %@; shown at %.1f s: %@",
                                    goneAtOnce ? "yes" : "no", loads, tBytes, lineAfterBytes ? "STILL UP" : "gone", tShown, shown ? "yes" : "no") + "\n" + tail())
         XCTAssertTrue(goneAtOnce, "Try again takes the failure line down")
-        XCTAssertGreaterThanOrEqual(loads, 2, "Try again starts a new load")
+        // On a slow runner (the iPad mini, run 49534450033) XCUITest's tap can land after the first load's bytes have
+        // taken the line and its button down: then there was nothing to press, and the page must still come.
+        let missed = loads < 2 && tail().contains("bytes came")
+        if missed { say("F2-try-again-missed", "the tap came after the page's bytes had taken Try again down: no second load, as it should be") }
+        XCTAssertTrue(loads >= 2 || missed, "Try again starts a new load")
         XCTAssertGreaterThan(tBytes, 0, "the new load's bytes come")
         XCTAssertFalse(lineAfterBytes, "once the new load's bytes are in, no failure line")
         XCTAssertTrue(shown, "the page of the new attempt is shown with no second tap")
@@ -335,9 +339,23 @@ final class ReaderFlowUITests: XCTestCase {
 
     /// Scrolls the experiment to its end link and taps it; then either waits with no query of the screen (the app's
     /// own times, from its trace) or polls for Back as the testers did. Returns the trace's time to the cover lifted.
-    private func endLink(_ title: String, tag: String, poll: Bool) -> Int? {
+    private func endLink(_ title: String, tag: String, poll: Bool, play: Bool = false) -> Int? {
         guard openExperiment(title) else { XCTFail("\(title) did not open"); return nil }
         sleep(2)
+        if play {
+            // Human or Machine? played as the testers did: an answer for each of the ten pairs, then Reveal.
+            var chosen = 0
+            for k in 0..<10 {
+                let b = app.buttons.matching(NSPredicate(format: "label == %@", k % 2 == 0 ? "Human" : "Machine")).element(boundBy: k)
+                guard b.exists else { continue }
+                b.tap(); chosen += 1
+                usleep(300_000)
+            }
+            let reveal = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Reveal'")).firstMatch
+            let revealed = reveal.exists
+            if revealed { reveal.tap(); sleep(2) }
+            say(tag + "-play", "answers tapped \(chosen), Reveal pressed \(revealed)")
+        }
         let link = app.links.matching(NSPredicate(format: "label CONTAINS[c] %@", "back to the essay")).firstMatch
         let w = app.windows.firstMatch.frame
         var n = 0
@@ -373,7 +391,8 @@ final class ReaderFlowUITests: XCTestCase {
         let hm = endLink("Human or Machine", tag: "F19-hm-quiet", poll: false)
         let gt = endLink("The Grammar Trap", tag: "F19-gt-quiet", poll: false)
         let hm2 = endLink("Human or Machine", tag: "F19-hm-polled", poll: true)
-        say("F19", "cover lifted after the tap, by the app's trace: Human or Machine? \(hm.map(String.init) ?? "-") ms, The Grammar Trap \(gt.map(String.init) ?? "-") ms, Human or Machine? with Back polled \(hm2.map(String.init) ?? "-") ms")
+        let hm3 = endLink("Human or Machine", tag: "F19-hm-played", poll: true, play: true)
+        say("F19", "cover lifted after the tap, by the app's trace: Human or Machine? \(hm.map(String.init) ?? "-") ms, The Grammar Trap \(gt.map(String.init) ?? "-") ms, Human or Machine? with Back polled \(hm2.map(String.init) ?? "-") ms, played to the end with Back polled \(hm3.map(String.init) ?? "-") ms")
         XCTAssertNotNil(hm, "Human or Machine?'s end link opens the essay")
         XCTAssertNotNil(gt, "The Grammar Trap's end link opens the essay")
         if let hm { XCTAssertLessThan(hm, 5000, "Human or Machine?'s end link shows the essay within 5 s") }
