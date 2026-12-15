@@ -259,15 +259,21 @@ struct SearchView: View {
         return out
     }
 
+    // The model closes the search itself as it opens the result (AppModel.go: paper over the tabs while the sheet goes
+    // and the reader comes). Step 4, F1: this view used to dismiss itself first, so by the time the model looked the
+    // search was already closing, the paper was never laid, and the tab under the search showed for half a second.
+    // `dismiss()` comes after, for a result the model does not open over the tabs.
     private func openPage(_ page: SearchPage, fragment: String?) {
         model.readerReturn = .search
-        dismiss()
+        if TestSwitch.old("F1") { dismiss() }
         model.open(page.url)
+        if model.showSearch { dismiss() }
     }
 
     private func openPage(_ page: SearchPage, line: SearchLine) {
         model.readerReturn = .search
-        dismiss()
+        if TestSwitch.old("F1") { dismiss() }
+        defer { if model.showSearch { dismiss() } }
         guard var c = URLComponents(url: page.url, resolvingAgainstBaseURL: true) else { return }
         // The website's link is already percent-encoded: set it as such, or "%20" becomes "%2520" (sitting 8).
         var f = line.isHeading ? line.headingID ?? line.fragment : line.fragment

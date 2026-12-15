@@ -50,6 +50,7 @@ struct ReaderView: View {
     @State private var columnOpen = true
     @State private var outerWidth: CGFloat = 0
     @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var attempt = 0
     @State private var jump: ReaderJump?
     @State private var keyScroll = KeyScroll(page: false, down: true, token: 0)
@@ -92,7 +93,10 @@ struct ReaderView: View {
     /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
     private var hasContents: Bool { !contents.chapters.isEmpty || !contents.appendix.isEmpty }
     private var columnFits: Bool {
+        // At the accessibility text sizes the 240 to 320 point column broke words inside ("Conte" / "nts", "Ontolog" /
+        // "y: write"): Contents opens as the sheet there, as in a narrow window (step 4, F16).
         UIDevice.current.userInterfaceIdiom == .pad && hSize == .regular && outerWidth >= 700 && hasContents
+            && !typeSize.isAccessibilitySize
     }
     /// The mock's width: 30 percent of the window, from 240 to 320 points.
     private var columnWidth: CGFloat { max(240, min(320, outerWidth * 0.3)) }

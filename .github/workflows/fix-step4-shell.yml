@@ -1,0 +1,139 @@
+# TEMPORARY (step 4 shell fixer): runs only on pushes to fix/step4-shell, and is removed in the branch's last commit.
+# AMCore on Linux, then the shell's proofs on the two devices where the findings showed: the iPhone 17 (F1, F3, F20,
+# F21, F22, F18, F13) and the iPad mini (F16, F17, F18, F1, F13). Measurements are printed as S4SHELL| lines.
+name: Fix step 4 shell
+
+on:
+  push:
+    branches: [fix/step4-shell]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fix-step4-shell
+  cancel-in-progress: false
+
+jobs:
+  core:
+    name: AMCore on Linux
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Privacy manifests
+        run: |
+          command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
+          python3 tools/check-privacy.py
+      - name: Test AMCore
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | tail -40
+
+  app:
+    name: App on ${{ matrix.device }}
+    needs: core
+    runs-on: xcode-27
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iphone17
+            prefix: "iPhone 17"
+            only: >-
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests
+              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF16ContentsWordsWholeAtAX3
+              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF17TesterGesturesInTheViewer
+          - device: ipadmini
+            prefix: "iPad mini"
+            only: >-
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests
+              -only-testing:ArtificialMindsUITests/ShellRetestTests/testViewerZoomKeysShare
+              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF20TryAgainShowsThatItTries
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/artifacts
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Choose or create the simulator
+        id: sim
+        run: |
+          id="$(python3 - "${{ matrix.prefix }}" <<'PY'
+          import json, re, subprocess, sys
+          prefix = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          exact = [x for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable") and x["name"] == prefix]
+          if not exact:
+              exact = [x for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable") and x["name"].startswith(prefix)]
+          if exact: print(exact[0]["udid"]); raise SystemExit
+          types = sorted([t for t in d["devicetypes"] if t["name"].startswith(prefix)], key=lambda t: t["name"])
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          for t in types:
+              for r in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", [])):
+                      print(subprocess.check_output(["xcrun", "simctl", "create", t["name"], t["identifier"], r["identifier"]], text=True).strip())
+                      raise SystemExit
+          PY
+          )"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$id"
+          [ -n "$id" ]
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED" build.log || { grep -B2 -A6 "error:" build.log | head -120; exit 1; }
+
+      - name: Test
+        timeout-minutes: 80
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
+        run: |
+          set -o pipefail
+          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
+          xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 600 \
+            ${{ matrix.only }} 2>&1 | tee test.log | grep -E "S4SHELL\||Test Case|error:|XCTAssert|failed|passed" || true
+          grep -q "\*\* TEST SUCCEEDED" test.log || { echo "::error::tests failed"; exit 1; }
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          mkdir -p "$RESULTS/screenshots"
+          [ -d "$RESULTS/${{ matrix.device }}.xcresult" ] && xcrun xcresulttool export attachments --path "$RESULTS/${{ matrix.device }}.xcresult" --output-path "$RESULTS/screenshots" || true
+          ls "$RESULTS/screenshots" | wc -l
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shots-${{ matrix.device }}
+          path: artifacts/screenshots
+          if-no-files-found: warn
+          retention-days: 7
