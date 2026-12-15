@@ -73,11 +73,6 @@ html[data-am-large] .modal .verdict .verdict-elder { min-width: 0; }
 /* The pop-up ends above the home indicator, as the page does (NEW-canon: its last card ran into the strip). */
 .modal { padding-bottom: calc(1.2rem + var(--am-bottom, 0px)) !important; }
 .modal .modal-dialog { max-height: 100% !important; }
-/* Page 5's 1958 clipping on an iPad (D2-05): its two columns of words stack, as the site stacks them below 1000
-   points, so the right column is never one word a line over the paper's torn edge. */
-@media (max-width: 1300px) {
-  html[data-am-large] .clip-paper .clip-panel { display: block !important; margin-top: 1.1rem; padding-top: .95rem; }
-}
 /* Page 6b's "GPT-2 small, as downloaded" (S4-webkit-04): the drawing and its labels keep the site's own size, as 6a's
    title does, so no box cuts its words, no label runs off the screen and the two labels under it never overlap. */
 html[data-am-large] .pm-fig .tm-wrap { zoom: calc(1 / var(--am-factor, 1)); max-width: calc(560px * var(--am-factor, 1)) !important; }   /* its 560 px, as on the site */
