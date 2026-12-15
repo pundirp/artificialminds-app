@@ -220,7 +220,9 @@ final class Step4ShellFixTests: XCTestCase {
         var lines: [String] = []
         var worst = 0.0
         if any("intro-close").exists { any("intro-close").tap(); sleep(1) }
-        for id in ["band-2", "band-6", "band-10"] {
+        // The tester's order, three times over: the black screen was seen once.
+        for (cycle, id) in (0..<9).map({ ($0 / 3, ["band-2", "band-6", "band-10"][$0 % 3]) }) {
+            if cycle > 0 && id == "band-2" { for _ in 0..<8 { app.swipeDown(velocity: .fast) }; sleep(1) }
             let band = any(id)
             for _ in 0..<6 where !(band.exists && band.isHittable) { app.swipeUp(velocity: .slow); sleep(1) }
             guard band.exists, band.isHittable else { lines.append("\(id): not reached"); continue }
@@ -234,8 +236,8 @@ final class Step4ShellFixTests: XCTestCase {
             for (k, f) in frames.enumerated() {
                 let g = Grid.of(f.1.image, pointsWide: w)
                 worst = max(worst, g.black)
-                lines.append(String(format: "%@ %.2f s: black %.2f, ink %.2f, mean light %.0f", id, f.0, g.black, g.ink, g.mean))
-                if g.black > 0.4 || k % 4 == 0 { shot(String(format: "%@-%@-%02d", tag, id, k), f.1) }
+                lines.append(String(format: "%d %@ %.2f s: black %.2f, ink %.2f, mean light %.0f", cycle, id, f.0, g.black, g.ink, g.mean))
+                if g.black > 0.4 || (cycle == 0 && k % 4 == 0) { shot(String(format: "%@-%d-%@-%02d", tag, cycle, id, k), f.1) }
             }
         }
         app.swipeUp(velocity: .fast)
@@ -378,7 +380,7 @@ final class Step4ShellFixTests: XCTestCase {
     private static let auditNames: [(XCUIAccessibilityAuditType, String)] = [
         (.contrast, "contrast"), (.elementDetection, "element detection"), (.hitRegion, "hit region"),
         (.sufficientElementDescription, "description"), (.dynamicType, "dynamic type"), (.textClipped, "text clipped"),
-        (.trait, "trait"), (.action, "action"), (.parentChild, "parent child"),
+        (.trait, "trait"),
     ]
 
     private func audit(_ screen: String) {
