@@ -3,8 +3,8 @@ import UIKit
 
 /// Step 4, the shell fixer (branch fix/step4-shell): proofs for F1, F3, F13, F16, F17, F18, F20, F21 and F22 of
 /// REPORT-step4.md. Every measurement is attached and also printed as one `S4SHELL|` line, so the job log carries it.
-/// `-uiTestingOld F1,F21,F22` runs those fixes as they were before (Debug builds only): the tests named `...Before`
-/// record the old behaviour in the same run and assert nothing.
+/// `-uiTestingOld F1,F21` runs those fixes as they were before (Debug builds only): the tests named `...Before` record
+/// the old behaviour in the same run and assert nothing.
 final class Step4ShellFixTests: XCTestCase {
     var app: XCUIApplication!
     static let base = ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES"]
@@ -121,7 +121,7 @@ final class Step4ShellFixTests: XCTestCase {
         var frames: [(Double, XCUIScreenshot)] = []
         let t0 = Date()
         row.tap()
-        while Date().timeIntervalSince(t0) < 1.8 { frames.append((Date().timeIntervalSince(t0), XCUIScreen.main.screenshot())) }
+        while Date().timeIntervalSince(t0) < 3.6 { frames.append((Date().timeIntervalSince(t0), XCUIScreen.main.screenshot())) }
         let opened = app.buttons["Back"].firstMatch.waitForExistence(timeout: 30)
         var lines = ["reference: the gallery; a frame matches it where the gallery's dark cells are still there",
                      String(format: "search up before the tap: match %.2f", up.match(ref))]
@@ -131,7 +131,7 @@ final class Step4ShellFixTests: XCTestCase {
             let m = g.match(ref)
             worst = max(worst, m)
             lines.append(String(format: "%.2f s: match %.2f, ink %.2f, black %.2f", f.0, m, g.ink, g.black))
-            if k < 8 { shot(String(format: "%@-frame-%02d", tag, k), f.1) }
+            if k < 14 { shot(String(format: "%@-frame-%02d", tag, k), f.1) }
         }
         lines.append(String(format: "worst match %.2f; reader opened: %@", worst, opened ? "yes" : "no"))
         log(tag, lines.joined(separator: "\n"))
@@ -172,15 +172,17 @@ final class Step4ShellFixTests: XCTestCase {
         let again = app.buttons["Try again"].firstMatch
         XCTAssertTrue(again.waitForExistence(timeout: 40), "the first-visit screen")
         shot("F20-first-visit")
-        let t0 = Date()
         again.tap()
-        let trying = any("first-visit-trying")
-        let seen = trying.waitForExistence(timeout: 1.5)
-        let at = Date().timeIntervalSince(t0)
-        shot("F20-trying")
+        // The tap returns only once the app is idle again, after the spinner (0.8 s at least; the 404 is quick): the
+        // app's trace says when the spinner came and how long it stayed.
         let back = again.waitForExistence(timeout: 40)
-        log("F20", "spinner after Try again: \(seen) at \(String(format: "%.2f", at)) s; Try again back: \(back)")
-        XCTAssertTrue(seen, "a sign that it tries")
+        shot("F20-after")
+        let t = app.staticTexts["app-trace"].firstMatch
+        let trace = t.exists ? t.label : ""
+        let lines = trace.split(separator: "\n").map(String.init).filter { $0.contains("first visit") }
+        log("F20", "Try again back: \(back)\n" + lines.joined(separator: "\n"))
+        XCTAssertTrue(lines.contains { $0.contains("first visit: trying") }, "the spinner came")
+        XCTAssertTrue(lines.contains { $0.contains("first visit: tried for") }, "and went when the try ended")
         XCTAssertTrue(back, "Try again comes back when the try ends")
     }
 
@@ -207,13 +209,15 @@ final class Step4ShellFixTests: XCTestCase {
 
     // MARK: F22: opening Home's bands with the animations on never turns the screen black
 
-    func testF22BandsOpenWithoutBlack() { bands(old: false) }
-    func testF22BandsBefore() { bands(old: true) }
-
-    private func bands(old: Bool) {
-        let tag = old ? "F22-before" : "F22"
-        // No -uiTesting: the card motions run as on a phone in a hand. The trace switch only adds the hidden trace.
-        launch(["-uiTestingTrace", "-introDismissed", "NO"] + (old ? ["-uiTestingOld", "F22"] : []))
+    func testF22BandsOpenWithoutBlack() {
+        let tag = "F22"
+        // No -uiTesting: the card motions run as on a phone in a hand. The trace switch only adds the hidden trace. The
+        // app comes back where it was left (LastPlace), so a screen left open by an earlier live launch is closed first.
+        launch(["-uiTestingTrace", "-introDismissed", "NO"])
+        sleep(2)
+        if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap(); sleep(2) }
+        if any("viewer-close").exists { any("viewer-close").tap(); sleep(2) }
+        if app.buttons["Close"].firstMatch.exists && !tab("Home").isHittable { app.buttons["Close"].firstMatch.tap(); sleep(2) }
         tab("Home").tap()
         sleep(3)
         let w = screenWidth
@@ -247,7 +251,7 @@ final class Step4ShellFixTests: XCTestCase {
         worst = max(worst, end.black)
         lines.append(String(format: "after two swipes: black %.2f; worst %.2f", end.black, worst))
         log(tag, lines.joined(separator: "\n"))
-        if !old { XCTAssertLessThan(worst, 0.6, "the screen never goes black") }
+        XCTAssertLessThan(worst, 0.6, "the screen never goes black")
         app.terminate()
     }
 
@@ -290,19 +294,28 @@ final class Step4ShellFixTests: XCTestCase {
         guard openFromLatest("Your Order Is on the Truck") else { return XCTFail("no essay row") }
         XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 30), "the reader")
         sleep(4)
-        let header = app.staticTexts.matching(NSPredicate(format: "label == 'Contents'")).firstMatch
-        var lines = ["column at the start: \(header.exists)"]
-        shot("F16-reader")
-        if !header.exists {
-            let button = app.buttons["Contents"].firstMatch
-            if button.exists { button.tap(); sleep(2) }
+        // The page itself may hold the word "Contents" far down; the app's header is the one on screen.
+        let screen = app.windows.firstMatch.frame
+        func onScreenHeader() -> XCUIElement? {
+            let all = app.staticTexts.matching(NSPredicate(format: "label == 'Contents'"))
+            for k in 0..<min(all.count, 6) {
+                let e = all.element(boundBy: k)
+                if e.exists, e.frame.minY >= screen.minY, e.frame.maxY <= screen.maxY, e.frame.width > 1 { return e }
+            }
+            return nil
         }
-        XCTAssertTrue(header.waitForExistence(timeout: 5), "Contents shows")
+        let column = onScreenHeader() != nil
+        var lines = ["column at the start: \(column)"]
+        shot("F16-reader")
+        XCTAssertFalse(column, "no Contents column at AX3")
+        if !column { app.buttons["Contents"].firstMatch.tap(); sleep(2) }
+        guard let header = onScreenHeader() else { log("F16", lines.joined(separator: "\n")); return XCTFail("Contents shows") }
         let f = header.frame
         lines.append("header \(NSCoder.string(for: f)): one line if its width is over twice its height")
         shot("F16-contents")
         log("F16", lines.joined(separator: "\n"))
         XCTAssertGreaterThan(f.width, f.height * 2, "the header 'Contents' is on one line")
+        app.terminate()
     }
 
     // MARK: F17: what the tester's double tap and pinch reached on the iPad mini

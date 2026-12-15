@@ -216,11 +216,13 @@ final class AppModel {
         // A sign that it tries (step 4, F20): the button gives way to a spinner in its place, for at least 0.8 s. Before,
         // the screen did not change at all, because `online` was already false after the first failure.
         retrying = true
+        trace("first visit: trying")
         let began = Date()
         await refresh(force: true)
         let left = 0.8 - Date().timeIntervalSince(began)
         if left > 0 { try? await Task.sleep(for: .seconds(left)) }
         retrying = false
+        trace(String(format: "first visit: tried for %.1f s", Date().timeIntervalSince(began)))
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
     }

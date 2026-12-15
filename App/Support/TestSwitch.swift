@@ -26,7 +26,7 @@ enum TestSwitch {
     static let plainTabs = has("-uiTestingPlainTabs")
     /// Pictures from the network answer only after 20 s (step 4, F21: the viewer must not wait blank for them).
     static let picturesSlow = has("-uiTestingPicturesSlow")
-    /// `-uiTestingOld F1,F21,F22`: those step 4 fixes run as before them, so one run compares before and after.
+    /// `-uiTestingOld F1,F21`: those step 4 fixes run as before them, so one run compares before and after.
     static func old(_ fix: String) -> Bool { oldFixes.contains(fix) }
     private static let oldFixes: Set<String> = {
         let a = ProcessInfo.processInfo.arguments

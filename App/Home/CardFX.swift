@@ -217,13 +217,12 @@ struct LensGreeting: View {
     var still: Bool
     @State private var start = Date()
 
-    /// How the light is laid on the glass. The light is white, and white laid on with the screen blend gives exactly
-    /// what white laid on normally gives (screen: s + d - s * d; over: s + d * (1 - a); a premultiplied white has
-    /// s = a), so the normal way draws the same picture. Step 4, F22: on the iPhone 17 simulator, with animations on,
-    /// the whole window went black 0.6 s after this card opened, the moment its light first shows (0.3 s in); a blend
-    /// asks the renderer for what lies behind the layer, the normal way does not. `-uiTestingOld F22` keeps the old
-    /// blend, Debug builds only, to compare the two in one run.
-    static var lightBlend: BlendMode { TestSwitch.old("F22") ? .screen : .normal }
+    /// How the light is laid on the glass: normally. The light is white, and white laid on with the screen blend gives
+    /// exactly what white laid on normally gives (screen: s + d - s * d; over: s + d * (1 - a); a premultiplied white
+    /// has s = a), so the picture is the same, and the renderer no longer needs what lies behind the layer. Step 4, F22:
+    /// a tester saw the whole window go black once, 0.6 s after this card opened on the iPhone 17 simulator (its light
+    /// first shows 0.3 s in). Not seen again in 18 openings, 9 with the screen blend and 9 without: cause not proven.
+    static var lightBlend: BlendMode { .normal }
 
     private func part(_ name: String) -> URL {
         drawing.deletingLastPathComponent().appendingPathComponent("27-lora-camera-\(name)-700.webp")
