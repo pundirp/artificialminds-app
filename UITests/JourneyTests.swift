@@ -238,10 +238,10 @@ final class JourneyTests: XCTestCase {
         let message = button(containing: "Send a message")
         if message.waitForExistence(timeout: 5) {
             message.tap()
-            // The owner's route (NOTES, sitting 7) opens the About page's form in Safari. In a simulator build the test
-            // flag's countVisits is off, so the app does not open Safari, whose visit to the live page would be counted
-            // (Pundir, 14 December 2026): the address goes to the trace instead.
-            let trace = app.staticTexts.matching(NSPredicate(format: "identifier == 'settings-trace' AND label CONTAINS 'send a message: not opened'")).firstMatch
+            // The owner's route (NOTES, sitting 7) opens the About page's form in Safari on a device. In a simulator build
+            // the test flag's openMessageForm is off, so the app does not open Safari, whose visit to the live page would
+            // be counted (Pundir, 14 December 2026): the address goes to the trace instead.
+            let trace = app.staticTexts.matching(NSPredicate(format: "identifier == 'settings-trace' AND label CONTAINS 'send a message: not opened, openMessageForm off'")).firstMatch
             let traced = trace.waitForExistence(timeout: 5)
             note("07-message-trace", traced ? trace.label : "no trace line")
             XCTAssertTrue(traced, "Send a message does not open Safari in a simulator build")

@@ -294,8 +294,8 @@ struct SiteWebView: UIViewRepresentable {
     /// Every host but the site is blocked, so no outside script runs in the app (technical design, sections 3 and 14).
     /// https on the site stays allowed for absolute addresses a page may hold (they load from the network, not the
     /// store; see NOTES, O1). The visit counter adds at most two exact addresses, by mode (AMCore's VisitCounter): the
-    /// script `amsite://gc.zgo.at/count.js`, which the scheme handler serves from the app's copy, and on real devices
-    /// the count `https://artificialminds.goatcounter.com/count?...`.
+    /// script `amsite://gc.zgo.at/count.js`, which the scheme handler serves from the app's copy, and in mode on the
+    /// count `https://artificialminds.goatcounter.com/count?...`. Version 1 is in mode off everywhere, so it adds neither.
     @MainActor static var blockRules: String { VisitCounter.contentRules(AppVisitCounter.mode) }
     @MainActor static var compiled: WKContentRuleList?
 
