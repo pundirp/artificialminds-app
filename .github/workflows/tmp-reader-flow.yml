@@ -46,12 +46,7 @@ jobs:
             family: iPhone
             names: "'iPhone SE (3rd generation)'"
             create: "iPhone SE (3rd generation)"
-            tests: "-only-testing:ArtificialMindsUITests/ReaderFlowUITests -only-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown -only-testing:ArtificialMindsUITests/ReaderFixTests/testFailedStateInsideTheWindowSideways -only-testing:ArtificialMindsUITests/ReaderFixTests/testSlowStateInsideTheWindowSideways -only-testing:ArtificialMindsUITests/JourneyTests/testReaderFailed -only-testing:ArtificialMindsUITests/JourneyTests/testLinksBetweenEssayAndExperiments -only-testing:ArtificialMindsUITests/JourneyTests/testFirstPaintTimes"
-          - device: ipadmini
-            family: "'iPad mini'"
-            names: ""
-            create: ""
-            tests: "-only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF19EndLinks -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows"
+            tests: "-only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF4ReaderShare -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF5ExperimentShare -only-testing:ArtificialMindsUITests/JourneyTests/testLinksBetweenEssayAndExperiments -test-iterations 3"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts

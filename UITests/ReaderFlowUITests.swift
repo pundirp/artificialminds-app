@@ -251,8 +251,10 @@ final class ReaderFlowUITests: XCTestCase {
         for (k, s) in shots.enumerated() {
             let l = Luma(s.1, pointsWide: pointsWide)
             let out = l.dark(outside: skip), inSheet = frame.map { l.dark(outside: nil, inside: $0) } ?? -1
+            // Recorded, not judged: the system first draws its sheet as an empty frosted panel taller than the frame
+            // read at the end (run 49569112615, SE, 8 s: a panel from the bar to the foot of the screen, the page blurred
+            // under it), so pixels outside the final frame can be covered by the system's own sheet.
             let ratio = base > 0 ? Double(out) / Double(base) : 1
-            if ratio < 0.6 { kept = false }
             lines.append(String(format: "shot at %.2f s: dark outside the sheet %ld (%.0f%% of before), dark inside its frame %ld", s.0, out, ratio * 100, inSheet))
             if k == 0 || k == shots.count - 1 { shot(s.1, "\(tag)-\(k)") }
         }
@@ -305,7 +307,7 @@ final class ReaderFlowUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(second.seen, 0, "the second sheet comes")
         XCTAssertEqual(times.count, 2, "both presses and both sheets in the trace")
         for t in times { XCTAssertLessThan(t.own, 1000, "the app hands the sheet to UIKit at once") }
-        XCTAssertTrue(first.pageKept && second.pageKept, "the page outside the sheet stays drawn while the sheet comes and after it")
+        XCTAssertTrue(first.pageKept && second.pageKept, "the page is drawn as before once the sheet has gone")
         XCTAssertFalse(tr.contains("page process ended"), "the page's process did not end")
     }
 
@@ -329,7 +331,7 @@ final class ReaderFlowUITests: XCTestCase {
         XCTAssertEqual(all.count, 2)
         for (kept, seen) in all {
             XCTAssertGreaterThanOrEqual(seen, 0, "the sheet comes")
-            XCTAssertTrue(kept, "the experiment's page outside the sheet stays drawn")
+            XCTAssertTrue(kept, "the experiment's page is drawn as before once the sheet has gone")
         }
         for t in times { XCTAssertLessThan(t.own, 1000, "the app hands the sheet to UIKit at once") }
         XCTAssertFalse(trace.contains("page process ended"), "the page's process did not end")
