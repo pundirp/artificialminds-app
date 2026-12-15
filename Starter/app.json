@@ -189,7 +189,7 @@
    "date": "2026-09",
    "modified": "2026-12-09",
    "description": "Is consciousness continuous? Run a change blindness flicker, count your own blinks and eye jumps, and see why an unbroken stream cannot be what separates humans from artificial minds.",
-   "subtitle": "Check how continuous a stream really is.",
+   "subtitle": "Check whether experience really runs unbroken.",
    "card": {
     "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-04-stitched-movie-r10.webp",
     "width": 623,
@@ -246,13 +246,13 @@
    "url": "https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
    "date": "2026-12-02",
    "modified": "2026-12-02",
-   "description": "Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more have gone a step further, filing bills aimed at ruling out AI sentience.",
+   "description": "Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more states have gone a step further and filed bills to declare by law that AI is not sentient.",
    "card": {
     "url": "https://artificial-minds.org/artificial-minds-and-the-law/ai-personhood-art/hero-cutter-white-740.webp",
     "width": 740,
     "height": 493,
     "alt": "",
-    "line": "Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more have gone a step further, filing bills aimed at ruling out AI sentience."
+    "line": "Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more states have gone a step further and filed bills to declare by law that AI is not sentient."
    },
    "image": {
     "url": "https://artificial-minds.org/og/artificial-minds-and-the-law-2026-12-02.jpg",
@@ -348,7 +348,7 @@
     },
     {
      "num": "2",
-     "title": "45 million words against 11,700,000 million",
+     "title": "45 million words against 11.7 trillion",
      "id": "ch2"
     },
     {
@@ -404,7 +404,7 @@
     "width": 700,
     "height": 394,
     "alt": "",
-    "line": "Two passages, and an AI model wrote one of them. Can you tell which? To catch AI writing, some detectors run their own AI to guess the likely words. Watermarks and editing histories are other tools in this cat-and-mouse game."
+    "line": "Two passages, and an AI model wrote one of them. Can you tell which? To catch AI writing, some detectors run their own AI to check how predictable the words are. Watermarks and editing histories are other tools in this cat-and-mouse game."
    },
    "image": {
     "url": "https://artificial-minds.org/og/a-likely-story-2026-11-05-ink-crop.jpg",
@@ -440,7 +440,7 @@
     },
     {
      "num": "",
-     "title": "Humanizers: making AI text read as human-written",
+     "title": "Humanizers: tools that rewrite AI text to get it past detectors",
      "id": "humanizers"
     },
     {
@@ -485,7 +485,7 @@
     "width": 700,
     "height": 700,
     "alt": "",
-    "line": "Is it like your brain? That, and five more plain questions about the machines that talk. Why would somebody give away one that cost $100 million to make? And how do you run it on your own laptop?"
+    "line": "Is it like your brain? That, and five more plain questions about the machines that talk. Why would a company give away an AI that cost $100 million to make? And how do you run it on your own laptop?"
    },
    "image": {
     "url": "https://artificial-minds.org/og/a-talking-machine-of-your-own-2026-11-05-ink-light.jpg",

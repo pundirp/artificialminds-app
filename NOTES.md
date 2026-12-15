@@ -1050,3 +1050,27 @@ Open before the next TestFlight build, in order:
 1. The pages in `Pages/` and the search index are the website at site commit 911cdfd (12 December). The website has published three times since (the card look on the "All 12 articles" list, menu cards that keep still on hover, and new wording in 32 passages across 12 articles at 5dcf979). Refresh the bundle (`tools/bundle-pages.py`) from the live site.
 2. One reader sweep in WebKit and one short recheck on each device family of the retest's rows, by testers who have not seen the fixes.
 3. The words: every string new since build 7 listed for the owner.
+
+## Step 5, the index's words (15 December 2026): `tools/sync-index-words.py`
+
+No tool made the words in `Starter/app.json` (the file came from the website's working copy of 9 December; `bundle-pages.py` and `refresh-hashes.py` set only `hash` and `bytes`, `gallery-from-site.py` the picture records). After the pages were refreshed from site commit aa3ec31, seven words lagged. `tools/sync-index-words.py SITE_DIR` now copies every word a reader sees from where the website holds it, verbatim, and changes nothing else in the file. On the site copy at b0ae0ab it changes nothing (310 fields compared), so the mapping reproduces the file as it was; on aa3ec31 it changes exactly the seven.
+
+| Field | Source on the site | Selector or key |
+|---|---|---|
+| `title` (essay, gallery) | site map | `li.proj h2.pt a` for the piece's address |
+| `title` (experiment) | site map | the link to the experiment under its essay's "Experiments" (`span.tx a`) |
+| `card.line` | site map (= home card's blurb, = search index `b`) | `li.proj p.blurb` |
+| `card.alt` | site map | `div.pic img[alt]`; an experiment: its drawing `span.ic img[alt]` |
+| `subtitle` (essay, gallery) | the page | `<title>`, the words after the piece's title, ", by Pundir" and a colon; none left: no subtitle |
+| `subtitle` (experiment) | site map (= the essay page's experiment card `span.o`) | `span.sl` beside the link |
+| `label` (experiment) | the essay page | experiment card `a.card span.no` ("Experiment 4") |
+| `description` | the page | `<meta name="description">` |
+| `image.alt` | the page | `<meta property="og:image:alt">` |
+| `chapters[]` num, title | site map | `ol.ch > li`: `span.cn` to num, the link's words to title; its `#fragment` must equal `id` (a text fragment, 6a and 7: `id` is the title's slug, as reader.js `slug`) |
+| `appendix[]` title | site map | `p.appx a`, in order; `#fragment` = `id` |
+| `gallery.title` | site map | the link to `stillpoint/collection.html` |
+| `pictures[]` title, maker, note | `stillpoint/data.js` | `GALLERY[]` `title`, `artist`, `note` (written by `gallery-from-site.py`, checked here) |
+
+Words: entities decoded, white space including U+00A0 made one plain space, ends trimmed; curly quotes, U+2011 and other typographic characters kept as the site writes them. A missing source stops the tool; a word with no source on the site would be listed for the owner (none today). Run it after `bundle-pages.py`, on the same site copy.
+
+Drift check: `tools/sync-index-words.py --check-bundle`, a step of the Linux job in `ci.yml`. The site map is not bundled, so it checks the words against what is: the bundled pages through `Pages/manifest.json` (description, share picture's alt, subtitle, the experiment cards) and `Starter/search-index.json`, the site's own file (`t` title, `b` card line, `l` label, top headings `h` for chapter titles in order, any heading for appendix titles). Not covered offline: the gallery's pages and `data.js` (not bundled) and chapter numbers.
