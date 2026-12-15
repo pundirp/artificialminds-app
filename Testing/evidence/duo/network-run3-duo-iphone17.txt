@@ -1,0 +1,111 @@
+# C-08 / C-04: the site cut from the Mac, the site-down switch, the first visit
+# Run 49491921080, job 152360423299 (Duo) and 152360422738 (iPhone 17), main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test10Network-000-host-net-off.txt
+cmd: net-off
+check: 000
+
+--- duo-test10Network-001-duo-cut-Home.txt
+offline line: true; texts: No connection. What is kept still opens.
+--- duo-test10Network-002-duo-cut-Latest.txt
+offline line: true; texts: No connection. What is kept still opens.
+--- duo-test10Network-003-duo-cut-Gallery.txt
+offline line: true; texts: No connection. What is kept still opens.
+--- duo-test10Network-004-duo-cut-Experiments.txt
+offline line: true; texts: No connection. What is kept still opens.
+--- duo-test10Network-017-duo-cut-after-Home.txt
+offline line: true
+--- duo-test10Network-018-duo-cut-after-Latest.txt
+offline line: true
+--- duo-test10Network-018-host-net-on.txt
+cmd: net-on
+0 tables deleted.
+check: 200
+
+--- duo-test10Network-023-duo-sitedown-Home.txt
+offline line: false
+--- duo-test10Network-024-duo-sitedown-Latest.txt
+offline line: false
+--- duo-test10Network-025-duo-sitedown-Gallery.txt
+offline line: false
+--- duo-test10Network-030-duo-sitedown-after-Home.txt
+offline line: false
+--- duo-test10Network-031-duo-sitedown-after-Latest.txt
+offline line: false
+--- duo-test10Network-031-host-net-off.txt
+cmd: net-off
+check: 000
+
+--- duo-test10Network-032-duo-first-cut-tree.txt
+app||Artificial Minds||0,0,466x678
+ window||||0,0,466x678
+  other||||0,0,466x678
+   other||||0,0,466x678
+    other||||0,0,466x678
+     other||||0,0,466x678
+      text|count-trace|counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok||0,6,39x1
+      text|app-trace|||19,0,0x14
+      text|app-trace-keys|||19,0,0x14
+      text||Artificial Minds||72,239,236x46
+      text||The first visit needs a connection.||48,310,284x26
+      button||Try again||134,360,113x44
+--- duo-test10Network-037-host-net-on.txt
+cmd: net-on
+0 tables deleted.
+check: 200
+
+--- duo-test10Network-040-duo-first-tryagain-netback.txt
+Home after Try again: false after 45.59399199485779 s
+--- duo-test10Network-032-duo-first-cut-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-033-duo-first-tryagain-stillcut-00.7s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-034-duo-first-tryagain-stillcut-01.7s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-035-duo-first-tryagain-stillcut-03.3s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-036-duo-first-tryagain-stillcut-08.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-037-duo-first-tryagain-stillcut-max-20.1s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-038-duo-first-netback-0.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-039-duo-first-netback-2.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-040-duo-first-netback-5.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- duo-test10Network-041-duo-first-tryagain-netback-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 2.3% | red 0.00% | mean luma 249 | ink box 51,88 to 437,403 pt
+--- iphone-test02Network-001-ip-cut-Home.txt
+offline line: false; texts: 
+--- iphone-test02Network-002-ip-cut-Latest.txt
+offline line: false; texts: 
+--- iphone-test02Network-003-ip-cut-Gallery.txt
+offline line: false; texts: 
+--- iphone-test02Network-004-ip-cut-Experiments.txt
+offline line: false; texts: 
+--- iphone-test02Network-016-ip-cut-after-Home.txt
+offline line: false
+--- iphone-test02Network-017-ip-cut-after-Latest.txt
+offline line: false
+--- iphone-test02Network-023-ip-sitedown-Home.txt
+offline line: false
+--- iphone-test02Network-024-ip-sitedown-Latest.txt
+offline line: false
+--- iphone-test02Network-025-ip-sitedown-Gallery.txt
+offline line: false
+--- iphone-test02Network-032-ip-first-cut-tree.txt
+app||Artificial Minds||0,0,874x402
+ window||||0,0,874x402
+  other||||0,0,874x402
+   other||||0,0,874x402
+    other||||0,0,874x402
+     other||||0,0,874x402
+      text|count-trace|counts: 0 | count.js served: 0 | mode: off | rule lists: dryRun ok, off ok, on ok||62,6,39x1
+      text|app-trace|||81,0,0x14
+      text|app-trace-keys|||81,0,0x14
+      text||Artificial Minds||318,108,236x46
+      text||The first visit needs a connection.||294,179,284x26
+      button||Try again||380,229,113x44
+--- iphone-test02Network-040-ip-first-tryagain-netback.txt
+Home after Try again: false after 45.40087306499481 s

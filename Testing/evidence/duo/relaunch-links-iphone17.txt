@@ -1,0 +1,165 @@
+# R2-C-06 relaunch (-uiTestingRestore) and C-01 addresses (iPhone 17, landscape)
+# Run 49491921080, job 152360422738, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test06Relaunch-001-ip-before-latest-scrolled-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 4.9% | red 0.12% | mean luma 247 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-002-ip-after-latest-scrolled-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 4.9% | red 0.12% | mean luma 247 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-002-ip-after-latest-scrolled-where.txt
+bar-title: latest
+Back: false
+Close: false
+viewer-close: false
+tab Home: shown
+tab Latest: selected
+tab Gallery: shown
+tab Experiments: shown
+continue: -
+--- iphone-test06Relaunch-003-ip-before-experiments-scrolled-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 3.6% | red 0.10% | mean luma 250 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-004-ip-after-experiments-scrolled-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 3.6% | red 0.10% | mean luma 250 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-004-ip-after-experiments-scrolled-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+continue: -
+--- iphone-test06Relaunch-005-ip-before-gallery-scrolled-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 37.2% | red 0.00% | mean luma 171 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-006-ip-after-gallery-scrolled-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 37.2% | red 0.00% | mean luma 171 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-006-ip-after-gallery-scrolled-where.txt
+bar-title: still point gallery
+Back: false
+Close: false
+viewer-close: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: selected
+tab Experiments: shown
+continue: -
+--- iphone-test06Relaunch-007-ip-before-viewer-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 41.8% | red 0.01% | mean luma 157 | ink box 93,162 to 829,1734 pt
+--- iphone-test06Relaunch-008-ip-after-viewer-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 37.2% | red 0.00% | mean luma 171 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-008-ip-after-viewer-where.txt
+bar-title: still point gallery
+Back: false
+Close: false
+viewer-close: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: selected
+tab Experiments: shown
+continue: -
+--- iphone-test06Relaunch-009-ip-before-experiment-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 2.6% | red 0.00% | mean luma 250 | ink box 46,122 to 794,1786 pt
+--- iphone-test06Relaunch-010-ip-after-experiment-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 3.6% | red 0.10% | mean luma 250 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-010-ip-after-experiment-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: selected
+continue: -
+--- iphone-test06Relaunch-011-ip-before-reader-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 4.8% | red 0.00% | mean luma 245 | ink box 17,81 to 817,1791 pt
+--- iphone-test06Relaunch-012-ip-after-reader-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 4.8% | red 0.11% | mean luma 249 | ink box 0,104 to 794,1797 pt
+--- iphone-test06Relaunch-012-ip-after-reader-where.txt
+bar-title: latest
+Back: false
+Close: false
+viewer-close: false
+tab Home: shown
+tab Latest: selected
+tab Gallery: shown
+tab Experiments: shown
+continue: -
+--- iphone-test06Relaunch-013-ip-continue-tapped-look.txt
+region 0,0 874x1900 pt | paper rgb(252,252,252) | ink 4.7% | red 0.00% | mean luma 245 | ink box 0,81 to 817,1791 pt
+--- iphone-test06Relaunch-013-ip-continue-tapped-where.txt
+bar-title: Artificial Minds
+Back: true
+Close: false
+viewer-close: false
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+continue: continue reading, Who Learns Faster, a Toddler or a Chatbot?
+--- iphone-test04Links-003-ip-route-essay-where.txt
+bar-title: Artificial Minds
+Back: true
+Close: false
+viewer-close: false
+Share: true
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+continue: continue reading, Who Learns Faster, a Toddler or a Chatbot?
+--- iphone-test04Links-006-ip-route-chapter-where.txt
+bar-title: Artificial Minds
+Back: true
+Close: false
+viewer-close: false
+Share: true
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+continue: continue reading, A Talking Machine of Your Own
+--- iphone-test04Links-008-ip-route-gallery-where.txt
+bar-title: still point gallery
+Back: false
+Close: false
+viewer-close: false
+Share: false
+tab Home: shown
+tab Latest: shown
+tab Gallery: selected
+tab Experiments: shown
+continue: -
+--- iphone-test04Links-010-ip-route-picture-where.txt
+bar-title: Artificial Minds
+Back: false
+Close: true
+viewer-close: true
+Share: false
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+continue: continue reading, A Talking Machine of Your Own
+--- iphone-test04Links-012-ip-route-experiment-where.txt
+bar-title: Artificial Minds
+Back: false
+Close: true
+viewer-close: false
+Share: true
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+continue: continue reading, A Talking Machine of Your Own
+--- iphone-test04Links-014-ip-route-earlier-where.txt
+bar-title: Artificial Minds
+Back: true
+Close: false
+viewer-close: false
+Share: true
+tab Home: selected
+tab Latest: shown
+tab Gallery: shown
+tab Experiments: shown
+continue: continue reading, A Talking Machine of Your Own

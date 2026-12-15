@@ -1,0 +1,49 @@
+# R2-C-03 / C-18 / A20: Keep both, Remove, relaunch on the Duo cover (fresh folder)
+# Run 49491921080, job 152360423299, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test09Keep-001-duo-keep-start.txt
+button Keep at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text 44 MB at 30,282 45x18
+text On this device now: 43 MB at 30,319 330x32
+--- duo-test09Keep-004-duo-keep-log.txt
+0 s:
+button Remove at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text Keeping, 5 of 99 files at 30,282 145x18
+text On this device now: 47 MB at 30,319 330x32
+4 s:
+button Remove at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text Keeping, 35 of 99 files at 30,282 154x18
+text On this device now: 61 MB at 30,319 330x32
+9 s:
+button Remove at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text Keeping, 70 of 99 files at 30,282 155x18
+text On this device now: 77 MB at 30,319 330x32
+13 s:
+button Remove at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text Keeping, 95 of 99 files at 30,282 155x18
+text On this device now: 87 MB at 30,319 330x32
+18 s:
+button Remove at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text Kept on this device, 44 MB at 30,282 184x18
+text On this device now: 87 MB at 30,319 330x32
+end:
+button Remove at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text Kept on this device, 44 MB at 30,282 184x18
+text On this device now: 87 MB at 30,319 330x32
+--- duo-test09Keep-006-duo-keep-removed.txt
+button Keep at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text 44 MB at 30,282 45x18
+text On this device now: 43 MB at 30,319 330x32
+--- duo-test09Keep-007-duo-keep-relaunched.txt
+button Keep at 257
+text Kept on this device, 33 MB at 30,223 183x18
+text 44 MB at 30,282 45x18
+text On this device now: 43 MB at 30,319 330x32

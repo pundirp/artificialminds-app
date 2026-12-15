@@ -1,0 +1,290 @@
+# Fresh-eyes journey on the Duo cover without -uiTesting: screen measurements, search controls
+# Run 49491921080, job 152360423299, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test07Live-000-duo-live-launch.txt
+Home after 3.725206971168518 s: true
+--- duo-test07Live-055-duo-live-search-autofill.txt
+AutoFill elements: 2; keyboard true
+--- duo-test07Live-055-duo-live-search-focused-empty-controls.txt
+text||search|171,37,62x20
+button||Done|308,30,73x36
+textfield|search-field|Search Artificial Minds|72,92,268x44
+text||AutoFill|51,155,51x18
+button||Previous Page|0,146,36x36
+button||Next Page|118,146,36x36
+button|shift|shift|4,537,59x56
+button|emoji|Emoji|73,593,46x56
+button|dictation|Dictate|348,593,46x56
+button|Search|search|394,593,69x56
+--- duo-test07Live-057-duo-live-search-results-controls.txt
+text||search|171,37,62x20
+button||Done|308,30,73x36
+textfield|search-field|Search Artificial Minds|72,92,129x44
+button||Clear|310,92,44x44
+text||8 results|209,103,80x20
+button|search-group|Who Learns Faster, a Toddler or a Chatbot?|30,164,330x60
+text||Who Learns Faster, a Toddler or a Chatbot?|30,164,330x60
+text||3|51,164,12x30
+button|search-row|A toddler at the breakfast table points at a cup and says “more milk.”|74,234,286x64
+button|search-row|Nobody gave the toddler the internet to read.|74,299,286x64
+button|search-row|On that measure the toddler wins by a mile.|74,363,286x64
+button|search-row|Slow to learn, quick to catch on, If Amodei is right, that chatbot arrives around the todd|74,428,286x131
+text||If Amodei is right, that chatbot arrives around the toddler’s third birthday.|74,428,286x131
+text||Slow to learn, quick to catch on|74,437,212x41
+button|search-group|How Attention Works in a Transformer|30,592,330x60
+text||How Attention Works in a Transformer|30,592,330x60
+text||6b|39,592,24x30
+button|search-row|C. Further reading, In Who Learns Faster, a Toddler or a Chatbot?, a child and Meta’s Llam|74,662,286x134
+text||C. Further reading|74,662,286x134
+text||In Who Learns Faster, a Toddler or a Chatbot?, a child and Meta’s Llama 3.1 go side by sid|74,694,284x93
+button|search-group|Folding a Protein, Folding a Shirt|30,829,330x60
+text||Folding a Protein, Folding a Shirt|30,829,330x60
+text||9|51,829,12x30
+button|search-row|B. More on how artificial minds are built and trained, Who Learns Faster, a Toddler or a C|74,899,286x131
+text||B. More on how artificial minds are built and trained|74,908,286x41
+text||Who Learns Faster, a Toddler or a Chatbot? is about the training data of a language model.|74,952,286x69
+button|search-row|Why protein folding was solved before shirt folding, In Who Learns Faster, a Toddler or a |74,1031,286x178
+text||Why protein folding was solved before shirt folding|74,1040,250x41
+text||In Who Learns Faster, a Toddler or a Chatbot?, Jim Fan of Nvidia says it in one line: “We |74,1084,286x116
+--- duo-test07Live-058-duo-live-search-row.txt
+A toddler at the breakfast table points at a cup and says “more milk.”
+--- duo-test07Live-064-duo-live-landing-where.txt
+bar-title: experiments
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: -
+state: 4 safari: 1
+--- duo-test07Live-065-duo-live-landing-after-back-where.txt
+bar-title: experiments
+Back: false
+Close: false
+viewer-close: false
+Done: true
+Contents: false
+Share: false
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: toddler
+continue: -
+state: 4 safari: 1
+--- duo-test07Live-066-duo-live-search-long-controls.txt
+text||search|171,37,62x20
+button||Done|308,30,73x36
+textfield|search-field|Search Artificial Minds|72,92,113x44
+button||Clear|310,92,44x44
+text||223 results|193,103,95x20
+button|search-group|The AI-Future Canon|30,164,330x30
+text||The AI-Future Canon|30,164,330x30
+text||7|51,164,12x30
+button|search-row|The Top Shelf, The Alignment Problem: Machine Learning and Human Values|74,204,286x88
+text||The Alignment Problem: Machine Learning and Human Values|74,204,286x88
+text||The Top Shelf|74,213,120x20
+button|search-row|Brian Christian traces the history and the unsolved problems of getting machine learning s|74,292,286x111
+button|search-row|He wants machines that are never certain what people want and must learn it by watching us|74,403,286x157
+button|search-row|He has to go back to high school to learn how to function again.|74,561,286x64
+button|search-row|He moves from biased software and systems that cheat their goals to methods that learn wha|74,625,286x134
+button||Show 7 more|74,771,88x20
+button|search-group|Who Learns Faster, a Toddler or a Chatbot?|30,836,330x60
+text||Who Learns Faster, a Toddler or a Chatbot?|30,836,330x60
+text||3|51,835,12x30
+button|search-row|Slow to learn, quick to catch on, Continual learning|74,906,286x85
+text||Slow to learn, quick to catch on|74,915,212x41
+text||Continual learning|74,959,147x23
+button|search-row|A child starts with a brain that evolution built for learning.|74,991,286x64
+button|search-row|Continual learning would let a model keep learning after release, from every conversation,|74,1056,286x111
+button|search-row|They don’t have continual learning.|74,1167,286x44
+button||Show 71 more|74,1223,96x20
+--- duo-test07Live-067-duo-live-settings-controls.txt
+text||settings|163,37,78x20
+button||Done|308,30,73x36
+text||Text size|30,101,66x20
+button||Smaller|271,90,44x44
+button||Larger|316,90,44x44
+text||keep for offline|30,168,151x20
+text||All essays and experiments|30,198,205x20
+text|keep-carried|Kept on this device, 33 MB|30,223,183x18
+text||The gallery's pictures|30,257,163x20
+text||44 MB|30,282,45x18
+button||Keep|295,257,64x44
+text|kept-size|On this device now: 43 MB|30,319,330x32
+button||About Artificial Minds|30,359,330x52
+text||About Artificial Minds|30,359,330x52
+button||Send a message|30,411,330x52
+text||Send a message|30,411,330x52
+button||Privacy policy|30,463,330x52
+text||Privacy policy|30,463,330x52
+--- duo-test07Live-073-duo-live-relaunch-where.txt
+bar-title: Artificial Minds
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: -
+tab Latest: -
+tab Gallery: -
+tab Experiments: -
+search field: -
+continue: continue reading, Who Learns Faster, a Toddler or a Chatbot?
+state: 4 safari: 1
+--- duo-test07Live-001-duo-live-home-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.10% | mean luma 240 | ink box 0,37 to 440,677 pt
+--- duo-test07Live-002-duo-live-home-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.10% | mean luma 240 | ink box 0,37 to 440,677 pt
+--- duo-test07Live-003-duo-live-home-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.10% | mean luma 240 | ink box 0,37 to 440,677 pt
+--- duo-test07Live-004-duo-live-home-04-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.10% | mean luma 240 | ink box 0,37 to 440,677 pt
+--- duo-test07Live-005-duo-live-home-05-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.10% | mean luma 240 | ink box 0,37 to 440,677 pt
+--- duo-test07Live-006-duo-live-intro-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.10% | mean luma 240 | ink box 0,37 to 440,677 pt
+--- duo-test07Live-007-duo-live-intro-closed-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.10% | mean luma 240 | ink box 0,37 to 440,677 pt
+--- duo-test07Live-008-duo-live-card0-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.3% | red 0.10% | mean luma 240 | ink box 0,37 to 440,677 pt
+--- duo-test07Live-009-duo-live-card0-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 13.7% | red 0.42% | mean luma 238 | ink box 0,24 to 440,669 pt
+--- duo-test07Live-010-duo-live-card0-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 13.5% | red 0.42% | mean luma 238 | ink box 0,24 to 440,669 pt
+--- duo-test07Live-011-duo-live-card0-04-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 13.5% | red 0.42% | mean luma 238 | ink box 0,24 to 440,669 pt
+--- duo-test07Live-012-duo-live-card1-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.3% | red 0.10% | mean luma 244 | ink box 13,19 to 440,677 pt
+--- duo-test07Live-013-duo-live-card1-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.5% | red 0.42% | mean luma 240 | ink box 0,37 to 440,661 pt
+--- duo-test07Live-014-duo-live-card1-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.5% | red 0.42% | mean luma 240 | ink box 0,37 to 440,661 pt
+--- duo-test07Live-015-duo-live-card1-04-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.5% | red 0.42% | mean luma 240 | ink box 0,37 to 440,661 pt
+--- duo-test07Live-016-duo-live-card2-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 15.1% | red 0.10% | mean luma 243 | ink box 13,37 to 440,661 pt
+--- duo-test07Live-017-duo-live-card2-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 16.0% | red 0.45% | mean luma 229 | ink box 0,37 to 440,656 pt
+--- duo-test07Live-018-duo-live-card2-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 16.0% | red 0.45% | mean luma 229 | ink box 0,37 to 440,656 pt
+--- duo-test07Live-019-duo-live-card2-04-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 16.0% | red 0.45% | mean luma 229 | ink box 0,37 to 440,656 pt
+--- duo-test07Live-020-duo-live-home-end-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 15.4% | red 0.11% | mean luma 230 | ink box 0,37 to 440,653 pt
+--- duo-test07Live-021-duo-live-latest-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.9% | red 0.11% | mean luma 244 | ink box 0,45 to 440,677 pt
+--- duo-test07Live-022-duo-live-reader-Folding_-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 3.3% | red 0.00% | mean luma 250 | ink box 0,45 to 440,677 pt
+--- duo-test07Live-023-duo-live-reader-Folding_-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 1.8% | red 0.00% | mean luma 251 | ink box 19,88 to 440,472 pt
+--- duo-test07Live-024-duo-live-reader-Folding_-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 1.8% | red 0.00% | mean luma 251 | ink box 19,88 to 440,531 pt
+--- duo-test07Live-025-duo-live-reader-Folding_-04-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.6% | red 0.00% | mean luma 238 | ink box 19,48 to 440,661 pt
+--- duo-test07Live-026-duo-live-reader-Folding_-05-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.00% | mean luma 238 | ink box 19,48 to 440,661 pt
+--- duo-test07Live-027-duo-live-reader-Folding_-06-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.4% | red 0.00% | mean luma 238 | ink box 19,48 to 440,661 pt
+--- duo-test07Live-028-duo-live-reader-Folding_-07-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.7% | red 0.00% | mean luma 238 | ink box 19,48 to 440,661 pt
+--- duo-test07Live-029-duo-live-reader-Folding_-08-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.6% | red 0.00% | mean luma 238 | ink box 19,48 to 440,661 pt
+--- duo-test07Live-030-duo-live-reader-later-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.5% | red 0.00% | mean luma 238 | ink box 19,48 to 440,661 pt
+--- duo-test07Live-031-duo-live-reader-scrolled-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 6.6% | red 0.00% | mean luma 245 | ink box 19,27 to 440,677 pt
+--- duo-test07Live-032-duo-live-reader-How_Atte-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.7% | red 0.00% | mean luma 241 | ink box 16,61 to 440,421 pt
+--- duo-test07Live-033-duo-live-reader-How_Atte-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.7% | red 0.00% | mean luma 241 | ink box 16,61 to 440,421 pt
+--- duo-test07Live-034-duo-live-reader-How_Atte-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.0% | red 0.00% | mean luma 238 | ink box 16,61 to 440,667 pt
+--- duo-test07Live-035-duo-live-reader-How_Atte-04-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.0% | red 0.00% | mean luma 238 | ink box 16,61 to 440,667 pt
+--- duo-test07Live-036-duo-live-reader-How_Atte-05-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.0% | red 0.00% | mean luma 238 | ink box 16,61 to 440,667 pt
+--- duo-test07Live-037-duo-live-reader-How_Atte-06-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.0% | red 0.00% | mean luma 238 | ink box 16,61 to 440,667 pt
+--- duo-test07Live-038-duo-live-reader-How_Atte-07-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.0% | red 0.00% | mean luma 238 | ink box 16,61 to 440,667 pt
+--- duo-test07Live-039-duo-live-reader-How_Atte-08-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.0% | red 0.00% | mean luma 238 | ink box 16,61 to 440,667 pt
+--- duo-test07Live-040-duo-live-reader-later-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 11.0% | red 0.00% | mean luma 238 | ink box 16,61 to 440,667 pt
+--- duo-test07Live-041-duo-live-reader-scrolled-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.6% | red 0.07% | mean luma 247 | ink box 16,27 to 440,677 pt
+--- duo-test07Live-042-duo-live-gallery-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 44.1% | red 0.12% | mean luma 169 | ink box 0,45 to 440,677 pt
+--- duo-test07Live-043-duo-live-viewer-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 42.8% | red 0.12% | mean luma 187 | ink box 0,45 to 440,664 pt
+--- duo-test07Live-044-duo-live-viewer-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 31.9% | red 0.02% | mean luma 180 | ink box 13,21 to 437,621 pt
+--- duo-test07Live-045-duo-live-viewer-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 31.9% | red 0.02% | mean luma 180 | ink box 13,21 to 437,621 pt
+--- duo-test07Live-046-duo-live-viewer-next-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 43.2% | red 6.62% | mean luma 173 | ink box 19,21 to 437,621 pt
+--- duo-test07Live-047-duo-live-experiments-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.8% | red 0.10% | mean luma 248 | ink box 0,45 to 440,672 pt
+--- duo-test07Live-048-duo-live-experiment-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 0.7% | red 0.00% | mean luma 253 | ink box 37,43 to 437,669 pt
+--- duo-test07Live-049-duo-live-experiment-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.4% | red 0.03% | mean luma 247 | ink box 21,43 to 437,640 pt
+--- duo-test07Live-050-duo-live-experiment-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.7% | red 0.02% | mean luma 247 | ink box 21,43 to 437,635 pt
+--- duo-test07Live-051-duo-live-experiment-04-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.7% | red 0.02% | mean luma 247 | ink box 21,43 to 437,635 pt
+--- duo-test07Live-052-duo-live-experiment-05-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.7% | red 0.02% | mean luma 247 | ink box 21,43 to 437,635 pt
+--- duo-test07Live-053-duo-live-experiment-06-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.7% | red 0.02% | mean luma 247 | ink box 21,43 to 437,635 pt
+--- duo-test07Live-054-duo-live-experiment-later-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 4.7% | red 0.02% | mean luma 247 | ink box 21,43 to 437,635 pt
+--- duo-test07Live-055-duo-live-search-focused-empty-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 23.0% | red 0.00% | mean luma 243 | ink box 0,0 to 464,677 pt
+--- duo-test07Live-056-duo-live-search-typed-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 24.8% | red 0.00% | mean luma 239 | ink box 0,0 to 464,677 pt
+--- duo-test07Live-057-duo-live-search-results-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.1% | red 0.00% | mean luma 244 | ink box 0,0 to 464,677 pt
+--- duo-test07Live-058-duo-live-search-results-dragged-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 10.5% | red 0.00% | mean luma 242 | ink box 0,0 to 464,677 pt
+--- duo-test07Live-059-duo-live-landing-0.2s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 3.5% | red 0.00% | mean luma 249 | ink box 0,45 to 440,677 pt
+--- duo-test07Live-060-duo-live-landing-0.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.5% | red 0.00% | mean luma 246 | ink box 35,48 to 440,384 pt
+--- duo-test07Live-061-duo-live-landing-0.9s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 7.6% | red 0.00% | mean luma 246 | ink box 35,48 to 440,395 pt
+--- duo-test07Live-062-duo-live-landing-1.5s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 237 | ink box 16,48 to 440,677 pt
+--- duo-test07Live-063-duo-live-landing-3.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 237 | ink box 16,48 to 440,677 pt
+--- duo-test07Live-064-duo-live-landing-6.0s-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 237 | ink box 16,48 to 440,677 pt
+--- duo-test07Live-065-duo-live-landing-after-back-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.1% | red 0.00% | mean luma 243 | ink box 0,0 to 464,677 pt
+--- duo-test07Live-066-duo-live-search-long-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 9.9% | red 0.00% | mean luma 242 | ink box 0,0 to 464,677 pt
+--- duo-test07Live-067-duo-live-settings-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 247 | ink box 0,0 to 464,677 pt
+--- duo-test07Live-068-duo-live-settings-down-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 8.0% | red 0.00% | mean luma 247 | ink box 0,0 to 464,677 pt
+--- duo-test07Live-069-duo-live-home-again-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 16.0% | red 0.45% | mean luma 229 | ink box 0,37 to 440,656 pt
+--- duo-test07Live-070-duo-live-relaunch-01-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 16.0% | red 0.45% | mean luma 229 | ink box 0,37 to 440,656 pt
+--- duo-test07Live-071-duo-live-relaunch-02-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 16.0% | red 0.45% | mean luma 229 | ink box 0,37 to 440,656 pt
+--- duo-test07Live-072-duo-live-relaunch-03-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 16.0% | red 0.45% | mean luma 229 | ink box 0,37 to 440,656 pt
+--- duo-test07Live-073-duo-live-relaunch-04-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 15.9% | red 0.45% | mean luma 230 | ink box 0,37 to 440,656 pt

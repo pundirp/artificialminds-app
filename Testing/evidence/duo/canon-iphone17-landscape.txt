@@ -1,0 +1,163 @@
+# NEW-canon / NT-canon on the iPhone 17 (the device was left turned to landscape by the time limit of the test before)
+# Run 49491921080, job 152360422738, main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- iphone-test03Canon-001-ip-1-card.txt
+card: Open details for Exhalation: Stories (78.0, 88.0, 718.0, 357.0)
+--- iphone-test03Canon-004-ip-1-open-modal.txt
+modal open: true
+web Close: (741.0, 72.0, 37.0, 38.0) hittable true
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: Exhalation: Stories (371.0, 114.0, 222.0, 38.0)
+The Historian: (386.0, 2076.0, 75.0, 47.0)
+The Builder: (520.0, 2076.0, 57.0, 47.0)
+The Sage: (653.0, 2076.0, 71.0, 26.0)
+images: Cover of Exhalation: Stories|117,89,219x324
+reader: app in 2372 ms / [72227 ms] served elder-builder-240.webp 29888 bytes from app in 2372 ms / [72227 ms] served elder-builder-360.webp 58698 bytes from app in 2372 ms / [72227 ms] served elder-sage-240.webp 23824 bytes from app in 2372 ms / [72227 ms] served elder-sage-360.webp 46970 bytes from app in 2372 ms
+--- iphone-test03Canon-009-ip-1-verdicts-modal.txt
+modal open: true
+web Close: (741.0, 72.0, 37.0, 38.0) hittable true
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: Exhalation: Stories (371.0, -1907.0, 222.0, 38.0)
+The Historian: (386.0, 55.0, 75.0, 47.0)
+The Builder: (520.0, 55.0, 57.0, 47.0)
+The Sage: (653.0, 55.0, 71.0, 26.0)
+images: Cover of Exhalation: Stories|117,-1932,219x324
+reader: app in 2372 ms / [72227 ms] served elder-builder-240.webp 29888 bytes from app in 2372 ms / [72227 ms] served elder-builder-360.webp 58698 bytes from app in 2372 ms / [72227 ms] served elder-sage-240.webp 23824 bytes from app in 2372 ms / [72227 ms] served elder-sage-360.webp 46970 bytes from app in 2372 ms
+--- iphone-test03Canon-010-ip-1-close-frame.txt
+(741.0, 73.3861083984375, 37.0, 38.0379638671875) hittable true; app bar back (45.0, 28.0, 30.0, 36.0)
+--- iphone-test03Canon-011-ip-1-after-close-modal.txt
+modal open: false
+web Close: none
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: -
+The Historian: (93.0, 18615.0, 110.0, 26.0)
+The Builder: (337.0, 18615.0, 93.0, 26.0)
+The Sage: (581.0, 18615.0, 72.0, 26.0)
+images: A woman reads in an armchair beside a fl|78,-594,718x254 ; A grey-haired boy peers over round spect|86,18446,214x162 ; A grey-haired girl with a pencil behind |330,18446,214x162 ; A grey-haired boy holds a clipboard and |574,18446,214x162
+reader:  bars down side=yes size=750x304 / [119190 ms] bridge bars / [119190 ms] bars down side=yes size=750x304 / [119307 ms] bridge bars / [119308 ms] bars down side=yes size=750x304 / [125598 ms] bridge bars / [125599 ms] bars up side=yes size=750x304 / [126040 ms] bridge bars / [126040 ms] bars up side=yes size=750x304
+--- iphone-test03Canon-011-ip-1-after-close-where.txt
+bar-title: latest
+Back: true
+Close: false
+viewer-close: false
+Done: false
+Contents: true
+Share: true
+More: true
+tab Home: shown
+tab Latest: selected
+tab Gallery: shown
+tab Experiments: shown
+search field: -
+continue: -
+reader-trace: 87 ms] served 3b08ade4d932a976.jpg 10508 bytes from app in 15 ms / [119009 ms] bridge bars / [119009 ms] bars down side=yes size=750x304 / [119190 ms] bridge bars / [119190 ms] bars down side=yes size=750x304 / [119307 ms] bridge bars / [119308 ms] bars down side=yes size=750x304 / [125598 ms] bridge bars / [125599 ms] bars up side=yes size=750x304 / [126040 ms] bridge bars / [126040 ms] bars up side=yes size=750x304
+app-trace: 87 ms] served 3b08ade4d932a976.jpg 10508 bytes from app in 15 ms / [119009 ms] bridge bars / [119009 ms] bars down side=yes size=750x304 / [119190 ms] bridge bars / [119190 ms] bars down side=yes size=750x304 / [119307 ms] bridge bars / [119308 ms] bars down side=yes size=750x304 / [125598 ms] bridge bars / [125599 ms] bars up side=yes size=750x304 / [126040 ms] bridge bars / [126040 ms] bars up side=yes size=750x304
+state: 4 safari: 1
+--- iphone-test03Canon-011-ip-2-card.txt
+card: Open details for Exhalation: Stories (78.0, 67.0, 718.0, 357.0)
+--- iphone-test03Canon-014-ip-2-open-modal.txt
+modal open: true
+web Close: (741.0, 72.0, 37.0, 38.0) hittable true
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: Exhalation: Stories (371.0, -1907.0, 222.0, 38.0)
+The Historian: (386.0, 55.0, 75.0, 47.0)
+The Builder: (520.0, 55.0, 57.0, 47.0)
+The Sage: (653.0, 55.0, 71.0, 26.0)
+images: Cover of Exhalation: Stories|117,-1932,219x324
+reader:  ms] bars down side=yes size=750x304 / [125598 ms] bridge bars / [125599 ms] bars up side=yes size=750x304 / [126040 ms] bridge bars / [126040 ms] bars up side=yes size=750x304 / [152747 ms] bridge bars / [152751 ms] bars up side=yes size=750x304 / [152752 ms] bridge bars / [152752 ms] bars up side=yes size=750x304
+--- iphone-test03Canon-015-ip-2-place.txt
+card frame before (78.0, 67.0, 718.0, 357.0) after (78.0, 67.0, 718.0, 357.0); modal open false
+--- iphone-test03Canon-015-ip-3-card.txt
+card: Open details for Exhalation: Stories (78.0, 67.0, 718.0, 357.0)
+--- iphone-test03Canon-018-ip-3-open-modal.txt
+modal open: true
+web Close: (741.0, 72.0, 37.0, 38.0) hittable true
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: Exhalation: Stories (371.0, -1907.0, 222.0, 38.0)
+The Historian: (386.0, 55.0, 75.0, 47.0)
+The Builder: (520.0, 55.0, 57.0, 47.0)
+The Sage: (653.0, 55.0, 71.0, 26.0)
+images: Cover of Exhalation: Stories|117,-1932,219x324
+reader: yes size=750x304 / [177116 ms] served elder-historian-240.webp 29642 bytes from app in 131 ms / [177119 ms] served elder-builder-240.webp 29888 bytes from app in 134 ms / [177120 ms] served elder-sage-240.webp 23824 bytes from app in 134 ms / [177124 ms] bridge bars / [177125 ms] bars up side=yes size=750x304
+--- iphone-test03Canon-019-ip-3-after-escape-modal.txt
+modal open: true
+web Close: (741.0, 72.0, 37.0, 38.0) hittable true
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: Exhalation: Stories (371.0, -1907.0, 222.0, 38.0)
+The Historian: (386.0, 55.0, 75.0, 47.0)
+The Builder: (520.0, 55.0, 57.0, 47.0)
+The Sage: (653.0, 55.0, 71.0, 26.0)
+images: Cover of Exhalation: Stories|117,-1932,219x324
+reader: yes size=750x304 / [177116 ms] served elder-historian-240.webp 29642 bytes from app in 131 ms / [177119 ms] served elder-builder-240.webp 29888 bytes from app in 134 ms / [177120 ms] served elder-sage-240.webp 23824 bytes from app in 134 ms / [177124 ms] bridge bars / [177125 ms] bars up side=yes size=750x304
+--- iphone-test03Canon-019-ip-4-card.txt
+card: Open details for Exhalation: Stories (78.0, 67.0, 718.0, 357.0)
+--- iphone-test03Canon-022-ip-4-open-modal.txt
+modal open: true
+web Close: (741.0, 72.0, 37.0, 38.0) hittable true
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: Exhalation: Stories (371.0, -1907.0, 222.0, 38.0)
+The Historian: (386.0, 55.0, 75.0, 47.0)
+The Builder: (520.0, 55.0, 57.0, 47.0)
+The Sage: (653.0, 55.0, 71.0, 26.0)
+images: Cover of Exhalation: Stories|117,-1932,219x324
+reader: .webp 23824 bytes from app in 134 ms / [177124 ms] bridge bars / [177125 ms] bars up side=yes size=750x304 / [205876 ms] bridge bars / [205877 ms] bars up side=yes size=750x304 / [215412 ms] bridge bars / [215412 ms] bars up side=yes size=750x304 / [215574 ms] bridge bars / [215575 ms] bars up side=yes size=750x304
+--- iphone-test03Canon-023-ip-4-after-tap-outside-modal.txt
+modal open: true
+web Close: (741.0, 72.0, 37.0, 38.0) hittable true
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: Exhalation: Stories (371.0, -1907.0, 222.0, 38.0)
+The Historian: (93.0, 18615.0, 110.0, 26.0)
+The Builder: (337.0, 18615.0, 93.0, 26.0)
+The Sage: (581.0, 18615.0, 72.0, 26.0)
+images: A woman reads in an armchair beside a fl|78,-594,718x254 ; A grey-haired boy peers over round spect|86,18446,214x162 ; A grey-haired girl with a pencil behind |330,18446,214x162 ; A grey-haired boy holds a clipboard and |574,18446,214x162 ; Cover of Exhalation: Stories|117,-1932,219x324
+reader: 25 ms] bars up side=yes size=750x304 / [205876 ms] bridge bars / [205877 ms] bars up side=yes size=750x304 / [215412 ms] bridge bars / [215412 ms] bars up side=yes size=750x304 / [215574 ms] bridge bars / [215575 ms] bars up side=yes size=750x304 / [229157 ms] bridge bars / [229162 ms] bars up side=yes size=750x304
+--- iphone-test03Canon-023-ip-5-card.txt
+card: Open details for Exhalation: Stories (78.0, 67.0, 718.0, 357.0)
+--- iphone-test03Canon-026-ip-5-open-modal.txt
+modal open: true
+web Close: (741.0, 72.0, 37.0, 38.0) hittable true
+app Back: (45.0, 28.0, 30.0, 36.0) hittable true
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: Exhalation: Stories (371.0, -1907.0, 222.0, 38.0)
+The Historian: (386.0, 55.0, 75.0, 47.0)
+The Builder: (520.0, 55.0, 57.0, 47.0)
+The Sage: (653.0, 55.0, 71.0, 26.0)
+images: Cover of Exhalation: Stories|117,-1932,219x324
+reader: yes size=750x304 / [248173 ms] served elder-historian-240.webp 29642 bytes from app in 112 ms / [248177 ms] served elder-builder-240.webp 29888 bytes from app in 116 ms / [248179 ms] served elder-sage-240.webp 23824 bytes from app in 118 ms / [248182 ms] bridge bars / [248182 ms] bars up side=yes size=750x304
+--- iphone-test03Canon-027-ip-5-after-edge-swipe-modal.txt
+modal open: false
+web Close: none
+app Back: none
+bar-title: latest (407.6666666666667, 35.666666666666686, 58.66666666666663, 20.66666666666663)
+title text: -
+The Historian: -
+The Builder: -
+The Sage: -
+images: 
+reader: -
+--- iphone-test03Canon-027-ip-5-after-edge-swipe-where.txt
+bar-title: latest
+Back: false
+Close: false
+viewer-close: false
+Done: false
+Contents: false
+Share: false
+More: false
+tab Home: shown
+tab Latest: selected
+tab Gallery: shown
+tab Experiments: shown
+search field: -
+continue: -
+reader-trace: -
+app-trace: dge bars / [238856 ms] bars up side=yes size=750x304 / [247996 ms] bridge bars / [247999 ms] bars up side=yes size=750x304 / [248173 ms] served elder-historian-240.webp 29642 bytes from app in 112 ms / [248177 ms] served elder-builder-240.webp 29888 bytes from app in 116 ms / [248179 ms] served elder-sage-240.webp 23824 bytes from app in 118 ms / [248182 ms] bridge bars / [248182 ms] bars up side=yes size=750x304
+state: 4 safari: 1

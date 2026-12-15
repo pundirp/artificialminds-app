@@ -1,0 +1,198 @@
+# H5-C13: Safari turned on the Duo cover; the app, the system tab view and the home screen turned on the iPhone 17
+# Run 49491921080, job 152360423299 (Duo) and 152360422738 (iPhone 17), main 94e6b42. Notes and measurements printed by the tests into the job log (screenshots could not be fetched).
+
+--- duo-test11Safari-001-safari-p-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 17.7% | red 0.00% | mean luma 231 | ink box 21,53 to 440,677 pt
+(measured in 0.01 s)
+--- duo-test11Safari-001-safari-p.txt
+asked 1, device now 1
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 223.0, 317.0)
+state 4
+
+--- duo-test11Safari-002-safari-l-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 17.7% | red 0.00% | mean luma 231 | ink box 21,53 to 440,677 pt
+(measured in 0.02 s)
+--- duo-test11Safari-002-safari-l.txt
+asked 3, device now 3
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 223.0, 317.0)
+state 4
+cmd: orient
+    Power state: On
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 0
+    Class: Display
+    Power state: On
+    Display class: 1
+    Class: Display
+    Power state: On
+    Display class: 0
+    Class: DisplayAdapter
+    Power state: On
+        Device Name: primary
+        Pixel Size: {1398, 2034}
+        UI Orientation: Portrait
+        Device Name: external-0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: primary-1
+        Pixel Size: {2007, 2853}
+        UI Orientation: Portrait
+        Device Name: wireless0
+        Pixel Size: {720, 480}
+        UI Orientation: Ambiguous
+        Device Name: resizable
+        Pixel Size: {7680, 4320}
+        UI Orientation: Ambiguous
+--- duo-test11Safari-003-safari-r-look.txt
+region 0,0 466x678 pt | paper rgb(252,252,252) | ink 17.7% | red 0.00% | mean luma 231 | ink box 21,53 to 440,677 pt
+(measured in 0.01 s)
+--- duo-test11Safari-003-safari-r.txt
+asked 4, device now 4
+screen image (466.0, 678.0) scale 3.0
+window (0.0, 0.0, 466.0, 678.0)
+tab bar -
+status bar (0.0, 0.0, 223.0, 317.0)
+state 4
+
+--- duo-test11Safari-000-safari-start-controls.txt
+button|start-page|Start Page|16,-64,87x44
+button|bookmarks|Bookmarks|103,-64,88x44
+button|reading-list|Reading List|191,-64,87x44
+button|history|History|278,-64,88x44
+text||Start Page|159,54,83x20
+text||Customize your wallpaper and sections that appear when creating new tabs.|40,228,322x38
+button|onboardingButton-CustomizeStartPage|Customize Start Page|40,278,322x34
+text||Customize Start Page|114,285,172x20
+button||close|343,50,23x23
+text||Recently Viewed|20,362,152x24
+text||Include topics from other devices|48,406,305x24
+button||Not Now|105,532,90x34
+text||Not Now|117,539,66x20
+button||Turn On|206,532,90x34
+text||Turn On|220,539,61x20
+text||Privacy Report|20,607,134x24
+text||0 blocked trackers|40,661,21x38
+text|TrackersPreventedCount?TrackingPreventionDataExists=false|In the last seven days, Safari has prevented 0 trackers from profiling you.|81,661,281x38
+button|BackButton|Back|394,174,48x48
+button|SidebarButton|bookmark|394,234,48x48
+button|NewTabButton|add|394,542,48x48
+button|TabOverviewButton|Tabs|394,596,48x48
+textfield|TabBarItemTitle|Address|98,610,185x20
+button|VoiceSearchButton|Voice Search|327,609,17x21
+--- iphone-test01Turning-001-app-home-p.txt
+asked 1, device now 1
+screen image (402.0, 874.0) scale 3.0
+window (0.0, 0.0, 402.0, 874.0)
+tab bar (0.0, 791.0, 402.0, 83.0)
+status bar (0.0, 0.0, 402.0, 54.0)
+state 4
+
+--- iphone-test01Turning-002-app-home-l.txt
+asked 3, device now 3
+screen image (874.0, 402.0) scale 3.0
+window (0.0, 0.0, 874.0, 402.0)
+tab bar (0.0, 338.0, 874.0, 64.0)
+status bar -
+state 4
+
+--- iphone-test01Turning-003-app-home-r.txt
+asked 4, device now 4
+screen image (874.0, 402.0) scale 3.0
+window (0.0, 0.0, 874.0, 402.0)
+tab bar (0.0, 338.0, 874.0, 64.0)
+status bar -
+state 4
+
+--- iphone-test01Turning-004-app-reader-p.txt
+asked 1, device now 1
+screen image (402.0, 874.0) scale 3.0
+window (0.0, 0.0, 402.0, 874.0)
+tab bar (0.0, 791.0, 402.0, 83.0)
+status bar (0.0, 0.0, 402.0, 54.0)
+state 4
+
+--- iphone-test01Turning-005-app-reader-l.txt
+asked 3, device now 3
+screen image (874.0, 402.0) scale 3.0
+window (0.0, 0.0, 874.0, 402.0)
+tab bar (0.0, 338.0, 874.0, 64.0)
+status bar -
+state 4
+
+--- iphone-test01Turning-006-app-reader-r.txt
+asked 4, device now 4
+screen image (874.0, 402.0) scale 3.0
+window (0.0, 0.0, 874.0, 402.0)
+tab bar (0.0, 338.0, 874.0, 64.0)
+status bar -
+state 4
+
+--- iphone-test01Turning-007-plaintabs-p.txt
+asked 1, device now 1
+screen image (402.0, 874.0) scale 3.0
+window (0.0, 0.0, 402.0, 874.0)
+tab bar (0.0, 791.0, 402.0, 83.0)
+status bar (0.0, 0.0, 402.0, 54.0)
+state 4
+
+--- iphone-test01Turning-008-plaintabs-l.txt
+asked 3, device now 3
+screen image (874.0, 402.0) scale 3.0
+window (0.0, 0.0, 874.0, 402.0)
+tab bar (0.0, 338.0, 874.0, 64.0)
+status bar -
+state 4
+
+--- iphone-test01Turning-009-plaintabs-r.txt
+asked 4, device now 4
+screen image (874.0, 402.0) scale 3.0
+window (0.0, 0.0, 874.0, 402.0)
+tab bar (0.0, 338.0, 874.0, 64.0)
+status bar -
+state 4
+
+--- iphone-test01Turning-010-springboard-p.txt
+asked 1, device now 1
+screen image (402.0, 874.0) scale 3.0
+window (0.0, 0.0, 402.0, 874.0)
+tab bar -
+status bar (0.0, 0.0, 402.0, 54.0)
+state 4
+
+--- iphone-test01Turning-011-springboard-l.txt
+asked 3, device now 3
+screen image (402.0, 874.0) scale 3.0
+window (0.0, 0.0, 402.0, 874.0)
+tab bar -
+status bar (0.0, 0.0, 402.0, 54.0)
+state 4
+
+--- iphone-test01Turning-012-springboard-r.txt
+asked 4, device now 4
+screen image (402.0, 874.0) scale 3.0
+window (0.0, 0.0, 402.0, 874.0)
+tab bar -
+status bar (0.0, 0.0, 402.0, 54.0)
+state 4
+
+--- iphone-test01Turning-013-safari-p.txt
+asked 1, device now 1
+screen image (402.0, 874.0) scale 3.0
+window (0.0, 0.0, 402.0, 874.0)
+tab bar -
+status bar (0.0, 0.0, 402.0, 54.0)
+state 4
+
