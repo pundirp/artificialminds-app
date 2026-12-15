@@ -1,0 +1,1899 @@
+{
+ "canon": [],
+ "canonWeb": [],
+ "fig9": [],
+ "expnav": [
+  {
+   "page": "mirror-search",
+   "dev": "p320",
+   "ox": "auto",
+   "sw": 0,
+   "cw": 0,
+   "scrollsSideways": false,
+   "maxScroll": 0,
+   "here": {
+    "x": 0,
+    "right": 0,
+    "visible": true,
+    "txt": "1 The Mirror SearchYou are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror SearchYou are here",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "SPAN"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "4/6",
+   "docSW": 320,
+   "vw": 320,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "mirror-search",
+   "dev": "p390",
+   "ox": "auto",
+   "sw": 0,
+   "cw": 0,
+   "scrollsSideways": false,
+   "maxScroll": 0,
+   "here": {
+    "x": 0,
+    "right": 0,
+    "visible": true,
+    "txt": "1 The Mirror SearchYou are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror SearchYou are here",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "SPAN"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "4/6",
+   "docSW": 390,
+   "vw": 390,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "mirror-search",
+   "dev": "c820",
+   "ox": "auto",
+   "sw": 0,
+   "cw": 0,
+   "scrollsSideways": false,
+   "maxScroll": 0,
+   "here": {
+    "x": 0,
+    "right": 0,
+    "visible": true,
+    "txt": "1 The Mirror SearchYou are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror SearchYou are here",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "SPAN"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "5/6",
+   "docSW": 574,
+   "vw": 574,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "mirror-search",
+   "dev": "i1024",
+   "ox": "visible",
+   "sw": 0,
+   "cw": 0,
+   "scrollsSideways": false,
+   "maxScroll": 0,
+   "here": {
+    "x": 0,
+    "right": 0,
+    "visible": true,
+    "txt": "1 The Mirror SearchYou are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror SearchYou are here",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "SPAN"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 0,
+     "w": 0,
+     "h": 0,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "6/6",
+   "docSW": 1024,
+   "vw": 1024,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "p320",
+   "ox": "auto",
+   "sw": 683,
+   "cw": 315,
+   "scrollsSideways": true,
+   "maxScroll": 368,
+   "here": {
+    "x": 20,
+    "right": 143,
+    "visible": true,
+    "txt": "2 Human or Machine? You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -111,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine? You are here",
+     "x": 20,
+     "w": 123,
+     "h": 182,
+     "a": "SPAN"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 152,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 283,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 414,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 320,
+   "vw": 320,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "p390",
+   "ox": "auto",
+   "sw": 683,
+   "cw": 385,
+   "scrollsSideways": true,
+   "maxScroll": 298,
+   "here": {
+    "x": 20,
+    "right": 143,
+    "visible": true,
+    "txt": "2 Human or Machine? You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -111,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine? You are here",
+     "x": 20,
+     "w": 123,
+     "h": 182,
+     "a": "SPAN"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 152,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 283,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 414,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 390,
+   "vw": 390,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "c820",
+   "ox": "auto",
+   "sw": 741,
+   "cw": 566,
+   "scrollsSideways": true,
+   "maxScroll": 175,
+   "here": {
+    "x": 22,
+    "right": 155,
+    "visible": true,
+    "txt": "2 Human or Machine? You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -120,
+     "w": 133,
+     "h": 197,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine? You are here",
+     "x": 22,
+     "w": 133,
+     "h": 197,
+     "a": "SPAN"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 165,
+     "w": 133,
+     "h": 197,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 307,
+     "w": 133,
+     "h": 197,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 450,
+     "w": 133,
+     "h": 197,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 574,
+   "vw": 574,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "i1024",
+   "ox": "visible",
+   "sw": 760,
+   "cw": 760,
+   "scrollsSideways": false,
+   "maxScroll": 0,
+   "here": {
+    "x": 184,
+    "right": 329,
+    "visible": true,
+    "txt": "2 Human or Machine? You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": 30,
+     "w": 145,
+     "h": 189,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine? You are here",
+     "x": 184,
+     "w": 145,
+     "h": 189,
+     "a": "SPAN"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 338,
+     "w": 145,
+     "h": 189,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 492,
+     "w": 145,
+     "h": 189,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 645,
+     "w": 145,
+     "h": 189,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "6/6",
+   "docSW": 1024,
+   "vw": 1024,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "p320",
+   "ox": "auto",
+   "sw": 663,
+   "cw": 315,
+   "scrollsSideways": true,
+   "maxScroll": 348,
+   "here": {
+    "x": 20,
+    "right": 139,
+    "visible": true,
+    "txt": "3 The Grammar Trap You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -235,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": -108,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap You are here",
+     "x": 20,
+     "w": 119,
+     "h": 177,
+     "a": "SPAN"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 147,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 275,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 320,
+   "vw": 320,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "p390",
+   "ox": "auto",
+   "sw": 663,
+   "cw": 385,
+   "scrollsSideways": true,
+   "maxScroll": 278,
+   "here": {
+    "x": 20,
+    "right": 139,
+    "visible": true,
+    "txt": "3 The Grammar Trap You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -235,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": -108,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap You are here",
+     "x": 20,
+     "w": 119,
+     "h": 177,
+     "a": "SPAN"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 147,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 275,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 390,
+   "vw": 390,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "c820",
+   "ox": "auto",
+   "sw": 663,
+   "cw": 569,
+   "scrollsSideways": false,
+   "maxScroll": 94,
+   "here": {
+    "x": 181,
+    "right": 300,
+    "visible": true,
+    "txt": "3 The Grammar Trap You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -74,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 53,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap You are here",
+     "x": 181,
+     "w": 119,
+     "h": 177,
+     "a": "SPAN"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 308,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 436,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 574,
+   "vw": 574,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "i1024",
+   "ox": "visible",
+   "sw": 585,
+   "cw": 585,
+   "scrollsSideways": false,
+   "maxScroll": 0,
+   "here": {
+    "x": 457,
+    "right": 567,
+    "visible": true,
+    "txt": "3 The Grammar Trap You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": 219,
+     "w": 110,
+     "h": 180,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 338,
+     "w": 110,
+     "h": 180,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap You are here",
+     "x": 457,
+     "w": 110,
+     "h": 180,
+     "a": "SPAN"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 576,
+     "w": 110,
+     "h": 180,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 694,
+     "w": 110,
+     "h": 180,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 1024,
+   "vw": 1024,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "p320",
+   "ox": "auto",
+   "sw": 663,
+   "cw": 315,
+   "scrollsSideways": false,
+   "maxScroll": 348,
+   "here": {
+    "x": 54,
+    "right": 173,
+    "visible": true,
+    "txt": "4 The Stitched Movie You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -328,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": -201,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": -73,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie You are here",
+     "x": 54,
+     "w": 119,
+     "h": 177,
+     "a": "SPAN"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 182,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 320,
+   "vw": 320,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "p390",
+   "ox": "auto",
+   "sw": 663,
+   "cw": 385,
+   "scrollsSideways": false,
+   "maxScroll": 278,
+   "here": {
+    "x": 124,
+    "right": 243,
+    "visible": true,
+    "txt": "4 The Stitched Movie You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -258,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": -131,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": -3,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie You are here",
+     "x": 124,
+     "w": 119,
+     "h": 177,
+     "a": "SPAN"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 252,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 390,
+   "vw": 390,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "c820",
+   "ox": "auto",
+   "sw": 663,
+   "cw": 569,
+   "scrollsSideways": false,
+   "maxScroll": 94,
+   "here": {
+    "x": 308,
+    "right": 427,
+    "visible": true,
+    "txt": "4 The Stitched Movie You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -74,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 53,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 181,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie You are here",
+     "x": 308,
+     "w": 119,
+     "h": 177,
+     "a": "SPAN"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 436,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 574,
+   "vw": 574,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "i1024",
+   "ox": "visible",
+   "sw": 585,
+   "cw": 585,
+   "scrollsSideways": false,
+   "maxScroll": 0,
+   "here": {
+    "x": 576,
+    "right": 686,
+    "visible": true,
+    "txt": "4 The Stitched Movie You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": 219,
+     "w": 110,
+     "h": 214,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 338,
+     "w": 110,
+     "h": 214,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 457,
+     "w": 110,
+     "h": 214,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie You are here",
+     "x": 576,
+     "w": 110,
+     "h": 214,
+     "a": "SPAN"
+    },
+    {
+     "t": "5 Where the Light Begins",
+     "x": 694,
+     "w": 110,
+     "h": 214,
+     "a": "A"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 1024,
+   "vw": 1024,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "p320",
+   "ox": "auto",
+   "sw": 663,
+   "cw": 315,
+   "scrollsSideways": false,
+   "maxScroll": 348,
+   "here": {
+    "x": 182,
+    "right": 301,
+    "visible": true,
+    "txt": "5 Where the Light Begins You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -328,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": -201,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": -73,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 54,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins You are here",
+     "x": 182,
+     "w": 119,
+     "h": 177,
+     "a": "SPAN"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 320,
+   "vw": 320,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "p390",
+   "ox": "auto",
+   "sw": 663,
+   "cw": 385,
+   "scrollsSideways": false,
+   "maxScroll": 278,
+   "here": {
+    "x": 252,
+    "right": 371,
+    "visible": true,
+    "txt": "5 Where the Light Begins You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -258,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": -131,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": -3,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 124,
+     "w": 119,
+     "h": 177,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins You are here",
+     "x": 252,
+     "w": 119,
+     "h": 177,
+     "a": "SPAN"
+    }
+   ],
+   "imgsLoaded": "1/6",
+   "docSW": 390,
+   "vw": 390,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "c820",
+   "ox": "auto",
+   "sw": 683,
+   "cw": 553,
+   "scrollsSideways": false,
+   "maxScroll": 130,
+   "here": {
+    "x": 423,
+    "right": 546,
+    "visible": true,
+    "txt": "5 Where the Light Begins You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": -102,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 29,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 161,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 292,
+     "w": 123,
+     "h": 182,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins You are here",
+     "x": 423,
+     "w": 123,
+     "h": 182,
+     "a": "SPAN"
+    }
+   ],
+   "imgsLoaded": "5/6",
+   "docSW": 574,
+   "vw": 574,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "i1024",
+   "ox": "visible",
+   "sw": 760,
+   "cw": 760,
+   "scrollsSideways": false,
+   "maxScroll": 0,
+   "here": {
+    "x": 687,
+    "right": 833,
+    "visible": true,
+    "txt": "5 Where the Light Begins You are here"
+   },
+   "cards": [
+    {
+     "t": "1 The Mirror Search",
+     "x": 73,
+     "w": 145,
+     "h": 206,
+     "a": "A"
+    },
+    {
+     "t": "2 Human or Machine?",
+     "x": 226,
+     "w": 145,
+     "h": 206,
+     "a": "A"
+    },
+    {
+     "t": "3 The Grammar Trap",
+     "x": 380,
+     "w": 145,
+     "h": 206,
+     "a": "A"
+    },
+    {
+     "t": "4 The Stitched Movie",
+     "x": 534,
+     "w": 145,
+     "h": 206,
+     "a": "A"
+    },
+    {
+     "t": "5 Where the Light Begins You are here",
+     "x": 687,
+     "w": 145,
+     "h": 206,
+     "a": "SPAN"
+    }
+   ],
+   "imgsLoaded": "6/6",
+   "docSW": 1024,
+   "vw": 1024,
+   "title": "The five experiments",
+   "chrome": [],
+   "errors": []
+  }
+ ],
+ "belongs": [
+  {
+   "page": "mirror-search",
+   "dev": "p320",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 38,
+   "top": 382,
+   "next": "P.lede",
+   "gap": 0,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 58,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": 13
+   }
+  },
+  {
+   "page": "mirror-search",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 19,
+   "top": 445,
+   "next": "P.lede",
+   "gap": 0,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 39,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": 13
+   }
+  },
+  {
+   "page": "mirror-search",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.171875px",
+   "h": 51,
+   "top": 486,
+   "next": "P.lede",
+   "gap": 0,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 70,
+   "intended": {
+    "mb": "16.921875px",
+    "gap": 17
+   }
+  },
+  {
+   "page": "mirror-search",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.03125px",
+   "h": 19,
+   "top": 617,
+   "next": "P.lede",
+   "gap": 0,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 40,
+   "intended": {
+    "mb": "12.90625px",
+    "gap": 13
+   }
+  },
+  {
+   "page": "mirror-search",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.546875px",
+   "h": 26,
+   "top": 646,
+   "next": "P.lede",
+   "gap": 0,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 45,
+   "intended": {
+    "mb": "17.421875px",
+    "gap": 17
+   }
+  },
+  {
+   "page": "mirror-search",
+   "dev": "i1024",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.890625px",
+   "h": 21,
+   "top": 733,
+   "next": "P.lede",
+   "gap": 0,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 41,
+   "intended": {
+    "mb": "14.015625px",
+    "gap": 14
+   }
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "p320",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.03125px",
+   "h": 39,
+   "top": 345,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 59,
+   "intended": {
+    "mb": "12.90625px",
+    "gap": null
+   }
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.03125px",
+   "h": 39,
+   "top": 318,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 59,
+   "intended": {
+    "mb": "12.90625px",
+    "gap": null
+   }
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.546875px",
+   "h": 52,
+   "top": 484,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 71,
+   "intended": {
+    "mb": "17.421875px",
+    "gap": null
+   }
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.890625px",
+   "h": 21,
+   "top": 309,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 41,
+   "intended": {
+    "mb": "14.015625px",
+    "gap": null
+   }
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "14.71875px",
+   "h": 57,
+   "top": 426,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 76,
+   "intended": {
+    "mb": "18.921875px",
+    "gap": null
+   }
+  },
+  {
+   "page": "human-or-machine",
+   "dev": "i1024",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.890625px",
+   "h": 21,
+   "top": 323,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 41,
+   "intended": {
+    "mb": "14.015625px",
+    "gap": null
+   }
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "p320",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 38,
+   "top": 271,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 58,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": null
+   }
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 19,
+   "top": 271,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 39,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": null
+   }
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.171875px",
+   "h": 51,
+   "top": 424,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 70,
+   "intended": {
+    "mb": "16.921875px",
+    "gap": null
+   }
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 19,
+   "top": 244,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 39,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": null
+   }
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.171875px",
+   "h": 25,
+   "top": 336,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 45,
+   "intended": {
+    "mb": "16.921875px",
+    "gap": null
+   }
+  },
+  {
+   "page": "grammar-trap",
+   "dev": "i1024",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.890625px",
+   "h": 21,
+   "top": 193,
+   "next": "MAIN.",
+   "gap": 0,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 41,
+   "intended": {
+    "mb": "14.015625px",
+    "gap": 14
+   }
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "p320",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 38,
+   "top": 409,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 59,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": null
+   }
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 38,
+   "top": 345,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 59,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": null
+   }
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.171875px",
+   "h": 51,
+   "top": 559,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 70,
+   "intended": {
+    "mb": "16.921875px",
+    "gap": null
+   }
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 19,
+   "top": 318,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 40,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": null
+   }
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.171875px",
+   "h": 51,
+   "top": 399,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 70,
+   "intended": {
+    "mb": "16.921875px",
+    "gap": null
+   }
+  },
+  {
+   "page": "stitched-movie",
+   "dev": "i1024",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.890625px",
+   "h": 21,
+   "top": 356,
+   "next": null,
+   "gap": null,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 42,
+   "intended": {
+    "mb": "14.015625px",
+    "gap": null
+   }
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "p320",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 38,
+   "top": 485,
+   "next": "DIV.stage",
+   "gap": 68,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 58,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": 81
+   }
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "9.75px",
+   "h": 19,
+   "top": 395,
+   "next": "DIV.stage",
+   "gap": 68,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 39,
+   "intended": {
+    "mb": "12.53125px",
+    "gap": 81
+   }
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "p390",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.171875px",
+   "h": 51,
+   "top": 661,
+   "next": "DIV.stage",
+   "gap": 92,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 70,
+   "intended": {
+    "mb": "16.921875px",
+    "gap": 109
+   }
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.03125px",
+   "h": 19,
+   "top": 367,
+   "next": "DIV.stage",
+   "gap": 70,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 40,
+   "intended": {
+    "mb": "12.90625px",
+    "gap": 83
+   }
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "c820",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "13.546875px",
+   "h": 26,
+   "top": 538,
+   "next": "DIV.stage",
+   "gap": 95,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".choices",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 45,
+   "intended": {
+    "mb": "17.421875px",
+    "gap": 112
+   }
+  },
+  {
+   "page": "where-the-light-begins",
+   "dev": "i1024",
+   "text": "From the essay Can artificial minds feel? Search me.",
+   "mb": "0px",
+   "mt": "10.890625px",
+   "h": 21,
+   "top": 409,
+   "next": "DIV.stage",
+   "gap": 76,
+   "rules": [
+    [
+     ".runhead, nav.topnav, p.backnav",
+     "html, body",
+     ".am-belongs",
+     ".am-belongs a"
+    ]
+   ],
+   "link": 41,
+   "intended": {
+    "mb": "14.015625px",
+    "gap": 90
+   }
+  }
+ ]
+}

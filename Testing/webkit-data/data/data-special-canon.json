@@ -1,0 +1,3729 @@
+{
+ "canon": [
+  {
+   "dev": "p320",
+   "text": "d",
+   "offline": false,
+   "top": 74,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 74,
+    "h": 494,
+    "padTop": "20.4px",
+    "overflowY": "visible",
+    "sh": 503,
+    "ch": 494
+   },
+   "dialog": {
+    "top": 65,
+    "bottom": 577,
+    "left": 20,
+    "right": 300,
+    "h": 511,
+    "sh": 4326,
+    "ch": 509,
+    "sw": 277,
+    "cw": 277,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 251,
+    "y": 78,
+    "w": 36,
+    "h": 36,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 4
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 278,
+     "w": 236,
+     "h": 198,
+     "sw": 234,
+     "cw": 234,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 278,
+     "w": 236,
+     "h": 198,
+     "sw": 234,
+     "cw": 234,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 278,
+     "w": 236,
+     "h": 176,
+     "sw": 234,
+     "cw": 234,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 320,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 46,
+     "bottom": 243,
+     "visible": true
+    },
+    {
+     "top": 257,
+     "bottom": 454,
+     "visible": true
+    },
+    {
+     "top": 468,
+     "bottom": 644,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 78,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 577,
+    "limit": 552,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 4141,
+   "y0": 4141,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 4141,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 4141,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "p320",
+   "text": "xxxl",
+   "offline": false,
+   "top": 74,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 74,
+    "h": 494,
+    "padTop": "27.540001px",
+    "overflowY": "visible",
+    "sh": 503,
+    "ch": 494
+   },
+   "dialog": {
+    "top": 65,
+    "bottom": 577,
+    "left": 28,
+    "right": 292,
+    "h": 511,
+    "sh": 8495,
+    "ch": 509,
+    "sw": 263,
+    "cw": 263,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 227,
+    "y": 82,
+    "w": 48,
+    "h": 48,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 8
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 96,
+      "h": 96,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 264,
+     "w": 208,
+     "h": 307,
+     "sw": 231,
+     "cw": 206,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 96,
+      "h": 96,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 264,
+     "w": 208,
+     "h": 307,
+     "sw": 208,
+     "cw": 206,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 96,
+      "h": 96,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 264,
+     "w": 208,
+     "h": 307,
+     "sw": 206,
+     "cw": 206,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 320,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": -126,
+     "bottom": 180,
+     "visible": true
+    },
+    {
+     "top": 199,
+     "bottom": 505,
+     "visible": true
+    },
+    {
+     "top": 524,
+     "bottom": 830,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 82,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 577,
+    "limit": 552,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 5639,
+   "y0": 5639,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 5639,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 5639,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "p375",
+   "text": "d",
+   "offline": false,
+   "top": 74,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 74,
+    "h": 593,
+    "padTop": "20.4px",
+    "overflowY": "visible",
+    "sh": 597,
+    "ch": 593
+   },
+   "dialog": {
+    "top": 70,
+    "bottom": 671,
+    "left": 20,
+    "right": 355,
+    "h": 600,
+    "sh": 3711,
+    "ch": 598,
+    "sw": 332,
+    "cw": 332,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 306,
+    "y": 83,
+    "w": 36,
+    "h": 36,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 9
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 333,
+     "w": 291,
+     "h": 176,
+     "sw": 289,
+     "cw": 289,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 333,
+     "w": 291,
+     "h": 176,
+     "sw": 289,
+     "cw": 289,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 333,
+     "w": 291,
+     "h": 176,
+     "sw": 289,
+     "cw": 289,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 375,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 106,
+     "bottom": 282,
+     "visible": true
+    },
+    {
+     "top": 296,
+     "bottom": 471,
+     "visible": true
+    },
+    {
+     "top": 485,
+     "bottom": 661,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 83,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 671,
+    "limit": 651,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2933,
+   "y0": 2933,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2933,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2933,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "p375",
+   "text": "xxxl",
+   "offline": false,
+   "top": 74,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 74,
+    "h": 593,
+    "padTop": "27.540001px",
+    "overflowY": "visible",
+    "sh": 597,
+    "ch": 593
+   },
+   "dialog": {
+    "top": 70,
+    "bottom": 671,
+    "left": 28,
+    "right": 347,
+    "h": 600,
+    "sh": 6840,
+    "ch": 598,
+    "sw": 318,
+    "cw": 318,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 282,
+    "y": 87,
+    "w": 48,
+    "h": 48,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 13
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 96,
+      "h": 96,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 319,
+     "w": 263,
+     "h": 277,
+     "sw": 261,
+     "cw": 261,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 104,
+      "h": 104,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 319,
+     "w": 263,
+     "h": 285,
+     "sw": 261,
+     "cw": 261,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 115,
+      "h": 115,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 319,
+     "w": 263,
+     "h": 266,
+     "sw": 261,
+     "cw": 261,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 375,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": -30,
+     "bottom": 247,
+     "visible": true
+    },
+    {
+     "top": 265,
+     "bottom": 550,
+     "visible": true
+    },
+    {
+     "top": 569,
+     "bottom": 835,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 87,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 671,
+    "limit": 651,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 5002,
+   "y0": 5002,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 5002,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 5002,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "p390",
+   "text": "d",
+   "offline": false,
+   "top": 101,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 101,
+    "h": 743,
+    "padTop": "20.4px",
+    "overflowY": "visible",
+    "sh": 751,
+    "ch": 743
+   },
+   "dialog": {
+    "top": 93,
+    "bottom": 852,
+    "left": 20,
+    "right": 370,
+    "h": 760,
+    "sh": 3545,
+    "ch": 758,
+    "sw": 347,
+    "cw": 347,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 321,
+    "y": 106,
+    "w": 36,
+    "h": 36,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 5
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 348,
+     "w": 306,
+     "h": 176,
+     "sw": 304,
+     "cw": 304,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 348,
+     "w": 306,
+     "h": 176,
+     "sw": 304,
+     "cw": 304,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 348,
+     "w": 306,
+     "h": 176,
+     "sw": 304,
+     "cw": 304,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 390,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 274,
+     "bottom": 449,
+     "visible": true
+    },
+    {
+     "top": 463,
+     "bottom": 639,
+     "visible": true
+    },
+    {
+     "top": 652,
+     "bottom": 828,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 106,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 852,
+    "limit": 794,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2741,
+   "y0": 2741,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2741,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2741,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "p390",
+   "text": "xxxl",
+   "offline": false,
+   "top": 101,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 101,
+    "h": 743,
+    "padTop": "27.540001px",
+    "overflowY": "visible",
+    "sh": 751,
+    "ch": 743
+   },
+   "dialog": {
+    "top": 93,
+    "bottom": 852,
+    "left": 28,
+    "right": 362,
+    "h": 760,
+    "sh": 6410,
+    "ch": 758,
+    "sw": 333,
+    "cw": 333,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 297,
+    "y": 110,
+    "w": 48,
+    "h": 48,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 9
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 102,
+      "h": 102,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 334,
+     "w": 278,
+     "h": 283,
+     "sw": 276,
+     "cw": 276,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 111,
+      "h": 111,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 334,
+     "w": 278,
+     "h": 262,
+     "sw": 276,
+     "cw": 276,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 115,
+      "h": 115,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 334,
+     "w": 278,
+     "h": 266,
+     "sw": 276,
+     "cw": 276,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 390,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "place",
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 81,
+     "bottom": 364,
+     "visible": true
+    },
+    {
+     "top": 382,
+     "bottom": 644,
+     "visible": true
+    },
+    {
+     "top": 663,
+     "bottom": 929,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 110,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 852,
+    "limit": 794,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 5582,
+   "y0": 5582,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 5582,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 5582,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "p430",
+   "text": "d",
+   "offline": false,
+   "top": 113,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 113,
+    "h": 819,
+    "padTop": "20.4px",
+    "overflowY": "visible",
+    "sh": 829,
+    "ch": 819
+   },
+   "dialog": {
+    "top": 103,
+    "bottom": 942,
+    "left": 20,
+    "right": 410,
+    "h": 839,
+    "sh": 3277,
+    "ch": 837,
+    "sw": 387,
+    "cw": 387,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 361,
+    "y": 116,
+    "w": 36,
+    "h": 36,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 3
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 388,
+     "w": 346,
+     "h": 176,
+     "sw": 344,
+     "cw": 344,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 388,
+     "w": 346,
+     "h": 176,
+     "sw": 344,
+     "cw": 344,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 388,
+     "w": 346,
+     "h": 176,
+     "sw": 344,
+     "cw": 344,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 430,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 363,
+     "bottom": 539,
+     "visible": true
+    },
+    {
+     "top": 553,
+     "bottom": 728,
+     "visible": true
+    },
+    {
+     "top": 742,
+     "bottom": 918,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 116,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 942,
+    "limit": 882,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2489,
+   "y0": 2489,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2489,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2489,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "p430",
+   "text": "xxxl",
+   "offline": false,
+   "top": 113,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 113,
+    "h": 819,
+    "padTop": "27.540001px",
+    "overflowY": "visible",
+    "sh": 829,
+    "ch": 819
+   },
+   "dialog": {
+    "top": 103,
+    "bottom": 942,
+    "left": 28,
+    "right": 402,
+    "h": 839,
+    "sh": 5834,
+    "ch": 837,
+    "sw": 373,
+    "cw": 373,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 337,
+    "y": 120,
+    "w": 48,
+    "h": 48,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 7
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 115,
+      "h": 115,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 374,
+     "w": 318,
+     "h": 266,
+     "sw": 316,
+     "cw": 316,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 115,
+      "h": 115,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 374,
+     "w": 318,
+     "h": 266,
+     "sw": 316,
+     "cw": 316,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 115,
+      "h": 115,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 374,
+     "w": 318,
+     "h": 237,
+     "sw": 316,
+     "cw": 316,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 430,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "picture",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 151,
+     "bottom": 417,
+     "visible": true
+    },
+    {
+     "top": 435,
+     "bottom": 701,
+     "visible": true
+    },
+    {
+     "top": 720,
+     "bottom": 956,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 120,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 942,
+    "limit": 882,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 5484,
+   "y0": 5484,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 5484,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 5484,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "duoC",
+   "text": "d",
+   "offline": false,
+   "top": 54,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 54,
+    "h": 566,
+    "padTop": "20.4px",
+    "overflowY": "visible",
+    "sh": 566,
+    "ch": 566
+   },
+   "dialog": {
+    "top": 58,
+    "bottom": 616,
+    "left": 20,
+    "right": 362,
+    "h": 558,
+    "sh": 3642,
+    "ch": 556,
+    "sw": 339,
+    "cw": 339,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 313,
+    "y": 71,
+    "w": 36,
+    "h": 36,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 17
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 340,
+     "w": 298,
+     "h": 176,
+     "sw": 296,
+     "cw": 296,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 340,
+     "w": 298,
+     "h": 176,
+     "sw": 296,
+     "cw": 296,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 340,
+     "w": 298,
+     "h": 176,
+     "sw": 296,
+     "cw": 296,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 382,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 73,
+     "bottom": 249,
+     "visible": true
+    },
+    {
+     "top": 262,
+     "bottom": 438,
+     "visible": true
+    },
+    {
+     "top": 451,
+     "bottom": 627,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 71,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 616,
+    "limit": 604,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2891,
+   "y0": 2891,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2891,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2891,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "duoC",
+   "text": "xxxl",
+   "offline": false,
+   "top": 54,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 54,
+    "h": 566,
+    "padTop": "27.540001px",
+    "overflowY": "visible",
+    "sh": 566,
+    "ch": 566
+   },
+   "dialog": {
+    "top": 58,
+    "bottom": 616,
+    "left": 28,
+    "right": 354,
+    "h": 558,
+    "sh": 6655,
+    "ch": 556,
+    "sw": 325,
+    "cw": 325,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 289,
+    "y": 75,
+    "w": 48,
+    "h": 48,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 21
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 99,
+      "h": 99,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 326,
+     "w": 270,
+     "h": 280,
+     "sw": 268,
+     "cw": 268,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 107,
+      "h": 107,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 326,
+     "w": 270,
+     "h": 288,
+     "sw": 268,
+     "cw": 268,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 115,
+      "h": 115,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 326,
+     "w": 270,
+     "h": 266,
+     "sw": 268,
+     "cw": 268,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 382,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": -67,
+     "bottom": 213,
+     "visible": true
+    },
+    {
+     "top": 232,
+     "bottom": 520,
+     "visible": true
+    },
+    {
+     "top": 538,
+     "bottom": 804,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 75,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 616,
+    "limit": 604,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 5012,
+   "y0": 5012,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 5012,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 5012,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "l852",
+   "text": "d",
+   "offline": false,
+   "top": 44,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 44,
+    "h": 349,
+    "padTop": "21px",
+    "overflowY": "visible",
+    "sh": 351,
+    "ch": 349
+   },
+   "dialog": {
+    "top": 42,
+    "bottom": 395,
+    "left": 21,
+    "right": 713,
+    "h": 354,
+    "sh": 2673,
+    "ch": 352,
+    "sw": 690,
+    "cw": 690,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 663,
+    "y": 55,
+    "w": 37,
+    "h": 37,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 11
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 99,
+      "h": 74,
+      "nat": "192x253"
+     },
+     "x": 309,
+     "right": 424,
+     "w": 115,
+     "h": 403,
+     "sw": 113,
+     "cw": 113,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 97,
+      "h": 73,
+      "nat": "192x253"
+     },
+     "x": 438,
+     "right": 551,
+     "w": 113,
+     "h": 403,
+     "sw": 111,
+     "cw": 111,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 97,
+      "h": 73,
+      "nat": "192x253"
+     },
+     "x": 565,
+     "right": 679,
+     "w": 113,
+     "h": 403,
+     "sw": 111,
+     "cw": 111,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 734,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "place",
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 30,
+     "bottom": 433,
+     "visible": true
+    },
+    {
+     "top": 30,
+     "bottom": 433,
+     "visible": true
+    },
+    {
+     "top": 30,
+     "bottom": 433,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 55,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 395,
+    "limit": 356,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2212,
+   "y0": 2212,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2212,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2212,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "l852",
+   "text": "xxxl",
+   "offline": false,
+   "top": 44,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 44,
+    "h": 349,
+    "padTop": "28.35px",
+    "overflowY": "visible",
+    "sh": 351,
+    "ch": 349
+   },
+   "dialog": {
+    "top": 42,
+    "bottom": 395,
+    "left": 28,
+    "right": 706,
+    "h": 354,
+    "sh": 6665,
+    "ch": 352,
+    "sw": 833,
+    "cw": 675,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 639,
+    "y": 59,
+    "w": 50,
+    "h": 50,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 15
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 133,
+      "h": 100,
+      "nat": "192x253"
+     },
+     "x": 417,
+     "right": 571,
+     "w": 154,
+     "h": 581,
+     "sw": 152,
+     "cw": 152,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 109,
+      "h": 82,
+      "nat": "192x253"
+     },
+     "x": 590,
+     "right": 720,
+     "w": 130,
+     "h": 581,
+     "sw": 128,
+     "cw": 128,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 102,
+      "h": 77,
+      "nat": "192x253"
+     },
+     "x": 739,
+     "right": 862,
+     "w": 123,
+     "h": 581,
+     "sw": 121,
+     "cw": 121,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [
+    "DIV.verdict:739-862",
+    "DIV.verdict-head:750-852",
+    "IMG.verdict-face:750-852",
+    "SPAN.verdict-elder:750-852",
+    "P.:750-852"
+   ],
+   "vw": 734,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": -39,
+     "bottom": 542,
+     "visible": true
+    },
+    {
+     "top": -39,
+     "bottom": 542,
+     "visible": true
+    },
+    {
+     "top": -39,
+     "bottom": 542,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 59,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 395,
+    "limit": 356,
+    "mScroll": true,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 3238,
+   "y0": 3238,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 3238,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 3238,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "m320",
+   "text": "d",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 914,
+    "padTop": "20.4px",
+    "overflowY": "visible",
+    "sh": 914,
+    "ch": 914
+   },
+   "dialog": {
+    "top": 93,
+    "bottom": 993,
+    "left": 20,
+    "right": 300,
+    "h": 900,
+    "sh": 4326,
+    "ch": 898,
+    "sw": 277,
+    "cw": 277,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 251,
+    "y": 106,
+    "w": 36,
+    "h": 36,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 20
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 278,
+     "w": 236,
+     "h": 198,
+     "sw": 234,
+     "cw": 234,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 278,
+     "w": 236,
+     "h": 198,
+     "sw": 234,
+     "cw": 234,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 278,
+     "w": 236,
+     "h": 176,
+     "sw": 234,
+     "cw": 234,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 320,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:down",
+    "bars:tap",
+    "bars:tap",
+    "place"
+   ],
+   "verdictsInView": [
+    {
+     "top": 370,
+     "bottom": 568,
+     "visible": true
+    },
+    {
+     "top": 581,
+     "bottom": 779,
+     "visible": true
+    },
+    {
+     "top": 793,
+     "bottom": 968,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 106,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 993,
+    "limit": 964,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 4322,
+   "y0": 4174,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 4322,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 4322,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "m320",
+   "text": "xxxl",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 914,
+    "padTop": "27.540001px",
+    "overflowY": "visible",
+    "sh": 914,
+    "ch": 914
+   },
+   "dialog": {
+    "top": 93,
+    "bottom": 993,
+    "left": 28,
+    "right": 292,
+    "h": 900,
+    "sh": 8495,
+    "ch": 898,
+    "sw": 263,
+    "cw": 263,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 227,
+    "y": 110,
+    "w": 48,
+    "h": 48,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 24
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 96,
+      "h": 96,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 264,
+     "w": 208,
+     "h": 307,
+     "sw": 231,
+     "cw": 206,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 96,
+      "h": 96,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 264,
+     "w": 208,
+     "h": 307,
+     "sw": 208,
+     "cw": 206,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 96,
+      "h": 96,
+      "nat": "80x105"
+     },
+     "x": 56,
+     "right": 264,
+     "w": 208,
+     "h": 307,
+     "sw": 206,
+     "cw": 206,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 320,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 95,
+     "bottom": 402,
+     "visible": true
+    },
+    {
+     "top": 420,
+     "bottom": 727,
+     "visible": true
+    },
+    {
+     "top": 745,
+     "bottom": 1052,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 110,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 993,
+    "limit": 964,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 5893,
+   "y0": 5893,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 5893,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 5893,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "c744",
+   "text": "d",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1047,
+    "padTop": "21px",
+    "overflowY": "visible",
+    "sh": 1047,
+    "ch": 1047
+   },
+   "dialog": {
+    "top": 100,
+    "bottom": 1119,
+    "left": 21,
+    "right": 483,
+    "h": 1020,
+    "sh": 3023,
+    "ch": 1018,
+    "sw": 460,
+    "cw": 460,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 433,
+    "y": 113,
+    "w": 37,
+    "h": 37,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 27
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 88,
+      "h": 88,
+      "nat": "80x105"
+     },
+     "x": 43,
+     "right": 461,
+     "w": 418,
+     "h": 158,
+     "sw": 416,
+     "cw": 416,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 88,
+      "h": 88,
+      "nat": "80x105"
+     },
+     "x": 43,
+     "right": 461,
+     "w": 418,
+     "h": 158,
+     "sw": 416,
+     "cw": 416,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 88,
+      "h": 88,
+      "nat": "80x105"
+     },
+     "x": 43,
+     "right": 461,
+     "w": 418,
+     "h": 158,
+     "sw": 416,
+     "cw": 416,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 504,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 591,
+     "bottom": 749,
+     "visible": true
+    },
+    {
+     "top": 763,
+     "bottom": 922,
+     "visible": true
+    },
+    {
+     "top": 936,
+     "bottom": 1094,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 113,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1119,
+    "limit": 1097,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2283,
+   "y0": 2283,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2283,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2283,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "c744",
+   "text": "xxxl",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1047,
+    "padTop": "28.35px",
+    "overflowY": "visible",
+    "sh": 1047,
+    "ch": 1047
+   },
+   "dialog": {
+    "top": 100,
+    "bottom": 1119,
+    "left": 28,
+    "right": 476,
+    "h": 1020,
+    "sh": 5291,
+    "ch": 1018,
+    "sw": 445,
+    "cw": 445,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 409,
+    "y": 117,
+    "w": 50,
+    "h": 50,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 31
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 118,
+      "h": 118,
+      "nat": "80x105"
+     },
+     "x": 58,
+     "right": 446,
+     "w": 389,
+     "h": 243,
+     "sw": 387,
+     "cw": 387,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 118,
+      "h": 118,
+      "nat": "80x105"
+     },
+     "x": 58,
+     "right": 446,
+     "w": 389,
+     "h": 243,
+     "sw": 387,
+     "cw": 387,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 118,
+      "h": 118,
+      "nat": "80x105"
+     },
+     "x": 58,
+     "right": 446,
+     "w": 389,
+     "h": 243,
+     "sw": 387,
+     "cw": 387,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 504,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 317,
+     "bottom": 561,
+     "visible": true
+    },
+    {
+     "top": 580,
+     "bottom": 823,
+     "visible": true
+    },
+    {
+     "top": 842,
+     "bottom": 1085,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 117,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1119,
+    "limit": 1097,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 3759,
+   "y0": 3759,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 3759,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 3759,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "c820",
+   "text": "d",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1094,
+    "padTop": "21px",
+    "overflowY": "visible",
+    "sh": 1094,
+    "ch": 1094
+   },
+   "dialog": {
+    "top": 102,
+    "bottom": 1164,
+    "left": 21,
+    "right": 553,
+    "h": 1062,
+    "sh": 2852,
+    "ch": 1060,
+    "sw": 530,
+    "cw": 530,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 503,
+    "y": 115,
+    "w": 37,
+    "h": 37,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 29
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 88,
+      "h": 88,
+      "nat": "80x105"
+     },
+     "x": 43,
+     "right": 531,
+     "w": 488,
+     "h": 160,
+     "sw": 486,
+     "cw": 486,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 88,
+      "h": 88,
+      "nat": "80x105"
+     },
+     "x": 43,
+     "right": 531,
+     "w": 488,
+     "h": 160,
+     "sw": 486,
+     "cw": 486,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 88,
+      "h": 88,
+      "nat": "80x105"
+     },
+     "x": 43,
+     "right": 531,
+     "w": 488,
+     "h": 160,
+     "sw": 486,
+     "cw": 486,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 574,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 630,
+     "bottom": 790,
+     "visible": true
+    },
+    {
+     "top": 804,
+     "bottom": 964,
+     "visible": true
+    },
+    {
+     "top": 978,
+     "bottom": 1138,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 115,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1164,
+    "limit": 1144,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2144,
+   "y0": 2144,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2144,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2144,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "c820",
+   "text": "xxxl",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1094,
+    "padTop": "28.35px",
+    "overflowY": "visible",
+    "sh": 1094,
+    "ch": 1094
+   },
+   "dialog": {
+    "top": 102,
+    "bottom": 1164,
+    "left": 28,
+    "right": 546,
+    "h": 1062,
+    "sh": 4663,
+    "ch": 1060,
+    "sw": 515,
+    "cw": 515,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 479,
+    "y": 120,
+    "w": 50,
+    "h": 50,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 34
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 118,
+      "h": 118,
+      "nat": "80x105"
+     },
+     "x": 58,
+     "right": 516,
+     "w": 459,
+     "h": 246,
+     "sw": 457,
+     "cw": 457,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 118,
+      "h": 118,
+      "nat": "80x105"
+     },
+     "x": 58,
+     "right": 516,
+     "w": 459,
+     "h": 246,
+     "sw": 457,
+     "cw": 457,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 118,
+      "h": 118,
+      "nat": "80x105"
+     },
+     "x": 58,
+     "right": 516,
+     "w": 459,
+     "h": 246,
+     "sw": 457,
+     "cw": 457,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 574,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 355,
+     "bottom": 601,
+     "visible": true
+    },
+    {
+     "top": 620,
+     "bottom": 866,
+     "visible": true
+    },
+    {
+     "top": 885,
+     "bottom": 1130,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 120,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1164,
+    "limit": 1144,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 3255,
+   "y0": 3255,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 3255,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 3255,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "c1024",
+   "text": "d",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1280,
+    "padTop": "21px",
+    "overflowY": "visible",
+    "sh": 1280,
+    "ch": 1280
+   },
+   "dialog": {
+    "top": 111,
+    "bottom": 1341,
+    "left": 21,
+    "right": 696,
+    "h": 1229,
+    "sh": 2763,
+    "ch": 1227,
+    "sw": 673,
+    "cw": 673,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 646,
+    "y": 125,
+    "w": 37,
+    "h": 37,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 39
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 99,
+      "h": 74,
+      "nat": "192x253"
+     },
+     "x": 309,
+     "right": 424,
+     "w": 115,
+     "h": 418,
+     "sw": 113,
+     "cw": 113,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 89,
+      "h": 67,
+      "nat": "192x253"
+     },
+     "x": 438,
+     "right": 543,
+     "w": 105,
+     "h": 418,
+     "sw": 103,
+     "cw": 103,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 89,
+      "h": 67,
+      "nat": "192x253"
+     },
+     "x": 557,
+     "right": 662,
+     "w": 105,
+     "h": 418,
+     "sw": 103,
+     "cw": 103,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 717,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 892,
+     "bottom": 1310,
+     "visible": true
+    },
+    {
+     "top": 892,
+     "bottom": 1310,
+     "visible": true
+    },
+    {
+     "top": 892,
+     "bottom": 1310,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 125,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1341,
+    "limit": 1330,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 1947,
+   "y0": 1947,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 1947,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 1947,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "c1024",
+   "text": "xxxl",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1280,
+    "padTop": "28.35px",
+    "overflowY": "visible",
+    "sh": 1280,
+    "ch": 1280
+   },
+   "dialog": {
+    "top": 111,
+    "bottom": 1341,
+    "left": 28,
+    "right": 689,
+    "h": 1229,
+    "sh": 7262,
+    "ch": 1227,
+    "sw": 833,
+    "cw": 658,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 622,
+    "y": 129,
+    "w": 50,
+    "h": 50,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 43
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 133,
+      "h": 100,
+      "nat": "192x253"
+     },
+     "x": 417,
+     "right": 571,
+     "w": 154,
+     "h": 581,
+     "sw": 152,
+     "cw": 152,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 109,
+      "h": 82,
+      "nat": "192x253"
+     },
+     "x": 590,
+     "right": 720,
+     "w": 130,
+     "h": 581,
+     "sw": 128,
+     "cw": 128,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 102,
+      "h": 77,
+      "nat": "192x253"
+     },
+     "x": 739,
+     "right": 862,
+     "w": 123,
+     "h": 581,
+     "sw": 121,
+     "cw": 121,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [
+    "DIV.verdict:590-720",
+    "DIV.verdict:739-862",
+    "DIV.verdict-head:750-852",
+    "IMG.verdict-face:750-852",
+    "SPAN.verdict-elder:750-852",
+    "P.:750-852"
+   ],
+   "vw": 717,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 718,
+     "bottom": 1299,
+     "visible": true
+    },
+    {
+     "top": 718,
+     "bottom": 1299,
+     "visible": true
+    },
+    {
+     "top": 718,
+     "bottom": 1299,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 129,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1341,
+    "limit": 1330,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2872,
+   "y0": 2872,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2872,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2872,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "i1024",
+   "text": "d",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1280,
+    "padTop": "22.799999px",
+    "overflowY": "visible",
+    "sh": 1280,
+    "ch": 1280
+   },
+   "dialog": {
+    "top": 111,
+    "bottom": 1341,
+    "left": 75,
+    "right": 949,
+    "h": 1229,
+    "sh": 2412,
+    "ch": 1227,
+    "sw": 872,
+    "cw": 872,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 895,
+    "y": 126,
+    "w": 40,
+    "h": 40,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 40
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 388,
+     "right": 552,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 567,
+     "right": 732,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 747,
+     "right": 912,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 1024,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 913,
+     "bottom": 1307,
+     "visible": true
+    },
+    {
+     "top": 913,
+     "bottom": 1307,
+     "visible": true
+    },
+    {
+     "top": 913,
+     "bottom": 1307,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 126,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1341,
+    "limit": 1330,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2930,
+   "y0": 2930,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2930,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2930,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "i1024",
+   "text": "xxxl",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1280,
+    "padTop": "30.779999px",
+    "overflowY": "visible",
+    "sh": 1280,
+    "ch": 1280
+   },
+   "dialog": {
+    "top": 111,
+    "bottom": 1341,
+    "left": 31,
+    "right": 993,
+    "h": 1229,
+    "sh": 4152,
+    "ch": 1227,
+    "sw": 960,
+    "cw": 960,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 920,
+    "y": 130,
+    "w": 54,
+    "h": 54,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 44
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 145,
+      "h": 109,
+      "nat": "192x253"
+     },
+     "x": 452,
+     "right": 620,
+     "w": 167,
+     "h": 603,
+     "sw": 165,
+     "cw": 165,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 119,
+      "h": 89,
+      "nat": "192x253"
+     },
+     "x": 640,
+     "right": 782,
+     "w": 141,
+     "h": 603,
+     "sw": 139,
+     "cw": 139,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 119,
+      "h": 89,
+      "nat": "192x253"
+     },
+     "x": 802,
+     "right": 944,
+     "w": 141,
+     "h": 603,
+     "sw": 139,
+     "cw": 139,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 1024,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 693,
+     "bottom": 1296,
+     "visible": true
+    },
+    {
+     "top": 693,
+     "bottom": 1296,
+     "visible": true
+    },
+    {
+     "top": 693,
+     "bottom": 1296,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 130,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1341,
+    "limit": 1330,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 4538,
+   "y0": 4538,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 4538,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 4538,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "i1366",
+   "text": "d",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 938,
+    "padTop": "22.799999px",
+    "overflowY": "visible",
+    "sh": 938,
+    "ch": 938
+   },
+   "dialog": {
+    "top": 94,
+    "bottom": 1016,
+    "left": 246,
+    "right": 1120,
+    "h": 922,
+    "sh": 2412,
+    "ch": 920,
+    "sw": 872,
+    "cw": 872,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 1066,
+    "y": 109,
+    "w": 40,
+    "h": 40,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 23
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 559,
+     "right": 723,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 738,
+     "right": 903,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 918,
+     "right": 1083,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 1366,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "place",
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 589,
+     "bottom": 983,
+     "visible": true
+    },
+    {
+     "top": 589,
+     "bottom": 983,
+     "visible": true
+    },
+    {
+     "top": 589,
+     "bottom": 983,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 109,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1016,
+    "limit": 988,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 2836,
+   "y0": 2836,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 2836,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 2836,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "i1366",
+   "text": "xxxl",
+   "offline": false,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 938,
+    "padTop": "30.779999px",
+    "overflowY": "visible",
+    "sh": 938,
+    "ch": 938
+   },
+   "dialog": {
+    "top": 94,
+    "bottom": 1016,
+    "left": 93,
+    "right": 1273,
+    "h": 922,
+    "sh": 3256,
+    "ch": 920,
+    "sw": 1178,
+    "cw": 1178,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 1200,
+    "y": 113,
+    "w": 54,
+    "h": 54,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 27
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 200,
+      "h": 150,
+      "nat": "192x253"
+     },
+     "x": 515,
+     "right": 737,
+     "w": 222,
+     "h": 532,
+     "sw": 220,
+     "cw": 220,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 200,
+      "h": 150,
+      "nat": "192x253"
+     },
+     "x": 758,
+     "right": 980,
+     "w": 222,
+     "h": 532,
+     "sw": 220,
+     "cw": 220,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 200,
+      "h": 150,
+      "nat": "192x253"
+     },
+     "x": 1001,
+     "right": 1223,
+     "w": 223,
+     "h": 532,
+     "sw": 221,
+     "cw": 221,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 1366,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 440,
+     "bottom": 971,
+     "visible": true
+    },
+    {
+     "top": 440,
+     "bottom": 971,
+     "visible": true
+    },
+    {
+     "top": 440,
+     "bottom": 971,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 113,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "tapInModal": [
+    "bars:tap"
+   ],
+   "dialogEnd": {
+    "bottom": 1016,
+    "limit": 988,
+    "mScroll": false,
+    "dScroll": true
+   },
+   "closedAfter": true,
+   "yAfterClose": 3605,
+   "y0": 3605,
+   "bodyOverflowAfter": "",
+   "escCloses": true,
+   "yAfterEsc": 3605,
+   "msgsOnEscape": [
+    "key:escape"
+   ],
+   "outsideCloses": true,
+   "yAfterOutside": 3605,
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "p390",
+   "text": "d",
+   "offline": true,
+   "top": 101,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 101,
+    "h": 743,
+    "padTop": "20.4px",
+    "overflowY": "visible",
+    "sh": 751,
+    "ch": 743
+   },
+   "dialog": {
+    "top": 93,
+    "bottom": 852,
+    "left": 20,
+    "right": 370,
+    "h": 760,
+    "sh": 3545,
+    "ch": 758,
+    "sw": 347,
+    "cw": 347,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 321,
+    "y": 106,
+    "w": 36,
+    "h": 36,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 5
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 348,
+     "w": 306,
+     "h": 176,
+     "sw": 304,
+     "cw": 304,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 348,
+     "w": 306,
+     "h": 176,
+     "sw": 304,
+     "cw": 304,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-240.webp",
+      "w": 85,
+      "h": 85,
+      "nat": "80x105"
+     },
+     "x": 42,
+     "right": 348,
+     "w": 306,
+     "h": 176,
+     "sw": 304,
+     "cw": 304,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 390,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 274,
+     "bottom": 449,
+     "visible": true
+    },
+    {
+     "top": 463,
+     "bottom": 639,
+     "visible": true
+    },
+    {
+     "top": 652,
+     "bottom": 828,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 106,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "notBundled": [],
+   "errors": []
+  },
+  {
+   "dev": "i1024",
+   "text": "d",
+   "offline": true,
+   "top": 86,
+   "card": "5 1995 The Diamond Age: Or, A Young Lady's Illustrated Prime",
+   "open": true,
+   "modal": {
+    "top": 86,
+    "h": 1280,
+    "padTop": "22.799999px",
+    "overflowY": "visible",
+    "sh": 1280,
+    "ch": 1280
+   },
+   "dialog": {
+    "top": 111,
+    "bottom": 1341,
+    "left": 75,
+    "right": 949,
+    "h": 1229,
+    "sh": 2412,
+    "ch": 1227,
+    "sw": 872,
+    "cw": 872,
+    "overflowY": "auto"
+   },
+   "close": {
+    "x": 895,
+    "y": 126,
+    "w": 40,
+    "h": 40,
+    "hitIsClose": true,
+    "clearOfBar": true,
+    "gapToBar": 40
+   },
+   "verdicts": [
+    {
+     "elder": "The Historian",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-historian-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 388,
+     "right": 552,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 89
+    },
+    {
+     "elder": "The Builder",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-builder-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 567,
+     "right": 732,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 85
+    },
+    {
+     "elder": "The Sage",
+     "img": {
+      "loaded": true,
+      "src": "/AI-future-canon/elders/elder-sage-360.webp",
+      "w": 147,
+      "h": 111,
+      "nat": "192x253"
+     },
+     "x": 747,
+     "right": 912,
+     "w": 165,
+     "h": 394,
+     "sw": 163,
+     "cw": 163,
+     "words": 74
+    }
+   ],
+   "verdictsShown": true,
+   "wide": [],
+   "vw": 1024,
+   "title": "The Diamond Age: Or, A Young Lady's Illustrated Primer",
+   "bodyOverflow": "hidden",
+   "msgsOnOpen": [
+    "bars:tap",
+    "bars:tap"
+   ],
+   "verdictsInView": [
+    {
+     "top": 913,
+     "bottom": 1307,
+     "visible": true
+    },
+    {
+     "top": 913,
+     "bottom": 1307,
+     "visible": true
+    },
+    {
+     "top": 913,
+     "bottom": 1307,
+     "visible": true
+    }
+   ],
+   "closeWhileScrolled": {
+    "y": 126,
+    "clearOfBar": true,
+    "onScreen": true
+   },
+   "notBundled": [],
+   "errors": []
+  }
+ ],
+ "canonWeb": [
+  {
+   "dev": "p390",
+   "faces": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "dev": "c1024",
+   "faces": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "dev": "i1024",
+   "faces": [
+    true,
+    true,
+    true
+   ]
+  }
+ ],
+ "fig9": [],
+ "expnav": [],
+ "belongs": []
+}

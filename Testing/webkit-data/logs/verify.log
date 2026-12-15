@@ -1,0 +1,65 @@
+f01 p320 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 23/0 under 16 lineOnPic 0 shot - | xxxl: cut 23/0 under 10 lineOnPic 0 shot -
+f01 p375 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 p390 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 p393 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 p402 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 p430 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 p440 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 l568 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 l667 xs: cut 7/0 under 3 lineOnPic 0 shot - | d: cut 10/0 under 2 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 l844 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 10/0 under 2 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 l852 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 10/0 under 2 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 l874 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 10/0 under 2 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 l932 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 10/0 under 1 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 l956 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 10/0 under 1 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 duoC xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 duoCL xs: cut 4/0 under 0 lineOnPic 0 shot - | d: cut 10/0 under 2 lineOnPic 0 shot - | xxxl: cut 10/0 under 0 lineOnPic 0 shot -
+f01 foldP xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 foldL xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 i744 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 i820 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 i1024 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 i1133 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 i1180 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 i1366 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 c744 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 c820 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 c1024 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 c1133 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 c1180 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 c1366 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 m320 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 23/0 under 16 lineOnPic 0 shot - | xxxl: cut 23/0 under 10 lineOnPic 0 shot -
+f01 m375 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 m507 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f01 m678 xs: cut 0/0 under 0 lineOnPic 0 shot - | d: cut 0/0 under 0 lineOnPic 0 shot - | xxxl: cut 0/0 under 0 lineOnPic 0 shot -
+f05 {"headings":0,"places":1,"lastPlace":"Nonfiction","find":"H3:Klara and the Sun"}
+f09 p393 2a 4 links 0 up; okv125 okv125 okv125
+f09 p393 2b 24 links 0 up; okv125 okv125 okv125
+f09 p393 3 9 links 0 up; okv125 okv125 okv125
+f09 p393 4 20 links 0 up; okv125 okv125 okv125
+f09 p393 5 7 links 1 up; UNDER-BAR^0 okv125 okv125 okv125
+f09 p393 6a 0 links 0 up; 
+f09 p393 6b 19 links 1 up; ok^125 okv125 okv125 okv125
+f09 p393 7 0 links 0 up; 
+f09 p393 8 23 links 1 up; ok^125 okv125 okv125 okv125
+f09 p393 9 86 links 49 up; ok^125 ok^125 ok^125 ok^125 ok^125 okv125 okv125 okv125
+f09 p393 10 24 links 2 up; ok^125 ok^125 okv125 okv125 okv125
+f09 p393 about 0 links 0 up; 
+f09 p393 privacy 0 links 0 up; 
+f09 c1024 2a 4 links 0 up; okv98 okv98 okv98
+f09 c1024 2b 24 links 0 up; okv98 okv98 okv98
+f09 c1024 3 9 links 0 up; okv98 okv98 okv98
+f09 c1024 4 20 links 0 up; okv98 okv98 okv98
+f09 c1024 5 7 links 1 up; UNDER-BAR^0 okv98 okv98 okv98
+f09 c1024 6a 0 links 0 up; 
+f09 c1024 6b 19 links 1 up; ok^98 okv98 okv98 okv98
+f09 c1024 7 0 links 0 up; 
+f09 c1024 8 23 links 1 up; ok^98 okv98 okv98 okv98
+f09 c1024 9 86 links 49 up; ok^98 ok^98 ok^98 ok^98 ok^98 okv98 okv98 okv98
+f09 c1024 10 24 links 2 up; ok^98 ok^98 okv98 okv98 okv98
+f09 c1024 about 0 links 0 up; 
+f09 c1024 privacy 0 links 0 up; 
+p03 about reader Privacy Policy -> ../privacy/privacy.html
+p03 about web Artificial Minds, the main site -> ../index.html | Privacy Policy -> ../privacy/privacy.html
+p03 privacy reader About page -> ../about/about.html#write-h | About page -> ../about/about.html#write-h | About page -> ../about/about.html#write-h | About -> ../about/about.html
+p03 privacy web About page -> ../about/about.html#write-h | About page -> ../about/about.html#write-h | About page -> ../about/about.html#write-h | Artificial Minds, the main site -> ../index.html | About -> ../about/about.html

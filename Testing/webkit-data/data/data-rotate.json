@@ -1,0 +1,2758 @@
+[
+ {
+  "page": "2a",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 11870,
+    "docH": 28262,
+    "tag": "P",
+    "txt": "Do them in this order if possible. Each one works on its own, and each",
+    "btop": 452
+   },
+   {
+    "sy": 365,
+    "docH": 21048,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 60,
+    "firstStillInView": {
+     "top": 9254,
+     "bottom": 9296,
+     "inView": false
+    }
+   },
+   {
+    "sy": 238,
+    "docH": 28262,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 12084,
+     "bottom": 12126,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 9100,
+    "docH": 21667,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -65
+   },
+   {
+    "sy": 239,
+    "docH": 29785,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 11986,
+     "bottom": 12298,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 357,
+   "h1Bottom": 477,
+   "txt": "Can artificial minds feel? Search me.",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "2a",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 9558,
+    "docH": 22756,
+    "tag": "H3",
+    "txt": "The experiments",
+    "btop": -6
+   },
+   {
+    "sy": 544,
+    "docH": 22756,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 9008,
+     "bottom": 10029,
+     "inView": false
+    }
+   },
+   {
+    "sy": 544,
+    "docH": 22756,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 9008,
+     "bottom": 10029,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 9117,
+    "docH": 21708,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -40
+   },
+   {
+    "sy": 500,
+    "docH": 20976,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 8338,
+     "bottom": 8537,
+     "inView": false
+    }
+   },
+   {
+    "sy": 376,
+    "docH": 21708,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 8701,
+     "bottom": 8899,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 9114,
+    "docH": 21700,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -45
+   },
+   {
+    "sy": 376,
+    "docH": 21799,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 8776,
+     "bottom": 8975,
+     "inView": false
+    }
+   },
+   {
+    "sy": 376,
+    "docH": 21700,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 8693,
+     "bottom": 8891,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2b",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 16625,
+    "docH": 39584,
+    "tag": "P",
+    "txt": "Chatbots In Jan 2026 delegates filed a bill that would have barred AI ",
+    "btop": 53
+   },
+   {
+    "sy": 0,
+    "docH": 28830,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 11,
+    "firstStillInView": {
+     "top": 11522,
+     "bottom": 11699,
+     "inView": false
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 39584,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 87,
+    "firstStillInView": {
+     "top": 16678,
+     "bottom": 16820,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2b",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12447,
+    "docH": 29636,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -28
+   },
+   {
+    "sy": 0,
+    "docH": 41748,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 87,
+    "firstStillInView": {
+     "top": 12322,
+     "bottom": 12413,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 354,
+   "h1Bottom": 435,
+   "txt": "Artificial Minds and the Law",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "2b",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12506,
+    "docH": 29776,
+    "tag": "P",
+    "txt": "AI personhood Michigan has no law or bill on AI personhood.",
+    "btop": 65
+   },
+   {
+    "sy": 0,
+    "docH": 29776,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 58,
+    "firstStillInView": {
+     "top": 12571,
+     "bottom": 12610,
+     "inView": false
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 29776,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 58,
+    "firstStillInView": {
+     "top": 12571,
+     "bottom": 12610,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2b",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12464,
+    "docH": 29677,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -3
+   },
+   {
+    "sy": 0,
+    "docH": 27500,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 60,
+    "firstStillInView": {
+     "top": 12241,
+     "bottom": 12368,
+     "inView": false
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 29677,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 52,
+    "firstStillInView": {
+     "top": 12461,
+     "bottom": 12589,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2b",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12461,
+    "docH": 29669,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -8
+   },
+   {
+    "sy": 0,
+    "docH": 29753,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 44,
+    "firstStillInView": {
+     "top": 12536,
+     "bottom": 12664,
+     "inView": false
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 29669,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 44,
+    "firstStillInView": {
+     "top": 12453,
+     "bottom": 12581,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "3",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 14346,
+    "docH": 34158,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -656
+   },
+   {
+    "sy": 2,
+    "docH": 27753,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 61,
+    "firstStillInView": {
+     "top": 11517,
+     "bottom": 13005,
+     "inView": false
+    }
+   },
+   {
+    "sy": 1,
+    "docH": 34158,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 13689,
+     "bottom": 14795,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "3",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 11988,
+    "docH": 28542,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -133
+   },
+   {
+    "sy": 1,
+    "docH": 35568,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 14216,
+     "bottom": 15326,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 342,
+   "h1Bottom": 459,
+   "txt": "Who learns faster, a toddler or a chatbo",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "3",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 11657,
+    "docH": 27754,
+    "tag": "FIGURE",
+    "txt": "Four days of reading, taken in at once a person about four days of rea",
+    "btop": -126
+   },
+   {
+    "sy": 4,
+    "docH": 27754,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 11527,
+     "bottom": 11973,
+     "inView": false
+    }
+   },
+   {
+    "sy": 4,
+    "docH": 27754,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 11527,
+     "bottom": 11973,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "3",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12053,
+    "docH": 28698,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -41
+   },
+   {
+    "sy": 3,
+    "docH": 25557,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 11415,
+     "bottom": 11837,
+     "inView": false
+    }
+   },
+   {
+    "sy": 3,
+    "docH": 28698,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 12009,
+     "bottom": 13541,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "3",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12036,
+    "docH": 28656,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -66
+   },
+   {
+    "sy": 3,
+    "docH": 26221,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 11348,
+     "bottom": 11770,
+     "inView": false
+    }
+   },
+   {
+    "sy": 1,
+    "docH": 28656,
+    "tag": "FIGURE",
+    "txt": "Who learns faster, a toddler or a chatbot? It depends on the stage. To",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 11969,
+     "bottom": 13500,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "4",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 16874,
+    "docH": 40175,
+    "tag": "P",
+    "txt": "The company that makes the AI model keeps a secret number called a key",
+    "btop": -111
+   },
+   {
+    "sy": 11,
+    "docH": 30303,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 61,
+    "firstStillInView": {
+     "top": 12335,
+     "bottom": 12579,
+     "inView": false
+    }
+   },
+   {
+    "sy": 11,
+    "docH": 40175,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 16752,
+     "bottom": 17187,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "4",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 13108,
+    "docH": 31209,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -19
+   },
+   {
+    "sy": 12,
+    "docH": 42173,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 18201,
+     "bottom": 18538,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 359,
+   "h1Bottom": 398,
+   "txt": "A Likely Story",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "4",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 13825,
+    "docH": 32916,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -101
+   },
+   {
+    "sy": 14,
+    "docH": 32916,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 13710,
+     "bottom": 14149,
+     "inView": false
+    }
+   },
+   {
+    "sy": 14,
+    "docH": 32916,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 13710,
+     "bottom": 14149,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "4",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 13155,
+    "docH": 31322,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -24
+   },
+   {
+    "sy": 12,
+    "docH": 30352,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 12647,
+     "bottom": 13051,
+     "inView": false
+    }
+   },
+   {
+    "sy": 12,
+    "docH": 31322,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 13119,
+     "bottom": 13518,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "4",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 13158,
+    "docH": 31328,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -35
+   },
+   {
+    "sy": 12,
+    "docH": 31197,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 13118,
+     "bottom": 13517,
+     "inView": false
+    }
+   },
+   {
+    "sy": 12,
+    "docH": 31328,
+    "tag": "FIGURE",
+    "txt": "A Likely Story Two passages, and an AI model wrote one of them. Can yo",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 13111,
+     "bottom": 13510,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "5",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 16525,
+    "docH": 39345,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 87
+   },
+   {
+    "sy": 28,
+    "docH": 29640,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 60,
+    "firstStillInView": {
+     "top": 12085,
+     "bottom": 12481,
+     "inView": false
+    }
+   },
+   {
+    "sy": 28,
+    "docH": 39345,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 16378,
+     "bottom": 16673,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "5",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12760,
+    "docH": 30381,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 31
+   },
+   {
+    "sy": 29,
+    "docH": 41120,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 17045,
+     "bottom": 17343,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 378,
+   "h1Bottom": 455,
+   "txt": "A Talking Machine of Your Own",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "5",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12998,
+    "docH": 30947,
+    "tag": "H3",
+    "txt": "Scoring method two: AI feedback (RLAIF)",
+    "btop": -78
+   },
+   {
+    "sy": 33,
+    "docH": 30947,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 12887,
+     "bottom": 13661,
+     "inView": false
+    }
+   },
+   {
+    "sy": 33,
+    "docH": 30947,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 12887,
+     "bottom": 13661,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "5",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12777,
+    "docH": 30422,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 56
+   },
+   {
+    "sy": 29,
+    "docH": 28730,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 12236,
+     "bottom": 12643,
+     "inView": false
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 30422,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 12466,
+     "bottom": 12873,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "5",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12774,
+    "docH": 30414,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 51
+   },
+   {
+    "sy": 29,
+    "docH": 30466,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 12510,
+     "bottom": 12917,
+     "inView": false
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 30414,
+    "tag": "FIGURE",
+    "txt": "brain",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 12458,
+     "bottom": 12865,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6a",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 6826,
+    "docH": 16252,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -112
+   },
+   {
+    "sy": 0,
+    "docH": 14107,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 52,
+    "firstStillInView": {
+     "top": 5568,
+     "bottom": 6006,
+     "inView": false
+    }
+   },
+   {
+    "sy": 12,
+    "docH": 16252,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 6702,
+     "bottom": 6993,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6a",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 6094,
+    "docH": 14510,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": 45
+   },
+   {
+    "sy": 11,
+    "docH": 17006,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 7076,
+     "bottom": 7369,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 128,
+   "h1Bottom": 219,
+   "txt": "Who Killed Aldous Finch?",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "6a",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 6517,
+    "docH": 15516,
+    "tag": "FIGURE",
+    "txt": "Drag the row sideways to see every chair. Figure 4. Two witnesses seat",
+    "btop": 67
+   },
+   {
+    "sy": 87,
+    "docH": 15516,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 6497,
+     "bottom": 6690,
+     "inView": false
+    }
+   },
+   {
+    "sy": 87,
+    "docH": 15516,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 6497,
+     "bottom": 6690,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6a",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 6142,
+    "docH": 14623,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -301
+   },
+   {
+    "sy": 79,
+    "docH": 14304,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 5393,
+     "bottom": 5965,
+     "inView": false
+    }
+   },
+   {
+    "sy": 26,
+    "docH": 14623,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 5815,
+     "bottom": 6266,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6a",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 6137,
+    "docH": 14611,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -304
+   },
+   {
+    "sy": 26,
+    "docH": 14036,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 5324,
+     "bottom": 5774,
+     "inView": false
+    }
+   },
+   {
+    "sy": 26,
+    "docH": 14611,
+    "tag": "H1",
+    "txt": "Who Killed Aldous Finch?",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 5807,
+     "bottom": 6258,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6b",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 13495,
+    "docH": 32130,
+    "tag": "FIGURE",
+    "txt": "Head 3 of layer 3, enlargedAt the top, the light red attention box fro",
+    "btop": 118
+   },
+   {
+    "sy": 11,
+    "docH": 25198,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 61,
+    "firstStillInView": {
+     "top": 11410,
+     "bottom": 11801,
+     "inView": false
+    }
+   },
+   {
+    "sy": 11,
+    "docH": 32130,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 13602,
+     "bottom": 14466,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6b",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 10854,
+    "docH": 25843,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": -76
+   },
+   {
+    "sy": 12,
+    "docH": 33441,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 13178,
+     "bottom": 13591,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 396,
+   "h1Bottom": 513,
+   "txt": "How Attention Works in a Transformer",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "6b",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 11478,
+    "docH": 27329,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 69
+   },
+   {
+    "sy": 14,
+    "docH": 27344,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 11548,
+     "bottom": 12033,
+     "inView": false
+    }
+   },
+   {
+    "sy": 14,
+    "docH": 27329,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 11533,
+     "bottom": 12018,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6b",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 10923,
+    "docH": 26006,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 9
+   },
+   {
+    "sy": 12,
+    "docH": 25430,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 10802,
+     "bottom": 11248,
+     "inView": false
+    }
+   },
+   {
+    "sy": 12,
+    "docH": 26006,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 10920,
+     "bottom": 11367,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6b",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 10914,
+    "docH": 25986,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 8
+   },
+   {
+    "sy": 12,
+    "docH": 25880,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 10873,
+     "bottom": 11320,
+     "inView": false
+    }
+   },
+   {
+    "sy": 12,
+    "docH": 25986,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 94,
+    "firstStillInView": {
+     "top": 10910,
+     "bottom": 11357,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 17798,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Blood in the Machine: The Origins of the Rebellion Against Big Tech",
+    "btop": 293
+   },
+   {
+    "sy": 0,
+    "docH": 19938,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 53,
+    "firstStillInView": {
+     "top": 9949,
+     "bottom": 10030,
+     "inView": false
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 42376,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 110,
+    "firstStillInView": {
+     "top": 18091,
+     "bottom": 18132,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 8627,
+    "docH": 20540,
+    "tag": "H3",
+    "txt": "Weapons of Math Destruction: How Big Data Increases Inequality and Thr",
+    "btop": 209
+   },
+   {
+    "sy": 0,
+    "docH": 44086,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 110,
+    "firstStillInView": {
+     "top": 14904,
+     "bottom": 14966,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 110,
+   "h1Bottom": 142,
+   "txt": "The AI-Future Canon",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "7",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 8329,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "Atlas of AI: Power, Politics, and the Planetary Costs of Artificial In",
+    "btop": 439
+   },
+   {
+    "sy": 0,
+    "docH": 15562,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 96,
+    "firstStillInView": {
+     "top": 7497,
+     "bottom": 7610,
+     "inView": false
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 19831,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 96,
+    "firstStillInView": {
+     "top": 8768,
+     "bottom": 8835,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 9387,
+    "docH": 22372,
+    "tag": "P",
+    "txt": "Eubanks reports from three American systems: Indiana's automated welfa",
+    "btop": 170
+   },
+   {
+    "sy": 0,
+    "docH": 17826,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 6676,
+     "bottom": 6776,
+     "inView": false
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 22372,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 9557,
+     "bottom": 9656,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 9437,
+    "docH": 22470,
+    "tag": "P",
+    "txt": "Eubanks reports from three American systems: Indiana's automated welfa",
+    "btop": 95
+   },
+   {
+    "sy": 0,
+    "docH": 20102,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 87,
+    "firstStillInView": {
+     "top": 8431,
+     "bottom": 8531,
+     "inView": false
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 22470,
+    "tag": "H1",
+    "txt": "The AI-Future Canon",
+    "btop": 87,
+    "firstStillInView": {
+     "top": 9532,
+     "bottom": 9632,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "8",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 29852,
+    "docH": 71077,
+    "tag": "P",
+    "txt": "To list the bakery’s late deliveries since September, the agent starts",
+    "btop": 64
+   },
+   {
+    "sy": 28,
+    "docH": 55416,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 60,
+    "firstStillInView": {
+     "top": 23580,
+     "bottom": 23743,
+     "inView": false
+    }
+   },
+   {
+    "sy": 28,
+    "docH": 71077,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 29888,
+     "bottom": 30160,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "8",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 23918,
+    "docH": 56948,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": -6
+   },
+   {
+    "sy": 29,
+    "docH": 74792,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 31045,
+     "bottom": 31228,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 441,
+   "h1Bottom": 530,
+   "txt": "Your Order Is on the Truck",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "8",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 22565,
+    "docH": 53727,
+    "tag": "H3",
+    "txt": "Paths through the graph",
+    "btop": -904
+   },
+   {
+    "sy": 33,
+    "docH": 53727,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 21628,
+     "bottom": 23249,
+     "inView": false
+    }
+   },
+   {
+    "sy": 33,
+    "docH": 53727,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 21628,
+     "bottom": 23249,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "8",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 23947,
+    "docH": 57016,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 9
+   },
+   {
+    "sy": 29,
+    "docH": 49676,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 19840,
+     "bottom": 19955,
+     "inView": false
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 57016,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 23927,
+     "bottom": 24042,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "8",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 23932,
+    "docH": 56981,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 14
+   },
+   {
+    "sy": 29,
+    "docH": 56981,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 23917,
+     "bottom": 24032,
+     "inView": false
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 56981,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 23917,
+     "bottom": 24032,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 26209,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "The architecture is a U-Net. A U-Net squeezes the picture down to a sm",
+    "btop": -34
+   },
+   {
+    "sy": 396,
+    "docH": 47568,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 61,
+    "firstStillInView": {
+     "top": 19835,
+     "bottom": 19971,
+     "inView": false
+    }
+   },
+   {
+    "sy": 350,
+    "docH": 62403,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 25825,
+     "bottom": 26043,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 20567,
+    "docH": 48970,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 47
+   },
+   {
+    "sy": 351,
+    "docH": 65155,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 26709,
+     "bottom": 26877,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 468,
+   "h1Bottom": 604,
+   "txt": "Folding a Protein, Folding a Shirt",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "9",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 19842,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108
+   },
+   {
+    "sy": 181,
+    "docH": 47244,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 102,
+    "firstStillInView": {
+     "top": -64,
+     "bottom": 375,
+     "inView": true
+    }
+   },
+   {
+    "sy": 181,
+    "docH": 47244,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 102,
+    "firstStillInView": {
+     "top": -64,
+     "bottom": 375,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 20585,
+    "docH": 49011,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 71
+   },
+   {
+    "sy": 165,
+    "docH": 43529,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 17375,
+     "bottom": 17515,
+     "inView": false
+    }
+   },
+   {
+    "sy": 408,
+    "docH": 49011,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 20248,
+     "bottom": 20360,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 20581,
+    "docH": 49003,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 67
+   },
+   {
+    "sy": 408,
+    "docH": 49003,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 20240,
+     "bottom": 20352,
+     "inView": false
+    }
+   },
+   {
+    "sy": 408,
+    "docH": 49003,
+    "tag": "H1",
+    "txt": "Folding a Protein, Folding a Shirt",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 20240,
+     "bottom": 20352,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "10",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 15999,
+    "docH": 38092,
+    "tag": "P",
+    "txt": "So the adapter and the prompt did different jobs. The adapter set the ",
+    "btop": -14
+   },
+   {
+    "sy": 441,
+    "docH": 30445,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 60,
+    "firstStillInView": {
+     "top": 12774,
+     "bottom": 12884,
+     "inView": false
+    }
+   },
+   {
+    "sy": 294,
+    "docH": 38092,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 15691,
+     "bottom": 15856,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "10",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 13124,
+    "docH": 31247,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -44
+   },
+   {
+    "sy": 296,
+    "docH": 39830,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 15817,
+     "bottom": 16100,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 414,
+   "h1Bottom": 534,
+   "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "10",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12992,
+    "docH": 30934,
+    "tag": "FIGCAPTION",
+    "txt": "Figure G. Typical length is the median answer, in words. The book’s fi",
+    "btop": 101
+   },
+   {
+    "sy": 520,
+    "docH": 30934,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 12573,
+     "bottom": 12643,
+     "inView": false
+    }
+   },
+   {
+    "sy": 520,
+    "docH": 30934,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 12573,
+     "bottom": 12643,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "10",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 13149,
+    "docH": 31306,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -27
+   },
+   {
+    "sy": 477,
+    "docH": 28626,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 11270,
+     "bottom": 11440,
+     "inView": false
+    }
+   },
+   {
+    "sy": 454,
+    "docH": 31306,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 12668,
+     "bottom": 12838,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "10",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 13138,
+    "docH": 31280,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -24
+   },
+   {
+    "sy": 454,
+    "docH": 30591,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 12621,
+     "bottom": 12791,
+     "inView": false
+    }
+   },
+   {
+    "sy": 454,
+    "docH": 31280,
+    "tag": "H1",
+    "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 12660,
+     "bottom": 12830,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "about",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 349,
+    "docH": 1193,
+    "tag": "P",
+    "txt": "The essays are meant for readers at every level of experience with AI.",
+    "btop": 114
+   },
+   {
+    "sy": 28,
+    "docH": 906,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 60,
+    "firstStillInView": {
+     "top": 269,
+     "bottom": 324,
+     "inView": true
+    }
+   },
+   {
+    "sy": 28,
+    "docH": 1193,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 435,
+     "bottom": 544,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "about",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 391,
+    "docH": 930,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": -2
+   },
+   {
+    "sy": 29,
+    "docH": 1252,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 613,
+     "bottom": 753,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 147,
+   "h1Bottom": 169,
+   "txt": "About",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "about",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 135
+   },
+   {
+    "sy": 33,
+    "docH": 1256,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 102,
+     "bottom": 127,
+     "inView": true
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 135,
+    "firstStillInView": {
+     "top": 135,
+     "bottom": 160,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "about",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 132
+   },
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 132,
+    "firstStillInView": {
+     "top": 132,
+     "bottom": 154,
+     "inView": true
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 132,
+    "firstStillInView": {
+     "top": 132,
+     "bottom": 154,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "about",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 191,
+    "docH": 991,
+    "tag": "P",
+    "txt": "I've been collaborating with AI models to explore how they work, where",
+    "btop": 74
+   },
+   {
+    "sy": 29,
+    "docH": 1215,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 292,
+     "bottom": 404,
+     "inView": true
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 991,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 236,
+     "bottom": 292,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "privacy",
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 1213,
+    "docH": 2888,
+    "tag": "P",
+    "txt": "Anonymous usage data. We count page views to learn which pages are rea",
+    "btop": -65
+   },
+   {
+    "sy": 28,
+    "docH": 2287,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 60,
+    "firstStillInView": {
+     "top": 966,
+     "bottom": 1076,
+     "inView": false
+    }
+   },
+   {
+    "sy": 28,
+    "docH": 2888,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 117,
+    "firstStillInView": {
+     "top": 1120,
+     "bottom": 1312,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "privacy",
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 988,
+    "docH": 2352,
+    "tag": "P",
+    "txt": "Anonymous usage data. We count page views to learn which pages are rea",
+    "btop": 34
+   },
+   {
+    "sy": 29,
+    "docH": 2960,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 118,
+    "firstStillInView": {
+     "top": 1144,
+     "bottom": 1342,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 376,
+   "h1Bottom": 416,
+   "txt": "Privacy Policy",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "privacy",
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 990,
+    "docH": 2358,
+    "tag": "H2",
+    "txt": "What we collect",
+    "btop": 136
+   },
+   {
+    "sy": 33,
+    "docH": 2358,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 1093,
+     "bottom": 1416,
+     "inView": false
+    }
+   },
+   {
+    "sy": 33,
+    "docH": 2358,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 102,
+    "firstStillInView": {
+     "top": 1093,
+     "bottom": 1416,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "privacy",
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 1005,
+    "docH": 2393,
+    "tag": "P",
+    "txt": "Anonymous usage data. We count page views to learn which pages are rea",
+    "btop": 59
+   },
+   {
+    "sy": 29,
+    "docH": 2182,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 1012,
+     "bottom": 1125,
+     "inView": true
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 2393,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 103,
+    "firstStillInView": {
+     "top": 1035,
+     "bottom": 1149,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "privacy",
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 1002,
+    "docH": 2385,
+    "tag": "P",
+    "txt": "Anonymous usage data. We count page views to learn which pages are rea",
+    "btop": 54
+   },
+   {
+    "sy": 29,
+    "docH": 2405,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 1047,
+     "bottom": 1160,
+     "inView": false
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 2385,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 95,
+    "firstStillInView": {
+     "top": 1027,
+     "bottom": 1141,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ }
+]

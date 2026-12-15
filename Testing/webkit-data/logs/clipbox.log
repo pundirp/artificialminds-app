@@ -1,0 +1,7 @@
+p320 74 {"open":true,"boxPos":"fixed","boxTop":0,"close":{"x":236,"y":87,"w":68,"h":41},"clear":true,"hit":true,"escClosed":true,"escMsgs":[]}
+p390 101 {"open":true,"boxPos":"fixed","boxTop":0,"close":{"x":306,"y":114,"w":68,"h":41},"clear":true,"hit":true,"escClosed":true,"escMsgs":[]}
+p430 113 {"open":true,"boxPos":"fixed","boxTop":0,"close":{"x":346,"y":126,"w":68,"h":41},"clear":true,"hit":true,"escClosed":true,"escMsgs":[]}
+l852 44 {"open":true,"boxPos":"fixed","boxTop":0,"close":{"x":648,"y":57,"w":70,"h":42},"clear":true,"hit":true,"escClosed":true,"escMsgs":[]}
+c820 86 {"open":true,"boxPos":"fixed","boxTop":0,"close":{"x":488,"y":99,"w":70,"h":42},"clear":true,"hit":true,"escClosed":true,"escMsgs":[]}
+c1024 86 {"open":true,"boxPos":"fixed","boxTop":0,"close":{"x":631,"y":99,"w":70,"h":42},"clear":true,"hit":true,"escClosed":true,"escMsgs":[]}
+i1366 86 {"open":true,"boxPos":"fixed","boxTop":0,"close":{"x":1274,"y":100,"w":76,"h":46},"clear":true,"hit":true,"escClosed":true,"escMsgs":[]}
