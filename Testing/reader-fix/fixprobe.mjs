@@ -21,6 +21,8 @@ async function reader(did, id, tx) {
   const d = dv(did);
   const ctx = await L.context(b, { w: d.w, h: d.h, kind: d.kind }, null);
   const page = await L.open(ctx, pg(id).url, WEB ? 'web' : 'reader', env(d), null, { settle: 500 });
+  // IOWAN=<installed family> (step 5): stand in that family for Iowan Old Style, the iPhone's serif in these figures
+  if (process.env.IOWAN) { await page.addStyleTag({ content: "@font-face{font-family:'Iowan Old Style';src:local('" + process.env.IOWAN + "')}" }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200); }
   if (tx !== 'd') {
     if (WEB) await page.evaluate((f) => { const r = document.documentElement; r.style.fontSize = ''; r.style.fontSize = (parseFloat(getComputedStyle(r).fontSize) * f) + 'px'; }, TX[tx]);
     else await page.evaluate((f) => window.__amReceive({ v: 1, type: 'text', factor: f }), TX[tx]);
