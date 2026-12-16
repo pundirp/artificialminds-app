@@ -10,7 +10,8 @@ import XCTest
 /// `-introDismissed YES` is the state after Close on Home's introduction, and `-latestLastVisit ""` is a first visit to
 /// Latest, so NEW shows on the newest essay. No `-uiTesting` switch is passed.
 ///
-/// The order and names follow `Submission/SCREENSHOTS.md`, "Which screens, in order".
+/// The order and names follow `Submission/SCREENSHOTS.md`, "Which screens, in order". `testStoreScreenshotsEditorial` takes
+/// further plain screens (21 to 36) from which the captioned App Store set is composed; none is shown without a headline.
 final class StoreScreenshots: XCTestCase {
     var app: XCUIApplication!
 
@@ -69,6 +70,141 @@ final class StoreScreenshots: XCTestCase {
             if tab("Home").exists && tab("Home").isHittable { return }
             app.swipeDown(velocity: .fast)
             sleep(1)
+        }
+    }
+
+    // MARK: - Helpers for the editorial sources
+
+    /// Swipes the list until the element can be tapped: up first, then back down.
+    private func bringIntoView(_ e: XCUIElement) -> Bool {
+        if e.waitForExistence(timeout: 6) && e.isHittable { return true }
+        for _ in 0..<14 where !(e.exists && e.isHittable) { app.swipeUp(velocity: .slow) }
+        if e.exists && e.isHittable { return true }
+        for _ in 0..<20 where !(e.exists && e.isHittable) { app.swipeDown(velocity: .slow) }
+        return e.exists && e.isHittable
+    }
+
+    /// Opens an essay from Latest by its title and waits for the page to settle under its cover.
+    private func openFromLatest(_ title: String) -> Bool {
+        tab("Latest").tap()
+        sleep(3)
+        let row = button(containing: title)
+        guard bringIntoView(row) else { return false }
+        row.tap()
+        sleep(15)
+        return true
+    }
+
+    /// Jumps to a chapter through Contents (the sheet on an iPhone, the standing column on an iPad), then closes the
+    /// iPad's column so the page has the whole width.
+    private func jump(to chapter: String) {
+        let entry = button(containing: chapter)
+        if !(entry.exists && entry.isHittable) {
+            let contents = app.buttons["Contents"].firstMatch
+            if contents.waitForExistence(timeout: 8) { contents.tap(); sleep(2) }
+        }
+        if entry.waitForExistence(timeout: 6) {
+            // The iPhone's sheet opens at half height: a swipe on its heading raises it to full height.
+            let head = app.staticTexts["Contents"].firstMatch
+            if !entry.isHittable && head.exists { head.swipeUp(); sleep(2) }
+            if entry.isHittable { entry.tap() }
+        }
+        sleep(6)
+        let close = app.buttons["Close"].firstMatch
+        if close.exists && close.isHittable { close.tap(); sleep(2) }
+        sleep(2)
+    }
+
+    // MARK: - The editorial sources: plain screens for the composed App Store set (Submission/screenshots/sources)
+
+    /// Runs after `testStoreScreenshots` (XCTest runs a class's tests in name order), so the plain set starts from a
+    /// fresh install. The app then reopens on the tab it was left on, so every step here picks its tab first.
+    func testStoreScreenshotsEditorial() {
+        app.launch()
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 90), "the tab bar")
+        sleep(10)
+
+        // Home, with the band the plain set opened.
+        tab("Home").tap()
+        sleep(5)
+        shot("21-home")
+
+        // Who Killed Aldous Finch?: the cover with the manor, then the first chapter.
+        if openFromLatest("Who Killed Aldous Finch?") {
+            shot("22-finch-cover")
+            jump(to: "A clockmaker is dead")
+            shot("23-finch-chapter")
+        }
+        backToTabs()
+
+        // Who Learns Faster, a Toddler or a Chatbot?: the cover, then chapter 2.
+        if openFromLatest("Who Learns Faster") {
+            shot("24-toddler-cover")
+            jump(to: "45 million words")
+            shot("25-toddler-chapter")
+        }
+        backToTabs()
+
+        // Artificial Minds and the Law: the cover alone, and the sources at its end.
+        if openFromLatest("Artificial Minds and the Law") {
+            shot("26-law-cover")
+            jump(to: "B. Sources")
+            shot("27-law-sources")
+        }
+        backToTabs()
+
+        // Same Camera, New Lens: the adapters trained for the article and their answers.
+        if openFromLatest("Same Camera") {
+            jump(to: "Three adapters trained")
+            shot("28-lora-adapters")
+            app.swipeUp(velocity: .slow)
+            sleep(3)
+            shot("29-lora-adapters-more")
+        }
+        backToTabs()
+
+        // Two experiments: Where the Light Begins, and Human or Machine?
+        tab("Experiments").tap()
+        sleep(4)
+        let light = button(containing: "Where the Light Begins")
+        if bringIntoView(light) {
+            light.tap()
+            sleep(12)
+            shot("30-light")
+            app.swipeUp(velocity: .slow)
+            sleep(3)
+            shot("31-light-column")
+        }
+        backToTabs()
+        tab("Experiments").tap()
+        sleep(3)
+        let quiz = button(containing: "Human or Machine?")
+        if bringIntoView(quiz) {
+            quiz.tap()
+            sleep(12)
+            shot("32-quiz")
+            app.swipeUp(velocity: .slow)
+            sleep(3)
+            shot("33-quiz-more")
+        }
+        backToTabs()
+
+        // The gallery, a little way down to The Collection, and two single works in the viewer.
+        tab("Gallery").tap()
+        sleep(6)
+        app.swipeUp(velocity: .slow)
+        sleep(4)
+        shot("34-collection")
+        for (name, title) in [("35-work-lichen", "Eight Hundred Years on One Stone"), ("36-work-window", "Held Up to the Window")] {
+            let work = app.buttons[title].firstMatch
+            if bringIntoView(work) {
+                work.tap()
+                sleep(8)
+                shot(name)
+            }
+            backToTabs()
+            tab("Gallery").tap()
+            sleep(3)
         }
     }
 

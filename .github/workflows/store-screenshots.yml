@@ -5,12 +5,14 @@
 #
 #   git commit --allow-empty -m "Retake the store screenshots" && git push origin submission/kit
 #
-#   shoot:  two macOS jobs. The iPhone job takes the iPhone 17 Pro set and, if the image has it, the iPhone Duo folded
-#           set; the iPad job takes the iPad Pro 13-inch (M5) set. Each builds main in Release (no test switch exists in
+#   shoot:  two macOS jobs, one after the other (max-parallel 1, so a test round elsewhere keeps the other Macs). The
+#           iPhone job takes the iPhone 17 Pro set; the iPad job takes the iPad Pro 13-inch (M5) set. Each set is the eight
+#           plain screens (testStoreScreenshots) and the editorial sources (testStoreScreenshotsEditorial) from which the
+#           captioned App Store set is composed off the runner. Each builds main in Release (no test switch exists in
 #           a Release build), sets the status bar to 9:41, full battery and full signal, and runs only the driver.
 #   finish: one Linux job. It removes any alpha channel, checks every file (pixel size, PNG, no alpha, size, no hidden
 #           test label), writes Submission/screenshots/CHECK.md, uploads the set as the artifact store-screenshots and
-#           commits it to submission/kit when every check passes.
+#           commits it to submission/kit when every check passes: Submission/screenshots/plain and /sources.
 #
 # No secret is used. Nothing is signed. Nothing is pushed anywhere but submission/kit.
 name: Store screenshots
@@ -30,13 +32,14 @@ jobs:
   shoot:
     name: Screenshots, ${{ matrix.job }}
     runs-on: xcode-27
-    timeout-minutes: 100
+    timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         include:
           - job: iphone
-            devices: "iphone:iPhone 17 Pro|iPhone 18 Pro|iPhone 17;duo:iPhone Duo"
+            devices: "iphone:iPhone 17 Pro|iPhone 18 Pro|iPhone 17"
             create: iphone
           - job: ipad
             devices: "ipad:iPad Pro 13-inch (M5)|iPad Air 13-inch (M4)"
@@ -120,7 +123,8 @@ jobs:
                 -project app/ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
                 -destination "id=$id" -derivedDataPath "$DERIVED" \
                 -resultBundlePath "$RAW/$slot.xcresult" \
-                -only-testing:ArtificialMindsUITests/StoreScreenshots/testStoreScreenshots; then break; fi
+                -only-testing:ArtificialMindsUITests/StoreScreenshots/testStoreScreenshots \
+                -only-testing:ArtificialMindsUITests/StoreScreenshots/testStoreScreenshotsEditorial; then break; fi
               echo "::warning::$slot: the driver reported a failure on attempt $attempt"
             done
             mkdir -p "$RAW/$slot"
