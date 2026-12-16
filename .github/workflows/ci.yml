@@ -39,6 +39,14 @@ jobs:
         run: |
           command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
           python3 tools/check-privacy.py
+      - name: Starter/app.json's words equal the bundled pages and search index
+        # Step 5 (15 December 2026): seven of the index's words (card lines, a description, a subtitle, two chapter
+        # titles) kept older wording after Pages/ was refreshed, because no tool made them. tools/sync-index-words.py
+        # writes them from a site copy; this check reads Pages/ and Starter/search-index.json (no network) and fails
+        # when a word differs. html.parser is not in python3-minimal, so the full python3 is added when it is missing.
+        run: |
+          python3 -c "import html.parser, json, urllib.parse" 2>/dev/null || { apt-get update -qq && apt-get install -y -qq python3 >/dev/null; }
+          python3 tools/sync-index-words.py --check-bundle
       - name: Test AMCore
         working-directory: AMCore
         # bash with pipefail: under the container's default sh the step took tee's status, so a failing test left the
