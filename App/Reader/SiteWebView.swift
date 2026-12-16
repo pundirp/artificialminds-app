@@ -299,9 +299,17 @@ struct SiteWebView: UIViewRepresentable {
         if (alone || a.closest('.runhead, header, .topnav, .endlink, footer, nav, .masthead')) host.classList.add('am-hide');
       }
       // A page's end that held only the home link and the share button: its rule and space go too (sweep D2-13).
+      // Only what is drawn counts: the share button's icon is hidden with its button by the style, not by a class,
+      // and kept the empty footer and its rule (step 6, D2-13).
+      var drawn = function (e) {
+        if ((e.innerText || '').trim()) return true;
+        var m = e.querySelectorAll('img, svg, input, button, video, canvas');
+        for (var k = 0; k < m.length; k++) if (m[k].getClientRects().length) return true;
+        return false;
+      };
       var ends = document.querySelectorAll('footer, .endlink');
       for (var j = 0; j < ends.length; j++) {
-        if (!(ends[j].innerText || '').trim() && !ends[j].querySelector('img:not(.am-hide img), svg, input, button:not(.sp-endbtn)')) ends[j].classList.add('am-hide');
+        if (!drawn(ends[j])) ends[j].classList.add('am-hide');
       }
     })();
     """
