@@ -90,29 +90,45 @@ final class Step6ShellFixTests: XCTestCase {
         sleep(2)
         mark(label)
         row.tap()
-        let up = readerUp.waitForExistence(timeout: 30)
+        let up = screenUp.waitForExistence(timeout: 30)
         sleep(4)
         return up
     }
 
+    /// The reader's or an experiment's trace label: a screen opened from the result is up.
+    private var screenUp: XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' OR identifier == 'experiment-trace'")).firstMatch
+    }
+
+    /// Back in the reader, Close in an experiment.
+    private func leave() -> Bool {
+        if app.staticTexts["experiment-trace"].firstMatch.exists {
+            let c = app.buttons["Close"].firstMatch
+            guard c.waitForExistence(timeout: 3), c.isHittable else { return false }
+            c.tap()
+            return true
+        }
+        return back()
+    }
+
     // MARK: F1: a search result's reader comes over the search, with no blank screen between
 
-    /// Three landings as the owner makes them (toddler, personhood, slow outer loop), each from a different tab; after
-    /// each, Back shows the search again under the reader and Done closes it. The frame reader judges the marks
+    /// Four landings as the owner makes them (toddler, personhood, slow outer loop in essays; thermostat in the experiment
+    /// Where the Light Begins), each over a tab; after each, Back or Close shows the search again and Done closes it. The frame reader judges the marks
     /// `f1-after-*`: at most one blank frame in a row.
     func testF1OwnerSearchLandingsOnVideo() {
         launch(Self.owner)
         var lines: [String] = []
-        for (i, c) in [("toddler", "Gallery"), ("personhood", "Experiments"), ("slow outer loop", "Latest")].enumerated() {
+        for (i, c) in [("toddler", "Gallery"), ("personhood", "Experiments"), ("slow outer loop", "Latest"), ("thermostat", "Gallery")].enumerated() {
             tab(c.1).tap()
             sleep(3)
             let label = "f1-after-\(i)-" + c.0.replacingOccurrences(of: " ", with: "-")
             let up = landFromSearch(c.0, label: label)
-            XCTAssertTrue(up, "the reader opens for \(c.0)")
+            XCTAssertTrue(up, "the reader (or for thermostat the experiment) opens for \(c.0)")
             shot(label + "-landed")
-            let wentBack = up && back()
-            // Back over the search: the reader goes, and the search with its results is there at once.
-            let readerGone = wentBack && waitGone(readerUp, 6)
+            let wentBack = up && leave()
+            // Back over the search: the screen goes, and the search with its results is there at once.
+            let readerGone = wentBack && waitGone(screenUp, 6)
             let field = app.textFields["search-field"].firstMatch
             let searchThere = field.waitForExistence(timeout: 4) && field.isHittable
             let rowThere = app.buttons["search-row"].firstMatch.exists
