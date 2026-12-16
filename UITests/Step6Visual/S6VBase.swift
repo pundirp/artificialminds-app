@@ -174,4 +174,22 @@ class S6VBase: XCTestCase {
     }
 
     func screenSize() -> CGSize { app.windows.firstMatch.frame.size }
+
+    /// Buttons outside web views, from one snapshot: label, identifier, frame (fast on long pages).
+    func snapButtons() -> [(label: String, id: String, frame: CGRect)] {
+        guard let root = try? app.snapshot() else { return [] }
+        var out: [(label: String, id: String, frame: CGRect)] = []
+        func walk(_ s: XCUIElementSnapshot) {
+            if s.elementType == .webView { return }
+            if s.elementType == .button { out.append((label: s.label, id: s.identifier, frame: s.frame)) }
+            for c in s.children { walk(c) }
+        }
+        walk(root)
+        return out
+    }
+
+    func onScreen(_ f: CGRect) -> Bool {
+        let s = screenSize()
+        return f.width > 1 && f.minY >= 0 && f.maxY <= s.height && f.minX >= 0 && f.maxX <= s.width
+    }
 }

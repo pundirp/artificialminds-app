@@ -26,9 +26,13 @@ jobs:
       matrix:
         include:
           - job: phones
-            devices: "iPhone SE (3rd generation)=se|iPhone Duo=duo"
-            tests: "S6VSmokeTests"
-            allow: "300"
+            devices: "iPhone SE (3rd generation)=se|iPhone 17 Pro=pro"
+            tests: "S6VWalkTests"
+            allow: "600"
+          - job: ipads
+            devices: "iPad mini (A17 Pro)=mini|iPad Pro 13-inch (M5)=pro13"
+            tests: "S6VWalkTests"
+            allow: "600"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6v
@@ -66,7 +70,7 @@ jobs:
           tail -2 "$RESULTS/build.log"
 
       - name: Devices
-        timeout-minutes: 48
+        timeout-minutes: 66
         continue-on-error: true
         run: |
           IFS='|' read -ra DEVS <<< '${{ matrix.devices }}'
