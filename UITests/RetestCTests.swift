@@ -220,7 +220,8 @@ final class RetestCTests: XCTestCase {
 
     /// R2-C-06: Latest and Experiments come back where they were left after a quit.
     func testR2C06ListsComeBack() {
-        launch(["-uiTestingRestore"])
+        // From nothing kept: an earlier test of the suite may have quit with a screen open (fix/ci-417334c).
+        launch(["-uiTestingRestore", "-uiTestingForgetPlace"])
         tab("Latest").tap()
         sleep(2)
         for _ in 0..<4 { app.swipeUp(velocity: .slow) }
