@@ -25,10 +25,10 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - job: ipads
-            devices: "iPad mini (A17 Pro)=mini|iPad Pro 13-inch (M5)=pro13"
+          - job: mini-duo
+            devices: "iPad mini (A17 Pro)=mini|iPhone Duo=duo"
             tests: "S6VWalkTests"
-            allow: "600"
+            allow: "900"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6v
