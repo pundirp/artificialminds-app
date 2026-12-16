@@ -27,6 +27,32 @@ final class Step7ShellFixTests: S7SBase {
         sleep(3)
     }
 
+    /// Drags the screen until the element's middle sits clear of the bars (the tester's helper, S7FJourneyTests).
+    @discardableResult
+    func bringIntoView(_ e: XCUIElement, _ name: String, tries: Int = 14) -> Bool {
+        guard e.waitForExistence(timeout: 6) else { log("bringIntoView missing \(name)"); return false }
+        let s = screenSize()
+        let top = s.height * 0.16, bottom = s.height * 0.80
+        for _ in 0..<tries {
+            guard e.exists else { return false }
+            let f = e.frame
+            if f.height > 0, f.midY >= top, f.midY <= bottom, f.minX >= 0, f.maxX <= s.width + 1 { return true }
+            let far = abs(f.midY - (f.midY < top ? top : bottom)) > s.height * 2.5
+            if f.midY > bottom {
+                let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78))
+                a.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: far ? 0.05 : 0.38)),
+                        withVelocity: far ? .fast : .default, thenHoldForDuration: far ? 0 : 0.1)
+            } else {
+                let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+                a.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: far ? 0.98 : 0.72)),
+                        withVelocity: far ? .fast : .default, thenHoldForDuration: far ? 0 : 0.1)
+            }
+            usleep(700_000)
+        }
+        let f = e.frame
+        return f.height > 0 && f.midY >= top && f.midY <= bottom
+    }
+
     /// The words of the page in the reader or experiment (its web view), top to bottom, that are on the screen.
     func pageWords() -> [String] {
         let s = screenSize()
