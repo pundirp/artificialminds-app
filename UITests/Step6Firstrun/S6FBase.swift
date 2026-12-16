@@ -49,11 +49,19 @@ class S6FBase: XCTestCase {
     }
 
     /// A transition starts now: the workflow cuts the video from 0.3 s before this to `seconds` after it.
-    func mark(_ label: String, _ seconds: Double) {
+    func mark(_ label: String, _ seconds: Double, cap: Int = 0) {
         let t = Date().timeIntervalSince1970
         say("mark \(label) \(seconds)")
         guard let d = outDir else { return }
-        let line = String(format: "%.3f", t) + "\t" + clean(label) + "\t" + String(format: "%.1f", seconds) + "\n"
+        // The number of frames the workflow may keep for this window: a reader opening or a launch gets more.
+        var c = cap
+        if c == 0 {
+            if label.contains("launch") || label.contains("result") { c = 14 }
+            else if label.hasSuffix("-open") || label.contains("back") || label.contains("relaunch") || label.contains("foreground") { c = 8 }
+            else if label.contains("read") || label.contains("scroll") { c = 2 }
+            else { c = 4 }
+        }
+        let line = String(format: "%.3f", t) + "\t" + clean(label) + "\t" + String(format: "%.1f", seconds) + "\t" + String(c) + "\n"
         let f = d.appendingPathComponent("marks.tsv")
         if let h = try? FileHandle(forWritingTo: f) { h.seekToEndOfFile(); h.write(line.data(using: .utf8)!); h.closeFile() }
         else { try? line.data(using: .utf8)!.write(to: f) }
@@ -153,9 +161,17 @@ class S6FBase: XCTestCase {
     }
 
     /// Back from the reader: the bars may be hidden after a scroll, so a small pull shows them first.
+    /// The Close of a screen presented over the reader (an experiment opened from an essay): the one in the top bar.
+    func topClose() -> XCUIElement? {
+        let c = app.buttons.matching(NSPredicate(format: "label == 'Close' AND identifier != 'viewer-close'")).allElementsBoundByIndex
+        return c.first(where: { $0.frame.minY < 120 && $0.frame.minX < 140 && $0.isHittable })
+    }
+
     func readerBack(_ label: String, _ seconds: Double = 5) {
         let b = app.buttons["Back"].firstMatch
+        if let c = topClose() { mark(label, seconds); c.tap(); watch(label, seconds - 0.3); return }
         if !(b.exists && b.isHittable) { swipeDownScreen(); sleep(1) }
+        if let c = topClose() { mark(label, seconds); c.tap(); watch(label, seconds - 0.3); return }
         mark(label, seconds)
         if b.exists && b.isHittable { b.tap() } else {
             say("Back not hittable, edge swipe")

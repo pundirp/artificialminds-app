@@ -1,15 +1,19 @@
 #!/bin/bash
 # Step 6 firstrun: one repetition of Part A on a freshly erased simulator, filmed.
-# Usage: rep.sh DEVTAG SIM_ID REP PHOTOS CAP_TOTAL CAP_WINDOW LIMIT_SECONDS
+# Usage: rep.sh DEVTAG SIM_ID REP PHOTOS CAP_TOTAL CAP_WINDOW LIMIT_SECONDS [fresh|erase]
+# "fresh": the simulator was erased before the build and has booted since; nothing else touched it.
 # Needs RESULTS, DERIVED and CUT (the compiled cut-frames tool) in the environment.
 set -u
-DEV="$1"; ID="$2"; REP="$3"; PHOTOS="$4"; CAPT="$5"; CAPW="$6"; LIMIT="$7"
+DEV="$1"; ID="$2"; REP="$3"; PHOTOS="$4"; CAPT="$5"; CAPW="$6"; LIMIT="$7"; FIRST="${8:-erase}"
 OUT="$RESULTS/$DEV/$REP"; mkdir -p "$OUT/shots" "$OUT/frames"
 echo "S6R $DEV $REP begin $(date -u +%H:%M:%S) photos=$PHOTOS"
-xcrun simctl shutdown all > /dev/null 2>&1 || true
-xcrun simctl erase "$ID" && echo "S6R $DEV $REP erased" || echo "S6R $DEV $REP erase failed"
-xcrun simctl boot "$ID" || true
+if [ "$FIRST" != fresh ]; then
+  xcrun simctl shutdown all > /dev/null 2>&1 || true
+  xcrun simctl erase "$ID" && echo "S6R $DEV $REP erased" || echo "S6R $DEV $REP erase failed"
+fi
+xcrun simctl boot "$ID" 2> /dev/null || true
 xcrun simctl bootstatus "$ID" -b > /dev/null
+echo "S6R $DEV $REP booted $(date -u +%H:%M:%S) ($FIRST)"
 # The keyboard's one-time "Speed up your typing" sheet (a simulator's first run; ci.yml does the same).
 xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
 xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true

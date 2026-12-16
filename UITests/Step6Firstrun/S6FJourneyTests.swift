@@ -28,6 +28,7 @@ final class S6FJourneyTests: S6FBase {
         for _ in 0..<4 {
             let done = app.buttons["Done"].firstMatch
             if done.exists && done.isHittable { done.tap(); sleep(1); continue }
+            if let c = topClose() { c.tap(); sleep(2); continue }
             let vc = app.buttons["viewer-close"].firstMatch
             if vc.exists && vc.isHittable { vc.tap(); sleep(1); continue }
             let back = app.buttons["Back"].firstMatch
@@ -117,7 +118,7 @@ final class S6FJourneyTests: S6FBase {
     func test_t01_Launch() {
         executionTimeAllowance = 240
         let t0 = Date()
-        mark("s01-launch", 22)
+        mark("s01-launch", 40, cap: 24)
         app.launch()
         let launched = Date().timeIntervalSince(t0)
         say("launch returned after \(String(format: "%.2f", launched)) s, state \(app.state.rawValue)")
@@ -130,10 +131,10 @@ final class S6FJourneyTests: S6FBase {
             usleep(250_000)
         }
         say("home band-1 hittable at \(String(format: "%.2f", homeAt)) s after the launch call")
-        let rest = 22 - Date().timeIntervalSince(t0)
+        let rest = 40 - Date().timeIntervalSince(t0)
         if rest > 0 { watch("s01-launch", rest) }
-        shot("home-at-22s")
-        texts("home-at-22s")
+        shot("home-at-40s")
+        texts("home-at-40s")
         let bands = (1...10).map { app.descendants(matching: .any)["band-\($0)"].firstMatch.exists ? "\($0)" : "-" }
         say("bands present \(bands.joined(separator: ","))")
     }
@@ -504,9 +505,9 @@ final class S6FJourneyTests: S6FBase {
         app.terminate()
         say("terminated, state \(app.state.rawValue)")
         sleep(2)
-        mark("s09-relaunch", 16)
+        mark("s09-relaunch", 30, cap: 16)
         app.launch()
-        watch("s09-relaunch", 15)
+        watch("s09-relaunch", 29)
         shot("after-quit-and-launch")
         texts("after-quit-and-launch")
     }
@@ -518,9 +519,9 @@ final class S6FJourneyTests: S6FBase {
         app.terminate()
         sleep(2)
         app.launchArguments = ["-uiTestingOffline"]
-        mark("s10-offline-launch", 14)
+        mark("s10-offline-launch", 30, cap: 16)
         app.launch()
-        watch("s10-offline-launch", 13)
+        watch("s10-offline-launch", 29)
         shot("offline-launch")
         texts("offline-launch")
         toHome()

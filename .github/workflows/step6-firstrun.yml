@@ -29,12 +29,14 @@ jobs:
           - device: "iPhone 17 Pro"
             family: iPhone
             tag: iphone17pro
-          # The iPad joins from run 3 (run 2 proves the journey on the iPhone with one runner, while the gate is full).
+          - device: "iPad Pro 13-inch (M5)"
+            family: iPad
+            tag: ipadpro13
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6f
       CUT: ${{ github.workspace }}/s6f-cut-frames
-      BURST: "1"
+      BURST: "0"
     steps:
       - uses: actions/checkout@v7
 
@@ -80,6 +82,9 @@ jobs:
           PY
           id="$(python3 tools/pick-simulator.py ${{ matrix.family }} "${{ matrix.device }}")"
           echo "S6F simulator $id"
+          # Erased now, so it boots fresh while the app builds; the first repetition then needs no second erase.
+          xcrun simctl shutdown all > /dev/null 2>&1 || true
+          xcrun simctl erase "$id" && echo "S6F erased before the build"
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
       - name: Build for testing
@@ -94,11 +99,13 @@ jobs:
           tail -2 "$RESULTS/build.log"
 
       - name: Part A repetitions
-        timeout-minutes: 52
+        timeout-minutes: 58
         continue-on-error: true
         run: |
+          FIRST=fresh
           grep -E "^${{ matrix.tag }} " .github/step6-firstrun/plan.txt | while read -r dev rep photos capt capw; do
-            bash .github/step6-firstrun/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$photos" "$capt" "$capw" 1380 < /dev/null
+            bash .github/step6-firstrun/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$photos" "$capt" "$capw" 1980 "$FIRST" < /dev/null
+            FIRST=erase
           done
 
       - name: Publish the pictures

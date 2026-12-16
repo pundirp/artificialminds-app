@@ -4,6 +4,7 @@
 // - START_EPOCH: the wall clock of the video's time 0 (when simctl said the recording started).
 // For each window [mark - 0.3 s, mark + seconds] it decodes every frame and:
 // - saves the frame shown at +0.0, then every 0.25 s up to 2.5 s, then every 0.5 s, unless it equals the last saved one;
+// - saves every distinct frame of the 0.6 s after the window's first change (tag -c);
 // - saves any dark frame (more than 30 percent of the middle of the screen near black) and the first frame of each
 //   blank stretch (99 percent of the middle within 3 levels of its light median), and logs blank stretches with their length in frames and ms;
 // - prints one summary line per window: S6V <label> frames=.. saved=.. blank=..ms dark=.. settle=..s
@@ -14,7 +15,7 @@ import CoreImage
 import ImageIO
 import UniformTypeIdentifiers
 
-struct Mark { let start: Double; let end: Double; let label: String; let markAt: Double }
+struct Mark { let start: Double; let end: Double; let label: String; let markAt: Double; let cap: Int }
 
 let a = CommandLine.arguments
 guard a.count >= 8 else { print("S6V usage error"); exit(2) }
@@ -32,7 +33,8 @@ for line in marksText.split(separator: "\n") {
     let f = line.split(separator: "\t").map(String.init)
     guard f.count >= 3, let e = Double(f[0]), let d = Double(f[2]) else { continue }
     let t = e - startEpoch
-    marks.append(Mark(start: max(0, t - 0.3), end: t + d, label: f[1], markAt: t))
+    let c = f.count >= 4 ? (Int(f[3]) ?? capWindow) : capWindow
+    marks.append(Mark(start: max(0, t - 0.3), end: t + d, label: f[1], markAt: t, cap: c))
 }
 print("S6V marks \(marks.count) start \(startEpoch)")
 
@@ -108,6 +110,9 @@ final class WinState {
     var lastChange = 0.0
     var prevGrid: [UInt8] = []
     var bigChanges = 0
+    var burstUntil = -99.0
+    var burstSaved = 0
+    var burstGrid: [UInt8] = []
     init(_ n: Double) { next = n }
 }
 var states = marks.map { WinState($0.markAt) }
@@ -127,7 +132,7 @@ while let sb = out.copyNextSampleBuffer() {
         let m = marks[k], s = states[k]
         // The frame on screen at each scheduled time is the last one before it: prevBuf.
         while s.next <= pts && s.next <= m.end {
-            if let pbuf = prevBuf, !prevGrid.isEmpty, s.saved < capWindow {
+            if let pbuf = prevBuf, !prevGrid.isEmpty, s.saved < m.cap {
                 if s.lastSavedGrid.isEmpty || diff(prevGrid, s.lastSavedGrid) > 1.0 {
                     if save(pbuf, m.label, s.next - m.markAt, "") { s.saved += 1; s.lastSavedGrid = prevGrid }
                 }
@@ -144,6 +149,11 @@ while let sb = out.copyNextSampleBuffer() {
             let d = diff(g, s.prevGrid)
             if d > 0.6 { s.lastChange = rel }
             if d > 25 { s.bigChanges += 1 }
+            // The first change of the window: every distinct frame of the next 0.6 s (the shape of the transition).
+            if m.cap >= 8 && d > 3 && s.burstUntil < -50 && rel > 0 { s.burstUntil = rel + 0.6; s.burstGrid = s.prevGrid }
+        }
+        if rel <= s.burstUntil && s.burstSaved < 4 && diff(g, s.burstGrid) > 3 {
+            if save(pb, m.label, rel, "-c") { s.burstSaved += 1; s.burstGrid = g }
         }
         s.prevGrid = g
         if dark > 0.30 {
@@ -169,12 +179,12 @@ while let sb = out.copyNextSampleBuffer() {
 // Windows that run past the video's last frame: the last frame stands for the rest.
 for k in marks.indices {
     let m = marks[k], s = states[k]
-    if s.next <= m.end, let pbuf = prevBuf, !prevGrid.isEmpty, s.saved < capWindow,
+    if s.next <= m.end, let pbuf = prevBuf, !prevGrid.isEmpty, s.saved < m.cap,
        s.lastSavedGrid.isEmpty || diff(prevGrid, s.lastSavedGrid) > 1.0 {
         if save(pbuf, m.label, s.next - m.markAt, "-last") { s.saved += 1 }
     }
     if let b = s.blankRunStart { s.blankRuns.append(String(format: "%.2f+open/%ldfr", b, s.blankRunFrames)) }
-    print(String(format: "S6V win %@ at=%.2f frames=%ld saved=%ld dark=%ld blank=%.0fms runs=[%@] lastchange=+%.2fs big=%ld",
-                 m.label, m.markAt, s.frames, s.saved, s.darkFrames, s.blankTotalMs, s.blankRuns.joined(separator: " "), s.lastChange, s.bigChanges))
+    print(String(format: "S6V win %@ at=%.2f frames=%ld saved=%ld+%ld dark=%ld blank=%.0fms runs=[%@] lastchange=+%.2fs big=%ld",
+                 m.label, m.markAt, s.frames, s.saved, s.burstSaved, s.darkFrames, s.blankTotalMs, s.blankRuns.joined(separator: " "), s.lastChange, s.bigChanges))
 }
 print("S6V decoded \(decoded) frames, saved \(totalSaved) pictures, reader status \(reader.status.rawValue)")
