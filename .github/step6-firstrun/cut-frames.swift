@@ -85,7 +85,7 @@ func save(_ pb: CVPixelBuffer, _ label: String, _ rel: Double, _ tag: String) ->
     guard let cg = ci.createCGImage(small, from: small.extent) else { return false }
     seq += 1
     let ms = Int((rel * 1000).rounded())
-    let name = String(format: "%@%04d__%@__p%05dms%@.jpg", prefix, seq, label, max(-999, ms), tag)
+    let name = String(format: "%@%04ld__%@__p%05ldms%@.jpg", prefix, seq, label, max(-999, ms), tag)
     let url = outDir.appendingPathComponent(name)
     guard let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.jpeg.identifier as CFString, 1, nil) else { return false }
     CGImageDestinationAddImage(dest, cg, [kCGImageDestinationLossyCompressionQuality: 0.72] as CFDictionary)
@@ -149,7 +149,7 @@ while let sb = out.copyNextSampleBuffer() {
         if dark > 0.30 {
             s.darkFrames += 1
             if s.darkSaved < 4, save(pb, m.label, rel, "-dark") { s.darkSaved += 1 }
-            if s.darkFrames <= 5 { print(String(format: "S6V dark %@ +%.3fs dark=%.2f median=%d", m.label, rel, dark, med)) }
+            if s.darkFrames <= 5 { print(String(format: "S6V dark %@ +%.3fs dark=%.2f median=%ld", m.label, rel, dark, med)) }
         }
         if white > 0.99 {
             if s.blankRunStart == nil {
@@ -160,7 +160,7 @@ while let sb = out.copyNextSampleBuffer() {
         } else if let b = s.blankRunStart {
             let ms = (rel - b) * 1000
             s.blankTotalMs += ms
-            s.blankRuns.append(String(format: "%.2f+%.0fms/%dfr", b, ms, s.blankRunFrames))
+            s.blankRuns.append(String(format: "%.2f+%.0fms/%ldfr", b, ms, s.blankRunFrames))
             s.blankRunStart = nil
         }
     }
@@ -173,8 +173,8 @@ for k in marks.indices {
        s.lastSavedGrid.isEmpty || diff(prevGrid, s.lastSavedGrid) > 1.0 {
         if save(pbuf, m.label, s.next - m.markAt, "-last") { s.saved += 1 }
     }
-    if let b = s.blankRunStart { s.blankRuns.append(String(format: "%.2f+open/%dfr", b, s.blankRunFrames)) }
-    print(String(format: "S6V win %@ at=%.2f frames=%d saved=%d dark=%d blank=%.0fms runs=[%@] lastchange=+%.2fs big=%d",
+    if let b = s.blankRunStart { s.blankRuns.append(String(format: "%.2f+open/%ldfr", b, s.blankRunFrames)) }
+    print(String(format: "S6V win %@ at=%.2f frames=%ld saved=%ld dark=%ld blank=%.0fms runs=[%@] lastchange=+%.2fs big=%ld",
                  m.label, m.markAt, s.frames, s.saved, s.darkFrames, s.blankTotalMs, s.blankRuns.joined(separator: " "), s.lastChange, s.bigChanges))
 }
 print("S6V decoded \(decoded) frames, saved \(totalSaved) pictures, reader status \(reader.status.rawValue)")

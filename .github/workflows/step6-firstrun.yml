@@ -29,9 +29,7 @@ jobs:
           - device: "iPhone 17 Pro"
             family: iPhone
             tag: iphone17pro
-          - device: "iPad Pro 13-inch (M5)"
-            family: iPad
-            tag: ipadpro13
+          # The iPad joins from run 3 (run 2 proves the journey on the iPhone with one runner, while the gate is full).
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6f
