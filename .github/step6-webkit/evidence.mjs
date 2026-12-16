@@ -23,11 +23,14 @@ for (const e of list) {
   await page.evaluate(([y, off]) => scrollTo({ top: Math.max(0, y - off), behavior: 'instant' }), [y, e.off ?? (d.top + 40)]);
   if (e.sx) await page.evaluate(([s, x]) => { const el = document.querySelector(s); if (el) el.scrollLeft = x; }, e.sx);
   await page.waitForTimeout(400);
+  // Step 6: an optional measure (a function body run in the page; its result is logged beside the picture)
+  let meas = null;
+  if (e.measure) meas = await page.evaluate(e.measure).catch(err => 'measure error ' + String(err.message).slice(0, 80));
   if (!e.web && !exp && !e.full) await L.band(page, d.top);
   const path = `${L.D}evidence/${e.name}${e.web ? '__web' : ''}.png`;
   if (e.full) await page.screenshot({ scale: 'css', path, fullPage: true });
   else await page.screenshot({ scale: 'css', path, clip: e.clip || undefined });
-  console.log('S6W evidence', e.name, 'y', Math.round(y), log.errors.length ? log.errors : '');
+  console.log('S6W evidence', e.name + (e.web ? '__web' : ''), 'y', Math.round(y), log.errors.length ? log.errors : '', meas ? 'measure ' + JSON.stringify(meas).slice(0, 1500) : '');
   await ctx.close();
 }
 await b.close();

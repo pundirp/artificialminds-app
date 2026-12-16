@@ -1,80 +1,14 @@
 // Landing on a line from search (sitting-13): SearchEngine.swift builds the link (with the index's own landings x / xh),
 // SearchView.openPage sets it as the fragment, SiteWebView loads #id fragments as the URL's fragment and turns text links
 // into reader.js find(words, prefixCount). DEV=p393|c1024.
-// Step 4: the link is still built as SearchEngine/SearchView did at 3336efd (the kit's model); the find and restore side
-// (SiteWebView.restore, reader.js find) is main's.
+// Step 6: the link model (searchfrag.mjs) was checked against main a7b615f (SearchEngine rule 11, SearchView.openPage,
+// SiteWebView.restore): unchanged.
 import * as L from './lib.mjs';
 import { PAGES, DEVICES } from './config.mjs';
 import fs from 'node:fs';
+import { frags, words } from './searchfrag.mjs';
 const D = L.D;
 const idx = JSON.parse(fs.readFileSync(L.REPO_DIR + 'Starter/search-index.json', 'utf8'));   // the app's own index (Starter/)
-const enc = (s) => Array.from(new TextEncoder().encode(s)).map(c => {
-  const ch = String.fromCharCode(c);
-  return /[A-Za-z0-9_.!~*'()]/.test(ch) && c < 128 ? ch : '%' + c.toString(16).toUpperCase().padStart(2, '0');
-}).join('');
-function directive(text, k, pre) {
-  const w = text.split(' ');
-  const part = k < 0 ? w.slice(Math.min(1, w.length), Math.min(w.length, 1 - k)) : w.slice(0, k);
-  return ':~:text=' + (pre ? enc(pre) + '-,' : '') + enc(part.join(' '));
-}
-function landing(x, words) {           // SearchIndex.Landing.link
-  if (x === undefined || x === null) return null;
-  if (typeof x === 'string') return x;
-  if (!x.length) return '';
-  const [id = '', prefix = '', first = 0, last = 0] = x;
-  const w = words.split(' ');
-  let out = id + ':~:text=' + (prefix ? enc(prefix) + '-,' : '');
-  out += enc(w.slice(0, Math.max(0, first)).join(' '));
-  if (last > 0) out += ',' + enc(w.slice(Math.max(0, w.length - Math.min(last, w.length))).join(' '));
-  return out;
-}
-function frags(p) {
-  const a = p.a || [];
-  const heads = (p.h || []).map((h, i) => {
-    const near = h[3] >= 0 && h[3] < a.length ? a[h[3]] : ''; const words = (h[1] || '').startsWith(':~:');
-    const xl = p.xh ? landing(i < p.xh.length ? p.xh[i] : '', h[0]) : null;
-    return { t: h[0], a: h[1] || '', link: xl !== null ? xl : (words ? near + h[1] : (h[1] ? h[1] : near)) };
-  });
-  const idOf = (x) => (!x || x.startsWith(':~:')) ? '' : x;
-  const chOf = []; let cur = null; (p.h || []).forEach((h, i) => { if (h[2] === 1) cur = i; chOf.push(cur); });
-  const chLink = (p.s || []).map(s => { const hi = s[1]; const ci = hi >= 0 && hi < chOf.length ? chOf[hi] : null; return ci == null ? '' : heads[ci].link; });
-  return (p.s || []).map((s, i) => {
-    const [text, heading, k = 0, anchor = -1, pre = ''] = s;
-    const h = heading >= 0 && heading < heads.length ? heads[heading] : null;
-    const headId = h ? idOf(h.a) : '';
-    const idAnchor = anchor >= 0 && anchor < a.length ? a[anchor] : headId;
-    let frag = '', kind = '';
-    const xl = p.x ? landing(i < p.x.length ? p.x[i] : '', text) : null;
-    if (xl !== null) { frag = xl; kind = typeof p.x[i] === 'string' ? (p.x[i] ? 'x-literal' : 'x-empty') : 'x-range'; }
-    else if (p.k === 'pictures' && h) { frag = h.a; kind = 'pic'; }
-    else if (k !== 0) { frag = idAnchor + directive(text, k, pre); if (!idAnchor && h && h.a.startsWith(':~:text=')) frag += '&' + h.a.slice(3); kind = 'directive'; }
-    else if (idAnchor) { frag = idAnchor; kind = 'id'; }
-    else if (h) { frag = h.link; kind = 'head'; }
-    // main 3336efd SearchView.openPage: no text directive -> (empty: the chapter's link) + first 8 words, punctuation kept, all signs encoded
-    if (!frag.includes(':~:text=')) {
-      if (!frag && chLink[i] && !chLink[i].includes(':~:')) frag = chLink[i];
-      const ws = text.split(/\s+/).filter(Boolean).slice(0, 8);
-      const e = ws.map(w => Array.from(w).map(ch => /[\p{L}\p{N}]/u.test(ch) ? ch : Array.from(new TextEncoder().encode(ch)).map(c => '%' + c.toString(16).toUpperCase().padStart(2, '0')).join('')).join('')).join('%20');
-      if (e) { frag += ':~:text=' + e; kind += '+words'; }
-    }
-    return { i, text, frag, kind };
-  });
-}
-// SiteWebView.restore() at sitting-13: the first directive only; prefix count sent with the words
-function words(f) {
-  const r = f.indexOf(':~:text=');
-  if (r < 0) return null;
-  const first = f.slice(r + 8).split('&')[0];
-  const parts = first.split(',').filter(x => x.length);
-  const prefixP = parts.find(x => x.endsWith('-'));
-  const prefix = prefixP ? prefixP.slice(0, -1) : '';
-  const start = parts.find(x => !x.endsWith('-') && !x.startsWith('-')) || '';
-  const dec = (x) => { let v = x; for (let i = 0; i < 2; i++) { let d; try { d = decodeURIComponent(v); } catch (e) { break; } if (d === v) break; v = d; } return v; };
-  const w = [prefix, start].filter(Boolean).map(dec).join(' ').split(' ').filter(x => x.length);
-  const pc = prefix ? dec(prefix).split(' ').filter(x => x.length).length : 0;
-  const within = f.slice(0, r).replace(/^#+|#+$/g, '');
-  return { w, pc, within };
-}
 const b = await L.browser();
 const d = DEVICES.find(x => x.id === (process.env.DEV || 'p393'));
 const results = [];
@@ -98,7 +32,7 @@ for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY 
     const ctx = await L.context(b, { w: d.w, h: d.h, kind: d.kind }, log);
     const url = p.url + (wd || !s.frag ? '' : '#' + s.frag);
     const page = await L.open(ctx, url, 'reader', { text: 1, textMax: 1.35, insets: { top: d.top, bottom: d.bottom, side: 0 } }, log, wd ? { findWords: wd.w, prefixCount: wd.pc, within: wd.within, settle: 50 } : { settle: 50 });
-    const tinted = await page.evaluate(() => { const e = document.querySelector('[data-am-tint]'); if (!e) return null; const r = e.getBoundingClientRect(); return { tag: e.tagName, txt: e.textContent.replace(/\s+/g, ' ').trim().slice(0, 300), len: e.textContent.length, h: Math.round(r.height) }; });
+    const tinted = await page.evaluate(() => { const e = document.querySelector('[data-am-tint]'); if (!e) return null; const r = e.getBoundingClientRect(); return { shown: !!e.getClientRects().length, tag: e.tagName, txt: e.textContent.replace(/\s+/g, ' ').trim().slice(0, 300), len: e.textContent.length, h: Math.round(r.height) }; });
     const whereAt = () => page.evaluate(({ sentence, top, bottom }) => {
       const norm = (s) => s.replace(/\s+/g, ' ').trim();
       const head = norm(sentence).split(' ').slice(0, 6).join(' ');
@@ -135,7 +69,7 @@ for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY 
     const withinTop = wd && wd.within ? await page.evaluate((id) => { const e = document.getElementById(id); return e ? Math.round(e.getBoundingClientRect().top) : null; }, wd.within) : null;
     const head6 = s.text.replace(/\s+/g, ' ').split(' ').slice(0, 5).join(' ');
     const tintOK = tinted ? tinted.txt.includes(head6) : false;
-    const r = { withinTop, within: wd && wd.within, page: p.id, dev: d.id, i: s.i, kind: s.kind, sentence: s.text.slice(0, 90), frag: s.frag.slice(0, 140), words: wd && wd.w, tinted: tinted && tinted.txt.slice(0, 90), tintTag: tinted && tinted.tag, tintLen: tinted && tinted.len, tintH: tinted && tinted.h, tintOK, tintBg, where, w03, w65, top: d.top };
+    const r = { withinTop, within: wd && wd.within, page: p.id, dev: d.id, i: s.i, kind: s.kind, sentence: s.text.slice(0, 90), frag: s.frag.slice(0, 140), words: wd && wd.w, tinted: tinted && tinted.txt.slice(0, 90), tintTag: tinted && tinted.tag, tintLen: tinted && tinted.len, tintH: tinted && tinted.h, tintShown: tinted && tinted.shown, tintOK, tintBg, where, w03, w65, top: d.top };
     results.push(r);
     if (!(where.found && where.clear) || (wd && !tintOK)) {
       await L.band(page, d.top);

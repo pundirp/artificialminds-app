@@ -13,7 +13,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: step6-webkit
+  # one group per run: a run waiting for the macOS queue does not hold back the next Linux run
+  group: step6-webkit-${{ github.run_number }}
   cancel-in-progress: false
 env:
   PW_VERSION: 1.66.0
@@ -83,14 +84,14 @@ jobs:
               ( run clipbox 6 node clipbox.mjs; run offline 10 node offline.mjs; run textscale 8 node textscale.mjs ) &
               wait ;;
             turns)
-              ( run rotate 35 node rotate.mjs ) &
+              ( run rotate 35 node rotate.mjs; run rotate-frac 25 env ONLY=2a,7,9 FRACS=0.2,0.3,0.5,0.6,0.7 CASESONLY=phone-turn,ipad-turn SUFFIX=-frac node rotate.mjs ) &
               ( run jumps 30 node jumps.mjs ) &
               ( run verify 30 node verify.mjs; run narrow 20 env DEVS=p320,m320,p375,duoC,c744 node narrow.mjs ) &
               wait ;;
             search)
               ( run search-p393 30 env DEV=p393 PER=8 node searchland.mjs ) &
               ( run search-c1024 30 env DEV=c1024 PER=8 node searchland.mjs ) &
-              ( run evidence 30 node evidence.mjs ev6.json ) &
+              ( run evidence 30 node evidence.mjs ev6.json; run evidence-b 15 node evidence.mjs ev6b.json; run searchall 15 env DEV=p393 node searchall.mjs ) &
               wait ;;
             probe)
               ( mkdir -p "$OUT/pa"; OUT="$OUT/pa" SUFFIX=-a timeout 40m node probe.mjs probe6a.json > "$OUT/probe-a.log" 2>&1; echo "S6W done probe-a $?" ) &
@@ -116,7 +117,7 @@ jobs:
         run: |
           python3 -m pip install --user --break-system-packages pillow >/dev/null
           ls all | head -50
-          python3 .github/step6-webkit/publish.py all stage-data stage-shots linux 330
+          python3 .github/step6-webkit/publish.py all stage-data stage-shots linux 420
           echo "commit $(git rev-parse HEAD), run ${{ github.run_id }}, ${RUNF}" > stage-data/RUN.txt
           head -c 60000 stage-data/summary.txt | sed 's/^/S6W summary /'
           du -sh stage-data stage-shots

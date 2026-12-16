@@ -1,0 +1,166 @@
+[
+{
+"name": "N4-pangram_4_p320_xxxl",
+"page": "4",
+"dev": "p320",
+"text": "xxxl",
+"sel": "figure#pangram-both",
+"measure": "(() => { const f = document.querySelector(\"figure#pangram-both\"); if (!f) return 'none'; const W = innerWidth; const out = [], cut = []; for (const e of f.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width) continue; const cls = (e.className && (e.className.baseVal ?? e.className)).toString().slice(0, 18); if (r.right > W + 0.5 || r.left < -0.5) out.push([e.tagName + '.' + cls, Math.round(r.left), Math.round(r.right)]); if (!e.children.length && e.textContent.trim()) { let a = e.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (r.right > ar.right + 1 || r.left < ar.left - 1) cut.push([e.tagName + '.' + cls, e.textContent.trim().slice(0, 16), Math.round(r.left), Math.round(r.right), a.tagName + '.' + (a.className.baseVal ?? a.className).toString().slice(0, 18), Math.round(ar.left), Math.round(ar.right)]); } } } const fr = f.getBoundingClientRect(); return { W, box: [Math.round(fr.left), Math.round(fr.right)], off: out.length, offList: out.slice(0, 6), cutN: cut.length, cut: cut.slice(0, 6) }; })()"
+},
+{
+"name": "N4-pangram_4_p320_xxxl",
+"page": "4",
+"dev": "p320",
+"text": "xxxl",
+"web": true,
+"sel": "figure#pangram-both",
+"measure": "(() => { const f = document.querySelector(\"figure#pangram-both\"); if (!f) return 'none'; const W = innerWidth; const out = [], cut = []; for (const e of f.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width) continue; const cls = (e.className && (e.className.baseVal ?? e.className)).toString().slice(0, 18); if (r.right > W + 0.5 || r.left < -0.5) out.push([e.tagName + '.' + cls, Math.round(r.left), Math.round(r.right)]); if (!e.children.length && e.textContent.trim()) { let a = e.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (r.right > ar.right + 1 || r.left < ar.left - 1) cut.push([e.tagName + '.' + cls, e.textContent.trim().slice(0, 16), Math.round(r.left), Math.round(r.right), a.tagName + '.' + (a.className.baseVal ?? a.className).toString().slice(0, 18), Math.round(ar.left), Math.round(ar.right)]); } } } const fr = f.getBoundingClientRect(); return { W, box: [Math.round(fr.left), Math.round(fr.right)], off: out.length, offList: out.slice(0, 6), cutN: cut.length, cut: cut.slice(0, 6) }; })()"
+},
+{
+"name": "N4-ratefig0_4_p320_xxxl",
+"page": "4",
+"dev": "p320",
+"text": "xxxl",
+"sel": "figure#ratefig0",
+"measure": "(() => { const f = document.querySelector(\"figure#ratefig0\"); if (!f) return 'none'; const W = innerWidth; const out = [], cut = []; for (const e of f.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width) continue; const cls = (e.className && (e.className.baseVal ?? e.className)).toString().slice(0, 18); if (r.right > W + 0.5 || r.left < -0.5) out.push([e.tagName + '.' + cls, Math.round(r.left), Math.round(r.right)]); if (!e.children.length && e.textContent.trim()) { let a = e.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (r.right > ar.right + 1 || r.left < ar.left - 1) cut.push([e.tagName + '.' + cls, e.textContent.trim().slice(0, 16), Math.round(r.left), Math.round(r.right), a.tagName + '.' + (a.className.baseVal ?? a.className).toString().slice(0, 18), Math.round(ar.left), Math.round(ar.right)]); } } } const fr = f.getBoundingClientRect(); return { W, box: [Math.round(fr.left), Math.round(fr.right)], off: out.length, offList: out.slice(0, 6), cutN: cut.length, cut: cut.slice(0, 6) }; })()"
+},
+{
+"name": "N4-ratefig0_4_p320_xxxl",
+"page": "4",
+"dev": "p320",
+"text": "xxxl",
+"web": true,
+"sel": "figure#ratefig0",
+"measure": "(() => { const f = document.querySelector(\"figure#ratefig0\"); if (!f) return 'none'; const W = innerWidth; const out = [], cut = []; for (const e of f.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width) continue; const cls = (e.className && (e.className.baseVal ?? e.className)).toString().slice(0, 18); if (r.right > W + 0.5 || r.left < -0.5) out.push([e.tagName + '.' + cls, Math.round(r.left), Math.round(r.right)]); if (!e.children.length && e.textContent.trim()) { let a = e.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (r.right > ar.right + 1 || r.left < ar.left - 1) cut.push([e.tagName + '.' + cls, e.textContent.trim().slice(0, 16), Math.round(r.left), Math.round(r.right), a.tagName + '.' + (a.className.baseVal ?? a.className).toString().slice(0, 18), Math.round(ar.left), Math.round(ar.right)]); } } } const fr = f.getBoundingClientRect(); return { W, box: [Math.round(fr.left), Math.round(fr.right)], off: out.length, offList: out.slice(0, 6), cutN: cut.length, cut: cut.slice(0, 6) }; })()"
+},
+{
+"name": "S4-05_7_year_foldP_xxxl_m",
+"page": "7",
+"dev": "foldP",
+"text": "xxxl",
+"sel": "article.mini-card",
+"measure": "(() => [...document.querySelectorAll('article.mini-card')].slice(0, 6).map(c => { const cr = c.getBoundingClientRect(); const t = c.querySelector('.mini-top'); if (!t) return 'no mini-top'; return [...t.children].map(k => { const r = k.getBoundingClientRect(); return [k.textContent.trim().slice(0, 12), Math.round(r.width), k.scrollWidth, k.clientWidth, Math.round(cr.right - r.right), k.classList.contains('am-wide') ? 'am-wide' : '']; }); }))()"
+},
+{
+"name": "S4-05_7_year_foldP_xxxl_m",
+"page": "7",
+"dev": "foldP",
+"text": "xxxl",
+"web": true,
+"sel": "article.mini-card",
+"measure": "(() => [...document.querySelectorAll('article.mini-card')].slice(0, 6).map(c => { const cr = c.getBoundingClientRect(); const t = c.querySelector('.mini-top'); if (!t) return 'no mini-top'; return [...t.children].map(k => { const r = k.getBoundingClientRect(); return [k.textContent.trim().slice(0, 12), Math.round(r.width), k.scrollWidth, k.clientWidth, Math.round(cr.right - r.right), k.classList.contains('am-wide') ? 'am-wide' : '']; }); }))()"
+},
+{
+"name": "S4-05_7_year_p390_d_m",
+"page": "7",
+"dev": "p390",
+"text": "d",
+"sel": "article.mini-card",
+"measure": "(() => [...document.querySelectorAll('article.mini-card')].slice(0, 6).map(c => { const cr = c.getBoundingClientRect(); const t = c.querySelector('.mini-top'); if (!t) return 'no mini-top'; return [...t.children].map(k => { const r = k.getBoundingClientRect(); return [k.textContent.trim().slice(0, 12), Math.round(r.width), k.scrollWidth, k.clientWidth, Math.round(cr.right - r.right), k.classList.contains('am-wide') ? 'am-wide' : '']; }); }))()"
+},
+{
+"name": "S4-04_6b_pm_m320_xxxl",
+"page": "6b",
+"dev": "m320",
+"text": "xxxl",
+"sel": ".pm-box",
+"measure": "(() => { const f = document.querySelector(\".pm-box\"); if (!f) return 'none'; const W = innerWidth; const out = [], cut = []; for (const e of f.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width) continue; const cls = (e.className && (e.className.baseVal ?? e.className)).toString().slice(0, 18); if (r.right > W + 0.5 || r.left < -0.5) out.push([e.tagName + '.' + cls, Math.round(r.left), Math.round(r.right)]); if (!e.children.length && e.textContent.trim()) { let a = e.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (r.right > ar.right + 1 || r.left < ar.left - 1) cut.push([e.tagName + '.' + cls, e.textContent.trim().slice(0, 16), Math.round(r.left), Math.round(r.right), a.tagName + '.' + (a.className.baseVal ?? a.className).toString().slice(0, 18), Math.round(ar.left), Math.round(ar.right)]); } } } const fr = f.getBoundingClientRect(); return { W, box: [Math.round(fr.left), Math.round(fr.right)], off: out.length, offList: out.slice(0, 6), cutN: cut.length, cut: cut.slice(0, 6) }; })()"
+},
+{
+"name": "S4-04_6b_pm_m320_xxxl",
+"page": "6b",
+"dev": "m320",
+"text": "xxxl",
+"web": true,
+"sel": ".pm-box",
+"measure": "(() => { const f = document.querySelector(\".pm-box\"); if (!f) return 'none'; const W = innerWidth; const out = [], cut = []; for (const e of f.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width) continue; const cls = (e.className && (e.className.baseVal ?? e.className)).toString().slice(0, 18); if (r.right > W + 0.5 || r.left < -0.5) out.push([e.tagName + '.' + cls, Math.round(r.left), Math.round(r.right)]); if (!e.children.length && e.textContent.trim()) { let a = e.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (r.right > ar.right + 1 || r.left < ar.left - 1) cut.push([e.tagName + '.' + cls, e.textContent.trim().slice(0, 16), Math.round(r.left), Math.round(r.right), a.tagName + '.' + (a.className.baseVal ?? a.className).toString().slice(0, 18), Math.round(ar.left), Math.round(ar.right)]); } } } const fr = f.getBoundingClientRect(); return { W, box: [Math.round(fr.left), Math.round(fr.right)], off: out.length, offList: out.slice(0, 6), cutN: cut.length, cut: cut.slice(0, 6) }; })()"
+},
+{
+"name": "S4-06_3_spine_c744_d_m",
+"page": "3",
+"dev": "c744",
+"text": "d",
+"sel": "#fig-spine",
+"measure": "(() => { const f = document.querySelector(\"#fig-spine\"); if (!f) return 'none'; const W = innerWidth; const out = [], cut = []; for (const e of f.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width) continue; const cls = (e.className && (e.className.baseVal ?? e.className)).toString().slice(0, 18); if (r.right > W + 0.5 || r.left < -0.5) out.push([e.tagName + '.' + cls, Math.round(r.left), Math.round(r.right)]); if (!e.children.length && e.textContent.trim()) { let a = e.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (r.right > ar.right + 1 || r.left < ar.left - 1) cut.push([e.tagName + '.' + cls, e.textContent.trim().slice(0, 16), Math.round(r.left), Math.round(r.right), a.tagName + '.' + (a.className.baseVal ?? a.className).toString().slice(0, 18), Math.round(ar.left), Math.round(ar.right)]); } } } const fr = f.getBoundingClientRect(); return { W, box: [Math.round(fr.left), Math.round(fr.right)], off: out.length, offList: out.slice(0, 6), cutN: cut.length, cut: cut.slice(0, 6) }; })()"
+},
+{
+"name": "S4-06_3_spine_c744_d_m",
+"page": "3",
+"dev": "c744",
+"text": "d",
+"web": true,
+"sel": "#fig-spine",
+"measure": "(() => { const f = document.querySelector(\"#fig-spine\"); if (!f) return 'none'; const W = innerWidth; const out = [], cut = []; for (const e of f.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width) continue; const cls = (e.className && (e.className.baseVal ?? e.className)).toString().slice(0, 18); if (r.right > W + 0.5 || r.left < -0.5) out.push([e.tagName + '.' + cls, Math.round(r.left), Math.round(r.right)]); if (!e.children.length && e.textContent.trim()) { let a = e.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (r.right > ar.right + 1 || r.left < ar.left - 1) cut.push([e.tagName + '.' + cls, e.textContent.trim().slice(0, 16), Math.round(r.left), Math.round(r.right), a.tagName + '.' + (a.className.baseVal ?? a.className).toString().slice(0, 18), Math.round(ar.left), Math.round(ar.right)]); } } } const fr = f.getBoundingClientRect(); return { W, box: [Math.round(fr.left), Math.round(fr.right)], off: out.length, offList: out.slice(0, 6), cutN: cut.length, cut: cut.slice(0, 6) }; })()"
+},
+{
+"name": "D2-03_9_cards_p320_xxxl",
+"page": "9",
+"dev": "p320",
+"text": "xxxl",
+"web": true,
+"sel": "a.gcard"
+},
+{
+"name": "D2-13_3_end_p390_d",
+"page": "3",
+"dev": "p390",
+"text": "d",
+"web": true,
+"y": 9999999
+},
+{
+"name": "S4-01_light_top_p390_d",
+"page": "where-the-light-begins",
+"dev": "p390",
+"text": "d",
+"y": 0,
+"off": 0
+},
+{
+"name": "S4-01_light_top_p390_d",
+"page": "where-the-light-begins",
+"dev": "p390",
+"text": "d",
+"web": true,
+"y": 0,
+"off": 0
+},
+{
+"name": "S4-01_mirror_top_p390_d",
+"page": "mirror-search",
+"dev": "p390",
+"text": "d",
+"y": 0,
+"off": 0
+},
+{
+"name": "S4-01_mirror_top_p390_d",
+"page": "mirror-search",
+"dev": "p390",
+"text": "d",
+"web": true,
+"y": 0,
+"off": 0
+},
+{
+"name": "313_5_stages_p390_d",
+"page": "5",
+"dev": "p390",
+"text": "d",
+"sel": "#fig-stages"
+},
+{
+"name": "313_5_checkable_p390_d",
+"page": "5",
+"dev": "p390",
+"text": "d",
+"sel": "#fig-checkable"
+},
+{
+"name": "313_3_fig9_p390_d",
+"page": "3",
+"dev": "p390",
+"text": "d",
+"sel": "#fig-loops"
+}
+]

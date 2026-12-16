@@ -3,7 +3,8 @@
 Status: in progress
 
 - Tester: webkit (9 of 9). Branch: `step6/test-webkit`, cut from `origin/main` at a7b615f.
-- Runs: none read yet.
+- Runs: run-1 (run 49723764893, commit 409aeac on main a7b615f): Linux jobs read; its macOS job is still queued.
+  run-2: pushed with this commit (Linux only).
 - How the evidence is read: Playwright WebKit cannot be installed in this workspace (the browser download is refused,
   final), so the sweep runs on GitHub Actions: Linux jobs (ubuntu-24.04) and one macOS job (runner `xcode-27`) to confirm
   anything about text that does not fit (brief 4.5). Pictures are pushed by the jobs to the orphan branch
@@ -41,10 +42,15 @@ always main's. What had to change is how the scripts model the way main injects 
    size, as the reader's setRoot does, so a cut edge can be put down to the page or to the reader.
 10. New: fonts.mjs (which fonts this WebKit has), publish.py and push.sh (pictures to the shots branch, data here), a
     check of brief 3.13 in verify.mjs (privacy section, the toddler essay's chapter 2 title, frames on page 5's figures).
+11. Run 2: searchall.mjs checks every line of the search index (7,168) against reader.js find's own matching, read out
+    of main's reader.js (its BLOCKS list is taken from the file), and says which lines would land on nothing. The
+    search link model now sits in searchfrag.mjs, shared by searchland.mjs and searchall.mjs.
+12. Run 2: rotate.mjs can start from several places on a page (FRACS) and logs the reader's own `place` message before
+    and after each turn; evidence.mjs can log a measure beside a picture (what runs past a box, and the box).
 
 Not changed, and so still modelled as yesterday: bar heights and safe areas per size (config.mjs), a turn as a viewport
-resize plus an `insets` message, the search link as SearchEngine/SearchView built it at 3336efd (blindness: the search
-source on main is not read). The app runs reader.js in its own content world "am"; Playwright runs it in the page's
+resize plus an `insets` message, the search link as SearchEngine (rule 11) and SearchView.openPage build it, and
+SiteWebView.restore's words for reader.js find (read on main a7b615f for this: unchanged from the kit's model). The app runs reader.js in its own content world "am"; Playwright runs it in the page's
 world. That changes nothing the sweep measures (both share the DOM and its events).
 
 ## Verdicts
