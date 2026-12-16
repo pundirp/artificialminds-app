@@ -1,0 +1,134 @@
+# Step 6 tester "iphones": parts B, C and D of the big recheck on iPhone SE (3rd generation), iPhone 17 and iPhone 17
+# Pro Max simulators. Runs only on pushes to step6/test-iphones. Nothing is signed; the only token used is the job's own
+# GITHUB_TOKEN, to push the scaled screenshots and video frames to the orphan branch step6/shots-iphones.
+# One build per job; the passes of the job's plan run one after another, one simulator booted at a time.
+name: step6-iphones
+
+on:
+  push:
+    branches: ['step6/test-iphones']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step6-iphones
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Step 6 iphones ${{ matrix.job }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - job: smoke
+            plan: plan-smoke.txt
+            budget: 50
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s6i
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the clock
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Xcode and the frame reader
+        timeout-minutes: 6
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "S6I commit $(git rev-parse --short HEAD) main $(git rev-parse --short HEAD~0)"
+          mkdir -p "$RESULTS/logs"
+          swiftc -O .github/step6-iphones/frames.swift -o "$RUNNER_TEMP/s6i-frames" 2>&1 | grep -E "error" | head -20 || true
+          ls -l "$RUNNER_TEMP/s6i-frames" 2>&1 | sed 's/^/S6I frames tool: /'
+          which ffmpeg | sed 's/^/S6I ffmpeg: /' || true
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create the simulators
+        timeout-minutes: 6
+        run: |
+          for k in se 17 pm; do
+            if grep -q "|$k|" ".github/step6-iphones/${{ matrix.plan }}"; then
+              S6_LIST=/dev/stdout python3 .github/step6-iphones/pick.py $k > "$RESULTS/dev-$k.id.tmp" || true
+              grep -v "S6I" "$RESULTS/dev-$k.id.tmp" | tail -1 > "$RESULTS/dev-$k.id"; grep "S6I" "$RESULTS/dev-$k.id.tmp" || true
+            fi
+          done
+          ls "$RESULTS"
+
+      - name: Build for testing
+        timeout-minutes: 28
+        run: |
+          set -o pipefail
+          first="$(grep -v '^#' .github/step6-iphones/${{ matrix.plan }} | head -1 | cut -d'|' -f2)"
+          ID="$(cat "$RESULTS/dev-$first.id")"
+          xcrun simctl boot "$ID" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$ID" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/logs/build.log" 2>&1 || { grep -E "error:" "$RESULTS/logs/build.log" | head -40; exit 1; }
+          tail -2 "$RESULTS/logs/build.log"
+          echo "S6I build done after $(( ($(date +%s) - ${{ steps.clock.outputs.start }}) / 60 )) min"
+
+      - name: Passes
+        timeout-minutes: 62
+        continue-on-error: true
+        run: |
+          CMD="$RUNNER_TEMP/s6i-cmd"; mkdir -p "$CMD"
+          bash .github/step6-iphones/host.sh "$CMD" "$RESULTS/logs/host.txt" &
+          HOST=$!
+          bash .github/step6-iphones/run-passes.sh "${{ steps.clock.outputs.start }}" "${{ matrix.budget }}" ".github/step6-iphones/${{ matrix.plan }}" "$CMD"
+          kill $HOST 2>/dev/null || true
+          echo "######## HOST"; cut -c1-300 "$RESULTS/logs/host.txt" 2>/dev/null || true
+
+      - name: Restore the network
+        if: always()
+        timeout-minutes: 1
+        run: |
+          if [ -f /tmp/hosts.s6i.bak ]; then sudo cp /tmp/hosts.s6i.bak /etc/hosts; sudo dscacheutil -flushcache; fi
+          sudo pfctl -a com.apple/250.s6i -F all 2>/dev/null || true
+
+      - name: Read the videos
+        if: always()
+        timeout-minutes: 8
+        continue-on-error: true
+        run: |
+          for d in "$RESULTS"/video/*/; do
+            [ -d "$d" ] || continue
+            dev="$(basename "$d")"
+            for v in "$d"*.mp4; do
+              [ -f "$v" ] || continue
+              n="$(basename "$v" .mp4)"
+              st="$(cat "$d$n.start" 2>/dev/null)"
+              echo "S6V video $dev/$n start $st size $(stat -f %z "$v")"
+              "$RUNNER_TEMP/s6i-frames" "$v" "${st:-0}" "$RESULTS/shots/$dev/marks.txt" "$RESULTS/shots/$dev" "$n" 2>&1 | cut -c1-6000
+            done
+          done
+
+      - name: Crash reports
+        if: always()
+        timeout-minutes: 2
+        run: |
+          ls -lt ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i -E "artificial|ArtificialMinds" | head -20 | sed 's/^/S6I crash report: /' || true
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports/*rtificial* 2>/dev/null | head -3); do echo "S6I crash file $f"; head -c 3000 "$f"; echo; done
+
+      - name: Publish the screenshots
+        if: always()
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for d in "$RESULTS"/shots/*/; do
+            [ -d "$d" ] || continue
+            dev="$(basename "$d")"
+            bash .github/step6-iphones/publish-shots.sh iphones "$d" "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.job }}-$dev" mixed
+          done

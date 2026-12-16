@@ -1,0 +1,4 @@
+# name|device|anim|setup|tests|minutes|textsize
+smoke-se|se|1|erase|S6ISmokeTests/testSmoke|6|
+smoke-17|17|1|erase|S6ISmokeTests/testSmoke|6|
+smoke-pm|pm|1|erase|S6ISmokeTests/testSmoke|6|
