@@ -1,0 +1,228 @@
+import XCTest
+import UIKit
+
+/// Step 6, the shell fixer (branch fix/step6-shell): proofs for F1 and A28 of REPORT-iphones.md (F2 is in
+/// ReaderFlowUITests). Every measure is printed as one `S6SHELL|` line, so the job log holds it.
+///
+/// F1 is judged on a screen video of the simulator, read frame by frame by the workflow: each landing prints a mark
+/// `S6SHELL|mark|<epoch seconds>|<label>` just before its tap, and the frame reader counts the frames after the mark
+/// that are blank (97 percent of the pixels or more brighter than 235 of 255, the tester's measure). The landings run
+/// as the owner sees the app: no `-uiTesting`, animations on (`-uiTestingTrace` only adds the hidden trace labels).
+final class Step6ShellFixTests: XCTestCase {
+    var app: XCUIApplication!
+    /// The app as the owner sees it, with the trace labels the tests read and nothing kept from an earlier test.
+    static let owner = ["-uiTestingTrace", "-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES"]
+
+    override func setUp() {
+        continueAfterFailure = true
+        XCUIDevice.shared.orientation = .portrait
+        app = XCUIApplication()
+    }
+
+    // MARK: Helpers
+
+    private var device: String {
+        if let d = ProcessInfo.processInfo.environment["AM_DEVICE"], !d.isEmpty { return d }
+        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
+    }
+
+    private func log(_ name: String, _ text: String) {
+        for line in text.split(separator: "\n", omittingEmptySubsequences: false) { print("S6SHELL|\(device)|\(name)|\(line)") }
+        let t = XCTAttachment(string: text)
+        t.name = "\(device)-S6S-\(name)"
+        t.lifetime = .keepAlways
+        add(t)
+    }
+
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = "\(device)-S6S-\(name)"
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    /// The mark the frame reader times a landing from.
+    private func mark(_ label: String) {
+        print(String(format: "S6SHELL|mark|%.3f|%@-%@", Date().timeIntervalSince1970, device, label))
+    }
+
+    private func launch(_ args: [String]) {
+        app.terminate()
+        app = XCUIApplication()
+        app.launchArguments = args
+        app.launch()
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 60), "the tabs are up")
+    }
+
+    private func tab(_ name: String) -> XCUIElement {
+        let inBar = app.tabBars.buttons[name]
+        return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
+    }
+
+    /// Measurements that assert nothing run only when asked: `TEST_RUNNER_AM_DIAG=1` (as in Step4ShellFixTests).
+    private func diagnosticsOnly() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["AM_DIAG"] == "1", "diagnostics: run with TEST_RUNNER_AM_DIAG=1")
+    }
+
+    private var readerUp: XCUIElement { app.staticTexts["reader-trace"].firstMatch }
+
+    /// Back, shown again with a small pull if the landing's scroll hid the bars.
+    private func back() -> Bool {
+        let b = app.buttons["Back"].firstMatch
+        for _ in 0..<4 where !(b.exists && b.isHittable) {
+            app.webViews.firstMatch.swipeDown(velocity: .slow)
+            sleep(1)
+        }
+        guard b.exists && b.isHittable else { return false }
+        b.tap()
+        return true
+    }
+
+    /// Search, the word, Return, then the first result line tapped after a mark. Returns whether the reader came.
+    private func landFromSearch(_ word: String, label: String) -> Bool {
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"].firstMatch
+        guard field.waitForExistence(timeout: 10) else { XCTFail("the search field"); return false }
+        field.tap()
+        field.typeText(word + "\n")
+        let row = app.buttons["search-row"].firstMatch
+        guard row.waitForExistence(timeout: 15) else { XCTFail("a result line for \(word)"); return false }
+        sleep(2)
+        mark(label)
+        row.tap()
+        let up = readerUp.waitForExistence(timeout: 30)
+        sleep(4)
+        return up
+    }
+
+    // MARK: F1: a search result's reader comes over the search, with no blank screen between
+
+    /// Three landings as the owner makes them (toddler, personhood, slow outer loop), each from a different tab; after
+    /// each, Back shows the search again under the reader and Done closes it. The frame reader judges the marks
+    /// `f1-after-*`: at most one blank frame in a row.
+    func testF1OwnerSearchLandingsOnVideo() {
+        launch(Self.owner)
+        var lines: [String] = []
+        for (i, c) in [("toddler", "Gallery"), ("personhood", "Experiments"), ("slow outer loop", "Latest")].enumerated() {
+            tab(c.1).tap()
+            sleep(3)
+            let label = "f1-after-\(i)-" + c.0.replacingOccurrences(of: " ", with: "-")
+            let up = landFromSearch(c.0, label: label)
+            XCTAssertTrue(up, "the reader opens for \(c.0)")
+            shot(label + "-landed")
+            let wentBack = up && back()
+            // Back over the search: the reader goes, and the search with its results is there at once.
+            let readerGone = wentBack && waitGone(readerUp, 6)
+            let field = app.textFields["search-field"].firstMatch
+            let searchThere = field.waitForExistence(timeout: 4) && field.isHittable
+            let rowThere = app.buttons["search-row"].firstMatch.exists
+            sleep(1)
+            shot(label + "-after-back")
+            lines.append("\(label): reader \(up ? "opened" : "NOT OPENED"); Back \(wentBack ? "pressed" : "NOT REACHED"); reader gone \(readerGone); search field hittable \(searchThere); results still there \(rowThere)")
+            XCTAssertTrue(searchThere && rowThere, "Back from a result shows the search and its results")
+            let done = app.buttons["Done"].firstMatch
+            if done.exists && done.isHittable { done.tap() }
+            XCTAssertTrue(tab(c.1).waitForExistence(timeout: 6), "Done closes the search")
+            sleep(2)
+        }
+        // The same essay from Latest, for comparison (the testers saw no gap there).
+        tab("Latest").tap()
+        sleep(3)
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who Learns Faster")).firstMatch
+        if row.waitForExistence(timeout: 8) {
+            if !row.isHittable { app.swipeUp(velocity: .slow) }
+            mark("latest-toddler")
+            row.tap()
+            lines.append("latest-toddler: reader \(readerUp.waitForExistence(timeout: 30) ? "opened" : "NOT OPENED")")
+            sleep(4)
+            _ = back()
+            sleep(2)
+        }
+        log("F1-owner", lines.joined(separator: "\n"))
+    }
+
+    /// The step 4 way (`-uiTestingOld F1S`: the sheet goes first, then the reader over the tab), recorded in the same
+    /// video for a before-and-after. Asserts nothing but that the reader opens.
+    func testF1OwnerSearchLandingBefore() throws {
+        try diagnosticsOnly()
+        launch(Self.owner + ["-uiTestingOld", "F1S"])
+        tab("Gallery").tap()
+        sleep(3)
+        let up = landFromSearch("toddler", label: "f1-before-0-toddler")
+        XCTAssertTrue(up, "the reader opens")
+        _ = back()
+        sleep(3)
+        let done = app.buttons["Done"].firstMatch
+        if done.exists && done.isHittable { done.tap() }
+    }
+
+    /// A link from a reader over the search to a tab closes the reader and the search, then shows the tab; a new
+    /// reader opened later from Latest comes over the tab (the presenter is chosen again).
+    func testF1ReaderOverSearchThenLatest() {
+        launch(Self.owner)
+        let up = landFromSearch("toddler", label: "f1-flow-toddler")
+        XCTAssertTrue(up, "the reader opens over the search")
+        XCTAssertTrue(back(), "Back")
+        let done = app.buttons["Done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "the search is there after Back")
+        done.tap()
+        sleep(2)
+        tab("Latest").tap()
+        sleep(2)
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Artificial Minds and the Law")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 8), "the law essay in Latest")
+        row.tap()
+        let again = readerUp.waitForExistence(timeout: 30)
+        sleep(2)
+        shot("F1-flow-latest-reader")
+        XCTAssertTrue(again, "a reader from Latest opens after one over the search was closed")
+        XCTAssertTrue(back(), "Back")
+        XCTAssertTrue(tab("Latest").waitForExistence(timeout: 6) && waitGone(readerUp, 6), "Back from it shows Latest")
+        log("F1-flow", "reader over search, Back, Done, then Latest's reader: \(again ? "opened" : "NOT OPENED")")
+    }
+
+    private func waitGone(_ e: XCUIElement, _ seconds: Double) -> Bool {
+        let t0 = Date()
+        while Date().timeIntervalSince(t0) < seconds { if !e.exists { return true }; usleep(250_000) }
+        return !e.exists
+    }
+
+    // MARK: A28: where Home's first card starts at AX5 (a measure for the owner, nothing asserted)
+
+    /// Home on the SE at AX5 with a Continue reading strip: the first card's top, in screens, with the introduction shown
+    /// and closed, and with the strip as it ships and capped at XXXL (`-uiTestingA28CapContinue`, an option only).
+    func testA28FirstCardAtAX5() throws {
+        try diagnosticsOnly()
+        // A place in an essay, so Continue reading shows.
+        launch(["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingRestore"])
+        tab("Latest").tap()
+        sleep(2)
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who Learns Faster")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 8))
+        row.tap()
+        XCTAssertTrue(app.staticTexts["reader-trace"].firstMatch.waitForExistence(timeout: 30))
+        sleep(4)
+        for _ in 0..<4 { app.webViews.firstMatch.swipeUp(velocity: .slow) }
+        sleep(2)
+        _ = back()
+        sleep(2)
+        var lines: [String] = []
+        for intro in ["NO", "YES"] {
+            for cap in [false, true] {
+                launch(["-uiTesting", "-latestLastVisit", "", "-introDismissed", intro, "-uiTestingRestore",
+                        "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] + (cap ? ["-uiTestingA28CapContinue"] : []))
+                tab("Home").tap()
+                sleep(3)
+                let h = app.windows.firstMatch.frame.height
+                let b1 = app.descendants(matching: .any)["band-1"].firstMatch
+                let cont = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Continue reading")).firstMatch
+                let name = "A28-intro-\(intro == "NO" ? "shown" : "closed")-continue-\(cap ? "capped-XXXL" : "as-shipped")"
+                shot(name)
+                lines.append(String(format: "%@: first card top %.0f pt = %.2f screens down (window %.0f); Continue reading %@",
+                                    name, b1.exists ? b1.frame.minY : -1, b1.exists ? b1.frame.minY / h : -1, h,
+                                    cont.exists ? String(format: "%.0f pt tall", cont.frame.height) : "not found"))
+            }
+        }
+        log("A28", lines.joined(separator: "\n"))
+    }
+}

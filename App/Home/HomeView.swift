@@ -74,6 +74,8 @@ struct ContinueStrip: View {
             }
             .buttonStyle(.plain)
             .accessibilityHint(Text("\(Int(c.place.progress * 100)) percent read"))
+            // UI tests only (step 6, A28): an option measured for the owner; the shipped strip grows with the text.
+            .dynamicTypeSize(...(TestSwitch.a28CapContinue ? DynamicTypeSize.xxxLarge : .accessibility5))
         }
     }
 }
