@@ -41,7 +41,7 @@ for (const p of PAGES.filter(p => p.kind !== 'experiment' && (!process.env.ONLY 
       const norm = (s) => s.replace(/\s+/g, ' ').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').toLowerCase();
       if (!t) return { res: scrollY < 2 ? (one && !wd.within && !(wd.pc > 0) ? 'oneword' : 'top-none') : 'moved-unmarked', sy: Math.round(scrollY) };
       const rc = t.getBoundingClientRect();
-      const shown = t.getClientRects().length > 0 && rc.width > 0 && rc.height > 0;
+      const shown = t.getClientRects().length > 0 && rc.width > 0 && rc.height > 0 && getComputedStyle(t).visibility !== 'hidden';
       const inView = shown && rc.bottom > top + 1 && rc.top < innerHeight - bottom;
       const tx = norm(t.textContent);
       const holds = tx.indexOf(start) >= 0 || ws.slice(wd.pc || 0).every(w => tx.indexOf(w) >= 0);

@@ -1,0 +1,177 @@
+# TEMPORARY (removed in the branch's last commit): the proof run of the step 6 reader fixer.
+#   core:   AMCore on Linux, as ci.yml runs it (its tests read Contract/reader.js).
+#   webkit: Playwright WebKit on Linux, Testing/reader-fix/step6, main a7b615f (before) and this branch (after):
+#           turns (D2-08: 13 pages x 10 places x phone and iPad turn, and three cold starts), search (S6-webkit-01:
+#           all 6,584 index lines at p393 and c1024, and 7's clamped line for S6-webkit-03), end (D2-13: every rule on
+#           every page). Only bundled files are served; the live site and the counter point at 127.0.0.1.
+#   phone:  one macOS job, the iPhone SE (3rd generation), only the UI tests of search landings and the reading place.
+name: fix-step6-reader
+
+on:
+  push:
+    branches: ['fix/step6-reader']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fix-step6-reader
+  cancel-in-progress: false
+
+env:
+  BASE_SHA: a7b615fdb896249e09dedb00436c1639b784ed88
+
+jobs:
+  core:
+    name: AMCore on Linux
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test AMCore
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | tail -n 30
+
+  webkit:
+    name: WebKit ${{ matrix.task }} ${{ matrix.side }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [before, after]
+        task: [turns, search, end]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BASE_SHA }}
+          path: base
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright WebKit
+        working-directory: Testing/reader-fix/step6
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0
+          npx playwright install --with-deps webkit
+      - name: Keep the live site and the counter off the network
+        run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
+      - name: Measure
+        working-directory: Testing/reader-fix/step6
+        run: |
+          W="${{ github.workspace }}"
+          [ "${{ matrix.side }}" = before ] && R="$W/base" || R="$W"
+          O="$W/out/"; mkdir -p "$O"
+          case "${{ matrix.task }}" in
+            turns)
+              REPO="$R" OUT="$O" sh cold.sh 0.42,0.2,0.6 2>&1 | cut -c1-300
+              REPO="$R" OUT="$O" FRACS=0.05,0.15,0.25,0.35,0.42,0.55,0.65,0.75,0.85,0.95 CASESONLY=phone-turn,ipad-turn timeout 60m node turns.mjs 2>&1 | cut -c1-300
+              echo "HELD $(grep -c '"held": true' "$O/data-turns.json") LOST $(grep -c '"held": false' "$O/data-turns.json")" ;;
+            search)
+              ( REPO="$R" OUT="$O" DEV=p393 timeout 50m node searchrun.mjs > "$O/p393.log" 2>&1 ) &
+              ( REPO="$R" OUT="$O" DEV=c1024 timeout 50m node searchrun.mjs > "$O/c1024.log" 2>&1 ) &
+              wait || true
+              cat "$O/p393.log" "$O/c1024.log"
+              REPO="$R" OUT="$O" timeout 5m node s03.mjs 2>&1 | cut -c1-400 ;;
+            end)
+              REPO="$R" OUT="$O" timeout 15m node endrule.mjs 2>&1 | cut -c1-400
+              ALL=1 REPO="$R" OUT="$O" timeout 15m node endrule.mjs > "$O/all.log" 2>&1
+              python3 -c "
+          import json
+          for r in json.load(open('$O/data-end-all.json')):
+              print('RULES', r['page'], len(r['rules']), 'below the last text:', [x['el'] for x in r['rulesBelowLastText']])" ;;
+          esac
+
+  phone:
+    name: UI tests on the iPhone SE
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/artifacts
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+      - name: Create the named simulator if the image lacks it
+        run: |
+          python3 - "iPhone SE (3rd generation)" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
+          if have: print("present:", name); sys.exit(0)
+          types = [t for t in d["devicetypes"] if t["name"] == name]
+          tid = types[0]["identifier"] if types else ""
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not types or not rts: print("cannot create", name); sys.exit(0)
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          PY
+      - name: Choose the simulator
+        id: sim
+        run: |
+          id="$(python3 tools/pick-simulator.py iPhone 'iPhone SE (3rd generation)' || true)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          [ -n "$id" ] || { echo "::error::No simulator"; exit 1; }
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -40; exit 1; }
+          tail -3 build.log
+      - name: Test
+        timeout-minutes: 55
+        env:
+          TEST_RUNNER_AM_DEVICE: iphone
+        run: |
+          set -o pipefail
+          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
+          xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/iphone.xcresult" \
+            -only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testReader \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testSearch \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testSearchLandsOnPrivacy \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testTopOfPages \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testToddlerFigure11 \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testContentsJumpFarDown \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testCanonCardKeepsBack \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testLargerKeepsBars \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testPlaceKeptAfterQuitInReader \
+            -only-testing:ArtificialMindsUITests/JourneyTests/testLinksBetweenEssayAndExperiments \
+            2>&1 | grep -E "READERLAYER|Test Case|error:|failed|passed|skipped|\*\* TEST" | cut -c1-400
+      - name: Summary
+        if: always()
+        run: |
+          r="$RESULTS/iphone.xcresult"
+          [ -d "$r" ] && xcrun xcresulttool get test-results tests --path "$r" --compact 2>/dev/null | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          def walk(n):
+              if n.get('nodeType')=='Test Case': print(n.get('result'), n.get('name'))
+              for c in n.get('children',[]) or []: walk(c)
+          for t in d.get('testNodes',[]): walk(t)" || true
