@@ -281,9 +281,18 @@ struct SearchView: View {
     // `dismiss()` comes after, for a result the model does not open over the tabs.
     // Step 6, F1: a result that opens a screen opens it over this sheet, which stays (AppModel.coversOverSearch); the
     // keyboard goes first, so it does not stand over the reader.
+    /// The keyboard goes now, before the screen over the search is presented. Put away a turn later (the field's own
+    /// update), it was still up as the reader came, so UIKit gave it back to the field when the reader went: Back
+    /// showed the keyboard rising over the results (step 7, S7-firstrun-01).
+    private func putKeyboardAway() {
+        guard !TestSwitch.old("S701") else { return }
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+
     private func openPage(_ page: SearchPage, fragment: String?) {
         model.readerReturn = .search
         fieldFocused = false
+        putKeyboardAway()
         if TestSwitch.old("F1") { dismiss() }
         model.open(page.url)
         if model.showSearch && !model.coverIsOverSearch { dismiss() }
@@ -292,6 +301,7 @@ struct SearchView: View {
     private func openPage(_ page: SearchPage, line: SearchLine) {
         model.readerReturn = .search
         fieldFocused = false
+        putKeyboardAway()
         if TestSwitch.old("F1") { dismiss() }
         defer { if model.showSearch && !model.coverIsOverSearch { dismiss() } }
         guard var c = URLComponents(url: page.url, resolvingAgainstBaseURL: true) else { return }

@@ -21,6 +21,11 @@ enum BridgeEvent {
     case needsNewView
     /// Where the page set its title and lead picture, in page points (reader.js, on load).
     case head(title: CGRect?, picture: CGRect?)
+    /// The kept place has been put back for the last time on load, and WebKit was nudged to draw it (step 7,
+    /// S7-firstrun-05: the cover lifted on the page's top, a blank page showed, then the page jumped to the place).
+    case restored
+    /// An experiment's page has text and has been through two of its frames: it is drawn (step 7, S7-firstrun-02).
+    case painted
 }
 
 /// A key's scroll: a screen or a line, down or up; the token changes with every press.
@@ -135,8 +140,16 @@ struct SiteWebView: UIViewRepresentable {
         blank(w)
     }
 
+    /// The next page gets a web view of its own, never a spare: its first one did not draw (ReaderView, step 7,
+    /// S7-firstrun-03).
+    @MainActor static var freshNext = false
+
     /// A ready web view for an essay (bridge) or an experiment, taken from the spares when there is one.
     @MainActor private static func take(bridge: Bool, model: AppModel) -> (WKWebView, warm: Bool)? {
+        if freshNext {
+            freshNext = false
+            return makeWarm(model: model).map { ($0, false) }
+        }
         // Started after this page's own load has been asked for (the caller loads at once), so it never comes first.
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { wakeSpare(!bridge, model: model) }
         if let w = spare[bridge] {
@@ -384,6 +397,25 @@ struct SiteWebView: UIViewRepresentable {
         var isReady = false
         /// A head whose top did not match the bar: the insets are sent again once, then the head is taken (review R-13).
         var insetsResent = false
+        /// This load's page has said it is drawn (`.painted` sent once per load).
+        var paintAsked = false
+
+        /// The page's fonts are in and it has been through two of its frames: it is drawn, and the reader's cover may go
+        /// (step 7, S7-firstrun-02: on the first essay of a fresh install the cover lifted on a white page for 1.2 to 2 s,
+        /// and the page then drew in its own fonts). Asked once per load, after the page is parsed.
+        func askPainted() {
+            guard !paintAsked, let web else { return }
+            paintAsked = true
+            let started = Date()
+            web.callAsyncJavaScript("try { await document.fonts.ready; } catch (e) {} await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
+                                    arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    self.parent.model.trace(String(format: "painted (%.0f ms after asking)", Date().timeIntervalSince(started) * 1000))
+                    self.parent.onEvent(.painted)
+                }
+            }
+        }
 
         init(parent: SiteWebView) { self.parent = parent }
 
@@ -427,6 +459,9 @@ struct SiteWebView: UIViewRepresentable {
             switch type {
             case "ready":
                 isReady = true
+                paintAsked = false
+                // Fonts start loading with the first layout: asked a little later, as the page is shown.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.askPainted() }
                 let heads = (body["headings"] as? [[String: Any]] ?? []).compactMap { h -> (String, String, Int)? in
                     guard let id = h["id"] as? String, let t = h["text"] as? String else { return nil }
                     return (id, t, h["level"] as? Int ?? 2)
@@ -437,7 +472,7 @@ struct SiteWebView: UIViewRepresentable {
                       "insets": ["top": parent.insets.top, "bottom": parent.insets.bottom, "side": 0],
                       "reduceMotion": UIAccessibility.isReduceMotionEnabled,
                       "assistive": UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning,
-                      "platform": "ios"])
+                      "platform": "ios", "oldPlace": TestSwitch.old("S704")])
                 restore()
                 // The page is shown 0.8 s after "ready" when its last picture is still on its way, before WebKit's
                 // didFinish and its nudges: the essay could then stay white under the bars until a scroll (testers C-19
@@ -551,7 +586,8 @@ struct SiteWebView: UIViewRepresentable {
                 let id = f.removingPercentEncoding ?? f
                 parent.model.trace("chapter \(id)")
                 let steps: [[String: Any]] = [["kind": "heading", "id": id]]
-                send(["type": "goto", "steps": steps])
+                // The reader asked for this chapter: where it lands is a place to keep (reader.js keeps only the reader's own).
+                send(["type": "goto", "steps": steps, "chosen": true])
                 for ms in [60, 200, 500, 1000, 1800, 3000] {
                     DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in
                         self?.send(["type": "goto", "steps": steps, "unlessMoved": true])
@@ -559,7 +595,11 @@ struct SiteWebView: UIViewRepresentable {
                 }
                 return
             }
-            guard let piece = parent.piece, parent.fragment == nil, !parent.atTop, let place = parent.model.places.place(for: piece.url) else { return }
+            guard let piece = parent.piece, parent.fragment == nil, !parent.atTop, let place = parent.model.places.place(for: piece.url) else {
+                parent.model.trace("restore: none (\(parent.piece == nil ? "no piece" : parent.atTop ? "at top" : "no place kept"))")
+                return
+            }
+            parent.model.trace(String(format: "restore: place %.3f '%@'", place.progress, String(place.quote.prefix(24))))
             let steps: [[String: Any]] = RestoreStep.ladder(for: place, currentPageHash: piece.hash).map { s in
                 switch s {
                 case .path(let p, let f): return ["kind": "path", "path": p, "fraction": f]
@@ -574,6 +614,15 @@ struct SiteWebView: UIViewRepresentable {
                 DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in
                     self?.send(["type": "goto", "steps": steps])
                 }
+            }
+            // After the last time it is put back: WebKit drawn where the place is, then the reader may lift its cover
+            // (step 7, S7-firstrun-05).
+            let last = RestoreStep.reapplyAfterMilliseconds.max() ?? 0
+            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(last + 60)) { [weak self] in self?.nudge(after: [0]) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(last + 200)) { [weak self] in
+                guard let self else { return }
+                self.parent.model.trace("restore settled")
+                self.parent.onEvent(.restored)
             }
         }
 
@@ -619,7 +668,18 @@ struct SiteWebView: UIViewRepresentable {
             func poll(_ n: Int) {
                 webView.evaluateJavaScript("document.readyState !== 'loading' && !!document.body && document.body.innerText.length > 40") { [weak self] r, _ in
                     guard let self else { return }
-                    if (r as? Bool) == true { self.parent.model.trace("text there"); self.parent.onEvent(.loaded) }
+                    if (r as? Bool) == true {
+                        self.parent.model.trace("text there"); self.parent.onEvent(.loaded)
+                        // Two of the page's frames later it is drawn: the experiment's cover can go (S7-firstrun-02).
+                        webView.callAsyncJavaScript("await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
+                                                    arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
+                            MainActor.assumeIsolated {
+                                guard let self else { return }
+                                self.parent.model.trace("painted")
+                                self.parent.onEvent(.painted)
+                            }
+                        }
+                    }
                     else if n < 160 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { poll(n + 1) } }
                 }
             }

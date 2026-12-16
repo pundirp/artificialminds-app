@@ -107,6 +107,10 @@ struct ExperimentScreen: View {
     @State private var machine = ReaderStateMachine(openedAt: Date())
     @State private var attempt = 0
     @State private var shareAnchor: CGRect = .zero
+    /// While the page is not yet drawn, its card's drawing on paper stands over it, with the reader's spinner from 1 s
+    /// (step 7, S7-firstrun-02: 2 to 3 s of an empty white body under the bar). `-uiTestingOld S702`: none, as before.
+    @State private var coverGone = TestSwitch.old("S702")
+    @State private var spinnerDue = false
     @Environment(AppModel.self) private var model
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(\.dismiss) private var dismiss
@@ -128,6 +132,12 @@ struct ExperimentScreen: View {
                                         case .loaded:
                                             if machine.state != .shown { model.trace("state: shown") }
                                             machine.pageReady()
+                                            // Should the page never say it is drawn, the cover still goes.
+                                            let a = attempt
+                                            Task { try? await Task.sleep(for: .milliseconds(1200)); if a == attempt { liftCover() } }
+                                        case .painted:
+                                            let a = attempt
+                                            Task { try? await Task.sleep(for: .milliseconds(80)); if a == attempt { liftCover() } }
                                         case .arrived:
                                             machine.arrived(now: Date())
                                         case .failed(let err):
@@ -148,12 +158,19 @@ struct ExperimentScreen: View {
                             // Never hidden, not even nearly: WebKit may not draw a view it thinks cannot be seen, and
                             // the experiment then stayed white after it loaded (run 48909812020, iPad, 8 s; testers
                             // A14, B-23, C-02). The page is white until its text comes; the spinner shows over it.
+                        if !coverGone && !failedNow {
+                            ExperimentCover(piece: piece, spinner: spinnerDue || machine.state == .slow)
+                                .transition(.opacity)
+                        }
                         switch machine.state {
-                        case .slow: ProgressView().progressViewStyle(.circular).tint(Theme.ink)
+                        case .slow: if coverGone { ProgressView().progressViewStyle(.circular).tint(Theme.ink) }
                         case .failed:
                             VStack(spacing: 16) {
                                 Text(Words.didNotLoad).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
-                                Button(Words.tryAgain) { machine.retry(now: Date()); attempt += 1 }.buttonStyle(PillButtonStyle())
+                                Button(Words.tryAgain) {
+                                    machine.retry(now: Date()); attempt += 1
+                                    coverGone = TestSwitch.old("S702"); spinnerDue = false
+                                }.buttonStyle(PillButtonStyle())
                             }
                         default: EmptyView()
                         }
@@ -167,6 +184,10 @@ struct ExperimentScreen: View {
                         }
                     }
                     .onAppear { model.traceOpen("experiment \(piece.id)") }
+                    .task(id: attempt) {
+                        try? await Task.sleep(for: .seconds(1))
+                        if !Task.isCancelled { spinnerDue = true }
+                    }
                     .task(id: attempt) {
                         while true {
                             try? await Task.sleep(for: .milliseconds(500))
@@ -212,5 +233,43 @@ struct ExperimentScreen: View {
             .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
             .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes (hunt app-review-3)
         }
+    }
+
+    private var failedNow: Bool { if case .failed = machine.state { return true }; return false }
+
+    private func liftCover() {
+        guard !coverGone else { return }
+        model.trace("experiment cover lifted")
+        withAnimation(.easeOut(duration: 0.15)) { coverGone = true }
+    }
+}
+
+/// What an experiment shows while its page is not yet drawn: the drawing of its card, on the card's pale tile, in the
+/// middle of the paper, and under it the reader's spinner once the wait is long enough to need one. No words: the
+/// experiment's name is in the bar above.
+struct ExperimentCover: View {
+    var piece: Piece
+    var spinner: Bool
+
+    var body: some View {
+        GeometryReader { g in
+            let w = min(240, max(140, g.size.width * 0.32))
+            VStack(spacing: 24) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: SiteCard.tileCorner).fill(SiteCard.tile)
+                    StoredImage(url: SiteCard.drawing(for: piece), tint: .clear, contentMode: .fit, alt: "", fallback: piece.card?.url)
+                        .padding(w * 0.12)
+                }
+                .frame(width: w, height: w * 0.75)
+                ProgressView().progressViewStyle(.circular).tint(Theme.ink)
+                    .opacity(spinner ? 1 : 0)
+                    .animation(.easeIn(duration: 0.2), value: spinner)
+            }
+            .frame(width: g.size.width)
+            .padding(.top, g.size.height * 0.22)
+        }
+        .background(Theme.paper)
+        .ignoresSafeArea(edges: .bottom)
+        .accessibilityHidden(true)
     }
 }

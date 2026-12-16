@@ -153,7 +153,9 @@
       [150, 400, 900, 1600].forEach(function (ms) {
         setTimeout(function () {
           if (touched || !p || innerWidth !== w) return;
-          putBack(p, pel);
+          /* the place kept now: a place put back on load since the resize (the first launch's) wins over the one read
+             before it (step 7, S7-firstrun-04) */
+          if (!oldPlace && keptPlace) putBack(keptPlace, keptEl); else putBack(p, pel);
         }, ms);
       });
     } else requestAnimationFrame(function () { fitWide(); });
@@ -255,6 +257,11 @@
 
   /* ------------------------------------------------------------ going back to a place */
   var jumpUntil = 0;
+  /* Until this time a scroll the app makes is one the reader asked for (a Contents jump, a search landing, a chapter's
+     address): where it lands is a place to keep. A place put back on load, after a turn, or a page WebKit moves by itself
+     is not posted, so the place kept stays the one the reader chose (step 7, S7-firstrun-04: the essay came back at its
+     top on the second launch). `oldPlace` (the app's -uiTestingOld S704) posts every scroll, as before. */
+  var chosenUntil = 0, oldPlace = false;
   /* The index's Contents ids for 6a and 7 are not on their pages (their h2s carry none: sweep D2-01); the id is the
      heading's words, slugged, so the heading is found by them. */
   function slug(t) { return (t || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
@@ -445,7 +452,7 @@
     if (!m || m.v !== V) return;
     switch (m.type) {
       case 'env':
-        env = m; textMax = m.textMax || 2;
+        env = m; textMax = m.textMax || 2; oldPlace = !!m.oldPlace;
         if (m.insets) setInsets(m.insets);
         setRoot(m.text || 1);
         break;
@@ -461,11 +468,12 @@
         /* a chapter's address is put back as the page settles, unless the reader has moved the page since (C retest R2-C-10) */
         if (m.unlessMoved && movedSinceGoto) break;
         if (!m.unlessMoved) movedSinceGoto = false;
+        if (m.tint || m.chosen) chosenUntil = Date.now() + 1500;
         var how = applySteps(m.steps || []);
         if (m.tint && how && how !== 'top') tint(blockAt(readingLine));
         break;
       }
-      case 'find': find(m.words, m.prefix || 0, m.within || ''); break;
+      case 'find': chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
         movedSinceGoto = true; byUser();
@@ -501,6 +509,10 @@
     if (Math.abs(dy) <= 1.5) return;
     userScrolled = true;
     if (Math.abs(dy) > 6 && Date.now() > jumpUntil) post('bars', { dir: dy > 0 ? 'down' : 'up', top: y < 8, end: y + innerHeight >= document.documentElement.scrollHeight - 8 });
+    var now = Date.now();
+    /* a glide after the finger keeps the reader's scroll going past the 2.5 s after the touch */
+    if (now < userUntil) userUntil = Math.max(userUntil, now + 600);
+    if (!oldPlace && now >= userUntil && now >= chosenUntil) return;
     clearTimeout(placeT);
     placeT = setTimeout(function () { var p = currentPlace(); if (p) post('place', p); }, 150);
   }
