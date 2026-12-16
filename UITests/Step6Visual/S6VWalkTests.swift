@@ -68,14 +68,25 @@ final class S6VWalkTests: S6VBase {
         sleep(2)
     }
 
-    /// The Read (or Open the gallery) button of the open card.
+    /// The Read (or Open the gallery) button of the open card, brought clear of the tab bar first.
     func tapRead() -> Bool {
-        for label in ["Read", "Open the gallery"] {
-            let all = app.buttons.matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex
-            if let b = all.first(where: { $0.isHittable }) { b.tap(); return true }
+        let h = screenSize().height
+        for _ in 0..<5 {
+            if let b = snapButtons().first(where: { ($0.label == "Read" || $0.label == "Open the gallery") && $0.frame.minY > 60 && $0.frame.maxY < h - 100 }) {
+                tapAt(b.frame); return true
+            }
+            dragExact(from: 0.7, to: 0.5); sleep(1)
         }
         say("no Read button")
         return false
+    }
+
+    /// The system share sheet closed: its Close button, else a pull down from its top.
+    func closeShare() {
+        let c = app.buttons["Close"].firstMatch
+        if c.exists && c.isHittable { c.tap(); sleep(2) } else { dragExact(from: 0.45, to: 0.98); sleep(2) }
+        if app.otherElements["ActivityListView"].firstMatch.exists { dragExact(from: 0.4, to: 0.98); sleep(2) }
+        say("share sheet still up: \(app.otherElements["ActivityListView"].firstMatch.exists)")
     }
 
     func clearField(_ f: XCUIElement) {
@@ -135,8 +146,7 @@ final class S6VWalkTests: S6VBase {
         guard s.waitForExistence(timeout: 5) else { say("no Settings"); return }
         s.tap(); sleep(2)
         look("settings-top")
-        screensDown("settings", max: 4)
-        dragExact(from: 0.3, to: 0.85); dragExact(from: 0.3, to: 0.85); sleep(1)
+        // The sheet is short: a drag down would close it (run 2), so no scrolling here.
         // Every row once: each opens something; a picture after, then back to Settings.
         for row in ["About Artificial Minds", "Privacy policy", "Send a message"] {
             let b = button(containing: row)
@@ -145,6 +155,7 @@ final class S6VWalkTests: S6VBase {
             let key = row.lowercased().replacingOccurrences(of: " ", with: "-")
             b.tap()
             usleep(800_000); shot("settings-\(key)-0.8s")
+            if row == "Send a message" { usleep(1_500_000); say("send a message: app state \(app.state.rawValue) (4 = in front)") }
             sleep(4); look("settings-\(key)-5s")
             if app.buttons["Back"].firstMatch.exists {
                 dragExact(from: 0.8, to: 0.3); dragExact(from: 0.8, to: 0.3); sleep(1)
@@ -157,7 +168,6 @@ final class S6VWalkTests: S6VBase {
                 if app.state != .runningForeground { app.activate(); sleep(2) }
                 s.tap(); sleep(2)
             }
-            dragExact(from: 0.3, to: 0.85); sleep(1)
         }
         // The text size row's two buttons: one step each way and back.
         let larger = app.buttons["Larger"].firstMatch
@@ -214,7 +224,7 @@ final class S6VWalkTests: S6VBase {
 
     func test05Reader() {
         launch()
-        guard openBand(1), tapRead() else { return }
+        guard openBand(2), tapRead() else { return }
         usleep(800_000); shot("reader-0.8s")
         sleep(5); look("reader-top")
         let contents = app.buttons["Contents"].firstMatch
@@ -240,8 +250,8 @@ final class S6VWalkTests: S6VBase {
         let share = app.buttons["Share"].firstMatch
         if !(share.exists && share.isHittable) { dragExact(from: 0.35, to: 0.6); sleep(1) }
         if share.exists && share.isHittable {
-            share.tap(); sleep(8); look("reader-share-first"); closeSheet()
-            share.tap(); sleep(3); look("reader-share-second"); closeSheet()
+            share.tap(); sleep(8); look("reader-share-first"); closeShare()
+            share.tap(); sleep(3); look("reader-share-second"); closeShare()
         }
         dragExact(from: 0.8, to: 0.3); dragExact(from: 0.8, to: 0.3); sleep(1)
         look("reader-scrolled-down")
@@ -263,7 +273,7 @@ final class S6VWalkTests: S6VBase {
         sleep(6); look("experiment-top")
         dragExact(from: 0.8, to: 0.3); sleep(1); look("experiment-scrolled")
         let es = app.buttons["Share"].firstMatch
-        if es.exists && es.isHittable { es.tap(); sleep(6); look("experiment-share"); closeSheet() }
+        if es.exists && es.isHittable { es.tap(); sleep(6); look("experiment-share"); closeShare() }
         let c = app.buttons["Close"].firstMatch
         if c.exists { c.tap(); sleep(2) }
         look("experiment-closed")
@@ -320,9 +330,9 @@ final class S6VWalkTests: S6VBase {
             more.tap(); sleep(1); look("viewer-more-menu"); pictureFrame("more-open")
             let share = app.buttons["Share"].firstMatch
             if share.exists {
-                share.tap(); sleep(8); look("viewer-share-first"); closeSheet()
-                more.tap(); sleep(1)
-                if app.buttons["Share"].firstMatch.exists { app.buttons["Share"].firstMatch.tap(); sleep(3); look("viewer-share-second"); closeSheet() }
+                share.tap(); sleep(8); look("viewer-share-first"); closeShare()
+                if more.waitForExistence(timeout: 5) { more.tap(); sleep(1) }
+                if app.buttons["Share"].firstMatch.exists { app.buttons["Share"].firstMatch.tap(); sleep(3); look("viewer-share-second"); closeShare() }
             } else { pt(0.5, 0.05).tap(); sleep(1) }
         }
         for k in 1...3 {
@@ -332,7 +342,7 @@ final class S6VWalkTests: S6VBase {
         if let p = shownPicture() {
             p.doubleTap(); sleep(2); look("viewer-zoomed"); p.doubleTap(); sleep(2); look("viewer-zoom-back")
         }
-        any("viewer-close").tap(); sleep(2)
+        if any("viewer-close").exists { any("viewer-close").tap(); sleep(2) }
         look("gallery-after-viewer")
         // The first picture of the collection and the last one.
         let header = app.staticTexts["The Collection"].firstMatch
@@ -346,7 +356,8 @@ final class S6VWalkTests: S6VBase {
         }
         toEnd(60)
         look("gallery-end")
-        let lastPics = snapButtons().filter { onScreen($0.frame) && $0.frame.width > 40 && $0.frame.height > 40 && $0.frame.minY > 60 }
+        let tabTop = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame.minY : screenSize().height
+        let lastPics = snapButtons().filter { onScreen($0.frame) && $0.frame.width > 40 && $0.frame.height > 40 && $0.frame.minY > 60 && $0.frame.maxY < tabTop && !["Home", "Latest", "Gallery", "Experiments"].contains($0.label) }
         if let p = lastPics.last {
             say("last collection picture \(p.label) \(p.frame)")
             tapAt(p.frame); sleep(3); look("viewer-collection-last"); pictureFrame("collection-last")
@@ -408,14 +419,20 @@ final class S6VWalkTests: S6VBase {
         launch()
         XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
         look("landscape-home")
-        if openBand(4) { look("landscape-home-card-4") }
+        if openBand(4) { look("landscape-home-card-4") } else { look("landscape-home-scrolled") }
         tab("Gallery").tap(); sleep(2); look("landscape-gallery")
         let today = app.buttons["gallery-today"].firstMatch
         if today.exists { today.tap(); sleep(3); look("landscape-viewer"); pictureFrame("landscape"); any("viewer-close").tap(); sleep(2) }
         tab("Latest").tap(); sleep(2); look("landscape-latest")
         tab("Experiments").tap(); sleep(2); look("landscape-experiments")
-        tab("Home").tap(); sleep(2)
-        if openBand(5), tapRead() { sleep(6); look("landscape-reader"); readerBack() }
+        // An essay from Latest (a band's Read sits under the tab bar in a phone's landscape).
+        tab("Latest").tap(); sleep(2)
+        let h = screenSize().height
+        if let row = snapButtons().first(where: { onScreen($0.frame) && $0.frame.minY > 60 && $0.frame.maxY < h - 60 && $0.frame.width > 200 }) {
+            say("landscape reader from \(row.label)"); tapAt(row.frame); sleep(6); look("landscape-reader")
+            if app.buttons["Contents"].firstMatch.exists { app.buttons["Contents"].firstMatch.tap(); sleep(2); look("landscape-contents"); closeSheet() }
+            readerBack()
+        }
         XCUIDevice.shared.orientation = .portrait; sleep(2)
     }
 }
