@@ -1,0 +1,4 @@
+launch|S6SLaunchTests/testLaunchQuit50|12|erase
+forty|S6SSessionTests/testForty|12|erase
+background|S6SSessionTests/testBackground100|16|erase
+viewer|S6SSessionTests/testViewer50|9|none

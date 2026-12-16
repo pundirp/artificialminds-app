@@ -224,7 +224,8 @@ class S6SBase: XCTestCase {
     /// Seconds from now until Home's first band is on the screen and hittable (-1 after the timeout).
     func secondsToHome(_ timeout: Double = 60) -> Double {
         let t0 = Date()
-        let b = app.descendants(matching: .any)["band-1"].firstMatch
+        // Bands (phones, band-1), the split list (band-1) and the iPad's ten columns (a closed column reads "2. <title>").
+        let b = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'band-1' OR label BEGINSWITH '2. '")).firstMatch
         while Date().timeIntervalSince(t0) < timeout {
             if b.exists && b.isHittable { return Date().timeIntervalSince(t0) }
             if app.state == .notRunning { return -2 }

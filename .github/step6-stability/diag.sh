@@ -65,5 +65,9 @@ PY
     echo "S6SDIAG faults since $since: lines=$total fault=$faults error=$errs autolayout=$al webprocess_end=$wp hang_lines=$hg"
     # The distinct messages, with their counts (time and pid stripped), most frequent first.
     grep -E '^[0-9]{4}-' "$out" | sed -E 's/^[0-9-]+ [0-9:.]+ +[A-Za-z]+ +//; s/\[[0-9]+:[0-9a-fx]+\]//g; s/0x[0-9a-f]+/0x/g; s/[0-9]{3,}/N/g' | cut -c1-220 \
-      | sort | uniq -c | sort -rn | head -40 | sed 's/^/S6SDIAG fault   /';;
+      | sort | uniq -c | sort -rn | head -30 | sed 's/^/S6SDIAG fault   /'
+    # Hang lines and the ends of WebKit's page processes in full (an end by signal 15 follows the app's own quit).
+    grep -iE 'hang' "$out" | cut -c1-260 | head -8 | sed 's/^/S6SDIAG hang    /'
+    grep -iE 'webcontent|webProcessDidTerminate' "$out" | grep -iE 'terminat|crash' | grep -oE 'termination reported by launchd \([0-9, ]+\)|webProcessDidTerminate.*|crash.*' \
+      | cut -c1-160 | sort | uniq -c | sed 's/^/S6SDIAG webend  /';;
 esac

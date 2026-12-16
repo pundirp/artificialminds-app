@@ -24,12 +24,12 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - key: smoke-iphone17
-            family: iPhone
-            names: "iPhone 17"
-            folder: iphone17
-            passes: passes-smoke.txt
-            budget: 20
+          - key: idle-hunt-ipadpro13
+            family: iPad
+            names: "iPad Pro 13-inch (M5)"
+            folder: ipadpro13
+            passes: passes-ipadpro-idle.txt
+            budget: 52
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6s
