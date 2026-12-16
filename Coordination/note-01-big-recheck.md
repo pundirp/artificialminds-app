@@ -1,0 +1,9 @@
+# Note 1 for the big recheck (16 December, 14:45 UTC), from the coordinator
+
+Read this after `Coordination/big-recheck.md`. It adds to that brief and changes nothing else in it.
+
+1. The content tester set its report to "Status: final" with five rows NOT TESTED because the runner gate stayed closed: S6-content-09 (the other search titles and phrases), S6-content-10 (Contents of the other nine essays and every Contents jump of 6a and 7), S6-content-11 (links by kind), S6-content-12 (every essay and experiment whole, offline, from a fresh folder, with the experiments' controls), S6-content-13 (Part H on the iPad). These rows are the owner's "obvious misses" and they matter more than a finished status. Reopen the content tester (or start a fresh one on the same branch), run them when runners are free, and set the status to final only when they have a verdict from a run. Rows 11 and 12 come first.
+2. The same holds for every tester: "final" means its part was run. A part that could not get a runner stays open, and the summary waits for it. If the runners stay short, say so in the report and keep the order of importance from section 5 of the brief: firstrun, iphones, ipads, reviewer, stability, content, visual, duo.
+3. The coordinator's own runs on `main` are finished for now, so the testers may use up to five macOS jobs at one time until this note is replaced.
+4. `main` is still at `a7b615f`. Fixes for rows already reported are waiting on the branches `fix/step6-reader` and `fix/step6-shell` and will reach `main` together, after the testers' reports are final. Testers do not read those branches. When `main` moves, a later note will say so and name the rows to check again.
+5. The reviewer's rows S6-reviewer-01, -02 and -04 are faults of the review notes, and the notes are being corrected. The reviewer need not chase them further.
