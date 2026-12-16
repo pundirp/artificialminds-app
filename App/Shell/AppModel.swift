@@ -96,6 +96,7 @@ final class AppModel {
     func trace(_ line: String) {
         guard Self.tracing else { return }
         readerTrace.append((traceZero == .distantPast ? "" : "[\(Int(Date().timeIntervalSince(traceZero) * 1000)) ms] ") + line)
+        TraceFile.write(line)   // the whole trace, with the clock, for a test's video (step 7)
         if readerTrace.count > 60 { readerTrace.removeFirst(readerTrace.count - 60) }
     }
     /// A dry run of the visit counter (AppVisitCounter): every count a page asked to send, read back from its address
@@ -168,6 +169,7 @@ final class AppModel {
         #if DEBUG
         KeyCatcher.KeyView.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } }
         #endif
+        if Self.tracing { StallWatch.start() }
         if Self.tracing { ShareAnchor.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } } }
     }
 

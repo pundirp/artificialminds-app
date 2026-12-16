@@ -5,16 +5,21 @@ import AMCore
 /// the first essay returns to the screen it came from (Home with the same card open).
 struct ReaderStack: View {
     @Environment(AppModel.self) private var model
+    /// The first page, kept while the cover slides away after Back: Back empties the path at once, and the cover
+    /// went down empty, with no bars and no page (step 7, S7-firstrun-01: a white screen for 0.3 to 0.7 s on the
+    /// iPad before the search came back). `-uiTestingOld S701` keeps the old way.
+    @State private var held: ReaderTarget?
 
     var body: some View {
         @Bindable var model = model
         NavigationStack(path: Binding(get: { Array(model.readerPath.dropFirst()) },
                                       set: { model.readerPath = Array(model.readerPath.prefix(1)) + $0 })) {
             Group {
-                if let first = model.readerPath.first { ReaderView(target: first) }
+                if let first = model.readerPath.first ?? (TestSwitch.old("S701") ? nil : held) { ReaderView(target: first) }
             }
             .navigationDestination(for: ReaderTarget.self) { ReaderView(target: $0) }
         }
+        .onChange(of: model.readerPath.first, initial: true) { _, f in if let f { held = f } }
         // A reader opened again before the last one's cover was gone: what its Back asked for no longer holds.
         .onAppear { ReaderDismissal.then = nil }
         // An experiment or picture opened from a link in the page shows over the reader; Close returns to the essay
@@ -60,6 +65,8 @@ struct ReaderView: View {
     @State private var head: (title: CGRect?, picture: CGRect?)?
     @State private var landed = false
     @State private var coverGone = false
+    /// The kept place has been put back for the last time on load (SiteWebView's `.restored`).
+    @State private var restoreSettled = false
     @State private var webWidth: CGFloat = 0
     /// Short, wide windows (the Duo closed, a phone on its side): the controls stand on the side edge, never
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
@@ -445,16 +452,19 @@ struct ReaderView: View {
 
     private func retry() {
         machine.retry(now: Date())
-        pageLoaded = false; head = nil; landed = false; coverGone = false
+        pageLoaded = false; head = nil; landed = false; coverGone = false; restoreSettled = false
         attempt += 1
     }
 
     /// The page is drawn and has said where its title and picture are (or did not say in time): the cover's
     /// title and picture glide onto the page's own in 220 ms, and the cover lifts away. With a saved place or a
     /// fragment the page is not at its top, so there is nothing to glide to: the cover only fades.
-    private func handOver() {
+    private func handOver(force: Bool = false) {
         guard !coverGone else { return }
         let atTop = target.fragment == nil && (target.atTop || piece.flatMap { model.places.place(for: $0.url) } == nil)
+        // A kept place: the cover stays until the page is there, so it lifts on the place and never on the page's top
+        // (step 7, S7-firstrun-05). The 1.5 s backstop after the load still lifts it.
+        if !atTop && target.fragment == nil && !restoreSettled && !force && !TestSwitch.old("S705") { return }
         let reduce = UIAccessibility.isReduceMotionEnabled
         if atTop && head != nil && !reduce {
             withAnimation(.easeInOut(duration: 0.22)) { landed = true }
@@ -524,7 +534,7 @@ struct ReaderView: View {
             if head != nil { handOver() }
             // If the page never says where its title is, hand over anyway (the same attempt only: review R-17).
             let a = attempt
-            Task { try? await Task.sleep(for: .milliseconds(1500)); if a == attempt { handOver() } }
+            Task { try? await Task.sleep(for: .milliseconds(1500)); if a == attempt { handOver(force: true) } }
         case .head(let t, let p):
             head = (t, p)
             if AppModel.uiTesting, let t {
@@ -547,6 +557,11 @@ struct ReaderView: View {
             if (err as NSError).domain == NSURLErrorDomain && (err as NSError).code == NSURLErrorCancelled { return }
             machine.failed(ReaderFailure.from(err, online: model.online))
             model.noteNetworkFailure(err)
+        case .restored:
+            restoreSettled = true
+            if pageLoaded && head != nil { handOver() }
+        case .painted:
+            break
         case .needsNewView:
             attempt += 1
         case .processGone:
