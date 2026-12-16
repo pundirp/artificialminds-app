@@ -1,6 +1,6 @@
 # Submission kit report, version 1.0 (iPhone and iPad)
 
-The kit is on `submission/kit`. The contact sheet waits for the owner: `Submission/screenshots/contact-sheet.html` (also as `contact-sheet.png`). Nothing is final until he has chosen a treatment there, and nothing has been sent to Apple.
+The kit is on `submission/kit`. On 16 December the owner chose treatment A for screenshots 1 to 3 on the contact sheet (`Submission/screenshots/contact-sheet.html`), so the set in `Submission/screenshots/app-store/` is the one to upload. Nothing has been sent to Apple.
 
 What part 2 added: LISTING.md (the approved copy, replacing LISTING-DRAFT.md), COPY-FACTCHECK.md, the reviewer notes draft (REVIEW-NOTES.md), the updated SUBMIT-STEPS.md, sixteen composed screenshots, two alternative treatments of the first three, the contact sheet, and this report.
 
@@ -33,7 +33,7 @@ Each is white paper, one approved headline in Charis SIL (the site's own type, s
 
 Check: all sixteen are PNG, 8-bit RGB (colour type 2) with no alpha channel, at Apple's exact sizes for the medium Dynamic Island iPhone (1206 x 2622) and the 13 inch iPad (2064 x 2752), and all are under the kit's 10 MB ceiling (Apple's page states no file size limit). I looked at every one.
 
-The two alternatives for 1 to 3 are in `Submission/screenshots/alternatives/B` (a title page: headline centred, the whole screen below with white all round) and `alternatives/C` (a plate and caption: the whole screen above, the headline below in italic). The set above is treatment A. Once the owner picks, a change to one line in `compose.py` makes his choice the set.
+The two alternatives for 1 to 3 are in `Submission/screenshots/alternatives/B` (a title page: headline centred, the whole screen below with white all round) and `alternatives/C` (a plate and caption: the whole screen above, the headline below in italic). The set above is treatment A, which the owner chose on 16 December. The alternatives stay only as a record.
 
 The plain uncaptioned screens stay as the fallback in `Submission/screenshots/plain/`, and every screen the composition drew on is in `Submission/screenshots/sources/`.
 
@@ -51,7 +51,7 @@ chatbot,LLM,machine learning,consciousness,sentience,transformer,philosophy,essa
 
 ## What waits for the owner
 
-1. The contact sheet first: treatment A, B or C for screenshots 1 to 3, and whether the sixteen are right.
+1. Treatment A is chosen for screenshots 1 to 3 (16 December). Still his: a last look at all sixteen before upload.
 2. Real text in two screens names other products: iPhone 02 (the Finch page says "the machine behind ChatGPT"), iPhone 05 ("A chatbot such as ChatGPT, Claude or Gemini" at the foot). They are the app's own essays shown as they are, not metadata text, so I left them. If he would rather not show the names, a different crop or screen removes them.
 3. "Independent publication" in the description (above).
 4. The keywords above, and the categories: I agree with Education primary and Books secondary (LISTING.md section 9). For the Mac version in 1.1, the app's `LSApplicationCategoryType` says books and should then say education; nothing on `main` was changed.
