@@ -1,0 +1,146 @@
+# Step 6 tester "duo": parts B, C and D of the big recheck on the iPhone Duo simulator (cover display). Runs only on
+# pushes to step6/test-duo. Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to push the scaled
+# screenshots to the orphan branch step6/shots-duo. The live visit counter's hosts are blocked on the Mac for the
+# whole job. At most two macOS jobs per run, each 75 minutes at most; every test group has a hard time limit.
+name: step6-duo
+
+on:
+  push:
+    branches: ['step6/test-duo']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step6-duo
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Step 6 duo ${{ matrix.job }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - job: smoke
+            groups: "S6DSmokeTests:300"
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s6d
+      CHAN: /Users/runner/step6duo-chan
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Block the live counter's hosts on this Mac
+        timeout-minutes: 3
+        run: bash .github/step6-duo/counter-block.sh
+
+      - name: Xcode
+        timeout-minutes: 5
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "S6D commit $(git rev-parse --short HEAD)"
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Choose the Duo simulator
+        id: sim
+        timeout-minutes: 5
+        run: |
+          id="$(python3 tools/pick-simulator.py Duo 'iPhone Duo' || true)"
+          echo "S6D simulator ${id:-none}"
+          if [ -z "$id" ]; then
+            echo "S6D NO DUO on this image"; xcrun simctl list devices available | grep -i -E "duo|iphone" | head -20
+            xcrun simctl list devicetypes | grep -i duo || true
+            exit 1
+          fi
+          xcrun simctl list devices -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; [print('S6D chosen', r, x['name'], x['udid']) for r in d for x in d[r] if x['udid']=='$id']"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          mkdir -p "$RESULTS"
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | head -40; exit 1; }
+          tail -2 "$RESULTS/build.log"
+
+      - name: The Duo's displays
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          SIM="${{ steps.sim.outputs.id }}"
+          xcrun simctl bootstatus "$SIM" -b > /dev/null
+          mkdir -p "$RESULTS/shots"
+          xcrun simctl io "$SIM" enumerate 2>&1 | head -80 | sed 's/^/S6D enumerate /'
+          for d in internal external; do
+            perl -e 'alarm 30; exec @ARGV' xcrun simctl io "$SIM" screenshot --display=$d "$RESULTS/shots/0000__displays__simctl-display-$d.png" 2>&1 | tail -1 | sed "s/^/S6D display $d: /"
+          done
+
+      - name: Test groups
+        timeout-minutes: 52
+        env:
+          TEST_RUNNER_S6_OUT: ${{ github.workspace }}/s6d/shots
+          TEST_RUNNER_S6_CHAN: /Users/runner/step6duo-chan
+        run: |
+          SIM="${{ steps.sim.outputs.id }}"
+          END=$(( $(date +%s) + 50 * 60 ))
+          mkdir -p "$CHAN" "$RESULTS/logs" "$RESULTS/shots"
+          prep() {
+            xcrun simctl bootstatus "$SIM" -b > /dev/null
+            xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+            xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          }
+          prep
+          bash .github/step6-duo/helper.sh "$SIM" "$CHAN" "$RESULTS" &
+          HELPER=$!
+          trap 'kill $HELPER 2>/dev/null; bash .github/step6-duo/helper-restore.sh' EXIT
+          for g in ${{ matrix.groups }}; do
+            IFS=':' read -r t lim erase <<< "$g"
+            n="$(echo "$t" | tr '/' '-')"
+            left=$(( END - $(date +%s) - 30 ))
+            if [ "$left" -lt 90 ]; then echo "S6D group $t skipped: no time left"; continue; fi
+            if [ "$lim" -gt "$left" ]; then lim="$left"; fi
+            if [ "$erase" = "E" ]; then
+              xcrun simctl shutdown all >/dev/null 2>&1; xcrun simctl erase "$SIM" 2>&1 | tail -1
+              xcrun simctl boot "$SIM" 2>&1 | tail -1; prep; echo "S6D erased before $t"
+            fi
+            echo "S6D group $t limit $lim s start $(date +%T)"
+            perl -e 'alarm shift; exec @ARGV' "$lim" xcodebuild test-without-building -enableCodeCoverage NO \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
+              -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/rb/$n.xcresult" \
+              "-only-testing:ArtificialMindsUITests/$t" \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance "$lim" -maximum-test-execution-time-allowance "$lim" \
+              > "$RESULTS/logs/$n.log" 2>&1 < /dev/null
+            echo "S6D group $t rc=$? end $(date +%T)"
+            grep -E "S6D |Test Case .*(passed|failed)|error:|\*\* TEST" "$RESULTS/logs/$n.log" | cut -c1-900
+            for c in $(ls -t ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i -E "ArtificialMinds" | head -3); do
+              if [ ! -f "$RESULTS/logs/seen-$c" ]; then
+                touch "$RESULTS/logs/seen-$c"; echo "S6D CRASH REPORT $c"
+                python3 .github/step6-duo/crash-summary.py ~/Library/Logs/DiagnosticReports/"$c" | sed 's/^/S6D crash /' || true
+              fi
+            done
+            bash .github/step6-duo/helper-restore.sh
+            rm -rf "$RESULTS/rb/$n.xcresult"
+          done
+          echo "S6D helper log"; sed 's/^/S6D helper /' "$RESULTS/host/helper.log" | tail -60
+
+      - name: Publish the screenshots
+        if: always()
+        timeout-minutes: 8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp "$RESULTS"/host/*.png "$RESULTS/shots/" 2>/dev/null || true
+          bash .github/step6-duo/publish-shots.sh duo "$RESULTS/shots" "run-${{ github.run_number }}-${{ github.run_id }}" "duo-${{ matrix.job }}" mixed
