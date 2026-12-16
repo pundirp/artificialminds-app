@@ -11,7 +11,14 @@ app-store/, and the contact sheet are not touched here.
 
 Each picture is re-saved as an 8-bit RGB PNG (no alpha channel; anything transparent is laid on white, which the app's
 light paper already is), then checked: exact pixel size for its slot, colour type without alpha, PNG signature, file
-size, and the driver's count of hidden test labels (must be 0). Exits 1 if any check fails, so nothing is committed.
+size, and the driver's count of hidden test labels (must be 0). Exits 1 if any check fails, so the store set is not
+committed.
+
+The library (testStoreScreenshotsLibrary, attachments named <device>__lib__<section>__NN-name) goes to
+OUT_DIR/library/<slot>/<section>/NN-name.png, re-saved the same way, with OUT_DIR/library/INDEX.md listing every file with
+its device, section, screen and pixel size. A screen the driver could not reach comes as a note, NN-name-skip, and is
+listed as not taken with its reason. Nothing in the library changes the exit code. Only the devices that sent library
+screens in this run are replaced; the others keep what an earlier run filed.
 """
 import json
 import os
@@ -35,6 +42,7 @@ SOURCES = ["21-home", "22-finch-cover", "23-finch-chapter", "24-toddler-cover", 
            "27-law-sources", "28-lora-adapters", "29-lora-adapters-more", "30-light", "31-light-column", "32-quiz",
            "33-quiz-more", "34-collection", "35-work-lichen", "36-work-window"]
 REQUIRED = ["iphone", "ipad"]   # the two slots App Store Connect requires for this app; the Duo is optional
+LIB = re.compile(r"^(iphone|ipad|duo)__lib__([a-z0-9-]+)__(\d\d-[a-z0-9-]+?)(-skip)?(?:_\d+_[0-9A-F-]+)?(\.[a-z]+)?$", re.I)
 
 
 def attachments(folder):
@@ -50,6 +58,129 @@ def attachments(folder):
                 yield m.group(1).lower(), m.group(2), bool(m.group(3)), os.path.join(folder, exported)
 
 
+def library_attachments(folder):
+    """The library's pictures and notes in one exported folder: (device, section, name, is_skip_note, path)."""
+    path = os.path.join(folder, "manifest.json")
+    if not os.path.exists(path):
+        return
+    for test in json.load(open(path)):
+        for a in test.get("attachments", []):
+            human = a.get("suggestedHumanReadableName") or ""
+            exported = a.get("exportedFileName") or ""
+            m = LIB.match(human) or LIB.match(os.path.splitext(human)[0])
+            if m:
+                yield (m.group(1).lower(), m.group(2).lower(), m.group(3).lower(), bool(m.group(4)),
+                       os.path.join(folder, exported))
+
+
+def flatten_png(src, dest):
+    """Re-saves a picture as 8-bit RGB PNG; anything transparent is laid on white. Returns the pixel size."""
+    im = Image.open(src)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        flat = Image.new("RGB", im.size, (255, 255, 255))
+        flat.paste(im, mask=im.split()[3])
+        im = flat
+    else:
+        im = im.convert("RGB")
+    im.save(dest, "PNG")
+    return im.size
+
+
+def library(records, shas, out):
+    """Files the library and writes library/INDEX.md. Never fails the run."""
+    root = os.path.join(out, "library")
+    taken, skipped = {}, {}
+    for device, section, name, is_skip, path in records:
+        key = (device, section, name)
+        if is_skip:
+            try:
+                reason = " ".join(open(path, errors="replace").read().split())
+            except OSError:
+                reason = ""
+            skipped[key] = reason or "no reason given"
+        else:
+            taken[key] = path
+    devices = sorted({k[0] for k in list(taken) + list(skipped)})
+    if not devices and not os.path.isdir(root):
+        return
+    os.makedirs(root, exist_ok=True)
+    # Every screen any device took or tried this run: one a device has no record of is listed as not taken too.
+    wanted = sorted({(k[1], k[2]) for k in list(taken) + list(skipped)})
+    for device in devices:
+        slot = SLOTS[device][0]
+        folder = os.path.join(root, slot)
+        shutil.rmtree(folder, ignore_errors=True)
+        os.makedirs(folder)
+        for (d, section, name), path in sorted(taken.items()):
+            if d != device:
+                continue
+            os.makedirs(os.path.join(folder, section), exist_ok=True)
+            try:
+                flatten_png(path, os.path.join(folder, section, name + ".png"))
+            except Exception as e:   # a damaged file is listed as not taken; it never stops the others
+                skipped[(device, section, name)] = f"the picture could not be read ({e.__class__.__name__})"
+        lines = []
+        for section, name in wanted:
+            if os.path.exists(os.path.join(folder, section, name + ".png")):
+                continue
+            reason = skipped.get((device, section, name), "not reached on this device (no picture and no note)")
+            lines.append(f"{section}\t{name}\t{reason}")
+        open(os.path.join(folder, "not-taken.tsv"), "w").write("".join(l + "\n" for l in lines))
+        sha = shas.get(f"{device}-library", "")
+        open(os.path.join(folder, "main-commit.txt"), "w").write(sha + "\n")
+
+    lines = [
+        "# Screenshot library",
+        "",
+        "Written by `Submission/screenshot-driver/finish.py` in the workflow `store-screenshots.yml`. Do not edit by hand.",
+        "",
+        "Plain screens of the app (no caption, no frame) taken by `testStoreScreenshotsLibrary` from a Release build of "
+        "`main`, light appearance, default text size, status bar at 9:41. Each is an 8-bit RGB PNG with no alpha channel. "
+        "They are for previews and later work; the App Store set is in `plain/`, `sources/` and `app-store/`.",
+        "",
+        "Files: `library/<device>/<section>/NN-name.png`.",
+        "",
+    ]
+    for slot in sorted(os.listdir(root)):
+        folder = os.path.join(root, slot)
+        if not os.path.isdir(folder):
+            continue
+        device = next((d for d, v in SLOTS.items() if v[0] == slot), None)
+        want = SLOTS[device][1] if device else None
+        sha_file = os.path.join(folder, "main-commit.txt")
+        sha = open(sha_file).read().strip() if os.path.exists(sha_file) else ""
+        rows = []
+        for section in sorted(os.listdir(folder)):
+            sdir = os.path.join(folder, section)
+            if not os.path.isdir(sdir):
+                continue
+            for f in sorted(os.listdir(sdir)):
+                if not f.endswith(".png"):
+                    continue
+                try:
+                    w, h = Image.open(os.path.join(sdir, f)).size
+                    px = f"{w} x {h}" + ("" if not want or (w, h) == want else f" (expected {want[0]} x {want[1]})")
+                except Exception:
+                    px = "unreadable"
+                rows.append(f"| {slot}/{section}/{f} | {slot} | {section} | {f[:-4]} | {px} |")
+        missing = []
+        tsv = os.path.join(folder, "not-taken.tsv")
+        if os.path.exists(tsv):
+            for line in open(tsv).read().splitlines():
+                parts = line.split("\t")
+                if len(parts) == 3:
+                    missing.append(f"| {slot} | {parts[0]} | {parts[1]} | {parts[2].replace('|', '/')} |")
+        lines += [f"## {slot}", "",
+                  f"{len(rows)} pictures, {len(missing)} not taken. `main` commit: {sha or 'unknown'}.", ""]
+        if rows:
+            lines += ["| File | Device | Section | Screen | Pixels |", "|---|---|---|---|---|", *rows, ""]
+        if missing:
+            lines += ["Not taken:", "", "| Device | Section | Screen | Why |", "|---|---|---|---|", *missing, ""]
+    open(os.path.join(root, "INDEX.md"), "w").write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 def png_colour_type(path):
     with open(path, "rb") as f:
         head = f.read(26)
@@ -63,6 +194,7 @@ def main(raw, out):
         shutil.rmtree(os.path.join(out, sub), ignore_errors=True)
     os.makedirs(out, exist_ok=True)
     shas, pictures, notes, failed = {}, [], {}, False
+    lib_records = []
     for folder, _, files in sorted(os.walk(raw)):
         if "manifest.json" not in files:
             continue
@@ -75,6 +207,13 @@ def main(raw, out):
                 notes[(device, name)] = open(path, errors="replace").read().strip()
             else:
                 pictures.append((device, name, path))
+        lib_records.extend(library_attachments(folder))
+
+    # The library first, on its own: nothing in it changes the store set's result below.
+    try:
+        library(lib_records, shas, out)
+    except Exception as e:
+        print(f"The library could not be filed: {e!r}", file=sys.stderr)
 
     rows = []
     for device, name, path in sorted(pictures):

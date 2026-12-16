@@ -47,3 +47,16 @@ On iPad use the same screens; Home with the list beside the open card shows the 
 5. Remove any alpha channel: `sips -s format jpeg file.png --out file.jpg` (JPEG has none), or re-save the PNG without alpha.
 6. No device frames or text overlays are needed; if the owner adds captions, they are his own words.
 7. Nothing in a screenshot may show the test traces, test switches or draft placeholder lines ("This test build does not send messages yet.").
+
+## The library: many more plain screens, for previews and later work
+
+The workflow `store-screenshots.yml` also takes a library of plain screens on each device: the iPhone 17 Pro, the iPad Pro 13-inch and the iPhone Duo folded (its outer display, 1398 x 2034). The test is `testStoreScreenshotsLibrary` in `Submission/screenshot-driver/StoreScreenshots.swift`. It covers Home with each card open, Latest, Experiments, Search, Settings, every experiment in a few states, the gallery and the viewer on chosen works, and every essay at its top, with Contents open and at several chapters.
+
+- The pictures are in `Submission/screenshots/library/<device>/<section>/NN-name.png`. The devices are `iphone-dynamic-island-medium`, `ipad-13-inch` and `iphone-duo-outer`.
+- `Submission/screenshots/library/INDEX.md` lists every picture with its device, section, screen and pixel size. It also lists each screen the test could not reach, with the reason.
+- A screen that is not taken never stops the others from being committed. The checks on `plain/` and `sources/` stay as strict as before.
+- The library is not the App Store set. Any of its screens can go into a composed screenshot later.
+
+To add a screen, add one call to the test: `libShot("<section>", "NN-name")` after the steps that reach the screen, and `libSkip("<section>", "NN-name", "<reason>")` on the path where it cannot be reached. Section and name use lower-case letters, digits and hyphens, and NN is two digits. For a new essay, add one `EssayPlan` to `essayPlans`. Then push any commit to `submission/kit` whose message does not contain `[skip ci]`.
+
+The test stops taking screens after 55 minutes on a device and lists the rest as not taken, so the job stays inside its time limit.

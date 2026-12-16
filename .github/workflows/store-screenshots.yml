@@ -5,14 +5,20 @@
 #
 #   git commit --allow-empty -m "Retake the store screenshots" && git push origin submission/kit
 #
-#   shoot:  two macOS jobs, one after the other (max-parallel 1, so a test round elsewhere keeps the other Macs). The
-#           iPhone job takes the iPhone 17 Pro set; the iPad job takes the iPad Pro 13-inch (M5) set. Each set is the eight
-#           plain screens (testStoreScreenshots) and the editorial sources (testStoreScreenshotsEditorial) from which the
-#           captioned App Store set is composed off the runner. Each builds main in Release (no test switch exists in
-#           a Release build), sets the status bar to 9:41, full battery and full signal, and runs only the driver.
-#   finish: one Linux job. It removes any alpha channel, checks every file (pixel size, PNG, no alpha, size, no hidden
-#           test label), writes Submission/screenshots/CHECK.md, uploads the set as the artifact store-screenshots and
-#           commits it to submission/kit when every check passes: Submission/screenshots/plain and /sources.
+#   shoot:  three macOS jobs, one after the other (max-parallel 1, so a test round elsewhere keeps the other Macs). The
+#           iPhone job takes the iPhone 17 Pro set; the iPad job takes the iPad Pro 13-inch (M5) set; the Duo job takes
+#           the iPhone Duo folded (its outer display, 1398 x 2034). Each set is the eight plain screens
+#           (testStoreScreenshots) and the editorial sources (testStoreScreenshotsEditorial) from which the captioned
+#           App Store set is composed off the runner, then the library (testStoreScreenshotsLibrary): many more plain
+#           screens of every part of the app, kept for previews and later work, in a step of its own that never fails
+#           the job. Each builds main in Release (no test switch exists in a Release build), sets the status bar to
+#           9:41, full battery and full signal, and runs only the driver. The Duo is optional: with no Duo simulator
+#           on the image its job ends quietly, and a failure there does not fail the run.
+#   finish: one Linux job. It removes any alpha channel, checks every file of the store set (pixel size, PNG, no alpha,
+#           size, no hidden test label), writes Submission/screenshots/CHECK.md, files the library under
+#           Submission/screenshots/library/<device>/<section>/ with its INDEX.md, uploads everything as the artifact
+#           store-screenshots and commits it to submission/kit: the store set (plain and sources) only when every check
+#           passes, the library always, since a screen missing from it is listed as not taken and blocks nothing.
 #
 # No secret is used. Nothing is signed. Nothing is pushed anywhere but submission/kit.
 name: Store screenshots
@@ -32,7 +38,10 @@ jobs:
   shoot:
     name: Screenshots, ${{ matrix.job }}
     runs-on: xcode-27
-    timeout-minutes: 120
+    # 150 (was 120): the library adds up to an hour to each job (the driver skips what is left after 55 minutes).
+    timeout-minutes: 150
+    # The Duo is optional: a failure there does not fail the run.
+    continue-on-error: ${{ matrix.job == 'duo' }}
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -44,6 +53,10 @@ jobs:
           - job: ipad
             devices: "ipad:iPad Pro 13-inch (M5)|iPad Air 13-inch (M4)"
             create: ipad
+          # CI's Duo (ci.yml): found by name, or created from its device type if the image has one.
+          - job: duo
+            devices: "duo:iPhone Duo"
+            create: duo
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RAW: ${{ github.workspace }}/raw
@@ -88,7 +101,18 @@ jobs:
         id: sims
         run: python3 kit/Submission/screenshot-driver/simulators.py "${{ matrix.devices }}" ${{ matrix.create }} >> "$GITHUB_OUTPUT"
 
+      - name: No simulator on this image
+        if: steps.sims.outputs.list == ''
+        run: |
+          if [ "${{ matrix.job }}" = duo ]; then
+            echo "::warning::No iPhone Duo simulator on this image: the Duo set is skipped."
+            exit 0
+          fi
+          echo "::error::No simulator for ${{ matrix.job }}"
+          exit 1
+
       - name: Build main in Release for the simulator
+        if: steps.sims.outputs.list != ''
         run: |
           set -o pipefail
           first="$(echo "${{ steps.sims.outputs.list }}" | awk '{print $1}' | cut -d: -f2)"
@@ -103,6 +127,7 @@ jobs:
           echo "The Release binary holds no test switch."
 
       - name: Take the pictures
+        if: steps.sims.outputs.list != ''
         run: |
           mkdir -p "$RAW"
           SHA="$(git -C app rev-parse HEAD)"
@@ -131,6 +156,43 @@ jobs:
             xcrun xcresulttool export attachments --path "$RAW/$slot.xcresult" --output-path "$RAW/$slot" || true
             echo "$SHA" > "$RAW/$slot/MAIN_SHA"
             ls "$RAW/$slot" | wc -l
+            xcrun simctl shutdown "$id" || true
+            echo "::endgroup::"
+          done
+
+      # The library: one run of testStoreScreenshotsLibrary, with no retry of the whole test (it skips what it cannot
+      # reach and goes on). Its own folder, <slot>-library, keeps it apart from the store set. Never fails the job.
+      - name: Take the library
+        if: steps.sims.outputs.list != ''
+        timeout-minutes: 80
+        continue-on-error: true
+        run: |
+          SHA="$(git -C app rev-parse HEAD)"
+          for pair in ${{ steps.sims.outputs.list }}; do
+            slot="${pair%%:*}"; id="${pair#*:}"
+            out="$RAW/$slot-library"
+            echo "::group::$slot library ($id)"
+            xcrun simctl boot "$id" || true
+            xcrun simctl bootstatus "$id" -b
+            xcrun simctl ui "$id" appearance light || true
+            xcrun simctl status_bar "$id" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+              --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
+            # One retry, only when the first try took almost nothing (a launch that timed out after the boot).
+            for attempt in 1 2; do
+              rm -rf "$RAW/$slot-library.xcresult" "$out"
+              TEST_RUNNER_AM_SLOT="$slot" xcodebuild test-without-building \
+                -project app/ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+                -destination "id=$id" -derivedDataPath "$DERIVED" \
+                -resultBundlePath "$RAW/$slot-library.xcresult" \
+                -only-testing:ArtificialMindsUITests/StoreScreenshots/testStoreScreenshotsLibrary \
+                || echo "::warning::$slot: the library reported a failure on attempt $attempt; what it took is kept"
+              mkdir -p "$out"
+              xcrun xcresulttool export attachments --path "$RAW/$slot-library.xcresult" --output-path "$out" || true
+              n="$(grep -o '"exportedFileName"' "$out/manifest.json" 2>/dev/null | wc -l | tr -d ' ' || true)"
+              echo "$slot library: $n attachments on attempt $attempt"
+              if [ "${n:-0}" -ge 10 ]; then break; fi
+            done
+            echo "$SHA" > "$out/MAIN_SHA"
             xcrun simctl shutdown "$id" || true
             echo "::endgroup::"
           done
@@ -179,14 +241,25 @@ jobs:
           path: Submission/screenshots
           if-no-files-found: warn
 
-      - name: Commit the set to submission/kit
-        if: steps.check.outputs.status == '0'
+      # The store set (plain, sources, CHECK.md) is committed only when every check passed. The library is committed
+      # either way: when the store set failed, its files go back to the last commit and the library goes alone.
+      - name: Commit the set and the library to submission/kit
+        if: steps.check.outcome == 'success' && steps.check.outputs.status != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A Submission/screenshots
-          if git diff --cached --quiet; then echo "No change to the set."; exit 0; fi
-          git commit -q -m "Store screenshots from main $(grep -o '[0-9a-f]\{40\}' Submission/screenshots/CHECK.md | head -1 | cut -c1-7)"
+          sha="$(grep -o '[0-9a-f]\{40\}' Submission/screenshots/CHECK.md | head -1 | cut -c1-7 || true)"
+          if [ "${{ steps.check.outputs.status }}" = "0" ]; then
+            git add -A Submission/screenshots
+            msg="Store screenshots and library from main $sha"
+          else
+            git checkout -- Submission/screenshots/plain Submission/screenshots/sources Submission/screenshots/CHECK.md 2>/dev/null || true
+            git clean -fdq Submission/screenshots/plain Submission/screenshots/sources || true
+            git add -A Submission/screenshots/library
+            msg="Screenshot library from main $sha; store set kept as it was"
+          fi
+          if git diff --cached --quiet; then echo "No change to the set or the library."; exit 0; fi
+          git commit -q -m "$msg"
           for i in 1 2 3; do
             git push origin HEAD:submission/kit && exit 0
             git pull --rebase -q origin submission/kit

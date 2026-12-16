@@ -12,6 +12,8 @@ import XCTest
 ///
 /// The order and names follow `Submission/SCREENSHOTS.md`, "Which screens, in order". `testStoreScreenshotsEditorial` takes
 /// further plain screens (21 to 36) from which the captioned App Store set is composed; none is shown without a headline.
+/// `testStoreScreenshotsLibrary` takes the library: many more plain screens on every device, kept for previews and later
+/// work (Submission/screenshots/library), run by the workflow in a step of its own.
 final class StoreScreenshots: XCTestCase {
     var app: XCUIApplication!
 
@@ -281,5 +283,800 @@ final class StoreScreenshots: XCTestCase {
         tab("Experiments").tap()
         sleep(5)
         shot("08-experiments")
+    }
+
+    // MARK: - The library: many plain screens kept for later use (Submission/screenshots/library)
+
+    /// One essay of the library: where it is in Latest, how far down from its top to step, and the Contents entries to
+    /// jump to.
+    struct EssayPlan {
+        let section: String
+        let title: String
+        let topSteps: Int
+        let smallTopSteps: Bool
+        let stops: [Stop]
+    }
+
+    /// A Contents entry to jump to (matched by part of its label), and how many screens to take further down after it.
+    struct Stop {
+        let name: String
+        let entry: String
+        let more: Int
+        var small = false
+    }
+
+    /// When the library test started. Past `libraryBudget` seconds every screen still to come is skipped with a note,
+    /// so the job ends well inside its time limit.
+    private var libraryStart = Date()
+    private let libraryBudget: TimeInterval = 55 * 60
+
+    private var overBudget: Bool { Date().timeIntervalSince(libraryStart) > libraryBudget }
+
+    private func two(_ n: Int) -> String { n < 10 ? "0\(n)" : "\(n)" }
+
+    private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    /// One library picture. The workflow's last job puts it at library/<device>/<section>/<name>.png. No hidden-label
+    /// count here (it walks the whole tree, which is slow on a long page): the Release build has no test switch, and the
+    /// build step checks the binary for it.
+    private func libShot(_ section: String, _ name: String) {
+        if overBudget {
+            libSkip(section, name, "the library's time budget ran out")
+            return
+        }
+        sleep(1)
+        let screen = XCUIScreen.main.screenshot()
+        let a = XCTAttachment(screenshot: screen)
+        a.name = "\(slot)__lib__\(section)__\(name)"
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    /// A screen that could not be reached: the index lists it as not taken, with this reason.
+    private func libSkip(_ section: String, _ name: String, _ reason: String) {
+        let t = XCTAttachment(string: reason)
+        t.name = "\(slot)__lib__\(section)__\(name)-skip"
+        t.lifetime = .keepAlways
+        add(t)
+        print("LIBRARY not taken: \(section)/\(name): \(reason)")
+    }
+
+    private func tapIf(_ e: XCUIElement, wait: TimeInterval = 6) -> Bool {
+        guard e.waitForExistence(timeout: wait), e.isHittable else { return false }
+        e.tap()
+        return true
+    }
+
+    /// The app in front again, after a crash or a tap that left it.
+    private func keepRunning() {
+        if app.state != .runningForeground {
+            app.launch()
+            _ = tab("Home").waitForExistence(timeout: 90)
+            sleep(8)
+        }
+    }
+
+    /// A tab, from wherever the app is. A tap on the tab already shown takes it back to its top.
+    private func goTab(_ name: String) -> Bool {
+        keepRunning()
+        let done = app.buttons["Done"].firstMatch
+        if done.exists && done.isHittable { done.tap(); sleep(2) }
+        backToTabs()
+        let t = tab(name)
+        guard t.waitForExistence(timeout: 10) else { return false }
+        t.tap()
+        sleep(3)
+        return true
+    }
+
+    /// A short scroll of the page, about a fifth of the screen, with no fling (the idiom of AppListsTests).
+    private func nudge(up: Bool) {
+        let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
+        let b = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.50))
+        if up {
+            a.press(forDuration: 0.05, thenDragTo: b, withVelocity: .slow, thenHoldForDuration: 0.4)
+        } else {
+            b.press(forDuration: 0.05, thenDragTo: a, withVelocity: .slow, thenHoldForDuration: 0.4)
+        }
+    }
+
+    /// The same short scroll at a given x: inside the Contents column on an iPad, or the sheet on a phone.
+    private func nudgeUp(atX x: CGFloat) {
+        let w = app.windows.firstMatch.frame
+        let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+        let from = origin.withOffset(CGVector(dx: x - w.minX, dy: w.height * 0.72))
+        let to = origin.withOffset(CGVector(dx: x - w.minX, dy: w.height * 0.50))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.4)
+    }
+
+    /// A tap at a point on the screen (the idiom of HuntDeviceTests).
+    private func tapAt(x: CGFloat, y: CGFloat) {
+        let w = app.windows.firstMatch.frame
+        let point = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+            .withOffset(CGVector(dx: x - w.minX, dy: y - w.minY))
+        point.tap()
+    }
+
+    /// A line of a page in a web view whose whole text is `label` (upper or lower case).
+    private func webText(_ label: String) -> XCUIElement {
+        app.webViews.staticTexts.matching(NSPredicate(format: "label ==[c] %@", label)).firstMatch
+    }
+
+    // MARK: Library: the tab screens
+
+    private func libraryHome() {
+        let s = "home"
+        guard goTab("Home") else {
+            libSkip(s, "01-top", "the Home tab was not found")
+            return
+        }
+        sleep(3)
+        libShot(s, "01-top")
+        // Each card opened in turn. Card 2's "Also in this project" holds the law essay.
+        let cards: [(Int, String, String)] = [
+            (1, "Still Point Gallery", "02-card-1-gallery"),
+            (2, "Can Artificial Minds Feel", "03-card-2-feel"),
+            (3, "Who Learns Faster", "05-card-3-toddler"),
+            (4, "A Likely Story", "06-card-4-likely-story"),
+            (5, "A Talking Machine", "07-card-5-talking-machine"),
+            (6, "Who Killed Aldous Finch", "08-card-6-finch"),
+            (7, "Canon", "09-card-7-canon"),
+            (8, "Your Order Is on the Truck", "10-card-8-truck"),
+            (9, "Folding a Protein", "11-card-9-folding"),
+            (10, "Same Camera", "12-card-10-lora"),
+        ]
+        for (n, title, name) in cards {
+            if overBudget {
+                libSkip(s, name, "the library's time budget ran out")
+                continue
+            }
+            guard openHomeCard(n, title) else {
+                libSkip(s, name, "card \(n) could not be opened on Home")
+                continue
+            }
+            libShot(s, name)
+            if n == 2 {
+                let law = button(containing: "Artificial Minds and the Law")
+                if bringIntoView(law) {
+                    sleep(2)
+                    libShot(s, "04-card-2-also-law")
+                } else {
+                    libSkip(s, "04-card-2-also-law", "the law essay was not found under card 2")
+                }
+            }
+        }
+    }
+
+    /// Opens Home's card `n`: a band on a phone (none for the card already open), a column on a wide iPad.
+    private func openHomeCard(_ n: Int, _ title: String) -> Bool {
+        let band = any("band-\(n)")
+        if band.waitForExistence(timeout: 3) {
+            guard bringIntoView(band) else { return false }
+            band.tap()
+            sleep(4)
+            return true
+        }
+        // Bands on screen, but none for this card: it is the open one.
+        if any("band-1").exists || any("band-2").exists || any("band-3").exists { return true }
+        let column = button(containing: title)
+        guard column.waitForExistence(timeout: 3), column.isHittable else { return false }
+        column.tap()
+        sleep(4)
+        return true
+    }
+
+    /// A list tab at its top and two steps down.
+    private func libraryList(_ tabName: String, _ s: String) {
+        guard goTab(tabName) else {
+            libSkip(s, "01-top", "the \(tabName) tab was not found")
+            return
+        }
+        sleep(2)
+        libShot(s, "01-top")
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        libShot(s, "02-scroll-1")
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        libShot(s, "03-scroll-2")
+    }
+
+    private func librarySearch() {
+        let s = "search"
+        guard goTab("Home"), tapIf(app.buttons["Search"].firstMatch, wait: 10) else {
+            for n in ["01-empty", "02-toddler", "03-toddler-more", "04-thermostat"] { libSkip(s, n, "Search did not open") }
+            return
+        }
+        let field = app.textFields["search-field"]
+        guard field.waitForExistence(timeout: 10) else {
+            for n in ["01-empty", "02-toddler", "03-toddler-more", "04-thermostat"] { libSkip(s, n, "no search field") }
+            backToTabs()
+            return
+        }
+        // An earlier query stays in the field while the app runs: Clear empties it.
+        let clear = app.buttons["Clear"].firstMatch
+        if clear.exists && clear.isHittable { clear.tap(); sleep(1) }
+        sleep(2)
+        libShot(s, "01-empty")
+        if searchFor("toddler", field) {
+            libShot(s, "02-toddler")
+            app.swipeUp(velocity: .slow)
+            sleep(3)
+            libShot(s, "03-toddler-more")
+        } else {
+            libSkip(s, "02-toddler", "the search field could not be used")
+            libSkip(s, "03-toddler-more", "the search field could not be used")
+        }
+        if searchFor("thermostat", field) {
+            libShot(s, "04-thermostat")
+        } else {
+            libSkip(s, "04-thermostat", "the search field could not be used")
+        }
+        backToTabs()
+    }
+
+    /// Types a word and Return in the search field (Return runs the full search and puts the keyboard away).
+    private func searchFor(_ word: String, _ field: XCUIElement) -> Bool {
+        let clear = app.buttons["Clear"].firstMatch
+        if clear.exists && clear.isHittable { clear.tap(); sleep(1) }
+        guard field.exists && field.isHittable else { return false }
+        field.tap()
+        field.typeText(word + "\n")
+        sleep(3)
+        let tip = app.buttons["Continue"].firstMatch
+        if tip.exists && tip.isHittable { tip.tap(); sleep(1) }
+        return true
+    }
+
+    private func librarySettings() {
+        let s = "settings"
+        guard goTab("Home"), tapIf(app.buttons["Settings"].firstMatch, wait: 10) else {
+            libSkip(s, "01-offline", "Settings did not open")
+            libSkip(s, "02-scroll-1", "Settings did not open")
+            return
+        }
+        sleep(4)
+        libShot(s, "01-offline")
+        app.swipeUp(velocity: .slow)
+        sleep(2)
+        libShot(s, "02-scroll-1")
+        backToTabs()
+    }
+
+    // MARK: Library: the experiments
+
+    /// Opens an experiment from the Experiments tab and waits for its page.
+    private func openExperiment(_ title: String) -> Bool {
+        guard goTab("Experiments") else { return false }
+        let row = button(containing: title)
+        guard bringIntoView(row) else { return false }
+        row.tap()
+        sleep(12)
+        return true
+    }
+
+    /// The placement's answer under the column ("From the crow up. The fish is out."), or "" when none shows.
+    private func lineAnswer() -> String {
+        let t = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", " up. The ")).firstMatch
+        return t.exists ? t.label : ""
+    }
+
+    /// Where the Light Begins: untouched, the line placed between the crow and the fish (the designers' "From the crow
+    /// up. The fish is out."), the marker placed, the answers. A tap on the column places the line at the nearest gap
+    /// (the page's own tap rule); a tap in the column's right-hand lane places the marker.
+    private func libraryLight() {
+        let s = "exp-where-the-light-begins"
+        guard openExperiment("Where the Light Begins") else {
+            libSkip(s, "01-top", "the experiment did not open")
+            return
+        }
+        libShot(s, "01-top")
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        let crow = webText("Crow"), fish = webText("Fish"), bee = webText("Bee")
+        let win = app.windows.firstMatch.frame
+        if crow.waitForExistence(timeout: 6) && bee.exists {
+            for _ in 0..<4 {
+                if bee.frame.maxY > win.maxY - 90 {
+                    nudge(up: true)
+                    sleep(2)
+                } else if crow.frame.minY < win.minY + 130 {
+                    nudge(up: false)
+                    sleep(2)
+                } else {
+                    break
+                }
+            }
+        }
+        libShot(s, "02-column-untouched")
+        guard crow.exists && fish.exists && bee.exists && crow.frame.height > 0 && fish.frame.height > 0 else {
+            for n in ["03-line-placed", "04-marker-placed", "05-answers", "06-history"] { libSkip(s, n, "the column's names were not found") }
+            backToTabs()
+            return
+        }
+        let step = fish.frame.midY - crow.frame.midY
+        var y = (crow.frame.midY + fish.frame.midY) / 2
+        var said = ""
+        for _ in 0..<3 {
+            tapAt(x: crow.frame.midX, y: y)
+            sleep(2)
+            said = lineAnswer()
+            if said.contains("From the crow up") { break }
+            if said.contains("From the fish up") || said.contains("From the bee up") {
+                y -= step * 0.25
+            } else if said.contains("From the dog up") || said.contains("From the infant up") {
+                y += step * 0.25
+            } else {
+                break
+            }
+        }
+        if said.isEmpty {
+            libSkip(s, "03-line-placed", "no answer showed after a tap on the column")
+        } else {
+            libShot(s, "03-line-placed")
+            print("LIBRARY the line landed at: \(said)")
+        }
+        // The marker: its slider, else its chip, gives the lane's x; it goes between the fish and the bee.
+        let slider = app.webViews.sliders.matching(NSPredicate(format: "label CONTAINS %@", "marker for artificial minds")).firstMatch
+        let chip = webText("Artificial minds")
+        let lane: XCUIElement = slider.exists ? slider : chip
+        if lane.exists && lane.frame.width > 0 {
+            tapAt(x: lane.frame.midX, y: (fish.frame.midY + bee.frame.midY) / 2)
+            sleep(3)
+            libShot(s, "04-marker-placed")
+        } else {
+            libSkip(s, "04-marker-placed", "the marker was not found")
+        }
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        libShot(s, "05-answers")
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        libShot(s, "06-history")
+        backToTabs()
+    }
+
+    /// Human or Machine?: before an answer, after two choices, after Reveal.
+    private func libraryHumanOrMachine() {
+        let s = "exp-human-or-machine"
+        guard openExperiment("Human or Machine?") else {
+            libSkip(s, "01-top", "the experiment did not open")
+            return
+        }
+        libShot(s, "01-top")
+        let human = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Human"))
+        let machine = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Machine"))
+        var first = -1
+        for _ in 0..<3 where first < 0 {
+            let count = min(human.count, 10)
+            for i in 0..<count where first < 0 {
+                let b = human.element(boundBy: i)
+                if b.exists && b.isHittable { first = i }
+            }
+            if first < 0 {
+                app.swipeUp(velocity: .slow)
+                sleep(2)
+            }
+        }
+        libShot(s, "02-before-an-answer")
+        if first >= 0 {
+            human.element(boundBy: first).tap()
+            sleep(1)
+            let count = min(machine.count, 10)
+            if first + 1 < count {
+                let m = machine.element(boundBy: first + 1)
+                if m.exists && m.isHittable { m.tap(); sleep(1) }
+            }
+            libShot(s, "03-chosen")
+        } else {
+            libSkip(s, "03-chosen", "no Human button could be tapped")
+        }
+        let reveal = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Reveal")).firstMatch
+        if reveal.exists && reveal.isHittable {
+            reveal.tap()
+            sleep(5)   // the page scrolls to its closing part 1.2 s after the reveal
+            libShot(s, "04-revealed")
+            app.swipeDown(velocity: .slow)
+            sleep(3)
+            libShot(s, "05-revealed-cards")
+        } else {
+            libSkip(s, "04-revealed", "the Reveal button was not found")
+            libSkip(s, "05-revealed-cards", "the Reveal button was not found")
+        }
+        backToTabs()
+    }
+
+    /// The Grammar Trap: the four sentences, one subject lifted, all four lifted, the summary.
+    private func libraryGrammarTrap() {
+        let s = "exp-the-grammar-trap"
+        guard openExperiment("The Grammar Trap") else {
+            libSkip(s, "01-top", "the experiment did not open")
+            return
+        }
+        libShot(s, "01-top")
+        let lift = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Lift the subject"))
+        for _ in 0..<4 where !(lift.firstMatch.exists && lift.firstMatch.isHittable) {
+            app.swipeUp(velocity: .slow)
+            sleep(2)
+        }
+        libShot(s, "02-before")
+        guard lift.firstMatch.exists && lift.firstMatch.isHittable else {
+            for n in ["03-one-lifted", "04-all-lifted", "05-summary"] { libSkip(s, n, "the red word was not found") }
+            backToTabs()
+            return
+        }
+        lift.firstMatch.tap()
+        sleep(3)
+        libShot(s, "03-one-lifted")
+        for _ in 0..<3 {
+            let b = lift.firstMatch
+            if b.exists && b.isHittable { b.tap(); sleep(2) }
+        }
+        sleep(2)
+        libShot(s, "04-all-lifted")
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        libShot(s, "05-summary")
+        backToTabs()
+    }
+
+    /// An experiment taken as it opens and two steps down.
+    private func libraryPlainExperiment(_ s: String, _ title: String) {
+        guard openExperiment(title) else {
+            libSkip(s, "01-top", "the experiment did not open")
+            return
+        }
+        libShot(s, "01-top")
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        libShot(s, "02-scroll-1")
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        libShot(s, "03-scroll-2")
+        backToTabs()
+    }
+
+    // MARK: Library: the gallery and the viewer
+
+    private func libraryGallery() {
+        let s = "gallery"
+        guard goTab("Gallery") else {
+            libSkip(s, "01-top-today", "the Gallery tab was not found")
+            return
+        }
+        _ = tapIf(tab("Gallery"))   // a second tap takes the list back to its top
+        sleep(5)
+        libShot(s, "01-top-today")
+        for k in 1...6 {
+            app.swipeUp(velocity: .slow)
+            sleep(3)
+            libShot(s, "\(two(k + 1))-collection-\(k)")
+        }
+        // The viewer on today's picture.
+        _ = tapIf(tab("Gallery"))
+        sleep(3)
+        if tapIf(app.buttons["gallery-today"].firstMatch, wait: 10) {
+            sleep(6)
+            libShot(s, "08-viewer-today")
+        } else {
+            libSkip(s, "08-viewer-today", "today's picture was not found")
+        }
+        backToTabs()
+    }
+
+    /// The viewer's title line holds the picture's name in curly quotes.
+    private func viewerTitle() -> String {
+        let t = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "\u{201C}")).firstMatch
+        guard t.exists else { return "" }
+        return t.label.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}"))
+    }
+
+    /// The viewer on chosen works: it opens on the collection's first picture and steps forward with its arrow
+    /// ("Picture n"), taking each chosen work as its title comes up, and the note of one work.
+    private func libraryViewer() {
+        let s = "gallery"
+        let works: [(String, String)] = [
+            ("Eight Hundred Years on One Stone", "10-viewer-eight-hundred-years-on-one-stone"),
+            ("Held Up to the Window", "11-viewer-held-up-to-the-window"),
+            ("A City of Spruce", "12-viewer-a-city-of-spruce"),
+            ("Someone Was Called Away", "13-viewer-someone-was-called-away-scissors"),
+            ("What the Knot Was Holding", "14-viewer-what-the-knot-was-holding"),
+            ("What the Mirror Sees When You Leave", "15-viewer-what-the-mirror-sees-when-you-leave"),
+            ("Where the Night Wears Thin", "16-viewer-where-the-night-wears-thin"),
+            ("The Egret, Listening", "17-viewer-the-egret-listening"),
+        ]
+        let infoName = "18-viewer-info-what-the-knot-was-holding"
+        var left: [String: String] = [:]
+        for (title, name) in works { left[title] = name }
+        guard goTab("Gallery") else {
+            for (_, name) in works { libSkip(s, name, "the Gallery tab was not found") }
+            libSkip(s, infoName, "the Gallery tab was not found")
+            return
+        }
+        _ = tapIf(tab("Gallery"))
+        sleep(4)
+        let first = app.buttons[works[0].0].firstMatch
+        guard bringIntoView(first) else {
+            for (_, name) in works { libSkip(s, name, "the collection's first picture was not found") }
+            libSkip(s, infoName, "the collection's first picture was not found")
+            backToTabs()
+            return
+        }
+        first.tap()
+        sleep(6)
+        var infoTaken = false
+        var lastNext = 0
+        var misses = 0
+        for _ in 0..<110 {
+            if left.isEmpty || overBudget { break }
+            let title = viewerTitle()
+            if let name = left[title] {
+                sleep(3)   // the full picture arrives from the site
+                libShot(s, name)
+                left[title] = nil
+                if title == "What the Knot Was Holding" {
+                    let about = any("viewer-about")
+                    if about.exists && about.isHittable {
+                        about.tap()
+                        sleep(2)
+                        libShot(s, infoName)
+                        infoTaken = true
+                        if about.exists && about.isHittable { about.tap(); sleep(1) }
+                    }
+                }
+            }
+            // The forward arrow is the "Picture n" button with the highest number, above the last one used.
+            let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Picture "))
+            var next: XCUIElement? = nil
+            var best = lastNext
+            let count = min(arrows.count, 4)
+            for k in 0..<count {
+                let b = arrows.element(boundBy: k)
+                if let n = Int(b.label.dropFirst(8)), n > best {
+                    best = n
+                    next = b
+                }
+            }
+            if let go = next, go.isHittable {
+                misses = 0
+                lastNext = best
+                go.tap()
+            } else {
+                // No forward arrow: the note may stand in its place, or this is the last picture. A swipe tries again.
+                misses += 1
+                if misses > 2 { break }
+                app.swipeLeft()
+            }
+            usleep(800_000)
+        }
+        for (_, name) in left { libSkip(s, name, "not reached in the viewer") }
+        if !infoTaken { libSkip(s, infoName, "the note of the work was not opened") }
+        backToTabs()
+    }
+
+    // MARK: Library: the essays
+
+    /// Opens an essay from Latest by part of its title and waits for the page under its cover.
+    private func openEssay(_ title: String) -> Bool {
+        guard goTab("Latest") else { return false }
+        let row = button(containing: title)
+        guard bringIntoView(row) else { return false }
+        row.tap()
+        sleep(15)
+        return true
+    }
+
+    /// Opens Contents: the sheet on a phone, the column on an iPad. The bars come back first if a scroll hid them.
+    private func openContents() -> Bool {
+        let contents = app.buttons["Contents"].firstMatch
+        if !(contents.exists && contents.isHittable) {
+            // A scroll down the page hides the bars; a short pull back up brings them again (ReaderFixTests).
+            app.swipeDown(velocity: .slow)
+            sleep(2)
+        }
+        guard contents.waitForExistence(timeout: 6), contents.isHittable else { return false }
+        contents.tap()
+        sleep(2)
+        return true
+    }
+
+    /// Closes the Contents sheet or column, if one is open.
+    private func closeContents() {
+        let close = app.buttons["Close"].firstMatch
+        if close.exists && close.isHittable {
+            close.tap()
+            sleep(2)
+        }
+    }
+
+    /// Jumps to a chapter through Contents and closes Contents again, so the page has the whole width.
+    private func libJump(_ entryText: String) -> Bool {
+        let entry = button(containing: entryText)
+        if !entry.exists {
+            guard openContents() else { return false }
+        }
+        guard entry.waitForExistence(timeout: 6) else {
+            closeContents()
+            return false
+        }
+        if !entry.isHittable {
+            // The iPhone's sheet opens at half height: a swipe on its heading raises it to full height.
+            let head = app.staticTexts["Contents"].firstMatch
+            if head.exists && head.isHittable {
+                head.swipeUp()
+                sleep(2)
+            }
+        }
+        for _ in 0..<5 where !entry.isHittable {
+            nudgeUp(atX: entry.frame.midX)
+            sleep(1)
+        }
+        guard entry.isHittable else {
+            closeContents()
+            return false
+        }
+        entry.tap()
+        sleep(6)
+        closeContents()
+        sleep(1)
+        return true
+    }
+
+    private func libraryEssay(_ e: EssayPlan) {
+        let s = e.section
+        if overBudget {
+            libSkip(s, "01-top", "the library's time budget ran out")
+            return
+        }
+        guard openEssay(e.title) else {
+            libSkip(s, "01-top", "the essay was not found in Latest")
+            return
+        }
+        // The iPad's Contents column stands open when a reader opens: closed first, so the top has the whole width.
+        closeContents()
+        libShot(s, "01-top")
+        if openContents() {
+            libShot(s, "02-contents")
+            closeContents()
+        } else {
+            libSkip(s, "02-contents", "no Contents button")
+        }
+        for k in 0..<e.topSteps {
+            if e.smallTopSteps {
+                nudge(up: true)
+            } else {
+                app.swipeUp(velocity: .slow)
+            }
+            sleep(3)
+            libShot(s, "\(two(3 + k))-top-scroll-\(k + 1)")
+        }
+        for (i, stop) in e.stops.enumerated() {
+            let base = 10 + i * 5
+            let name = "\(two(base))-\(stop.name)"
+            if overBudget {
+                libSkip(s, name, "the library's time budget ran out")
+                continue
+            }
+            guard libJump(stop.entry) else {
+                libSkip(s, name, "Contents had no entry to tap holding \"\(stop.entry)\"")
+                continue
+            }
+            libShot(s, name)
+            for m in 0..<stop.more {
+                if stop.small {
+                    nudge(up: true)
+                } else {
+                    app.swipeUp(velocity: .slow)
+                }
+                sleep(3)
+                libShot(s, "\(two(base + 1 + m))-\(stop.name)-scroll-\(m + 1)")
+            }
+        }
+        backToTabs()
+    }
+
+    /// Every essay in the app, most wanted first (the budget skips from the end).
+    private var essayPlans: [EssayPlan] {
+        [
+            EssayPlan(section: "essay-who-killed-aldous-finch", title: "Who Killed Aldous Finch", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "cast", entry: "The people in this story", more: 2),
+                Stop(name: "chapter-1", entry: "A clockmaker is dead", more: 1),
+                Stop(name: "chapter-3", entry: "read the room", more: 1),
+                Stop(name: "chapter-5", entry: "The last witness", more: 1),
+                Stop(name: "ending", entry: "acted out in a country house", more: 1),
+            ]),
+            EssayPlan(section: "essay-who-learns-faster", title: "Who Learns Faster", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "chapter-1", entry: "brain comes ready", more: 2),
+                Stop(name: "chapter-2", entry: "45 million words", more: 3),
+                Stop(name: "chapter-3", entry: "Four Harry Potter", more: 4),
+                Stop(name: "chapter-4", entry: "still there on Friday", more: 2),
+                Stop(name: "chapter-5", entry: "Four abilities", more: 1),
+            ]),
+            EssayPlan(section: "essay-artificial-minds-and-the-law", title: "Artificial Minds and the Law", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "legal-person", entry: "Legal person", more: 1),
+                Stop(name: "united-states", entry: "In the United States", more: 1),
+                Stop(name: "the-arguments", entry: "The arguments", more: 1),
+                Stop(name: "what-comes-next", entry: "What comes next", more: 1),
+                Stop(name: "sources", entry: "B. Sources", more: 2),
+            ]),
+            EssayPlan(section: "essay-folding-a-protein-folding-a-shirt", title: "Folding a Protein", topSteps: 6, smallTopSteps: true, stops: [
+                Stop(name: "the-dozen-networks", entry: "The dozen networks", more: 2, small: true),
+                Stop(name: "protein", entry: "Predict how a protein folds", more: 1),
+                Stop(name: "shirt", entry: "Fold a shirt", more: 1),
+                Stop(name: "why-protein-first", entry: "Why protein folding was solved", more: 1),
+            ]),
+            EssayPlan(section: "essay-same-camera-new-lens", title: "Same Camera", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "how-lora-works", entry: "How LoRA works", more: 1),
+                Stop(name: "three-adapters", entry: "Three adapters trained", more: 4, small: true),
+                Stop(name: "using-lora", entry: "Using LoRA", more: 1),
+                Stop(name: "inside-a-transformer", entry: "Where the strips sit", more: 1),
+            ]),
+            EssayPlan(section: "essay-can-artificial-minds-feel", title: "Can Artificial Minds Feel", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "chapter-1", entry: "First, the artificial mind", more: 1),
+                Stop(name: "chapter-2", entry: "Now, humans", more: 1),
+                Stop(name: "chapter-3", entry: "try to survive", more: 1),
+                Stop(name: "chapter-4", entry: "points back at humans", more: 1),
+            ]),
+            EssayPlan(section: "essay-a-likely-story", title: "A Likely Story", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "detectors", entry: "AI detectors", more: 1),
+                Stop(name: "watermarks", entry: "Watermarks", more: 1),
+                Stop(name: "editing-history", entry: "Editing history", more: 1),
+                Stop(name: "humanizers", entry: "Humanizers", more: 1),
+                Stop(name: "timeline", entry: "C. Timeline", more: 0),
+            ]),
+            EssayPlan(section: "essay-your-order-is-on-the-truck", title: "Your Order Is on the Truck", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "context-window", entry: "Context window", more: 1),
+                Stop(name: "semantic-layer", entry: "Semantic layer", more: 1),
+                Stop(name: "rag", entry: "RAG: search documents", more: 1),
+                Stop(name: "agents-and-mcp", entry: "Agents and MCP", more: 1),
+                Stop(name: "final-reply", entry: "The final reply", more: 1),
+            ]),
+            EssayPlan(section: "essay-a-talking-machine-of-your-own", title: "A Talking Machine", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "chapter-1", entry: "Is it a brain", more: 1),
+                Stop(name: "chapter-2", entry: "How does it learn", more: 1),
+                Stop(name: "chapter-4", entry: "How do you run one", more: 1),
+                Stop(name: "chapter-5", entry: "What else can this trick", more: 1),
+            ]),
+            EssayPlan(section: "essay-how-attention-works", title: "How Attention Works", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "big-picture", entry: "The big picture", more: 2),
+                Stop(name: "inside-each-layer", entry: "Inside each layer", more: 2),
+                Stop(name: "putting-it-together", entry: "Putting it together", more: 1),
+            ]),
+            EssayPlan(section: "essay-the-ai-future-canon", title: "Canon", topSteps: 2, smallTopSteps: false, stops: [
+                Stop(name: "top-shelf", entry: "The Top Shelf", more: 2),
+                Stop(name: "next-50", entry: "The Next 50", more: 2),
+                Stop(name: "advice-from-the-elders", entry: "Advice From the Elders", more: 1),
+            ]),
+        ]
+    }
+
+    // MARK: - The library test
+
+    /// The library (Submission/screenshots/library): many plain screens on every device, for previews and later work,
+    /// never for the App Store listing as they are. Run by the workflow in a step of its own after the two tests above.
+    /// Each screen that cannot be reached is skipped with a note and the test goes on; nothing here asserts.
+    func testStoreScreenshotsLibrary() {
+        libraryStart = Date()
+        app.launch()
+        guard tab("Home").waitForExistence(timeout: 90) else {
+            libSkip("home", "01-top", "the tab bar did not appear after launch")
+            return
+        }
+        sleep(10)   // Home's pictures arrive from the site
+        libraryHome()
+        libraryList("Latest", "latest")
+        librarySearch()
+        librarySettings()
+        libraryList("Experiments", "experiments")
+        libraryLight()
+        libraryHumanOrMachine()
+        libraryGrammarTrap()
+        libraryPlainExperiment("exp-the-stitched-movie", "The Stitched Movie")
+        libraryPlainExperiment("exp-the-mirror-search", "The Mirror Search")
+        libraryGallery()
+        libraryViewer()
+        for e in essayPlans { libraryEssay(e) }
+        backToTabs()
+        print("LIBRARY done in \(Int(Date().timeIntervalSince(libraryStart))) s")
     }
 }
