@@ -158,11 +158,9 @@ struct ExperimentScreen: View {
                             // Never hidden, not even nearly: WebKit may not draw a view it thinks cannot be seen, and
                             // the experiment then stayed white after it loaded (run 48909812020, iPad, 8 s; testers
                             // A14, B-23, C-02). The page is white until its text comes; the spinner shows over it.
-                        if !coverGone {
-                            if case .failed = machine.state {} else {
-                                ExperimentCover(piece: piece, spinner: spinnerDue || machine.state == .slow)
-                                    .transition(.opacity)
-                            }
+                        if !coverGone && !failedNow {
+                            ExperimentCover(piece: piece, spinner: spinnerDue || machine.state == .slow)
+                                .transition(.opacity)
                         }
                         switch machine.state {
                         case .slow: if coverGone { ProgressView().progressViewStyle(.circular).tint(Theme.ink) }
@@ -236,6 +234,8 @@ struct ExperimentScreen: View {
             .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes (hunt app-review-3)
         }
     }
+
+    private var failedNow: Bool { if case .failed = machine.state { return true }; return false }
 
     private func liftCover() {
         guard !coverGone else { return }

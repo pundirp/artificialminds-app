@@ -1,0 +1,206 @@
+import XCTest
+import UIKit
+
+/// Step 7, the shell fixer (branch fix/step7-shell): proofs for the tester firstrun's rows S7-firstrun-01, -02, -04, -05
+/// and -06, as the owner meets them: animations on, no `-uiTesting` (only `-uiTestingTrace`, which adds hidden trace
+/// labels and writes the trace with the clock to the app's Library/Caches/am-trace.txt). Each transition is marked
+/// (S7SBase.mark), so the workflow cuts the simulator's screen video into frames around it and counts blank frames.
+/// Each row runs as shipped now, then with `-uiTestingOld <row>`, the code before the fix, for comparison.
+/// Every measure is also printed as one `S7SHELL|` line.
+final class Step7ShellFixTests: S7SBase {
+
+    static let owner = ["-uiTestingTrace", "-introDismissed", "YES"]
+
+    var device: String { UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone" }
+
+    func log(_ text: String) {
+        print("S7SHELL|\(device)|\(testTag)|\(text)")
+        say(text)
+    }
+
+    func launch(_ extra: [String] = [], forget: Bool = true) {
+        app.terminate()
+        app = XCUIApplication()
+        app.launchArguments = Self.owner + (forget ? ["-uiTestingForgetPlace"] : []) + extra
+        app.launch()
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 90), "the tabs are up")
+        sleep(3)
+    }
+
+    /// The words of the page in the reader or experiment (its web view), top to bottom, that are on the screen.
+    func pageWords() -> [String] {
+        let s = screenSize()
+        guard let root = try? app.webViews.firstMatch.snapshot() else { return [] }
+        var out: [(CGFloat, String)] = []
+        func walk(_ n: XCUIElementSnapshot) {
+            if n.elementType == .staticText, n.label.count > 24, n.frame.minY > 60, n.frame.maxY < s.height, n.frame.height > 4 {
+                out.append((n.frame.minY, String(n.label.prefix(50))))
+            }
+            for c in n.children { walk(c) }
+        }
+        walk(root)
+        return out.sorted { $0.0 < $1.0 }.map(\.1)
+    }
+
+    func trace(_ id: String) -> String {
+        let e = app.staticTexts[id].firstMatch
+        return e.exists ? e.label : ""
+    }
+
+    // MARK: S7-firstrun-04 and -05: the place over two quits and an offline launch; a reopened essay's cover
+
+    func test1_S704PlaceOverQuits() { placeOverQuits(old: false) }
+    func test2_S704PlaceOverQuitsOld() { placeOverQuits(old: true) }
+
+    func openFeelFromExperiments(_ label: String) {
+        tab("Experiments").tap(); sleep(2)
+        let essay = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'From the essay'")).firstMatch
+        guard essay.waitForExistence(timeout: 8) else { log("\(label): no essay card"); return }
+        mark(label, 9, cap: 16)
+        essay.tap()
+        watch(label, 8.7)
+        shot(label)
+    }
+
+    func placeOverQuits(old: Bool) {
+        executionTimeAllowance = 600
+        let tag = old ? "old" : "new"
+        let oldArgs = old ? ["-uiTestingOld", "S704,S705,S701"] : []
+        launch(oldArgs)
+        openFeelFromExperiments("s704-\(tag)-open")
+        // Read down as a reader does.
+        for _ in 0..<3 { swipeUpScreen(); usleep(1_800_000) }
+        sleep(2)
+        let before = pageWords()
+        log("\(tag) before: " + before.prefix(4).joined(separator: " | "))
+        // Back to the list and in again (row 05: the cover, then the kept place).
+        readerBack("s704-\(tag)-back", 4)
+        let essay = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'From the essay'")).firstMatch
+        if essay.waitForExistence(timeout: 5) {
+            mark("s705-\(tag)-reopen", 9, cap: 16); essay.tap(); watch("s705-\(tag)-reopen", 8.7)
+        }
+        let reopened = pageWords()
+        log("\(tag) reopened: " + reopened.prefix(4).joined(separator: " | ") + " | same \(!Set(before).isDisjoint(with: reopened))")
+        log("\(tag) reopen trace: " + trace("reader-trace-tail").split(separator: "\n").filter { $0.contains("restore") || $0.contains("cover lifted") || $0.contains("page shown") }.joined(separator: " / "))
+        var results: [String] = []
+        for (i, how) in ["quit 1", "quit 2", "quit 3 offline"].enumerated() {
+            XCUIDevice.shared.press(.home)
+            sleep(3)
+            app.terminate()
+            sleep(2)
+            app = XCUIApplication()
+            app.launchArguments = Self.owner + oldArgs + (i == 2 ? ["-uiTestingOffline"] : [])
+            let label = "s704-\(tag)-launch-\(i + 1)"
+            mark(label, 30, cap: 16)
+            app.launch()
+            watch(label, 29.7)
+            shot(label)
+            let now = pageWords()
+            let same = !Set(before).isDisjoint(with: now)
+            results.append("\(how): \(same ? "kept" : "LOST")")
+            log("\(tag) after \(how): " + now.prefix(4).joined(separator: " | ") + " | same as before \(same)")
+            log("\(tag) after \(how) trace: " + trace("reader-trace").split(separator: "\n").filter { $0.contains("restore") || $0.contains("state:") }.joined(separator: " / "))
+        }
+        log("\(tag) RESULT " + results.joined(separator: ", "))
+        if !old {
+            XCTAssertFalse(results.contains { $0.contains("LOST") }, "the place is kept over two quits and an offline launch: \(results)")
+        }
+    }
+
+    // MARK: S7-firstrun-01: Back from a search result
+
+    func test3_S701SearchBack() { searchBack(old: false) }
+    func test4_S701SearchBackOld() { searchBack(old: true) }
+
+    func searchBack(old: Bool) {
+        executionTimeAllowance = 400
+        let tag = old ? "old" : "new"
+        launch(old ? ["-uiTestingOld", "S701"] : [])
+        for q in ["toddler", "Smallville experiment"] {
+            let f = app.textFields["search-field"].firstMatch
+            if !f.exists { tapIt(app.buttons["Search"].firstMatch, "Search"); sleep(2) }
+            guard f.waitForExistence(timeout: 6) else { log("no search field"); return }
+            // As the owner: the field has the keys, the word typed, the first result tapped with the keyboard up.
+            let clear = app.buttons["Clear"].firstMatch
+            if clear.exists && clear.isHittable { clear.tap(); usleep(500_000) }
+            f.tap(); usleep(600_000)
+            f.typeText(q)
+            sleep(3)
+            let rows = app.buttons.matching(identifier: "search-row").allElementsBoundByIndex
+            guard let r = rows.first else { log("no rows for \(q)"); continue }
+            let k = clean(q)
+            mark("s701-\(tag)-\(k)-open", 9, cap: 6)
+            if r.isHittable { r.tap() } else { tapAt(r.frame) }
+            watch("s701-\(tag)-\(k)-open", 8.7)
+            readerBack("s701-\(tag)-\(k)-back", 5)
+            shot("s701-\(tag)-\(k)-after-back")
+            let rowsAfter = app.buttons.matching(identifier: "search-row").count
+            let keyboard = app.keyboards.firstMatch.exists
+            log("\(tag) \(q): after Back rows \(rowsAfter), keyboard \(keyboard ? "up" : "down"), field '\((f.value as? String) ?? "")'")
+            if !old {
+                XCTAssertGreaterThan(rowsAfter, 0, "the results are there after Back")
+                XCTAssertFalse(keyboard, "no keyboard over the results after Back")
+            }
+        }
+        let done = app.buttons["Done"].firstMatch
+        if done.exists && done.isHittable { done.tap(); sleep(1) }
+    }
+
+    // MARK: S7-firstrun-02: an experiment opened from the tab and from its essay
+
+    func test5_S702Experiment() { experiment(old: false) }
+    func test6_S702ExperimentOld() { experiment(old: true) }
+
+    func experiment(old: Bool) {
+        executionTimeAllowance = 500
+        let tag = old ? "old" : "new"
+        launch(old ? ["-uiTestingOld", "S702"] : [])
+        // From the Experiments tab.
+        tab("Experiments").tap(); sleep(3)
+        let e = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '1. '")).firstMatch
+        if e.waitForExistence(timeout: 6) {
+            let tabBefore = tab("Experiments").frame
+            mark("s702-\(tag)-tab-open", 8, cap: 16)
+            e.tap()
+            usleep(900_000)
+            shot("s702-\(tag)-tab-at-1s")
+            let close = app.buttons["Close"].firstMatch
+            log("\(tag) tab open at about 1 s: Close at \(close.exists ? "\(close.frame)" : "none"), tab bar item \(tab("Experiments").exists ? "\(tab("Experiments").frame)" : "gone") (was \(tabBefore))")
+            watch("s702-\(tag)-tab-open", 6.5)
+            log("\(tag) tab open settled: Close at \(close.exists ? "\(close.frame)" : "none")")
+            log("\(tag) tab open trace: " + trace("experiment-trace-tail").split(separator: "\n").suffix(14).joined(separator: " / "))
+            readerBack("s702-\(tag)-tab-close", 4)
+        }
+        // From the essay: the essay's link to the first experiment.
+        openFeelFromExperiments("s702-\(tag)-essay")
+        let link = app.links.matching(NSPredicate(format: "label CONTAINS[c] 'Mirror Search'")).firstMatch
+        if bringIntoView(link, "experiment-link", tries: 30) {
+            mark("s702-\(tag)-essay-link-open", 8, cap: 16)
+            tapAt(link.frame)
+            watch("s702-\(tag)-essay-link-open", 7.7)
+            shot("s702-\(tag)-essay-link-opened")
+            log("\(tag) essay link trace: " + trace("experiment-trace-tail").split(separator: "\n").suffix(14).joined(separator: " / "))
+            readerBack("s702-\(tag)-essay-link-close", 4)
+        } else { log("\(tag): the link was not found") }
+        readerBack("s702-\(tag)-essay-back", 4)
+    }
+
+    // MARK: S7-firstrun-06: Privacy policy and About from Settings
+
+    func test7_S706Settings() {
+        executionTimeAllowance = 300
+        launch()
+        for (row, k) in [("Privacy policy", "privacy"), ("About", "about")] {
+            tapIt(app.buttons["Settings"].firstMatch, "Settings"); sleep(2)
+            let b = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", row)).firstMatch
+            guard b.waitForExistence(timeout: 4) else { log("no row \(row)"); continue }
+            if !b.isHittable { swipeUpScreen(); sleep(1) }
+            mark("s706-\(k)-open", 8, cap: 10)
+            tapIt(b, row)
+            watch("s706-\(k)-open", 7.7)
+            readerBack("s706-\(k)-back", 4)
+            let done = app.buttons["Done"].firstMatch
+            if done.waitForExistence(timeout: 3) && done.isHittable { done.tap(); sleep(1) }
+        }
+    }
+}

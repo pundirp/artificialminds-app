@@ -44,6 +44,7 @@ enum StallWatch {
         guard !started else { return }
         started = true
         mainThread = pthread_self()
+        _ = frames; frameCount = 0; lastPong = CACurrentMediaTimeShim.now()   // set up here, never first in the signal handler
         signal(SIGUSR2, { _ in
             StallWatch.frameCount = backtrace(StallWatch.frames, 64)
         })
