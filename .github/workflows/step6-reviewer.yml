@@ -30,11 +30,11 @@ jobs:
           - device: "iPhone 17 Pro"
             family: iPhone
             folder: iphone17pro
-            phases: phases-iphone2.txt
+            phases: phases-iphone3.txt
             device2: "iPad Pro 13-inch (M5)"
             family2: iPad
             folder2: ipadpro13
-            phases2: phases-ipad2.txt
+            phases2: phases-ipad3.txt
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6r
@@ -177,7 +177,7 @@ jobs:
           # pictures are always published within the job's 75 minutes.
           DEADLINE=$(( ${{ steps.clock.outputs.start }} + 64 * 60 ))
           FIRST_END=$DEADLINE
-          if [ -n "${{ matrix.device2 }}" ]; then FIRST_END=$(( ${{ steps.clock.outputs.start }} + 37 * 60 )); fi
+          if [ -n "${{ matrix.device2 }}" ]; then FIRST_END=$(( ${{ steps.clock.outputs.start }} + 25 * 60 )); fi
           bash .github/step6-reviewer/run-phases.sh "${{ steps.sim.outputs.id }}" "${{ steps.build.outputs.scheme }}" \
             "${{ steps.build.outputs.config }}" .github/step6-reviewer/${{ matrix.phases }} "$FIRST_END"
           if [ -n "${{ matrix.device2 }}" ]; then

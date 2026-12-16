@@ -1,0 +1,6 @@
+# Step 6 reviewer, iPad Pro 13-inch (M5), third pass. name|erase|net|setting|tests
+ipadpro13-p5-offline-first|yes|off|-|S6ROfflineFirstTests
+ipadpro13-p7-reduce-motion|no|on|reducemotion|S6RMotionTests
+ipadpro13-p6-springboard|no|on|-|S6RSpringboardTests/test5_Widget
+ipadpro13-q4-selection|no|on|-|S6RSelectionTests
+ipadpro13-q9-layout|no|on|-|S6RNotesTests/test9_Layout
