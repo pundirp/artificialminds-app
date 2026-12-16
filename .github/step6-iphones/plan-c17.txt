@@ -1,0 +1,6 @@
+cards-17|17|0|none|S6IPartC/testCHomeCards|8|
+ess1-17|17|0|none|S6IPartC/testCEssays1|9|
+ess2-17|17|0|none|S6IPartC/testCEssays2|9|
+exp-17|17|0|none|S6IPartC/testCExperiments|9|
+ess3-17|17|0|none|S6IPartC/testCEssays3|7|
+lists-17|17|0|none|S6IPartC/testCLists|6|

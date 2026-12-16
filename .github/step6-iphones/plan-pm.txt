@@ -1,0 +1,7 @@
+walk-pm|pm|1|none|S6IPartC/testOwnerWalk|10|
+f22-pm|pm|1|none|S6IPartB/testOwnerF22Bands|8|
+f13-pm|pm|0|none|S6IPartB/testF13Audits|6|
+f17-pm|pm|0|none|S6IPartB/testF17Zoom|4|
+f19-pm|pm|0|none|S6IPartB/testF19F11Experiments|6|
+gallery-pm|pm|0|none|S6IPartC/testCGallery|8|
+ax5-pm|pm|0|none|S6IPartD/testDSizes|6|UICTContentSizeCategoryAccessibilityXXXL

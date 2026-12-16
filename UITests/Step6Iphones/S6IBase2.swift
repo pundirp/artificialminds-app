@@ -187,7 +187,8 @@ class S6IBase2: S6IBase {
         sleep(2)
         for _ in 0..<2 { flickDown(3000) }
         sleep(2)
-        return settleTap(title, max: 16)
+        let big = (ProcessInfo.processInfo.environment["S6_SIZE"] ?? "").contains("Accessibility")
+        return settleTap(title, max: big ? 60 : 16)
     }
 
     override func openContents() -> Bool {

@@ -4,7 +4,8 @@
 # The simulator in use is read from DIR/sim (run-passes.sh writes it), the device key from DIR/dev.
 # Commands: net-off, net-on (the site's name and addresses blocked on the Mac and restored), pbpaste,
 # rec-start NAME, rec-stop NAME (a screen video of the simulator, its start time kept for the frame reader),
-# photos-reset (the app's Photos permission forgotten), snaps NAME S1,S2 (simctl screenshots later).
+# photos-reset (the app's Photos permission forgotten), snaps NAME S1,S2 (simctl screenshots later), kill-app,
+# date-shift SECONDS and date-restore (the Mac's clock, which the simulator follows, moved and put back).
 DIR="$1"; LOG="$2"
 mkdir -p "$DIR/cmd" "$DIR/done"
 chmod -R 777 "$DIR"
@@ -61,6 +62,21 @@ run() {
       ( prev=0; for s in ${when//,/ }; do sleep $((s-prev)); prev=$s
           xcrun simctl io "$SIM" screenshot "$d/9$(date +%H%M%S)__host__$name-${s}s.png" >/dev/null 2>&1; done ) > /dev/null 2>&1 &
       echo "snaps $name at $when";;
+    kill-app) xcrun simctl terminate "$SIM" org.artificial-minds.app 2>&1 | tail -1; echo "app ended";;
+    date-shift\ *)
+      set -- $1; secs="$2"
+      case "$secs" in *[!0-9]*|"") echo "bad seconds"; return;; esac
+      sudo systemsetup -setusingnetworktime off >/dev/null 2>&1
+      cur=$(date +%s); new=$((cur + secs))
+      sudo date -u "$(date -u -r $new +%m%d%H%M%Y.%S)" >/dev/null 2>&1
+      echo "$secs" >> /tmp/s6i.dateshift
+      echo "clock now $(date -u +%Y-%m-%dT%H:%M:%SZ)";;
+    date-restore)
+      tot=0; [ -f /tmp/s6i.dateshift ] && for v in $(cat /tmp/s6i.dateshift); do tot=$((tot + v)); done
+      cur=$(date +%s); sudo date -u "$(date -u -r $((cur - tot)) +%m%d%H%M%Y.%S)" >/dev/null 2>&1
+      rm -f /tmp/s6i.dateshift
+      sudo systemsetup -setusingnetworktime on >/dev/null 2>&1
+      echo "clock back by $tot s, now $(date -u +%Y-%m-%dT%H:%M:%SZ)";;
     *) echo "unknown command";;
   esac
 }

@@ -99,6 +99,11 @@ jobs:
         run: |
           if [ -f /tmp/hosts.s6i.bak ]; then sudo cp /tmp/hosts.s6i.bak /etc/hosts; sudo dscacheutil -flushcache; fi
           sudo pfctl -a com.apple/250.s6i -F all 2>/dev/null || true
+          if [ -f /tmp/s6i.dateshift ]; then
+            tot=0; for v in $(cat /tmp/s6i.dateshift); do tot=$((tot + v)); done
+            cur=$(date +%s); sudo date -u "$(date -u -r $((cur - tot)) +%m%d%H%M%Y.%S)"; rm -f /tmp/s6i.dateshift
+            sudo systemsetup -setusingnetworktime on || true; echo "S6I clock put back by $tot s"
+          fi
 
       - name: Read the videos
         if: always()

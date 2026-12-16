@@ -1,7 +1,4 @@
-f22-se|se|1|none|S6IPartB/testOwnerF22Bands|8|
-slow-se|se|0|none|S6IPartB/testF2Slow|6|
-off-se|se|0|none|S6IPartB/testF3Offline|6|
-share-se|se|0|none|S6IPartB/testF4F5Share|5|
-land-se|se|0|none|S6IPartB/testF14F15Landings|6|
-f1t-se|se|0|none|S6IPartB/testF1SearchTraced|4|
-ax5-se|se|0|none|S6IPartB/testLargeText|9|UICTContentSizeCategoryAccessibilityXXXL
+f22-se|se|1|none|S6IPartB/testOwnerF22Bands|10|
+walk-se|se|1|none|S6IPartC/testOwnerWalk|14|
+ax5-se|se|0|none|S6IPartB/testLargeText|14|UICTContentSizeCategoryAccessibilityXXXL
+f13-se|se|0|none|S6IPartB/testF13Audits|9|

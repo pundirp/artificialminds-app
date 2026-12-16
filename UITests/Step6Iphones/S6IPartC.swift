@@ -483,23 +483,22 @@ final class S6IPartC: S6IPartB {
         recStart("walk-\(dev)")
         ownerStep("launch", [0.5, 1.0, 2.0, 4.0], distinct: 6)
         app.launch()
-        _ = tab("Home").waitForExistence(timeout: 40)
-        sleep(4); shot("walk-home")
+        sleep(12); shot("walk-home")
+        closeIntroFast(); sleep(1); shot("walk-home-intro-closed")
         toEnd(20); shot("walk-home-bottom")
         for _ in 0..<2 { flickDown(6000); sleep(1) }
         toTop()
         shot("walk-home-top-again")
         // The first card, then two of his likely first interest.
         for (b, name) in [(2, "feel"), (6, "finch"), (3, "toddler")] {
-            let e = band(b)
-            for _ in 0..<8 where !(e.exists && e.isHittable && e.frame.minY > 120 && e.frame.maxY < screenSize().height - 150) { dragExact(from: 0.72, to: 0.42) }
-            guard e.exists else { continue }
+            guard let p = bandPoint(b) else { note("walk-no-band-\(b)", ""); continue }
             ownerStep("band-\(name)", [0.3, 0.8, 1.5])
-            e.tap(); sleep(3); shot("walk-card-\(name)")
-            let read = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Read'")).allElementsBoundByIndex.first(where: { $0.isHittable })
+            tapPoint(p.x, p.y); sleep(3); shot("walk-card-\(name)")
+            let t = nodes()
+            let read = t.all.first(where: { $0.type == .button && $0.label.hasPrefix("Read") && $0.frame.minY > 90 && $0.frame.maxY < t.screen.height - 90 })
             if let r = read {
-                ownerStep("read-\(name)", [0.3, 0.8, 1.5, 3.0], distinct: 5)
-                r.tap(); sleep(8); shot("walk-\(name)-open")
+                ownerStep("read-\(name)", [0.3, 0.8, 1.5, 3.0, 5.0, 8.0], distinct: 6)
+                tapPoint(r.frame.midX, r.frame.midY); sleep(8); shot("walk-\(name)-open")
                 for i in 1...3 { dragExact(from: 0.8, to: 0.25); sleep(1); if i == 3 { shot("walk-\(name)-three-screens") } }
                 if name == "feel" {
                     if openContents() {

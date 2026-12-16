@@ -12,11 +12,15 @@ prep() {  # boot the device for a pass: only one simulator at a time
   if [ "$CUR" != "$key" ] || [ "$setup" != "none" ]; then
     local p0; p0=$(date +%s)
     xcrun simctl shutdown all >/dev/null 2>&1 || true
-    if [ "$setup" = "erase" ] || [ "$setup" = "a11y" ]; then xcrun simctl erase "$id" || true; fi
+    if [ "$setup" = "erase" ]; then xcrun simctl erase "$id" || true; fi
     xcrun simctl boot "$id" >/dev/null 2>&1 || true
     xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 || true
     xcrun simctl spawn "$id" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
     xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+    if [ "$setup" = "invert" ]; then
+      xcrun simctl spawn "$id" defaults write com.apple.Accessibility InvertColorsEnabled -bool YES || true
+      xcrun simctl shutdown "$id" || true; xcrun simctl boot "$id" || true; xcrun simctl bootstatus "$id" -b >/dev/null 2>&1 || true
+    fi
     if [ "$setup" = "a11y" ]; then
       for k in ReduceMotionEnabled EnhancedTextLegibilityEnabled DarkenSystemColors EnhancedBackgroundContrastEnabled ButtonShapesEnabled; do
         xcrun simctl spawn "$id" defaults write com.apple.Accessibility "$k" -bool YES || true
@@ -37,6 +41,7 @@ while IFS='|' read -r -u 3 name dev anim setup cls mins size; do
   t=$mins; [ "$t" -gt $((left-1)) ] && t=$((left-1))
   prep "$dev" "$setup"
   ID="$(cat "$RESULTS/dev-$dev.id")"
+  xcrun simctl terminate "$ID" org.artificial-minds.app >/dev/null 2>&1 || true
   echo "== S6I pass $name on $dev ($cls) for at most $t min, anim $anim, setup $setup, size ${size:-default}"
   mkdir -p "$RESULTS/shots/$dev"
   s=$(date +%s)

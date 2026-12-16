@@ -95,7 +95,7 @@ class S6IPartB: S6IBase3 {
             let top = max(f.minY, topBound), low = min(f.maxY, bottom)
             if low - top >= 40 {
                 note(label + "-row", "'\(r.label.prefix(200))' \(f)")
-                mark(label, window: 5, offsets: offsets, distinct: distinct)
+                mark(label, window: 9, offsets: offsets, distinct: distinct)
                 app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: max(12, min(s.width - 12, f.midX)), dy: (top + low) / 2)).tap()
                 return true
             }
@@ -113,8 +113,7 @@ class S6IPartB: S6IBase3 {
 
     /// The app sent to the background and ended, as a swipe up in the app switcher does.
     func quitFromSwitcher() {
-        XCUIDevice.shared.press(.home); sleep(3)
-        app.terminate(); sleep(2)
+        quitByKill()
     }
 
     /// A cold start of the app at an address, handed to the app as RetestCTests does. The site is cut on the Mac
@@ -126,8 +125,9 @@ class S6IPartB: S6IBase3 {
         sleep(1)
         if safari.state == .runningForeground { safari.terminate(); note(label + "-safari", "Safari came to the front and was ended at once (the site was cut)") }
         note(label + "-who", "app state \(app.state.rawValue), safari state \(safari.state.rawValue)")
-        shotsOver(label, [2, 6])
+        // The site back at once: the hand-over went to the app, and what follows may need the network.
         note(label + "-restored", host("net-on"))
+        shotsOver(label, [2, 6])
     }
 
     // MARK: F22: a Home band opened 30 times with animations on, every frame read from the screen video
@@ -135,41 +135,33 @@ class S6IPartB: S6IBase3 {
     func testOwnerF22Bands() {
         recStart("f22-\(dev)")
         app.launch()
-        _ = tab("Home").waitForExistence(timeout: 40)
-        sleep(4); shot("f22-home-start")
-        closeIntro()
+        sleep(10); shot("f22-home-start")
+        closeIntroFast()
         sleep(2); shot("f22-home-intro-closed")
         let order = [2, 6, 10, 3, 4, 5, 7, 8, 9, 1]
         var n = 0
         var log: [String] = []
-        for _ in 0..<3 {
+        let t00 = Date()
+        for _ in 0..<4 {
             for b in order {
+                if n >= 36 || Date().timeIntervalSince(t00) > 480 { break }
                 n += 1
-                let e = band(b)
-                var tries = 0
-                while tries < 10 {
-                    let h = screenSize().height
-                    if e.exists && e.isHittable && e.frame.minY > 130 && e.frame.maxY < h - 150 { break }
-                    if e.exists && e.frame.minY <= 130 { dragExact(from: 0.35, to: 0.7) } else { dragExact(from: 0.72, to: 0.38) }
-                    tries += 1
-                }
-                guard e.exists else { log.append("\(n) band \(b): not found"); continue }
+                guard let p = bandPoint(b) else { log.append("\(n) band \(b): not brought into view"); continue }
                 sleep(1)
                 let sample = (n % 5 == 1)
                 mark("open\(n)-band\(b)", window: 3.0, offsets: sample ? [0.2, 0.6, 1.2] : [], distinct: 0)
                 let t0 = Date()
-                e.tap()
+                tapPoint(p.x, p.y)
                 waitUntil(t0, 0.6)
                 let p06 = screenPNG()
                 waitUntil(t0, 1.8)
                 let p18 = screenPNG()
                 let l06 = lumaOf(p06), l18 = lumaOf(p18)
-                let line = String(format: "%d band %d: at 0.6 s brightness %.0f black %.0f%%; at 1.8 s brightness %.0f black %.0f%%", n, b, l06.luma, l06.dark * 100, l18.luma, l18.dark * 100)
+                let line = String(format: "%d band %d at y %.0f: at 0.6 s brightness %.0f black %.0f%%; at 1.8 s brightness %.0f black %.0f%%", n, b, p.y, l06.luma, l06.dark * 100, l18.luma, l18.dark * 100)
                 log.append(line)
                 say("f22 " + line)
                 if sample { shot("open\(n)-band\(b)-1.8s") }
                 if l06.dark > 0.4 || l18.dark > 0.4 {
-                    // Keep the dark pictures and look on, as yesterday's report did.
                     if let d = outDir {
                         try? p06.write(to: d.appendingPathComponent(seq() + "__" + testTag + "__DARK-open\(n)-band\(b)-0.6s.png"))
                         try? p18.write(to: d.appendingPathComponent(seq() + "__" + testTag + "__DARK-open\(n)-band\(b)-1.8s.png"))
@@ -179,11 +171,11 @@ class S6IPartB: S6IBase3 {
                     shot("DARK-open\(n)-after-two-swipes")
                     note("DARK-open\(n)-after-swipes", lumaText(screenPNG()))
                 } else {
-                    usleep(700_000)
+                    usleep(500_000)
                 }
             }
         }
-        note("f22-summary", log.joined(separator: "\n"))
+        note("f22-summary", "\(n) openings in \(Int(Date().timeIntervalSince(t00))) s\n" + log.joined(separator: "\n"))
         shot("f22-home-end")
         recStop("f22-\(dev)")
     }
@@ -216,9 +208,8 @@ class S6IPartB: S6IBase3 {
     func testOwnerF1Search() {
         recStart("f1-\(dev)")
         app.launch()
-        _ = tab("Home").waitForExistence(timeout: 40)
-        sleep(3); closeIntro()
-        searchLandings(["toddler", "personhood", "slow outer loop"], under: ["Home", "Latest", "Gallery"], offsets: [0.1, 0.2, 0.3, 0.5, 0.8, 1.5, 3.0], distinct: 6)
+        sleep(10); closeIntroFast()
+        searchLandings(["toddler", "personhood", "slow outer loop", "lichen"], under: ["Home", "Latest", "Experiments", "Home"], offsets: [0.2, 0.5, 0.8, 1.1, 1.4, 1.7, 2.0, 2.5, 3.0, 4.0, 5.0, 6.5, 8.0], distinct: 8)
         recStop("f1-\(dev)")
     }
 
@@ -245,8 +236,7 @@ class S6IPartB: S6IBase3 {
     func testOwnerF18Return() {
         recStart("f18-\(dev)")
         app.launch()
-        _ = tab("Home").waitForExistence(timeout: 40)
-        sleep(3); closeIntro()
+        sleep(10); closeIntroFast()
         // A: an essay at its place.
         if openFromLatest("A Likely Story") {
             sleep(8)
@@ -328,20 +318,18 @@ class S6IPartB: S6IBase3 {
         if done.waitForExistence(timeout: 3) { done.tap() } else { XCUIDevice.shared.press(.home) }
         sleep(15); shot("w-home-15s")
         sleep(15); shot("w-home-30s")
-        let w = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Artificial Minds' OR label CONTAINS[c] 'picture' OR identifier CONTAINS[c] 'widget'"))
-        var target: XCUIElement? = nil
-        var seen: [String] = []
-        for i in 0..<min(w.count, 10) {
-            let e = w.element(boundBy: i)
-            seen.append("'\(e.label)' id '\(e.identifier)' \(e.frame)")
-            if target == nil && e.isHittable && e.frame.width > 100 && e.frame.height > 100 { target = e }
+        let sb = nodes(of: springboard)
+        let cands = sb.all.filter { n in
+            let hit = n.label.localizedCaseInsensitiveContains("Artificial Minds") || n.label.localizedCaseInsensitiveContains("picture") || n.id.localizedCaseInsensitiveContains("widget")
+            return hit && n.frame.width > 100 && n.frame.height > 100 && n.frame.minY >= 0
         }
-        note("w-elements", seen.joined(separator: "\n"))
+        note("w-elements", cands.prefix(10).map { "'\($0.label)' id '\($0.id)' \($0.frame)" }.joined(separator: "\n"))
+        let target: CGRect? = cands.first?.frame
         if let t = target {
             recStart("f21-\(dev)")
             mark("widget-tap", window: 8, offsets: [0.3, 0.6, 1.0, 2.0, 4.0], distinct: 8)
             let t0 = Date()
-            t.tap()
+            tapPoint(t.midX, t.midY, in: springboard)
             shotsAfter("w-opened", t0, [1, 3, 6])
             state("w-opened")
             note("w-opened-viewer", "viewer-close \(app.buttons["viewer-close"].firstMatch.exists); picture \(pictureId()); \(viewerStatus()); failed \(app.descendants(matching: .any)["picture-failed"].firstMatch.exists)")
@@ -718,6 +706,11 @@ class S6IPartB: S6IBase3 {
                 for i in 0..<3 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("F7-\(tag)-card-scroll-\(i)") }
                 let c = canonClose(); if c.exists { tapAt(c.frame); sleep(1) }
             }
+            // F6: Escape with the pop-up open closes the pop-up only.
+            if openCanonCard("F6-\(tag)") {
+                pressEscape("F6-\(tag)-escape")
+                note("F6-\(tag)-after-escape", "pop-up Close still there \(canonClose().exists); reader Back \(app.buttons["Back"].firstMatch.exists); bar '\(barTitle)'")
+            }
             readerLargest("F7-\(tag)")
             if openCanonCard("F7-\(tag)-largest") {
                 for i in 0..<3 { dragExact(from: 0.8, to: 0.35); sleep(1); shot("F7-\(tag)-largest-card-scroll-\(i)") }
@@ -725,8 +718,21 @@ class S6IPartB: S6IBase3 {
             }
             readerBack()
         }
-        // F12 and F8: by their search landings, then the reader's largest text.
-        for q in ["as downloaded", "Aeronautical"] {
+        // F12: 6b's figure "GPT-2 small, as downloaded", at this size and with the reader's largest text.
+        if openFromLatest("How Attention Works") {
+            waitShown(40)
+            let fig = pageLink("as downloaded", type: .staticText)
+            if fig.waitForExistence(timeout: 8) && scrollIntoView(fig, steps: 60) {
+                sleep(1); shot("F12-\(tag)-gpt2-figure"); dragExact(from: 0.7, to: 0.45); sleep(1); shot("F12-\(tag)-gpt2-figure-below")
+                note("F12-\(tag)-figure", "\(fig.frame) on \(screenSize())")
+                readerLargest("F12-\(tag)-gpt2")
+                sleep(2); shot("F12-\(tag)-gpt2-largest")
+                if fig.exists && scrollIntoView(fig, steps: 20) { sleep(1); shot("F12-\(tag)-gpt2-largest-figure"); dragExact(from: 0.7, to: 0.45); sleep(1); shot("F12-\(tag)-gpt2-largest-figure-below") }
+            } else { note("F12-\(tag)-no-figure", "") }
+            readerBack()
+        }
+        // F8 (the clipping sheet on 5) by its search landing.
+        for q in ["Aeronautical"] {
             guard searchFor(q), let r = searchRows().first else { closeSearch(); continue }
             if tapRowMarked(r, "F12-\(tag)-\(clean(q))", offsets: [], distinct: 0) {
                 waitShown(30); sleep(2); shot("F12-\(tag)-\(clean(q))-landed")
@@ -749,6 +755,25 @@ class S6IPartB: S6IBase3 {
                 let s = app.buttons["Smaller"].firstMatch
                 if s.exists && s.isEnabled { s.tap(); sleep(1) } else { pt(0.5, 0.92).tap(); sleep(1); break }
             }
+            readerBack()
+        }
+    }
+
+    // MARK: F9: 2a keeps the reading place on a turn
+
+    func testF9Turn() {
+        launch()
+        closeIntro()
+        for t in [feelTitle, "A Likely Story"] {
+            guard openFromLatest(t) else { continue }
+            waitShown(40)
+            for _ in 0..<6 { flickUp(5000); usleep(700_000) }
+            sleep(2)
+            let k = clean(String(t.prefix(10)))
+            shot("F9-\(k)-before"); screenTexts("F9-\(k)-before")
+            rotate(.landscapeLeft); sleep(3); shot("F9-\(k)-landscape"); screenTexts("F9-\(k)-landscape")
+            rotate(.portrait); sleep(3); shot("F9-\(k)-portrait-again"); screenTexts("F9-\(k)-portrait-again")
+            if openContents() { sleep(1); pullDown(fromY: 0.3); sleep(2); shot("F9-\(k)-after-contents"); screenTexts("F9-\(k)-after-contents") }
             readerBack()
         }
     }

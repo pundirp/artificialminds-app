@@ -398,3 +398,69 @@ extension S6IBase3 {
     func recStart(_ name: String) { _ = host("rec-start \(clean(name).replacingOccurrences(of: ".", with: "-"))", wait: 20) }
     func recStop(_ name: String) { _ = host("rec-stop \(clean(name).replacingOccurrences(of: ".", with: "-"))", wait: 40) }
 }
+
+/// One element of a whole-tree snapshot.
+struct S6INode {
+    let id: String
+    let label: String
+    let type: XCUIElement.ElementType
+    let frame: CGRect
+}
+
+extension S6IBase3 {
+    /// The whole tree of an application in one query (with animations running, each element query costs seconds;
+    /// one snapshot costs about as much as one query).
+    func nodes(of a: XCUIApplication? = nil) -> (screen: CGRect, all: [S6INode]) {
+        let target = a ?? app!
+        guard let root = try? target.snapshot() else { return (.zero, []) }
+        var out: [S6INode] = []
+        var stack: [XCUIElementSnapshot] = [root]
+        while let s = stack.popLast() {
+            out.append(S6INode(id: s.identifier, label: s.label, type: s.elementType, frame: s.frame))
+            stack.append(contentsOf: s.children)
+        }
+        return (root.frame, out)
+    }
+
+    func tapPoint(_ x: CGFloat, _ y: CGFloat, in a: XCUIApplication? = nil) {
+        let target = a ?? app!
+        target.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap()
+    }
+
+    /// The element with this identifier, found in one snapshot and tapped at its middle.
+    @discardableResult
+    func tapId(_ id: String) -> Bool {
+        let t = nodes()
+        guard let n = t.all.first(where: { $0.id == id }), n.frame.width > 1 else { return false }
+        tapPoint(n.frame.midX, n.frame.midY)
+        return true
+    }
+
+    /// The intro closed with one snapshot (fast with animations on).
+    func closeIntroFast() {
+        if tapId("intro-close") { sleep(1) }
+    }
+
+    /// A Home band brought into the middle of the screen and its row's point returned, by snapshots only.
+    func bandPoint(_ b: Int, tries: Int = 8) -> CGPoint? {
+        for _ in 0..<tries {
+            let t = nodes()
+            let h = t.screen.height
+            guard let n = t.all.first(where: { $0.id == "band-\(b)" }), n.frame.width > 1 else {
+                dragExact(from: 0.72, to: 0.4); usleep(500_000); continue
+            }
+            let y = n.frame.height > 140 ? n.frame.minY + 32 : n.frame.midY
+            if y > 150 && y < h - 180 { return CGPoint(x: n.frame.midX, y: y) }
+            if y <= 150 { dragExact(from: 0.35, to: 0.65) } else { dragExact(from: 0.72, to: 0.42) }
+            usleep(500_000)
+        }
+        return nil
+    }
+
+    /// A quit as a swipe up in the app switcher does: the app to the background, then its process ended by the Mac.
+    func quitByKill() {
+        XCUIDevice.shared.press(.home); sleep(3)
+        note("quit", host("kill-app"))
+        sleep(2)
+    }
+}
