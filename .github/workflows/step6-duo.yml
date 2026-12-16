@@ -25,8 +25,8 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - job: smoke
-            groups: "S6DSmokeTests:300"
+          - job: b1
+            groups: "S6DPartB/testB01BandsOwner:900:E S6DPartB/testB02SearchOwner:480:E S6DPartB/testB07ReturnOwner:600 S6DPartB/testB06FirstLaunch:300:E S6DPartB/testB05Offline:420 S6DPartB/testB04SlowPage:480 S6DPartD/testD05ColdAddresses:300 S6DPartD/testD02SiteDownFailKill:600 S6DPartC/testC07Settings:420:E"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6d
@@ -83,19 +83,16 @@ jobs:
           SIM="${{ steps.sim.outputs.id }}"
           xcrun simctl bootstatus "$SIM" -b > /dev/null
           mkdir -p "$RESULTS/shots"
-          xcrun simctl io "$SIM" enumerate 2>&1 | head -80 | sed 's/^/S6D enumerate /'
-          for d in internal external; do
-            perl -e 'alarm 30; exec @ARGV' xcrun simctl io "$SIM" screenshot --display=$d "$RESULTS/shots/0000__displays__simctl-display-$d.png" 2>&1 | tail -1 | sed "s/^/S6D display $d: /"
-          done
+          xcrun simctl io "$SIM" enumerate 2>&1 | grep -E "Port Identifier|Power state|Default width|Default height|Display class" | sed "s/^/S6D enumerate /"
 
       - name: Test groups
-        timeout-minutes: 52
+        timeout-minutes: 45
         env:
           TEST_RUNNER_S6_OUT: ${{ github.workspace }}/s6d/shots
           TEST_RUNNER_S6_CHAN: /Users/runner/step6duo-chan
         run: |
           SIM="${{ steps.sim.outputs.id }}"
-          END=$(( $(date +%s) + 50 * 60 ))
+          END=$(( $(date +%s) + 43 * 60 ))
           mkdir -p "$CHAN" "$RESULTS/logs" "$RESULTS/shots"
           prep() {
             xcrun simctl bootstatus "$SIM" -b > /dev/null
@@ -135,6 +132,26 @@ jobs:
             rm -rf "$RESULTS/rb/$n.xcresult"
           done
           echo "S6D helper log"; sed 's/^/S6D helper /' "$RESULTS/host/helper.log" | tail -60
+
+      - name: Video frames
+        if: always()
+        timeout-minutes: 7
+        continue-on-error: true
+        run: |
+          shopt -s nullglob
+          i=0
+          for v in "$RESULTS"/video/*.mov; do
+            i=$((i+1)); nm="$(basename "$v" .mov)"; W="-"
+            sed "s/^/S6D reclog $nm /" "$RESULTS/video/$nm.rec.log" | tail -5
+            if [ -f "$RESULTS/video/$nm.marks" ]; then
+              sed "s/^/S6D mark $nm /" "$RESULTS/video/$nm.marks"
+              case "$nm" in *nowin*) ;; *) W="$(awk '{printf "%s%.2f~%.2f", (NR>1?",":""), $2-0.3, $2+2.2}' "$RESULTS/video/$nm.marks")";; esac
+            fi
+            ls -la "$v" | sed 's/^/S6D video /'
+            perl -e 'alarm 150; exec @ARGV' swift .github/step6-duo/frames.swift "$v" "$RESULTS/shots" "$(printf '9%03d' $i)__video__$nm" "$W" 0.08 > "$RESULTS/logs/frames-$nm.txt" 2>&1
+            grep "S6D " "$RESULTS/logs/frames-$nm.txt" | head -700
+            grep -v "S6D " "$RESULTS/logs/frames-$nm.txt" | grep -i error | head -5
+          done
 
       - name: Publish the screenshots
         if: always()

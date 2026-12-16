@@ -64,6 +64,17 @@ class S6DBase: XCTestCase {
         return s
     }
 
+    /// The Duo's second screen (the inner display, as XCUIScreen.screens[1]), when the simulator offers one.
+    func shotInner(_ label: String) {
+        let screens = XCUIScreen.screens
+        guard screens.count > 1 else { say("inner \(label): only \(screens.count) screen"); return }
+        let s = screens[1].screenshot()
+        S6DBase.counter += 1
+        let file = String(format: "%04d", S6DBase.counter) + "__" + testTag + "__inner-" + label.replacingOccurrences(of: " ", with: "-")
+        say("shot \(file) size \(s.image.size)")
+        if let d = outDir { try? s.pngRepresentation.write(to: d.appendingPathComponent(file + ".png")) }
+    }
+
     /// A burst: pictures as fast as the runner takes them for `seconds`, each labelled with its time after `t0`.
     func burst(_ label: String, from t0: Date, seconds: Double, every: Double = 0.25) {
         let end = t0.addingTimeInterval(seconds)
@@ -188,6 +199,8 @@ class S6DBase: XCTestCase {
         34: "pageind", 35: "progress", 36: "activity", 42: "link", 43: "image", 45: "searchfield", 46: "scroll",
         48: "text", 49: "textfield", 52: "textview", 53: "menu", 54: "menuitem", 58: "webview", 75: "cell"]
 
+    static let keepTypes: [XCUIElement.ElementType] = [.button, .staticText, .link, .image, .searchField, .textField, .tabBar, .cell, .slider, .switch, .alert, .sheet]
+
     /// The tappable and readable elements in one compact list (type|id|label|frame). Web content is skipped unless asked.
     func controls(_ label: String, root: XCUIElement? = nil, web: Bool = false, max: Int = 120) {
         guard let snap = try? (root ?? app).snapshot() else { say("\(label) controls: no snapshot"); return }
@@ -196,7 +209,7 @@ class S6DBase: XCTestCase {
             guard lines.count < max else { return }
             let t = s.elementType
             let isWeb = inWeb || t == .webView
-            let keep: Bool = [.button, .staticText, .link, .image, .searchField, .textField, .tabBar, .cell, .slider, .switch, .alert, .sheet].contains(t)
+            let keep = S6DBase.keepTypes.contains(t)
             if keep && (!isWeb || web || t == .webView) {
                 let f = s.frame
                 let n = S6DBase.typeNames[t.rawValue] ?? "\(t.rawValue)"

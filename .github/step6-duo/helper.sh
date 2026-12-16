@@ -57,6 +57,31 @@ run() {
       ps -axo pid=,command= | grep -E "com.apple.WebKit.WebContent|WebContent.xpc" | grep -v grep | grep -i -E "CoreSimulator|simruntime|Simulator" > /tmp/wc.txt
       echo "found: $(wc -l < /tmp/wc.txt)"
       for p in $(awk '{print $1}' /tmp/wc.txt); do kill -9 "$p" && echo "killed $p"; done;;
+    # Screen recording of the cover display: one at a time. Marks are written as seconds after the recording began.
+    rec-start)
+      mkdir -p "$OUT/video"
+      xcrun simctl io "$SIM" recordVideo --codec=h264 --force "$OUT/video/$rest.mov" > "$OUT/video/$rest.rec.log" 2>&1 &
+      echo $! > /tmp/s6d-rec.pid; echo "$rest" > /tmp/s6d-rec.name
+      perl -MTime::HiRes=time -e 'printf "%.3f\n", time' > /tmp/s6d-rec.t0
+      sleep 1.5
+      if ! kill -0 "$(cat /tmp/s6d-rec.pid)" 2>/dev/null; then
+        echo "default display refused: $(tail -2 "$OUT/video/$rest.rec.log" | tr '\n' ' ')"
+        xcrun simctl io "$SIM" recordVideo --codec=h264 --display=external --force "$OUT/video/$rest.mov" > "$OUT/video/$rest.rec.log" 2>&1 &
+        echo $! > /tmp/s6d-rec.pid
+        perl -MTime::HiRes=time -e 'printf "%.3f\n", time' > /tmp/s6d-rec.t0
+        sleep 1.5
+      fi
+      echo "recording $rest pid $(cat /tmp/s6d-rec.pid) alive $(kill -0 "$(cat /tmp/s6d-rec.pid)" 2>/dev/null && echo yes || echo no)";;
+    mark)
+      t0="$(cat /tmp/s6d-rec.t0 2>/dev/null || echo 0)"; nm="$(cat /tmp/s6d-rec.name 2>/dev/null || echo none)"
+      now="$(perl -MTime::HiRes=time -e 'printf "%.3f\n", time')"
+      m="$(perl -e "printf '%.3f', $now - $t0")"
+      echo "$rest $m" >> "$OUT/video/$nm.marks"; echo "mark $rest at $m";;
+    rec-stop)
+      p="$(cat /tmp/s6d-rec.pid 2>/dev/null)"
+      [ -n "$p" ] && kill -INT "$p" 2>/dev/null
+      for i in $(seq 1 30); do kill -0 "$p" 2>/dev/null || break; sleep 0.5; done
+      rm -f /tmp/s6d-rec.pid; echo "stopped $(cat /tmp/s6d-rec.name 2>/dev/null); $(ls -la "$OUT/video" | tail -3 | tr '\n' ' ')";;
     *) echo "unknown command: $c";;
   esac
 }

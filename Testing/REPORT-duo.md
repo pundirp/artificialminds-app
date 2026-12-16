@@ -9,4 +9,5 @@ Status: in progress
 
 | Run | id | main commit tested | what ran |
 |---|---|---|---|
-| 1 | (pending) | a7b615f | smoke: build, three pictures, the displays |
+| 1 | 49721642876 (job 153166378734), commit e46d500 | a7b615f | smoke: build 14 min, launch 16.8 s, three pictures pushed and opened, the displays listed |
+| 2 | (pending) | a7b615f | part B: F1 to F22 and the POLISH rows |
