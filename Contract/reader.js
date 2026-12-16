@@ -99,13 +99,28 @@
   /* A touch, wheel or key after a turn whose resize WebKit has not sent yet (it can come late on a long page) starts the
      reader's new place there: the turn then puts nothing back over it. */
   var scrolledSinceTurn = false;
-  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; };
+  /* WebKit sends scroll events only from its rendering updates. Before its first ones (a cold start) or while the
+     page is busy, the reader's scroll has moved the page and no event has come, so a turn put back the place kept
+     at load: 2a's title (step 6, D2-08). After the reader's own input the place is also read on a timer, a few
+     times, whenever the page has moved since it was last kept and no scroll event has come in the meantime. */
+  var keptY = -1, scrollSeen = 0, pollT = 0;
+  function poll(n) {
+    clearTimeout(pollT);
+    if (n <= 0) return;
+    pollT = setTimeout(function () {
+      if (!lastW) lastW = innerWidth;
+      if (innerWidth === lastW && Math.abs(scrollY - keptY) > 1 && Date.now() - scrollSeen > 150) keep();
+      poll(n - 1);
+    }, 200);
+  }
+  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; poll(14); };
   ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, byUser, { passive: true }); });
   /* The place is kept with its block itself, so a turn puts back that very block (step 4,
      D2-08). The width is taken at the reader's first scroll if the page's "load" has not come yet (a slow picture):
      before, no place was kept until then, and a turn could not put it back. */
-  function keep() { keptPlace = currentPlace(); keptEl = keptPlace ? placeEl : null; }
+  function keep() { keptPlace = currentPlace(); keptEl = keptPlace ? placeEl : null; keptY = scrollY; }
   addEventListener('scroll', function () {
+    scrollSeen = Date.now();
     if (!lastW) lastW = innerWidth;
     if (innerWidth !== lastW) return;
     if (Date.now() > userUntil && Date.now() > jumpUntil) return;
@@ -116,10 +131,11 @@
     jumpUntil = Date.now() + 700;
     if (el && el.isConnected && el.getClientRects().length) scrollToEl(el, p.fraction);
     else applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
-    keptPlace = p; keptEl = el;
+    keptPlace = p; keptEl = el; keptY = scrollY;
   }
   addEventListener('resize', function () {
     var w = innerWidth;
+    if (w !== lastW && lastW) clearTimeout(pollT);
     if (w !== lastW && lastW && scrolledSinceTurn) { scrolledSinceTurn = false; lastW = w; requestAnimationFrame(function () { fitWide(); keep(); }); return; }
     if (w !== lastW && lastW) {
       var p = keptPlace, pel = keptEl;
@@ -290,6 +306,44 @@
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     try { el.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* A block the reader can see: it has a box and is not set invisible. One inside a closed <details> counts, because
+     find opens it. A hidden copy of the words (2b's map keeps one for the state it shows) or an answer the page
+     shows only after a press (4's quiz) is passed over (step 6, S6-webkit-01). */
+  function seen(b) {
+    if (b.getClientRects().length) return getComputedStyle(b).visibility !== 'hidden';
+    var d = b.parentElement && b.parentElement.closest('details');
+    return !!(d && !d.open && seen(d));
+  }
+  function big(b) { var r = b.getBoundingClientRect(); return r.height > innerHeight * 0.6 || /^(section|article|main|body)$/i.test(b.tagName); }
+  /* When no block holds the words (6a's placards and cast cards, a chapter's eyebrow): the innermost element that
+     does, through elements the reader can see. Words the reader cannot see yet are never shown by a landing: the
+     page lands on the nearest element around them that can be seen, or, when that is too big to mark, on the one
+     just before them (4's answer: the question above it). */
+  function innermost(root, test) { var r = reach(root, test); return r && r.el; }
+  /* the way down to the words: {el: the element to land on, or null; hid: the words are only in what cannot be seen} */
+  function reach(root, test) {
+    if (!root || !test(root)) return null;
+    var e = root, c, any, hid = null;
+    for (;;) {
+      any = null;
+      for (c = e.firstElementChild; c; c = c.nextElementSibling) {
+        if (/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(c.tagName) || !test(c)) continue;
+        if (seen(c)) break;
+        any = any || c;
+      }
+      if (!(c = c || any)) break;
+      e = c;
+    }
+    while (e && e !== root && !seen(e)) { hid = e; e = e.parentElement; }
+    var out = { el: null, hid: !!hid };
+    if (!e || e === root || e === document.body) return out;
+    if (hid && big(e)) {
+      for (var s = hid.previousElementSibling; s && !out.el; s = s.previousElementSibling) if (seen(s) && !big(s)) out.el = s;
+      return out;
+    }
+    out.el = e;
+    return out;
+  }
   /* the innermost block holding the words (never the figure or table around them: sweep D-F06) */
   function findDeepest(test) {
     var list = article().querySelectorAll(BLOCKS), hit = null;
@@ -338,7 +392,10 @@
        match the page lands on that block with nothing marked, never in another paragraph (sweep D3). */
     var scope = within ? (document.getElementById(within) || headingBySlug(within)) : null;
     if (scope && /^h[1-6]$/i.test(scope.tagName)) scope = scope.closest('section, article') || null;
-    var deep = function (test) {
+    /* Only a block where the reader can see the words (step 6, S6-webkit-01): 2b's map figure holds a hidden copy of
+       the state it shows, and the words are looked for after it, in the list of the states. */
+    var deep = function (raw) {
+      var test = function (b) { if (!raw(b) || !seen(b)) return false; var r = reach(b, raw); return !(r && r.hid); };
       if (!scope) return findDeepest(test);
       var hit = test(scope) ? scope : null, list = scope.querySelectorAll(BLOCKS);
       for (var i = 0; i < list.length; i++) if (test(list[i]) && (!hit || hit.contains(list[i]))) hit = list[i];
@@ -348,9 +405,14 @@
     if (one && !scope && !(prefixCount > 0)) return false;   /* one word, no block named: no guess */
     /* the prefix and start in order; then the start alone (a prefix taken from the block before); then every word,
        but not for a line of one word, which would land on that word's first use anywhere */
-    var el = deep(function (b) { return norm(b).indexOf(phrase) >= 0; })
-      || (start && start !== phrase ? deep(function (b) { return norm(b).indexOf(start) >= 0; }) : null)
-      || (one && !scope ? null : deep(function (b) { var t = norm(b); return ws.slice(prefixCount || 0).every(function (w) { return t.indexOf(w) >= 0; }); }));
+    var byPhrase = function (b) { return norm(b).indexOf(phrase) >= 0; };
+    var byStart = start && start !== phrase ? function (b) { return norm(b).indexOf(start) >= 0; } : null;
+    var byAll = one && !scope ? null : function (b) { var t = norm(b); return ws.slice(prefixCount || 0).every(function (w) { return t.indexOf(w) >= 0; }); };
+    var el = deep(byPhrase) || (byStart ? deep(byStart) : null) || (byAll ? deep(byAll) : null);
+    if (!el) {
+      var root = scope || article();
+      el = innermost(root, byPhrase) || (byStart ? innermost(root, byStart) : null) || (byAll ? innermost(root, byAll) : null);
+    }
     if (!el && scope) { scrollToEl(document.getElementById(within) || scope, 0); return false; }
     if (el) {
       var d = el.closest('details');
@@ -358,13 +420,12 @@
       /* A block holding the line only because the line's words run across several of its parts (2a's experiment
          cards, 7's columns) is not marked whole: the part where the line starts is marked if it is small, else nothing
          is, and the page lands where the line starts (sweep D4, N4-03). */
-      var big = function (b) { var r = b.getBoundingClientRect(); return r.height > innerHeight * 0.6 || /^(section|article|main|body)$/i.test(b.tagName); };
       var mark = el;
       if (big(el)) {
         var head = ws.slice(prefixCount || 0, (prefixCount || 0) + 3).join(' ');
         var part = null, list = el.querySelectorAll(BLOCKS + ', a, span, div, button');
         for (var i = 0; i < list.length && head; i++) {
-          if (norm(list[i]).indexOf(head) >= 0 && (!part || part.contains(list[i]))) part = list[i];
+          if (norm(list[i]).indexOf(head) >= 0 && (!part || part.contains(list[i])) && seen(list[i])) part = list[i];
         }
         mark = part && !big(part) ? part : null;
         scrollToEl(part || el, 0);
