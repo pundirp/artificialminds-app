@@ -233,9 +233,9 @@ final class S6FJourneyTests: S6FBase {
         let link = app.links.matching(NSPredicate(format: "label CONTAINS[c] 'Mirror Search'")).firstMatch
         if bringIntoView(link, "experiment-link", tries: 30) {
             shot("experiment-link-in-view")
-            mark("s03-experiment-open", 8)
+            mark("s03-experiment-open", 12)
             tapAt(link.frame)
-            watch("s03-experiment-open", 7.7)
+            watch("s03-experiment-open", 11.7)
             shot("experiment-opened")
             texts("experiment-opened")
             // Play it for a minute: tap what it offers, scroll on.
@@ -416,7 +416,7 @@ final class S6FJourneyTests: S6FBase {
         shot("experiments")
         let e = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '1. '")).firstMatch
         if bringIntoView(e, "experiment-1") {
-            mark("s06-experiment-open", 8); e.tap(); watch("s06-experiment-open", 7.7)
+            mark("s06-experiment-open", 12); e.tap(); watch("s06-experiment-open", 11.7)
             shot("experiment-opened")
             texts("experiment-opened")
             let close = app.buttons["Close"].firstMatch
@@ -452,8 +452,8 @@ final class S6FJourneyTests: S6FBase {
         // Privacy policy, read, and back.
         let pp = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Privacy policy'")).firstMatch
         if !pp.waitForExistence(timeout: 3) { say("Privacy policy row not found; Settings open: \(app.buttons["Done"].exists)") }
-        if tapIt(pp, "Privacy policy", wait: 2) {
-            mark("s07-privacy-open", 8); watch("s07-privacy-open", 7.7)
+        if pp.exists {
+            mark("s07-privacy-open", 10); tapIt(pp, "Privacy policy", wait: 1); watch("s07-privacy-open", 9.7)
             shot("privacy-open")
             readDown("s07-privacy", screens: 2)
             readerBack("s07-privacy-back", 5)
@@ -471,8 +471,9 @@ final class S6FJourneyTests: S6FBase {
             shot("settings-after-keep")
             texts("settings-after-keep")
         }
-        if tapIt(app.buttons["About Artificial Minds"].firstMatch, "About Artificial Minds", wait: 3) {
-            mark("s07-about-open", 8); watch("s07-about-open", 7.7)
+        let about = app.buttons["About Artificial Minds"].firstMatch
+        if about.waitForExistence(timeout: 3) {
+            mark("s07-about-open", 20); tapIt(about, "About Artificial Minds", wait: 1); watch("s07-about-open", 19.7)
             shot("about-open")
             readerBack("s07-about-back", 5)
             shot("about-after-back")
