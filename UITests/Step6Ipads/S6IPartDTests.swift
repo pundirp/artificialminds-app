@@ -216,4 +216,59 @@ final class S6IPartDTests: S6IJourneys {
         let s = app.buttons["Settings"].firstMatch
         if s.exists { s.tap(); sleep(2); shot("\(tag)-settings"); closeSearch() }
     }
+
+    // MARK: D8: windows. iPadOS 27 has no Split View or Slide Over in the old sense; windowed apps and Stage Manager
+    // give every width from 375 pt up. The window is resized by its corner, as a person drags it.
+
+    func winNote(_ step: String) {
+        let w = app.windows.firstMatch
+        say("window \(step): \(w.exists ? "\(w.frame)" : "none") screen=\(XCUIScreen.main.screenshot().image.size)")
+    }
+
+    func resizeWindow(to width: CGFloat, height: CGFloat? = nil) {
+        let f = app.windows.firstMatch.frame
+        let sbc = springboard.coordinate(withNormalizedOffset: .zero)
+        let from = sbc.withOffset(CGVector(dx: f.maxX - 6, dy: f.maxY - 6))
+        let to = sbc.withOffset(CGVector(dx: f.minX + width, dy: height.map { f.minY + $0 } ?? (f.maxY - 6)))
+        from.press(forDuration: 0.6, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.5)
+        sleep(2)
+    }
+
+    func windowJourney(_ tag: String) {
+        winNote(tag)
+        goTab("Home"); sleep(1); shot("\(tag)-home")
+        if reachBand(6) { band(6).tap(); sleep(2); shot("\(tag)-card6") }
+        goTab("Latest"); sleep(1); shot("\(tag)-latest")
+        if openFromLatest("Who Killed Aldous Finch") {
+            waitShown(); look("\(tag)-essay")
+            tapContents(); shot("\(tag)-contents"); closeTop()
+        }
+        goTab("Gallery"); sleep(1); shot("\(tag)-gallery")
+        if openTodaysPicture() { sleep(2); shot("\(tag)-viewer"); closeTop() }
+        goTab("Experiments"); sleep(1); shot("\(tag)-experiments")
+        if openSearch() { typeSearch("toddler"); shot("\(tag)-search"); closeSearch() }
+    }
+
+    func testD8Windows() {
+        setMultitasking("Windowed Apps")
+        launch()
+        sleep(2)
+        windowJourney("win-start")
+        for w in [CGFloat(375), 500, 640, 760] {
+            resizeWindow(to: w)
+            windowJourney("win-\(Int(w))")
+        }
+        // Short and wide: a landscape-like window in portrait.
+        resizeWindow(to: 700, height: 520)
+        windowJourney("win-short")
+        app.terminate()
+        setMultitasking("Stage Manager")
+        launch()
+        sleep(2)
+        windowJourney("stage-start")
+        resizeWindow(to: 420)
+        windowJourney("stage-420")
+        app.terminate()
+        setMultitasking("Full Screen Apps")
+    }
 }
