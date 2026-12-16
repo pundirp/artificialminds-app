@@ -9,6 +9,7 @@ Tester: firstrun. Branch: step6/test-firstrun. Devices: iPhone 17 Pro, iPad Pro 
 | Run | Run id | Commit tested (main + harness) | What it did |
 |---|---|---|---|
 | 1 | 49718568045 | 8a022dd (main a7b615f + smoke files) | Smoke run: build, one launch with no argument, three pictures pushed to step6/shots-firstrun under run-1-49718568045/iphone17pro/. The loop is proven. |
+| 2 | 49728146135 | a6ccb5f (main a7b615f + harness) | iPhone 17 Pro, repetition 1 (Photos: Allow planned). Video and frame cutting proven (23089 frames decoded, 150 kept). Harness fault: the experiment opened from the essay is closed by Close, not Back, so steps 4 to 7 ran inside the experiment (HARNESS, those steps not counted); the frame cap was reached in step 8. Steps 1, 2, 3, 8, 9 and the start of 10 count. |
 
 ## How the evidence is read
 
