@@ -1,9 +1,10 @@
-# Run 5 (mini): Part B second pass, the run 4 set that was lost to the job time limit.
+# Run 6 (mini): Part B second pass again (runs 4 and 5 lost the runner). Pictures are published part by part, and the cut comes after a publish.
 fresh
 S6IPartBTests/testF18ReturnOwner 480
 S6IPartBTests/testF2Slow 330
-S6IPartBTests/testF3LaunchCut 330
 S6IPartBTests/testF6F7Canon 420
+publish
+S6IPartBTests/testF3LaunchCut 330
+publish
 S6IPartBTests/testF16Contents 300
 S6IPartBTests/testKeysAndBars 360
-S6IPartBTests/testF4F5Share 300

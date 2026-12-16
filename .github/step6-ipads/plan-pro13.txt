@@ -1,8 +1,9 @@
-# Run 5 (13-inch): F22 with the column layout fix, then the Part B second pass.
+# Run 6 (13-inch): F22 with the column layout fix, then the Part B second pass, published part by part.
 fresh
 S6IPartBTests/testF22BandsOwner 600
 S6IPartBTests/testF18ReturnOwner 480
+publish
 S6IPartBTests/testF2Slow 330
-S6IPartBTests/testF3LaunchCut 330
-S6IPartBTests/testF16Contents 300
 S6IPartBTests/testF6F7Canon 420
+publish
+S6IPartBTests/testF3LaunchCut 330

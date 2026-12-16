@@ -15,6 +15,7 @@ Status: in progress
 | 2 | 49742634811 | 7e2a1e6 | a7b615f | smoke run, probes, F17, F21, F20, F1 (mini; 13-inch see below) |
 | 3 | 49766980193 | 3121f65 | a7b615f | Part B: F22, F18, F1, F2, F3, F20 |
 | 4 | 49778805028 | 710b2d8 | a7b615f | cancelled: the mini job hit the 75 minute job limit before the publish step, so no pictures and no log; the 13-inch job never started. The test budget is now 47 minutes |
+| 5 | 49810161025 | 951f256 | a7b615f | lost the same way: the mini test step did not end at its own 52 minute limit, the job was cancelled at 80 minutes, no log (BlobNotFound) and no pictures; the 13-inch job was cancelled unstarted. Suspected: the runner lost its own connection (the host cut is the one new thing in both lost plans), so run 6 publishes part by part, keeps GitHub service addresses out of the cut, restores after every test and has a 240 s watchdog (HARNESS) |
 
 ## How the evidence is read
 

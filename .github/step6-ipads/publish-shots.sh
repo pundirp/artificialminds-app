@@ -17,9 +17,10 @@ while IFS= read -r -d '' f; do
   IFS='|' read -r seq test label <<<"$(echo "$b" | sed 's/__/|/g')"
   printf '%s\t%s\t%s\t%s\t%s\n' "$b.jpg" "${test:-}" "${label:-$b}" "$DEV" "$SIZE" >> "$OUT/index.tsv"
 done < <(find "$SRC" -name '*.png' -print0 | sort -z)
+for t in "$SRC"/*.txt; do [ -f "$t" ] && cp "$t" "$OUT/"; done
 du -sh "$OUT" | sed 's/^/S6SHOTS size /'
 echo "S6SHOTS count $n"
-[ "$n" -eq 0 ] && { echo "S6SHOTS nothing to push"; exit 0; }
+[ "$n" -eq 0 ] && ! ls "$OUT"/*.txt >/dev/null 2>&1 && { echo "S6SHOTS nothing to push"; exit 0; }
 cd "$WORK"
 git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"

@@ -10,13 +10,30 @@ ID="$1"; CTL="$2"; VID="$3"
 mkdir -p "$CTL" "$VID"
 now() { python3 -c 'import time; print("%.3f" % time.time())'; }
 HOSTS="artificial-minds.org www.artificial-minds.org"
+# The addresses of the services the runner itself talks to, so that a cut never takes the runner's own connection.
+CUT_AT=0
+GH=""
+for h in github.com api.github.com pipelines.actions.githubusercontent.com results-receiver.actions.githubusercontent.com \
+  broker.actions.githubusercontent.com runner.actions.githubusercontent.com codeload.github.com objects.githubusercontent.com; do
+  for t in A AAAA; do GH="$GH $(dig +short $t $h | grep -E '^[0-9a-fA-F:.]+$' | tr '\n' ' ')"; done
+done
+echo "github service addresses: $(echo $GH | wc -w | tr -d ' ')"
+keep_github_out() {
+  out=""
+  for ip in "$@"; do
+    case " $GH " in *" $ip "*) echo "kept open (a GitHub service address too): $ip" >&2 ;; *) out="$out $ip" ;; esac
+  done
+  echo $out
+}
 do_cut() {
   ips=""
   for h in $HOSTS; do
     for t in A AAAA; do ips="$ips $(dig +short $t $h | grep -E '^[0-9a-fA-F:.]+$' | tr '\n' ' ')"; done
   done
   ips="$(echo $ips | tr ' ' '\n' | sort -u | tr '\n' ' ')"
+  ips="$(keep_github_out $ips 2>>"$CTL/cut-notes.txt")"
   echo "$ips" > "$CTL/blocked-ips.txt"
+  CUT_AT=$(date +%s)
   rules=""
   for ip in $ips; do rules="${rules}block return out quick from any to $ip
 "; done
@@ -25,15 +42,18 @@ do_cut() {
   sudo pfctl -E 2>/dev/null | tail -1
   for h in $HOSTS; do echo "0.0.0.0 $h # s6i" | sudo tee -a /etc/hosts >/dev/null; echo ":: $h # s6i" | sudo tee -a /etc/hosts >/dev/null; done
   sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder 2>/dev/null
-  echo "cut at $(now): $(echo $ips | wc -w | tr -d ' ') addresses blocked, pf rules $(sudo pfctl -a com.apple/s6iblock -sr 2>/dev/null | grep -c block), hosts lines $(grep -c '# s6i$' /etc/hosts), lookup now '$(dscacheutil -q host -a name artificial-minds.org | grep -m1 ip_address | awk '{print $2}')'"
+  echo "cut at $(now): $(echo $ips | wc -w | tr -d ' ') addresses blocked, pf rules $(sudo pfctl -a com.apple/s6iblock -sr 2>/dev/null | grep -c block), hosts lines $(grep -c '# s6i$' /etc/hosts), lookup now '$(dscacheutil -q host -a name artificial-minds.org | grep -m1 ip_address | awk '{print $2}')', $(tail -2 "$CTL/cut-notes.txt" 2>/dev/null | tr '\n' ' ')"
 }
 do_restore() {
+  CUT_AT=0
   sudo pfctl -a com.apple/s6iblock -F all 2>/dev/null
   sudo sed -i '' '/# s6i$/d' /etc/hosts
   sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder 2>/dev/null
   echo "restored at $(now): pf rules $(sudo pfctl -a com.apple/s6iblock -sr 2>/dev/null | grep -c block), hosts lines $(grep -c '# s6i$' /etc/hosts), lookup now '$(dscacheutil -q host -a name artificial-minds.org | grep -m1 ip_address | awk '{print $2}')'"
 }
 while :; do
+  # Watchdog: a cut that nobody restored within 240 s is restored here.
+  if [ "$CUT_AT" -gt 0 ] && [ $(( $(date +%s) - CUT_AT )) -gt 240 ]; then echo "watchdog: $(do_restore)"; fi
   for req in "$CTL"/*.req; do
     [ -f "$req" ] || continue
     name="$(basename "$req" .req)"; body="$(cat "$req")"; rm -f "$req"

@@ -76,10 +76,31 @@ jobs:
           tail -2 "$OUT/build.log"
 
       - name: Tests, one xcodebuild per test, from the plan
-        timeout-minutes: 52
+        timeout-minutes: 50
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUNF: run-${{ github.run_number }}-${{ github.run_id }}
         run: |
+          exec > >(tee -a "$OUT/steplog.txt") 2>&1
           ID="${{ steps.sim.outputs.id }}"
+          netclean() {
+            r=$(sudo pfctl -a com.apple/s6iblock -sr 2>/dev/null | grep -c block); h=$(grep -c '# s6i$' /etc/hosts)
+            if [ "$r" -gt 0 ] || [ "$h" -gt 0 ]; then
+              sudo pfctl -a com.apple/s6iblock -F all 2>/dev/null; sudo sed -i '' '/# s6i$/d' /etc/hosts
+              sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder 2>/dev/null
+              echo "S6I cut left after the test ($r rules, $h hosts lines), restored"
+            fi
+          }
+          P=0
+          midpublish() {
+            P=$((P+1)); mkdir -p "$OUT/published"
+            grep -a '^S6I ' "$OUT/steplog.txt" | cut -c1-400 > "$TEST_RUNNER_S6_OUT/steplog-part$P.txt"
+            cp "$OUT/hostctl.log" "$TEST_RUNNER_S6_OUT/hostctl-part$P.txt" 2>/dev/null
+            perl -e 'alarm shift @ARGV; exec @ARGV' 150 env S6_CAP=200 bash .github/step6-ipads/publish-shots.sh ipads "$TEST_RUNNER_S6_OUT" "$RUNF" "${{ matrix.dev }}-p$P" default | grep -a S6SHOTS | sed 's/^/S6I /'
+            mv "$TEST_RUNNER_S6_OUT"/*.png "$TEST_RUNNER_S6_OUT"/*.txt "$OUT/published/" 2>/dev/null
+            echo "S6I part $P published at $(( $(date +%s) - T0 )) s"
+          }
           prep() {
             xcrun simctl bootstatus "$ID" -b > /dev/null
             xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
@@ -101,9 +122,10 @@ jobs:
               -only-testing:ArtificialMindsUITests/$t > "$OUT/logs/$n.txt" 2>&1 < /dev/null || echo "S6I exit $? for $t"
             grep -aE "Test Case .*(passed|failed)|error:|exceeded|Failed to|crash" "$OUT/logs/$n.txt" | cut -c1-300 | head -8 | sed 's/^/S6I | /'
             grep -a '^S6I ' "$OUT/logs/$n.txt" | cut -c1-760
+            netclean
             echo "S6I time $t $(( $(date +%s) - T0 ))"
           }
-          T0=$(date +%s); BUDGET=2820
+          T0=$(date +%s); BUDGET=2580
           prep
           bash .github/step6-ipads/hostctl.sh "$ID" "$TEST_RUNNER_S6_CTL" "$OUT/vid" > "$OUT/hostctl.log" 2>&1 &
           HC=$!
@@ -113,6 +135,7 @@ jobs:
               fresh)
                 echo "S6I fresh simulator ready at $(( $(date +%s) - T0 )) s"
                 runtest S6ISetupTests/testFullScreen 150 ;;
+              publish) midpublish ;;
               privacy-reset)
                 xcrun simctl privacy "$ID" reset all org.artificial-minds.app && echo "S6I privacy reset for the app at $(( $(date +%s) - T0 )) s" ;;
               erase)
@@ -123,9 +146,13 @@ jobs:
             esac
           done < .github/step6-ipads/plan-${{ matrix.dev }}.txt
           kill $HC 2>/dev/null
+          netclean
+          tail -5 "$OUT/hostctl.log" | sed 's/^/S6I hostctl /'
           sudo pfctl -a com.apple/s6iblock -F all 2>/dev/null; sudo sed -i '' '/# s6i$/d' /etc/hosts
           perl -e 'alarm shift @ARGV; exec @ARGV' 60 xcrun simctl spawn "$ID" log show --last 60m --predicate 'process == "ArtificialMinds" AND (messageType == fault OR eventMessage CONTAINS[c] "crash")' --style compact 2>/dev/null | tail -20 | sed 's/^/S6I applog /' || true
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i artificial | sed 's/^/S6I crash report /' || true
+          grep -a '^S6I ' "$OUT/steplog.txt" | cut -c1-400 > "$TEST_RUNNER_S6_OUT/steplog-end.txt"
+          cp "$OUT/hostctl.log" "$TEST_RUNNER_S6_OUT/hostctl-end.txt" 2>/dev/null
           true
 
       - name: Frames from the screen recordings
