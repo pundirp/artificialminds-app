@@ -394,18 +394,18 @@ final class S7FJourneyTests: S7FBase {
         f.tap(); usleep(500_000)
         let v = (f.value as? String) ?? ""
         if !v.isEmpty && v != f.placeholderValue { f.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: v.count + 2)) }
-        // All but the last letter, a pause, then the last letter alone inside a marked window: keystroke to results.
-        f.typeText(String(q.dropLast()))
-        sleep(2)
+        // The whole word inside a marked window: typing to results (the video gives the settle; the test logs when it
+        // first sees a result row and how long the typing itself took).
         let k = "s05-key-" + clean(q)
-        mark(k, 4, cap: 6)
+        mark(k, 6, cap: 8)
         let tk = Date()
-        f.typeText(String(q.suffix(1)))
+        f.typeText(q)
+        let typed = Date().timeIntervalSince(tk)
         let rows0 = app.buttons.matching(identifier: "search-row")
         var seen = -1.0
-        while Date().timeIntervalSince(tk) < 3.5 { if rows0.count > 0 { seen = Date().timeIntervalSince(tk); break }; usleep(100_000) }
-        say("\(k): rows seen by the test \(String(format: "%.2f", seen)) s after the last key was sent")
-        watch(k, max(0.2, 3.7 - Date().timeIntervalSince(tk)))
+        while Date().timeIntervalSince(tk) < 5.5 { if rows0.count > 0 { seen = Date().timeIntervalSince(tk); break }; usleep(100_000) }
+        say("\(k): typing took \(String(format: "%.2f", typed)) s; first result row seen \(String(format: "%.2f", seen)) s after typing began")
+        watch(k, max(0.2, 5.7 - Date().timeIntervalSince(tk)))
         shot("search-" + clean(q))
         texts("search-" + clean(q))
         return true
@@ -426,7 +426,7 @@ final class S7FJourneyTests: S7FBase {
             shot("result-\(i + 1)-landing")
             texts("result-\(i + 1)-landing")
             waitWhileLoading("s05-result-\(i + 1)")
-            readerBack("s05-result-\(i + 1)-back", 4)
+            readerBack("s05-result-\(i + 1)-back", 7)
             shot("result-\(i + 1)-after-back")
             // Back from a result returns to the search with its results (new code).
             let fv = app.textFields["search-field"].firstMatch
@@ -604,6 +604,16 @@ final class S7FJourneyTests: S7FBase {
         watch("s09-relaunch", 29)
         shot("after-quit-and-launch")
         texts("after-quit-and-launch")
+        // A second quit right after the return, online, with no touch in between: is the place still kept?
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        app.terminate()
+        sleep(2)
+        mark("s09-relaunch-2", 30, cap: 10)
+        app.launch()
+        watch("s09-relaunch-2", 29)
+        shot("after-second-quit-and-launch")
+        texts("after-second-quit-and-launch")
     }
 
     // MARK: 10. No network (second launch with -uiTestingOffline)
