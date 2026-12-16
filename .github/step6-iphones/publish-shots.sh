@@ -11,7 +11,7 @@ OUT="$WORK/$RUNF/$DEV"
 rm -rf "$WORK"; mkdir -p "$OUT"
 n=0; bytes=0
 while IFS= read -r -d '' f; do
-  n=$((n+1)); [ "$n" -gt 400 ] && { echo "S6SHOTS cap reached at 400"; break; }
+  n=$((n+1)); [ "$n" -gt "${S6_CAP:-400}" ] && { echo "S6SHOTS cap reached at ${S6_CAP:-400}"; break; }
   b="$(basename "$f" .png)"
   sips -s format jpeg -s formatOptions 70 --resampleWidth 600 "$f" --out "$OUT/$b.jpg" >/dev/null 2>&1 || cp "$f" "$OUT/$b.png"
   IFS='|' read -r seq test label <<<"$(echo "$b" | sed 's/__/|/g')"

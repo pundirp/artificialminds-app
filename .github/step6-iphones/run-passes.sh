@@ -10,6 +10,7 @@ prep() {  # boot the device for a pass: only one simulator at a time
   local key="$1" setup="$2" id
   id="$(cat "$RESULTS/dev-$key.id")"
   if [ "$CUR" != "$key" ] || [ "$setup" != "none" ]; then
+    local p0; p0=$(date +%s)
     xcrun simctl shutdown all >/dev/null 2>&1 || true
     if [ "$setup" = "erase" ] || [ "$setup" = "a11y" ]; then xcrun simctl erase "$id" || true; fi
     xcrun simctl boot "$id" >/dev/null 2>&1 || true
@@ -25,6 +26,7 @@ prep() {  # boot the device for a pass: only one simulator at a time
       xcrun simctl ui "$id" increase_contrast 2>&1 | sed 's/^/S6I a11y increase_contrast: /'
     fi
     CUR="$key"
+    echo "S6I prep $key setup $setup took $(( $(date +%s) - p0 )) s"
   fi
   echo "$id" > "$CMD/sim"; echo "$key" > "$CMD/dev"
 }
@@ -56,7 +58,7 @@ while IFS='|' read -r -u 3 name dev anim setup cls mins size; do
   echo "S6I pass $name rc=$rc in $(( ($(date +%s)-s)/60 )) min"
   grep -E "Test Case .*(passed|failed)|error:|\*\* TEST|Fatal|crash|Crash" "$RESULTS/logs/$name-$s.log" | grep -v "S6I t=" | cut -c1-300 | tail -25
   echo "######## TIMELINE $name"
-  grep -E "S6I t=" "$RESULTS/logs/$name-$s.log" | cut -c1-400 || true
+  grep -E "S6I t=" "$RESULTS/logs/$name-$s.log" | cut -c1-4000 || true
   echo "######## END $name"
   rm -rf "$RESULTS/xcresult"
 done 3< <(grep -v '^#' "$PLAN")

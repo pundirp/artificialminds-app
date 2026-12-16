@@ -25,9 +25,12 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - job: smoke
-            plan: plan-smoke.txt
-            budget: 50
+          - job: owner17
+            plan: plan-owner17.txt
+            budget: 62
+          - job: se
+            plan: plan-se.txt
+            budget: 62
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6i
@@ -99,7 +102,7 @@ jobs:
 
       - name: Read the videos
         if: always()
-        timeout-minutes: 8
+        timeout-minutes: 10
         continue-on-error: true
         run: |
           for d in "$RESULTS"/video/*/; do
@@ -126,6 +129,7 @@ jobs:
         timeout-minutes: 10
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          S6_CAP: 200
         run: |
           for d in "$RESULTS"/shots/*/; do
             [ -d "$d" ] || continue

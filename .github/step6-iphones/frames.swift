@@ -127,6 +127,7 @@ var savedNames: [Int: [String]] = [:]
 var darkSpan: [Int: (Double, Double, Int)] = [:]
 var whiteSpan: [Int: [(Double, Double, Int)]] = [:]
 var minLuma: [Int: (Double, Double)] = [:]
+var darkSaved: [Int: (Int, Double)] = [:]
 for (i, m) in marks.enumerated() {
     pending[i] = m.offsets.sorted()
     distinctLeft[i] = m.distinct
@@ -178,6 +179,13 @@ func handle(_ cur: (pts: Double, sb: CMSampleBuffer, st: Stats), until next: Dou
                 lastSig[i] = st.sig
                 distinctLeft[i] = (distinctLeft[i] ?? 0) - 1
             }
+        }
+        // A frame mostly black: kept (two per mark at most, each darker than the last kept).
+        let ds = darkSaved[i] ?? (0, 0)
+        if st.dark >= 0.3 && ds.0 < 2 && st.dark > ds.1 + 0.1 {
+            let n = String(format: "v%04d__video-%@__%@-BLACK-%06.3fs", savedCount + 1, clean(tag), clean(m.label), off)
+            save(pb, n); names.append(String(format: "k%.3f", off))
+            darkSaved[i] = (ds.0 + 1, st.dark)
         }
         savedNames[i] = names
     }
