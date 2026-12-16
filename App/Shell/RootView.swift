@@ -39,7 +39,9 @@ struct RootView: View {
                 CountTraceLabel()
             }
         }
-        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } }),
+        // The reader over the tabs; over Search, the search sheet presents it (SearchView, step 6, F1).
+        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty && !model.readerOverSearch },
+                                              set: { if !$0 { model.readerPath = [] } }),
                          onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
             ReaderStack().environment(model)
         }
@@ -49,7 +51,7 @@ struct RootView: View {
         .fullScreenCover(item: $model.presentedPicture, onDismiss: { model.dismissed(.picture) }) { target in
             PictureViewer(startID: target.pictureID).environment(model)
         }
-        .sheet(isPresented: $model.showSearch, onDismiss: { model.dismissed(.search) }) {
+        .sheet(isPresented: $model.showSearch, onDismiss: { model.searchGone() }) {
             SearchView().environment(model)
                 // iPad: a full page, as the mock's search, not a small form sheet over the keyboard (sitting 8).
                 .presentationSizing(.page)

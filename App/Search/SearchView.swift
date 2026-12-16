@@ -93,6 +93,12 @@ struct SearchView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+        // A result's reader comes up over the search, as it comes up over Latest (step 6, F1): the search stays under it,
+        // and Back shows it again. AppModel.go decides which presenter holds the reader.
+        .fullScreenCover(isPresented: Binding(get: { model.readerIsOverSearch }, set: { if !$0 { model.readerPath = [] } }),
+                         onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
+            ReaderStack().environment(model)
+        }
     }
 
     /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it. At the
@@ -263,17 +269,21 @@ struct SearchView: View {
     // and the reader comes). Step 4, F1: this view used to dismiss itself first, so by the time the model looked the
     // search was already closing, the paper was never laid, and the tab under the search showed for half a second.
     // `dismiss()` comes after, for a result the model does not open over the tabs.
+    // Step 6, F1: a result that opens the reader opens it over this sheet, which stays (AppModel.readerOverSearch); the
+    // keyboard goes first, so it does not stand over the reader.
     private func openPage(_ page: SearchPage, fragment: String?) {
         model.readerReturn = .search
+        fieldFocused = false
         if TestSwitch.old("F1") { dismiss() }
         model.open(page.url)
-        if model.showSearch { dismiss() }
+        if model.showSearch && !model.readerIsOverSearch { dismiss() }
     }
 
     private func openPage(_ page: SearchPage, line: SearchLine) {
         model.readerReturn = .search
+        fieldFocused = false
         if TestSwitch.old("F1") { dismiss() }
-        defer { if model.showSearch { dismiss() } }
+        defer { if model.showSearch && !model.readerIsOverSearch { dismiss() } }
         guard var c = URLComponents(url: page.url, resolvingAgainstBaseURL: true) else { return }
         // The website's link is already percent-encoded: set it as such, or "%20" becomes "%2520" (sitting 8).
         var f = line.isHeading ? line.headingID ?? line.fragment : line.fragment

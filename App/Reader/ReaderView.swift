@@ -588,7 +588,8 @@ struct ReaderView: View {
         // Search or Settings comes back once the reader's cover has gone, from the cover's onDismiss (RootView), not
         // after a fixed 450 ms: a sheet asked for while the cover is still going away is dropped, now and then on a slow
         // device (hunt app-review-6).
-        if back != .none {
+        // Over Search the sheet is still there under the reader (step 6, F1): nothing to bring back.
+        if back != .none && !model.readerIsOverSearch {
             let model = model
             ReaderDismissal.then = { if back == .search { model.showSearch = true } else { model.showSettings = true } }
         }

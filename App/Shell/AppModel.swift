@@ -57,6 +57,15 @@ final class AppModel {
     /// opened once the index is in (review R-03, S-01).
     @ObservationIgnored private var pendingURL: URL?
     var showSearch = false
+    /// The reader is presented by the search sheet, over it, as it is presented over a tab from Latest (step 6, F1).
+    /// Before, the sheet went first and the reader came only once its dismissal had ended: about a second of empty
+    /// paper (the curtain) between them. Set when a reader opens with nothing else up; it matters only while
+    /// `readerPath` holds a page.
+    var readerOverSearch = false
+    /// `-uiTestingOld F1S` (and F1) keeps the step 4 way: the sheet goes, then the reader comes over the tabs.
+    static let searchHostsReader = !TestSwitch.old("F1S") && !TestSwitch.old("F1")
+    /// The reader is up over the search sheet.
+    var readerIsOverSearch: Bool { readerOverSearch && !readerPath.isEmpty }
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
     var showSettings = false
@@ -544,7 +553,21 @@ final class AppModel {
         // sheet goes first, then the screen comes (S-02, review R-02).
         switch route {
         case .reader, .sitePage, .withdrawn, .experiment, .picture, .home, .latest, .gallery, .experiments:
-            if showSearch || showSettings {
+            // A page asked for from Search (a result, or a link in a reader already over Search) opens over the sheet,
+            // with no wait for it to go (step 6, F1). `-uiTestingOld F1S` keeps the step 4 way, for a before-and-after.
+            let overSearch: Bool
+            switch route {
+            case .reader, .sitePage, .withdrawn: overSearch = showSearch && !showSettings && Self.searchHostsReader
+            case .experiment, .picture: overSearch = readerIsOverSearch
+            default: overSearch = false
+            }
+            if (showSearch || showSettings) && !overSearch {
+                // A tab asked for from a reader over Search: the reader goes first, then Search, then the tab.
+                if readerIsOverSearch {
+                    readerExperiment = nil; readerPicture = nil; readerPath = []
+                    later(after: .reader) { self.go(route) }
+                    return
+                }
                 // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
                 // them (tester A retest R2-a-02: Home for half a second before a search result's reader).
                 switch route {
@@ -621,6 +644,14 @@ final class AppModel {
         readerPath = []
     }
 
+    /// The search sheet has gone (its onDismiss). A reader it still held, if the sheet went some other way than Back
+    /// (a key), is forgotten, so the next reader is not pushed onto a stack nobody shows (step 6, F1).
+    func searchGone() {
+        if readerIsOverSearch { readerExperiment = nil; readerPicture = nil; readerPath = [] }
+        readerOverSearch = false
+        dismissed(.search)
+    }
+
     /// What presents a screen. SwiftUI presents one screen at a time from a view (review R-02), and drops a
     /// presentation asked for while a dismissal is still animating.
     enum Presenter: Hashable { case reader, experiment, picture, readerExperiment, readerPicture, search, settings }
@@ -674,8 +705,10 @@ final class AppModel {
         } else if presentedExperiment != nil || presentedPicture != nil {
             let going: Presenter = presentedExperiment != nil ? .experiment : .picture
             presentedExperiment = nil; presentedPicture = nil
-            later(after: going) { self.readerPath.append(t) }
+            later(after: going) { if self.readerPath.isEmpty { self.readerOverSearch = false }; self.readerPath.append(t) }
         } else {
+            // A new reader is presented by the search sheet when Search is up (step 6, F1), else over the tabs.
+            if readerPath.isEmpty { readerOverSearch = showSearch && !showSettings && Self.searchHostsReader }
             readerPath.append(t)
         }
     }
