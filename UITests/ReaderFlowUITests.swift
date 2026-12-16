@@ -1,6 +1,6 @@
 import XCTest
 
-/// Step 4, the reader-flow fixer (branch fix/step4-reader-flow): F2 (a slow page under "This did not load."), F4 and F5
+/// Step 4, the reader-flow fixer (branch fix/step4-reader-flow; F2 again in step 6): F2 (a slow page under "This did not load."), F4 and F5
 /// (Share in the reader and in an experiment: the app's part, the system's part, and whether the page under the sheet
 /// stays drawn), F19 (the end link of Human or Machine?). Every measure is printed as a line that starts with "FLOW|",
 /// so the job log holds the evidence.
@@ -95,69 +95,66 @@ final class ReaderFlowUITests: XCTestCase {
     // MARK: F2: a slow page is shown when it comes, and Try again tries
 
     /// Under -uiTestingNetSlow every file takes 20 s, so the page's bytes come at about 20 s and its style sheets and
-    /// scripts at about 40 s. "This did not load." may come at 15 s (the mock's wait with nothing come); once the bytes
-    /// are in it must go, the progress line shows, and the page is shown when it is ready, with no tap.
+    /// scripts by about 48 s. Step 6, F2: the load is alive the whole time, so the cover's spinner covers the wait and
+    /// "This did not load." never shows (step 4 put it up at 15 s and took it down again at about 21 s); the page is
+    /// shown when it is ready, with no tap. The reader's state is read about every second and printed as it changes.
     func testF2SlowPageShownWithNoTap() {
         launch(["-uiTestingNetSlow"])
         guard openFromLatest("How Attention Works") else { return XCTFail("no essay 6b in Latest") }
         let t0 = Date()
         let line = app.staticTexts["This did not load."].firstMatch
-        let failed = line.waitForExistence(timeout: 25)
-        let tFail = Date().timeIntervalSince(t0)
-        let bytes = traceHas("reader-trace", "commit").waitForExistence(timeout: 40)
-        let tBytes = Date().timeIntervalSince(t0)
-        sleep(3)
-        let lineAfterBytes = line.exists && line.isHittable
-        let spinnerAfterBytes = app.activityIndicators.firstMatch.exists
-        let shown = traceHas("reader-trace", "state: shown").waitForExistence(timeout: 90)
-        let tShown = Date().timeIntervalSince(t0)
+        var states: [String] = []
+        var last = ""
+        var lineSeenAt: [Double] = []
+        var tBytes = -1.0, tShown = -1.0
+        while Date().timeIntervalSince(t0) < 90 {
+            let now = Date().timeIntervalSince(t0)
+            let trace = label("reader-trace")
+            let state = trace.split(separator: "\n").first.map(String.init) ?? "(no trace)"
+            if state != last { states.append(String(format: "%.1f s %@", now, state)); last = state }
+            if line.exists { lineSeenAt.append(now) }
+            if tBytes < 0 && tail().contains("] commit") { tBytes = now }
+            if state.contains("shown") { tShown = now; break }
+            usleep(500_000)
+        }
         sleep(1)
         shot(XCUIScreen.main.screenshot(), "F2-1-shown")
-        say("F2-no-tap", String(format: "failure line at %.1f s: %@; bytes (commit) at %.1f s: %@; 3 s later failure line %@, spinner %@; page shown at %.1f s: %@",
-                                tFail, failed ? "yes" : "no", tBytes, bytes ? "yes" : "no", lineAfterBytes ? "STILL UP" : "gone",
-                                spinnerAfterBytes ? "yes" : "no", tShown, shown ? "yes" : "no") + "\n" + tail())
-        XCTAssertTrue(bytes, "the page's bytes come under the slow switch")
-        XCTAssertFalse(lineAfterBytes, "once the page's bytes are in, 'This did not load.' goes")
-        XCTAssertTrue(shown, "the page is shown when it comes, with no tap")
+        say("F2-no-tap", String(format: "bytes (commit) at %.1f s; page shown at %.1f s; failure line seen %ld times%@",
+                                tBytes, tShown, lineSeenAt.count,
+                                lineSeenAt.isEmpty ? "" : String(format: " (first at %.1f s)", lineSeenAt[0]))
+            + "\nstates: " + states.joined(separator: " / ") + "\n" + tail())
+        XCTAssertGreaterThan(tBytes, 0, "the page's bytes come under the slow switch")
+        XCTAssertTrue(lineSeenAt.isEmpty, "no 'This did not load.' while the slow page is on its way")
+        XCTAssertGreaterThan(tShown, 0, "the page is shown when it comes, with no tap")
         XCTAssertFalse(line.exists && line.isHittable, "no failure line over the shown page")
     }
 
-    /// Try again starts a new load (the trace holds a second "load"), and that load's page is shown when it comes: no
-    /// failure line after its bytes, no second tap.
+    /// A load that really fails (-uiTestingNetFail: every file fails after 0.7 s) puts up "This did not load." by
+    /// itself, long before the timer; Try again starts a new load (the trace holds a second "load"), whose failure puts
+    /// the line up again.
     func testF2TryAgainLoadsAndShows() {
-        launch(["-uiTestingNetSlow"])
+        launch(["-uiTestingNetFail"])
         guard openFromLatest("How Attention Works") else { return XCTFail("no essay 6b in Latest") }
+        let t0 = Date()
         let line = app.staticTexts["This did not load."].firstMatch
-        guard line.waitForExistence(timeout: 25) else { return XCTFail("no failure line in 25 s under the slow switch") }
+        guard line.waitForExistence(timeout: 25) else { return XCTFail("no failure line in 25 s under the fail switch") }
+        let tFail = Date().timeIntervalSince(t0)
+        let byTimer = tail().contains("gave up waiting")
         let again = app.buttons["Try again"].firstMatch
         XCTAssertTrue(again.exists && again.isHittable, "Try again can be pressed")
-        let commitsBefore = tail().components(separatedBy: "] commit").count - 1
-        let t0 = Date()
+        let loadsBefore = tail().components(separatedBy: "; load amsite").count - 1
+        let t1 = Date()
         again.tap()
-        sleep(2)
-        let goneAtOnce = !(line.exists && line.isHittable)
+        sleep(1)
         let loads = tail().components(separatedBy: "; load amsite").count - 1
-        // The new attempt's bytes: one more commit in the trace.
-        var tBytes = -1.0
-        while Date().timeIntervalSince(t0) < 40 {
-            if tail().components(separatedBy: "] commit").count - 1 > commitsBefore { tBytes = Date().timeIntervalSince(t0); break }
-            sleep(1)
-        }
-        sleep(3)
-        let lineAfterBytes = line.exists && line.isHittable
-        let shown = traceHas("reader-trace", "state: shown").waitForExistence(timeout: 90)
-        let tShown = Date().timeIntervalSince(t0)
-        say("F2-try-again", String(format: "after Try again: failure line gone at once %@; loads in the trace %ld; new bytes at %.1f s; 3 s later failure line %@; shown at %.1f s: %@",
-                                   goneAtOnce ? "yes" : "no", loads, tBytes, lineAfterBytes ? "STILL UP" : "gone", tShown, shown ? "yes" : "no") + "\n" + tail())
-        XCTAssertTrue(goneAtOnce, "Try again takes the failure line down")
-        // On a slow runner (the iPad mini, run 49534450033) XCUITest's tap can land after the first load's bytes have
-        // taken the line and its button down: then there was nothing to press, and the page must still come.
-        let missed = loads < 2 && tail().contains("bytes came")
-        if missed { say("F2-try-again-missed", "the tap came after the page's bytes had taken Try again down: no second load, as it should be") }
-        XCTAssertTrue(loads >= 2 || missed, "Try again starts a new load")
-        XCTAssertGreaterThan(tBytes, 0, "the new load's bytes come")
-        XCTAssertFalse(lineAfterBytes, "once the new load's bytes are in, no failure line")
-        XCTAssertTrue(shown, "the page of the new attempt is shown with no second tap")
+        let back = line.waitForExistence(timeout: 25)
+        let tBack = Date().timeIntervalSince(t1)
+        say("F2-try-again", String(format: "failure line at %.1f s (%@); after Try again: loads in the trace %ld (before %ld); the line again at %.1f s: %@",
+                                   tFail, byTimer ? "BY THE TIMER" : "by the load's own error", loads, loadsBefore, tBack, back ? "yes" : "no") + "\n" + tail())
+        XCTAssertLessThan(tFail, 20, "a real failure shows by itself, before the timer's 30 s")
+        XCTAssertFalse(byTimer, "the line is the load's own failure")
+        XCTAssertGreaterThan(loads, loadsBefore, "Try again starts a new load")
+        XCTAssertTrue(back, "the new load fails again and says so")
     }
 
     // MARK: F4, F5: Share in the reader and in an experiment

@@ -118,7 +118,7 @@ struct ExperimentScreen: View {
             Group {
                 if let piece {
                     // The reader's states (tester C-02, B-23): a spinner after 2.5 s, "This did not load." with Try
-                    // again on a failure or after 15 s; never a blank page for good.
+                    // again on a failure, or after the wait of ReaderStateMachine (step 6, F2); never a blank page for good.
                     ZStack {
                         SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
                                     textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),

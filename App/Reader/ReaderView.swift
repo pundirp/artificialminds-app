@@ -483,8 +483,8 @@ struct ReaderView: View {
         guard !target.withdrawn, pageURL != nil else { return }
         // Every half second until the page shows or a real error is up: the progress line at 2.5 s, and "This did not
         // load." with Try again when the wait has gone on too long (tester C-03: never a cover for good). How long is
-        // ReaderStateMachine's: 15 s with nothing come, or 45 s after the page's first bytes (step 4, F2: a page whose
-        // files were still coming was put under the failure line at 15 s).
+        // ReaderStateMachine's: 30 s with nothing come, or 45 s after the page's first bytes; a load that fails puts the
+        // line up itself, sooner (step 6, F2: at 15 s the line came while a slow page was still on its way).
         while true {
             try? await Task.sleep(for: .milliseconds(500))
             // A cancelled wait (Try again, or the reader closed) ends here, never marks the new attempt or the app (R-04).
