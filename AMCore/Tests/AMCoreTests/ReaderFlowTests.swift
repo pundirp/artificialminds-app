@@ -1,49 +1,100 @@
 import XCTest
 @testable import AMCore
 
-/// Step 4, F2: a slow page that is arriving is never left under "This did not load.", and Try again starts the wait
-/// again from nothing. Timings from ReaderStateMachine's note.
+/// Step 4 and step 6, F2: a slow page that is arriving is never put under "This did not load.", and Try again starts
+/// the wait again from nothing. Timings from ReaderStateMachine's note: a load that fails says so itself (within
+/// FetchPolicy.giveUpAfter); the timer gives up only after 30 s with nothing come, or 45 s after the first bytes.
 final class ReaderFlowTests: XCTestCase {
     let t = Date(timeIntervalSince1970: 1_800_000_000)
 
-    /// Nothing of the page in 15 s: "This did not load.", not a moment before.
-    func testGivesUpAfter15SecondsWithNothing() {
+    /// Nothing of the page in 30 s: "This did not load.", not a moment before; at 15 s (the step 4 rule) still the spinner.
+    func testGivesUpAfter30SecondsWithNothing() {
         var m = ReaderStateMachine(openedAt: t)
         m.tick(now: t.addingTimeInterval(3))
-        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(14.9)))
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(FetchPolicy.giveUpAfter)), "no failure at 15 s")
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(29.9)))
         XCTAssertEqual(m.state, .slow)
-        XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(FetchPolicy.giveUpAfter)))
+        XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(ReaderStateMachine.giveUpWithNothingAfter)))
+        XCTAssertEqual(ReaderStateMachine.giveUpWithNothingAfter, 30)
         XCTAssertEqual(m.state, .failed(.didNotLoad))
         XCTAssertTrue(m.timedOut)
-        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(30)), "gives up once")
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(60)), "gives up once")
     }
 
-    /// The switch -uiTestingNetSlow (every file 20 s): the failure at 15 s, the page's bytes at 20 s take it down, and
-    /// the page at 41 s is shown with no tap (the testers' F2).
+    /// The timer waits clearly longer than a failing load takes to report its own error (two tries of 7 s), so the
+    /// line on a dead connection is the error's, and the timer's only for a load that neither fails nor comes.
+    func testTheTimerComesAfterARealFailureWould() {
+        let ownError = Double(FetchPolicy.retries + 1) * FetchPolicy.firstByteTimeout
+        XCTAssertGreaterThanOrEqual(ReaderStateMachine.giveUpWithNothingAfter, 2 * ownError)
+        XCTAssertGreaterThan(ReaderStateMachine.giveUpAfterArrival, ReaderStateMachine.giveUpWithNothingAfter)
+    }
+
+    /// The switch -uiTestingNetSlow (every file 20 s), second by second: the spinner from 2.5 s, the page's bytes at
+    /// about 20 s, its style sheets and scripts by about 48 s, and no failure line at any moment (the testers' F2: the
+    /// line from 15 to 21.5 s, then the spinner again by itself).
+    func testSlowPageNeverShowsTheFailure() {
+        var m = ReaderStateMachine(openedAt: t)
+        var seen: [ReaderState] = []
+        for tenth in 1...480 {
+            let now = t.addingTimeInterval(Double(tenth) / 10)
+            if tenth == 206 { m.arrived(now: now) }
+            m.tick(now: now)
+            m.giveUpIfDue(.didNotLoad, now: now)
+            if seen.last != m.state { seen.append(m.state) }
+        }
+        m.pageReady()
+        seen.append(m.state)
+        XCTAssertEqual(seen, [.cover, .slow, .shown], "the cover, the spinner, the page: nothing else")
+    }
+
+    /// Run 49787082719 on the iPhone 17 under the slow switch: the app served the page at 21 s, WebKit committed it
+    /// only at 53 s, the style sheets came at 74.5 s and the page showed at 80.5 s. Each sign of life starts the 45 s
+    /// again, so no failure line at any moment.
+    func testEverySignOfLifeExtendsTheWait() {
+        var m = ReaderStateMachine(openedAt: t)
+        var failed = false
+        for tenth in 1...805 {
+            let now = t.addingTimeInterval(Double(tenth) / 10)
+            if [210, 530, 745].contains(tenth) { m.arrived(now: now) }
+            m.tick(now: now)
+            if m.giveUpIfDue(.didNotLoad, now: now) { failed = true }
+        }
+        XCTAssertFalse(failed)
+        m.pageReady()
+        XCTAssertEqual(m.state, .shown)
+        // A load that then goes silent for 45 s fails.
+        var n = ReaderStateMachine(openedAt: t)
+        n.arrived(now: t.addingTimeInterval(21))
+        n.arrived(now: t.addingTimeInterval(53))
+        XCTAssertFalse(n.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(97.9)))
+        XCTAssertTrue(n.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(98)))
+    }
+
+    /// A failure line the timer put up (nothing for 30 s) still goes when the page's bytes come after it, and the page
+    /// is shown when it is ready (R2-C-02).
     func testBytesAfterTheTimerTakeTheFailureDown() {
         var m = ReaderStateMachine(openedAt: t)
         m.tick(now: t.addingTimeInterval(2.5))
-        m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(15))
+        m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(30))
         XCTAssertEqual(m.state.message, Words.didNotLoad)
-        m.arrived(now: t.addingTimeInterval(20.6))
+        m.arrived(now: t.addingTimeInterval(31))
         XCTAssertEqual(m.state, .slow, "the progress line again, the failure gone")
         XCTAssertNil(m.state.message)
-        for s in stride(from: 21.0, to: 41.0, by: 0.5) {
+        for s in stride(from: 31.5, to: 75.0, by: 0.5) {
             XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(s)), "no failure while the files come (\(s) s)")
         }
         m.pageReady()
         XCTAssertEqual(m.state, .shown)
     }
 
-    /// Bytes before 15 s: no failure at 15 s; a load that then stalls fails 45 s after its bytes.
+    /// Bytes first: no failure at 30 s; a load that then stalls fails 45 s after its bytes.
     func testBytesFirstThenAStall() {
         var m = ReaderStateMachine(openedAt: t)
         m.arrived(now: t.addingTimeInterval(4))
-        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(15)))
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(30)))
         XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(48.9)))
         XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(4 + ReaderStateMachine.giveUpAfterArrival)))
         XCTAssertEqual(m.state, .failed(.didNotLoad))
-        XCTAssertGreaterThan(ReaderStateMachine.giveUpAfterArrival, FetchPolicy.giveUpAfter)
     }
 
     /// A real error stays until Try again: bytes that come after it (they cannot, in WebKit) do not hide it.
@@ -67,8 +118,8 @@ final class ReaderFlowTests: XCTestCase {
         XCTAssertEqual(m.state, .cover)
         XCTAssertNil(m.arrivedAt)
         XCTAssertFalse(m.timedOut)
-        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: again.addingTimeInterval(14)))
-        XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: again.addingTimeInterval(15)))
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: again.addingTimeInterval(29)))
+        XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: again.addingTimeInterval(30)))
         m.pageReady()
         XCTAssertEqual(m.state, .shown)
         XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: again.addingTimeInterval(500)))

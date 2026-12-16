@@ -28,6 +28,18 @@ enum TestSwitch {
     static let plainTabs = has("-uiTestingPlainTabs")
     /// Pictures from the network answer only after 20 s (step 4, F21: the viewer must not wait blank for them).
     static let picturesSlow = has("-uiTestingPicturesSlow")
+    /// Step 6, F3 (iPads): `-uiTestingCutAt 25 -uiTestingCutFor 40`: every request fails as with no connection from 25 s
+    /// after launch for 40 s, while the system's path stays up (the testers' site cut that begins mid-session).
+    static let cutAt: Double? = value("-uiTestingCutAt")
+    static let cutFor: Double = value("-uiTestingCutFor") ?? 3600
+    private static func value(_ name: String) -> Double? {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: name), i + 1 < a.count else { return nil }
+        return Double(a[i + 1])
+    }
+    /// Step 6, A28, a measure for the owner's choice only: Continue reading on Home stops growing at XXXL, as the
+    /// introduction and the bands do. The shipped app does not do this.
+    static let a28CapContinue = has("-uiTestingA28CapContinue")
     /// `-uiTestingOld F1,F21`: those step 4 fixes run as before them, so one run compares before and after.
     static func old(_ fix: String) -> Bool { oldFixes.contains(fix) }
     private static let oldFixes: Set<String> = {
@@ -50,6 +62,9 @@ enum TestSwitch {
     static let siteDown = false
     static let plainTabs = false
     static let picturesSlow = false
+    static let a28CapContinue = false
+    static let cutAt: Double? = nil
+    static let cutFor: Double = 0
     static func old(_ fix: String) -> Bool { false }
 #endif
 }

@@ -16,6 +16,9 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
     private var running: [ObjectIdentifier: Task<Void, Never>] = [:]
     /// UI tests only: one line per answer (see AppModel.trace).
     var log: (@MainActor (String) -> Void)?
+    /// A file of the page was served: the reader's wait counts it as the load alive (step 6, F2). Set by the web view's
+    /// current owner (SiteWebView); a warm web view moves between owners.
+    var onServed: (@MainActor () -> Void)?
     /// UI tests only: the app's copy of count.js was served.
     var onCounterScript: (@MainActor () -> Void)?
 
@@ -83,6 +86,7 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
                 unsafeTask.didReceive(response)
                 unsafeTask.didReceive(f.data)
                 unsafeTask.didFinish()
+                self.onServed?()
             } catch {
                 guard !Task.isCancelled else { return }
                 log?("failed \(web.lastPathComponent): \(error)")

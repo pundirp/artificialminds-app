@@ -57,6 +57,22 @@ final class AppModel {
     /// opened once the index is in (review R-03, S-01).
     @ObservationIgnored private var pendingURL: URL?
     var showSearch = false
+    /// A screen opened from Search (the reader, an experiment, a picture) is presented by the search sheet, over it, as
+    /// it is presented over a tab from Latest (step 6, F1). Before, the sheet went first and the screen came only once
+    /// its dismissal had ended: about a second of empty paper (the curtain) between them. Set as such a screen opens
+    /// with nothing else up (`hostNewCover`); it matters only while one is up.
+    var coversOverSearch = false
+    /// `-uiTestingOld F1S` (and F1) keeps the step 4 way: the sheet goes, then the screen comes over the tabs.
+    static let searchHostsCovers = !TestSwitch.old("F1S") && !TestSwitch.old("F1")
+    var readerIsOverSearch: Bool { coversOverSearch && !readerPath.isEmpty }
+    var experimentIsOverSearch: Bool { coversOverSearch && presentedExperiment != nil }
+    var pictureIsOverSearch: Bool { coversOverSearch && presentedPicture != nil }
+    /// A screen is up over the search sheet.
+    var coverIsOverSearch: Bool { readerIsOverSearch || experimentIsOverSearch || pictureIsOverSearch }
+    /// A screen opens with none up: the search sheet presents it if Search is up.
+    private func hostNewCover() {
+        if !coverUp { coversOverSearch = showSearch && !showSettings && Self.searchHostsCovers }
+    }
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
     var showSettings = false
@@ -133,6 +149,11 @@ final class AppModel {
         // the store alone.
         var c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
         if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
+        if let at = TestSwitch.cutAt { c = CutClient(inner: c, from: Date().addingTimeInterval(at), for: TestSwitch.cutFor) }
+        // Every request tells the connection state what it found (step 6, F3 on the iPads: a cut that begins while the
+        // app runs showed no offline line, because only the index and a page's own load were ever counted).
+        let signals = SiteSignals()
+        c = ReportingHTTPClient(inner: c, report: { signal in signals.send(signal) })
         let s = try? FileStore(root: AppPaths.store)
         client = c
         store = s
@@ -143,6 +164,7 @@ final class AppModel {
             places = p
         }
         if TestSwitch.offline { online = false; link.path(false) }
+        signals.target = { [weak self] signal in self?.siteSaid(signal) }
         #if DEBUG
         KeyCatcher.KeyView.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } }
         #endif
@@ -339,6 +361,21 @@ final class AppModel {
             }
         }
     }
+    /// What a request found (ReportingHTTPClient): the first that got no answer puts the offline line up, the first
+    /// the site answered takes it down (step 6, F3).
+    private func siteSaid(_ signal: SiteSignal) {
+        switch signal {
+        case .noAnswer:
+            if link.online { trace("a request got no answer: offline") }
+            noteNetworkFailure(NetError.offline)
+        case .answered:
+            guard link.siteFailed else { return }
+            trace("the site answered: online")
+            setLink { $0.siteAnswered() }
+            probedOffline = false
+        }
+    }
+
     /// Marked offline by the probe, not by the system's path: the probe starts again when the app comes back.
     @ObservationIgnored private var probedOffline = false
 
@@ -544,7 +581,21 @@ final class AppModel {
         // sheet goes first, then the screen comes (S-02, review R-02).
         switch route {
         case .reader, .sitePage, .withdrawn, .experiment, .picture, .home, .latest, .gallery, .experiments:
-            if showSearch || showSettings {
+            // A page asked for from Search (a result, or a link in a screen already over Search) opens over the sheet,
+            // with no wait for it to go (step 6, F1). A tab goes as before: the sheet goes first.
+            let overSearch: Bool
+            switch route {
+            case .reader, .sitePage, .withdrawn, .experiment, .picture: overSearch = showSearch && !showSettings && Self.searchHostsCovers
+            default: overSearch = false
+            }
+            if (showSearch || showSettings) && !overSearch {
+                // A tab asked for from a screen over Search: the screen goes first, then Search, then the tab.
+                if coverIsOverSearch {
+                    let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
+                    closeCovers()
+                    later(after: going) { self.go(route) }
+                    return
+                }
                 // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
                 // them (tester A retest R2-a-02: Home for half a second before a search result's reader).
                 switch route {
@@ -596,16 +647,16 @@ final class AppModel {
             } else if presentedExperiment != nil || presentedPicture != nil {
                 let going: Presenter = presentedExperiment != nil ? .experiment : .picture
                 presentedExperiment = nil; presentedPicture = nil
-                later(after: going) { self.presentedExperiment = x }
-            } else { presentedExperiment = x }
+                later(after: going) { self.hostNewCover(); self.presentedExperiment = x }
+            } else { hostNewCover(); presentedExperiment = x }
         case .picture(let id):
             let p = PictureTarget(pictureID: id)
             if !readerPath.isEmpty {
                 if readerExperiment != nil { readerExperiment = nil; later(after: .readerExperiment) { self.readerPicture = p } } else { readerPicture = p }
             } else if presentedExperiment != nil {
                 presentedExperiment = nil
-                later(after: .experiment) { self.presentedPicture = p }
-            } else { presentedPicture = p }
+                later(after: .experiment) { self.hostNewCover(); self.presentedPicture = p }
+            } else { hostNewCover(); presentedPicture = p }
         case .samePage: break
         case .outside(let url): UIApplication.shared.open(url)
         case .ignore: break
@@ -619,6 +670,14 @@ final class AppModel {
         readerExperiment = nil; readerPicture = nil
         presentedExperiment = nil; presentedPicture = nil
         readerPath = []
+    }
+
+    /// The search sheet has gone (its onDismiss). A reader it still held, if the sheet went some other way than Back
+    /// (a key), is forgotten, so the next reader is not pushed onto a stack nobody shows (step 6, F1).
+    func searchGone() {
+        if coverIsOverSearch { closeCovers() }
+        coversOverSearch = false
+        dismissed(.search)
     }
 
     /// What presents a screen. SwiftUI presents one screen at a time from a view (review R-02), and drops a
@@ -674,8 +733,10 @@ final class AppModel {
         } else if presentedExperiment != nil || presentedPicture != nil {
             let going: Presenter = presentedExperiment != nil ? .experiment : .picture
             presentedExperiment = nil; presentedPicture = nil
-            later(after: going) { self.readerPath.append(t) }
+            later(after: going) { self.hostNewCover(); self.readerPath.append(t) }
         } else {
+            // A new reader is presented by the search sheet when Search is up (step 6, F1), else over the tabs.
+            hostNewCover()
             readerPath.append(t)
         }
     }
@@ -738,6 +799,25 @@ struct SlowPicturesClient: HTTPClient {
         if ["webp", "jpg", "jpeg", "png", "avif"].contains(request.url.pathExtension.lowercased()) {
             try await Task.sleep(for: .seconds(20))
         }
+        return try await inner.send(request)
+    }
+}
+
+/// Hands a request's signal to the model on the main actor; the model is set once it exists.
+final class SiteSignals: @unchecked Sendable {
+    @MainActor var target: ((SiteSignal) -> Void)?
+    func send(_ s: SiteSignal) { Task { @MainActor in self.target?(s) } }
+}
+
+/// UI tests only (`-uiTestingCutAt`, `-uiTestingCutFor`): every request fails as with no connection during the window.
+struct CutClient: HTTPClient {
+    let inner: any HTTPClient
+    let from: Date
+    let length: Double
+    init(inner: any HTTPClient, from: Date, for length: Double) { self.inner = inner; self.from = from; self.length = length }
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        let t = Date().timeIntervalSince(from)
+        if t >= 0 && t < length { throw NetError.offline }
         return try await inner.send(request)
     }
 }

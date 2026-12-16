@@ -32,3 +32,54 @@ public struct Connectivity: Sendable, Equatable {
     /// The site answered (the probe got its icon, or the index came).
     public mutating func siteAnswered() { siteFailed = false }
 }
+
+/// What one request to the site says about the connection (step 6, F3 on the iPads): a cut that begins while the app
+/// runs is told to the app by the first request that fails, whichever part of the app made it (a picture, a page's
+/// file, the index, a keep pass), and its end by the first that the site answers.
+public enum SiteSignal: Sendable, Equatable {
+    /// No answer for want of a connection: the offline line is due.
+    case noAnswer
+    /// The site answered.
+    case answered
+
+    /// The signal of a request's outcome, or nil when it says nothing about the connection.
+    public static func of(_ request: HTTPRequest, _ outcome: Result<HTTPResponse, Error>) -> SiteSignal? {
+        switch outcome {
+        case .failure(let e):
+            if let n = e as? NetError, n == .offline || n == .timeout { return .noAnswer }
+            return nil
+        case .success(let r):
+            // A server error, or a 200 page of HTML for a file that is not a page (a captive portal's login page answers
+            // every address with one), is not the site's answer.
+            guard r.status < 500 else { return nil }
+            if r.status == 200 {
+                let html = (r.headers["content-type"] ?? "").lowercased().contains("text/html")
+                if html != (MIME.type(for: request.url) == "text/html") { return nil }
+            }
+            return .answered
+        }
+    }
+}
+
+/// An HTTP client that tells `report` what each request said about the connection (SiteSignal), then gives the outcome
+/// back unchanged.
+public struct ReportingHTTPClient: HTTPClient {
+    public let inner: any HTTPClient
+    public let report: @Sendable (SiteSignal) -> Void
+
+    public init(inner: any HTTPClient, report: @escaping @Sendable (SiteSignal) -> Void) {
+        self.inner = inner
+        self.report = report
+    }
+
+    public func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        do {
+            let r = try await inner.send(request)
+            if let s = SiteSignal.of(request, .success(r)) { report(s) }
+            return r
+        } catch {
+            if let s = SiteSignal.of(request, .failure(error)) { report(s) }
+            throw error
+        }
+    }
+}

@@ -54,18 +54,26 @@ public enum ReaderFailure: Sendable, Equatable {
 
 /// Moves the reader from cover to page. Pure, so its timings are tested without a web view.
 ///
-/// When the reader gives up (step 4, F2): 15 s after the open if nothing of the page has come, as the mock asks. Once
-/// the page's first bytes are in (WebKit committed the load), the load is alive and its files are on the way, so the
-/// reader waits for them, up to `giveUpAfterArrival` from those bytes; a failure line put up by the timer before then is
-/// taken down again when the bytes come. A real error (the load failed) stays until Try again.
+/// When the reader gives up. A load that fails says so itself: each file the page asks for fails within FetchPolicy's
+/// two tries of 7 s to the first byte (FetchPolicy.giveUpAfter, the mock's 15 s), at once offline, and that error puts
+/// up "This did not load." and stays until Try again. The timer is only the backstop for a load that neither fails nor
+/// comes (tester C-03: never a cover for good): `giveUpWithNothingAfter` from the open if nothing of the page has come,
+/// and `giveUpAfterArrival` from the last sign of life (a file of the page served by the app, or WebKit's commit) if the
+/// page is still not shown.
+/// Step 6, F2: the timer used to give up at 15 s with nothing come, while a slow page was still on its way; its bytes
+/// then took the line down again by themselves, a failure that took itself back. A failure line the timer put up still
+/// goes when bytes come after it, so a page that arrives is shown (R2-C-02).
 public struct ReaderStateMachine: Sendable, Equatable {
     /// Seconds after the page's first bytes before a page still not shown counts as failed. Each file the page asks for
     /// fails by itself within FetchPolicy's two tries of 7 s to the first byte, so a living load is shown well before.
     public static let giveUpAfterArrival: TimeInterval = 45
+    /// Seconds after the open with nothing of the page come before the timer counts the wait as failed: twice the time
+    /// in which a load that fails reports its own error (step 6, F2; was FetchPolicy.giveUpAfter, 15 s).
+    public static let giveUpWithNothingAfter: TimeInterval = 2 * FetchPolicy.giveUpAfter
 
     public private(set) var state: ReaderState = .cover
     public private(set) var openedAt: Date
-    /// When the page's first bytes came, or nil.
+    /// When the page last showed a sign of life (a file served, WebKit's commit), or nil.
     public private(set) var arrivedAt: Date?
     /// The failure on screen was put up by the timer while the load was still running, not by an error.
     public private(set) var timedOut = false
@@ -98,7 +106,7 @@ public struct ReaderStateMachine: Sendable, Equatable {
         guard state == .cover || state == .slow else { return false }
         let due: Bool
         if let arrivedAt { due = now.timeIntervalSince(arrivedAt) >= Self.giveUpAfterArrival }
-        else { due = now.timeIntervalSince(openedAt) >= FetchPolicy.giveUpAfter }
+        else { due = now.timeIntervalSince(openedAt) >= Self.giveUpWithNothingAfter }
         guard due else { return false }
         state = .failed(f)
         timedOut = true

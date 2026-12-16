@@ -483,8 +483,8 @@ struct ReaderView: View {
         guard !target.withdrawn, pageURL != nil else { return }
         // Every half second until the page shows or a real error is up: the progress line at 2.5 s, and "This did not
         // load." with Try again when the wait has gone on too long (tester C-03: never a cover for good). How long is
-        // ReaderStateMachine's: 15 s with nothing come, or 45 s after the page's first bytes (step 4, F2: a page whose
-        // files were still coming was put under the failure line at 15 s).
+        // ReaderStateMachine's: 30 s with nothing come, or 45 s after the page's first bytes; a load that fails puts the
+        // line up itself, sooner (step 6, F2: at 15 s the line came while a slow page was still on its way).
         while true {
             try? await Task.sleep(for: .milliseconds(500))
             // A cancelled wait (Try again, or the reader closed) ends here, never marks the new attempt or the app (R-04).
@@ -588,11 +588,16 @@ struct ReaderView: View {
         // Search or Settings comes back once the reader's cover has gone, from the cover's onDismiss (RootView), not
         // after a fixed 450 ms: a sheet asked for while the cover is still going away is dropped, now and then on a slow
         // device (hunt app-review-6).
-        if back != .none {
+        // Over Search the sheet is still there under the reader (step 6, F1): nothing to bring back.
+        if back != .none && !model.readerIsOverSearch {
             let model = model
             ReaderDismissal.then = { if back == .search { model.showSearch = true } else { model.showSettings = true } }
         }
-        model.readerPath = []; dismiss()
+        // Over Search, emptying the path closes the reader; a dismiss() after it reached the search sheet under it and
+        // closed that too (step 6, run 49787082719: Search was gone after Back).
+        let over = model.readerIsOverSearch
+        model.readerPath = []
+        if !over { dismiss() }
     }
 }
 

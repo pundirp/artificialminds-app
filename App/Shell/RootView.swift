@@ -39,17 +39,24 @@ struct RootView: View {
                 CountTraceLabel()
             }
         }
-        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty }, set: { if !$0 { model.readerPath = [] } }),
+        // The reader, an experiment and a picture over the tabs; over Search, the search sheet presents them (SearchView,
+        // step 6, F1).
+        .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty && !model.coversOverSearch },
+                                              set: { if !$0 { model.readerPath = [] } }),
                          onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
             ReaderStack().environment(model)
         }
-        .fullScreenCover(item: $model.presentedExperiment, onDismiss: { model.dismissed(.experiment) }) { target in
+        .fullScreenCover(item: Binding(get: { model.coversOverSearch ? nil : model.presentedExperiment },
+                                       set: { model.presentedExperiment = $0 }),
+                         onDismiss: { model.dismissed(.experiment) }) { target in
             ExperimentScreen(pieceID: target.pieceID).environment(model)
         }
-        .fullScreenCover(item: $model.presentedPicture, onDismiss: { model.dismissed(.picture) }) { target in
+        .fullScreenCover(item: Binding(get: { model.coversOverSearch ? nil : model.presentedPicture },
+                                       set: { model.presentedPicture = $0 }),
+                         onDismiss: { model.dismissed(.picture) }) { target in
             PictureViewer(startID: target.pictureID).environment(model)
         }
-        .sheet(isPresented: $model.showSearch, onDismiss: { model.dismissed(.search) }) {
+        .sheet(isPresented: $model.showSearch, onDismiss: { model.searchGone() }) {
             SearchView().environment(model)
                 // iPad: a full page, as the mock's search, not a small form sheet over the keyboard (sitting 8).
                 .presentationSizing(.page)
