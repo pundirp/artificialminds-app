@@ -1,0 +1,176 @@
+# Step 6, tester "webkit" (Part I): the reader in Playwright WebKit. Runs only on pushes to step6/test-webkit.
+# Linux jobs: the sweep over every bundled page at the kit's 34 sizes and three text sizes, the Canon pop-up at every
+# size, width changes, Contents jumps, search landings, probes of cut edges against the plain page, evidence pictures.
+# One macOS job (Playwright WebKit on macOS, where the pages' Iowan Old Style exists) confirms findings about text that
+# does not fit (brief 4.5).
+# Pages come ONLY from Pages/ through Pages/manifest.json (brief 4.7): the scripts refuse every other request, and the
+# live site and the counter are also pointed at 127.0.0.1 on the runners. The only token used is the job's own
+# GITHUB_TOKEN: pictures go to the orphan branch step6/shots-webkit, data to this branch under Testing/webkit-data/.
+name: step6-webkit
+on:
+  push:
+    branches: ['step6/test-webkit']
+permissions:
+  contents: write
+concurrency:
+  group: step6-webkit
+  cancel-in-progress: false
+env:
+  PW_VERSION: 1.66.0
+  RUNF: run-${{ github.run_number }}
+
+jobs:
+  sweep:
+    name: Sweep shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install Playwright WebKit
+        working-directory: .github/step6-webkit
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@${PW_VERSION}
+          npx playwright install --with-deps webkit
+      - name: Keep the live site and the counter off the network
+        run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
+      - name: Sweep
+        working-directory: .github/step6-webkit
+        env: { REPO: '${{ github.workspace }}', OUT: '${{ github.workspace }}/out' }
+        run: |
+          echo "S6W commit $(git rev-parse --short HEAD) shard ${{ matrix.shard }}"
+          mkdir -p "$OUT"
+          timeout 48m node sweep.mjs ${{ matrix.shard }} 6 2>&1 | tee "$OUT/sweep-${{ matrix.shard }}.log" | grep -E "S6W|Error" | cut -c1-400 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'sweep-${{ matrix.shard }}', path: out, retention-days: 1 }
+
+  checks:
+    name: Checks ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [canon, turns, search, probe]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install Playwright WebKit
+        working-directory: .github/step6-webkit
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@${PW_VERSION}
+          npx playwright install --with-deps webkit
+      - name: Keep the live site and the counter off the network
+        run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
+      - name: Run ${{ matrix.part }}
+        working-directory: .github/step6-webkit
+        env: { REPO: '${{ github.workspace }}', OUT: '${{ github.workspace }}/out' }
+        run: |
+          echo "S6W commit $(git rev-parse --short HEAD) part ${{ matrix.part }}"
+          mkdir -p "$OUT"
+          run() { local name="$1" mins="$2"; shift 2; timeout "${mins}m" "$@" > "$OUT/$name.log" 2>&1; echo "S6W done $name exit $?"; }
+          case "${{ matrix.part }}" in
+            canon)
+              run fonts 3 node fonts.mjs
+              ( run special 44 node special.mjs ) &
+              ( run clipbox 6 node clipbox.mjs; run offline 10 node offline.mjs; run textscale 8 node textscale.mjs ) &
+              wait ;;
+            turns)
+              ( run rotate 35 node rotate.mjs ) &
+              ( run jumps 30 node jumps.mjs ) &
+              ( run verify 30 node verify.mjs; run narrow 20 env DEVS=p320,m320,p375,duoC,c744 node narrow.mjs ) &
+              wait ;;
+            search)
+              ( run search-p393 30 env DEV=p393 PER=8 node searchland.mjs ) &
+              ( run search-c1024 30 env DEV=c1024 PER=8 node searchland.mjs ) &
+              ( run evidence 30 node evidence.mjs ev6.json ) &
+              wait ;;
+            probe)
+              ( mkdir -p "$OUT/pa"; OUT="$OUT/pa" SUFFIX=-a timeout 40m node probe.mjs probe6a.json > "$OUT/probe-a.log" 2>&1; echo "S6W done probe-a $?" ) &
+              ( mkdir -p "$OUT/pb"; OUT="$OUT/pb" SUFFIX=-b timeout 40m node probe.mjs probe6b.json > "$OUT/probe-b.log" 2>&1; echo "S6W done probe-b $?" ) &
+              wait
+              mv "$OUT"/pa/data-probe-a.json "$OUT"/pb/data-probe-b.json "$OUT"/ 2>/dev/null; rm -rf "$OUT/pa" "$OUT/pb" ;;
+          esac
+          for f in "$OUT"/*.log; do echo "== $f"; grep -E "S6W" "$f" | cut -c1-600 | tail -n 400; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'checks-${{ matrix.part }}', path: out, retention-days: 1 }
+
+  gather:
+    needs: [sweep, checks]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - name: Analyse and stage
+        run: |
+          python3 -m pip install --user --break-system-packages pillow >/dev/null
+          ls all | head -50
+          python3 .github/step6-webkit/publish.py all stage-data stage-shots linux 330
+          echo "commit $(git rev-parse HEAD), run ${{ github.run_id }}, ${RUNF}" > stage-data/RUN.txt
+          head -c 60000 stage-data/summary.txt | sed 's/^/S6W summary /'
+          du -sh stage-data stage-shots
+      - name: Push pictures and data
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: bash .github/step6-webkit/push.sh "$PWD/stage-shots" "$PWD/stage-data" "$RUNF" linux
+
+  mac:
+    name: macOS confirmation
+    # only when the pushed commit's message holds [mac], so a Linux-only run starts no macOS job (gate, brief section 6)
+    if: contains(github.event.head_commit.message, '[mac]')
+    runs-on: xcode-27
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install Playwright WebKit
+        working-directory: .github/step6-webkit
+        timeout-minutes: 15
+        run: |
+          sw_vers || true
+          npm install --no-save --no-audit --no-fund playwright@${PW_VERSION}
+          if ! npx playwright install webkit; then
+            echo "S6W playwright ${PW_VERSION} has no WebKit for this macOS; trying the newest"
+            npm install --no-save --no-audit --no-fund playwright@latest
+            npx playwright install webkit
+          fi
+          npx playwright --version | sed 's/^/S6W /'
+          python3 -m pip install pillow >/dev/null
+      - name: Keep the live site and the counter off the network
+        run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
+      - name: Confirm on macOS
+        working-directory: .github/step6-webkit
+        env: { REPO: '${{ github.workspace }}', OUT: '${{ github.workspace }}/out' }
+        run: |
+          echo "S6W commit $(git rev-parse --short HEAD) mac"
+          mkdir -p "$OUT"
+          run() { local name="$1" mins="$2"; shift 2; timeout "${mins}m" "$@" > "$OUT/$name.log" 2>&1; echo "S6W done $name exit $?"; }
+          # macOS has no GNU timeout: the same, by perl's alarm (minutes as "<n>m")
+          command -v timeout >/dev/null || timeout() { local m="${1%m}"; shift; perl -e 'alarm shift; exec @ARGV' "$((m * 60))" "$@"; }
+          run fonts 3 node fonts.mjs
+          ( for s in 0 1; do run sweep-$s 30 env DEVS=p320,p390,c744,c1024,foldP,l852 node sweep.mjs $s 2; done ) &
+          ( run special 40 env ONLY=canon,fig9 CANON_TEXT=d,xxxl node special.mjs ) &
+          ( run evidence 15 node evidence.mjs ev6.json; run narrow 20 node narrow.mjs; mkdir -p "$OUT/pm"; OUT="$OUT/pm" SUFFIX=-mac timeout 25m node probe.mjs probe6mac.json > "$OUT/probe-mac.log" 2>&1; mv "$OUT/pm/data-probe-mac.json" "$OUT/" 2>/dev/null; rm -rf "$OUT/pm" ) &
+          wait
+          for f in "$OUT"/*.log; do echo "== $f"; grep -E "S6W" "$f" | cut -c1-600 | tail -n 400; done
+      - name: Analyse, stage and push
+        if: always()
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          python3 .github/step6-webkit/publish.py out stage-data stage-shots mac 150
+          echo "commit $(git rev-parse HEAD), run ${{ github.run_id }}, ${RUNF}, macOS $(sw_vers -productVersion)" > stage-data/RUN.txt
+          head -c 40000 stage-data/summary.txt | sed 's/^/S6W summary /'
+          bash .github/step6-webkit/push.sh "$PWD/stage-shots" "$PWD/stage-data" "$RUNF" mac
