@@ -99,13 +99,28 @@
   /* A touch, wheel or key after a turn whose resize WebKit has not sent yet (it can come late on a long page) starts the
      reader's new place there: the turn then puts nothing back over it. */
   var scrolledSinceTurn = false;
-  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; };
+  /* WebKit sends scroll events only from its rendering updates. Before its first ones (a cold start) or while the
+     page is busy, the reader's scroll has moved the page and no event has come, so a turn put back the place kept
+     at load: 2a's title (step 6, D2-08). After the reader's own input the place is also read on a timer, a few
+     times, whenever the page has moved since it was last kept and no scroll event has come in the meantime. */
+  var keptY = -1, scrollSeen = 0, pollT = 0;
+  function poll(n) {
+    clearTimeout(pollT);
+    if (n <= 0) return;
+    pollT = setTimeout(function () {
+      if (!lastW) lastW = innerWidth;
+      if (innerWidth === lastW && Math.abs(scrollY - keptY) > 1 && Date.now() - scrollSeen > 150) keep();
+      poll(n - 1);
+    }, 200);
+  }
+  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; poll(14); };
   ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, byUser, { passive: true }); });
   /* The place is kept with its block itself, so a turn puts back that very block (step 4,
      D2-08). The width is taken at the reader's first scroll if the page's "load" has not come yet (a slow picture):
      before, no place was kept until then, and a turn could not put it back. */
-  function keep() { keptPlace = currentPlace(); keptEl = keptPlace ? placeEl : null; }
+  function keep() { keptPlace = currentPlace(); keptEl = keptPlace ? placeEl : null; keptY = scrollY; }
   addEventListener('scroll', function () {
+    scrollSeen = Date.now();
     if (!lastW) lastW = innerWidth;
     if (innerWidth !== lastW) return;
     if (Date.now() > userUntil && Date.now() > jumpUntil) return;
@@ -116,10 +131,11 @@
     jumpUntil = Date.now() + 700;
     if (el && el.isConnected && el.getClientRects().length) scrollToEl(el, p.fraction);
     else applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
-    keptPlace = p; keptEl = el;
+    keptPlace = p; keptEl = el; keptY = scrollY;
   }
   addEventListener('resize', function () {
     var w = innerWidth;
+    if (w !== lastW && lastW) clearTimeout(pollT);
     if (w !== lastW && lastW && scrolledSinceTurn) { scrolledSinceTurn = false; lastW = w; requestAnimationFrame(function () { fitWide(); keep(); }); return; }
     if (w !== lastW && lastW) {
       var p = keptPlace, pel = keptEl;
