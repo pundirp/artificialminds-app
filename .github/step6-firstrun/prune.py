@@ -12,13 +12,13 @@ for f in files:
     w = m.group(1) if m else "?"
     if w not in wins: wins[w] = []; order.append(w)
     wins[w].append(f)
+IMPORTANT = ("open", "back", "launch", "relaunch", "jump", "foreground", "close", "landscape", "portrait", "save", "share", "alert", "tab")
 def ranks(fs):
-    first = [fs[0]]
     blank = [f for f in fs if "-blank" in f][:1] + [f for f in fs if "-dark" in f][:1]
-    chg = [f for f in fs if f.endswith("-c.jpg")][:1]
+    chg = [f for f in fs if f.endswith("-c.jpg")][:2]
     last = [fs[-1]]
+    first = [fs[0]]
     rest = [f for f in fs if f not in first + blank + chg + last]
-    # spread the rest: middle first, then halves
     spread, q = [], [rest]
     while q:
         nq = []
@@ -28,18 +28,22 @@ def ranks(fs):
             spread.append(r[m]); nq += [r[:m], r[m+1:]]
         q = nq
     out = []
-    for f in first + blank + chg + last + spread:
+    for f in blank + chg + last + spread[:2] + first + spread[2:]:
         if f not in out: out.append(f)
     return out
 lists = {w: ranks(wins[w]) for w in order}
-keep, rnd = set(), 0
-while len(keep) < budget:
-    added = False
-    for w in order:
-        if rnd < len(lists[w]) and len(keep) < budget:
-            keep.add(lists[w][rnd]); added = True
-    if not added: break
-    rnd += 1
+imp = [w for w in order if any(k in w for k in IMPORTANT)]
+oth = [w for w in order if w not in imp]
+keep = set()
+for group, maxr in ((imp, 6), (oth, 1), (imp, 99), (oth, 99)):
+    rnd = 0
+    while len(keep) < budget and rnd < maxr:
+        added = False
+        for w in group:
+            if rnd < len(lists[w]) and len(keep) < budget and lists[w][rnd] not in keep:
+                keep.add(lists[w][rnd]); added = True
+        if not added: break
+        rnd += 1
 for f in files:
     if f not in keep: os.remove(os.path.join(d, f))
 print(f"S6P kept {len(keep)} of {len(files)} frames; per window: " + " ".join(f"{w}={sum(1 for f in wins[w] if f in keep)}/{len(wins[w])}" for w in order))

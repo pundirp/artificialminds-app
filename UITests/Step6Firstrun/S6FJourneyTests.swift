@@ -334,7 +334,10 @@ final class S6FJourneyTests: S6FBase {
                 shot("share-\(k)")
                 let close = app.buttons.matching(NSPredicate(format: "label == 'Close' AND identifier != 'viewer-close'")).firstMatch
                 mark("s04-share-\(k)-close", 3)
-                if close.exists && close.isHittable { close.tap() } else {
+                if close.exists && close.isHittable { close.tap() } else if screenSize().width > 700 {
+                    say("share popover: a tap outside it")
+                    app.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.5)).tap()
+                } else {
                     say("share sheet Close not found, pull down")
                     app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
                 }
