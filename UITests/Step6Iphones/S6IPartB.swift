@@ -63,11 +63,13 @@ class S6IPartB: S6IBase3 {
     }
 
     func viewerStatus() -> String {
+        guard app.state == .runningForeground else { return "no status (app not in front)" }
         let s = app.staticTexts["viewer-status"].firstMatch
         return s.exists ? "status '\(s.label)'" : "no status"
     }
 
     func pictureId() -> String {
+        guard app.state == .runningForeground else { return "(app not in front, state \(app.state.rawValue))" }
         let p = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'")).allElementsBoundByIndex
         return p.filter { $0.frame.minX >= -1 && $0.frame.minX < screenSize().width - 2 }.map { $0.identifier }.joined(separator: ",")
     }
@@ -142,11 +144,12 @@ class S6IPartB: S6IBase3 {
         var n = 0
         var log: [String] = []
         let t00 = Date()
-        for _ in 0..<4 {
-            for b in order {
-                if n >= 36 || Date().timeIntervalSince(t00) > 480 { break }
+        var lost = Set<Int>()
+        for _ in 0..<5 {
+            for b in order where !lost.contains(b) {
+                if n >= 36 || Date().timeIntervalSince(t00) > 400 { break }
+                guard let p = bandPoint(b) else { lost.insert(b); log.append("band \(b): not brought into view"); say("f22 band \(b) not brought into view"); continue }
                 n += 1
-                guard let p = bandPoint(b) else { log.append("\(n) band \(b): not brought into view"); continue }
                 sleep(1)
                 let sample = (n % 5 == 1)
                 mark("open\(n)-band\(b)", window: 3.0, offsets: sample ? [0.2, 0.6, 1.2] : [], distinct: 0)
@@ -224,7 +227,9 @@ class S6IPartB: S6IBase3 {
     // MARK: F18: what comes back after a quit (as the owner sees it, no test argument)
 
     func relaunchMarked(_ label: String) {
-        mark(label, window: 8, offsets: [0.5, 1.0, 2.0, 4.0], distinct: 4)
+        // Pictures taken by the Mac at fixed times, whatever the test is waiting for, and every change in the video.
+        note(label + "-snaps", host("snaps \(clean(label)) 2,4,6,8,12,16,20,25"))
+        mark(label, window: 26, offsets: [1, 2, 4, 6, 8, 10, 13, 16, 20, 25], distinct: 6)
         let t0 = Date()
         app.launch()
         shotsAfter(label, t0, [3, 7])
@@ -235,6 +240,14 @@ class S6IPartB: S6IBase3 {
 
     func testOwnerF18Return() {
         recStart("f18-\(dev)")
+        // Control: how long this simulator takes to bring a system app to the screen.
+        let control = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        note("control-snaps", host("snaps control-settings 1,2,4,6,8"))
+        mark("control-settings-launch", window: 10, offsets: [0.5, 1, 2, 3, 4, 6, 8], distinct: 6)
+        let c0 = Date()
+        control.launch()
+        note("control-settings", String(format: "launch returned after %.1f s", Date().timeIntervalSince(c0)))
+        sleep(8); control.terminate(); sleep(2)
         app.launch()
         sleep(10); closeIntroFast()
         // A: an essay at its place.
@@ -269,6 +282,14 @@ class S6IPartB: S6IBase3 {
         sleep(1); shot("D-latest-before-quit"); screenTexts("D-latest-before-quit")
         quitFromSwitcher()
         relaunchMarked("D-latest-relaunch")
+        // E runs in its own pass (testF18Link): the hand-over of an address waits for the app to be still, which
+        // with the Home animations running it never is.
+        recStop("f18-\(dev)")
+    }
+
+    func testF18Link() {
+        recStart("f18e-\(dev)")
+        launch()
         // E: an essay open, then the app opened from a link to a picture: the old essay must not come first,
         // and must not come back after the next quit.
         if openFromLatest("Your Order Is on the Truck") {
@@ -282,7 +303,7 @@ class S6IPartB: S6IBase3 {
             quitFromSwitcher()
             relaunchMarked("E-relaunch-after-link")
         }
-        recStop("f18-\(dev)")
+        recStop("f18e-\(dev)")
     }
 
     // MARK: F21: the widget on the home screen and its tap; the widget's address with slow pictures
@@ -324,7 +345,10 @@ class S6IPartB: S6IBase3 {
             return hit && n.frame.width > 100 && n.frame.height > 100 && n.frame.minY >= 0
         }
         note("w-elements", cands.prefix(10).map { "'\($0.label)' id '\($0.id)' \($0.frame)" }.joined(separator: "\n"))
-        let target: CGRect? = cands.first?.frame
+        // The app's own widget: named for the app, in the screen's frame (not a stack of other widgets, not a frame inside one).
+        let own = cands.filter { $0.label.localizedCaseInsensitiveContains("Artificial Minds") && !$0.id.hasPrefix("widget-stack") && $0.frame.minY > 20 }
+        let target: CGRect? = own.first?.frame
+        note("w-target", target.map { "\($0)" } ?? "none")
         if let t = target {
             recStart("f21-\(dev)")
             mark("widget-tap", window: 8, offsets: [0.3, 0.6, 1.0, 2.0, 4.0], distinct: 8)

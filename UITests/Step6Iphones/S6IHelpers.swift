@@ -450,7 +450,7 @@ extension S6IBase3 {
                 dragExact(from: 0.72, to: 0.4); usleep(500_000); continue
             }
             let y = n.frame.height > 140 ? n.frame.minY + 32 : n.frame.midY
-            if y > 150 && y < h - 180 { return CGPoint(x: n.frame.midX, y: y) }
+            if y > 150 && y < h - 130 { return CGPoint(x: n.frame.midX, y: y) }
             if y <= 150 { dragExact(from: 0.35, to: 0.65) } else { dragExact(from: 0.72, to: 0.42) }
             usleep(500_000)
         }

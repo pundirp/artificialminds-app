@@ -1,4 +1,4 @@
-f22-se|se|1|none|S6IPartB/testOwnerF22Bands|10|
-walk-se|se|1|none|S6IPartC/testOwnerWalk|14|
-ax5-se|se|0|none|S6IPartB/testLargeText|14|UICTContentSizeCategoryAccessibilityXXXL
-f13-se|se|0|none|S6IPartB/testF13Audits|9|
+walk-se|se|1|erase|S6IPartC/testOwnerWalk|14|
+f22-se|se|1|none|S6IPartB/testOwnerF22Bands|9|
+ax5-se|se|0|none|S6IPartB/testLargeText|12|UICTContentSizeCategoryAccessibilityXXXL
+f18-se|se|1|none|S6IPartB/testOwnerF18Return|10|

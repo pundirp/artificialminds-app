@@ -42,6 +42,7 @@ while IFS='|' read -r -u 3 name dev anim setup cls mins size; do
   prep "$dev" "$setup"
   ID="$(cat "$RESULTS/dev-$dev.id")"
   xcrun simctl terminate "$ID" org.artificial-minds.app >/dev/null 2>&1 || true
+  xcrun simctl terminate "$ID" org.artificial-minds.app.uitests.xctrunner >/dev/null 2>&1 || true
   echo "== S6I pass $name on $dev ($cls) for at most $t min, anim $anim, setup $setup, size ${size:-default}"
   mkdir -p "$RESULTS/shots/$dev"
   s=$(date +%s)
@@ -60,6 +61,16 @@ while IFS='|' read -r -u 3 name dev anim setup cls mins size; do
   kill $DOG 2>/dev/null
   # Any recording a cut test left running is stopped.
   pkill -INT -f "recordVideo" 2>/dev/null; sleep 2
+  # A cut test may have left the site blocked or the clock moved: both are put back before the next pass.
+  if [ -f /tmp/hosts.s6i.bak ]; then sudo cp /tmp/hosts.s6i.bak /etc/hosts; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder 2>/dev/null; fi
+  sudo pfctl -a com.apple/250.s6i -F all >/dev/null 2>&1 || true
+  if [ -f /tmp/s6i.dateshift ]; then
+    tot=0; for v in $(cat /tmp/s6i.dateshift); do tot=$((tot + v)); done
+    cur=$(date +%s); sudo date -u "$(date -u -r $((cur - tot)) +%m%d%H%M%Y.%S)" >/dev/null 2>&1; rm -f /tmp/s6i.dateshift
+    sudo systemsetup -setusingnetworktime on >/dev/null 2>&1 || true; echo "S6I clock put back by $tot s after $name"
+  fi
+  # A pass the watchdog ended leaves the test runner in a bad state: the simulator is started afresh for the next.
+  [ "$rc" = "137" ] && CUR=""
   echo "S6I pass $name rc=$rc in $(( ($(date +%s)-s)/60 )) min"
   grep -E "Test Case .*(passed|failed)|error:|\*\* TEST|Fatal|crash|Crash" "$RESULTS/logs/$name-$s.log" | grep -v "S6I t=" | cut -c1-300 | tail -25
   echo "######## TIMELINE $name"
