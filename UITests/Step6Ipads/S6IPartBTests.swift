@@ -1,0 +1,542 @@
+import XCTest
+
+/// Step 6 ipads, Part B: yesterday's entries F1 to F22 and the iPad family's POLISH rows, with the rows' own steps.
+final class S6IPartBTests: S6IJourneys {
+
+    // MARK: F22 and R2-B-04, as the owner sees it: a freshly erased simulator, no argument, animations on.
+
+    /// Thirty and more Home band openings, recorded on screen; every opening also gets a quick look at 0.6 s.
+    func testF22BandsOwner() {
+        launch(mode: .owner, waitHome: false)
+        _ = tab("Home").waitForExistence(timeout: 40)
+        sleep(2)
+        shot("owner-first-screen")
+        dismissIntro()
+        recStart("bands")
+        var opened = 0
+        var dark = 0
+        for round in 0..<4 {
+            let order = round % 2 == 0 ? Array(1...10) : Array((1...10).reversed())
+            for n in order {
+                if opened >= 34 { break }
+                guard reachBand(n) else { continue }
+                opened += 1
+                mark("band\(opened)-n\(n)")
+                band(n).tap()
+                usleep(600_000)
+                let img = XCUIScreen.main.screenshot().image
+                let st = lumaStats(img)
+                if st.contains("DARK") { dark += 1; shot("band\(opened)-n\(n)-DARK-0.6s") }
+                say("band opening \(opened) (band \(n), round \(round)): 0.6 s \(st)")
+                if opened % 6 == 1 { sleep(1); shot("band\(opened)-n\(n)-1.6s", stats: true) }
+                sleep(1)
+            }
+        }
+        recStop("bands")
+        say("F22 summary: \(opened) openings, \(dark) dark looks at 0.6 s")
+        // R2-B-04: a tap on the open card's text above Read.
+        if reachBand(3) {
+            band(3).tap(); sleep(2)
+            let line = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'toddler' OR label CONTAINS 'Toddler'")).firstMatch
+            shot("card3-open")
+            if line.exists && line.isHittable { tapCenter(line); sleep(3); barState("card3-text-tapped"); shot("card3-text-tapped") }
+        }
+    }
+
+    // MARK: F18: the return after a quit, as the owner (no argument), on the same simulator after F22.
+
+    func testF18ReturnOwner() {
+        launch(mode: .owner)
+        sleep(2)
+        shot("start")
+        // 1. An essay at its place.
+        if openFromLatest("Who Killed Aldous Finch") {
+            sleep(5)
+            for _ in 0..<4 { web.swipeUp(velocity: .default) }
+            sleep(2)
+            look("essay-before-quit")
+            quitAsPerson()
+            relaunchTimed("essay", mode: .owner)
+            closeTop()
+        }
+        // 2. An experiment.
+        if openExperiment("The Grammar Trap") {
+            sleep(4)
+            web.swipeUp(velocity: .default); sleep(1)
+            look("experiment-before-quit")
+            quitAsPerson()
+            relaunchTimed("experiment", mode: .owner)
+            closeTop()
+        }
+        // 3. The picture in the viewer, two pictures after today's.
+        if openTodaysPicture() {
+            sleep(2)
+            app.swipeLeft(velocity: .default); sleep(2)
+            app.swipeLeft(velocity: .default); sleep(2)
+            pictureNote("before-quit")
+            shot("viewer-before-quit")
+            quitAsPerson()
+            relaunchTimed("viewer", mode: .owner)
+            pictureNote("after-relaunch")
+            closeTop()
+        }
+        // 4. A tab at its place: the Gallery scrolled.
+        goTab("Gallery"); sleep(1)
+        for _ in 0..<5 { app.swipeUp(velocity: .default) }
+        sleep(1)
+        look("gallery-before-quit")
+        quitAsPerson()
+        relaunchTimed("gallery", mode: .owner)
+        // 5. An address never brings an old screen back a second time: essay A open, quit, open B by its address.
+        if openFromLatest("A Likely Story") {
+            sleep(5)
+            quitAsPerson()
+            app.open(URL(string: "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2")!)
+            mark("address-cold")
+            _ = burst("address-cold", seconds: 3, saveAt: [0.5, 2.9])
+            sleep(5)
+            look("address-landed-8s")
+            back()
+            look("address-after-back")
+            quitAsPerson()
+            relaunchTimed("after-address", mode: .owner)
+        }
+    }
+
+    // MARK: F1, F14, F15, B-26, S4-ipads-02, B-24, A23: search landings, recorded on screen.
+
+    func testF1SearchLandings() {
+        launch(["-uiTestingForgetPlace"])
+        sleep(3)
+        recStart("search")
+        // B-26: the focused empty field.
+        if openSearch() { shot("search-focused-empty"); look("search-focused-empty-ocr"); closeSearch() }
+        searchLanding("toddler", tag: "toddler")
+        back()
+        shot("after-back-search-kept")
+        closeSearch()
+        goTab("Latest"); sleep(1)
+        searchLanding("one blunt fact and no idea", tag: "finch-phrase")
+        back(); closeSearch()
+        goTab("Gallery"); sleep(1)
+        searchLanding("slow outer loop", tag: "fig9")
+        back(); closeSearch()
+        goTab("Home"); sleep(1)
+        searchLanding("Rulings on copyright abroad", tag: "law-phrase")
+        back(); closeSearch()
+        recStop("search")
+        // S4-ipads-02: one count while typing and after Return.
+        if openSearch() {
+            typeSearch("machine")
+            sleep(2)
+            say("machine typing count: \(countLabel())")
+            shot("machine-typing")
+            XCUIDevice.shared.orientation = .landscapeLeft; sleep(2)
+            shot("machine-landscape-keyboard")
+            searchField.typeText("\n"); sleep(2)
+            say("machine after Return count: \(countLabel())")
+            shot("machine-landscape-return")
+            XCUIDevice.shared.orientation = .portrait; sleep(2)
+            closeSearch()
+        }
+    }
+
+    /// F1 once more with the trace alone (no -uiTesting, so Home moves as for the owner).
+    func testF1SearchTrace() {
+        launch(["-uiTestingForgetPlace"], mode: .trace)
+        sleep(4)
+        recStart("search-trace")
+        searchLanding("toddler", tag: "toddler-trace")
+        back(); closeSearch()
+        goTab("Experiments"); sleep(1)
+        searchLanding("four abilities that today", tag: "toddler-mid-trace")
+        recStop("search-trace")
+    }
+
+    // MARK: F2: a slow page, shown when it arrives; Try again.
+
+    func testF2Slow() {
+        launch(["-uiTestingNetSlow", "-uiTestingForgetPlace"])
+        guard openFromLatest("How Attention Works") else { return }
+        let t0 = Date()
+        var tried = false
+        for t in [3.0, 10, 18, 25, 35, 45, 60, 75] {
+            let d = t - Date().timeIntervalSince(t0)
+            if d > 0 { usleep(useconds_t(d * 1_000_000)) }
+            let again = app.buttons["Try again"].firstMatch
+            let failed = app.staticTexts["This did not load."].firstMatch.exists
+            say(String(format: "slow t=%.0f shown=%@ failed=%@ tryAgain=%@", t, traceShown.exists ? "yes" : "no", failed ? "yes" : "no", again.exists ? "yes" : "no"))
+            if t == 25 || t == 60 || t == 75 { look(String(format: "slow-%.0fs", t)) } else { shot(String(format: "slow-%.0fs", t)) }
+            if again.exists && again.isHittable && !tried {
+                tried = true
+                again.tap()
+                say("Try again tapped at \(Int(Date().timeIntervalSince(t0))) s")
+                _ = burst("slow-again", seconds: 1.5, saveAt: [0.1, 0.5, 1.4])
+                let t1 = Date()
+                for u in [10.0, 25, 40, 55] {
+                    let dd = u - Date().timeIntervalSince(t1)
+                    if dd > 0 { usleep(useconds_t(dd * 1_000_000)) }
+                    say(String(format: "after Try again t=%.0f shown=%@", u, traceShown.exists ? "yes" : "no"))
+                    if u == 55 { look("slow-again-55s") } else { shot(String(format: "slow-again-%.0fs", u)) }
+                }
+                break
+            }
+        }
+        traceTail("slow", lines: 20)
+    }
+
+    /// NetFail: the failure, and what Try again shows while it tries.
+    func testF2Fail() {
+        launch(["-uiTestingNetFail", "-uiTestingForgetPlace"])
+        guard openFromLatest("How Attention Works") else { return }
+        sleep(6)
+        look("fail-reader")
+        let again = app.buttons["Try again"].firstMatch
+        if again.waitForExistence(timeout: 20) {
+            mark("fail-again")
+            again.tap()
+            _ = burst("fail-again", seconds: 3, saveAt: [0.1, 0.4, 1.0, 2.8])
+            sleep(8)
+            look("fail-again-11s")
+        } else { say("no Try again in the reader") }
+        traceTail("fail", lines: 14)
+        closeTop()
+        if openExperiment("The Mirror Search") {
+            sleep(6); look("fail-experiment")
+            closeTop()
+        }
+    }
+
+    // MARK: F3: the "No connection" line with the switches and with a real cut from the host.
+
+    func testF3Offline() {
+        for sw in ["-uiTestingOffline", "-uiTestingSiteDown"] {
+            launch([sw, "-uiTestingForgetPlace"])
+            sleep(4)
+            for t in ["Home", "Latest", "Gallery", "Experiments"] { goTab(t); sleep(1); look("\(sw)-\(t)") }
+            if openFromLatest("Who Killed Aldous Finch") { sleep(5); shot("\(sw)-essay"); closeTop() }
+            sleep(25)
+            goTab("Home"); sleep(1); look("\(sw)-home-after-30s")
+            app.terminate()
+        }
+    }
+
+    func testF3RealCut() {
+        launch(["-uiTestingForgetPlace"])
+        sleep(5)
+        look("online-home")
+        cutNetwork()
+        for (t, tabName) in [(5, "Home"), (12, "Latest"), (20, "Gallery"), (30, "Experiments"), (45, "Home")] {
+            _ = t
+            goTab(tabName); sleep(3); look("cut-\(tabName)-\(t)")
+        }
+        // Lost in the middle of an essay, of the gallery and of a search.
+        if openFromLatest("Same Camera, New Lens") { sleep(5); look("cut-essay-not-kept"); closeTop() }
+        if openTodaysPicture() { app.swipeLeft(); sleep(3); app.swipeLeft(); sleep(3); look("cut-viewer"); closeTop() }
+        if openSearch() { typeSearch("lens"); look("cut-search"); closeSearch() }
+        restoreNetwork()
+        for t in [5, 20, 40] { sleep(t == 5 ? 5 : (t == 20 ? 15 : 20)); goTab("Home"); look("restored-home-\(t)s") }
+        traceTail("net", "app-trace", lines: 24)
+    }
+
+    // MARK: F20 and C-04: the first launch's Try again, with the switches, and with a real cut that is then restored.
+
+    func testF20FirstLaunch() {
+        for sw in ["-uiTestingOffline", "-uiTestingSiteDown"] {
+            launch(["-uiTestingFirstLaunch", "-uiTestingFreshFolder", sw], waitHome: false)
+            sleep(6)
+            look("first-\(sw)")
+            let again = app.buttons["Try again"].firstMatch
+            if again.waitForExistence(timeout: 10) {
+                mark("first-again\(sw)")
+                again.tap()
+                let spin = any("first-visit-trying")
+                say("spinner right after the tap: \(spin.exists)")
+                _ = burst("first-again\(sw)", seconds: 3, saveAt: [0.1, 0.3, 0.8, 1.6, 2.9])
+                say("spinner at 3 s: \(spin.exists)")
+                sleep(6)
+                look("first-again\(sw)-9s")
+            } else { say("no Try again on the first screen") }
+            app.terminate()
+        }
+        // A real cut: the first launch with the site blocked, Try again, then the site back and Try again.
+        cutNetwork()
+        launch(["-uiTestingFirstLaunch", "-uiTestingFreshFolder"], waitHome: false)
+        sleep(8)
+        look("first-cut")
+        let again = app.buttons["Try again"].firstMatch
+        if again.waitForExistence(timeout: 30) {
+            again.tap()
+            _ = burst("first-cut-again", seconds: 2, saveAt: [0.2, 1.0])
+            sleep(10)
+            look("first-cut-again-12s")
+            restoreNetwork()
+            sleep(5)
+            let a2 = app.buttons["Try again"].firstMatch
+            if a2.waitForExistence(timeout: 30) {
+                mark("first-restored-again")
+                a2.tap()
+                _ = burst("first-restored-again", seconds: 3, saveAt: [0.2, 1.0, 2.9])
+                let home = tab("Home").waitForExistence(timeout: 60)
+                say("Home after the network came back and Try again: \(home)")
+                look("first-restored-after")
+            } else { say("no Try again after the cut") }
+        } else {
+            say("no Try again with the real cut")
+            look("first-cut-30s")
+        }
+        restoreNetwork()
+    }
+
+    // MARK: F21: the widget's tap (the widget opens collection.html#<id>), cold and warm, pictures slow.
+
+    func testF21WidgetTap() {
+        launch(["-uiTestingPicturesSlow"])
+        goTab("Gallery"); sleep(2)
+        let t = any("gallery-today")
+        let title = t.exists ? (t.label.components(separatedBy: ": ").dropFirst().joined(separator: ": ")) : ""
+        let id = pictureID(title: title) ?? "nearer-now"
+        say("today's picture '\(title)' id \(id)")
+        app.terminate()
+        sleep(2)
+        let url = URL(string: "https://artificial-minds.org/stillpoint/collection.html#\(id)")!
+        for (i, extra) in [["-uiTestingPicturesSlow"], []].enumerated() {
+            app.launchArguments = ["-uiTesting", "-introDismissed", "YES"] + extra
+            mark("widget-cold\(i)")
+            app.open(url)
+            _ = burst("widget-cold\(i)", seconds: 3, saveAt: [0.2, 0.5, 1.0, 2.0, 2.9])
+            sleep(2)
+            pictureNote("cold\(i)")
+            look("widget-cold\(i)-5s")
+            closeTop()
+            XCUIDevice.shared.press(.home); sleep(3)
+            mark("widget-warm\(i)")
+            app.open(url)
+            _ = burst("widget-warm\(i)", seconds: 2, saveAt: [0.2, 0.6, 1.9])
+            pictureNote("warm\(i)")
+            closeTop()
+            app.terminate(); sleep(2)
+        }
+        // The app's own preview of the widget.
+        launch(["-uiTestingWidgets"], waitHome: false)
+        sleep(5)
+        look("widget-preview")
+        let b = any("widget-bundle-only")
+        say("widget-bundle-only: \(b.exists ? b.label : "-")")
+    }
+
+    // MARK: F4, F5, R2-B-05, R2-B-02, R2-C-08, B-14: share, twice per kind, judged on the second.
+
+    func testF4F5Share() {
+        launch(["-uiTestingForgetPlace"])
+        if openFromLatest("Your Order Is on the Truck") {
+            waitShown()
+            shot("reader-bar")
+            shareTimed("reader-1", control: app.buttons["Share"].firstMatch)
+            sleep(2)
+            shareTimed("reader-2", control: app.buttons["Share"].firstMatch)
+            closeTop()
+        }
+        if openExperiment("The Mirror Search") {
+            sleep(5)
+            shot("experiment-bar")
+            shareTimed("experiment-1", control: app.buttons["Share"].firstMatch)
+            sleep(2)
+            shareTimed("experiment-2", control: app.buttons["Share"].firstMatch)
+            closeTop()
+        }
+        if openTodaysPicture() {
+            sleep(2)
+            for i in 1...2 {
+                let m = app.buttons["More"].firstMatch
+                if m.exists { m.tap(); sleep(1); shot("viewer-more-\(i)") }
+                shareTimed("viewer-\(i)", control: app.buttons["Share"].firstMatch)
+                sleep(1)
+            }
+            closeTop()
+        }
+    }
+
+    // MARK: F6, F7, S4-ipads-03, NEW-canon: the Canon's pop-up at four text sizes; Escape; the edge swipe; Back.
+
+    func testF6F7Canon() {
+        for (cat, tag) in [("", "default"), (xxxl, "xxxl"), (ax3, "ax3"), (ax5, "ax5")] {
+            launch((cat.isEmpty ? [] : size(cat)) + ["-uiTestingForgetPlace"])
+            guard openFromLatest("The AI-Future Canon") else { app.terminate(); continue }
+            waitShown()
+            if openBook("Exhalation") {
+                shot("\(tag)-popup-open")
+                scrollPopupToVerdicts()
+                look("\(tag)-verdicts")
+                if tag == "default" {
+                    key(.escape)
+                    say("after Escape: pop-up close=\(web.buttons["Close"].firstMatch.exists) reader back=\(has("Back"))")
+                    shot("default-after-escape")
+                    if web.buttons["Close"].firstMatch.exists {
+                        // S4-ipads-03: the edge swipe with the pop-up open.
+                        let w = app.windows.firstMatch.frame
+                        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 2, dy: w.midY))
+                            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: w.width * 0.7, dy: w.midY)), withVelocity: .fast, thenHoldForDuration: 0.1)
+                        sleep(2)
+                        say("after edge swipe: pop-up=\(web.buttons["Close"].firstMatch.exists) reader=\(has("Back"))")
+                        shot("default-after-edge-swipe")
+                    }
+                } else {
+                    let c = web.buttons["Close"].firstMatch
+                    if c.exists { tapCenter(c); sleep(1); say("\(tag) Close: pop-up gone=\(!c.exists)") }
+                }
+            }
+            app.terminate()
+        }
+    }
+
+    // MARK: F8, F10, F11, F12: the figures and tops that broke at large text, on the iPads.
+
+    func testFigures() {
+        for (cat, tag) in [("", "default"), (xxxl, "xxxl")] {
+            launch((cat.isEmpty ? [] : size(cat)) + ["-uiTestingForgetPlace"])
+            if openFromLatest("A Talking Machine of Your Own") {
+                waitShown()
+                let r = pageText("Rosenblatt")
+                if swipeTo(r, max: 40) { sleep(1); look("\(tag)-clip-sheet") } else { say("\(tag): Rosenblatt not reached"); shot("\(tag)-clip-miss") }
+                closeTop()
+            }
+            if openFromLatest("How Attention Works") {
+                waitShown()
+                let g = pageText("as downloaded")
+                if swipeTo(g, max: 40) { web.swipeUp(velocity: .slow); sleep(1); look("\(tag)-gpt2-figure") } else { say("\(tag): figure not reached"); shot("\(tag)-gpt2-miss") }
+                closeTop()
+            }
+            if openFromLatest("Who Killed Aldous Finch") { waitShown(); look("\(tag)-finch-top"); closeTop() }
+            if tag == "default", openExperiment("The Mirror Search") { sleep(4); look("default-mirror-top"); closeTop() }
+            app.terminate()
+        }
+    }
+
+    // MARK: F9: 2a keeps the reading place on a turn.
+
+    func testF9Turn() {
+        launch(["-uiTestingForgetPlace"])
+        guard openFromLatest("Can Artificial Minds Feel") else { return }
+        waitShown()
+        tapContents()
+        let c = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '2'")).firstMatch
+        if c.exists && c.isHittable { c.tap(); sleep(3) }
+        if app.buttons["Contents"].exists && chapter("1.").isHittable { tapContents() }
+        for _ in 0..<2 { web.swipeUp(velocity: .slow) }
+        sleep(2)
+        look("2a-before-turn")
+        XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
+        look("2a-landscape")
+        XCUIDevice.shared.orientation = .portrait; sleep(3)
+        look("2a-back-portrait")
+    }
+
+    // MARK: F16 (and brief 3.5): Contents at the accessibility sizes, as a sheet, no word broken.
+
+    func testF16Contents() {
+        for (cat, tag) in [(ax3, "ax3"), (ax5, "ax5")] {
+            launch(size(cat) + ["-uiTestingForgetPlace"])
+            for title in ["Your Order Is on the Truck", "Folding a Protein"] {
+                guard openFromLatest(title) else { continue }
+                waitShown()
+                tapContents()
+                look("\(tag)-\(title.prefix(12))-contents")
+                XCUIDevice.shared.orientation = .landscapeLeft; sleep(2)
+                shot("\(tag)-\(title.prefix(12))-contents-L")
+                XCUIDevice.shared.orientation = .portrait; sleep(2)
+                let rows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '3'")).firstMatch
+                if rows.exists && rows.isHittable { rows.tap(); sleep(3); shot("\(tag)-\(title.prefix(12))-after-jump") }
+                closeTop()
+            }
+            app.terminate()
+        }
+    }
+
+    // MARK: F17: the viewer zooms (the picture itself, double tap, pinch at scale 6).
+
+    func testF17Zoom() {
+        launch(["-uiTestingForgetPlace"])
+        guard openTodaysPicture() else { return }
+        sleep(3)
+        pictureNote("open")
+        shot("zoom-0-open", stats: true)
+        let p = shownPicture
+        guard p.exists else { say("no picture element"); return }
+        p.doubleTap(); sleep(2)
+        shot("zoom-1-double-tap", stats: true)
+        pictureNote("double-tap")
+        p.doubleTap(); sleep(2)
+        shot("zoom-2-double-tap-out", stats: true)
+        p.pinch(withScale: 6, velocity: 4); sleep(2)
+        shot("zoom-3-pinch-6", stats: true)
+        p.pinch(withScale: 0.15, velocity: -4); sleep(2)
+        shot("zoom-4-pinch-back", stats: true)
+        // B-07: keys in the viewer.
+        key(.rightArrow); sleep(1); pictureNote("right-arrow")
+        key(.leftArrow); sleep(1); pictureNote("left-arrow")
+    }
+
+    // MARK: F19: Human or Machine?'s end link.
+
+    func testF19EndLink() {
+        launch(["-uiTestingForgetPlace"])
+        guard openExperiment("Human or Machine") else { return }
+        sleep(4)
+        let link = pageLink("Back to the essay")
+        guard swipeTo(link, max: 40) else { say("end link not reached"); shot("end-miss"); return }
+        shot("end-link")
+        let t0 = Date()
+        mark("hm-end-link")
+        tapCenter(link)
+        let got = app.buttons["Back"].firstMatch.waitForExistence(timeout: 20)
+        say(String(format: "end link: reader Back after %.1f s (%@)", Date().timeIntervalSince(t0), got ? "yes" : "no"))
+        _ = burst("hm-end", seconds: 1, saveAt: [0.1])
+        waitShown(20)
+        look("hm-end-landed")
+        traceTail("hm-end", lines: 8)
+    }
+
+    // MARK: B-19, R2-B-03, B-10: keys, the More menu, the sidebar in landscape.
+
+    func testKeysAndBars() {
+        launch(["-uiTestingForgetPlace"])
+        sleep(2)
+        keyChar("f", .command); sleep(2)
+        say("Command-F on Home: search field \(searchField.exists)")
+        shot("cmd-f-home")
+        if searchField.exists { closeSearch() }
+        XCUIDevice.shared.orientation = .landscapeLeft; sleep(2)
+        look("home-landscape-sidebar")
+        goTab("Experiments"); sleep(1); shot("experiments-landscape-sidebar")
+        XCUIDevice.shared.orientation = .portrait; sleep(2)
+        guard openFromLatest("Your Order Is on the Truck") else { return }
+        waitShown()
+        web.tap(); sleep(1)
+        let probe = pageText("Context window")
+        func pos(_ s: String) { say("key \(s): probe \(probe.exists ? "\(Int(probe.frame.minY))" : "none")") }
+        pos("start")
+        key(.space); pos("space")
+        key(.space, .shift); pos("shift-space")
+        key(.downArrow); key(.downArrow); pos("down x2")
+        key(.pageDown); pos("page-down")
+        key(.pageUp); pos("page-up")
+        key(.end); pos("end")
+        key(.home); pos("home")
+        key(.downArrow, .command); pos("cmd-down")
+        key(.upArrow, .command); pos("cmd-up")
+        keyChar("[", .command); sleep(2)
+        say("after Command-[: reader=\(has("Back")) tabs=\(tab("Home").exists)")
+        shot("after-cmd-bracket")
+        if !has("Back") { _ = openFromLatest("Your Order Is on the Truck"); waitShown() }
+        let m = app.buttons["More"].firstMatch
+        if m.exists && m.isHittable {
+            m.tap(); sleep(1); shot("more-open")
+            key(.escape); say("More after Escape: Larger shown=\(app.buttons["Larger"].exists)")
+            key(.space); sleep(1); say("More after Space: Larger shown=\(app.buttons["Larger"].exists)")
+            shot("more-after-space")
+        }
+        traceTail("keys", "reader-trace-keys", lines: 10)
+        traceTail("keys", "app-trace-keys", lines: 10)
+    }
+}
