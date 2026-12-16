@@ -25,12 +25,19 @@ final class S6FJourneyTests: S6FBase {
 
     /// Back to Home from wherever a step left the app: sheets closed, readers popped, the Home tab.
     func toHome() {
+        for a in [app.alerts.firstMatch, springboard.alerts.firstMatch] where a.exists {
+            let l = a.label
+            let b = a.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Cancel' OR label == 'OK' OR label BEGINSWITH 'Don'")).firstMatch
+            say("toHome: an alert was up: '\(l)'")
+            shot("toHome-alert")
+            if b.exists { b.tap(); sleep(1) }
+        }
         for _ in 0..<4 {
             let done = app.buttons["Done"].firstMatch
             if done.exists && done.isHittable { done.tap(); sleep(1); continue }
             if let c = topClose() { c.tap(); sleep(2); continue }
             let vc = app.buttons["viewer-close"].firstMatch
-            if vc.exists && vc.isHittable { vc.tap(); sleep(1); continue }
+            if vc.exists { if vc.isHittable { vc.tap() } else { tapAt(vc.frame) }; sleep(1); if !vc.exists { continue } }
             let back = app.buttons["Back"].firstMatch
             if back.exists && back.isHittable { back.tap(); sleep(2); continue }
             break
@@ -304,6 +311,16 @@ final class S6FJourneyTests: S6FBase {
                 let st = app.staticTexts["viewer-status"].firstMatch
                 say("viewer-status '\(st.exists ? st.label : "-")'")
                 texts("after-save")
+                // The app's own answer to a refusal (an alert of its own): read it, then Cancel, as he would.
+                let own = app.alerts.firstMatch
+                if own.waitForExistence(timeout: 3) {
+                    let l = own.label
+                    say("app alert after the Photos answer: '\(l)'")
+                    shot("app-alert-after-photos")
+                    let cancel = own.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Cancel' OR label == 'OK'")).firstMatch
+                    if cancel.exists { mark("s04-app-alert-cancel", 3); cancel.tap(); watch("s04-app-alert-cancel", 2.7) }
+                    shot("after-app-alert")
+                }
             }
         }
         // Share twice in one session (4.6): judge the second.
