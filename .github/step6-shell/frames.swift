@@ -3,7 +3,9 @@
 // pixels or more brighter than 235 of 255 (the tester's measure). The video's frames come only when the screen changes,
 // so the screen is also sampled at a fixed 60 per second (the frame on screen at each tick) and the longest run of blank
 // ticks is the figure judged. Saves every clearly different frame of a mark's window as a PNG.
-// Usage: frames VIDEO START_EPOCH MARKS_FILE OUT_DIR WINDOW_SECONDS
+// Usage: frames VIDEO START_EPOCH MARKS_FILE OUT_DIR WINDOW_SECONDS [GATE_SECONDS]
+// The gate judges marks named f1-after-* over their first GATE_SECONDS (default 3): the hand-over from the search to the
+// reader's cover. Later frames (the reader's own lift from its cover to the page) are printed for the record.
 import Foundation
 import AVFoundation
 import CoreImage
@@ -16,6 +18,7 @@ guard a.count >= 6 else { print("S6SF usage"); exit(1) }
 let start = Double(a[2].trimmingCharacters(in: .whitespacesAndNewlines)) ?? 0
 let outDir = a[4]
 let window = Double(a[5]) ?? 8
+let gate = a.count > 6 ? (Double(a[6]) ?? 3) : 3
 
 struct Mark { let t: Double; let label: String }
 var marks: [Mark] = []
@@ -110,15 +113,24 @@ for m in marks {
     let inside = frames.filter { $0.pts > m.t && $0.pts <= m.t + window }
     let seq = (before.map { [$0] } ?? []) + inside
     // Ticks at 60 a second: the frame on screen at each.
-    var run = 0, longest = 0, longestEnd = 0, blankTicks = 0
+    var run = 0, longest = 0, longestEnd = 0, blankTicks = 0, gateLongest = 0
+    var runs: [String] = []
     let ticks = Int(window * 60)
     var k = 0
     for i in 0...ticks {
         let t = m.t + Double(i) / 60
         while k + 1 < seq.count && seq[k + 1].pts <= t { k += 1 }
         guard k < seq.count, seq[k].pts <= t else { run = 0; continue }
-        if seq[k].white >= 0.97 { run += 1; blankTicks += 1; if run > longest { longest = run; longestEnd = i } } else { run = 0 }
+        if seq[k].white >= 0.97 {
+            run += 1; blankTicks += 1
+            if run > longest { longest = run; longestEnd = i }
+            if Double(i) / 60 <= gate { gateLongest = max(gateLongest, run) }
+        } else {
+            if run > 0 { runs.append(String(format: "+%.3f..+%.3f s (%ld)", Double(i - run) / 60, Double(i) / 60, run)) }
+            run = 0
+        }
     }
+    if run > 0 { runs.append(String(format: "+%.3f.. (%ld)", Double(ticks + 1 - run) / 60, run)) }
     // Recorded frames in a row that are blank.
     var vr = 0, vLongest = 0
     for f in inside { if f.white >= 0.97 { vr += 1; vLongest = max(vLongest, vr) } else { vr = 0 } }
@@ -127,5 +139,7 @@ for m in marks {
                  m.label, inside.count, window, Double(inside.count) / window, longest, Double(longest) / 60,
                  longest > 0 ? String(format: ", +%.3f to +%.3f s", from, to) : "", blankTicks, vLongest))
     print("S6SF seq \(m.label): " + seq.prefix(150).map { String(format: "%+.3f W%.0f D%.0f", $0.pts - m.t, $0.white * 100, $0.dark * 100) }.joined(separator: " | "))
-    print("S6SF GATE \(m.label) " + (m.label.contains("f1-after") ? (longest <= 1 ? "PASS" : "FAIL") : "INFO") + " longest \(longest)")
+    print("S6SF blank runs \(m.label): " + (runs.isEmpty ? "none" : runs.joined(separator: ", ")))
+    print("S6SF GATE \(m.label) " + (m.label.contains("f1-after") ? (gateLongest <= 1 ? "PASS" : "FAIL") : "INFO")
+          + String(format: " longest blank run in the first %.1f s: %ld ticks of 1/60 s", gate, gateLongest))
 }

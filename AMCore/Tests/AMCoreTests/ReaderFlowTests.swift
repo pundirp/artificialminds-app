@@ -47,6 +47,29 @@ final class ReaderFlowTests: XCTestCase {
         XCTAssertEqual(seen, [.cover, .slow, .shown], "the cover, the spinner, the page: nothing else")
     }
 
+    /// Run 49787082719 on the iPhone 17 under the slow switch: the app served the page at 21 s, WebKit committed it
+    /// only at 53 s, the style sheets came at 74.5 s and the page showed at 80.5 s. Each sign of life starts the 45 s
+    /// again, so no failure line at any moment.
+    func testEverySignOfLifeExtendsTheWait() {
+        var m = ReaderStateMachine(openedAt: t)
+        var failed = false
+        for tenth in 1...805 {
+            let now = t.addingTimeInterval(Double(tenth) / 10)
+            if [210, 530, 745].contains(tenth) { m.arrived(now: now) }
+            m.tick(now: now)
+            if m.giveUpIfDue(.didNotLoad, now: now) { failed = true }
+        }
+        XCTAssertFalse(failed)
+        m.pageReady()
+        XCTAssertEqual(m.state, .shown)
+        // A load that then goes silent for 45 s fails.
+        var n = ReaderStateMachine(openedAt: t)
+        n.arrived(now: t.addingTimeInterval(21))
+        n.arrived(now: t.addingTimeInterval(53))
+        XCTAssertFalse(n.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(97.9)))
+        XCTAssertTrue(n.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(98)))
+    }
+
     /// A failure line the timer put up (nothing for 30 s) still goes when the page's bytes come after it, and the page
     /// is shown when it is ready (R2-C-02).
     func testBytesAfterTheTimerTakeTheFailureDown() {

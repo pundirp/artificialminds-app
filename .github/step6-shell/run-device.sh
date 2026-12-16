@@ -44,7 +44,7 @@ grep -E "Test Case .*(passed|failed|skipped)|error: -\[|XCTAssert" "$OUT/test.lo
 grep -h "S6SHELL|mark|" "$OUT/test.log" | sed 's/.*S6SHELL|mark|//' | sort -u > "$OUT/marks.txt"
 echo "S6SHELL marks:"; cat "$OUT/marks.txt"
 ls -l "$OUT/screen.mp4" 2>&1
-"$RUNNER_TEMP/s6s-frames" "$OUT/screen.mp4" "${START:-0}" "$OUT/marks.txt" "$OUT/frames" 8 2>&1 | cut -c1-5000 | tee "$OUT/frames.txt"
+"$RUNNER_TEMP/s6s-frames" "$OUT/screen.mp4" "${START:-0}" "$OUT/marks.txt" "$OUT/frames" 8 3 2>&1 | cut -c1-5000 | tee "$OUT/frames.txt"
 echo "S6SHELL tests rc=$RC"
 grep -q "GATE .* FAIL" "$OUT/frames.txt" && { echo "::error::$KEY: a search landing showed more than one blank frame in a row"; RC=1; }
 exit $RC

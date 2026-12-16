@@ -219,6 +219,12 @@ struct SiteWebView: UIViewRepresentable {
             web.navigationDelegate = coordinator
             web.uiDelegate = coordinator
             coordinator.web = web
+            // Each file of this page the app serves is a sign the load is alive (step 6, F2): under a slow connection
+            // WebKit's commit came 32 s after the app had served the page (run 49787082719), and the wait's timer must
+            // not count that time as "nothing came".
+            (web.configuration.urlSchemeHandler(forURLScheme: SiteURL.scheme) as? SiteSchemeHandler)?.onServed = { [weak coordinator] in
+                coordinator?.parent.onEvent(.arrived)
+            }
             model.trace("web view \(warm ? "warm" : "new"); load \(request?.url?.absoluteString ?? "nothing")")
             if let request { web.load(request) }
         }

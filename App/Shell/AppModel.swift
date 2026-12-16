@@ -149,6 +149,11 @@ final class AppModel {
         // the store alone.
         var c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
         if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
+        if let at = TestSwitch.cutAt { c = CutClient(inner: c, from: Date().addingTimeInterval(at), for: TestSwitch.cutFor) }
+        // Every request tells the connection state what it found (step 6, F3 on the iPads: a cut that begins while the
+        // app runs showed no offline line, because only the index and a page's own load were ever counted).
+        let signals = SiteSignals()
+        c = ReportingHTTPClient(inner: c, report: { signal in signals.send(signal) })
         let s = try? FileStore(root: AppPaths.store)
         client = c
         store = s
@@ -159,6 +164,7 @@ final class AppModel {
             places = p
         }
         if TestSwitch.offline { online = false; link.path(false) }
+        signals.target = { [weak self] signal in self?.siteSaid(signal) }
         #if DEBUG
         KeyCatcher.KeyView.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } }
         #endif
@@ -355,6 +361,21 @@ final class AppModel {
             }
         }
     }
+    /// What a request found (ReportingHTTPClient): the first that got no answer puts the offline line up, the first
+    /// the site answered takes it down (step 6, F3).
+    private func siteSaid(_ signal: SiteSignal) {
+        switch signal {
+        case .noAnswer:
+            if link.online { trace("a request got no answer: offline") }
+            noteNetworkFailure(NetError.offline)
+        case .answered:
+            guard link.siteFailed else { return }
+            trace("the site answered: online")
+            setLink { $0.siteAnswered() }
+            probedOffline = false
+        }
+    }
+
     /// Marked offline by the probe, not by the system's path: the probe starts again when the app comes back.
     @ObservationIgnored private var probedOffline = false
 
@@ -778,6 +799,25 @@ struct SlowPicturesClient: HTTPClient {
         if ["webp", "jpg", "jpeg", "png", "avif"].contains(request.url.pathExtension.lowercased()) {
             try await Task.sleep(for: .seconds(20))
         }
+        return try await inner.send(request)
+    }
+}
+
+/// Hands a request's signal to the model on the main actor; the model is set once it exists.
+final class SiteSignals: @unchecked Sendable {
+    @MainActor var target: ((SiteSignal) -> Void)?
+    func send(_ s: SiteSignal) { Task { @MainActor in self.target?(s) } }
+}
+
+/// UI tests only (`-uiTestingCutAt`, `-uiTestingCutFor`): every request fails as with no connection during the window.
+struct CutClient: HTTPClient {
+    let inner: any HTTPClient
+    let from: Date
+    let length: Double
+    init(inner: any HTTPClient, from: Date, for length: Double) { self.inner = inner; self.from = from; self.length = length }
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        let t = Date().timeIntervalSince(from)
+        if t >= 0 && t < length { throw NetError.offline }
         return try await inner.send(request)
     }
 }

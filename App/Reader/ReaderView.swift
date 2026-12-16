@@ -593,7 +593,11 @@ struct ReaderView: View {
             let model = model
             ReaderDismissal.then = { if back == .search { model.showSearch = true } else { model.showSettings = true } }
         }
-        model.readerPath = []; dismiss()
+        // Over Search, emptying the path closes the reader; a dismiss() after it reached the search sheet under it and
+        // closed that too (step 6, run 49787082719: Search was gone after Back).
+        let over = model.readerIsOverSearch
+        model.readerPath = []
+        if !over { dismiss() }
     }
 }
 

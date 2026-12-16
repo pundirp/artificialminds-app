@@ -58,7 +58,8 @@ public enum ReaderFailure: Sendable, Equatable {
 /// two tries of 7 s to the first byte (FetchPolicy.giveUpAfter, the mock's 15 s), at once offline, and that error puts
 /// up "This did not load." and stays until Try again. The timer is only the backstop for a load that neither fails nor
 /// comes (tester C-03: never a cover for good): `giveUpWithNothingAfter` from the open if nothing of the page has come,
-/// and `giveUpAfterArrival` from the page's first bytes (WebKit committed the load) if the rest has not.
+/// and `giveUpAfterArrival` from the last sign of life (a file of the page served by the app, or WebKit's commit) if the
+/// page is still not shown.
 /// Step 6, F2: the timer used to give up at 15 s with nothing come, while a slow page was still on its way; its bytes
 /// then took the line down again by themselves, a failure that took itself back. A failure line the timer put up still
 /// goes when bytes come after it, so a page that arrives is shown (R2-C-02).
@@ -72,7 +73,7 @@ public struct ReaderStateMachine: Sendable, Equatable {
 
     public private(set) var state: ReaderState = .cover
     public private(set) var openedAt: Date
-    /// When the page's first bytes came, or nil.
+    /// When the page last showed a sign of life (a file served, WebKit's commit), or nil.
     public private(set) var arrivedAt: Date?
     /// The failure on screen was put up by the timer while the load was still running, not by an error.
     public private(set) var timedOut = false

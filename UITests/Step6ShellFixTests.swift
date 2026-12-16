@@ -83,6 +83,9 @@ final class Step6ShellFixTests: XCTestCase {
         app.buttons["Search"].firstMatch.tap()
         let field = app.textFields["search-field"].firstMatch
         guard field.waitForExistence(timeout: 10) else { XCTFail("the search field"); return false }
+        // The last query stays in the field (the app keeps it): Clear first.
+        let clear = app.buttons["Clear"].firstMatch
+        if clear.exists && clear.isHittable { clear.tap(); sleep(1) }
         field.tap()
         field.typeText(word + "\n")
         let row = app.buttons["search-row"].firstMatch
@@ -126,6 +129,7 @@ final class Step6ShellFixTests: XCTestCase {
             let up = landFromSearch(c.0, label: label)
             XCTAssertTrue(up, "the reader (or for thermostat the experiment) opens for \(c.0)")
             shot(label + "-landed")
+            mark("f1-back-\(i)")
             let wentBack = up && leave()
             // Back over the search: the screen goes, and the search with its results is there at once.
             let readerGone = wentBack && waitGone(screenUp, 6)
@@ -201,6 +205,57 @@ final class Step6ShellFixTests: XCTestCase {
         let t0 = Date()
         while Date().timeIntervalSince(t0) < seconds { if !e.exists { return true }; usleep(250_000) }
         return !e.exists
+    }
+
+    // MARK: F3 (iPads): a cut that begins while the app runs
+
+    /// `-uiTestingCutAt 30 -uiTestingCutFor 45`: from 30 s after launch every request fails as with no connection, the
+    /// system's path still up (the testers' pf and hosts cut). Before the cut no line; during it, the first request that
+    /// fails (the viewer's large picture, which a fresh folder does not hold) puts "No connection. What is kept still
+    /// opens." on the tabs; once the cut ends, the first answer of the site takes it away.
+    func testF3CutMidSessionShowsTheLine() {
+        let line = app.staticTexts["No connection. What is kept still opens."].firstMatch
+        launch(["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingFreshFolder",
+                "-uiTestingCutAt", "30", "-uiTestingCutFor", "45"])
+        let t0 = Date()
+        var lines: [String] = []
+        sleep(8)
+        let before = line.exists
+        lines.append(String(format: "%.1f s, before the cut: line %@", Date().timeIntervalSince(t0), before ? "SHOWN" : "not shown"))
+        XCTAssertFalse(before, "no line while the site answers")
+        while Date().timeIntervalSince(t0) < 33 { sleep(1) }
+        tab("Gallery").tap()
+        sleep(2)
+        let today = app.buttons["gallery-today"].firstMatch
+        XCTAssertTrue(today.waitForExistence(timeout: 10), "today's picture in the gallery")
+        today.tap()
+        let tOpen = Date().timeIntervalSince(t0)
+        sleep(4)
+        shot("F3-cut-viewer")
+        let close = app.descendants(matching: .any)["viewer-close"].firstMatch
+        if close.exists { close.tap() } else { app.buttons["Close"].firstMatch.tap() }
+        let shown = line.waitForExistence(timeout: 10)
+        let tShown = Date().timeIntervalSince(t0)
+        shot("F3-cut-gallery")
+        lines.append(String(format: "viewer opened at %.1f s (cut from 30 s); line on the Gallery tab: %@ at %.1f s", tOpen, shown ? "yes" : "NO", tShown))
+        XCTAssertTrue(shown, "the first failed request puts the line up")
+        tab("Latest").tap()
+        sleep(2)
+        let onLatest = line.exists
+        shot("F3-cut-latest")
+        lines.append("line on Latest during the cut: \(onLatest)")
+        XCTAssertTrue(onLatest, "the line on the other tabs too")
+        // The cut ends at 75 s; the site's next answer (the app's probe, every 5 s growing) takes the line away.
+        var tGone = -1.0
+        while Date().timeIntervalSince(t0) < 140 {
+            if Date().timeIntervalSince(t0) > 75 && !line.exists { tGone = Date().timeIntervalSince(t0); break }
+            sleep(2)
+        }
+        shot("F3-after-cut")
+        lines.append(String(format: "line gone after the cut (ended at 75 s): %@", tGone > 0 ? String(format: "at %.1f s", tGone) : "NO"))
+        XCTAssertGreaterThan(tGone, 0, "the line goes once the site answers again")
+        let trace = app.staticTexts["app-trace"].firstMatch
+        log("F3-cut", lines.joined(separator: "\n") + "\n" + (trace.exists ? trace.label.split(separator: "\n").filter { $0.contains("answer") || $0.contains("offline") }.suffix(12).joined(separator: "\n") : ""))
     }
 
     // MARK: A28: where Home's first card starts at AX5 (a measure for the owner, nothing asserted)
