@@ -84,7 +84,7 @@ final class S6RMotionTests: S6RNav {
         say("rm: closed band-1 motion \(motion(of: band(1), "rm band-1"))")
         guard b.exists else { return }
         b.tap(); pause(2.5); shot("rm-band-3-open")
-        let m = motion(of: b, "rm open band-3")
+        let m = motion(of: band(3).exists ? band(3) : app.windows.firstMatch, "rm open band-3")
         say("rm: with Reduce Motion the open card's illustration moves: \(m > 0.5) (max difference \(String(format: "%.2f", m)))")
     }
 }

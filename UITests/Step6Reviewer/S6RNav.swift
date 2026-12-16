@@ -16,6 +16,9 @@ class S6RNav: S6RBase {
         if inBar.exists { inBar.tap(); pause(1.5); say("tab \(name)"); return true }
         let b = app.buttons.matching(NSPredicate(format: "label == %@", name)).firstMatch
         if b.waitForExistence(timeout: 5) { b.tap(); pause(1.5); say("tab \(name) (button)"); return true }
+        // iPad landscape: the tabs sit in a sidebar as cells or texts (run 3).
+        let any = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND (elementType == %d OR elementType == %d)", name, XCUIElement.ElementType.cell.rawValue, XCUIElement.ElementType.staticText.rawValue)).firstMatch
+        if any.exists && any.isHittable { any.tap(); pause(1.5); say("tab \(name) (sidebar)"); return true }
         say("tab \(name): NOT FOUND"); return false
     }
 
@@ -69,7 +72,13 @@ class S6RNav: S6RBase {
     }
 
     /// The frame of an element by identifier from one snapshot (no stale element), or nil.
-    func frameOf(id: String) -> CGRect? { nodes().first { $0.id == id }?.frame }
+    func frameOf(id: String) -> CGRect? {
+        let ns = nodes()
+        if let f = ns.first(where: { $0.id == id })?.frame { return f }
+        // iPad Home columns: "band-3" is the column labelled "3. ..." (run 3).
+        if id.hasPrefix("band-"), let n = Int(id.dropFirst(5)) { return ns.first(where: { $0.label.hasPrefix("\(n). ") })?.frame }
+        return nil
+    }
 
     func tapPoint(_ p: CGPoint) {
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).tap()
@@ -212,7 +221,7 @@ class S6RNav: S6RBase {
             break
         }
         _ = tab("Home")
-        let ok = band(1).waitForExistence(timeout: 60)
+        let ok = band(2).waitForExistence(timeout: 60)
         let s = Date().timeIntervalSince(t0)
         say("\(label): Home \(ok) after \(String(format: "%.1f", s)) s")
         return s

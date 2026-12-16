@@ -11,7 +11,7 @@ final class S6RReleaseTests: S6RNav {
         app.launch()
         // Every second for the first six: what the reviewer sees first.
         for s in 0..<6 { shot(String(format: "first-launch-%02ds", s)); pause(0.7) }
-        let home = band(1).waitForExistence(timeout: 60)
+        let home = band(2).waitForExistence(timeout: 60)
         say("first launch: Home band-1 \(home) after \(String(format: "%.1f", Date().timeIntervalSince(t0))) s")
         shot("home-top")
         treeCheck("home")

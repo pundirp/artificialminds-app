@@ -54,13 +54,17 @@ class S6RBase: XCTestCase {
         app.launchArguments = args
         let t0 = Date()
         app.launch()
-        let ok = band(1).waitForExistence(timeout: timeout)
+        let ok = band(2).waitForExistence(timeout: timeout)
         let s = Date().timeIntervalSince(t0)
-        say("\(label): home band-1 \(ok ? "present" : "MISSING") after \(String(format: "%.2f", s)) s, args \(args)")
+        say("\(label): home band-2 \(ok ? "present" : "MISSING") after \(String(format: "%.2f", s)) s, args \(args)")
         return ok ? s : -1
     }
 
-    func band(_ n: Int) -> XCUIElement { app.descendants(matching: .any)["band-\(n)"].firstMatch }
+    /// A Home band: on iPhone its identifier band-N; on iPad a column whose label starts "N. " (HomeColumns has no
+    /// identifiers, run 3).
+    func band(_ n: Int) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ OR label BEGINSWITH %@", "band-\(n)", "\(n). ")).firstMatch
+    }
 
     // MARK: The accessibility tree
 
@@ -147,15 +151,23 @@ class S6RBase: XCTestCase {
     func answerAlert(_ choice: String, timeout: Double = 10) -> Bool {
         let alert = springboard.alerts.firstMatch
         guard alert.waitForExistence(timeout: timeout) else { say("alert: none within \(timeout) s"); return false }
-        let words = alert.staticTexts.allElementsBoundByIndex.map { $0.label }.joined(separator: " | ")
-        let buttons = alert.buttons.allElementsBoundByIndex.map { $0.label }.joined(separator: " | ")
-        say("alert text: \(words)")
-        say("alert buttons: \(buttons)")
+        // One snapshot of the alert (live queries on it failed with "no matches" in run 3 on the iPad).
+        guard let snap = try? alert.snapshot() else { say("alert: snapshot failed"); return false }
+        var texts: [String] = []; var buttons: [(String, CGRect)] = []
+        func walk(_ e: XCUIElementSnapshot) {
+            if e.elementType == .staticText { texts.append(e.label) }
+            if e.elementType == .button { buttons.append((e.label, e.frame)) }
+            for c in e.children { walk(c) }
+        }
+        walk(snap)
+        say("alert text: \(texts.joined(separator: " | "))")
+        say("alert buttons: \(buttons.map { $0.0 }.joined(separator: " | "))")
         shot("system-alert")
-        let exact = alert.buttons.matching(NSPredicate(format: "label ==[c] %@", choice)).firstMatch
-        let b = exact.exists ? exact : alert.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", choice)).firstMatch
-        if b.exists { b.tap(); say("alert: answered \(b.label)"); return true }
-        say("alert: no button like \(choice)")
-        return false
+        let pick = buttons.first { $0.0.lowercased() == choice.lowercased() } ?? buttons.first { $0.0.lowercased().contains(choice.lowercased()) }
+        guard let (label, f) = pick else { say("alert: no button like \(choice)"); return false }
+        springboard.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
+        say("alert: answered \(label)")
+        return true
     }
+
 }

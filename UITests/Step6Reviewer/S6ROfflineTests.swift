@@ -69,7 +69,7 @@ final class S6ROfflineFirstTests: S6RNav {
         let t0 = Date()
         app.launch()
         for s in 0..<6 { shot(String(format: "o0-first-launch-%02ds", s)); pause(0.7) }
-        let home = band(1).waitForExistence(timeout: 60)
+        let home = band(2).waitForExistence(timeout: 60)
         say("o0: Home band-1 \(home) after \(String(format: "%.1f", Date().timeIntervalSince(t0))) s; 'first visit' line \(text(containing: "first visit").exists); 'No connection' line \(text(containing: "No connection").exists)")
         shot("o0-home"); screenTexts("o0-home", limit: 25)
         swipeUp(4); shot("o0-home-lower"); swipeDown(6)

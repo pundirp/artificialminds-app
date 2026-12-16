@@ -1,0 +1,5 @@
+# Step 6 reviewer, iPad Pro 13-inch (M5), second pass: what run 3 could not reach. name|erase|net|setting|tests
+q2-notes-again|yes|on|-|S6RNotesTests/test1_HomeBandThenRead S6RNotesTests/test2_GalleryViewer S6RNotesTests/test7_Reader S6RNotesTests/test9_Layout
+p7-reduce-motion|no|on|reducemotion|S6RMotionTests
+p6-springboard|no|on|-|S6RSpringboardTests
+p5-offline-first|yes|off|-|S6ROfflineFirstTests

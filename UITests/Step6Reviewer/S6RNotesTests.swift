@@ -18,7 +18,8 @@ final class S6RNotesTests: S6RNav {
         tapPoint(CGPoint(x: bf.midX, y: bf.minY + min(30, bf.height / 2))); pause(2.5)
         say("n1: band-3 tapped at frame \(bf); after: \(frameOf(id: "band-3").map { "\($0)" } ?? "none")")
         shot("n1-band-3-open")
-        let b = band(3)
+        // iPad: the open column loses its "3. " label, so its motion is measured on the whole window (nothing else moves).
+        let b = band(3).exists ? band(3) : app.windows.firstMatch
         let read = app.buttons["Read"].firstMatch
         say("n1: Read button exists \(read.exists) hittable \(read.isHittable)")
         let m = motion(of: b, "n1 open band-3")
@@ -165,16 +166,29 @@ final class S6RNotesTests: S6RNav {
         // A selected passage: press on a paragraph and look at the menu.
         // A selected passage: a long press on a word of the text, then the menu the system shows.
         let w = app.windows.firstMatch
-        w.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5)).press(forDuration: 1.2); pause(1.5)
+        // Press on the first word of a long line of text that is well inside the screen (run 3 pressed between paragraphs).
+        let hgt = w.frame.height
+        let line = nodes(webView).first { $0.type == "\(XCUIElement.ElementType.staticText.rawValue)" && $0.label.count > 60 && $0.frame.minY > hgt * 0.3 && $0.frame.maxY < hgt * 0.75 }
+        if let l = line {
+            say("n7: pressing on the text '\(l.label.prefix(40))' at \(l.frame)")
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: l.frame.minX + 30, dy: l.frame.minY + 9)).press(forDuration: 1.5)
+        } else {
+            say("n7: no long line of text found; pressing at the middle")
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5)).press(forDuration: 1.5)
+        }
+        pause(1.5)
         shot("n7-selection-menu")
-        let items = app.menuItems.allElementsBoundByIndex.map { $0.label }
-        say("n7: selection menu items \(items)")
-        let share = app.menuItems.matching(NSPredicate(format: "label BEGINSWITH 'Share'")).firstMatch
-        if share.exists {
-            share.tap(); pause(4); shot("n7-selection-share"); screenTexts("n7-selection-share", limit: 20)
+        let editWords = ["Copy", "Share", "Look Up", "Translate", "Select All", "Highlight", "Search Web", "Forward"]
+        let menuLabels = nodes().filter { n in n.type == "\(XCUIElement.ElementType.menuItem.rawValue)" || (n.type == "\(XCUIElement.ElementType.button.rawValue)" && editWords.contains { n.label.hasPrefix($0) }) }.map { $0.label }
+        say("n7: selection menu items \(menuLabels)")
+        // From the same kind of snapshot (live queries on vanishing menus went stale in run 2).
+        let shareFrame = nodes().last { n in (n.type == "\(XCUIElement.ElementType.menuItem.rawValue)" || n.type == "\(XCUIElement.ElementType.button.rawValue)") && n.label.hasPrefix("Share") }?.frame
+        // The reader's own toolbar Share sits at the top; the edit menu's Share sits near the selection.
+        if let f = shareFrame, f.minY > 80 {
+            tapPoint(CGPoint(x: f.midX, y: f.midY)); pause(4); shot("n7-selection-share"); screenTexts("n7-selection-share", limit: 20)
             dismissShare()
         } else {
-            let more = app.menuItems.matching(NSPredicate(format: "label CONTAINS[c] 'more' OR identifier CONTAINS[c] 'forward'")).firstMatch
+            let more = app.descendants(matching: .any).matching(NSPredicate(format: "elementType == %d AND (label CONTAINS[c] 'more' OR identifier CONTAINS[c] 'forward')", XCUIElement.ElementType.menuItem.rawValue)).firstMatch
             if more.exists { more.tap(); pause(1.2); shot("n7-selection-menu-more"); say("n7: more menu items \(app.menuItems.allElementsBoundByIndex.map { $0.label })")
                 let s2 = app.menuItems.matching(NSPredicate(format: "label BEGINSWITH 'Share'")).firstMatch
                 if s2.exists { s2.tap(); pause(4); shot("n7-selection-share"); screenTexts("n7-selection-share", limit: 20); dismissShare() }
