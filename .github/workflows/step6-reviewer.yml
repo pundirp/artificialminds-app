@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   run:
-    name: Step 6 reviewer on ${{ matrix.device }}
+    name: Step 6 reviewer on ${{ matrix.device }} ${{ matrix.device2 }}
     runs-on: xcode-27
     timeout-minutes: 75
     strategy:
@@ -26,14 +26,15 @@ jobs:
       max-parallel: 2
       matrix:
         include:
+          # One job for both devices (the runner gate rarely has room for two): the iPhone's phases, then the iPad's.
           - device: "iPhone 17 Pro"
             family: iPhone
             folder: iphone17pro
             phases: phases-iphone2.txt
-          - device: "iPad Pro 13-inch (M5)"
-            family: iPad
-            folder: ipadpro13
-            phases: phases-ipad2.txt
+            device2: "iPad Pro 13-inch (M5)"
+            family2: iPad
+            folder2: ipadpro13
+            phases2: phases-ipad2.txt
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6r
@@ -99,6 +100,30 @@ jobs:
           echo "S6R simulator $id $(xcrun simctl list devices | grep "$id" | head -1)"
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
+      - name: Create the second simulator
+        id: sim2
+        if: matrix.device2 != ''
+        timeout-minutes: 5
+        run: |
+          python3 - "${{ matrix.device2 }}" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
+          if have: print("present:", name); sys.exit(0)
+          types = [t for t in d["devicetypes"] if t["name"] == name]
+          tid = types[0]["identifier"] if types else ""
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not types or not rts: print("cannot create", name); sys.exit(0)
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          PY
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family2 }} "${{ matrix.device2 }}")"
+          echo "S6R simulator 2 $id $(xcrun simctl list devices | grep "$id" | head -1)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
       - name: Build for testing (Release, unsigned)
         id: build
         timeout-minutes: 30
@@ -151,8 +176,16 @@ jobs:
           # Every phase ends by the deadline: 64 minutes after the job started, whatever the build took, so the
           # pictures are always published within the job's 75 minutes.
           DEADLINE=$(( ${{ steps.clock.outputs.start }} + 64 * 60 ))
+          FIRST_END=$DEADLINE
+          if [ -n "${{ matrix.device2 }}" ]; then FIRST_END=$(( ${{ steps.clock.outputs.start }} + 37 * 60 )); fi
           bash .github/step6-reviewer/run-phases.sh "${{ steps.sim.outputs.id }}" "${{ steps.build.outputs.scheme }}" \
-            "${{ steps.build.outputs.config }}" .github/step6-reviewer/${{ matrix.phases }} "$DEADLINE"
+            "${{ steps.build.outputs.config }}" .github/step6-reviewer/${{ matrix.phases }} "$FIRST_END"
+          if [ -n "${{ matrix.device2 }}" ]; then
+            echo "S6R second device ${{ matrix.device2 }}"
+            xcrun simctl shutdown "${{ steps.sim.outputs.id }}" || true
+            bash .github/step6-reviewer/run-phases.sh "${{ steps.sim2.outputs.id }}" "${{ steps.build.outputs.scheme }}" \
+              "${{ steps.build.outputs.config }}" .github/step6-reviewer/${{ matrix.phases2 }} "$DEADLINE"
+          fi
 
       - name: Restore the network
         if: always()
@@ -174,5 +207,7 @@ jobs:
         run: |
           for d in "$RESULTS"/shots/*/; do
             phase="$(basename "$d")"
-            bash .github/step6-reviewer/publish-shots.sh reviewer "$RESULTS/shots/$phase" "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.folder }}-$phase" default
+            # Phase names of a two-device job start with the device folder already.
+            case "$phase" in ${{ matrix.folder }}-*|${{ matrix.folder2 || 'none' }}-*) out="$phase" ;; *) out="${{ matrix.folder }}-$phase" ;; esac
+            bash .github/step6-reviewer/publish-shots.sh reviewer "$RESULTS/shots/$phase" "run-${{ github.run_number }}-${{ github.run_id }}" "$out" default
           done
