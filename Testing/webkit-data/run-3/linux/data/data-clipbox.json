@@ -1,0 +1,121 @@
+[
+ {
+  "dev": "p320",
+  "top": 74,
+  "open": true,
+  "boxPos": "fixed",
+  "boxTop": 0,
+  "close": {
+   "x": 236,
+   "y": 87,
+   "w": 68,
+   "h": 41
+  },
+  "clear": true,
+  "hit": true,
+  "escClosed": true,
+  "escMsgs": []
+ },
+ {
+  "dev": "p390",
+  "top": 101,
+  "open": true,
+  "boxPos": "fixed",
+  "boxTop": 0,
+  "close": {
+   "x": 306,
+   "y": 114,
+   "w": 68,
+   "h": 41
+  },
+  "clear": true,
+  "hit": true,
+  "escClosed": true,
+  "escMsgs": []
+ },
+ {
+  "dev": "p430",
+  "top": 113,
+  "open": true,
+  "boxPos": "fixed",
+  "boxTop": 0,
+  "close": {
+   "x": 346,
+   "y": 126,
+   "w": 68,
+   "h": 41
+  },
+  "clear": true,
+  "hit": true,
+  "escClosed": true,
+  "escMsgs": []
+ },
+ {
+  "dev": "l852",
+  "top": 44,
+  "open": true,
+  "boxPos": "fixed",
+  "boxTop": 0,
+  "close": {
+   "x": 648,
+   "y": 57,
+   "w": 70,
+   "h": 42
+  },
+  "clear": true,
+  "hit": true,
+  "escClosed": true,
+  "escMsgs": []
+ },
+ {
+  "dev": "c820",
+  "top": 86,
+  "open": true,
+  "boxPos": "fixed",
+  "boxTop": 0,
+  "close": {
+   "x": 488,
+   "y": 99,
+   "w": 70,
+   "h": 42
+  },
+  "clear": true,
+  "hit": true,
+  "escClosed": true,
+  "escMsgs": []
+ },
+ {
+  "dev": "c1024",
+  "top": 86,
+  "open": true,
+  "boxPos": "fixed",
+  "boxTop": 0,
+  "close": {
+   "x": 631,
+   "y": 99,
+   "w": 70,
+   "h": 42
+  },
+  "clear": true,
+  "hit": true,
+  "escClosed": true,
+  "escMsgs": []
+ },
+ {
+  "dev": "i1366",
+  "top": 86,
+  "open": true,
+  "boxPos": "fixed",
+  "boxTop": 0,
+  "close": {
+   "x": 1274,
+   "y": 100,
+   "w": 76,
+   "h": 46
+  },
+  "clear": true,
+  "hit": true,
+  "escClosed": true,
+  "escMsgs": []
+ }
+]

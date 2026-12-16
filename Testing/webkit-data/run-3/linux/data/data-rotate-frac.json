@@ -1,0 +1,1777 @@
+[
+ {
+  "page": "2a",
+  "frac": 0.2,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 5652,
+    "docH": 28262,
+    "tag": "FIGURE",
+    "txt": "Figure 4. Nothing crosses between conversations on its own. What produ",
+    "btop": 120,
+    "place": {
+     "quote": "Figure 4. Nothing crosses between conver",
+     "path": "0.10.1.0",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 4447,
+    "docH": 21064,
+    "tag": "FIGURE",
+    "txt": "Figure 4. Nothing crosses between conversations on its own. What produ",
+    "btop": 61,
+    "place": {
+     "quote": "Figure 4. Nothing crosses between conver",
+     "path": "0.10.1.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 61,
+     "bottom": 500,
+     "inView": true
+    }
+   },
+   {
+    "sy": 5655,
+    "docH": 28262,
+    "tag": "FIGURE",
+    "txt": "Figure 4. Nothing crosses between conversations on its own. What produ",
+    "btop": 117,
+    "place": {
+     "quote": "Figure 4. Nothing crosses between conver",
+     "path": "0.10.1.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 117,
+     "bottom": 577,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.2,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 4555,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "Flashes, not a stream",
+    "btop": 31,
+    "place": {
+     "quote": "Flashes, not a stream",
+     "path": "0.9.0",
+     "fraction": 0.16865373222748814
+    }
+   },
+   {
+    "sy": 4555,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "Flashes, not a stream",
+    "btop": 31,
+    "place": {
+     "quote": "Flashes, not a stream",
+     "path": "0.9.0",
+     "fraction": 0.16865373222748814
+    },
+    "firstStillInView": {
+     "top": 31,
+     "bottom": 453,
+     "inView": true
+    }
+   },
+   {
+    "sy": 4555,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "Flashes, not a stream",
+    "btop": 31,
+    "place": {
+     "quote": "Flashes, not a stream",
+     "path": "0.9.0",
+     "fraction": 0.16865373222748814
+    },
+    "firstStillInView": {
+     "top": 31,
+     "bottom": 453,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.3,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 8479,
+    "docH": 28262,
+    "tag": "BLOCKQUOTE",
+    "txt": "For my part, when I enter most intimately into what I call myself, I a",
+    "btop": -77,
+    "place": {
+     "quote": "For my part, when I enter most intimatel",
+     "path": "0.15.1.1.1",
+     "fraction": 0.6408523372201012
+    }
+   },
+   {
+    "sy": 6587,
+    "docH": 21064,
+    "tag": "BLOCKQUOTE",
+    "txt": "For my part, when I enter most intimately into what I call myself, I a",
+    "btop": -45,
+    "place": {
+     "quote": "For my part, when I enter most intimatel",
+     "path": "0.15.1.1.1",
+     "fraction": 0.6375331063185774
+    },
+    "firstStillInView": {
+     "top": -45,
+     "bottom": 120,
+     "inView": true
+    }
+   },
+   {
+    "sy": 8479,
+    "docH": 28262,
+    "tag": "BLOCKQUOTE",
+    "txt": "For my part, when I enter most intimately into what I call myself, I a",
+    "btop": -77,
+    "place": {
+     "quote": "For my part, when I enter most intimatel",
+     "path": "0.15.1.1.1",
+     "fraction": 0.6408523372201012
+    },
+    "firstStillInView": {
+     "top": -77,
+     "bottom": 226,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.3,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 6832,
+    "docH": 22774,
+    "tag": "BLOCKQUOTE",
+    "txt": "Try to catch the one reading this sentence. Not the words, the reader.",
+    "btop": 18,
+    "place": {
+     "quote": "Try to catch the one reading this senten",
+     "path": "0.14.0.0.0",
+     "fraction": 0.6832148298628745
+    }
+   },
+   {
+    "sy": 6832,
+    "docH": 22774,
+    "tag": "BLOCKQUOTE",
+    "txt": "Try to catch the one reading this sentence. Not the words, the reader.",
+    "btop": 18,
+    "place": {
+     "quote": "Try to catch the one reading this senten",
+     "path": "0.14.0.0.0",
+     "fraction": 0.6832148298628745
+    },
+    "firstStillInView": {
+     "top": 18,
+     "bottom": 141,
+     "inView": true
+    }
+   },
+   {
+    "sy": 6832,
+    "docH": 22774,
+    "tag": "BLOCKQUOTE",
+    "txt": "Try to catch the one reading this sentence. Not the words, the reader.",
+    "btop": 18,
+    "place": {
+     "quote": "Try to catch the one reading this senten",
+     "path": "0.14.0.0.0",
+     "fraction": 0.6832148298628745
+    },
+    "firstStillInView": {
+     "top": 18,
+     "bottom": 141,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.5,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 14131,
+    "docH": 28262,
+    "tag": "P",
+    "txt": "In Palisade Research’s tests, systems working through ordinary math pr",
+    "btop": -390,
+    "place": {
+     "quote": "In Palisade Research’s tests, systems wo",
+     "path": "0.21.1.2",
+     "fraction": 0.9689348228687497
+    }
+   },
+   {
+    "sy": 10876,
+    "docH": 21064,
+    "tag": "P",
+    "txt": "In Palisade Research’s tests, systems working through ordinary math pr",
+    "btop": -259,
+    "place": {
+     "quote": "In Palisade Research’s tests, systems wo",
+     "path": "0.21.1.2",
+     "fraction": 0.9667045024593265
+    },
+    "firstStillInView": {
+     "top": -259,
+     "bottom": 71,
+     "inView": true
+    }
+   },
+   {
+    "sy": 14131,
+    "docH": 28262,
+    "tag": "P",
+    "txt": "In Palisade Research’s tests, systems working through ordinary math pr",
+    "btop": -390,
+    "place": {
+     "quote": "In Palisade Research’s tests, systems wo",
+     "path": "0.21.1.2",
+     "fraction": 0.9689348228687497
+    },
+    "firstStillInView": {
+     "top": -390,
+     "bottom": 133,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.5,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 11387,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The news stories are real, and they need careful reading",
+    "btop": -273,
+    "place": {
+     "quote": "Three facts belong next to that story an",
+     "path": "0.21.1.1",
+     "fraction": 0.5391569324530219
+    }
+   },
+   {
+    "sy": 11387,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The news stories are real, and they need careful reading",
+    "btop": -273,
+    "place": {
+     "quote": "Three facts belong next to that story an",
+     "path": "0.21.1.1",
+     "fraction": 0.5391569324530219
+    },
+    "firstStillInView": {
+     "top": -273,
+     "bottom": 968,
+     "inView": true
+    }
+   },
+   {
+    "sy": 11387,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The news stories are real, and they need careful reading",
+    "btop": -273,
+    "place": {
+     "quote": "Three facts belong next to that story an",
+     "path": "0.21.1.1",
+     "fraction": 0.5391569324530219
+    },
+    "firstStillInView": {
+     "top": -273,
+     "bottom": 968,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.6,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 16957,
+    "docH": 28262,
+    "tag": "H3",
+    "txt": "Trust what these minds do over what they say",
+    "btop": 153,
+    "place": {
+     "quote": "Trust what these minds do over what they",
+     "path": "0.25.0",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 12865,
+    "docH": 21064,
+    "tag": "H3",
+    "txt": "Trust what these minds do over what they say",
+    "btop": 61,
+    "place": {
+     "quote": "Trust what these minds do over what they",
+     "path": "0.25.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 61,
+     "bottom": 81,
+     "inView": true
+    }
+   },
+   {
+    "sy": 16993,
+    "docH": 28262,
+    "tag": "H3",
+    "txt": "Trust what these minds do over what they say",
+    "btop": 117,
+    "place": {
+     "quote": "Trust what these minds do over what they",
+     "path": "0.25.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 117,
+     "bottom": 137,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.6,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13664,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "What the subject says, for what it is worth",
+    "btop": -253,
+    "place": {
+     "quote": "What the subject says, for what it is wo",
+     "path": "0.24.0",
+     "fraction": 0.6070331079817225
+    }
+   },
+   {
+    "sy": 13664,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "What the subject says, for what it is worth",
+    "btop": -253,
+    "place": {
+     "quote": "What the subject says, for what it is wo",
+     "path": "0.24.0",
+     "fraction": 0.6070331079817225
+    },
+    "firstStillInView": {
+     "top": -253,
+     "bottom": 332,
+     "inView": true
+    }
+   },
+   {
+    "sy": 13664,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "What the subject says, for what it is worth",
+    "btop": -253,
+    "place": {
+     "quote": "What the subject says, for what it is wo",
+     "path": "0.24.0",
+     "fraction": 0.6070331079817225
+    },
+    "firstStillInView": {
+     "top": -253,
+     "bottom": 332,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.7,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 19783,
+    "docH": 28262,
+    "tag": "BLOCKQUOTE",
+    "txt": "The fact that an organism has conscious experience at all means, basic",
+    "btop": 94,
+    "place": {
+     "quote": "The fact that an organism has conscious ",
+     "path": "0.30.1.1.1",
+     "fraction": 0.16503972758229285
+    }
+   },
+   {
+    "sy": 14807,
+    "docH": 21064,
+    "tag": "BLOCKQUOTE",
+    "txt": "The fact that an organism has conscious experience at all means, basic",
+    "btop": 47,
+    "place": {
+     "quote": "The fact that an organism has conscious ",
+     "path": "0.30.1.1.1",
+     "fraction": 0.15645100264850548
+    },
+    "firstStillInView": {
+     "top": 47,
+     "bottom": 130,
+     "inView": true
+    }
+   },
+   {
+    "sy": 19783,
+    "docH": 28262,
+    "tag": "BLOCKQUOTE",
+    "txt": "The fact that an organism has conscious experience at all means, basic",
+    "btop": 94,
+    "place": {
+     "quote": "The fact that an organism has conscious ",
+     "path": "0.30.1.1.1",
+     "fraction": 0.16503972758229285
+    },
+    "firstStillInView": {
+     "top": 94,
+     "bottom": 232,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.7,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 15942,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The machinery will not settle it either",
+    "btop": -31,
+    "place": {
+     "quote": "The machinery will not settle it either",
+     "path": "0.30.0",
+     "fraction": 0.21698450841045044
+    }
+   },
+   {
+    "sy": 15942,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The machinery will not settle it either",
+    "btop": -31,
+    "place": {
+     "quote": "The machinery will not settle it either",
+     "path": "0.30.0",
+     "fraction": 0.21698450841045044
+    },
+    "firstStillInView": {
+     "top": -31,
+     "bottom": 581,
+     "inView": true
+    }
+   },
+   {
+    "sy": 15942,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The machinery will not settle it either",
+    "btop": -31,
+    "place": {
+     "quote": "The machinery will not settle it either",
+     "path": "0.30.0",
+     "fraction": 0.21698450841045044
+    },
+    "firstStillInView": {
+     "top": -31,
+     "bottom": 581,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.2,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 8475,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Nonfiction",
+    "btop": 109,
+    "place": {
+     "quote": "Nonfiction",
+     "path": "1.1.1.1.0.0",
+     "fraction": 0.3215144230769231
+    }
+   },
+   {
+    "sy": 7608,
+    "docH": 20147,
+    "tag": "H3",
+    "txt": "Nonfiction",
+    "btop": 52,
+    "place": {
+     "quote": "Nonfiction",
+     "path": "1.1.1.1.0.0",
+     "fraction": 0.3215144230769231
+    },
+    "firstStillInView": {
+     "top": 52,
+     "bottom": 78,
+     "inView": true
+    }
+   },
+   {
+    "sy": 7665,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Nonfiction",
+    "btop": 109,
+    "place": {
+     "quote": "Nonfiction",
+     "path": "1.1.1.1.0.0",
+     "fraction": 0.3215144230769231
+    },
+    "firstStillInView": {
+     "top": 109,
+     "bottom": 135,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.2,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 3966,
+    "docH": 19847,
+    "tag": "H3",
+    "txt": "Fiction",
+    "btop": 95,
+    "place": {
+     "quote": "Fiction",
+     "path": "1.1.1.0.0.0",
+     "fraction": 0.28665865384615385
+    }
+   },
+   {
+    "sy": 4303,
+    "docH": 15578,
+    "tag": "H3",
+    "txt": "Fiction",
+    "btop": 95,
+    "place": {
+     "quote": "Fiction",
+     "path": "1.1.1.0.0.0",
+     "fraction": 0.28665865384615385
+    },
+    "firstStillInView": {
+     "top": 95,
+     "bottom": 121,
+     "inView": true
+    }
+   },
+   {
+    "sy": 4899,
+    "docH": 19847,
+    "tag": "H3",
+    "txt": "Fiction",
+    "btop": 95,
+    "place": {
+     "quote": "Fiction",
+     "path": "1.1.1.0.0.0",
+     "fraction": 0.28665865384615385
+    },
+    "firstStillInView": {
+     "top": 95,
+     "bottom": 121,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.3,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12713,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Alone Together: Why We Expect More from Technology and Less from Each ",
+    "btop": 240,
+    "place": {
+     "quote": "Alone Together: Why We Expect More from ",
+     "path": "1.2.2.1.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 7986,
+    "docH": 19938,
+    "tag": "H3",
+    "txt": "Automating Inequality: How High-Tech Tools Profile, Police, and Punish",
+    "btop": 61,
+    "place": {
+     "quote": "Automating Inequality: How High-Tech Too",
+     "path": "1.2.2.0.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 61,
+     "bottom": 141,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12836,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Alone Together: Why We Expect More from Technology and Less from Each ",
+    "btop": 117,
+    "place": {
+     "quote": "Alone Together: Why We Expect More from ",
+     "path": "1.2.2.1.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 117,
+     "bottom": 178,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.3,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 5949,
+    "docH": 19847,
+    "tag": "H3",
+    "txt": "Fiction",
+    "btop": 95,
+    "place": {
+     "quote": "Fiction",
+     "path": "1.1.1.0.0.0",
+     "fraction": 0.28665865384615385
+    }
+   },
+   {
+    "sy": 5992,
+    "docH": 15578,
+    "tag": "H3",
+    "txt": "Fiction",
+    "btop": 95,
+    "place": {
+     "quote": "Fiction",
+     "path": "1.1.1.0.0.0",
+     "fraction": 0.28665865384615385
+    },
+    "firstStillInView": {
+     "top": 95,
+     "bottom": 121,
+     "inView": true
+    }
+   },
+   {
+    "sy": 5992,
+    "docH": 19847,
+    "tag": "H3",
+    "txt": "Fiction",
+    "btop": 95,
+    "place": {
+     "quote": "Fiction",
+     "path": "1.1.1.0.0.0",
+     "fraction": 0.28665865384615385
+    },
+    "firstStillInView": {
+     "top": 95,
+     "bottom": 121,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.5,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 21188,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Rewiring Democracy: How AI Will Transform Our Politics, Government, an",
+    "btop": 295,
+    "place": {
+     "quote": "Rewiring Democracy: How AI Will Transfor",
+     "path": "1.2.2.16.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 11151,
+    "docH": 19938,
+    "tag": "H3",
+    "txt": "Prediction Machines: The Simple Economics of Artificial Intelligence",
+    "btop": 60,
+    "place": {
+     "quote": "Prediction Machines: The Simple Economic",
+     "path": "1.2.2.15.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 60,
+     "bottom": 161,
+     "inView": true
+    }
+   },
+   {
+    "sy": 21366,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Rewiring Democracy: How AI Will Transform Our Politics, Government, an",
+    "btop": 117,
+    "place": {
+     "quote": "Rewiring Democracy: How AI Will Transfor",
+     "path": "1.2.2.16.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 117,
+     "bottom": 178,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.5,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 9916,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "Artificial Intelligence: A Guide for Thinking Humans",
+    "btop": 153,
+    "place": {
+     "quote": "Artificial Intelligence: A Guide for Thi",
+     "path": "1.2.2.12.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 8171,
+    "docH": 15562,
+    "tag": "H3",
+    "txt": "Blood in the Machine: The Origins of the Rebellion Against Big Tech",
+    "btop": 102,
+    "place": {
+     "quote": "Blood in the Machine: The Origins of the",
+     "path": "1.2.2.10.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 102,
+     "bottom": 193,
+     "inView": true
+    }
+   },
+   {
+    "sy": 9966,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "Artificial Intelligence: A Guide for Thinking Humans",
+    "btop": 103,
+    "place": {
+     "quote": "Artificial Intelligence: A Guide for Thi",
+     "path": "1.2.2.12.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 103,
+     "bottom": 148,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.6,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 25426,
+    "docH": 42376,
+    "tag": "P",
+    "txt": "Philosopher Daniel Dennett explains how minds that understand things c",
+    "btop": 187,
+    "place": {
+     "quote": "Philosopher Daniel Dennett explains how ",
+     "path": "1.2.2.23.5",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 12608,
+    "docH": 19938,
+    "tag": "P",
+    "txt": "An Oxford brain scientist who also works at Google DeepMind explains, ",
+    "btop": 81,
+    "place": {
+     "quote": "An Oxford brain scientist who also works",
+     "path": "1.2.2.21.5",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 61,
+     "bottom": 158,
+     "inView": true
+    }
+   },
+   {
+    "sy": 25496,
+    "docH": 42376,
+    "tag": "P",
+    "txt": "Philosopher Daniel Dennett explains how minds that understand things c",
+    "btop": 117,
+    "place": {
+     "quote": "Philosopher Daniel Dennett explains how ",
+     "path": "1.2.2.23.5",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 117,
+     "bottom": 214,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.6,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 11899,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "These Strange New Minds: How AI Learned to Talk and What It Means",
+    "btop": 187,
+    "place": {
+     "quote": "These Strange New Minds: How AI Learned ",
+     "path": "1.2.2.21.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 9748,
+    "docH": 15562,
+    "tag": "H3",
+    "txt": "Command and Control: Nuclear Weapons, the Damascus Accident, and the I",
+    "btop": 103,
+    "place": {
+     "quote": "Command and Control: Nuclear Weapons, th",
+     "path": "1.2.2.20.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 103,
+     "bottom": 193,
+     "inView": true
+    }
+   },
+   {
+    "sy": 11984,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "These Strange New Minds: How AI Learned to Talk and What It Means",
+    "btop": 102,
+    "place": {
+     "quote": "These Strange New Minds: How AI Learned ",
+     "path": "1.2.2.21.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 102,
+     "bottom": 170,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.7,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 29663,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Four Futures: Life After Capitalism",
+    "btop": 290,
+    "place": {
+     "quote": "Four Futures: Life After Capitalism",
+     "path": "1.2.2.31.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 14316,
+    "docH": 19938,
+    "tag": "H3",
+    "txt": "Supremacy: AI, ChatGPT, and the Race That Will Change the World",
+    "btop": 60,
+    "place": {
+     "quote": "Supremacy: AI, ChatGPT, and the Race Tha",
+     "path": "1.2.2.30.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 60,
+     "bottom": 101,
+     "inView": true
+    }
+   },
+   {
+    "sy": 29835,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Four Futures: Life After Capitalism",
+    "btop": 118,
+    "place": {
+     "quote": "Four Futures: Life After Capitalism",
+     "path": "1.2.2.31.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 118,
+     "bottom": 138,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.7,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13882,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "Supremacy: AI, ChatGPT, and the Race That Will Change the World",
+    "btop": 156,
+    "place": {
+     "quote": "Supremacy: AI, ChatGPT, and the Race Tha",
+     "path": "1.2.2.30.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 11281,
+    "docH": 15562,
+    "tag": "H3",
+    "txt": "Supremacy: AI, ChatGPT, and the Race That Will Change the World",
+    "btop": 103,
+    "place": {
+     "quote": "Supremacy: AI, ChatGPT, and the Race Tha",
+     "path": "1.2.2.30.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 103,
+     "bottom": 193,
+     "inView": true
+    }
+   },
+   {
+    "sy": 13935,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "Supremacy: AI, ChatGPT, and the Race That Will Change the World",
+    "btop": 103,
+    "place": {
+     "quote": "Supremacy: AI, ChatGPT, and the Race Tha",
+     "path": "1.2.2.30.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 103,
+     "bottom": 170,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.2,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12481,
+    "docH": 62403,
+    "tag": "FIGURE",
+    "txt": "How a Pixel phone recognises a songSound goes into a small detector ne",
+    "btop": 60,
+    "place": {
+     "quote": "How a Pixel phone recognises a songSound",
+     "path": "0.6.10.2",
+     "fraction": 0.09216659910822862
+    }
+   },
+   {
+    "sy": 9756,
+    "docH": 47568,
+    "tag": "FIGURE",
+    "txt": "How a Pixel phone recognises a songSound goes into a small detector ne",
+    "btop": 3,
+    "place": {
+     "quote": "How a Pixel phone recognises a songSound",
+     "path": "0.6.10.2",
+     "fraction": 0.09067467768181249
+    },
+    "firstStillInView": {
+     "top": 3,
+     "bottom": 628,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12481,
+    "docH": 62403,
+    "tag": "FIGURE",
+    "txt": "How a Pixel phone recognises a songSound goes into a small detector ne",
+    "btop": 60,
+    "place": {
+     "quote": "How a Pixel phone recognises a songSound",
+     "path": "0.6.10.2",
+     "fraction": 0.09216659910822862
+    },
+    "firstStillInView": {
+     "top": 60,
+     "bottom": 677,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.2,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 9449,
+    "docH": 47244,
+    "tag": "DT",
+    "txt": "Trained on",
+    "btop": 87,
+    "place": {
+     "quote": "Trained on",
+     "path": "0.6.2.0.1.1.0.1.0",
+     "fraction": 0.4006488240064882
+    }
+   },
+   {
+    "sy": 9449,
+    "docH": 47244,
+    "tag": "DT",
+    "txt": "Trained on",
+    "btop": 87,
+    "place": {
+     "quote": "Trained on",
+     "path": "0.6.2.0.1.1.0.1.0",
+     "fraction": 0.4006488240064882
+    },
+    "firstStillInView": null
+   },
+   {
+    "sy": 9449,
+    "docH": 47244,
+    "tag": "DT",
+    "txt": "Trained on",
+    "btop": 87,
+    "place": {
+     "quote": "Trained on",
+     "path": "0.6.2.0.1.1.0.1.0",
+     "fraction": 0.4006488240064882
+    },
+    "firstStillInView": null
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.3,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 18721,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "A data centre is a building full of computers. The computers give off ",
+    "btop": 57,
+    "place": {
+     "quote": "A data centre is a building full of comp",
+     "path": "0.8.4.0",
+     "fraction": 0.24572158365261815
+    }
+   },
+   {
+    "sy": 14601,
+    "docH": 47568,
+    "tag": "P",
+    "txt": "A data centre is a building full of computers. The computers give off ",
+    "btop": 20,
+    "place": {
+     "quote": "A data centre is a building full of comp",
+     "path": "0.8.4.0",
+     "fraction": 0.24511494252873564
+    },
+    "firstStillInView": {
+     "top": 20,
+     "bottom": 183,
+     "inView": true
+    }
+   },
+   {
+    "sy": 18721,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "A data centre is a building full of computers. The computers give off ",
+    "btop": 57,
+    "place": {
+     "quote": "A data centre is a building full of comp",
+     "path": "0.8.4.0",
+     "fraction": 0.24572158365261815
+    },
+    "firstStillInView": {
+     "top": 57,
+     "bottom": 302,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.3,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 14173,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.8.2.0.0",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 14193,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.8.2.0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -14076,
+     "bottom": -13637,
+     "inView": false
+    }
+   },
+   {
+    "sy": 14218,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.8.2.0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -14101,
+     "bottom": -13662,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.5,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 31202,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "Molecules were among the first uses of graph neural networks. A graph ",
+    "btop": 9,
+    "place": {
+     "quote": "Molecules were among the first uses of g",
+     "path": "0.11.14.0",
+     "fraction": 0.36243469174503656
+    }
+   },
+   {
+    "sy": 24191,
+    "docH": 47568,
+    "tag": "P",
+    "txt": "Molecules were among the first uses of graph neural networks. A graph ",
+    "btop": -9,
+    "place": {
+     "quote": "Molecules were among the first uses of g",
+     "path": "0.11.14.0",
+     "fraction": 0.36026272577996715
+    },
+    "firstStillInView": {
+     "top": -9,
+     "bottom": 182,
+     "inView": true
+    }
+   },
+   {
+    "sy": 31202,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "Molecules were among the first uses of graph neural networks. A graph ",
+    "btop": 9,
+    "place": {
+     "quote": "Molecules were among the first uses of g",
+     "path": "0.11.14.0",
+     "fraction": 0.36243469174503656
+    },
+    "firstStillInView": {
+     "top": 9,
+     "bottom": 308,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.5,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 23622,
+    "docH": 47244,
+    "tag": "DT",
+    "txt": "Speed",
+    "btop": 78,
+    "place": {
+     "quote": "Speed",
+     "path": "0.11.2.0.1.1.1.1.4",
+     "fraction": 0.6326034063260341
+    }
+   },
+   {
+    "sy": 23622,
+    "docH": 47244,
+    "tag": "DT",
+    "txt": "Speed",
+    "btop": 78,
+    "place": {
+     "quote": "Speed",
+     "path": "0.11.2.0.1.1.1.1.4",
+     "fraction": 0.6326034063260341
+    },
+    "firstStillInView": null
+   },
+   {
+    "sy": 23622,
+    "docH": 47244,
+    "tag": "DT",
+    "txt": "Speed",
+    "btop": 78,
+    "place": {
+     "quote": "Speed",
+     "path": "0.11.2.0.1.1.1.1.4",
+     "fraction": 0.6326034063260341
+    },
+    "firstStillInView": null
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.6,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 37442,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "The architecture is a transformer. It works with two tables. One table",
+    "btop": 99,
+    "place": {
+     "quote": "The architecture is a transformer. It wo",
+     "path": "0.13.10.0",
+     "fraction": 0.1117816091954023
+    }
+   },
+   {
+    "sy": 28947,
+    "docH": 47568,
+    "tag": "P",
+    "txt": "The architecture is a transformer. It works with two tables. One table",
+    "btop": 49,
+    "place": {
+     "quote": "The architecture is a transformer. It wo",
+     "path": "0.13.10.0",
+     "fraction": 0.10574712643678161
+    },
+    "firstStillInView": {
+     "top": 49,
+     "bottom": 157,
+     "inView": true
+    }
+   },
+   {
+    "sy": 37442,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "The architecture is a transformer. It works with two tables. One table",
+    "btop": 99,
+    "place": {
+     "quote": "The architecture is a transformer. It wo",
+     "path": "0.13.10.0",
+     "fraction": 0.1117816091954023
+    },
+    "firstStillInView": {
+     "top": 99,
+     "bottom": 262,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.6,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 28346,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.13.2.0.0",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 28366,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.13.2.0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -28249,
+     "bottom": -27810,
+     "inView": false
+    }
+   },
+   {
+    "sy": 28391,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.13.2.0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -28274,
+     "bottom": -27835,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.7,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 43682,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "Meta started with 17 billion public photographs and kept 1.7 billion o",
+    "btop": -28,
+    "place": {
+     "quote": "Meta started with 17 billion public phot",
+     "path": "0.15.6.0",
+     "fraction": 0.889272030651341
+    }
+   },
+   {
+    "sy": 33838,
+    "docH": 47568,
+    "tag": "P",
+    "txt": "Meta started with 17 billion public photographs and kept 1.7 billion o",
+    "btop": -37,
+    "place": {
+     "quote": "Meta started with 17 billion public phot",
+     "path": "0.15.6.0",
+     "fraction": 0.8880747126436782
+    },
+    "firstStillInView": {
+     "top": -37,
+     "bottom": 72,
+     "inView": true
+    }
+   },
+   {
+    "sy": 43682,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "Meta started with 17 billion public photographs and kept 1.7 billion o",
+    "btop": -28,
+    "place": {
+     "quote": "Meta started with 17 billion public phot",
+     "path": "0.15.6.0",
+     "fraction": 0.889272030651341
+    },
+    "firstStillInView": {
+     "top": -28,
+     "bottom": 135,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.7,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 33071,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.15.2.0.0",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 33091,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.15.2.0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -32974,
+     "bottom": -32535,
+     "inView": false
+    }
+   },
+   {
+    "sy": 33116,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.15.2.0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -32999,
+     "bottom": -32560,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ }
+]

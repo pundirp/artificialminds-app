@@ -1,0 +1,3706 @@
+[
+ {
+  "page": "2a",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 11870,
+    "docH": 28262,
+    "tag": "P",
+    "txt": "Do them in this order if possible. Each one works on its own, and each",
+    "btop": 452,
+    "place": null
+   },
+   {
+    "sy": 365,
+    "docH": 21064,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 60,
+    "place": {
+     "quote": "Can artificial minds feel? Search me.",
+     "path": "0.2.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 9270,
+     "bottom": 9312,
+     "inView": false
+    }
+   },
+   {
+    "sy": 238,
+    "docH": 28262,
+    "tag": "H1",
+    "txt": "Can artificial minds feel? Search me.",
+    "btop": 117,
+    "place": {
+     "quote": "Can artificial minds feel? Search me.",
+     "path": "0.2.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 12084,
+     "bottom": 12126,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 9107,
+    "docH": 21683,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -72,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.6657741376594739
+    }
+   },
+   {
+    "sy": 12315,
+    "docH": 29785,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -90,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.6629247268718051
+    },
+    "firstStillInView": {
+     "top": -90,
+     "bottom": 222,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 357,
+   "h1Bottom": 477,
+   "txt": "Can artificial minds feel? Search me.",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "2a",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 9565,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The experiments",
+    "btop": -13,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.37887252412392075
+    }
+   },
+   {
+    "sy": 9565,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The experiments",
+    "btop": -13,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.37887252412392075
+    },
+    "firstStillInView": {
+     "top": -13,
+     "bottom": 1026,
+     "inView": true
+    }
+   },
+   {
+    "sy": 9565,
+    "docH": 22774,
+    "tag": "H3",
+    "txt": "The experiments",
+    "btop": -13,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.37887252412392075
+    },
+    "firstStillInView": {
+     "top": -13,
+     "bottom": 1026,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 9124,
+    "docH": 21724,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -47,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.7514569223499764
+    }
+   },
+   {
+    "sy": 8885,
+    "docH": 20992,
+    "tag": "H3",
+    "txt": "The experiments",
+    "btop": -77,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.7491730981256891
+    },
+    "firstStillInView": {
+     "top": -47,
+     "bottom": 152,
+     "inView": true
+    }
+   },
+   {
+    "sy": 9124,
+    "docH": 21724,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -47,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.7514569223499764
+    },
+    "firstStillInView": {
+     "top": -47,
+     "bottom": 151,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2a",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 9121,
+    "docH": 21716,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -52,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.7363364309340054
+    }
+   },
+   {
+    "sy": 9204,
+    "docH": 21815,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -52,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.7347613797448417
+    },
+    "firstStillInView": {
+     "top": -52,
+     "bottom": 147,
+     "inView": true
+    }
+   },
+   {
+    "sy": 9121,
+    "docH": 21716,
+    "tag": "P",
+    "txt": "Each experiment takes a few minutes and runs in the browser. Together ",
+    "btop": -52,
+    "place": {
+     "quote": "Each experiment takes a few minutes and ",
+     "path": "0.18.1.1",
+     "fraction": 0.7363364309340054
+    },
+    "firstStillInView": {
+     "top": -52,
+     "bottom": 146,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2b",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 16625,
+    "docH": 39584,
+    "tag": "P",
+    "txt": "Chatbots In Jan 2026 delegates filed a bill that would have barred AI ",
+    "btop": 53,
+    "place": {
+     "quote": "Chatbots In Jan 2026 delegates filed a b",
+     "path": "0.11.0.2.1.47.2",
+     "fraction": 0.44812775330396476
+    }
+   },
+   {
+    "sy": 11541,
+    "docH": 28830,
+    "tag": "P",
+    "txt": "Chatbots In Apr 2026 the Senate voted 20 to 17 for a bill to keep mino",
+    "btop": -60,
+    "place": {
+     "quote": "Chatbots In Apr 2026 the Senate voted 20",
+     "path": "0.11.0.2.1.21.2",
+     "fraction": 0.9680302076777848
+    },
+    "firstStillInView": {
+     "top": -19,
+     "bottom": 158,
+     "inView": true
+    }
+   },
+   {
+    "sy": 16625,
+    "docH": 39584,
+    "tag": "P",
+    "txt": "Chatbots In Jan 2026 delegates filed a bill that would have barred AI ",
+    "btop": 53,
+    "place": {
+     "quote": "Chatbots In Jan 2026 delegates filed a b",
+     "path": "0.11.0.2.1.47.2",
+     "fraction": 0.44812775330396476
+    },
+    "firstStillInView": {
+     "top": 53,
+     "bottom": 195,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2b",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12447,
+    "docH": 29636,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -28,
+    "place": {
+     "quote": "Chatbots No chatbot bill was filed in Mi",
+     "path": "0.11.0.2.1.23.2",
+     "fraction": 0.6895792563600783
+    }
+   },
+   {
+    "sy": 12268,
+    "docH": 41748,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": 54,
+    "place": {
+     "quote": "Chatbots No chatbot bill was filed in Mi",
+     "path": "0.11.0.2.1.23.2",
+     "fraction": 0.6892123287671232
+    },
+    "firstStillInView": {
+     "top": 54,
+     "bottom": 145,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 354,
+   "h1Bottom": 435,
+   "txt": "Artificial Minds and the Law",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "2b",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12506,
+    "docH": 29776,
+    "tag": "P",
+    "txt": "AI personhood Michigan has no law or bill on AI personhood.",
+    "btop": 65,
+    "place": {
+     "quote": "AI personhood Michigan has no law or bil",
+     "path": "0.11.0.2.1.21.1",
+     "fraction": 0.944794952681388
+    }
+   },
+   {
+    "sy": 12506,
+    "docH": 29776,
+    "tag": "P",
+    "txt": "AI personhood Michigan has no law or bill on AI personhood.",
+    "btop": 65,
+    "place": {
+     "quote": "AI personhood Michigan has no law or bil",
+     "path": "0.11.0.2.1.21.1",
+     "fraction": 0.944794952681388
+    },
+    "firstStillInView": {
+     "top": 65,
+     "bottom": 104,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12506,
+    "docH": 29776,
+    "tag": "P",
+    "txt": "AI personhood Michigan has no law or bill on AI personhood.",
+    "btop": 65,
+    "place": {
+     "quote": "AI personhood Michigan has no law or bil",
+     "path": "0.11.0.2.1.21.1",
+     "fraction": 0.944794952681388
+    },
+    "firstStillInView": {
+     "top": 65,
+     "bottom": 104,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2b",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12464,
+    "docH": 29677,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -3,
+    "place": {
+     "quote": "Chatbots No chatbot bill was filed in Mi",
+     "path": "0.11.0.2.1.23.2",
+     "fraction": 0.8226516634050881
+    }
+   },
+   {
+    "sy": 12243,
+    "docH": 27500,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -2,
+    "place": {
+     "quote": "Chatbots No chatbot bill was filed in Mi",
+     "path": "0.11.0.2.1.23.2",
+     "fraction": 0.8162915851272016
+    },
+    "firstStillInView": {
+     "top": -2,
+     "bottom": 125,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12464,
+    "docH": 29678,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -3,
+    "place": {
+     "quote": "Chatbots No chatbot bill was filed in Mi",
+     "path": "0.11.0.2.1.23.2",
+     "fraction": 0.8226516634050881
+    },
+    "firstStillInView": {
+     "top": -3,
+     "bottom": 125,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "2b",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12461,
+    "docH": 29669,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -8,
+    "place": {
+     "quote": "Chatbots No chatbot bill was filed in Mi",
+     "path": "0.11.0.2.1.23.2",
+     "fraction": 0.7991682974559687
+    }
+   },
+   {
+    "sy": 12544,
+    "docH": 29753,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -8,
+    "place": {
+     "quote": "Chatbots No chatbot bill was filed in Mi",
+     "path": "0.11.0.2.1.23.2",
+     "fraction": 0.7967221135029354
+    },
+    "firstStillInView": {
+     "top": -8,
+     "bottom": 120,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12461,
+    "docH": 29669,
+    "tag": "P",
+    "txt": "Chatbots No chatbot bill was filed in Mississippi in 2025 or 2026. Two",
+    "btop": -8,
+    "place": {
+     "quote": "Chatbots No chatbot bill was filed in Mi",
+     "path": "0.11.0.2.1.23.2",
+     "fraction": 0.7991682974559687
+    },
+    "firstStillInView": {
+     "top": -8,
+     "bottom": 120,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "3",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 14346,
+    "docH": 34158,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -656,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.6989192625556262
+    }
+   },
+   {
+    "sy": 12498,
+    "docH": 27753,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -979,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.6984782129241627
+    },
+    "firstStillInView": {
+     "top": -979,
+     "bottom": 509,
+     "inView": true
+    }
+   },
+   {
+    "sy": 14346,
+    "docH": 34158,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -656,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.6989192625556262
+    },
+    "firstStillInView": {
+     "top": -656,
+     "bottom": 450,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "3",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 11988,
+    "docH": 28542,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -133,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.1260061824748263
+    }
+   },
+   {
+    "sy": 14239,
+    "docH": 35568,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -22,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.12542730533867905
+    },
+    "firstStillInView": {
+     "top": -22,
+     "bottom": 1088,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": -13897,
+   "h1Bottom": -13780,
+   "txt": "Who learns faster, a toddler or a chatbo",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "3",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 11657,
+    "docH": 27754,
+    "tag": "FIGURE",
+    "txt": "Four days of reading, taken in at once a person about four days of rea",
+    "btop": -126,
+    "place": {
+     "quote": "Four days of reading, taken in at once a",
+     "path": "0.9.0.3",
+     "fraction": 0.5106867554309741
+    }
+   },
+   {
+    "sy": 11657,
+    "docH": 27754,
+    "tag": "FIGURE",
+    "txt": "Four days of reading, taken in at once a person about four days of rea",
+    "btop": -126,
+    "place": {
+     "quote": "Four days of reading, taken in at once a",
+     "path": "0.9.0.3",
+     "fraction": 0.5106867554309741
+    },
+    "firstStillInView": {
+     "top": -126,
+     "bottom": 320,
+     "inView": true
+    }
+   },
+   {
+    "sy": 11657,
+    "docH": 27754,
+    "tag": "FIGURE",
+    "txt": "Four days of reading, taken in at once a person about four days of rea",
+    "btop": -126,
+    "place": {
+     "quote": "Four days of reading, taken in at once a",
+     "path": "0.9.0.3",
+     "fraction": 0.5106867554309741
+    },
+    "firstStillInView": {
+     "top": -126,
+     "bottom": 320,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "3",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12053,
+    "docH": 28698,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -41,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.09305338760852488
+    }
+   },
+   {
+    "sy": 11355,
+    "docH": 25557,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": 63,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.09186546154985924
+    },
+    "firstStillInView": {
+     "top": 63,
+     "bottom": 485,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12053,
+    "docH": 28698,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -41,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.09305338760852488
+    },
+    "firstStillInView": {
+     "top": -41,
+     "bottom": 1491,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "3",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12036,
+    "docH": 28656,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -66,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.10467358369295748
+    }
+   },
+   {
+    "sy": 11300,
+    "docH": 26221,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": 51,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.10245962364794785
+    },
+    "firstStillInView": {
+     "top": 51,
+     "bottom": 473,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12036,
+    "docH": 28656,
+    "tag": "FIGURE",
+    "txt": "The weights stay locked, and the lesson lives in the context The lesso",
+    "btop": -66,
+    "place": {
+     "quote": "The weights stay locked, and the lesson ",
+     "path": "0.9.0.8",
+     "fraction": 0.10467358369295748
+    },
+    "firstStillInView": {
+     "top": -66,
+     "bottom": 1465,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "4",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 16900,
+    "docH": 40237,
+    "tag": "P",
+    "txt": "The company that makes the AI model keeps a secret number called a key",
+    "btop": -108,
+    "place": {
+     "quote": "The company that makes the AI model keep",
+     "path": "0.4.29",
+     "fraction": 0.517816091954023
+    }
+   },
+   {
+    "sy": 12465,
+    "docH": 30356,
+    "tag": "P",
+    "txt": "The company that makes the AI model keeps a secret number called a key",
+    "btop": -66,
+    "place": {
+     "quote": "The company that makes the AI model keep",
+     "path": "0.4.29",
+     "fraction": 0.5155172413793103
+    },
+    "firstStillInView": {
+     "top": -66,
+     "bottom": 179,
+     "inView": true
+    }
+   },
+   {
+    "sy": 16900,
+    "docH": 40237,
+    "tag": "P",
+    "txt": "The company that makes the AI model keeps a secret number called a key",
+    "btop": -108,
+    "place": {
+     "quote": "The company that makes the AI model keep",
+     "path": "0.4.29",
+     "fraction": 0.517816091954023
+    },
+    "firstStillInView": {
+     "top": -108,
+     "bottom": 327,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "4",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13131,
+    "docH": 31264,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": 13,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.11826693305127904
+    }
+   },
+   {
+    "sy": 18190,
+    "docH": 42228,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": 78,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.1167862931234082
+    },
+    "firstStillInView": {
+     "top": 78,
+     "bottom": 415,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 359,
+   "h1Bottom": 398,
+   "txt": "A Likely Story",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "4",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13850,
+    "docH": 32976,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -67,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.38417696719267624
+    }
+   },
+   {
+    "sy": 13850,
+    "docH": 32976,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -67,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.38417696719267624
+    },
+    "firstStillInView": {
+     "top": -67,
+     "bottom": 372,
+     "inView": true
+    }
+   },
+   {
+    "sy": 13850,
+    "docH": 32976,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -67,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.38417696719267624
+    },
+    "firstStillInView": {
+     "top": -67,
+     "bottom": 372,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "4",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13178,
+    "docH": 31377,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": 8,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.23610294981783994
+    }
+   },
+   {
+    "sy": 12706,
+    "docH": 30407,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": 7,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.23404090786065035
+    },
+    "firstStillInView": {
+     "top": 7,
+     "bottom": 412,
+     "inView": true
+    }
+   },
+   {
+    "sy": 13178,
+    "docH": 31377,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": 8,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.23610294981783994
+    },
+    "firstStillInView": {
+     "top": 8,
+     "bottom": 407,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "4",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13181,
+    "docH": 31383,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -3,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.24362439769655658
+    }
+   },
+   {
+    "sy": 13187,
+    "docH": 31252,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -2,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.24178320993457908
+    },
+    "firstStillInView": {
+     "top": -2,
+     "bottom": 396,
+     "inView": true
+    }
+   },
+   {
+    "sy": 13181,
+    "docH": 31383,
+    "tag": "FIGURE",
+    "txt": "the sentence so far The weather today was cold and what could come nex",
+    "btop": -3,
+    "place": {
+     "quote": "the sentence so far The weather today wa",
+     "path": "0.4.31",
+     "fraction": 0.24362439769655658
+    },
+    "firstStillInView": {
+     "top": -3,
+     "bottom": 396,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "5",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 16514,
+    "docH": 39318,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 99,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.22696411251212414
+    }
+   },
+   {
+    "sy": 12302,
+    "docH": 29365,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 47,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.21535237097196752
+    },
+    "firstStillInView": {
+     "top": -281,
+     "bottom": 115,
+     "inView": true
+    }
+   },
+   {
+    "sy": 16514,
+    "docH": 39318,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 99,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.22696411251212414
+    },
+    "firstStillInView": {
+     "top": -108,
+     "bottom": 187,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "5",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12660,
+    "docH": 30144,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 36,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.3936386768447837
+    }
+   },
+   {
+    "sy": 17197,
+    "docH": 41071,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 85,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.39099302807612585
+    },
+    "firstStillInView": {
+     "top": -122,
+     "bottom": 176,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 378,
+   "h1Bottom": 455,
+   "txt": "A Talking Machine of Your Own",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "5",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12949,
+    "docH": 30830,
+    "tag": "H3",
+    "txt": "Scoring method two: AI feedback (RLAIF)",
+    "btop": -12,
+    "place": {
+     "quote": "Human judging is slow and expensive, so ",
+     "path": "1.12.1.0",
+     "fraction": 0.4297629248786061
+    }
+   },
+   {
+    "sy": 12949,
+    "docH": 30830,
+    "tag": "H3",
+    "txt": "Scoring method two: AI feedback (RLAIF)",
+    "btop": -12,
+    "place": {
+     "quote": "Human judging is slow and expensive, so ",
+     "path": "1.12.1.0",
+     "fraction": 0.4297629248786061
+    },
+    "firstStillInView": {
+     "top": -12,
+     "bottom": 762,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12949,
+    "docH": 30830,
+    "tag": "H3",
+    "txt": "Scoring method two: AI feedback (RLAIF)",
+    "btop": -12,
+    "place": {
+     "quote": "Human judging is slow and expensive, so ",
+     "path": "1.12.1.0",
+     "fraction": 0.4297629248786061
+    },
+    "firstStillInView": {
+     "top": -12,
+     "bottom": 762,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "5",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 12678,
+    "docH": 30185,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 60,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.6867684478371501
+    }
+   },
+   {
+    "sy": 12558,
+    "docH": 28621,
+    "tag": "H3",
+    "txt": "Scoring method two: AI feedback (RLAIF)",
+    "btop": -555,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.6867684478371501
+    },
+    "firstStillInView": {
+     "top": -278,
+     "bottom": 129,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12678,
+    "docH": 30185,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 60,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.6867684478371501
+    },
+    "firstStillInView": {
+     "top": -278,
+     "bottom": 129,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "5",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12674,
+    "docH": 30177,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 56,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.6216284987277354
+    }
+   },
+   {
+    "sy": 12725,
+    "docH": 30229,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 57,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.6058524173027989
+    },
+    "firstStillInView": {
+     "top": -281,
+     "bottom": 126,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12674,
+    "docH": 30177,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 7. The judge is another AI with a written list of principles. E",
+    "btop": 56,
+    "place": {
+     "quote": "Figure 7. The judge is another AI with a",
+     "path": "1.12.1.1.1",
+     "fraction": 0.6216284987277354
+    },
+    "firstStillInView": {
+     "top": -282,
+     "bottom": 125,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6a",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 6826,
+    "docH": 16252,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -112,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.7867813003761419
+    }
+   },
+   {
+    "sy": 5870,
+    "docH": 14125,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -284,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.7867576157994357
+    },
+    "firstStillInView": {
+     "top": -284,
+     "bottom": 153,
+     "inView": true
+    }
+   },
+   {
+    "sy": 6826,
+    "docH": 16252,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -112,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.7867813003761419
+    },
+    "firstStillInView": {
+     "top": -112,
+     "bottom": 179,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6a",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 6102,
+    "docH": 14529,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": 55,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7.1",
+     "fraction": 0.11837327523602033
+    }
+   },
+   {
+    "sy": 7224,
+    "docH": 17006,
+    "tag": "FIGCAPTION",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": 113,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7.1",
+     "fraction": 0.10457516339869281
+    },
+    "firstStillInView": {
+     "top": -137,
+     "bottom": 156,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": -7096,
+   "h1Bottom": -7005,
+   "txt": "Who Killed Aldous Finch?",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "6a",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 6517,
+    "docH": 15516,
+    "tag": "FIGURE",
+    "txt": "Drag the row sideways to see every chair. Figure 4. Two witnesses seat",
+    "btop": 67,
+    "place": {
+     "quote": "Drag the row sideways to see every chair",
+     "path": "1.8.0.8",
+     "fraction": 0.18150157933101158
+    }
+   },
+   {
+    "sy": 6517,
+    "docH": 15516,
+    "tag": "FIGURE",
+    "txt": "Drag the row sideways to see every chair. Figure 4. Two witnesses seat",
+    "btop": 67,
+    "place": {
+     "quote": "Drag the row sideways to see every chair",
+     "path": "1.8.0.8",
+     "fraction": 0.18150157933101158
+    },
+    "firstStillInView": {
+     "top": 67,
+     "bottom": 260,
+     "inView": true
+    }
+   },
+   {
+    "sy": 6517,
+    "docH": 15516,
+    "tag": "FIGURE",
+    "txt": "Drag the row sideways to see every chair. Figure 4. Two witnesses seat",
+    "btop": 67,
+    "place": {
+     "quote": "Drag the row sideways to see every chair",
+     "path": "1.8.0.8",
+     "fraction": 0.18150157933101158
+    },
+    "firstStillInView": {
+     "top": 67,
+     "bottom": 260,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6a",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 6142,
+    "docH": 14623,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -301,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.8940503035559411
+    }
+   },
+   {
+    "sy": 5881,
+    "docH": 14304,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -409,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.8931118336566573
+    },
+    "firstStillInView": {
+     "top": -409,
+     "bottom": 163,
+     "inView": true
+    }
+   },
+   {
+    "sy": 6142,
+    "docH": 14623,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -301,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.8940503035559411
+    },
+    "firstStillInView": {
+     "top": -301,
+     "bottom": 150,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6a",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 6137,
+    "docH": 14611,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -304,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.8829488291413703
+    }
+   },
+   {
+    "sy": 5653,
+    "docH": 14036,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -303,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.8821162185602776
+    },
+    "firstStillInView": {
+     "top": -303,
+     "bottom": 147,
+     "inView": true
+    }
+   },
+   {
+    "sy": 6137,
+    "docH": 14611,
+    "tag": "FIGURE",
+    "txt": "Figure 3. Ellen pinning her placard. The old time struck through, the ",
+    "btop": -304,
+    "place": {
+     "quote": "Figure 3. Ellen pinning her placard. The",
+     "path": "1.8.0.7",
+     "fraction": 0.8829488291413703
+    },
+    "firstStillInView": {
+     "top": -304,
+     "bottom": 147,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6b",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13495,
+    "docH": 32130,
+    "tag": "FIGURE",
+    "txt": "Head 3 of layer 3, enlargedAt the top, the light red attention box fro",
+    "btop": 118,
+    "place": {
+     "quote": "Head 3 of layer 3, enlargedAt the top, t",
+     "path": "21.0.1",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 11360,
+    "docH": 25198,
+    "tag": "FIGURE",
+    "txt": "Head 3 of layer 3, enlargedAt the top, the light red attention box fro",
+    "btop": 61,
+    "place": {
+     "quote": "Head 3 of layer 3, enlargedAt the top, t",
+     "path": "21.0.1",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 61,
+     "bottom": 452,
+     "inView": true
+    }
+   },
+   {
+    "sy": 13495,
+    "docH": 32130,
+    "tag": "FIGURE",
+    "txt": "Head 3 of layer 3, enlargedAt the top, the light red attention box fro",
+    "btop": 118,
+    "place": {
+     "quote": "Head 3 of layer 3, enlargedAt the top, t",
+     "path": "21.0.1",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 118,
+     "bottom": 982,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6b",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 10854,
+    "docH": 25843,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": -76,
+    "place": {
+     "quote": "Shares in the 12 heads, when “Gate” come",
+     "path": "19.0.3",
+     "fraction": 0.30436151236403064
+    }
+   },
+   {
+    "sy": 13198,
+    "docH": 33441,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": -8,
+    "place": {
+     "quote": "Shares in the 12 heads, when “Gate” come",
+     "path": "19.0.3",
+     "fraction": 0.3033223721510375
+    },
+    "firstStillInView": {
+     "top": -8,
+     "bottom": 405,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": -12802,
+   "h1Bottom": -12685,
+   "txt": "How Attention Works in a Transformer",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "6b",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 11478,
+    "docH": 27329,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 69,
+    "place": {
+     "quote": "Each of the 12 heads measures, on its ow",
+     "path": "19.0.1.0.1",
+     "fraction": 0.6788927335640138
+    }
+   },
+   {
+    "sy": 14,
+    "docH": 27344,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 103,
+    "place": {
+     "path": "0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 11548,
+     "bottom": 12033,
+     "inView": false
+    }
+   },
+   {
+    "sy": 14,
+    "docH": 27329,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 103,
+    "place": {
+     "path": "0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 11533,
+     "bottom": 12018,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6b",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 10923,
+    "docH": 26006,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 9,
+    "place": {
+     "quote": "Shares in the 12 heads, when “Gate” come",
+     "path": "19.0.3",
+     "fraction": 0.20779266202651184
+    }
+   },
+   {
+    "sy": 10804,
+    "docH": 25430,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 10,
+    "place": {
+     "quote": "Shares in the 12 heads, when “Gate” come",
+     "path": "19.0.3",
+     "fraction": 0.20653352453569304
+    },
+    "firstStillInView": {
+     "top": 10,
+     "bottom": 456,
+     "inView": true
+    }
+   },
+   {
+    "sy": 10923,
+    "docH": 26006,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 9,
+    "place": {
+     "quote": "Shares in the 12 heads, when “Gate” come",
+     "path": "19.0.3",
+     "fraction": 0.20779266202651184
+    },
+    "firstStillInView": {
+     "top": 9,
+     "bottom": 456,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "6b",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 10914,
+    "docH": 25986,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 8,
+    "place": {
+     "quote": "Shares in the 12 heads, when “Gate” come",
+     "path": "19.0.3",
+     "fraction": 0.19191353922563045
+    }
+   },
+   {
+    "sy": 10876,
+    "docH": 25880,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 9,
+    "place": {
+     "quote": "Shares in the 12 heads, when “Gate” come",
+     "path": "19.0.3",
+     "fraction": 0.18981497674093245
+    },
+    "firstStillInView": {
+     "top": 9,
+     "bottom": 456,
+     "inView": true
+    }
+   },
+   {
+    "sy": 10914,
+    "docH": 25986,
+    "tag": "FIGURE",
+    "txt": "Shares in the 12 heads, when “Gate” comes through layer 3Twelve bars, ",
+    "btop": 8,
+    "place": {
+     "quote": "Shares in the 12 heads, when “Gate” come",
+     "path": "19.0.3",
+     "fraction": 0.19191353922563045
+    },
+    "firstStillInView": {
+     "top": 8,
+     "bottom": 455,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 17798,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Blood in the Machine: The Origins of the Rebellion Against Big Tech",
+    "btop": 293,
+    "place": {
+     "quote": "Blood in the Machine: The Origins of the",
+     "path": "1.2.2.10.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 9889,
+    "docH": 19938,
+    "tag": "H3",
+    "txt": "The Technology Trap: Capital, Labor, and Power in the Age of Automatio",
+    "btop": 60,
+    "place": {
+     "quote": "The Technology Trap: Capital, Labor, and",
+     "path": "1.2.2.9.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 60,
+     "bottom": 141,
+     "inView": true
+    }
+   },
+   {
+    "sy": 17974,
+    "docH": 42376,
+    "tag": "H3",
+    "txt": "Blood in the Machine: The Origins of the Rebellion Against Big Tech",
+    "btop": 117,
+    "place": {
+     "quote": "Blood in the Machine: The Origins of the",
+     "path": "1.2.2.10.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 117,
+     "bottom": 158,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 8627,
+    "docH": 20540,
+    "tag": "H3",
+    "txt": "Weapons of Math Destruction: How Big Data Increases Inequality and Thr",
+    "btop": 209,
+    "place": {
+     "quote": "Weapons of Math Destruction: How Big Dat",
+     "path": "1.2.2.3.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 14787,
+    "docH": 44086,
+    "tag": "H3",
+    "txt": "Weapons of Math Destruction: How Big Data Increases Inequality and Thr",
+    "btop": 117,
+    "place": {
+     "quote": "Weapons of Math Destruction: How Big Dat",
+     "path": "1.2.2.3.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 117,
+     "bottom": 179,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": -14677,
+   "h1Bottom": -14645,
+   "txt": "The AI-Future Canon",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "7",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 8329,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "Atlas of AI: Power, Politics, and the Planetary Costs of Artificial In",
+    "btop": 439,
+    "place": {
+     "quote": "Atlas of AI: Power, Politics, and the Pl",
+     "path": "1.2.2.6.2",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 7394,
+    "docH": 15562,
+    "tag": "H3",
+    "txt": "The Coming Wave: Technology, Power, and the Twenty-first Century's Gre",
+    "btop": 103,
+    "place": {
+     "quote": "The Coming Wave: Technology, Power, and ",
+     "path": "1.2.2.5.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 103,
+     "bottom": 216,
+     "inView": true
+    }
+   },
+   {
+    "sy": 8665,
+    "docH": 19831,
+    "tag": "H3",
+    "txt": "Atlas of AI: Power, Politics, and the Planetary Costs of Artificial In",
+    "btop": 103,
+    "place": {
+     "quote": "Atlas of AI: Power, Politics, and the Pl",
+     "path": "1.2.2.6.2",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 103,
+     "bottom": 170,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 9387,
+    "docH": 22372,
+    "tag": "P",
+    "txt": "Eubanks reports from three American systems: Indiana's automated welfa",
+    "btop": 170,
+    "place": {
+     "quote": "Eubanks reports from three American syst",
+     "path": "1.2.2.0.5",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 6574,
+    "docH": 17826,
+    "tag": "P",
+    "txt": "Eubanks reports from three American systems: Indiana's automated welfa",
+    "btop": 102,
+    "place": {
+     "quote": "Eubanks reports from three American syst",
+     "path": "1.2.2.0.5",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 102,
+     "bottom": 202,
+     "inView": true
+    }
+   },
+   {
+    "sy": 9473,
+    "docH": 22391,
+    "tag": "P",
+    "txt": "Eubanks reports from three American systems: Indiana's automated welfa",
+    "btop": 102,
+    "place": {
+     "quote": "Eubanks reports from three American syst",
+     "path": "1.2.2.0.5",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 102,
+     "bottom": 202,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "7",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 9437,
+    "docH": 22470,
+    "tag": "P",
+    "txt": "Eubanks reports from three American systems: Indiana's automated welfa",
+    "btop": 95,
+    "place": {
+     "quote": "Eubanks reports from three American syst",
+     "path": "1.2.2.0.5",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 8337,
+    "docH": 20102,
+    "tag": "P",
+    "txt": "Eubanks reports from three American systems: Indiana's automated welfa",
+    "btop": 94,
+    "place": {
+     "quote": "Eubanks reports from three American syst",
+     "path": "1.2.2.0.5",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 94,
+     "bottom": 194,
+     "inView": true
+    }
+   },
+   {
+    "sy": 9438,
+    "docH": 22470,
+    "tag": "P",
+    "txt": "Eubanks reports from three American systems: Indiana's automated welfa",
+    "btop": 94,
+    "place": {
+     "quote": "Eubanks reports from three American syst",
+     "path": "1.2.2.0.5",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 94,
+     "bottom": 194,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "8",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 29852,
+    "docH": 71077,
+    "tag": "P",
+    "txt": "To list the bakery’s late deliveries since September, the agent starts",
+    "btop": 64,
+    "place": {
+     "quote": "To list the bakery’s late deliveries sin",
+     "path": "0.18.1.1",
+     "fraction": 0.1936206896551724
+    }
+   },
+   {
+    "sy": 23579,
+    "docH": 55416,
+    "tag": "P",
+    "txt": "To list the bakery’s late deliveries since September, the agent starts",
+    "btop": 29,
+    "place": {
+     "quote": "To list the bakery’s late deliveries sin",
+     "path": "0.18.1.1",
+     "fraction": 0.19137931034482758
+    },
+    "firstStillInView": {
+     "top": 29,
+     "bottom": 192,
+     "inView": true
+    }
+   },
+   {
+    "sy": 29852,
+    "docH": 71077,
+    "tag": "P",
+    "txt": "To list the bakery’s late deliveries since September, the agent starts",
+    "btop": 64,
+    "place": {
+     "quote": "To list the bakery’s late deliveries sin",
+     "path": "0.18.1.1",
+     "fraction": 0.1936206896551724
+    },
+    "firstStillInView": {
+     "top": 64,
+     "bottom": 336,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "8",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 23918,
+    "docH": 56948,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": -6,
+    "place": {
+     "quote": "Google launched its Knowledge Graph for ",
+     "path": "0.17.0.6.0.1",
+     "fraction": 0.5727520435967303
+    }
+   },
+   {
+    "sy": 31061,
+    "docH": 74792,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 13,
+    "place": {
+     "quote": "Google launched its Knowledge Graph for ",
+     "path": "0.17.0.6.0.1",
+     "fraction": 0.5690565395095368
+    },
+    "firstStillInView": {
+     "top": 13,
+     "bottom": 196,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": -30620,
+   "h1Bottom": -30531,
+   "txt": "Your Order Is on the Truck",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "8",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 22565,
+    "docH": 53727,
+    "tag": "H3",
+    "txt": "Paths through the graph",
+    "btop": -904,
+    "place": {
+     "quote": "GraphRAG builds a graph from the text of",
+     "path": "0.18.1.6.1",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 22655,
+    "docH": 53727,
+    "tag": "H3",
+    "txt": "Paths through the graph",
+    "btop": -994,
+    "place": {
+     "quote": "GraphRAG builds a graph from the text of",
+     "path": "0.18.1.6.1",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -994,
+     "bottom": 627,
+     "inView": true
+    }
+   },
+   {
+    "sy": 22655,
+    "docH": 53727,
+    "tag": "H3",
+    "txt": "Paths through the graph",
+    "btop": -994,
+    "place": {
+     "quote": "GraphRAG builds a graph from the text of",
+     "path": "0.18.1.6.1",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -994,
+     "bottom": 627,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "8",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 23947,
+    "docH": 57016,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 9,
+    "place": {
+     "quote": "Google launched its Knowledge Graph for ",
+     "path": "0.17.0.6.0.1",
+     "fraction": 0.8076294277929156
+    }
+   },
+   {
+    "sy": 19859,
+    "docH": 49676,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 10,
+    "place": {
+     "quote": "Google launched its Knowledge Graph for ",
+     "path": "0.17.0.6.0.1",
+     "fraction": 0.8034059945504087
+    },
+    "firstStillInView": {
+     "top": 10,
+     "bottom": 125,
+     "inView": true
+    }
+   },
+   {
+    "sy": 23947,
+    "docH": 57016,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 9,
+    "place": {
+     "quote": "Google launched its Knowledge Graph for ",
+     "path": "0.17.0.6.0.1",
+     "fraction": 0.8076294277929156
+    },
+    "firstStillInView": {
+     "top": 9,
+     "bottom": 124,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "8",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 23932,
+    "docH": 56981,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 14,
+    "place": {
+     "quote": "Google launched its Knowledge Graph for ",
+     "path": "0.17.0.6.0.1",
+     "fraction": 0.6948228882833788
+    }
+   },
+   {
+    "sy": 23932,
+    "docH": 56981,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 14,
+    "place": {
+     "quote": "Google launched its Knowledge Graph for ",
+     "path": "0.17.0.6.0.1",
+     "fraction": 0.6948228882833788
+    },
+    "firstStillInView": {
+     "top": 14,
+     "bottom": 129,
+     "inView": true
+    }
+   },
+   {
+    "sy": 23932,
+    "docH": 56981,
+    "tag": "P",
+    "txt": "Google launched its Knowledge Graph for web search in May 2012, with a",
+    "btop": 14,
+    "place": {
+     "quote": "Google launched its Knowledge Graph for ",
+     "path": "0.17.0.6.0.1",
+     "fraction": 0.6948228882833788
+    },
+    "firstStillInView": {
+     "top": 14,
+     "bottom": 129,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 26209,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "The architecture is a U-Net. A U-Net squeezes the picture down to a sm",
+    "btop": -34,
+    "place": {
+     "quote": "The architecture is a U-Net. A U-Net squ",
+     "path": "0.10.10.0",
+     "fraction": 0.6933908045977012
+    }
+   },
+   {
+    "sy": 20265,
+    "docH": 47568,
+    "tag": "P",
+    "txt": "The architecture is a U-Net. A U-Net squeezes the picture down to a sm",
+    "btop": -34,
+    "place": {
+     "quote": "The architecture is a U-Net. A U-Net squ",
+     "path": "0.10.10.0",
+     "fraction": 0.6890804597701149
+    },
+    "firstStillInView": {
+     "top": -34,
+     "bottom": 102,
+     "inView": true
+    }
+   },
+   {
+    "sy": 26209,
+    "docH": 62403,
+    "tag": "P",
+    "txt": "The architecture is a U-Net. A U-Net squeezes the picture down to a sm",
+    "btop": -34,
+    "place": {
+     "quote": "The architecture is a U-Net. A U-Net squ",
+     "path": "0.10.10.0",
+     "fraction": 0.6933908045977012
+    },
+    "firstStillInView": {
+     "top": -34,
+     "bottom": 184,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 20567,
+    "docH": 48970,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 47,
+    "place": {
+     "quote": "The network predicts the noise that was ",
+     "path": "0.10.8.0",
+     "fraction": 0.11676897321428571
+    }
+   },
+   {
+    "sy": 26962,
+    "docH": 65155,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 98,
+    "place": {
+     "quote": "The network predicts the noise that was ",
+     "path": "0.10.8.0",
+     "fraction": 0.11086309523809523
+    },
+    "firstStillInView": {
+     "top": 98,
+     "bottom": 266,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 468,
+   "h1Bottom": 604,
+   "txt": "Folding a Protein, Folding a Shirt",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "9",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 19842,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.10.2.0.0",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 19862,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.10.2.0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -19745,
+     "bottom": -19306,
+     "inView": false
+    }
+   },
+   {
+    "sy": 19887,
+    "docH": 47244,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 108,
+    "place": {
+     "path": "0.10.2.0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": -19770,
+     "bottom": -19331,
+     "inView": false
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 20585,
+    "docH": 49011,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 71,
+    "place": {
+     "quote": "The network predicts the noise that was ",
+     "path": "0.10.8.0",
+     "fraction": 0.27748325892857145
+    }
+   },
+   {
+    "sy": 17477,
+    "docH": 43529,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": 20,
+    "place": {
+     "path": "0.10.2.0.0",
+     "fraction": 0.3336734693877551
+    },
+    "firstStillInView": {
+     "top": 63,
+     "bottom": 203,
+     "inView": true
+    }
+   },
+   {
+    "sy": 20585,
+    "docH": 49011,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 71,
+    "place": {
+     "quote": "The network predicts the noise that was ",
+     "path": "0.10.8.0",
+     "fraction": 0.27748325892857145
+    },
+    "firstStillInView": {
+     "top": 71,
+     "bottom": 183,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "9",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 20581,
+    "docH": 49003,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 67,
+    "place": {
+     "quote": "The network predicts the noise that was ",
+     "path": "0.10.8.0",
+     "fraction": 0.24176897321428573
+    }
+   },
+   {
+    "sy": 20581,
+    "docH": 49003,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 67,
+    "place": {
+     "quote": "The network predicts the noise that was ",
+     "path": "0.10.8.0",
+     "fraction": 0.24176897321428573
+    },
+    "firstStillInView": {
+     "top": 67,
+     "bottom": 179,
+     "inView": true
+    }
+   },
+   {
+    "sy": 20581,
+    "docH": 49003,
+    "tag": "P",
+    "txt": "The network predicts the noise that was added. The makers know exactly",
+    "btop": 67,
+    "place": {
+     "quote": "The network predicts the noise that was ",
+     "path": "0.10.8.0",
+     "fraction": 0.24176897321428573
+    },
+    "firstStillInView": {
+     "top": 67,
+     "bottom": 179,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "10",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 15999,
+    "docH": 38092,
+    "tag": "P",
+    "txt": "So the adapter and the prompt did different jobs. The adapter set the ",
+    "btop": -14,
+    "place": {
+     "quote": "So the adapter and the prompt did differ",
+     "path": "0.12.0.6",
+     "fraction": 0.79474082482028
+    }
+   },
+   {
+    "sy": 13242,
+    "docH": 30445,
+    "tag": "P",
+    "txt": "So the adapter and the prompt did different jobs. The adapter set the ",
+    "btop": -27,
+    "place": {
+     "quote": "So the adapter and the prompt did differ",
+     "path": "0.12.0.6",
+     "fraction": 0.7939841089670828
+    },
+    "firstStillInView": {
+     "top": -27,
+     "bottom": 83,
+     "inView": true
+    }
+   },
+   {
+    "sy": 15999,
+    "docH": 38092,
+    "tag": "P",
+    "txt": "So the adapter and the prompt did different jobs. The adapter set the ",
+    "btop": -14,
+    "place": {
+     "quote": "So the adapter and the prompt did differ",
+     "path": "0.12.0.6",
+     "fraction": 0.79474082482028
+    },
+    "firstStillInView": {
+     "top": -14,
+     "bottom": 151,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "10",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13124,
+    "docH": 31247,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -44,
+    "place": {
+     "quote": "With no adapter, Qwen wrote a long joke.",
+     "path": "0.12.0.4",
+     "fraction": 0.6112642410878354
+    }
+   },
+   {
+    "sy": 16168,
+    "docH": 39830,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -55,
+    "place": {
+     "quote": "With no adapter, Qwen wrote a long joke.",
+     "path": "0.12.0.4",
+     "fraction": 0.6082138919514885
+    },
+    "firstStillInView": {
+     "top": -55,
+     "bottom": 228,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": -15754,
+   "h1Bottom": -15634,
+   "txt": "Same Camera, New Lens LoRA Fine‑Tuning",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "10",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 12992,
+    "docH": 30934,
+    "tag": "FIGCAPTION",
+    "txt": "Figure G. Typical length is the median answer, in words. The book’s fi",
+    "btop": 101,
+    "place": {
+     "quote": "Figure G. Typical length is the median a",
+     "path": "0.12.0.5.1",
+     "fraction": 0.020958751393534
+    }
+   },
+   {
+    "sy": 12992,
+    "docH": 30934,
+    "tag": "FIGCAPTION",
+    "txt": "Figure G. Typical length is the median answer, in words. The book’s fi",
+    "btop": 101,
+    "place": {
+     "quote": "Figure G. Typical length is the median a",
+     "path": "0.12.0.5.1",
+     "fraction": 0.020958751393534
+    },
+    "firstStillInView": {
+     "top": 101,
+     "bottom": 171,
+     "inView": true
+    }
+   },
+   {
+    "sy": 12992,
+    "docH": 30934,
+    "tag": "FIGCAPTION",
+    "txt": "Figure G. Typical length is the median answer, in words. The book’s fi",
+    "btop": 101,
+    "place": {
+     "quote": "Figure G. Typical length is the median a",
+     "path": "0.12.0.5.1",
+     "fraction": 0.020958751393534
+    },
+    "firstStillInView": {
+     "top": 101,
+     "bottom": 171,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "10",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13149,
+    "docH": 31306,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -27,
+    "place": {
+     "quote": "With no adapter, Qwen wrote a long joke.",
+     "path": "0.12.0.4",
+     "fraction": 0.7582690187431091
+    }
+   },
+   {
+    "sy": 11774,
+    "docH": 28626,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -27,
+    "place": {
+     "quote": "With no adapter, Qwen wrote a long joke.",
+     "path": "0.12.0.4",
+     "fraction": 0.75808526277104
+    },
+    "firstStillInView": {
+     "top": -27,
+     "bottom": 143,
+     "inView": true
+    }
+   },
+   {
+    "sy": 13149,
+    "docH": 31306,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -27,
+    "place": {
+     "quote": "With no adapter, Qwen wrote a long joke.",
+     "path": "0.12.0.4",
+     "fraction": 0.7582690187431091
+    },
+    "firstStillInView": {
+     "top": -27,
+     "bottom": 143,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "10",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 13138,
+    "docH": 31280,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -24,
+    "place": {
+     "quote": "With no adapter, Qwen wrote a long joke.",
+     "path": "0.12.0.4",
+     "fraction": 0.6935869165747887
+    }
+   },
+   {
+    "sy": 13098,
+    "docH": 30591,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -23,
+    "place": {
+     "quote": "With no adapter, Qwen wrote a long joke.",
+     "path": "0.12.0.4",
+     "fraction": 0.688257993384785
+    },
+    "firstStillInView": {
+     "top": -23,
+     "bottom": 147,
+     "inView": true
+    }
+   },
+   {
+    "sy": 13138,
+    "docH": 31280,
+    "tag": "P",
+    "txt": "With no adapter, Qwen wrote a long joke. With the Devil adapter, it wr",
+    "btop": -24,
+    "place": {
+     "quote": "With no adapter, Qwen wrote a long joke.",
+     "path": "0.12.0.4",
+     "fraction": 0.6935869165747887
+    },
+    "firstStillInView": {
+     "top": -24,
+     "bottom": 146,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "about",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 349,
+    "docH": 1193,
+    "tag": "P",
+    "txt": "The essays are meant for readers at every level of experience with AI.",
+    "btop": 114,
+    "place": {
+     "quote": "The essays are meant for readers at ever",
+     "path": "0.3",
+     "fraction": 0.02600574712643678
+    }
+   },
+   {
+    "sy": 238,
+    "docH": 906,
+    "tag": "P",
+    "txt": "The essays are meant for readers at every level of experience with AI.",
+    "btop": 59,
+    "place": {
+     "quote": "The essays are meant for readers at ever",
+     "path": "0.3",
+     "fraction": 0.010632183908045977
+    },
+    "firstStillInView": {
+     "top": 59,
+     "bottom": 114,
+     "inView": true
+    }
+   },
+   {
+    "sy": 349,
+    "docH": 1193,
+    "tag": "P",
+    "txt": "The essays are meant for readers at every level of experience with AI.",
+    "btop": 114,
+    "place": {
+     "quote": "The essays are meant for readers at ever",
+     "path": "0.3",
+     "fraction": 0.02600574712643678
+    },
+    "firstStillInView": {
+     "top": 114,
+     "bottom": 223,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "about",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 391,
+    "docH": 930,
+    "tag": "FIGURE",
+    "txt": "",
+    "btop": -2,
+    "place": {
+     "path": "0.4",
+     "fraction": 0.4408482142857143
+    }
+   },
+   {
+    "sy": 408,
+    "docH": 1252,
+    "tag": "P",
+    "txt": "The essays are meant for readers at every level of experience with AI.",
+    "btop": 66,
+    "place": {
+     "quote": "The essays are meant for readers at ever",
+     "path": "0.3",
+     "fraction": 0.36473214285714284
+    },
+    "firstStillInView": {
+     "top": 234,
+     "bottom": 374,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": 147,
+   "h1Bottom": 169,
+   "txt": "About",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "about",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 135,
+    "place": null
+   },
+   {
+    "sy": 33,
+    "docH": 1256,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 102,
+    "place": {
+     "quote": "About",
+     "path": "0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 102,
+     "bottom": 127,
+     "inView": true
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 135,
+    "place": {
+     "quote": "About",
+     "path": "0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 135,
+     "bottom": 160,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "about",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 132,
+    "place": null
+   },
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 132,
+    "place": null,
+    "firstStillInView": {
+     "top": 132,
+     "bottom": 154,
+     "inView": true
+    }
+   },
+   {
+    "sy": 0,
+    "docH": 1366,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 132,
+    "place": null,
+    "firstStillInView": {
+     "top": 132,
+     "bottom": 154,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "about",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": false,
+  "steps": [
+   {
+    "sy": 191,
+    "docH": 991,
+    "tag": "P",
+    "txt": "I've been collaborating with AI models to explore how they work, where",
+    "btop": 74,
+    "place": {
+     "quote": "I've been collaborating with AI models t",
+     "path": "0.2",
+     "fraction": 0.34933035714285715
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 1215,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 95,
+    "place": {
+     "quote": "About",
+     "path": "0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 292,
+     "bottom": 404,
+     "inView": true
+    }
+   },
+   {
+    "sy": 29,
+    "docH": 991,
+    "tag": "H1",
+    "txt": "About",
+    "btop": 95,
+    "place": {
+     "quote": "About",
+     "path": "0.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 236,
+     "bottom": 292,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "privacy",
+  "frac": 0.42,
+  "case": "phone-turn",
+  "seq": [
+   "p390",
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 1571,
+    "docH": 3740,
+    "tag": "H2",
+    "txt": "The app for iPhone and iPad",
+    "btop": 110,
+    "place": {
+     "quote": "The app for iPhone and iPad",
+     "path": "5.0",
+     "fraction": 0.33642691415313225
+    }
+   },
+   {
+    "sy": 1260,
+    "docH": 2892,
+    "tag": "H2",
+    "txt": "The app for iPhone and iPad",
+    "btop": 54,
+    "place": {
+     "quote": "The app for iPhone and iPad",
+     "path": "5.0",
+     "fraction": 0.300077339520495
+    },
+    "firstStillInView": {
+     "top": 54,
+     "bottom": 74,
+     "inView": true
+    }
+   },
+   {
+    "sy": 1571,
+    "docH": 3740,
+    "tag": "H2",
+    "txt": "The app for iPhone and iPad",
+    "btop": 110,
+    "place": {
+     "quote": "The app for iPhone and iPad",
+     "path": "5.0",
+     "fraction": 0.33642691415313225
+    },
+    "firstStillInView": {
+     "top": 110,
+     "bottom": 130,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "privacy",
+  "frac": 0.42,
+  "case": "phone-land-first",
+  "seq": [
+   "l844",
+   "p390"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 1250,
+    "docH": 2975,
+    "tag": "P",
+    "txt": "Messages you choose to send. If you write to us through the form on th",
+    "btop": -97,
+    "place": {
+     "quote": "Messages you choose to send. If you writ",
+     "path": "4.1.2",
+     "fraction": 0.9230062477030504
+    }
+   },
+   {
+    "sy": 1558,
+    "docH": 3837,
+    "tag": "P",
+    "txt": "Messages you choose to send. If you write to us through the form on th",
+    "btop": -65,
+    "place": {
+     "quote": "Messages you choose to send. If you writ",
+     "path": "4.1.2",
+     "fraction": 0.918806111198614
+    },
+    "firstStillInView": {
+     "top": -65,
+     "bottom": 133,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": {
+   "h1Top": -1182,
+   "h1Bottom": -1142,
+   "txt": "Privacy Policy",
+   "barTop": 101
+  }
+ },
+ {
+  "page": "privacy",
+  "frac": 0.42,
+  "case": "ipad-turn",
+  "seq": [
+   "i1024",
+   "i1366",
+   "i1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 1260,
+    "docH": 3000,
+    "tag": "H2",
+    "txt": "What we collect",
+    "btop": -134,
+    "place": {
+     "quote": "What we collect",
+     "path": "4.0",
+     "fraction": 0.7297585055413057
+    }
+   },
+   {
+    "sy": 1260,
+    "docH": 3000,
+    "tag": "H2",
+    "txt": "What we collect",
+    "btop": -134,
+    "place": {
+     "quote": "What we collect",
+     "path": "4.0",
+     "fraction": 0.7297585055413057
+    },
+    "firstStillInView": {
+     "top": -134,
+     "bottom": 189,
+     "inView": true
+    }
+   },
+   {
+    "sy": 1260,
+    "docH": 3000,
+    "tag": "H2",
+    "txt": "What we collect",
+    "btop": -134,
+    "place": {
+     "quote": "What we collect",
+     "path": "4.0",
+     "fraction": 0.7297585055413057
+    },
+    "firstStillInView": {
+     "top": -134,
+     "bottom": 189,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "privacy",
+  "frac": 0.42,
+  "case": "column",
+  "seq": [
+   "c1024",
+   "i1024",
+   "c1024"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 1267,
+    "docH": 3016,
+    "tag": "H2",
+    "txt": "The app for iPhone and iPad",
+    "btop": 126,
+    "place": {
+     "quote": "The app for iPhone and iPad",
+     "path": "5.0",
+     "fraction": 0
+    }
+   },
+   {
+    "sy": 1271,
+    "docH": 2773,
+    "tag": "H2",
+    "txt": "The app for iPhone and iPad",
+    "btop": 103,
+    "place": {
+     "quote": "The app for iPhone and iPad",
+     "path": "5.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 103,
+     "bottom": 577,
+     "inView": true
+    }
+   },
+   {
+    "sy": 1291,
+    "docH": 3016,
+    "tag": "H2",
+    "txt": "The app for iPhone and iPad",
+    "btop": 102,
+    "place": {
+     "quote": "The app for iPhone and iPad",
+     "path": "5.0",
+     "fraction": 0
+    },
+    "firstStillInView": {
+     "top": 102,
+     "bottom": 123,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ },
+ {
+  "page": "privacy",
+  "frac": 0.42,
+  "case": "fold",
+  "seq": [
+   "foldP",
+   "foldL",
+   "foldP"
+  ],
+  "same": true,
+  "steps": [
+   {
+    "sy": 1263,
+    "docH": 3008,
+    "tag": "P",
+    "txt": "Messages you choose to send. If you write to us through the form on th",
+    "btop": -76,
+    "place": {
+     "quote": "Messages you choose to send. If you writ",
+     "path": "4.1.2",
+     "fraction": 0.9994487320837927
+    }
+   },
+   {
+    "sy": 1282,
+    "docH": 3027,
+    "tag": "P",
+    "txt": "Messages you choose to send. If you write to us through the form on th",
+    "btop": -75,
+    "place": {
+     "quote": "Messages you choose to send. If you writ",
+     "path": "4.1.2",
+     "fraction": 0.9958654906284454
+    },
+    "firstStillInView": {
+     "top": -75,
+     "bottom": 95,
+     "inView": true
+    }
+   },
+   {
+    "sy": 1263,
+    "docH": 3008,
+    "tag": "P",
+    "txt": "Messages you choose to send. If you write to us through the form on th",
+    "btop": -76,
+    "place": {
+     "quote": "Messages you choose to send. If you writ",
+     "path": "4.1.2",
+     "fraction": 0.9994487320837927
+    },
+    "firstStillInView": {
+     "top": -76,
+     "bottom": 94,
+     "inView": true
+    }
+   }
+  ],
+  "topCheck": null
+ }
+]

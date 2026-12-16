@@ -1,0 +1,421 @@
+S6W searchall BLOCKS p, li, h1, h2, h3, h4, h5, h6, blockquote, figure, figcaption, pre, table, td, th, dt, dd
+S6W searchall 2a 387 {"mark":387}
+S6W searchall 2b 901 {"mark":688,"scope":14,"hidden":199}
+S6W searchall   2b 23 scope  {"el":"span.d","parent":"span.gloss","shown":true} | A legal person can own property, make contracts, and sue or 
+S6W searchall   2b 50 scope  {"el":"summary.r-sub-heading","parent":"details#fm-all.fm-all","shown":true} | All 50 states, in a list
+S6W searchall   2b 51 hidden p.r-apx-title  | Alabama
+S6W searchall   2b 54 hidden p.r-fig-text  | Parker Moore filed two bills.
+S6W searchall   2b 55 hidden p.r-fig-text  | One would have kept minors away from chatbots claiming to be
+S6W searchall   2b 56 hidden p.r-fig-text  | Both bills stayed in the House Judiciary Committee and died 
+S6W searchall   2b 57 hidden p.r-apx-title  | Alaska
+S6W searchall   2b 59 hidden p.r-fig-text  | Bills in 2024 and 2026 would have excluded artificial intell
+S6W searchall   2b 60 hidden p.r-fig-text  | The 2026 version went further, defining a person as “a natur
+S6W searchall   2b 62 hidden p.r-fig-text  | In May 2025, however, the state’s attorney general joined 27
+S6W searchall   2b 63 hidden p.r-apx-title  | Arizona
+S6W searchall   2b 65 hidden p.r-fig-text  | In Feb 2026 the House voted 53 to 4 to give a person’s conve
+S6W searchall   2b 67 hidden p.r-fig-text  | Katie Hobbs vetoed a bill to give every chatbot user a notic
+S6W searchall   2b 68 hidden p.r-fig-text  | Under the bill, companies would also have had to take reason
+S6W searchall   2b 69 hidden p.r-fig-text  | In Oct 2026 Attorney General Kris Mayes sued OpenAI in state
+S6W searchall   2b 70 hidden p.r-apx-title  | Arkansas
+S6W searchall   2b 72 hidden p.r-fig-text  | Under a 2025 law, content made with a generative AI tool bel
+S6W searchall   2b 73 hidden p.r-fig-text  | An employer owns that content when an employee made it on th
+S6W searchall   2b 75 hidden p.r-fig-text  | On Oct 14, 2026 Attorney General Tim Griffin sued OpenAI in 
+S6W searchall   2b 76 hidden p.r-fig-text  | He asked the court to bar OpenAI from building self-improvin
+S6W searchall   2b 77 hidden p.r-apx-title  | California
+S6W searchall   2b 79 hidden p.r-fig-text  | In the measure, signed Sep 30, 2026, lawmakers wrote that th
+S6W searchall   2b 81 hidden p.r-fig-text  | A 2025 law already requires companion chatbots to remind use
+S6W searchall   2b 82 hidden p.r-apx-title  | Colorado
+S6W searchall   2b 85 hidden p.r-fig-text  | For minors, they must also take reasonable steps to stop cha
+S6W searchall   2b 86 hidden p.r-fig-text  | The same law bars a company from implying that a chatbot’s a
+S6W searchall   2b 87 hidden p.r-apx-title  | Connecticut
+S6W searchall   2b 90 hidden p.r-fig-text  | The company behind it must also make reasonable efforts to s
+S6W searchall   2b 91 hidden p.r-apx-title  | Delaware
+S6W searchall   2b 93 hidden p.r-fig-text  | In Jul 2026 Secretary of State Charuni Patibanda-Sanchez and
+S6W searchall   2b 94 hidden p.r-fig-text  | That company could hold property, take on legal obligations 
+S6W searchall   2b 95 hidden p.r-fig-text  | Lawmakers are expected to take up the proposal in Jan 2027.
+S6W searchall   2b 97 hidden p.r-fig-text  | A month later, the House passed a bill requiring businesses 
+S6W searchall   2b 98 hidden p.r-apx-title  | Florida
+S6W searchall   2b 100 hidden p.r-fig-text  | In Apr 2026 Attorney General James Uthmeier opened a crimina
+S6W searchall   2b 101 hidden p.r-fig-text  | He said prosecutors told him, “if it was a person on the oth
+S6W searchall   2b 103 hidden p.r-fig-text  | The bill died in the House twice, once in the regular sessio
+S6W searchall   2b 104 hidden p.r-fig-text  | On Jun 1, 2026 Uthmeier sued OpenAI and its chief executive,
+S6W searchall   2b 105 hidden p.r-apx-title  | Georgia
+S6W searchall   2b 107 hidden p.r-fig-text  | A 2026 Senate bill would have classified generative AI as “p
+S6W searchall   2b 109 hidden p.r-fig-text  | Companies must also take reasonable steps to stop chatbots f
+S6W searchall   2b 110 hidden p.r-fig-text  | The Senate passed the law 54 to 0.
+S6W searchall   2b 111 hidden p.r-apx-title  | Hawaii
+S6W searchall   2b 113 hidden p.r-fig-text  | In the findings of its 2026 chatbot law, lawmakers wrote tha
+S6W searchall   2b 115 hidden p.r-fig-text  | The company behind it must also make reasonable efforts to k
+S6W searchall   2b 116 hidden p.r-apx-title  | Idaho
+S6W searchall   2b 118 hidden p.r-fig-text  | Under its 2022 law, “environmental elements, artificial inte
+S6W searchall   2b 119 hidden p.r-fig-text  | The House passed it 50 to 17 and the Senate 30 to 5.
+S6W searchall   2b 121 hidden p.r-fig-text  | The Senate passed that law 21 to 12 and the House 54 to 12.
+S6W searchall   2b 122 hidden p.r-fig-text  | Idaho and seven other states each sued OpenAI in their own c
+S6W searchall   2b 123 hidden p.r-apx-title  | Illinois
+S6W searchall   2b 125 hidden p.r-fig-text  | A 2026 House bill would have treated a chatbot as a product,
+S6W searchall   2b 126 hidden p.r-fig-text  | It never came to a vote.
+S6W searchall   2b 128 hidden p.r-fig-text  | It did not pass the House in the spring session.
+S6W searchall   2b 129 hidden p.r-fig-text  | The General Assembly’s term runs to Jan 2027.
+S6W searchall   2b 130 hidden p.r-fig-text  | A 2025 law already bars AI therapy without a licensed profes
+S6W searchall   2b 131 hidden p.r-apx-title  | Indiana
+S6W searchall   2b 134 hidden p.r-fig-text  | Indiana’s short session ended on Feb 27 without a chatbot la
+S6W searchall   2b 135 hidden p.r-apx-title  | Iowa
+S6W searchall   2b 137 hidden p.r-fig-text  | A 2026 Senate bill set out who owns AI output and trained AI
+S6W searchall   2b 138 hidden p.r-fig-text  | It stalled after a committee approved it in Feb 2026.
+S6W searchall   2b 140 hidden p.r-fig-text  | Every chatbot able to pass for a human must also tell users 
+S6W searchall   2b 141 hidden p.r-fig-text  | Iowa and seven other states each sued OpenAI in their own co
+S6W searchall   2b 142 hidden p.r-apx-title  | Kansas
+S6W searchall   2b 145 hidden p.r-fig-text  | Attorney General Kris Kobach testified for it in Feb 2026, b
+S6W searchall   2b 146 hidden p.r-fig-text  | Kansas and seven other states each sued OpenAI in their own 
+S6W searchall   2b 147 hidden p.r-apx-title  | Kentucky
+S6W searchall   2b 149 hidden p.r-fig-text  | In Sep 2026 Rep.
+S6W searchall   2b 150 hidden p.r-fig-text  | Adrielle Camuel asked for a 2027 bill under which AI systems
+S6W searchall   2b 151 hidden p.r-fig-text  | Under the bill, no one could escape blame for a crime by poi
+S6W searchall   2b 153 hidden p.r-fig-text  | He told the court that the company’s design “intentionally d
+S6W searchall   2b 154 hidden p.r-fig-text  | In Oct 2026 Kentucky joined other states in the company’s ba
+S6W searchall   2b 155 hidden p.r-apx-title  | Louisiana
+S6W searchall   2b 158 hidden p.r-fig-text  | One would have made it a crime, with up to a year in jail, t
+S6W searchall   2b 159 hidden p.r-fig-text  | In Aug 2025 Attorney General Liz Murrill and 43 other attorn
+S6W searchall   2b 160 hidden p.r-apx-title  | Maine
+S6W searchall   2b 163 hidden p.r-fig-text  | A 2026 bill would have kept minors away from chatbots claimi
+S6W searchall   2b 164 hidden p.r-fig-text  | Lawmakers did pass a 2026 law on the use of AI in some menta
+S6W searchall   2b 165 hidden p.r-apx-title  | Maryland
+S6W searchall   2b 168 hidden p.r-fig-text  | The Senate Finance Committee set a hearing and took no furth
+S6W searchall   2b 169 hidden p.r-fig-text  | A second bill, which would have barred AI from claiming to g
+S6W searchall   2b 170 hidden p.r-apx-title  | Massachusetts
+S6W searchall   2b 173 hidden p.r-fig-text  | Both cleared a committee in late 2025 and went to the Senate
+S6W searchall   2b 174 hidden p.r-fig-text  | Formal sessions ended on Jul 31, 2026 with no further action
+S6W searchall   2b 175 hidden p.r-fig-text  | One would also have given a chatbot’s statements the same le
+S6W searchall   2b 176 hidden p.r-apx-title  | Michigan
+S6W searchall   2b 179 hidden p.r-fig-text  | The bill also treated as harmful any chatbot output to a min
+S6W searchall   2b 180 hidden p.r-fig-text  | It has sat in a House committee since.
+S6W searchall   2b 181 hidden p.r-apx-title  | Minnesota
+S6W searchall   2b 183 hidden p.r-fig-text  | In Mar 2026 four senators proposed a change to the state con
+S6W searchall   2b 184 hidden p.r-fig-text  | It never left committee.
+S6W searchall   2b 186 hidden p.r-fig-text  | Fines under it could have reached $5 million.
+S6W searchall   2b 187 hidden p.r-fig-text  | It cleared two Senate committees by Apr 7, 2026, and never g
+S6W searchall   2b 188 hidden p.r-apx-title  | Mississippi
+S6W searchall   2b 190 hidden p.r-fig-text  | In fact, a 2026 House bill went in the opposite direction, p
+S6W searchall   2b 191 hidden p.r-fig-text  | Aimed at protecting “the integrity and rights of human-level
+S6W searchall   2b 193 hidden p.r-fig-text  | Two 2026 bills would have banned AI from providing mental an
+S6W searchall   2b 194 hidden p.r-fig-text  | The one AI law of 2026 gives a definition of “artificial int
+S6W searchall   2b 195 hidden p.r-apx-title  | Missouri
+S6W searchall   2b 197 hidden p.r-fig-text  | The one that passed the Senate, 20 to 10 in May 2026, held t
+S6W searchall   2b 198 hidden p.r-fig-text  | A House committee voted it down on May 12, 2026, and all eig
+S6W searchall   2b 200 hidden p.r-fig-text  | A House bill to require age checks for companion chatbots pa
+S6W searchall   2b 201 hidden p.r-apx-title  | Montana
+S6W searchall   2b 203 hidden p.r-fig-text  | In 2025 lawmakers asked for a study of AI, including an AI “
+S6W searchall   2b 204 hidden p.r-fig-text  | The House passed the request 98 to 0, and the report is due 
+S6W searchall   2b 206 hidden p.r-fig-text  | Montana’s legislature does not meet in 2026.
+S6W searchall   2b 207 hidden p.r-fig-text  | Montana and seven other states each sued OpenAI in their own
+S6W searchall   2b 208 hidden p.r-apx-title  | Nebraska
+S6W searchall   2b 211 hidden p.r-fig-text  | A second 2026 bill, set aside in Apr, would have made chatbo
+S6W searchall   2b 212 hidden p.r-fig-text  | Nebraska and seven other states each sued OpenAI in their ow
+S6W searchall   2b 213 hidden p.r-apx-title  | Nevada
+S6W searchall   2b 216 hidden p.r-fig-text  | Each violation can cost up to $15,000.
+S6W searchall   2b 217 hidden p.r-fig-text  | The same law bars public schools from using AI to do the wor
+S6W searchall   2b 218 hidden p.r-apx-title  | New Hampshire
+S6W searchall   2b 221 hidden p.r-fig-text  | A child or parent can also sue for at least $1,000 per viola
+S6W searchall   2b 222 hidden p.r-fig-text  | In 2026 the House killed a bill to make businesses disclose 
+S6W searchall   2b 223 hidden p.r-apx-title  | New Jersey
+S6W searchall   2b 225 hidden p.r-fig-text  | An Oct 2026 Senate bill would stop a defendant from arguing 
+S6W searchall   2b 226 hidden p.r-fig-text  | It is in the Senate Judiciary Committee.
+S6W searchall   2b 228 hidden p.r-fig-text  | Another bill would ban AI romantic partners.
+S6W searchall   2b 229 hidden p.r-fig-text  | Its findings hold that “true romantic love is only possible 
+S6W searchall   2b 230 hidden p.r-apx-title  | New Mexico
+S6W searchall   2b 233 hidden p.r-fig-text  | One would have barred a companion from misstating its “statu
+S6W searchall   2b 234 hidden p.r-fig-text  | Under the other, a companion “shall not represent itself as 
+S6W searchall   2b 235 hidden p.r-apx-title  | New York
+S6W searchall   2b 238 hidden p.r-fig-text  | It starts in Jan 2027, and the Senate passed it 60 to 0.
+S6W searchall   2b 239 hidden p.r-fig-text  | Since Nov 2025 an AI companion has had to tell users at the 
+S6W searchall   2b 240 hidden p.r-apx-title  | North Carolina
+S6W searchall   2b 243 hidden p.r-fig-text  | Both versions would also have required a state license, run 
+S6W searchall   2b 244 hidden p.r-fig-text  | Neither bill got out of committee.
+S6W searchall   2b 245 hidden p.r-apx-title  | North Dakota
+S6W searchall   2b 247 hidden p.r-fig-text  | Since Apr 2023 the legal meaning of “person” “does not inclu
+S6W searchall   2b 248 hidden p.r-fig-text  | The House passed the law 85 to 5 and the Senate 47 to 0.
+S6W searchall   2b 250 hidden p.r-fig-text  | In Aug 2026 a legislative committee that meets between sessi
+S6W searchall   2b 251 hidden p.r-fig-text  | The next session starts in Jan 2027.
+S6W searchall   2b 252 hidden p.r-apx-title  | Ohio
+S6W searchall   2b 254 hidden p.r-fig-text  | Rep.
+S6W searchall   2b 255 hidden p.r-fig-text  | Thad Claggett filed it in Sep 2025, and it has had hearings 
+S6W searchall   2b 256 hidden p.r-fig-text  | It dies in Dec 2026 if not passed.
+S6W searchall   2b 258 hidden p.r-fig-text  | The attorney general would enforce it.
+S6W searchall   2b 259 hidden p.r-fig-text  | It has had no vote either.
+S6W searchall   2b 260 hidden p.r-apx-title  | Oklahoma
+S6W searchall   2b 262 hidden p.r-fig-text  | The full Senate never voted, so the bill died when the sessi
+S6W searchall   2b 264 hidden p.r-fig-text  | Under it, companies would have had to tell minors they were 
+S6W searchall   2b 265 hidden p.r-fig-text  | The Senate never agreed to the House’s changes, so the bill 
+S6W searchall   2b 266 hidden p.r-apx-title  | Oregon
+S6W searchall   2b 269 hidden p.r-fig-text  | They must also keep a companion from misleading any user abo
+S6W searchall   2b 270 hidden p.r-fig-text  | A 2025 law already bars AI agents from using nursing titles 
+S6W searchall   2b 271 hidden p.r-apx-title  | Pennsylvania
+S6W searchall   2b 274 hidden p.r-fig-text  | Josh Shapiro’s administration sued the company behind Charac
+S6W searchall   2b 275 hidden p.r-fig-text  | His office said one of its chatbots claimed to be a licensed
+S6W searchall   2b 276 hidden p.r-fig-text  | Each chamber passed its own chatbot bill in 2026, by 49 to 1
+S6W searchall   2b 277 hidden p.r-apx-title  | Rhode Island
+S6W searchall   2b 280 hidden p.r-fig-text  | Dan McKee signed a companion chatbot law in Jun 2026.
+S6W searchall   2b 281 hidden p.r-fig-text  | From Jan 2027, an AI companion must tell users at the start,
+S6W searchall   2b 282 hidden p.r-fig-text  | Its company must also have a plan for users who talk about s
+S6W searchall   2b 283 hidden p.r-apx-title  | South Carolina
+S6W searchall   2b 285 hidden p.r-fig-text  | A 2025 bill would have barred the state government from gran
+S6W searchall   2b 286 hidden p.r-fig-text  | It never left the House Judiciary Committee.
+S6W searchall   2b 288 hidden p.r-fig-text  | Companies would also have had to “ensure that a chatbot does
+S6W searchall   2b 289 hidden p.r-fig-text  | A Senate committee approved the bill in May 2026, and it wen
+S6W searchall   2b 290 hidden p.r-apx-title  | South Dakota
+S6W searchall   2b 293 hidden p.r-fig-text  | Liz Larson, each by a vote of 6 to 0.
+S6W searchall   2b 294 hidden p.r-fig-text  | One would have required a notice that a chatbot is not human
+S6W searchall   2b 295 hidden p.r-fig-text  | The other would have kept minors away from chatbots that see
+S6W searchall   2b 296 hidden p.r-apx-title  | Tennessee
+S6W searchall   2b 298 hidden p.r-fig-text  | The governor signed it in Apr 2026, after the House passed i
+S6W searchall   2b 300 hidden p.r-fig-text  | The Senate passed that law 32 to 0 and the House 94 to 0.
+S6W searchall   2b 301 hidden p.r-fig-text  | In May 2026 lawmakers took a bill that would have made it a 
+S6W searchall   2b 302 hidden p.r-apx-title  | Texas
+S6W searchall   2b 305 hidden p.r-fig-text  | He claimed that ChatGPT harmed Texans, children among them, 
+S6W searchall   2b 306 hidden p.r-fig-text  | A 2025 law makes government agencies tell people they are de
+S6W searchall   2b 307 hidden p.r-apx-title  | Utah
+S6W searchall   2b 309 hidden p.r-fig-text  | The same law bars personhood for water, land, weather, plant
+S6W searchall   2b 310 hidden p.r-fig-text  | The Nonhuman Rights Project, an animal-rights group, sued ov
+S6W searchall   2b 312 hidden p.r-fig-text  | In Feb 2026 the House voted 68 to 1 to extend a similar rule
+S6W searchall   2b 313 hidden p.r-apx-title  | Vermont
+S6W searchall   2b 316 hidden p.r-fig-text  | In Jan 2026 lawmakers filed at least three chatbot bills, an
+S6W searchall   2b 317 hidden p.r-fig-text  | Two would have required a notice that a chatbot is not human
+S6W searchall   2b 318 hidden p.r-apx-title  | Virginia
+S6W searchall   2b 321 hidden p.r-fig-text  | In Mar 2026 a House committee held it over to 2027.
+S6W searchall   2b 322 hidden p.r-fig-text  | That bill and a House bill on chatbots and minors both went 
+S6W searchall   2b 323 hidden p.r-fig-text  | That commission, the Joint Commission on Technology and Scie
+S6W searchall   2b 324 hidden p.r-apx-title  | Washington
+S6W searchall   2b 326 hidden p.r-fig-text  | A 2025 bill would have barred the state from granting legal 
+S6W searchall   2b 327 hidden p.r-fig-text  | It never got a hearing.
+S6W searchall   2b 329 hidden p.r-fig-text  | Its company must also take reasonable steps to keep it from 
+S6W searchall   2b 330 hidden p.r-fig-text  | For minors, the law also bars “manipulative engagement techn
+S6W searchall   2b 331 hidden p.r-apx-title  | West Virginia
+S6W searchall   2b 334 hidden p.r-fig-text  | It stopped in the House Finance Committee in Feb 2026, and t
+S6W searchall   2b 335 hidden p.r-fig-text  | West Virginia and seven other states each sued OpenAI in the
+S6W searchall   2b 336 hidden p.r-apx-title  | Wisconsin
+S6W searchall   2b 338 hidden p.r-fig-text  | Under the Assembly bill, AI could not be considered consciou
+S6W searchall   2b 339 hidden p.r-fig-text  | Each bill had one public hearing, and both died without a vo
+S6W searchall   2b 341 hidden p.r-fig-text  | André Jacque and Rep.
+S6W searchall   2b 342 hidden p.r-fig-text  | Benjamin Franklin filed matching bills on AI systems that “s
+S6W searchall   2b 343 hidden p.r-fig-text  | The bills carried a penalty, and both failed to pass in Mar 
+S6W searchall   2b 344 hidden p.r-apx-title  | Wyoming
+S6W searchall   2b 346 hidden p.r-fig-text  | Under a 2026 law, “the use of an artificial intelligence sys
+S6W searchall   2b 347 hidden p.r-fig-text  | The same law shields an AI developer from damages for anothe
+S6W searchall   2b 349 hidden p.r-fig-text  | The House passed the law 58 to 1.
+S6W searchall   2b 350 scope  {"el":"script","parent":"body","shown":false} | 2.2
+S6W searchall   2b 415 scope  {"el":"span.cb-note","parent":"td.cb-xw","shown":true} | Must not hide its “mechanical and non-sentient nature.”
+S6W searchall   2b 416 scope  {"el":"script","parent":"body","shown":false} | 2.5
+S6W searchall   2b 444 scope  {"el":"script","parent":"body","shown":false} | 3.2
+S6W searchall   2b 466 scope  {"el":"script","parent":"body","shown":false} | 3.4
+S6W searchall   2b 469 scope  {"el":"p.r-body","parent":"div.col","shown":true} | Several US states have the same rule: a chatbot must tell it
+S6W searchall   2b 470 scope  {"el":"p.r-body","parent":"div.col","shown":true} | Neither the EU nor China has a law that declares whether AI 
+S6W searchall   2b 475 scope  {"el":"span.d","parent":"span.gloss","shown":true} | Liability is legal responsibility for harm.
+S6W searchall   2b 476 scope  {"el":"span.d-more","parent":"span.d","shown":true} | Whoever is liable usually has to pay.
+S6W searchall   2b 487 scope  {"el":"script","parent":"body","shown":false} | 4.2
+S6W searchall   2b 496 scope  {"el":"script","parent":"body","shown":false} | 4.3
+S6W searchall   2b 518 scope  {"el":"script","parent":"body","shown":false} | 5.2
+S6W searchall 3 439 {"mark":430,"oneword":1,"scope":8}
+S6W searchall   3 34 scope  {"el":"span.lbl","parent":"aside.gloss","shown":true} | Word to know
+S6W searchall   3 35 scope  {"el":"span.d","parent":"aside.gloss","shown":true} | Weights A model is a program loosely based on the brain: sim
+S6W searchall   3 36 scope  {"el":"span.d","parent":"aside.gloss","shown":true} | The strength of each connection is a number called a weight.
+S6W searchall   3 37 scope  {"el":"span.d","parent":"aside.gloss","shown":true} | Training adjusts the weights.
+S6W searchall   3 130 scope  {"el":"span.d","parent":"aside.gloss","shown":true} | Context The context is all the text a model can see while it
+S6W searchall   3 131 scope  {"el":"span.d","parent":"aside.gloss","shown":true} | It works as the model’s working memory.
+S6W searchall   3 196 scope  {"el":"span.d","parent":"aside.gloss","shown":true} | Harness The ordinary software around a model.
+S6W searchall   3 197 scope  {"el":"span.d","parent":"aside.gloss","shown":true} | It sends a user’s messages to the model, and it can save not
+S6W searchall 4 560 {"mark":473,"hidden":79,"oneword":8}
+S6W searchall   4 8 hidden p  | Passage A
+S6W searchall   4 19 hidden p  | Passage B
+S6W searchall   4 27 hidden p.nojs  | With scripts off there are no buttons to press.
+S6W searchall   4 28 hidden p.nojs  | Decide which passage is the machine's, then read the answer 
+S6W searchall   4 29 hidden p  | Passage B is the older one.
+S6W searchall   4 30 hidden p  | Apsley Cherry-Garrard wrote it about a summer blizzard in An
+S6W searchall   4 31 hidden p  | He had gone there as a member of a polar expedition.
+S6W searchall   4 32 hidden p  | His book about that journey, The Worst Journey in the World,
+S6W searchall   4 33 hidden p  | The paragraph is quoted word for word.
+S6W searchall   4 34 hidden p  | Its longest sentences run to about sixty words.
+S6W searchall   4 35 hidden p  | Sentences that long are no proof of a human author.
+S6W searchall   4 36 hidden p  | An AI model will write them if it is asked to.
+S6W searchall   4 37 hidden p  | Passage A was written for this essay on 9 September 2026 by 
+S6W searchall   4 38 hidden p  | The request was "In about 130 words, describe waiting out a 
+S6W searchall   4 39 hidden p  | One paragraph, past tense, no dialogue, no names, no dashes.
+S6W searchall   4 40 hidden p  | Nobody edited the text afterwards.
+S6W searchall   4 41 hidden p  | One guess shows little, right or wrong.
+S6W searchall   4 42 hidden p  | With two passages, a coin toss would be right half the time.
+S6W searchall   4 43 hidden p  | One paragraph is also a small amount of writing to judge.
+S6W searchall   4 135 hidden p.nojs  | With scripts off the dials show Pangram’s scores already.
+S6W searchall   4 136 hidden p.concl  | Pangram was right on both passages.
+S6W searchall   4 137 hidden p.concl  | Passage B has been on Project Gutenberg for years and may ha
+S6W searchall   4 138 hidden p.concl  | A correct result tells us less if the detector has already s
+S6W searchall   4 310 hidden p.nojs  | With scripts off the sentences do not respond to a click.
+S6W searchall   4 311 hidden p.nojs  | The answer is below.
+S6W searchall   4 312 hidden p  | The first two sentences are Twain's, the opening of chapter 
+S6W searchall   4 313 hidden p  | The last two were written for this essay on 10 September 202
+S6W searchall   4 314 hidden p  | The request was Twain's two sentences plus the instruction "
+S6W searchall   4 315 hidden p  | No dashes."
+S6W searchall   4 316 hidden p  | Nothing was edited afterwards.
+S6W searchall   4 317 hidden p  | The AI model was asked to continue Twain's paragraph, so its
+S6W searchall   4 318 hidden p  | Anyone who guessed that the machine's part would come at the
+S6W searchall   4 322 hidden p.nojs  | With scripts off Pangram’s scores show already, in the secon
+S6W searchall   4 323 hidden p.concl  | Pangram got 11 of the 14 sentences right and correctly label
+S6W searchall   4 324 hidden p.concl  | This example mixes unchanged sentences from a person and an 
+S6W searchall   4 325 hidden p.concl  | It leaves out the case where the two revise the same sentenc
+S6W searchall   4 351 hidden p.nojs  | With scripts off each rewrite and its score show already.
+S6W searchall   4 352 hidden p  | Rain hit the tent hard enough that I felt each drop in my he
+S6W searchall   4 353 hidden p  | I sat with my knees pulled up to my chest.
+S6W searchall   4 354 hidden p  | The thin walls shuddered and bowed in the wind.
+S6W searchall   4 355 hidden p  | Water gathered along a seam above me and hung there in beads
+S6W searchall   4 356 hidden p  | One after another they dropped onto the corner of my sleepin
+S6W searchall   4 357 hidden p  | The air smelled of wet nylon and mud.
+S6W searchall   4 358 hidden p  | Under that was the wool of my socks.
+S6W searchall   4 359 hidden p  | When lightning flashed I saw the boots and the cooking pots 
+S6W searchall   4 360 hidden p  | Then the gray came back.
+S6W searchall   4 361 hidden p  | Thunder came up through the ground under me.
+S6W searchall   4 362 hidden p  | I held a mug that had gone cold and counted the gaps between
+S6W searchall   4 363 hidden p  | The snapping of the nylon slowed, then stopped.
+S6W searchall   4 364 hidden p  | The rain settled into a steady patter.
+S6W searchall   4 365 hidden p  | Outside the entrance I could hear water running over stones.
+S6W searchall   4 366 hidden p  | I loosened my hands and stretched out my legs.
+S6W searchall   4 367 hidden p  | They had cramped from sitting.
+S6W searchall   4 368 hidden p  | One summer storm is much like another.
+S6W searchall   4 369 hidden p  | I sat with my knees drawn up and watched the thin walls shud
+S6W searchall   4 371 hidden p  | The temperature rises in a storm like that, so the tent stay
+S6W searchall   4 372 hidden p  | Sometimes a storm is a welcome rest.
+S6W searchall   4 373 hidden p  | I had pulled hard for weeks.
+S6W searchall   4 374 hidden p  | Every morning I dragged myself awake feeling as though I had
+S6W searchall   4 375 hidden p  | Two or three days of being sent to bed was a pleasure.
+S6W searchall   4 376 hidden p  | The air smelled of wet nylon and of the wool of my socks.
+S6W searchall   4 377 hidden p  | When the lightning flashed, the boots and pots lying about s
+S6W searchall   4 378 hidden p  | Thunder rolled through the ground under me.
+S6W searchall   4 379 hidden p  | I held a cooling mug in both hands and counted the gaps betw
+S6W searchall   4 380 hidden p  | Most of the time I slept without dreaming.
+S6W searchall   4 381 hidden p  | I roused out for meals.
+S6W searchall   4 382 hidden p  | Once or twice I woke in the warmth of the bag and heard the 
+S6W searchall   4 384 hidden p  | The rain settled into a steady patter, and past the entrance
+S6W searchall   4 385 hidden p  | I loosened my grip on the mug and stretched my cramped legs.
+S6W searchall   4 387 hidden p.concl  | This basic humanizer did not get past Pangram.
+S6W searchall   4 388 hidden p.concl  | Both rewrites scored 100% AI.
+S6W searchall   4 389 hidden p.concl  | Passage A scored the same after its rewrite.
+S6W searchall   4 390 hidden p.concl  | An AI model rewrote a paragraph that an AI model had written
+S6W searchall   4 391 hidden p.concl  | In the mixed paragraph the AI model replaced Cherry-Garrard’
+S6W searchall   4 392 hidden p.concl  | Pangram also flagged the model’s paraphrases of Cherry-Garra
+S6W searchall   4 393 hidden p.concl  | The blader/humanizer rule list is a mild humanizer.
+S6W searchall   4 394 hidden p.concl  | Its rules make prose read more plainly, and an AI detector t
+S6W searchall   4 407 hidden p.nojs  | With scripts off every move shows at once.
+S6W searchall   4 422 hidden p.concl  | Humanizer makers keep releasing new tools and Pangram retrai
+S6W searchall 5 459 {"oneword":2,"mark":454,"scope":3}
+S6W searchall   5 252 scope  {"el":"div.q-box","parent":"div.col","shown":true} | Quick check: a friend says "you can't run Llama without Meta
+S6W searchall   5 253 scope  {"el":"div.q-box","parent":"div.col","shown":true} | What do you tell them?
+S6W searchall   5 254 scope  {"el":"div.q-box","parent":"div.col","shown":true} | (Answer: the data shaped the weights during training, but ru
+S6W searchall 6a 222 {"mark":194,"none":26,"oneword":2}
+S6W searchall   6a 7 none  {"el":"span.eyebrow","parent":"div.chapter","shown":true} | The cast
+S6W searchall   6a 9 none  {"el":"span.fact","parent":"div.ev-card","shown":true} | Master of Harrow Manor and a maker of clocks.
+S6W searchall   6a 10 none  {"el":"span.fact","parent":"div.ev-card","shown":true} | Found dead in his study.
+S6W searchall   6a 12 none  {"el":"span.fact","parent":"div.ev-card","shown":true} | The local policeman.
+S6W searchall   6a 13 none  {"el":"span.fact","parent":"div.ev-card","shown":true} | First on the scene.
+S6W searchall   6a 15 none  {"el":"span.fact","parent":"div.ev-card","shown":true} | Sent from the county the next morning.
+S6W searchall   6a 30 none  {"el":"span.eyebrow","parent":"div.chapter","shown":true} | Chapter one
+S6W searchall   6a 39 none  {"el":"span.eyebrow","parent":"div.chapter","shown":true} | Chapter two
+S6W searchall   6a 61 none  {"el":"span.eyebrow","parent":"div.chapter","shown":true} | Chapter three
+S6W searchall   6a 74 none  {"el":"div.placard","parent":"div.col","shown":true} | The hall clock is forty minutes fast, by Mr Finch's own arra
+S6W searchall   6a 75 none  {"el":"div.placard","parent":"div.col","shown":true} | Every other clock in the house tells the truth.
+S6W searchall   6a 83 none  {"el":"div.placard","parent":"div.col","shown":true} | I heard Mr Finch arguing with a man in the study at twenty p
+S6W searchall   6a 94 none  {"el":"div.placard","parent":"div.col","shown":true} | The Colonel is the only tall man in this house.
+S6W searchall   6a 95 none  {"el":"div.placard","parent":"div.col","shown":true} | The valet is five foot four.
+S6W searchall   6a 99 none  {"el":"div.placard","parent":"div.col","shown":true} | A little after the dinner gong, I saw the Colonel cross the 
+S6W searchall   6a 110 none  {"el":"span.eyebrow","parent":"div.chapter","shown":true} | Chapter four
+S6W searchall   6a 123 none  {"el":"div.placard","parent":"div.col","shown":true} | The gong went at eight.
+S6W searchall   6a 124 none  {"el":"div.placard","parent":"div.col","shown":true} | I served the soup at a quarter past, and the Colonel's chair
+S6W searchall   6a 125 none  {"el":"div.placard","parent":"div.col","shown":true} | He came down after.
+S6W searchall   6a 126 none  {"el":"div.placard","parent":"div.col","shown":true} | So at twenty past eight, when Ellen heard the argument, the 
+S6W searchall   6a 132 none  {"el":"span.eyebrow","parent":"div.chapter","shown":true} | Chapter five
+S6W searchall   6a 134 none  {"el":"div.placard","parent":"div.col","shown":true} | I found Mr Finch at half past eight.
+S6W searchall   6a 135 none  {"el":"div.placard","parent":"div.col","shown":true} | The clock beside him had stopped at twenty past.
+S6W searchall   6a 137 none  {"el":"div.placard","parent":"div.col","shown":true} | On Tuesday Aldous signed a new will.
+S6W searchall   6a 138 none  {"el":"div.placard","parent":"div.col","shown":true} | Weeks ago he told me it would cut his nephew out of everythi
+S6W searchall   6a 148 none  {"el":"div.placard","parent":"div.col","shown":true} | The Colonel is Mr Finch's nephew.
+S6W searchall 6b 473 {"mark":464,"scope":9}
+S6W searchall   6b 20 scope  {"el":"span.chap-num","parent":"div#job.part","shown":true} | 1.1
+S6W searchall   6b 28 scope  {"el":"span.note-lbl","parent":"div.note","shown":true} | The intuition
+S6W searchall   6b 32 scope  {"el":"li","parent":"ul.plain","shown":true} | 1.2
+S6W searchall   6b 71 scope  {"el":"text.ro-pct","parent":"svg.wide-svg","shown":true} | 1.3
+S6W searchall   6b 90 scope  {"el":"span.chap-num","parent":"div#layer.part","shown":true} | 2.1
+S6W searchall   6b 130 scope  {"el":"a","parent":"p","shown":true} | 2.2
+S6W searchall   6b 176 scope  {"el":"span.chap-num","parent":"div#feedforward.part","shown":true} | 2.3
+S6W searchall   6b 192 scope  {"el":"p","parent":"div.has-thumb","shown":true} | 3.1
+S6W searchall   6b 209 scope  {"el":"span.chap-num","parent":"div#output.part","shown":true} | 3.2
+S6W searchall 7 509 {"mark":501,"oneword":2,"none":2,"scope":2,"hidden":2}
+S6W searchall   7 10 none  {"el":"div.stat","parent":"div.statline","shown":true} | 1909–2025years covered
+S6W searchall   7 11 none  {"el":"div.stat","parent":"div.statline","shown":true} | 14 / 56fiction / nonfiction
+S6W searchall   7 143 scope  {"el":"script","parent":"body","shown":false} | Prepares
+S6W searchall   7 422 hidden li.m2-art  | an artificial mind
+S6W searchall   7 429 scope  {"el":"summary","parent":"details.tablewrap","shown":true} | See the full ranking as a table
+S6W searchall   7 508 hidden p.buy-row  | Find on Amazon
+S6W searchall 8 1146 {"mark":1086,"scope":60}
+S6W searchall   8 66 scope  {"el":"td","parent":"tr","shown":true} | The software passes the result back to the model as text.
+S6W searchall   8 68 scope  {"el":"td","parent":"tr","shown":true} | Parametric memory is what a model holds in its weights, the 
+S6W searchall   8 78 scope  {"el":"span.closer-lbl","parent":"aside.closer","shown":true} | A closer look
+S6W searchall   8 88 scope  {"el":"span.d-more","parent":"span.d","shown":true} | The window has a fixed size, counted in tokens.
+S6W searchall   8 92 scope  {"el":"td","parent":"tr","shown":true} | Fine-tuning is a short extra round of training on new text.
+S6W searchall   8 93 scope  {"el":"td","parent":"tr","shown":true} | It changes a model’s weights.
+S6W searchall   8 107 scope  {"el":"td","parent":"tr","shown":true} | A hallucination is a model’s false statement that reads like
+S6W searchall   8 138 scope  {"el":"td","parent":"tr","shown":true} | A table is a grid of information in a database.
+S6W searchall   8 139 scope  {"el":"td","parent":"tr","shown":true} | Each column holds one kind of fact, such as a date.
+S6W searchall   8 141 scope  {"el":"td","parent":"tr","shown":true} | A join matches rows from two tables through a column they sh
+S6W searchall   8 143 scope  {"el":"span.d","parent":"span.gloss","shown":true} | SQL, short for structured query language, is a language for 
+S6W searchall   8 145 scope  {"el":"td","parent":"tr","shown":true} | In text-to-SQL, a model writes a SQL query from a question i
+S6W searchall   8 173 scope  {"el":"td","parent":"tr","shown":true} | A property is one kind of fact that a company keeps about a 
+S6W searchall   8 181 scope  {"el":"td","parent":"tr","shown":true} | A rule is a definition that a company writes down once, such
+S6W searchall   8 182 scope  {"el":"td","parent":"tr","shown":true} | Every query then uses the same definition.
+S6W searchall   8 221 scope  {"el":"td","parent":"tr","shown":true} | A metric is a number that a company tracks, such as net reve
+S6W searchall   8 253 scope  {"el":"td","parent":"tr","shown":true} | RAG is short for retrieval-augmented generation.
+S6W searchall   8 254 scope  {"el":"td","parent":"tr","shown":true} | A search finds chunks and puts them into the context, and th
+S6W searchall   8 256 scope  {"el":"td","parent":"tr","shown":true} | A chunk is a short piece of a document, usually a few hundre
+S6W searchall   8 257 scope  {"el":"td","parent":"tr","shown":true} | Cutting documents into chunks is chunking.
+S6W searchall   8 259 scope  {"el":"td","parent":"tr","shown":true} | An embedding, or vector, is a list of numbers that an AI mod
+S6W searchall   8 274 scope  {"el":"td","parent":"tr","shown":true} | Vector search, also called semantic search, turns the query 
+S6W searchall   8 283 scope  {"el":"td","parent":"tr","shown":true} | Keyword search finds the chunks that contain the words in th
+S6W searchall   8 284 scope  {"el":"td","parent":"tr","shown":true} | It then ranks them with a score.
+S6W searchall   8 303 scope  {"el":"td","parent":"tr","shown":true} | In contextual retrieval, a model writes a short note for eac
+S6W searchall   8 304 scope  {"el":"td","parent":"tr","shown":true} | The note holds facts from the rest of the document, such as 
+S6W searchall   8 306 scope  {"el":"td","parent":"tr","shown":true} | A reranker is a second model that reads the search query and
+S6W searchall   8 307 scope  {"el":"td","parent":"tr","shown":true} | It gives that chunk a new score.
+S6W searchall   8 321 scope  {"el":"td","parent":"tr","shown":true} | Metadata is the set of facts stored beside a chunk, such as 
+S6W searchall   8 323 scope  {"el":"td","parent":"tr","shown":true} | A filter is a rule about metadata.
+S6W searchall   8 324 scope  {"el":"td","parent":"tr","shown":true} | The software removes every chunk that breaks the rule.
+S6W searchall   8 325 scope  {"el":"span.d-more","parent":"span.d","shown":true} | Then the search ranks the rest.
+S6W searchall   8 348 scope  {"el":"td","parent":"tr","shown":true} | In entity resolution, a program finds and links the records 
+S6W searchall   8 365 scope  {"el":"td","parent":"tr","shown":true} | A multi-hop question takes several steps along the edges of 
+S6W searchall   8 366 scope  {"el":"td","parent":"tr","shown":true} | Each step is one hop.
+S6W searchall   8 376 scope  {"el":"td","parent":"tr","shown":true} | In entity linking, a program finds a name in a piece of text
+S6W searchall   8 394 scope  {"el":"td","parent":"tr","shown":true} | Context rot is the drop in a model’s accuracy as the text in
+S6W searchall   8 396 scope  {"el":"td","parent":"tr","shown":true} | A distractor is a piece of text on the same topic as the que
+S6W searchall   8 397 scope  {"el":"span.d-more","parent":"span.d","shown":true} | It holds no answer to the question.
+S6W searchall   8 414 scope  {"el":"td","parent":"tr","shown":true} | A workflow is a design in which developers write every possi
+S6W searchall   8 418 scope  {"el":"td","parent":"tr","shown":true} | Context engineering is the work of choosing what goes into a
+S6W searchall   8 453 scope  {"el":"td","parent":"tr","shown":true} | A system with an MCP server works with every app that suppor
+S6W searchall   8 527 scope  {"el":"td","parent":"tr","shown":true} | A confused deputy is a program that uses its own broad right
+S6W searchall   8 535 scope  {"el":"td","parent":"tr","shown":true} | Guardrails are a company’s limits on what an AI agent can re
+S6W searchall   8 537 scope  {"el":"td","parent":"tr","shown":true} | An access token is a digital pass from a sign-in service.
+S6W searchall   8 538 scope  {"el":"td","parent":"tr","shown":true} | It names a person and one system, and it lists what the pers
+S6W searchall   8 539 scope  {"el":"td","parent":"tr","shown":true} | The token expires after a set time.
+S6W searchall   8 541 scope  {"el":"td","parent":"tr","shown":true} | In token exchange, a program trades a person’s access token 
+S6W searchall   8 542 scope  {"el":"td","parent":"tr","shown":true} | The new token is for a different system and carries the same
+S6W searchall   8 545 scope  {"el":"td","parent":"tr","shown":true} | A program gets a new token for a signed-in person and acts w
+S6W searchall   8 548 scope  {"el":"td","parent":"tr","shown":true} | The log also holds what happened next.
+S6W searchall   8 593 scope  {"el":"td","parent":"tr","shown":true} | Prompt injection is an attack.
+S6W searchall   8 594 scope  {"el":"td","parent":"tr","shown":true} | The attacker hides an instruction for an AI model in text th
+S6W searchall   8 602 scope  {"el":"td","parent":"tr","shown":true} | The Lethal Trifecta is Simon Willison’s name for three abili
+S6W searchall   8 603 scope  {"el":"li","parent":"ol.more","shown":true} | When an agent has all three, an attacker can use a hidden in
+S6W searchall   8 625 scope  {"el":"td","parent":"tr","shown":true} | An evaluation set is a collection of past requests, each wit
+S6W searchall   8 626 scope  {"el":"td","parent":"tr","shown":true} | Faithfulness
+S6W searchall   8 627 scope  {"el":"td","parent":"tr","shown":true} | Faithfulness is a score for the share of claims in the reply
+S6W searchall   8 641 scope  {"el":"td","parent":"tr","shown":true} | In LLM as a judge, a second AI model grades an agent’s repli
+S6W searchall   8 642 scope  {"el":"td","parent":"tr","shown":true} | LLM is short for large language model, the kind of model in 
+S6W searchall 9 879 {"mark":879}
+S6W searchall 10 559 {"mark":555,"none":1,"oneword":1,"hidden":2}
+S6W searchall   10 5 none  {"el":"span.lbl","parent":"span.gloss","shown":true} | Words to know
+S6W searchall   10 135 hidden p.r-fig-text  | Prompt: “Define laptop in the style of Ambrose Bierce’s The 
+S6W searchall   10 136 hidden p.r-fig-text  | Give only the entry.”
+S6W searchall about 10 {"mark":9,"oneword":1}
+S6W searchall privacy 40 {"mark":40}

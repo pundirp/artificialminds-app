@@ -1,0 +1,264 @@
+{
+ "3": {
+  "total": 576,
+  "scaled": 576,
+  "svgText": 210,
+  "fixed": {}
+ },
+ "4": {
+  "total": 609,
+  "scaled": 607,
+  "svgText": 105,
+  "fixed": {
+   "span.label in div.pass": {
+    "n": 2,
+    "px": 13.53,
+    "ex": "Passage A"
+   }
+  }
+ },
+ "5": {
+  "total": 366,
+  "scaled": 310,
+  "svgText": 99,
+  "fixed": {
+   "div.lab in div.q": {
+    "n": 1,
+    "px": 12,
+    "ex": "The question"
+   },
+   "p.ask in div.q": {
+    "n": 1,
+    "px": 15,
+    "ex": "“A train leaves at 3:40 pm and"
+   },
+   "span.nm in h4": {
+    "n": 3,
+    "px": 12,
+    "ex": "1 ·"
+   },
+   "h4 in div.top": {
+    "n": 3,
+    "px": 12,
+    "ex": "1 · After pre-training"
+   },
+   "p.out in div.card": {
+    "n": 5,
+    "px": 15,
+    "ex": "“When does it arrive? How long"
+   },
+   "p.note in div.card": {
+    "n": 3,
+    "px": 14,
+    "ex": "It continues the text like a w"
+   },
+   "span.nw in h4": {
+    "n": 1,
+    "px": 12,
+    "ex": "fine-tuning"
+   },
+   "span.bad in p.out": {
+    "n": 1,
+    "px": 15,
+    "ex": "around 5 pm"
+   },
+   "span.good in p.out": {
+    "n": 1,
+    "px": 15,
+    "ex": "5:05 pm"
+   },
+   "p.gt in div.fig-body": {
+    "n": 1,
+    "px": 12,
+    "ex": "one open weights release"
+   },
+   "span.ttl in div.box": {
+    "n": 3,
+    "px": 13,
+    "ex": "Open weight labs"
+   },
+   "span.note in div.box": {
+    "n": 2,
+    "px": 12,
+    "ex": "Meta, Mistral, DeepSeek, Qwen"
+   },
+   "span.lab in div.cx": {
+    "n": 6,
+    "px": 12,
+    "ex": "labs upload the release packag"
+   },
+   "p.gt in div.encl": {
+    "n": 1,
+    "px": 12,
+    "ex": "open inference engines"
+   },
+   "p.leg in div.row": {
+    "n": 2,
+    "px": 13,
+    "ex": "built for big servers"
+   },
+   "li.eng in ul.engines": {
+    "n": 7,
+    "px": 13,
+    "ex": "vLLM"
+   },
+   "span.pill in div.fork": {
+    "n": 1,
+    "px": 12,
+    "ex": "same training recipe"
+   },
+   "span.rd in div.drops": {
+    "n": 1,
+    "px": 12,
+    "ex": "release decision"
+   },
+   "p.gt in div.col": {
+    "n": 2,
+    "px": 12,
+    "ex": "the open path"
+   },
+   "div.box in div.col": {
+    "n": 3,
+    "px": 12.5,
+    "ex": "Llama, Mistral, DeepSeek, Qwen"
+   },
+   "span in div.box": {
+    "n": 4,
+    "px": 12.5,
+    "ex": "runs on anyone's hardware"
+   },
+   "span.nb in span": {
+    "n": 1,
+    "px": 12.5,
+    "ex": "in-house"
+   },
+   "p.gt in div.ring": {
+    "n": 3,
+    "px": 12,
+    "ex": "artificial intelligence"
+   }
+  }
+ },
+ "7": {
+  "total": 1498,
+  "scaled": 1476,
+  "svgText": 0,
+  "fixed": {
+   "h1 in header.page-head": {
+    "n": 1,
+    "px": 27,
+    "ex": "The AI-Future Canon"
+   },
+   "p.sub in header.page-head": {
+    "n": 1,
+    "px": 16,
+    "ex": "In a few years, people and AI "
+   },
+   "strong in p": {
+    "n": 1,
+    "px": 14.28,
+    "ex": "How the books were chosen."
+   },
+   "p in div.howto": {
+    "n": 1,
+    "px": 14,
+    "ex": "How the books were chosen. Eve"
+   },
+   "b in div.stat": {
+    "n": 4,
+    "px": 17,
+    "ex": "70"
+   },
+   "span in div.stat": {
+    "n": 4,
+    "px": 11.5,
+    "ex": "books"
+   },
+   "h2 in div.section-head": {
+    "n": 3,
+    "px": 34,
+    "ex": "The Top Shelf"
+   },
+   "p in div.section-head": {
+    "n": 3,
+    "px": 14.5,
+    "ex": "The ten best stories and the t"
+   },
+   "h3 in div.shelf-sticky": {
+    "n": 2,
+    "px": 20,
+    "ex": "Fiction"
+   },
+   "p in div.shelf-sticky": {
+    "n": 2,
+    "px": 12.5,
+    "ex": "The ten best stories, ranked"
+   }
+  }
+ },
+ "8": {
+  "total": 1628,
+  "scaled": 1628,
+  "svgText": 79,
+  "fixed": {}
+ },
+ "9": {
+  "total": 1086,
+  "scaled": 1086,
+  "svgText": 279,
+  "fixed": {}
+ },
+ "10": {
+  "total": 634,
+  "scaled": 634,
+  "svgText": 67,
+  "fixed": {}
+ },
+ "2a": {
+  "total": 272,
+  "scaled": 272,
+  "svgText": 0,
+  "fixed": {}
+ },
+ "2b": {
+  "total": 1105,
+  "scaled": 1105,
+  "svgText": 0,
+  "fixed": {}
+ },
+ "6a": {
+  "total": 138,
+  "scaled": 138,
+  "svgText": 2,
+  "fixed": {}
+ },
+ "6b": {
+  "total": 619,
+  "scaled": 612,
+  "svgText": 505,
+  "fixed": {
+   "h1 in div.col": {
+    "n": 1,
+    "px": 36,
+    "ex": "How Attention Works in a Trans"
+   },
+   "span.mnum in div.mrow-id": {
+    "n": 6,
+    "px": 10,
+    "ex": "1"
+   }
+  }
+ },
+ "about": {
+  "total": 7,
+  "scaled": 7,
+  "svgText": 0,
+  "fixed": {}
+ },
+ "privacy": {
+  "total": 46,
+  "scaled": 46,
+  "svgText": 0,
+  "fixed": {}
+ }
+}
