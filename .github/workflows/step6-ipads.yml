@@ -62,6 +62,8 @@ jobs:
           echo "S6I simulator $id $(xcrun simctl list devices | grep "$id" | head -1)"
           echo "id=$id" >> "$GITHUB_OUTPUT"
           [ -n "$id" ]
+          xcrun simctl shutdown "$id" 2>/dev/null || true
+          xcrun simctl erase "$id" && echo "S6I erased before the build; it boots during the build"
 
       - name: Build for testing
         timeout-minutes: 25
@@ -74,7 +76,7 @@ jobs:
           tail -2 "$OUT/build.log"
 
       - name: Tests, one xcodebuild per test, from the plan
-        timeout-minutes: 44
+        timeout-minutes: 56
         continue-on-error: true
         run: |
           ID="${{ steps.sim.outputs.id }}"
@@ -101,13 +103,16 @@ jobs:
             grep -a '^S6I ' "$OUT/logs/$n.txt" | cut -c1-760
             echo "S6I time $t $(( $(date +%s) - T0 ))"
           }
-          T0=$(date +%s); BUDGET=2520
+          T0=$(date +%s); BUDGET=3180
           prep
           bash .github/step6-ipads/hostctl.sh "$ID" "$TEST_RUNNER_S6_CTL" "$OUT/vid" > "$OUT/hostctl.log" 2>&1 &
           HC=$!
           while read -r a b; do
             case "$a" in
               ''|'#'*) continue ;;
+              fresh)
+                echo "S6I fresh simulator ready at $(( $(date +%s) - T0 )) s"
+                runtest S6ISetupTests/testFullScreen 150 ;;
               erase)
                 echo "S6I erase at $(( $(date +%s) - T0 )) s"
                 xcrun simctl shutdown "$ID" || true; xcrun simctl erase "$ID"; xcrun simctl boot "$ID"; prep

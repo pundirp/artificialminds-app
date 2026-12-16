@@ -1,11 +1,10 @@
-# Run 1: the smoke run, probes of what the simulator offers, then a first slice of Part B (cut by the time budget).
-erase
-S6ISmokeTests/testSmoke 240
-S6IProbeTests/testNetCut 300
-S6IProbeTests/testWindowing 480
-S6IProbeTests/testHomeWidget 300
-S6IPartBTests/testF17Zoom 240
-S6IPartBTests/testF21WidgetTap 300
-S6IPartBTests/testF20FirstLaunch 360
-S6IPartBTests/testF1SearchLandings 420
-S6IPartBTests/testF3Offline 360
+# Run 3: Part B, the entries the owner meets first (F22, F18, F1, F2, F3, F20), on a freshly erased simulator.
+fresh
+S6IPartBTests/testF22BandsOwner 600
+S6IPartBTests/testF18ReturnOwner 480
+S6IPartBTests/testF1SearchLandings 480
+S6IPartBTests/testF2Slow 300
+S6IPartBTests/testF2Fail 240
+S6IPartBTests/testF3RealCut 360
+S6IPartBTests/testF20FirstLaunch 420
+S6IPartBTests/testF3Offline 300

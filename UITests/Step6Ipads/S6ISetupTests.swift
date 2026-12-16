@@ -20,20 +20,20 @@ class S6ISettingsBase: S6IBase {
     /// Settings > Multitasking & Gestures > `option` ("Full Screen Apps", "Windowed Apps", "Stage Manager").
     func setMultitasking(_ option: String) {
         let p = prefs
-        p.terminate()
+        if p.state != .notRunning { p.terminate() }
         p.launch()
         sleep(2)
         tapLabel(p, "Multitasking & Gestures")
         let ok = tapLabel(p, option)
         shot("settings-multitasking-\(option)")
         say("multitasking \(option): \(ok)")
-        p.terminate()
+        if p.state != .notRunning { p.terminate() }
     }
 
     /// Settings > Accessibility > `section` > the switch named `name`, set to `on`.
     func setAccessibility(_ section: String, _ name: String, on: Bool) {
         let p = prefs
-        p.terminate()
+        if p.state != .notRunning { p.terminate() }
         p.launch()
         sleep(2)
         tapLabel(p, "Accessibility")
@@ -47,7 +47,7 @@ class S6ISettingsBase: S6IBase {
             say("accessibility \(section) > \(name) now \(String(describing: sw.value))")
         } else { say("accessibility switch \(name) not found") }
         shot("settings-\(name)-\(on ? "on" : "off")")
-        p.terminate()
+        if p.state != .notRunning { p.terminate() }
     }
 }
 

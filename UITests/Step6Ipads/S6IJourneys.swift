@@ -22,16 +22,25 @@ class S6IJourneys: S6ISettingsBase {
         let f = searchField
         if !f.exists { say("no search field"); return }
         if app.keyboards.count == 0 { f.tap(); usleep(500_000) }
+        clearField(f)
         f.typeText(text)
         sleep(2)
     }
 
-    func clearSearch() {
-        let c = app.buttons.matching(NSPredicate(format: "label ==[c] 'Clear'")).firstMatch
-        if c.exists && c.isHittable { c.tap(); sleep(1) } else {
-            let f = searchField
-            if let v = f.value as? String, !v.isEmpty { f.tap(); f.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: v.count + 2)) }
-        }
+    func clearSearch() { clearField(searchField) }
+
+    /// Empties a text field: select all with the keyboard, delete, and if text is left, delete it letter by letter.
+    func clearField(_ f: XCUIElement) {
+        guard f.exists else { return }
+        let v0 = (f.value as? String) ?? ""
+        let ph = f.placeholderValue ?? ""
+        if v0.isEmpty || v0 == ph { return }
+        if !f.hasKeyboardFocusS6 { f.tap(); usleep(400_000) }
+        f.typeKey("a", modifierFlags: .command); usleep(200_000)
+        f.typeText(XCUIKeyboardKey.delete.rawValue); usleep(300_000)
+        let v1 = (f.value as? String) ?? ""
+        if !v1.isEmpty && v1 != ph { f.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: v1.count + 2)) }
+        say("search field cleared: '\(v0.prefix(40))' -> '\(((f.value as? String) ?? "").prefix(40))'")
     }
 
     func closeSearch() {
@@ -61,6 +70,8 @@ class S6IJourneys: S6ISettingsBase {
         _ = burst("\(tag)-land", seconds: 2.6, saveAt: [0.05, 0.2, 0.4, 0.7, 1.2, 2.4], keepOdd: 3)
         sleep(1)
         look("\(tag)-landed-4s")
+        sleep(7)
+        look("\(tag)-landed-12s")
         traceTail("\(tag)-landing", lines: 10)
     }
 
@@ -219,4 +230,8 @@ class S6IJourneys: S6ISettingsBase {
               let pics = j["pictures"] as? [[String: Any]] else { return nil }
         return pics.first { ($0["title"] as? String) == title }?["id"] as? String
     }
+}
+
+extension XCUIElement {
+    var hasKeyboardFocusS6: Bool { (value(forKey: "hasKeyboardFocus") as? Bool) ?? false }
 }

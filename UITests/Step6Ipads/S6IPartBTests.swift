@@ -237,11 +237,23 @@ final class S6IPartBTests: S6IJourneys {
         restoreNetwork()
         for t in [5, 20, 40] { sleep(t == 5 ? 5 : (t == 20 ? 15 : 20)); goTab("Home"); look("restored-home-\(t)s") }
         traceTail("net", "app-trace", lines: 24)
+        // Is the network really back? A new launch now.
+        app.terminate(); sleep(2)
+        launch(["-uiTestingForgetPlace"])
+        sleep(6)
+        look("restored-relaunch-home")
+        say("line after relaunch: \(has("No connection. What is kept still opens."))")
     }
 
     // MARK: F20 and C-04: the first launch's Try again, with the switches, and with a real cut that is then restored.
 
     func testF20FirstLaunch() {
+        // Control: the first launch with the site reachable (nothing cut, no switch).
+        launch(["-uiTestingFirstLaunch", "-uiTestingFreshFolder"], waitHome: false)
+        let homeCtl = tab("Home").waitForExistence(timeout: 45)
+        say("control first launch, site reachable: Home within 45 s: \(homeCtl)")
+        look("first-control")
+        app.terminate()
         for sw in ["-uiTestingOffline", "-uiTestingSiteDown"] {
             launch(["-uiTestingFirstLaunch", "-uiTestingFreshFolder", sw], waitHome: false)
             sleep(6)
@@ -280,6 +292,14 @@ final class S6IPartBTests: S6IJourneys {
                 let home = tab("Home").waitForExistence(timeout: 60)
                 say("Home after the network came back and Try again: \(home)")
                 look("first-restored-after")
+                if !home {
+                    // Is it the app or the network? A new first launch now that the site is back.
+                    app.terminate(); sleep(2)
+                    launch(["-uiTestingFirstLaunch", "-uiTestingFreshFolder"], waitHome: false)
+                    let h2 = tab("Home").waitForExistence(timeout: 45)
+                    say("relaunch after the restore: Home within 45 s: \(h2)")
+                    look("first-restored-relaunch")
+                }
             } else { say("no Try again after the cut") }
         } else {
             say("no Try again with the real cut")
