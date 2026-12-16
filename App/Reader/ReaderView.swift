@@ -15,7 +15,8 @@ struct ReaderStack: View {
         NavigationStack(path: Binding(get: { Array(model.readerPath.dropFirst()) },
                                       set: { model.readerPath = Array(model.readerPath.prefix(1)) + $0 })) {
             Group {
-                if let first = model.readerPath.first ?? (TestSwitch.old("S701") ? nil : held) { ReaderView(target: first) }
+                // One view per page: a page that follows another in the same cover starts with nothing of the last one's.
+                if let first = model.readerPath.first ?? (TestSwitch.old("S701") ? nil : held) { ReaderView(target: first).id(first) }
             }
             .navigationDestination(for: ReaderTarget.self) { ReaderView(target: $0) }
         }
