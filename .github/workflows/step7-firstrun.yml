@@ -1,0 +1,144 @@
+# Step 7 tester "firstrun": the owner's first ten minutes, as he would meet them (brief, Part A). Runs only on pushes
+# to step7/test-firstrun. Each repetition erases the simulator, films its screen (simctl recordVideo), runs the ten
+# steps with no launch argument (step 10's second launch alone passes -uiTestingOffline), and cuts the film into frames
+# around every marked transition. Nothing is signed and no secret is used; the pictures go up as a run artifact.
+name: step7-firstrun
+
+on:
+  push:
+    branches: ['step7/test-firstrun']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step7-firstrun
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan (which devices this run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      cap: ${{ steps.p.outputs.cap }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          known = {"iphone17pro": {"device": "iPhone 17 Pro", "family": "iPhone", "tag": "iphone17pro"},
+                   "ipadpro13": {"device": "iPad Pro 13-inch (M5)", "family": "iPad", "tag": "ipadpro13"}}
+          tags = []
+          for line in open(".github/step7-firstrun/plan.txt"):
+              w = line.split()
+              if w and not line.startswith("#") and w[0] in known and w[0] not in tags: tags.append(w[0])
+          print("matrix=" + json.dumps({"include": [known[t] for t in tags]}))
+          print("cap=0")
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  run:
+    name: Step 7 firstrun on ${{ matrix.device }}
+    needs: plan
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s7f
+      CUT: ${{ github.workspace }}/s7f-cut-frames
+      BURST: "0"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        timeout-minutes: 5
+        run: |
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "S7F commit $(git rev-parse --short HEAD)"
+          echo "S7F ffmpeg: $(command -v ffmpeg || echo none)"
+
+      - name: The frame cutter
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          xcrun swiftc -O -swift-version 5 -o "$CUT" .github/step7-firstrun/cut-frames.swift 2>&1 | grep -v "deprecated" | head -30
+          ls -la "$CUT" && echo "S7F cutter built" || echo "S7F cutter NOT built"
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create and choose the simulator
+        id: sim
+        timeout-minutes: 5
+        run: |
+          python3 - "${{ matrix.device }}" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
+          if have: print("present:", name); sys.exit(0)
+          types = [t for t in d["devicetypes"] if t["name"] == name]
+          tid = types[0]["identifier"] if types else ""
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not types or not rts: print("cannot create", name); sys.exit(0)
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          PY
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} "${{ matrix.device }}")"
+          echo "S7F simulator $id"
+          # Erased now, so it boots fresh while the app builds; the first repetition then needs no second erase.
+          xcrun simctl shutdown all > /dev/null 2>&1 || true
+          xcrun simctl erase "$id" && echo "S7F erased before the build"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          mkdir -p "$RESULTS"
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | head -40; exit 1; }
+          tail -2 "$RESULTS/build.log"
+
+      - name: Part A repetitions
+        timeout-minutes: 62
+        continue-on-error: true
+        run: |
+          FIRST=fresh
+          # Everything must end 69 minutes after the job began, so the pictures can still be gathered and uploaded.
+          DEADLINE=$((JOB_T0 + 74 * 60 - 300))
+          grep -E "^${{ matrix.tag }} " .github/step7-firstrun/plan.txt | while read -r dev rep photos capt capw; do
+            left=$((DEADLINE - $(date +%s)))
+            if [ "$left" -lt 1300 ]; then echo "S7R $dev $rep skipped: $left s left"; continue; fi
+            bash .github/step7-firstrun/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$photos" "$capt" "$capw" 1980 "$FIRST" "$DEADLINE" < /dev/null
+            FIRST=erase
+          done
+
+      - name: Gather the pictures
+        if: always()
+        timeout-minutes: 8
+        run: bash .github/step7-firstrun/gather.sh "${{ matrix.tag }}" "$GITHUB_WORKSPACE/s7f-pictures/${{ matrix.tag }}"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: s7f-pictures-${{ matrix.tag }}
+          path: s7f-pictures
+          retention-days: 10
+          if-no-files-found: warn
