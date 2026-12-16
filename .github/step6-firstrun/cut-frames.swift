@@ -39,11 +39,17 @@ for line in marksText.split(separator: "\n") {
 print("S6V marks \(marks.count) start \(startEpoch)")
 
 let asset = AVURLAsset(url: videoURL)
-guard let vt = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("S6V no video track"); exit(1) }
-let out = AVAssetReaderTrackOutput(track: vt, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
-out.alwaysCopiesSampleData = false
-reader.add(out)
-guard reader.startReading() else { print("S6V reader failed \(String(describing: reader.error))"); exit(1) }
+guard let vt = asset.tracks(withMediaType: .video).first else { print("S6V no video track"); exit(1) }
+// A reader from a time on: when a reader fails partway (seen on long films), a new one goes on just past the failure.
+func makeReader(_ from: Double) -> (AVAssetReader, AVAssetReaderTrackOutput)? {
+    guard let r = try? AVAssetReader(asset: asset) else { return nil }
+    if from > 0 { r.timeRange = CMTimeRange(start: CMTime(seconds: from, preferredTimescale: 600), end: .positiveInfinity) }
+    let o = AVAssetReaderTrackOutput(track: vt, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+    o.alwaysCopiesSampleData = false
+    r.add(o)
+    guard r.startReading() else { print("S6V reader failed at \(from): \(String(describing: r.error))"); return nil }
+    return (r, o)
+}
 
 // A grid of luma samples over the middle of the screen (10 % to 90 % down, 4 % to 96 % across).
 let gw = 48, gh = 96
@@ -123,7 +129,13 @@ var decoded = 0
 
 func step(_ k: Int) -> Double { let rel = states[k].next - marks[k].markAt; return rel < 2.5 ? 0.25 : 0.5 }
 
-while let sb = out.copyNextSampleBuffer() {
+var from = 0.0, restarts = 0, lastStatus = -1
+readLoop: while true {
+  guard let ro = makeReader(from) else {
+    restarts += 1; if restarts > 30 { break readLoop }; from += 2; continue readLoop
+  }
+  let reader = ro.0, out = ro.1
+  while let sb = out.copyNextSampleBuffer() {
     let pts = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sb))
     guard let pb = CMSampleBufferGetImageBuffer(sb) else { continue }
     decoded += 1
@@ -175,6 +187,13 @@ while let sb = out.copyNextSampleBuffer() {
         }
     }
     prevBuf = pb; prevPTS = pts; prevGrid = g
+  }
+  lastStatus = reader.status.rawValue
+  if reader.status == .completed { break readLoop }
+  print(String(format: "S6V reader stopped at %.2f s, status %ld: %@", prevPTS, lastStatus, String(describing: reader.error)))
+  restarts += 1
+  if restarts > 30 { break readLoop }
+  from = max(prevPTS, from) + 0.5
 }
 // Windows that run past the video's last frame: the last frame stands for the rest.
 for k in marks.indices {
@@ -187,4 +206,4 @@ for k in marks.indices {
     print(String(format: "S6V win %@ at=%.2f frames=%ld saved=%ld+%ld dark=%ld blank=%.0fms runs=[%@] lastchange=+%.2fs big=%ld",
                  m.label, m.markAt, s.frames, s.saved, s.burstSaved, s.darkFrames, s.blankTotalMs, s.blankRuns.joined(separator: " "), s.lastChange, s.bigChanges))
 }
-print("S6V decoded \(decoded) frames, saved \(totalSaved) pictures, reader status \(reader.status.rawValue)")
+print("S6V decoded \(decoded) frames, saved \(totalSaved) pictures, reader status \(lastStatus), restarts \(restarts)")
