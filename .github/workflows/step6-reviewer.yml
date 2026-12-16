@@ -29,7 +29,11 @@ jobs:
           - device: "iPhone 17 Pro"
             family: iPhone
             folder: iphone17pro
-          # The iPad Pro 13-inch (M5) follows in the next run (the gate had room for one job).
+            phases: phases-iphone.txt
+          - device: "iPad Pro 13-inch (M5)"
+            family: iPad
+            folder: ipadpro13
+            phases: phases-ipad.txt
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6r
@@ -140,7 +144,7 @@ jobs:
             if [ "$n" -gt 0 ]; then grep -r -l -F -- "$w" "$APP/Pages" "$APP/Starter" "$APP/Contract" | head -6 | sed "s|$APP/||;s/^/S6R bundle-file '$w': /"; fi
           done
 
-      - name: Phases (online, then the site cut, per .github/step6-reviewer/phases.txt)
+      - name: Phases (online, then the site cut, per the device's phases file)
         timeout-minutes: 60
         continue-on-error: true
         run: |
@@ -148,7 +152,7 @@ jobs:
           # pictures are always published within the job's 75 minutes.
           DEADLINE=$(( ${{ steps.clock.outputs.start }} + 64 * 60 ))
           bash .github/step6-reviewer/run-phases.sh "${{ steps.sim.outputs.id }}" "${{ steps.build.outputs.scheme }}" \
-            "${{ steps.build.outputs.config }}" .github/step6-reviewer/phases.txt "$DEADLINE"
+            "${{ steps.build.outputs.config }}" .github/step6-reviewer/${{ matrix.phases }} "$DEADLINE"
 
       - name: Restore the network
         if: always()

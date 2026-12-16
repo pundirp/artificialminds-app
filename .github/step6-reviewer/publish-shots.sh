@@ -27,7 +27,7 @@ for i in 1 2 3 4 5; do
   if git fetch -q --depth 1 origin "refs/heads/$BR" 2>/dev/null; then
     git reset -q FETCH_HEAD
   fi
-  git add -A "$RUNF"; git commit -q -m "Shots $RUNF $DEV" || true
+  git add -A "$RUNF/$DEV"; git commit -q -m "Shots $RUNF $DEV" || true
   if git push -q origin "HEAD:refs/heads/$BR"; then echo "S6SHOTS pushed $BR $RUNF/$DEV"; exit 0; fi
   echo "S6SHOTS push failed, try $i"; sleep 20
 done

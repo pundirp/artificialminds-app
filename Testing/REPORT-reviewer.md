@@ -19,6 +19,7 @@ Status: in progress
 | Run | Commit tested | Run id | What |
 |---|---|---|---|
 | 1 | c0b409c (main a7b615f + smoke files) | 49721760917 | Smoke: Release build, 3 pictures, tree census, test switches |
+| 2 | 3453032 (main a7b615f + harness) | 49737644868 | iPhone 17 Pro: Release checks, notes online, Keep, the site cut (after Keep and from a fresh install). Springboard and Reduce Motion phases ran out of time; four notes steps lost to harness faults (stale elements, a swipe that closed the viewer with the share sheet) |
 
 Run 1 facts: the Release build for the simulator built (14 minutes) and ran; first launch to Home's first band 26.5 s
 including the runner's install; the pictures arrived on the shots branch and open. The binary scan and a launch with

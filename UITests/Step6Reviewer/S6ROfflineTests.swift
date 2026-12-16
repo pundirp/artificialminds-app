@@ -55,8 +55,8 @@ final class S6ROfflineKeptTests: S6RNav {
             }
         }
         if openFromLatest("Artificial Minds and the Law") { waitReader("o4 law"); pause(2); shot("o4-essay"); readerBack("o4") }
-        let n = search("thermostat"); shot("o4-search")
-        if n > 0 { app.buttons.matching(identifier: "search-row").firstMatch.tap(); waitReader("o4 search result"); pause(2); shot("o4-search-landing"); readerBack("o4") }
+        let n = search("law"); shot("o4-search")
+        if n > 0 { app.buttons.matching(identifier: "search-row").firstMatch.tap(); waitPage("o4 search result"); pause(2); shot("o4-search-landing"); leave("o4") }
         closeSearch()
         if openSettings() { shot("o4-settings-offline"); screenTexts("o4-settings"); closeSettings() }
     }
@@ -92,7 +92,7 @@ final class S6ROfflineFirstTests: S6RNav {
             if r.exists { r.tap(); pause(6); shot("o0-experiment"); _ = tapIfThere(button("Close"), "o0 experiment close") }
         }
         let n = search("law"); shot("o0-search-law")
-        if n > 0 { app.buttons.matching(identifier: "search-row").firstMatch.tap(); waitReader("o0 search result"); pause(2); shot("o0-search-landing"); readerBack("o0") }
+        if n > 0 { app.buttons.matching(identifier: "search-row").firstMatch.tap(); waitPage("o0 search result"); pause(2); shot("o0-search-landing"); leave("o0") }
         closeSearch()
         if openSettings() {
             shot("o0-settings"); screenTexts("o0-settings")

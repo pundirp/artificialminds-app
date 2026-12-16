@@ -1,0 +1,6 @@
+# Step 6 reviewer, iPhone 17 Pro, run 3: the steps that the harness lost in run 2, and the phases that had no time.
+q2-notes-again|yes|on|-|S6RNotesTests/test1_HomeBandThenRead S6RNotesTests/test2_GalleryViewer S6RNotesTests/test3_Search S6RNotesTests/test7_Reader
+p6-springboard|no|on|-|S6RSpringboardTests
+p7-reduce-motion|no|on|reducemotion|S6RMotionTests
+p3-keep|no|on|-|S6RKeepTests
+p4-offline-kept|no|off|-|S6ROfflineKeptTests

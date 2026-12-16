@@ -44,6 +44,48 @@ class S6RNav: S6RBase {
         else { say("\(name): no Back button") }
     }
 
+    /// Leaves what a search row or a link opened: the reader by Back, an experiment by Close.
+    func leave(_ name: String) {
+        if button("Back").exists { readerBack(name); return }
+        let c = button("Close")
+        if c.exists && c.isHittable && !app.buttons["intro-close"].firstMatch.exists { c.tap(); pause(1.5); say("\(name): Close") }
+        else { say("\(name): nothing to leave") }
+    }
+
+    /// Waits for a reader or an experiment after a tap; says which. Seconds, or -1.
+    @discardableResult
+    func waitPage(_ name: String, timeout: Double = 25) -> Double {
+        let t0 = Date()
+        while Date().timeIntervalSince(t0) < timeout {
+            if webView.exists && webView.staticTexts.count > 3 && (button("Back").exists || button("Close").exists) {
+                let s = Date().timeIntervalSince(t0)
+                say("\(name): \(button("Back").exists ? "reader" : "experiment") with text after \(String(format: "%.1f", s)) s")
+                return s
+            }
+            pause(0.5)
+        }
+        say("\(name): NO PAGE after \(timeout) s")
+        return -1
+    }
+
+    /// The frame of an element by identifier from one snapshot (no stale element), or nil.
+    func frameOf(id: String) -> CGRect? { nodes().first { $0.id == id }?.frame }
+
+    func tapPoint(_ p: CGPoint) {
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).tap()
+    }
+
+    /// Closes a share sheet by a tap outside it (a downward swipe also closed the viewer under it in run 2).
+    func dismissShare() {
+        let sheet = app.otherElements["ActivityListView"].firstMatch
+        if sheet.exists {
+            let top = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.08))
+            top.tap(); pause(2)
+            if sheet.exists { let c = app.buttons.matching(NSPredicate(format: "label == 'Close' OR label == 'Cancel'")).firstMatch; if c.exists { c.tap(); pause(1.5) } }
+            say("share sheet closed: \(!sheet.exists)")
+        }
+    }
+
     func openSettings() -> Bool {
         guard tapIfThere(button("Settings"), "Settings button") else { return false }
         return app.buttons["Done"].firstMatch.waitForExistence(timeout: 8)
@@ -80,6 +122,7 @@ class S6RNav: S6RBase {
     /// Opens a row of Latest whose title holds `title`.
     func openFromLatest(_ title: String) -> Bool {
         guard tab("Latest") else { return false }
+        swipeDown(4)
         let p = NSPredicate(format: "label CONTAINS[c] %@", title)
         for _ in 0..<8 {
             let b = app.buttons.matching(p).firstMatch

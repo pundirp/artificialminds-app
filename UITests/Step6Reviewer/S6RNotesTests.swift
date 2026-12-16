@@ -10,13 +10,15 @@ final class S6RNotesTests: S6RNav {
         launchClean()
         closeIntro()
         shot("n1-home")
-        let b = band(3)
-        for _ in 0..<6 where !(b.exists && b.isHittable) { swipeUp(1) }
-        guard b.exists else { say("n1: band-3 NOT FOUND"); return }
-        let before = b.frame
-        b.tap(); pause(2)
-        say("n1: band-3 tapped, frame before \(before) after \(b.frame)")
+        // The band is found and tapped through one snapshot of the tree (the list rebuilds while it scrolls).
+        var f = frameOf(id: "band-3")
+        let h = app.windows.firstMatch.frame.height
+        for _ in 0..<6 where f == nil || f!.minY < 120 || f!.minY > h - 200 { if let g = f, g.minY < 120 { swipeDown(1) } else { swipeUp(1) }; f = frameOf(id: "band-3") }
+        guard let bf = f else { say("n1: band-3 NOT FOUND"); return }
+        tapPoint(CGPoint(x: bf.midX, y: bf.minY + min(30, bf.height / 2))); pause(2.5)
+        say("n1: band-3 tapped at frame \(bf); after: \(frameOf(id: "band-3").map { "\($0)" } ?? "none")")
         shot("n1-band-3-open")
+        let b = band(3)
         let read = app.buttons["Read"].firstMatch
         say("n1: Read button exists \(read.exists) hittable \(read.isHittable)")
         let m = motion(of: b, "n1 open band-3")
@@ -65,9 +67,8 @@ final class S6RNotesTests: S6RNav {
                 let up = sheet.waitForExistence(timeout: 15)
                 say("n2: share sheet \(i) in the tree \(up) after \(String(format: "%.1f", Date().timeIntervalSince(t0))) s")
                 pause(1.5); shot("n2-share-sheet-\(i)")
-                let close = app.buttons.matching(NSPredicate(format: "label == 'Close' OR label == 'Cancel'")).firstMatch
-                if close.exists && close.isHittable { close.tap() } else { swipeDown(1) }
-                pause(2)
+                dismissShare()
+                say("n2: after closing the share sheet: viewer still open \(app.buttons["viewer-close"].exists)")
             }
         }
         shot("n2-after-share")
@@ -115,16 +116,18 @@ final class S6RNotesTests: S6RNav {
         screenTexts("n3-thermostat", limit: 20)
         if n1 > 0 {
             app.buttons.matching(identifier: "search-row").firstMatch.tap()
-            waitReader("n3 thermostat result"); pause(2); shot("n3-thermostat-landing")
-            readerBack("n3")
+            waitPage("n3 thermostat result"); pause(2); shot("n3-thermostat-landing")
+            let line = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'thermostat'")).firstMatch
+            say("n3: a line with 'thermostat' on screen at the landing: \(line.exists && line.frame.minY > 60 && line.frame.maxY < app.windows.firstMatch.frame.maxY) \(line.exists ? "\(line.frame)" : "none")")
+            leave("n3")
         }
         let n2 = search("law")
         shot("n3-law")
         screenTexts("n3-law", limit: 20)
         if n2 > 0 {
             app.buttons.matching(identifier: "search-row").firstMatch.tap()
-            waitReader("n3 law result"); pause(2); shot("n3-law-landing")
-            readerBack("n3")
+            waitPage("n3 law result"); pause(2); shot("n3-law-landing")
+            leave("n3")
         }
         closeSearch()
         shot("n3-after")
@@ -139,8 +142,11 @@ final class S6RNotesTests: S6RNav {
         waitReader("n7 law"); pause(2); shot("n7-law-open")
         if tapIfThere(button("Contents"), "n7 Contents") {
             pause(1.5); shot("n7-contents")
-            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Four states'")).firstMatch
-            if row.exists { row.tap(); pause(2.5); shot("n7-after-chapter-jump") } else { say("n7: no 'Four states' row"); swipeDown(1) }
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Outside the United States'")).firstMatch
+            if row.exists { row.tap(); pause(2.5); shot("n7-after-chapter-jump")
+                let head = webView.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Outside the United States'")).firstMatch
+                say("n7: after the jump the heading is at \(head.exists ? "\(head.frame)" : "none")")
+            } else { say("n7: no 'Outside the United States' row"); swipeDown(1) }
         }
         let back = button("Back")
         say("n7: bars before scroll: Back exists \(back.exists) hittable \(back.isHittable)")
@@ -157,15 +163,24 @@ final class S6RNotesTests: S6RNav {
             if tapIfThere(app.buttons["More"].firstMatch, "n7 More again"), app.buttons["Smaller"].exists { app.buttons["Smaller"].tap(); pause(1.2) }
         }
         // A selected passage: press on a paragraph and look at the menu.
-        let para = webView.staticTexts.allElementsBoundByIndex.first { $0.frame.height > 40 && $0.frame.minY > 200 && $0.isHittable }
-        if let p = para {
-            p.press(forDuration: 1.4); pause(1.2); shot("n7-selection-menu")
-            let items = app.menuItems.allElementsBoundByIndex.map { $0.label } + app.buttons.allElementsBoundByIndex.filter { $0.frame.minY > 100 && ["Copy", "Share", "Share…", "Look Up", "Translate", "Select All", "Share Link", "Copy Link"].contains($0.label) }.map { $0.label }
-            say("n7: selection menu items \(items)")
-            let share = app.menuItems.matching(NSPredicate(format: "label BEGINSWITH 'Share'")).firstMatch
-            if share.exists { share.tap(); pause(4); shot("n7-selection-share"); let c = app.buttons.matching(NSPredicate(format: "label == 'Close' OR label == 'Cancel'")).firstMatch; if c.exists { c.tap() } else { swipeDown(1) }; pause(1.5) }
-            else { app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap(); pause(0.8) }
-        } else { say("n7: no paragraph for a selection") }
+        // A selected passage: a long press on a word of the text, then the menu the system shows.
+        let w = app.windows.firstMatch
+        w.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5)).press(forDuration: 1.2); pause(1.5)
+        shot("n7-selection-menu")
+        let items = app.menuItems.allElementsBoundByIndex.map { $0.label }
+        say("n7: selection menu items \(items)")
+        let share = app.menuItems.matching(NSPredicate(format: "label BEGINSWITH 'Share'")).firstMatch
+        if share.exists {
+            share.tap(); pause(4); shot("n7-selection-share"); screenTexts("n7-selection-share", limit: 20)
+            dismissShare()
+        } else {
+            let more = app.menuItems.matching(NSPredicate(format: "label CONTAINS[c] 'more' OR identifier CONTAINS[c] 'forward'")).firstMatch
+            if more.exists { more.tap(); pause(1.2); shot("n7-selection-menu-more"); say("n7: more menu items \(app.menuItems.allElementsBoundByIndex.map { $0.label })")
+                let s2 = app.menuItems.matching(NSPredicate(format: "label BEGINSWITH 'Share'")).firstMatch
+                if s2.exists { s2.tap(); pause(4); shot("n7-selection-share"); screenTexts("n7-selection-share", limit: 20); dismissShare() }
+            }
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)).tap(); pause(0.8)
+        }
         // An outside link: the essay's first one, "KSL reported" (www.ksl.com), opens in Safari; then back to the app.
         if tapIfThere(button("Contents"), "n7 Contents (top)") {
             let first = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'What a legal person'")).firstMatch
