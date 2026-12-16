@@ -37,7 +37,11 @@ jobs:
         working-directory: .github/step6-webkit
         run: |
           npm install --no-save --no-audit --no-fund playwright@${PW_VERSION}
-          npx playwright install --with-deps webkit
+          # run 2: one job failed when apt could not read a third-party source (HTTP 403): that source is dropped and the
+          # install tried three times
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list* || true
+          for i in 1 2 3; do npx playwright install --with-deps webkit && break; echo "S6W install failed, try $i"; sleep 20; done
+          npx playwright install webkit
       - name: Keep the live site and the counter off the network
         run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
       - name: Sweep
@@ -67,7 +71,11 @@ jobs:
         working-directory: .github/step6-webkit
         run: |
           npm install --no-save --no-audit --no-fund playwright@${PW_VERSION}
-          npx playwright install --with-deps webkit
+          # run 2: one job failed when apt could not read a third-party source (HTTP 403): that source is dropped and the
+          # install tried three times
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list* || true
+          for i in 1 2 3; do npx playwright install --with-deps webkit && break; echo "S6W install failed, try $i"; sleep 20; done
+          npx playwright install webkit
       - name: Keep the live site and the counter off the network
         run: echo "127.0.0.1 artificial-minds.org www.artificial-minds.org gc.zgo.at artificialminds.goatcounter.com" | sudo tee -a /etc/hosts
       - name: Run ${{ matrix.part }}
