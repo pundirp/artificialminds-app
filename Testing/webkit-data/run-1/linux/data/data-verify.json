@@ -1,0 +1,6550 @@
+{
+ "f01": [
+  {
+   "dev": "p320",
+   "text": "xs",
+   "h1": {
+    "t": 97,
+    "b": 169,
+    "l": 14,
+    "r": 306,
+    "w": 292
+   },
+   "frame": {
+    "t": 88,
+    "b": 317,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "img": {
+    "t": 88,
+    "b": 317,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "shot": {
+    "t": 88,
+    "b": 317,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "line": {
+    "t": 325,
+    "b": 356,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 400,
+    "cw": 400,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p320",
+   "text": "d",
+   "h1": {
+    "t": 91,
+    "b": 223,
+    "l": 17,
+    "r": 303,
+    "w": 286
+   },
+   "frame": {
+    "t": 91,
+    "b": 366,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "img": {
+    "t": 137,
+    "b": 366,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "shot": {
+    "t": 137,
+    "b": 366,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "line": {
+    "t": 376,
+    "b": 413,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 400,
+    "cw": 400,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p320",
+   "text": "xxxl",
+   "h1": {
+    "t": 97,
+    "b": 334,
+    "l": 23,
+    "r": 297,
+    "w": 274
+   },
+   "frame": {
+    "t": 97,
+    "b": 520,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "img": {
+    "t": 291,
+    "b": 520,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "shot": {
+    "t": 291,
+    "b": 520,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "line": {
+    "t": 533,
+    "b": 609,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 400,
+    "cw": 400,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p375",
+   "text": "xs",
+   "h1": {
+    "t": 107,
+    "b": 179,
+    "l": 14,
+    "r": 361,
+    "w": 347
+   },
+   "frame": {
+    "t": 88,
+    "b": 356,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "img": {
+    "t": 88,
+    "b": 356,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "shot": {
+    "t": 88,
+    "b": 356,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "line": {
+    "t": 364,
+    "b": 379,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 469,
+    "cw": 469,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p375",
+   "text": "d",
+   "h1": {
+    "t": 100,
+    "b": 187,
+    "l": 17,
+    "r": 358,
+    "w": 341
+   },
+   "frame": {
+    "t": 91,
+    "b": 359,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "img": {
+    "t": 91,
+    "b": 359,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "shot": {
+    "t": 91,
+    "b": 359,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "line": {
+    "t": 369,
+    "b": 406,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 469,
+    "cw": 469,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p375",
+   "text": "xxxl",
+   "h1": {
+    "t": 97,
+    "b": 334,
+    "l": 23,
+    "r": 352,
+    "w": 329
+   },
+   "frame": {
+    "t": 97,
+    "b": 507,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "img": {
+    "t": 239,
+    "b": 507,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "shot": {
+    "t": 239,
+    "b": 507,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "line": {
+    "t": 520,
+    "b": 571,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 469,
+    "cw": 469,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p390",
+   "text": "xs",
+   "h1": {
+    "t": 137,
+    "b": 209,
+    "l": 14,
+    "r": 376,
+    "w": 362
+   },
+   "frame": {
+    "t": 115,
+    "b": 394,
+    "l": 0,
+    "r": 390,
+    "w": 390
+   },
+   "img": {
+    "t": 115,
+    "b": 394,
+    "l": -49,
+    "r": 439,
+    "w": 487
+   },
+   "shot": {
+    "t": 115,
+    "b": 394,
+    "l": -49,
+    "r": 439,
+    "w": 487
+   },
+   "line": {
+    "t": 402,
+    "b": 417,
+    "l": 0,
+    "r": 390,
+    "w": 390
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 487,
+    "cw": 487,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p390",
+   "text": "d",
+   "h1": {
+    "t": 129,
+    "b": 217,
+    "l": 17,
+    "r": 373,
+    "w": 356
+   },
+   "frame": {
+    "t": 118,
+    "b": 397,
+    "l": 0,
+    "r": 390,
+    "w": 390
+   },
+   "img": {
+    "t": 118,
+    "b": 397,
+    "l": -49,
+    "r": 439,
+    "w": 487
+   },
+   "shot": {
+    "t": 118,
+    "b": 397,
+    "l": -49,
+    "r": 439,
+    "w": 487
+   },
+   "line": {
+    "t": 406,
+    "b": 444,
+    "l": 0,
+    "r": 390,
+    "w": 390
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 487,
+    "cw": 487,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p390",
+   "text": "xxxl",
+   "h1": {
+    "t": 124,
+    "b": 302,
+    "l": 23,
+    "r": 367,
+    "w": 344
+   },
+   "frame": {
+    "t": 124,
+    "b": 480,
+    "l": 0,
+    "r": 390,
+    "w": 390
+   },
+   "img": {
+    "t": 202,
+    "b": 480,
+    "l": -49,
+    "r": 439,
+    "w": 487
+   },
+   "shot": {
+    "t": 202,
+    "b": 480,
+    "l": -49,
+    "r": 439,
+    "w": 487
+   },
+   "line": {
+    "t": 493,
+    "b": 544,
+    "l": 0,
+    "r": 390,
+    "w": 390
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 487,
+    "cw": 487,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p393",
+   "text": "xs",
+   "h1": {
+    "t": 149,
+    "b": 221,
+    "l": 14,
+    "r": 379,
+    "w": 365
+   },
+   "frame": {
+    "t": 127,
+    "b": 408,
+    "l": 0,
+    "r": 393,
+    "w": 393
+   },
+   "img": {
+    "t": 127,
+    "b": 408,
+    "l": -49,
+    "r": 442,
+    "w": 491
+   },
+   "shot": {
+    "t": 127,
+    "b": 408,
+    "l": -49,
+    "r": 442,
+    "w": 491
+   },
+   "line": {
+    "t": 416,
+    "b": 431,
+    "l": 0,
+    "r": 393,
+    "w": 393
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 491,
+    "cw": 491,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p393",
+   "text": "d",
+   "h1": {
+    "t": 142,
+    "b": 230,
+    "l": 17,
+    "r": 376,
+    "w": 359
+   },
+   "frame": {
+    "t": 130,
+    "b": 411,
+    "l": 0,
+    "r": 393,
+    "w": 393
+   },
+   "img": {
+    "t": 130,
+    "b": 411,
+    "l": -49,
+    "r": 442,
+    "w": 491
+   },
+   "shot": {
+    "t": 130,
+    "b": 411,
+    "l": -49,
+    "r": 442,
+    "w": 491
+   },
+   "line": {
+    "t": 420,
+    "b": 458,
+    "l": 0,
+    "r": 393,
+    "w": 393
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 491,
+    "cw": 491,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p393",
+   "text": "xxxl",
+   "h1": {
+    "t": 136,
+    "b": 314,
+    "l": 23,
+    "r": 370,
+    "w": 347
+   },
+   "frame": {
+    "t": 136,
+    "b": 493,
+    "l": 0,
+    "r": 393,
+    "w": 393
+   },
+   "img": {
+    "t": 213,
+    "b": 493,
+    "l": -49,
+    "r": 442,
+    "w": 491
+   },
+   "shot": {
+    "t": 213,
+    "b": 493,
+    "l": -49,
+    "r": 442,
+    "w": 491
+   },
+   "line": {
+    "t": 506,
+    "b": 557,
+    "l": 0,
+    "r": 393,
+    "w": 393
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 491,
+    "cw": 491,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p402",
+   "text": "xs",
+   "h1": {
+    "t": 154,
+    "b": 226,
+    "l": 14,
+    "r": 388,
+    "w": 374
+   },
+   "frame": {
+    "t": 130,
+    "b": 417,
+    "l": 0,
+    "r": 402,
+    "w": 402
+   },
+   "img": {
+    "t": 130,
+    "b": 417,
+    "l": -50,
+    "r": 452,
+    "w": 502
+   },
+   "shot": {
+    "t": 130,
+    "b": 417,
+    "l": -50,
+    "r": 452,
+    "w": 502
+   },
+   "line": {
+    "t": 425,
+    "b": 441,
+    "l": 0,
+    "r": 402,
+    "w": 402
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 502,
+    "cw": 502,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p402",
+   "text": "d",
+   "h1": {
+    "t": 146,
+    "b": 234,
+    "l": 17,
+    "r": 385,
+    "w": 368
+   },
+   "frame": {
+    "t": 133,
+    "b": 420,
+    "l": 0,
+    "r": 402,
+    "w": 402
+   },
+   "img": {
+    "t": 133,
+    "b": 420,
+    "l": -50,
+    "r": 452,
+    "w": 502
+   },
+   "shot": {
+    "t": 133,
+    "b": 420,
+    "l": -50,
+    "r": 452,
+    "w": 502
+   },
+   "line": {
+    "t": 430,
+    "b": 468,
+    "l": 0,
+    "r": 402,
+    "w": 402
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 502,
+    "cw": 502,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p402",
+   "text": "xxxl",
+   "h1": {
+    "t": 139,
+    "b": 317,
+    "l": 23,
+    "r": 379,
+    "w": 356
+   },
+   "frame": {
+    "t": 139,
+    "b": 499,
+    "l": 0,
+    "r": 402,
+    "w": 402
+   },
+   "img": {
+    "t": 212,
+    "b": 499,
+    "l": -50,
+    "r": 452,
+    "w": 502
+   },
+   "shot": {
+    "t": 212,
+    "b": 499,
+    "l": -50,
+    "r": 452,
+    "w": 502
+   },
+   "line": {
+    "t": 513,
+    "b": 563,
+    "l": 0,
+    "r": 402,
+    "w": 402
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 502,
+    "cw": 502,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p430",
+   "text": "xs",
+   "h1": {
+    "t": 156,
+    "b": 228,
+    "l": 14,
+    "r": 416,
+    "w": 402
+   },
+   "frame": {
+    "t": 127,
+    "b": 434,
+    "l": 0,
+    "r": 430,
+    "w": 430
+   },
+   "img": {
+    "t": 127,
+    "b": 434,
+    "l": -54,
+    "r": 484,
+    "w": 537
+   },
+   "shot": {
+    "t": 127,
+    "b": 434,
+    "l": -54,
+    "r": 484,
+    "w": 537
+   },
+   "line": {
+    "t": 442,
+    "b": 458,
+    "l": 0,
+    "r": 430,
+    "w": 430
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 537,
+    "cw": 537,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p430",
+   "text": "d",
+   "h1": {
+    "t": 148,
+    "b": 236,
+    "l": 17,
+    "r": 413,
+    "w": 396
+   },
+   "frame": {
+    "t": 130,
+    "b": 437,
+    "l": 0,
+    "r": 430,
+    "w": 430
+   },
+   "img": {
+    "t": 130,
+    "b": 437,
+    "l": -54,
+    "r": 484,
+    "w": 537
+   },
+   "shot": {
+    "t": 130,
+    "b": 437,
+    "l": -54,
+    "r": 484,
+    "w": 537
+   },
+   "line": {
+    "t": 447,
+    "b": 485,
+    "l": 0,
+    "r": 430,
+    "w": 430
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 537,
+    "cw": 537,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p430",
+   "text": "xxxl",
+   "h1": {
+    "t": 136,
+    "b": 314,
+    "l": 23,
+    "r": 407,
+    "w": 384
+   },
+   "frame": {
+    "t": 136,
+    "b": 506,
+    "l": 0,
+    "r": 430,
+    "w": 430
+   },
+   "img": {
+    "t": 199,
+    "b": 506,
+    "l": -54,
+    "r": 484,
+    "w": 537
+   },
+   "shot": {
+    "t": 199,
+    "b": 506,
+    "l": -54,
+    "r": 484,
+    "w": 537
+   },
+   "line": {
+    "t": 520,
+    "b": 570,
+    "l": 0,
+    "r": 430,
+    "w": 430
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 537,
+    "cw": 537,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p440",
+   "text": "xs",
+   "h1": {
+    "t": 160,
+    "b": 234,
+    "l": 14,
+    "r": 426,
+    "w": 411
+   },
+   "frame": {
+    "t": 130,
+    "b": 445,
+    "l": 0,
+    "r": 440,
+    "w": 440
+   },
+   "img": {
+    "t": 130,
+    "b": 445,
+    "l": -55,
+    "r": 495,
+    "w": 550
+   },
+   "shot": {
+    "t": 130,
+    "b": 445,
+    "l": -55,
+    "r": 495,
+    "w": 550
+   },
+   "line": {
+    "t": 453,
+    "b": 469,
+    "l": 0,
+    "r": 440,
+    "w": 440
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 550,
+    "cw": 550,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p440",
+   "text": "d",
+   "h1": {
+    "t": 152,
+    "b": 242,
+    "l": 18,
+    "r": 422,
+    "w": 405
+   },
+   "frame": {
+    "t": 134,
+    "b": 448,
+    "l": 0,
+    "r": 440,
+    "w": 440
+   },
+   "img": {
+    "t": 134,
+    "b": 448,
+    "l": -55,
+    "r": 495,
+    "w": 550
+   },
+   "shot": {
+    "t": 134,
+    "b": 448,
+    "l": -55,
+    "r": 495,
+    "w": 550
+   },
+   "line": {
+    "t": 458,
+    "b": 497,
+    "l": 0,
+    "r": 440,
+    "w": 440
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 550,
+    "cw": 550,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "p440",
+   "text": "xxxl",
+   "h1": {
+    "t": 140,
+    "b": 323,
+    "l": 24,
+    "r": 416,
+    "w": 393
+   },
+   "frame": {
+    "t": 140,
+    "b": 520,
+    "l": 0,
+    "r": 440,
+    "w": 440
+   },
+   "img": {
+    "t": 206,
+    "b": 520,
+    "l": -55,
+    "r": 495,
+    "w": 550
+   },
+   "shot": {
+    "t": 206,
+    "b": 520,
+    "l": -55,
+    "r": 495,
+    "w": 550
+   },
+   "line": {
+    "t": 534,
+    "b": 586,
+    "l": 0,
+    "r": 440,
+    "w": 440
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 550,
+    "cw": 550,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l568",
+   "text": "xs",
+   "h1": {
+    "t": 65,
+    "b": 139,
+    "l": 37,
+    "r": 426,
+    "w": 389
+   },
+   "frame": {
+    "t": 58,
+    "b": 357,
+    "l": 23,
+    "r": 441,
+    "w": 418
+   },
+   "img": {
+    "t": 58,
+    "b": 357,
+    "l": -29,
+    "r": 493,
+    "w": 522
+   },
+   "shot": {
+    "t": 58,
+    "b": 357,
+    "l": -29,
+    "r": 493,
+    "w": 522
+   },
+   "line": {
+    "t": 365,
+    "b": 381,
+    "l": 23,
+    "r": 545,
+    "w": 522
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 522,
+    "cw": 522,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l568",
+   "text": "d",
+   "h1": {
+    "t": 62,
+    "b": 153,
+    "l": 18,
+    "r": 437,
+    "w": 419
+   },
+   "frame": {
+    "t": 62,
+    "b": 386,
+    "l": 0,
+    "r": 454,
+    "w": 454
+   },
+   "img": {
+    "t": 62,
+    "b": 386,
+    "l": -57,
+    "r": 511,
+    "w": 568
+   },
+   "shot": {
+    "t": 62,
+    "b": 386,
+    "l": -57,
+    "r": 511,
+    "w": 568
+   },
+   "line": {
+    "t": 396,
+    "b": 415,
+    "l": 0,
+    "r": 568,
+    "w": 568
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 568,
+    "cw": 568,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l568",
+   "text": "xxxl",
+   "h1": {
+    "t": 68,
+    "b": 251,
+    "l": 24,
+    "r": 431,
+    "w": 407
+   },
+   "frame": {
+    "t": 68,
+    "b": 494,
+    "l": 0,
+    "r": 454,
+    "w": 454
+   },
+   "img": {
+    "t": 169,
+    "b": 494,
+    "l": -57,
+    "r": 511,
+    "w": 568
+   },
+   "shot": {
+    "t": 169,
+    "b": 494,
+    "l": -57,
+    "r": 511,
+    "w": 568
+   },
+   "line": {
+    "t": 507,
+    "b": 560,
+    "l": 0,
+    "r": 568,
+    "w": 568
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 568,
+    "cw": 568,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l667",
+   "text": "xs",
+   "h1": {
+    "t": 58,
+    "b": 133,
+    "l": 103,
+    "r": 564,
+    "w": 461
+   },
+   "frame": {
+    "t": 58,
+    "b": 297,
+    "l": 89,
+    "r": 579,
+    "w": 490
+   },
+   "img": {
+    "t": 17,
+    "b": 297,
+    "l": 89,
+    "r": 579,
+    "w": 490
+   },
+   "shot": {
+    "t": 17,
+    "b": 297,
+    "l": 89,
+    "r": 579,
+    "w": 490
+   },
+   "line": {
+    "t": 306,
+    "b": 322,
+    "l": 89,
+    "r": 579,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l667",
+   "text": "d",
+   "h1": {
+    "t": 62,
+    "b": 152,
+    "l": 54,
+    "r": 614,
+    "w": 560
+   },
+   "frame": {
+    "t": 62,
+    "b": 352,
+    "l": 36,
+    "r": 631,
+    "w": 595
+   },
+   "img": {
+    "t": 12,
+    "b": 352,
+    "l": 36,
+    "r": 631,
+    "w": 595
+   },
+   "shot": {
+    "t": 12,
+    "b": 352,
+    "l": 36,
+    "r": 631,
+    "w": 595
+   },
+   "line": {
+    "t": 362,
+    "b": 381,
+    "l": 36,
+    "r": 631,
+    "w": 595
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 595,
+    "cw": 595,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l667",
+   "text": "xxxl",
+   "h1": {
+    "t": 68,
+    "b": 190,
+    "l": 40,
+    "r": 627,
+    "w": 588
+   },
+   "frame": {
+    "t": 68,
+    "b": 411,
+    "l": 16,
+    "r": 651,
+    "w": 635
+   },
+   "img": {
+    "t": 48,
+    "b": 411,
+    "l": 16,
+    "r": 651,
+    "w": 635
+   },
+   "shot": {
+    "t": 48,
+    "b": 411,
+    "l": 16,
+    "r": 651,
+    "w": 635
+   },
+   "line": {
+    "t": 425,
+    "b": 451,
+    "l": 16,
+    "r": 651,
+    "w": 635
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 635,
+    "cw": 635,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l844",
+   "text": "xs",
+   "h1": {
+    "t": 58,
+    "b": 133,
+    "l": 144,
+    "r": 606,
+    "w": 461
+   },
+   "frame": {
+    "t": 58,
+    "b": 297,
+    "l": 130,
+    "r": 620,
+    "w": 490
+   },
+   "img": {
+    "t": 17,
+    "b": 297,
+    "l": 130,
+    "r": 620,
+    "w": 490
+   },
+   "shot": {
+    "t": 17,
+    "b": 297,
+    "l": 130,
+    "r": 620,
+    "w": 490
+   },
+   "line": {
+    "t": 306,
+    "b": 322,
+    "l": 130,
+    "r": 620,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l844",
+   "text": "d",
+   "h1": {
+    "t": 62,
+    "b": 152,
+    "l": 95,
+    "r": 655,
+    "w": 560
+   },
+   "frame": {
+    "t": 62,
+    "b": 352,
+    "l": 78,
+    "r": 673,
+    "w": 595
+   },
+   "img": {
+    "t": 12,
+    "b": 352,
+    "l": 78,
+    "r": 673,
+    "w": 595
+   },
+   "shot": {
+    "t": 12,
+    "b": 352,
+    "l": 78,
+    "r": 673,
+    "w": 595
+   },
+   "line": {
+    "t": 362,
+    "b": 381,
+    "l": 78,
+    "r": 673,
+    "w": 595
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 595,
+    "cw": 595,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l844",
+   "text": "xxxl",
+   "h1": {
+    "t": 68,
+    "b": 190,
+    "l": 40,
+    "r": 710,
+    "w": 671
+   },
+   "frame": {
+    "t": 68,
+    "b": 435,
+    "l": 16,
+    "r": 734,
+    "w": 718
+   },
+   "img": {
+    "t": 25,
+    "b": 435,
+    "l": 16,
+    "r": 734,
+    "w": 718
+   },
+   "shot": {
+    "t": 25,
+    "b": 435,
+    "l": 16,
+    "r": 734,
+    "w": 718
+   },
+   "line": {
+    "t": 449,
+    "b": 475,
+    "l": 16,
+    "r": 734,
+    "w": 718
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 718,
+    "cw": 718,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l852",
+   "text": "xs",
+   "h1": {
+    "t": 60,
+    "b": 134,
+    "l": 136,
+    "r": 598,
+    "w": 461
+   },
+   "frame": {
+    "t": 58,
+    "b": 300,
+    "l": 122,
+    "r": 612,
+    "w": 490
+   },
+   "img": {
+    "t": 20,
+    "b": 300,
+    "l": 122,
+    "r": 612,
+    "w": 490
+   },
+   "shot": {
+    "t": 20,
+    "b": 300,
+    "l": 122,
+    "r": 612,
+    "w": 490
+   },
+   "line": {
+    "t": 308,
+    "b": 324,
+    "l": 122,
+    "r": 612,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l852",
+   "text": "d",
+   "h1": {
+    "t": 62,
+    "b": 152,
+    "l": 87,
+    "r": 647,
+    "w": 560
+   },
+   "frame": {
+    "t": 62,
+    "b": 352,
+    "l": 70,
+    "r": 665,
+    "w": 595
+   },
+   "img": {
+    "t": 12,
+    "b": 352,
+    "l": 70,
+    "r": 665,
+    "w": 595
+   },
+   "shot": {
+    "t": 12,
+    "b": 352,
+    "l": 70,
+    "r": 665,
+    "w": 595
+   },
+   "line": {
+    "t": 362,
+    "b": 381,
+    "l": 70,
+    "r": 665,
+    "w": 595
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 595,
+    "cw": 595,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l852",
+   "text": "xxxl",
+   "h1": {
+    "t": 68,
+    "b": 190,
+    "l": 40,
+    "r": 694,
+    "w": 655
+   },
+   "frame": {
+    "t": 68,
+    "b": 430,
+    "l": 16,
+    "r": 718,
+    "w": 702
+   },
+   "img": {
+    "t": 29,
+    "b": 430,
+    "l": 16,
+    "r": 718,
+    "w": 702
+   },
+   "shot": {
+    "t": 29,
+    "b": 430,
+    "l": 16,
+    "r": 718,
+    "w": 702
+   },
+   "line": {
+    "t": 444,
+    "b": 470,
+    "l": 16,
+    "r": 718,
+    "w": 702
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 702,
+    "cw": 702,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l874",
+   "text": "xs",
+   "h1": {
+    "t": 64,
+    "b": 139,
+    "l": 144,
+    "r": 606,
+    "w": 461
+   },
+   "frame": {
+    "t": 58,
+    "b": 309,
+    "l": 130,
+    "r": 620,
+    "w": 490
+   },
+   "img": {
+    "t": 29,
+    "b": 309,
+    "l": 130,
+    "r": 620,
+    "w": 490
+   },
+   "shot": {
+    "t": 29,
+    "b": 309,
+    "l": 130,
+    "r": 620,
+    "w": 490
+   },
+   "line": {
+    "t": 317,
+    "b": 333,
+    "l": 130,
+    "r": 620,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l874",
+   "text": "d",
+   "h1": {
+    "t": 62,
+    "b": 152,
+    "l": 95,
+    "r": 655,
+    "w": 560
+   },
+   "frame": {
+    "t": 62,
+    "b": 352,
+    "l": 78,
+    "r": 673,
+    "w": 595
+   },
+   "img": {
+    "t": 12,
+    "b": 352,
+    "l": 78,
+    "r": 673,
+    "w": 595
+   },
+   "shot": {
+    "t": 12,
+    "b": 352,
+    "l": 78,
+    "r": 673,
+    "w": 595
+   },
+   "line": {
+    "t": 362,
+    "b": 381,
+    "l": 78,
+    "r": 673,
+    "w": 595
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 595,
+    "cw": 595,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l874",
+   "text": "xxxl",
+   "h1": {
+    "t": 68,
+    "b": 190,
+    "l": 40,
+    "r": 710,
+    "w": 671
+   },
+   "frame": {
+    "t": 68,
+    "b": 435,
+    "l": 16,
+    "r": 734,
+    "w": 718
+   },
+   "img": {
+    "t": 25,
+    "b": 435,
+    "l": 16,
+    "r": 734,
+    "w": 718
+   },
+   "shot": {
+    "t": 25,
+    "b": 435,
+    "l": 16,
+    "r": 734,
+    "w": 718
+   },
+   "line": {
+    "t": 449,
+    "b": 475,
+    "l": 16,
+    "r": 734,
+    "w": 718
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 718,
+    "cw": 718,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l932",
+   "text": "xs",
+   "h1": {
+    "t": 63,
+    "b": 144,
+    "l": 157,
+    "r": 657,
+    "w": 501
+   },
+   "frame": {
+    "t": 60,
+    "b": 325,
+    "l": 141,
+    "r": 673,
+    "w": 532
+   },
+   "img": {
+    "t": 21,
+    "b": 325,
+    "l": 141,
+    "r": 673,
+    "w": 532
+   },
+   "shot": {
+    "t": 21,
+    "b": 325,
+    "l": 141,
+    "r": 673,
+    "w": 532
+   },
+   "line": {
+    "t": 334,
+    "b": 352,
+    "l": 141,
+    "r": 673,
+    "w": 532
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 532,
+    "cw": 532,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l932",
+   "text": "d",
+   "h1": {
+    "t": 63,
+    "b": 161,
+    "l": 103,
+    "r": 711,
+    "w": 608
+   },
+   "frame": {
+    "t": 63,
+    "b": 378,
+    "l": 84,
+    "r": 730,
+    "w": 646
+   },
+   "img": {
+    "t": 9,
+    "b": 378,
+    "l": 84,
+    "r": 730,
+    "w": 646
+   },
+   "shot": {
+    "t": 9,
+    "b": 378,
+    "l": 84,
+    "r": 730,
+    "w": 646
+   },
+   "line": {
+    "t": 389,
+    "b": 410,
+    "l": 84,
+    "r": 730,
+    "w": 646
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 646,
+    "cw": 646,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l932",
+   "text": "xxxl",
+   "h1": {
+    "t": 70,
+    "b": 202,
+    "l": 42,
+    "r": 772,
+    "w": 731
+   },
+   "frame": {
+    "t": 70,
+    "b": 469,
+    "l": 16,
+    "r": 798,
+    "w": 782
+   },
+   "img": {
+    "t": 22,
+    "b": 469,
+    "l": 16,
+    "r": 798,
+    "w": 782
+   },
+   "shot": {
+    "t": 22,
+    "b": 469,
+    "l": 16,
+    "r": 798,
+    "w": 782
+   },
+   "line": {
+    "t": 484,
+    "b": 512,
+    "l": 16,
+    "r": 798,
+    "w": 782
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 782,
+    "cw": 782,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l956",
+   "text": "xs",
+   "h1": {
+    "t": 68,
+    "b": 149,
+    "l": 166,
+    "r": 666,
+    "w": 501
+   },
+   "frame": {
+    "t": 60,
+    "b": 335,
+    "l": 150,
+    "r": 682,
+    "w": 532
+   },
+   "img": {
+    "t": 31,
+    "b": 335,
+    "l": 150,
+    "r": 682,
+    "w": 532
+   },
+   "shot": {
+    "t": 31,
+    "b": 335,
+    "l": 150,
+    "r": 682,
+    "w": 532
+   },
+   "line": {
+    "t": 344,
+    "b": 362,
+    "l": 150,
+    "r": 682,
+    "w": 532
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 532,
+    "cw": 532,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l956",
+   "text": "d",
+   "h1": {
+    "t": 63,
+    "b": 161,
+    "l": 112,
+    "r": 720,
+    "w": 608
+   },
+   "frame": {
+    "t": 63,
+    "b": 378,
+    "l": 93,
+    "r": 739,
+    "w": 646
+   },
+   "img": {
+    "t": 9,
+    "b": 378,
+    "l": 93,
+    "r": 739,
+    "w": 646
+   },
+   "shot": {
+    "t": 9,
+    "b": 378,
+    "l": 93,
+    "r": 739,
+    "w": 646
+   },
+   "line": {
+    "t": 389,
+    "b": 410,
+    "l": 93,
+    "r": 739,
+    "w": 646
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 646,
+    "cw": 646,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "l956",
+   "text": "xxxl",
+   "h1": {
+    "t": 70,
+    "b": 202,
+    "l": 42,
+    "r": 790,
+    "w": 749
+   },
+   "frame": {
+    "t": 70,
+    "b": 474,
+    "l": 16,
+    "r": 816,
+    "w": 800
+   },
+   "img": {
+    "t": 17,
+    "b": 474,
+    "l": 16,
+    "r": 816,
+    "w": 800
+   },
+   "shot": {
+    "t": 17,
+    "b": 474,
+    "l": 16,
+    "r": 816,
+    "w": 800
+   },
+   "line": {
+    "t": 489,
+    "b": 517,
+    "l": 16,
+    "r": 816,
+    "w": 800
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 800,
+    "cw": 800,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "duoC",
+   "text": "xs",
+   "h1": {
+    "t": 88,
+    "b": 160,
+    "l": 14,
+    "r": 368,
+    "w": 354
+   },
+   "frame": {
+    "t": 68,
+    "b": 341,
+    "l": 0,
+    "r": 382,
+    "w": 382
+   },
+   "img": {
+    "t": 68,
+    "b": 341,
+    "l": -48,
+    "r": 430,
+    "w": 477
+   },
+   "shot": {
+    "t": 68,
+    "b": 341,
+    "l": -48,
+    "r": 430,
+    "w": 477
+   },
+   "line": {
+    "t": 349,
+    "b": 364,
+    "l": 0,
+    "r": 382,
+    "w": 382
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 477,
+    "cw": 477,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "duoC",
+   "text": "d",
+   "h1": {
+    "t": 81,
+    "b": 169,
+    "l": 17,
+    "r": 365,
+    "w": 348
+   },
+   "frame": {
+    "t": 71,
+    "b": 344,
+    "l": 0,
+    "r": 382,
+    "w": 382
+   },
+   "img": {
+    "t": 71,
+    "b": 344,
+    "l": -48,
+    "r": 430,
+    "w": 477
+   },
+   "shot": {
+    "t": 71,
+    "b": 344,
+    "l": -48,
+    "r": 430,
+    "w": 477
+   },
+   "line": {
+    "t": 354,
+    "b": 391,
+    "l": 0,
+    "r": 382,
+    "w": 382
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 477,
+    "cw": 477,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "duoC",
+   "text": "xxxl",
+   "h1": {
+    "t": 77,
+    "b": 255,
+    "l": 23,
+    "r": 359,
+    "w": 336
+   },
+   "frame": {
+    "t": 77,
+    "b": 430,
+    "l": 0,
+    "r": 382,
+    "w": 382
+   },
+   "img": {
+    "t": 157,
+    "b": 430,
+    "l": -48,
+    "r": 430,
+    "w": 477
+   },
+   "shot": {
+    "t": 157,
+    "b": 430,
+    "l": -48,
+    "r": 430,
+    "w": 477
+   },
+   "line": {
+    "t": 443,
+    "b": 494,
+    "l": 0,
+    "r": 382,
+    "w": 382
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 477,
+    "cw": 477,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "duoCL",
+   "text": "xs",
+   "h1": {
+    "t": 58,
+    "b": 133,
+    "l": 79,
+    "r": 541,
+    "w": 461
+   },
+   "frame": {
+    "t": 58,
+    "b": 297,
+    "l": 65,
+    "r": 555,
+    "w": 490
+   },
+   "img": {
+    "t": 17,
+    "b": 297,
+    "l": 65,
+    "r": 555,
+    "w": 490
+   },
+   "shot": {
+    "t": 17,
+    "b": 297,
+    "l": 65,
+    "r": 555,
+    "w": 490
+   },
+   "line": {
+    "t": 306,
+    "b": 322,
+    "l": 65,
+    "r": 555,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "duoCL",
+   "text": "d",
+   "h1": {
+    "t": 62,
+    "b": 152,
+    "l": 34,
+    "r": 587,
+    "w": 553
+   },
+   "frame": {
+    "t": 62,
+    "b": 350,
+    "l": 16,
+    "r": 604,
+    "w": 588
+   },
+   "img": {
+    "t": 14,
+    "b": 350,
+    "l": 16,
+    "r": 604,
+    "w": 588
+   },
+   "shot": {
+    "t": 14,
+    "b": 350,
+    "l": 16,
+    "r": 604,
+    "w": 588
+   },
+   "line": {
+    "t": 360,
+    "b": 379,
+    "l": 16,
+    "r": 604,
+    "w": 588
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 588,
+    "cw": 588,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "duoCL",
+   "text": "xxxl",
+   "h1": {
+    "t": 68,
+    "b": 190,
+    "l": 40,
+    "r": 580,
+    "w": 541
+   },
+   "frame": {
+    "t": 68,
+    "b": 398,
+    "l": 16,
+    "r": 604,
+    "w": 588
+   },
+   "img": {
+    "t": 62,
+    "b": 398,
+    "l": 16,
+    "r": 604,
+    "w": 588
+   },
+   "shot": {
+    "t": 62,
+    "b": 398,
+    "l": 16,
+    "r": 604,
+    "w": 588
+   },
+   "line": {
+    "t": 411,
+    "b": 438,
+    "l": 16,
+    "r": 604,
+    "w": 588
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 588,
+    "cw": 588,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "foldP",
+   "text": "xs",
+   "h1": {
+    "t": 113,
+    "b": 187,
+    "l": 119,
+    "r": 581,
+    "w": 461
+   },
+   "frame": {
+    "t": 92,
+    "b": 372,
+    "l": 105,
+    "r": 595,
+    "w": 490
+   },
+   "img": {
+    "t": 92,
+    "b": 372,
+    "l": 105,
+    "r": 595,
+    "w": 490
+   },
+   "shot": {
+    "t": 92,
+    "b": 372,
+    "l": 105,
+    "r": 595,
+    "w": 490
+   },
+   "line": {
+    "t": 381,
+    "b": 397,
+    "l": 105,
+    "r": 595,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "foldP",
+   "text": "d",
+   "h1": {
+    "t": 120,
+    "b": 211,
+    "l": 70,
+    "r": 630,
+    "w": 560
+   },
+   "frame": {
+    "t": 96,
+    "b": 436,
+    "l": 53,
+    "r": 648,
+    "w": 595
+   },
+   "img": {
+    "t": 96,
+    "b": 436,
+    "l": 53,
+    "r": 648,
+    "w": 595
+   },
+   "shot": {
+    "t": 96,
+    "b": 436,
+    "l": 53,
+    "r": 648,
+    "w": 595
+   },
+   "line": {
+    "t": 446,
+    "b": 465,
+    "l": 53,
+    "r": 648,
+    "w": 595
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 595,
+    "cw": 595,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "foldP",
+   "text": "xxxl",
+   "h1": {
+    "t": 116,
+    "b": 238,
+    "l": 40,
+    "r": 660,
+    "w": 621
+   },
+   "frame": {
+    "t": 102,
+    "b": 483,
+    "l": 16,
+    "r": 684,
+    "w": 668
+   },
+   "img": {
+    "t": 102,
+    "b": 483,
+    "l": 16,
+    "r": 684,
+    "w": 668
+   },
+   "shot": {
+    "t": 102,
+    "b": 483,
+    "l": 16,
+    "r": 684,
+    "w": 668
+   },
+   "line": {
+    "t": 497,
+    "b": 523,
+    "l": 16,
+    "r": 684,
+    "w": 668
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 668,
+    "cw": 668,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "foldL",
+   "text": "xs",
+   "h1": {
+    "t": 116,
+    "b": 197,
+    "l": 150,
+    "r": 650,
+    "w": 501
+   },
+   "frame": {
+    "t": 94,
+    "b": 398,
+    "l": 134,
+    "r": 666,
+    "w": 532
+   },
+   "img": {
+    "t": 94,
+    "b": 398,
+    "l": 134,
+    "r": 666,
+    "w": 532
+   },
+   "shot": {
+    "t": 94,
+    "b": 398,
+    "l": 134,
+    "r": 666,
+    "w": 532
+   },
+   "line": {
+    "t": 407,
+    "b": 424,
+    "l": 134,
+    "r": 666,
+    "w": 532
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 532,
+    "cw": 532,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "foldL",
+   "text": "d",
+   "h1": {
+    "t": 124,
+    "b": 222,
+    "l": 96,
+    "r": 704,
+    "w": 608
+   },
+   "frame": {
+    "t": 97,
+    "b": 466,
+    "l": 77,
+    "r": 723,
+    "w": 646
+   },
+   "img": {
+    "t": 97,
+    "b": 466,
+    "l": 77,
+    "r": 723,
+    "w": 646
+   },
+   "shot": {
+    "t": 97,
+    "b": 466,
+    "l": 77,
+    "r": 723,
+    "w": 646
+   },
+   "line": {
+    "t": 477,
+    "b": 498,
+    "l": 77,
+    "r": 723,
+    "w": 646
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 646,
+    "cw": 646,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "foldL",
+   "text": "xxxl",
+   "h1": {
+    "t": 121,
+    "b": 254,
+    "l": 42,
+    "r": 758,
+    "w": 717
+   },
+   "frame": {
+    "t": 104,
+    "b": 534,
+    "l": 16,
+    "r": 784,
+    "w": 768
+   },
+   "img": {
+    "t": 95,
+    "b": 534,
+    "l": 16,
+    "r": 784,
+    "w": 768
+   },
+   "shot": {
+    "t": 95,
+    "b": 534,
+    "l": 16,
+    "r": 784,
+    "w": 768
+   },
+   "line": {
+    "t": 549,
+    "b": 577,
+    "l": 16,
+    "r": 784,
+    "w": 768
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 768,
+    "cw": 768,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i744",
+   "text": "xs",
+   "h1": {
+    "t": 121,
+    "b": 195,
+    "l": 141,
+    "r": 603,
+    "w": 461
+   },
+   "frame": {
+    "t": 100,
+    "b": 380,
+    "l": 127,
+    "r": 617,
+    "w": 490
+   },
+   "img": {
+    "t": 100,
+    "b": 380,
+    "l": 127,
+    "r": 617,
+    "w": 490
+   },
+   "shot": {
+    "t": 100,
+    "b": 380,
+    "l": 127,
+    "r": 617,
+    "w": 490
+   },
+   "line": {
+    "t": 389,
+    "b": 405,
+    "l": 127,
+    "r": 617,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i744",
+   "text": "d",
+   "h1": {
+    "t": 128,
+    "b": 219,
+    "l": 92,
+    "r": 652,
+    "w": 560
+   },
+   "frame": {
+    "t": 104,
+    "b": 444,
+    "l": 75,
+    "r": 670,
+    "w": 595
+   },
+   "img": {
+    "t": 104,
+    "b": 444,
+    "l": 75,
+    "r": 670,
+    "w": 595
+   },
+   "shot": {
+    "t": 104,
+    "b": 444,
+    "l": 75,
+    "r": 670,
+    "w": 595
+   },
+   "line": {
+    "t": 454,
+    "b": 473,
+    "l": 75,
+    "r": 670,
+    "w": 595
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 595,
+    "cw": 595,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i744",
+   "text": "xxxl",
+   "h1": {
+    "t": 130,
+    "b": 252,
+    "l": 40,
+    "r": 704,
+    "w": 665
+   },
+   "frame": {
+    "t": 110,
+    "b": 516,
+    "l": 16,
+    "r": 728,
+    "w": 712
+   },
+   "img": {
+    "t": 110,
+    "b": 516,
+    "l": 16,
+    "r": 728,
+    "w": 712
+   },
+   "shot": {
+    "t": 110,
+    "b": 516,
+    "l": 16,
+    "r": 728,
+    "w": 712
+   },
+   "line": {
+    "t": 530,
+    "b": 556,
+    "l": 16,
+    "r": 728,
+    "w": 712
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 712,
+    "cw": 712,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i820",
+   "text": "xs",
+   "h1": {
+    "t": 124,
+    "b": 205,
+    "l": 160,
+    "r": 660,
+    "w": 501
+   },
+   "frame": {
+    "t": 102,
+    "b": 406,
+    "l": 144,
+    "r": 676,
+    "w": 532
+   },
+   "img": {
+    "t": 102,
+    "b": 406,
+    "l": 144,
+    "r": 676,
+    "w": 532
+   },
+   "shot": {
+    "t": 102,
+    "b": 406,
+    "l": 144,
+    "r": 676,
+    "w": 532
+   },
+   "line": {
+    "t": 415,
+    "b": 432,
+    "l": 144,
+    "r": 676,
+    "w": 532
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 532,
+    "cw": 532,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i820",
+   "text": "d",
+   "h1": {
+    "t": 132,
+    "b": 230,
+    "l": 106,
+    "r": 714,
+    "w": 608
+   },
+   "frame": {
+    "t": 105,
+    "b": 474,
+    "l": 87,
+    "r": 733,
+    "w": 646
+   },
+   "img": {
+    "t": 105,
+    "b": 474,
+    "l": 87,
+    "r": 733,
+    "w": 646
+   },
+   "shot": {
+    "t": 105,
+    "b": 474,
+    "l": 87,
+    "r": 733,
+    "w": 646
+   },
+   "line": {
+    "t": 485,
+    "b": 506,
+    "l": 87,
+    "r": 733,
+    "w": 646
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 646,
+    "cw": 646,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i820",
+   "text": "xxxl",
+   "h1": {
+    "t": 136,
+    "b": 269,
+    "l": 42,
+    "r": 778,
+    "w": 737
+   },
+   "frame": {
+    "t": 112,
+    "b": 562,
+    "l": 16,
+    "r": 804,
+    "w": 788
+   },
+   "img": {
+    "t": 112,
+    "b": 562,
+    "l": 16,
+    "r": 804,
+    "w": 788
+   },
+   "shot": {
+    "t": 112,
+    "b": 562,
+    "l": 16,
+    "r": 804,
+    "w": 788
+   },
+   "line": {
+    "t": 577,
+    "b": 605,
+    "l": 16,
+    "r": 804,
+    "w": 788
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 788,
+    "cw": 788,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1024",
+   "text": "xs",
+   "h1": {
+    "t": 172,
+    "b": 212,
+    "l": 260,
+    "r": 764,
+    "w": 504
+   },
+   "frame": {
+    "t": 102,
+    "b": 515,
+    "l": 150,
+    "r": 874,
+    "w": 724
+   },
+   "img": {
+    "t": 102,
+    "b": 515,
+    "l": 150,
+    "r": 874,
+    "w": 724
+   },
+   "shot": {
+    "t": 102,
+    "b": 515,
+    "l": 150,
+    "r": 874,
+    "w": 724
+   },
+   "line": {
+    "t": 524,
+    "b": 541,
+    "l": 150,
+    "r": 874,
+    "w": 724
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 724,
+    "cw": 724,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1024",
+   "text": "d",
+   "h1": {
+    "t": 190,
+    "b": 239,
+    "l": 206,
+    "r": 818,
+    "w": 612
+   },
+   "frame": {
+    "t": 105,
+    "b": 607,
+    "l": 73,
+    "r": 951,
+    "w": 879
+   },
+   "img": {
+    "t": 105,
+    "b": 607,
+    "l": 73,
+    "r": 951,
+    "w": 879
+   },
+   "shot": {
+    "t": 105,
+    "b": 607,
+    "l": 73,
+    "r": 951,
+    "w": 879
+   },
+   "line": {
+    "t": 618,
+    "b": 639,
+    "l": 73,
+    "r": 951,
+    "w": 879
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 879,
+    "cw": 879,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1024",
+   "text": "xxxl",
+   "h1": {
+    "t": 198,
+    "b": 265,
+    "l": 99,
+    "r": 925,
+    "w": 826
+   },
+   "frame": {
+    "t": 112,
+    "b": 678,
+    "l": 16,
+    "r": 1008,
+    "w": 992
+   },
+   "img": {
+    "t": 112,
+    "b": 678,
+    "l": 16,
+    "r": 1008,
+    "w": 992
+   },
+   "shot": {
+    "t": 112,
+    "b": 678,
+    "l": 16,
+    "r": 1008,
+    "w": 992
+   },
+   "line": {
+    "t": 693,
+    "b": 722,
+    "l": 16,
+    "r": 1008,
+    "w": 992
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 992,
+    "cw": 992,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1133",
+   "text": "xs",
+   "h1": {
+    "t": 172,
+    "b": 212,
+    "l": 315,
+    "r": 818,
+    "w": 504
+   },
+   "frame": {
+    "t": 102,
+    "b": 515,
+    "l": 205,
+    "r": 928,
+    "w": 724
+   },
+   "img": {
+    "t": 102,
+    "b": 515,
+    "l": 205,
+    "r": 928,
+    "w": 724
+   },
+   "shot": {
+    "t": 102,
+    "b": 515,
+    "l": 205,
+    "r": 928,
+    "w": 724
+   },
+   "line": {
+    "t": 524,
+    "b": 541,
+    "l": 205,
+    "r": 928,
+    "w": 724
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 724,
+    "cw": 724,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1133",
+   "text": "d",
+   "h1": {
+    "t": 190,
+    "b": 239,
+    "l": 261,
+    "r": 872,
+    "w": 612
+   },
+   "frame": {
+    "t": 105,
+    "b": 607,
+    "l": 127,
+    "r": 1006,
+    "w": 879
+   },
+   "img": {
+    "t": 105,
+    "b": 607,
+    "l": 127,
+    "r": 1006,
+    "w": 879
+   },
+   "shot": {
+    "t": 105,
+    "b": 607,
+    "l": 127,
+    "r": 1006,
+    "w": 879
+   },
+   "line": {
+    "t": 618,
+    "b": 639,
+    "l": 127,
+    "r": 1006,
+    "w": 879
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 879,
+    "cw": 879,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1133",
+   "text": "xxxl",
+   "h1": {
+    "t": 151,
+    "b": 217,
+    "l": 154,
+    "r": 979,
+    "w": 826
+   },
+   "frame": {
+    "t": 112,
+    "b": 615,
+    "l": 16,
+    "r": 1117,
+    "w": 1101
+   },
+   "img": {
+    "t": -14,
+    "b": 615,
+    "l": 16,
+    "r": 1117,
+    "w": 1101
+   },
+   "shot": {
+    "t": -14,
+    "b": 615,
+    "l": 16,
+    "r": 1117,
+    "w": 1101
+   },
+   "line": {
+    "t": 630,
+    "b": 658,
+    "l": 16,
+    "r": 1117,
+    "w": 1101
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 1101,
+    "cw": 1101,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1180",
+   "text": "xs",
+   "h1": {
+    "t": 172,
+    "b": 212,
+    "l": 338,
+    "r": 842,
+    "w": 504
+   },
+   "frame": {
+    "t": 102,
+    "b": 515,
+    "l": 228,
+    "r": 952,
+    "w": 724
+   },
+   "img": {
+    "t": 102,
+    "b": 515,
+    "l": 228,
+    "r": 952,
+    "w": 724
+   },
+   "shot": {
+    "t": 102,
+    "b": 515,
+    "l": 228,
+    "r": 952,
+    "w": 724
+   },
+   "line": {
+    "t": 524,
+    "b": 541,
+    "l": 228,
+    "r": 952,
+    "w": 724
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 724,
+    "cw": 724,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1180",
+   "text": "d",
+   "h1": {
+    "t": 190,
+    "b": 239,
+    "l": 284,
+    "r": 896,
+    "w": 612
+   },
+   "frame": {
+    "t": 105,
+    "b": 607,
+    "l": 151,
+    "r": 1029,
+    "w": 879
+   },
+   "img": {
+    "t": 105,
+    "b": 607,
+    "l": 151,
+    "r": 1029,
+    "w": 879
+   },
+   "shot": {
+    "t": 105,
+    "b": 607,
+    "l": 151,
+    "r": 1029,
+    "w": 879
+   },
+   "line": {
+    "t": 618,
+    "b": 639,
+    "l": 151,
+    "r": 1029,
+    "w": 879
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 879,
+    "cw": 879,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1180",
+   "text": "xxxl",
+   "h1": {
+    "t": 168,
+    "b": 234,
+    "l": 177,
+    "r": 1003,
+    "w": 826
+   },
+   "frame": {
+    "t": 112,
+    "b": 662,
+    "l": 16,
+    "r": 1164,
+    "w": 1148
+   },
+   "img": {
+    "t": 6,
+    "b": 662,
+    "l": 16,
+    "r": 1164,
+    "w": 1148
+   },
+   "shot": {
+    "t": 6,
+    "b": 662,
+    "l": 16,
+    "r": 1164,
+    "w": 1148
+   },
+   "line": {
+    "t": 677,
+    "b": 705,
+    "l": 16,
+    "r": 1164,
+    "w": 1148
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 1148,
+    "cw": 1148,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1366",
+   "text": "xs",
+   "h1": {
+    "t": 172,
+    "b": 212,
+    "l": 431,
+    "r": 935,
+    "w": 504
+   },
+   "frame": {
+    "t": 102,
+    "b": 515,
+    "l": 321,
+    "r": 1045,
+    "w": 724
+   },
+   "img": {
+    "t": 102,
+    "b": 515,
+    "l": 321,
+    "r": 1045,
+    "w": 724
+   },
+   "shot": {
+    "t": 102,
+    "b": 515,
+    "l": 321,
+    "r": 1045,
+    "w": 724
+   },
+   "line": {
+    "t": 524,
+    "b": 541,
+    "l": 321,
+    "r": 1045,
+    "w": 724
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 724,
+    "cw": 724,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1366",
+   "text": "d",
+   "h1": {
+    "t": 190,
+    "b": 239,
+    "l": 377,
+    "r": 989,
+    "w": 612
+   },
+   "frame": {
+    "t": 105,
+    "b": 607,
+    "l": 244,
+    "r": 1122,
+    "w": 879
+   },
+   "img": {
+    "t": 105,
+    "b": 607,
+    "l": 244,
+    "r": 1122,
+    "w": 879
+   },
+   "shot": {
+    "t": 105,
+    "b": 607,
+    "l": 244,
+    "r": 1122,
+    "w": 879
+   },
+   "line": {
+    "t": 618,
+    "b": 639,
+    "l": 244,
+    "r": 1122,
+    "w": 879
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 879,
+    "cw": 879,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "i1366",
+   "text": "xxxl",
+   "h1": {
+    "t": 226,
+    "b": 292,
+    "l": 270,
+    "r": 1096,
+    "w": 826
+   },
+   "frame": {
+    "t": 112,
+    "b": 790,
+    "l": 90,
+    "r": 1276,
+    "w": 1186
+   },
+   "img": {
+    "t": 112,
+    "b": 790,
+    "l": 90,
+    "r": 1276,
+    "w": 1186
+   },
+   "shot": {
+    "t": 112,
+    "b": 790,
+    "l": 90,
+    "r": 1276,
+    "w": 1186
+   },
+   "line": {
+    "t": 804,
+    "b": 833,
+    "l": 90,
+    "r": 1276,
+    "w": 1186
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 1186,
+    "cw": 1186,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c744",
+   "text": "xs",
+   "h1": {
+    "t": 160,
+    "b": 197,
+    "l": 20,
+    "r": 484,
+    "w": 464
+   },
+   "frame": {
+    "t": 100,
+    "b": 460,
+    "l": 0,
+    "r": 504,
+    "w": 504
+   },
+   "img": {
+    "t": 100,
+    "b": 460,
+    "l": -63,
+    "r": 567,
+    "w": 630
+   },
+   "shot": {
+    "t": 100,
+    "b": 460,
+    "l": -63,
+    "r": 567,
+    "w": 630
+   },
+   "line": {
+    "t": 469,
+    "b": 485,
+    "l": 0,
+    "r": 504,
+    "w": 504
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 630,
+    "cw": 630,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c744",
+   "text": "d",
+   "h1": {
+    "t": 133,
+    "b": 224,
+    "l": 18,
+    "r": 487,
+    "w": 469
+   },
+   "frame": {
+    "t": 104,
+    "b": 464,
+    "l": 0,
+    "r": 504,
+    "w": 504
+   },
+   "img": {
+    "t": 104,
+    "b": 464,
+    "l": -63,
+    "r": 567,
+    "w": 630
+   },
+   "shot": {
+    "t": 104,
+    "b": 464,
+    "l": -63,
+    "r": 567,
+    "w": 630
+   },
+   "line": {
+    "t": 474,
+    "b": 493,
+    "l": 0,
+    "r": 504,
+    "w": 504
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 630,
+    "cw": 630,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c744",
+   "text": "xxxl",
+   "h1": {
+    "t": 118,
+    "b": 241,
+    "l": 24,
+    "r": 480,
+    "w": 457
+   },
+   "frame": {
+    "t": 110,
+    "b": 470,
+    "l": 0,
+    "r": 504,
+    "w": 504
+   },
+   "img": {
+    "t": 110,
+    "b": 470,
+    "l": -63,
+    "r": 567,
+    "w": 630
+   },
+   "shot": {
+    "t": 110,
+    "b": 470,
+    "l": -63,
+    "r": 567,
+    "w": 630
+   },
+   "line": {
+    "t": 483,
+    "b": 535,
+    "l": 0,
+    "r": 504,
+    "w": 504
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 630,
+    "cw": 630,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c820",
+   "text": "xs",
+   "h1": {
+    "t": 163,
+    "b": 200,
+    "l": 55,
+    "r": 519,
+    "w": 464
+   },
+   "frame": {
+    "t": 100,
+    "b": 473,
+    "l": 26,
+    "r": 548,
+    "w": 522
+   },
+   "img": {
+    "t": 100,
+    "b": 473,
+    "l": -39,
+    "r": 613,
+    "w": 652
+   },
+   "shot": {
+    "t": 100,
+    "b": 473,
+    "l": -39,
+    "r": 613,
+    "w": 652
+   },
+   "line": {
+    "t": 482,
+    "b": 497,
+    "l": 26,
+    "r": 548,
+    "w": 522
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 652,
+    "cw": 652,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c820",
+   "text": "d",
+   "h1": {
+    "t": 146,
+    "b": 236,
+    "l": 18,
+    "r": 557,
+    "w": 539
+   },
+   "frame": {
+    "t": 104,
+    "b": 514,
+    "l": 0,
+    "r": 574,
+    "w": 574
+   },
+   "img": {
+    "t": 104,
+    "b": 514,
+    "l": -72,
+    "r": 646,
+    "w": 718
+   },
+   "shot": {
+    "t": 104,
+    "b": 514,
+    "l": -72,
+    "r": 646,
+    "w": 718
+   },
+   "line": {
+    "t": 524,
+    "b": 543,
+    "l": 0,
+    "r": 574,
+    "w": 574
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 718,
+    "cw": 718,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c820",
+   "text": "xxxl",
+   "h1": {
+    "t": 131,
+    "b": 253,
+    "l": 24,
+    "r": 550,
+    "w": 527
+   },
+   "frame": {
+    "t": 110,
+    "b": 520,
+    "l": 0,
+    "r": 574,
+    "w": 574
+   },
+   "img": {
+    "t": 110,
+    "b": 520,
+    "l": -72,
+    "r": 646,
+    "w": 718
+   },
+   "shot": {
+    "t": 110,
+    "b": 520,
+    "l": -72,
+    "r": 646,
+    "w": 718
+   },
+   "line": {
+    "t": 533,
+    "b": 585,
+    "l": 0,
+    "r": 574,
+    "w": 574
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 718,
+    "cw": 718,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1024",
+   "text": "xs",
+   "h1": {
+    "t": 121,
+    "b": 195,
+    "l": 128,
+    "r": 589,
+    "w": 461
+   },
+   "frame": {
+    "t": 100,
+    "b": 380,
+    "l": 114,
+    "r": 604,
+    "w": 490
+   },
+   "img": {
+    "t": 100,
+    "b": 380,
+    "l": 114,
+    "r": 604,
+    "w": 490
+   },
+   "shot": {
+    "t": 100,
+    "b": 380,
+    "l": 114,
+    "r": 604,
+    "w": 490
+   },
+   "line": {
+    "t": 389,
+    "b": 405,
+    "l": 114,
+    "r": 604,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1024",
+   "text": "d",
+   "h1": {
+    "t": 128,
+    "b": 219,
+    "l": 79,
+    "r": 639,
+    "w": 560
+   },
+   "frame": {
+    "t": 104,
+    "b": 444,
+    "l": 61,
+    "r": 656,
+    "w": 595
+   },
+   "img": {
+    "t": 104,
+    "b": 444,
+    "l": 61,
+    "r": 656,
+    "w": 595
+   },
+   "shot": {
+    "t": 104,
+    "b": 444,
+    "l": 61,
+    "r": 656,
+    "w": 595
+   },
+   "line": {
+    "t": 454,
+    "b": 473,
+    "l": 61,
+    "r": 656,
+    "w": 595
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 595,
+    "cw": 595,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1024",
+   "text": "xxxl",
+   "h1": {
+    "t": 126,
+    "b": 248,
+    "l": 40,
+    "r": 677,
+    "w": 638
+   },
+   "frame": {
+    "t": 110,
+    "b": 501,
+    "l": 16,
+    "r": 701,
+    "w": 685
+   },
+   "img": {
+    "t": 110,
+    "b": 501,
+    "l": 16,
+    "r": 701,
+    "w": 685
+   },
+   "shot": {
+    "t": 110,
+    "b": 501,
+    "l": 16,
+    "r": 701,
+    "w": 685
+   },
+   "line": {
+    "t": 515,
+    "b": 541,
+    "l": 16,
+    "r": 701,
+    "w": 685
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 685,
+    "cw": 685,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1133",
+   "text": "xs",
+   "h1": {
+    "t": 124,
+    "b": 205,
+    "l": 156,
+    "r": 657,
+    "w": 501
+   },
+   "frame": {
+    "t": 102,
+    "b": 406,
+    "l": 141,
+    "r": 673,
+    "w": 532
+   },
+   "img": {
+    "t": 102,
+    "b": 406,
+    "l": 141,
+    "r": 673,
+    "w": 532
+   },
+   "shot": {
+    "t": 102,
+    "b": 406,
+    "l": 141,
+    "r": 673,
+    "w": 532
+   },
+   "line": {
+    "t": 415,
+    "b": 432,
+    "l": 141,
+    "r": 673,
+    "w": 532
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 532,
+    "cw": 532,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1133",
+   "text": "d",
+   "h1": {
+    "t": 132,
+    "b": 230,
+    "l": 103,
+    "r": 711,
+    "w": 608
+   },
+   "frame": {
+    "t": 105,
+    "b": 474,
+    "l": 84,
+    "r": 730,
+    "w": 646
+   },
+   "img": {
+    "t": 105,
+    "b": 474,
+    "l": 84,
+    "r": 730,
+    "w": 646
+   },
+   "shot": {
+    "t": 105,
+    "b": 474,
+    "l": 84,
+    "r": 730,
+    "w": 646
+   },
+   "line": {
+    "t": 485,
+    "b": 506,
+    "l": 84,
+    "r": 730,
+    "w": 646
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 646,
+    "cw": 646,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1133",
+   "text": "xxxl",
+   "h1": {
+    "t": 135,
+    "b": 268,
+    "l": 42,
+    "r": 771,
+    "w": 730
+   },
+   "frame": {
+    "t": 112,
+    "b": 558,
+    "l": 16,
+    "r": 797,
+    "w": 781
+   },
+   "img": {
+    "t": 112,
+    "b": 558,
+    "l": 16,
+    "r": 797,
+    "w": 781
+   },
+   "shot": {
+    "t": 112,
+    "b": 558,
+    "l": 16,
+    "r": 797,
+    "w": 781
+   },
+   "line": {
+    "t": 573,
+    "b": 601,
+    "l": 16,
+    "r": 797,
+    "w": 781
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 781,
+    "cw": 781,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1180",
+   "text": "xs",
+   "h1": {
+    "t": 124,
+    "b": 205,
+    "l": 180,
+    "r": 680,
+    "w": 501
+   },
+   "frame": {
+    "t": 102,
+    "b": 406,
+    "l": 164,
+    "r": 696,
+    "w": 532
+   },
+   "img": {
+    "t": 102,
+    "b": 406,
+    "l": 164,
+    "r": 696,
+    "w": 532
+   },
+   "shot": {
+    "t": 102,
+    "b": 406,
+    "l": 164,
+    "r": 696,
+    "w": 532
+   },
+   "line": {
+    "t": 415,
+    "b": 432,
+    "l": 164,
+    "r": 696,
+    "w": 532
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 532,
+    "cw": 532,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1180",
+   "text": "d",
+   "h1": {
+    "t": 132,
+    "b": 230,
+    "l": 126,
+    "r": 734,
+    "w": 608
+   },
+   "frame": {
+    "t": 105,
+    "b": 474,
+    "l": 107,
+    "r": 753,
+    "w": 646
+   },
+   "img": {
+    "t": 105,
+    "b": 474,
+    "l": 107,
+    "r": 753,
+    "w": 646
+   },
+   "shot": {
+    "t": 105,
+    "b": 474,
+    "l": 107,
+    "r": 753,
+    "w": 646
+   },
+   "line": {
+    "t": 485,
+    "b": 506,
+    "l": 107,
+    "r": 753,
+    "w": 646
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 646,
+    "cw": 646,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1180",
+   "text": "xxxl",
+   "h1": {
+    "t": 142,
+    "b": 274,
+    "l": 42,
+    "r": 818,
+    "w": 777
+   },
+   "frame": {
+    "t": 112,
+    "b": 585,
+    "l": 16,
+    "r": 844,
+    "w": 828
+   },
+   "img": {
+    "t": 112,
+    "b": 585,
+    "l": 16,
+    "r": 844,
+    "w": 828
+   },
+   "shot": {
+    "t": 112,
+    "b": 585,
+    "l": 16,
+    "r": 844,
+    "w": 828
+   },
+   "line": {
+    "t": 600,
+    "b": 628,
+    "l": 16,
+    "r": 844,
+    "w": 828
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 828,
+    "cw": 828,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1366",
+   "text": "xs",
+   "h1": {
+    "t": 172,
+    "b": 212,
+    "l": 271,
+    "r": 775,
+    "w": 504
+   },
+   "frame": {
+    "t": 102,
+    "b": 515,
+    "l": 161,
+    "r": 885,
+    "w": 724
+   },
+   "img": {
+    "t": 102,
+    "b": 515,
+    "l": 161,
+    "r": 885,
+    "w": 724
+   },
+   "shot": {
+    "t": 102,
+    "b": 515,
+    "l": 161,
+    "r": 885,
+    "w": 724
+   },
+   "line": {
+    "t": 524,
+    "b": 541,
+    "l": 161,
+    "r": 885,
+    "w": 724
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 724,
+    "cw": 724,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1366",
+   "text": "d",
+   "h1": {
+    "t": 190,
+    "b": 239,
+    "l": 217,
+    "r": 829,
+    "w": 612
+   },
+   "frame": {
+    "t": 105,
+    "b": 607,
+    "l": 84,
+    "r": 962,
+    "w": 879
+   },
+   "img": {
+    "t": 105,
+    "b": 607,
+    "l": 84,
+    "r": 962,
+    "w": 879
+   },
+   "shot": {
+    "t": 105,
+    "b": 607,
+    "l": 84,
+    "r": 962,
+    "w": 879
+   },
+   "line": {
+    "t": 618,
+    "b": 639,
+    "l": 84,
+    "r": 962,
+    "w": 879
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 879,
+    "cw": 879,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "c1366",
+   "text": "xxxl",
+   "h1": {
+    "t": 202,
+    "b": 268,
+    "l": 110,
+    "r": 936,
+    "w": 826
+   },
+   "frame": {
+    "t": 112,
+    "b": 691,
+    "l": 16,
+    "r": 1030,
+    "w": 1014
+   },
+   "img": {
+    "t": 112,
+    "b": 691,
+    "l": 16,
+    "r": 1030,
+    "w": 1014
+   },
+   "shot": {
+    "t": 112,
+    "b": 691,
+    "l": 16,
+    "r": 1030,
+    "w": 1014
+   },
+   "line": {
+    "t": 706,
+    "b": 734,
+    "l": 16,
+    "r": 1030,
+    "w": 1014
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 1014,
+    "cw": 1014,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m320",
+   "text": "xs",
+   "h1": {
+    "t": 109,
+    "b": 181,
+    "l": 14,
+    "r": 306,
+    "w": 292
+   },
+   "frame": {
+    "t": 100,
+    "b": 329,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "img": {
+    "t": 100,
+    "b": 329,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "shot": {
+    "t": 100,
+    "b": 329,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "line": {
+    "t": 337,
+    "b": 368,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 400,
+    "cw": 400,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m320",
+   "text": "d",
+   "h1": {
+    "t": 103,
+    "b": 235,
+    "l": 17,
+    "r": 303,
+    "w": 286
+   },
+   "frame": {
+    "t": 103,
+    "b": 378,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "img": {
+    "t": 149,
+    "b": 378,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "shot": {
+    "t": 149,
+    "b": 378,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "line": {
+    "t": 388,
+    "b": 425,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 400,
+    "cw": 400,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m320",
+   "text": "xxxl",
+   "h1": {
+    "t": 109,
+    "b": 346,
+    "l": 23,
+    "r": 297,
+    "w": 274
+   },
+   "frame": {
+    "t": 109,
+    "b": 532,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "img": {
+    "t": 303,
+    "b": 532,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "shot": {
+    "t": 303,
+    "b": 532,
+    "l": -40,
+    "r": 360,
+    "w": 400
+   },
+   "line": {
+    "t": 545,
+    "b": 621,
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 400,
+    "cw": 400,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m375",
+   "text": "xs",
+   "h1": {
+    "t": 119,
+    "b": 191,
+    "l": 14,
+    "r": 361,
+    "w": 347
+   },
+   "frame": {
+    "t": 100,
+    "b": 368,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "img": {
+    "t": 100,
+    "b": 368,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "shot": {
+    "t": 100,
+    "b": 368,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "line": {
+    "t": 376,
+    "b": 391,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 469,
+    "cw": 469,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m375",
+   "text": "d",
+   "h1": {
+    "t": 112,
+    "b": 199,
+    "l": 17,
+    "r": 358,
+    "w": 341
+   },
+   "frame": {
+    "t": 103,
+    "b": 371,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "img": {
+    "t": 103,
+    "b": 371,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "shot": {
+    "t": 103,
+    "b": 371,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "line": {
+    "t": 381,
+    "b": 418,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 469,
+    "cw": 469,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m375",
+   "text": "xxxl",
+   "h1": {
+    "t": 109,
+    "b": 346,
+    "l": 23,
+    "r": 352,
+    "w": 329
+   },
+   "frame": {
+    "t": 109,
+    "b": 519,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "img": {
+    "t": 251,
+    "b": 519,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "shot": {
+    "t": 251,
+    "b": 519,
+    "l": -47,
+    "r": 422,
+    "w": 469
+   },
+   "line": {
+    "t": 532,
+    "b": 583,
+    "l": 0,
+    "r": 375,
+    "w": 375
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 469,
+    "cw": 469,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m507",
+   "text": "xs",
+   "h1": {
+    "t": 160,
+    "b": 197,
+    "l": 21,
+    "r": 486,
+    "w": 464
+   },
+   "frame": {
+    "t": 100,
+    "b": 463,
+    "l": 0,
+    "r": 507,
+    "w": 507
+   },
+   "img": {
+    "t": 100,
+    "b": 463,
+    "l": -63,
+    "r": 570,
+    "w": 634
+   },
+   "shot": {
+    "t": 100,
+    "b": 463,
+    "l": -63,
+    "r": 570,
+    "w": 634
+   },
+   "line": {
+    "t": 471,
+    "b": 487,
+    "l": 0,
+    "r": 507,
+    "w": 507
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 634,
+    "cw": 634,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m507",
+   "text": "d",
+   "h1": {
+    "t": 134,
+    "b": 224,
+    "l": 18,
+    "r": 489,
+    "w": 472
+   },
+   "frame": {
+    "t": 104,
+    "b": 466,
+    "l": 0,
+    "r": 507,
+    "w": 507
+   },
+   "img": {
+    "t": 104,
+    "b": 466,
+    "l": -63,
+    "r": 570,
+    "w": 634
+   },
+   "shot": {
+    "t": 104,
+    "b": 466,
+    "l": -63,
+    "r": 570,
+    "w": 634
+   },
+   "line": {
+    "t": 476,
+    "b": 495,
+    "l": 0,
+    "r": 507,
+    "w": 507
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 634,
+    "cw": 634,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m507",
+   "text": "xxxl",
+   "h1": {
+    "t": 119,
+    "b": 241,
+    "l": 24,
+    "r": 483,
+    "w": 460
+   },
+   "frame": {
+    "t": 110,
+    "b": 472,
+    "l": 0,
+    "r": 507,
+    "w": 507
+   },
+   "img": {
+    "t": 110,
+    "b": 472,
+    "l": -63,
+    "r": 570,
+    "w": 634
+   },
+   "shot": {
+    "t": 110,
+    "b": 472,
+    "l": -63,
+    "r": 570,
+    "w": 634
+   },
+   "line": {
+    "t": 485,
+    "b": 538,
+    "l": 0,
+    "r": 507,
+    "w": 507
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 634,
+    "cw": 634,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m678",
+   "text": "xs",
+   "h1": {
+    "t": 121,
+    "b": 195,
+    "l": 108,
+    "r": 570,
+    "w": 461
+   },
+   "frame": {
+    "t": 100,
+    "b": 380,
+    "l": 94,
+    "r": 584,
+    "w": 490
+   },
+   "img": {
+    "t": 100,
+    "b": 380,
+    "l": 94,
+    "r": 584,
+    "w": 490
+   },
+   "shot": {
+    "t": 100,
+    "b": 380,
+    "l": 94,
+    "r": 584,
+    "w": 490
+   },
+   "line": {
+    "t": 389,
+    "b": 405,
+    "l": 94,
+    "r": 584,
+    "w": 490
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 490,
+    "cw": 490,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m678",
+   "text": "d",
+   "h1": {
+    "t": 128,
+    "b": 219,
+    "l": 59,
+    "r": 619,
+    "w": 560
+   },
+   "frame": {
+    "t": 104,
+    "b": 444,
+    "l": 42,
+    "r": 637,
+    "w": 595
+   },
+   "img": {
+    "t": 104,
+    "b": 444,
+    "l": 42,
+    "r": 637,
+    "w": 595
+   },
+   "shot": {
+    "t": 104,
+    "b": 444,
+    "l": 42,
+    "r": 637,
+    "w": 595
+   },
+   "line": {
+    "t": 454,
+    "b": 473,
+    "l": 42,
+    "r": 637,
+    "w": 595
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 595,
+    "cw": 595,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  },
+  {
+   "dev": "m678",
+   "text": "xxxl",
+   "h1": {
+    "t": 121,
+    "b": 243,
+    "l": 40,
+    "r": 638,
+    "w": 599
+   },
+   "frame": {
+    "t": 110,
+    "b": 479,
+    "l": 16,
+    "r": 662,
+    "w": 646
+   },
+   "img": {
+    "t": 110,
+    "b": 479,
+    "l": 16,
+    "r": 662,
+    "w": 646
+   },
+   "shot": {
+    "t": 110,
+    "b": 479,
+    "l": 16,
+    "r": 662,
+    "w": 646
+   },
+   "line": {
+    "t": 492,
+    "b": 518,
+    "l": 16,
+    "r": 662,
+    "w": 646
+   },
+   "cutTop": 0,
+   "cutBottom": 0,
+   "underBar": 0,
+   "lineOnPic": 0,
+   "shotScroll": {
+    "sw": 646,
+    "cw": 646,
+    "ox": "visible",
+    "amWide": false
+   },
+   "homeInLine": false,
+   "lineTxt": "Companion to How Attention Works in a Transformer"
+  }
+ ],
+ "f05": {
+  "headings": 0,
+  "places": 1,
+  "lastPlace": "Nonfiction",
+  "find": "H3:Klara and the Sun"
+ },
+ "f09": [
+  {
+   "page": "2a",
+   "dev": "p393",
+   "href": "#ch1",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "2a",
+   "dev": "p393",
+   "href": "#ch2",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "2a",
+   "dev": "p393",
+   "href": "#ch3",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "2b",
+   "dev": "p393",
+   "href": "#sec1",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "2b",
+   "dev": "p393",
+   "href": "#ch6b",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "2b",
+   "dev": "p393",
+   "href": "#ch12",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "3",
+   "dev": "p393",
+   "href": "#ch1",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "3",
+   "dev": "p393",
+   "href": "#ch4",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "3",
+   "dev": "p393",
+   "href": "#readmore",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "4",
+   "dev": "p393",
+   "href": "#clues",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "4",
+   "dev": "p393",
+   "href": "#checker",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "4",
+   "dev": "p393",
+   "href": "#history-limits",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "5",
+   "dev": "p393",
+   "href": "#clip-box",
+   "up": true,
+   "top": 0,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "UNDER-BAR"
+  },
+  {
+   "page": "5",
+   "dev": "p393",
+   "href": "#ch1",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "5",
+   "dev": "p393",
+   "href": "#ch3",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "5",
+   "dev": "p393",
+   "href": "#ch5",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "6b",
+   "dev": "p393",
+   "href": "#attention",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "6b",
+   "dev": "p393",
+   "href": "#big-picture",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "6b",
+   "dev": "p393",
+   "href": "#attention",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "6b",
+   "dev": "p393",
+   "href": "#appendix",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "8",
+   "dev": "p393",
+   "href": "#fig-search-grid",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "8",
+   "dev": "p393",
+   "href": "#s2",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "8",
+   "dev": "p393",
+   "href": "#s3",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "8",
+   "dev": "p393",
+   "href": "#appendices",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "p393",
+   "href": "#networks",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "p393",
+   "href": "#networks",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "p393",
+   "href": "#networks",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "p393",
+   "href": "#n2",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "p393",
+   "href": "#n6",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "p393",
+   "href": "#s-how-every-deep-learning-network-works",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "p393",
+   "href": "#n7",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "p393",
+   "href": "#n3",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "p393",
+   "href": "#apx-a",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "p393",
+   "href": "#apx-a",
+   "up": true,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "p393",
+   "href": "#s1",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "p393",
+   "href": "#s3-1",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "p393",
+   "href": "#apx-a",
+   "up": false,
+   "top": 125,
+   "visible": true,
+   "sp": "125px",
+   "barTop": 113,
+   "verdict": "ok"
+  },
+  {
+   "page": "2a",
+   "dev": "c1024",
+   "href": "#ch1",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "2a",
+   "dev": "c1024",
+   "href": "#ch2",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "2a",
+   "dev": "c1024",
+   "href": "#ch3",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "2b",
+   "dev": "c1024",
+   "href": "#sec1",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "2b",
+   "dev": "c1024",
+   "href": "#ch6b",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "2b",
+   "dev": "c1024",
+   "href": "#ch12",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "3",
+   "dev": "c1024",
+   "href": "#ch1",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "3",
+   "dev": "c1024",
+   "href": "#ch4",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "3",
+   "dev": "c1024",
+   "href": "#readmore",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "4",
+   "dev": "c1024",
+   "href": "#clues",
+   "up": false,
+   "top": 1697,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "BELOW"
+  },
+  {
+   "page": "4",
+   "dev": "c1024",
+   "href": "#checker",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "4",
+   "dev": "c1024",
+   "href": "#history-limits",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "5",
+   "dev": "c1024",
+   "href": "#clip-box",
+   "up": true,
+   "top": 0,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "UNDER-BAR"
+  },
+  {
+   "page": "5",
+   "dev": "c1024",
+   "href": "#ch1",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "5",
+   "dev": "c1024",
+   "href": "#ch3",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "5",
+   "dev": "c1024",
+   "href": "#ch5",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "6b",
+   "dev": "c1024",
+   "href": "#attention",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "6b",
+   "dev": "c1024",
+   "href": "#big-picture",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "6b",
+   "dev": "c1024",
+   "href": "#attention",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "6b",
+   "dev": "c1024",
+   "href": "#appendix",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "8",
+   "dev": "c1024",
+   "href": "#fig-search-grid",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "8",
+   "dev": "c1024",
+   "href": "#s2",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "8",
+   "dev": "c1024",
+   "href": "#s3",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "8",
+   "dev": "c1024",
+   "href": "#appendices",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "c1024",
+   "href": "#networks",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "c1024",
+   "href": "#networks",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "c1024",
+   "href": "#networks",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "c1024",
+   "href": "#n2",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "c1024",
+   "href": "#n6",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "c1024",
+   "href": "#s-how-every-deep-learning-network-works",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "c1024",
+   "href": "#n7",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "9",
+   "dev": "c1024",
+   "href": "#n3",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "c1024",
+   "href": "#apx-a",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "c1024",
+   "href": "#apx-a",
+   "up": true,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "c1024",
+   "href": "#s1",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "c1024",
+   "href": "#s3-1",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  },
+  {
+   "page": "10",
+   "dev": "c1024",
+   "href": "#apx-a",
+   "up": false,
+   "top": 98,
+   "visible": true,
+   "sp": "98px",
+   "barTop": 86,
+   "verdict": "ok"
+  }
+ ],
+ "p03": [
+  {
+   "page": "about",
+   "mode": "reader",
+   "links": [
+    "Privacy Policy -> ../privacy/privacy.html"
+   ]
+  },
+  {
+   "page": "about",
+   "mode": "web",
+   "links": [
+    "Artificial Minds, the main site -> ../index.html",
+    "Privacy Policy -> ../privacy/privacy.html"
+   ]
+  },
+  {
+   "page": "privacy",
+   "mode": "reader",
+   "links": [
+    "About page -> ../about/about.html#write-h",
+    "About page -> ../about/about.html#write-h",
+    "About page -> ../about/about.html#write-h",
+    "About page -> ../about/about.html#write-h",
+    "About -> ../about/about.html"
+   ]
+  },
+  {
+   "page": "privacy",
+   "mode": "web",
+   "links": [
+    "About page -> ../about/about.html#write-h",
+    "About page -> ../about/about.html#write-h",
+    "About page -> ../about/about.html#write-h",
+    "About page -> ../about/about.html#write-h",
+    "Artificial Minds, the main site -> ../index.html",
+    "About -> ../about/about.html"
+   ]
+  }
+ ],
+ "c13": {
+  "3": {
+   "heads": [],
+   "h2": [
+    "The baby’s brain comes ready to learn",
+    "45 million words against 11.7 trillion",
+    "Four Harry Potter books, taken in at once",
+    "Monday’s lesson is still there on Friday",
+    "Four abilities models still lack",
+    "Slow to learn, quick to catch on",
+    "Continual learning",
+    "Where to read more",
+    "Sources"
+   ],
+   "frames": [
+    {
+     "tag": "DIV.plate-frame",
+     "id": "fig-spine",
+     "border": "rgba(0, 0, 0, 0)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 1655
+    },
+    {
+     "tag": "LI.",
+     "id": "fig-rl-school",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 10623
+    },
+    {
+     "tag": "LI.",
+     "id": "fig-rl-school",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 10894
+    },
+    {
+     "tag": "LI.",
+     "id": "fig-rl-school",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 11165
+    },
+    {
+     "tag": "DIV.wm-card",
+     "id": "fig5",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 15079
+    },
+    {
+     "tag": "DIV.wm-card",
+     "id": "fig5",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 15171
+    },
+    {
+     "tag": "DIV.wm-card",
+     "id": "fig5",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 15250
+    },
+    {
+     "tag": "DIV.mem-card c1",
+     "id": "fig-memory",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 17997
+    },
+    {
+     "tag": "DIV.mem-card c2",
+     "id": "fig-memory",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 17997
+    },
+    {
+     "tag": "DIV.mem-card ai c1",
+     "id": "fig-memory",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 18296
+    },
+    {
+     "tag": "DIV.mem-card ai c2",
+     "id": "fig-memory",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 18296
+    },
+    {
+     "tag": "DIV.gap-card",
+     "id": "fig8",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 21659
+    },
+    {
+     "tag": "DIV.gap-card",
+     "id": "fig8",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 22368
+    },
+    {
+     "tag": "DIV.gap-card",
+     "id": "fig8",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 23148
+    },
+    {
+     "tag": "DIV.gap-card",
+     "id": "fig8",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 23948
+    }
+   ],
+   "framesN": 15,
+   "appSection": false
+  },
+  "5": {
+   "heads": [],
+   "h2": [
+    "Is it a brain?",
+    "So where does the brain comparison come in?",
+    "One big difference from you: the dials freeze",
+    "How does it learn?",
+    "Phase one: pre-training",
+    "Phase two: post-training",
+    "Scoring method one: human feedback (RLHF)",
+    "Scoring method two: AI feedback (RLAIF)",
+    "Scoring method three: checkable answers (RLVR)",
+    "Why it still makes things up",
+    "Why are some AIs free?",
+    "But why give it away?",
+    "How do you run one?",
+    "The shrink ray: quantization",
+    "What about ChatGPT and Claude?",
+    "What else can this trick do?",
+    "A chess player that taught itself",
+    "AlphaFold, which earned its makers a Nobel Prize",
+    "Where do you start?",
+    "Three experiments you can run tonight",
+    "Where to go next",
+    "Small glossary"
+   ],
+   "frames": [
+    {
+     "tag": "FIGURE.clip-paper clip-live",
+     "id": "fig-clipping",
+     "border": "rgba(0, 0, 0, 0)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 5493
+    },
+    {
+     "tag": "DIV.clip-pic",
+     "id": "fig-clipping",
+     "border": null,
+     "sides": 0,
+     "shadow": "rgba(58, 40, 18, 0.2) 0px 1px 3px 0px",
+     "outline": null,
+     "y": 5575
+    },
+    {
+     "tag": "DIV.clip-panel",
+     "id": "fig-clipping",
+     "border": "rgb(203, 191, 163)",
+     "sides": 1,
+     "shadow": null,
+     "outline": null,
+     "y": 5912
+    },
+    {
+     "tag": "DIV.figbox",
+     "id": "fig-stages",
+     "border": "rgb(204, 204, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 13232
+    },
+    {
+     "tag": "P.note",
+     "id": "fig-stages",
+     "border": "color(srgb 0.2 0.2 0.2 / 0.22)",
+     "sides": 1,
+     "shadow": null,
+     "outline": null,
+     "y": 13431
+    },
+    {
+     "tag": "DIV.card k4",
+     "id": "fig-stages",
+     "border": "rgb(218, 218, 218)",
+     "sides": 1,
+     "shadow": null,
+     "outline": null,
+     "y": 13506
+    },
+    {
+     "tag": "P.note",
+     "id": "fig-stages",
+     "border": "color(srgb 0.2 0.2 0.2 / 0.22)",
+     "sides": 1,
+     "shadow": null,
+     "outline": null,
+     "y": 13618
+    },
+    {
+     "tag": "DIV.card k2 last",
+     "id": "fig-stages",
+     "border": "rgb(218, 218, 218)",
+     "sides": 1,
+     "shadow": null,
+     "outline": null,
+     "y": 13714
+    },
+    {
+     "tag": "P.note",
+     "id": "fig-stages",
+     "border": "color(srgb 0.2 0.2 0.2 / 0.22)",
+     "sides": 1,
+     "shadow": null,
+     "outline": null,
+     "y": 13805
+    },
+    {
+     "tag": "FIGURE.fig rl-pic",
+     "id": "fig-human-feedback",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 15494
+    },
+    {
+     "tag": "FIGURE.fig rl-pic",
+     "id": "fig-ai-feedback",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 16406
+    },
+    {
+     "tag": "FIGURE.fig rl-pic",
+     "id": "fig-checkable",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 17364
+    },
+    {
+     "tag": "LI.part",
+     "id": "fig-release",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 20766
+    },
+    {
+     "tag": "LI.part",
+     "id": "fig-release",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 20766
+    },
+    {
+     "tag": "LI.part",
+     "id": "fig-release",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 20971
+    },
+    {
+     "tag": "LI.part",
+     "id": "fig-release",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 20971
+    },
+    {
+     "tag": "DIV.box main",
+     "id": "fig-engines",
+     "border": "rgb(154, 154, 154)",
+     "sides": 4,
+     "shadow": "color(srgb 0.066667 0.066667 0.066667 / 0.08) 0px 1px 0px 0p",
+     "outline": null,
+     "y": 25618
+    },
+    {
+     "tag": "DIV.box main steel",
+     "id": "fig-engines",
+     "border": "color(srgb 0.611961 0.611961 0.611961)",
+     "sides": 4,
+     "shadow": "color(srgb 0.2 0.2 0.2 / 0.12) 0px 1px 0px 0px inset",
+     "outline": null,
+     "y": 25726
+    },
+    {
+     "tag": "DIV.encl",
+     "id": "fig-engines",
+     "border": "rgb(196, 196, 196)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 25834
+    },
+    {
+     "tag": "DIV.box main end",
+     "id": "fig-engines",
+     "border": "rgb(154, 154, 154)",
+     "sides": 4,
+     "shadow": "color(srgb 0.066667 0.066667 0.066667 / 0.08) 0px 1px 0px 0p",
+     "outline": null,
+     "y": 26202
+    },
+    {
+     "tag": "DIV.box r2",
+     "id": "fig-paths",
+     "border": "rgb(154, 154, 154)",
+     "sides": 4,
+     "shadow": "color(srgb 0.066667 0.066667 0.066667 / 0.08) 0px 1px 0px 0p",
+     "outline": null,
+     "y": 28581
+    },
+    {
+     "tag": "DIV.box steel r6",
+     "id": "fig-paths",
+     "border": "color(srgb 0.611961 0.611961 0.611961)",
+     "sides": 4,
+     "shadow": "color(srgb 0.2 0.2 0.2 / 0.12) 0px 1px 0px 0px inset",
+     "outline": null,
+     "y": 28794
+    },
+    {
+     "tag": "DIV.box r2",
+     "id": "fig-paths",
+     "border": "rgb(154, 154, 154)",
+     "sides": 4,
+     "shadow": "color(srgb 0.066667 0.066667 0.066667 / 0.08) 0px 1px 0px 0p",
+     "outline": null,
+     "y": 28581
+    },
+    {
+     "tag": "DIV.box clay r6",
+     "id": "fig-paths",
+     "border": "color(srgb 0.611961 0.611961 0.611961)",
+     "sides": 4,
+     "shadow": "color(srgb 0.2 0.2 0.2 / 0.12) 0px 1px 0px 0px inset",
+     "outline": null,
+     "y": 28794
+    },
+    {
+     "tag": "DIV.ring ai",
+     "id": "fig-family",
+     "border": "rgb(227, 227, 227)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 30213
+    },
+    {
+     "tag": "DIV.ring ml",
+     "id": "fig-family",
+     "border": "rgb(196, 196, 196)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 30248
+    },
+    {
+     "tag": "DIV.ring dl",
+     "id": "fig-family",
+     "border": "rgb(154, 154, 154)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 30284
+    },
+    {
+     "tag": "LI.kind",
+     "id": "fig-family",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 30319
+    },
+    {
+     "tag": "LI.kind",
+     "id": "fig-family",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 30424
+    },
+    {
+     "tag": "LI.kind",
+     "id": "fig-family",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 30522
+    },
+    {
+     "tag": "LI.kind",
+     "id": "fig-family",
+     "border": "rgb(217, 208, 204)",
+     "sides": 4,
+     "shadow": null,
+     "outline": null,
+     "y": 30621
+    }
+   ],
+   "framesN": 31,
+   "appSection": false
+  },
+  "privacy": {
+   "heads": [],
+   "h2": [
+    "What we do not collect",
+    "What we collect",
+    "The app for iPhone and iPad",
+    "How we use information",
+    "Data retention",
+    "Service providers",
+    "Your choices",
+    "Children’s privacy",
+    "Changes and contact"
+   ],
+   "frames": [],
+   "framesN": 0,
+   "appSection": true
+  }
+ }
+}
