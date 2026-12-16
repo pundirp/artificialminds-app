@@ -1,0 +1,7 @@
+gal-17|17|0|none|S6IPartC/testCGallery|9|
+srch-17|17|0|none|S6IPartC/testCSearch|8|
+set-17|17|0|none|S6IPartC/testCSettings|7|
+widget-17|17|0|none|S6IPartB/testF21Widget|8|
+f18e-17|17|0|none|S6IPartB/testF18Link|5|
+ts-17|17|0|none|S6IPartC/testCTextSizes|8|
+rot-17|17|0|none|S6IPartC/testCRotationAndBack|5|

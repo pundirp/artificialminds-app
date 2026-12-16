@@ -7,6 +7,7 @@ name: step6-iphones
 on:
   push:
     branches: ['step6/test-iphones']
+    paths-ignore: ['Testing/**']
 
 permissions:
   contents: write
@@ -22,11 +23,14 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
         include:
-          - job: se
-            plan: plan-se.txt
+          - job: pm
+            plan: plan-pm.txt
+            budget: 62
+          - job: c17
+            plan: plan-c17.txt
             budget: 62
     env:
       DERIVED: ${{ github.workspace }}/DerivedData

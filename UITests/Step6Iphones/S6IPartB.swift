@@ -108,6 +108,25 @@ class S6IPartB: S6IBase3 {
         return false
     }
 
+    /// At the accessibility sizes the Latest list is many screens long: an essay is opened from the search instead.
+    override func openFromLatest(_ title: String) -> Bool {
+        let big = (ProcessInfo.processInfo.environment["S6_SIZE"] ?? "").contains("Accessibility")
+        guard big else { return super.openFromLatest(title) }
+        guard searchFor(title) else { closeSearch(); return super.openFromLatest(title) }
+        sleep(2)
+        let key = String(title.prefix(14))
+        let rows = searchRows()
+        let s = screenSize()
+        let r = rows.first(where: { $0.label.localizedCaseInsensitiveContains(key) }) ?? rows.first
+        guard let row = r else { note("open-by-search-\(clean(key))", "no rows"); closeSearch(); return false }
+        let f = row.frame
+        let y = min(max(f.minY + 24, 130), s.height - 110)
+        note("open-by-search-\(clean(key))", "row '\(String(row.label.prefix(80)))' \(f), tapped at y \(Int(y))")
+        guard f.maxY > 120 && f.minY < s.height - 110 else { closeSearch(); return false }
+        tapPoint(f.midX, y); sleep(3)
+        return true
+    }
+
     func closeSearch() {
         let d = app.buttons["Done"].firstMatch
         if d.exists && d.isHittable { d.tap(); sleep(1) }

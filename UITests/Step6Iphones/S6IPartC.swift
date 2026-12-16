@@ -494,7 +494,13 @@ final class S6IPartC: S6IPartB {
             guard let p = bandPoint(b) else { note("walk-no-band-\(b)", ""); continue }
             ownerStep("band-\(name)", [0.3, 0.8, 1.5])
             tapPoint(p.x, p.y); sleep(3); shot("walk-card-\(name)")
-            let t = nodes()
+            var t = nodes()
+            let anyRead = t.all.first(where: { $0.type == .button && $0.label.hasPrefix("Read") && $0.frame.width > 1 })
+            note("walk-read-\(name)", anyRead.map { "Read at \($0.frame), screen height \(t.screen.height)" } ?? "no Read button in the tree")
+            if let r = anyRead, r.frame.maxY > t.screen.height - 110 {
+                // The Read button low on the screen, under the tab bar: one short scroll up, as the owner would.
+                dragExact(from: 0.7, to: 0.45); sleep(2); shot("walk-card-\(name)-scrolled"); t = nodes()
+            }
             let read = t.all.first(where: { $0.type == .button && $0.label.hasPrefix("Read") && $0.frame.minY > 90 && $0.frame.maxY < t.screen.height - 90 })
             if let r = read {
                 ownerStep("read-\(name)", [0.3, 0.8, 1.5, 3.0, 5.0, 8.0], distinct: 6)

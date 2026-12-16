@@ -439,6 +439,18 @@ extension S6IBase3 {
     /// The intro closed with one snapshot (fast with animations on).
     func closeIntroFast() {
         if tapId("intro-close") { sleep(1) }
+        // The app may come back where an earlier pass left it (a reader, a viewer, an experiment): back to Home.
+        for _ in 0..<4 {
+            let t = nodes()
+            if let b = t.all.first(where: { $0.type == .button && ($0.label == "Back" || $0.label == "Close" || $0.id == "viewer-close") && $0.frame.minY < 140 && $0.frame.width > 1 }) {
+                tapPoint(b.frame.midX, b.frame.midY); sleep(2); continue
+            }
+            if let h = t.all.first(where: { $0.type == .button && $0.label == "Home" && $0.frame.minY > t.screen.height - 140 }) {
+                tapPoint(h.frame.midX, h.frame.midY); sleep(1)
+                tapPoint(h.frame.midX, h.frame.midY); sleep(2)   // a second tap brings Home to its top
+            }
+            break
+        }
     }
 
     /// A Home band brought into the middle of the screen and its row's point returned, by snapshots only.
