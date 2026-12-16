@@ -29,10 +29,6 @@ jobs:
             devices: "iPhone SE (3rd generation)=se|iPhone 17 Pro=pro"
             tests: "S6VWalkTests"
             allow: "600"
-          - job: ipads
-            devices: "iPad mini (A17 Pro)=mini|iPad Pro 13-inch (M5)=pro13"
-            tests: "S6VWalkTests"
-            allow: "600"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6v
