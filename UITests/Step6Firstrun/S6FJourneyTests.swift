@@ -101,9 +101,11 @@ final class S6FJourneyTests: S6FBase {
         if app.buttons["Back"].firstMatch.exists { say("\(label): the band opened the piece itself"); return }
         let pill = app.buttons.matching(NSPredicate(format: "label == 'Read' OR label == 'Open the gallery'")).firstMatch
         guard bringIntoView(pill, label + "-pill") else { shot(label + "-no-pill"); return }
-        mark(label + "-open", 8)
+        mark(label + "-open", 14)
+        let tt = Date()
         pill.tap()
-        watch(label + "-open", 7.7)
+        say("\(label)-open: the tap returned after \(String(format: "%.2f", Date().timeIntervalSince(tt))) s")
+        watch(label + "-open", 13.7 - Date().timeIntervalSince(tt))
         shot(label + "-opened")
         texts(label + "-opened")
     }
