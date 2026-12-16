@@ -1,6 +1,6 @@
 # Step 6, tester content: Part H, nothing missing and nothing wrong
 
-Status: in progress
+Status: final
 
 Branch `step6/test-content`, cut from `origin/main` at `a7b615f`. Devices: iPhone SE (3rd generation) and iPad Pro
 13-inch (M5) simulators on the `xcode-27` runner, plus scripts on Linux.
@@ -60,5 +60,21 @@ scripts in `.github/step6-content/`.
 | S6-content-07 | iPhone SE | default | run 2: Home intro, ten bands, each card opened; Latest; Experiments | every native word equals its source; nothing cut on the smallest phone | each card's line equals its piece's card line in app.json (words_check.py); intro words come from Starter/home-art.json; Latest and Experiments titles and lines equal app.json; nothing truncated in the pictures | 1 of 1 | OK | APP | iphonese-words/0001 to 0019 (opened 0010, 0015, 0018) |
 | S6-content-08 | iPhone SE | default | run 2: search phrases 1, 2 and 5 typed into an empty field, first line opened | the essay first, landing on the line with a faint red tint | each found its essay first and landed on the line under the bar with a faint red tint; page shown 8 to 16 s after the tap (trace) | 3 of 3 | OK | APP | iphonese-search/0019 (phrase 1 landing) |
 | S6-content-09 | iPhone SE | default | run 2: the other titles and phrases | each found | NOT READ: the test's delete keys did not empty the field (the cursor sat mid-text), so later queries were mixed with earlier ones (picture 0024 shows "big part of why who contributes substantially feelings or their"). Fixed to use the field's Clear button; rerun in run 3 | n/a | NOT TESTED | HARNESS | iphonese-search/0002, 0024 |
+| S6-content-10 | iPhone SE | default | Contents of the other 9 essays; every Contents jump of 6a and 07 (headings with no id) | each row lands on its heading | Contents of 2a and 2b drawn right (picture 0020); 6a chapter 1 jump right in run 1 (row 04); the rest not reached: the test's label dump was too slow and the group hit its time limit. Fixed (one snapshot); planned in run 3 | n/a | NOT TESTED | HARNESS | iphonese-words/0020, 0022 |
+| S6-content-11 | iPhone SE | default | links by kind (essay, chapter, experiment, gallery, About, Privacy, Home, outside, mail), 3 or more each, with the trace's decide line | each lands in the app or leaves for Safari only to an outside site | not run: run 3 (a004ce5, S6CLinksTests) was ready but the runner gate stayed closed for over 2 hours | n/a | NOT TESTED | HARNESS | none |
+| S6-content-12 | iPhone SE | default | every essay and experiment whole, offline, from a fresh folder; experiment controls; -uiTestingFirstLaunch offline | every figure drawn, every control alive, no site chrome | not run (same reason); only Aldous Finch's top and chapter 1 were seen (run 1, clean, no menu, no share row) | n/a | NOT TESTED | HARNESS | iphonese-probes/0008 |
+| S6-content-13 | iPad Pro 13-inch (M5) | default | all of Part H on the iPad | as on the phone | not run (same reason); plan parked in .github/step6-content/plan-ipadpro13.next.txt | n/a | NOT TESTED | HARNESS | none |
 
 ## Not tested, and why
+
+- Run 3 (branch commit a004ce5: links by kind, all 17 titles and 11 phrases with the field cleared, Contents of every
+  essay, the jumps of 6a and 07, the five experiments with their controls) was never started: the runner gate
+  (`gate.sh 3 1`) stayed closed from 09:58 to 14:00, the longest wait allowed, while 3 to 5 other step 6 jobs ran.
+- Everything on the iPad Pro 13-inch (M5).
+- Every essay and experiment read whole offline from a fresh install, every interactive element, every caption.
+- Links tapped in the app (the Linux list L5 shows every target is bundled or routed, but no tap was proven).
+- Search by 15 of the 17 titles and 8 of the 11 phrases (harness fault, row 09).
+- Text sizes other than the default.
+- The first essay's open took 23 s on a cold simulator in run 1 and 8 to 16 s for search landings in run 2 (the reader
+  trace's "page shown"); not compared with the brief's figure, because the simulator was cold and other jobs shared the
+  runner.
