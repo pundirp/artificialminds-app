@@ -1,7 +1,8 @@
-# One line per repetition of Part A: device tag, repetition name, answer to the Photos question, picture cap for the
-# video frames of that repetition, default cap per marked window. Each repetition starts on a freshly erased simulator.
-# Run 3 (again; the first push was cancelled while queued): one full repetition per device; the second is cut by the job's deadline and counts for its first steps only.
-iphone17pro rep5 deny 260 4
-iphone17pro rep6 allow 260 4
-ipadpro13 rep5 allow 260 4
-ipadpro13 rep6 deny 260 4
+# One line per repetition: device tag, repetition name, answer to the Photos question, frame cap, default cap per
+# window, test class (default S7FJourneyTests). Each repetition starts on a freshly erased simulator.
+# Run 4: row S7-firstrun-03 on the iPhone, Settings > Privacy policy and About after fresh installs, online and offline.
+iphone17pro pages1 allow 120 4 S7FPagesTests
+iphone17pro pages2 allow 120 4 S7FPagesTests
+iphone17pro pages3 allow 120 4 S7FPagesTests
+iphone17pro pages4 allow 120 4 S7FPagesTests
+iphone17pro pages5 allow 120 4 S7FPagesTests

@@ -123,10 +123,11 @@ jobs:
           FIRST=fresh
           # Everything must end 69 minutes after the job began, so the pictures can still be gathered and uploaded.
           DEADLINE=$((JOB_T0 + 74 * 60 - 300))
-          grep -E "^${{ matrix.tag }} " .github/step7-firstrun/plan.txt | while read -r dev rep photos capt capw; do
+          grep -E "^${{ matrix.tag }} " .github/step7-firstrun/plan.txt | while read -r dev rep photos capt capw cls; do
             left=$((DEADLINE - $(date +%s)))
-            if [ "$left" -lt 1300 ]; then echo "S7R $dev $rep skipped: $left s left"; continue; fi
-            bash .github/step7-firstrun/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$photos" "$capt" "$capw" 1980 "$FIRST" "$DEADLINE" < /dev/null
+            need=1300; [ "${cls:-}" = S7FPagesTests ] && need=900
+            if [ "$left" -lt "$need" ]; then echo "S7R $dev $rep skipped: $left s left"; continue; fi
+            S7_CLASS="${cls:-S7FJourneyTests}" bash .github/step7-firstrun/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$photos" "$capt" "$capw" 1980 "$FIRST" "$DEADLINE" < /dev/null
             FIRST=erase
           done
 

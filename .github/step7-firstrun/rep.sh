@@ -35,8 +35,8 @@ TEST_RUNNER_S7_OUT="$OUT/shots" TEST_RUNNER_S7_PHOTOS="$PHOTOS" TEST_RUNNER_S7_B
   xcodebuild test-without-building -enableCodeCoverage NO \
   -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
   -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/journey.xcresult" \
-  -only-testing:ArtificialMindsUITests/S7FJourneyTests \
-  -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 480 \
+  -only-testing:ArtificialMindsUITests/${S7_CLASS:-S7FJourneyTests} \
+  -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 960 \
   > "$OUT/test.log" 2>&1 < /dev/null &
 XB=$!
 while kill -0 $XB 2> /dev/null; do
