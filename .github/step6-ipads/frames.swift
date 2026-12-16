@@ -92,9 +92,12 @@ print("S6IVID \(tag) frames \(frames.count) duration \(String(format: "%.2f", fr
 var toSave: [Int: String] = [:]
 var seq = 9000
 var darkSaved = 0
-for (mi, (name, mw)) in marks.enumerated() {
+var marksSeen = 0
+for (name, mw) in marks {
     let idxs = frames.indices.filter { recStart + frames[$0].t >= mw - 0.05 && recStart + frames[$0].t <= mw + window }
     if idxs.isEmpty { continue }
+    marksSeen += 1
+    let mi = marksSeen - 1
     var maxBlank = 0.0, blankStart: Double? = nil, darkN = 0
     var lines: [String] = []
     for (k, i) in idxs.enumerated() {
@@ -115,6 +118,16 @@ for (mi, (name, mw)) in marks.enumerated() {
     print("S6IVID \(tag) mark \(name) frames \(idxs.count) darkFrames \(darkN) longestBlank \(String(format: "%.3f", maxBlank)) s")
     for l in lines.prefix(160) { print("S6IVID \(tag) \(name) \(l)") }
     if mi < maxMarks {
+        // Every frame where the picture changes (white share or brightness), up to 12 per mark.
+        var prevW = frames[idxs[0]].white, prevL = frames[idxs[0]].luma, changeSaved = 0
+        for i in idxs {
+            let f = frames[i]
+            if (abs(f.white - prevW) > 0.06 || abs(f.luma - prevL) > 5) && changeSaved < 12 && toSave[i] == nil {
+                changeSaved += 1; seq += 1
+                toSave[i] = String(format: "%04d__vid-%@__%@-chg%+.3fs", seq, tag, name, recStart + f.t - mw)
+                prevW = f.white; prevL = f.luma
+            }
+        }
         for o in offsets {
             if let i = idxs.min(by: { abs(recStart + frames[$0].t - mw - o) < abs(recStart + frames[$1].t - mw - o) }), toSave[i] == nil {
                 seq += 1

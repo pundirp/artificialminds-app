@@ -199,7 +199,7 @@ class S6IBase: XCTestCase {
 
     func cutNetwork() { host("cut") }
     func restoreNetwork() { host("restore") }
-    func recStart(_ name: String) { host("recstart", name); mark("rec-\(name)") }
+    func recStart(_ name: String, opts: String = "") { host("recstart", opts.isEmpty ? name : name + "\n" + opts); mark("rec-\(name)") }
     func recStop(_ name: String, marks: String = "") { host("recstop", name + "\n" + marks, timeout: 80) }
 
     // MARK: launching

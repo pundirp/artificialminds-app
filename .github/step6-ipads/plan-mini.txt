@@ -1,10 +1,12 @@
-# Run 3: Part B, the entries the owner meets first (F22, F18, F1, F2, F3, F20), on a freshly erased simulator.
+# Run 4: Part B, second pass: F18 (owner), F2 without a tap, F3 launched during a cut, then F4 to F19 and the keyboard.
 fresh
-S6IPartBTests/testF22BandsOwner 600
-S6IPartBTests/testF18ReturnOwner 480
-S6IPartBTests/testF1SearchLandings 480
-S6IPartBTests/testF2Slow 300
-S6IPartBTests/testF2Fail 240
-S6IPartBTests/testF3RealCut 360
-S6IPartBTests/testF20FirstLaunch 420
-S6IPartBTests/testF3Offline 300
+S6IPartBTests/testF18ReturnOwner 520
+S6IPartBTests/testF2Slow 330
+S6IPartBTests/testF3LaunchCut 330
+S6IPartBTests/testF4F5Share 300
+S6IPartBTests/testF6F7Canon 420
+S6IPartBTests/testF16Contents 300
+S6IPartBTests/testKeysAndBars 360
+S6IPartBTests/testF19EndLink 240
+S6IPartBTests/testF9Turn 240
+S6IPartBTests/testFigures 300

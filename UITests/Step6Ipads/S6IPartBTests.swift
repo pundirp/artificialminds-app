@@ -12,7 +12,7 @@ final class S6IPartBTests: S6IJourneys {
         sleep(2)
         shot("owner-first-screen")
         dismissIntro()
-        recStart("bands")
+        recStart("bands", opts: "prefix=band\nmaxmarks=6\noffsets=0.3,0.8")
         var opened = 0
         var dark = 0
         for round in 0..<4 {
@@ -49,6 +49,9 @@ final class S6IPartBTests: S6IJourneys {
         launch(mode: .owner)
         sleep(2)
         shot("start")
+        barState("start")
+        // The previous test may have left an essay open, which the app brings back: note it and go back to the tabs.
+        for _ in 0..<3 where has("Back") || any("viewer-close").exists { closeTop(); sleep(1) }
         // 1. An essay at its place.
         if openFromLatest("Who Killed Aldous Finch") {
             sleep(5)
@@ -108,7 +111,7 @@ final class S6IPartBTests: S6IJourneys {
     func testF1SearchLandings() {
         launch(["-uiTestingForgetPlace"])
         sleep(3)
-        recStart("search")
+        recStart("search", opts: "prefix=land-\nmaxmarks=6\noffsets=1.0,2.5")
         // B-26: the focused empty field.
         if openSearch() { shot("search-focused-empty"); look("search-focused-empty-ocr"); closeSearch() }
         searchLanding("toddler", tag: "toddler")
@@ -145,7 +148,7 @@ final class S6IPartBTests: S6IJourneys {
     func testF1SearchTrace() {
         launch(["-uiTestingForgetPlace"], mode: .trace)
         sleep(4)
-        recStart("search-trace")
+        recStart("search-trace", opts: "prefix=land-\nmaxmarks=6\noffsets=1.0,2.5")
         searchLanding("toddler", tag: "toddler-trace")
         back(); closeSearch()
         goTab("Experiments"); sleep(1)
@@ -157,32 +160,48 @@ final class S6IPartBTests: S6IJourneys {
 
     func testF2Slow() {
         launch(["-uiTestingNetSlow", "-uiTestingForgetPlace"])
-        guard openFromLatest("How Attention Works") else { return }
+        goTab("Latest"); sleep(1)
+        let row = button(containing: "How Attention Works")
+        for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        guard row.exists else { say("no row for How Attention Works"); return }
+        mark("slow-open")
+        row.tap()
         let t0 = Date()
-        var tried = false
-        for t in [3.0, 10, 18, 25, 35, 45, 60, 75] {
+        // Phase 1: no tap at all. Brief 4.6: the page is ready after about 40 to 50 s.
+        var shownAt = -1.0
+        for t in [3.0, 8, 13, 18, 25, 35, 45, 55, 65] {
             let d = t - Date().timeIntervalSince(t0)
             if d > 0 { usleep(useconds_t(d * 1_000_000)) }
-            let again = app.buttons["Try again"].firstMatch
             let failed = app.staticTexts["This did not load."].firstMatch.exists
-            say(String(format: "slow t=%.0f shown=%@ failed=%@ tryAgain=%@", t, traceShown.exists ? "yes" : "no", failed ? "yes" : "no", again.exists ? "yes" : "no"))
-            if t == 25 || t == 60 || t == 75 { look(String(format: "slow-%.0fs", t)) } else { shot(String(format: "slow-%.0fs", t)) }
-            if again.exists && again.isHittable && !tried {
-                tried = true
-                again.tap()
-                say("Try again tapped at \(Int(Date().timeIntervalSince(t0))) s")
-                _ = burst("slow-again", seconds: 1.5, saveAt: [0.1, 0.5, 1.4])
-                let t1 = Date()
-                for u in [10.0, 25, 40, 55] {
-                    let dd = u - Date().timeIntervalSince(t1)
-                    if dd > 0 { usleep(useconds_t(dd * 1_000_000)) }
-                    say(String(format: "after Try again t=%.0f shown=%@", u, traceShown.exists ? "yes" : "no"))
-                    if u == 55 { look("slow-again-55s") } else { shot(String(format: "slow-again-%.0fs", u)) }
-                }
-                break
-            }
+            let again = app.buttons["Try again"].firstMatch.exists
+            let shown = traceShown.exists
+            if shown && shownAt < 0 { shownAt = Date().timeIntervalSince(t0) }
+            say(String(format: "slow no-tap t=%.0f (real %.1f) shown=%@ failed=%@ tryAgain=%@", t, Date().timeIntervalSince(t0), shown ? "yes" : "no", failed ? "yes" : "no", again ? "yes" : "no"))
+            if [3.0, 18, 45, 65].contains(t) { look(String(format: "slow-notap-%.0fs", t)) } else { shot(String(format: "slow-notap-%.0fs", t)) }
         }
-        traceTail("slow", lines: 20)
+        say("slow page shown without a tap at \(shownAt) s")
+        traceTail("slow-first", lines: 60)
+        // Phase 2: Back, open it again, and this time tap Try again as soon as it shows.
+        closeTop()
+        goTab("Latest"); sleep(1)
+        guard row.exists else { return }
+        row.tap()
+        let t1 = Date()
+        let again = app.buttons["Try again"].firstMatch
+        if again.waitForExistence(timeout: 40) {
+            say(String(format: "second open: Try again at %.1f s", Date().timeIntervalSince(t1)))
+            mark("slow-again")
+            again.tap()
+            let t2 = Date()
+            _ = burst("slow-again", seconds: 1.5, saveAt: [0.1, 0.5, 1.4])
+            for u in [10.0, 25, 40, 55, 70] {
+                let dd = u - Date().timeIntervalSince(t2)
+                if dd > 0 { usleep(useconds_t(dd * 1_000_000)) }
+                say(String(format: "after Try again t=%.0f shown=%@ failed=%@", u, traceShown.exists ? "yes" : "no", app.staticTexts["This did not load."].firstMatch.exists ? "yes" : "no"))
+                if u == 70 { look("slow-again-70s") } else { shot(String(format: "slow-again-%.0fs", u)) }
+            }
+        } else { say("second open: no Try again within 40 s, shown=\(traceShown.exists)"); look("slow-second-40s") }
+        traceTail("slow-second", lines: 40)
     }
 
     /// NetFail: the failure, and what Try again shows while it tries.
@@ -245,6 +264,26 @@ final class S6IPartBTests: S6IJourneys {
         say("line after relaunch: \(has("No connection. What is kept still opens."))")
     }
 
+    /// F3 with the cut made before the launch, then the connection back: does the line come, stay and go?
+    func testF3LaunchCut() {
+        cutNetwork()
+        launch(["-uiTestingForgetPlace"])
+        sleep(5)
+        for t in ["Home", "Latest", "Gallery", "Experiments"] { goTab(t); sleep(2); look("launchcut-\(t)") }
+        if openFromLatest("Who Killed Aldous Finch") { sleep(6); look("launchcut-essay"); closeTop() }
+        goTab("Home"); sleep(20); look("launchcut-home-later")
+        say("line during the cut: \(has("No connection. What is kept still opens."))")
+        traceTail("launchcut", "app-trace", lines: 30)
+        restoreNetwork()
+        for t in [10, 30, 60] {
+            sleep(t == 10 ? 10 : (t == 30 ? 20 : 30))
+            goTab(t == 30 ? "Latest" : "Home"); sleep(1)
+            say("line \(t) s after the restore: \(has("No connection. What is kept still opens."))")
+            look("launchcut-restored-\(t)s")
+        }
+        traceTail("launchcut-restored", "app-trace", lines: 30)
+    }
+
     // MARK: F20 and C-04: the first launch's Try again, with the switches, and with a real cut that is then restored.
 
     func testF20FirstLaunch() {
@@ -253,6 +292,8 @@ final class S6IPartBTests: S6IJourneys {
         let homeCtl = tab("Home").waitForExistence(timeout: 45)
         say("control first launch, site reachable: Home within 45 s: \(homeCtl)")
         look("first-control")
+        traceTail("first-control", "app-trace", lines: 30)
+        say("app-trace-keys: \(traceText("app-trace-keys").prefix(600))")
         app.terminate()
         for sw in ["-uiTestingOffline", "-uiTestingSiteDown"] {
             launch(["-uiTestingFirstLaunch", "-uiTestingFreshFolder", sw], waitHome: false)

@@ -188,6 +188,8 @@ class S6IJourneys: S6ISettingsBase {
         sleep(2)
         look("\(tag)-relaunch-6s")
         barState("\(tag)-relaunch")
+        sleep(9)
+        look("\(tag)-relaunch-15s")
     }
 
     // MARK: Home
