@@ -1,6 +1,8 @@
-# Step 6 tester "firstrun": the owner's first ten minutes, as he would meet them. Runs only on pushes to
-# step6/test-firstrun. Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to push the scaled
-# screenshots to the orphan branch step6/shots-firstrun.
+# Step 6 tester "firstrun": the owner's first ten minutes, as he would meet them (brief, Part A). Runs only on pushes
+# to step6/test-firstrun. Each repetition erases the simulator, films its screen (simctl recordVideo), runs the ten
+# steps with no launch argument (step 10's second launch alone passes -uiTestingOffline), and cuts the film into frames
+# around every marked transition. Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to push the
+# scaled pictures to the orphan branch step6/shots-firstrun.
 name: step6-firstrun
 
 on:
@@ -21,12 +23,20 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
-        device: ["iPhone 17 Pro"]
+        include:
+          - device: "iPhone 17 Pro"
+            family: iPhone
+            tag: iphone17pro
+          - device: "iPad Pro 13-inch (M5)"
+            family: iPad
+            tag: ipadpro13
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6f
+      CUT: ${{ github.workspace }}/s6f-cut-frames
+      BURST: "1"
     steps:
       - uses: actions/checkout@v7
 
@@ -36,6 +46,14 @@ jobs:
           if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
           xcodebuild -version
           echo "S6F commit $(git rev-parse --short HEAD)"
+          echo "S6F ffmpeg: $(command -v ffmpeg || echo none)"
+
+      - name: The frame cutter
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          xcrun swiftc -O -swift-version 5 -o "$CUT" .github/step6-firstrun/cut-frames.swift 2>&1 | grep -v "deprecated" | head -30
+          ls -la "$CUT" && echo "S6F cutter built" || echo "S6F cutter NOT built"
 
       - name: Generate the Xcode project
         timeout-minutes: 5
@@ -43,11 +61,26 @@ jobs:
           BIN="$(sh tools/install-xcodegen.sh)"
           "$BIN/xcodegen" generate --spec project.yml
 
-      - name: Create the simulator
+      - name: Create and choose the simulator
         id: sim
         timeout-minutes: 5
         run: |
-          id="$(python3 tools/pick-simulator.py iPhone "${{ matrix.device }}")"
+          python3 - "${{ matrix.device }}" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
+          if have: print("present:", name); sys.exit(0)
+          types = [t for t in d["devicetypes"] if t["name"] == name]
+          tid = types[0]["identifier"] if types else ""
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not types or not rts: print("cannot create", name); sys.exit(0)
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          PY
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} "${{ matrix.device }}")"
           echo "S6F simulator $id"
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
@@ -62,24 +95,17 @@ jobs:
             COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | head -40; exit 1; }
           tail -2 "$RESULTS/build.log"
 
-      - name: Smoke
-        timeout-minutes: 15
+      - name: Part A repetitions
+        timeout-minutes: 52
         continue-on-error: true
         run: |
-          ID="${{ steps.sim.outputs.id }}"
-          xcrun simctl bootstatus "$ID" -b > /dev/null
-          TEST_RUNNER_S6_OUT="$RESULTS/shots" xcodebuild test-without-building -enableCodeCoverage NO \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/smoke.xcresult" \
-            -only-testing:ArtificialMindsUITests/S6FSmokeTests \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 360 \
-            > "$RESULTS/smoke.log" 2>&1 < /dev/null
-          echo "rc=$?"
-          grep -E "S6F t=|Test Case .*(passed|failed)|\*\* TEST" "$RESULTS/smoke.log" | cut -c1-300
+          grep -E "^${{ matrix.tag }} " .github/step6-firstrun/plan.txt | while read -r dev rep photos capt capw; do
+            bash .github/step6-firstrun/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$photos" "$capt" "$capw" 1380 < /dev/null
+          done
 
-      - name: Publish the screenshots
+      - name: Publish the pictures
         if: always()
-        timeout-minutes: 8
+        timeout-minutes: 10
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash .github/step6-firstrun/publish-shots.sh firstrun "$RESULTS/shots" "run-${{ github.run_number }}-${{ github.run_id }}" iphone17pro default
+        run: bash .github/step6-firstrun/publish.sh "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.tag }}" 260

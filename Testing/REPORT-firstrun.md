@@ -1,0 +1,28 @@
+# Step 6 tester firstrun: Part A, the owner's first ten minutes
+
+Status: in progress
+
+Tester: firstrun. Branch: step6/test-firstrun. Devices: iPhone 17 Pro, iPad Pro 13-inch (M5).
+
+## Runs
+
+| Run | Run id | Commit tested (main + harness) | What it did |
+|---|---|---|---|
+| 1 | 49718568045 | 8a022dd (main a7b615f + smoke files) | Smoke run: build, one launch with no argument, three pictures pushed to step6/shots-firstrun under run-1-49718568045/iphone17pro/. The loop is proven. |
+
+## How the evidence is read
+
+Pictures are pushed by each job to the orphan branch `step6/shots-firstrun`, one folder per run, device and repetition
+(`run-<n>-<id>/<device>/<rep>/`). The labelled pictures are the test's own screenshots; `frames/` holds frames cut from a
+screen video of the whole repetition (`xcrun simctl io recordVideo`, cut with AVFoundation by
+`.github/step6-firstrun/cut-frames.swift`) around every marked transition: the frame on screen at +0.0 s, then every
+0.25 s to 2.5 s, then every 0.5 s, skipping frames equal to the last one kept, plus every dark frame and the first frame of
+every blank stretch. Timing and state come from the job log lines `S6F` (test steps), `S6V` (video windows: blank and dark
+stretches in ms and frames) and `S6R` (repetition). I fetch the branch with git and open each picture with the Read tool.
+
+Run 1 pictures (smoke): `run-1-49718568045/iphone17pro/0001__testSmokeThreeShots__launch-plus-0s.jpg` shows the
+launch screen (the name "Artificial Minds" alone on white); `0003__...launch-plus-8s.jpg` shows Home complete at 8 s.
+
+## Rows
+
+(Filled after the Part A runs.)

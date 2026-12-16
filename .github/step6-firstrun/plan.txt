@@ -1,0 +1,4 @@
+# One line per repetition of Part A: device tag, repetition name, answer to the Photos question, picture cap for the
+# video frames of that repetition, cap per marked window. Each repetition starts on a freshly erased simulator.
+iphone17pro rep1 allow 150 8
+ipadpro13 rep1 deny 150 8
