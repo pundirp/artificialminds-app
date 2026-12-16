@@ -537,6 +537,8 @@ final class S6IPartCTests: S6IJourneys {
         launch(mode: .owner, waitHome: false)
         _ = tab("Home").waitForExistence(timeout: 40)
         shot("owner-launch")
+        barState("owner-launch")
+        for _ in 0..<3 where has("Back") || any("viewer-close").exists { closeTop(); sleep(1) }
         sleep(3)
         look("owner-home")
         for _ in 0..<6 { app.swipeUp(velocity: .default) }

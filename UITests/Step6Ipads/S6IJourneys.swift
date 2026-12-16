@@ -203,6 +203,8 @@ class S6IJourneys: S6ISettingsBase {
         for i in 0..<14 {
             if b.exists && b.isHittable {
                 let f = b.frame, w = app.windows.firstMatch.frame
+                // Bands stand side by side on the large iPad (tall columns); there any hittable band is reached.
+                if f.height > w.height * 0.4 { return true }
                 if f.minY > w.minY + 90 && f.maxY < w.maxY - 90 { return true }
             }
             let w = app.windows.firstMatch.frame

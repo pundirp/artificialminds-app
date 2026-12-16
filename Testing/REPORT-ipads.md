@@ -14,7 +14,7 @@ Status: in progress
 | 1 | 49730114268 | f38e439 | a7b615f | build failed (a name in my test code), cancelled; tested nothing |
 | 2 | 49742634811 | 7e2a1e6 | a7b615f | smoke run, probes, F17, F21, F20, F1 (mini; 13-inch see below) |
 | 3 | 49766980193 | 3121f65 | a7b615f | Part B: F22, F18, F1, F2, F3, F20 |
-| 4 | 49778805028 | 710b2d8 | a7b615f | Part B second pass: F18, F2, F3, F4 to F19, keyboard |
+| 4 | 49778805028 | 710b2d8 | a7b615f | cancelled: the mini job hit the 75 minute job limit before the publish step, so no pictures and no log; the 13-inch job never started. The test budget is now 47 minutes |
 
 ## How the evidence is read
 

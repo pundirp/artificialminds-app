@@ -76,7 +76,7 @@ jobs:
           tail -2 "$OUT/build.log"
 
       - name: Tests, one xcodebuild per test, from the plan
-        timeout-minutes: 56
+        timeout-minutes: 52
         continue-on-error: true
         run: |
           ID="${{ steps.sim.outputs.id }}"
@@ -103,7 +103,7 @@ jobs:
             grep -a '^S6I ' "$OUT/logs/$n.txt" | cut -c1-760
             echo "S6I time $t $(( $(date +%s) - T0 ))"
           }
-          T0=$(date +%s); BUDGET=3180
+          T0=$(date +%s); BUDGET=2820
           prep
           bash .github/step6-ipads/hostctl.sh "$ID" "$TEST_RUNNER_S6_CTL" "$OUT/vid" > "$OUT/hostctl.log" 2>&1 &
           HC=$!
@@ -113,6 +113,8 @@ jobs:
               fresh)
                 echo "S6I fresh simulator ready at $(( $(date +%s) - T0 )) s"
                 runtest S6ISetupTests/testFullScreen 150 ;;
+              privacy-reset)
+                xcrun simctl privacy "$ID" reset all org.artificial-minds.app && echo "S6I privacy reset for the app at $(( $(date +%s) - T0 )) s" ;;
               erase)
                 echo "S6I erase at $(( $(date +%s) - T0 )) s"
                 xcrun simctl shutdown "$ID" || true; xcrun simctl erase "$ID"; xcrun simctl boot "$ID"; prep
@@ -122,13 +124,13 @@ jobs:
           done < .github/step6-ipads/plan-${{ matrix.dev }}.txt
           kill $HC 2>/dev/null
           sudo pfctl -a com.apple/s6iblock -F all 2>/dev/null; sudo sed -i '' '/# s6i$/d' /etc/hosts
-          xcrun simctl spawn "$ID" log show --last 60m --predicate 'process == "ArtificialMinds" AND (messageType == fault OR eventMessage CONTAINS[c] "crash")' --style compact 2>/dev/null | tail -20 | sed 's/^/S6I applog /' || true
+          perl -e 'alarm shift @ARGV; exec @ARGV' 60 xcrun simctl spawn "$ID" log show --last 60m --predicate 'process == "ArtificialMinds" AND (messageType == fault OR eventMessage CONTAINS[c] "crash")' --style compact 2>/dev/null | tail -20 | sed 's/^/S6I applog /' || true
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i artificial | sed 's/^/S6I crash report /' || true
           true
 
       - name: Frames from the screen recordings
         if: always()
-        timeout-minutes: 8
+        timeout-minutes: 6
         continue-on-error: true
         run: |
           [ -x "$OUT/frames" ] || { echo "S6I no frames tool"; exit 0; }

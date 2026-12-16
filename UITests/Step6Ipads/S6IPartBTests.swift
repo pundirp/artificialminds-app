@@ -55,8 +55,9 @@ final class S6IPartBTests: S6IJourneys {
         // 1. An essay at its place.
         if openFromLatest("Who Killed Aldous Finch") {
             sleep(5)
+            look("essay-opened-5s")
             for _ in 0..<4 { web.swipeUp(velocity: .default) }
-            sleep(2)
+            sleep(4)
             look("essay-before-quit")
             quitAsPerson()
             relaunchTimed("essay", mode: .owner)

@@ -1,12 +1,8 @@
-# Run 4: Part B, second pass: F18 (owner), F2 without a tap, F3 launched during a cut, then F4 to F19 and the keyboard.
+# Run 5 (13-inch): F22 with the column layout fix, then the Part B second pass.
 fresh
-S6IPartBTests/testF18ReturnOwner 520
+S6IPartBTests/testF22BandsOwner 600
+S6IPartBTests/testF18ReturnOwner 480
 S6IPartBTests/testF2Slow 330
 S6IPartBTests/testF3LaunchCut 330
-S6IPartBTests/testF4F5Share 300
-S6IPartBTests/testF6F7Canon 420
 S6IPartBTests/testF16Contents 300
-S6IPartBTests/testKeysAndBars 360
-S6IPartBTests/testF19EndLink 240
-S6IPartBTests/testF9Turn 240
-S6IPartBTests/testFigures 300
+S6IPartBTests/testF6F7Canon 420
