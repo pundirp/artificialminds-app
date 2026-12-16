@@ -1,6 +1,6 @@
 # Step 6 tester reviewer: Part G, Apple's reviewer
 
-Status: in progress
+Status: final
 
 - Branch: `step6/test-reviewer`, cut from `main` at a7b615f. `main` was still at a7b615f before every run (checked with
   `git fetch --depth 1 origin main` before each push), so every row tests the app of a7b615f; my commits add only my own
@@ -40,7 +40,8 @@ Status: in progress
 | 4 | 6126687 (app of main a7b615f) | 49773415553 | iPhone: notes steps 1, 2, 3, 7 again, widget, Spotlight, Reduce Motion, Keep and the site cut again |
 | 5 | 62e7263 | 49778341685 | Cancelled by me while queued, before it started (replaced by run 6) |
 | 6 | baed5c7 (app of main a7b615f) | 49795071545 | One job, iPhone then iPad: Save to Photos, pinch and swipe, reader again with slow scrolls, outside link, widget tap, Reduce Motion |
-RUN7ROW
+| 7 | e3566fb | 49806894501 | No runner acquired ("The job was not acquired by Runner of type hosted even after multiple attempts"); nothing ran |
+| 8 | 3a33561 (app of main a7b615f) | 49809934549 | One job, the run 7 plan: iPhone selection Share (cut by the phase alarm after a slow build), iPad first launch with the site cut, Reduce Motion, widget, selection, landscape |
 
 Harness faults on the way (mine, not the app's): stale element queries (runs 2, 4), a swipe that closed the viewer with
 the share sheet (run 2), the iPad's column Home carries no `band-N` identifiers so run 3 waited 60 s per test, and the
@@ -73,7 +74,7 @@ Spotlight field is not in SpringBoard's tree (runs 4, 6). Each was fixed or the 
 | R12 | both | Look for anything that roams the web inside the app | No in-app browser | None found: outside links go to Safari, the share sheet's "Open in Safari" is the system's | all runs | OK | | as R11 |
 | R13 | both | Nothing mentions another platform, a price, a beta or a test | None in the app's own words | None in the app's own screens; essay prose mentions Android and Windows once each (R02) and essay facts carry prices (C$1,630) | all runs | OK | | R02, r3/ipadpro13-p1-release/0018 |
 | R14 | iPhone | First launch with the site cut before the app ever ran (fresh install) | Usable | Home, the "No connection. What is kept still opens." line, essays (toddler, law) whole, gallery and viewer pictures, experiments all open | 1 of 1 | OK | | r2/iphone17pro-p5-offline-first/0007 to 0017 |
-IPADP5ROW
+| R15 | iPad | First launch with the site cut before the app ever ran (fresh install) | Usable | Home with "No connection. What is kept still opens.", Latest, the toddler and law essays whole, Gallery, viewer, Experiments and an experiment, Search "law" and its result, Settings and the privacy policy all open | 1 of 1 | OK | | r8/ipadpro13-p5-offline-first/0001 to 0022 |
 | R16 | both | Online, no Keep yet: Settings | | "All essays and experiments: Kept on this device, 33 MB" (no button); "The gallery's pictures: 44 MB" with Keep; "On this device now: 43 MB" | 5 of 5 | see S6-reviewer-01 | | r4/iphone17pro-p3-keep/0001, r3/ipadpro13-p3-keep/0001 |
 | R17 | both | Keep on the gallery row | Size first, then it keeps | "Keeping, 10 of 99 files", done in 8 to 12 s, row "Kept on this device, 44 MB" and Remove, "On this device now: 87 MB" | 3 of 3 | OK | | r4/iphone17pro-p3-keep/0002, 0003; r3/ipadpro13-p3-keep/0002, 0003 |
 | R18 | both | After Keep, the site cut: Home, Gallery, viewer (swipe, zoom), an essay, Search "law", Settings | All open | All open; Home shows "No connection. What is kept still opens."; full-size pictures in the viewer, swipes and zoom work; Home keeps "continue reading: Artificial Minds and the Law" | 3 of 3 | OK | | r4/iphone17pro-p4-offline-kept/0001 to 0012, r3/ipadpro13-p4-offline-kept/0001 to 0012 |
@@ -91,17 +92,17 @@ followed online first; step 4 is the offline pass (the site cut, R16 to R19).
 | N02 | both | "Home, Latest, Gallery and Experiments are native screens built from the site's index, with native illustrations and motion." | Four native tabs (top tab bar and sidebar on iPad) | all runs | OK | | r2/iphone17pro-p1-release/0007 to 0013, r3/ipadpro13-p1-release/0007 to 0013 |
 | N03 | both | "Search (magnifying glass, top right) searches every essay, chapter and picture on the device, also offline." | Top right on both (x 348 of 402, x 984 of 1032); "law" finds the essay's chapters with the site cut | 2 of 2 online, 3 of 3 offline | OK | | r4/iphone17pro-q2-notes-again/0016, r4/iphone17pro-p4-offline-kept/0010, 0011 |
 | N04 | both | "Offline reading: the app keeps the newest essays by itself. Settings (gear, top left) > Keep for offline keeps everything, with the size shown first." | Gear top left: yes. But every essay and experiment is already in the app ("Kept on this device, 33 MB", no button), and Keep is only on the gallery row. The notes flag this bullet themselves as out of date | 5 of 5 | FIX S6-reviewer-01 | APP (notes) | r4/iphone17pro-p3-keep/0001, r3/ipadpro13-p3-keep/0001 |
-| N05 | both | "A reader with its own bar: Contents, text size (the ... button), your place kept in each essay, footnotes in a sheet, and sharing a selected passage with a link to it." | Contents: yes. "..." holds Text size Larger and Smaller and Copy link, Larger works. Place kept: Home shows "continue reading: Artificial Minds and the Law". Footnote "1" opens a sheet with the source. Selected passage: SELROW | SELHOW | SELVERDICT | | r6/iphone17pro-q3-notes/0017, 0024, 0025; r4/iphone17pro-p4-offline-kept/0001; r4/iphone17pro-q2-notes-again/0004; r6/ipadpro13-q3-notes/0004; SELEV |
+| N05 | both | "A reader with its own bar: Contents, text size (the ... button), your place kept in each essay, footnotes in a sheet, and sharing a selected passage with a link to it." | Contents: yes. "..." holds Text size Larger and Smaller and Copy link, Larger works. Place kept: Home shows "continue reading: Artificial Minds and the Law". Footnote "1" opens a sheet with the source. Selected passage: the reader shows a selection menu (Copy, AutoFill, Look Up and an arrow; the tree also lists Share), but my test never reached the share sheet of a selected passage, so "with a link to it" is not checked | menu 2 of 2 (iPhone r4, r6); share 0 of 3 tries | OK for Contents, text size, place and footnotes; NOT TESTED (HARNESS) for the selected passage | | r6/iphone17pro-q3-notes/0017, 0024, 0025; r4/iphone17pro-p4-offline-kept/0001; r4/iphone17pro-q2-notes-again/0004; r6/ipadpro13-q3-notes/0004; r6/iphone17pro-q3-notes/0026 |
 | N06 | both | "A picture viewer: pinch to zoom, swipe through the collection, Share, Copy link and Save to Photos (add-only)." | Pinch: the picture grows from 378 to 1512 points wide (iPhone), 869 to 2225 (iPad); swipes move 38 to 39 to 40 of 99; Share opens the share sheet with the picture's title and artificial-minds.org; Copy link shows "Link copied"; Save to Photos asks add-only (R10) | 2 of 2 each | OK | | r6/iphone17pro-q3-notes/0002 to 0015, r6/ipadpro13-q3-notes/0007 to 0020 |
-| N07 | both | "A Today's picture widget in three sizes." | Three sizes in the widget gallery, "Today's picture, See one picture from the Still Point Gallery each day."WIDGETIPAD | WIDGETHOW | OK | | r4/iphone17pro-p6-springboard/0006 to 0008, r6/iphone17pro-p6-springboard/0006 to 0008WIDGETEV |
+| N07 | both | "A Today's picture widget in three sizes." | Three sizes in the widget gallery, "Today's picture, See one picture from the Still Point Gallery each day." Same on the iPad. | 3 of 3 (iPhone r4, r6; iPad r8) | OK | | r4/iphone17pro-p6-springboard/0006 to 0008, r6/iphone17pro-p6-springboard/0006 to 0008, r8/ipadpro13-p6-springboard/0006 to 0008 |
 | N08 | both | "Spotlight: essays, chapters and pictures can be found from the Home Screen search." | The simulator's Spotlight field opened (r4 picture) but is not in SpringBoard's tree, so nothing could be typed; the simulator also never lists an app's items (brief 4.6) | 2 tries | NOT TESTED | SIMULATOR | r4/iphone17pro-p6-springboard/0011, r6/iphone17pro-p6-springboard/0012 |
 | N09 | both | "1. Home: tap any band to open it, then Read." | Band 3 opens to its card with Read; Read opens "Who learns faster, a toddler or a chatbot?"; Back returns to Home | 2 of 2 | OK | | r4/iphone17pro-q2-notes-again/0002, 0003, 0005; r6/ipadpro13-q3-notes/0002, 0003, 0005 |
-| N10 | both | "The open card's illustration moves (Reduce Motion stops it)." | My measure (mean difference of three pictures 0.8 s apart, drawn at 48 by 48) gives 0.01 on the iPad's open card and 0.00 with Reduce Motion on (iPhone RMIPAD): too coarse to tell a slow drawing from a still one, and still pictures cannot show motion | RMHOW | NOT TESTED | HARNESS | r6/iphone17pro-p7-reduce-motion/0002, 0003RMEV |
+| N10 | both | "The open card's illustration moves (Reduce Motion stops it)." | My measure (mean difference of three pictures 0.8 s apart, drawn at 48 by 48) gives 0.01 on the iPad's open card and 0.00 with Reduce Motion on (iPhone  r6 and iPad r8): too coarse to tell a slow drawing from a still one, and still pictures cannot show motion | 1 without, 2 with Reduce Motion | NOT TESTED | HARNESS | r6/iphone17pro-p7-reduce-motion/0002, 0003, r8/ipadpro13-p7-reduce-motion/0002, 0003 |
 | N11 | both | "2. Gallery: tap Today's picture or any picture to open the viewer. "..." gives Share, Copy link and Save to Photos." | Both open the viewer ("Two Families Under the Elm's Bark" from the grid); "..." shows Save to Photos, Copy link, Share | 4 of 4 | OK | | r6/iphone17pro-q3-notes/0002, 0003, 0015; r3/ipadpro13-p2-notes/0004 |
 | N12 | both | "3. Search: tap the magnifying glass and type "thermostat" or "law"." | "thermostat": 1 result, "Where the Light Begins, Experiment 5", its row showing "Thermostat"; it opens the experiment at its top, where the Thermostat line is in view on the iPad and below the fold on the iPhone. "law": 205 results, the first opens the law essay at "Nonsentient, by law" | 3 of 3 | OK | | r4/iphone17pro-q2-notes-again/0014 to 0017, r3/ipadpro13-p2-notes/0010 to 0013 |
 | N13 | both | "4. Offline: Settings > Keep for offline > Keep on both rows." | Only one row has Keep (N04) | 5 of 5 | FIX S6-reviewer-01 | APP (notes) | r4/iphone17pro-p3-keep/0001 |
 | N14 | both | "When "On this device now" has grown, turn on Airplane Mode and open Home, Gallery, an essay and Search." | It grows from 43 MB to 87 MB. Airplane Mode does not exist on the simulator, so the site was cut instead; Home, Gallery, an essay and Search all open (R18) | 3 of 3 | OK | | r4/iphone17pro-p3-keep/0003, r4/iphone17pro-p4-offline-kept/0001 to 0012 |
-| N15 | both | "5. Widget: touch and hold the Home Screen, tap Edit > Add Widget, search "Artificial Minds", add Today's picture. Open the app once first. Tapping the widget opens that picture." | Every step works as written on the iPhone: hold, Edit, Add Widget, search, the three sizes, Add Widget; a tap on the widget opens the app's viewer on "What the Knot Was Holding", the widget's picture WIDGET5IPAD | WIDGET5HOW | OK | | r6/iphone17pro-p6-springboard/0001 to 0011WIDGET5EV |
+| N15 | both | "5. Widget: touch and hold the Home Screen, tap Edit > Add Widget, search "Artificial Minds", add Today's picture. Open the app once first. Tapping the widget opens that picture." | Every step works as written on the iPhone: hold, Edit, Add Widget, search, the three sizes, Add Widget; a tap on the widget opens the app's viewer on "What the Knot Was Holding", the widget's picture ; the same on the iPad | 2 of 2 (iPhone r6, iPad r8); run 4 added the widget but my tap went stale | OK | | r6/iphone17pro-p6-springboard/0001 to 0011, r8/ipadpro13-p6-springboard/0001 to 0011 |
 | N16 | both | "6. Spotlight: open the app once, then swipe down on the Home Screen and type "Aldous Finch"." | As N08 | 2 tries | NOT TESTED | SIMULATOR | as N08 |
 | N17 | both | "7. Reader: open "Artificial Minds and the Law" from Home or Latest. Tap the list button for Contents." | Opens from Latest in 6 to 12 s; the list button shows Contents (a sheet on iPhone, a column on iPad); a row jumps to its chapter ("Outside the United States" at the top) | 6 of 6 | OK | | r6/iphone17pro-q3-notes/0016 to 0018, r3/ipadpro13-p2-notes/0015, 0016 |
 | N18 | both | "Scroll: the bars hide and come back." | The top bar (Back, Contents, Share, More) stays in place: after three quick flicks down, after three slow steady drags down, 2 s later, and after scrolling back up. The `Back` button's top stays at 66 points (iPhone) and 36 (iPad) through all of them. The bar hides in neither direction. (These are XCUITest drags; if the app hides its bars only for some other kind of touch, a hand check on a device settles it) | 7 of 7 (iPhone runs 2, 4, 6 quick, run 6 slow; iPad runs 3, 6 quick, run 6 slow) | FIX S6-reviewer-02 | APP | r6/iphone17pro-q3-notes/0019 to 0023, r6/ipadpro13-q3-notes/0023 to 0027, r4/iphone17pro-q2-notes-again/0022, 0023, r3/ipadpro13-p2-notes/0017, 0018 |
@@ -143,8 +144,30 @@ by their typography; the native screens around them answer 4.2.
 
 ## What could not be tested
 
-UNTESTED
+- Spotlight (notes N08, N16): the simulator's Spotlight field cannot be typed into from XCUITest and never lists an
+  app's items (SIMULATOR). A hand check on a device is needed.
+- Universal links (notes step [8]): need the live site, which testers may not visit (brief 4.7).
+- "Send a message" opening the About form in Safari: the simulator build opens nothing by design (brief); the Safari
+  form could not be seen.
+- Airplane Mode: not on the simulator; the site was cut on the runner instead, so the app's "no network path at all"
+  case is untested.
+- Sharing a selected passage "with a link to it": the selection menu shows, its share sheet was never reached by my
+  harness (HARNESS).
+- Whether the open card's illustration moves, and that Reduce Motion stops it: my picture difference was too coarse
+  (0.01 without, 0.00 with Reduce Motion); pictures cannot show motion (HARNESS).
+- Split View, Stage Manager and iPhone Duo (folded and unfolded): not tried on these simulators.
+- Larger text sizes: only the app's own Larger and Smaller were tried; the system's text sizes are other testers' parts.
+- Safari's page after an outside link stayed black in the simulator (Safari's first start); the switch to Safari and
+  the way back were seen, the page itself was not.
+- Whether the app sends any data (N01): network traffic was not traced.
 
 ## Counts
 
-COUNTS
+Rows R01 to R20 and N01 to N25 (45 rows): STOP 0, FIX 3 (N04, N13, N18; findings S6-reviewer-01 and -02),
+POLISH 2 (R19, N25; findings -03 and -04), OK 33 (N05 counted OK, its selected-passage part listed under What could not be
+tested), NOT TESTED 7 (N08, N10, N16, N20, N21, N23, and N05's selected passage counted once), the remaining row R16 is
+evidence for S6-reviewer-01 and carries no verdict of its own.
+
+The owner, following his own notes in his first ten minutes, would meet 2 findings: the one Keep where step 4 says
+"both rows" (S6-reviewer-01) and the bars that do not hide in step 7 (S6-reviewer-02). The "Keep for offline" link
+(-03) shows only with no connection; the "Privacy policy" case (-04) is in the notes' text.
