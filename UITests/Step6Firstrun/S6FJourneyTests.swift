@@ -108,6 +108,20 @@ final class S6FJourneyTests: S6FBase {
         watch(label + "-open", 13.7 - Date().timeIntervalSince(tt))
         shot(label + "-opened")
         texts(label + "-opened")
+        waitWhileLoading(label)
+    }
+
+    /// When a page still shows its spinner, wait with no touch (brief 3, item 2: a slow page is shown when it arrives,
+    /// without a tap) and log when the spinner goes; at most 40 s more.
+    func waitWhileLoading(_ label: String) {
+        let sp = app.activityIndicators.firstMatch
+        guard sp.exists else { say("\(label): no spinner after the window"); return }
+        mark(label + "-wait", 40, cap: 6)
+        let t0 = Date()
+        while sp.exists && Date().timeIntervalSince(t0) < 40 { usleep(500_000) }
+        let w = Date().timeIntervalSince(t0)
+        say("\(label): spinner \(sp.exists ? "still there" : "gone") after \(String(format: "%.1f", w)) s more, with no touch")
+        shot(label + (sp.exists ? "-still-loading" : "-loaded-without-touch"))
     }
 
     /// Three screens down, as a reader reads, inside one marked window.
@@ -385,6 +399,7 @@ final class S6FJourneyTests: S6FBase {
             watch(label, 8.7)
             shot("result-\(i + 1)-landing")
             texts("result-\(i + 1)-landing")
+            waitWhileLoading("s05-result-\(i + 1)")
             readerBack("s05-result-\(i + 1)-back", 4)
             shot("result-\(i + 1)-after-back")
         }
