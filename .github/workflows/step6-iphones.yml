@@ -28,9 +28,6 @@ jobs:
           - job: owner17
             plan: plan-owner17.txt
             budget: 62
-          - job: se
-            plan: plan-se.txt
-            budget: 62
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6i
