@@ -1,0 +1,147 @@
+# Step 6 tester "ipads": Parts B, C and D on the iPad mini and the iPad Pro 13-inch. Runs only on pushes to
+# step6/test-ipads. Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to push the scaled screenshots
+# to the orphan branch step6/shots-ipads. No artifacts are uploaded.
+name: step6-ipads
+
+on:
+  push:
+    branches: ['step6/test-ipads']
+    paths-ignore: ['Testing/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step6-ipads
+  cancel-in-progress: false
+
+jobs:
+  ipad:
+    name: Step 6 ipads on ${{ matrix.dev }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - dev: mini
+            prefix: "iPad mini"
+          - dev: pro13
+            prefix: "iPad Pro 13-inch"
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      OUT: ${{ github.workspace }}/s6i
+      TEST_RUNNER_S6_DEV: ${{ matrix.dev }}
+      TEST_RUNNER_S6_OUT: ${{ github.workspace }}/s6i/shots
+      TEST_RUNNER_S6_CTL: ${{ github.workspace }}/s6i/ctl
+      TEST_RUNNER_S6_REPO: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        timeout-minutes: 5
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version | head -1
+          echo "S6I commit $(git rev-parse --short HEAD)"
+          mkdir -p "$OUT/shots" "$OUT/ctl" "$OUT/vid" "$OUT/logs"
+          swiftc -swift-version 5 -O .github/step6-ipads/frames.swift -o "$OUT/frames" > "$OUT/frames-build.log" 2>&1 && echo "S6I frames tool built" || { echo "S6I frames tool failed"; head -30 "$OUT/frames-build.log"; }
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Choose the simulator
+        id: sim
+        timeout-minutes: 5
+        run: |
+          id="$(python3 .github/step6-ipads/pick.py "${{ matrix.prefix }}")"
+          echo "S6I simulator $id $(xcrun simctl list devices | grep "$id" | head -1)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          [ -n "$id" ]
+
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$OUT/build.log" 2>&1 || { grep -E "error:" "$OUT/build.log" | head -40; exit 1; }
+          tail -2 "$OUT/build.log"
+
+      - name: Tests, one xcodebuild per test, from the plan
+        timeout-minutes: 44
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          prep() {
+            xcrun simctl bootstatus "$ID" -b > /dev/null
+            xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+            xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+            xcrun simctl ui "$ID" appearance light || true
+          }
+          runtest() {
+            t="$1"; lim="$2"
+            el=$(( $(date +%s) - T0 )); left=$(( BUDGET - el ))
+            if [ $left -lt 90 ]; then echo "S6I skip $t (budget, $el s)"; return; fi
+            [ $lim -gt $left ] && lim=$left
+            allow=$(( lim - 40 ))
+            n=$(basename "$t")
+            echo "S6I == $t at $(date +%H:%M:%S) after $el s, limit $lim s"
+            perl -e 'alarm shift @ARGV; exec @ARGV' $lim \
+              xcodebuild test-without-building -enableCodeCoverage NO -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/R-$n.xcresult" \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance $allow -maximum-test-execution-time-allowance $allow \
+              -only-testing:ArtificialMindsUITests/$t > "$OUT/logs/$n.txt" 2>&1 < /dev/null || echo "S6I exit $? for $t"
+            grep -aE "Test Case .*(passed|failed)|error:|exceeded|Failed to|crash" "$OUT/logs/$n.txt" | cut -c1-300 | head -8 | sed 's/^/S6I | /'
+            grep -a '^S6I ' "$OUT/logs/$n.txt" | cut -c1-760
+            echo "S6I time $t $(( $(date +%s) - T0 ))"
+          }
+          T0=$(date +%s); BUDGET=2520
+          prep
+          bash .github/step6-ipads/hostctl.sh "$ID" "$TEST_RUNNER_S6_CTL" "$OUT/vid" > "$OUT/hostctl.log" 2>&1 &
+          HC=$!
+          while read -r a b; do
+            case "$a" in
+              ''|'#'*) continue ;;
+              erase)
+                echo "S6I erase at $(( $(date +%s) - T0 )) s"
+                xcrun simctl shutdown "$ID" || true; xcrun simctl erase "$ID"; xcrun simctl boot "$ID"; prep
+                runtest S6ISetupTests/testFullScreen 150 ;;
+              *) runtest "$a" "${b:-600}" ;;
+            esac
+          done < .github/step6-ipads/plan-${{ matrix.dev }}.txt
+          kill $HC 2>/dev/null
+          sudo pfctl -a com.apple/s6iblock -F all 2>/dev/null; sudo sed -i '' '/# s6i$/d' /etc/hosts
+          xcrun simctl spawn "$ID" log show --last 60m --predicate 'process == "ArtificialMinds" AND (messageType == fault OR eventMessage CONTAINS[c] "crash")' --style compact 2>/dev/null | tail -20 | sed 's/^/S6I applog /' || true
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i artificial | sed 's/^/S6I crash report /' || true
+          true
+
+      - name: Frames from the screen recordings
+        if: always()
+        timeout-minutes: 8
+        continue-on-error: true
+        run: |
+          [ -x "$OUT/frames" ] || { echo "S6I no frames tool"; exit 0; }
+          cat "$OUT"/logs/*.txt 2>/dev/null | grep -aoE 'mark [^ ]+ wall=[0-9.]+' | sed -E 's/mark ([^ ]+) wall=/\1 /' > "$OUT/marks-all.txt"
+          for v in "$OUT"/vid/*.mp4; do
+            [ -f "$v" ] || continue
+            n="$(basename "$v" .mp4)"; st="$(cat "$OUT/vid/$n.start")"
+            off="$(grep -E '^offsets=' "$OUT/vid/$n.opts" | cut -d= -f2)"; mm="$(grep -E '^maxmarks=' "$OUT/vid/$n.opts" | cut -d= -f2)"
+            win="$(grep -E '^window=' "$OUT/vid/$n.opts" | cut -d= -f2)"; pre="$(grep -E '^prefix=' "$OUT/vid/$n.opts" | cut -d= -f2)"
+            grep -E "^${pre:-.}" "$OUT/marks-all.txt" > "$OUT/vid/$n.marks" || true
+            echo "S6I video $n $(du -h "$v" | cut -f1) marks $(wc -l < "$OUT/vid/$n.marks")"
+            perl -e 'alarm shift @ARGV; exec @ARGV' 300 "$OUT/frames" "$v" "$st" "$OUT/vid/$n.marks" "$TEST_RUNNER_S6_OUT" "$n" "${off:-0.1,0.3,0.6,1.0}" "${mm:-5}" "${win:-2.5}" | cut -c1-200 | head -3000
+          done
+
+      - name: Publish the screenshots
+        if: always()
+        timeout-minutes: 8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          S6_CAP: "230"
+        run: bash .github/step6-ipads/publish-shots.sh ipads "$TEST_RUNNER_S6_OUT" "run-${{ github.run_number }}-${{ github.run_id }}" ${{ matrix.dev }} default

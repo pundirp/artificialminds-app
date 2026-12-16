@@ -1,0 +1,6 @@
+# Run 1: the smoke run, then probes of what the simulator offers.
+erase
+S6ISmokeTests/testSmoke 240
+S6IProbeTests/testNetCut 300
+S6IProbeTests/testWindowing 480
+S6IProbeTests/testHomeWidget 300
