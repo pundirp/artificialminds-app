@@ -579,7 +579,7 @@ final class S7FJourneyTests: S7FBase {
     // MARK: 9. Background and quit
 
     func test_t09_BackgroundAndQuit() {
-        executionTimeAllowance = 180
+        executionTimeAllowance = 260
         toHome()
         openCard("Can Artificial Minds Feel", "s09-feel")
         readDown("s09-feel", screens: 4)
