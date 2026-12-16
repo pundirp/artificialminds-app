@@ -57,15 +57,16 @@ extension S6DBase {
 
     func band(_ n: Int) -> XCUIElement { any("band-\(n)") }
 
-    /// Scrolls Home until band n is hittable. Returns false if it never is.
+    /// Scrolls Home until band n sits in the visible part of the cover (towards it, never past it).
     func bringBand(_ n: Int) -> Bool {
         let b = band(n)
-        if b.exists && b.isHittable && b.frame.minY > 60 && b.frame.maxY < winFrame.maxY - 80 { return true }
-        for _ in 0..<3 { app.swipeDown(velocity: .fast) }
-        for _ in 0..<16 {
-            if b.exists && b.isHittable && b.frame.minY > 60 && b.frame.maxY < winFrame.maxY - 80 { return true }
-            app.swipeUp(velocity: .slow)
-            usleep(300_000)
+        let top: CGFloat = 60, bottom = winFrame.maxY - 80
+        for _ in 0..<14 {
+            guard b.exists else { app.swipeDown(velocity: .fast); continue }
+            let f = b.frame
+            if f.minY > top && f.minY < bottom - 40 && b.isHittable { return true }
+            if f.minY <= top { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+            usleep(250_000)
         }
         return b.exists && b.isHittable
     }

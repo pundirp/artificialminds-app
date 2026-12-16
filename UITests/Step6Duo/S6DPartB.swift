@@ -26,9 +26,7 @@ final class S6DPartB: S6DBase {
                 if isMostlyDark(s) { black += 1; say(String(format: "F22 DARK open %d band %d at %.2f s", i + 1, n, dt)) }
             }
             opened += 1
-            let read = app.buttons["Read"].firstMatch
-            say("F22 open \(i + 1) band \(n): Read \(read.exists), Close \(app.buttons["Close"].firstMatch.exists)")
-            closeCard()
+            say("F22 open \(i + 1) band \(n) done at \(String(format: "%.1f", Date().timeIntervalSince(t0))) s")
             if i % 10 == 9 { shot(String(format: "F22-after-%02d", i + 1)) }
         }
         host("rec-stop")

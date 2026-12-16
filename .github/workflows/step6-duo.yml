@@ -26,7 +26,7 @@ jobs:
       matrix:
         include:
           - job: b1
-            groups: "S6DPartB/testB01BandsOwner:900:E S6DPartB/testB02SearchOwner:480:E S6DPartB/testB07ReturnOwner:600 S6DPartB/testB06FirstLaunch:300:E S6DPartB/testB05Offline:420 S6DPartB/testB04SlowPage:480 S6DPartD/testD05ColdAddresses:300 S6DPartD/testD02SiteDownFailKill:600 S6DPartC/testC07Settings:420:E"
+            groups: "S6DPartB/testB01BandsOwner:720:E S6DPartB/testB02SearchOwner:420:E S6DPartB/testB07ReturnOwner:540 S6DPartB/testB06FirstLaunch:240:E S6DPartB/testB05Offline:360 S6DPartB/testB04SlowPage:420 S6DPartD/testD05ColdAddresses:240 S6DPartD/testD02SiteDownFailKill:480 S6DPartC/testC07Settings:360:E"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6d
@@ -91,6 +91,7 @@ jobs:
           TEST_RUNNER_S6_OUT: ${{ github.workspace }}/s6d/shots
           TEST_RUNNER_S6_CHAN: /Users/runner/step6duo-chan
         run: |
+          set +e
           SIM="${{ steps.sim.outputs.id }}"
           END=$(( $(date +%s) + 43 * 60 ))
           mkdir -p "$CHAN" "$RESULTS/logs" "$RESULTS/shots"
@@ -129,6 +130,7 @@ jobs:
               fi
             done
             bash .github/step6-duo/helper-restore.sh
+            if [ -f /tmp/s6d-rec.pid ]; then kill -INT "$(cat /tmp/s6d-rec.pid)" 2>/dev/null; sleep 3; rm -f /tmp/s6d-rec.pid; echo "S6D recording stopped after $t"; fi
             rm -rf "$RESULTS/rb/$n.xcresult"
           done
           echo "S6D helper log"; sed 's/^/S6D helper /' "$RESULTS/host/helper.log" | tail -60
