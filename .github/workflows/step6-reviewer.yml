@@ -26,10 +26,7 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - device: "iPhone 17 Pro"
-            family: iPhone
-            folder: iphone17pro
-            phases: phases-iphone.txt
+          # The iPhone 17 Pro's remaining phases (phases-iphone.txt) follow in the next run: the gate had room for one job.
           - device: "iPad Pro 13-inch (M5)"
             family: iPad
             folder: ipadpro13
