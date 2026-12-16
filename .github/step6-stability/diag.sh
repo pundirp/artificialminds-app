@@ -50,12 +50,18 @@ PY
       done < <(find "$d" -maxdepth 2 -type f \( -name '*.ips' -o -name '*.crash' -o -name '*.hang' -o -name '*.spin' \) -newer "$ref" 2>/dev/null)
     done
     echo "S6SDIAG crashes since $since: $n report(s)";;
-  faults)
-    since="${ARG:-$(date -v-10M '+%Y-%m-%d %H:%M:%S')}"
-    out="${RESULTS:-/tmp}/faults-$(date +%s).txt"
-    xcrun simctl spawn "$SIM" log show --style compact --start "$since" --predicate \
-      '(process == "ArtificialMinds" AND (messageType == fault OR messageType == error)) OR (eventMessage CONTAINS[c] "unable to simultaneously satisfy") OR (eventMessage CONTAINS[c] "WebContent" AND (eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "crash")) OR (eventMessage CONTAINS[c] "webProcessDidTerminate") OR (process == "ArtificialMinds" AND eventMessage CONTAINS[c] "hang") OR (subsystem == "com.apple.hangtracer") OR (eventMessage CONTAINS "ArtificialMinds" AND eventMessage CONTAINS[c] "jetsam")' \
-      > "$out" 2>&1
+  faults|faults-file)
+    PRED='(process == "ArtificialMinds" AND (messageType == fault OR messageType == error)) OR (eventMessage CONTAINS[c] "unable to simultaneously satisfy") OR (eventMessage CONTAINS[c] "WebContent" AND (eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "crash")) OR (eventMessage CONTAINS[c] "webProcessDidTerminate") OR (process == "ArtificialMinds" AND eventMessage CONTAINS[c] "hang") OR (subsystem == "com.apple.hangtracer") OR (eventMessage CONTAINS "ArtificialMinds" AND eventMessage CONTAINS[c] "jetsam")'
+    if [ "$what" = faults-file ]; then
+      out="$ARG"; since="the pass's start (log stream)"
+    else
+      # On demand from a test: the last three minutes only, and never longer than 90 s (a long log show once ran past
+      # the job's step limit).
+      since="the last 3 minutes"
+      out="${RESULTS:-/tmp}/faults-$(date +%s).txt"
+      xcrun simctl spawn "$SIM" log show --style compact --last 3m --predicate "$PRED" > "$out" 2>&1 &
+      lp=$!; ( sleep 90; kill $lp 2>/dev/null ) & wait $lp 2>/dev/null
+    fi
     total="$(grep -cE '^[0-9]{4}-' "$out")"
     faults="$(grep -E '^[0-9]{4}-' "$out" | grep -c ' F ')"
     errs="$(grep -E '^[0-9]{4}-' "$out" | grep -c ' E ')"

@@ -24,6 +24,10 @@ while IFS='|' read -r -u 3 name cls mins setup; do
   since="$(date '+%Y-%m-%d %H:%M:%S')"
   date '+%Y-%m-%d %H:%M:%S' > "$S6_CMD_DIR/mark"
   s=$(date +%s)
+  # The app's faults, Auto Layout complaints, hangs and web process ends, streamed while the pass runs.
+  PRED="$(grep -m1 "^    PRED=" "$(dirname "$0")/diag.sh" | sed "s/^    PRED='//; s/'$//")"
+  xcrun simctl spawn "$ID" log stream --style compact --predicate "$PRED" > "$RESULTS/logs/$name-$s-stream.txt" 2>&1 &
+  STREAM=$!
   ( end=$(( $(date +%s) + t*60 )); while [ "$(date +%s)" -lt "$end" ]; do sleep 5; done
     echo "S6SRUN watchdog killed $name"; pkill -9 -f "xcodebuild test-without-building"; sleep 10; pkill -9 -f "xcodebuild test-without-building" ) &
   DOG=$!
@@ -41,6 +45,7 @@ while IFS='|' read -r -u 3 name cls mins setup; do
   grep -E "S6S t=" "$RESULTS/logs/$name-$s.log" | cut -c1-400 || true
   grep -E "Test Case .*(passed|failed)|error: -\[|\*\* TEST|crashed|Restarting after unexpected exit|lost connection|hang" "$RESULTS/logs/$name-$s.log" | cut -c1-300 | sed 's/^/S6SXC /' | tail -40
   bash "$(dirname "$0")/diag.sh" crashes "$ID" "$since"
-  bash "$(dirname "$0")/diag.sh" faults "$ID" "$since"
+  kill $STREAM 2>/dev/null
+  bash "$(dirname "$0")/diag.sh" faults-file "$ID" "$RESULTS/logs/$name-$s-stream.txt"
   echo "S6SRUN == end $name"
 done 3< <(grep -v '^#' "$PASSES")

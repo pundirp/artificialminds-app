@@ -9,6 +9,7 @@ Tester: stability. Branch: step6/test-stability. Devices: iPhone 17, iPad mini, 
 | Run | Commit tested (main) | Branch commit | Run id | What |
 |---|---|---|---|---|
 | 1 | a7b615f | dc560ae | 49748167888 | Smoke on iPhone 17 (iOS 27.2): build, launch, 3 pictures pushed and opened, host channel (memory, crash reports, faults) proven |
+| 2 | a7b615f | 200fe0d | 49754188395 | iPad Pro 13-inch (M5): idle-crash hunt, 44 launches done with 30 s idle each before the job's time ran out |
 
 ## How the evidence is read
 

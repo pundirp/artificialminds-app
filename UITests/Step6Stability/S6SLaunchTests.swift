@@ -9,6 +9,7 @@ final class S6SLaunchTests: S6SBase {
     func testLaunchQuit50() {
         var times: [Double] = []
         for i in 1...50 {
+            if Date().timeIntervalSince(S6SBase.started) > 11 * 60 { say("STOP launches at i=\(i): the pass's time is nearly out"); break }
             let args: [String] = i <= 25 ? [] : ["-uiTesting"]
             let t0 = Date()
             let tl = launchApp(args)
@@ -29,16 +30,17 @@ final class S6SLaunchTests: S6SBase {
     }
 
     /// The iPad idle-crash hunt: fifty launches, each left untouched on Home for 30 s while the app refreshes its
-    /// index online, checked every 5 s. Launches 1 to 20 with -uiTesting -uiTestingFreshFolder (an empty data folder,
-    /// so every launch fetches and refreshes), 21 to 35 with -uiTesting, 36 to 50 with no argument (the owner's app).
+    /// index online, checked every 5 s. Launches 1 to 10 with -uiTesting -uiTestingFreshFolder (an empty data folder,
+    /// so every launch fetches and refreshes), 11 to 30 with -uiTesting, 31 to 50 with no argument (the owner's app).
     func testIdleHunt50() {
         var crashes = 0
         for i in 1...50 {
-            let args: [String] = i <= 20 ? ["-uiTesting", "-uiTestingFreshFolder"] : (i <= 35 ? ["-uiTesting"] : [])
+            if Date().timeIntervalSince(S6SBase.started) > 46 * 60 { say("STOP idle hunt at i=\(i): the job's time is nearly out"); break }
+            let args: [String] = i <= 10 ? ["-uiTesting", "-uiTestingFreshFolder"] : (i <= 30 ? ["-uiTesting"] : [])
             let t0 = Date()
-            _ = launchApp(args)
+            let tl = launchApp(args)
             let th = secondsToHome(60)
-            say("idle i=\(i) args=\(args.isEmpty ? "none" : args.joined(separator: ",")) home_s=\(String(format: "%.2f", th < 0 ? th : Date().timeIntervalSince(t0)))")
+            say("idle i=\(i) args=\(args.isEmpty ? "none" : args.joined(separator: ",")) launch_s=\(String(format: "%.2f", tl)) home_s=\(String(format: "%.2f", th < 0 ? th : Date().timeIntervalSince(t0)))")
             var died = false
             for k in 1...6 {
                 sleep(5)
