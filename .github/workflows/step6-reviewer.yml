@@ -29,9 +29,7 @@ jobs:
           - device: "iPhone 17 Pro"
             family: iPhone
             folder: iphone17pro
-          - device: "iPad Pro 13-inch (M5)"
-            family: iPad
-            folder: ipadpro13
+          # The iPad Pro 13-inch (M5) follows in the next run (the gate had room for one job).
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6r
