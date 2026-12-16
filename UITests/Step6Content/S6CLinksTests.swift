@@ -7,9 +7,10 @@ final class S6CLinksTests: S6CBase {
 
     /// Brings a link of the web page whose label contains `text` onto the screen, scrolling down from where the page
     /// is. The element, or nil.
-    func bring(_ text: String, maxScreens: Int = 60) -> XCUIElement? {
+    func bring(_ text: String, exact: Bool = false, maxScreens: Int = 60) -> XCUIElement? {
         let web = app.webViews.firstMatch
-        let q = web.links.matching(NSPredicate(format: "label CONTAINS %@", text))
+        // Never the links to About's message form ("About page"), which leave for the live site (brief 4.7).
+        let q = web.links.matching(NSPredicate(format: exact ? "label == %@ AND NOT (label CONTAINS 'About page')" : "label CONTAINS %@ AND NOT (label CONTAINS 'About page')", text))
         let screen = app.windows.firstMatch.frame
         for i in 0...maxScreens {
             let all = q.allElementsBoundByIndex
@@ -29,7 +30,7 @@ final class S6CLinksTests: S6CBase {
     }
 
     /// Opens `path`, optionally jumps to a Contents row, taps the link and records where it led; then comes back.
-    func follow(_ kind: String, _ path: String, chapter: String? = nil, link: String, comeBack: String = "Back") {
+    func follow(_ kind: String, _ path: String, chapter: String? = nil, link: String, exact: Bool = false, comeBack: String = "Back") {
         openAddress(path)
         _ = waitShown(40)
         sleep(2)
@@ -41,7 +42,7 @@ final class S6CLinksTests: S6CBase {
                 if let row, row.exists { if !row.isHittable { app.swipeUp(velocity: .slow); sleep(1) }; row.tap(); sleep(3) }
             }
         }
-        guard let e = bring(link) else { say("LINK \(kind)\t\(path)\t'\(link)'\tNOT FOUND"); shot("\(kind)-notfound"); return }
+        guard let e = bring(link, exact: exact) else { say("LINK \(kind)\t\(path)\t'\(link)'\tNOT FOUND"); shot("\(kind)-notfound"); return }
         shot("\(kind)-before")
         e.tap()
         sleep(4)
@@ -78,22 +79,25 @@ final class S6CLinksTests: S6CBase {
         sleep(3)
         let attention = "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"
         // Essay to essay.
-        follow("essay-1", attention, link: "Who Killed Aldous Finch?")
-        follow("essay-2", "AI-future-canon/ai-future-canon.html", chapter: "Advice From the Elders", link: "the main site", comeBack: "Back")
-        follow("essay-3", "can-artificial-minds-feel/c01-mirror-search.html", link: "Back to the essay")
-        // Essay to a chapter of another essay.
-        follow("chapter-1", attention, chapter: "Further reading", link: "A Likely Story")
-        follow("chapter-2", "artificial-mind-of-your-own/a-talking-machine-of-your-own.html", chapter: "AlphaFold", link: "GraphCast")
-        follow("chapter-3", "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html", chapter: "AlphaFold", link: "A Talking Machine of Your Own")
+        let aldous = "A-Salon-of-Witnesses/who-killed-aldous-finch.html"
+        follow("essay-1", attention, link: "Who Killed Aldous Finch?", exact: true)
+        follow("essay-2", aldous, link: "How Attention Works in a Transformer", exact: true)
+        follow("essay-3", aldous, link: "A Talking Machine of Your Own", exact: true)
+        // Essay to a chapter of another essay (or of its own essay).
+        follow("chapter-1", attention, chapter: "Further reading", link: "A Likely Story", exact: true)
+        follow("chapter-2", "artificial-mind-of-your-own/a-talking-machine-of-your-own.html", chapter: "AlphaFold", link: "GraphCast", exact: true)
+        follow("chapter-3", "can-artificial-minds-feel/c01-mirror-search.html", link: "Back to the essay")
         // To an experiment.
         follow("experiment-1", "can-artificial-minds-feel/can-artificial-minds-feel.html", chapter: "experiment", link: "Experiment 1", comeBack: "Close")
         follow("experiment-2", "can-artificial-minds-feel/c01-mirror-search.html", link: "Human or Machine?", comeBack: "Close")
         follow("experiment-3", "can-artificial-minds-feel/c05-grammar-trap.html", link: "The Stitched Movie", comeBack: "Close")
-        // About, Privacy, Home.
-        follow("about-1", "privacy/privacy.html", link: "About", comeBack: "Back")
-        follow("privacy-1", "about/about.html", link: "Privacy Policy", comeBack: "Back")
-        follow("home-1", "lora-fine-tuning/same-camera-new-lens.html", chapter: "Sources", link: "the main site")
-        follow("home-2", "privacy/privacy.html", link: "the main site")
+        // The gallery, About, Privacy, Home.
+        follow("gallery-1", "AI-future-canon/ai-future-canon.html", link: "Still Point Gallery", exact: true)
+        follow("about-1", "privacy/privacy.html", link: "About", exact: true, comeBack: "Back")
+        follow("privacy-1", "about/about.html", link: "Privacy Policy", exact: true, comeBack: "Back")
+        follow("home-1", "lora-fine-tuning/same-camera-new-lens.html", link: "Artificial Minds, the main site", exact: true)
+        follow("home-2", "privacy/privacy.html", link: "Artificial Minds, the main site", exact: true)
+        follow("home-3", "AI-future-canon/ai-future-canon.html", link: "Artificial Minds, the main site", exact: true)
     }
 
     func testL2Outside() {
@@ -104,6 +108,6 @@ final class S6CLinksTests: S6CBase {
         follow("outside-3", "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", link: "Dzmitry Bahdanau")
         follow("mail-1", "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", link: "Email this article")
         follow("mail-2", "lora-fine-tuning/same-camera-new-lens.html", link: "Email this article")
-        follow("mail-3", "can-artificial-minds-feel/c01-mirror-search.html", link: "Email")
+        follow("mail-3", "AI-future-canon/ai-future-canon.html", link: "Email this article")
     }
 }

@@ -114,7 +114,7 @@ jobs:
 
       - name: Tests
         if: steps.plan.outputs.run == 'yes'
-        timeout-minutes: 44
+        timeout-minutes: 52
         continue-on-error: true
         run: bash .github/step6-content/run-plan.sh "$PLAN" "${{ steps.sim.outputs.id }}" "$DERIVED" "$RESULTS"
 

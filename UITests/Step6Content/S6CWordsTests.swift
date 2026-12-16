@@ -19,10 +19,11 @@ final class S6CWordsTests: S6CBase {
         ("10", "lora-fine-tuning/same-camera-new-lens.html"),
     ]
 
-    func labels(_ name: String, _ q: XCUIElementQuery) {
+    /// Every button or text the tree has, from one snapshot (one round trip, so a moving screen cannot break it).
+    func labels(_ name: String, _ type: XCUIElement.ElementType) {
         let screen = app.windows.firstMatch.frame
-        for e in q.allElementsBoundByIndex where !e.label.isEmpty && e.frame.width > 1 && e.frame.minY < screen.maxY * 4 {
-            say("WORDS \(name)\t\(e.identifier)\t\(e.label.replacingOccurrences(of: "\n", with: " / "))\t\(e.frame)")
+        for e in nodes() where e.type == type && !e.label.isEmpty && e.frame.width > 1 && e.frame.minY < screen.maxY * 4 {
+            say("WORDS \(name)\t\(e.id)\t\(e.label.replacingOccurrences(of: "\n", with: " / "))\t\(e.frame)")
         }
     }
 
@@ -30,8 +31,8 @@ final class S6CWordsTests: S6CBase {
         launch()
         sleep(4)
         shot("home-top")
-        labels("home-buttons", app.buttons)
-        labels("home-texts", app.staticTexts)
+        labels("home-buttons", .button)
+        labels("home-texts", .staticText)
         scrollThrough("home", maxScreens: 40)
         for _ in 0..<6 { app.swipeDown(velocity: .fast) }
         sleep(1)
@@ -44,7 +45,7 @@ final class S6CWordsTests: S6CBase {
             band.tap()
             sleep(2)
             shot(String(format: "card-%02d-open", n))
-            labels(String(format: "card-%02d", n), app.staticTexts)
+            labels(String(format: "card-%02d", n), .staticText)
         }
     }
 
@@ -54,8 +55,8 @@ final class S6CWordsTests: S6CBase {
         for t in ["Latest", "Experiments"] {
             tab(t).tap()
             sleep(3)
-            labels(t.lowercased() + "-buttons", app.buttons)
-            labels(t.lowercased() + "-texts", app.staticTexts)
+            labels(t.lowercased() + "-buttons", .button)
+            labels(t.lowercased() + "-texts", .staticText)
             scrollThrough(t.lowercased(), maxScreens: 40)
         }
     }
@@ -83,7 +84,7 @@ final class S6CWordsTests: S6CBase {
             sleep(2)
             guard openContents() else { say("WORDS contents-\(key) no Contents button"); shot("contents-\(key)-none"); continue }
             shot("contents-\(key)")
-            labels("contents-\(key)", app.buttons)
+            labels("contents-\(key)", .button)
             // The rest of a long list.
             app.swipeUp(velocity: .slow)
             sleep(1)

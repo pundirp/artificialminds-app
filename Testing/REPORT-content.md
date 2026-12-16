@@ -16,6 +16,7 @@ scripts in `.github/step6-content/`.
 |---|---|---|---|---|
 | Linux | a7b615f | none | Linux | L1 to L7 below |
 | 1 | e83306b (main a7b615f) | 49729954797 | iPhone SE | smoke, trees, 12 gallery pictures (too slow; harness fixed) |
+| 2 | 428de35 (main a7b615f) | 49752585912 | iPhone SE | all 99 pictures, gallery grid, today and widget, search, Home cards, Latest, Experiments |
 
 ## Linux checks (no runner)
 
@@ -54,5 +55,10 @@ scripts in `.github/step6-content/`.
 | S6-content-02 | Linux | n/a | L5, L6: every link and resource of the 18 pages | every target bundled or routed | no missing target or anchor; 2 unbundled resources never loaded | once | OK | PAGE | L5, L6 |
 | S6-content-03 | iPhone SE | default | run 1 smoke: fresh folder launch, Home | Home in a few seconds | Home shown at 25 s after launch on a cold simulator | 1 of 1 | OK | APP | run-1-49729954797/iphonese-smoke/0001 to 0003 |
 | S6-content-04 | iPhone SE | default | run 1: Aldous Finch, Contents, chapter 1 (heading has no id in the HTML) | lands on chapter 1 | lands on "A clockmaker is dead..." under the bar | 1 of 1 | OK | APP | iphonese-probes/0008__testA3ReaderTree__aldous-after-chapter-1.jpg |
+| S6-content-05 | iPhone SE | default | run 2: open the viewer at picture 1, then for each of 99: read id, title, place, tap About and read the note, tap the arrow to the next | 99 in the app's order, each with its title and note, no duplicate | 99 seen, 99 distinct, in order; id, title and "N of 99" right for all 99; the note equals app.json for 80; the 19 pictures with no note show no About button; no arrow after 99. Checked by .github/step6-content/pic_check.py | 1 of 1 walk (99 pictures) | OK | APP | Testing/evidence/content/R2-pic-check.txt; run-2-49752585912/iphonese-gallery/0001 to 0099 (opened: 0014, 0050, 0099) |
+| S6-content-06 | iPhone SE | default | run 2: Gallery tab top, grid scrolled through (13 screens), relaunch with -uiTestingWidgets | today's picture on the Gallery tab equals the widget's | both "What the Knot Was Holding"; grid pictures all drawn, none empty | 1 of 1 | OK | APP | iphonese-gallery/0100, 0106, 0114 |
+| S6-content-07 | iPhone SE | default | run 2: Home intro, ten bands, each card opened; Latest; Experiments | every native word equals its source; nothing cut on the smallest phone | each card's line equals its piece's card line in app.json (words_check.py); intro words come from Starter/home-art.json; Latest and Experiments titles and lines equal app.json; nothing truncated in the pictures | 1 of 1 | OK | APP | iphonese-words/0001 to 0019 (opened 0010, 0015, 0018) |
+| S6-content-08 | iPhone SE | default | run 2: search phrases 1, 2 and 5 typed into an empty field, first line opened | the essay first, landing on the line with a faint red tint | each found its essay first and landed on the line under the bar with a faint red tint; page shown 8 to 16 s after the tap (trace) | 3 of 3 | OK | APP | iphonese-search/0019 (phrase 1 landing) |
+| S6-content-09 | iPhone SE | default | run 2: the other titles and phrases | each found | NOT READ: the test's delete keys did not empty the field (the cursor sat mid-text), so later queries were mixed with earlier ones (picture 0024 shows "big part of why who contributes substantially feelings or their"). Fixed to use the field's Clear button; rerun in run 3 | n/a | NOT TESTED | HARNESS | iphonese-search/0002, 0024 |
 
 ## Not tested, and why

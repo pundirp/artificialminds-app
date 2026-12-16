@@ -1,3 +1,4 @@
-ERASE gallery 900 1200 S6CGalleryTests/testG1All99 S6CGalleryTests/testG2GridAndToday
-GROUP search 600 800 S6CSearchTests/testS1Titles S6CSearchTests/testS2Phrases
-GROUP words 600 1100 S6CWordsTests/testW1Home S6CWordsTests/testW2LatestAndExperiments S6CWordsTests/testW3Contents S6CWordsTests/testW4ContentsJumps
+ERASE links 600 1000 S6CLinksTests/testL1InApp S6CLinksTests/testL2Outside
+GROUP search 500 700 S6CSearchTests/testS1Titles S6CSearchTests/testS2Phrases
+GROUP words 400 600 S6CWordsTests/testW3Contents S6CWordsTests/testW4ContentsJumps
+GROUP experiments 400 900 S6CPagesTests/testPx1 S6CPagesTests/testPx2 S6CPagesTests/testPx3 S6CPagesTests/testPx4 S6CPagesTests/testPx5

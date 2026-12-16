@@ -43,11 +43,17 @@ final class S6CSearchTests: S6CBase {
         f.tap(); usleep(400_000)
         let tip = app.buttons["Continue"].firstMatch
         if tip.exists && tip.isHittable { tip.tap(); usleep(400_000) }
-        // Clear what is there.
+        // Clear what is there: the field's own Clear button, then delete keys from the far right end as a fallback.
+        let clear = app.buttons.matching(NSPredicate(format: "label ==[c] 'Clear'")).firstMatch
+        if clear.exists && clear.isHittable { clear.tap(); usleep(500_000); f.tap(); usleep(300_000) }
         if let v = f.value as? String, !v.isEmpty, v != f.placeholderValue {
+            f.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap(); usleep(300_000)
             f.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: v.count + 2))
         }
+        let left = (f.value as? String) ?? ""
+        if !left.isEmpty && left != f.placeholderValue { say("SEARCH field not empty before typing: '\(left.prefix(80))'") }
         f.typeText(q)
+        if let v = f.value as? String, v != q { say("SEARCH field holds '\(v.prefix(120))' after typing '\(q)'") }
         sleep(2)
     }
 
