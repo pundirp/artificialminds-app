@@ -1,0 +1,118 @@
+# Step 6 tester "stability" (brief Part F): crashes, hangs, memory and the monkey. Runs only on pushes to
+# step6/test-stability. Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to push the scaled
+# screenshots to the orphan branch step6/shots-stability. Each matrix entry is one macOS job (at most two per run).
+name: step6-stability
+
+on:
+  push:
+    branches: ['step6/test-stability']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step6-stability
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Step 6 stability ${{ matrix.key }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - key: smoke-iphone17
+            family: iPhone
+            names: "iPhone 17"
+            folder: iphone17
+            passes: passes-smoke.txt
+            budget: 20
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s6s
+      S6_CMD_DIR: ${{ github.workspace }}/s6s/cmd
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        timeout-minutes: 5
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version | head -1
+          echo "S6SRUN commit $(git rev-parse --short HEAD)"
+          sw_vers | tr '\n' ' '; echo
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create and choose the simulator
+        id: sim
+        timeout-minutes: 6
+        run: |
+          IFS=';' read -ra N <<< "${{ matrix.names }}"
+          python3 - "${N[@]}" <<'PY'
+          import json, re, subprocess, sys
+          names = sys.argv[1:]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = [x["name"] for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable")]
+          if any(n in have for n in names): print("present:", [n for n in names if n in have]); sys.exit(0)
+          for name in names:
+              types = [t for t in d["devicetypes"] if t["name"] == name]
+              if not types: continue
+              tid = types[0]["identifier"]
+              rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                            and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                           key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+              if not rts: continue
+              r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+              print("created", name, r.stdout.strip(), r.stderr.strip()); sys.exit(0)
+          print("cannot create any of", names)
+          PY
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} "${N[@]}" 2> /tmp/picked.txt)"
+          echo "S6SRUN simulator $id $(cat /tmp/picked.txt)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          mkdir -p "$RESULTS" "$S6_CMD_DIR"
+          echo "start=$(date +%s)" >> "$GITHUB_ENV"
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | head -40; exit 1; }
+          tail -2 "$RESULTS/build.log"
+
+      - name: Passes
+        timeout-minutes: 62
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl bootstatus "$ID" -b > /dev/null
+          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          bash .github/step6-stability/host.sh "$ID" "$S6_CMD_DIR" "$RESULTS/host.log" > /dev/null 2>&1 &
+          HOSTPID=$!
+          trap 'kill $HOSTPID 2>/dev/null; bash .github/step6-stability/block.sh on > /dev/null 2>&1' EXIT
+          # The job's own clock: build time counts, so the passes get what is left of about 70 minutes.
+          used=$(( ($(date +%s) - start) / 60 ))
+          budget=$(( ${{ matrix.budget }} < 66 - used ? ${{ matrix.budget }} : 66 - used ))
+          echo "S6SRUN passes budget $budget min after $used min of build"
+          bash .github/step6-stability/run-passes.sh "$ID" "$(date +%s)" "$budget" ".github/step6-stability/${{ matrix.passes }}"
+          echo "S6SRUN host log:"; tail -60 "$RESULTS/host.log" | sed 's/^/S6SHOST /'
+
+      - name: Publish the screenshots
+        if: always()
+        timeout-minutes: 8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash .github/step6-stability/block.sh on > /dev/null 2>&1 || true
+          bash .github/step6-stability/publish-shots.sh stability "$RESULTS/shots" "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.folder }}" default

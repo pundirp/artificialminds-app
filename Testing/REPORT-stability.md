@@ -1,0 +1,23 @@
+# Step 6 tester stability: Part F (crashes, hangs, memory, the monkey)
+
+Status: in progress
+
+Tester: stability. Branch: step6/test-stability. Devices: iPhone 17, iPad mini, iPad Pro 13-inch (M5).
+
+## Runs
+
+| Run | Commit tested (main) | Branch commit | Run id | What |
+|---|---|---|---|---|
+
+## How the evidence is read
+
+Pictures: pushed by each job to the orphan branch `step6/shots-stability`, folder `run-<n>-<run id>/<device>/`, fetched with git
+and opened one by one. Text evidence: the job logs, grepped for the prefixes `S6S t=` (test steps), `S6SDIAG` (memory,
+crash reports, faults from the simulator's log), `S6SRUN` (passes) and `S6SXC` (xcodebuild's pass and fail lines).
+
+## Rows
+
+| Row | Device | Text size | Steps | Expected | What happened | How often | Verdict | Whose | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+
+## Not tested, and why

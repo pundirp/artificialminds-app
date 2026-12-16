@@ -1,0 +1,1 @@
+smoke|S6SSmokeTests|12|none
