@@ -1,7 +1,7 @@
 # One line per repetition of Part A: device tag, repetition name, answer to the Photos question, picture cap for the
 # video frames of that repetition, default cap per marked window. Each repetition starts on a freshly erased simulator.
-# Run 2: one full repetition per device; the second is cut by the job's deadline and counts for its first steps only.
-iphone17pro rep3 allow 260 4
-iphone17pro rep4 deny 260 4
-ipadpro13 rep3 allow 260 4
-ipadpro13 rep4 deny 260 4
+# Run 3: one full repetition per device; the second is cut by the job's deadline and counts for its first steps only.
+iphone17pro rep5 deny 260 4
+iphone17pro rep6 allow 260 4
+ipadpro13 rep5 allow 260 4
+ipadpro13 rep6 deny 260 4
