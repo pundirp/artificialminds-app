@@ -1,0 +1,8 @@
+# Step 6 reviewer phases, run in order on each device (run-phases.sh). name|erase|net|setting|tests
+p1-release|yes|on|-|S6RReleaseTests
+p2-notes|no|on|-|S6RNotesTests
+p3-keep|no|on|-|S6RKeepTests
+p4-offline-kept|no|off|-|S6ROfflineKeptTests
+p5-offline-first|yes|off|-|S6ROfflineFirstTests
+p6-springboard|no|on|-|S6RSpringboardTests
+p7-reduce-motion|no|on|reducemotion|S6RMotionTests

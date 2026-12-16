@@ -152,7 +152,8 @@ class S6RBase: XCTestCase {
         say("alert text: \(words)")
         say("alert buttons: \(buttons)")
         shot("system-alert")
-        let b = alert.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", choice)).firstMatch
+        let exact = alert.buttons.matching(NSPredicate(format: "label ==[c] %@", choice)).firstMatch
+        let b = exact.exists ? exact : alert.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", choice)).firstMatch
         if b.exists { b.tap(); say("alert: answered \(b.label)"); return true }
         say("alert: no button like \(choice)")
         return false

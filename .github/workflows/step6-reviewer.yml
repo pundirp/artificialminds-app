@@ -16,11 +16,6 @@ concurrency:
   group: step6-reviewer
   cancel-in-progress: false
 
-env:
-  # The test classes (or Class/testMethod) of each phase, space separated; an empty list skips the phase.
-  ONLINE_TESTS: "S6RSmokeTests"
-  OFFLINE_TESTS: ""
-
 jobs:
   run:
     name: Step 6 reviewer on ${{ matrix.device }}
@@ -34,11 +29,18 @@ jobs:
           - device: "iPhone 17 Pro"
             family: iPhone
             folder: iphone17pro
+          - device: "iPad Pro 13-inch (M5)"
+            family: iPad
+            folder: ipadpro13
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6r
     steps:
       - uses: actions/checkout@v7
+
+      - name: Start the clock
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
       - name: Xcode
         timeout-minutes: 5
@@ -124,7 +126,8 @@ jobs:
           echo "S6R app $APP"
           BIN="$APP/ArtificialMinds"
           echo "S6R binary size $(stat -f %z "$BIN")"
-          for w in uiTesting uiTestingOffline uiTestingTrace uiTestingFirstLaunch reader-trace app-trace settings-trace count-trace \
+          # Two control words first (the app's own lines, which a Release build holds), then the test words.
+          for w in "No connection. What is kept still opens." "The first visit needs a connection." uiTesting uiTestingOffline uiTestingTrace uiTestingFirstLaunch reader-trace app-trace settings-trace count-trace \
                    experiment-trace cover-state-trace plain-tabs -flag. AM_FLAG_ TestFlight testflight beta Beta Android android \
                    "Google Play" "Play Store" Windows "price" "\$0.99" "free trial" "lorem" "TODO" "FIXME" "localhost" "127.0.0.1"; do
             n=$(strings -a "$BIN" | grep -c -F -- "$w" || true)
@@ -139,45 +142,15 @@ jobs:
             if [ "$n" -gt 0 ]; then grep -r -l -F -- "$w" "$APP/Pages" "$APP/Starter" "$APP/Contract" | head -6 | sed "s|$APP/||;s/^/S6R bundle-file '$w': /"; fi
           done
 
-      - name: Online phase
-        if: env.ONLINE_TESTS != ''
-        timeout-minutes: 40
+      - name: Phases (online, then the site cut, per .github/step6-reviewer/phases.txt)
+        timeout-minutes: 60
         continue-on-error: true
         run: |
-          ID="${{ steps.sim.outputs.id }}"
-          xcrun simctl shutdown all || true; xcrun simctl erase "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
-          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
-          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          bash .github/step6-reviewer/net.sh check
-          ONLY=""; for t in $ONLINE_TESTS; do ONLY="$ONLY -only-testing:ArtificialMindsUITests/$t"; done
-          TEST_RUNNER_S6_OUT="$RESULTS/shots/online" xcodebuild test-without-building -enableCodeCoverage NO \
-            -project ArtificialMinds.xcodeproj -scheme ${{ steps.build.outputs.scheme }} -configuration ${{ steps.build.outputs.config }} \
-            -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/online.xcresult" $ONLY \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 \
-            > "$RESULTS/online.log" 2>&1 < /dev/null
-          echo "rc=$?"
-          grep -E "S6R t=|Test Case .*(passed|failed)|\*\* TEST|error:|Restarting after unexpected exit|crash" "$RESULTS/online.log" | cut -c1-400
-
-      - name: Offline phase (the site cut on the runner, from a fresh install)
-        if: env.OFFLINE_TESTS != ''
-        timeout-minutes: 30
-        continue-on-error: true
-        run: |
-          ID="${{ steps.sim.outputs.id }}"
-          xcrun simctl shutdown all || true; xcrun simctl erase "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
-          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
-          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          bash .github/step6-reviewer/net.sh off
-          bash .github/step6-reviewer/net.sh check
-          ONLY=""; for t in $OFFLINE_TESTS; do ONLY="$ONLY -only-testing:ArtificialMindsUITests/$t"; done
-          TEST_RUNNER_S6_OUT="$RESULTS/shots/offline" xcodebuild test-without-building -enableCodeCoverage NO \
-            -project ArtificialMinds.xcodeproj -scheme ${{ steps.build.outputs.scheme }} -configuration ${{ steps.build.outputs.config }} \
-            -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/offline.xcresult" $ONLY \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 \
-            > "$RESULTS/offline.log" 2>&1 < /dev/null
-          echo "rc=$?"
-          bash .github/step6-reviewer/net.sh on
-          grep -E "S6R t=|Test Case .*(passed|failed)|\*\* TEST|error:|Restarting after unexpected exit|crash" "$RESULTS/offline.log" | cut -c1-400
+          # Every phase ends by the deadline: 64 minutes after the job started, whatever the build took, so the
+          # pictures are always published within the job's 75 minutes.
+          DEADLINE=$(( ${{ steps.clock.outputs.start }} + 64 * 60 ))
+          bash .github/step6-reviewer/run-phases.sh "${{ steps.sim.outputs.id }}" "${{ steps.build.outputs.scheme }}" \
+            "${{ steps.build.outputs.config }}" .github/step6-reviewer/phases.txt "$DEADLINE"
 
       - name: Restore the network
         if: always()
@@ -197,7 +170,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for phase in online offline; do
-            [ -d "$RESULTS/shots/$phase" ] || continue
+          for d in "$RESULTS"/shots/*/; do
+            phase="$(basename "$d")"
             bash .github/step6-reviewer/publish-shots.sh reviewer "$RESULTS/shots/$phase" "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.folder }}-$phase" default
           done
