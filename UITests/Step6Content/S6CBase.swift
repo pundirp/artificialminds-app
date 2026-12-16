@@ -94,11 +94,11 @@ class S6CBase: XCTestCase {
 
     // MARK: Launch and places
 
-    func launch(_ extra: [String] = ["-uiTesting", "-uiTestingFreshFolder", "-uiTestingForgetPlace"]) {
+    func launch(_ extra: [String] = ["-uiTesting", "-uiTestingFreshFolder", "-uiTestingForgetPlace"], waitHome: Bool = true) {
         app.launchArguments = extra
         let t0 = Date()
         app.launch()
-        let ok = tab("Home").waitForExistence(timeout: 40)
+        let ok = waitHome ? tab("Home").waitForExistence(timeout: 40) : true
         say("launched \(extra.joined(separator: " ")) home=\(ok) in \(String(format: "%.1f", Date().timeIntervalSince(t0))) s")
     }
 
@@ -141,7 +141,9 @@ class S6CBase: XCTestCase {
     func waitShown(_ timeout: Double = 40) -> Double {
         let t0 = Date()
         while Date().timeIntervalSince(t0) < timeout {
-            for e in app.staticTexts.matching(identifier: "reader-trace").allElementsBoundByIndex {
+            let traces = app.staticTexts.matching(identifier: "reader-trace").allElementsBoundByIndex
+                + app.staticTexts.matching(identifier: "experiment-trace").allElementsBoundByIndex
+            for e in traces {
                 let l = e.label
                 if l.contains("cover lifted") || l.contains("state: shown") || l.contains("text there") {
                     return Date().timeIntervalSince(t0)
