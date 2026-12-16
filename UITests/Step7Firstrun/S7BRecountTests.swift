@@ -1,0 +1,268 @@
+import XCTest
+import UIKit
+
+/// Step 7b tester firstrun: the recount on main 13dae9e of rows S7-firstrun-02 (the first essay of a fresh install) and
+/// S7-firstrun-03 (Settings > Privacy policy and About stay white). Animations on, the network on, only `-uiTestingTrace`
+/// (hidden trace labels, and the trace with the clock in Library/Caches/am-trace.txt, which the workflow copies out).
+/// TEST_RUNNER_S7_ARGS adds launch arguments (for example "-uiTestingOld PAINT" for the code before the fix);
+/// TEST_RUNNER_S7_K is the number of rounds (one Privacy policy and one About each) per phase.
+/// Every page opening prints one line "S7B|PAGE|..." and every first essay one line "S7B|ESSAY|...".
+/// Runs only with TEST_RUNNER_S7_OUT set (never in ci.yml's run of every UI test).
+final class S7BRecountTests: S7FBase {
+
+    override func setUpWithError() throws {
+        try XCTSkipUnless(!(ProcessInfo.processInfo.environment["S7_OUT"] ?? "").isEmpty,
+                          "step 7b recount: run with TEST_RUNNER_S7_OUT=<folder>")
+    }
+
+    var device: String { UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone" }
+    var extraArgs: [String] { (env["S7_ARGS"] ?? "").split(separator: " ").map(String.init) }
+    var rounds: Int { Int(env["S7_K"] ?? "") ?? (device == "ipad" ? 1 : 2) }
+    var variant: String { extraArgs.isEmpty ? "new" : "old" }
+
+    func out(_ kind: String, _ text: String) {
+        print("S7B|\(kind)|\(device)|\(variant)|\(text)")
+        say(kind + " " + text)
+    }
+
+    // MARK: Launch and Home
+
+    func launchApp(_ more: [String] = [], _ label: String) {
+        app.terminate()
+        app = XCUIApplication()
+        app.launchArguments = ["-uiTestingTrace"] + extraArgs + more
+        let t0 = Date()
+        mark(label, 30, cap: 10)
+        app.launch()
+        let anyBand = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND NOT (identifier BEGINSWITH 'band-title')"))
+        let pill = app.buttons.matching(NSPredicate(format: "label == 'Read' OR label == 'Open the gallery'")).firstMatch
+        var homeAt = -1.0
+        while Date().timeIntervalSince(t0) < 90 {
+            if anyBand.allElementsBoundByIndex.contains(where: { $0.isHittable }) || (pill.exists && pill.isHittable) || app.buttons["Back"].firstMatch.exists {
+                homeAt = Date().timeIntervalSince(t0); break
+            }
+            usleep(500_000)
+        }
+        out("LAUNCH", "\(label) args=\(app.launchArguments.joined(separator: " ")) home-or-reader at \(String(format: "%.1f", homeAt)) s")
+        sleep(3)
+        shot(label)
+        toHome()
+    }
+
+    /// Back to Home from wherever the app is: sheets closed, readers popped, the Home tab.
+    func toHome() {
+        for _ in 0..<4 {
+            let done = app.buttons["Done"].firstMatch
+            if done.exists && done.isHittable { done.tap(); sleep(1); continue }
+            if let c = topClose() { c.tap(); sleep(2); continue }
+            let back = app.buttons["Back"].firstMatch
+            if back.exists && back.isHittable { back.tap(); sleep(2); continue }
+            break
+        }
+        let h = tab("Home")
+        if h.exists && h.isHittable { h.tap(); sleep(1) }
+    }
+
+    func card(_ title: String) -> XCUIElement {
+        let b = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label CONTAINS[c] %@", title)).firstMatch
+        if b.exists { return b }
+        return app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@ AND (elementType == %d OR elementType == %d)",
+                                                                      title, XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.other.rawValue)).firstMatch
+    }
+
+    /// Drags the screen until the element's middle sits clear of the bars (the tester's helper).
+    @discardableResult
+    func bringIntoView(_ e: XCUIElement, _ name: String, tries: Int = 14) -> Bool {
+        guard e.waitForExistence(timeout: 6) else { say("bringIntoView missing \(name)"); return false }
+        let s = screenSize()
+        let top = s.height * 0.16, bottom = s.height * 0.80
+        for _ in 0..<tries {
+            guard e.exists else { return false }
+            let f = e.frame
+            if f.height > 0, f.midY >= top, f.midY <= bottom, f.minX >= 0, f.maxX <= s.width + 1 { return true }
+            let far = abs(f.midY - (f.midY < top ? top : bottom)) > s.height * 2.5
+            if f.midY > bottom {
+                let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78))
+                a.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: far ? 0.05 : 0.38)),
+                        withVelocity: far ? .fast : .default, thenHoldForDuration: far ? 0 : 0.1)
+            } else {
+                let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+                a.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: far ? 0.98 : 0.72)),
+                        withVelocity: far ? .fast : .default, thenHoldForDuration: far ? 0 : 0.1)
+            }
+            usleep(700_000)
+        }
+        let f = e.frame
+        return f.height > 0 && f.midY >= top && f.midY <= bottom
+    }
+
+    func traceText(_ id: String) -> String {
+        let e = app.staticTexts[id].firstMatch
+        return e.exists ? e.label : ""
+    }
+
+    /// The reader's trace lines worth keeping for these rows, joined.
+    func traceKeys(_ id: String = "reader-trace-tail") -> String {
+        traceText(id).split(separator: "\n").filter {
+            $0.contains("cover lifted") || $0.contains("painted") || $0.contains("page shown") || $0.contains("not drawn")
+                || $0.contains("backstop") || $0.contains("fail") || $0.contains("did not load")
+        }.suffix(10).joined(separator: " / ")
+    }
+
+    /// Opens an essay's card from Home and films its opening; logs the trace.
+    func openEssay(_ title: String, _ label: String, window: Double) -> Bool {
+        let c = card(title)
+        let openTitle = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
+        if !(c.waitForExistence(timeout: 4) || openTitle.exists) { shot(label + "-card-not-found"); out("ESSAY", "\(label) card not found"); return false }
+        if c.exists {
+            guard bringIntoView(c, label) else { shot(label + "-card-not-in-view"); out("ESSAY", "\(label) card not in view"); return false }
+            c.tap(); sleep(2)
+        }
+        if !app.buttons["Back"].firstMatch.exists {
+            let pill = app.buttons.matching(NSPredicate(format: "label == 'Read'")).firstMatch
+            guard bringIntoView(pill, label + "-pill") else { shot(label + "-no-pill"); out("ESSAY", "\(label) no Read pill"); return false }
+            mark(label + "-open", window, cap: 20)
+            let t0 = Date()
+            pill.tap()
+            var shotAt: [Double] = [2, 5, 8]
+            while Date().timeIntervalSince(t0) < window - 0.3 {
+                if let s = shotAt.first, Date().timeIntervalSince(t0) >= s { shot("\(label)-at-\(Int(s))s"); shotAt.removeFirst() }
+                usleep(200_000)
+            }
+        }
+        shot(label + "-opened")
+        out("ESSAY", "\(label) opened; trace: " + traceKeys())
+        return true
+    }
+
+    /// Three screens down, then Back to Home.
+    func readAndBack(_ label: String) {
+        mark(label + "-read", 7.6, cap: 3)
+        for _ in 0..<3 { swipeUpScreen(); usleep(1_800_000) }
+        shot(label + "-read")
+        readerBack(label + "-back", 4)
+        toHome()
+    }
+
+    // MARK: Settings pages (row 03)
+
+    /// The share of the given rectangle (points) whose pixels differ from the page's paper (sampled at the left edge
+    /// of the screen at the same height) by more than 10 levels, 0 to 1. With no rectangle: the screen's middle band.
+    func inkShare(_ rect: CGRect? = nil) -> Double {
+        guard let cg = XCUIScreen.main.screenshot().image.cgImage else { return -1 }
+        let w = cg.width, h = cg.height
+        guard let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+              let data = ctx.data else { return -1 }
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let p = data.bindMemory(to: UInt8.self, capacity: w * h * 4)
+        let sz = screenSize()
+        let k = Double(w) / Double(max(1, sz.width))
+        let r = rect ?? CGRect(x: sz.width * 0.05, y: sz.height * 0.30, width: sz.width * 0.90, height: sz.height * 0.60)
+        let x0 = max(0, Int(Double(r.minX) * k)), x1 = min(w - 1, Int(Double(r.maxX) * k))
+        let y0 = max(0, Int(Double(r.minY) * k)), y1 = min(h - 1, Int(Double(r.maxY) * k))
+        guard x1 > x0, y1 > y0 else { return -1 }
+        // The context's memory holds the picture top row first.
+        func px(_ x: Int, _ y: Int) -> (Int, Int, Int) {
+            let i = (y * w + x) * 4
+            return (Int(p[i]), Int(p[i + 1]), Int(p[i + 2]))
+        }
+        var ink = 0, all = 0
+        for y in stride(from: y0, to: y1, by: 5) {
+            let paper = px(max(2, Int(Double(w) * 0.015)), y)
+            for x in stride(from: x0, to: x1, by: 5) {
+                let c = px(x, y)
+                if abs(c.0 - paper.0) + abs(c.1 - paper.1) + abs(c.2 - paper.2) > 30 { ink += 1 }
+                all += 1
+            }
+        }
+        return all > 0 ? Double(ink) / Double(all) : -1
+    }
+
+    /// About's globe: brought on screen; drawn when 10 percent or more of its box differs from the paper.
+    func globeCheck(_ label: String, first: Bool) {
+        let g = app.images.matching(NSPredicate(format: "label BEGINSWITH 'A globe'")).firstMatch
+        guard g.waitForExistence(timeout: 3) else { out("GLOBE", "\(label) no globe image in the page"); shot(label + "-no-globe"); return }
+        _ = bringIntoView(g, label + "-globe", tries: 6)
+        sleep(1)
+        let f = g.frame
+        let ink = inkShare(f.insetBy(dx: f.width * 0.1, dy: f.height * 0.1))
+        let drawn = ink >= 0.10
+        out("GLOBE", "\(label) frame \(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height)) ink \(String(format: "%.3f", ink)) drawn \(drawn ? "yes" : "NO")")
+        if !drawn || first { shot(label + "-globe") }
+    }
+
+    /// One opening of a Settings row: the time until the page has ink (at most 20 s), the trace, Back, Done.
+    func openPage(_ row: String, _ key: String, _ phase: String, _ n: Int) {
+        let settings = app.buttons["Settings"].firstMatch
+        guard settings.waitForExistence(timeout: 8) else { out("PAGE", "\(phase) \(key) \(n): no Settings button"); shot("\(phase)-no-settings"); toHome(); return }
+        settings.tap(); sleep(2)
+        let b = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", row)).firstMatch
+        guard b.waitForExistence(timeout: 4) else { out("PAGE", "\(phase) \(key) \(n): no row"); toHome(); return }
+        if !b.isHittable { swipeUpScreen(); sleep(1) }
+        let label = "\(phase)-\(key)-\(n)"
+        mark(label, 8, cap: 8)
+        let t0 = Date()
+        tapIt(b, row)
+        var drawnAt = -1.0
+        var shots: [Double] = [2, 8]
+        var hits = 0
+        while Date().timeIntervalSince(t0) < 20 {
+            usleep(400_000)
+            let el = Date().timeIntervalSince(t0)
+            if let s = shots.first, el >= s { shot("\(label)-at-\(Int(s))s"); shots.removeFirst() }
+            let readerUp = app.buttons["Back"].firstMatch.exists && !(app.buttons["Done"].firstMatch.exists && app.buttons["Done"].firstMatch.isHittable)
+            if readerUp && inkShare() > 0.006 { hits += 1; if hits >= 2 { drawnAt = el; break } } else { hits = 0 }
+        }
+        let tr = traceKeys()
+        let blank = drawnAt < 0
+        out("PAGE", "\(phase) \(key) \(n): drawn \(blank ? "NEVER in 20 s" : String(format: "%.1f s", drawnAt)) | trace: \(tr)")
+        if blank {
+            shot("BLANK-\(label)")
+            out("PAGE", "BLANK \(label) full trace: " + traceText("reader-trace").replacingOccurrences(of: "\n", with: " / "))
+        }
+        if key == "about" && !blank { globeCheck(label, first: n == 1) }
+        readerBack(label + "-back", 3)
+        let done = app.buttons["Done"].firstMatch
+        if done.waitForExistence(timeout: 4) && done.isHittable { done.tap(); sleep(1) }
+        toHome()
+    }
+
+    func phase(_ name: String) {
+        for n in 1...rounds {
+            openPage("Privacy policy", "privacy", name, n)
+            openPage("About Artificial Minds", "about", name, n)
+        }
+    }
+
+    // MARK: Tests, one per fresh install
+
+    /// Row 02, then row 03 after an essay, online; then an offline launch with row 03 first and after an essay.
+    /// With TEST_RUNNER_S7_ARGS set (the code before a fix), row 02 alone.
+    func test_b02_FirstEssayThenPages() {
+        executionTimeAllowance = 1500
+        launchApp([], "b02-launch")
+        _ = openEssay("Aldous Finch", "b02-first-essay", window: 15)
+        readAndBack("b02-first-essay")
+        if !extraArgs.isEmpty { return }
+        phase("online-after-essay")
+        XCUIDevice.shared.press(.home); sleep(3)
+        launchApp(["-uiTestingOffline"], "b02-offline-launch")
+        phase("offline-first")
+        _ = openEssay("Can Artificial Minds Feel", "b02-offline-essay", window: 10)
+        readAndBack("b02-offline-essay")
+        phase("offline-after-essay")
+        out("DONE", "rounds per phase \(rounds)")
+    }
+
+    /// Row 03 as the first thing after a fresh install, online; then after an essay.
+    func test_b03_PagesFirst() {
+        executionTimeAllowance = 1500
+        launchApp([], "b03-launch")
+        phase("online-first")
+        _ = openEssay("Can Artificial Minds Feel", "b03-essay", window: 10)
+        readAndBack("b03-essay")
+        phase("online-after-essay")
+        out("DONE", "rounds per phase \(rounds)")
+    }
+}

@@ -1,0 +1,21 @@
+# One line per repetition: device tag, repetition name, mode (fresh, erase, keep), test filter (class or class/method,
+# several joined by +), answer to the Photos question, rounds per phase (S7B), seconds it needs, frame cap, cap per window,
+# then launch arguments for S7B (empty: the code as shipped). The first line of a device must be fresh.
+# Run 1: rows 02 and 03 on main 13dae9e. Most important first.
+iphone17pro i-b03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 3 600 90 6
+iphone17pro i-b02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
+iphone17pro i-b02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
+iphone17pro i-b03-2 erase S7BRecountTests/test_b03_PagesFirst allow 3 600 90 6
+iphone17pro i-b02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
+iphone17pro i-b02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
+iphone17pro i-b02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
+iphone17pro i-paint-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 360 40 10 -uiTestingOld PAINT
+iphone17pro i-paint-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 360 40 10 -uiTestingOld PAINT
+ipadpro13 d-b03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 2 500 90 6
+ipadpro13 d-b02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
+ipadpro13 d-b02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
+ipadpro13 d-b02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
+ipadpro13 d-b02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
+ipadpro13 d-b02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
+ipadpro13 d-paint-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 360 40 10 -uiTestingOld PAINT
+ipadpro13 d-paint-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 360 40 10 -uiTestingOld PAINT
