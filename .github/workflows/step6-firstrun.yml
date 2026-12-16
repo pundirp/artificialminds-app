@@ -1,0 +1,85 @@
+# Step 6 tester "firstrun": the owner's first ten minutes, as he would meet them. Runs only on pushes to
+# step6/test-firstrun. Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to push the scaled
+# screenshots to the orphan branch step6/shots-firstrun.
+name: step6-firstrun
+
+on:
+  push:
+    branches: ['step6/test-firstrun']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step6-firstrun
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Step 6 firstrun on ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        device: ["iPhone 17 Pro"]
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s6f
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        timeout-minutes: 5
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "S6F commit $(git rev-parse --short HEAD)"
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create the simulator
+        id: sim
+        timeout-minutes: 5
+        run: |
+          id="$(python3 tools/pick-simulator.py iPhone "${{ matrix.device }}")"
+          echo "S6F simulator $id"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          mkdir -p "$RESULTS"
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | head -40; exit 1; }
+          tail -2 "$RESULTS/build.log"
+
+      - name: Smoke
+        timeout-minutes: 15
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl bootstatus "$ID" -b > /dev/null
+          TEST_RUNNER_S6_OUT="$RESULTS/shots" xcodebuild test-without-building -enableCodeCoverage NO \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/smoke.xcresult" \
+            -only-testing:ArtificialMindsUITests/S6FSmokeTests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 360 \
+            > "$RESULTS/smoke.log" 2>&1 < /dev/null
+          echo "rc=$?"
+          grep -E "S6F t=|Test Case .*(passed|failed)|\*\* TEST" "$RESULTS/smoke.log" | cut -c1-300
+
+      - name: Publish the screenshots
+        if: always()
+        timeout-minutes: 8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/step6-firstrun/publish-shots.sh firstrun "$RESULTS/shots" "run-${{ github.run_number }}-${{ github.run_id }}" iphone17pro default
