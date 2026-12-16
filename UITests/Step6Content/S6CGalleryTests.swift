@@ -33,39 +33,52 @@ final class S6CGalleryTests: S6CBase {
         return "(none)"
     }
 
+    /// The viewer as one snapshot: the picture on screen, its title, its place, the About button and the note.
+    struct ViewerState { var id = "(none)"; var title = "(none)"; var place = "(none)"; var about: CGRect? = nil; var note = ""; var next: CGRect? = nil }
+
+    func viewerState(next k: Int) -> ViewerState {
+        var v = ViewerState()
+        for n in nodes() {
+            if n.id.hasPrefix("viewer-picture-") && onScreen(n.frame) && v.id == "(none)" { v.id = String(n.id.dropFirst("viewer-picture-".count)) }
+            if n.type == .staticText && n.label.hasPrefix("\u{201C}") && onScreen(n.frame) && v.title == "(none)" { v.title = n.label }
+            if n.label.contains("of 99") && onScreen(n.frame) && v.place == "(none)" { v.place = n.label }
+            if n.id == "viewer-about" && onScreen(n.frame) { v.about = n.frame }
+            if n.id == "viewer-note" { v.note = n.label }
+            if n.type == .button && n.label == "Picture \(k)" && onScreen(n.frame) { v.next = n.frame }
+        }
+        return v
+    }
+
     func walk99(_ start: String) {
         openAddress("stillpoint/collection.html#\(start)")
         guard any("viewer-close").waitForExistence(timeout: 40) else { say("PIC no viewer"); shot("no-viewer"); return }
         sleep(3)
         var seen: [String] = []
         for k in 1...99 {
-            usleep(1_200_000)
-            let id = shownPicture()?.identifier.replacingOccurrences(of: "viewer-picture-", with: "") ?? "(none)"
-            let title = shownTitle()
-            let place = shownPlace()
-            let about = any("viewer-about")
+            usleep(900_000)
+            var v = viewerState(next: k + 1)
             var note = "-"
-            if about.exists && about.isHittable {
-                about.tap()
-                usleep(700_000)
-                let n = any("viewer-note")
-                note = n.exists ? n.label : "(about, no note text)"
-                shot(String(format: "p%02d-%@-note", k, id))
-                about.tap()
+            if let a = v.about {
+                tapAt(a)
+                usleep(600_000)
+                note = viewerState(next: k + 1).note
+                if note.isEmpty { note = "(about, no note text)" }
+                shot(String(format: "p%02d-%@-note", k, v.id))
+                tapAt(a)
                 usleep(500_000)
+                v = viewerState(next: k + 1)
             } else {
-                shot(String(format: "p%02d-%@-nonote", k, id))
+                shot(String(format: "p%02d-%@-nonote", k, v.id))
             }
-            seen.append(id)
-            say("PIC \(k)\t\(id)\t\(title)\t\(place)\t\(note)")
+            seen.append(v.id)
+            say("PIC \(k)\t\(v.id)\t\(v.title)\t\(v.place)\t\(note)")
             if k < 99 {
-                let next = arrow(k + 1)
-                if next.exists && next.isHittable { next.tap() } else {
+                if let nx = v.next { tapAt(nx) } else {
                     say("PIC \(k) no arrow to \(k + 1); swiping")
                     app.swipeLeft()
                 }
             } else {
-                say("PIC after 99: arrow 100 exists \(arrow(100).exists)")
+                say("PIC after 99: an arrow to 100 \(v.next != nil)")
             }
         }
         say("PIC SUMMARY seen \(seen.count) distinct \(Set(seen).count)")

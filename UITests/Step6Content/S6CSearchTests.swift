@@ -53,8 +53,10 @@ final class S6CSearchTests: S6CBase {
 
     func rows() -> [XCUIElement] { app.buttons.matching(identifier: "search-row").allElementsBoundByIndex }
 
-    func rowsText(_ n: Int = 4) -> String {
-        rows().prefix(n).enumerated().map { "#\($0.offset + 1) " + $0.element.label.replacingOccurrences(of: "\n", with: " ") }
+    /// Results as the tree has them: pieces (search-group) and their lines (search-row), in order.
+    func results(_ n: Int = 6) -> String {
+        nodes().filter { $0.id == "search-group" || $0.id == "search-row" }.prefix(n)
+            .map { ($0.id == "search-group" ? "[piece] " : "[line] ") + $0.label.replacingOccurrences(of: "\n", with: " ") }
             .joined(separator: " || ")
     }
 
@@ -64,9 +66,10 @@ final class S6CSearchTests: S6CBase {
         guard openSearch() else { shot("no-search"); return }
         for (i, t) in titles.enumerated() {
             type(t)
-            let r = rows()
-            let first = r.first?.label.replacingOccurrences(of: "\n", with: " ") ?? "(no result)"
-            say("TITLE \(i + 1)\t\(t)\tfirst=\(first.prefix(160))\trows=\(r.count)\t\(rowsText(3).prefix(500))")
+            let ns = nodes()
+            let groups = ns.filter { $0.id == "search-group" }.map { $0.label }
+            let count = ns.first { $0.label.hasSuffix("results") || $0.label.hasSuffix("result") }?.label ?? "-"
+            say("TITLE \(i + 1)\t\(t)\tfirst-piece=\(groups.first ?? "(none)")\tpieces=\(groups.count)\tcount=\(count)\t\(groups.prefix(4).joined(separator: " | "))")
             shot(String(format: "title-%02d", i + 1))
         }
     }
@@ -78,7 +81,7 @@ final class S6CSearchTests: S6CBase {
             guard openSearch() else { shot("no-search-\(i)"); return }
             type(p.0)
             let r = rows()
-            say("PHRASE \(i + 1)\t\(p.0)\texpect=\(p.1)\trows=\(r.count)\t\(rowsText(3).prefix(600))")
+            say("PHRASE \(i + 1)\t\(p.0)\texpect=\(p.1)\trows=\(r.count)\t\(results(4).prefix(700))")
             shot(String(format: "phrase-%02d-results", i + 1))
             guard let first = r.first, first.exists else { continue }
             let t0 = Date()
@@ -91,8 +94,8 @@ final class S6CSearchTests: S6CBase {
             let words = p.0.components(separatedBy: " ").prefix(3).joined(separator: " ")
             let line = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
             let lf = line.exists ? line.frame : .zero
-            say("LANDING \(i + 1)\tshown=\(String(format: "%.1f", shown))s\ttotal=\(String(format: "%.1f", Date().timeIntervalSince(t0)))s\tbar='\(barTitle())'\tline-frame=\(lf)\tscreen=\(app.windows.firstMatch.frame)")
-            say("LANDING-TRACE \(i + 1) " + readerTrace().components(separatedBy: "\n").suffix(8).joined(separator: " | "))
+            say("LANDING \(i + 1)\tshown=\(String(format: "%.1f", shown))s\ttotal=\(String(format: "%.1f", Date().timeIntervalSince(t0)))s\tline-frame=\(lf)\tscreen=\(app.windows.firstMatch.frame)")
+            say("LANDING-TRACE \(i + 1) " + traceSinceOpen(10))
             let back = app.buttons["Back"].firstMatch
             if back.exists && back.isHittable { back.tap(); sleep(2) }
         }

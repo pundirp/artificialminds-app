@@ -24,7 +24,7 @@ final class S6CLinksTests: S6CBase {
     }
 
     func lastDecide() -> String {
-        let lines = (trace() + "\n" + readerTrace()).components(separatedBy: "\n").filter { $0.contains("decide") }
+        let lines = trace().components(separatedBy: "\n").filter { $0.contains("decide") }
         return lines.last ?? "(no decide line)"
     }
 
@@ -33,7 +33,7 @@ final class S6CLinksTests: S6CBase {
         openAddress(path)
         _ = waitShown(40)
         sleep(2)
-        let fromTitle = barTitle()
+        let fromTitle = whereAmI()
         if let ch = chapter {
             let c = app.buttons["Contents"].firstMatch
             if c.waitForExistence(timeout: 5) { c.tap(); sleep(2)
@@ -48,20 +48,20 @@ final class S6CLinksTests: S6CBase {
         let state = app.state
         let inSafari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari").state == .runningForeground
         shot("\(kind)-after")
-        let to = barTitle()
-        say("LINK \(kind)\tfrom '\(fromTitle)' (\(path))\tlink '\(link)'\tled to bar '\(to)'\tappState=\(state.rawValue)\tsafariFront=\(inSafari)\t\(lastDecide().prefix(220))")
+        let to = whereAmI()
+        say("LINK \(kind)\tfrom '\(fromTitle)' (\(path))\tlink '\(link)'\tled to \(to)\tappState=\(state.rawValue)\tsafariFront=\(inSafari)\t\(lastDecide().prefix(220))")
         if inSafari || state != .runningForeground {
             app.activate()
             sleep(3)
             shot("\(kind)-came-back")
-            say("LINK \(kind)\tback in the app by activate: bar '\(barTitle())'")
+            say("LINK \(kind)\tback in the app by activate: \(whereAmI())")
             return
         }
         let b = app.buttons[comeBack].firstMatch
         if b.exists && b.isHittable {
             b.tap(); sleep(3)
             shot("\(kind)-came-back")
-            say("LINK \(kind)\t\(comeBack) returns to bar '\(barTitle())'")
+            say("LINK \(kind)\t\(comeBack) returns to \(whereAmI())")
         } else {
             say("LINK \(kind)\tno \(comeBack) button; buttons: \(app.buttons.allElementsBoundByIndex.prefix(12).map { $0.label }.joined(separator: ", "))")
         }

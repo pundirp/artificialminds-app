@@ -112,6 +112,40 @@ class S6CBase: XCTestCase {
 
     func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
+    /// One element of a snapshot: its type, identifier, label, value and frame.
+    struct Node {
+        var type: XCUIElement.ElementType
+        var id: String
+        var label: String
+        var value: String
+        var frame: CGRect
+    }
+
+    /// The whole tree under an element in one round trip (XCUIElement.snapshot), flattened in document order.
+    func nodes(_ root: XCUIElement? = nil) -> [Node] {
+        let r: XCUIElement = root ?? app
+        guard let s = try? r.snapshot() else { return [] }
+        var out: [Node] = []
+        func walk(_ n: XCUIElementSnapshot) {
+            out.append(Node(type: n.elementType, id: n.identifier, label: n.label, value: (n.value as? String) ?? "", frame: n.frame))
+            for c in n.children { walk(c) }
+        }
+        walk(s)
+        return out
+    }
+
+    var screenRect: CGRect = .zero
+    func onScreen(_ f: CGRect) -> Bool {
+        if screenRect.width < 1 { screenRect = app.windows.firstMatch.frame }
+        let w = screenRect
+        return f.width > 1 && f.height > 1 && f.midX > w.minX && f.midX < w.maxX && f.midY > w.minY && f.midY < w.maxY
+    }
+
+    /// A tap at the middle of a frame (in screen points).
+    func tapAt(_ f: CGRect) {
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
+    }
+
     func tab(_ name: String) -> XCUIElement {
         let inBar = app.tabBars.buttons[name]
         return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
@@ -121,9 +155,17 @@ class S6CBase: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
 
+    /// The app's trace: its head (the app-trace label is cut after about 2,200 characters) and then the newest 2,000
+    /// characters from the reader's or the experiment's tail label, when one is up.
     func trace() -> String {
-        let e = app.staticTexts["app-trace"].firstMatch
-        return e.exists ? e.label : ""
+        let h = app.staticTexts["app-trace"].firstMatch
+        let head = h.exists ? h.label : ""
+        var tail = ""
+        for id in ["reader-trace-tail", "experiment-trace-tail"] {
+            let t = app.staticTexts.matching(identifier: id).allElementsBoundByIndex.last
+            if let t, t.exists { tail = t.label }
+        }
+        return tail.isEmpty ? head : head + "\n" + tail
     }
 
     func readerTrace() -> String {
@@ -136,22 +178,36 @@ class S6CBase: XCTestCase {
         return all.last.map { $0.label } ?? ""
     }
 
-    /// Waits until the reader says its page is shown (trace), at most `timeout` seconds. Seconds taken, or -1.
+    /// Waits until the app's trace says the page asked for last is shown: after the newest "open reader" or "open
+    /// experiment" line, a "page shown", "cover lifted" or "text there". Seconds taken, or -1.
     @discardableResult
-    func waitShown(_ timeout: Double = 40) -> Double {
+    func waitShown(_ timeout: Double = 45) -> Double {
         let t0 = Date()
+        let cues = ["page shown", "cover lifted", "state: shown", "text there"]
         while Date().timeIntervalSince(t0) < timeout {
-            let traces = app.staticTexts.matching(identifier: "reader-trace").allElementsBoundByIndex
-                + app.staticTexts.matching(identifier: "experiment-trace").allElementsBoundByIndex
-            for e in traces {
-                let l = e.label
-                if l.contains("cover lifted") || l.contains("state: shown") || l.contains("text there") {
-                    return Date().timeIntervalSince(t0)
-                }
+            let lines = trace().components(separatedBy: "\n")
+            let start = lines.lastIndex(where: { $0.contains("open reader") || $0.contains("open experiment") }) ?? 0
+            if lines[start...].contains(where: { l in cues.contains(where: { l.contains($0) }) }) {
+                return Date().timeIntervalSince(t0)
             }
-            usleep(500_000)
+            usleep(400_000)
         }
         return -1
+    }
+
+    /// Where the app is, by its trace: the newest "open ..." line and the newest page it finished loading.
+    func whereAmI() -> String {
+        let lines = trace().components(separatedBy: "\n")
+        let open = lines.last(where: { $0.contains("open reader") || $0.contains("open experiment") }) ?? "-"
+        let fin = lines.last(where: { $0.contains("finished: ") || $0.contains("didFinish") }) ?? "-"
+        return "open='\(open)' finished='\(fin.suffix(120))'"
+    }
+
+    /// The newest lines of the app's trace after the last "open" line, joined.
+    func traceSinceOpen(_ n: Int = 8) -> String {
+        let lines = trace().components(separatedBy: "\n")
+        let start = lines.lastIndex(where: { $0.contains("open reader") || $0.contains("open experiment") }) ?? 0
+        return lines[start...].prefix(3).joined(separator: " | ") + " ... " + lines.suffix(n).joined(separator: " | ")
     }
 
     // MARK: Scrolling a page

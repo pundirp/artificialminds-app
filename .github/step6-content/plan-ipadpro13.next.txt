@@ -1,4 +1,0 @@
-GROUP smoke 300 400 S6CSmokeTests/testA1Smoke
-GROUP probes 500 800 S6CSmokeTests/testA2Trees S6CSmokeTests/testA3ReaderTree
-GROUP search 600 900 S6CSearchTests/testS1Titles S6CSearchTests/testS2Phrases
-GROUP experiments 400 1100 S6CPagesTests/testPx1 S6CPagesTests/testPx2 S6CPagesTests/testPx3 S6CPagesTests/testPx4 S6CPagesTests/testPx5 S6CPagesTests/testPpr S6CPagesTests/testPFirstLaunchOffline

@@ -1,0 +1,3 @@
+ERASE gallery 900 1200 S6CGalleryTests/testG1All99 S6CGalleryTests/testG2GridAndToday
+GROUP search 600 800 S6CSearchTests/testS1Titles S6CSearchTests/testS2Phrases
+GROUP experiments 400 1200 S6CPagesTests/testPx1 S6CPagesTests/testPx2 S6CPagesTests/testPx3 S6CPagesTests/testPx4 S6CPagesTests/testPx5 S6CPagesTests/testPab S6CPagesTests/testPpr S6CPagesTests/testP6a S6CPagesTests/testPFirstLaunchOffline

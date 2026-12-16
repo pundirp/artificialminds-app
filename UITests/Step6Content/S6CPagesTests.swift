@@ -39,9 +39,9 @@ class S6CPagesBase: S6CBase {
         openAddress(path)
         let t = waitShown(45)
         sleep(3)
-        let rt = readerTrace() + "\n" + (app.staticTexts.matching(identifier: "experiment-trace").allElementsBoundByIndex.last?.label ?? "")
+        let rt = trace()
         let bad = rt.components(separatedBy: "\n").filter { $0.localizedCaseInsensitiveContains("fail") || $0.localizedCaseInsensitiveContains("error") || $0.contains("did not load") }
-        say("PAGE \(key) \(path) shown=\(String(format: "%.1f", t)) bar='\(barTitle())' needsConnection=\(app.staticTexts["This needs a connection."].firstMatch.exists) didNotLoad=\(app.staticTexts["This did not load."].firstMatch.exists) traceBad=\(bad.prefix(4).joined(separator: " | "))")
+        say("PAGE \(key) \(path) shown=\(String(format: "%.1f", t)) \(whereAmI()) needsConnection=\(app.staticTexts["This needs a connection."].firstMatch.exists) didNotLoad=\(app.staticTexts["This did not load."].firstMatch.exists) traceBad=\(bad.prefix(4).joined(separator: " | "))")
         scrollThrough(key, maxScreens: maxScreens)
         if controls { useControls(key) }
     }
@@ -56,7 +56,7 @@ class S6CPagesBase: S6CBase {
         let sliders = web.sliders.allElementsBoundByIndex
         let fields = web.textFields.allElementsBoundByIndex
         say("CONTROLS \(key) buttons=\(buttons.count) sliders=\(sliders.count) fields=\(fields.count)")
-        let title0 = barTitle()
+        let title0 = whereAmI()
         var i = 0
         for b in buttons.prefix(cap) {
             i += 1
@@ -67,14 +67,14 @@ class S6CPagesBase: S6CBase {
             usleep(1_200_000)
             let after = thumb(XCUIScreen.main.screenshot())
             let d = diff(before, after)
-            let title = barTitle()
-            say("CONTROL \(key) button \(i)\t'\(label.prefix(60))'\tframe=\(b.frame)\tchange=\(String(format: "%.1f", d))\tbar='\(title)'")
+            let title = whereAmI()
+            say("CONTROL \(key) button \(i)\t'\(label.prefix(60))'\tframe=\(b.frame)\tchange=\(String(format: "%.1f", d))\t\(title)")
             shot(String(format: "%@-btn%02d", key, i))
             if title != title0 && !title0.isEmpty {
                 let back = app.buttons["Back"].firstMatch
                 if back.exists && back.isHittable { back.tap(); sleep(2) }
                 let close = app.buttons["Close"].firstMatch
-                if barTitle() != title0, close.exists, close.isHittable { close.tap(); sleep(2) }
+                if whereAmI() != title0, close.exists, close.isHittable { close.tap(); sleep(2) }
             }
         }
         for (k, s) in sliders.prefix(10).enumerated() {
@@ -120,6 +120,6 @@ final class S6CPagesTests: S6CPagesBase {
         openAddress(Self.pages["6a"]!)
         sleep(10)
         shot("firstlaunch-offline-essay")
-        say("FIRSTLAUNCH bar='\(barTitle())' home=\(tab("Home").exists) needsConnection=\(app.staticTexts["The first visit needs a connection."].firstMatch.exists)")
+        say("FIRSTLAUNCH \(whereAmI()) home=\(tab("Home").exists) needsConnection=\(app.staticTexts["The first visit needs a connection."].firstMatch.exists)")
     }
 }
