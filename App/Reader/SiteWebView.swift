@@ -140,8 +140,16 @@ struct SiteWebView: UIViewRepresentable {
         blank(w)
     }
 
+    /// The next page gets a web view of its own, never a spare: its first one did not draw (ReaderView, step 7,
+    /// S7-firstrun-03).
+    @MainActor static var freshNext = false
+
     /// A ready web view for an essay (bridge) or an experiment, taken from the spares when there is one.
     @MainActor private static func take(bridge: Bool, model: AppModel) -> (WKWebView, warm: Bool)? {
+        if freshNext {
+            freshNext = false
+            return makeWarm(model: model).map { ($0, false) }
+        }
         // Started after this page's own load has been asked for (the caller loads at once), so it never comes first.
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { wakeSpare(!bridge, model: model) }
         if let w = spare[bridge] {

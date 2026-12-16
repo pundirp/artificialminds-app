@@ -70,6 +70,8 @@ struct ReaderView: View {
     @State private var restoreSettled = false
     /// The page's fonts are in and it has drawn two frames (SiteWebView's `.painted`).
     @State private var painted = false
+    /// The page was loaded again in a web view of its own because the first did not draw (once per screen).
+    @State private var redrawn = false
     @State private var webWidth: CGFloat = 0
     /// Short, wide windows (the Duo closed, a phone on its side): the controls stand on the side edge, never
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
@@ -539,7 +541,21 @@ struct ReaderView: View {
             if head != nil { handOver() }
             // If the page never says where its title is, hand over anyway (the same attempt only: review R-17).
             let a = attempt
-            Task { try? await Task.sleep(for: .milliseconds(3000)); if a == attempt { if !coverGone { model.trace("cover lifted by the backstop") }; handOver(force: true) } }
+            Task {
+                try? await Task.sleep(for: .milliseconds(4000))
+                guard a == attempt, !coverGone else { return }
+                // Loaded and still not drawn after 4 s: its web view is not drawing (step 7, S7-firstrun-03: Privacy policy
+                // stayed white for 20 s on the iPhone). Once, the page loads again, under the cover, in a new web view.
+                if !painted && !redrawn && !TestSwitch.old("PAINT") {
+                    redrawn = true
+                    model.trace("not drawn 4 s after the load: a new web view")
+                    SiteWebView.freshNext = true
+                    retry()
+                    return
+                }
+                model.trace("cover lifted by the backstop")
+                handOver(force: true)
+            }
         case .head(let t, let p):
             head = (t, p)
             if AppModel.uiTesting, let t {

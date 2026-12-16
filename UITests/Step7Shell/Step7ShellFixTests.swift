@@ -95,10 +95,13 @@ final class Step7ShellFixTests: S7SBase {
         return all > 0 ? Double(ink) / Double(all) : -1
     }
 
-    func test0_S703PrivacyAboutRepeated() {
+    func test0_S703PrivacyAboutRepeated() { privacyAbout(old: false) }
+    func test0b_S703PrivacyAboutRepeatedOld() { privacyAbout(old: true) }
+
+    func privacyAbout(old: Bool) {
         executionTimeAllowance = 1500
-        launch()
-        let rounds = UIDevice.current.userInterfaceIdiom == .pad ? 8 : 20
+        launch(old ? ["-uiTestingOld", "PAINT,S701"] : [])
+        let rounds = old ? 5 : UIDevice.current.userInterfaceIdiom == .pad ? 8 : 20
         var blank: [String] = []
         var times: [String] = []
         for n in 1...rounds {
@@ -109,7 +112,7 @@ final class Step7ShellFixTests: S7SBase {
                 let b = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", row)).firstMatch
                 guard b.waitForExistence(timeout: 4) else { log("round \(n): no row \(row)"); continue }
                 if !b.isHittable { swipeUpScreen(); sleep(1) }
-                let label = "s703-\(k)-\(n)"
+                let label = "s703-\(old ? "old" : "new")-\(k)-\(n)"
                 if n <= 2 || n == rounds { mark(label, 8, cap: 8) }
                 let t0 = Date()
                 tapIt(b, row)
@@ -124,7 +127,7 @@ final class Step7ShellFixTests: S7SBase {
                 }
                 let tail = trace("reader-trace-tail")
                 if let r = tail.range(of: "cover lifted") { let pre = tail[..<r.lowerBound]; if let m = pre.range(of: "[", options: .backwards), let e = pre[m.upperBound...].range(of: " ms]") { lifted = (Double(pre[m.upperBound..<e.lowerBound]) ?? -1000) / 1000 } }
-                let line = "\(k) \(n): cover lifted \(String(format: "%.1f", lifted)) s, drawn \(drawnAt < 0 ? "NEVER in 20 s" : String(format: "%.1f s", drawnAt))"
+                let line = "\(old ? "old" : "new") \(k) \(n): cover lifted \(String(format: "%.1f", lifted)) s, drawn \(drawnAt < 0 ? "NEVER in 20 s" : String(format: "%.1f s", drawnAt))"
                 times.append(line)
                 log(line)
                 if drawnAt < 0 {
@@ -133,13 +136,13 @@ final class Step7ShellFixTests: S7SBase {
                     log("trace of the blank page: " + trace("reader-trace").replacingOccurrences(of: "\n", with: " / "))
                     log("trace tail: " + trace("reader-trace-tail").replacingOccurrences(of: "\n", with: " / "))
                 }
-                readerBack("s703-\(k)-back-\(n)", 3)
+                readerBack("s703-\(old ? "old" : "new")-\(k)-back-\(n)", 3)
                 let done = app.buttons["Done"].firstMatch
                 if done.waitForExistence(timeout: 4) && done.isHittable { done.tap(); sleep(1) }
             }
         }
         log("RESULT \(times.count) opens, blank: \(blank.isEmpty ? "none" : blank.joined(separator: ", "))")
-        XCTAssertTrue(blank.isEmpty, "a page from Settings stayed white: \(blank)")
+        if !old { XCTAssertTrue(blank.isEmpty, "a page from Settings stayed white: \(blank)") }
     }
 
     // MARK: S7-firstrun-04 and -05: the place over two quits and an offline launch; a reopened essay's cover
@@ -160,7 +163,7 @@ final class Step7ShellFixTests: S7SBase {
     func placeOverQuits(old: Bool) {
         executionTimeAllowance = 600
         let tag = old ? "old" : "new"
-        let oldArgs = old ? ["-uiTestingOld", "S704,S705,S701"] : []
+        let oldArgs = old ? ["-uiTestingOld", "S704,S705,S701,PAINT"] : []
         launch(oldArgs)
         openFeelFromExperiments("s704-\(tag)-open")
         // Read down as a reader does.
