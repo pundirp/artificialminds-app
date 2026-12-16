@@ -58,7 +58,7 @@ jobs:
     # simulator: sharing build products between jobs is fragile, and the build is about 6 of the 40 minutes.
     name: App on ${{ matrix.device }}
     runs-on: xcode-27
-    # The Test step's 160 minutes, the iPad's mini (30) and Release build (25) steps after it, the build before it (9 to
+    # The Test step's 160 minutes, the iPad's mini (30) or the iPhone's Release build (25) step after it, the build before it (9 to
     # 14 minutes) and the exports: 250 (was 190 with a 110-minute Test step, which the suite outgrew once step 4's tests
     # joined it: run 49597403660; before that 100 with a 72-minute Test step, outgrown in run 49368820228).
     timeout-minutes: 250
@@ -74,6 +74,27 @@ jobs:
             family: iPad
             names: "'iPad Pro 13-inch (M5)'"
             create: "iPad Pro 13-inch (M5)"
+            # Tests of logic that holds the same on every device (offline, slow and failed loads, counting, the return
+            # after a quit, Keep, cold-start addresses) run on the iPhone and the Duo and not here: the iPad's suite ran
+            # 120 minutes with them (run 49689926628), about 90 without. None of them looks at an iPad's layout.
+            skip: >-
+              -skip-testing:ArtificialMindsUITests/OfflineTests
+              -skip-testing:ArtificialMindsUITests/VisitCountTests
+              -skip-testing:ArtificialMindsUITests/VisitLabelTests
+              -skip-testing:ArtificialMindsUITests/JourneyTests/testReaderSurvivesProcessKill
+              -skip-testing:ArtificialMindsUITests/JourneyTests/testSearchLandsOnPrivacy
+              -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap
+              -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows
+              -skip-testing:ArtificialMindsUITests/RetestCTests/testC08SiteDownLine
+              -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown
+              -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C03KeepAndRemove
+              -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C10ChapterAddressColdStart
+              -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C13PictureAddressColdStart
+              -skip-testing:ArtificialMindsUITests/ShellTests/testA20KeepStatesAgree
+              -skip-testing:ArtificialMindsUITests/ShellTests/testC06ViewerOffline
+              -skip-testing:ArtificialMindsUITests/ShellTests/testC11SaveToPhotos
+              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen
+              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit
           - device: duo
             family: Duo
             names: "'iPhone Duo'"
@@ -176,7 +197,7 @@ jobs:
           xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $ONLY
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $ONLY ${{ matrix.skip }}
 
       - name: The iPad mini's checks (the smallest iPad; testers' B-16, R2-B-02, R2-B-07)
         if: always() && matrix.device == 'ipad' && steps.sim.outputs.id != ''
@@ -205,6 +226,9 @@ jobs:
           )"
           echo "mini: $MINI"
           [ -n "$MINI" ] || exit 0
+          # The Pro's simulator is done: shut it down, so the mini boots on a free host (run 49689926628: with both up,
+          # the mini's test runner stalled and crashed before its first test, and the step still showed green).
+          xcrun simctl shutdown "${{ steps.sim.outputs.id }}" || true
           xcrun simctl boot "$MINI" || true
           xcrun simctl bootstatus "$MINI" -b
           xcodebuild test-without-building \
@@ -216,8 +240,10 @@ jobs:
           mkdir -p "$RESULTS/screenshots/ipadmini"
           xcrun xcresulttool export attachments --path "$RESULTS/ipadmini.xcresult" --output-path "$RESULTS/screenshots/ipadmini" || true
 
+      # On the iPhone's job since run 49689926628 (the iPad's job ran past two hours with it); the build is for a device
+      # and is the same whichever job makes it.
       - name: Release build for a device, unsigned (what the TestFlight archive compiles)
-        if: always() && matrix.device == 'ipad' && steps.sim.outputs.id != ''
+        if: always() && matrix.device == 'iphone' && steps.sim.outputs.id != ''
         timeout-minutes: 25
         run: |
           set -o pipefail
