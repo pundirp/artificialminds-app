@@ -170,7 +170,9 @@ jobs:
             trap 'kill -INT $REC 2>/dev/null; sleep 3' EXIT
           fi
           ONLY=""
-          [ "${{ matrix.device }}" = duo ] && ONLY="-only-testing:ArtificialMindsUITests"
+          # The unit tests (AMCoreTests) run on Linux and on the iPhone; the iPad and the Duo run the UI tests alone (the
+          # iPad's whole suite ran past its limit in run 49638577654, and the unit tests took 11 minutes of it).
+          [ "${{ matrix.device }}" != iphone ] && ONLY="-only-testing:ArtificialMindsUITests"
           xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" \

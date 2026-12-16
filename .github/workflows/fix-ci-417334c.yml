@@ -104,16 +104,51 @@ jobs:
           SEL="$ONLY"
           if [ -z "$SEL" ]; then
             unset TEST_RUNNER_AM_DIAG
-            [ "${{ matrix.device }}" = duo ] && SEL="-only-testing:ArtificialMindsUITests"
+            [ "${{ matrix.device }}" != iphone ] && SEL="-only-testing:ArtificialMindsUITests"
           fi
           set +e
+          ID="${{ steps.sim.outputs.id }}"
+          START=$(date +%s)
           xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sim.outputs.id }}" \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $SEL > test.log 2>&1
-          code=$?
-          grep -E "S4SHELL\||READERLAYER|Test Case .* (passed|failed|skipped)|error:|Executed|SUCCEEDED|FAILED" test.log
+            -destination "id=$ID" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.device }}.xcresult" $SEL > test.log 2>&1 &
+          XC=$!
+          # Each test's end in the job log as it comes, with the minutes since the start; a watchdog after 5 minutes
+          # with no test line: the host's memory, the busiest processes, the app's process sampled, the simulator's log.
+          seen=0; last=$(date +%s); lastmem=0
+          while kill -0 $XC 2>/dev/null; do
+            sleep 20
+            n=$(grep -cE "Test Case .* (passed|failed|skipped) \(" test.log)
+            if [ "$n" -gt "$seen" ]; then
+              grep -E "Test Case .* (passed|failed|skipped) \(|crashed|error: " test.log | tail -n +$((seen + 1)) | grep -E "Test Case" \
+                | sed "s/^/[$(( ($(date +%s) - START) / 60 )) min] /"
+              grep -E "crashed|is not running" test.log | tail -n 2
+              seen=$n; last=$(date +%s)
+            fi
+            now=$(date +%s)
+            if [ $((now - lastmem)) -ge 600 ]; then
+              lastmem=$now
+              echo "MEM [$(( (now - START) / 60 )) min] $(memory_pressure 2>/dev/null | tail -1) | $(sysctl -n vm.swapusage)"
+            fi
+            if [ $((now - last)) -ge 300 ]; then
+              last=$now
+              echo "WATCHDOG [$(( (now - START) / 60 )) min] no test line for 5 minutes; current: $(grep -E "Test Case .* started" test.log | tail -1)"
+              tail -n 15 test.log
+              vm_stat | head -12; sysctl -n vm.swapusage
+              top -l 1 -o mem -n 12 -stats pid,command,mem,cpu | tail -14
+              for pid in $(pgrep -f "ArtificialMinds.app/ArtificialMinds$"); do echo "sample $pid"; sample $pid 2 2>/dev/null | grep -E "Thread_|^ +[0-9]+ " | head -60; done
+              xcrun simctl spawn "$ID" log show --last 3m --style compact --predicate 'process == "ArtificialMinds" OR eventMessage CONTAINS "ArtificialMinds" OR eventMessage CONTAINS "jetsam"' 2>/dev/null | tail -40
+            fi
+          done
+          wait $XC; code=$?
+          echo "TOTAL $(( ($(date +%s) - START) / 60 )) min"
+          grep -E "S4SHELL\||READERLAYER|error:|Executed|SUCCEEDED|FAILED" test.log | tail -80
           echo "xcodebuild exit $code"
+          mkdir -p "$RESULTS/crashes"
+          cp ~/Library/Logs/DiagnosticReports/*rtificial* "$RESULTS/crashes/" 2>/dev/null || true
+          ls -la "$RESULTS/crashes"
+          for f in "$RESULTS"/crashes/*; do [ -f "$f" ] && head -c 6000 "$f"; done
           exit $code
       - name: The iPad mini's checks (as ci.yml)
         if: always() && matrix.device == 'ipad'
@@ -166,17 +201,17 @@ jobs:
           BIN="$DERIVED-release/Build/Products/Release-iphoneos/ArtificialMinds.app/ArtificialMinds"
           if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
           echo "Release binary holds no test switch."
-      - name: Export screenshots
+      - uses: actions/upload-artifact@v7
         if: always()
-        run: |
-          mkdir -p "$RESULTS/screenshots"
-          [ -d "$RESULTS/${{ matrix.device }}.xcresult" ] && xcrun xcresulttool export attachments --path "$RESULTS/${{ matrix.device }}.xcresult" --output-path "$RESULTS/screenshots" || true
-          ls "$RESULTS/screenshots" | wc -l
+        with:
+          name: xcresult-${{ matrix.device }}
+          path: artifacts/*.xcresult
+          retention-days: 3
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: shots-${{ matrix.device }}
           path: |
-            artifacts/screenshots
+            artifacts/crashes
             test.log
           retention-days: 7
