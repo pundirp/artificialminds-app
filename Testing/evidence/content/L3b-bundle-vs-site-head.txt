@@ -1,0 +1,4 @@
+site head 787319f
+ok 528 diff 2 notonsite 0 nofile 0
+DIFF https://artificial-minds.org/about/about.html
+DIFF https://artificial-minds.org/privacy/privacy.html

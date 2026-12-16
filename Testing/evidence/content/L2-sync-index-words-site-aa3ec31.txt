@@ -1,0 +1,5 @@
+310 fields compared with their sources in ../site-aa3; 99 pictures' title, maker and note compared with stillpoint/data.js.
+0 field(s) changed:
+0 field(s) with words and no source on the site (left alone, for the owner):
+0 source(s) on the site for a field the index does not have (not added):
+dry run: nothing written

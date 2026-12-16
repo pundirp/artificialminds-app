@@ -1,0 +1,3 @@
+OK: 195 words in Starter/app.json equal their sources in the bundled pages and search index.
+  not covered: 1: https://artificial-minds.org/stillpoint/stillpoint.html is not bundled, so its description, share picture's alt and subtitle are checked only by a run on a site copy
+  not covered: stillpoint/data.js is not bundled, so the pictures' title, maker and note are checked only by a run on a site copy (and by tools/gallery-from-site.py)

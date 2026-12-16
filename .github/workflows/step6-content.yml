@@ -1,0 +1,120 @@
+# Step 6 tester "content": Part H of the brief, nothing missing and nothing wrong. Runs only on pushes to
+# step6/test-content. Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to push the scaled
+# screenshots to the orphan branch step6/shots-content. Which tests run on which device is read from
+# .github/step6-content/plan-<device>.txt; a device whose plan file is missing or empty is skipped.
+name: step6-content
+
+on:
+  push:
+    branches: ['step6/test-content']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step6-content
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Step 6 content on ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - device: iphonese
+            family: iPhone
+            name: "iPhone SE (3rd generation)"
+          - device: ipadpro13
+            family: iPad
+            name: "iPad Pro 13-inch (M5)"
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s6c
+      PLAN: .github/step6-content/plan-${{ matrix.device }}.txt
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Plan
+        id: plan
+        run: |
+          if [ -s "$PLAN" ] && grep -q '^GROUP' "$PLAN"; then echo "run=yes" >> "$GITHUB_OUTPUT"; cat "$PLAN"; else echo "run=no" >> "$GITHUB_OUTPUT"; echo "S6C no plan for ${{ matrix.device }}"; fi
+
+      - name: Xcode
+        if: steps.plan.outputs.run == 'yes'
+        timeout-minutes: 5
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "S6C commit $(git rev-parse --short HEAD) main $(git rev-parse --short HEAD^1 2>/dev/null)"
+
+      - name: Generate the Xcode project
+        if: steps.plan.outputs.run == 'yes'
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create the simulator
+        if: steps.plan.outputs.run == 'yes'
+        id: sim
+        timeout-minutes: 5
+        run: |
+          python3 - "${{ matrix.name }}" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
+          if have: print("present:", name); sys.exit(0)
+          types = [t for t in d["devicetypes"] if t["name"] == name]
+          tid = types[0]["identifier"] if types else ""
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not types or not rts: print("cannot create", name); sys.exit(0)
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          PY
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} "${{ matrix.name }}")"
+          echo "S6C simulator $id $(xcrun simctl list devices | grep "$id" | head -1)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        if: steps.plan.outputs.run == 'yes'
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          mkdir -p "$RESULTS"
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | head -40; exit 1; }
+          tail -2 "$RESULTS/build.log"
+
+      - name: Tests
+        if: steps.plan.outputs.run == 'yes'
+        timeout-minutes: 40
+        continue-on-error: true
+        run: bash .github/step6-content/run-plan.sh "$PLAN" "${{ steps.sim.outputs.id }}" "$DERIVED" "$RESULTS"
+
+      - name: Crash reports
+        if: always() && steps.plan.outputs.run == 'yes'
+        timeout-minutes: 2
+        run: |
+          ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i -E "ArtificialMinds|WebContent" | head -5 | sed 's/^/S6C crash /' || true
+
+      - name: Publish the screenshots
+        if: always() && steps.plan.outputs.run == 'yes'
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          S6_CAP: "500"
+        run: |
+          for g in "$RESULTS"/shots/*/; do
+            [ -d "$g" ] || continue
+            n="$(basename "$g")"
+            bash .github/step6-content/publish-shots.sh content "$g" "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.device }}-$n" default || true
+          done

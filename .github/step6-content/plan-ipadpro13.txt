@@ -1,0 +1,2 @@
+GROUP smoke 300 600 S6CSmokeTests/testA1Smoke
+GROUP probes 700 1200 S6CSmokeTests/testA2Trees S6CSmokeTests/testA3ReaderTree

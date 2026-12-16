@@ -1,0 +1,57 @@
+A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html	173	1	3	{'button': 8, 'input': 1}
+A-Salon-of-Witnesses/who-killed-aldous-finch.html	182	1	1	{'button': 8, 'input': 1}
+AI-future-canon/ai-future-canon.html	241	1	1	{'button': 12, 'article': 70, 'details': 1, 'summary': 1, 'input': 1}
+about/about.html	151	1	1	{'button': 8, 'input': 5, 'select': 1, 'textarea': 1}
+artificial-mind-of-your-own/a-talking-machine-of-your-own.html	152	1	1	{'button': 9, 'input': 1}
+artificial-minds-and-the-law/artificial-minds-and-the-law.html	188	1	1	{'button': 22, 'details': 1, 'summary': 1, 'input': 1}
+can-artificial-minds-feel/c01-mirror-search.html	128	1	1	{'button': 10, 'input': 2}
+can-artificial-minds-feel/c03-two-reports.html	127	1	1	{'button': 28, 'input': 1}
+can-artificial-minds-feel/c05-grammar-trap.html	128	1	1	{'button': 8, 'input': 1}
+can-artificial-minds-feel/c08-where-light-begins.html	138	1	1	{'button': 7, 'div': 2, 'input': 1}
+can-artificial-minds-feel/c09-stitched-movie.html	172	1	1	{'button': 11, 'input': 1}
+can-artificial-minds-feel/can-artificial-minds-feel.html	167	1	1	{'button': 8, 'input': 1}
+did-ai-write-this/a-likely-story.html	169	1	1	{'button': 22, 'input': 1}
+feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html	227	1	1	{'button': 8, 'input': 1}
+folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html	264	1	1	{'button': 8, 'input': 1}
+lora-fine-tuning/same-camera-new-lens.html	166	1	1	{'button': 8, 'input': 1}
+privacy/privacy.html	160	1	1	{'button': 7, 'input': 1}
+why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html	151	1	1	{'button': 8, 'input': 1}
+--- missing or outside resources: 38
+A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html	OUTSIDE	script	https://gc.zgo.at/count.js
+A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html	MISSING	css	https://artificial-minds.org/A-Salon-of-Witnesses/a.png
+A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html	MISSING	css	https://artificial-minds.org/A-Salon-of-Witnesses/a.png
+A-Salon-of-Witnesses/who-killed-aldous-finch.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+A-Salon-of-Witnesses/who-killed-aldous-finch.html	OUTSIDE	script	https://gc.zgo.at/count.js
+AI-future-canon/ai-future-canon.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+AI-future-canon/ai-future-canon.html	OUTSIDE	script	https://gc.zgo.at/count.js
+about/about.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+about/about.html	OUTSIDE	script	https://gc.zgo.at/count.js
+artificial-mind-of-your-own/a-talking-machine-of-your-own.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+artificial-mind-of-your-own/a-talking-machine-of-your-own.html	OUTSIDE	script	https://gc.zgo.at/count.js
+artificial-minds-and-the-law/artificial-minds-and-the-law.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+artificial-minds-and-the-law/artificial-minds-and-the-law.html	OUTSIDE	script	https://gc.zgo.at/count.js
+can-artificial-minds-feel/c01-mirror-search.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+can-artificial-minds-feel/c01-mirror-search.html	OUTSIDE	script	https://gc.zgo.at/count.js
+can-artificial-minds-feel/c03-two-reports.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+can-artificial-minds-feel/c03-two-reports.html	OUTSIDE	script	https://gc.zgo.at/count.js
+can-artificial-minds-feel/c05-grammar-trap.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+can-artificial-minds-feel/c05-grammar-trap.html	OUTSIDE	script	https://gc.zgo.at/count.js
+can-artificial-minds-feel/c08-where-light-begins.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+can-artificial-minds-feel/c08-where-light-begins.html	OUTSIDE	script	https://gc.zgo.at/count.js
+can-artificial-minds-feel/c09-stitched-movie.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+can-artificial-minds-feel/c09-stitched-movie.html	OUTSIDE	script	https://gc.zgo.at/count.js
+can-artificial-minds-feel/can-artificial-minds-feel.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+can-artificial-minds-feel/can-artificial-minds-feel.html	OUTSIDE	script	https://gc.zgo.at/count.js
+did-ai-write-this/a-likely-story.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+did-ai-write-this/a-likely-story.html	OUTSIDE	script	https://gc.zgo.at/count.js
+feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html	OUTSIDE	script	https://gc.zgo.at/count.js
+folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html	OUTSIDE	script	https://gc.zgo.at/count.js
+lora-fine-tuning/same-camera-new-lens.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+lora-fine-tuning/same-camera-new-lens.html	OUTSIDE	script	https://gc.zgo.at/count.js
+privacy/privacy.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+privacy/privacy.html	OUTSIDE	script	https://gc.zgo.at/count.js
+why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html	MISSING	link:apple-touch-icon	https://artificial-minds.org/apple-touch-icon.png
+why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html	OUTSIDE	script	https://gc.zgo.at/count.js
