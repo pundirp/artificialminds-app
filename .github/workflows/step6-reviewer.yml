@@ -1,0 +1,203 @@
+# Step 6 tester "reviewer": Apple's reviewer, on the Release build. Runs only on pushes to step6/test-reviewer.
+# Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to push the scaled screenshots to the orphan
+# branch step6/shots-reviewer. The Release build holds no test switch, so the journeys wait explicitly and pass no
+# argument (one test passes test switches on purpose, to show that the build ignores them). "Offline" is a cut of the
+# site on the runner (net.sh), restored at the end whatever happens.
+name: step6-reviewer
+
+on:
+  push:
+    branches: ['step6/test-reviewer']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step6-reviewer
+  cancel-in-progress: false
+
+env:
+  # The test classes (or Class/testMethod) of each phase, space separated; an empty list skips the phase.
+  ONLINE_TESTS: "S6RSmokeTests"
+  OFFLINE_TESTS: ""
+
+jobs:
+  run:
+    name: Step 6 reviewer on ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - device: "iPhone 17 Pro"
+            family: iPhone
+            folder: iphone17pro
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s6r
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        timeout-minutes: 5
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "S6R commit $(git rev-parse --short HEAD)"
+          mkdir -p "$RESULTS/shots"
+
+      - name: Generate the Xcode project, with a Release test scheme
+        timeout-minutes: 5
+        run: |
+          # The app's project.yml is untouched: this spec includes it and adds one scheme whose test action builds the
+          # app and the UI tests in the Release configuration (AMCore's unit tests need testability, so they are left out).
+          cat > s6r-project.yml <<'YML'
+          include:
+            - project.yml
+          schemes:
+            S6RRelease:
+              build:
+                targets:
+                  ArtificialMinds: all
+                  ArtificialMindsUITests: [test]
+              run:
+                config: Release
+              test:
+                config: Release
+                targets:
+                  - name: ArtificialMindsUITests
+          YML
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec s6r-project.yml
+
+      - name: Create the simulator
+        id: sim
+        timeout-minutes: 5
+        run: |
+          python3 - "${{ matrix.device }}" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
+          if have: print("present:", name); sys.exit(0)
+          types = [t for t in d["devicetypes"] if t["name"] == name]
+          tid = types[0]["identifier"] if types else ""
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not types or not rts: print("cannot create", name); sys.exit(0)
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          PY
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} "${{ matrix.device }}")"
+          echo "S6R simulator $id $(xcrun simctl list devices | grep "$id" | head -1)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing (Release, unsigned)
+        id: build
+        timeout-minutes: 30
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          if xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme S6RRelease -configuration Release \
+               -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+               COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1; then
+            echo "S6R build Release ok"; echo "scheme=S6RRelease" >> "$GITHUB_OUTPUT"; echo "config=Release" >> "$GITHUB_OUTPUT"
+          else
+            echo "S6R build Release FAILED; the errors:"
+            grep -E "error:|BUILD FAILED" "$RESULTS/build.log" | head -40 | sed 's/^/S6R release-error /'
+            echo "S6R falling back to Debug with no test argument"
+            xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Debug \
+               -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+               COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build-debug.log" 2>&1 || { grep -E "error:" "$RESULTS/build-debug.log" | head -40; exit 1; }
+            echo "scheme=ArtificialMinds" >> "$GITHUB_OUTPUT"; echo "config=Debug" >> "$GITHUB_OUTPUT"
+          fi
+          tail -2 "$RESULTS/build.log"
+
+      - name: What the built app holds
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          APP="$(ls -d "$DERIVED"/Build/Products/${{ steps.build.outputs.config }}-iphonesimulator/ArtificialMinds.app | head -1)"
+          echo "S6R app $APP"
+          BIN="$APP/ArtificialMinds"
+          echo "S6R binary size $(stat -f %z "$BIN")"
+          for w in uiTesting uiTestingOffline uiTestingTrace uiTestingFirstLaunch reader-trace app-trace settings-trace count-trace \
+                   experiment-trace cover-state-trace plain-tabs -flag. AM_FLAG_ TestFlight testflight beta Beta Android android \
+                   "Google Play" "Play Store" Windows "price" "\$0.99" "free trial" "lorem" "TODO" "FIXME" "localhost" "127.0.0.1"; do
+            n=$(strings -a "$BIN" | grep -c -F -- "$w" || true)
+            echo "S6R strings binary '$w' $n"
+            if [ "$n" -gt 0 ]; then strings -a "$BIN" | grep -F -- "$w" | head -4 | cut -c1-160 | sed "s/^/S6R strings-sample '$w': /"; fi
+          done
+          echo "S6R debug dylib: $(ls "$APP" | grep -c -i 'debug.dylib') $(ls "$APP" | grep -i dylib | tr '\n' ' ')"
+          plutil -p "$APP/Info.plist" | grep -E "NSPhotoLibrary|UIUserInterfaceStyle|CFBundleDisplayName|CFBundleShortVersion|UIRequiresFullScreen|UIApplicationSupportsMultipleScenes|NSAppTransport" | sed 's/^/S6R plist /'
+          for w in TestFlight testflight " beta" "Beta " Android "Google Play" "Play Store" "Windows" "Mac App Store"; do
+            n=$(grep -r -l -F -- "$w" "$APP/Pages" "$APP/Starter" "$APP/Contract" 2>/dev/null | wc -l | tr -d ' ')
+            echo "S6R bundle files with '$w' $n"
+            if [ "$n" -gt 0 ]; then grep -r -l -F -- "$w" "$APP/Pages" "$APP/Starter" "$APP/Contract" | head -6 | sed "s|$APP/||;s/^/S6R bundle-file '$w': /"; fi
+          done
+
+      - name: Online phase
+        if: env.ONLINE_TESTS != ''
+        timeout-minutes: 40
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl shutdown all || true; xcrun simctl erase "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
+          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          bash .github/step6-reviewer/net.sh check
+          ONLY=""; for t in $ONLINE_TESTS; do ONLY="$ONLY -only-testing:ArtificialMindsUITests/$t"; done
+          TEST_RUNNER_S6_OUT="$RESULTS/shots/online" xcodebuild test-without-building -enableCodeCoverage NO \
+            -project ArtificialMinds.xcodeproj -scheme ${{ steps.build.outputs.scheme }} -configuration ${{ steps.build.outputs.config }} \
+            -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/online.xcresult" $ONLY \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 \
+            > "$RESULTS/online.log" 2>&1 < /dev/null
+          echo "rc=$?"
+          grep -E "S6R t=|Test Case .*(passed|failed)|\*\* TEST|error:|Restarting after unexpected exit|crash" "$RESULTS/online.log" | cut -c1-400
+
+      - name: Offline phase (the site cut on the runner, from a fresh install)
+        if: env.OFFLINE_TESTS != ''
+        timeout-minutes: 30
+        continue-on-error: true
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl shutdown all || true; xcrun simctl erase "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
+          xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          bash .github/step6-reviewer/net.sh off
+          bash .github/step6-reviewer/net.sh check
+          ONLY=""; for t in $OFFLINE_TESTS; do ONLY="$ONLY -only-testing:ArtificialMindsUITests/$t"; done
+          TEST_RUNNER_S6_OUT="$RESULTS/shots/offline" xcodebuild test-without-building -enableCodeCoverage NO \
+            -project ArtificialMinds.xcodeproj -scheme ${{ steps.build.outputs.scheme }} -configuration ${{ steps.build.outputs.config }} \
+            -destination "id=$ID" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/offline.xcresult" $ONLY \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 1200 \
+            > "$RESULTS/offline.log" 2>&1 < /dev/null
+          echo "rc=$?"
+          bash .github/step6-reviewer/net.sh on
+          grep -E "S6R t=|Test Case .*(passed|failed)|\*\* TEST|error:|Restarting after unexpected exit|crash" "$RESULTS/offline.log" | cut -c1-400
+
+      - name: Restore the network
+        if: always()
+        timeout-minutes: 2
+        run: bash .github/step6-reviewer/net.sh on || true
+
+      - name: Crash reports
+        if: always()
+        timeout-minutes: 2
+        continue-on-error: true
+        run: |
+          ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i -E 'ArtificialMinds|TodaysPicture' | head -10 | sed 's/^/S6R crash-report /' || true
+
+      - name: Publish the screenshots
+        if: always()
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for phase in online offline; do
+            [ -d "$RESULTS/shots/$phase" ] || continue
+            bash .github/step6-reviewer/publish-shots.sh reviewer "$RESULTS/shots/$phase" "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.folder }}-$phase" default
+          done
