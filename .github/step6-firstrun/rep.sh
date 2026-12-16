@@ -45,7 +45,8 @@ grep -E "S6F t=|Test Case .*(passed|failed)|\*\* TEST|error: |Restarting after|t
 kill -INT $REC 2> /dev/null; sleep 6; kill -9 $REC 2> /dev/null
 ls -la "$OUT/screen.mp4" 2> /dev/null | sed 's/^/S6R video /'
 if [ -s "$OUT/screen.mp4" ] && [ -x "$CUT" ] && [ -f "$OUT/shots/marks.tsv" ]; then
-  "$CUT" "$OUT/screen.mp4" "$OUT/shots/marks.tsv" "$START" "$OUT/frames" "v" "$CAPT" "$CAPW" 2>&1 | tail -150
+  "$CUT" "$OUT/screen.mp4" "$OUT/shots/marks.tsv" "$START" "$OUT/frames" "v" 700 "$CAPW" 2>&1 | tail -150
+  python3 -I "$(dirname "$0")/prune.py" "$OUT/frames" "$CAPT"
 else
   echo "S6R $DEV $REP no frames cut (video, tool or marks missing)"
 fi

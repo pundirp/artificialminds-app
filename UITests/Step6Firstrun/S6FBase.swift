@@ -190,14 +190,13 @@ class S6FBase: XCTestCase {
         let t0 = Date()
         while Date().timeIntervalSince(t0) < timeout {
             for a in [springboard.alerts.firstMatch, app.alerts.firstMatch] where a.exists {
-                let labels = a.buttons.allElementsBoundByIndex.map { $0.label }
-                say("alert '\(a.label)' buttons \(labels) after \(String(format: "%.1f", Date().timeIntervalSince(t0))) s")
+                say("alert '\(a.label)' after \(String(format: "%.1f", Date().timeIntervalSince(t0))) s")
                 shot("system-alert")
                 for w in words {
-                    if let b = a.buttons.allElementsBoundByIndex.first(where: { $0.label.lowercased().hasPrefix(w.lowercased()) }) {
-                        b.tap(); say("alert answered '\(b.label)'"); return b.label
-                    }
+                    let b = a.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", w)).firstMatch
+                    if b.exists { let l = b.label; b.tap(); say("alert answered '\(l)'"); return l }
                 }
+                if !a.exists { say("alert went away before an answer"); return "gone" }
                 return "no matching button"
             }
             usleep(250_000)

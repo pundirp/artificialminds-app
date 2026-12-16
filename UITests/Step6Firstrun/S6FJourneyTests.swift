@@ -79,11 +79,18 @@ final class S6FJourneyTests: S6FBase {
     /// Opens a Home card as a thumb does: the band (opens the card), then its Read or Open the gallery pill.
     func openCard(_ title: String, _ label: String) {
         let c = card(title)
-        guard bringIntoView(c, label) else { shot(label + "-card-not-found"); return }
-        mark(label + "-band-tap", 3)
-        c.tap()
-        watch(label + "-band-tap", 2.7)
-        shot(label + "-card-open")
+        let openTitle = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
+        if !c.waitForExistence(timeout: 4) && openTitle.exists {
+            // The iPad's columns: the open card has no label of its own, its panel shows the title and the pill.
+            say("\(label): the card is already open")
+            shot(label + "-card-open")
+        } else {
+            guard bringIntoView(c, label) else { shot(label + "-card-not-found"); return }
+            mark(label + "-band-tap", 3)
+            c.tap()
+            watch(label + "-band-tap", 2.7)
+            shot(label + "-card-open")
+        }
         if app.buttons["Back"].firstMatch.exists { say("\(label): the band opened the piece itself"); return }
         let pill = app.buttons.matching(NSPredicate(format: "label == 'Read' OR label == 'Open the gallery'")).firstMatch
         guard bringIntoView(pill, label + "-pill") else { shot(label + "-no-pill"); return }
@@ -183,7 +190,15 @@ final class S6FJourneyTests: S6FBase {
         if tapIt(c, "Contents") {
             mark("s03-contents-open", 3); watch("s03-contents-open", 2.7)
             shot("contents-open")
-            let rows = snaps([.button]).filter { !skip.contains($0.label) && $0.frame.width > 150 && $0.frame.minY > 60 && $0.frame.maxY < screenSize().height - 20 }
+            func contentsRows() -> [(label: String, id: String, frame: CGRect)] {
+                snaps([.button]).filter { !skip.contains($0.label) && $0.frame.width > 150 && $0.frame.minY > 60 && $0.frame.maxY < screenSize().height - 20 }
+            }
+            var rows = contentsRows()
+            if rows.isEmpty {
+                // The iPad shows Contents as a column already; the first tap hid it. Once more brings it back.
+                say("contents: no rows after the tap, tapping Contents again")
+                tapIt(c, "Contents again"); sleep(2); shot("contents-open-again"); rows = contentsRows()
+            }
             say("contents rows: " + rows.map { "'\($0.label.prefix(50))' \(Int($0.frame.minY))" }.joined(separator: " | "))
             let pick = rows.first(where: { $0.label.localizedCaseInsensitiveContains("experiment") }) ?? (rows.count > 2 ? Optional(rows[2]) : rows.last)
             if let p = pick {
@@ -364,7 +379,13 @@ final class S6FJourneyTests: S6FBase {
         mark("s06-latest-tab", 4); tab("Latest").tap(); watch("s06-latest-tab", 3.7)
         shot("latest")
         let s = screenSize()
-        let rows = contentButtons().filter { $0.frame.width > s.width * 0.5 }
+        let all = contentButtons()
+        say("latest buttons: " + all.prefix(8).map { "'\($0.label.prefix(40))' \(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))" }.joined(separator: " | "))
+        var rows = all.filter { $0.frame.width > min(s.width * 0.4, 300) && $0.frame.height >= 44 }
+        if rows.isEmpty {
+            rows = snaps([.button, .cell, .other]).filter { !skip.contains($0.label) && $0.label.count > 12 && $0.frame.minY > 110
+                && $0.frame.maxY < s.height - 90 && $0.frame.width > min(s.width * 0.4, 300) && $0.frame.height >= 44 && $0.frame.height < s.height * 0.5 }
+        }
         say("latest rows: " + rows.prefix(4).map { "'\($0.label.prefix(50))'" }.joined(separator: " | "))
         if let r = rows.first {
             mark("s06-latest-open", 8); tapAt(r.frame); watch("s06-latest-open", 7.7)
@@ -408,9 +429,11 @@ final class S6FJourneyTests: S6FBase {
         texts("settings-top")
         swipeUpScreen(); sleep(1); shot("settings-down")
         texts("settings-down")
-        swipeDownScreen(); sleep(1)
+        // No swipe down here: on a sheet it closes the sheet.
         // Privacy policy, read, and back.
-        if tapIt(app.buttons["Privacy policy"].firstMatch, "Privacy policy") {
+        let pp = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Privacy policy'")).firstMatch
+        if !pp.waitForExistence(timeout: 3) { say("Privacy policy row not found; Settings open: \(app.buttons["Done"].exists)") }
+        if tapIt(pp, "Privacy policy", wait: 2) {
             mark("s07-privacy-open", 8); watch("s07-privacy-open", 7.7)
             shot("privacy-open")
             readDown("s07-privacy", screens: 2)
