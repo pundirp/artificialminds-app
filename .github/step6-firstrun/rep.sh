@@ -1,10 +1,10 @@
 #!/bin/bash
 # Step 6 firstrun: one repetition of Part A on a freshly erased simulator, filmed.
-# Usage: rep.sh DEVTAG SIM_ID REP PHOTOS CAP_TOTAL CAP_WINDOW LIMIT_SECONDS [fresh|erase]
+# Usage: rep.sh DEVTAG SIM_ID REP PHOTOS CAP_TOTAL CAP_WINDOW LIMIT_SECONDS [fresh|erase] [DEADLINE_EPOCH]
 # "fresh": the simulator was erased before the build and has booted since; nothing else touched it.
 # Needs RESULTS, DERIVED and CUT (the compiled cut-frames tool) in the environment.
 set -u
-DEV="$1"; ID="$2"; REP="$3"; PHOTOS="$4"; CAPT="$5"; CAPW="$6"; LIMIT="$7"; FIRST="${8:-erase}"
+DEV="$1"; ID="$2"; REP="$3"; PHOTOS="$4"; CAPT="$5"; CAPW="$6"; LIMIT="$7"; FIRST="${8:-erase}"; DEADLINE="${9:-0}"
 OUT="$RESULTS/$DEV/$REP"; mkdir -p "$OUT/shots" "$OUT/frames"
 echo "S6R $DEV $REP begin $(date -u +%H:%M:%S) photos=$PHOTOS"
 if [ "$FIRST" != fresh ]; then
@@ -24,6 +24,10 @@ for i in $(seq 1 150); do grep -qi "recording started" "$OUT/rec.log" && break; 
 START="$(python3 -c 'import time; print("%.3f" % time.time())')"
 echo "S6R $DEV $REP video start $START rec: $(tr '\n' ' ' < "$OUT/rec.log" | cut -c1-200)"
 T0=$(date +%s)
+if [ "$DEADLINE" -gt 0 ]; then
+  room=$((DEADLINE - T0 - 180))
+  [ "$room" -lt "$LIMIT" ] && { LIMIT=$room; echo "S6R $DEV $REP watchdog set to $LIMIT s by the job's deadline"; }
+fi
 TEST_RUNNER_S6_OUT="$OUT/shots" TEST_RUNNER_S6_PHOTOS="$PHOTOS" TEST_RUNNER_S6_BURST="${BURST:-0}" \
   xcodebuild test-without-building -enableCodeCoverage NO \
   -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \

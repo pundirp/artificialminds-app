@@ -17,21 +17,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    name: Plan (which devices this run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      cap: ${{ steps.p.outputs.cap }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          known = {"iphone17pro": {"device": "iPhone 17 Pro", "family": "iPhone", "tag": "iphone17pro"},
+                   "ipadpro13": {"device": "iPad Pro 13-inch (M5)", "family": "iPad", "tag": "ipadpro13"}}
+          tags = []
+          for line in open(".github/step6-firstrun/plan.txt"):
+              w = line.split()
+              if w and not line.startswith("#") and w[0] in known and w[0] not in tags: tags.append(w[0])
+          print("matrix=" + json.dumps({"include": [known[t] for t in tags]}))
+          print("cap=%d" % (400 // max(1, len(tags))))
+          PY
+          cat "$GITHUB_OUTPUT"
+
   run:
     name: Step 6 firstrun on ${{ matrix.device }}
+    needs: plan
     runs-on: xcode-27
     timeout-minutes: 75
     strategy:
       fail-fast: false
       max-parallel: 2
-      matrix:
-        include:
-          - device: "iPhone 17 Pro"
-            family: iPhone
-            tag: iphone17pro
-          - device: "iPad Pro 13-inch (M5)"
-            family: iPad
-            tag: ipadpro13
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6f
@@ -43,6 +61,7 @@ jobs:
       - name: Xcode
         timeout-minutes: 5
         run: |
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
           if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
           xcodebuild -version
           echo "S6F commit $(git rev-parse --short HEAD)"
@@ -99,18 +118,25 @@ jobs:
           tail -2 "$RESULTS/build.log"
 
       - name: Part A repetitions
-        timeout-minutes: 58
+        timeout-minutes: 62
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           FIRST=fresh
+          # Everything must end 74 minutes after the job began; each repetition is published as soon as it ends.
+          DEADLINE=$((JOB_T0 + 74 * 60 - 120))
           grep -E "^${{ matrix.tag }} " .github/step6-firstrun/plan.txt | while read -r dev rep photos capt capw; do
-            bash .github/step6-firstrun/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$photos" "$capt" "$capw" 1980 "$FIRST" < /dev/null
+            left=$((DEADLINE - $(date +%s)))
+            if [ "$left" -lt 1560 ]; then echo "S6R $dev $rep skipped: $left s left"; continue; fi
+            bash .github/step6-firstrun/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$photos" "$capt" "$capw" 1980 "$FIRST" "$DEADLINE" < /dev/null
+            bash .github/step6-firstrun/publish.sh "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.tag }}" "${{ needs.plan.outputs.cap }}"
             FIRST=erase
           done
 
       - name: Publish the pictures
         if: always()
-        timeout-minutes: 10
+        timeout-minutes: 6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash .github/step6-firstrun/publish.sh "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.tag }}" 260
+        run: bash .github/step6-firstrun/publish.sh "run-${{ github.run_number }}-${{ github.run_id }}" "${{ matrix.tag }}" "${{ needs.plan.outputs.cap }}"
