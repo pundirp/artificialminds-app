@@ -16,21 +16,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    name: Which devices have a plan
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      any: ${{ steps.m.outputs.any }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          devices = [("iphonese", "iPhone", "iPhone SE (3rd generation)"), ("ipadpro13", "iPad", "iPad Pro 13-inch (M5)")]
+          inc = []
+          for d, fam, name in devices:
+              p = f".github/step6-content/plan-{d}.txt"
+              if os.path.exists(p) and any(l.startswith("GROUP") for l in open(p)):
+                  inc.append({"device": d, "family": fam, "name": name})
+          print("matrix=" + json.dumps({"include": inc}))
+          print("any=" + ("yes" if inc else "no"))
+          PY
+          cat "$GITHUB_OUTPUT"
+
   run:
     name: Step 6 content on ${{ matrix.device }}
+    needs: plan
+    if: needs.plan.outputs.any == 'yes'
     runs-on: xcode-27
     timeout-minutes: 75
     strategy:
       fail-fast: false
       max-parallel: 2
-      matrix:
-        include:
-          - device: iphonese
-            family: iPhone
-            name: "iPhone SE (3rd generation)"
-          - device: ipadpro13
-            family: iPad
-            name: "iPad Pro 13-inch (M5)"
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6c
