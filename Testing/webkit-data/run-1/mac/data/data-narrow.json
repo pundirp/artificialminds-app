@@ -1,0 +1,572 @@
+[
+ {
+  "page": "3",
+  "dev": "p320",
+  "text": "d",
+  "hits": [
+   {
+    "txt": "https://reader.ku.edu/sites/reader/files",
+    "w": 252,
+    "lines": 4,
+    "words": 1,
+    "y": 29382,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "3",
+  "dev": "p320",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://reader.ku.edu/sites/reader/files",
+    "w": 235,
+    "lines": 5,
+    "words": 1,
+    "y": 47888,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.technologyreview.com/2023/05",
+    "w": 242,
+    "lines": 4,
+    "words": 1,
+    "y": 52233,
+    "cls": "A."
+   },
+   {
+    "txt": "https://deepmind.google/discover/blog/pr",
+    "w": 241,
+    "lines": 4,
+    "words": 1,
+    "y": 53782,
+    "cls": "A."
+   },
+   {
+    "txt": "https://acm.org/binaries/content/assets/",
+    "w": 237,
+    "lines": 4,
+    "words": 1,
+    "y": 55646,
+    "cls": "A."
+   },
+   {
+    "txt": "https://sequoiacap.com/podcast/rich-sutt",
+    "w": 239,
+    "lines": 5,
+    "words": 1,
+    "y": 55936,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.technologyreview.com/2026/01",
+    "w": 239,
+    "lines": 4,
+    "words": 1,
+    "y": 56767,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "3",
+  "dev": "m320",
+  "text": "d",
+  "hits": [
+   {
+    "txt": "https://reader.ku.edu/sites/reader/files",
+    "w": 252,
+    "lines": 4,
+    "words": 1,
+    "y": 29394,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "3",
+  "dev": "m320",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://reader.ku.edu/sites/reader/files",
+    "w": 235,
+    "lines": 5,
+    "words": 1,
+    "y": 47900,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.technologyreview.com/2023/05",
+    "w": 242,
+    "lines": 4,
+    "words": 1,
+    "y": 52245,
+    "cls": "A."
+   },
+   {
+    "txt": "https://deepmind.google/discover/blog/pr",
+    "w": 241,
+    "lines": 4,
+    "words": 1,
+    "y": 53794,
+    "cls": "A."
+   },
+   {
+    "txt": "https://acm.org/binaries/content/assets/",
+    "w": 237,
+    "lines": 4,
+    "words": 1,
+    "y": 55658,
+    "cls": "A."
+   },
+   {
+    "txt": "https://sequoiacap.com/podcast/rich-sutt",
+    "w": 239,
+    "lines": 5,
+    "words": 1,
+    "y": 55948,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.technologyreview.com/2026/01",
+    "w": 239,
+    "lines": 4,
+    "words": 1,
+    "y": 56779,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "3",
+  "dev": "p375",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://reader.ku.edu/sites/reader/files",
+    "w": 295,
+    "lines": 5,
+    "words": 1,
+    "y": 42369,
+    "cls": "A."
+   },
+   {
+    "txt": "https://sequoiacap.com/podcast/rich-sutt",
+    "w": 288,
+    "lines": 4,
+    "words": 1,
+    "y": 48864,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "3",
+  "dev": "duoC",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://reader.ku.edu/sites/reader/files",
+    "w": 301,
+    "lines": 5,
+    "words": 1,
+    "y": 41814,
+    "cls": "A."
+   },
+   {
+    "txt": "https://sequoiacap.com/podcast/rich-sutt",
+    "w": 301,
+    "lines": 4,
+    "words": 1,
+    "y": 48183,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "3",
+  "dev": "p390",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://reader.ku.edu/sites/reader/files",
+    "w": 306,
+    "lines": 5,
+    "words": 1,
+    "y": 41183,
+    "cls": "A."
+   },
+   {
+    "txt": "https://sequoiacap.com/podcast/rich-sutt",
+    "w": 301,
+    "lines": 4,
+    "words": 1,
+    "y": 47424,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "3",
+  "dev": "m375",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://reader.ku.edu/sites/reader/files",
+    "w": 295,
+    "lines": 5,
+    "words": 1,
+    "y": 42381,
+    "cls": "A."
+   },
+   {
+    "txt": "https://sequoiacap.com/podcast/rich-sutt",
+    "w": 288,
+    "lines": 4,
+    "words": 1,
+    "y": 48876,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "6b",
+  "dev": "p320",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://cdn.openai.com/better-language-m",
+    "w": 239,
+    "lines": 5,
+    "words": 1,
+    "y": 52315,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.scientificamerican.com/artic",
+    "w": 236,
+    "lines": 4,
+    "words": 1,
+    "y": 53109,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "6b",
+  "dev": "m320",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://cdn.openai.com/better-language-m",
+    "w": 239,
+    "lines": 5,
+    "words": 1,
+    "y": 52327,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.scientificamerican.com/artic",
+    "w": 236,
+    "lines": 4,
+    "words": 1,
+    "y": 53121,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "6b",
+  "dev": "p375",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://cdn.openai.com/better-language-m",
+    "w": 295,
+    "lines": 4,
+    "words": 1,
+    "y": 46046,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.scientificamerican.com/artic",
+    "w": 296,
+    "lines": 4,
+    "words": 1,
+    "y": 46767,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "6b",
+  "dev": "duoC",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://www.scientificamerican.com/artic",
+    "w": 300,
+    "lines": 4,
+    "words": 1,
+    "y": 46095,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "6b",
+  "dev": "p390",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://www.scientificamerican.com/artic",
+    "w": 307,
+    "lines": 4,
+    "words": 1,
+    "y": 45457,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "6b",
+  "dev": "m375",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://cdn.openai.com/better-language-m",
+    "w": 295,
+    "lines": 4,
+    "words": 1,
+    "y": 46058,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.scientificamerican.com/artic",
+    "w": 296,
+    "lines": 4,
+    "words": 1,
+    "y": 46779,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "8",
+  "dev": "p320",
+  "text": "d",
+  "hits": [
+   {
+    "txt": "https://community.fabric.microsoft.com/t",
+    "w": 248,
+    "lines": 4,
+    "words": 1,
+    "y": 69580,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "8",
+  "dev": "p320",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://artificial-minds.org/artificial-",
+    "w": 230,
+    "lines": 4,
+    "words": 1,
+    "y": 115376,
+    "cls": "A."
+   },
+   {
+    "txt": "https://community.fabric.microsoft.com/t",
+    "w": 234,
+    "lines": 5,
+    "words": 1,
+    "y": 118138,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.microsoft.com/en-us/research",
+    "w": 230,
+    "lines": 4,
+    "words": 1,
+    "y": 121722,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.anthropic.com/news/donating-",
+    "w": 237,
+    "lines": 4,
+    "words": 1,
+    "y": 124091,
+    "cls": "A."
+   },
+   {
+    "txt": "https://fortune.com/2025/07/23/ai-coding",
+    "w": 237,
+    "lines": 4,
+    "words": 1,
+    "y": 126807,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.microsoft.com/en-us/research",
+    "w": 240,
+    "lines": 4,
+    "words": 1,
+    "y": 130348,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "8",
+  "dev": "m320",
+  "text": "d",
+  "hits": [
+   {
+    "txt": "https://community.fabric.microsoft.com/t",
+    "w": 248,
+    "lines": 4,
+    "words": 1,
+    "y": 69595,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "8",
+  "dev": "m320",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://artificial-minds.org/artificial-",
+    "w": 230,
+    "lines": 4,
+    "words": 1,
+    "y": 115390,
+    "cls": "A."
+   },
+   {
+    "txt": "https://community.fabric.microsoft.com/t",
+    "w": 234,
+    "lines": 5,
+    "words": 1,
+    "y": 118152,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.microsoft.com/en-us/research",
+    "w": 230,
+    "lines": 4,
+    "words": 1,
+    "y": 121737,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.anthropic.com/news/donating-",
+    "w": 237,
+    "lines": 4,
+    "words": 1,
+    "y": 124106,
+    "cls": "A."
+   },
+   {
+    "txt": "https://fortune.com/2025/07/23/ai-coding",
+    "w": 237,
+    "lines": 4,
+    "words": 1,
+    "y": 126821,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.microsoft.com/en-us/research",
+    "w": 240,
+    "lines": 4,
+    "words": 1,
+    "y": 130362,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "8",
+  "dev": "p375",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://community.fabric.microsoft.com/t",
+    "w": 295,
+    "lines": 4,
+    "words": 1,
+    "y": 101883,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.microsoft.com/en-us/research",
+    "w": 290,
+    "lines": 4,
+    "words": 1,
+    "y": 111951,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "8",
+  "dev": "duoC",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://community.fabric.microsoft.com/t",
+    "w": 301,
+    "lines": 4,
+    "words": 1,
+    "y": 100105,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "8",
+  "dev": "p390",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://community.fabric.microsoft.com/t",
+    "w": 311,
+    "lines": 4,
+    "words": 1,
+    "y": 98092,
+    "cls": "A."
+   }
+  ]
+ },
+ {
+  "page": "8",
+  "dev": "m375",
+  "text": "xxxl",
+  "hits": [
+   {
+    "txt": "https://community.fabric.microsoft.com/t",
+    "w": 295,
+    "lines": 4,
+    "words": 1,
+    "y": 101897,
+    "cls": "A."
+   },
+   {
+    "txt": "https://www.microsoft.com/en-us/research",
+    "w": 290,
+    "lines": 4,
+    "words": 1,
+    "y": 111965,
+    "cls": "A."
+   }
+  ]
+ }
+]

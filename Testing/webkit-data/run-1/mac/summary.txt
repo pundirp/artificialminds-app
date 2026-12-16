@@ -1,0 +1,388 @@
+== clipped-x: 8 keys
+   10 | div.tb.tb-1>div.hero-img>div.lens-fx>div.lens-fx-layer :: 14 :: c1024/xs:494>490 c1024/d:600>595 c744/xs:478>472 c744/d:475>472 c744/xxxl:476>472 foldP/xs:495>490
+   2a | html.js.sp-on>body>div.sheet :: 1 :: p320/xxxl:335>320
+   2b | html.sp-on>body>div.sheet :: 1 :: p320/xxxl:365>320
+   4 | body>div.sheet>figure.hero>div.scene :: 17 :: c1024/xs:493>490 c1024/d:603>595 c1024/xxxl:711>685 c744/xs:475>472 c744/d:479>472 c744/xxxl:483>472
+   6a | body>main>div.hero>div.hero-frame :: 9 :: c744/xs:567>504 c744/d:567>504 c744/xxxl:567>504 p320/xs:360>320 p320/d:360>320 p320/xxxl:360>320
+   8 | html.js.sp-on>body>div.sheet :: 1 :: p320/xxxl:342>320
+   9 | html.sp-on>body>div.sheet :: 2 :: p320/d:337>320 p320/xxxl:340>320
+   stitched-movie | div#bar1>span.tb-pc :: 360 :: c1024/d:508>16 c1024/d:492>16 c1024/d:475>16 c1024/d:459>16 c1024/d:443>16 c1024/d:426>16
+== overlap: 330 keys
+   10 | div.one>div.pair>div.side-a>p.coltag.r-fig-text [No adapterPrompt: “Define lapt] x div.one>div.pair>div.side-a>p.entry.r-fig-quote [Laptop, n. A portable instrume] :: 9 :: c1024/xs@y10075 c1024/d@y12015 c1024/xxxl@y16533 foldP/xs@y10067 foldP/d@y12007 foldP/xxxl@y16654
+   10 | div.one>div.pair>div.side-a>p.entry.r-fig-quote [Laptop, n. A portable instrume] x div.side-a>p.coltag.r-fig-text>span.colpic-s>svg [svg] :: 9 :: c1024/xs@y10040 c1024/d@y11981 c1024/xxxl@y16496 foldP/xs@y10032 foldP/d@y11973 foldP/xxxl@y16617
+   10 | div.one>div.pair>div.side-b>p.coltag.r-fig-text [Devil adapterPrompt: “Define: ] x div.one>div.pair>div.side-b>p.entry.r-fig-quote [Laptop, n.A portable computer ] :: 6 :: c1024/d@y12015 c1024/xxxl@y16533 foldP/d@y12007 foldP/xxxl@y16654 l852/d@y11973 l852/xxxl@y16426
+   10 | div.one>div.pair>div.side-b>p.entry.r-fig-quote [Laptop, n.A portable computer ] x div.side-b>p.coltag.r-fig-text>span.colpic-s>svg [svg] :: 9 :: c1024/xs@y10040 c1024/d@y11981 c1024/xxxl@y16496 foldP/xs@y10032 foldP/d@y11973 foldP/xxxl@y16617
+   10 | div.pair>div.side-a>p.coltag.r-fig-text>span.colsub [Prompt: “Define laptop in the ] x div.one>div.pair>div.side-a>p.entry.r-fig-quote [Laptop, n. A portable instrume] :: 6 :: c1024/xs@y10093 c1024/d@y12046 foldP/xs@y10085 foldP/d@y12038 l852/xs@y10051 l852/d@y12004
+   10 | div.pair>div.side-a>p.coltag.r-fig-text>span.colsub [Prompt: “Define laptop in the ] x div.pair>div.side-b>p.coltag.r-fig-text>span.colsub [Prompt: “Define: laptop”] :: 6 :: c1024/xs@y10092 c1024/d@y12039 foldP/xs@y10084 foldP/d@y12031 l852/xs@y10050 l852/d@y11997
+   10 | div.pair>div.side-a>p.coltag.r-fig-text>span.colsub.am-wide [Prompt: “Define laptop in the ] x div.one>div.pair>div.side-a>p.entry.r-fig-quote [Laptop, n. A portable instrume] :: 3 :: c1024/xxxl@y16566 foldP/xxxl@y16686 l852/xxxl@y16459
+   10 | div.pair>div.side-a>p.coltag.r-fig-text>span.colsub.am-wide [Prompt: “Define laptop in the ] x div.one>div.pair>div.side-b>p.entry.r-fig-quote [Laptop, n.A portable computer ] :: 3 :: c1024/xxxl@y16566 foldP/xxxl@y16686 l852/xxxl@y16459
+   10 | div.pair>div.side-a>p.coltag.r-fig-text>span.colsub.am-wide [Prompt: “Define laptop in the ] x div.pair>div.side-b>p.coltag.r-fig-text>span.colsub [Prompt: “Define: laptop”] :: 3 :: c1024/xxxl@y16566 foldP/xxxl@y16686 l852/xxxl@y16459
+   10 | div.pair>div.side-b>p.coltag.r-fig-text>span.colsub [Prompt: “Define: laptop”] x div.one>div.pair>div.side-b>p.entry.r-fig-quote [Laptop, n.A portable computer ] :: 3 :: c1024/xxxl@y16566 foldP/xxxl@y16686 l852/xxxl@y16459
+   10 | table.gl-table.r-apx-table-ink>thead>tr>th.r-table-head [Term] x table.gl-table.r-apx-table-ink>tbody>tr>td [adapter] :: 9 :: c744/xs@y23195 c744/d@y29718 c744/xxxl@y45309 p320/xs@y27504 p320/d@y36561 p320/xxxl@y59985
+   10 | table.r-apx-table-ink.tbl>thead>tr>th.r-table-head [Word] x table.r-apx-table-ink.tbl>tbody>tr>td [candle] :: 9 :: c744/xs@y18313 c744/d@y23276 c744/xxxl@y35112 p320/xs@y21347 p320/d@y28281 p320/xxxl@y46285
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Alaska] x div.sheet>section.section.leaf>div.col>p.r-body [Idaho passed the first law ban] :: 18 :: c1024/xs@y4599 c1024/d@y5659 c1024/xxxl@y7768 c744/xs@y4515 c744/d@y5664 c744/xxxl@y8802
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Arizona] x section#st-utah>div.col>p.r-body [Utah’s ban reaches well beyond] :: 6 :: c1024/xs@y4842 c1024/d@y5954 foldP/xs@y4834 foldP/d@y5946 l852/xs@y4800 l852/d@y5912
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Arizona] x section#st-utah>h3.shoulder.r-sub-heading [Utah] :: 4 :: c744/xs@y4649 c744/d@y5850 c744/xxxl@y9130 p320/d@y7121
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Arkansas] x section#st-california>div.col>p.r-body [California took a narrower app] :: 6 :: c1024/d@y6275 c1024/xxxl@y8690 foldP/d@y6267 foldP/xxxl@y8976 l852/d@y6233 l852/xxxl@y8585
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Arkansas] x section#st-california>h3.shoulder.r-sub-heading [California] :: 3 :: c1024/xs@y5102 foldP/xs@y5094 l852/xs@y5060
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Arkansas] x section#st-utah>div.col>p.r-body [Utah’s ban reaches well beyond] :: 8 :: c744/xs@y4788 c744/d@y6053 p320/xs@y5613 p320/d@y7382 p320/xxxl@y13081 p390/xs@y5012
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Arkansas] x section#st-utah>div.col>p.r-body>a [KSL reported] :: 1 :: c744/xxxl@y9480
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [California] x section#st-utah>div.col>div.spot.accent>img [img] :: 4 :: p320/xs@y5805 p320/d@y7633 p320/xxxl@y13516 p390/xxxl@y11005
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Colorado] x section#st-ohio>div.col>p.r-body [That opening phrase, “Notwiths] :: 3 :: c1024/xxxl@y9695 foldP/xxxl@y9972 l852/xxxl@y9579
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Colorado] x section#st-ohio>div.col>span.gloss.r-word-note>span.d [Ohio’s bill calls AI systems “] :: 3 :: c1024/d@y6893 foldP/d@y6885 l852/d@y6851
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Colorado] x section#st-ohio>div.col>span.gloss.r-word-note>span.lbl.r-side-label [Sentient, in law] :: 3 :: c1024/xs@y5618 foldP/xs@y5610 l852/xs@y5576
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Colorado] x section#st-tennessee>div.col>p.r-body [Under Tennessee’s law, from Ap] :: 4 :: c744/xxxl@y10168 p320/d@y7937 p320/xxxl@y14129 p390/xxxl@y11464
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Colorado] x section#st-tennessee>h3.shoulder.r-sub-heading [Tennessee] :: 1 :: p390/d@y7168
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Connecticut] x section#st-california>div.col>p.r-body [California took a narrower app] :: 4 :: c744/xxxl@y10443 p320/d@y8153 p320/xxxl@y14490 p390/xxxl@y11778
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Connecticut] x section#st-california>h3.shoulder.r-sub-heading [California] :: 1 :: p390/d@y7353
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Connecticut] x section#st-tennessee>div.col>p.r-body [Under Tennessee’s law, from Ap] :: 2 :: c744/d@y6590 p390/xs@y5487
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Connecticut] x section#st-tennessee>h3.shoulder.r-sub-heading [Tennessee] :: 1 :: c744/xs@y5184
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Delaware] x div#ch5>div.col>h3.r-apx-title.ch-h [Nonsentient, by law] :: 1 :: p320/xxxl@y14795
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Delaware] x div#ch5>p.chap-num.ch-no [2.3] :: 1 :: p320/xxxl@y14795
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Delaware] x section#st-california>div.col>p.r-body [California took a narrower app] :: 4 :: c744/d@y6724 p320/xs@y6340 p390/xs@y5605 p390/d@y7526
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Delaware] x section#st-california>h3.shoulder.r-sub-heading [California] :: 1 :: c744/xs@y5294
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Florida] x div#ch5>div.col>h3.r-apx-title.ch-h [Nonsentient, by law] :: 1 :: p390/xs@y5797
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Florida] x div#ch5>p.chap-num.ch-no [2.3] :: 1 :: p390/xs@y5797
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Florida] x section#st-ohio>div.col>p.r-body [Thad Claggett, a Republican st] :: 1 :: p390/xxxl@y12552
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Florida] x section#st-ohio>h3.shoulder.r-sub-heading [Ohio] :: 1 :: p320/xxxl@y15373
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Georgia] x section#st-ohio>div.col>blockquote.r-quote [Notwithstanding any other law ] :: 4 :: c744/xxxl@y11464 p320/xs@y6795 p320/d@y8976 p390/d@y8091
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Georgia] x section#st-ohio>div.col>p.r-body [Thad Claggett, a Republican st] :: 1 :: c744/d@y7147
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Georgia] x section#st-ohio>div.col>span.gloss.r-word-note>span.lbl.r-side-label [Sentient, in law] :: 1 :: p320/xxxl@y15933
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Georgia] x section#st-ohio>h3.shoulder.r-sub-heading [Ohio] :: 1 :: p390/xs@y5975
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Hawaii] x section#st-ohio>div.col>blockquote.r-quote [Notwithstanding any other law ] :: 2 :: c744/xs@y5756 p390/xs@y6130
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Hawaii] x section#st-ohio>div.col>span.gloss.r-word-note>span.d [Ohio’s bill calls AI systems “] :: 2 :: p320/xs@y6977 p390/d@y8279
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Idaho] x section#st-ohio>div.col>span.gloss.r-word-note>span.d [Ohio’s bill calls AI systems “] :: 1 :: c744/xs@y5872
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Montana] x section#st-utah>div.col>p.r-body [Utah’s ban reaches well beyond] :: 3 :: c1024/xxxl@y7946 foldP/xxxl@y8175 l852/xxxl@y7868
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Nebraska] x section#st-tennessee>div.col>p.r-body [Under Tennessee’s law, from Ap] :: 1 :: foldP/xxxl@y8647
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [Nevada] x section#st-california>div.col>p.r-body [California took a narrower app] :: 3 :: c1024/xs@y5160 foldP/xs@y5152 l852/xs@y5118
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [New Jersey] x section#st-ohio>div.col>blockquote.r-quote [Notwithstanding any other law ] :: 4 :: c1024/d@y6747 foldP/d@y6739 l852/d@y6705 l852/xxxl@y9307
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [New Mexico] x section#st-ohio>div.col>p.r-body [That opening phrase, “Notwiths] :: 3 :: c1024/xs@y5723 foldP/xs@y5715 l852/xs@y5681
+   2b | ul>li>p.r-apx-text.fm-ln>span.fm-n.r-bold [New Mexico] x section#st-ohio>div.col>p.r-body>span.r-bold [void any marriage between a hu] :: 1 :: c1024/xxxl@y9906
+   2b | ul>li>p.r-apx-text>span.fm-c [A 2025 law makes state and loc] x section#st-utah>div.col>div.spot.accent>img [img] :: 6 :: c1024/xs@y4800 c1024/d@y5903 foldP/xs@y4792 foldP/d@y5895 l852/xs@y4758 l852/d@y5861
+   2b | ul>li>p.r-apx-text>span.fm-c [A 2025 law makes state and loc] x section#st-utah>div.col>p.r-body>a [KSL reported] :: 5 :: c1024/d@y5951 foldP/d@y5943 foldP/xxxl@y8431 l852/d@y5909 l852/xxxl@y8098
+   2b | ul>li>p.r-apx-text>span.fm-c [A 2026 Assembly bill to make A] x section#st-ohio>div.col>span.gloss.r-word-note>span.d [Ohio’s bill calls AI systems “] :: 3 :: c1024/xs@y5639 foldP/xs@y5631 l852/xs@y5597
+   2b | ul>li>p.r-apx-text>span.fm-c [A law approved Apr 14, 2026 re] x section#st-california>div.col>p.r-body [California took a narrower app] :: 6 :: c1024/xs@y5133 c1024/d@y6253 foldP/xs@y5125 foldP/d@y6245 l852/xs@y5091 l852/d@y6211
+   2b | ul>li>p.r-apx-text>span.fm-c [Alaska has not introduced any ] x section#st-utah>div.col>p.r-body [Utah’s ban reaches well beyond] :: 9 :: c1024/xs@y4746 c1024/d@y5837 c1024/xxxl@y8024 foldP/xs@y4738 foldP/d@y5829 foldP/xxxl@y8270
+   2b | ul>li>p.r-apx-text>span.fm-c [Arkansas lawmakers held a budg] x div#ch5>div.col>h3.r-apx-title.ch-h [Nonsentient, by law] :: 8 :: c1024/xs@y5286 c1024/d@y6438 c1024/xxxl@y8900 foldP/xs@y5278 foldP/d@y6430 l852/xs@y5244
+   2b | ul>li>p.r-apx-text>span.fm-c [Arkansas lawmakers held a budg] x div#ch5>p.chap-num.ch-no [2.3] :: 7 :: c1024/xs@y5286 c1024/d@y6438 c1024/xxxl@y8918 foldP/xs@y5278 foldP/d@y6430 l852/xs@y5244
+   2b | ul>li>p.r-apx-text>span.fm-c [Arkansas lawmakers held a budg] x section#st-utah>div.col>div.spot.accent>img [img] :: 8 :: c744/xs@y4871 c744/d@y6153 c744/xxxl@y9692 p320/xs@y5736 p320/d@y7584 p390/xs@y5126
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jan 2027, under a law sig] x section#st-california>div.col>p.r-body [California took a narrower app] :: 3 :: c744/xxxl@y10326 p320/xxxl@y14230 p390/xxxl@y11550
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jan 2027, under a law sig] x section#st-california>h3.shoulder.r-sub-heading [California] :: 3 :: c744/xxxl@y10282 p320/d@y8112 p320/xxxl@y14199
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jan 2027, under a law sig] x section#st-tennessee>div.col>p.r-body [Under Tennessee’s law, from Ap] :: 5 :: c744/d@y6505 p320/xs@y6076 p320/d@y7997 p390/xs@y5464 p390/d@y7227
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jan 2027, under a law sig] x section#st-tennessee>h3.shoulder.r-sub-heading [Tennessee] :: 2 :: c744/d@y6481 p390/xs@y5438
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, a 2026 law will] x section#st-ohio>div.col>blockquote.r-quote [Notwithstanding any other law ] :: 6 :: c1024/xs@y5543 c1024/d@y6751 foldP/xs@y5535 foldP/d@y6743 l852/xs@y5501 l852/d@y6709
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, a 2026 law will] x section#st-ohio>div.col>span.gloss.r-word-note>span.d [Ohio’s bill calls AI systems “] :: 6 :: c1024/d@y6866 c1024/xxxl@y9564 foldP/d@y6858 foldP/xxxl@y9812 l852/d@y6824 l852/xxxl@y9448
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, a 2026 law will] x section#st-ohio>div.col>span.gloss.r-word-note>span.lbl.r-side-label [Sentient, in law] :: 6 :: c1024/d@y6842 c1024/xxxl@y9538 foldP/d@y6834 foldP/xxxl@y9777 l852/d@y6800 l852/xxxl@y9413
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, a 2026 law will] x section#st-tennessee>div.col>p.r-body [Under Tennessee’s law, from Ap] :: 3 :: c744/xxxl@y10075 p320/xxxl@y13884 p390/xxxl@y11278
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, a 2026 law will] x section#st-tennessee>h3.shoulder.r-sub-heading [Tennessee] :: 2 :: c744/xxxl@y10026 p320/d@y7899
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, under a law sig] x section#st-ohio>div.col>blockquote.r-quote [Notwithstanding any other law ] :: 2 :: c744/d@y7224 p390/xs@y6085
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, under a law sig] x section#st-ohio>div.col>p.r-body [Thad Claggett, a Republican st] :: 2 :: c744/xs@y5678 p390/xs@y6053
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, under a law sig] x section#st-ohio>div.col>p.r-body>a [Ohio’s bill] :: 1 :: c744/xs@y5678
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, under a law sig] x section#st-ohio>div.col>span.gloss.r-word-note>span.d [Ohio’s bill calls AI systems “] :: 3 :: p320/xs@y6926 p320/d@y9161 p390/d@y8234
+   2b | ul>li>p.r-apx-text>span.fm-c [From Jul 2027, under a law sig] x section#st-ohio>div.col>span.gloss.r-word-note>span.lbl.r-side-label [Sentient, in law] :: 3 :: p320/xs@y6905 p320/d@y9133 p390/d@y8212
+   2b | ul>li>p.r-apx-text>span.fm-c [In Jan 2026 Rep. Parker Moore ] x div#ch4>div.col>h3.r-apx-title.ch-h [Four states say no to AI perso] :: 9 :: c744/xs@y4440 c744/d@y5573 c744/xxxl@y8631 p320/xs@y5130 p320/d@y6707 p320/xxxl@y11907
+   2b | ul>li>p.r-apx-text>span.fm-c [In Jan 2026 Rep. Parker Moore ] x div.sheet>section.section.leaf>div.col>p.r-body [Idaho passed the first law ban] :: 18 :: c1024/xs@y4497 c1024/d@y5536 c1024/xxxl@y7577 c744/xs@y4470 c744/d@y5609 c744/xxxl@y8688
+   2b | ul>li>p.r-apx-text>span.fm-c [In Jun 2026 Gov. Katie Hobbs v] x section#st-california>div.col>p.r-body [California took a narrower app] :: 3 :: c1024/xxxl@y8619 foldP/xxxl@y8861 l852/xxxl@y8497
+   2b | ul>li>p.r-apx-text>span.fm-c [In Jun 2026 Gov. Katie Hobbs v] x section#st-california>h3.shoulder.r-sub-heading [California] :: 6 :: c1024/d@y6216 c1024/xxxl@y8570 foldP/d@y6208 foldP/xxxl@y8817 l852/d@y6174 l852/xxxl@y8453
+   2b | ul>li>p.r-apx-text>span.fm-c [In Jun 2026 Gov. Katie Hobbs v] x section#st-tennessee>div.col>p.r-body [Under Tennessee’s law, from Ap] :: 9 :: c1024/xs@y5019 c1024/d@y6113 c1024/xxxl@y8433 foldP/xs@y5011 foldP/d@y6105 foldP/xxxl@y8681
+   2b | ul>li>p.r-apx-text>span.fm-c [In Jun 2026 Gov. Katie Hobbs v] x section#st-tennessee>h3.shoulder.r-sub-heading [Tennessee] :: 6 :: c1024/xs@y4998 c1024/d@y6089 foldP/xs@y4990 foldP/d@y6081 l852/xs@y4956 l852/d@y6047
+   2b | ul>li>p.r-apx-text>span.fm-c [In Jun 2026 Gov. Katie Hobbs v] x section#st-utah>div.col>p.r-body [Utah’s ban reaches well beyond] :: 9 :: c744/xs@y4718 c744/d@y5943 c744/xxxl@y9289 p320/xs@y5500 p320/d@y7235 p320/xxxl@y12806
+   2b | ul>li>p.r-apx-text>span.fm-c [In Jun 2026 Gov. Katie Hobbs v] x section#st-utah>div.col>p.r-body>a [KSL reported] :: 1 :: c744/xs@y4765
+== tap-small: 54 keys
+   10 | div.col>ol.notes>li.r-notes>a | A :: 24 :: c1024/xs:373x14 c1024/xs:432x29 c1024/d:453x17 c1024/d:524x35 c1024/xxxl:612x23 c744/xs:373x14
+   10 | ol>li>div.part>a.r-contents-entry | A :: 18 :: c1024/xs:447x21 c1024/d:543x25 c1024/xxxl:614x34 c744/xs:429x21 c744/d:420x25 c744/xxxl:401x34
+   2a | div.sheet>div.hero-text>p.am-belongs>a | A :: 9 :: c1024/xs:313x40 c1024/d:380x44 c744/xs:313x40 c744/d:380x44 foldP/xs:313x40 foldP/d:380x44
+   2a | nav.contents.leaf>ol>li>a.r-contents-entry | A :: 36 :: c1024/xs:438x21 c1024/xs:438x21 c1024/xs:438x21 c1024/d:532x25 c1024/d:532x25 c1024/d:532x25
+   2b | details#id>summary.r-sub-heading | SUMMARY :: 18 :: c1024/xs:172x17 c1024/d:209x21 c1024/xxxl:281x29 c744/xs:172x17 c744/d:209x21 c744/xxxl:281x29
+   2b | div.fm-key>div.fm-g.k-asked>div.fm-tiles>button.fm-tile.k-asked | BUTTON :: 18 :: c1024/xs:36x44 c1024/d:37x46 c1024/xxxl:37x46 c744/xs:36x44 c744/d:36x44 c744/xxxl:36x44
+   2b | div.fm-key>div.fm-g.k-ban>div.fm-tiles>button.fm-tile.k-ban | BUTTON :: 72 :: c1024/xs:36x44 c1024/xs:36x44 c1024/xs:36x44 c1024/xs:36x44 c1024/d:37x46 c1024/d:37x46
+   2b | div.fm-key>div.fm-g.k-feel>div.fm-tiles>button.fm-tile.k-feel | BUTTON :: 54 :: c1024/xs:36x44 c1024/xs:36x44 c1024/xs:36x44 c1024/d:37x46 c1024/d:37x46 c1024/d:37x46
+   2b | div.fm-key>div.fm-g.k-law>div.fm-tiles>button.fm-tile.k-law | BUTTON :: 72 :: c1024/xs:36x44 c1024/xs:36x44 c1024/xs:36x44 c1024/xs:36x44 c1024/d:37x46 c1024/d:37x46
+   2b | div.fm-key>div.fm-g.k-narrow>div.fm-tiles>button.fm-tile.k-narrow | BUTTON :: 18 :: c1024/xs:36x44 c1024/d:37x46 c1024/xxxl:37x46 c744/xs:36x44 c744/d:36x44 c744/xxxl:36x44
+   2b | div.sheet>div.hero-text>p.am-belongs>a | A :: 8 :: c1024/xs:387x40 c1024/d:470x44 c744/xs:387x40 c744/d:470x44 foldP/xs:387x40 foldP/d:470x44
+   2b | footer.leaf>div.col>p.r-footer.endlink>a | A :: 15 :: c1024/xs:293x16 c1024/d:356x20 c1024/xxxl:480x26 c744/xs:293x16 c744/d:356x20 foldP/xs:293x16
+   2b | ol>li>div.part>a.r-contents-entry | A :: 18 :: c1024/xs:490x21 c1024/d:595x25 c1024/xxxl:685x34 c744/xs:472x21 c744/d:472x25 c744/xxxl:472x34
+   4 | button#id | BUTTON :: 9 :: c1024/xs:325x35 c1024/d:394x42 c744/xs:325x35 c744/d:394x42 foldP/xs:325x35 foldP/d:394x42
+   4 | div#id>button | BUTTON :: 48 :: c1024/xs:110x35 c1024/xs:109x35 c1024/xs:68x35 c1024/xs:106x35 c1024/d:133x42 c1024/d:132x42
+   4 | div.dcol>div.slot>div.jsonly.btns>button.pbtn.run | BUTTON :: 22 :: c1024/xs:141x35 c1024/xs:141x35 c1024/d:170x42 c1024/d:170x42 c744/xs:141x35 c744/xs:141x35
+   4 | div.figbox>div.btnrow.jsonly>div.bslot>button.pbtn.next | BUTTON :: 12 :: c1024/xs:119x35 c1024/d:144x42 c744/xs:119x35 c744/d:144x42 foldP/xs:119x35 foldP/d:144x42
+   4 | div.figbox>div.btnrow.jsonly>div.bslot>button.pbtn.skip | BUTTON :: 12 :: c1024/xs:162x35 c1024/d:196x42 c744/xs:162x35 c744/d:196x42 foldP/xs:162x35 foldP/d:196x42
+   4 | div.flow>div.btnrow.jsonly>div.bslot>button.pbtn.hum | BUTTON :: 24 :: c1024/xs:112x35 c1024/xs:112x35 c1024/d:136x42 c1024/d:136x42 c744/xs:112x35 c744/xs:112x35
+   4 | div.flow>div.btnrow.jsonly>div.bslot>button.pbtn.run | BUTTON :: 12 :: c1024/xs:141x35 c1024/d:170x42 c744/xs:141x35 c744/d:170x42 foldP/xs:141x35 foldP/d:170x42
+   4 | nav.contents>ol.toc>li>a | A :: 40 :: c1024/xs:447x21 c1024/xs:447x21 c1024/xs:447x21 c1024/d:543x25 c1024/d:543x25 c1024/d:543x25
+   4 | p#id>span.sent | SPAN :: 10 :: c1024/xs:215x22 c1024/d:261x27 c1024/xxxl:352x36 c744/xs:215x22 foldP/xs:215x22 foldP/d:261x27
+   5 | div.clip-panel>div.clip-text>p.clip-more>a | A :: 18 :: c1024/xs:140x18 c1024/d:170x22 c1024/xxxl:230x29 c744/xs:140x18 c744/d:170x22 c744/xxxl:230x29
+   5 | nav.contents.leaf>ol>li>a | A :: 92 :: c1024/xs:447x21 c1024/xs:447x21 c1024/xs:447x21 c1024/xs:447x21 c1024/xs:447x21 c1024/xs:447x21
+   6a | main>div.hero>p.am-belongs>a | A :: 8 :: c1024/xs:387x40 c1024/d:470x44 c744/xs:387x40 c744/d:470x44 foldP/xs:387x40 foldP/d:470x44
+   6b | div.col>ol.toc>li>a | A :: 18 :: c1024/xs:447x21 c1024/d:543x25 c1024/xxxl:614x34 c744/xs:429x21 c744/d:420x25 c744/xxxl:401x34
+   6b | main.sheet>header.title.leaf>p.am-belongs>a | A :: 10 :: c1024/xs:302x40 c1024/d:367x44 c744/xs:302x40 c744/d:367x44 foldP/xs:302x40 foldP/d:367x44
+   6b | nav.leaf.home>div.col>p.endlink>a | A :: 17 :: c1024/xs:208x16 c1024/d:253x20 c1024/xxxl:341x26 c744/xs:208x16 c744/d:253x20 c744/xxxl:341x26
+   7 | body>div.wrap>details.tablewrap.am-wide>summary | SUMMARY :: 3 :: c1024/xxxl:685x32 foldP/xxxl:668x32 l852/xxxl:702x32
+   7 | body>div.wrap>details.tablewrap>summary | SUMMARY :: 11 :: c1024/xs:685x20 c1024/d:685x24 c744/xs:472x20 c744/d:472x24 foldP/xs:668x20 foldP/d:668x24
+   7 | div.wrap>section>div.controls>button.chip | BUTTON :: 36 :: c1024/xs:76x33 c1024/xs:90x33 c1024/xs:123x33 c1024/d:91x40 c1024/d:108x40 c1024/d:149x40
+   8 | figure#id>div.figbox>div.ia-live>button.ia-toggle | BUTTON :: 12 :: c1024/xs:132x30 c1024/d:156x37 c744/xs:132x30 c744/d:156x37 foldP/xs:132x30 foldP/d:156x37
+   8 | figure#id>div.wk-live>div.ia-btns>button | BUTTON :: 60 :: c1024/xs:74x30 c1024/xs:76x30 c1024/xs:61x30 c1024/xs:64x30 c1024/xs:99x30 c1024/d:88x37
+   8 | tbody>tr>td.sn-ch.sn-pair>a | A :: 12 :: c1024/xs:89x22 c1024/d:108x26 c1024/xxxl:145x35 c744/xs:62x39 foldP/xs:89x22 foldP/d:108x26
+   8 | tbody>tr>td.sn-ch>a | A :: 36 :: c1024/xs:89x31 c1024/xs:89x22 c1024/xs:89x31 c1024/xs:89x22 c1024/d:108x37 c1024/d:108x26
+   9 | div.stick>aside.card26>div.card-h>a.mini | A :: 216 :: c1024/xs:50x27 c1024/xs:50x27 c1024/xs:50x27 c1024/xs:50x27 c1024/xs:50x27 c1024/xs:50x27
+   9 | li>dl>dd>a | A :: 72 :: c1024/xs:89x12 c1024/xs:103x12 c1024/xs:118x12 c1024/xs:117x12 c1024/d:106x14 c1024/d:122x14
+   9 | section#id>div.col>p.backtop>a | A :: 204 :: c1024/xs:203x27 c1024/xs:203x27 c1024/xs:203x27 c1024/xs:203x27 c1024/xs:203x27 c1024/xs:203x27
+   about | section.about>div.sig>div>a.in | A :: 18 :: c1024/xs:22x27 c1024/d:27x32 c1024/xxxl:37x44 c744/xs:22x27 c744/d:27x32 c744/xxxl:37x44
+   grammar-trap | div.wrap>header.head>p.am-belongs>a | A :: 1 :: c744/d:448x43
+   grammar-trap | div.wrap>nav.expnav.xv>p.back.endlink>a | A :: 9 :: c1024/d:384x21 c1024/xxxl:518x29 c744/d:343x19 foldP/d:384x21 foldP/xxxl:518x29 l852/d:384x21
+   grammar-trap | p#id>button.tok.subj | BUTTON :: 39 :: c1024/d:34x44 c1024/d:171x44 c1024/d:24x44 c1024/d:24x44 c1024/xxxl:33x59 c1024/xxxl:33x59
+   human-or-machine | button#id | BUTTON :: 3 :: c1024/d:154x38 foldP/d:154x38 l852/d:154x38
+   human-or-machine | div.flip>div.face.front>div.choices.jsonly>button.choice | BUTTON :: 60 :: c1024/d:123x38 c1024/d:123x38 c1024/d:123x38 c1024/d:123x38 c1024/d:123x38 c1024/d:123x38
+   human-or-machine | div.wrap>header.head>p.am-belongs>a | A :: 1 :: c744/d:461x44
+   human-or-machine | div.wrap>nav.expnav.xv>p.back.endlink>a | A :: 9 :: c1024/d:384x21 c1024/xxxl:518x29 c744/d:354x20 foldP/d:384x21 foldP/xxxl:518x29 l852/d:384x21
+   mirror-search | div#id>p.am-belongs>a | A :: 3 :: c1024/d:461x44 foldP/d:461x44 l852/d:461x44
+   stitched-movie | button#id | BUTTON :: 6 :: c744/d:451x42 c744/d:465x42 p320/d:267x42 p320/d:281x42 p390/d:337x42 p390/d:351x42
+   stitched-movie | main>header>p.am-belongs>a | A :: 1 :: c744/d:448x43
+   stitched-movie | main>nav.expnav.xv>p.back.endlink>a | A :: 9 :: c1024/d:384x21 c1024/xxxl:518x29 c744/d:343x19 foldP/d:384x21 foldP/xxxl:518x29 l852/d:384x21
+   stitched-movie | nav.contents>ol>li>a | A :: 16 :: c1024/d:473x26 c1024/d:294x26 c1024/d:418x26 c1024/d:437x26 c1024/xxxl:397x35 c744/d:263x24
+   where-the-light-begins | body>div.wrap>p.am-belongs>a | A :: 3 :: c1024/d:461x44 foldP/d:461x44 l852/d:461x44
+   where-the-light-begins | div#id | DIV :: 24 :: c1024/d:473x2 c1024/d:112x39 c1024/xxxl:482x2 c1024/xxxl:143x31 c744/d:327x2 c744/d:112x39
+   where-the-light-begins | div.wrap>nav.expnav.xv>p.back.endlink>a | A :: 9 :: c1024/d:326x20 c1024/xxxl:440x26 c744/d:326x20 foldP/d:326x20 foldP/xxxl:440x26 l852/d:326x20
+== h-scroller: 16 keys
+   10 | div.pair>div.side-a>p.coltag.r-fig-text>span.colsub.am-wide :: 3 :: c1024/xxxl:730>1 foldP/xxxl:730>1 l852/xxxl:730>1
+   10 | div.sheet>div.apx-sub.leaf>div.col>div.scroll :: 5 :: c744/d:525>472 p320/xs:420>288 p320/d:510>288 p390/xs:420>358 p390/d:510>358
+   10 | div.sheet>div.apx-sub.leaf>div.col>div.scroll.am-wide :: 4 :: c744/xxxl:709>472 p320/xxxl:335>288 p320/xxxl:689>288 p390/xxxl:689>358
+   4 | div.sheet>div.col>div.sheetwrap>div.aside.paper :: 1 :: p390/xxxl:338>302
+   4 | div.sheet>div.col>div.tbox>div.scroll :: 9 :: c744/xs:459>450 c744/d:457>446 c744/xxxl:452>437 p320/xs:275>266 p320/d:273>262 p320/xxxl:268>254
+   4 | figure#ratefig0 :: 1 :: p390/xxxl:412>356
+   6a | div.leaf>div.col>figure.fig.wide>div.scroller :: 51 :: c1024/xs:700>490 c1024/xs:700>490 c1024/xs:700>490 c1024/d:700>595 c1024/d:700>595 c1024/d:700>595
+   6b | div.col>figure.fig.wide>div.frame-box>div.scroll :: 18 :: c1024/xs:760>453 c1024/d:760>551 c1024/xxxl:760>626 c744/xs:760>444 c744/d:760>439 c744/xxxl:760>428
+   6b | div.leaf>div.col>figure.fig.wide>div.scroll :: 36 :: c1024/xs:760>490 c1024/xs:760>490 c1024/d:760>595 c1024/d:760>595 c1024/xxxl:760>685 c1024/xxxl:760>685
+   6b | div.leaf>div.col>figure.fig>div.scroll :: 24 :: c1024/xs:560>490 c1024/xs:560>490 c744/xs:560>472 c744/xs:560>472 c744/d:560>472 c744/d:560>472
+   7 | div.grid>article.card.mini-card>div.mini-top>span.year.am-wide :: 23 :: c744/xxxl:43>4 c744/xxxl:43>4 c744/xxxl:43>4 c744/xxxl:43>4 c744/xxxl:43>4 c744/xxxl:43>4
+   8 | section#appx-a>div.col>div.tbl-wrap.am-wide :: 3 :: c1024/xxxl:803>685 foldP/xxxl:803>668 l852/xxxl:803>702
+   grammar-trap | body>div.wrap>nav.expnav.xv>ol :: 6 :: c744/d:663>499 c744/xxxl:895>497 p320/d:663>315 p320/xxxl:895>313 p390/d:663>385 p390/xxxl:895>383
+   human-or-machine | body>div.wrap>nav.expnav.xv>ol :: 6 :: c744/d:683>499 c744/xxxl:921>497 p320/d:683>315 p320/xxxl:921>313 p390/d:683>385 p390/xxxl:921>383
+   stitched-movie | body>main>nav.expnav.xv>ol :: 6 :: c744/d:663>499 c744/xxxl:895>497 p320/d:663>315 p320/xxxl:895>313 p390/d:663>385 p390/xxxl:895>383
+   where-the-light-begins | body>div.wrap>nav.expnav.xv>ol :: 6 :: c744/d:683>483 c744/xxxl:921>476 p320/d:663>315 p320/xxxl:895>313 p390/d:663>385 p390/xxxl:895>383
+== am-wide-scroller: 4 keys
+   10 | div.pair>div.side-a>p.coltag.r-fig-text>span.colsub.am-wide :: 3 :: c1024/xxxl:730>1 foldP/xxxl:730>1 l852/xxxl:730>1
+   10 | div.sheet>div.apx-sub.leaf>div.col>div.scroll.am-wide :: 4 :: c744/xxxl:709>472 p320/xxxl:335>288 p320/xxxl:689>288 p390/xxxl:689>358
+   7 | div.grid>article.card.mini-card>div.mini-top>span.year.am-wide :: 23 :: c744/xxxl:43>4 c744/xxxl:43>4 c744/xxxl:43>4 c744/xxxl:43>4 c744/xxxl:43>4 c744/xxxl:43>4
+   8 | section#appx-a>div.col>div.tbl-wrap.am-wide :: 3 :: c1024/xxxl:803>685 foldP/xxxl:803>668 l852/xxxl:803>702
+== top-h1: 18 keys
+   10 :: 5 :: c1024: app y557 x61 w595 | web y522 x61 w595 | inset 86 | first content app 130 web 14 foldP: app y549 x53 w595 | web y522 x53 w595 | inset 78 | first content app 122 web 14 l852: app y515 x70 w595 | web y522 x70 w595 | inset 44 | first content app 89 web 14 p
+   2a :: 5 :: c1024: app y478 x61 w595 | web y463 x61 w595 | inset 86 | first content app 83 web 14 foldP: app y470 x53 w595 | web y463 x53 w595 | inset 78 | first content app 75 web 14 l852: app y436 x70 w595 | web y463 x70 w595 | inset 44 | first content app 41 web 14 p32
+   2b :: 5 :: c1024: app y477 x61 w595 | web y461 x61 w595 | inset 86 | first content app 52 web 14 foldP: app y469 x53 w595 | web y461 x53 w595 | inset 78 | first content app 44 web 14 l852: app y435 x70 w595 | web y461 x70 w595 | inset 44 | first content app 10 web 14 p32
+   3 :: 5 :: c1024: app y467 x69 w578 | web y433 x69 w578 | inset 86 | first content app 105 web 14 foldP: app y454 x118 w463 | web y428 x118 w463 | inset 78 | first content app 96 web 14 l852: app y305 x71 w592 | web y313 x71 w592 | inset 44 | first content app 63 web 14 
+   4 :: 5 :: c1024: app y478 x61 w595 | web y443 x61 w595 | inset 86 | first content app 111 web 0 foldP: app y470 x53 w595 | web y443 x53 w595 | inset 78 | first content app 104 web 0 l852: app y436 x70 w595 | web y443 x70 w595 | inset 44 | first content app 68 web 0 p320
+   5 :: 5 :: c1024: app y476 x61 w595 | web y441 x61 w595 | inset 86 | first content app 132 web 14 foldP: app y468 x53 w595 | web y441 x53 w595 | inset 78 | first content app 124 web 14 l852: app y434 x70 w595 | web y441 x70 w595 | inset 44 | first content app 90 web 14 p
+   6a :: 5 :: c1024: app y151 x103 w512 | web y135 x103 w512 | inset 86 | first content app 104 web 14 foldP: app y143 x94 w512 | web y135 x94 w512 | inset 78 | first content app 96 web 14 l852: app y75 x111 w512 | web y101 x111 w512 | inset 44 | first content app -6 web 14
+   6b :: 5 :: c1024: app y539 x61 w595 | web y529 x61 w595 | inset 86 | first content app 114 web 14 foldP: app y531 x53 w595 | web y529 x53 w595 | inset 78 | first content app 106 web 14 l852: app y384 x70 w595 | web y391 x70 w595 | inset 44 | first content app 72 web 14 p
+   7 :: 5 :: c1024: app y95 x16 w685 | web y61 x16 w685 | inset 86 | first content app 95 web 14 foldP: app y87 x16 w668 | web y61 x16 w668 | inset 78 | first content app 87 web 14 l852: app y53 x16 w702 | web y61 x16 w702 | inset 44 | first content app 53 web 14 p320: app
+   8 :: 5 :: c1024: app y603 x61 w595 | web y569 x61 w595 | inset 86 | first content app 132 web 14 foldP: app y595 x53 w595 | web y569 x53 w595 | inset 78 | first content app 124 web 14 l852: app y561 x70 w595 | web y569 x70 w595 | inset 44 | first content app 90 web 14 p
+   9 :: 5 :: c1024: app y511 x61 w595 | web y476 x61 w595 | inset 86 | first content app 104 web 14 foldP: app y503 x53 w595 | web y476 x53 w595 | inset 78 | first content app 96 web 14 l852: app y469 x70 w595 | web y476 x70 w595 | inset 44 | first content app 62 web 14 p3
+   about :: 5 :: c1024: app y132 x16 w685 | web y97 x16 w685 | inset 86 | first content app 132 web 14 foldP: app y124 x16 w668 | web y97 x16 w668 | inset 78 | first content app 124 web 14 l852: app y90 x16 w702 | web y97 x16 w702 | inset 44 | first content app 90 web 14 p320:
+   grammar-trap :: 5 :: c1024: app y10 x186 w465 | web y76 x186 w465 | inset 86 | first content app 10 web 4 foldP: app y10 x178 w465 | web y76 x178 w465 | inset 78 | first content app 10 web 3 l852: app y10 x195 w465 | web y76 x195 w465 | inset 44 | first content app 10 web 4 p320: 
+   human-or-machine :: 5 :: c1024: app y132 x29 w660 | web y189 x29 w660 | inset 86 | first content app 31 web 34 foldP: app y132 x28 w644 | web y189 x28 w644 | inset 78 | first content app 31 web 34 l852: app y132 x29 w675 | web y189 x29 w675 | inset 44 | first content app 31 web 34 p32
+   mirror-search :: 5 :: c1024: app y528 x61 w595 | web y575 x61 w595 | inset 86 | first content app 388 web 30 foldP: app y249 x53 w595 | web y297 x53 w595 | inset 78 | first content app 110 web 30 l852: app y148 x70 w595 | web y211 x70 w595 | inset 44 | first content app 9 web 30 p3
+   privacy :: 5 :: c1024: app y495 x61 w595 | web y460 x61 w595 | inset 86 | first content app 132 web 14 foldP: app y487 x53 w595 | web y460 x53 w595 | inset 78 | first content app 124 web 14 l852: app y453 x70 w595 | web y460 x70 w595 | inset 44 | first content app 90 web 14 p
+   stitched-movie :: 5 :: c1024: app y132 x66 w585 | web y217 x66 w585 | inset 86 | first content app 31 web 25 foldP: app y132 x57 w585 | web y217 x57 w585 | inset 78 | first content app 31 web 24 l852: app y132 x74 w585 | web y217 x74 w585 | inset 44 | first content app 31 web 25 p32
+   where-the-light-begins :: 5 :: c1024: app y147 x61 w595 | web y250 x61 w595 | inset 86 | first content app 46 web 39 foldP: app y147 x53 w595 | web y250 x53 w595 | inset 78 | first content app 46 web 39 l852: app y147 x70 w595 | web y250 x70 w595 | inset 44 | first content app 46 web 40 p32
+== top-x-diff: 9 keys
+   10 | div.hero-img>div.lens-fx>div.lens-fx-layer>img :: 6 :: c1024: dx-1 dw2 c1024: dx-7 dw12 foldP: dx-3 dw6 l852: dx-3 dw5 p320: dx-2 dw5 p390: dx-5 dw8
+   4 | figure.hero>div.scene>div.hand.machine>img :: 5 :: c1024: dx6 dw1 foldP: dx9 dw1 l852: dx4 dw3 p320: dx4 dw0 p390: dx7 dw0
+   5 | header>div.hero>div.hero-art>figure :: 5 :: c1024: dx-315 dw0 foldP: dx-315 dw0 l852: dx-315 dw0 p320: dx-152 dw0 p390: dx-187 dw0
+   7 | header.page-head>figure.hero>span.reader-fx>img.reader-foot :: 5 :: c1024: dx7 dw-2 foldP: dx3 dw2 l852: dx7 dw-2 p320: dx3 dw-1 p390: dx3 dw-1
+   9 | li>a.gcard>span.g-art>img :: 6 :: c1024: dx-357 dw0 c1024: dx-178 dw0 foldP: dx-357 dw0 foldP: dx-179 dw0 l852: dx-357 dw0 l852: dx-179 dw0
+   human-or-machine | li.card>div.flip>div.face.back>p.backsaid :: 3 :: c1024: dx-337 dw0 foldP: dx-328 dw0 l852: dx-344 dw0
+   human-or-machine | li.card>div.flip>div.face.back>p.src :: 3 :: c1024: dx-337 dw0 foldP: dx-328 dw0 l852: dx-344 dw0
+   human-or-machine | li.card>div.flip>div.face.back>p.verdict :: 3 :: c1024: dx-337 dw0 foldP: dx-328 dw0 l852: dx-344 dw0
+   human-or-machine | li.card>div.flip>div.face.front>p.said :: 3 :: c1024: dx-337 dw0 foldP: dx-328 dw0 l852: dx-344 dw0
+== top-y-diff-before-h1: 2 keys
+   10 | div.hero-img>div.lens-fx>div.lens-fx-layer>img :: 2 :: c1024: -2 foldP: -2
+   4 | figure.hero>div.scene>div.hand.machine>img :: 4 :: c1024: -3 foldP: -3 l852: -5 p390: -2
+== words: 44 keys
+   10 | delete | web: Artificial Minds || app:  :: 5 :: c1024 foldP l852 p320 p390
+   10 | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   2a | delete | web: Artificial Minds / Companion to Artificial Minds and the Law || app:  :: 5 :: c1024 foldP l852 p320 p390
+   2a | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   2a | insert | web:  || app: Companion to Artificial Minds and the Law :: 5 :: c1024 foldP l852 p320 p390
+   2b | delete | web: Artificial Minds / A companion to Can Artificial Minds Feel? Search Me. || app:  :: 5 :: c1024 foldP l852 p320 p390
+   2b | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   2b | insert | web:  || app: A companion to Can Artificial Minds Feel? Search Me. :: 5 :: c1024 foldP l852 p320 p390
+   3 | delete | web: Artificial Minds || app:  :: 5 :: c1024 foldP l852 p320 p390
+   3 | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   4 | delete | web: Artificial Minds || app:  :: 5 :: c1024 foldP l852 p320 p390
+   4 | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   5 | delete | web: Artificial Minds || app:  :: 5 :: c1024 foldP l852 p320 p390
+   5 | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   6a | delete | web: Artificial Minds / Companion to How Attention Works in a Transformer || app:  :: 3 :: c1024 foldP l852
+   6a | delete | web: Artificial Minds || app:  :: 2 :: p320 p390
+   6a | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   6a | insert | web:  || app: Companion to How Attention Works in a Transformer :: 5 :: c1024 foldP l852 p320 p390
+   6b | delete | web: Artificial Minds / A companion to Who Killed Aldous Finch? || app:  :: 5 :: c1024 foldP l852 p320 p390
+   6b | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   6b | insert | web:  || app: A companion to Who Killed Aldous Finch? :: 5 :: c1024 foldP l852 p320 p390
+   7 | delete | web: Artificial Minds / A reading list for the age of AI || app:  :: 3 :: c1024 foldP l852
+   7 | delete | web: Artificial Minds || app:  :: 2 :: p320 p390
+   7 | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   7 | insert | web:  || app: A reading list for the age of AI :: 5 :: c1024 foldP l852 p320 p390
+   8 | delete | web: Artificial Minds || app:  :: 5 :: c1024 foldP l852 p320 p390
+   8 | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   9 | delete | web: Artificial Minds || app:  :: 5 :: c1024 foldP l852 p320 p390
+   9 | delete | web: Artificial Minds, the main site / Share this article || app:  :: 5 :: c1024 foldP l852 p320 p390
+   about | delete | web: Artificial Minds || app:  :: 5 :: c1024 foldP l852 p320 p390
+   about | delete | web: Send a message / Email / Phone optional / +1 / Message / My message may be published anonymously. / Leave this field empty Send / Artificial Minds, the main sit || app:  :: 5 :: c1024 foldP l852 p320 p390
+   grammar-trap | delete | web: Can artificial minds feel? Search me. || app:  :: 5 :: c1024 foldP l852 p320 p390
+   grammar-trap | insert | web:  || app: From the essay Can artificial minds feel? Search me. :: 5 :: c1024 foldP l852 p320 p390
+   human-or-machine | delete | web: Can artificial minds feel? Search me. || app:  :: 5 :: c1024 foldP l852 p320 p390
+   human-or-machine | insert | web:  || app: From the essay Can artificial minds feel? Search me. :: 5 :: c1024 foldP l852 p320 p390
+   mirror-search | delete | web: Can artificial minds feel? Search me. || app:  :: 5 :: c1024 foldP l852 p320 p390
+   mirror-search | insert | web:  || app: From the essay Can artificial minds feel? Search me. :: 5 :: c1024 foldP l852 p320 p390
+   privacy | delete | web: Artificial Minds || app:  :: 5 :: c1024 foldP l852 p320 p390
+   privacy | delete | web: Artificial Minds, the main site || app:  :: 5 :: c1024 foldP l852 p320 p390
+   stitched-movie | delete | web: Can artificial minds feel? Search me. || app:  :: 5 :: c1024 foldP l852 p320 p390
+   stitched-movie | insert | web:  || app: From the essay Can artificial minds feel? Search me. :: 5 :: c1024 foldP l852 p320 p390
+   stitched-movie | replace | web: You have been here 0:00. In that time you have blinked roughly 0 times and moved your eyes roughly 0 times. Together that is about 0 seconds of this experiment  || app: You have been here 0:01. In t :: 1 :: foldP
+   where-the-light-begins | delete | web: Can artificial minds feel? Search me. || app:  :: 5 :: c1024 foldP l852 p320 p390
+   where-the-light-begins | insert | web:  || app: From the essay Can artificial minds feel? Search me. :: 5 :: c1024 foldP l852 p320 p390
+== web-h-scroller: 10 keys
+   10 | div.sheet>div.apx-sub.leaf>div.col>div.scroll :: 2 :: p320:510>288 p390:510>358
+   4 | div.sheet>div.col>div.tbox>div.scroll :: 2 :: p320:273>262 p390:343>332
+   6a | div.leaf>div.col>figure.fig.wide>div.scroller :: 15 :: c1024:700>595 c1024:700>595 c1024:700>595 foldP:700>595 foldP:700>595 foldP:700>595
+   6b | div.col>figure.fig.wide>div.frame-box>div.scroll :: 5 :: c1024:760>551 foldP:760>551 l852:760>551 p320:760>255 p390:760>325
+   6b | div.leaf>div.col>figure.fig.wide>div.scroll :: 10 :: c1024:760>595 c1024:760>595 foldP:760>595 foldP:760>595 l852:760>595 l852:760>595
+   6b | div.leaf>div.col>figure.fig>div.scroll :: 4 :: p320:560>288 p320:560>288 p390:560>358 p390:560>358
+   grammar-trap | body>div.wrap>nav.expnav.xv>ol :: 2 :: p320:663>315 p390:663>385
+   human-or-machine | body>div.wrap>nav.expnav.xv>ol :: 2 :: p320:683>315 p390:683>385
+   stitched-movie | body>main>nav.expnav.xv>ol :: 2 :: p320:663>315 p390:663>385
+   where-the-light-begins | body>div.wrap>nav.expnav.xv>ol :: 2 :: p320:663>315 p390:663>385
+== first-content-in-bar-or-fade: 4 keys
+   2a :: 16 :: c1024/xs:first83<top86+10 c1024/d:first83<top86+10 c1024/xxxl:first86<top86+10 c744/xs:first84<top86+10 c744/d:first88<top86+10 c744/xxxl:first95<top86+10
+   2b :: 18 :: c1024/xs:first58<top86+10 c1024/d:first52<top86+10 c1024/xxxl:first50<top86+10 c744/xs:first60<top86+10 c744/d:first63<top86+10 c744/xxxl:first69<top86+10
+   6a :: 3 :: l852/xs:first20<top44+10 l852/d:first-6<top44+10 l852/xxxl:first29<top44+10
+   7 :: 12 :: c1024/xs:first93<top86+10 c1024/d:first95<top86+10 c744/xs:first93<top86+10 c744/d:first95<top86+10 foldP/xs:first85<top78+10 foldP/d:first87<top78+10
+== top-y-diff-after-h1: 38 keys
+   2a | div.col>div.quoted>div.spot.face>img |  :: 3 :: c1024: +31 foldP: +31 l852: +31
+   2a | div.sheet>section.section.leaf>div.col>p.r-body | This essay will not settl :: 3 :: c1024: +31 foldP: +31 l852: +31
+   2a | div.sheet>section.section.leaf>div.col>p.r-lede.r-drop | This is perilous ground.  :: 5 :: c1024: +30 foldP: +30 l852: +30 p320: +47 p390: +48
+   2a | section.section.leaf>div.col>div.quoted>p.src.r-quote-source | Ludwig Wittgenstein, Trac :: 3 :: c1024: +31 foldP: +31 l852: +31
+   2b | div.sheet>section.section.leaf>div.col>p.r-lede.r-drop | In Nov 2022, after his gr :: 4 :: c1024: +29 foldP: +29 l852: +29 p390: +48
+   2b | section.section.leaf>div.col>div.spot.accent>img | A jet towing an empty spe :: 5 :: c1024: +30 foldP: +30 l852: +30 p320: +46 p390: +48
+   3 | div.sheet>section.leaf.intro>div.col>p | A chatbot such as ChatGPT :: 3 :: c1024: -130 foldP: -129 l852: -129
+   6a | div.sheet>div.intro.leaf>div.col>p | This is a murder mystery, :: 5 :: c1024: +30 foldP: +30 l852: +30 p320: +47 p390: +48
+   6a | div.sheet>div.intro.leaf>div.col>p.drop | Solve the murder and you  :: 5 :: c1024: +29 foldP: +29 l852: +29 p320: +47 p390: +48
+   6b | main.sheet>div.intro.leaf>div.col>p | Figure 1 shows our exampl :: 3 :: c1024: +30 foldP: +30 l852: +28
+   6b | main.sheet>div.intro.leaf>div.col>p | In 2019, the company Open :: 5 :: c1024: -128 foldP: -127 l852: -129 p320: +48 p390: +28
+   6b | main.sheet>div.intro.leaf>div.col>p.drop | A chatbot works by guessi :: 5 :: c1024: +30 foldP: +30 l852: +28 p320: +48 p390: +28
+   7 | header.page-head>figure.hero>span.reader-fx>img.reader-foot |  :: 4 :: c1024: +8 l852: +8 p320: +3 p390: +3
+   about | div.sheet>main>section.about>p.t-body | I've been collaborating w :: 5 :: c1024: -317 foldP: -317 l852: -317 p320: -126 p390: -99
+   about | div.sheet>main>section.about>p.t-body | The essays are meant for  :: 3 :: c1024: -243 foldP: -243 l852: -243
+   about | div.sheet>main>section.about>p.t-body | The essays on Artificial  :: 5 :: c1024: -390 foldP: -418 l852: -390 p320: -279 p390: -225
+   grammar-trap | div.wrap>main>section.exercise>p | English makes a speaker n :: 5 :: c1024: +35 foldP: +35 l852: +35 p320: +48 p390: +48
+   grammar-trap | h2#demo-head | Take the subject out of f :: 5 :: c1024: +35 foldP: +35 l852: +35 p320: +47 p390: +48
+   grammar-trap | p#hint | Tap the red word :: 5 :: c1024: +35 foldP: +35 l852: +35 p320: +48 p390: +48
+   grammar-trap | p#sent-0 | It is raining. :: 4 :: c1024: +35 foldP: +35 l852: +35 p390: +48
+   human-or-machine | div#bar>div.barin>p.hint | Reveal whenever you like :: 2 :: foldP: +57 l852: +57
+   human-or-machine | div.flip>div.face.back>p.backsaid>img.who |  :: 5 :: c1024: +32 foldP: +32 l852: +32 p320: +50 p390: +49
+   human-or-machine | li.card>div.flip>div.face.back>p.backsaid | I look for the one who is :: 3 :: c1024: +33 foldP: +33 l852: +32
+   human-or-machine | li.card>div.flip>div.face.back>p.backsaid | When I go in most closely :: 5 :: c1024: +33 foldP: +33 l852: +32 p320: +50 p390: -213
+   human-or-machine | li.card>div.flip>div.face.back>p.src | Modernized from David Hum :: 5 :: c1024: +32 foldP: +32 l852: +33 p320: +49 p390: +50
+   human-or-machine | li.card>div.flip>div.face.back>p.src | Written by an artificial  :: 3 :: c1024: +32 foldP: +32 l852: +33
+   human-or-machine | li.card>div.flip>div.face.back>p.verdict | Human. :: 5 :: c1024: +32 foldP: +32 l852: +33 p320: +49 p390: +49
+   human-or-machine | li.card>div.flip>div.face.back>p.verdict | Machine. :: 3 :: c1024: +32 foldP: +32 l852: +33
+   human-or-machine | li.card>div.flip>div.face.front>p.said | I look for the one who is :: 3 :: c1024: +33 foldP: +33 l852: +32
+   human-or-machine | li.card>div.flip>div.face.front>p.said | When I go in most closely :: 5 :: c1024: +33 foldP: +33 l852: +32 p320: +50 p390: -213
+   human-or-machine | p#tally | 0 of 10 chosen :: 1 :: p320: +76
+   mirror-search | div#p-intro>p.lede | Ninety seconds. Nine line :: 5 :: c1024: -103 foldP: -102 l852: -103 p320: -154 p390: -128
+   mirror-search | div#p-intro>p.lede | Nothing here is recorded, :: 5 :: c1024: +32 foldP: +32 l852: +32 p320: +51 p390: +49
+   stitched-movie | body>main>nav.contents>p.ct | Contents :: 5 :: c1024: +32 foldP: +32 l852: +32 p320: +47 p390: +47
+   stitched-movie | html.sp-on>body>main>nav.contents | Contents I Humans seem co :: 5 :: c1024: +32 foldP: +32 l852: +32 p320: +47 p390: +47
+   where-the-light-begins | body>div.wrap>div.stage>p.orient | Drag the red line up or d :: 5 :: c1024: +43 foldP: +43 l852: +44 p320: +59 p390: +60
+   where-the-light-begins | body>div.wrap>div.stage>p.prompt | Place the line and the ma :: 5 :: c1024: +43 foldP: +43 l852: +43 p320: +60 p390: +59
+   where-the-light-begins | div#row>div.cell>img.entity-ink |  :: 8 :: c1024: -80 c1024: -39 c1024: +2 foldP: -80 foldP: -39 foldP: +2
+== chrome-visible: 12 keys
+   2b | a>span.am-ar>span.am-ar-b>img | ../img/icons/24/am-back-short. :: 18 :: c1024/xs:y22924 c1024/d:y27548 c1024/xxxl:y40066 c744/xs:y23607 c744/d:y31605 c744/xxxl:y51597
+   2b | div.col>p.r-footer.endlink>a>span.am-ar |  :: 18 :: c1024/xs:y22920 c1024/d:y27542 c1024/xxxl:y40058 c744/xs:y23602 c744/d:y31599 c744/xxxl:y51589
+   6b | a>span.am-ar>span.am-ar-b>img | ../img/icons/24/am-back-short. :: 18 :: c1024/xs:y20909 c1024/d:y24561 c1024/xxxl:y33639 c744/xs:y22724 c744/d:y28187 c744/xxxl:y41126
+   6b | div.col>p.endlink>a>span.am-ar |  :: 18 :: c1024/xs:y20904 c1024/d:y24555 c1024/xxxl:y33631 c744/xs:y22720 c744/d:y28182 c744/xxxl:y41118
+   grammar-trap | a>span.am-ar>span.am-ar-b>img | ../img/icons/24/am-back-short. :: 12 :: c1024/d:y4305 c1024/xxxl:y6714 c744/d:y4263 c744/xxxl:y6908 foldP/d:y4305 foldP/xxxl:y6753
+   grammar-trap | nav.expnav.xv>p.back.endlink>a>span.am-ar |  :: 12 :: c1024/d:y4299 c1024/xxxl:y6705 c744/d:y4257 c744/xxxl:y6900 foldP/d:y4299 foldP/xxxl:y6744
+   human-or-machine | a>span.am-ar>span.am-ar-b>img | ../img/icons/24/am-back-short. :: 12 :: c1024/d:y2368 c1024/xxxl:y3557 c744/d:y2906 c744/xxxl:y4162 foldP/d:y2366 foldP/xxxl:y3609
+   human-or-machine | nav.expnav.xv>p.back.endlink>a>span.am-ar |  :: 12 :: c1024/d:y2362 c1024/xxxl:y3549 c744/d:y2900 c744/xxxl:y4155 foldP/d:y2359 foldP/xxxl:y3601
+   stitched-movie | a>span.am-ar>span.am-ar-b>img | ../img/icons/24/am-back-short. :: 12 :: c1024/d:y6919 c1024/xxxl:y10265 c744/d:y6466 c744/xxxl:y10269 foldP/d:y6910 foldP/xxxl:y10284
+   stitched-movie | nav.expnav.xv>p.back.endlink>a>span.am-ar |  :: 12 :: c1024/d:y6912 c1024/xxxl:y10256 c744/d:y6460 c744/xxxl:y10261 foldP/d:y6904 foldP/xxxl:y10276
+   where-the-light-begins | a>span.am-ar>span.am-ar-b>img | ../img/icons/24/am-back-short. :: 12 :: c1024/d:y2241 c1024/xxxl:y3162 c744/d:y2461 c744/xxxl:y3697 foldP/d:y2239 foldP/xxxl:y3219
+   where-the-light-begins | nav.expnav.xv>p.back.endlink>a>span.am-ar |  :: 12 :: c1024/d:y2235 c1024/xxxl:y3154 c744/d:y2455 c744/xxxl:y3689 foldP/d:y2234 foldP/xxxl:y3212
+== home-link-visible: 27 keys
+   2b | div.col>ol.notes>li.r-notes>a | artificialinventor.com :: 18 :: c1024/xs:y21049 c1024/d:y25271 c1024/xxxl:y36697 c744/xs:y21686 c744/d:y28982 c744/xxxl:y47120
+   2b | section.section.leaf>div.col>p.r-body>a | DABUS :: 18 :: c1024/xs:y8553 c1024/d:y10348 c1024/xxxl:y14789 c744/xs:y9056 c744/d:y11704 c744/xxxl:y18657
+   3 | li#src-silver-note>a | https://www.ineffable.ai/ :: 18 :: c1024/xs:y22107 c1024/d:y26772 c1024/xxxl:y37463 c744/xs:y23225 c744/d:y29402 c744/xxxl:y43644
+   4 | div.apxwrap>ol.refs>li>a | pangram.com :: 18 :: c1024/xs:y21319 c1024/d:y25885 c1024/xxxl:y38296 c744/xs:y21945 c744/d:y29253 c744/xxxl:y47508
+   4 | div.apxwrap>ol.refs>li>a | siliconangle.com :: 18 :: c1024/xs:y21591 c1024/d:y26216 c1024/xxxl:y38794 c744/xs:y22217 c744/d:y29641 c744/xxxl:y48190
+   4 | div.apxwrap>ol.refs>li>a | similarweb.com :: 18 :: c1024/xs:y21460 c1024/d:y26056 c1024/xxxl:y38579 c744/xs:y22086 c744/d:y29482 c744/xxxl:y47896
+   4 | div.apxwrap>ol.refs>li>a | undetectable.ai :: 18 :: c1024/xs:y21498 c1024/d:y26103 c1024/xxxl:y38642 c744/xs:y22124 c744/d:y29528 c744/xxxl:y47986
+   4 | div.sheet>div.col>p>a | Pangram :: 18 :: c1024/xs:y6252 c1024/d:y7503 c1024/xxxl:y10836 c744/xs:y6456 c744/d:y8508 c744/xxxl:y13604
+   4 | li#r31>a | scottaaronson.blog :: 18 :: c1024/xs:y21133 c1024/d:y25660 c1024/xxxl:y37913 c744/xs:y21759 c744/d:y28969 c744/xxxl:y46994
+   4 | li#r34>a | scottaaronson.blog :: 18 :: c1024/xs:y21249 c1024/d:y25800 c1024/xxxl:y38154 c744/xs:y21874 c744/d:y29148 c744/xxxl:y47314
+   4 | li>div>p>a | described a watermark for Chat :: 18 :: c1024/xs:y23096 c1024/d:y28011 c1024/xxxl:y41380 c744/xs:y23659 c744/d:y31619 c744/xxxl:y51630
+   4 | ol.limits>li>p>a | GPTZero :: 18 :: c1024/xs:y7091 c1024/d:y8521 c1024/xxxl:y12249 c744/xs:y7318 c744/d:y9611 c744/xxxl:y15275
+   4 | ol.limits>li>p>a | Turnitin :: 18 :: c1024/xs:y8775 c1024/d:y10566 c1024/xxxl:y15309 c744/xs:y9087 c744/d:y11984 c744/xxxl:y19213
+   4 | ol.uses>li>span.nm>a | AI Humanize :: 18 :: c1024/xs:y19539 c1024/d:y23726 c1024/xxxl:y35003 c744/xs:y20286 c744/d:y26940 c744/xxxl:y43486
+   4 | ol.uses>li>span.nm>a | Copyleaks :: 18 :: c1024/xs:y19572 c1024/d:y23766 c1024/xxxl:y35112 c744/xs:y19863 c744/d:y26407 c744/xxxl:y42688
+   4 | ol.uses>li>span.nm>a | GPTZero :: 18 :: c1024/xs:y19402 c1024/d:y23560 c1024/xxxl:y34782 c744/xs:y19725 c744/d:y26242 c744/xxxl:y42440
+   4 | ol.uses>li>span.nm>a | Humanize AI :: 18 :: c1024/xs:y19341 c1024/d:y23487 c1024/xxxl:y34684 c744/xs:y20105 c744/d:y26721 c744/xxxl:y43167
+   4 | ol.uses>li>span.nm>a | Originality.ai :: 18 :: c1024/xs:y19633 c1024/d:y23839 c1024/xxxl:y35236 c744/xs:y19924 c744/d:y26480 c744/xxxl:y42786
+   4 | ol.uses>li>span.nm>a | Pangram :: 18 :: c1024/xs:y19512 c1024/d:y23693 c1024/xxxl:y34987 c744/xs:y19803 c744/d:y26335 c744/xxxl:y42591
+   4 | ol.uses>li>span.nm>a | Phrasly :: 18 :: c1024/xs:y19600 c1024/d:y23799 c1024/xxxl:y35101 c744/xs:y20347 c744/d:y27013 c744/xxxl:y43583
+   4 | ol.uses>li>span.nm>a | StealthWriter :: 18 :: c1024/xs:y19402 c1024/d:y23560 c1024/xxxl:y34782 c744/xs:y20165 c744/d:y26794 c744/xxxl:y43264
+   4 | ol.uses>li>span.nm>a | Undetectable AI :: 18 :: c1024/xs:y19462 c1024/d:y23633 c1024/xxxl:y34879 c744/xs:y20226 c744/d:y26867 c744/xxxl:y43361
+   4 | ol.uses>li>span.nm>a | ZeroGPT :: 18 :: c1024/xs:y19341 c1024/d:y23487 c1024/xxxl:y34684 c744/xs:y19665 c744/d:y26169 c744/xxxl:y42342
+   5 | section.section.leaf>div.col>p>a | alphafold.ebi.ac.uk :: 18 :: c1024/xs:y22415 c1024/d:y26596 c1024/xxxl:y36781 c744/xs:y24058 c744/d:y31144 c744/xxxl:y47702
+   6b | div.leaf>div.col>p.has-mark>a | Dzmitry Bahdanau :: 18 :: c1024/xs:y15886 c1024/d:y18507 c1024/xxxl:y24898 c744/xs:y16801 c744/d:y20451 c744/xxxl:y29292
+   6b | div.leaf>div.col>p>a | Hugging Face :: 18 :: c1024/xs:y20461 c1024/d:y24018 c1024/xxxl:y32807 c744/xs:y22277 c744/d:y27571 c744/xxxl:y39999
+   9 | section#n11>div.col>p>a | Physical Intelligence :: 18 :: c1024/xs:y30234 c1024/d:y36540 c1024/xxxl:y52470 c744/xs:y32096 c744/d:y41770 c744/xxxl:y64006
+== clipped-y: 3 keys
+   4 | figure#pangram-both>div.prow>div.pleft>div.pcard.clip :: 36 :: c1024/xs:265>139 c1024/xs:248>139 c1024/d:321>170 c1024/d:301>170 c1024/xxxl:599>230 c1024/xxxl:570>230
+   4 | figure#pangram-humanized>div.flow>div.full>div.pcard.clip :: 36 :: c1024/xs:181>139 c1024/xs:315>139 c1024/d:220>170 c1024/d:383>170 c1024/xxxl:351>230 c1024/xxxl:627>230
+   7 | section>div.grid>article.card.mini-card>p.synopsis.clamp :: 540 :: c1024/xs:180>82 c1024/xs:197>82 c1024/xs:148>82 c1024/xs:197>82 c1024/xs:246>82 c1024/xs:197>82
+== off-viewport: 26 keys
+   4 | div.col>div.apxwrap>div.sheetwrap>section.paper.hist | In 1887 Mendenhall counted wor :: 1 :: p320/xxxl:L-6R326
+   4 | div.sheet>div.col>div.sheetwrap>div.aside.paper | TWO CASES FROM BEFORE THERE WE :: 1 :: p320/xxxl:L-3R323
+   4 | figure#pangram-both>div.prow>div.dcol | NOT RUN
+Run Pangram :: 2 :: p320/xxxl:L34R373 p320/xxxl:L34R373
+   4 | figure#pangram-both>div.prow>div.pleft | Passage A · the AI model
+
+Rain :: 1 :: p320/xxxl:L34R373
+   4 | figure#pangram-both>div.prow>div.pleft | Passage B · Cherry-Garrard, 19 :: 1 :: p320/xxxl:L34R373
+   4 | figure#ratefig0>table.quad | flagged	not flagged
+AI-written :: 1 :: p320/xxxl:L33R413
+   6a | figure.fig.wide>div.scroller>svg>circle.c-pin |  :: 28 :: c744/xs:L552R555 c744/xs:L614R617 c744/d:L552R555 c744/d:L614R617 c744/xxxl:L552R555 c744/xxxl:L614R617
+   6a | figure.fig.wide>div.scroller>svg>image |  :: 39 :: c744/xs:L468R516 c744/xs:L530R577 c744/d:L468R516 c744/d:L530R577 c744/xxxl:L468R516 c744/xxxl:L530R577
+   6a | figure.fig.wide>div.scroller>svg>rect.c-card |  :: 27 :: c744/xs:L477R507 c744/xs:L538R569 c744/d:L477R507 c744/d:L538R569 c744/xxxl:L477R507 c744/xxxl:L538R569
+   6a | figure.fig.wide>div.scroller>svg>rect.c-card.c-card-bare |  :: 9 :: c1024/xs:L695R731 c744/xs:L597R633 c744/d:L597R633 c744/xxxl:L597R633 foldP/xs:L686R722 l852/xs:L703R739
+   6a | figure.fig.wide>div.scroller>svg>rect.c-card.c-card-new |  :: 3 :: p320/xs:L353R384 p320/d:L353R384 p320/xxxl:L353R384
+   6a | figure.fig.wide>div.scroller>svg>text.c-text |  :: 17 :: c1024/xs:L706R720 c1024/xs:L696R729 c744/xs:L608R622 c744/xs:L599R632 c744/d:L608R622 c744/d:L599R632
+   6a | figure.fig.wide>div.scroller>svg>use |  :: 132 :: c1024/xs:L691R735 c1024/xs:L691R735 c1024/xs:L691R735 c1024/xs:L752R796 c1024/d:L700R744 c744/xs:L470R514
+   6b | div.frame-box>div.scroll>svg.wide-svg>rect.split-band |  :: 9 :: c1024/xs:L453R875 c1024/d:L404R826 c1024/xxxl:L366R789 foldP/xs:L444R866 foldP/d:L395R818 foldP/xxxl:L366R789
+   6b | div.frame-box>div.scroll>svg.wide-svg>text.num |  :: 19 :: c1024/xs:L737R750 c1024/xs:L790R803 c1024/xs:L843R856 c1024/d:L741R754 c1024/d:L794R807 c1024/xxxl:L757R769
+   6b | div.frame-box>div.scroll>svg.wide-svg>text.ro-pct |  :: 31 :: c1024/xs:L734R752 c1024/xs:L787R805 c1024/xs:L840R858 c1024/d:L739R757 c1024/d:L792R810 c1024/d:L739R757
+   6b | div.frame-box>div.scroll>svg.wide-svg>text.ro-word |  :: 33 :: c1024/xs:L726R761 c1024/xs:L779R814 c1024/xs:L832R867 c1024/d:L730R765 c1024/d:L783R818 c1024/d:L728R767
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>path.brkt |  :: 3 :: c1024/xs:L437R750 foldP/xs:L429R742 l852/xs:L446R759
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>rect.box |  :: 12 :: c1024/xs:L788R869 c1024/d:L736R816 c1024/xxxl:L691R771 c744/xs:L691R771 c744/d:L691R771 c744/xxxl:L691R771
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>rect.p-att-red |  :: 45 :: c1024/xs:L714R728 c1024/xs:L788R796 c1024/d:L736R743 c744/xs:L525R539 c744/xs:L571R584 c744/xs:L616R630
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>rect.p-ff |  :: 129 :: c1024/xs:L734R746 c1024/xs:L734R746 c1024/xs:L734R746 c1024/xs:L788R796 c1024/d:L736R743 c744/xs:L499R512
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>text.lab-b |  :: 12 :: c1024/xs:L801R856 c1024/d:L749R803 c1024/xxxl:L704R758 c744/xs:L704R758 c744/d:L704R758 c744/xxxl:L704R758
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>text.num |  :: 39 :: c1024/xs:L725R736 c744/xs:L537R547 c744/xs:L582R593 c744/xs:L628R639 c744/d:L537R547 c744/d:L582R593
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>text.ro-pct |  :: 66 :: c1024/xs:L723R738 c1024/xs:L837R863 c1024/xs:L842R863 c1024/xs:L842R863 c1024/d:L784R810 c1024/d:L790R810
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>text.ro-word |  :: 69 :: c1024/xs:L716R745 c1024/xs:L797R827 c1024/xs:L797R830 c1024/xs:L797R818 c1024/d:L745R775 c1024/d:L745R778
+   6b | figure.fig.wide>div.scroll>svg.wide-svg>text.sub |  :: 21 :: c1024/xs:L801R838 c1024/xs:L801R852 c1024/d:L748R785 c1024/d:L748R800 c1024/d:L709R732 c1024/xxxl:L703R740
+== fixed: 4 keys
+   7 | div#ficCol>div.shelf-sticky sticky | Fiction
+
+The ten bes :: 18 :: c1024/xs:y751h54 c1024/d:y778h57 c1024/xxxl:y831h62 c744/xs:y761h54 c744/d:y788h57 c744/xxxl:y841h62
+   7 | div#nonCol>div.shelf-sticky sticky | Nonfiction
+
+The ten  :: 18 :: c1024/xs:y3689h54 c1024/d:y4588h57 c1024/xxxl:y6346h62 c744/xs:y3985h54 c744/d:y4939h57 c744/xxxl:y7636h62
+   human-or-machine | div#bar fixed | 0 of 10 chosen
+
+Reve :: 6 :: c744/d:y963h64 c744/xxxl:y953h74 p320/d:y430h64 p320/xxxl:y414h81 p390/d:y645h64 p390/xxxl:y629h81
+   human-or-machine | div#bar fixed | Reveal whenever you  :: 6 :: c1024/d:y1200h60 c1024/xxxl:y1173h87 foldP/d:y642h60 foldP/xxxl:y615h87 l852/d:y268h60 l852/xxxl:y241h87
+== end-under-bottom-inset: 1 keys
+   7 :: 18 :: c1024/xs:gap-3707<36 'The Worlds I See: Curiosi' c1024/d:gap-7323<36 'The Worlds I See: Curiosi' c1024/xxxl:gap-9809<36 'The Worlds I See: Curiosi' c744/xs:gap-6016<36 'The Worlds I See: Curiosi' c744/d:gap-7278<36 'The Worlds I See: Curiosi' c744/xxxl:gap-977
