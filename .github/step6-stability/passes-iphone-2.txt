@@ -1,0 +1,4 @@
+rotate|S6SSessionTests/testRotateDuringLoad|7|erase
+download|S6SConditionsTests/testKillDuringGalleryDownload|10|erase
+system|S6SConditionsTests/testSystemChangesWhileOpen|9|erase
+monkey|S6SMonkeyTests|20|erase+block

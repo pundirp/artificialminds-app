@@ -24,11 +24,11 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - key: idle-hunt-ipadpro13
-            family: iPad
-            names: "iPad Pro 13-inch (M5)"
-            folder: ipadpro13
-            passes: passes-ipadpro-idle.txt
+          - key: journeys-iphone17
+            family: iPhone
+            names: "iPhone 17"
+            folder: iphone17
+            passes: passes-iphone-1.txt
             budget: 52
     env:
       DERIVED: ${{ github.workspace }}/DerivedData

@@ -1,0 +1,4 @@
+monkey|S6SMonkeyTests|20|erase+block
+background|S6SSessionTests/testBackground100|15|erase
+viewer|S6SSessionTests/testViewer50|8|none
+rotate|S6SSessionTests/testRotateDuringLoad|7|none
