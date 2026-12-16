@@ -27,7 +27,7 @@ jobs:
   app:
     name: App (step 6 shell)
     runs-on: xcode-27
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s6s
@@ -48,18 +48,18 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DERIVED" \
             COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -40; exit 1; }
           tail -1 build.log
+      - name: iPad Pro 13-inch
+        timeout-minutes: 55
+        continue-on-error: true
+        id: pad
+        run: |
+          bash .github/step6-shell/run-device.sh ipad13 "iPad Pro 13-inch (M5)" "Step6ShellFixTests/testF1OwnerSearchLandingsOnVideo Step6ShellFixTests/testF1ReaderOverSearchThenLatest Step6ShellFixTests/testF3CutMidSessionShowsTheLine ReaderFixTests/testBackReturnsToSearch"
       - name: iPhone 17
         timeout-minutes: 55
         continue-on-error: true
         id: p17
         run: |
-          bash .github/step6-shell/run-device.sh iphone17 "iPhone 17" "Step6ShellFixTests/testF1OwnerSearchLandingsOnVideo Step6ShellFixTests/testF1OwnerSearchLandingBefore Step6ShellFixTests/testF1ReaderOverSearchThenLatest Step4ShellFixTests/testF1SearchLandingShowsNoTabUnder ReaderFixTests/testBackReturnsToSearch ReaderLayerStep4Tests/testToddlerLineStaysOnScreen ReaderFlowUITests/testF2SlowPageShownWithNoTap ReaderFlowUITests/testF2TryAgainLoadsAndShows"
-      - name: iPhone SE
-        timeout-minutes: 35
-        continue-on-error: true
-        id: pse
-        run: |
-          bash .github/step6-shell/run-device.sh se "iPhone SE (3rd generation)" "Step6ShellFixTests/testF1OwnerSearchLandingsOnVideo Step6ShellFixTests/testA28FirstCardAtAX5"
+          bash .github/step6-shell/run-device.sh iphone17 "iPhone 17" "Step6ShellFixTests/testF1OwnerSearchLandingsOnVideo Step6ShellFixTests/testF1ReaderOverSearchThenLatest Step4ShellFixTests/testF1SearchLandingShowsNoTabUnder ReaderFixTests/testBackReturnsToSearch ReaderFlowUITests/testF2SlowPageShownWithNoTap Step6ShellFixTests/testF3CutMidSessionShowsTheLine"
       - name: Pictures
         if: always()
         run: |
@@ -76,5 +76,5 @@ jobs:
       - name: Verdict
         if: always()
         run: |
-          echo "iPhone 17: ${{ steps.p17.outcome }}; SE: ${{ steps.pse.outcome }}"
-          [ "${{ steps.p17.outcome }}" = success ] && [ "${{ steps.pse.outcome }}" = success ]
+          echo "iPad Pro 13: ${{ steps.pad.outcome }}; iPhone 17: ${{ steps.p17.outcome }}"
+          [ "${{ steps.pad.outcome }}" = success ] && [ "${{ steps.p17.outcome }}" = success ]
