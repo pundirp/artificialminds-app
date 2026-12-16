@@ -558,6 +558,10 @@ final class S6FJourneyTests: S6FBase {
 
     func test_t10_Offline() {
         executionTimeAllowance = 300
+        // A quit as the owner makes it: to the Home Screen first, then away from the app switcher.
+        say("t10 starts on: " + (app.buttons["Back"].firstMatch.exists ? "a reader" : "no reader"))
+        XCUIDevice.shared.press(.home)
+        sleep(3)
         app.terminate()
         sleep(2)
         app.launchArguments = ["-uiTestingOffline"]
