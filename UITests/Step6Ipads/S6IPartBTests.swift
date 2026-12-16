@@ -539,4 +539,87 @@ final class S6IPartBTests: S6IJourneys {
         traceTail("keys", "reader-trace-keys", lines: 10)
         traceTail("keys", "app-trace-keys", lines: 10)
     }
+
+    // MARK: yesterday's NOT TESTED rows: R2-a-07 (a link opens its target at the top), R2-a-11 (the law essay's end
+    // link), C-07 (offline, a piece that is not kept), NEW-fig9 at the reader's largest size with AX5.
+
+    func endLinks(_ contains: String) -> XCUIElement {
+        for _ in 0..<40 {
+            let l = pageLink(contains)
+            if onScreen(l) { return l }
+            web.swipeUp(velocity: .fast)
+        }
+        return pageLink(contains)
+    }
+
+    func testNotTestedRows() {
+        launch(["-uiTestingForgetPlace"])
+        // R2-a-07: Finch read to its middle first, then reached from the end of 6b.
+        if openFromLatest("Who Killed Aldous Finch") {
+            waitShown()
+            for _ in 0..<8 { web.swipeUp(velocity: .fast) }
+            sleep(2); shot("r2a07-finch-middle")
+            closeTop()
+        }
+        if openFromLatest("How Attention Works") {
+            waitShown()
+            let l = endLinks("Aldous Finch")
+            if onScreen(l) {
+                shot("r2a07-6b-end-link")
+                let t0 = Date()
+                tapCenter(l)
+                _ = traceShown.waitForExistence(timeout: 20)
+                say(String(format: "R2-a-07 Finch from 6b's end: shown after %.1f s", Date().timeIntervalSince(t0)))
+                sleep(2)
+                look("r2a07-finch-landed")
+                back()
+            } else { say("R2-a-07: no Finch link at 6b's end"); shot("r2a07-no-link") }
+            closeTop()
+        }
+        // R2-a-11: the law essay's end link to the Feel essay.
+        if openFromLatest("Artificial Minds and the Law") {
+            waitShown()
+            let l = endLinks("Search Me")
+            if onScreen(l) {
+                shot("r2a11-law-end-link")
+                let t0 = Date()
+                mark("law-end-link")
+                tapCenter(l)
+                _ = burst("r2a11", seconds: 3, saveAt: [0.5, 1.5, 2.9])
+                let ok = traceShown.waitForExistence(timeout: 25)
+                say(String(format: "R2-a-11 law end link: shown=%@ after %.1f s", ok ? "yes" : "no", Date().timeIntervalSince(t0)))
+                look("r2a11-feel-landed")
+                back()
+            } else { say("R2-a-11: no Search Me link at the law essay's end"); look("r2a11-no-link") }
+            closeTop()
+        }
+        app.terminate()
+        // C-07: offline from a fresh folder, every Latest row.
+        launch(["-uiTestingOffline", "-uiTestingFreshFolder", "-uiTestingForgetPlace"])
+        goTab("Latest"); sleep(2)
+        look("c07-latest-offline")
+        var opened = 0
+        for _ in 0..<5 {
+            let rows = app.buttons.allElementsBoundByIndex.filter { $0.exists && $0.isHittable && $0.frame.minY > 120 && $0.frame.height > 40 && !["Search", "Settings", "Home", "Latest", "Gallery", "Experiments"].contains($0.label) && !$0.label.isEmpty }
+            for r in rows.prefix(4) {
+                let lab = r.label
+                r.tap(); sleep(4)
+                opened += 1
+                let alert = app.alerts.firstMatch
+                say("c07 '\(lab.prefix(50))': alert=\(alert.exists ? alert.label : "-") reader=\(has("Back")) experiment=\(has("Close"))")
+                if alert.exists { shot("c07-alert"); alert.buttons.firstMatch.tap(); sleep(1) } else { closeTop() }
+            }
+            app.swipeUp(velocity: .slow); sleep(1)
+        }
+        app.terminate()
+        // NEW-fig9 at the reader's largest size with AX5.
+        launch(size(ax5) + ["-uiTestingForgetPlace"])
+        if openFromLatest("Who Learns Faster") {
+            waitShown()
+            readerMore("Larger", times: 20)
+            let f9 = pageText("FIGURE 9")
+            if swipeTo(f9, max: 60) { web.swipeUp(velocity: .slow); sleep(1); look("fig9-ax5-largest") } else { shot("fig9-ax5-not-reached") }
+            readerMore("Smaller", times: 20)
+        }
+    }
 }

@@ -139,10 +139,10 @@ final class S6IPartCTests: S6IJourneys {
         for _ in 0..<20 { web.swipeUp(velocity: .fast) }
         sleep(1)
         look("\(tag)-end")
-        let back = pageLink("Back to the essay")
-        if onScreen(back) {
+        let endLink = pageLink("Back to the essay")
+        if onScreen(endLink) {
             let t0 = Date()
-            tapCenter(back)
+            tapCenter(endLink)
             let got = app.buttons["Back"].firstMatch.waitForExistence(timeout: 20)
             say(String(format: "%@ end link: reader after %.1f s (%@)", tag, Date().timeIntervalSince(t0), got ? "yes" : "no"))
             sleep(3)
