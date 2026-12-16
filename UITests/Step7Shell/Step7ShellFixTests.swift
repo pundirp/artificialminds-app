@@ -47,6 +47,75 @@ final class Step7ShellFixTests: S7SBase {
         return e.exists ? e.label : ""
     }
 
+    // MARK: S7-firstrun-03: Privacy policy and About from Settings, many times, from a fresh install on
+
+    /// The share of the screen's middle (under the bar, over the home indicator) that is not near-white, 0 to 1.
+    func inkShare() -> Double {
+        guard let cg = XCUIScreen.main.screenshot().image.cgImage else { return -1 }
+        let w = cg.width, h = cg.height
+        guard let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+              let data = ctx.data else { return -1 }
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let p = data.bindMemory(to: UInt8.self, capacity: w * h * 4)
+        var ink = 0, all = 0
+        for y in stride(from: h * 30 / 100, to: h * 90 / 100, by: 6) {
+            for x in stride(from: w * 5 / 100, to: w * 95 / 100, by: 6) {
+                let i = (y * w + x) * 4
+                if Int(p[i]) + Int(p[i + 1]) + Int(p[i + 2]) < 3 * 215 { ink += 1 }
+                all += 1
+            }
+        }
+        return all > 0 ? Double(ink) / Double(all) : -1
+    }
+
+    func test0_S703PrivacyAboutRepeated() {
+        executionTimeAllowance = 1500
+        launch()
+        let rounds = UIDevice.current.userInterfaceIdiom == .pad ? 8 : 20
+        var blank: [String] = []
+        var times: [String] = []
+        for n in 1...rounds {
+            for (row, k) in [("Privacy policy", "privacy"), ("About", "about")] {
+                let settings = app.buttons["Settings"].firstMatch
+                guard settings.waitForExistence(timeout: 8) else { log("round \(n): no Settings button"); shot("s703-no-settings-\(n)"); return }
+                settings.tap(); sleep(2)
+                let b = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", row)).firstMatch
+                guard b.waitForExistence(timeout: 4) else { log("round \(n): no row \(row)"); continue }
+                if !b.isHittable { swipeUpScreen(); sleep(1) }
+                let label = "s703-\(k)-\(n)"
+                if n <= 2 || n == rounds { mark(label, 8, cap: 8) }
+                let t0 = Date()
+                tapIt(b, row)
+                // Until the page has text on screen (the screen's middle has ink), at most 20 s, sampled every 0.5 s.
+                var drawnAt = -1.0
+                var lifted = -1.0
+                while Date().timeIntervalSince(t0) < 20 {
+                    usleep(500_000)
+                    // Under 30 percent of the screen: the cover's own picture (Privacy's) ends above it. The trace label is
+                    // read once at the end: reading it every half second held the app's main thread (step 6).
+                    if inkShare() > 0.004 { drawnAt = Date().timeIntervalSince(t0); break }
+                }
+                let tail = trace("reader-trace-tail")
+                if let r = tail.range(of: "cover lifted") { let pre = tail[..<r.lowerBound]; if let m = pre.range(of: "[", options: .backwards), let e = pre[m.upperBound...].range(of: " ms]") { lifted = (Double(pre[m.upperBound..<e.lowerBound]) ?? -1000) / 1000 } }
+                let line = "\(k) \(n): cover lifted \(String(format: "%.1f", lifted)) s, drawn \(drawnAt < 0 ? "NEVER in 20 s" : String(format: "%.1f s", drawnAt))"
+                times.append(line)
+                log(line)
+                if drawnAt < 0 {
+                    blank.append("\(k) \(n)")
+                    shot("s703-BLANK-\(k)-\(n)")
+                    log("trace of the blank page: " + trace("reader-trace").replacingOccurrences(of: "\n", with: " / "))
+                    log("trace tail: " + trace("reader-trace-tail").replacingOccurrences(of: "\n", with: " / "))
+                }
+                readerBack("s703-\(k)-back-\(n)", 3)
+                let done = app.buttons["Done"].firstMatch
+                if done.waitForExistence(timeout: 4) && done.isHittable { done.tap(); sleep(1) }
+            }
+        }
+        log("RESULT \(times.count) opens, blank: \(blank.isEmpty ? "none" : blank.joined(separator: ", "))")
+        XCTAssertTrue(blank.isEmpty, "a page from Settings stayed white: \(blank)")
+    }
+
     // MARK: S7-firstrun-04 and -05: the place over two quits and an offline launch; a reopened essay's cover
 
     func test1_S704PlaceOverQuits() { placeOverQuits(old: false) }

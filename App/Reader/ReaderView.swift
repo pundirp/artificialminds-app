@@ -68,6 +68,8 @@ struct ReaderView: View {
     @State private var coverGone = false
     /// The kept place has been put back for the last time on load (SiteWebView's `.restored`).
     @State private var restoreSettled = false
+    /// The page's fonts are in and it has drawn two frames (SiteWebView's `.painted`).
+    @State private var painted = false
     @State private var webWidth: CGFloat = 0
     /// Short, wide windows (the Duo closed, a phone on its side): the controls stand on the side edge, never
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
@@ -453,7 +455,7 @@ struct ReaderView: View {
 
     private func retry() {
         machine.retry(now: Date())
-        pageLoaded = false; head = nil; landed = false; coverGone = false; restoreSettled = false
+        pageLoaded = false; head = nil; landed = false; coverGone = false; restoreSettled = false; painted = false
         attempt += 1
     }
 
@@ -466,6 +468,8 @@ struct ReaderView: View {
         // A kept place: the cover stays until the page is there, so it lifts on the place and never on the page's top
         // (step 7, S7-firstrun-05). The 1.5 s backstop after the load still lifts it.
         if !atTop && target.fragment == nil && !restoreSettled && !force && !TestSwitch.old("S705") { return }
+        // Never onto a page WebKit has not drawn yet (step 7, S7-firstrun-02). The 3 s backstop after the load lifts it.
+        if !painted && !force && !TestSwitch.old("PAINT") { return }
         let reduce = UIAccessibility.isReduceMotionEnabled
         if atTop && head != nil && !reduce {
             withAnimation(.easeInOut(duration: 0.22)) { landed = true }
@@ -535,7 +539,7 @@ struct ReaderView: View {
             if head != nil { handOver() }
             // If the page never says where its title is, hand over anyway (the same attempt only: review R-17).
             let a = attempt
-            Task { try? await Task.sleep(for: .milliseconds(1500)); if a == attempt { handOver(force: true) } }
+            Task { try? await Task.sleep(for: .milliseconds(3000)); if a == attempt { if !coverGone { model.trace("cover lifted by the backstop") }; handOver(force: true) } }
         case .head(let t, let p):
             head = (t, p)
             if AppModel.uiTesting, let t {
@@ -562,7 +566,8 @@ struct ReaderView: View {
             restoreSettled = true
             if pageLoaded && head != nil { handOver() }
         case .painted:
-            break
+            painted = true
+            if pageLoaded && head != nil { handOver() }
         case .needsNewView:
             attempt += 1
         case .processGone:

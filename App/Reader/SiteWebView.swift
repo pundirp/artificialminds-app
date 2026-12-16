@@ -389,6 +389,25 @@ struct SiteWebView: UIViewRepresentable {
         var isReady = false
         /// A head whose top did not match the bar: the insets are sent again once, then the head is taken (review R-13).
         var insetsResent = false
+        /// This load's page has said it is drawn (`.painted` sent once per load).
+        var paintAsked = false
+
+        /// The page's fonts are in and it has been through two of its frames: it is drawn, and the reader's cover may go
+        /// (step 7, S7-firstrun-02: on the first essay of a fresh install the cover lifted on a white page for 1.2 to 2 s,
+        /// and the page then drew in its own fonts). Asked once per load, after the page is parsed.
+        func askPainted() {
+            guard !paintAsked, let web else { return }
+            paintAsked = true
+            let started = Date()
+            web.callAsyncJavaScript("try { await document.fonts.ready; } catch (e) {} await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
+                                    arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    self.parent.model.trace(String(format: "painted (%.0f ms after asking)", Date().timeIntervalSince(started) * 1000))
+                    self.parent.onEvent(.painted)
+                }
+            }
+        }
 
         init(parent: SiteWebView) { self.parent = parent }
 
@@ -432,6 +451,9 @@ struct SiteWebView: UIViewRepresentable {
             switch type {
             case "ready":
                 isReady = true
+                paintAsked = false
+                // Fonts start loading with the first layout: asked a little later, as the page is shown.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.askPainted() }
                 let heads = (body["headings"] as? [[String: Any]] ?? []).compactMap { h -> (String, String, Int)? in
                     guard let id = h["id"] as? String, let t = h["text"] as? String else { return nil }
                     return (id, t, h["level"] as? Int ?? 2)
