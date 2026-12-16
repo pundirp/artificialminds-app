@@ -157,6 +157,18 @@ final class S6RNotesTests: S6RNav {
         swipeDown(1); pause(1.2)
         say("n7: after scrolling up: Back exists \(back.exists) hittable \(back.isHittable)")
         shot("n7-scrolled-up-bars")
+        // The bars stayed after quick flicks in runs 2 to 4: try a reader's slow, steady scroll too.
+        func barTop() -> String { nodes().first { $0.label == "Back" }.map { "\($0.frame.minY)" } ?? "none" }
+        let win = app.windows.firstMatch
+        for i in 1...3 {
+            win.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).press(forDuration: 0.1, thenDragTo: win.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)), withVelocity: .slow, thenHoldForDuration: 0.1)
+            pause(0.4)
+            say("n7: slow scroll down \(i): Back top \(barTop())")
+        }
+        shot("n7-slow-scrolled-down-bars")
+        pause(2); say("n7: 2 s later: Back top \(barTop())"); shot("n7-slow-scrolled-down-bars-later")
+        win.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).press(forDuration: 0.1, thenDragTo: win.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)), withVelocity: .slow, thenHoldForDuration: 0.1)
+        pause(0.8); say("n7: slow scroll up: Back top \(barTop())"); shot("n7-slow-scrolled-up-bars")
         if tapIfThere(app.buttons["More"].firstMatch, "n7 More") {
             pause(1.2); shot("n7-more-menu")
             say("n7: More holds Larger \(app.buttons["Larger"].exists) Smaller \(app.buttons["Smaller"].exists) Copy link \(app.buttons["Copy link"].exists)")
@@ -196,11 +208,10 @@ final class S6RNotesTests: S6RNav {
             w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)).tap(); pause(0.8)
         }
         // An outside link: the essay's first one, "KSL reported" (www.ksl.com), opens in Safari; then back to the app.
-        if tapIfThere(button("Contents"), "n7 Contents (top)") {
-            let first = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'What a legal person'")).firstMatch
-            if first.exists { first.tap(); pause(2) } else { swipeDown(1) }
-        }
-        if let l = pageLink("KSL reported", swipes: 12) {
+        // Back to the essay's top (the iPhone's Contents sheet in run 4 had no row by that name): quick flicks down.
+        for _ in 0..<14 { drag(0.25, 0.9); pause(0.3) }
+        pause(1)
+        if let l = pageLink("KSL reported", swipes: 20) {
             shot("n7-before-outside-link")
             l.tap()
             let inSafari = safariInFront(12)

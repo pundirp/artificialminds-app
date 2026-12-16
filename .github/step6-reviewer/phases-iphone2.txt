@@ -1,0 +1,4 @@
+# Step 6 reviewer, iPhone 17 Pro, third pass: Save to Photos, pinch and swipe, selection, outside link, slow scroll, widget tap, Spotlight, Reduce Motion. name|erase|net|setting|tests
+q3-notes|yes|on|-|S6RNotesTests/test2_GalleryViewer S6RNotesTests/test7_Reader
+p7-reduce-motion|no|on|reducemotion|S6RMotionTests
+p6-springboard|no|on|-|S6RSpringboardTests
