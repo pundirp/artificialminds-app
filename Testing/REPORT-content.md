@@ -15,6 +15,7 @@ scripts in `.github/step6-content/`.
 | Run | Commit tested (main) | Run id | Devices | What |
 |---|---|---|---|---|
 | Linux | a7b615f | none | Linux | L1 to L7 below |
+| 1 | e83306b (main a7b615f) | 49729954797 | iPhone SE | smoke, trees, 12 gallery pictures (too slow; harness fixed) |
 
 ## Linux checks (no runner)
 
@@ -49,5 +50,9 @@ scripts in `.github/step6-content/`.
 
 | Row | Device | Text size | Steps | Expected | What happened | How often | Verdict | Whose | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| S6-content-01 | Linux | n/a | L1 to L4: native words, pages and gallery data against the site at aa3ec31 | all equal | 195 words, 530 files, 99 pictures equal | once (scripts are exact) | OK | APP | Testing/evidence/content/L1 to L4 |
+| S6-content-02 | Linux | n/a | L5, L6: every link and resource of the 18 pages | every target bundled or routed | no missing target or anchor; 2 unbundled resources never loaded | once | OK | PAGE | L5, L6 |
+| S6-content-03 | iPhone SE | default | run 1 smoke: fresh folder launch, Home | Home in a few seconds | Home shown at 25 s after launch on a cold simulator | 1 of 1 | OK | APP | run-1-49729954797/iphonese-smoke/0001 to 0003 |
+| S6-content-04 | iPhone SE | default | run 1: Aldous Finch, Contents, chapter 1 (heading has no id in the HTML) | lands on chapter 1 | lands on "A clockmaker is dead..." under the bar | 1 of 1 | OK | APP | iphonese-probes/0008__testA3ReaderTree__aldous-after-chapter-1.jpg |
 
 ## Not tested, and why
