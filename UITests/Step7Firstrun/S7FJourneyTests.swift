@@ -178,7 +178,7 @@ final class S7FJourneyTests: S7FBase {
     // MARK: 2. Home: scroll, three cards
 
     func test_t02_Home() {
-        executionTimeAllowance = 420
+        executionTimeAllowance = 480
         toHome()
         mark("s02-scroll-to-bottom", 9)
         for _ in 0..<6 { swipeUpScreen(true); usleep(900_000) }
@@ -201,8 +201,8 @@ final class S7FJourneyTests: S7FBase {
         openCard("Aldous Finch", "s02-finch")
         readDown("s02-finch")
         // On to the end of the essay, as a reader who keeps going (the end of a page is new code: brief, the lone rule).
-        mark("s02-finch-to-end", 16, cap: 4)
-        for _ in 0..<12 { swipeUpScreen(true); usleep(600_000) }
+        mark("s02-finch-to-end", 26, cap: 4)
+        for _ in 0..<32 { swipeUpScreen(true); usleep(400_000) }
         sleep(2)
         shot("s02-finch-end")
         texts("s02-finch-end")
@@ -526,6 +526,15 @@ final class S7FJourneyTests: S7FBase {
             waitWhileLoading("s07-about")
             readerBack("s07-about-back", 5)
             shot("about-after-back")
+        }
+        // The Privacy policy a second time in the session (step 7, row 03: it once stayed white on the iPhone).
+        if !app.buttons["Privacy policy"].firstMatch.exists { openSettings("s07-settings-reopen-3") }
+        let pp2 = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Privacy policy'")).firstMatch
+        if pp2.waitForExistence(timeout: 3) {
+            mark("s07-privacy-open-2", 10); tapIt(pp2, "Privacy policy again", wait: 1); watch("s07-privacy-open-2", 9.7)
+            shot("privacy-open-2")
+            texts("privacy-open-2")
+            readerBack("s07-privacy-back-2", 4)
         }
         if !app.buttons["Send a message"].firstMatch.exists { openSettings("s07-settings-reopen-2") }
         if tapIt(app.buttons["Send a message"].firstMatch, "Send a message", wait: 3) {
