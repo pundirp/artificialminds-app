@@ -1,0 +1,102 @@
+S6W sweep 2a p430 7303  xs:sw430/430 pan0 off0 clip0 ov0 d:sw430/430 pan0 off0 clip0 ov0 xxxl:sw430/430 pan0 off0 clip0 ov0 
+S6W sweep 2a l874 2638  xs:sw750/750 pan0 off0 clip0 ov0 d:sw750/750 pan0 off0 clip0 ov0 xxxl:sw750/750 pan0 off0 clip0 ov0 
+S6W sweep 2a foldL 2645  xs:sw800/800 pan0 off0 clip0 ov0 d:sw800/800 pan0 off0 clip0 ov0 xxxl:sw800/800 pan0 off0 clip0 ov0 
+S6W sweep 2a i1366 3530  xs:sw1366/1366 pan0 off0 clip0 ov0 d:sw1366/1366 pan0 off0 clip0 ov0 xxxl:sw1366/1366 pan0 off0 clip0 ov0 
+S6W sweep 2a c1366 2572  xs:sw1046/1046 pan0 off0 clip0 ov0 d:sw1046/1046 pan0 off0 clip0 ov0 xxxl:sw1046/1046 pan0 off0 clip0 ov0 
+S6W sweep mirror-search p375 1846   d:sw375/375 pan0 off0 clip0 ov0 xxxl:sw375/375 pan0 off0 clip0 ov0 
+S6W sweep mirror-search l568 2605   d:sw568/568 pan0 off0 clip0 ov0 xxxl:sw568/568 pan0 off0 clip0 ov0 
+S6W sweep mirror-search l956 1816   d:sw832/832 pan0 off0 clip0 ov0 xxxl:sw832/832 pan0 off0 clip0 ov0 
+S6W sweep mirror-search i820 2978   d:sw820/820 pan0 off0 clip0 ov0 xxxl:sw820/820 pan0 off0 clip0 ov0 
+S6W sweep mirror-search c820 3041   d:sw574/574 pan0 off0 clip0 ov0 xxxl:sw574/574 pan0 off0 clip0 ov0 
+S6W sweep mirror-search m375 1817   d:sw375/375 pan0 off0 clip0 ov0 xxxl:sw375/375 pan0 off0 clip0 ov0 
+S6W sweep human-or-machine p393 1931   d:sw393/393 pan0 off0 clip0 ov7 xxxl:sw393/393 pan0 off0 clip0 ov9 
+S6W sweep human-or-machine l844 1912   d:sw750/750 pan0 off0 clip0 ov5 xxxl:sw750/750 pan0 off0 clip0 ov8 
+S6W sweep human-or-machine duoCL 1950   d:sw620/620 pan0 off0 clip0 ov6 xxxl:sw620/620 pan0 off0 clip0 ov9 
+S6W sweep human-or-machine i1133 1909   d:sw1133/1133 pan0 off0 clip0 ov5 xxxl:sw1133/1133 pan0 off0 clip0 ov11 
+S6W sweep human-or-machine c1133 1943   d:sw813/813 pan0 off0 clip0 ov2 xxxl:sw813/813 pan0 off0 clip0 ov8 
+S6W sweep human-or-machine m678 1922   d:sw678/678 pan0 off0 clip0 ov6 xxxl:sw678/678 pan0 off0 clip0 ov8 
+S6W sweep grammar-trap p430 2962   d:sw430/430 pan0 off0 clip0 ov0 xxxl:sw430/430 pan0 off0 clip0 ov0 
+S6W sweep grammar-trap l874 1825   d:sw750/750 pan0 off0 clip0 ov0 xxxl:sw750/750 pan0 off0 clip0 ov0 
+S6W sweep grammar-trap foldL 1837   d:sw800/800 pan0 off0 clip0 ov0 xxxl:sw800/800 pan0 off0 clip0 ov0 
+S6W sweep grammar-trap i1366 2651   d:sw1366/1366 pan0 off0 clip0 ov0 xxxl:sw1366/1366 pan0 off0 clip0 ov0 
+S6W sweep grammar-trap c1366 1852   d:sw1046/1046 pan0 off0 clip0 ov0 xxxl:sw1046/1046 pan0 off0 clip0 ov0 
+S6W sweep stitched-movie p375 1979   d:sw375/375 pan0 off0 clip38 ov0 xxxl:sw375/375 pan0 off0 clip38 ov0 
+S6W sweep stitched-movie l568 2845   d:sw568/568 pan0 off0 clip38 ov0 xxxl:sw568/568 pan0 off0 clip38 ov0 
+S6W sweep stitched-movie l956 1979   d:sw832/832 pan0 off0 clip38 ov0 xxxl:sw832/832 pan0 off0 clip38 ov0 
+S6W sweep stitched-movie i820 3223   d:sw820/820 pan0 off0 clip38 ov0 xxxl:sw820/820 pan0 off0 clip38 ov0 
+S6W sweep stitched-movie c820 3212   d:sw574/574 pan0 off0 clip38 ov0 xxxl:sw574/574 pan0 off0 clip38 ov0 
+S6W sweep stitched-movie m375 1961   d:sw375/375 pan0 off0 clip38 ov0 xxxl:sw375/375 pan0 off0 clip38 ov0 
+S6W sweep where-the-light-begins p393 1852   d:sw393/393 pan0 off0 clip0 ov0 xxxl:sw393/393 pan0 off0 clip0 ov0 
+S6W sweep where-the-light-begins l844 1863   d:sw750/750 pan0 off0 clip0 ov0 xxxl:sw750/750 pan0 off0 clip0 ov0 
+S6W sweep where-the-light-begins duoCL 1836   d:sw620/620 pan0 off0 clip0 ov0 xxxl:sw620/620 pan0 off0 clip0 ov0 
+S6W sweep where-the-light-begins i1133 1882   d:sw1133/1133 pan0 off0 clip0 ov0 xxxl:sw1133/1133 pan0 off0 clip0 ov0 
+S6W sweep where-the-light-begins c1133 1865   d:sw813/813 pan0 off0 clip0 ov0 xxxl:sw813/813 pan0 off0 clip0 ov0 
+S6W sweep where-the-light-begins m678 1881   d:sw678/678 pan0 off0 clip0 ov0 xxxl:sw678/678 pan0 off0 clip0 ov0 
+S6W sweep 2b p430 4597  xs:sw430/430 pan0 off0 clip2 ov130 d:sw430/430 pan0 off0 clip2 ov117 xxxl:sw430/430 pan0 off0 clip2 ov133 
+S6W sweep 2b l874 3073  xs:sw750/750 pan0 off0 clip2 ov115 d:sw750/750 pan0 off0 clip2 ov118 xxxl:sw750/750 pan0 off0 clip2 ov121 
+S6W sweep 2b foldL 3095  xs:sw800/800 pan0 off0 clip2 ov123 d:sw800/800 pan0 off0 clip2 ov122 xxxl:sw800/800 pan0 off0 clip2 ov127 
+S6W sweep 2b i1366 3981  xs:sw1366/1366 pan0 off0 clip0 ov104 d:sw1366/1366 pan0 off0 clip0 ov98 xxxl:sw1366/1366 pan0 off0 clip0 ov106 
+S6W sweep 2b c1366 3026  xs:sw1046/1046 pan0 off0 clip0 ov104 d:sw1046/1046 pan0 off0 clip0 ov98 xxxl:sw1046/1046 pan0 off0 clip0 ov105 
+S6W sweep 3 p375 3013  xs:sw375/375 pan0 off0 clip0 ov0 d:sw375/375 pan0 off0 clip0 ov0 xxxl:sw375/375 pan0 off0 clip0 ov0 
+S6W sweep 3 l568 4102  xs:sw568/568 pan0 off0 clip0 ov0 d:sw568/568 pan0 off1 clip0 ov0 xxxl:sw568/568 pan0 off1 clip0 ov0 
+S6W sweep 3 l956 2929  xs:sw832/832 pan0 off0 clip0 ov0 d:sw832/832 pan0 off0 clip0 ov0 xxxl:sw832/832 pan0 off0 clip0 ov0 
+S6W sweep 3 i820 4765  xs:sw820/820 pan0 off0 clip0 ov0 d:sw820/820 pan0 off0 clip0 ov0 xxxl:sw820/820 pan0 off0 clip0 ov0 
+S6W sweep 3 c820 5080  xs:sw574/574 pan0 off0 clip0 ov0 d:sw574/574 pan0 off1 clip0 ov0 xxxl:sw574/574 pan0 off1 clip0 ov0 
+S6W sweep 3 m375 3005  xs:sw375/375 pan0 off0 clip0 ov0 d:sw375/375 pan0 off0 clip0 ov0 xxxl:sw375/375 pan0 off0 clip0 ov0 
+S6W sweep 4 p393 2739  xs:sw393/393 pan0 off0 clip24 ov13 d:sw393/393 pan0 off0 clip25 ov18 xxxl:sw393/393 pan0 off0 clip25 ov22 
+S6W sweep 4 l844 2783  xs:sw750/750 pan0 off0 clip24 ov11 d:sw750/750 pan0 off0 clip25 ov11 xxxl:sw750/750 pan0 off0 clip25 ov14 
+S6W sweep 4 duoCL 2822  xs:sw620/620 pan0 off0 clip24 ov11 d:sw620/620 pan0 off0 clip25 ov12 xxxl:sw620/620 pan0 off0 clip25 ov22 
+S6W sweep 4 i1133 2760  xs:sw1133/1133 pan0 off0 clip24 ov13 d:sw1133/1133 pan0 off0 clip25 ov13 xxxl:sw1133/1133 pan0 off0 clip25 ov13 
+S6W sweep 4 c1133 2762  xs:sw813/813 pan0 off0 clip24 ov11 d:sw813/813 pan0 off0 clip25 ov11 xxxl:sw813/813 pan0 off0 clip25 ov14 
+S6W sweep 4 m678 2760  xs:sw678/678 pan0 off0 clip24 ov11 d:sw678/678 pan0 off0 clip25 ov11 xxxl:sw678/678 pan0 off0 clip25 ov16 
+S6W sweep 5 p430 4667  xs:sw430/430 pan0 off0 clip0 ov0 d:sw430/430 pan0 off0 clip0 ov0 xxxl:sw430/430 pan0 off0 clip0 ov0 
+S6W sweep 5 l874 2960  xs:sw750/750 pan0 off0 clip0 ov0 d:sw750/750 pan0 off0 clip0 ov0 xxxl:sw750/750 pan0 off0 clip0 ov0 
+S6W sweep 5 foldL 2938  xs:sw800/800 pan0 off0 clip0 ov0 d:sw800/800 pan0 off0 clip0 ov0 xxxl:sw800/800 pan0 off0 clip0 ov0 
+S6W sweep 5 i1366 4063  xs:sw1366/1366 pan0 off0 clip0 ov0 d:sw1366/1366 pan0 off0 clip0 ov0 xxxl:sw1366/1366 pan0 off0 clip0 ov0 
+S6W sweep 5 c1366 2948  xs:sw1046/1046 pan0 off0 clip0 ov0 d:sw1046/1046 pan0 off0 clip0 ov0 xxxl:sw1046/1046 pan0 off0 clip0 ov0 
+S6W sweep 6a p375 2548  xs:sw375/375 pan0 off33 clip3 ov3 d:sw375/375 pan0 off33 clip3 ov3 xxxl:sw375/375 pan0 off33 clip3 ov3 
+S6W sweep 6a l568 3416  xs:sw568/568 pan0 off14 clip1 ov2 d:sw568/568 pan0 off12 clip1 ov2 xxxl:sw568/568 pan0 off12 clip1 ov2 
+S6W sweep 6a l956 2547  xs:sw832/832 pan0 off0 clip0 ov2 d:sw832/832 pan0 off0 clip0 ov2 xxxl:sw832/832 pan0 off0 clip0 ov2 
+S6W sweep 6a i820 3949  xs:sw820/820 pan0 off0 clip0 ov2 d:sw820/820 pan0 off0 clip0 ov2 xxxl:sw820/820 pan0 off0 clip0 ov2 
+S6W sweep 6a c820 4306  xs:sw574/574 pan0 off14 clip1 ov2 d:sw574/574 pan0 off12 clip1 ov2 xxxl:sw574/574 pan0 off12 clip1 ov2 
+S6W sweep 6a m375 2520  xs:sw375/375 pan0 off33 clip3 ov3 d:sw375/375 pan0 off33 clip3 ov3 xxxl:sw375/375 pan0 off33 clip3 ov3 
+S6W sweep 6b p393 2820  xs:sw393/393 pan0 off288 clip2 ov3 d:sw393/393 pan0 off288 clip2 ov1 xxxl:sw393/393 pan0 off289 clip2 ov1 
+S6W sweep 6b l844 2759  xs:sw750/750 pan0 off62 clip0 ov1 d:sw750/750 pan0 off24 clip0 ov0 xxxl:sw750/750 pan0 off12 clip0 ov1 
+S6W sweep 6b duoCL 2810  xs:sw620/620 pan0 off101 clip0 ov1 d:sw620/620 pan0 off63 clip0 ov0 xxxl:sw620/620 pan0 off63 clip0 ov1 
+S6W sweep 6b i1133 2793  xs:sw1133/1133 pan0 off0 clip0 ov0 d:sw1133/1133 pan0 off0 clip0 ov0 xxxl:sw1133/1133 pan0 off0 clip0 ov1 
+S6W sweep 6b c1133 2791  xs:sw813/813 pan0 off0 clip0 ov0 d:sw813/813 pan0 off0 clip0 ov0 xxxl:sw813/813 pan0 off0 clip0 ov1 
+S6W sweep 6b m678 2791  xs:sw678/678 pan0 off93 clip0 ov1 d:sw678/678 pan0 off26 clip0 ov0 xxxl:sw678/678 pan0 off24 clip0 ov1 
+S6W sweep 7 p430 4348  xs:sw430/430 pan0 off0 clip34 ov2 d:sw430/430 pan0 off0 clip47 ov5 xxxl:sw430/430 pan0 off0 clip50 ov6 
+S6W sweep 7 l874 2930  xs:sw750/750 pan0 off0 clip50 ov5 d:sw750/750 pan0 off0 clip50 ov7 xxxl:sw750/750 pan0 off0 clip50 ov13 
+S6W sweep 7 foldL 2887  xs:sw800/800 pan0 off0 clip50 ov5 d:sw800/800 pan0 off0 clip50 ov8 xxxl:sw800/800 pan0 off0 clip50 ov14 
+S6W sweep 7 i1366 3904  xs:sw1366/1366 pan0 off0 clip50 ov7 d:sw1366/1366 pan0 off0 clip50 ov7 xxxl:sw1366/1366 pan0 off0 clip50 ov9 
+S6W sweep 7 c1366 2889  xs:sw1046/1046 pan0 off0 clip50 ov4 d:sw1046/1046 pan0 off0 clip50 ov4 xxxl:sw1046/1046 pan0 off0 clip50 ov9 
+S6W sweep 8 p375 3257  xs:sw375/375 pan0 off0 clip76 ov18 d:sw375/375 pan0 off0 clip76 ov17 xxxl:sw375/375 pan0 off0 clip76 ov7 
+S6W sweep 8 l568 4099  xs:sw568/568 pan0 off0 clip74 ov17 d:sw568/568 pan0 off0 clip74 ov17 xxxl:sw568/568 pan0 off0 clip74 ov17 
+S6W sweep 8 l956 3116  xs:sw832/832 pan0 off0 clip90 ov11 d:sw832/832 pan0 off0 clip90 ov11 xxxl:sw832/832 pan0 off0 clip90 ov11 
+S6W sweep 8 i820 5008  xs:sw820/820 pan0 off0 clip90 ov11 d:sw820/820 pan0 off0 clip90 ov11 xxxl:sw820/820 pan0 off0 clip90 ov11 
+S6W sweep 8 c820 5524  xs:sw574/574 pan0 off0 clip74 ov17 d:sw574/574 pan0 off0 clip74 ov17 xxxl:sw574/574 pan0 off0 clip74 ov17 
+S6W sweep 8 m375 3062  xs:sw375/375 pan0 off0 clip76 ov18 d:sw375/375 pan0 off0 clip76 ov17 xxxl:sw375/375 pan0 off0 clip76 ov7 
+S6W sweep 9 p393 2947  xs:sw393/393 pan0 off0 clip2 ov3 d:sw393/393 pan0 off0 clip2 ov4 xxxl:sw393/393 pan0 off0 clip2 ov4 
+S6W sweep 9 l844 2935  xs:sw750/750 pan0 off0 clip2 ov3 d:sw750/750 pan0 off0 clip2 ov3 xxxl:sw750/750 pan0 off0 clip2 ov3 
+S6W sweep 9 duoCL 2948  xs:sw620/620 pan0 off0 clip2 ov3 d:sw620/620 pan0 off0 clip2 ov3 xxxl:sw620/620 pan0 off0 clip3 ov4 
+S6W sweep 9 i1133 3264  xs:sw1133/1133 pan0 off0 clip0 ov2 d:sw1133/1133 pan0 off0 clip0 ov2 xxxl:sw1133/1133 pan0 off0 clip0 ov2 
+S6W sweep 9 c1133 2950  xs:sw813/813 pan0 off0 clip2 ov3 d:sw813/813 pan0 off0 clip2 ov3 xxxl:sw813/813 pan0 off0 clip2 ov3 
+S6W sweep 9 m678 3059  xs:sw678/678 pan0 off0 clip2 ov3 d:sw678/678 pan0 off0 clip2 ov3 xxxl:sw678/678 pan0 off0 clip2 ov3 
+S6W sweep 10 p430 4140  xs:sw430/430 pan0 off0 clip5 ov2 d:sw430/430 pan0 off0 clip4 ov2 xxxl:sw430/430 pan0 off0 clip4 ov2 
+S6W sweep 10 l874 2674  xs:sw750/750 pan0 off0 clip5 ov6 d:sw750/750 pan0 off0 clip4 ov6 xxxl:sw750/750 pan0 off0 clip4 ov8 
+S6W sweep 10 foldL 2681  xs:sw800/800 pan0 off0 clip45 ov8 d:sw800/800 pan0 off0 clip44 ov7 xxxl:sw800/800 pan0 off0 clip44 ov10 
+S6W sweep 10 i1366 3588  xs:sw1366/1366 pan0 off0 clip45 ov8 d:sw1366/1366 pan0 off0 clip44 ov7 xxxl:sw1366/1366 pan0 off0 clip45 ov10 
+S6W sweep 10 c1366 2805  xs:sw1046/1046 pan0 off0 clip45 ov8 d:sw1046/1046 pan0 off0 clip44 ov7 xxxl:sw1046/1046 pan0 off0 clip45 ov10 
+S6W sweep about p375 2660  xs:sw375/375 pan0 off0 clip0 ov0 d:sw375/375 pan0 off0 clip0 ov0 xxxl:sw375/375 pan0 off0 clip0 ov0 
+S6W sweep about l568 3464  xs:sw568/568 pan0 off0 clip0 ov0 d:sw568/568 pan0 off0 clip0 ov0 xxxl:sw568/568 pan0 off0 clip0 ov0 
+S6W sweep about l956 2521  xs:sw832/832 pan0 off0 clip0 ov0 d:sw832/832 pan0 off0 clip0 ov0 xxxl:sw832/832 pan0 off0 clip0 ov0 
+S6W sweep about i820 3809  xs:sw820/820 pan0 off0 clip0 ov0 d:sw820/820 pan0 off0 clip0 ov0 xxxl:sw820/820 pan0 off0 clip0 ov0 
+S6W sweep about c820 4123  xs:sw574/574 pan0 off0 clip0 ov0 d:sw574/574 pan0 off0 clip0 ov0 xxxl:sw574/574 pan0 off0 clip0 ov0 
+S6W sweep about m375 2452  xs:sw375/375 pan0 off0 clip0 ov0 d:sw375/375 pan0 off0 clip0 ov0 xxxl:sw375/375 pan0 off0 clip0 ov0 
+S6W sweep privacy p393 2371  xs:sw393/393 pan0 off0 clip0 ov0 d:sw393/393 pan0 off0 clip0 ov0 xxxl:sw393/393 pan0 off0 clip0 ov0 
+S6W sweep privacy l844 2373  xs:sw750/750 pan0 off0 clip0 ov0 d:sw750/750 pan0 off0 clip0 ov0 xxxl:sw750/750 pan0 off0 clip0 ov0 
+S6W sweep privacy duoCL 2363  xs:sw620/620 pan0 off0 clip0 ov0 d:sw620/620 pan0 off0 clip0 ov0 xxxl:sw620/620 pan0 off0 clip0 ov0 
+S6W sweep privacy i1133 2350  xs:sw1133/1133 pan0 off0 clip0 ov0 d:sw1133/1133 pan0 off0 clip0 ov0 xxxl:sw1133/1133 pan0 off0 clip0 ov0 
+S6W sweep privacy c1133 2361  xs:sw813/813 pan0 off0 clip0 ov0 d:sw813/813 pan0 off0 clip0 ov0 xxxl:sw813/813 pan0 off0 clip0 ov0 
+S6W sweep privacy m678 2353  xs:sw678/678 pan0 off0 clip0 ov0 d:sw678/678 pan0 off0 clip0 ov0 xxxl:sw678/678 pan0 off0 clip0 ov0 

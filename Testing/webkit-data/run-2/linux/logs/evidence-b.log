@@ -1,0 +1,20 @@
+S6W evidence N4-pangram_4_p320_xxxl y 21976  measure {"W":320,"box":[16,304],"off":6,"offList":[["DIV.slot",211,358],["DIV.jsonly btns",211,358],["BUTTON.pbtn run",211,358],["DIV.slot",211,358],["DIV.jsonly btns",211,358],["BUTTON.pbtn run",211,358]],"cutN":2,"cut":[["BUTTON.pbtn run","Run Pangram",211,358,"DIV.dcol am-wide",34,286],["BUTTON.pbtn run","Run Pangram",211,358,"DIV.dcol am-wide",34,286]]}
+S6W evidence N4-pangram_4_p320_xxxl__web y 21846  measure {"W":320,"box":[16,304],"off":20,"offList":[["DIV.pleft",34,358],["DIV.pcard clip",34,358],["SPAN.tlabel",54,339],["P.",54,339],["SPAN.shade a",54,336],["P.tfoot",34,358]],"cutN":0,"cut":[]}
+S6W evidence N4-ratefig0_4_p320_xxxl y 27731  measure {"W":320,"box":[16,304],"off":12,"offList":[["TABLE.quad",33,381],["TBODY.",33,381],["TR.",33,381],["TH.",261,381],["TR.",33,381],["TD.bad",261,381]],"cutN":5,"cut":[["TH.","not flagged",261,381,"FIGURE.frame am-wide",16,304],["DIV.n","10%",280,362,"FIGURE.frame am-wide",16,304],["DIV.l","missed: the fals",280,362,"FIGURE.frame am-wide",16,304],["DIV.n","99%",280,362,"FIGURE.frame am-wide",16,304],["DIV.l","cleared",280,362,"FIGURE.frame am-wide",16,304]]}
+S6W evidence N4-ratefig0_4_p320_xxxl__web y 27600  measure {"W":320,"box":[16,304],"off":12,"offList":[["TABLE.quad",33,381],["TBODY.",33,381],["TR.",33,381],["TH.",261,381],["TR.",33,381],["TD.bad",261,381]],"cutN":0,"cut":[]}
+S6W evidence S4-05_7_year_foldP_xxxl_m y 13437  measure [[["21",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2018",49,49,49,-22,""]],[["22",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2011",49,49,49,-22,""]],[["23",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2022",6,49,6,21,"am-wide"]],[["24",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2016",49,49,49,-22,""]],[["25",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2018",49,49,49,-22,""]],[["26",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2023",6,49,6,21,"am-wide"]]]
+S6W evidence S4-05_7_year_foldP_xxxl_m__web y 13389  measure [[["21",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2018",49,49,49,-22,""]],[["22",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2011",49,49,49,-22,""]],[["23",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2022",49,49,49,-22,""]],[["24",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2016",49,49,49,-22,""]],[["25",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2018",49,49,49,-22,""]],[["26",30,30,30,154,""],["nonfiction",104,104,104,39,""],["2023",49,49,49,-22,""]]]
+S6W evidence S4-05_7_year_p390_d_m y 12106  measure [[["21",22,22,22,321,""],["nonfiction",75,75,75,238,""],["2018",35,35,35,194,""]],[["22",22,22,22,321,""],["nonfiction",75,75,75,238,""],["2011",35,35,35,194,""]],[["23",22,22,22,321,""],["nonfiction",75,75,75,238,""],["2022",35,35,35,194,""]],[["24",22,22,22,321,""],["nonfiction",75,75,75,238,""],["2016",35,35,35,194,""]],[["25",22,22,22,321,""],["nonfiction",75,75,75,238,""],["2018",35,35,35,194,""]],[["26",22,22,22,321,""],["nonfiction",75,75,75,238,""],["2023",35,35,35,194,""]]]
+S6W evidence S4-04_6b_pm_m320_xxxl y 22144  measure {"W":320,"box":[16,304],"off":0,"offList":[],"cutN":0,"cut":[]}
+S6W evidence S4-04_6b_pm_m320_xxxl__web y 22158  measure {"W":320,"box":[16,304],"off":0,"offList":[],"cutN":0,"cut":[]}
+S6W evidence S4-06_3_spine_c744_d_m y 1449  measure {"W":504,"box":[16,488],"off":1,"offList":[["text.t-big q",89,508]],"cutN":0,"cut":[]}
+S6W evidence S4-06_3_spine_c744_d_m__web y 1414  measure {"W":504,"box":[16,488],"off":1,"offList":[["text.t-big q",89,508]],"cutN":0,"cut":[]}
+S6W evidence D2-03_9_cards_p320_xxxl__web y 1667  
+S6W evidence D2-13_3_end_p390_d__web y 9999999  
+S6W evidence S4-01_light_top_p390_d y 0  
+S6W evidence S4-01_light_top_p390_d__web y 0  
+S6W evidence S4-01_mirror_top_p390_d y 0  
+S6W evidence S4-01_mirror_top_p390_d__web y 0  
+S6W evidence 313_5_stages_p390_d y 13232  
+S6W evidence 313_5_checkable_p390_d y 17364  
+S6W evidence 313_3_fig9_p390_d y 16077  
