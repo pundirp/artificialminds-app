@@ -158,9 +158,12 @@ final class S7FJourneyTests: S7FBase {
         var which = "-"
         // Home is there when a band can be tapped (the iPad's first card is open and is no band; another band is).
         let anyBand = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND NOT (identifier BEGINSWITH 'band-title')"))
+        // The iPad's columns have no band identifiers: there the open card's pill counts.
+        let pill = app.buttons.matching(NSPredicate(format: "label == 'Read' OR label == 'Open the gallery'")).firstMatch
         while Date().timeIntervalSince(t0) < 40 {
             let b = anyBand.allElementsBoundByIndex.first(where: { $0.isHittable })
             if let b { homeAt = Date().timeIntervalSince(t0); which = b.identifier; break }
+            if pill.exists && pill.isHittable { homeAt = Date().timeIntervalSince(t0); which = "pill " + pill.label; break }
             usleep(250_000)
         }
         say("home first hittable band (\(which)) at \(String(format: "%.2f", homeAt)) s after the launch call (launch returned at \(String(format: "%.2f", launched)) s)")

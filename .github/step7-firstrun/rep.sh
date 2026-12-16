@@ -17,7 +17,7 @@ echo "S7R $DEV $REP booted $(date -u +%H:%M:%S) ($FIRST)"
 # The keyboard's one-time "Speed up your typing" sheet (a simulator's first run; ci.yml does the same).
 # Time-boxed: on a just-erased simulator these writes once hung for seven minutes (step 6, run 4).
 for dom in com.apple.Preferences com.apple.keyboard.preferences; do
-  perl -e 'alarm 25; exec @ARGV' xcrun simctl spawn "$ID" defaults write "$dom" DidShowContinuousPathIntroduction -bool true || echo "S7R defaults write $dom did not finish"
+  perl -e 'alarm 10; exec @ARGV' xcrun simctl spawn "$ID" defaults write "$dom" DidShowContinuousPathIntroduction -bool true || echo "S7R defaults write $dom did not finish"
 done
 echo "S7R $DEV $REP ready $(date -u +%H:%M:%S)"
 sleep 8
