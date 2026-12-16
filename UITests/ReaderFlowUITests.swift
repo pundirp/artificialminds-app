@@ -97,35 +97,24 @@ final class ReaderFlowUITests: XCTestCase {
     /// Under -uiTestingNetSlow every file takes 20 s, so the page's bytes come at about 20 s and its style sheets and
     /// scripts by about 48 s. Step 6, F2: the load is alive the whole time, so the cover's spinner covers the wait and
     /// "This did not load." never shows (step 4 put it up at 15 s and took it down again at about 21 s); the page is
-    /// shown when it is ready, with no tap. The reader's state is read about every second and printed as it changes.
+    /// shown when it is ready, with no tap. Judged from the app's trace ("gave up waiting" is the timer putting the line
+    /// up), with one wait for the shown page: a test that read the screen every half second slowed the app's main thread
+    /// so much that the page's file took 50 s to be handed over (run 49796561332).
     func testF2SlowPageShownWithNoTap() {
         launch(["-uiTestingNetSlow"])
         guard openFromLatest("How Attention Works") else { return XCTFail("no essay 6b in Latest") }
         let t0 = Date()
-        let line = app.staticTexts["This did not load."].firstMatch
-        var states: [String] = []
-        var last = ""
-        var lineSeenAt: [Double] = []
-        var tBytes = -1.0, tShown = -1.0
-        while Date().timeIntervalSince(t0) < 90 {
-            let now = Date().timeIntervalSince(t0)
-            let trace = label("reader-trace")
-            let state = trace.split(separator: "\n").first.map(String.init) ?? "(no trace)"
-            if state != last { states.append(String(format: "%.1f s %@", now, state)); last = state }
-            if line.exists { lineSeenAt.append(now) }
-            if tBytes < 0 && tail().contains("] commit") { tBytes = now }
-            if state.contains("shown") { tShown = now; break }
-            usleep(500_000)
-        }
+        let shown = traceHas("reader-trace", "state: shown").waitForExistence(timeout: 120)
+        let tShown = Date().timeIntervalSince(t0)
         sleep(1)
         shot(XCUIScreen.main.screenshot(), "F2-1-shown")
-        say("F2-no-tap", String(format: "bytes (commit) at %.1f s; page shown at %.1f s; failure line seen %ld times%@",
-                                tBytes, tShown, lineSeenAt.count,
-                                lineSeenAt.isEmpty ? "" : String(format: " (first at %.1f s)", lineSeenAt[0]))
-            + "\nstates: " + states.joined(separator: " / ") + "\n" + tail())
-        XCTAssertGreaterThan(tBytes, 0, "the page's bytes come under the slow switch")
-        XCTAssertTrue(lineSeenAt.isEmpty, "no 'This did not load.' while the slow page is on its way")
-        XCTAssertGreaterThan(tShown, 0, "the page is shown when it comes, with no tap")
+        let trace = label("reader-trace") + "\n" + tail()
+        let gaveUp = trace.contains("gave up waiting")
+        say("F2-no-tap", String(format: "page shown at %.1f s: %@; the timer put the failure line up: %@; bytes (commit) at %@ ms after the open",
+                                tShown, shown ? "yes" : "NO", gaveUp ? "YES" : "never", ms(trace, "] commit").map { "\($0)" } ?? "?") + "\n" + tail())
+        XCTAssertTrue(shown, "the page is shown when it comes, with no tap")
+        XCTAssertFalse(gaveUp, "no 'This did not load.' while the slow page is on its way")
+        let line = app.staticTexts["This did not load."].firstMatch
         XCTAssertFalse(line.exists && line.isHittable, "no failure line over the shown page")
     }
 

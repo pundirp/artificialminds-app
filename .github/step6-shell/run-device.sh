@@ -28,7 +28,7 @@ xcrun simctl bootstatus "$ID" -b >/dev/null
 xcrun simctl spawn "$ID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
 xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
 now() { perl -MTime::HiRes=time -e 'printf "%.3f", time'; }
-( xcrun simctl io "$ID" recordVideo --codec=h264 --force "$OUT/screen.mp4" 2>&1 | while IFS= read -r l; do echo "$(now) $l"; done > "$OUT/rec.log" ) &
+( xcrun simctl io "$ID" recordVideo --codec=hevc --force "$OUT/screen.mp4" 2>&1 | while IFS= read -r l; do echo "$(now) $l"; done > "$OUT/rec.log" ) &
 for i in $(seq 1 60); do grep -q -i "started" "$OUT/rec.log" 2>/dev/null && break; sleep 0.25; done
 START="$(grep -i -m1 "started" "$OUT/rec.log" | cut -d' ' -f1)"
 echo "S6SHELL video start $START"
