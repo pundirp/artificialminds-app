@@ -99,7 +99,7 @@ final class S6RNotesTests: S6RNav {
         // "or any picture": a picture of the grid.
         swipeUp(1)
         let gridPic = app.buttons.matching(NSPredicate(format: "label != '' AND NOT (label CONTAINS[c] 'Today')")).allElementsBoundByIndex
-            .first { $0.frame.minY > 200 && $0.frame.height > 60 && $0.isHittable }
+            .first { !["Home", "Latest", "Gallery", "Experiments", "Settings", "Search", "Open the gallery"].contains($0.label) && $0.frame.minY > 200 && $0.frame.maxY < app.windows.firstMatch.frame.maxY - 110 && $0.frame.height > 60 && $0.isHittable }
         if let g = gridPic { say("n2: grid picture '\(g.label)'"); g.tap(); pause(3); shot("n2-viewer-from-grid"); _ = tapIfThere(app.buttons["viewer-close"].firstMatch, "n2 close") }
         else { say("n2: no grid picture found") }
         _ = tab("Home")
