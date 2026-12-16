@@ -11,6 +11,13 @@ final class Step7ShellFixTests: S7SBase {
 
     static let owner = ["-uiTestingTrace", "-introDismissed", "YES"]
 
+    /// Filmed proofs, 30 to 40 minutes a device: they run only where a folder for the pictures is given
+    /// (TEST_RUNNER_S7_OUT, as the step 7 shell workflow did), never in ci.yml's run of every UI test.
+    override func setUpWithError() throws {
+        try XCTSkipUnless(!(ProcessInfo.processInfo.environment["S7_OUT"] ?? "").isEmpty,
+                          "filmed proofs: run with TEST_RUNNER_S7_OUT=<folder>")
+    }
+
     var device: String { UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone" }
 
     func log(_ text: String) {
