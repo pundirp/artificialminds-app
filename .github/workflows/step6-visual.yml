@@ -1,0 +1,75 @@
+# Step 6 tester "visual" (Part E, the eye): every screen of the app at the default text size on five devices.
+# Runs only on pushes to step6/test-visual. Nothing is signed; the only token used is the job's own GITHUB_TOKEN, to
+# push the scaled screenshots to the orphan branch step6/shots-visual. Each job builds once for its first simulator
+# and then runs the tests on its devices one after another, one simulator booted at a time, erased before each.
+name: step6-visual
+
+on:
+  push:
+    branches: ['step6/test-visual']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step6-visual
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Step 6 visual ${{ matrix.job }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - job: phones
+            devices: "iPhone SE (3rd generation)=se|iPhone Duo=duo"
+            tests: "S6VSmokeTests"
+            allow: "300"
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s6v
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        timeout-minutes: 5
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "S6V commit $(git rev-parse --short HEAD)"
+          xcrun simctl list devicetypes | grep -E "iPhone SE|iPhone 17 Pro|iPad mini|iPad Pro 13|Duo" | sed 's/^/S6V type /'
+          xcrun simctl list runtimes | sed 's/^/S6V runtime /'
+          xcrun simctl list devices available | grep -E "SE|17 Pro|iPad mini|iPad Pro 13|Duo" | sed 's/^/S6V have /'
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          mkdir -p "$RESULTS"
+          first="$(echo '${{ matrix.devices }}' | cut -d'|' -f1 | cut -d= -f1)"
+          id="$(python3 .github/step6-visual/pick.py "$first")"
+          echo "S6V build on $first $id"
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$id" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | head -40; exit 1; }
+          tail -2 "$RESULTS/build.log"
+
+      - name: Devices
+        timeout-minutes: 48
+        continue-on-error: true
+        run: |
+          IFS='|' read -ra DEVS <<< '${{ matrix.devices }}'
+          for d in "${DEVS[@]}"; do
+            bash .github/step6-visual/run-device.sh "${d%%=*}" "${d##*=}" "${{ matrix.tests }}" "${{ matrix.allow }}"
+          done
