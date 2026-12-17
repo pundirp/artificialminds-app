@@ -37,6 +37,12 @@ final class Step7eStartTests: S7SBase {
         return e.exists ? e.label : ""
     }
 
+    /// The start watch's own lines (the tail loses them to the page's file lines once a page has loaded).
+    func startTrace() -> String {
+        let e = app.staticTexts["reader-trace-start"].firstMatch
+        return e.exists ? e.label : ""
+    }
+
     /// The trace's time of its newest such line, in seconds after the reader opened ("[1234 ms] cover lifted"), or -1.
     func traceTime(_ tail: String, _ what: String) -> Double {
         for line in tail.split(separator: "\n").reversed() where line.contains(what) {
@@ -98,7 +104,7 @@ final class Step7eStartTests: S7SBase {
         guard let t0 = openFromSettings("Privacy policy", "s1-privacy") else { XCTFail("no Privacy policy"); return }
         let (what, s) = outcome(t0, limit: 40)
         sleep(1)
-        let tail = traceTail()
+        let tail = startTrace()
         let again = traceTime(tail, "asked again"), lifted = traceTime(tail, "cover lifted"), started = traceTime(tail, "load started")
         log("s1-privacy: \(what) at \(fmt(s)) s after the tap; app clock from the open: asked again \(fmt(again)) s, load started \(fmt(started)) s, cover lifted \(fmt(lifted)) s; second web view \(tail.contains("a second web view") ? "YES" : "no"); lines: \(startLines(tail))")
         shot("s1-privacy-end")
@@ -124,7 +130,7 @@ final class Step7eStartTests: S7SBase {
         guard let t0 = openFromSettings("About", "s2-about") else { XCTFail("no About"); return }
         let (what, s) = outcome(t0, limit: 45)
         sleep(1)
-        let tail = traceTail()
+        let tail = startTrace()
         let again = traceTime(tail, "asked again"), second = traceTime(tail, "a second web view"), lifted = traceTime(tail, "cover lifted")
         log("s2-about: \(what) at \(fmt(s)) s after the tap; app clock from the open: asked again \(fmt(again)) s, second web view \(fmt(second)) s, cover lifted \(fmt(lifted)) s; lines: \(startLines(tail))")
         shot("s2-about-end")
@@ -220,7 +226,7 @@ final class Step7eStartTests: S7SBase {
         if page("Privacy policy", "e1-offline-privacy") != "lifted" { bad.append("e1-offline-privacy") }
         guard let t0 = openFromSettings("About", "e1-offline-about") else { XCTFail("no About"); return }
         let (what, s) = outcome(t0, limit: 35)
-        let tail = traceTail()
+        let tail = startTrace() + "\n" + traceTail()
         let lifted = traceTime(tail, "cover lifted")
         log("e1-offline-about: \(what) at \(fmt(s)) s after the tap; open to cover lifted \(fmt(lifted)) s; ladder: asked again \(tail.contains("asked again") ? "yes" : "no"), second web view \(tail.contains("a second web view") ? "yes" : "no"); lines: \(startLines(tail))")
         shot("e1-offline-about-end")

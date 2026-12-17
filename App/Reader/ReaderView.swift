@@ -232,6 +232,10 @@ struct ReaderView: View {
                 Text(model.readerTrace.filter { $0.contains("key") }.suffix(8).joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace-keys")
+                // The start watch's lines alone (step 7e, AppModel.startTrace): a page's files push them out of the tail below.
+                Text(model.startTrace.joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01)
+                    .accessibilityIdentifier("reader-trace-start")
                 CountTraceLabel()
                 // The newest lines, for the tests that time the end of a load or a Share (step 4): the whole trace is
                 // cut at its start's 2,200 characters, so its newest lines were never read.
