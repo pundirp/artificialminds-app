@@ -54,20 +54,25 @@ jobs:
             family: iPhone
             names: "'iPhone SE (3rd generation)'"
             create: "iPhone SE (3rd generation)"
-            forced: >-
-              -only-testing:ArtificialMindsUITests/Step7eStartTests/testS1_FirstLoadSwallowed
-              -only-testing:ArtificialMindsUITests/Step7eStartTests/testS2_FirstViewSwallowed
-            flow: ""
-            reps: "2"
+            forced: ""
+            flow: >-
+              -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap
+              -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF3OfflineLineWhenTheSiteIsDown
+              -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF19EndLinks
+              -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA1_ForcedNoPaintNoStart
+            reps: "0"
           - device: ipad
             family: iPad
             names: "'iPad Pro 13-inch (M5)'"
             create: "iPad Pro 13-inch (M5)"
-            forced: >-
-              -only-testing:ArtificialMindsUITests/Step7eStartTests/testS1_FirstLoadSwallowed
-              -only-testing:ArtificialMindsUITests/Step7eStartTests/testS2_FirstViewSwallowed
-            flow: ""
-            reps: "2"
+            forced: ""
+            # ci.yml skips both F2 tests on the iPad.
+            flow: >-
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF3OfflineLineWhenTheSiteIsDown
+              -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF19EndLinks
+              -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA1_ForcedNoPaintNoStart
+            reps: "0"
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts
@@ -157,7 +162,7 @@ jobs:
 
       - name: Earlier tests (as ci.yml runs them, two tries)
         if: always() && matrix.flow != '' && steps.sim.outputs.id != ''
-        timeout-minutes: 22
+        timeout-minutes: 27
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
           TEST_RUNNER_S7_OUT: ${{ github.workspace }}/artifacts/s7out
@@ -166,7 +171,7 @@ jobs:
           pkill -f "xcodebuild test-without-building" || true
           sleep 3
           set +e
-          perl -e 'alarm shift; exec @ARGV' 1260 xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
+          perl -e 'alarm shift; exec @ARGV' 1560 xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" \
             -resultBundlePath "$RESULTS/flow.xcresult" ${{ matrix.flow }} 2>&1 \

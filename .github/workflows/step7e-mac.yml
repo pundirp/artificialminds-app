@@ -34,6 +34,7 @@ jobs:
             forced: >-
               -only-testing:ArtificialMindsUITests/Step7eStartTests/testS1_FirstLoadSwallowed
               -only-testing:ArtificialMindsUITests/Step7eStartTests/testS2_FirstViewSwallowed
+              -only-testing:ArtificialMindsUITests/Step7eStartTests/testS3_SilentSpares
               -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA3_ForcedNoLoad
             reps: "5"
             flow: ""
@@ -43,6 +44,7 @@ jobs:
             forced: >-
               -only-testing:ArtificialMindsUITests/Step7eStartTests/testS1_FirstLoadSwallowed
               -only-testing:ArtificialMindsUITests/Step7eStartTests/testS2_FirstViewSwallowed
+              -only-testing:ArtificialMindsUITests/Step7eStartTests/testS3_SilentSpares
               -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA3_ForcedNoLoad
             reps: "5"
             flow: ""

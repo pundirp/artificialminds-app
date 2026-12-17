@@ -1,1 +1,1 @@
-mac run 2 (Metal Toolchain installed by the owner)
+mac run 3: final code (closing view keeps a silent spare's place), S3

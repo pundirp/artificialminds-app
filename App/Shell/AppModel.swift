@@ -100,7 +100,7 @@ final class AppModel {
         TraceFile.write(line)   // the whole trace, with the clock, for a test's video (step 7)
         if readerTrace.count > 60 { readerTrace.removeFirst(readerTrace.count - 60) }
         // The start watch's lines kept apart (step 7e): a page's file lines push them out of the 60 above.
-        if ["load not started", "load started", "forced:", "cover lifted", "gave up"].contains(where: { line.contains($0) }) {
+        if ["load not started", "load started", "forced:", "cover lifted", "gave up", "no blank page", "has not answered"].contains(where: { line.contains($0) }) {
             startTrace.append(stamped)
             if startTrace.count > 12 { startTrace.removeFirst(startTrace.count - 12) }
         }

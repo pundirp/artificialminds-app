@@ -153,6 +153,8 @@ struct SiteWebView: UIViewRepresentable {
     @MainActor private final class SpareWatch: NSObject, WKNavigationDelegate {
         static let shared = SpareWatch()
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            // Test switches only (`-uiTestingForce SPARESILENT`): a spare's blank page never counts as loaded.
+            if TestSwitch.force("SPARESILENT") { return }
             SiteWebView.answered.add(webView)
             SiteWebView.silentSince.removeObject(forKey: webView)
         }
@@ -487,7 +489,16 @@ struct SiteWebView: UIViewRepresentable {
         if coordinator.stalled { answered.remove(web); return }
         // Back to the spares when there is room, with a blank page of the site, so its process stays warm.
         let bridge = coordinator.parent.bridge
-        guard web.configuration.urlSchemeHandler(forURLScheme: SiteURL.scheme) != nil, spare[bridge] == nil else { return }
+        guard web.configuration.urlSchemeHandler(forURLScheme: SiteURL.scheme) != nil else { return }
+        // A spare whose page process has not answered gives its place to this web view, whose process has just run a page
+        // (step 7e: run 50126848082, iPhone SE, the spare made 16 s earlier had not loaded its blank page, while the
+        // closing About view, alive, was let go; no new web view's process answered for the next 22 s).
+        if let held = spare[bridge], held !== web, coordinator.everStarted, !answered.contains(held) {
+            coordinator.parent.model.trace("spare \(bridge ? "essay" : "experiment") view has not answered: the closing view takes its place")
+            spare[bridge] = nil
+            held.removeFromSuperview()
+        }
+        guard spare[bridge] == nil else { return }
         web.configuration.userContentController.removeAllUserScripts()
         // Its page process has answered if this page's load started.
         if coordinator.everStarted { answered.add(web); silentSince.removeObject(forKey: web) } else { answered.remove(web) }

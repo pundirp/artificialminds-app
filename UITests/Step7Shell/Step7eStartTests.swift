@@ -147,6 +147,40 @@ final class Step7eStartTests: S7SBase {
         backToHome("s2-privacy-back")
     }
 
+    /// The spares' page processes seem never to answer (`-uiTestingForce SPARESILENT`): a spare left silent 8 s is not given
+    /// to a page (a new web view is made), and on Back the closing view, whose process has run a page, takes the silent
+    /// spare's place, so the next page opens in it. Limits: both pages drawn within 6 s of the open, no ladder step.
+    func testS3_SilentSpares() {
+        executionTimeAllowance = 300
+        launch(["-uiTestingForce", "SPARESILENT"])
+        sleep(8)
+        guard let t0 = openFromSettings("Privacy policy", "s3-privacy") else { XCTFail("no Privacy policy"); return }
+        let (w0, s0) = outcome(t0, limit: 40)
+        sleep(1)
+        let tail0 = startTrace()
+        let lift0 = traceTime(tail0, "cover lifted")
+        log("s3-privacy: \(w0) at \(fmt(s0)) s after the tap; cover lifted \(fmt(lift0)) s after the open; lines: \(tail0.split(separator: "\n").suffix(6).joined(separator: " / "))")
+        XCTAssertEqual(w0, "lifted")
+        XCTAssertTrue(tail0.contains("no blank page"), "the silent spare was not used")
+        XCTAssertTrue(lift0 > 0 && lift0 < 6, "drawn within 6 s: \(lift0)")
+        backToHome("s3-privacy-back")
+        guard let t1 = openFromSettings("About", "s3-about") else { XCTFail("no About"); return }
+        let (w1, s1) = outcome(t1, limit: 40)
+        sleep(1)
+        let tail1 = startTrace()
+        let lift1 = traceTime(tail1, "cover lifted")
+        let swapped = tail1.contains("the closing view takes its place")
+        let ladder = tail1.split(separator: "\n").suffix(3).contains { $0.contains("load not started") }
+        log("s3-about: \(w1) at \(fmt(s1)) s after the tap; cover lifted \(fmt(lift1)) s after the open; closing view kept \(swapped ? "yes" : "NO"); ladder \(ladder ? "YES" : "no"); lines: \(tail1.split(separator: "\n").suffix(6).joined(separator: " / "))")
+        shot("s3-about-end")
+        XCTAssertEqual(w1, "lifted")
+        XCTAssertTrue(swapped, "the closing view took the silent spare's place")
+        XCTAssertFalse(ladder)
+        XCTAssertTrue(lift1 > 0 && lift1 < 6, "drawn within 6 s: \(lift1)")
+        log("RESULT S3 \(w0) then \(w1), lifted at \(fmt(lift0)) and \(fmt(lift1)) s")
+        backToHome("s3-about-back")
+    }
+
     // MARK: The tester's sequence for 03e
 
     func card(_ title: String) -> XCUIElement {
