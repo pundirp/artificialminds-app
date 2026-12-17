@@ -42,11 +42,18 @@ enum TestSwitch {
     static let a28CapContinue = has("-uiTestingA28CapContinue")
     /// `-uiTestingOld F1,F21`: those step 4 fixes run as before them, so one run compares before and after.
     static func old(_ fix: String) -> Bool { oldFixes.contains(fix) }
-    private static let oldFixes: Set<String> = {
+    private static let oldFixes: Set<String> = list("-uiTestingOld")
+    /// `-uiTestingForce NOPAINT,NOSTART,NOLOAD`: the reader's bad cases on demand (step 7b, S7-firstrun-03). NOPAINT: the
+    /// page never says it is drawn. NOSTART: a web view made to load a page again (the step 7 defence,
+    /// `-uiTestingOld RELOAD`) never starts its load. NOLOAD: the first page the reader opens in this launch is never
+    /// asked for.
+    static func force(_ name: String) -> Bool { forced.contains(name) }
+    private static let forced: Set<String> = list("-uiTestingForce")
+    private static func list(_ name: String) -> Set<String> {
         let a = ProcessInfo.processInfo.arguments
-        guard let i = a.firstIndex(of: "-uiTestingOld"), i + 1 < a.count else { return [] }
+        guard let i = a.firstIndex(of: name), i + 1 < a.count else { return [] }
         return Set(a[i + 1].split(separator: ",").map(String.init))
-    }()
+    }
 #else
     static let uiTesting = false
     static let offline = false
@@ -66,5 +73,6 @@ enum TestSwitch {
     static let cutAt: Double? = nil
     static let cutFor: Double = 0
     static func old(_ fix: String) -> Bool { false }
+    static func force(_ name: String) -> Bool { false }
 #endif
 }
