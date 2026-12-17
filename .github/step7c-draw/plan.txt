@@ -4,5 +4,5 @@
 # Run 3: the final code (diagnostics behind -uiTestingDrawTrace, no remedies), after only.
 pc iphone17pro ic1 privacy,about,finch,privacy,about,finch 25
 pc iphone17pro ic2 finch,privacy,about,finch,privacy,about 25
-dc ipadpro13 dc1 privacy,about,finch,privacy,about,finch 25
 dc ipadpro13 dc2 F19 0
+dc ipadpro13 dc1 privacy,about,finch,privacy,about,finch 25
