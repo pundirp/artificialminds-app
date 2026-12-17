@@ -127,6 +127,89 @@ final class ReaderFlowTests: XCTestCase {
         XCTAssertEqual(m.state, .shown)
     }
 
+    // MARK: Step 7d: a page that loaded and has not drawn
+
+    /// CI run 50047354694 (the Duo, -uiTestingNetSlow), by the app's clock: the page's files served at 21.5 s and 42.5 s,
+    /// the page loaded at 43.5 s before its pictures, the cover kept at 47.7 s (not drawn), the pictures came at 63.5 s
+    /// and the page drew at 64.8 s. Step 7c put the line up at 47.8 s (30 s from the open, already past); the rule is
+    /// 30 s from the load and never sooner than 45 s after the last file, so no line at any moment of that wait.
+    func testSlowPageLoadedLateIsNeverFailedWhileItsFilesCome() {
+        var m = ReaderStateMachine(openedAt: t)
+        m.tick(now: t.addingTimeInterval(3))
+        m.arrived(now: t.addingTimeInterval(21.5))
+        m.arrived(now: t.addingTimeInterval(42.5))
+        m.loaded(now: t.addingTimeInterval(43.5))
+        for tenth in 476...634 {
+            XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(Double(tenth) / 10)), "no line at \(tenth / 10) s")
+        }
+        m.arrived(now: t.addingTimeInterval(63.5))
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(64.75)))
+        XCTAssertEqual(m.state, .slow)
+        m.pageReady()
+        XCTAssertEqual(m.state, .shown)
+    }
+
+    /// The same page if it never drew: the line comes 45 s after its last file (63.5 + 45), not a moment before.
+    func testLoadedPageThatNeverDrawsEndsOnTheLine() {
+        var m = ReaderStateMachine(openedAt: t)
+        m.arrived(now: t.addingTimeInterval(42.5))
+        m.loaded(now: t.addingTimeInterval(43.5))
+        m.arrived(now: t.addingTimeInterval(63.5))
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(108.25)))
+        XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(63.5 + ReaderStateMachine.giveUpAfterArrival)))
+        XCTAssertEqual(m.state, .failed(.didNotLoad))
+        XCTAssertTrue(m.timedOut)
+        // A late drawing still shows the page.
+        m.pageReady()
+        XCTAssertEqual(m.state, .shown)
+    }
+
+    /// A quick page that loads and does not draw: never sooner than 30 s after the load, even with nothing come (a load
+    /// with no sign of life), and by the 45 s after its last file when that is later.
+    func testLoadedUndrawnWaitsAtLeast30SecondsFromTheLoad() {
+        XCTAssertEqual(ReaderStateMachine.giveUpUndrawnAfterLoad, 30)
+        var quiet = ReaderStateMachine(openedAt: t)
+        quiet.loaded(now: t.addingTimeInterval(5))
+        XCTAssertFalse(quiet.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(30)), "30 s from the open is not enough")
+        XCTAssertFalse(quiet.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(34.75)))
+        XCTAssertTrue(quiet.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(35)))
+
+        var quick = ReaderStateMachine(openedAt: t)
+        quick.arrived(now: t.addingTimeInterval(1.0))
+        quick.loaded(now: t.addingTimeInterval(1.25))
+        quick.loaded(now: t.addingTimeInterval(2.0))   // the load is handled twice; the first counts
+        XCTAssertEqual(quick.loadedAt, t.addingTimeInterval(1.25))
+        XCTAssertFalse(quick.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(45.75)))
+        XCTAssertTrue(quick.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(46)))
+    }
+
+    /// The timer's line on a loaded page goes when a file comes after it, and comes back 45 s after that file if the
+    /// page still has not drawn; a page that never draws and gets no more files keeps the line (never a cover for good).
+    func testLoadedUndrawnLineGoesWithAFileAndComesBack() {
+        var m = ReaderStateMachine(openedAt: t)
+        m.arrived(now: t.addingTimeInterval(1))
+        m.loaded(now: t.addingTimeInterval(2))
+        XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(46)))
+        m.arrived(now: t.addingTimeInterval(50))
+        XCTAssertEqual(m.state, .slow)
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(94.75)))
+        XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(95)))
+        XCTAssertEqual(m.state, .failed(.didNotLoad))
+    }
+
+    /// Try again forgets the load: the new attempt's wait starts from nothing.
+    func testTryAgainForgetsTheLoad() {
+        var m = ReaderStateMachine(openedAt: t)
+        m.arrived(now: t.addingTimeInterval(1))
+        m.loaded(now: t.addingTimeInterval(2))
+        m.giveUpIfDue(.didNotLoad, now: t.addingTimeInterval(50))
+        let again = t.addingTimeInterval(60)
+        m.retry(now: again)
+        XCTAssertNil(m.loadedAt)
+        XCTAssertFalse(m.giveUpIfDue(.didNotLoad, now: again.addingTimeInterval(29.75)))
+        XCTAssertTrue(m.giveUpIfDue(.didNotLoad, now: again.addingTimeInterval(30)))
+    }
+
     /// A clock that reads NaN or jumps back never fails a wait.
     func testOddClocks() {
         var m = ReaderStateMachine(openedAt: t)

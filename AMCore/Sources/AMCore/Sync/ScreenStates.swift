@@ -63,6 +63,9 @@ public enum ReaderFailure: Sendable, Equatable {
 /// Step 6, F2: the timer used to give up at 15 s with nothing come, while a slow page was still on its way; its bytes
 /// then took the line down again by themselves, a failure that took itself back. A failure line the timer put up still
 /// goes when bytes come after it, so a page that arrives is shown (R2-C-02).
+/// Step 7d: a page that has loaded and not yet drawn (the reader keeps its cover, step 7c) waits by the same rule, and
+/// also at least `giveUpUndrawnAfterLoad` from the load. So a slow page still receiving its pictures after the load is
+/// never told it did not load, and a loaded page that never draws still ends on "This did not load." with Try again.
 public struct ReaderStateMachine: Sendable, Equatable {
     /// Seconds after the page's first bytes before a page still not shown counts as failed. Each file the page asks for
     /// fails by itself within FetchPolicy's two tries of 7 s to the first byte, so a living load is shown well before.
@@ -70,11 +73,16 @@ public struct ReaderStateMachine: Sendable, Equatable {
     /// Seconds after the open with nothing of the page come before the timer counts the wait as failed: twice the time
     /// in which a load that fails reports its own error (step 6, F2; was FetchPolicy.giveUpAfter, 15 s).
     public static let giveUpWithNothingAfter: TimeInterval = 2 * FetchPolicy.giveUpAfter
+    /// Seconds after the load that a loaded page not yet drawn waits before the timer may count it as failed (step 7d;
+    /// step 7c counted the reader's 30 s from the open, which a page that loads after 30 s had already used up).
+    public static let giveUpUndrawnAfterLoad: TimeInterval = giveUpWithNothingAfter
 
     public private(set) var state: ReaderState = .cover
     public private(set) var openedAt: Date
     /// When the page last showed a sign of life (a file served, WebKit's commit), or nil.
     public private(set) var arrivedAt: Date?
+    /// When the page loaded (its text is there), or nil. The cover may still wait for it to be drawn.
+    public private(set) var loadedAt: Date?
     /// The failure on screen was put up by the timer while the load was still running, not by an error.
     public private(set) var timedOut = false
 
@@ -100,20 +108,25 @@ public struct ReaderStateMachine: Sendable, Equatable {
         if timedOut, case .failed = state { state = .slow }
         timedOut = false
     }
+    /// The page loaded (the first time counts): from now the cover waits only for the page to be drawn.
+    public mutating func loaded(now: Date) {
+        if loadedAt == nil { loadedAt = now }
+    }
     /// The timer's check: fails the wait, and returns true, when it has gone on too long (see the type's note).
     @discardableResult
     public mutating func giveUpIfDue(_ f: ReaderFailure, now: Date) -> Bool {
         guard state == .cover || state == .slow else { return false }
-        let due: Bool
+        var due: Bool
         if let arrivedAt { due = now.timeIntervalSince(arrivedAt) >= Self.giveUpAfterArrival }
         else { due = now.timeIntervalSince(openedAt) >= Self.giveUpWithNothingAfter }
+        if let loadedAt { due = due && now.timeIntervalSince(loadedAt) >= Self.giveUpUndrawnAfterLoad }
         guard due else { return false }
         state = .failed(f)
         timedOut = true
         return true
     }
     public mutating func withdrawn(title: String?) { state = .withdrawn(title: title); timedOut = false }
-    public mutating func retry(now: Date) { state = .cover; openedAt = now; arrivedAt = nil; timedOut = false }
+    public mutating func retry(now: Date) { state = .cover; openedAt = now; arrivedAt = nil; loadedAt = nil; timedOut = false }
 }
 
 /// Whether something can open now, and how a list draws it (mock: 42% opacity when set back).
