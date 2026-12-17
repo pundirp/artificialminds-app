@@ -11,7 +11,7 @@ ARGS="$*"
 OUT="$RESULTS/$DEV/$REP"; mkdir -p "$OUT/shots" "$OUT/frames"
 echo "S7R $DEV $REP begin $(date -u +%H:%M:%S) mode=$MODE filter=$FILTER k=$K args='$ARGS'"
 if [ "$MODE" = erase ]; then
-  xcrun simctl shutdown all > /dev/null 2>&1 || true
+  xcrun simctl shutdown "$ID" > /dev/null 2>&1 || true
   xcrun simctl erase "$ID" && echo "S7R $DEV $REP erased" || echo "S7R $DEV $REP erase failed"
 fi
 xcrun simctl boot "$ID" 2> /dev/null || true
@@ -33,6 +33,8 @@ echo "S7R $DEV $REP video start $START at $(date -u +%H:%M:%S)"
 T0=$(date +%s)
 room=$((DEADLINE - T0 - 240))
 [ "$room" -lt "$LIMIT" ] && { LIMIT=$room; echo "S7R $DEV $REP watchdog set to $LIMIT s by the job's deadline"; }
+# The icon test: the Home Screen in the appearance named by the launch-argument field (light or dark).
+case "$FILTER" in *test_b05_Icon*) xcrun simctl ui "$ID" appearance "${ARGS:-light}" && echo "S7R $DEV $REP appearance ${ARGS:-light}" ;; esac
 ONLY=()
 IFS='+' read -ra PARTS <<< "$FILTER"
 for p in "${PARTS[@]}"; do ONLY+=("-only-testing:ArtificialMindsUITests/$p"); done
@@ -59,8 +61,8 @@ C="$(xcrun simctl get_app_container "$ID" org.artificial-minds.app data 2> /dev/
 if [ -n "$C" ] && [ -f "$C/Library/Caches/am-trace.txt" ]; then
   cp "$C/Library/Caches/am-trace.txt" "$OUT/am-trace.txt"
   echo "S7R $DEV $REP trace lines $(wc -l < "$OUT/am-trace.txt" | tr -d ' ')"
-  grep -E "not drawn|backstop|did not load|gave up|STALL main thread [0-9]{5,}" "$OUT/am-trace.txt" | sed "s/^/S7T $DEV $REP /" | cut -c1-300 || true
-  echo "S7R $DEV $REP trace counts: cover-stays $(grep -c "the cover stays" "$OUT/am-trace.txt") gave-up $(grep -c "gave up" "$OUT/am-trace.txt") new-web-view $(grep -c 'not drawn 4 s after the load' "$OUT/am-trace.txt") backstop $(grep -c 'cover lifted by the backstop' "$OUT/am-trace.txt") painted $(grep -c 'painted' "$OUT/am-trace.txt") cover-lifted $(grep -c 'cover lifted' "$OUT/am-trace.txt")"
+  grep -E "not drawn|backstop|did not load|gave up|load not started|no blank page|has not answered|STALL main thread [0-9]{5,}" "$OUT/am-trace.txt" | sed "s/^/S7T $DEV $REP /" | cut -c1-300 || true
+  echo "S7R $DEV $REP trace counts: asked-again $(grep -c "load not started.*asked again" "$OUT/am-trace.txt") second-view $(grep -c "load not started.*a second web view" "$OUT/am-trace.txt") limit $(grep -c "load not started.*the limit ends" "$OUT/am-trace.txt") no-blank-page $(grep -c "no blank page" "$OUT/am-trace.txt") closing-takes-place $(grep -c "the closing view takes its place" "$OUT/am-trace.txt") cover-stays $(grep -c "the cover stays" "$OUT/am-trace.txt") gave-up $(grep -c "gave up" "$OUT/am-trace.txt") new-web-view $(grep -c 'not drawn 4 s after the load' "$OUT/am-trace.txt") backstop $(grep -c 'cover lifted by the backstop' "$OUT/am-trace.txt") painted $(grep -c 'painted' "$OUT/am-trace.txt") cover-lifted $(grep -c 'cover lifted' "$OUT/am-trace.txt")"
   # A copy that does not grow with the next repetition of this simulator.
   : > "$C/Library/Caches/am-trace.txt" 2> /dev/null || true
 else
@@ -74,7 +76,6 @@ else
   echo "S7R $DEV $REP no frames cut (video, tool or marks missing)"
 fi
 ls "$OUT/frames" | wc -l | sed "s/^/S7R $DEV $REP frames saved /"
-ls -t ~/Library/Logs/DiagnosticReports 2> /dev/null | grep -i "ArtificialMinds" | head -5 | sed "s/^/S7R crash report /" || true
 rm -f "$OUT/screen.mp4"
 rm -rf "$OUT/tests.xcresult"
 exit 0

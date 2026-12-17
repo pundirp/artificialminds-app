@@ -17,6 +17,8 @@ for R in "$RESULTS/$DEV"/*/; do
   grep -E "S7B\||S7SHELL\||S7F t=|Test Case .*(passed|failed)|error: " "$R/test.log" > "$D/test-lines.txt" 2> /dev/null || true
   cp "$R/am-trace.txt" "$D/am-trace.txt" 2> /dev/null || true
   cp "$R/cut.log" "$D/cut.log" 2> /dev/null || true
+  # Public artifact: no path of the machine in any text file.
+  for f in "$D"/*.txt "$D"/*.log; do [ -f "$f" ] && sed -i '' -e "s#${GITHUB_WORKSPACE:-/nonexistent}#WS#g" -e "s#${HOME:-/nonexistent}#HOME#g" "$f"; done
 done
 du -sh "$OUT" | sed 's/^/S7GATHER size /'
 echo "S7GATHER shots $n, frames $(find "$OUT" -path '*frames*' -name '*.jpg' | wc -l | tr -d ' ')"
