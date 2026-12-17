@@ -1,21 +1,15 @@
 # One line per repetition: device tag, repetition name, mode (fresh, erase, keep), test filter (class or class/method,
 # several joined by +), answer to the Photos question, rounds per phase (S7B), seconds it needs, frame cap, cap per window,
 # then launch arguments for S7B (empty: the code as shipped). The first line of a device must be fresh.
-# Run 1: rows 02 and 03 on main 13dae9e. Most important first.
-iphone17pro i-b03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 3 600 90 6
-iphone17pro i-b02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
-iphone17pro i-b02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
-iphone17pro i-b03-2 erase S7BRecountTests/test_b03_PagesFirst allow 3 600 90 6
-iphone17pro i-b02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
-iphone17pro i-b02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
-iphone17pro i-b02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 720 90 6
-iphone17pro i-paint-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 360 40 10 -uiTestingOld PAINT
-iphone17pro i-paint-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 360 40 10 -uiTestingOld PAINT
-ipadpro13 d-b03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 2 500 90 6
-ipadpro13 d-b02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
-ipadpro13 d-b02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
-ipadpro13 d-b02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
-ipadpro13 d-b02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
-ipadpro13 d-b02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 6
+# Run 2: rows 01, 04, 05, 07, 08 before and after (the fixer's tests, twice), then Part A once, on main 13dae9e.
+iphone17pro i-fix-1 fresh Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test2_S704PlaceOverQuitsOld+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test4_S701SearchBackOld+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test6_S702ExperimentOld+Step7ShellFixTests/test7_S706Settings allow 0 1500 260 12
+iphone17pro i-journey erase S7FJourneyTests allow 0 1900 260 4
+iphone17pro i-b03-3 erase S7BRecountTests/test_b03_PagesFirst allow 3 600 60 6
+iphone17pro i-b03-4 erase S7BRecountTests/test_b03_PagesFirst allow 3 600 60 6
+iphone17pro i-fix-2 keep Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test2_S704PlaceOverQuitsOld+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test4_S701SearchBackOld+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test6_S702ExperimentOld+Step7ShellFixTests/test7_S706Settings allow 0 1500 260 12
+ipadpro13 d-fix-1 fresh Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test2_S704PlaceOverQuitsOld+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test4_S701SearchBackOld+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test6_S702ExperimentOld+Step7ShellFixTests/test7_S706Settings allow 0 1500 260 12
+ipadpro13 d-journey erase S7FJourneyTests deny 0 1900 260 4
+ipadpro13 d-b02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 60 6
 ipadpro13 d-paint-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 360 40 10 -uiTestingOld PAINT
 ipadpro13 d-paint-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 360 40 10 -uiTestingOld PAINT
+ipadpro13 d-fix-2 keep Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test2_S704PlaceOverQuitsOld+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test4_S701SearchBackOld+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test6_S702ExperimentOld+Step7ShellFixTests/test7_S706Settings allow 0 1500 260 12
