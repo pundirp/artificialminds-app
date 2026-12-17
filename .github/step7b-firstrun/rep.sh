@@ -36,11 +36,11 @@ room=$((DEADLINE - T0 - 240))
 ONLY=()
 IFS='+' read -ra PARTS <<< "$FILTER"
 for p in "${PARTS[@]}"; do ONLY+=("-only-testing:ArtificialMindsUITests/$p"); done
-TEST_RUNNER_S7_OUT="$OUT/shots" TEST_RUNNER_S7_PHOTOS="$PHOTOS" TEST_RUNNER_S7_BURST=0 TEST_RUNNER_S7_K="$K" TEST_RUNNER_S7_ARGS="$ARGS" \
+TEST_RUNNER_S7_OUT="$OUT/shots" TEST_RUNNER_S7_PHOTOS="$PHOTOS" TEST_RUNNER_S7_BURST=0 TEST_RUNNER_S7_K="$K" TEST_RUNNER_S7_ARGS="$ARGS" TEST_RUNNER_S7_IDLE="${IDLE:-0}" \
   xcodebuild test-without-building -enableCodeCoverage NO \
   -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
   -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/tests.xcresult" "${ONLY[@]}" \
-  -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 1600 \
+  -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 3600 \
   > "$OUT/test.log" 2>&1 < /dev/null &
 XB=$!
 while kill -0 $XB 2> /dev/null; do
@@ -59,8 +59,8 @@ C="$(xcrun simctl get_app_container "$ID" org.artificial-minds.app data 2> /dev/
 if [ -n "$C" ] && [ -f "$C/Library/Caches/am-trace.txt" ]; then
   cp "$C/Library/Caches/am-trace.txt" "$OUT/am-trace.txt"
   echo "S7R $DEV $REP trace lines $(wc -l < "$OUT/am-trace.txt" | tr -d ' ')"
-  grep -E "not drawn|backstop|did not load|STALL main thread [0-9]{4,}" "$OUT/am-trace.txt" | sed "s/^/S7T $DEV $REP /" | cut -c1-300 || true
-  echo "S7R $DEV $REP trace counts: new-web-view $(grep -c 'not drawn 4 s after the load' "$OUT/am-trace.txt") backstop $(grep -c 'cover lifted by the backstop' "$OUT/am-trace.txt") painted $(grep -c 'painted' "$OUT/am-trace.txt") cover-lifted $(grep -c 'cover lifted' "$OUT/am-trace.txt")"
+  grep -E "not drawn|backstop|did not load|gave up|STALL main thread [0-9]{5,}" "$OUT/am-trace.txt" | sed "s/^/S7T $DEV $REP /" | cut -c1-300 || true
+  echo "S7R $DEV $REP trace counts: cover-stays $(grep -c "the cover stays" "$OUT/am-trace.txt") gave-up $(grep -c "gave up" "$OUT/am-trace.txt") new-web-view $(grep -c 'not drawn 4 s after the load' "$OUT/am-trace.txt") backstop $(grep -c 'cover lifted by the backstop' "$OUT/am-trace.txt") painted $(grep -c 'painted' "$OUT/am-trace.txt") cover-lifted $(grep -c 'cover lifted' "$OUT/am-trace.txt")"
   # A copy that does not grow with the next repetition of this simulator.
   : > "$C/Library/Caches/am-trace.txt" 2> /dev/null || true
 else

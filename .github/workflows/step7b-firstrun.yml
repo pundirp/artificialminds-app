@@ -33,16 +33,19 @@ jobs:
           tags = []
           for line in open(".github/step7b-firstrun/plan.txt"):
               w = line.split()
-              if w and not line.startswith("#") and w[0] in known and w[0] not in tags: tags.append(w[0])
-          print("matrix=" + json.dumps({"include": [known[t] for t in tags]}))
+              if w and not line.startswith("#") and w[0].split("-")[0] in known and w[0] not in tags: tags.append(w[0])
+          inc = []
+          for t in tags:
+              d = dict(known[t.split("-")[0]]); d["tag"] = t; inc.append(d)
+          print("matrix=" + json.dumps({"include": inc}))
           PY
           cat "$GITHUB_OUTPUT"
 
   run:
-    name: Step 7b firstrun on ${{ matrix.device }}
+    name: Step 7b firstrun ${{ matrix.tag }} on ${{ matrix.device }}
     needs: plan
     runs-on: xcode-27
-    timeout-minutes: 130
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -51,6 +54,7 @@ jobs:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/s7b
       CUT: ${{ github.workspace }}/s7b-cut-frames
+      IDLE: "1"
     steps:
       - uses: actions/checkout@v7
 
@@ -112,12 +116,12 @@ jobs:
           tail -2 "$RESULTS/build.log" || true
 
       - name: Repetitions
-        timeout-minutes: 110
+        timeout-minutes: 58
         continue-on-error: true
         run: |
           set +e
           # Everything ends 190 minutes after the job began, so the pictures can still be gathered and uploaded.
-          DEADLINE=$((JOB_T0 + 118 * 60))
+          DEADLINE=$((JOB_T0 + 64 * 60))
           grep -E "^${{ matrix.tag }} " .github/step7b-firstrun/plan.txt | while read -r dev rep mode filter photos k secs capt capw args; do
             left=$((DEADLINE - $(date +%s)))
             need=$((secs + 300))

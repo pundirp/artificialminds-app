@@ -105,12 +105,14 @@ final class S7BRecountTests: S7FBase {
     func traceKeys(_ id: String = "reader-trace-tail") -> String {
         traceText(id).split(separator: "\n").filter {
             $0.contains("cover lifted") || $0.contains("painted") || $0.contains("page shown") || $0.contains("not drawn")
-                || $0.contains("backstop") || $0.contains("fail") || $0.contains("did not load")
+                || $0.contains("backstop") || $0.contains("fail") || $0.contains("did not load") || $0.contains("cover stays") || $0.contains("gave up")
         }.suffix(10).joined(separator: " / ")
     }
 
     /// Opens an essay's card from Home and films its opening; logs the trace.
     func openEssay(_ title: String, _ label: String, window: Double) -> Bool {
+        let idled = idle()
+        if idled > 0 { out("IDLE", "\(label) \(idled) s on Home before the tap") }
         let c = card(title)
         let openTitle = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
         if !(c.waitForExistence(timeout: 4) || openTitle.exists) { shot(label + "-card-not-found"); out("ESSAY", "\(label) card not found"); return false }
@@ -194,6 +196,7 @@ final class S7BRecountTests: S7FBase {
 
     /// One opening of a Settings row: shots at 2 s and 9 s, the trace once (did the cover lift), Back, Done.
     func openPage(_ row: String, _ key: String, _ phase: String, _ n: Int) {
+        let idled = idle()
         let settings = app.buttons["Settings"].firstMatch
         guard settings.waitForExistence(timeout: 8) else { out("PAGE", "\(phase) \(key) \(n): no Settings button"); shot("\(phase)-no-settings"); toHome(); return }
         settings.tap(); sleep(2)
@@ -209,7 +212,7 @@ final class S7BRecountTests: S7FBase {
         usleep(6_500_000); shot("\(label)-at-9s")
         let tr = traceKeys()
         let blank = !tr.contains("cover lifted")
-        out("PAGE", "\(phase) \(key) \(n): cover \(blank ? "NOT lifted by 9 s" : "lifted") | trace: \(tr)")
+        out("PAGE", "\(phase) \(key) \(n) idle \(idled) s: cover \(blank ? "NOT lifted by 9 s" : "lifted") | trace: \(tr)")
         if blank {
             usleep(10_000_000); shot("LATE-\(label)-at-19s")
             out("PAGE", "LATE \(label) at 19 s trace: " + traceText("reader-trace").replacingOccurrences(of: "\n", with: " / "))
@@ -219,6 +222,18 @@ final class S7BRecountTests: S7FBase {
         let done = app.buttons["Done"].firstMatch
         if done.waitForExistence(timeout: 4) && done.isHittable { done.tap(); sleep(1) }
         toHome()
+    }
+
+    /// Pauses on Home before an opening when TEST_RUNNER_S7_IDLE is 1: 0, 40, 0, 75, 0, 30, 0, 90, 0, 55 s in turn
+    /// (the no-draw of row 03d followed an idle pause, when WebKit's GPU process had quit).
+    static var idleTurn = 0
+    func idle() -> Int {
+        guard env["S7_IDLE"] == "1" else { return 0 }
+        let cycle = [0, 40, 0, 75, 0, 30, 0, 90, 0, 55]
+        let s = cycle[S7BRecountTests.idleTurn % cycle.count]
+        S7BRecountTests.idleTurn += 1
+        if s > 0 { sleep(UInt32(s)) }
+        return s
     }
 
     func phase(_ name: String) {
@@ -234,7 +249,7 @@ final class S7BRecountTests: S7FBase {
     /// Row 02, then row 03 after an essay, online; then an offline launch with row 03 first and after an essay.
     /// With TEST_RUNNER_S7_ARGS set (the code before a fix), row 02 alone.
     func test_b02_FirstEssayThenPages() {
-        executionTimeAllowance = 1500
+        executionTimeAllowance = 3000
         launchApp([], "b02-launch")
         _ = openEssay("Aldous Finch", "b02-first-essay", window: 15)
         readAndBack("b02-first-essay")
@@ -251,7 +266,7 @@ final class S7BRecountTests: S7FBase {
 
     /// Row 03 as the first thing after a fresh install, online; then after an essay.
     func test_b03_PagesFirst() {
-        executionTimeAllowance = 1500
+        executionTimeAllowance = 3000
         launchApp([], "b03-launch")
         phase("online-first")
         _ = openEssay("Can Artificial Minds Feel", "b03-essay", window: 10)

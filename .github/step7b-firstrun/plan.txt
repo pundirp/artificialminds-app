@@ -1,6 +1,21 @@
-# One line per repetition: device tag, repetition name, mode (fresh, erase, keep), test filter (class or class/method,
-# several joined by +), answer to the Photos question, rounds per phase (S7B), seconds it needs, frame cap, cap per window,
-# then launch arguments for S7B (empty: the code as shipped). The first line of a device must be fresh.
-# Run 5, main 6d26dab: Part A, the whole journey, once per device.
-iphone17pro i-journey fresh S7FJourneyTests allow 0 2100 260 4
-ipadpro13 d-journey fresh S7FJourneyTests deny 0 2100 260 4
+# One line per repetition: job tag (device-letter: one matrix job each, two at a time), repetition name, mode (fresh,
+# erase, keep), test filter (class or class/method, several joined by +), answer to the Photos question, rounds per
+# phase (S7B), seconds it needs, frame cap, cap per window, then launch arguments for S7B. The first line of a job is fresh.
+# Final recount on main aa8733a. S7B openings carry idle pauses on Home (0, 40, 0, 75, 0, 30, 0, 90, 0, 55 s in turn).
+iphone17pro-A i-f03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 3 900 90 8
+iphone17pro-A i-f02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+ipadpro13-A d-f03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 3 900 90 8
+ipadpro13-A d-f02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+iphone17pro-D i-journey fresh S7FJourneyTests allow 0 1500 260 4
+iphone17pro-D i-ffix-1 keep Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test7_S706Settings allow 0 750 200 12
+ipadpro13-D d-journey-a fresh S7FJourneyTests/test_t01_Launch+S7FJourneyTests/test_t02_Home+S7FJourneyTests/test_t03_Essay+S7FJourneyTests/test_t04_Gallery+S7FJourneyTests/test_t05_Search deny 0 1300 200 4
+ipadpro13-E d-journey-b fresh S7FJourneyTests/test_t01_Launch+S7FJourneyTests/test_t06_Lists+S7FJourneyTests/test_t07_Settings+S7FJourneyTests/test_t08_Rotation+S7FJourneyTests/test_t09_BackgroundAndQuit+S7FJourneyTests/test_t10_Offline deny 0 1000 200 4
+ipadpro13-E d-ffix-1 keep Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test7_S706Settings allow 0 1000 200 12
+iphone17pro-B i-f02-2 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+iphone17pro-B i-f02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+ipadpro13-B d-f02-2 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+ipadpro13-B d-f02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+iphone17pro-C i-f02-4 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+iphone17pro-C i-f02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+ipadpro13-C d-f02-4 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+ipadpro13-C d-f02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
