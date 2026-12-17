@@ -77,6 +77,9 @@ struct ReaderView: View {
     @State private var waitingForDraw = false
     /// Asks the web view to nudge WebKit to draw while the reader waits (SiteWebView.drawKick).
     @State private var drawKick = 0
+    /// WebKit did not start the page's load in its first web view, asked twice, so the page went to another web view
+    /// (step 7e, S7-firstrun-03e). Once per attempt: the second web view only waits for the reader's limit.
+    @State private var secondView = false
     @State private var webWidth: CGFloat = 0
     /// Short, wide windows (the Duo closed, a phone on its side): the controls stand on the side edge, never
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
@@ -189,7 +192,8 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            jump: jump, keyScroll: keyScroll, drawKick: drawKick, onKey: { k in
+                            jump: jump, keyScroll: keyScroll, drawKick: drawKick,
+                            askAgain: !secondView, changeView: !secondView, onKey: { k in
                                 switch k {
                                 case "escape":
                                     // One press can come by two ways (the web view's key command or press, and the
@@ -228,6 +232,10 @@ struct ReaderView: View {
                 Text(model.readerTrace.filter { $0.contains("key") }.suffix(8).joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace-keys")
+                // The start watch's lines alone (step 7e, AppModel.startTrace): a page's files push them out of the tail below.
+                Text(model.startTrace.joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01)
+                    .accessibilityIdentifier("reader-trace-start")
                 CountTraceLabel()
                 // The newest lines, for the tests that time the end of a load or a Share (step 4): the whole trace is
                 // cut at its start's 2,200 characters, so its newest lines were never read.
@@ -470,6 +478,7 @@ struct ReaderView: View {
         machine.retry(now: Date())
         pageLoaded = false; head = nil; landed = false; coverGone = false; restoreSettled = false; painted = false
         waitingForDraw = false
+        secondView = false
         attempt += 1
     }
 
@@ -631,6 +640,10 @@ struct ReaderView: View {
                 handOver(force: true)
             } else if pageLoaded && head != nil { handOver() }
         case .needsNewView:
+            attempt += 1
+        case .notStarted:
+            // Nothing of the page has come, so nothing is thrown away; the wait and its limits go on (step 7e).
+            secondView = true
             attempt += 1
         case .processGone:
             // WebKit's page process died three times in a row: the reader starts again with its cover (review R-01).

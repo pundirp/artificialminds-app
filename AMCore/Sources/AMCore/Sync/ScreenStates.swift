@@ -129,6 +129,63 @@ public struct ReaderStateMachine: Sendable, Equatable {
     public mutating func retry(now: Date) { state = .cover; openedAt = now; arrivedAt = nil; loadedAt = nil; timedOut = false }
 }
 
+/// A load that WebKit does not start (step 7e, S7-firstrun-03e). The app asks a web view to load a page; WebKit starts
+/// it by asking the app's navigation delegate ("decide") or its scheme handler for the page. In the step 7b tester's
+/// 511 loads that came at a median of 0.31 s and within 3.95 s for 99 in 100. The slow ones waited for the web view's
+/// page process to come up, and twice it never did: About stayed under its cover until the reader's 30 s limit.
+/// So when nothing has started `limit` seconds after the load was asked for, the load is asked for again on the same
+/// web view; when that has not started `limit` seconds later, the reader gets another web view and loads the page there.
+/// The reader's own limits (ReaderStateMachine) still end every wait. Time while the app is not active does not count:
+/// WebKit holds a page process in the background. Pure, so its timings are tested without a web view.
+public struct LoadStartWatch: Sendable, Equatable {
+    /// Seconds with no sign of the load before the next step: above the 99th percentile of the tester's loads.
+    public static let limit: TimeInterval = 4
+
+    public enum Step: Sendable, Equatable {
+        /// Ask the same web view to load the page again.
+        case askAgain
+        /// Give the page another web view.
+        case otherView
+        /// Nothing more to try here: the reader's limit ends the wait.
+        case leave
+    }
+
+    /// When the load was last asked for (or the app last came back to the front).
+    public private(set) var since: Date
+    /// How often the load has been asked for on this web view.
+    public private(set) var asked = 1
+    public private(set) var started = false
+    /// The last step has been given (or the load started): nothing more comes.
+    public private(set) var finished = false
+    /// This web view may ask again once.
+    public let askAgain: Bool
+    /// The page may move to another web view (the reader's first web view of an opening only).
+    public let changeView: Bool
+
+    public init(askedAt: Date, askAgain: Bool, changeView: Bool) {
+        self.since = askedAt
+        self.askAgain = askAgain
+        self.changeView = changeView
+    }
+
+    /// WebKit started the load (it asked to decide on it, or asked the app for the page).
+    public mutating func start() { started = true; finished = true }
+
+    /// The watch's check: the step due now, once each, or nil while there is nothing to do.
+    public mutating func check(now: Date, active: Bool) -> Step? {
+        guard !finished else { return nil }
+        if !active { since = now; return nil }
+        guard now.timeIntervalSince(since) >= Self.limit else { return nil }
+        if asked == 1 && askAgain {
+            asked = 2
+            since = now
+            return .askAgain
+        }
+        finished = true
+        return changeView ? .otherView : .leave
+    }
+}
+
 /// Whether something can open now, and how a list draws it (mock: 42% opacity when set back).
 public enum Availability: Sendable, Equatable {
     case available
