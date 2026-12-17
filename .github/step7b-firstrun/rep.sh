@@ -54,7 +54,7 @@ while kill -0 $XB 2> /dev/null; do
 done
 wait $XB 2> /dev/null; RC=$?
 echo "S7R $DEV $REP test rc=$RC after $(( $(date +%s) - T0 )) s"
-grep -E "S7B\||S7SHELL\||S7F t=.*(PAGES|home first|launch returned|spinner|Back's tap|after Back|alert|app state|Safari)|Test Case .*(passed|failed)|\*\* TEST|error: |Restarting after|timed out|exceeded" "$OUT/test.log" | cut -c1-900 || true
+grep -E "S7B\||S7SHELL\||S7ESTART\||S7F t=.*(PAGES|home first|launch returned|spinner|Back's tap|after Back|alert|app state|Safari)|Test Case .*(passed|failed)|\*\* TEST|error: |Restarting after|timed out|exceeded" "$OUT/test.log" | cut -c1-900 || true
 kill -INT $REC 2> /dev/null; sleep 6; kill -9 $REC 2> /dev/null
 # The app's trace (traced launches only), copied out before the next erase.
 C="$(xcrun simctl get_app_container "$ID" org.artificial-minds.app data 2> /dev/null || true)"

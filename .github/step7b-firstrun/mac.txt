@@ -1,0 +1,36 @@
+# The owner's Mac, final pass on main 0d23004. One line per repetition: job tag (iphone-.. or ipad-..; one Mac job each,
+# one at a time in this order), repetition name, mode (fresh, erase, keep), test filter (class or class/method, several
+# joined by +), answer to the Photos question, rounds per phase (S7B), seconds it needs, frame cap, cap per window, then
+# launch arguments for S7B (for the icon test: light or dark). S7B openings carry idle pauses on Home.
+iphone-m1 i-e1-1 fresh Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+iphone-m1 i-e1-2 erase Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+iphone-m1 i-e1-3 erase Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+iphone-m1 i-e1-4 erase Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+iphone-m1 i-e1-5 erase Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+iphone-m1 i-slow erase S7BRecountTests/test_b04_SlowNet allow 0 300 40 10 -uiTestingNetSlow
+iphone-m1 i-fix keep Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test7_S706Settings allow 0 600 200 12
+iphone-m1 i-icon-light keep S7BRecountTests/test_b05_Icon allow 0 120 10 4 light
+iphone-m1 i-icon-dark keep S7BRecountTests/test_b05_Icon allow 0 120 10 4 dark
+ipad-m1 d-e1-1 fresh Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+ipad-m1 d-e1-2 erase Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+ipad-m1 d-e1-3 erase Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+ipad-m1 d-e1-4 erase Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+ipad-m1 d-e1-5 erase Step7eStartTests/testE1_OfflineAboutAfterPrivacy allow 0 200 40 8
+ipad-m1 d-slow erase S7BRecountTests/test_b04_SlowNet allow 0 300 40 10 -uiTestingNetSlow
+ipad-m1 d-fix keep Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test7_S706Settings allow 0 600 200 12
+ipad-m1 d-icon-light keep S7BRecountTests/test_b05_Icon allow 0 120 10 4 light
+ipad-m1 d-icon-dark keep S7BRecountTests/test_b05_Icon allow 0 120 10 4 dark
+iphone-m2 i-h03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 3 700 90 8
+iphone-m2 i-h02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+iphone-m2 i-h02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+ipad-m2 d-h03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 3 700 90 8
+ipad-m2 d-h02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+ipad-m2 d-h02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+iphone-m3 i-h02-3 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+iphone-m3 i-h02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+iphone-m3 i-h02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+ipad-m3 d-h02-3 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+ipad-m3 d-h02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+ipad-m3 d-h02-5 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 800 90 8
+iphone-m4 i-journey fresh S7FJourneyTests allow 0 1500 260 4
+ipad-m4 d-journey fresh S7FJourneyTests deny 0 1500 260 4
