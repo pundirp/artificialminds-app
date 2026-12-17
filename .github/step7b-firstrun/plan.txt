@@ -1,13 +1,6 @@
 # One line per repetition: device tag, repetition name, mode (fresh, erase, keep), test filter (class or class/method,
 # several joined by +), answer to the Photos question, rounds per phase (S7B), seconds it needs, frame cap, cap per window,
 # then launch arguments for S7B (empty: the code as shipped). The first line of a device must be fresh.
-# Run 4, main 6d26dab: row 02 (the first essay of a fresh install, k=0: the essay alone), then rows 01, 04, 05, 07, 08 new code.
-iphone17pro i-e02-1 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
-iphone17pro i-e02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
-iphone17pro i-e02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
-iphone17pro i-e02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
-iphone17pro i-efix-1 erase Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test7_S706Settings allow 0 900 200 12
-ipadpro13 d-e02-1 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
-ipadpro13 d-e02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
-ipadpro13 d-e02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
-ipadpro13 d-efix-1 erase Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test7_S706Settings allow 0 900 200 12
+# Run 5, main 6d26dab: Part A, the whole journey, once per device.
+iphone17pro i-journey fresh S7FJourneyTests allow 0 2100 260 4
+ipadpro13 d-journey fresh S7FJourneyTests deny 0 2100 260 4
