@@ -5,7 +5,8 @@ import UIKit
 /// end, on the page or on "This did not load." with Try again) and -08 (Privacy policy and About from Settings: the wait
 /// shows the reader's spinner, never plain paper). The bad cases are forced on demand with `-uiTestingForce`:
 /// NOPAINT (the page never says it is drawn), NOSTART (a web view made to load a page again never starts its load) and
-/// NOLOAD (the first page of the launch is never asked for). `-uiTestingOld RELOAD` and `SPIN` give the code before.
+/// NOLOAD (no load of the first page of the launch is asked for, since step 7e also the one asked again and the second
+/// web view's). `-uiTestingOld RELOAD` and `SPIN` give the code before.
 /// Every measure is printed as one `S7BCOVER|` line.
 final class Step7bCoverTests: S7SBase {
 
@@ -174,9 +175,13 @@ final class Step7bCoverTests: S7SBase {
         launch(["-uiTestingForce", "NOLOAD"])
         guard let t0 = openFromSettings("Privacy policy", "a3-privacy", film: 6) else { XCTFail("no Privacy policy"); return }
         let (what, s) = outcome(t0, limit: 60)
-        log("a3-privacy: \(what) at \(String(format: "%.1f", s)) s after the tap; app clock: gave up \(String(format: "%.2f", traceTime(traceTail(), "gave up waiting"))) s after the open")
+        let tail = traceTail()
+        // Step 7e: before the limit the load was asked for again and moved to a second web view, which never started either.
+        let askedAgain = traceTime(tail, "asked again"), second = traceTime(tail, "a second web view")
+        log("a3-privacy: \(what) at \(String(format: "%.1f", s)) s after the tap; app clock: asked again \(String(format: "%.2f", askedAgain)) s, second web view \(String(format: "%.2f", second)) s, gave up \(String(format: "%.2f", traceTime(tail, "gave up waiting"))) s after the open")
         shot("a3-privacy-did-not-load")
         XCTAssertEqual(what, "did not load", "a load that never starts ends on Try again")
+        XCTAssertTrue(askedAgain > 0 && second > askedAgain, "asked again, then a second web view, before the limit")
         let again = app.buttons["Try again"].firstMatch
         if again.exists {
             mark("a3-privacy-try-again", 8, cap: 10)

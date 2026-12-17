@@ -95,10 +95,18 @@ final class AppModel {
     @ObservationIgnored private var traceZero = Date.distantPast
     func trace(_ line: String) {
         guard Self.tracing else { return }
-        readerTrace.append((traceZero == .distantPast ? "" : "[\(Int(Date().timeIntervalSince(traceZero) * 1000)) ms] ") + line)
+        let stamped = (traceZero == .distantPast ? "" : "[\(Int(Date().timeIntervalSince(traceZero) * 1000)) ms] ") + line
+        readerTrace.append(stamped)
         TraceFile.write(line)   // the whole trace, with the clock, for a test's video (step 7)
         if readerTrace.count > 60 { readerTrace.removeFirst(readerTrace.count - 60) }
+        // The start watch's lines kept apart (step 7e): a page's file lines push them out of the 60 above.
+        if ["load not started", "load started", "forced:", "cover lifted", "gave up", "no blank page", "has not answered"].contains(where: { line.contains($0) }) {
+            startTrace.append(stamped)
+            if startTrace.count > 12 { startTrace.removeFirst(startTrace.count - 12) }
+        }
     }
+    /// UI tests only: the start watch's lines and the cover's lift, newest last (step 7e).
+    private(set) var startTrace: [String] = []
     /// A dry run of the visit counter (AppVisitCounter): every count a page asked to send, read back from its address
     /// and dropped, oldest first. Kept apart from the trace, which keeps only its last 60 lines.
     private(set) var countTrace: [String] = []
