@@ -91,10 +91,10 @@ final class S7CDrawTests: S7SBase {
         return f.height > 0 && f.midY >= top && f.midY <= bottom
     }
 
-    /// The share of the page's area whose pixels differ from the paper (the screen's left edge at the same height) by
+    /// The share of the page's area whose pixels differ from the paper (the screen's right edge at the same height) by
     /// more than 10 levels a channel on average, 0 to 1. The area: the middle of the screen under the bar, right of the
     /// iPad's Contents column.
-    func inkShare(_ s: XCUIScreenshot) -> Double {
+    func inkShare(_ s: XCUIScreenshot, _ what: String) -> Double {
         guard let cg = s.image.cgImage else { return -1 }
         let w = cg.width, h = cg.height
         guard let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
@@ -102,7 +102,9 @@ final class S7CDrawTests: S7SBase {
               let data = ctx.data else { return -1 }
         ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
         let p = data.bindMemory(to: UInt8.self, capacity: w * h * 4)
-        let x0 = Int(Double(w) * (device == "ipad" ? 0.40 : 0.06)), x1 = Int(Double(w) * 0.94)
+        // The iPad's essays have the Contents column at the left; the Settings pages (About, Privacy) have none.
+        let essay = what == "finch" || what == "feel"
+        let x0 = Int(Double(w) * (device == "ipad" && essay ? 0.40 : 0.06)), x1 = Int(Double(w) * 0.94)
         let y0 = Int(Double(h) * 0.25), y1 = Int(Double(h) * 0.90)
         func px(_ x: Int, _ y: Int) -> (Int, Int, Int) {
             let i = (y * w + x) * 4
@@ -144,7 +146,7 @@ final class S7CDrawTests: S7SBase {
             if wait > 0 { usleep(UInt32(wait * 1_000_000)) }
             let s = XCUIScreen.main.screenshot()
             let t = Date().timeIntervalSince(t0)
-            let ink = inkShare(s)
+            let ink = inkShare(s, what)
             line.append(String(format: "%.1f:%.3f", t, ink))
             if k == 4 || k == 9 || k == 19 { smallShot(s, "\(n)-\(what)-at-\(k + 1)s") }
             k += 1

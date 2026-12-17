@@ -1,22 +1,17 @@
 # Step 7c draw: one line per fresh install (the simulator is erased first). Fields: shard, device tag, install name,
-# openings (privacy, about, finch, feel, joined by commas), seconds idle on Home before each opening, then launch
-# arguments for the app after -uiTestingTrace (none: the code as it is). Each shard is one macOS job of at most 45 minutes.
-# Run 1: the code of main 6d26dab plus diagnostics, with the remedies tried in turn while a page has not drawn.
-p1 iphone17pro i1 privacy,about,finch,privacy,about 35 -uiTestingDrawRemedies
-p1 iphone17pro i2 finch,privacy,about,privacy,finch 35 -uiTestingDrawRemedies
-p1 iphone17pro i3 privacy,about,privacy,finch,about 35 -uiTestingDrawRemedies
-d1 ipadpro13 d1 finch,privacy,about,finch,privacy 35 -uiTestingDrawRemedies
-d1 ipadpro13 d2 privacy,about,finch,privacy,about 35 -uiTestingDrawRemedies
-d1 ipadpro13 d3 finch,about,privacy,finch,about 35 -uiTestingDrawRemedies
-p2 iphone17pro i4 finch,privacy,about,finch,privacy 35 -uiTestingDrawRemedies
-p2 iphone17pro i5 privacy,finch,about,privacy,about 35 -uiTestingDrawRemedies
-p2 iphone17pro i6 privacy,about,finch,privacy,finch 35 -uiTestingDrawRemedies
-d2 ipadpro13 d4 privacy,about,finch,privacy,finch 35 -uiTestingDrawRemedies
-d2 ipadpro13 d5 finch,privacy,about,privacy,about 35 -uiTestingDrawRemedies
-d2 ipadpro13 d6 finch,about,privacy,about,finch 35 -uiTestingDrawRemedies
-p3 iphone17pro i7 privacy,about,finch,about,privacy 35 -uiTestingDrawRemedies
-p3 iphone17pro i8 finch,privacy,about,finch,about 35 -uiTestingDrawRemedies
-p3 iphone17pro i9 privacy,finch,privacy,about,finch 35 -uiTestingDrawRemedies
-d3 ipadpro13 d7 privacy,about,privacy,finch,about 35 -uiTestingDrawRemedies
-d3 ipadpro13 d8 finch,privacy,about,finch,privacy 35 -uiTestingDrawRemedies
-d3 ipadpro13 d9 privacy,finch,about,privacy,finch 35 -uiTestingDrawRemedies
+# openings (privacy, about, finch, feel, joined by commas; or F19 for ReaderFlowUITests.testF19EndLinks), seconds idle
+# on Home before each opening, then launch arguments for the app after -uiTestingTrace. One shard is one macOS job.
+# Run 2: before (-uiTestingOld PARK,DRAW: the spares off the window, the cover lifted at the backstop, painted asked
+# 0.3 s after ready, as on main) and after (the fix), the same openings.
+pb iphone17pro ib1 privacy,about,finch,privacy,about,finch 25 -uiTestingOld PARK,DRAW
+pb iphone17pro ib2 finch,privacy,about,privacy,finch,about 25 -uiTestingOld PARK,DRAW
+db ipadpro13 db1 finch,privacy,about,finch,privacy,about 25 -uiTestingOld PARK,DRAW
+db ipadpro13 db2 privacy,about,finch,privacy,about,finch 25 -uiTestingOld PARK,DRAW
+pa1 iphone17pro ia1 privacy,about,finch,privacy,about,finch 25
+pa1 iphone17pro ia2 finch,privacy,about,privacy,finch,about 25
+da1 ipadpro13 da1 finch,privacy,about,finch,privacy,about 25
+da1 ipadpro13 da2 privacy,about,finch,privacy,about,finch 25
+pa2 iphone17pro ia3 privacy,finch,about,privacy,about,finch 25
+pa2 iphone17pro ia4 finch,about,privacy,finch,privacy,about 25
+da2 ipadpro13 da3 privacy,finch,about,privacy,about,finch 25
+da2 ipadpro13 da4 F19 0
