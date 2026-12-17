@@ -24,7 +24,20 @@ struct RootView: View {
             }
         }
         .overlay {
-            if model.curtain { Theme.paper.ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true) }
+            if model.curtain {
+                ZStack(alignment: .top) {
+                    Theme.paper.ignoresSafeArea()
+                    // The reader's spinner from the curtain's first frame, where the cover of a page with no title of its
+                    // own (About) shows it: under the bar, 44 points down. Plain paper read as a blank page for 0.5 to 1 s
+                    // as the Settings sheet went (step 7b, S7-firstrun-08). `-uiTestingOld SPIN` keeps plain paper.
+                    if !TestSwitch.old("SPIN") {
+                        ProgressView().progressViewStyle(.circular).tint(Theme.ink)
+                            .padding(.top, 54 + 44)
+                            .onAppear { model.trace("curtain up, with the spinner") }
+                    }
+                }
+                .allowsHitTesting(false).accessibilityHidden(true)
+            }
         }
         .overlay(alignment: .topLeading) {
             if AppModel.uiTesting {
