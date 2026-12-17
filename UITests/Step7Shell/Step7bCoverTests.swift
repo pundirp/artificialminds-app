@@ -114,38 +114,42 @@ final class Step7bCoverTests: S7SBase {
 
     // MARK: S7-firstrun-03 and -03b
 
-    /// The page never says it is drawn, and a web view made to load again would never load: the cover lifts 4 s after the
-    /// load on the loaded page, with no second load. Limit: 20 s after the tap (CI's stalls included).
+    /// The page never says it is drawn, and a web view made to load again would never load. Step 7b lifted the cover 4 s
+    /// after the load; since step 7c the cover never lifts onto an undrawn page, so the wait ends on "This did not load."
+    /// with Try again, by ReaderStateMachine's rule (step 7d): at least 30 s after the load and 45 s after the page's last
+    /// file. No second load. Limits, by the app's clock: the line between 30 s after the load and 60 s after the open,
+    /// no "cover lifted" (the page never drew), and Try again can be pressed.
     func testA1_ForcedNoPaintNoStart() {
-        executionTimeAllowance = 600
+        executionTimeAllowance = 1200
         launch(["-uiTestingForce", "NOPAINT,NOSTART"])
         var bad: [String] = []
+        func judge(_ label: String, _ t0: Date) {
+            let (what, s) = outcome(t0, limit: 80)
+            let tail = traceTail()
+            let shown = traceTime(tail, "page shown"), lifted = traceTime(tail, "cover lifted")
+            let gave = traceTime(tail, "gave up waiting: the page loaded and did not draw")
+            let again = app.buttons["Try again"].firstMatch
+            let pressable = again.exists && again.isHittable
+            log("\(label): \(what) at \(String(format: "%.1f", s)) s after the tap (trace: page shown \(String(format: "%.2f", shown)) s, gave up \(String(format: "%.2f", gave)) s, cover lifted \(String(format: "%.2f", lifted)) s after the open), Try again pressable \(pressable ? "yes" : "NO"), new web view \(tail.contains("a new web view") ? "YES" : "no")")
+            if what != "did not load" || lifted >= 0 || shown < 0 || gave < shown + 30 - 0.6 || gave > 60
+                || !pressable || tail.contains("a new web view") { bad.append(label); shot("\(label)-BAD") }
+        }
         for n in 1...2 {
             for (row, k) in [("Privacy policy", "privacy"), ("About", "about")] {
                 let label = "a1-\(k)-\(n)"
                 guard let t0 = openFromSettings(row, label, film: n == 1 ? 12 : 0) else { bad.append("\(label) not opened"); continue }
-                let (what, s) = outcome(t0, limit: 30)
-                let tail = traceTail()
-                let shown = traceTime(tail, "page shown"), lifted = traceTime(tail, "cover lifted")
-                let line = "\(label): \(what) at \(String(format: "%.1f", s)) s after the tap (trace: page shown \(String(format: "%.2f", shown)) s, cover lifted \(String(format: "%.2f", lifted)) s after the open), backstop \(tail.contains("cover lifted by the backstop") ? "yes" : "no"), new web view \(tail.contains("a new web view") ? "YES" : "no")"
-                log(line)
-                // By the app's clock: the cover lifted within 20 s of the open, with no second web view.
-                if lifted < 0 || lifted > 20 || tail.contains("a new web view") { bad.append(label); shot("\(label)-BAD") }
+                judge(label, t0)
                 if n == 1 { shot("\(label)-end") }
                 backToHome("\(label)-back")
             }
         }
         if let t0 = openFeel("a1-essay-open") {
-            let (what, s) = outcome(t0, limit: 30)
-            let tail = traceTail()
-            log("a1-essay: \(what) at \(String(format: "%.1f", s)) s after the tap (trace: page shown \(String(format: "%.2f", traceTime(tail, "page shown"))) s, cover lifted \(String(format: "%.2f", traceTime(tail, "cover lifted"))) s), new web view \(tail.contains("a new web view") ? "YES" : "no")")
-            let el = traceTime(tail, "cover lifted")
-            if el < 0 || el > 20 || tail.contains("a new web view") { bad.append("essay") }
+            judge("a1-essay", t0)
             shot("a1-essay-end")
             readerBack("a1-essay-back", 3)
         }
-        log("RESULT A1 \(bad.isEmpty ? "every page shown" : "BAD: " + bad.joined(separator: ", "))")
-        XCTAssertTrue(bad.isEmpty, "every forced opening ends on its page within 20 s: \(bad)")
+        log("RESULT A1 \(bad.isEmpty ? "every page ended on Try again, none lifted undrawn" : "BAD: " + bad.joined(separator: ", "))")
+        XCTAssertTrue(bad.isEmpty, "every forced opening ends on Try again within 60 s, never on an undrawn page: \(bad)")
     }
 
     /// The same, with the step 7 defence (`-uiTestingOld RELOAD`): the page is loaded again in a new web view, which never

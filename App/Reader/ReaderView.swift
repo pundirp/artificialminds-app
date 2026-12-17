@@ -526,14 +526,14 @@ struct ReaderView: View {
             let now = Date()
             machine.tick(now: now)
             if waitingForDraw {
-                // Loaded, not drawn (step 7c): the cover and its spinner stay, WebKit is nudged every second, and the
-                // reader's limit with nothing shown (30 s from the open) puts up "This did not load." with Try again. A
-                // "painted" that comes later still lifts the cover onto the page.
+                // Loaded, not drawn (step 7c): the cover and its spinner stay, WebKit is nudged every second, and
+                // "This did not load." with Try again ends the wait by ReaderStateMachine's rule: 30 s after the load at
+                // the soonest, and never while the page is still receiving files (45 s after the last one, step 6, F2;
+                // step 7d: step 7c counted 30 s from the open, and a slow page that loaded after that was failed at once).
+                // A "painted" that comes later still lifts the cover onto the page.
                 halfSeconds += 1
                 if halfSeconds % 2 == 0 { drawKick += 1 }
-                if machine.state == .cover || machine.state == .slow,
-                   now.timeIntervalSince(machine.openedAt) >= ReaderStateMachine.giveUpWithNothingAfter {
-                    machine.failed(ReaderFailure.from(URLError(.timedOut), online: model.online))
+                if machine.giveUpIfDue(ReaderFailure.from(URLError(.timedOut), online: model.online), now: now) {
                     model.trace("gave up waiting: the page loaded and did not draw")
                 }
                 continue
@@ -566,6 +566,7 @@ struct ReaderView: View {
         case .loaded:
             if !pageLoaded { model.trace("page shown") }
             pageLoaded = true
+            machine.loaded(now: Date())
             if let piece { model.markOpened(piece) }
             if head != nil { handOver() }
             // The backstop: 4 s after the load the cover lifts, whether or not the page has said where its title is or
