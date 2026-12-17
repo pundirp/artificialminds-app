@@ -274,4 +274,39 @@ final class S7BRecountTests: S7FBase {
         phase("online-after-essay")
         out("DONE", "rounds per phase \(rounds)")
     }
+
+    /// Slow connection (TEST_RUNNER_S7_ARGS "-uiTestingNetSlow"): the first essay and Privacy policy, each watched 70 s
+    /// with no touch. The page must come, and "This did not load." must not show (trace "gave up", screen text).
+    func test_b04_SlowNet() {
+        executionTimeAllowance = 900
+        launchApp([], "b04-launch")
+        func watchSlow(_ label: String) {
+            let line = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'This did not load'")).firstMatch
+            var seen = false
+            let t0 = Date()
+            var shotsAt: [Double] = [5, 15, 30, 50, 70]
+            while Date().timeIntervalSince(t0) < 70 {
+                usleep(2_000_000)
+                if line.exists { seen = true }
+                if let s = shotsAt.first, Date().timeIntervalSince(t0) >= s { shot("\(label)-at-\(Int(s))s"); shotsAt.removeFirst() }
+            }
+            out("SLOW", "\(label): line seen \(seen ? "YES" : "no"); trace: " + traceKeys())
+        }
+        let c = card("Aldous Finch")
+        if c.waitForExistence(timeout: 6), bringIntoView(c, "b04-finch") { c.tap(); sleep(2) }
+        let pill = app.buttons.matching(NSPredicate(format: "label == 'Read'")).firstMatch
+        if !app.buttons["Back"].firstMatch.exists, bringIntoView(pill, "b04-pill") {
+            mark("b04-finch-open", 20, cap: 20); pill.tap()
+        }
+        watchSlow("b04-finch")
+        readerBack("b04-finch-back", 3); toHome()
+        let settings = app.buttons["Settings"].firstMatch
+        if settings.waitForExistence(timeout: 8) {
+            settings.tap(); sleep(2)
+            let b = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Privacy policy'")).firstMatch
+            if b.waitForExistence(timeout: 4) { mark("b04-privacy-open", 20, cap: 20); tapIt(b, "Privacy policy") }
+            watchSlow("b04-privacy")
+            readerBack("b04-privacy-back", 3); toHome()
+        }
+    }
 }
