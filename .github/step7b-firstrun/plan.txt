@@ -1,10 +1,13 @@
 # One line per repetition: device tag, repetition name, mode (fresh, erase, keep), test filter (class or class/method,
 # several joined by +), answer to the Photos question, rounds per phase (S7B), seconds it needs, frame cap, cap per window,
 # then launch arguments for S7B (empty: the code as shipped). The first line of a device must be fresh.
-# Run 3, main 6d26dab: rows 03, 03b, 08 (Settings pages first thing, after an essay, online and offline).
-iphone17pro i-c03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 3 600 90 8
-iphone17pro i-c03-2 erase S7BRecountTests/test_b03_PagesFirst allow 3 600 90 8
-iphone17pro i-c02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 3 720 90 8
-ipadpro13 d-c03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 2 500 90 8
-ipadpro13 d-c02-1 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 8
-ipadpro13 d-c02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 600 90 8
+# Run 4, main 6d26dab: row 02 (the first essay of a fresh install, k=0: the essay alone), then rows 01, 04, 05, 07, 08 new code.
+iphone17pro i-e02-1 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
+iphone17pro i-e02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
+iphone17pro i-e02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
+iphone17pro i-e02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
+iphone17pro i-efix-1 erase Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test7_S706Settings allow 0 900 200 12
+ipadpro13 d-e02-1 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
+ipadpro13 d-e02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
+ipadpro13 d-e02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 0 240 40 12
+ipadpro13 d-efix-1 erase Step7ShellFixTests/test1_S704PlaceOverQuits+Step7ShellFixTests/test3_S701SearchBack+Step7ShellFixTests/test5_S702Experiment+Step7ShellFixTests/test7_S706Settings allow 0 900 200 12

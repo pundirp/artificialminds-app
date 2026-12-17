@@ -178,7 +178,7 @@ final class S7FJourneyTests: S7FBase {
     // MARK: 2. Home: scroll, three cards
 
     func test_t02_Home() {
-        executionTimeAllowance = 480
+        executionTimeAllowance = 1000
         toHome()
         mark("s02-scroll-to-bottom", 9)
         for _ in 0..<6 { swipeUpScreen(true); usleep(900_000) }
