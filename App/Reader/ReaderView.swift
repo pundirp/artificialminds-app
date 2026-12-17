@@ -72,6 +72,11 @@ struct ReaderView: View {
     @State private var painted = false
     /// The page was loaded again in a web view of its own because the first did not draw (once per screen).
     @State private var redrawn = false
+    /// The page loaded and had not said it was drawn 4 s later: the cover stays until it does, or until the reader's
+    /// limit puts up "This did not load." (step 7c, S7-firstrun-03d).
+    @State private var waitingForDraw = false
+    /// Asks the web view to nudge WebKit to draw while the reader waits (SiteWebView.drawKick).
+    @State private var drawKick = 0
     @State private var webWidth: CGFloat = 0
     /// Short, wide windows (the Duo closed, a phone on its side): the controls stand on the side edge, never
     /// over the words, so they stay shown (mock README round 8, tester fault 3).
@@ -184,7 +189,7 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            jump: jump, keyScroll: keyScroll, onKey: { k in
+                            jump: jump, keyScroll: keyScroll, drawKick: drawKick, onKey: { k in
                                 switch k {
                                 case "escape":
                                     // One press can come by two ways (the web view's key command or press, and the
@@ -448,7 +453,8 @@ struct ReaderView: View {
             }
         }
         .frame(width: width, alignment: .topLeading)
-        .allowsHitTesting(!pageLoaded)
+        // Try again must answer on a page that loaded and never drew (step 7c).
+        .allowsHitTesting(!pageLoaded || waitingForDraw)
     }
 
     /// The narrowest width that keeps the title in as few lines as the box allows, as CSS's text-wrap: balance.
@@ -463,6 +469,7 @@ struct ReaderView: View {
     private func retry() {
         machine.retry(now: Date())
         pageLoaded = false; head = nil; landed = false; coverGone = false; restoreSettled = false; painted = false
+        waitingForDraw = false
         attempt += 1
     }
 
@@ -487,6 +494,7 @@ struct ReaderView: View {
             guard !coverGone else { return }
             withAnimation(.easeOut(duration: 0.15)) { coverGone = true; machine.pageReady() }
             model.trace("cover lifted")
+            DrawDiag.now("at cover lifted")
         }
     }
 
@@ -507,13 +515,29 @@ struct ReaderView: View {
         // load." with Try again when the wait has gone on too long (tester C-03: never a cover for good). How long is
         // ReaderStateMachine's: 30 s with nothing come, or 45 s after the page's first bytes; a load that fails puts the
         // line up itself, sooner (step 6, F2: at 15 s the line came while a slow page was still on its way).
+        var halfSeconds = 0
         while true {
             try? await Task.sleep(for: .milliseconds(500))
             // A cancelled wait (Try again, or the reader closed) ends here, never marks the new attempt or the app (R-04).
-            guard !Task.isCancelled, !pageLoaded else { return }
+            guard !Task.isCancelled, !coverGone else { return }
+            // A loaded page: the cover goes when the page says it is drawn, or at the backstop 4 s after the load.
+            if pageLoaded && !waitingForDraw { continue }
             if case .failed = machine.state, !machine.timedOut { return }
             let now = Date()
             machine.tick(now: now)
+            if waitingForDraw {
+                // Loaded, not drawn (step 7c): the cover and its spinner stay, WebKit is nudged every second, and the
+                // reader's limit with nothing shown (30 s from the open) puts up "This did not load." with Try again. A
+                // "painted" that comes later still lifts the cover onto the page.
+                halfSeconds += 1
+                if halfSeconds % 2 == 0 { drawKick += 1 }
+                if machine.state == .cover || machine.state == .slow,
+                   now.timeIntervalSince(machine.openedAt) >= ReaderStateMachine.giveUpWithNothingAfter {
+                    machine.failed(ReaderFailure.from(URLError(.timedOut), online: model.online))
+                    model.trace("gave up waiting: the page loaded and did not draw")
+                }
+                continue
+            }
             if machine.giveUpIfDue(ReaderFailure.from(URLError(.timedOut), online: model.online), now: now) {
                 model.trace("gave up waiting")
                 model.noteNetworkFailure(URLError(.timedOut))
@@ -561,7 +585,17 @@ struct ReaderView: View {
                     retry()
                     return
                 }
+                // Never onto a page WebKit has not drawn (step 7c, S7-firstrun-03d: the bars over a white page for 20 to
+                // 35 s). `-uiTestingOld DRAW` keeps the step 7b way, which lifted it.
+                if !painted && !TestSwitch.old("DRAW") {
+                    guard !waitingForDraw else { return }   // the load is handled twice (before every picture, then all)
+                    waitingForDraw = true
+                    model.trace("not drawn 4 s after the load: the cover stays")
+                    DrawDiag.now("at backstop")
+                    return
+                }
                 model.trace(painted ? "cover lifted by the backstop" : "cover lifted by the backstop, not drawn yet")
+                DrawDiag.now("at backstop")
                 handOver(force: true)
             }
         case .head(let t, let p):
@@ -591,7 +625,10 @@ struct ReaderView: View {
             if pageLoaded && head != nil { handOver() }
         case .painted:
             painted = true
-            if pageLoaded && head != nil { handOver() }
+            if waitingForDraw {
+                model.trace("drawn after the backstop: the cover lifts")
+                handOver(force: true)
+            } else if pageLoaded && head != nil { handOver() }
         case .needsNewView:
             attempt += 1
         case .processGone:
