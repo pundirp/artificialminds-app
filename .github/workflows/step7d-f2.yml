@@ -1,6 +1,6 @@
 # Step 7d fixer: F2's slow page and the draw give-up. Temporary: runs only on pushes to fix/step7d-f2 and is removed
 # before the branch is merged. Two macOS jobs (the Duo and the iPhone SE, chosen as ci.yml chooses them), each builds
-# once and runs the reader's slow, failed and offline load tests, F19, and the step 7b forced cover cases. Plus AMCore
+# once and runs the reader's slow, failed and offline load tests the matrix names, and the step 7b forced cover cases. Plus AMCore
 # on Linux. Nothing is signed and no secret is used.
 name: step7d-f2
 
@@ -46,10 +46,20 @@ jobs:
             family: Duo
             names: "'iPhone Duo'"
             create: ""
+            # Run 1 (50080971503) proved the rest of the list on the Duo; its step limit cut F3 and the cover cases.
+            flow: >-
+              -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF3OfflineLineWhenTheSiteIsDown
           - device: iphone
             family: iPhone
             names: "'iPhone SE (3rd generation)'"
             create: "iPhone SE (3rd generation)"
+            # Run 1 proved F2 with no tap, F19, C08 and the Journey and ReaderFix cases here; its step limit cut the rest.
+            flow: >-
+              -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap
+              -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows
+              -only-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown
+              -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF3OfflineLineWhenTheSiteIsDown
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RESULTS: ${{ github.workspace }}/artifacts
@@ -115,51 +125,46 @@ jobs:
           tail -2 "$RESULTS/build.log" || true
           echo "S7D built $(date -u +%H:%M:%S), $(( $(date +%s) - JOB_T0 )) s into the job"
 
-      - name: Reader load tests and F19 (as ci.yml runs them, two tries)
-        timeout-minutes: 18
+      - name: Reader load tests (as ci.yml runs them, two tries)
+        timeout-minutes: 14
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
         run: |
           xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b || true
           xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
           xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-          rc=0
+          set +e
           xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" \
-            -resultBundlePath "$RESULTS/flow.xcresult" \
-            -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap \
-            -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows \
-            -only-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown \
-            -only-testing:ArtificialMindsUITests/RetestCTests/testC08SiteDownLine \
-            -only-testing:ArtificialMindsUITests/ReaderFixTests/testFailedStateInsideTheWindowSideways \
-            -only-testing:ArtificialMindsUITests/ReaderFixTests/testSlowStateInsideTheWindowSideways \
-            -only-testing:ArtificialMindsUITests/JourneyTests/testReaderSurvivesProcessKill \
-            -only-testing:ArtificialMindsUITests/JourneyTests/testReaderFailed \
-            -only-testing:ArtificialMindsUITests/Step4ShellFixTests/testF3OfflineLineWhenTheSiteIsDown \
-            -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF19EndLinks \
-            > "$RESULTS/flow.log" 2>&1 || rc=$?
-          grep -E "FLOW\||Test Case .*(passed|failed)|error: |\*\* TEST" "$RESULTS/flow.log" | grep -v "served am-" || true
+            -resultBundlePath "$RESULTS/flow.xcresult" ${{ matrix.flow }} 2>&1 \
+            | tee "$RESULTS/flow.log" | grep --line-buffered -E "Test Case .*(passed|failed)|error: |\*\* TEST|FLOW\|.*(page shown at|failure line at|gave up|not drawn|painted|cover lifted)"
+          rc=${PIPESTATUS[0]}
+          set -e
           echo "S7D flow tests rc=$rc at $(( $(date +%s) - JOB_T0 )) s into the job"
           exit "$rc"
 
       - name: Step 7b forced cover cases (no hang)
         if: always() && steps.sim.outputs.id != ''
-        timeout-minutes: 13
+        timeout-minutes: 14
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
           TEST_RUNNER_S7_OUT: ${{ github.workspace }}/artifacts/s7out
         run: |
           mkdir -p "$TEST_RUNNER_S7_OUT"
-          rc=0
+          # A test run cut by the step before may still hold the simulator: stop it first.
+          pkill -f "xcodebuild test-without-building" || true
+          sleep 3
+          set +e
           xcodebuild test-without-building \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" \
             -resultBundlePath "$RESULTS/cover.xcresult" \
             -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA1_ForcedNoPaintNoStart \
-            -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA3_ForcedNoLoad \
-            > "$RESULTS/cover.log" 2>&1 || rc=$?
-          grep -E "S7BCOVER\||Test Case .*(passed|failed)|error: |\*\* TEST" "$RESULTS/cover.log" || true
+            -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA3_ForcedNoLoad 2>&1 \
+            | tee "$RESULTS/cover.log" | grep --line-buffered -E "S7BCOVER\||Test Case .*(passed|failed)|error: |\*\* TEST"
+          rc=${PIPESTATUS[0]}
+          set -e
           echo "S7D cover tests rc=$rc at $(( $(date +%s) - JOB_T0 )) s into the job"
           exit "$rc"
 
