@@ -58,6 +58,8 @@ struct SiteWebView: UIViewRepresentable {
     var jump: ReaderJump? = nil
     /// A key asked the page to scroll (B-19).
     var keyScroll = KeyScroll(page: false, down: true, token: 0)
+    /// The reader asks WebKit to draw: a loaded page has not said it is drawn (step 7c); the number changes each time.
+    var drawKick = 0
     /// Keys while the page holds them (a tap on the page makes WebKit's view the first responder, and the screen's own
     /// key catcher is then out of the chain): "escape", "pageDown", "pageUp", "lineDown", "lineUp" (tester B retest B-19).
     var onKey: ((String) -> Void)? = nil
@@ -88,8 +90,58 @@ struct SiteWebView: UIViewRepresentable {
         warmModel = model
         if AppModel.tracing { checkRuleLists(model: model) }
         withBlockList { _ in
-            for bridge in [true, false] where spare[bridge] == nil { spare[bridge] = makeWarm(model: model) }
+            for bridge in [true, false] where spare[bridge] == nil { setSpare(makeWarm(model: model), bridge) }
         }
+    }
+
+    // MARK: The spares wait in the window (step 7c, S7-firstrun-03d)
+    //
+    // WebKit draws every page through its GPU process, and that process quits when no page is connected to it: on Back
+    // the reader's web view was thrown away (a new spare was already made), its page process ended, and the GPU process,
+    // left with no page, quit at once under memory pressure ("GPUProcess::tryExitIfUnused: ... no longer useful",
+    // reason IdleExit). The spares were never on screen, so they never connected. The next page then waited for a cold
+    // start of the GPU process before it could draw anything: 1 to 8 s on CI in run 1 of step 7c, 20 to 35 s in the
+    // tester's runs, a white page under the bars. So the spares wait inside the window, behind the app's own view, where
+    // the user never sees them: WebKit counts them as on screen, their blank page draws once and stays connected, the GPU
+    // process stays, and a page is never loaded into a web view outside the window. `-uiTestingOld PARK` keeps the old
+    // way (spares off the window).
+
+    /// A view at the back of the window that holds the spares: no touches, nothing for VoiceOver, white like their pages.
+    @MainActor private static var park: UIView?
+
+    @MainActor private static func parkView() -> UIView? {
+        if let p = park, p.window != nil { return p }
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first,
+              let window = scene.keyWindow ?? scene.windows.first else { return nil }
+        let p = park ?? UIView()
+        p.isUserInteractionEnabled = false
+        p.isAccessibilityElement = false
+        p.accessibilityElementsHidden = true
+        p.backgroundColor = .white
+        p.frame = window.bounds
+        p.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        window.insertSubview(p, at: 0)
+        park = p
+        return p
+    }
+
+    @MainActor private static func setSpare(_ web: WKWebView?, _ bridge: Bool) {
+        spare[bridge] = web
+        if let web { parkSpare(web) }
+    }
+
+    /// Puts a spare in the window, at the window's size; tries again for 20 s while there is no window yet (launch).
+    @MainActor private static func parkSpare(_ web: WKWebView, tries: Int = 0) {
+        guard !TestSwitch.old("PARK"), spare.values.contains(where: { $0 === web }) else { return }
+        guard let p = parkView() else {
+            if tries < 40 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { parkSpare(web, tries: tries + 1) } }
+            return
+        }
+        web.frame = p.bounds
+        web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        p.addSubview(web)
+        warmModel?.trace("spare \(spare[true] === web ? "essay" : "experiment") view in the window")
     }
 
     @MainActor private static func makeWarm(model: AppModel) -> WKWebView? {
@@ -118,13 +170,20 @@ struct SiteWebView: UIViewRepresentable {
         #if DEBUG
         web.isInspectable = true
         #endif
+        #if DEBUG
+        DrawDiag.made[ObjectIdentifier(web)] = Date()
+        #endif
         blank(web)
         return web
     }
 
     /// A blank page of the site's own origin: the process stays the site's, so the next page needs no new one.
     @MainActor private static func blank(_ web: WKWebView) {
-        web.loadHTMLString("<!doctype html><html><head><meta name=viewport content=\"width=device-width\"></head><body></body></html>",
+        #if DEBUG
+        DrawDiag.blanked[ObjectIdentifier(web)] = Date()
+        #endif
+        // One near-white point: a parked spare draws a frame of its own (step 7c), which connects it to WebKit's GPU process.
+        web.loadHTMLString("<!doctype html><html><head><meta name=viewport content=\"width=device-width\"></head><body style=\"margin:0;background:#fff\"><div style=\"width:1px;height:1px;background:#fefefe\"></div></body></html>",
                            baseURL: URL(string: "\(SiteURL.scheme)://artificial-minds.org/"))
     }
 
@@ -161,9 +220,10 @@ struct SiteWebView: UIViewRepresentable {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { wakeSpare(!bridge, model: model) }
         if let w = spare[bridge] {
             spare[bridge] = nil
+            w.autoresizingMask = []      // the reader lays it out from here
             // Another one for the next open (a second essay pushed over this one), once this page is under way.
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                if spare[bridge] == nil, let m = warmModel { spare[bridge] = makeWarm(model: m) }
+                if spare[bridge] == nil, let m = warmModel { setSpare(makeWarm(model: m), bridge) }
             }
             return (w, true)
         }
@@ -246,6 +306,12 @@ struct SiteWebView: UIViewRepresentable {
                 coordinator?.parent.onEvent(.arrived)
             }
             model.trace("web view \(warm ? "warm" : "new"); load \(request?.url?.absoluteString ?? "nothing")")
+            #if DEBUG
+            if DrawDiag.on && bridge {
+                DrawDiag.current = coordinator
+                model.trace("draw: at load (\(warm ? "spare" : "new"), \(DrawDiag.ages(web))): " + DrawDiag.ui(web))
+            }
+            #endif
             // Test switches only: the load is never asked for (step 7b, S7-firstrun-03).
             // NOSTART also stops the blank page makeWarm asked for, so nothing at all loads (run 1 of step 7b: the blank
             // page went on, and the old way showed it).
@@ -292,6 +358,10 @@ struct SiteWebView: UIViewRepresentable {
         if context.coordinator.sentTop != insets.top {
             context.coordinator.sentTop = insets.top
             context.coordinator.send(["type": "insets", "top": insets.top, "bottom": insets.bottom, "side": 0])
+        }
+        if drawKick != context.coordinator.drawKick {
+            context.coordinator.drawKick = drawKick
+            context.coordinator.nudge(after: [0])
         }
         if keyScroll.token != context.coordinator.keyToken {
             context.coordinator.keyToken = keyScroll.token
@@ -362,6 +432,8 @@ struct SiteWebView: UIViewRepresentable {
         web.configuration.userContentController.removeAllUserScripts()
         blank(web)
         spare[bridge] = web
+        // Parked on the next turn, once SwiftUI has taken the view out of the reader.
+        DispatchQueue.main.async { parkSpare(web) }
     }
 
     /// Every host but the site is blocked, so no outside script runs in the app (technical design, sections 3 and 14).
@@ -411,6 +483,7 @@ struct SiteWebView: UIViewRepresentable {
         var sentTop: CGFloat = -1
         var reloads = 0
         var keyToken = 0
+        var drawKick = 0
         /// reader.js said "ready": a jump can be sent.
         var isReady = false
         /// A head whose top did not match the bar: the insets are sent again once, then the head is taken (review R-13).
@@ -429,17 +502,62 @@ struct SiteWebView: UIViewRepresentable {
             // Test switches only: the page never answers (step 7b, S7-firstrun-03).
             if TestSwitch.force("NOPAINT") { parent.model.trace("forced: no painted answer (NOPAINT)"); return }
             let started = Date()
+            #if DEBUG
+            watchStuck(asked: started)
+            #endif
             web.callAsyncJavaScript("try { await document.fonts.ready; } catch (e) {} await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
                                     arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
                 MainActor.assumeIsolated {
                     guard let self, !self.gone else { return }
                     self.parent.model.trace(String(format: "painted (%.0f ms after asking)", Date().timeIntervalSince(started) * 1000))
+                    #if DEBUG
+                    self.drawEnded()
+                    #endif
                     self.parent.onEvent(.painted)
                 }
             }
         }
 
         init(parent: SiteWebView) { self.parent = parent }
+
+        #if DEBUG
+        // MARK: Step 7c diagnostics (DrawDiag.on only)
+        private var drawToken = 0
+        private var stuck = false
+
+        /// While the page has not said it is drawn: its state 3 s after asking and every 3 s up to 27 s.
+        func watchStuck(asked: Date) {
+            guard DrawDiag.on, parent.bridge else { return }
+            drawToken += 1
+            stuck = false
+            let token = drawToken
+            for s in [3.0, 6, 9, 12, 15, 18, 21, 24, 27] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + s) { [weak self] in
+                    guard let self, token == self.drawToken else { return }
+                    self.stuckTick(s)
+                }
+            }
+        }
+
+        func drawEnded() {
+            drawToken += 1
+            guard stuck else { return }
+            stuck = false
+            parent.model.trace("draw: UNSTUCK, painted came")
+        }
+
+        private func stuckTick(_ s: Double) {
+            guard !gone, let web else { return }
+            let model = parent.model
+            if !stuck {
+                stuck = true
+                DrawDiag.stuckCount += 1
+                model.trace("draw: STUCK, no painted \(Int(s)) s after asking (number \(DrawDiag.stuckCount) of this launch)")
+            }
+            model.trace("draw: stuck +\(Int(s)) s: " + DrawDiag.ui(web))
+            DrawDiag.probe(web, "stuck +\(Int(s)) s", model: model)
+        }
+        #endif
 
         func send(_ message: [String: Any]) {
             var m = message
@@ -482,8 +600,16 @@ struct SiteWebView: UIViewRepresentable {
             case "ready":
                 isReady = true
                 paintAsked = false
-                // Fonts start loading with the first layout: asked a little later, as the page is shown.
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.askPainted() }
+                #if DEBUG
+                if DrawDiag.on, let web {
+                    parent.model.trace("draw: at ready: " + DrawDiag.ui(web))
+                    DrawDiag.probe(web, "ready", model: parent.model)
+                }
+                #endif
+                // Asked at once (step 7c: the 0.3 s wait was for web fonts, and the bundled pages use none; the two frames
+                // asked for come after this moment, so the answer still means the page as parsed has been drawn).
+                // `-uiTestingOld DRAW` keeps the 0.3 s.
+                DispatchQueue.main.asyncAfter(deadline: .now() + (TestSwitch.old("DRAW") ? 0.3 : 0)) { [weak self] in self?.askPainted() }
                 let heads = (body["headings"] as? [[String: Any]] ?? []).compactMap { h -> (String, String, Int)? in
                     guard let id = h["id"] as? String, let t = h["text"] as? String else { return nil }
                     return (id, t, h["level"] as? Int ?? 2)
@@ -724,6 +850,9 @@ struct SiteWebView: UIViewRepresentable {
                     MainActor.assumeIsolated { model.trace(line) }
                 }
             }
+            #if DEBUG
+            if DrawDiag.on && parent.bridge { parent.model.trace("draw: at didFinish: " + DrawDiag.ui(webView)) }
+            #endif
             parent.onEvent(.loaded)
             // A page loaded while its view was barely visible can stay unpainted until it scrolls (testers A14, C-19:
             // a blank page, its buttons in place): nudge WebKit to draw, twice.
@@ -735,7 +864,10 @@ struct SiteWebView: UIViewRepresentable {
         /// (R2-a-09: a white page until the reader scrolled). A scroll the reader is making is left alone.
         func nudge(after delays: [Double]) {
             for delay in delays {
-                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web] in
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web, weak self] in
+                    #if DEBUG
+                    if DrawDiag.on, let web, web.window == nil { self?.parent.model.trace("draw: nudge skipped, no window") }
+                    #endif
                     guard let web, web.window != nil else { return }
                     let sv = web.scrollView
                     guard !sv.isDragging, !sv.isDecelerating, !sv.isTracking else { return }
