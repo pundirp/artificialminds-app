@@ -1,6 +1,7 @@
 # One line per repetition: job tag (device-letter: one matrix job each, two at a time), repetition name, mode (fresh,
 # erase, keep), test filter (class or class/method, several joined by +), answer to the Photos question, rounds per
 # phase (S7B), seconds it needs, frame cap, cap per window, then launch arguments for S7B. The first line of a job is fresh.
-# Run 7, main aa8733a: two more iPad installs (run 6's iPad job A lost one install to a runner fault).
+# Run 7, main aa8733a: two more iPad installs (run 6 lost one), and iPad Part A steps 8 and 9 again (run 6 job E froze in step 8).
 ipadpro13-F d-f02-6 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
 ipadpro13-F d-f02-7 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 2 1000 90 8
+ipadpro13-G d-journey-c fresh S7FJourneyTests/test_t01_Launch+S7FJourneyTests/test_t08_Rotation+S7FJourneyTests/test_t09_BackgroundAndQuit allow 0 900 200 6
