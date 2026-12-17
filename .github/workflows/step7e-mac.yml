@@ -1,0 +1,35 @@
+# Step 7e fixer, on the owner's Mac (self-hosted runner, approved 17 December 2026). Temporary: runs only on pushes to
+# fix/step7e-start that change .github/step7e-start/mac.txt, and is removed before the branch is merged. Logs are public:
+# nothing here prints a machine name, a user name, the environment or anything outside the job's workspace.
+name: step7e-mac
+
+on:
+  push:
+    branches: ['fix/step7e-start']
+    paths: ['.github/step7e-start/mac.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step7e-mac
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Probe the Mac
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Tools on this Mac
+        run: |
+          xcodebuild -version || true
+          xcrun simctl list runtimes || true
+          xcrun simctl list devicetypes | grep -E "iPhone SE|iPhone 17 Pro|iPad Pro 13|Duo" || true
+          which xcodegen || true
+          sw_vers -productVersion || true
+          uname -m || true
+          df -h . || true

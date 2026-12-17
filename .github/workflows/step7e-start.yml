@@ -8,6 +8,7 @@ name: step7e-start
 on:
   push:
     branches: ['fix/step7e-start']
+    paths: ['.github/step7e-start/run.txt']
 
 permissions:
   contents: read
