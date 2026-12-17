@@ -79,6 +79,8 @@ struct SiteWebView: UIViewRepresentable {
     // and loads its page in the same process, and a closed page's web view goes back to be taken again.
 
     @MainActor private static var spare: [Bool: WKWebView] = [:]
+    /// Test switches only: web views whose load is never started (`-uiTestingForce NOSTART`).
+    @MainActor private static let forcedNoStart = NSHashTable<WKWebView>.weakObjects()
     @MainActor private static weak var warmModel: AppModel?
 
     /// Makes the spare web views (after the index is in, so the scheme handler knows the pages' hashes).
@@ -141,14 +143,19 @@ struct SiteWebView: UIViewRepresentable {
     }
 
     /// The next page gets a web view of its own, never a spare: its first one did not draw (ReaderView, step 7,
-    /// S7-firstrun-03).
+    /// S7-firstrun-03). Only under `-uiTestingOld RELOAD` since step 7b.
     @MainActor static var freshNext = false
+    /// Test switches only (`-uiTestingForce NOLOAD`): the first page of this launch has been held back once.
+    @MainActor static var heldOnce = false
 
     /// A ready web view for an essay (bridge) or an experiment, taken from the spares when there is one.
     @MainActor private static func take(bridge: Bool, model: AppModel) -> (WKWebView, warm: Bool)? {
         if freshNext {
             freshNext = false
-            return makeWarm(model: model).map { ($0, false) }
+            guard let w = makeWarm(model: model) else { return nil }
+            // `-uiTestingForce NOSTART`: the case the step 7b tester saw, a new web view that never loads.
+            if TestSwitch.force("NOSTART") { forcedNoStart.add(w) }
+            return (w, false)
         }
         // Started after this page's own load has been asked for (the caller loads at once), so it never comes first.
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { wakeSpare(!bridge, model: model) }
@@ -239,6 +246,13 @@ struct SiteWebView: UIViewRepresentable {
                 coordinator?.parent.onEvent(.arrived)
             }
             model.trace("web view \(warm ? "warm" : "new"); load \(request?.url?.absoluteString ?? "nothing")")
+            // Test switches only: the load is never asked for (step 7b, S7-firstrun-03).
+            if Self.forcedNoStart.contains(web) { model.trace("forced: this load never starts (NOSTART)"); return }
+            if bridge && TestSwitch.force("NOLOAD") && !Self.heldOnce {
+                Self.heldOnce = true
+                model.trace("forced: this load never starts (NOLOAD)")
+                return
+            }
             if let request { web.load(request) }
         }
         if Self.compiled != nil, let (web, warm) = Self.take(bridge: bridge, model: model) {
@@ -334,6 +348,8 @@ struct SiteWebView: UIViewRepresentable {
     """
 
     static func dismantleUIView(_ web: WKWebView, coordinator: Coordinator) {
+        // A late answer of this page (its "painted") must not reach the reader's next attempt (step 7b).
+        coordinator.gone = true
         web.configuration.userContentController.removeAllScriptMessageHandlers()
         web.stopLoading()
         web.navigationDelegate = nil
@@ -399,6 +415,8 @@ struct SiteWebView: UIViewRepresentable {
         var insetsResent = false
         /// This load's page has said it is drawn (`.painted` sent once per load).
         var paintAsked = false
+        /// The web view has left the screen (dismantled): its late answers are dropped.
+        var gone = false
 
         /// The page's fonts are in and it has been through two of its frames: it is drawn, and the reader's cover may go
         /// (step 7, S7-firstrun-02: on the first essay of a fresh install the cover lifted on a white page for 1.2 to 2 s,
@@ -406,11 +424,13 @@ struct SiteWebView: UIViewRepresentable {
         func askPainted() {
             guard !paintAsked, let web else { return }
             paintAsked = true
+            // Test switches only: the page never answers (step 7b, S7-firstrun-03).
+            if TestSwitch.force("NOPAINT") { parent.model.trace("forced: no painted answer (NOPAINT)"); return }
             let started = Date()
             web.callAsyncJavaScript("try { await document.fonts.ready; } catch (e) {} await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
                                     arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
                 MainActor.assumeIsolated {
-                    guard let self else { return }
+                    guard let self, !self.gone else { return }
                     self.parent.model.trace(String(format: "painted (%.0f ms after asking)", Date().timeIntervalSince(started) * 1000))
                     self.parent.onEvent(.painted)
                 }
@@ -674,7 +694,7 @@ struct SiteWebView: UIViewRepresentable {
                         webView.callAsyncJavaScript("await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
                                                     arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
                             MainActor.assumeIsolated {
-                                guard let self else { return }
+                                guard let self, !self.gone else { return }
                                 self.parent.model.trace("painted")
                                 self.parent.onEvent(.painted)
                             }

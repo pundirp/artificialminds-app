@@ -317,6 +317,7 @@ struct ReaderView: View {
         .task(id: attempt) { await watchSlow() }
         .onAppear {
             model.traceOpen("reader \(piece?.id ?? pageURL?.lastPathComponent ?? "")")
+            if piece == nil && !target.withdrawn && !TestSwitch.old("SPIN") { model.trace("cover with the spinner") }
             if Self.assistiveTechRunning { barsShown = true }
         }
         // The bars never hide while VoiceOver or Switch Control runs (SiteWebView drops the page's "bars" messages
@@ -414,6 +415,10 @@ struct ReaderView: View {
                 switch machine.state {
                 case .slow:
                     ProgressView().progressViewStyle(.circular).tint(Theme.ink)   // a sign that moves (tester C-09)
+                case .cover where piece == nil && !TestSwitch.old("SPIN"):
+                    // A site page (About, Privacy policy) has no title on its cover, and About no picture: plain paper read
+                    // as a blank page for 1 to 4 s (step 7b, S7-firstrun-08). The spinner shows from the first frame.
+                    ProgressView().progressViewStyle(.circular).tint(Theme.ink)
                 case .failed(let f):
                     // The mock: the line and Try again centred under the title.
                     Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
@@ -539,21 +544,24 @@ struct ReaderView: View {
             pageLoaded = true
             if let piece { model.markOpened(piece) }
             if head != nil { handOver() }
-            // If the page never says where its title is, hand over anyway (the same attempt only: review R-17).
+            // The backstop: 4 s after the load the cover lifts, whether or not the page has said where its title is or
+            // that it is drawn (the same attempt only: review R-17). A loaded page is never thrown away (step 7b,
+            // S7-firstrun-03 and -03b): the step 7 defence loaded a page not drawn in 4 s again in a new web view, and that
+            // view needs a page process of its own, which on a busy simulator took 1 to 18 s to start and once more than
+            // 23 s, under a cover with a spinner; and a "painted" that came 2 ms after the 4 s threw a drawn page away.
+            // A "painted" that comes late keeps the page. `-uiTestingOld RELOAD` keeps the step 7 way.
             let a = attempt
             Task {
                 try? await Task.sleep(for: .milliseconds(4000))
                 guard a == attempt, !coverGone else { return }
-                // Loaded and still not drawn after 4 s: its web view is not drawing (step 7, S7-firstrun-03: Privacy policy
-                // stayed white for 20 s on the iPhone). Once, the page loads again, under the cover, in a new web view.
-                if !painted && !redrawn && !TestSwitch.old("PAINT") {
+                if TestSwitch.old("RELOAD") && !painted && !redrawn {
                     redrawn = true
                     model.trace("not drawn 4 s after the load: a new web view")
                     SiteWebView.freshNext = true
                     retry()
                     return
                 }
-                model.trace("cover lifted by the backstop")
+                model.trace(painted ? "cover lifted by the backstop" : "cover lifted by the backstop, not drawn yet")
                 handOver(force: true)
             }
         case .head(let t, let p):
