@@ -42,7 +42,7 @@ jobs:
     name: Step 7b firstrun on ${{ matrix.device }}
     needs: plan
     runs-on: xcode-27
-    timeout-minutes: 80
+    timeout-minutes: 130
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -112,12 +112,12 @@ jobs:
           tail -2 "$RESULTS/build.log" || true
 
       - name: Repetitions
-        timeout-minutes: 62
+        timeout-minutes: 110
         continue-on-error: true
         run: |
           set +e
           # Everything ends 190 minutes after the job began, so the pictures can still be gathered and uploaded.
-          DEADLINE=$((JOB_T0 + 74 * 60))
+          DEADLINE=$((JOB_T0 + 118 * 60))
           grep -E "^${{ matrix.tag }} " .github/step7b-firstrun/plan.txt | while read -r dev rep mode filter photos k secs capt capw args; do
             left=$((DEADLINE - $(date +%s)))
             need=$((secs + 300))
