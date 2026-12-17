@@ -26,6 +26,9 @@ enum BridgeEvent {
     case restored
     /// An experiment's page has text and has been through two of its frames: it is drawn (step 7, S7-firstrun-02).
     case painted
+    /// WebKit did not start this web view's load, asked twice (step 7e, S7-firstrun-03e): the screen gives the page
+    /// another web view (it bumps its id). Sent only when the screen allowed it (`changeView`).
+    case notStarted
 }
 
 /// A key's scroll: a screen or a line, down or up; the token changes with every press.
@@ -60,6 +63,10 @@ struct SiteWebView: UIViewRepresentable {
     var keyScroll = KeyScroll(page: false, down: true, token: 0)
     /// The reader asks WebKit to draw: a loaded page has not said it is drawn (step 7c); the number changes each time.
     var drawKick = 0
+    /// A load WebKit has not started 4 s after it was asked for is asked for again once on this web view (step 7e).
+    var askAgain = true
+    /// ... and 4 s after that the screen is told (`.notStarted`) to give the page another web view (step 7e).
+    var changeView = false
     /// Keys while the page holds them (a tap on the page makes WebKit's view the first responder, and the screen's own
     /// key catcher is then out of the chain): "escape", "pageDown", "pageUp", "lineDown", "lineUp" (tester B retest B-19).
     var onKey: ((String) -> Void)? = nil
@@ -126,6 +133,40 @@ struct SiteWebView: UIViewRepresentable {
         return p
     }
 
+    // MARK: Has a spare's page process answered? (step 7e, S7-firstrun-03e)
+    //
+    // A load given to a web view whose page process has not yet run that view's first page waits for the process: in the
+    // step 7b tester's 511 loads, 38 of the 46 that took more than 2 s to start (the two of 15.7 and 17.8 s among them)
+    // were such views, the blank page decided a moment before the reader's page; twice a page never started at all (About
+    // from Settings after an offline launch, and a new web view of the old reload). While a web view waits as a spare it
+    // has a small delegate of its own that notes when its blank page has loaded; a spare whose blank page has not loaded
+    // `spareSilentLimit` seconds after it was first asked for is not given to a page, which gets a new web view instead.
+
+    /// Seconds after a spare first asked for its blank page with no blank page loaded, after which it is not used.
+    static let spareSilentLimit: TimeInterval = 8
+    /// Spares whose page process has loaded a page since it started.
+    @MainActor private static let answered = NSHashTable<WKWebView>.weakObjects()
+    /// When a spare that has not answered first asked for its blank page.
+    @MainActor private static let silentSince = NSMapTable<WKWebView, NSDate>.weakToStrongObjects()
+
+    /// The spares' delegate: notes a loaded blank page, and loads it again when the spare's page process ends.
+    @MainActor private final class SpareWatch: NSObject, WKNavigationDelegate {
+        static let shared = SpareWatch()
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            SiteWebView.answered.add(webView)
+            SiteWebView.silentSince.removeObject(forKey: webView)
+        }
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            SiteWebView.answered.remove(webView)
+            SiteWebView.warmModel?.trace("spare \(SiteWebView.kind(webView)) view: its page process ended; blank page again")
+            SiteWebView.blank(webView)
+        }
+    }
+
+    @MainActor private static func kind(_ web: WKWebView) -> String {
+        spare[true] === web ? "essay" : spare[false] === web ? "experiment" : "taken"
+    }
+
     @MainActor private static func setSpare(_ web: WKWebView?, _ bridge: Bool) {
         spare[bridge] = web
         if let web { parkSpare(web) }
@@ -173,6 +214,7 @@ struct SiteWebView: UIViewRepresentable {
         #if DEBUG
         DrawDiag.made[ObjectIdentifier(web)] = Date()
         #endif
+        web.navigationDelegate = SpareWatch.shared
         blank(web)
         return web
     }
@@ -182,6 +224,7 @@ struct SiteWebView: UIViewRepresentable {
         #if DEBUG
         DrawDiag.blanked[ObjectIdentifier(web)] = Date()
         #endif
+        if !answered.contains(web) && silentSince.object(forKey: web) == nil { silentSince.setObject(NSDate(), forKey: web) }
         // One near-white point: a parked spare draws a frame of its own (step 7c), which connects it to WebKit's GPU process.
         web.loadHTMLString("<!doctype html><html><head><meta name=viewport content=\"width=device-width\"></head><body style=\"margin:0;background:#fff\"><div style=\"width:1px;height:1px;background:#fefefe\"></div></body></html>",
                            baseURL: URL(string: "\(SiteURL.scheme)://artificial-minds.org/"))
@@ -204,8 +247,10 @@ struct SiteWebView: UIViewRepresentable {
     /// The next page gets a web view of its own, never a spare: its first one did not draw (ReaderView, step 7,
     /// S7-firstrun-03). Only under `-uiTestingOld RELOAD` since step 7b.
     @MainActor static var freshNext = false
-    /// Test switches only (`-uiTestingForce NOLOAD`): the first page of this launch has been held back once.
-    @MainActor static var heldOnce = false
+    /// Test switches only: how many of the reader's next loads are never asked for (step 7e). `-uiTestingForce SWALLOW1`:
+    /// the first (asking again starts it); SWALLOW2: both loads of the first web view (the second web view starts it);
+    /// NOLOAD: all three loads of the first opening, so nothing starts and the reader's limit ends the wait (step 7b).
+    @MainActor static var swallowLeft = TestSwitch.force("NOLOAD") ? 3 : TestSwitch.force("SWALLOW2") ? 2 : TestSwitch.force("SWALLOW1") ? 1 : 0
 
     /// A ready web view for an essay (bridge) or an experiment, taken from the spares when there is one.
     @MainActor private static func take(bridge: Bool, model: AppModel) -> (WKWebView, warm: Bool)? {
@@ -220,11 +265,24 @@ struct SiteWebView: UIViewRepresentable {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { wakeSpare(!bridge, model: model) }
         if let w = spare[bridge] {
             spare[bridge] = nil
-            w.autoresizingMask = []      // the reader lays it out from here
             // Another one for the next open (a second essay pushed over this one), once this page is under way.
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
                 if spare[bridge] == nil, let m = warmModel { setSpare(makeWarm(model: m), bridge) }
             }
+            let name = bridge ? "essay" : "experiment"
+            let silent = silentSince.object(forKey: w).map { Date().timeIntervalSince($0 as Date) }
+            if !answered.contains(w), let silent, silent >= spareSilentLimit {
+                // Its page process has not answered (step 7e): a page given to it may never start.
+                model.trace(String(format: "spare %@ view: no blank page %.1f s after asking: a new web view", name, silent))
+                w.removeFromSuperview()
+                return makeWarm(model: model).map { ($0, false) }
+            }
+            // The trace file only (the on-screen trace keeps its length): whether this spare's process has answered.
+            if AppModel.tracing {
+                TraceFile.write(answered.contains(w) ? "spare \(name) view: its blank page loaded"
+                                : String(format: "spare %@ view: blank page asked %.1f s ago, not loaded yet", name, silent ?? -1))
+            }
+            w.autoresizingMask = []      // the reader lays it out from here
             return (w, true)
         }
         return makeWarm(model: model).map { ($0, false) }
@@ -303,6 +361,7 @@ struct SiteWebView: UIViewRepresentable {
             // WebKit's commit came 32 s after the app had served the page (run 49787082719), and the wait's timer must
             // not count that time as "nothing came".
             (web.configuration.urlSchemeHandler(forURLScheme: SiteURL.scheme) as? SiteSchemeHandler)?.onServed = { [weak coordinator] in
+                coordinator?.loadStarted()
                 coordinator?.parent.onEvent(.arrived)
             }
             model.trace("web view \(warm ? "warm" : "new"); load \(request?.url?.absoluteString ?? "nothing")")
@@ -316,12 +375,10 @@ struct SiteWebView: UIViewRepresentable {
             // NOSTART also stops the blank page makeWarm asked for, so nothing at all loads (run 1 of step 7b: the blank
             // page went on, and the old way showed it).
             if Self.forcedNoStart.contains(web) { web.stopLoading(); model.trace("forced: this load never starts (NOSTART)"); return }
-            if bridge && TestSwitch.force("NOLOAD") && !Self.heldOnce {
-                Self.heldOnce = true
-                model.trace("forced: this load never starts (NOLOAD)")
-                return
-            }
-            if let request { web.load(request) }
+            coordinator.request = request
+            coordinator.issueLoad()
+            // WebKit may not start it (step 7e): watched until it does.
+            coordinator.watchStart(askAgain: askAgain, changeView: changeView)
         }
         if Self.compiled != nil, let (web, warm) = Self.take(bridge: bridge, model: model) {
             open(web, warm: warm)
@@ -426,10 +483,15 @@ struct SiteWebView: UIViewRepresentable {
         web.stopLoading()
         web.navigationDelegate = nil
         web.uiDelegate = nil
+        // A web view whose load WebKit never started is not kept as a spare (step 7e): its page process may never answer.
+        if coordinator.stalled { answered.remove(web); return }
         // Back to the spares when there is room, with a blank page of the site, so its process stays warm.
         let bridge = coordinator.parent.bridge
         guard web.configuration.urlSchemeHandler(forURLScheme: SiteURL.scheme) != nil, spare[bridge] == nil else { return }
         web.configuration.userContentController.removeAllUserScripts()
+        // Its page process has answered if this page's load started.
+        if coordinator.everStarted { answered.add(web); silentSince.removeObject(forKey: web) } else { answered.remove(web) }
+        web.navigationDelegate = SpareWatch.shared
         blank(web)
         spare[bridge] = web
         // Parked on the next turn, once SwiftUI has taken the view out of the reader.
@@ -492,6 +554,73 @@ struct SiteWebView: UIViewRepresentable {
         var paintAsked = false
         /// The web view has left the screen (dismantled): its late answers are dropped.
         var gone = false
+        /// This page's request, for asking again (step 7e).
+        var request: URLRequest?
+        /// WebKit's start of this page's load is watched (step 7e).
+        private var startWatch: LoadStartWatch?
+        private var startToken = 0
+        private var askedAt = Date()
+        /// WebKit started this page's load at least once in this web view.
+        var everStarted = false
+        /// WebKit never started the load here and the page moved to another web view: this one is let go.
+        var stalled = false
+
+        /// Asks WebKit to load the page, unless a test switch swallows the load (`-uiTestingForce SWALLOW1` and others).
+        func issueLoad() {
+            guard let web, let request else { return }
+            if parent.bridge && SiteWebView.swallowLeft > 0 {
+                SiteWebView.swallowLeft -= 1
+                parent.model.trace("forced: this load never starts (\(SiteWebView.swallowLeft) more)")
+                return
+            }
+            web.load(request)
+        }
+
+        /// Watches the load just asked for until WebKit starts it (step 7e, LoadStartWatch): asks again, then asks the
+        /// screen for another web view.
+        func watchStart(askAgain: Bool, changeView: Bool) {
+            guard request != nil else { return }
+            askedAt = Date()
+            startWatch = LoadStartWatch(askedAt: askedAt, askAgain: askAgain, changeView: changeView)
+            startToken += 1
+            tickStart(startToken)
+        }
+
+        private func tickStart(_ token: Int) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                guard let self, token == self.startToken, !self.gone, var w = self.startWatch, !w.finished else { return }
+                let step = w.check(now: Date(), active: UIApplication.shared.applicationState == .active)
+                self.startWatch = w
+                let after = Date().timeIntervalSince(self.askedAt)
+                switch step {
+                case .askAgain?:
+                    self.parent.model.trace(String(format: "load not started after %.1f s: asked again", after))
+                    self.issueLoad()
+                case .otherView?:
+                    self.parent.model.trace(String(format: "load not started after %.1f s: a second web view", after))
+                    self.stalled = true
+                    self.parent.onEvent(.notStarted)
+                    return
+                case .leave?:
+                    self.parent.model.trace(String(format: "load not started after %.1f s: the limit ends the wait", after))
+                    return
+                case nil:
+                    break
+                }
+                self.tickStart(token)
+            }
+        }
+
+        /// WebKit asked to decide on this page, or asked the app for one of its files: the load has started.
+        func loadStarted() {
+            everStarted = true
+            guard var w = startWatch, !w.started else { return }
+            let late = w.asked > 1
+            w.start()
+            startWatch = w
+            // Traced only when it came after asking again, so the trace keeps its usual length.
+            if late { parent.model.trace(String(format: "load started %.1f s after the first ask", Date().timeIntervalSince(askedAt))) }
+        }
 
         /// The page's fonts are in and it has been through two of its frames: it is drawn, and the reader's cover may go
         /// (step 7, S7-firstrun-02: on the first essay of a fresh install the cover lifted on a white page for 1.2 to 2 s,
@@ -777,6 +906,9 @@ struct SiteWebView: UIViewRepresentable {
         // MARK: Links: one table for every navigation, new windows included (technical design, section 5).
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
             guard let url = action.request.url else { return .cancel }
+            if action.targetFrame?.isMainFrame == true, let asked = request?.url, url.host == asked.host, url.path == asked.path {
+                loadStarted()
+            }
             parent.model.trace("decide \(action.navigationType.rawValue) main=\(action.targetFrame?.isMainFrame ?? false) \(url.absoluteString.prefix(120))")
             // The first load, the page's own sub-frames, and a reload of the page (after WebKit's process died: review
             // R-01; was routed as a link, cancelled, and a second copy of the page pushed) load normally.
