@@ -320,7 +320,7 @@ final class S7BRecountTests: S7FBase {
         sleep(6)
         XCUIDevice.shared.press(.home)
         sleep(2)
-        let icon = springboard.icons.matching(NSPredicate(format: "label CONTAINS[c] 'Artificial'")).firstMatch
+        let icon = springboard.icons.matching(NSPredicate(format: "label == 'Artificial Minds'")).firstMatch
         var pages = 0
         while !(icon.exists && icon.isHittable) && pages < 6 {
             springboard.swipeLeft(); sleep(1); pages += 1

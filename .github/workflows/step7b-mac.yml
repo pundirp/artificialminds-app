@@ -55,7 +55,16 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v7
+      # A quiet checkout of this commit (the public repository, no credentials): actions/checkout prints the runner's
+      # folders, which name the Mac's account; this step prints no path at all.
+      - name: Get this commit (quiet)
+        timeout-minutes: 5
+        run: |
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
+          git init -q . > /dev/null 2>&1
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null 2>&1 || { echo "S7B fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null 2>&1
+          echo "S7B checked out $(git rev-parse --short HEAD)"
 
       - name: Xcode
         timeout-minutes: 3
