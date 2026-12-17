@@ -192,7 +192,7 @@ final class S7BRecountTests: S7FBase {
         if !drawn || first { shot(label + "-globe") }
     }
 
-    /// One opening of a Settings row: the time until the page has ink (at most 20 s), the trace, Back, Done.
+    /// One opening of a Settings row: shots at 2 s and 9 s, the trace once (did the cover lift), Back, Done.
     func openPage(_ row: String, _ key: String, _ phase: String, _ n: Int) {
         let settings = app.buttons["Settings"].firstMatch
         guard settings.waitForExistence(timeout: 8) else { out("PAGE", "\(phase) \(key) \(n): no Settings button"); shot("\(phase)-no-settings"); toHome(); return }
@@ -201,27 +201,20 @@ final class S7BRecountTests: S7FBase {
         guard b.waitForExistence(timeout: 4) else { out("PAGE", "\(phase) \(key) \(n): no row"); toHome(); return }
         if !b.isHittable { swipeUpScreen(); sleep(1) }
         let label = "\(phase)-\(key)-\(n)"
-        mark(label, 8, cap: 8)
-        let t0 = Date()
+        mark(label, 10, cap: 10)
         tapIt(b, row)
-        var drawnAt = -1.0
-        var shots: [Double] = [2, 8]
-        var hits = 0
-        while Date().timeIntervalSince(t0) < 20 {
-            usleep(400_000)
-            let el = Date().timeIntervalSince(t0)
-            if let s = shots.first, el >= s { shot("\(label)-at-\(Int(s))s"); shots.removeFirst() }
-            let readerUp = app.buttons["Back"].firstMatch.exists && !(app.buttons["Done"].firstMatch.exists && app.buttons["Done"].firstMatch.isHittable)
-            if readerUp && inkShare() > 0.006 { hits += 1; if hits >= 2 { drawnAt = el; break } } else { hits = 0 }
-        }
+        // No query of the app while the page comes (XCUITest's queries hold the app's main thread for seconds):
+        // the screen alone at 2 s and 9 s, then the trace once. The film and the trace give the verdict.
+        usleep(2_000_000); shot("\(label)-at-2s")
+        usleep(6_500_000); shot("\(label)-at-9s")
         let tr = traceKeys()
-        let blank = drawnAt < 0
-        out("PAGE", "\(phase) \(key) \(n): drawn \(blank ? "NEVER in 20 s" : String(format: "%.1f s", drawnAt)) | trace: \(tr)")
+        let blank = !tr.contains("cover lifted")
+        out("PAGE", "\(phase) \(key) \(n): cover \(blank ? "NOT lifted by 9 s" : "lifted") | trace: \(tr)")
         if blank {
-            shot("BLANK-\(label)")
-            out("PAGE", "BLANK \(label) full trace: " + traceText("reader-trace").replacingOccurrences(of: "\n", with: " / "))
+            usleep(10_000_000); shot("LATE-\(label)-at-19s")
+            out("PAGE", "LATE \(label) at 19 s trace: " + traceText("reader-trace").replacingOccurrences(of: "\n", with: " / "))
         }
-        if key == "about" && !blank { globeCheck(label, first: n == 1) }
+        if key == "about" && n == 1 { shot("\(label)-globe-view"); swipeUpScreen(); usleep(800_000); shot("\(label)-globe-scrolled") }
         readerBack(label + "-back", 3)
         let done = app.buttons["Done"].firstMatch
         if done.waitForExistence(timeout: 4) && done.isHittable { done.tap(); sleep(1) }
@@ -229,6 +222,7 @@ final class S7BRecountTests: S7FBase {
     }
 
     func phase(_ name: String) {
+        guard rounds > 0 else { return }
         for n in 1...rounds {
             openPage("Privacy policy", "privacy", name, n)
             openPage("About Artificial Minds", "about", name, n)
@@ -244,7 +238,7 @@ final class S7BRecountTests: S7FBase {
         launchApp([], "b02-launch")
         _ = openEssay("Aldous Finch", "b02-first-essay", window: 15)
         readAndBack("b02-first-essay")
-        if !extraArgs.isEmpty { return }
+        if !extraArgs.isEmpty || rounds == 0 { return }
         phase("online-after-essay")
         XCUIDevice.shared.press(.home); sleep(3)
         launchApp(["-uiTestingOffline"], "b02-offline-launch")
