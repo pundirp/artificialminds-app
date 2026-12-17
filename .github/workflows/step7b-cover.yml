@@ -126,7 +126,9 @@ jobs:
           TEST_RUNNER_S7_OUT="$OUT/shots" xcodebuild test-without-building -enableCodeCoverage NO \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/tests.xcresult" \
-            -only-testing:ArtificialMindsUITests/Step7bCoverTests \
+            -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA1_ForcedNoPaintNoStart \
+            -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA2_ForcedNoPaintNoStartOld \
+            -only-testing:ArtificialMindsUITests/Step7bCoverTests/testA3_ForcedNoLoad \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 700 \
             > "$OUT/test.log" 2>&1 < /dev/null
           echo "S7C test rc=$?"
@@ -143,6 +145,26 @@ jobs:
             echo "S7C no frames (video, tool or marks missing)"
           fi
           rm -f "$OUT/screen.mp4"
+
+      - name: The reader's ci.yml tests, as ci.yml runs them (run 49931982315's iPad retried ReaderFlowUITests/testF19EndLinks)
+        timeout-minutes: 30
+        continue-on-error: true
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.tag }}
+        run: |
+          set +e
+          ID="${{ steps.sim.outputs.id }}"
+          xcodebuild test-without-building -enableCodeCoverage NO \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$ID" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$OUT/ci-reader.xcresult" \
+            -only-testing:ArtificialMindsUITests/ReaderFlowUITests \
+            -only-testing:ArtificialMindsUITests/ReaderFixTests \
+            -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap \
+            -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows \
+            > "$OUT/ci-reader.log" 2>&1 < /dev/null
+          echo "S7C ci reader rc=$?"
+          grep -E "Test Case .*(passed|failed|skipped)|error: |F19|\*\* TEST" "$OUT/ci-reader.log" | grep -v "^--- \|newest lines" | cut -c1-900 | head -80
+          rm -rf "$OUT/ci-reader.xcresult"
 
       - name: Pictures for the artifact
         if: always()

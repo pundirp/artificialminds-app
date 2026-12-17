@@ -38,9 +38,9 @@ final class Step7bCoverTests: S7SBase {
         return e.exists ? e.label : ""
     }
 
-    /// The trace's time of a line, in seconds after the reader opened ("[1234 ms] cover lifted"), or -1.
+    /// The trace's time of its newest such line, in seconds after the reader opened ("[1234 ms] cover lifted"), or -1.
     func traceTime(_ tail: String, _ what: String) -> Double {
-        for line in tail.split(separator: "\n") where line.contains(what) {
+        for line in tail.split(separator: "\n").reversed() where line.contains(what) {
             if let a = line.range(of: "["), let b = line.range(of: " ms]"), a.upperBound < b.lowerBound {
                 return (Double(line[a.upperBound..<b.lowerBound]) ?? -1000) / 1000
             }
@@ -83,13 +83,16 @@ final class Step7bCoverTests: S7SBase {
     }
 
     /// Waits until the cover has lifted (trace) or "This did not load." with Try again is up, at most `limit` seconds after
-    /// `t0`, looking once a second. Returns ("lifted" | "did not load" | "NEITHER", seconds after t0).
+    /// `t0`. It looks only every 4 s: each look is a snapshot of the app, and under XCUITest those held the app's main
+    /// thread up to 84 s in run 1, which is what the look then measured. Returns ("lifted" | "did not load" | "NEITHER",
+    /// seconds after t0 when seen). The verdict uses the app's own clock (`appSeconds`).
     func outcome(_ t0: Date, limit: Double) -> (String, Double) {
         while Date().timeIntervalSince(t0) < limit {
-            sleep(1)
+            sleep(4)
             if traceTail().contains("cover lifted") { return ("lifted", Date().timeIntervalSince(t0)) }
             if app.buttons["Try again"].firstMatch.exists { return ("did not load", Date().timeIntervalSince(t0)) }
         }
+        if traceTail().contains("cover lifted") { return ("lifted", Date().timeIntervalSince(t0)) }
         return ("NEITHER", Date().timeIntervalSince(t0))
     }
 
@@ -121,21 +124,23 @@ final class Step7bCoverTests: S7SBase {
             for (row, k) in [("Privacy policy", "privacy"), ("About", "about")] {
                 let label = "a1-\(k)-\(n)"
                 guard let t0 = openFromSettings(row, label, film: n == 1 ? 12 : 0) else { bad.append("\(label) not opened"); continue }
-                let (what, s) = outcome(t0, limit: 20)
+                let (what, s) = outcome(t0, limit: 30)
                 let tail = traceTail()
                 let shown = traceTime(tail, "page shown"), lifted = traceTime(tail, "cover lifted")
                 let line = "\(label): \(what) at \(String(format: "%.1f", s)) s after the tap (trace: page shown \(String(format: "%.2f", shown)) s, cover lifted \(String(format: "%.2f", lifted)) s after the open), backstop \(tail.contains("cover lifted by the backstop") ? "yes" : "no"), new web view \(tail.contains("a new web view") ? "YES" : "no")"
                 log(line)
-                if what != "lifted" || tail.contains("a new web view") { bad.append(label); shot("\(label)-BAD") }
+                // By the app's clock: the cover lifted within 20 s of the open, with no second web view.
+                if lifted < 0 || lifted > 20 || tail.contains("a new web view") { bad.append(label); shot("\(label)-BAD") }
                 if n == 1 { shot("\(label)-end") }
                 backToHome("\(label)-back")
             }
         }
         if let t0 = openFeel("a1-essay-open") {
-            let (what, s) = outcome(t0, limit: 20)
+            let (what, s) = outcome(t0, limit: 30)
             let tail = traceTail()
             log("a1-essay: \(what) at \(String(format: "%.1f", s)) s after the tap (trace: page shown \(String(format: "%.2f", traceTime(tail, "page shown"))) s, cover lifted \(String(format: "%.2f", traceTime(tail, "cover lifted"))) s), new web view \(tail.contains("a new web view") ? "YES" : "no")")
-            if what != "lifted" { bad.append("essay") }
+            let el = traceTime(tail, "cover lifted")
+            if el < 0 || el > 20 || tail.contains("a new web view") { bad.append("essay") }
             shot("a1-essay-end")
             readerBack("a1-essay-back", 3)
         }
@@ -151,9 +156,9 @@ final class Step7bCoverTests: S7SBase {
         guard let t0 = openFromSettings("Privacy policy", "a2-old-privacy", film: 12) else { return }
         sleep(10)
         shot("a2-old-privacy-at-12s")
-        let (what, s) = outcome(t0, limit: 50)
+        let (what, s) = outcome(t0, limit: 60)
         let tail = traceTail()
-        log("a2-old-privacy: \(what) at \(String(format: "%.1f", s)) s after the tap; new web view \(tail.contains("a new web view") ? "yes" : "no"); forced no start \(tail.contains("NOSTART") ? "yes" : "no")")
+        log("a2-old-privacy: \(what) at \(String(format: "%.1f", s)) s after the tap; app clock: page shown \(String(format: "%.2f", traceTime(tail, "page shown"))) s, cover lifted \(String(format: "%.2f", traceTime(tail, "cover lifted"))) s, gave up \(String(format: "%.2f", traceTime(tail, "gave up waiting"))) s after the open; new web view \(tail.contains("a new web view") ? "yes" : "no"); forced no start \(tail.contains("NOSTART") ? "yes" : "no")")
         shot("a2-old-privacy-end")
         backToHome("a2-old-privacy-back")
     }
@@ -164,8 +169,8 @@ final class Step7bCoverTests: S7SBase {
         executionTimeAllowance = 400
         launch(["-uiTestingForce", "NOLOAD"])
         guard let t0 = openFromSettings("Privacy policy", "a3-privacy", film: 6) else { XCTFail("no Privacy policy"); return }
-        let (what, s) = outcome(t0, limit: 45)
-        log("a3-privacy: \(what) at \(String(format: "%.1f", s)) s after the tap")
+        let (what, s) = outcome(t0, limit: 60)
+        log("a3-privacy: \(what) at \(String(format: "%.1f", s)) s after the tap; app clock: gave up \(String(format: "%.2f", traceTime(traceTail(), "gave up waiting"))) s after the open")
         shot("a3-privacy-did-not-load")
         XCTAssertEqual(what, "did not load", "a load that never starts ends on Try again")
         let again = app.buttons["Try again"].firstMatch
@@ -173,7 +178,7 @@ final class Step7bCoverTests: S7SBase {
             mark("a3-privacy-try-again", 8, cap: 10)
             let t1 = Date()
             again.tap()
-            let (w2, s2) = outcome(t1, limit: 20)
+            let (w2, s2) = outcome(t1, limit: 30)
             log("a3-privacy after Try again: \(w2) at \(String(format: "%.1f", s2)) s")
             shot("a3-privacy-after-try-again")
             XCTAssertEqual(w2, "lifted", "Try again shows the page")

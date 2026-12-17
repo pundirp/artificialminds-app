@@ -247,7 +247,9 @@ struct SiteWebView: UIViewRepresentable {
             }
             model.trace("web view \(warm ? "warm" : "new"); load \(request?.url?.absoluteString ?? "nothing")")
             // Test switches only: the load is never asked for (step 7b, S7-firstrun-03).
-            if Self.forcedNoStart.contains(web) { model.trace("forced: this load never starts (NOSTART)"); return }
+            // NOSTART also stops the blank page makeWarm asked for, so nothing at all loads (run 1 of step 7b: the blank
+            // page went on, and the old way showed it).
+            if Self.forcedNoStart.contains(web) { web.stopLoading(); model.trace("forced: this load never starts (NOSTART)"); return }
             if bridge && TestSwitch.force("NOLOAD") && !Self.heldOnce {
                 Self.heldOnce = true
                 model.trace("forced: this load never starts (NOLOAD)")
