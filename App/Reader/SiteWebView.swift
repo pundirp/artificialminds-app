@@ -118,12 +118,18 @@ struct SiteWebView: UIViewRepresentable {
         #if DEBUG
         web.isInspectable = true
         #endif
+        #if DEBUG
+        DrawDiag.made[ObjectIdentifier(web)] = Date()
+        #endif
         blank(web)
         return web
     }
 
     /// A blank page of the site's own origin: the process stays the site's, so the next page needs no new one.
     @MainActor private static func blank(_ web: WKWebView) {
+        #if DEBUG
+        DrawDiag.blanked[ObjectIdentifier(web)] = Date()
+        #endif
         web.loadHTMLString("<!doctype html><html><head><meta name=viewport content=\"width=device-width\"></head><body></body></html>",
                            baseURL: URL(string: "\(SiteURL.scheme)://artificial-minds.org/"))
     }
@@ -246,6 +252,12 @@ struct SiteWebView: UIViewRepresentable {
                 coordinator?.parent.onEvent(.arrived)
             }
             model.trace("web view \(warm ? "warm" : "new"); load \(request?.url?.absoluteString ?? "nothing")")
+            #if DEBUG
+            if AppModel.tracing && bridge {
+                DrawDiag.current = coordinator
+                model.trace("draw: at load (\(warm ? "spare" : "new"), \(DrawDiag.ages(web))): " + DrawDiag.ui(web))
+            }
+            #endif
             // Test switches only: the load is never asked for (step 7b, S7-firstrun-03).
             // NOSTART also stops the blank page makeWarm asked for, so nothing at all loads (run 1 of step 7b: the blank
             // page went on, and the old way showed it).
@@ -429,17 +441,107 @@ struct SiteWebView: UIViewRepresentable {
             // Test switches only: the page never answers (step 7b, S7-firstrun-03).
             if TestSwitch.force("NOPAINT") { parent.model.trace("forced: no painted answer (NOPAINT)"); return }
             let started = Date()
+            #if DEBUG
+            watchStuck(asked: started)
+            #endif
             web.callAsyncJavaScript("try { await document.fonts.ready; } catch (e) {} await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
                                     arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
                 MainActor.assumeIsolated {
                     guard let self, !self.gone else { return }
                     self.parent.model.trace(String(format: "painted (%.0f ms after asking)", Date().timeIntervalSince(started) * 1000))
+                    #if DEBUG
+                    self.drawEnded()
+                    #endif
                     self.parent.onEvent(.painted)
                 }
             }
         }
 
         init(parent: SiteWebView) { self.parent = parent }
+
+        #if DEBUG
+        // MARK: Step 7c diagnostics (traced Debug runs only)
+        private var drawToken = 0
+        private var stuck = false
+        private var lastRemedy: (name: String, at: Date)?
+
+        /// While the page has not said it is drawn: its state at 3 s after asking and every 3 s up to 27 s. Under
+        /// `-uiTestingDrawRemedies` one way of making WebKit draw is tried at 6, 9, 12 and 15 s, in an order that turns
+        /// with each stuck opening, one of them doing nothing (the control).
+        func watchStuck(asked: Date) {
+            guard AppModel.tracing, parent.bridge else { return }
+            drawToken += 1
+            stuck = false
+            lastRemedy = nil
+            let token = drawToken
+            for s in [3.0, 6, 9, 12, 15, 18, 21, 24, 27] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + s) { [weak self] in
+                    guard let self, token == self.drawToken else { return }
+                    self.stuckTick(s)
+                }
+            }
+        }
+
+        func drawEnded() {
+            drawToken += 1
+            guard stuck else { return }
+            stuck = false
+            let r = lastRemedy.map { "last remedy \($0.name) \(Int(Date().timeIntervalSince($0.at) * 1000)) ms before" } ?? "no remedy tried"
+            parent.model.trace("draw: UNSTUCK, painted came; \(r)")
+        }
+
+        private func stuckTick(_ s: Double) {
+            guard !gone, let web else { return }
+            let model = parent.model
+            if !stuck {
+                stuck = true
+                DrawDiag.stuckCount += 1
+                model.trace("draw: STUCK, no painted \(Int(s)) s after asking (number \(DrawDiag.stuckCount) of this launch)")
+            }
+            model.trace("draw: stuck +\(Int(s)) s: " + DrawDiag.ui(web))
+            DrawDiag.probe(web, "stuck +\(Int(s)) s", model: model)
+            guard TestSwitch.drawRemedies else { return }
+            let orders = [["scroll", "frame", "reparent", "none"], ["frame", "reparent", "none", "scroll"],
+                          ["reparent", "none", "scroll", "frame"], ["none", "scroll", "frame", "reparent"]]
+            let order = orders[(DrawDiag.stuckCount - 1) % orders.count]
+            guard let slot = [6.0: 0, 9.0: 1, 12.0: 2, 15.0: 3][s] else { return }
+            // Asked a moment after the probe, so the probe's own answer is not counted for the remedy.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self, weak web] in
+                guard let self, let web, self.stuck, !self.gone else { return }
+                self.applyRemedy(order[slot], web)
+            }
+        }
+
+        private func applyRemedy(_ name: String, _ web: WKWebView) {
+            let model = parent.model
+            lastRemedy = (name, Date())
+            model.trace("draw: remedy \(name)")
+            switch name {
+            case "scroll":
+                let sv = web.scrollView
+                let o = sv.contentOffset
+                sv.setContentOffset(CGPoint(x: o.x, y: o.y + 1), animated: false)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak sv] in sv?.setContentOffset(o, animated: false) }
+            case "frame":
+                let f = web.frame
+                web.frame = CGRect(x: f.minX, y: f.minY, width: f.width, height: max(1, f.height - 1))
+                web.layoutIfNeeded()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak web] in web?.frame = f }
+            case "reparent":
+                guard let sv = web.superview, let i = sv.subviews.firstIndex(of: web) else { model.trace("draw: reparent: no superview"); return }
+                let f = web.frame
+                web.removeFromSuperview()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak web, weak sv] in
+                    guard let web, let sv else { return }
+                    sv.insertSubview(web, at: min(i, sv.subviews.count))
+                    web.frame = f
+                    model.trace("draw: reparented, window=\(web.window != nil)")
+                }
+            default:
+                break
+            }
+        }
+        #endif
 
         func send(_ message: [String: Any]) {
             var m = message
@@ -482,6 +584,12 @@ struct SiteWebView: UIViewRepresentable {
             case "ready":
                 isReady = true
                 paintAsked = false
+                #if DEBUG
+                if AppModel.tracing, let web {
+                    parent.model.trace("draw: at ready: " + DrawDiag.ui(web))
+                    DrawDiag.probe(web, "ready", model: parent.model)
+                }
+                #endif
                 // Fonts start loading with the first layout: asked a little later, as the page is shown.
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.askPainted() }
                 let heads = (body["headings"] as? [[String: Any]] ?? []).compactMap { h -> (String, String, Int)? in
@@ -724,6 +832,9 @@ struct SiteWebView: UIViewRepresentable {
                     MainActor.assumeIsolated { model.trace(line) }
                 }
             }
+            #if DEBUG
+            if AppModel.tracing && parent.bridge { parent.model.trace("draw: at didFinish: " + DrawDiag.ui(webView)) }
+            #endif
             parent.onEvent(.loaded)
             // A page loaded while its view was barely visible can stay unpainted until it scrolls (testers A14, C-19:
             // a blank page, its buttons in place): nudge WebKit to draw, twice.
@@ -735,7 +846,10 @@ struct SiteWebView: UIViewRepresentable {
         /// (R2-a-09: a white page until the reader scrolled). A scroll the reader is making is left alone.
         func nudge(after delays: [Double]) {
             for delay in delays {
-                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web] in
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web, weak self] in
+                    #if DEBUG
+                    if AppModel.tracing, let web, web.window == nil { self?.parent.model.trace("draw: nudge skipped, no window") }
+                    #endif
                     guard let web, web.window != nil else { return }
                     let sv = web.scrollView
                     guard !sv.isDragging, !sv.isDecelerating, !sv.isTracking else { return }

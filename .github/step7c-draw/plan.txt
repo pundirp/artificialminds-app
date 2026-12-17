@@ -1,0 +1,22 @@
+# Step 7c draw: one line per fresh install (the simulator is erased first). Fields: shard, device tag, install name,
+# openings (privacy, about, finch, feel, joined by commas), seconds idle on Home before each opening, then launch
+# arguments for the app after -uiTestingTrace (none: the code as it is). Each shard is one macOS job of at most 45 minutes.
+# Run 1: the code of main 6d26dab plus diagnostics, with the remedies tried in turn while a page has not drawn.
+p1 iphone17pro i1 privacy,about,finch,privacy,about 35 -uiTestingDrawRemedies
+p1 iphone17pro i2 finch,privacy,about,privacy,finch 35 -uiTestingDrawRemedies
+p1 iphone17pro i3 privacy,about,privacy,finch,about 35 -uiTestingDrawRemedies
+d1 ipadpro13 d1 finch,privacy,about,finch,privacy 35 -uiTestingDrawRemedies
+d1 ipadpro13 d2 privacy,about,finch,privacy,about 35 -uiTestingDrawRemedies
+d1 ipadpro13 d3 finch,about,privacy,finch,about 35 -uiTestingDrawRemedies
+p2 iphone17pro i4 finch,privacy,about,finch,privacy 35 -uiTestingDrawRemedies
+p2 iphone17pro i5 privacy,finch,about,privacy,about 35 -uiTestingDrawRemedies
+p2 iphone17pro i6 privacy,about,finch,privacy,finch 35 -uiTestingDrawRemedies
+d2 ipadpro13 d4 privacy,about,finch,privacy,finch 35 -uiTestingDrawRemedies
+d2 ipadpro13 d5 finch,privacy,about,privacy,about 35 -uiTestingDrawRemedies
+d2 ipadpro13 d6 finch,about,privacy,about,finch 35 -uiTestingDrawRemedies
+p3 iphone17pro i7 privacy,about,finch,about,privacy 35 -uiTestingDrawRemedies
+p3 iphone17pro i8 finch,privacy,about,finch,about 35 -uiTestingDrawRemedies
+p3 iphone17pro i9 privacy,finch,privacy,about,finch 35 -uiTestingDrawRemedies
+d3 ipadpro13 d7 privacy,about,privacy,finch,about 35 -uiTestingDrawRemedies
+d3 ipadpro13 d8 finch,privacy,about,finch,privacy 35 -uiTestingDrawRemedies
+d3 ipadpro13 d9 privacy,finch,about,privacy,finch 35 -uiTestingDrawRemedies

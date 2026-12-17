@@ -1,0 +1,143 @@
+# Step 7c fixer "draw": a loaded page WebKit does not draw (S7-firstrun-03d). Temporary: runs only on pushes to
+# fix/step7c-draw and is removed before the branch is merged. Each line of .github/step7c-draw/plan.txt is one fresh
+# install; each shard of lines is one macOS job of at most 45 minutes, two at a time. Nothing is signed and no secret
+# is used; the app's trace, WebKit's log and small screenshots go up as a run artifact.
+name: step7c-draw
+
+on:
+  push:
+    branches: ['fix/step7c-draw']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step7c-draw
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan (shards of this run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          known = {"iphone17pro": {"device": "iPhone 17 Pro", "family": "iPhone"},
+                   "ipadpro13": {"device": "iPad Pro 13-inch (M5)", "family": "iPad"}}
+          shards = []
+          for line in open(".github/step7c-draw/plan.txt"):
+              w = line.split()
+              if len(w) < 5 or line.startswith("#") or w[1] not in known: continue
+              if any(s["shard"] == w[0] for s in shards): continue
+              shards.append(dict(known[w[1]], shard=w[0], tag=w[1]))
+          print("matrix=" + json.dumps({"include": shards}))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  run:
+    name: Draw ${{ matrix.shard }} on ${{ matrix.device }}
+    needs: plan
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/s7c
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode
+        timeout-minutes: 5
+        run: |
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          echo "S7C commit $(git rev-parse --short HEAD), shard ${{ matrix.shard }}, job start $(date -u +%H:%M:%S)"
+
+      - name: Generate the Xcode project
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create and choose the simulator
+        id: sim
+        timeout-minutes: 5
+        run: |
+          python3 - "${{ matrix.device }}" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          have = any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable"))
+          if have: print("present:", name); sys.exit(0)
+          types = [t for t in d["devicetypes"] if t["name"] == name]
+          tid = types[0]["identifier"] if types else ""
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not types or not rts: print("cannot create", name); sys.exit(0)
+          r = subprocess.run(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          PY
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} "${{ matrix.device }}")"
+          echo "S7C simulator $id"
+          xcrun simctl shutdown all > /dev/null 2>&1 || true
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          mkdir -p "$RESULTS"
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$DERIVED" -enableCodeCoverage NO \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | head -40; exit 1; }
+          tail -2 "$RESULTS/build.log" || true
+
+      - name: Fresh installs
+        timeout-minutes: 40
+        continue-on-error: true
+        run: |
+          set +e
+          DEADLINE=$((JOB_T0 + 42 * 60))
+          grep -E "^${{ matrix.shard }} " .github/step7c-draw/plan.txt | while read -r shard dev rep seq idle args; do
+            left=$((DEADLINE - $(date +%s)))
+            if [ "$left" -lt 420 ]; then echo "S7R $dev $rep skipped: $left s left"; continue; fi
+            bash .github/step7c-draw/rep.sh "$dev" "${{ steps.sim.outputs.id }}" "$rep" "$seq" "$idle" "$DEADLINE" $args < /dev/null
+          done
+          echo "S7C installs done $(date -u +%H:%M:%S)"
+
+      - name: Gather
+        if: always()
+        timeout-minutes: 4
+        run: |
+          set +e
+          OUT="$GITHUB_WORKSPACE/s7c-out/${{ matrix.shard }}"
+          mkdir -p "$OUT"
+          for R in "$RESULTS"/*/*/; do
+            [ -d "$R" ] || continue
+            D="$OUT/$(basename "$R")"; mkdir -p "$D"
+            cp "$R"/am-trace.txt "$R"/webkit.log.gz "$D/" 2> /dev/null
+            cp "$R"/shots/*.jpg "$D/" 2> /dev/null
+            grep -E "S7C\||S7F t=|Test Case .*(passed|failed)|error: " "$R/test.log" > "$D/test-lines.txt" 2> /dev/null
+          done
+          du -sh "$OUT" | sed 's/^/S7C gathered /'
+          exit 0
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: s7c-${{ matrix.shard }}
+          path: s7c-out
+          retention-days: 10
+          if-no-files-found: warn

@@ -487,6 +487,7 @@ struct ReaderView: View {
             guard !coverGone else { return }
             withAnimation(.easeOut(duration: 0.15)) { coverGone = true; machine.pageReady() }
             model.trace("cover lifted")
+            DrawDiag.now("at cover lifted")
         }
     }
 
@@ -562,6 +563,7 @@ struct ReaderView: View {
                     return
                 }
                 model.trace(painted ? "cover lifted by the backstop" : "cover lifted by the backstop, not drawn yet")
+                DrawDiag.now("at backstop")
                 handOver(force: true)
             }
         case .head(let t, let p):
