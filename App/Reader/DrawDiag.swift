@@ -1,9 +1,9 @@
 import UIKit
 import WebKit
 
-/// Step 7c, S7-firstrun-03d: a page WebKit loaded and did not draw for 20 to 35 s. Traced Debug runs only: the state of
-/// the web view and of its page when the page is loaded, when the cover lifts, and every few seconds while the page has
-/// not said it is drawn. A Release build holds none of this.
+/// Step 7c, S7-firstrun-03d: a page WebKit loaded and did not draw for 20 to 35 s. Traced Debug runs with
+/// `-uiTestingDrawTrace` only: the state of the web view and of its page when the page is loaded, when the cover lifts,
+/// and every 3 s while the page has not said it is drawn. A Release build holds none of this.
 @MainActor
 enum DrawDiag {
 #if DEBUG
@@ -14,6 +14,8 @@ enum DrawDiag {
     static weak var current: SiteWebView.Coordinator?
     /// Openings this launch whose page did not say it was drawn 3 s after asking.
     static var stuckCount = 0
+    /// On in traced runs with `-uiTestingDrawTrace` only.
+    static var on: Bool { AppModel.tracing && TestSwitch.drawTrace }
 
     static func ages(_ web: WKWebView) -> String {
         let id = ObjectIdentifier(web)
@@ -69,7 +71,7 @@ enum DrawDiag {
     /// The page's own view of itself: visible or hidden, whether a timer and an animation frame run. A page whose process
     /// does not run answers late or never; both are written.
     static func probe(_ web: WKWebView, _ tag: String, model: AppModel) {
-        guard AppModel.tracing else { return }
+        guard on else { return }
         let asked = Date()
         let box = Box()
         web.callAsyncJavaScript(probeJS, arguments: [:], in: nil, in: .defaultClient) { result in
@@ -89,7 +91,7 @@ enum DrawDiag {
 
     /// The reader's own moments (the backstop, the cover lifted): the open page's state.
     static func now(_ tag: String) {
-        guard AppModel.tracing, let c = current, let web = c.web else { return }
+        guard on, let c = current, let web = c.web else { return }
         c.parent.model.trace("draw: \(tag): " + ui(web))
         probe(web, tag, model: c.parent.model)
     }

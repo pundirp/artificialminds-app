@@ -40,9 +40,9 @@ enum TestSwitch {
     /// Step 6, A28, a measure for the owner's choice only: Continue reading on Home stops growing at XXXL, as the
     /// introduction and the bands do. The shipped app does not do this.
     static let a28CapContinue = has("-uiTestingA28CapContinue")
-    /// Step 7c diagnostics: while a loaded page has not said it is drawn, ways of making WebKit draw are tried in turn
-    /// (SiteWebView.Coordinator.stuckTick), so a run shows which one ends the wait.
-    static let drawRemedies = has("-uiTestingDrawRemedies")
+    /// Step 7c diagnostics (DrawDiag): the web view's and the page's state at each step of a reader's opening, in the
+    /// trace. Off in ci.yml's runs, so its page probes never change their timings.
+    static let drawTrace = has("-uiTestingDrawTrace")
     /// `-uiTestingOld F1,F21`: those step 4 fixes run as before them, so one run compares before and after.
     static func old(_ fix: String) -> Bool { oldFixes.contains(fix) }
     private static let oldFixes: Set<String> = list("-uiTestingOld")
@@ -73,7 +73,7 @@ enum TestSwitch {
     static let plainTabs = false
     static let picturesSlow = false
     static let a28CapContinue = false
-    static let drawRemedies = false
+    static let drawTrace = false
     static let cutAt: Double? = nil
     static let cutFor: Double = 0
     static func old(_ fix: String) -> Bool { false }

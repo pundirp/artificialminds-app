@@ -1,17 +1,8 @@
 # Step 7c draw: one line per fresh install (the simulator is erased first). Fields: shard, device tag, install name,
 # openings (privacy, about, finch, feel, joined by commas; or F19 for ReaderFlowUITests.testF19EndLinks), seconds idle
-# on Home before each opening, then launch arguments for the app after -uiTestingTrace. One shard is one macOS job.
-# Run 2: before (-uiTestingOld PARK,DRAW: the spares off the window, the cover lifted at the backstop, painted asked
-# 0.3 s after ready, as on main) and after (the fix), the same openings.
-pb iphone17pro ib1 privacy,about,finch,privacy,about,finch 25 -uiTestingOld PARK,DRAW
-pb iphone17pro ib2 finch,privacy,about,privacy,finch,about 25 -uiTestingOld PARK,DRAW
-db ipadpro13 db1 finch,privacy,about,finch,privacy,about 25 -uiTestingOld PARK,DRAW
-db ipadpro13 db2 privacy,about,finch,privacy,about,finch 25 -uiTestingOld PARK,DRAW
-pa1 iphone17pro ia1 privacy,about,finch,privacy,about,finch 25
-pa1 iphone17pro ia2 finch,privacy,about,privacy,finch,about 25
-da1 ipadpro13 da1 finch,privacy,about,finch,privacy,about 25
-da1 ipadpro13 da2 privacy,about,finch,privacy,about,finch 25
-pa2 iphone17pro ia3 privacy,finch,about,privacy,about,finch 25
-pa2 iphone17pro ia4 finch,about,privacy,finch,privacy,about 25
-da2 ipadpro13 da3 privacy,finch,about,privacy,about,finch 25
-da2 ipadpro13 da4 F19 0
+# on Home before each opening, then launch arguments for the app after -uiTestingTrace -uiTestingDrawTrace.
+# Run 3: the final code (diagnostics behind -uiTestingDrawTrace, no remedies), after only.
+pc iphone17pro ic1 privacy,about,finch,privacy,about,finch 25
+pc iphone17pro ic2 finch,privacy,about,finch,privacy,about 25
+dc ipadpro13 dc1 privacy,about,finch,privacy,about,finch 25
+dc ipadpro13 dc2 F19 0

@@ -2,7 +2,8 @@ import XCTest
 import UIKit
 
 /// Step 7c, S7-firstrun-03d: a page WebKit loaded and did not draw for 20 to 35 s. One test is one fresh install (the
-/// workflow erases the simulator before it): the app is launched with `-uiTestingTrace` (and TEST_RUNNER_S7_ARGS), then
+/// workflow erases the simulator before it): the app is launched with `-uiTestingTrace -uiTestingDrawTrace` (and
+/// TEST_RUNNER_S7_ARGS), then
 /// the openings in TEST_RUNNER_S7_SEQ are made in turn (privacy, about, finch, feel), each after the app has stood
 /// TEST_RUNNER_S7_IDLE seconds on Home, so the reader's spare web view has stood idle as long as a reader's would.
 /// Each opening is watched TEST_RUNNER_S7_WATCH seconds without a touch and without a query of the app: one screenshot
@@ -30,7 +31,7 @@ final class S7CDrawTests: S7SBase {
     func launchApp() {
         app.terminate()
         app = XCUIApplication()
-        app.launchArguments = ["-uiTestingTrace"] + extraArgs
+        app.launchArguments = ["-uiTestingTrace", "-uiTestingDrawTrace"] + extraArgs
         let t0 = Date()
         app.launch()
         let anyBand = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND NOT (identifier BEGINSWITH 'band-title')"))
@@ -169,8 +170,14 @@ final class S7CDrawTests: S7SBase {
 
     func openEssay(_ title: String, _ n: Int, _ what: String) -> Bool {
         let c = card(title)
-        guard c.waitForExistence(timeout: 6), bringIntoView(c, what) else { out("MISS", "\(n)|\(what)|card not found"); return false }
-        c.tap(); sleep(2)
+        let open = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
+        if c.waitForExistence(timeout: 6) {
+            guard bringIntoView(c, what) else { out("MISS", "\(n)|\(what)|card not in view"); return false }
+            c.tap(); sleep(2)
+        } else if !open.exists {
+            // Home keeps the card that was open before the reader: then its Read pill is there already.
+            out("MISS", "\(n)|\(what)|card not found"); return false
+        }
         if app.buttons["Back"].firstMatch.exists { out("MISS", "\(n)|\(what)|the card opened the reader itself"); return true }
         let pill = app.buttons.matching(NSPredicate(format: "label == 'Read'")).firstMatch
         guard bringIntoView(pill, what + "-pill") else { out("MISS", "\(n)|\(what)|no Read pill"); return false }
