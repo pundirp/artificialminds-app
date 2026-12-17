@@ -1,15 +1,8 @@
 # One line per repetition: job tag (device-letter: one matrix job each, two at a time), repetition name, mode (fresh,
 # erase, keep), test filter (class or class/method, several joined by +), answer to the Photos question, rounds per
 # phase (S7B), seconds it needs, frame cap, cap per window, then launch arguments for S7B. The first line of a job is fresh.
-# Run 8, main 8334b4c: short pass. Idle pauses on Home. X: two first-essay installs (k=1). Y: pages first (k=2), one
-# first-essay install (k=1), then the slow connection (-uiTestingNetSlow).
-iphone17pro-X i-g02-1 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 1 700 90 8
-iphone17pro-X i-g02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 700 90 8
-ipadpro13-X d-g02-1 fresh S7BRecountTests/test_b02_FirstEssayThenPages allow 1 700 90 8
-ipadpro13-X d-g02-2 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 700 90 8
-iphone17pro-Y i-g03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 2 600 90 8
-iphone17pro-Y i-g02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 700 90 8
-iphone17pro-Y i-g04-1 keep S7BRecountTests/test_b04_SlowNet allow 0 300 40 10 -uiTestingNetSlow
-ipadpro13-Y d-g03-1 fresh S7BRecountTests/test_b03_PagesFirst allow 2 600 90 8
-ipadpro13-Y d-g02-3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 700 90 8
-ipadpro13-Y d-g04-1 keep S7BRecountTests/test_b04_SlowNet allow 0 300 40 10 -uiTestingNetSlow
+# Run 9, main 8334b4c: the slow connection first (run 8's was skipped by its deadline), then one more first-essay install.
+iphone17pro-Z i-g04-1 fresh S7BRecountTests/test_b04_SlowNet allow 0 300 40 10 -uiTestingNetSlow
+iphone17pro-Z i-g02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 700 90 8
+ipadpro13-Z d-g04-1 fresh S7BRecountTests/test_b04_SlowNet allow 0 300 40 10 -uiTestingNetSlow
+ipadpro13-Z d-g02-4 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 1 700 90 8
