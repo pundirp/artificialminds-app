@@ -1,8 +1,6 @@
 # Step 7c draw: one line per fresh install (the simulator is erased first). Fields: shard, device tag, install name,
 # openings (privacy, about, finch, feel, joined by commas; or F19 for ReaderFlowUITests.testF19EndLinks), seconds idle
 # on Home before each opening, then launch arguments for the app after -uiTestingTrace -uiTestingDrawTrace.
-# Run 3: the final code (diagnostics behind -uiTestingDrawTrace, no remedies), after only.
-pc iphone17pro ic1 privacy,about,finch,privacy,about,finch 25
-pc iphone17pro ic2 finch,privacy,about,finch,privacy,about 25
-dc ipadpro13 dc2 F19 0
-dc ipadpro13 dc1 privacy,about,finch,privacy,about,finch 25
+# Run 5: F19 on the iPad as ci.yml runs it (no log stream, -retry-tests-on-failure -test-iterations 2), twice.
+f1 ipadpro13 f19a F19 0
+f2 ipadpro13 f19b F19 0
