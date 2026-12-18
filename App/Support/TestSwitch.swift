@@ -32,6 +32,9 @@ enum TestSwitch {
     /// after launch for 40 s, while the system's path stays up (the testers' site cut that begins mid-session).
     static let cutAt: Double? = value("-uiTestingCutAt")
     static let cutFor: Double = value("-uiTestingCutFor") ?? 3600
+    /// fix/f18-address: `-uiTestingReopenPause 6`: the kept screen comes back 6 s after the tabs are ready (0.35 s
+    /// otherwise), so a test can hand the app an address inside that pause.
+    static let reopenPause: Double? = value("-uiTestingReopenPause")
     private static func value(_ name: String) -> Double? {
         let a = ProcessInfo.processInfo.arguments
         guard let i = a.firstIndex(of: name), i + 1 < a.count else { return nil }
@@ -79,6 +82,7 @@ enum TestSwitch {
     static let drawTrace = false
     static let cutAt: Double? = nil
     static let cutFor: Double = 0
+    static let reopenPause: Double? = nil
     static func old(_ fix: String) -> Bool { false }
     static func force(_ name: String) -> Bool { false }
 #endif

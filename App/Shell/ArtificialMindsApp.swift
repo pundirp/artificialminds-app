@@ -14,23 +14,20 @@ struct ArtificialMindsApp: App {
                 .environment(model)
                 .preferredColorScheme(.light)
                 .tint(Theme.ink)
-                .onOpenURL { model.trace("address in by onOpenURL: \($0.absoluteString)"); model.open($0) }
+                .onOpenURL { model.openFromOutside($0, via: "onOpenURL") }
                 // A Spotlight result: its identifier is the item's lasting address.
                 .onContinueUserActivity(CSSearchableItemActionType) { activity in
                     if let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String, let url = URL(string: id) {
-                        model.open(url)
+                        model.openFromOutside(url, via: "Spotlight")
                     }
                 }
                 // A universal link from Safari, Messages or Mail.
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
-                    if let url = activity.webpageURL {
-                        model.trace("address in by a browsing activity: \(url.absoluteString)")
-                        model.open(url)
-                    }
+                    if let url = activity.webpageURL { model.openFromOutside(url, via: "a browsing activity") }
                 }
                 // An essay the system suggested from the reader's own activity.
                 .onContinueUserActivity(ReaderActivity.type) { activity in
-                    if let url = activity.webpageURL { model.open(url) }
+                    if let url = activity.webpageURL { model.openFromOutside(url, via: "a reader activity") }
                 }
                 .task { model.trace("launch: the scene's task, pid \(ProcessInfo.processInfo.processIdentifier)"); await model.start() }
         }
