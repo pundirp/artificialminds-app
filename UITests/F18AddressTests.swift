@@ -3,8 +3,9 @@ import UIKit
 
 /// fix/f18-address: an address from outside wins over the essay left open at the last quit, in each order iOS may hand
 /// the two over. The cold start itself is Step4ShellFixTests.testF18AddressForgetsTheScreenLeftOpen; these two force
-/// the later orders on any simulator. `-uiTestingReopenPause 8` holds the kept essay back 8 s after the tabs are ready,
-/// so the test can give the app its address inside that pause. The `...Before` tests run the same steps with
+/// the other orders on any simulator, each a cold start by the address: `-uiTestingReopenPause 8` holds the kept essay
+/// back 8 s after the tabs are ready, so the address comes inside the pause; `-uiTestingReopenPause 0` brings it back
+/// at once, so the address comes after it. The `...Before` tests run the same steps with
 /// `-uiTestingOld F18R` (the app before this fix), record what they see and assert nothing (TEST_RUNNER_AM_DIAG=1).
 /// The addresses go to the app under test as launch input; the site's root routes to the Home tab and the chapter
 /// address to the bundled essay, and visit counting is off in every simulator build.
@@ -79,7 +80,20 @@ final class F18AddressTests: XCTestCase {
         app.launch()
     }
 
-    // MARK: The address comes in the pause before the kept essay returns (the order seen on iOS 27.3)
+    /// A cold start by an address, with the launch arguments given. XCUIApplication.open on a running app quits it and
+    /// starts it again (run 50210951373's traces), so each case is a cold start and the pause sets the order.
+    private func coldStart(_ args: [String], _ address: String) {
+        app = XCUIApplication()
+        app.launchArguments = args
+        app.open(URL(string: address)!)
+    }
+
+    private func appTrace() -> String {
+        let a = app.staticTexts["app-trace-return"].firstMatch
+        return a.exists ? a.label : ""
+    }
+
+    // MARK: Order 2: the address comes in the pause before the kept essay returns (the order seen on iOS 27.3)
 
     func testAddressInThePauseWins() { addressInThePause(old: false) }
     func testAddressInThePauseBefore() throws { try diagnosticsOnly(); addressInThePause(old: true) }
@@ -88,10 +102,8 @@ final class F18AddressTests: XCTestCase {
         let tag = old ? "pause-before" : "pause"
         let extra = old ? ["-uiTestingOld", "F18R"] : []
         guard leaveTheEssayOpen() else { return }
-        start(Self.base + ["-uiTestingReopenPause", "8"] + extra)
+        coldStart(Self.base + ["-uiTestingReopenPause", "8"] + extra, "https://artificial-minds.org/")
         let tabs = tab("Home").waitForExistence(timeout: 40)
-        let essayBefore = back.exists
-        app.open(URL(string: "https://artificial-minds.org/")!)
         sleep(12)   // past the 8 s pause
         let essayOver = back.exists
         let homeSelected = tab("Home").exists && tab("Home").isSelected
@@ -101,18 +113,17 @@ final class F18AddressTests: XCTestCase {
         sleep(4)
         let essayLater = back.exists
         shot("\(tag)-after-quit")
-        log(tag, "tabs \(tabs); essay before the address \(essayBefore); essay over the address \(essayOver); " +
-            "Home selected \(homeSelected); after a quit: essay \(essayLater)")
+        log(tag, "tabs \(tabs); essay over the address after the pause \(essayOver); Home selected \(homeSelected); " +
+            "after a quit: essay \(essayLater)")
         if essayLater { back.tap(); sleep(2) }
         if old { return }
         XCTAssertTrue(tabs, "the tabs come")
-        XCTAssertFalse(essayBefore, "the essay waits out the pause")
         XCTAssertFalse(essayOver, "the address wins over the essay left open")
         XCTAssertTrue(homeSelected, "Home is the tab")
         XCTAssertFalse(essayLater, "a quit after the address does not bring the old essay back")
     }
 
-    // MARK: The address comes after the kept essay is back
+    // MARK: Order 3: the kept essay is back before the address comes (no pause)
 
     func testAddressAfterTheEssayCameBack() { addressAfterReturn(old: false) }
     func testAddressAfterTheEssayCameBackBefore() throws { try diagnosticsOnly(); addressAfterReturn(old: true) }
@@ -121,28 +132,31 @@ final class F18AddressTests: XCTestCase {
         let tag = old ? "after-before" : "after"
         let extra = old ? ["-uiTestingOld", "F18R"] : []
         guard leaveTheEssayOpen() else { return }
-        start(Self.base + extra)
-        let returned = back.waitForExistence(timeout: 40)
-        sleep(3)
-        app.open(URL(string: "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2")!)
+        coldStart(Self.base + ["-uiTestingReopenPause", "0"] + extra,
+                  "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2")
         let heading = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'How does it learn'")).firstMatch
-        let opened = heading.waitForExistence(timeout: 30)
+        let opened = heading.waitForExistence(timeout: 40)
         sleep(3)
         shot("\(tag)-address-essay")
         if back.exists { back.tap() }
         sleep(3)
         let backAfterOne = back.exists
+        // Read on the tabs (the label is the root view's, under the reader). The order this case is for: the kept
+        // essay reopened before the address came in.
+        let t = appTrace()
+        let reopenedFirst = t.contains("screen kept reader:") && t.contains(": reopened")
         shot("\(tag)-after-one-back")
         start(Self.base + extra)
         sleep(8)
         let essayLater = back.exists
         shot("\(tag)-after-quit")
-        log(tag, "kept essay came back \(returned); address essay shown \(opened); " +
+        log(tag, "kept essay reopened before the address \(reopenedFirst); address essay shown \(opened); " +
             "after one Back a screen is still up \(backAfterOne); after a quit: essay \(essayLater)")
         if essayLater { back.tap(); sleep(2) }
         if old { return }
-        XCTAssertTrue(returned, "the essay left open comes back first")
         XCTAssertTrue(opened, "the address opens its chapter")
+        XCTAssertTrue(reopenedFirst, "the case's order: the kept essay came back before the address")
+        XCTAssertTrue(t.contains("goes before the address") || !reopenedFirst, "the essay brought back went first")
         XCTAssertFalse(backAfterOne, "one Back returns to the tabs: the essay brought back went before the address")
         XCTAssertFalse(essayLater, "a quit on the tabs comes back to the tabs")
     }

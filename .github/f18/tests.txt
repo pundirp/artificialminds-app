@@ -1,4 +1,4 @@
-# One per line, run in this order, three times over. Run 2: the fix (the ...Before tests run the old way, F18R).
+# One per line, three times over. Run 3: the iPhone 17 Pro takes this whole list (run 2 did not reach it).
 Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen
 F18AddressTests/testAddressInThePauseWins
 F18AddressTests/testAddressInThePauseBefore

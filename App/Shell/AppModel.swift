@@ -104,9 +104,15 @@ final class AppModel {
             startTrace.append(stamped)
             if startTrace.count > 12 { startTrace.removeFirst(startTrace.count - 12) }
         }
+        if ["screen kept", "address in by", "goes before the address"].contains(where: { line.contains($0) }) {
+            returnTrace.append(stamped)
+            if returnTrace.count > 12 { returnTrace.removeFirst(returnTrace.count - 12) }
+        }
     }
     /// UI tests only: the start watch's lines and the cover's lift, newest last (step 7e).
     private(set) var startTrace: [String] = []
+    /// UI tests only: what came back at launch and the addresses from outside, newest last (fix/f18-address).
+    private(set) var returnTrace: [String] = []
     /// A dry run of the visit counter (AppVisitCounter): every count a page asked to send, read back from its address
     /// and dropped, oldest first. Kept apart from the trace, which keeps only its last 60 lines.
     private(set) var countTrace: [String] = []

@@ -49,6 +49,10 @@ struct RootView: View {
                 Text(model.readerTrace.filter { $0.contains("key") }.suffix(8).joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-keys")
+                // What came back at launch and the addresses from outside (fix/f18-address).
+                Text(model.returnTrace.joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("app-trace-return")
                 CountTraceLabel()
             }
         }

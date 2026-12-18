@@ -1,0 +1,5 @@
+# Run 3 on the iPhone SE: the forced orders as cold starts (run 2 proved the other tests here).
+F18AddressTests/testAddressInThePauseWins
+F18AddressTests/testAddressInThePauseBefore
+F18AddressTests/testAddressAfterTheEssayCameBack
+F18AddressTests/testAddressAfterTheEssayCameBackBefore

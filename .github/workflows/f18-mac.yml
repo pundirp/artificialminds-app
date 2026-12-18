@@ -148,7 +148,8 @@ jobs:
           set +e
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
-          TESTS="$(tr -d '\r' < .github/f18/tests.txt | grep -v '^#' | grep -v '^$')"
+          LIST=.github/f18/tests-${{ matrix.tag }}.txt; [ -f "$LIST" ] || LIST=.github/f18/tests.txt
+          TESTS="$(tr -d '\r' < "$LIST" | grep -v '^#' | grep -v '^$')"
           for rep in 1 2 3; do
             for t in $TESTS; do
               short="$(echo "$t" | tr '/' '.')"
@@ -161,7 +162,7 @@ jobs:
               rc=$?
               res="$(grep -E "^Test Case .*(passed|failed|skipped)" "$OUT/raw.log" | tail -1 | grep -oE "(passed|failed|skipped)" | tail -1)"
               echo "F18 RESULT ${{ matrix.tag }} rep $rep $t: ${res:-none} (rc $rc, $(( $(date +%s) - T0 )) s)" | tee -a "$OUT/results.txt"
-              grep -E ": error: |S4SHELL\||^Test Case .*(passed|failed|skipped)" "$OUT/raw.log" | python3 -u .f18/scrub.py | tee "$OUT/lines-$rep-$short.txt" | grep -E "error|S4SHELL" | head -20
+              grep -E ": error: |S4SHELL\||F18ADDR\||^Test Case .*(passed|failed|skipped)" "$OUT/raw.log" | python3 -u .f18/scrub.py | tee "$OUT/lines-$rep-$short.txt" | grep -E "error|S4SHELL|F18ADDR" | head -20
               rm -f "$OUT/raw.log" ; rm -rf "$OUT/r-$rep-$short.xcresult"
               C="$(xcrun simctl get_app_container "$SIM" org.artificial-minds.app data 2> /dev/null)"
               if [ -n "$C" ] && [ -f "$C/Library/Caches/am-trace.txt" ]; then
