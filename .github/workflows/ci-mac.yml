@@ -35,38 +35,17 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - device: ipad
-            family: iPad
-            type: "iPad Pro 13-inch (M5)"
-            # The same list as ci.yml's iPad job.
-            skip: >-
-              -skip-testing:ArtificialMindsUITests/OfflineTests
-              -skip-testing:ArtificialMindsUITests/VisitCountTests
-              -skip-testing:ArtificialMindsUITests/VisitLabelTests
-              -skip-testing:ArtificialMindsUITests/JourneyTests/testReaderSurvivesProcessKill
-              -skip-testing:ArtificialMindsUITests/JourneyTests/testSearchLandsOnPrivacy
-              -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap
-              -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows
-              -skip-testing:ArtificialMindsUITests/RetestCTests/testC08SiteDownLine
-              -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown
-              -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C03KeepAndRemove
-              -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C10ChapterAddressColdStart
-              -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C13PictureAddressColdStart
-              -skip-testing:ArtificialMindsUITests/ShellTests/testA20KeepStatesAgree
-              -skip-testing:ArtificialMindsUITests/ShellTests/testC06ViewerOffline
-              -skip-testing:ArtificialMindsUITests/ShellTests/testC11SaveToPhotos
-              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen
-              -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit
+          # The iPad's entry (ci.yml's iPad Pro 13-inch (M5) job with its 17 -skip-testing entries and the iPad mini
+          # step) ran in run 50178821546 and passed; run 2 runs the Duo alone. The iPad mini step below stays as written.
           - device: duo
             family: Duo
             type: "Duo"
             skip: ""
     # As in ci.yml: the Duo is optional.
     continue-on-error: ${{ matrix.device == 'duo' }}
-    env:
-      DERIVED: ${{ github.workspace }}/DerivedData
-      RESULTS: ${{ github.workspace }}/artifacts
-      OUT: ${{ github.workspace }}/cimac-out
+    # No job-level env with workspace paths: the runner prints every env value in each step's header, and the
+    # workspace path names the Mac's account (run 50178821546, whose logs were deleted for it). Each step sets
+    # DERIVED, RESULTS and OUT itself from its working folder, which is the workspace.
     defaults:
       run:
         shell: bash
@@ -85,6 +64,7 @@ jobs:
       - name: The log filter (inside the workspace, never printed)
         timeout-minutes: 2
         run: |
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/cimac-out"
           mkdir -p .cimac "$OUT"
           cat > .cimac/scrub.py <<'PY'
           # Replaces the workspace path, the home folder, the account name and the machine's names in each line.
@@ -166,6 +146,7 @@ jobs:
         if: steps.sim.outputs.id != ''
         timeout-minutes: 40
         run: |
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/cimac-out"
           xcrun simctl boot "${{ steps.sim.outputs.id }}" > /dev/null 2>&1 || true
           T0=$(date +%s); rc=0
           xcodebuild build-for-testing \
@@ -184,6 +165,7 @@ jobs:
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
         run: |
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/cimac-out"
           set +e
           xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b > /dev/null 2>&1
           xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
@@ -213,6 +195,7 @@ jobs:
         env:
           TEST_RUNNER_AM_DEVICE: ipadmini
         run: |
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/cimac-out"
           read -r RT TYPE TNAME <<< "$(python3 - <<'PY'
           import json, re, subprocess
           d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
@@ -261,6 +244,7 @@ jobs:
         if: always()
         timeout-minutes: 10
         run: |
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/cimac-out"
           shopt -s nullglob
           for r in "$RESULTS"/*.xcresult; do
             b="$(basename "$r" .xcresult)"
