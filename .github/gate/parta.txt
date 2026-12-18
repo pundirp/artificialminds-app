@@ -1,0 +1,8 @@
+# Part A on dd24f65, the owner's Mac. One line per repetition (format of .github/step7b-firstrun/rep.sh): job tag,
+# repetition name, mode (fresh, erase), test filter, answer to the Photos question, rounds per phase (S7B), seconds it
+# needs, frame cap, cap per window, launch arguments. The journey runs first on a fresh install; then one more fresh
+# install of S7B's first-essay sequence with 3 rounds per phase: 20 reader openings (2 essays, 18 pages) with idle pauses.
+parta-iphone i-journey fresh S7FJourneyTests allow 0 1500 260 4
+parta-iphone i-h02-k3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 3 1300 110 8
+parta-ipad d-journey fresh S7FJourneyTests deny 0 1500 260 4
+parta-ipad d-h02-k3 erase S7BRecountTests/test_b02_FirstEssayThenPages allow 3 1300 110 8

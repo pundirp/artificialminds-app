@@ -1,0 +1,128 @@
+{
+  "_comment": "Gate on main dd24f65, run on the owner's Mac. One entry per Mac job. ci shards split one of ci.yml's Test steps into two jobs of under an hour: shard a runs the named classes (-only-testing), shard b runs the rest of the same suite (-skip-testing of the same classes), so the two together are ci.yml's suite exactly. Flags, skip lists and retries are ci.yml's. On the iPhone, AMCore's unit tests fall in shard b (the rest of the suite).",
+  "iphone_skip": [],
+  "ipad_skip": [
+    "ArtificialMindsUITests/OfflineTests",
+    "ArtificialMindsUITests/VisitCountTests",
+    "ArtificialMindsUITests/VisitLabelTests",
+    "ArtificialMindsUITests/JourneyTests/testReaderSurvivesProcessKill",
+    "ArtificialMindsUITests/JourneyTests/testSearchLandsOnPrivacy",
+    "ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap",
+    "ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows",
+    "ArtificialMindsUITests/RetestCTests/testC08SiteDownLine",
+    "ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown",
+    "ArtificialMindsUITests/RetestCTests/testR2C03KeepAndRemove",
+    "ArtificialMindsUITests/RetestCTests/testR2C10ChapterAddressColdStart",
+    "ArtificialMindsUITests/RetestCTests/testR2C13PictureAddressColdStart",
+    "ArtificialMindsUITests/ShellTests/testA20KeepStatesAgree",
+    "ArtificialMindsUITests/ShellTests/testC06ViewerOffline",
+    "ArtificialMindsUITests/ShellTests/testC11SaveToPhotos",
+    "ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen",
+    "ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit",
+    "ArtificialMindsUITests/F18AddressTests"
+  ],
+  "phone_shard_a": [
+    "ArtificialMindsUITests/JourneyTests",
+    "ArtificialMindsUITests/RetestCTests",
+    "ArtificialMindsUITests/Step6ShellFixTests",
+    "ArtificialMindsUITests/VisitCountTests",
+    "ArtificialMindsUITests/OfflineTests",
+    "ArtificialMindsUITests/AppListsTests",
+    "ArtificialMindsUITests/WidgetAndSpotlightTests"
+  ],
+  "duo_shard_a": [
+    "ArtificialMindsUITests/JourneyTests",
+    "ArtificialMindsUITests/RetestCTests",
+    "ArtificialMindsUITests/Step6ShellFixTests",
+    "ArtificialMindsUITests/VisitCountTests",
+    "ArtificialMindsUITests/OfflineTests",
+    "ArtificialMindsUITests/AppListsTests",
+    "ArtificialMindsUITests/WidgetAndSpotlightTests"
+  ],
+  "ipad_shard_a": [
+    "ArtificialMindsUITests/JourneyTests",
+    "ArtificialMindsUITests/ShellRetestTests",
+    "ArtificialMindsUITests/RetestCTests",
+    "ArtificialMindsUITests/ReaderLayerStep4Tests",
+    "ArtificialMindsUITests/ReaderFixTests",
+    "ArtificialMindsUITests/WidgetAndSpotlightTests",
+    "ArtificialMindsUITests/HuntDeviceTests",
+    "ArtificialMindsUITests/AppListsTests"
+  ],
+  "jobs": {
+    "iphone-a": {
+      "kind": "ci",
+      "type": "iPhone SE (3rd generation)",
+      "amdevice": "iphone",
+      "suite": "iphone",
+      "shard": "a",
+      "icon": true
+    },
+    "iphone-b": {
+      "kind": "ci",
+      "type": "iPhone SE (3rd generation)",
+      "amdevice": "iphone",
+      "suite": "iphone",
+      "shard": "b"
+    },
+    "release": {
+      "kind": "release",
+      "type": "",
+      "amdevice": ""
+    },
+    "duo-a": {
+      "kind": "ci",
+      "type": "Duo",
+      "amdevice": "duo",
+      "suite": "duo",
+      "shard": "a"
+    },
+    "duo-b": {
+      "kind": "ci",
+      "type": "Duo",
+      "amdevice": "duo",
+      "suite": "duo",
+      "shard": "b"
+    },
+    "ipad-a": {
+      "kind": "ci",
+      "type": "iPad Pro 13-inch (M5)",
+      "amdevice": "ipad",
+      "suite": "ipad",
+      "shard": "a"
+    },
+    "ipad-b": {
+      "kind": "ci",
+      "type": "iPad Pro 13-inch (M5)",
+      "amdevice": "ipad",
+      "suite": "ipad",
+      "shard": "b",
+      "mini": true
+    },
+    "f18-se": {
+      "kind": "f18",
+      "type": "iPhone SE (3rd generation)",
+      "amdevice": "iphone"
+    },
+    "f18-17pro": {
+      "kind": "f18",
+      "type": "iPhone 17 Pro",
+      "amdevice": "iphone"
+    },
+    "f18-duo": {
+      "kind": "f18",
+      "type": "Duo",
+      "amdevice": "duo"
+    },
+    "parta-iphone": {
+      "kind": "parta",
+      "type": "iPhone 17 Pro",
+      "amdevice": "iphone"
+    },
+    "parta-ipad": {
+      "kind": "parta",
+      "type": "iPad Pro 13-inch (M5)",
+      "amdevice": "ipad"
+    }
+  }
+}
