@@ -32,11 +32,9 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {tag: j1, type: "iPhone 17 Pro", commit: new, reps: 1, filters: "S7FJourneyTests", maxa: "", keep: stall}
-          - {tag: s8-new, type: "iPhone 17 Pro", commit: new, reps: 10, filters: "S7FJourneyTests/test_t01_Launch+S7FJourneyTests/test_t08_Rotation", maxa: "180", keep: stall}
-          - {tag: s8-old, type: "iPhone 17 Pro", commit: old, reps: 10, filters: "S7FJourneyTests/test_t01_Launch+S7FJourneyTests/test_t08_Rotation", maxa: "180", keep: stall}
-          - {tag: j2, type: "iPhone 17 Pro", commit: new, reps: 1, filters: "S7FJourneyTests", maxa: "", keep: stall}
-          - {tag: j3, type: "iPhone 17 Pro", commit: new, reps: 1, filters: "S7FJourneyTests", maxa: "", keep: stall}
+          # Run 2 of the diagnostic: step 8 ten times again on dd24f65, so the stalls' samples, spindumps and films reach
+          # the artifact.
+          - {tag: s8-new-b, type: "iPhone 17 Pro", commit: new, reps: 10, filters: "S7FJourneyTests/test_t01_Launch+S7FJourneyTests/test_t08_Rotation", maxa: "180", keep: stall}
     defaults:
       run:
         shell: bash
@@ -184,7 +182,11 @@ jobs:
         timeout-minutes: 3
         run: |
           python3 -I .github/gate/diag-summary.py gate-out "gate-out/${{ matrix.tag }}-digest.txt" 2>&1 | python3 -u .gate/scrub.py || echo "GATE digest failed"
-          if grep -rIl "/Users/" gate-out > /dev/null 2>&1; then echo "GATE STOP: an account path is in the artifact; removed"; rm -rf gate-out; mkdir -p gate-out; fi
+          # Any /Users/<name> left other than the filter's own /Users/ACCOUNT stops the upload (run 50275767629 lost
+          # s8-new's artifact to a check that also caught /Users/ACCOUNT).
+          if { grep -rIhoE "/Users/[^/ \"'<>]+" gate-out 2> /dev/null || true; } | { grep -vxE "/Users/(ACCOUNT|Shared)" || true; } | grep -q .; then
+            echo "GATE STOP: an account path is in the artifact; removed"; rm -rf gate-out; mkdir -p gate-out
+          fi
           du -sh gate-out | python3 -u .gate/scrub.py
 
       - name: Delete this job's simulators only

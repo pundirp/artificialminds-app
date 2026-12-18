@@ -1,2 +1,2 @@
-# Diagnostic run: the step 8 stall on the iPhone 17 Pro (j1, s8-new, s8-old, j2, j3).
-go 1
+# Diagnostic run 2: step 8 ten times again on dd24f65 (s8-new-b), the artifact check fixed.
+go 2
