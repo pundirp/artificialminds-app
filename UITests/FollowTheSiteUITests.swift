@@ -26,7 +26,7 @@ final class FollowTheSiteUITests: XCTestCase {
         let e = try XCTUnwrap(control("/__am/expect"), "the server's expect.json")
         expect = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(e.utf8)) as? [String: Any])
         app = XCUIApplication()
-        app.launchArguments += ["-uiTesting", "-uiTestingTrace", "-uiTestingSiteAt", String(port),
+        app.launchArguments += ["-uiTesting", "-uiTestingTrace", "-uiTestingSiteAt", String(port), "-uiTestingWatchFile", "hero.webp",
                                 "-latestLastVisit", "", "-introDismissed", "YES"]
     }
 
@@ -150,8 +150,9 @@ final class FollowTheSiteUITests: XCTestCase {
         app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: seconds)
     }
 
+    /// How the page's hero.webp was served last: "served hero.webp <bytes> bytes from <where> in <n> ms".
     private func served() -> String {
-        let t = app.staticTexts["reader-trace-served"].firstMatch
+        let t = app.staticTexts["reader-trace-watch"].firstMatch
         return t.exists ? t.label : ""
     }
 
@@ -232,7 +233,7 @@ final class FollowTheSiteUITests: XCTestCase {
         tab("Home").tap()
         sleep(1)
         let card = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", newTitle)).firstMatch
-        for _ in 0..<14 where !card.exists { app.swipeUp(velocity: .slow) }
+        for _ in 0..<24 where !card.exists { app.swipeUp(velocity: .default) }
         check(card.exists, "\(when): Home has the new essay's card")
         shot("home-new-card")
         // The gallery's new picture.
@@ -269,7 +270,7 @@ final class FollowTheSiteUITests: XCTestCase {
         check(openFromLatest(essay), "A: essay 10 opens")
         check(waitShown(), "A: essay 10 shown")
         check(!pageHas(sentence, 3), "A: essay 10 has the words as shipped")
-        check(served().contains("served hero.webp \(heroA) bytes"), "A: the hero picture as shipped (\(heroA) bytes)")
+        check(served().contains("served hero.webp \(heroA) bytes from app"), "A: the hero picture as shipped, from the app (\(heroA) bytes): \(served())")
         back()
 
         // Version B on the server; Home pulled.
@@ -281,15 +282,14 @@ final class FollowTheSiteUITests: XCTestCase {
         // Essay 10: the copy on the device at once, the new words (and the new picture) on the next open.
         check(openFromLatest(essay), "B: essay 10 opens")
         check(waitShown(), "B: essay 10 shown (first open)")
-        say("B first open, served: " + served().replacingOccurrences(of: "\n", with: " | "))
+        check(served().contains("served hero.webp \(heroA) bytes from kept copy"), "B first open: the copy on the device at once: \(served())")
         back()
         sleep(3)
         check(openFromLatest(essay), "B: essay 10 opens again")
         check(waitShown(), "B: essay 10 shown (second open)")
         check(pageHas(sentence), "B: essay 10 shows its new words")
         let s2 = served()
-        say("B second open, served: " + s2.replacingOccurrences(of: "\n", with: " | "))
-        check(s2.contains("served hero.webp \(heroB) bytes"), "B: the picture replaced under the same name (\(heroB) bytes)")
+        check(s2.contains("served hero.webp \(heroB) bytes from store"), "B: the picture replaced under the same name (\(heroB) bytes): \(s2)")
         shot("b-essay-10")
         back()
 

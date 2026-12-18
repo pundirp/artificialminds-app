@@ -242,10 +242,11 @@ struct ReaderView: View {
                 Text(String(model.readerTrace.joined(separator: "\n").suffix(2000)))
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace-tail")
-                // The files served, newest last (follow the site: which copy of a picture the page got, and its size).
-                Text(model.readerTrace.filter { $0.contains("served ") }.suffix(16).joined(separator: "\n"))
+                // How the watched file was served last (`-uiTestingWatchFile`; follow the site: which copy of a
+                // picture the page got, and its size).
+                Text(model.watchedFile)
                     .font(.system(size: 1)).opacity(0.01)
-                    .accessibilityIdentifier("reader-trace-served")
+                    .accessibilityIdentifier("reader-trace-watch")
             }
             // No rule under the bar (sitting 8, the owner: "no line on top"): the bar and the page meet without a line.
             // Paper under the status bar and the floating controls, so no line of the page shows through them; a short
