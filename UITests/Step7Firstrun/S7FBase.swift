@@ -30,6 +30,9 @@ class S7FBase: XCTestCase {
         continueAfterFailure = true
         S7FBase.started = Date()
         app = XCUIApplication()
+        // Gate diagnostic (dd24f65): launch arguments from TEST_RUNNER_S7_ARGS, for example -uiTestingTrace.
+        let extra = (env["S7_ARGS"] ?? "").split(separator: " ").map(String.init)
+        if !extra.isEmpty { app.launchArguments = extra }
     }
 
     func say(_ text: String) {
