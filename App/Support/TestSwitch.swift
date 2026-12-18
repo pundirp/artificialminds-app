@@ -35,6 +35,14 @@ enum TestSwitch {
     /// fix/f18-address: `-uiTestingReopenPause 6`: the kept screen comes back 6 s after the tabs are ready (0.35 s
     /// otherwise), so a test can hand the app an address inside that pause.
     static let reopenPause: Double? = value("-uiTestingReopenPause")
+    /// fix/f18-address: `-uiTestingLateAddress <url>`: 4 s after the tabs are ready the app takes this address as if
+    /// it came from outside while running (openFromOutside), after a kept screen has come back. XCUIApplication.open
+    /// quits a running app first, so a test cannot hand a running app an address any other way.
+    static let lateAddress: URL? = {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-uiTestingLateAddress"), i + 1 < a.count else { return nil }
+        return URL(string: a[i + 1])
+    }()
     private static func value(_ name: String) -> Double? {
         let a = ProcessInfo.processInfo.arguments
         guard let i = a.firstIndex(of: name), i + 1 < a.count else { return nil }
@@ -83,6 +91,7 @@ enum TestSwitch {
     static let cutAt: Double? = nil
     static let cutFor: Double = 0
     static let reopenPause: Double? = nil
+    static let lateAddress: URL? = nil
     static func old(_ fix: String) -> Bool { false }
     static func force(_ name: String) -> Bool { false }
 #endif

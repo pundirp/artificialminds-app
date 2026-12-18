@@ -243,6 +243,9 @@ final class AppModel {
         loadSearch()
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
         openPending()
+        if let late = TestSwitch.lateAddress {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.openFromOutside(late, via: "a test's late address") }
+        }
         await refresh(force: true)
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
