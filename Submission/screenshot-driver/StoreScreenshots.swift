@@ -1050,6 +1050,249 @@ final class StoreScreenshots: XCTestCase {
         ]
     }
 
+    // MARK: Library: the store tiles (18 December 2026)
+
+    /// Scrolls until the element's top (or its bottom) sits at `fraction` of the window's height: short drags that hold
+    /// still before the finger lifts, so nothing flings. False when the element is not found or does not get there.
+    private func settle(_ e: XCUIElement, at fraction: CGFloat, bottom: Bool = false, x: CGFloat = 0.5) -> Bool {
+        guard e.waitForExistence(timeout: 8) else { return false }
+        let win = app.windows.firstMatch.frame
+        guard win.height > 0 else { return false }
+        let target = win.minY + win.height * fraction
+        for _ in 0..<20 {
+            let f = e.frame
+            guard f.height > 0 else { return false }
+            let delta = (bottom ? f.maxY : f.minY) - target
+            if abs(delta) <= 16 { return true }
+            let step = max(-0.6, min(0.6, delta / win.height))
+            let fromY: CGFloat = step > 0 ? 0.8 : 0.2
+            let a = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: fromY))
+            let b = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: fromY - step))
+            a.press(forDuration: 0.05, thenDragTo: b, withVelocity: .slow, thenHoldForDuration: 0.4)
+            sleep(1)
+        }
+        let f = e.frame
+        return abs((bottom ? f.maxY : f.minY) - target) <= 40
+    }
+
+    /// A drag on the screen from one point to another, in window points (the marker of Where the Light Begins).
+    private func dragAt(x: CGFloat, fromY: CGFloat, toY: CGFloat) {
+        let w = app.windows.firstMatch.frame
+        let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+        let from = origin.withOffset(CGVector(dx: x - w.minX, dy: fromY - w.minY))
+        let to = origin.withOffset(CGVector(dx: x - w.minX, dy: toY - w.minY))
+        from.press(forDuration: 0.2, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.5)
+    }
+
+    private var isPad: Bool { slot == "ipad" }
+
+    /// Back to the top of the page before leaving it: the reader keeps the place it was left at, and the essays later in
+    /// the library start from their tops.
+    private func pageToTop() {
+        for _ in 0..<8 {
+            app.swipeDown(velocity: .fast)
+            usleep(400_000)
+        }
+        sleep(2)
+    }
+
+    /// How Attention Works in a Transformer: the top, and Figure 3 (layer 3 enlarged) whole on the screen.
+    private func tilesAttention(_ s: String) {
+        guard openEssay("How Attention Works") else {
+            libSkip(s, "01-attention-top", "the essay was not found in Latest")
+            libSkip(s, "02-attention-figure-3", "the essay was not found in Latest")
+            return
+        }
+        closeContents()
+        libShot(s, "01-attention-top")
+        guard libJump("Inside each layer") else {
+            libSkip(s, "02-attention-figure-3", "Contents had no entry \"Inside each layer\"")
+            backToTabs()
+            return
+        }
+        let caption = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Layer 3, enlarged. Attention")).firstMatch
+        let drawing = app.webViews.images.matching(NSPredicate(format: "label CONTAINS %@", "Layer 3, enlarged, around")).firstMatch
+        let win = app.windows.firstMatch.frame
+        var placed = settle(caption, at: 0.9, bottom: true)
+        // A drawing taller than the room above its caption: its top goes just under the bar instead.
+        if drawing.exists && drawing.frame.height > 0 && drawing.frame.minY < win.minY + win.height * 0.09 {
+            placed = settle(drawing, at: 0.1)
+        }
+        if placed {
+            libShot(s, "02-attention-figure-3")
+        } else {
+            libSkip(s, "02-attention-figure-3", "Figure 3's caption was not found or could not be scrolled into place")
+        }
+        pageToTop()
+        backToTabs()
+    }
+
+    /// Where the Light Begins as published on 17 and 18 December 2026: the marker's white card waiting below the
+    /// column ("Where do artificial minds go?"), the line placed where it waits, the marker dragged onto the line, the
+    /// answers. The card's words are hidden from VoiceOver, so the marker is found by its slider.
+    private func tilesLight(_ s: String) {
+        let names = ["03-light-marker-at-rest", "04-light-line-placed", "05-light-marker-on-the-line", "06-light-answers"]
+        guard openExperiment("Where the Light Begins") else {
+            for n in names { libSkip(s, n, "the experiment did not open") }
+            return
+        }
+        let marker = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Marker for artificial minds")).firstMatch
+        let line = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "The line where experience begins")).firstMatch
+        guard settle(marker, at: 0.86, bottom: true) else {
+            for n in names { libSkip(s, n, "the marker's slider was not found") }
+            backToTabs()
+            return
+        }
+        sleep(1)
+        libShot(s, names[0])
+        guard line.exists && line.frame.height > 0 else {
+            for n in names.dropFirst() { libSkip(s, n, "the line's slider was not found") }
+            backToTabs()
+            return
+        }
+        // A tap on the waiting handle, in the line's band at the left of the plate, places the line where it sits.
+        tapAt(x: line.frame.minX + 28, y: line.frame.midY)
+        sleep(2)
+        libShot(s, names[1])
+        // The marker's band is the right-hand strip of the plate; the card's right edge lies inside it.
+        let m = marker.frame
+        dragAt(x: m.maxX - 14, fromY: m.midY, toY: line.frame.midY)
+        sleep(3)
+        print("LIBRARY the marker says: \(marker.value as? String ?? "")")
+        libShot(s, names[2])
+        app.swipeUp(velocity: .slow)
+        sleep(3)
+        libShot(s, names[3])
+        backToTabs()
+    }
+
+    /// The gallery's grid at its top, "The Collection" just under the tab bar.
+    private func tilesGallery(_ s: String, _ name: String, landscape: Bool) {
+        if landscape {
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(3)
+        }
+        defer {
+            if landscape {
+                XCUIDevice.shared.orientation = .portrait
+                sleep(3)
+            }
+        }
+        guard goTab("Gallery") else {
+            libSkip(s, name, "the Gallery tab was not found")
+            return
+        }
+        _ = tapIf(tab("Gallery"))   // a second tap takes the list back to its top
+        sleep(4)
+        let header = app.staticTexts["The Collection"].firstMatch
+        if settle(header, at: 0.11) {
+            sleep(3)   // the pictures arrive
+            libShot(s, name)
+        } else {
+            libSkip(s, name, "the collection's heading was not found")
+        }
+    }
+
+    /// A Likely Story: the two-passage quiz with Passage A chosen, and the Pangram dials before and after a run.
+    private func tilesLikelyStory(_ s: String) {
+        let names = ["09-likely-story-passage-a", "10-likely-story-pangram", "11-likely-story-pangram-run"]
+        guard openEssay("A Likely Story") else {
+            for n in names { libSkip(s, n, "the essay was not found in Latest") }
+            return
+        }
+        closeContents()
+        let heading = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Guess which of these two passages")).firstMatch
+        let pickA = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Passage A")).firstMatch
+        let win = app.windows.firstMatch.frame
+        _ = settle(heading, at: 0.1)
+        if !(pickA.exists && pickA.isHittable && pickA.frame.maxY < win.maxY - 40) {
+            _ = settle(pickA, at: 0.88, bottom: true)
+        }
+        if pickA.exists && pickA.isHittable {
+            pickA.tap()
+            sleep(2)
+            libShot(s, names[0])
+        } else {
+            libSkip(s, names[0], "the Passage A button could not be reached")
+        }
+        _ = libJump("AI detectors")
+        let title = app.webViews.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "Run Pangram on both passages")).firstMatch
+        guard settle(title, at: 0.1) else {
+            libSkip(s, names[1], "the Pangram figure was not found")
+            libSkip(s, names[2], "the Pangram figure was not found")
+            backToTabs()
+            return
+        }
+        libShot(s, names[1])
+        var ran = 0
+        for p in ["A", "B"] {
+            let run = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Run Pangram on Passage \(p)")).firstMatch
+            if run.exists && run.isHittable {
+                run.tap()
+                ran += 1
+                sleep(2)
+            }
+        }
+        if ran > 0 {
+            sleep(3)   // the dials fill
+            libShot(s, names[2])
+        } else {
+            libSkip(s, names[2], "no Run Pangram button could be tapped")
+        }
+        pageToTop()
+        backToTabs()
+    }
+
+    /// Artificial Minds and the Law on the iPad: the map's title just under the bar, the key's tiles and the whole map
+    /// below it; then Ohio's tile tapped.
+    private func tilesLaw(_ s: String) {
+        let names = ["12-law-map", "13-law-map-ohio"]
+        guard openEssay("Artificial Minds and the Law") else {
+            for n in names { libSkip(s, n, "the essay was not found in Latest") }
+            return
+        }
+        closeContents()
+        _ = libJump("In the United States")
+        let title = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "laws and bills on AI personhood")).firstMatch
+        guard settle(title, at: 0.075) else {
+            for n in names { libSkip(s, n, "the map's title was not found") }
+            backToTabs()
+            return
+        }
+        libShot(s, names[0])
+        let ohio = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Ohio")).firstMatch
+        if ohio.exists && ohio.isHittable {
+            ohio.tap()
+            sleep(2)
+            libShot(s, names[1])
+        } else {
+            libSkip(s, names[1], "Ohio's tile was not found")
+        }
+        pageToTop()
+        backToTabs()
+    }
+
+    /// The screens for the App Store tiles that were put together by hand: first in the library, so the time budget
+    /// never reaches them. All in one section, store-tiles.
+    private func libraryTiles() {
+        let s = "store-tiles"
+        tilesAttention(s)
+        tilesLight(s)
+        if isPad {
+            tilesGallery(s, "07-gallery-grid-landscape", landscape: true)
+        } else {
+            libSkip(s, "07-gallery-grid-landscape", "taken on the iPad only")
+        }
+        tilesGallery(s, "08-gallery-grid-portrait", landscape: false)
+        tilesLikelyStory(s)
+        if isPad {
+            tilesLaw(s)
+        } else {
+            libSkip(s, "12-law-map", "taken on the iPad only")
+            libSkip(s, "13-law-map-ohio", "taken on the iPad only")
+        }
+    }
+
     // MARK: - The library test
 
     /// The library (Submission/screenshots/library): many plain screens on every device, for previews and later work,
@@ -1063,6 +1306,7 @@ final class StoreScreenshots: XCTestCase {
             return
         }
         sleep(10)   // Home's pictures arrive from the site
+        libraryTiles()
         libraryHome()
         libraryList("Latest", "latest")
         librarySearch()
