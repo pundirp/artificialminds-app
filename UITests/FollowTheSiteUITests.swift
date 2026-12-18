@@ -201,7 +201,8 @@ final class FollowTheSiteUITests: XCTestCase {
     private func gallery(_ total: Int) -> Bool {
         tab("Gallery").tap()
         sleep(1)
-        return app.staticTexts["All \(total) AI artworks"].firstMatch.waitForExistence(timeout: 8)
+        // The count line is drawn in small capitals from lower-case text ("all 99 ai artworks").
+        return app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "All \(total) AI artworks")).firstMatch.waitForExistence(timeout: 8)
     }
 
     private func search(_ word: String) -> Bool {
@@ -209,7 +210,8 @@ final class FollowTheSiteUITests: XCTestCase {
         let field = app.textFields["search-field"]
         guard field.waitForExistence(timeout: 5) else { return false }
         field.tap()
-        field.typeText(word + "\n")
+        // The app keeps the last query in the field: clear it first.
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 40) + word + "\n")
         let found = app.staticTexts["1 result"].waitForExistence(timeout: 6)
         shot("search-\(word)")
         let done = app.buttons["Done"].firstMatch
@@ -282,7 +284,11 @@ final class FollowTheSiteUITests: XCTestCase {
         // Essay 10: the copy on the device at once, the new words (and the new picture) on the next open.
         check(openFromLatest(essay), "B: essay 10 opens")
         check(waitShown(), "B: essay 10 shown (first open)")
-        check(served().contains("served hero.webp \(heroA) bytes from kept copy"), "B first open: the copy on the device at once: \(served())")
+        // Essay 10 is one of the three newest essays, which the keep pass fetches ahead after an index update: by the
+        // first open the new copy may already be stored. Either way the page is served from the device at once.
+        let s1 = served()
+        check(s1.contains("served hero.webp \(heroA) bytes from kept copy") || s1.contains("served hero.webp \(heroB) bytes from store"),
+              "B first open: hero.webp served from the device at once: \(s1)")
         back()
         sleep(3)
         check(openFromLatest(essay), "B: essay 10 opens again")
@@ -307,6 +313,8 @@ final class FollowTheSiteUITests: XCTestCase {
             guard row.waitForExistence(timeout: 6) else { check(false, "B: About in Settings"); break }
             row.tap()
             check(waitShown(), "B: About shown (open \(n))")
+            // Open 1: the copy in the app at once (About is not kept ahead); the new page is fetched behind it.
+            if n == 1 { check(!pageHas(about, 3), "B: About's first open shows the copy in the app") }
             if n == 2 { check(pageHas(about), "B: About shows version B's words"); shot("b-about") }
             back()
             let done = app.buttons["Done"].firstMatch
