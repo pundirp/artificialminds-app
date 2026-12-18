@@ -1,3 +1,0 @@
-# Run 4 on the Duo: order 3 (run 2 proved the other tests here, run 3 order 2).
-F18AddressTests/testAddressAfterTheEssayCameBack
-F18AddressTests/testAddressAfterTheEssayCameBackBefore
