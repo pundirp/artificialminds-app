@@ -25,7 +25,7 @@ jobs:
   app:
     name: F18 on ${{ matrix.tag }}
     runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 75
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -139,9 +139,10 @@ jobs:
           exit "$rc"
 
       - name: The tests, three times each, the trace after each
-        timeout-minutes: 60
+        timeout-minutes: 90
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.amdevice }}
+          TEST_RUNNER_AM_DIAG: "1"
         run: |
           DERIVED="$PWD/DerivedData"; OUT="$PWD/f18-out"; SIM="${{ steps.sim.outputs.id }}"
           set +e

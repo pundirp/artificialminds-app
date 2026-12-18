@@ -1,5 +1,9 @@
-# One per line, run in this order, three times over.
+# One per line, run in this order, three times over. Run 2: the fix (the ...Before tests run the old way, F18R).
 Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen
+F18AddressTests/testAddressInThePauseWins
+F18AddressTests/testAddressInThePauseBefore
+F18AddressTests/testAddressAfterTheEssayCameBack
+F18AddressTests/testAddressAfterTheEssayCameBackBefore
 Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit
 RetestCTests/testR2C10ChapterAddressColdStart
 RetestCTests/testR2C13PictureAddressColdStart

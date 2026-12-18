@@ -1,1 +1,1 @@
-run 1: trace of the launch order, app unchanged but for trace lines
+run 2: the fix (6ed695f and later), the forced orders, before and after
