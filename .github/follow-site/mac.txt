@@ -1,2 +1,0 @@
-# Changing this file starts .github/workflows/follow-site-mac.yml on feature/follow-the-site (temporary).
-run 3
