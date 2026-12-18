@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import WebKit
 
 /// Hardware keys for a screen that has no text field taking them: a hidden view that becomes first responder and
 /// answers UIKit key commands (Escape, the arrow keys). SwiftUI's keyboard shortcuts on buttons did not fire inside a
@@ -80,6 +81,15 @@ struct KeyCatcher: UIViewRepresentable {
             // view): never from a text being edited, nor from a menu or anything else outside this screen.
             if let r = UIResponder.am_current, !(r is UIWindow || r is UIApplication) {
                 if r is UITextField || r is UITextView || r is UIKeyInput { return }
+                // A page holds the keys (WebKit's own view, or the web view it passes the action up to): taken back only
+                // once the page says no text is being edited in it. A text field in a page was never seen as one here:
+                // on iOS 27 WebKit's view is not a UIKeyInput, so the keys were taken from The Mirror Search's
+                // "One line" within half a second of its tap, and its keyboard went with them (owner, build 9, item 14).
+                if let web = Self.webView(holding: r) {
+                    guard web.window === window, web.isDescendant(of: topView) else { return }
+                    takeFromPageUnlessEditing(web)
+                    return
+                }
                 if let v = r as? UIView {
                     guard v.window === window, v.isDescendant(of: topView) else { return }
                 } else if let c = r as? UIViewController {
@@ -87,6 +97,62 @@ struct KeyCatcher: UIViewRepresentable {
                 } else { return }
             }
             becomeFirstResponder()
+        }
+
+        /// The web view that holds this responder: the responder itself, or the web view it sits in.
+        static func webView(holding r: UIResponder) -> WKWebView? {
+            var v = r as? UIView
+            while let x = v {
+                if let w = x as? WKWebView { return w }
+                v = x.superview
+            }
+            return nil
+        }
+
+        /// True when the page's focused element takes typing: a text field of any kind, a text area, a menu, an editable
+        /// region, or a frame (whose inside this cannot see). Asked in the app's own script world, which the page cannot touch.
+        static let editingScript = """
+        (function () {
+          var e = document.activeElement;
+          if (!e || e === document.body || e === document.documentElement) return false;
+          if (e.isContentEditable) return true;
+          var t = e.tagName;
+          if (t === 'TEXTAREA' || t === 'SELECT' || t === 'IFRAME') return true;
+          if (t !== 'INPUT') return false;
+          var y = (e.getAttribute('type') || 'text').toLowerCase();
+          return ['button', 'submit', 'reset', 'checkbox', 'radio', 'range', 'color', 'file', 'image', 'hidden'].indexOf(y) < 0;
+        })()
+        """
+
+        /// One question to the page at a time.
+        private var asking = false
+
+        /// The keys come back from a page only when nothing in it is being edited: Escape and the arrows then work
+        /// again after a tap on a page's words or buttons, and a page's text field keeps its keyboard for as long as it
+        /// has the focus. When the field loses the focus, WebKit puts its keyboard away and the keys come back here at
+        /// the next turn, with no keyboard (this view's input view is empty).
+        private func takeFromPageUnlessEditing(_ web: WKWebView) {
+            guard !asking else { return }
+            asking = true
+            web.evaluateJavaScript(Self.editingScript, in: nil, in: .defaultClient) { [weak self] result in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    self.asking = false
+                    // No answer (a page still loading, a script error): a field may be in use, so the keys stay there.
+                    guard case .success(let value) = result, let editing = value as? Bool else { return }
+                    if editing { return }
+                    // Still the same state: the page still holds the keys, and this screen is still the top one.
+                    guard let window = self.window, !self.isFirstResponder, !self.isHidden,
+                          let now = UIResponder.am_current, Self.webView(holding: now) === web else { return }
+                    var top = window.rootViewController
+                    while let p = top?.presentedViewController, !p.isBeingDismissed { top = p }
+                    guard let topView = top?.view, self.isDescendant(of: topView) else { return }
+                    #if DEBUG
+                    KeyView.report?("keys taken back from the page (nothing edited there)")
+                    #endif
+                    self.becomeFirstResponder()
+                }
+            }
         }
 
         // MARK: Keys that arrive as presses

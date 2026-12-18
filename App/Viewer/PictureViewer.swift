@@ -43,6 +43,9 @@ struct PictureViewer: View {
     static let titleRow: CGFloat = 56
     /// The arrows (56), the place line and its count (about 36) and a margin: also the note's space.
     static let lower: CGFloat = 112
+    /// The title row's two buttons, "About this picture" and More, 44 points each with a gap between.
+    static let buttonGap: CGFloat = 8
+    static let buttonsWidth: CGFloat = 44 + buttonGap + 44
 
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
@@ -59,7 +62,7 @@ struct PictureViewer: View {
                         closeBar.frame(height: Self.topBar)
                         Spacer(minLength: 0)
                         if pictures.indices.contains(i) {
-                            controls(pictures, i)
+                            controls(pictures, i, stacked: true)
                         }
                     }
                     .frame(width: min(320, size.width * 0.38))
@@ -68,9 +71,12 @@ struct PictureViewer: View {
             } else {
                 let picH = max(120, size.height - Self.topBar - Self.titleRow - Self.lower)
                 let room = max(100, size.width - 24)
-                let aspect = pictures.indices.contains(i) ? CGFloat(pictures[i].aspect) : 1
-                let shownWidth = aspect > 0 ? min(room, picH * aspect) : room
-                // The controls' column: as wide as the picture, and never narrower than a comfortable line.
+                // The controls' column: as wide as the widest picture at this size, and never narrower than a
+                // comfortable line. One width for every picture, so the arrows and the buttons stay in one place as the
+                // reader moves from picture to picture (build 9, item 12: they moved with each picture's width on an
+                // iPad). On an iPhone it is the full width less the margins, as before.
+                let widest = CGFloat(pictures.map(\.aspect).filter { $0 > 0 }.max() ?? 1)
+                let shownWidth = min(room, picH * widest)
                 let column = min(room, max(shownWidth, min(room, 560)))
                 VStack(spacing: 0) {
                     closeBar.frame(height: Self.topBar)
@@ -144,52 +150,30 @@ struct PictureViewer: View {
         return n
     }
 
-    /// The title row, then the space below it that holds the arrows and the place line, or the note.
-    private func controls(_ pictures: [Picture], _ i: Int) -> some View {
+    /// The title row, then the space below it that holds the arrows and the place line, or the note. `stacked`: the
+    /// narrow column beside the picture on a phone held sideways, where the title has a row of its own and the two
+    /// buttons stand under it at the right.
+    private func controls(_ pictures: [Picture], _ i: Int, stacked: Bool = false) -> some View {
         let p = pictures[i]
         return VStack(spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
-                Text("\u{201C}\(p.title)\u{201D}")
-                    .font(Theme.serif(20, relativeTo: .title3).italic())
-                    .foregroundStyle(Theme.inkSoft)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-                    .frame(maxWidth: .infinity)
-                if Self.noteText(p) != nil {
-                    Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle() } } label: {
-                        InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
-                            .frame(width: 44, height: 44).contentShape(Rectangle())
-                    }
-                    .accessibilityLabel(Text("About this picture"))   // Draft words: for the owner's approval.
-                    .accessibilityIdentifier("viewer-about")
+            if stacked {
+                titleText(p).frame(maxWidth: .infinity).frame(height: Self.titleRow)
+                HStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    titleButtons(p)
                 }
-                Menu {
-                    if let link = p.url {
-                        // The system's share sheet, presented by UIKit from the More button (a popover there on an
-                        // iPad): the address alone is what is shared (Copy gives the link), and the header names the
-                        // picture with the artist's name as its second line, the one place besides the picture where the
-                        // owner lets that name stand (C retest R2-C-08). Not a ShareLink: inside the menu it presented
-                        // while the menu was closing, and on the iPad mini nothing came (B retest R2-B-02).
-                        Button {
-                            var t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
-                            t.heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
-                            model.trace("share asked at \(ShareAnchor.clock()) ms")
-                            shareTarget = t
-                        } label: { InkLabel(title: Words.share, icon: "am-share") }
-                        Button { UIPasteboard.general.url = link; flash(Words.linkCopied) } label: {
-                            InkLabel(title: Words.copyLink, icon: "am-copy-link")
-                        }
-                    }
-                    Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
-                } label: {
-                    InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
-                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                .frame(height: 44)
+            } else {
+                // The title stands on the column's centre line, which is the screen's: an empty box on its left as wide
+                // as the two buttons on its right (build 9, item 12; the website's collection page centres the name
+                // between equal spacers the same way).
+                HStack(alignment: .center, spacing: 8) {
+                    Color.clear.frame(width: Self.buttonsWidth, height: 44).accessibilityHidden(true)
+                    titleText(p).frame(maxWidth: .infinity)
+                    titleButtons(p)
                 }
-                .background { ShareAnchor(target: $shareTarget).accessibilityHidden(true) }
-                .accessibilityLabel(Text("More"))
+                .frame(height: Self.titleRow)
             }
-            .frame(height: Self.titleRow)
 
             ZStack(alignment: .top) {
                 if showNote, let note = Self.noteText(p) {
@@ -223,6 +207,58 @@ struct PictureViewer: View {
         // moves, and at the accessibility sizes the title was cut, the numbers crowded the place line and the note ran
         // into the arrows (blind A30). The note scrolls in its space; the title takes two lines and then shrinks a little.
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+
+    private func titleText(_ p: Picture) -> some View {
+        Text("\u{201C}\(p.title)\u{201D}")
+            .font(Theme.serif(20, relativeTo: .title3).italic())
+            .foregroundStyle(Theme.inkSoft)
+            .multilineTextAlignment(.center)
+            .lineLimit(2)
+            .minimumScaleFactor(0.7)
+            .accessibilityIdentifier("viewer-title")
+    }
+
+    /// "About this picture" and More, in fixed places. A picture with no note keeps an empty place where its "About
+    /// this picture" would be, so More never moves from picture to picture (build 9, item 12).
+    private func titleButtons(_ p: Picture) -> some View {
+        HStack(spacing: Self.buttonGap) {
+            if Self.noteText(p) != nil {
+                Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle() } } label: {
+                    InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel(Text("About this picture"))   // Draft words: for the owner's approval.
+                .accessibilityIdentifier("viewer-about")
+            } else {
+                Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
+            }
+            Menu {
+                if let link = p.url {
+                    // The system's share sheet, presented by UIKit from the More button (a popover there on an
+                    // iPad): the address alone is what is shared (Copy gives the link), and the header names the
+                    // picture with the artist's name as its second line, the one place besides the picture where the
+                    // owner lets that name stand (C retest R2-C-08). Not a ShareLink: inside the menu it presented
+                    // while the menu was closing, and on the iPad mini nothing came (B retest R2-B-02).
+                    Button {
+                        var t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
+                        t.heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
+                        model.trace("share asked at \(ShareAnchor.clock()) ms")
+                        shareTarget = t
+                    } label: { InkLabel(title: Words.share, icon: "am-share") }
+                    Button { UIPasteboard.general.url = link; flash(Words.linkCopied) } label: {
+                        InkLabel(title: Words.copyLink, icon: "am-copy-link")
+                    }
+                }
+                Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
+            } label: {
+                InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .background { ShareAnchor(target: $shareTarget).accessibilityHidden(true) }
+            .accessibilityLabel(Text("More"))
+        }
+        .frame(width: Self.buttonsWidth)
     }
 
     @ViewBuilder

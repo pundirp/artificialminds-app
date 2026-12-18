@@ -149,10 +149,21 @@ final class Build9FixTests: XCTestCase {
     }
 
     private func frames() -> ViewerFrames? {
-        let title = any("viewer-title")
+        var title = any("viewer-title")
+        if !title.waitForExistence(timeout: 2) {
+            // A build before this branch names no title: the lowest text in curly quotes on the screen is the title.
+            let quoted = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "\u{201C}"))
+            var lowest: XCUIElement?
+            for k in 0..<min(quoted.count, 6) {
+                let e = quoted.element(boundBy: k)
+                if e.frame.height > 0, e.frame.minY > (lowest?.frame.minY ?? -1) { lowest = e }
+            }
+            guard let lowest else { return nil }
+            title = lowest
+        }
         let more = app.buttons["More"].firstMatch
         let close = any("viewer-close")
-        guard title.waitForExistence(timeout: 5), more.exists, close.exists else { return nil }
+        guard more.exists, close.exists else { return nil }
         let about = any("viewer-about")
         let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '"))
         var a: [CGRect] = []

@@ -187,7 +187,7 @@ jobs:
             if [ "$LEFT" -lt 120 ]; then echo "B9 $key skipped: $LEFT s left"; all=1; continue; fi
             case "$key" in se|pro) amd=iphone;; *) amd=ipad;; esac
             T0=$(date +%s)
-            TEST_RUNNER_AM_DEVICE="$amd-$key" perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
+            TEST_RUNNER_AM_DEVICE="$amd" TEST_RUNNER_HUNT_CELL="b9-$key" perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
               -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
               -destination "id=$SIM" \
               -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/results/$key.xcresult" ${{ matrix.sel }} \

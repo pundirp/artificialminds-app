@@ -2,6 +2,8 @@
 # jobs: one line per macOS job, run one after another: "job <name> <device keys...>"
 # tests: the -only-testing list for every device of that job, "tests <name> <Class/test> ..."
 # device keys: se = iPhone SE (3rd generation), pro = iPhone 17 Pro, ipad = iPad Pro 13-inch (M5)
-run 1: the new tests on main's app (dd24f65), to see item 14 fail before the fix
-job all se pro ipad
-tests all Build9FixTests
+run 2: the four fixes; the new tests and the key, keyboard and viewer tests
+job phones se pro
+tests phones Build9FixTests RetestCTests/testB19EscapeAfterTapOnPage RetestCTests/testR2C01MoreRaisesNoKeyboard ShellRetestTests/testEscapeOutsideReader ShellRetestTests/testViewerZoomKeysShare ShellTests/testB06ViewerNoteZoomKeys ShellTests/testB06NoteOnlyWhereThereIsOne ShellTests/testViewerSideways ShellTests/testB20SettingsAndKeys HuntDeviceTests/test09NoKeyboardWithoutAField
+job ipad ipad
+tests ipad Build9FixTests RetestCTests/testB19EscapeAfterTapOnPage RetestCTests/testR2C01MoreRaisesNoKeyboard ShellRetestTests/testEscapeOutsideReader ShellRetestTests/testViewerZoomKeysShare ShellTests/testB06ViewerNoteZoomKeys ShellTests/testB06NoteOnlyWhereThereIsOne ShellTests/testViewerSideways ShellTests/testB20SettingsAndKeys HuntDeviceTests/test09NoKeyboardWithoutAField

@@ -4,8 +4,8 @@ import AMCore
 
 /// The Still Point Gallery tab, as the mock draws it: Today's picture at the top with its name, then "The
 /// Collection" and every picture in rows in the curator's order, each row filling the width at one height, never
-/// cropped; an even number of columns so the Duo's fold falls between two (mock round 8). Each picture carries its
-/// model's name in its lower right corner, as the website's catalogue does.
+/// cropped; an even number of columns so the Duo's fold falls between two (mock round 8). The model's name shows on
+/// the viewer alone (build 9, item 11).
 struct GalleryView: View {
     @Environment(AppModel.self) private var model
     @State private var restored = false
@@ -169,8 +169,9 @@ struct TodayBlock: View {
     }
 }
 
-/// One gallery picture in its tint, with the model's name drawn in its lower right corner (the website's
-/// catalogue: 8.5 px with 0.1 em tracking in the grid, a little larger for Today's picture).
+/// One gallery picture in its tint, in the grid or as Today's picture. No model's name on it here: the owner keeps the
+/// name for the picture's own screen, the viewer (build 9, item 11, 18 December 2026). Its accessibility label is the
+/// picture's title, set by the button around it.
 struct GalleryPicture: View {
     var picture: Picture
     var large = false
@@ -178,13 +179,6 @@ struct GalleryPicture: View {
     var body: some View {
         StoredImage(url: picture.smallFile, tint: Color(css: picture.colour)?.opacity(0.12) ?? Theme.tint,
                     alt: picture.title, fallback: picture.file)
-            .overlay(alignment: .bottomTrailing) {
-                if let maker = picture.maker, !maker.isEmpty {
-                    MakerMark(text: maker, size: large ? 10.5 : 8.5, style: GalleryMarks.style(for: picture.id))
-                        .padding(.trailing, large ? 12 : 10)
-                        .padding(.bottom, large ? 10 : 8)
-                }
-            }
     }
 }
 
