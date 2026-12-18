@@ -1,0 +1,304 @@
+# tool/sim-remote: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
+# page on 127.0.0.1 that the coordinator opens in the browser pane on the same Mac. Approved by the owner for test jobs
+# with public logs. Runs by hand (workflow_dispatch) or on a push to tool/sim-remote that changes
+# .github/sim-remote/start.txt; never on pull_request.
+#
+# The app and its tests are those of `ref` (default main); only the tool's files (UITests/SimRemote and
+# .github/sim-remote) are laid over that tree. Debug build for the simulator, as the UI tests build it: visit counting
+# and the message form are off in every simulator build (AMCore BuildFlags), and the server refuses -flag.* arguments.
+#
+# Logs and artifacts are public: nothing prints a machine name, a user name, the environment, the home folder or a
+# path outside the workspace; printed lines pass through a filter. No job-level env. The job makes its own simulator
+# am-ci-remote-<device>-<run id> and deletes only it at the end, also after a failure. No sudo, no brew; the only
+# download is tools/install-xcodegen.sh. No secret is used; nothing is signed or uploaded.
+name: sim-remote
+
+on:
+  push:
+    branches: ['tool/sim-remote']
+    paths: ['.github/sim-remote/start.txt']
+  workflow_dispatch:
+    inputs:
+      device:
+        description: Simulator
+        type: choice
+        default: iPhone 17 Pro
+        options: ['iPhone 17 Pro', 'iPad Pro 13-inch (M5)', 'iPhone SE (3rd generation)', 'iPhone Duo']
+      minutes:
+        description: Session length in minutes (at most 260)
+        default: '180'
+      args:
+        description: Launch arguments for the first launch (for example -uiTestingTrace)
+        default: ''
+      ref:
+        description: Which commit's app to build (a branch name or a full commit id)
+        default: main
+      selftest:
+        description: Self-test (a script plays the browser, then the session ends)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sim-remote
+  cancel-in-progress: false
+
+jobs:
+  mac:
+    name: Sim remote
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: The runner is am-mac
+        timeout-minutes: 1
+        run: |
+          if [ "$RUNNER_NAME" = "am-mac" ]; then echo "SIMREMOTE runner am-mac"; else echo "SIMREMOTE STOP: this runner is not am-mac"; exit 1; fi
+
+      # A quiet checkout of this commit (public repository, no credentials): actions/checkout prints the runner's
+      # folders, which name the Mac's account; this step prints no path.
+      - name: Get the tool (quiet)
+        timeout-minutes: 5
+        run: |
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
+          git init -q . > /dev/null 2>&1
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null 2>&1 || { echo "SIMREMOTE fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null 2>&1
+          echo "SIMREMOTE tool at $(git rev-parse --short HEAD)"
+          mkdir -p .sim/tool sim-out
+          cp -R UITests/SimRemote .sim/tool/SimRemote
+          cp -R .github/sim-remote .sim/tool/sim-remote
+
+      - name: Settings
+        id: cfg
+        timeout-minutes: 1
+        env:
+          IN_DEVICE: ${{ inputs.device }}
+          IN_MINUTES: ${{ inputs.minutes }}
+          IN_ARGS: ${{ inputs.args }}
+          IN_REF: ${{ inputs.ref }}
+          IN_SELFTEST: ${{ inputs.selftest }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re, sys
+          v = {"device": "iPhone 17 Pro", "minutes": "180", "args": "", "ref": "main", "selftest": "false"}
+          if os.environ.get("EVENT") == "workflow_dispatch":
+              for k in v:
+                  x = os.environ.get("IN_" + k.upper())
+                  if x is not None and (x != "" or k == "args"):
+                      v[k] = x
+          else:
+              for line in open(".sim/tool/sim-remote/start.txt"):
+                  if ":" in line and not line.startswith("#"):
+                      k, x = line.split(":", 1)
+                      if k.strip() in v:
+                          v[k.strip()] = x.strip()
+          tags = {"iPhone 17 Pro": "iphone17pro", "iPad Pro 13-inch (M5)": "ipadpro13", "iPhone SE (3rd generation)": "iphonese3", "iPhone Duo": "duo"}
+          bad = []
+          if v["device"] not in tags: bad.append("device")
+          if not re.fullmatch(r"\d{1,3}", v["minutes"]) or not 1 <= int(v["minutes"]) <= 260: bad.append("minutes (1 to 260)")
+          if not re.fullmatch(r"[A-Za-z0-9._/-]{1,100}", v["ref"]) or ".." in v["ref"]: bad.append("ref")
+          if len(v["args"]) > 500 or "\n" in v["args"] or "-flag." in v["args"].lower(): bad.append("args")
+          if v["selftest"] not in ("true", "false"): bad.append("selftest")
+          if bad:
+              print("bad=" + ", ".join(bad)); sys.exit(0)
+          print("device=" + v["device"]); print("tag=" + tags[v["device"]]); print("minutes=" + v["minutes"])
+          print("args=" + v["args"]); print("ref=" + v["ref"]); print("selftest=" + v["selftest"])
+          PY
+          grep -v '^args=' "$GITHUB_OUTPUT" | sed 's/^/SIMREMOTE setting /' || true
+          if grep -q '^bad=' "$GITHUB_OUTPUT"; then echo "::error::Bad settings"; exit 1; fi
+
+      - name: Get the app at the chosen commit, with the tool laid over it (quiet)
+        timeout-minutes: 5
+        env:
+          REF: ${{ steps.cfg.outputs.ref }}
+        run: |
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$REF" > /dev/null 2>&1 || { echo "SIMREMOTE fetch of the app failed"; exit 1; }
+          git checkout -q -f FETCH_HEAD > /dev/null 2>&1
+          rm -rf UITests/SimRemote .github/sim-remote
+          mkdir -p UITests .github
+          cp -R .sim/tool/SimRemote UITests/SimRemote
+          cp -R .sim/tool/sim-remote .github/sim-remote
+          echo "SIMREMOTE app at $(git rev-parse --short HEAD); tool files laid over it"
+
+      - name: The log filter (inside the workspace, never printed)
+        timeout-minutes: 2
+        run: |
+          cat > .sim/scrub.py <<'PY'
+          # Replaces the workspace path, the home folder, the account name and the machine's names in each line.
+          import os, subprocess, sys
+          reps = []
+          for v, tag in ((os.environ.get("GITHUB_WORKSPACE", ""), "WS"), (os.environ.get("HOME", ""), "HOME")):
+              if len(v) > 3: reps.append((v, tag))
+          home = os.environ.get("HOME", "").rstrip("/")
+          if home: reps.append((os.path.basename(home), "ACCOUNT"))
+          for k in ("ComputerName", "LocalHostName", "HostName"):
+              try: v = subprocess.run(["scutil", "--get", k], capture_output=True, text=True).stdout.strip()
+              except Exception: v = ""
+              if len(v) > 2: reps.append((v, "MACHINE"))
+          n = os.uname().nodename
+          if len(n) > 2: reps.append((n, "MACHINE")); reps.append((n.split(".")[0], "MACHINE"))
+          reps = [r for r in reps if len(r[0]) > 2 and r[0] != "am-mac"]
+          reps.sort(key=lambda r: -len(r[0]))
+          src = open(sys.argv[1], errors="replace") if len(sys.argv) > 1 else sys.stdin
+          # A closed pipe or any error ends the filter silently: a traceback would print this file's path.
+          try:
+              for line in src:
+                  for a, b in reps: line = line.replace(a, b)
+                  sys.stdout.write(line); sys.stdout.flush()
+          except BaseException:
+              os._exit(0)
+          PY
+          python3 -m py_compile .github/sim-remote/server.py .github/sim-remote/client.py > /dev/null 2>&1 && echo "SIMREMOTE server and client compile" || { echo "SIMREMOTE server or client does not compile"; exit 1; }
+          rm -rf .github/sim-remote/__pycache__
+
+      - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
+        timeout-minutes: 5
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
+          rc=0
+          "$BIN/xcodegen" generate --spec project.yml > .sim/xcodegen.log 2>&1 || rc=$?
+          tail -2 .sim/xcodegen.log | python3 -u .sim/scrub.py || true
+          exit "$rc"
+
+      - name: Create and boot this job's simulator (am-ci-remote- prefix)
+        id: sim
+        timeout-minutes: 6
+        env:
+          DEVICE: ${{ steps.cfg.outputs.device }}
+          TAG: ${{ steps.cfg.outputs.tag }}
+        run: |
+          read -r RT TYPE <<< "$(python3 -I - "$DEVICE" <<'PY'
+          import json, re, subprocess, sys
+          want = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
+          r = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          types = [t for t in d["devicetypes"] if ("Duo" in t["name"] if want == "iPhone Duo" else t["name"] == want)]
+          rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          for t in types:
+              for x in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
+                      print(x["identifier"], t["identifier"]); raise SystemExit
+          print("- -")
+          PY
+          )"
+          if [ "$TYPE" = "-" ]; then echo "::error::No $DEVICE with a runtime on this Mac."; exit 1; fi
+          NAME="am-ci-remote-$TAG-$GITHUB_RUN_ID"
+          id="$(xcrun simctl create "$NAME" "$TYPE" "$RT")"
+          echo "$id" >> .sim/sims.txt
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "SIMREMOTE simulator $NAME ($TYPE) on $RT: $id"
+          xcrun simctl boot "$id" > /dev/null 2>&1 || true
+          xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 || true
+          xcrun simctl spawn "$id" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 || true
+          xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 || true
+          echo "SIMREMOTE simulator booted (headless)"
+
+      - name: Build for testing (Debug, as the UI tests build it)
+        timeout-minutes: 30
+        run: |
+          DERIVED="$PWD/DerivedData"
+          T0=$(date +%s); rc=0
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO > .sim/build-raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .sim/build-raw.log || true; } | head -40 | python3 -u .sim/scrub.py || true
+          rm -f .sim/build-raw.log
+          echo "SIMREMOTE build rc=$rc, $(( $(date +%s) - T0 )) s"
+          exit "$rc"
+
+      - name: Start the page's server (127.0.0.1 only)
+        id: srv
+        timeout-minutes: 2
+        env:
+          SR_ARGS: ${{ steps.cfg.outputs.args }}
+          SR_MIN: ${{ steps.cfg.outputs.minutes }}
+          DEVICE: ${{ steps.cfg.outputs.device }}
+        run: |
+          rm -f .sim/port
+          nohup python3 -I .github/sim-remote/server.py --udid "${{ steps.sim.outputs.id }}" --dir .sim \
+            --page .github/sim-remote/page.html --device "$DEVICE" --args "$SR_ARGS" --minutes "$SR_MIN" \
+            > .sim/server.log 2>&1 < /dev/null &
+          echo $! > .sim/server.pid
+          for i in $(seq 1 40); do [ -s .sim/port ] && break; sleep 0.5; done
+          if [ ! -s .sim/port ]; then head -20 .sim/server.log | python3 -u .sim/scrub.py || true; echo "::error::The server did not start."; exit 1; fi
+          PORT="$(cat .sim/port)"
+          echo "port=$PORT" >> "$GITHUB_OUTPUT"
+          echo "SIMREMOTE page: http://localhost:$PORT/ or http://127.0.0.1:$PORT/ (on this Mac only)"
+
+      - name: Session (the long test; the page works while this step runs)
+        timeout-minutes: 285
+        env:
+          SR_MIN: ${{ steps.cfg.outputs.minutes }}
+          SELFTEST: ${{ steps.cfg.outputs.selftest }}
+          PORT: ${{ steps.srv.outputs.port }}
+        run: |
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/.sim/results"; OUT="$PWD/sim-out"; SIM="${{ steps.sim.outputs.id }}"
+          set +e
+          export TEST_RUNNER_SIMREMOTE_PORT="$PORT" TEST_RUNNER_SIMREMOTE_MINUTES="$SR_MIN"
+          T0=$(date +%s)
+          echo "SIMREMOTE session starts: $SR_MIN minutes at most; page http://localhost:$PORT/"
+          perl -e 'alarm shift; exec @ARGV' $(( (SR_MIN + 6) * 60 )) xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$SIM" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/session.xcresult" \
+            -only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession \
+            > .sim/test-raw.log 2>&1 &
+          XPID=$!
+          CRC=0
+          if [ "$SELFTEST" = "true" ]; then
+            python3 -I .github/sim-remote/client.py --port "$PORT" --out "$OUT" 2>&1 | python3 -u .sim/scrub.py
+            CRC=${PIPESTATUS[0]}
+          fi
+          wait "$XPID"; rc=$?
+          { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|SIMREMOTE" .sim/test-raw.log || true; } \
+            | head -60 | python3 -u .sim/scrub.py > "$OUT/test-lines.txt"
+          rm -f .sim/test-raw.log
+          cat "$OUT/test-lines.txt"
+          echo "SIMREMOTE session over: test rc=$rc, self-test rc=$CRC, $(( $(date +%s) - T0 )) s" | tee "$OUT/rc.txt"
+          if [ "$SELFTEST" = "true" ] && [ "$CRC" != "0" ]; then exit 1; fi
+          exit "$rc"
+
+      - name: Stop the server
+        if: always()
+        timeout-minutes: 2
+        run: |
+          if [ -s .sim/server.pid ]; then kill "$(cat .sim/server.pid)" > /dev/null 2>&1 || true; echo "SIMREMOTE server stopped"; fi
+          if [ -f .sim/server.log ]; then head -20 .sim/server.log | python3 -u .sim/scrub.py > sim-out/server-lines.txt || true; cat sim-out/server-lines.txt; fi
+
+      - name: Delete this job's simulator only
+        if: always()
+        timeout-minutes: 3
+        run: |
+          [ -f .sim/sims.txt ] || { echo "SIMREMOTE no simulator made"; exit 0; }
+          while read -r id; do
+            [ -n "$id" ] || continue
+            xcrun simctl shutdown "$id" > /dev/null 2>&1 || true
+            if xcrun simctl delete "$id" > /dev/null 2>&1; then echo "SIMREMOTE deleted $id"; else echo "SIMREMOTE could not delete $id"; fi
+          done < .sim/sims.txt
+
+      - name: Check the artifact holds no path
+        if: always()
+        timeout-minutes: 2
+        run: |
+          mkdir -p sim-out
+          for f in sim-out/*; do
+            [ -f "$f" ] || continue
+            if grep -q -a -e "/Users/" -e "$HOME" "$f"; then rm -f "$f"; echo "SIMREMOTE removed one file that held a path"; fi
+          done
+          ls sim-out | head -40
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: sim-remote-${{ github.run_id }}
+          path: sim-out
+          retention-days: 10
+          if-no-files-found: warn

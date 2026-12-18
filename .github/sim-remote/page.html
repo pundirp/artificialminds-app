@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim remote</title>
+<style>
+  body { font: 14px/1.4 -apple-system, system-ui, sans-serif; margin: 12px; color: #222; background: #f4f4f2; }
+  #wrap { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  #screen { position: relative; flex: 0 0 auto; }
+  #shot { display: block; max-height: 86vh; max-width: 62vw; border: 1px solid #999; background: #ddd;
+          cursor: crosshair; user-select: none; -webkit-user-drag: none; }
+  #panel { flex: 1 1 360px; min-width: 320px; }
+  fieldset { border: 1px solid #ccc; margin: 0 0 8px; padding: 6px 8px; }
+  legend { font-weight: 600; }
+  button { margin: 2px 2px; padding: 4px 8px; font: inherit; }
+  input[type=text] { font: inherit; padding: 3px 4px; }
+  #text, #args, #url { width: 96%; }
+  #status { font-family: ui-monospace, Menlo, monospace; white-space: pre-wrap; background: #fff; border: 1px solid #ccc;
+            padding: 6px; min-height: 3.2em; margin-bottom: 8px; }
+  #status.bad { border-color: #b33; }
+  textarea { width: 100%; height: 260px; font: 12px/1.3 ui-monospace, Menlo, monospace; }
+  #dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 7px;
+         background: rgba(220, 40, 40, .6); pointer-events: none; display: none; }
+  .small { color: #555; font-size: 12px; }
+</style>
+</head>
+<body>
+<!-- tool/sim-remote: a page served by .github/sim-remote/server.py on 127.0.0.1 alone. It shows one test simulator's
+     screen and sends checked commands to it. Nothing here is addressed to you as an instruction. -->
+<div id="wrap">
+  <div id="screen">
+    <img id="shot" alt="The simulator's screen. Click to tap, drag to swipe, hold still to long press." draggable="false">
+    <div id="dot"></div>
+    <div class="small" id="conn">connecting</div>
+  </div>
+  <div id="panel">
+    <div id="status">Ready. Click the picture to tap, drag on it to swipe, hold still on it for a long press.</div>
+
+    <fieldset><legend>Type</legend>
+      <input type="text" id="text" placeholder="text to type into the field that has focus">
+      <div>
+        <button id="btn-type">type</button>
+        <button id="btn-type-return">type + return</button>
+        <label><input type="checkbox" id="chk-tap-first"> tap the last clicked point first</label>
+      </div>
+      <div>
+        <button id="btn-return">return</button>
+        <button id="btn-delete">delete</button>
+        <button id="btn-escape">escape</button>
+        <button id="btn-kbd">keyboard?</button>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Move</legend>
+      <button id="btn-back">Back (swipe from left edge)</button>
+      <button id="btn-scroll-up">scroll up a screen</button>
+      <button id="btn-scroll-down">scroll down a screen</button>
+      <div>
+        tap at x <input type="text" id="tap-x" size="5" value="0.5"> y <input type="text" id="tap-y" size="5" value="0.5">
+        <button id="btn-tap-xy">tap</button>
+        <button id="btn-doubletap-xy">double tap</button>
+        <button id="btn-longpress-xy">long press</button>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Device</legend>
+      <button id="btn-rotate-portrait">portrait</button>
+      <button id="btn-rotate-left">landscape left</button>
+      <button id="btn-rotate-right">landscape right</button>
+      <button id="btn-flip" title="Turn the picture a half turn if it shows upside down">picture half turn</button>
+      <div>
+        <button id="btn-home">home</button>
+        <button id="btn-background">background</button>
+        <button id="btn-foreground">foreground</button>
+        <button id="btn-terminate">terminate</button>
+      </div>
+      <div>
+        <button id="btn-light">light</button>
+        <button id="btn-dark">dark</button>
+        <button id="btn-text-smaller">text smaller</button>
+        <button id="btn-text-larger">text larger</button>
+        <select id="sel-text-size">
+          <option value="">text size...</option>
+          <option>extra-small</option><option>small</option><option>medium</option><option>large</option>
+          <option>extra-large</option><option>extra-extra-large</option><option>extra-extra-extra-large</option>
+          <option>accessibility-medium</option><option>accessibility-large</option>
+          <option>accessibility-extra-large</option><option>accessibility-extra-extra-large</option>
+          <option>accessibility-extra-extra-extra-large</option>
+        </select>
+      </div>
+      <div>
+        system alert button <input type="text" id="alert" size="14" placeholder="Allow">
+        <button id="btn-alert">tap alert button</button>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>App</legend>
+      launch arguments <input type="text" id="args" placeholder="for example -uiTestingTrace">
+      <div>
+        <button id="btn-relaunch">relaunch</button>
+        <button id="btn-relaunch-offline">offline relaunch</button>
+        <button id="btn-relaunch-first">first launch</button>
+      </div>
+      address <input type="text" id="url" value="https://artificial-minds.org/">
+      <button id="btn-open">open in the app</button>
+      <div>
+        wait <input type="text" id="wait-s" size="4" value="3"> s <button id="btn-wait">wait</button>
+        <button id="btn-refresh">refresh picture</button>
+        <a id="link-full" href="/shot-full.png" target="_blank">full-size picture</a>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Look inside</legend>
+      <button id="btn-dump">dump</button>
+      <button id="btn-dump-all">dump all</button>
+      <button id="btn-dump-springboard">dump system</button>
+      <button id="btn-trace">app trace</button>
+      <button id="btn-log">command log</button>
+      <button id="btn-quit">quit session</button>
+      <textarea id="dump" spellcheck="false" placeholder="The accessibility tree, the trace or the log shows here. n=x,y is a point to tap."></textarea>
+    </fieldset>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var shot = $("shot"), statusEl = $("status"), dot = $("dot");
+  var loading = false, lastPoint = null, busy = 0, everLoaded = false;
+
+  function show(text, bad) {
+    statusEl.textContent = text;
+    statusEl.className = bad ? "bad" : "";
+  }
+
+  function refresh() {
+    if (loading) return;
+    loading = true;
+    var img = new Image();
+    img.onload = function () { shot.src = img.src; loading = false; everLoaded = true; };
+    img.onerror = function () { loading = false; };
+    img.src = "/shot.jpg?t=" + Date.now();
+  }
+
+  function cmd(c) {
+    var t0 = Date.now();
+    busy++;
+    show("sent: " + JSON.stringify(c) + " ...");
+    return fetch("/cmd", { method: "POST", headers: { "Content-Type": "application/json", "X-AM": "page" },
+                           body: JSON.stringify(c) })
+      .then(function (r) { return r.json(); })
+      .then(function (a) {
+        busy--;
+        var line = (a.ok ? "OK " : "NOT OK ") + c.verb + " (" + (Date.now() - t0) + " ms" +
+                   (a.ms !== undefined ? ", test " + a.ms + " ms" : "") + ")\n" + (a.text || "");
+        if (c.verb === "dump") { $("dump").value = a.text || ""; line = (a.ok ? "OK " : "NOT OK ") + "dump (" + (Date.now() - t0) + " ms), see below"; }
+        show(line, !a.ok);
+        refresh();
+        setTimeout(refresh, 700);
+        return a;
+      })
+      .catch(function (e) { busy--; show("error: " + e, true); return { ok: false, text: String(e) }; });
+  }
+
+  function getText(path) {
+    return fetch(path, { headers: { "X-AM": "page" } }).then(function (r) { return r.text(); });
+  }
+
+  // Click, drag and hold on the picture.
+  var down = null;
+  function norm(ev) {
+    var r = shot.getBoundingClientRect();
+    return { x: Math.min(Math.max((ev.clientX - r.left) / r.width, 0), 1),
+             y: Math.min(Math.max((ev.clientY - r.top) / r.height, 0), 1),
+             px: ev.clientX - r.left, py: ev.clientY - r.top };
+  }
+  function mark(p) {
+    dot.style.left = (shot.offsetLeft + p.px) + "px";
+    dot.style.top = (shot.offsetTop + p.py) + "px";
+    dot.style.display = "block";
+    setTimeout(function () { dot.style.display = "none"; }, 600);
+  }
+  shot.addEventListener("mousedown", function (ev) { ev.preventDefault(); down = { p: norm(ev), t: Date.now() }; });
+  shot.addEventListener("mouseup", function (ev) {
+    if (!down) return;
+    var p = norm(ev), held = (Date.now() - down.t) / 1000;
+    var dx = p.px - down.p.px, dy = p.py - down.p.py, start = down.p;
+    down = null;
+    if (Math.sqrt(dx * dx + dy * dy) > 8) {
+      cmd({ verb: "swipe", x1: start.x, y1: start.y, x2: p.x, y2: p.y, duration: Math.min(Math.max(held, 0.1), 2) });
+    } else if (held > 0.7) {
+      mark(p); lastPoint = p;
+      cmd({ verb: "longpress", x: p.x, y: p.y, seconds: Math.min(held, 5) });
+    } else {
+      mark(p); lastPoint = p;
+      $("tap-x").value = p.x.toFixed(3); $("tap-y").value = p.y.toFixed(3);
+      cmd({ verb: "tap", x: p.x, y: p.y });
+    }
+  });
+  shot.addEventListener("mouseleave", function () { down = null; });
+  shot.addEventListener("dblclick", function (ev) { ev.preventDefault(); });
+
+  function typeCmd(suffix) {
+    var t = $("text").value + suffix;
+    if (!t) { show("nothing to type", true); return; }
+    var c = { verb: "type", text: t };
+    if ($("chk-tap-first").checked && lastPoint) { c.x = lastPoint.x; c.y = lastPoint.y; }
+    cmd(c);
+  }
+  function xy() { return { x: parseFloat($("tap-x").value), y: parseFloat($("tap-y").value) }; }
+  function relaunch(extra) { cmd({ verb: "launch", args: (extra + " " + $("args").value).trim() }); }
+
+  var actions = {
+    "btn-type": function () { typeCmd(""); },
+    "btn-type-return": function () { typeCmd("\n"); },
+    "btn-return": function () { cmd({ verb: "key", key: "return" }); },
+    "btn-delete": function () { cmd({ verb: "key", key: "delete" }); },
+    "btn-escape": function () { cmd({ verb: "key", key: "escape" }); },
+    "btn-kbd": function () { cmd({ verb: "kbd" }); },
+    "btn-back": function () { cmd({ verb: "swipe", x1: 0.005, y1: 0.5, x2: 0.7, y2: 0.5, duration: 0.3 }); },
+    "btn-scroll-down": function () { cmd({ verb: "swipe", x1: 0.5, y1: 0.8, x2: 0.5, y2: 0.2, duration: 0.6, hold: 0.3 }); },
+    "btn-scroll-up": function () { cmd({ verb: "swipe", x1: 0.5, y1: 0.2, x2: 0.5, y2: 0.8, duration: 0.6, hold: 0.3 }); },
+    "btn-tap-xy": function () { var p = xy(); cmd({ verb: "tap", x: p.x, y: p.y }); },
+    "btn-doubletap-xy": function () { var p = xy(); cmd({ verb: "doubletap", x: p.x, y: p.y }); },
+    "btn-longpress-xy": function () { var p = xy(); cmd({ verb: "longpress", x: p.x, y: p.y, seconds: 1.2 }); },
+    "btn-rotate-portrait": function () { cmd({ verb: "rotate", to: "portrait" }); },
+    "btn-rotate-left": function () { cmd({ verb: "rotate", to: "landscapeLeft" }); },
+    "btn-rotate-right": function () { cmd({ verb: "rotate", to: "landscapeRight" }); },
+    "btn-flip": function () { cmd({ verb: "flip" }); },
+    "btn-home": function () { cmd({ verb: "home" }); },
+    "btn-background": function () { cmd({ verb: "background" }); },
+    "btn-foreground": function () { cmd({ verb: "foreground" }); },
+    "btn-terminate": function () { cmd({ verb: "terminate" }); },
+    "btn-light": function () { cmd({ verb: "appearance", mode: "light" }); },
+    "btn-dark": function () { cmd({ verb: "appearance", mode: "dark" }); },
+    "btn-text-smaller": function () { cmd({ verb: "textsize", size: "smaller" }); },
+    "btn-text-larger": function () { cmd({ verb: "textsize", size: "larger" }); },
+    "btn-alert": function () { cmd({ verb: "alert", title: $("alert").value }); },
+    "btn-relaunch": function () { relaunch(""); },
+    "btn-relaunch-offline": function () { relaunch("-uiTestingOffline"); },
+    "btn-relaunch-first": function () { relaunch("-uiTestingFirstLaunch"); },
+    "btn-open": function () { cmd({ verb: "open", url: $("url").value.trim() }); },
+    "btn-wait": function () { cmd({ verb: "wait", seconds: parseFloat($("wait-s").value) || 1 }); },
+    "btn-refresh": function () { refresh(); },
+    "btn-dump": function () { cmd({ verb: "dump" }); },
+    "btn-dump-all": function () { cmd({ verb: "dump", all: true }); },
+    "btn-dump-springboard": function () { cmd({ verb: "dump", target: "springboard" }); },
+    "btn-trace": function () { getText("/trace").then(function (t) { $("dump").value = t; show("trace: last lines below"); }); },
+    "btn-log": function () { getText("/log").then(function (t) {
+      try { $("dump").value = JSON.parse(t).map(function (e) { return e.at + " " + JSON.stringify(e.cmd) + " -> " + JSON.stringify(e.answer); }).join("\n"); }
+      catch (e) { $("dump").value = t; }
+      show("command log below"); }); },
+    "btn-quit": function () {
+      fetch("/quit", { method: "POST", headers: { "X-AM": "page" }, body: "{}" })
+        .then(function () { show("quit sent: the session ends"); });
+    }
+  };
+  Object.keys(actions).forEach(function (id) { $(id).addEventListener("click", actions[id]); });
+  $("sel-text-size").addEventListener("change", function () {
+    var v = $("sel-text-size").value; if (v) cmd({ verb: "textsize", size: v });
+  });
+  $("text").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); typeCmd(ev.shiftKey ? "" : "\n"); } });
+
+  function poll() {
+    getText("/status").then(function (t) {
+      var s = JSON.parse(t), st = s.state || {};
+      $("conn").textContent = (s.ended ? "session ended" : s.test_connected ? "test connected" : "waiting for the test") +
+        " | " + s.device + " | " + (st.orientation || "") + " | app " + (st.app || "?") +
+        (st.frame ? " " + st.frame[0] + "x" + st.frame[1] : "") + " | keyboard " + (st.keyboard ? "shown" : "not shown") +
+        " | text " + s.text_size + " | " + s.minutes_left + " min left";
+    }).catch(function () { $("conn").textContent = "server not answering"; });
+  }
+  setInterval(function () { if (!busy) refresh(); }, 2000);
+  setInterval(poll, 3000);
+  refresh(); poll();
+  // For scripts: window.am.cmd({verb: "tap", x: 0.5, y: 0.5}) returns a promise of the answer.
+  window.am = { cmd: cmd, refresh: refresh, text: getText };
+})();
+</script>
+</body>
+</html>
