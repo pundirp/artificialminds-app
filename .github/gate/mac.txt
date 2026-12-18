@@ -1,2 +1,2 @@
-# Run 1: job 1 of the gate (CI's iPhone suite in two shards, then the Release build for a device).
-jobs: iphone-a iphone-b release
+# Run 2: jobs 2 to 5 of the gate (Duo, iPad with the iPad mini step, F18 on three devices, Part A per device).
+jobs: duo-a duo-b ipad-a ipad-b f18-se f18-17pro f18-duo parta-iphone parta-ipad
