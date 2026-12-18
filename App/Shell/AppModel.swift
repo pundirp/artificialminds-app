@@ -231,6 +231,7 @@ final class AppModel {
         monitor.start(queue: DispatchQueue(label: "am.path"))
 
         if let i = await sync.loadStored(starter: AppPaths.starterIndex) { apply(i) }
+        trace("launch: stored index in")
         // WebKit's page process and the rule list, ready before the first page is asked for (sitting 14).
         SiteWebView.prewarm(model: self)
         loadSearch()
@@ -291,6 +292,7 @@ final class AppModel {
     private func openPending() {
         guard launch == .ready, router != nil else { return }
         guard let u = pendingURL else { reopenLastScreen(); return }
+        trace("launch: ready, the address waiting opens: \(u.absoluteString)")
         pendingURL = nil
         reopened = true   // an address that came in wins over the screen left open
         // The screen left open is not coming back, so it is forgotten: a quit later on a tab comes back to the tab, and
@@ -313,7 +315,8 @@ final class AppModel {
     private func reopenLastScreen() {
         guard !reopened else { return }
         reopened = true
-        guard let key = LastPlace.read(LastPlace.openScreen) else { return }
+        guard let key = LastPlace.read(LastPlace.openScreen) else { trace("launch: ready, no address, no screen kept"); return }
+        trace("launch: ready, no address; screen kept \(key) comes back in 0.35 s")
         // Read once: the screen saves its key again when it opens (RootView). A screen that cannot come back (its
         // piece gone, a sheet or an address first) leaves no key behind to come back on a later launch.
         if !TestSwitch.old("F18L") { LastPlace.save(nil, LastPlace.openScreen) }
@@ -335,7 +338,12 @@ final class AppModel {
             return
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
-            guard let self, !self.coverUp, !self.showSearch, !self.showSettings, self.pendingURL == nil else { return }
+            guard let self else { return }
+            guard !self.coverUp, !self.showSearch, !self.showSettings, self.pendingURL == nil else {
+                self.trace("screen kept \(key): not reopened, something else is up")
+                return
+            }
+            self.trace("screen kept \(key): reopened")
             self.go(route)
         }
     }
@@ -576,7 +584,8 @@ final class AppModel {
     // MARK: Going places
 
     func open(_ url: URL) {
-        guard let router, launch == .ready else { pendingURL = url; return }
+        guard let router, launch == .ready else { trace("address waits for the tabs"); pendingURL = url; return }
+        trace("address opens now")
         go(router.route(url))
     }
 

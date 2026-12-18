@@ -1,0 +1,6 @@
+# One per line, run in this order, three times over.
+Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen
+Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit
+RetestCTests/testR2C10ChapterAddressColdStart
+RetestCTests/testR2C13PictureAddressColdStart
+JourneyTests/testPlaceKeptAfterQuitInReader
