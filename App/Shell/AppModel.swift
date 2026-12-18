@@ -157,6 +157,10 @@ final class AppModel {
         // UI tests: `-uiTestingOffline` makes every request fail as with no connection, so what opens comes from
         // the store alone.
         var c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
+        #if DEBUG
+        // UI tests only: the site is a test server on 127.0.0.1 (follow the site, FollowTheSiteTests).
+        if let port = TestSwitch.siteAt, !Self.noNetwork { c = LocalSiteClient(port: port) }
+        #endif
         if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
         if let at = TestSwitch.cutAt { c = CutClient(inner: c, from: Date().addingTimeInterval(at), for: TestSwitch.cutFor) }
         // Every request tells the connection state what it found (step 6, F3 on the iPads: a cut that begins while the

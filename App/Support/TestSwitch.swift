@@ -32,6 +32,9 @@ enum TestSwitch {
     /// after launch for 40 s, while the system's path stays up (the testers' site cut that begins mid-session).
     static let cutAt: Double? = value("-uiTestingCutAt")
     static let cutFor: Double = value("-uiTestingCutFor") ?? 3600
+    /// Follow the site (17 December 2026): `-uiTestingSiteAt <port>` sends every request for the site to a test server
+    /// on this machine's loopback address, 127.0.0.1, at that port (LocalSiteClient). Nothing reaches the live site.
+    static let siteAt: UInt16? = value("-uiTestingSiteAt").flatMap { UInt16(exactly: $0) }
     private static func value(_ name: String) -> Double? {
         let a = ProcessInfo.processInfo.arguments
         guard let i = a.firstIndex(of: name), i + 1 < a.count else { return nil }
@@ -79,6 +82,7 @@ enum TestSwitch {
     static let drawTrace = false
     static let cutAt: Double? = nil
     static let cutFor: Double = 0
+    static let siteAt: UInt16? = nil
     static func old(_ fix: String) -> Bool { false }
     static func force(_ name: String) -> Bool { false }
 #endif
