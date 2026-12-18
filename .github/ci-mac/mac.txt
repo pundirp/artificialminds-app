@@ -1,2 +1,0 @@
-# Trigger for .github/workflows/ci-mac.yml (temporary). Changing this file starts a run.
-run 2 (Duo)
