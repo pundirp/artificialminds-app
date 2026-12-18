@@ -104,9 +104,15 @@ final class AppModel {
             startTrace.append(stamped)
             if startTrace.count > 12 { startTrace.removeFirst(startTrace.count - 12) }
         }
+        if ["screen kept", "address in by", "goes before the address"].contains(where: { line.contains($0) }) {
+            returnTrace.append(stamped)
+            if returnTrace.count > 12 { returnTrace.removeFirst(returnTrace.count - 12) }
+        }
     }
     /// UI tests only: the start watch's lines and the cover's lift, newest last (step 7e).
     private(set) var startTrace: [String] = []
+    /// UI tests only: what came back at launch and the addresses from outside, newest last (fix/f18-address).
+    private(set) var returnTrace: [String] = []
     /// A dry run of the visit counter (AppVisitCounter): every count a page asked to send, read back from its address
     /// and dropped, oldest first. Kept apart from the trace, which keeps only its last 60 lines.
     private(set) var countTrace: [String] = []
@@ -231,11 +237,15 @@ final class AppModel {
         monitor.start(queue: DispatchQueue(label: "am.path"))
 
         if let i = await sync.loadStored(starter: AppPaths.starterIndex) { apply(i) }
+        trace("launch: stored index in")
         // WebKit's page process and the rule list, ready before the first page is asked for (sitting 14).
         SiteWebView.prewarm(model: self)
         loadSearch()
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
         openPending()
+        if let late = TestSwitch.lateAddress {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.openFromOutside(late, via: "a test's late address") }
+        }
         await refresh(force: true)
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
@@ -291,12 +301,38 @@ final class AppModel {
     private func openPending() {
         guard launch == .ready, router != nil else { return }
         guard let u = pendingURL else { reopenLastScreen(); return }
+        trace("launch: ready, the address waiting opens: \(u.absoluteString)")
         pendingURL = nil
         reopened = true   // an address that came in wins over the screen left open
+        _ = screenReturn.ready(kept: nil)
         // The screen left open is not coming back, so it is forgotten: a quit later on a tab comes back to the tab, and
         // never to that old screen (fix/ci-417334c; `-uiTestingOld F18L` keeps it, as before).
         if !TestSwitch.old("F18L") { LastPlace.save(nil, LastPlace.openScreen) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.open(u) }
+    }
+
+    /// An address from outside the app: a link in Messages, Safari or Mail, the widget, Spotlight, a suggested essay.
+    /// It wins over the screen left open at the last quit in whatever order iOS hands the two over (ScreenReturn): an
+    /// address that comes in the pause before the kept screen returns stops it, and one that comes once it is back
+    /// closes it first (fix/f18-address: on iOS 27.3 a cold start's address came in that pause, and the old essay
+    /// opened over Home). Links inside the app use `open(_:)`. `-uiTestingOld F18R` keeps the way before this fix.
+    func openFromOutside(_ url: URL, via: String) {
+        trace("address in by \(via): \(url.absoluteString)")
+        if TestSwitch.old("F18R") { open(url); return }
+        let onScreen = openScreenKey
+        switch screenReturn.address(onScreen: onScreen) {
+        case .open:
+            open(url)
+        case .closeKeptThenOpen:
+            trace("the screen brought back goes before the address: \(onScreen ?? "none")")
+            let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
+            if readerExperiment != nil || readerPicture != nil || showSearch || showSettings {
+                open(url)   // something else is over it: the address's own route decides, as before
+                return
+            }
+            closeCovers()
+            later(after: going) { self.open(url) }
+        }
     }
 
     /// What covered the tabs, kept across a quit as "reader:<id>", "picture:<id>" or "experiment:<id>" (RootView saves
@@ -309,34 +345,60 @@ final class AppModel {
         return nil
     }
     @ObservationIgnored private var reopened = false
+    /// The kept screen against an address from outside, this launch (fix/f18-address).
+    @ObservationIgnored private var screenReturn = ScreenReturn()
+    /// The pause before the kept screen comes back. `-uiTestingReopenPause 6` widens it, so a UI test can hand the app
+    /// an address inside it on demand (Debug only).
+    private static let reopenPause = TestSwitch.reopenPause ?? 0.35
 
     private func reopenLastScreen() {
         guard !reopened else { return }
         reopened = true
-        guard let key = LastPlace.read(LastPlace.openScreen) else { return }
+        let kept = LastPlace.read(LastPlace.openScreen)
         // Read once: the screen saves its key again when it opens (RootView). A screen that cannot come back (its
         // piece gone, a sheet or an address first) leaves no key behind to come back on a later launch.
-        if !TestSwitch.old("F18L") { LastPlace.save(nil, LastPlace.openScreen) }
+        if kept != nil, !TestSwitch.old("F18L") { LastPlace.save(nil, LastPlace.openScreen) }
+        let route = kept.flatMap(keptRoute)
+        let old = TestSwitch.old("F18R")
+        guard let key = old ? (route == nil ? nil : kept) : screenReturn.ready(kept: route == nil ? nil : kept), let route else {
+            trace(kept == nil ? "launch: ready, no address, no screen kept"
+                  : "launch: ready; screen kept \(kept ?? "") does not come back (an address came first, or it is gone)")
+            return
+        }
+        trace(String(format: "launch: ready, no address; screen kept %@ comes back in %.2f s", key, Self.reopenPause))
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.reopenPause) { [weak self] in
+            guard let self else { return }
+            guard !self.coverUp, !self.showSearch, !self.showSettings, self.pendingURL == nil else {
+                if !old { self.screenReturn.reopenSkipped() }
+                self.trace("screen kept \(key): not reopened, something else is up")
+                return
+            }
+            guard old || self.screenReturn.reopenNow(key) else {
+                self.trace("screen kept \(key): not reopened, an address came in the pause")
+                return
+            }
+            self.trace("screen kept \(key): reopened")
+            self.go(route)
+        }
+    }
+
+    /// The route of a kept screen ("reader:<id>" and the rest), or nil if it cannot come back.
+    private func keptRoute(_ key: String) -> Route? {
         let parts = key.split(separator: ":", maxSplits: 1).map(String.init)
-        guard parts.count == 2 else { return }
-        let route: Route
+        guard parts.count == 2 else { return nil }
         switch parts[0] {
         case "reader" where piece(parts[1]) != nil:
-            route = .reader(pieceID: parts[1], fragment: nil)
+            return .reader(pieceID: parts[1], fragment: nil)
         case "experiment" where piece(parts[1]) != nil:
-            route = .experiment(pieceID: parts[1])
+            return .experiment(pieceID: parts[1])
         case "picture":
             // The picture last shown in the viewer, which a swipe may have moved on from the one it opened at.
             let ids = Set(index?.pictures.map(\.id) ?? [])
             let shown = LastPlace.read(LastPlace.galleryPicture)
-            guard let id = [shown, parts[1]].compactMap({ $0 }).first(where: { ids.contains($0) }) else { return }
-            route = .picture(id: id)
+            guard let id = [shown, parts[1]].compactMap({ $0 }).first(where: { ids.contains($0) }) else { return nil }
+            return .picture(id: id)
         default:
-            return
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
-            guard let self, !self.coverUp, !self.showSearch, !self.showSettings, self.pendingURL == nil else { return }
-            self.go(route)
+            return nil
         }
     }
 
@@ -576,7 +638,8 @@ final class AppModel {
     // MARK: Going places
 
     func open(_ url: URL) {
-        guard let router, launch == .ready else { pendingURL = url; return }
+        guard let router, launch == .ready else { trace("address waits for the tabs"); pendingURL = url; return }
+        trace("address opens now")
         go(router.route(url))
     }
 

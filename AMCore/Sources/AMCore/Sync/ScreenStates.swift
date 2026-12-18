@@ -196,3 +196,75 @@ public enum Availability: Sendable, Equatable {
 
     public static func of(isKept: Bool, online: Bool) -> Availability { (online || isKept) ? .available : .setBack }
 }
+
+/// What comes back over the tabs on a launch: the screen left open at the last quit (step 4, F18), or an address from
+/// outside the app (a link in Messages or Safari, the widget, Spotlight). The address always wins, in whatever order
+/// the two arrive. iOS hands a launch's address to the app when it chooses: before the tabs are ready, in the short
+/// pause before the kept screen comes back, or after it has come back. On the owner's Mac (iOS 27.3) it came in that
+/// pause, and the old essay opened over Home (fix/f18-address). Pure, so every order is tested without the UI.
+public struct ScreenReturn: Sendable, Equatable {
+    public enum Phase: Sendable, Equatable {
+        /// The tabs are not ready yet.
+        case waiting
+        /// The kept screen comes back after the pause.
+        case due(String)
+        /// The kept screen came back and may still be up.
+        case shown(String)
+        /// Nothing more comes back in this launch.
+        case done
+    }
+
+    public enum AddressStep: Sendable, Equatable {
+        /// Open the address as usual.
+        case open
+        /// The screen brought back is still up: close it, then open the address.
+        case closeKeptThenOpen
+    }
+
+    public private(set) var phase: Phase = .waiting
+    /// An address from outside came in during this launch.
+    public private(set) var addressCame = false
+
+    public init() {}
+
+    /// The tabs are ready. `kept`: the screen left open at the last quit. Gives the screen to bring back after the
+    /// pause, or nil when nothing comes back (nothing kept, an address came first, or this ran before).
+    public mutating func ready(kept: String?) -> String? {
+        guard phase == .waiting else { return nil }
+        guard !addressCame, let kept else { phase = .done; return nil }
+        phase = .due(kept)
+        return kept
+    }
+
+    /// The pause is over and nothing else is up: true if the kept screen comes back now.
+    public mutating func reopenNow(_ key: String) -> Bool {
+        guard phase == .due(key), !addressCame else {
+            if case .due = phase { phase = .done }
+            return false
+        }
+        phase = .shown(key)
+        return true
+    }
+
+    /// The pause is over but something else is up: the kept screen does not come back.
+    public mutating func reopenSkipped() {
+        if case .due = phase { phase = .done }
+    }
+
+    /// An address came in from outside. `onScreen`: the screen over the tabs now, in the kept screen's form.
+    public mutating func address(onScreen: String?) -> AddressStep {
+        addressCame = true
+        switch phase {
+        case .waiting:
+            return .open
+        case .due:
+            phase = .done
+            return .open
+        case .shown(let k):
+            phase = .done
+            return k == onScreen ? .closeKeptThenOpen : .open
+        case .done:
+            return .open
+        }
+    }
+}

@@ -14,24 +14,25 @@ struct ArtificialMindsApp: App {
                 .environment(model)
                 .preferredColorScheme(.light)
                 .tint(Theme.ink)
-                .onOpenURL { model.open($0) }
+                .onOpenURL { model.openFromOutside($0, via: "onOpenURL") }
                 // A Spotlight result: its identifier is the item's lasting address.
                 .onContinueUserActivity(CSSearchableItemActionType) { activity in
                     if let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String, let url = URL(string: id) {
-                        model.open(url)
+                        model.openFromOutside(url, via: "Spotlight")
                     }
                 }
                 // A universal link from Safari, Messages or Mail.
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
-                    if let url = activity.webpageURL { model.open(url) }
+                    if let url = activity.webpageURL { model.openFromOutside(url, via: "a browsing activity") }
                 }
                 // An essay the system suggested from the reader's own activity.
                 .onContinueUserActivity(ReaderActivity.type) { activity in
-                    if let url = activity.webpageURL { model.open(url) }
+                    if let url = activity.webpageURL { model.openFromOutside(url, via: "a reader activity") }
                 }
-                .task { await model.start() }
+                .task { model.trace("launch: the scene's task, pid \(ProcessInfo.processInfo.processIdentifier)"); await model.start() }
         }
         .onChange(of: scenePhase) { _, phase in
+            model.trace("scene phase: \(phase == .active ? "active" : phase == .background ? "background" : "inactive")")
             if phase == .active { Task { await model.refresh(force: false) } }
             if phase == .background { model.saveState() }
         }

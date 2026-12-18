@@ -103,6 +103,7 @@ jobs:
               -skip-testing:ArtificialMindsUITests/ShellTests/testC11SaveToPhotos
               -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen
               -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit
+              -skip-testing:ArtificialMindsUITests/F18AddressTests
           - device: duo
             family: Duo
             names: "'iPhone Duo'"

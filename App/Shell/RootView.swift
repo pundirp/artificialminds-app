@@ -49,6 +49,10 @@ struct RootView: View {
                 Text(model.readerTrace.filter { $0.contains("key") }.suffix(8).joined(separator: "\n"))
                     .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-keys")
+                // What came back at launch and the addresses from outside (fix/f18-address).
+                Text(model.returnTrace.joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("app-trace-return")
                 CountTraceLabel()
             }
         }
@@ -79,13 +83,17 @@ struct RootView: View {
         }
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
         .onAppear {
+            model.trace("root view appeared")
             if let t = LastPlace.read(LastPlace.tab).flatMap(AppTab.init(rawValue:)) { model.tab = t }
             if model.openHomeCard == nil { model.openHomeCard = LastPlace.read(LastPlace.homeOpen) }
             if model.homeTopCard == nil { model.homeTopCard = LastPlace.read(LastPlace.homeTop) }
         }
         .onChange(of: model.tab) { _, t in LastPlace.save(t.rawValue, LastPlace.tab) }
         .onChange(of: model.openHomeCard) { _, c in LastPlace.save(c, LastPlace.homeOpen) }
-        .onChange(of: model.openScreenKey) { _, k in LastPlace.save(k, LastPlace.openScreen) }   // step 4, F18
+        .onChange(of: model.openScreenKey) { _, k in
+            LastPlace.save(k, LastPlace.openScreen)   // step 4, F18
+            model.trace("screen saved for a quit: \(k ?? "none")")
+        }
     }
 
     private var tabs: some View {
