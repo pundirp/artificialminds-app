@@ -423,3 +423,58 @@ final class FollowTheSiteTests: XCTestCase {
         XCTAssertEqual(open.data, new)
     }
 }
+
+/// The check the website's publish step runs with the app's own code (SiteCheck, am-index-check).
+final class SiteCheckTests: XCTestCase {
+    typealias P = SiteRefreshProofTests
+
+    /// The shipped index without the gallery's hashes (its pages are not in Pages/: the app draws the gallery itself).
+    static func index(_ change: (inout [String: Any]) -> Void = { _ in }) -> Data {
+        P.changed { top in
+            P.piece(&top, "1") { $0["hash"] = nil; $0["gallery"] = nil }
+            change(&top)
+        }
+    }
+
+    static func read(_ extra: [URL: Data] = [:]) -> (URL) -> Data? {
+        { url in
+            if let d = extra[url] { return d }
+            return P.bundle[SiteURL.key(url)].flatMap { try? Data(contentsOf: $0.file) }
+        }
+    }
+
+    func testTheShippedSiteIsClean() {
+        let r = SiteCheck.run(index: Self.index(), previous: Self.index(), read: Self.read())
+        XCTAssertEqual(r.failures, [])
+        XCTAssertTrue(r.notes.contains("no change an installed app would see"), "\(r.notes)")
+    }
+
+    func testEachFaultStopsThePublish() {
+        let edited = Data("<p>edited after app.json was built</p>".utf8)
+        // A page changed after app.json was built.
+        var r = SiteCheck.run(index: Self.index(), read: Self.read([P.essay10: edited]))
+        XCTAssertTrue(r.failures.contains { $0.contains("same-camera-new-lens.html: hash") }, "\(r.failures)")
+        XCTAssertTrue(r.failures.contains { $0.contains("bytes listed") }, "\(r.failures)")
+        // A page named in app.json that is not published yet.
+        let new = P.site("new-essay/new-essay.html")
+        r = SiteCheck.run(index: Self.index { top in
+            var pieces = top["pieces"] as! [[String: Any]]
+            var e = pieces.first { $0["id"] as? String == "10" }!
+            e["id"] = "11"; e["url"] = new.absoluteString; e["hash"] = nil; e["bytes"] = nil
+            pieces.append(e); top["pieces"] = pieces
+        }, read: Self.read())
+        XCTAssertTrue(r.failures.contains { $0.contains("new-essay.html is not in the published folder") }, "\(r.failures)")
+        // A wrong hash in the top-level files.
+        r = SiteCheck.run(index: Self.index { $0["files"] = [["url": P.about.absoluteString, "hash": String(repeating: "0", count: 64)]] }, read: Self.read())
+        XCTAssertTrue(r.failures.contains { $0.contains("about.html: hash") }, "\(r.failures)")
+        // A file installed apps refuse, and one that removes most pieces at once.
+        r = SiteCheck.run(index: Data("<!DOCTYPE html>".utf8), read: Self.read())
+        XCTAssertEqual(r.failures, ["the app refuses this app.json: notJSON"])
+        r = SiteCheck.run(index: Self.index { top in top["pieces"] = Array((top["pieces"] as! [[String: Any]]).prefix(4)) },
+                          previous: P.starterData, read: Self.read())
+        XCTAssertTrue(r.failures.contains { $0.contains("tooManyRemoved") }, "\(r.failures)")
+        // A piece the app skips (no title) is a fault: it would vanish from every installed app.
+        r = SiteCheck.run(index: Self.index { P.piece(&$0, "5") { $0["title"] = nil } }, read: Self.read())
+        XCTAssertTrue(r.failures.contains { $0.contains("skipped by the app") }, "\(r.failures)")
+    }
+}
