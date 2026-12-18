@@ -438,6 +438,14 @@ final class AppModel {
         if left > 0 { try? await Task.sleep(for: .seconds(left)) }
     }
 
+    /// The hashes the index lists, by address (pages, the files they load, and schema 1.1's top-level `files`), for the
+    /// app's own screens that draw a picture from the site. Built again when the index changes.
+    @ObservationIgnored private var listedHashes = IndexHashes()
+
+    /// The hash the index lists for this address, or nil: with a hash, a file replaced on the site under the same name
+    /// is fetched behind the copy on the device; with none, that copy answers (follow the site, 1b).
+    func listedHash(_ url: URL) -> String? { listedHashes.expected(for: url, in: index) }
+
     private func apply(_ i: ContentIndex) {
         let old = index
         index = i

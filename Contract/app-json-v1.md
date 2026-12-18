@@ -45,6 +45,24 @@ Schema changes: adding a field is a minor step (`"schema": "1.1"`, optional; the
 | `rotation` | object `{start, ids}` | Today's picture: `ids[(days from start to the reader's local date) mod count]`, changing at local midnight. `start` is `YYYY-MM-DD`; `ids` are picture ids | not published | LATER. Stand-in: the mock's mulberry32 shuffle of `pictures`, reproduced bit for bit (TodayTests). Publish the order the website itself uses, so the site and the app show the same picture on the same day |
 | `home` | object, see section 6 | Home's heading, introduction, and later its cards' art | not published | `heading` and `intro`: NOW (read today; default the website's own words, bundled). `cards`: LATER |
 
+## 3a. Schema 1.1: top-level `files` (added 17 December 2026)
+
+One optional field, added as a minor step. A file with it says `"schema": "1.1"`. A build that reads only version 1 ignores the field and reads the rest as before; this build reads a file with or without it.
+
+| Field | Type | Meaning | Example | App |
+|---|---|---|---|---|
+| `files` | array of File (`{url, hash, bytes}`) | Other files the app shows from the site, with their hashes: About (`about/about.html`), the privacy policy (`privacy/privacy.html`), and every picture, style sheet (`design/fonts/fonts.css`), font and script that a page or one of the app's own screens loads, including Home's card pictures, the menu drawings and the gallery's pictures at every size | `{"url": "https://artificial-minds.org/privacy/privacy.html", "hash": "f0590992...c8dc284", "bytes": 89725}` | NOW (this build). Optional; without it About, the privacy policy and a file replaced under the same name keep the copy on the device |
+
+How the app uses it:
+- The app looks up the hash of any address in one table: the top-level `files` first, then each piece's `url`, `files` and `gallery`. Where a piece and `files` both name an address, the piece's hash is used.
+- A file listed with a hash the device does not hold: the copy on the device shows at once, the listed copy is fetched behind it, and the next look shows it. A file with no hash anywhere: the copy on the device answers for good.
+- A change in `files` alone (say, only About changed) is news: the app puts the new index in front of the reader and fetches `search-index.json` again.
+- `files` is not a list of things to keep offline. Nothing in it is fetched ahead; each file is fetched when a page or a screen asks for it.
+
+Rules that hold for every hash in the file, `files` included (section 5 has the formula):
+- A download that does not match its listed hash, for an address the device already has a copy of, is refused. The good copy stays, and the app asks again at the next check (at most every 10 minutes, and at every launch). Only a file the device has never had is shown when it does not match.
+- A file that would take away more than half of the pieces shown now (left out, held or withdrawn in one go) is refused as half-built (`tooManyRemoved`). Remove pieces a few at a time, or mark them `withdrawn`.
+
 ## 4. Piece
 
 | Field | Type | Meaning | Example | App |

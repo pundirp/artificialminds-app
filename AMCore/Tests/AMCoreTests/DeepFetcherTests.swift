@@ -280,7 +280,8 @@ final class DeepFetcherTests: XCTestCase {
     }
 
     /// Behind a kept copy the network is asked at most once per address per 10 minutes, however often the page is
-    /// opened; each open answers at once with the kept copy.
+    /// opened; each open answers at once with the kept copy. The network's copy does not match the index here, so it
+    /// is refused and the kept copy stays (follow the site, 1d; before, the mismatched copy replaced the kept one).
     func testTheCheckBehindAKeptCopyRunsOncePerAddress() async throws {
         let net = DSSNet()
         let (f, _) = try fresh(net)
@@ -303,7 +304,8 @@ final class DeepFetcherTests: XCTestCase {
         let asked = await net.count()
         XCTAssertEqual(asked, 4, "two requests (plain and ?h=) per address, once")
         let ledger = await f.currentLedger()
-        XCTAssertEqual(ledger.files[SiteURL.key(a)], SHA256Hex.hash(served), "the newer copy is kept for the next open")
+        XCTAssertEqual(ledger.files[SiteURL.key(a)], SHA256Hex.hash(keptA), "a copy that does not match the index never replaces the kept one")
+        XCTAssertEqual(ledger.files[SiteURL.key(b)], SHA256Hex.hash(keptB))
     }
 
     /// Bundled starter files: pages and style sheets teach the ledger their files; a file whose kept copy has gone

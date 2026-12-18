@@ -296,7 +296,7 @@ private struct LightBand: View {
 /// Loads a picture from the store or the site for a shader (a weight map), once.
 private struct ShaderPicture {
     static func load(_ url: URL, model: AppModel) async -> Image? {
-        guard let fetcher = model.fetcher, let f = try? await fetcher.file(url, expected: nil),
+        guard let fetcher = model.fetcher, let f = try? await fetcher.file(url, expected: model.listedHash(url)),
               let ui = UIImage(data: f.data) else { return nil }
         return Image(uiImage: ui)
     }

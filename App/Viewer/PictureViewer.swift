@@ -270,7 +270,7 @@ struct PictureViewer: View {
             guard let fetcher = model.fetcher else { return }
             // The picture as published, never the gallery's small copy: with no connection, the app's line for it.
             let f: Fetched?
-            do { f = try await fetcher.file(p.file, expected: nil) } catch StoreError.full {
+            do { f = try await fetcher.file(p.file, expected: model.listedHash(p.file)) } catch StoreError.full {
                 // It arrived, but the device had no room for it: the line says so (hunt app-review-4).
                 flash(Words.deviceFull); return
             } catch { f = nil }
