@@ -1,2 +1,2 @@
-# Run 2: jobs 2 to 5 of the gate (Duo, iPad with the iPad mini step, F18 on three devices, Part A per device).
-jobs: duo-a duo-b ipad-a ipad-b f18-se f18-17pro f18-duo parta-iphone parta-ipad
+# Run 3: the rest of jobs 2 to 5 (duo-a passed in run 2, which was cancelled for a path in its log).
+jobs: duo-b ipad-a ipad-b f18-se f18-17pro f18-duo parta-iphone parta-ipad

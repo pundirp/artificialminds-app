@@ -127,9 +127,13 @@ jobs:
           reps = [r for r in reps if len(r[0]) > 2 and r[0] != "am-mac"]
           reps.sort(key=lambda r: -len(r[0]))
           src = open(sys.argv[1], errors="replace") if len(sys.argv) > 1 else sys.stdin
-          for line in src:
-              for a, b in reps: line = line.replace(a, b)
-              sys.stdout.write(line); sys.stdout.flush()
+          # A closed pipe or any error ends the filter silently: a traceback would print this file's path (run 50237286750).
+          try:
+              for line in src:
+                  for a, b in reps: line = line.replace(a, b)
+                  sys.stdout.write(line); sys.stdout.flush()
+          except BaseException:
+              os._exit(0)
           PY
           echo "GATE filter ready"
 
@@ -193,7 +197,7 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" \
             CODE_SIGNING_ALLOWED=NO > .gate/build-raw.log 2>&1 || rc=$?
-          { grep -E "error:|\*\* (TEST )?BUILD" .gate/build-raw.log || true; } | python3 -u .gate/scrub.py | head -40 || true
+          { grep -E "error:|\*\* (TEST )?BUILD" .gate/build-raw.log || true; } | head -40 | python3 -u .gate/scrub.py || true
           rm -f .gate/build-raw.log
           echo "GATE build rc=$rc, $(( $(date +%s) - T0 )) s"
           exit "$rc"
@@ -291,7 +295,7 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: |
-          { xcrun simctl io "${{ steps.sim.outputs.id }}" enumerate 2>&1 || true; } | python3 -u .gate/scrub.py | head -60 || true
+          { xcrun simctl io "${{ steps.sim.outputs.id }}" enumerate 2>&1 || true; } | head -60 | python3 -u .gate/scrub.py || true
 
       - name: F18 tests, three iterations each
         if: matrix.kind == 'f18'
@@ -330,7 +334,8 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$PWD/DerivedData-release" \
             CODE_SIGNING_ALLOWED=NO > .gate/release-raw.log 2>&1 || rc=$?
-          { grep -E "error:|warning: |\*\* BUILD" .gate/release-raw.log || true; } | python3 -u .gate/scrub.py | tee "$OUT/release-lines.txt" | head -80
+          { grep -E "error:|warning: |\*\* BUILD" .gate/release-raw.log || true; } | python3 -u .gate/scrub.py > "$OUT/release-lines.txt"
+          head -80 "$OUT/release-lines.txt"
           echo "GATE release build rc=$rc, $(( $(date +%s) - T0 )) s" | tee -a "$OUT/release-lines.txt"
           grep -q "\*\* BUILD SUCCEEDED" .gate/release-raw.log || { echo "::error::The Release build for a device failed: the TestFlight archive would fail too."; exit 1; }
           rm -f .gate/release-raw.log
@@ -345,7 +350,7 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: |
-          { xcrun swiftc -O -swift-version 5 -o .gate/cut-frames .github/step7b-firstrun/cut-frames.swift 2>&1 || true; } | { grep -v deprecated || true; } | python3 -u .gate/scrub.py | head -20 || true
+          { xcrun swiftc -O -swift-version 5 -o .gate/cut-frames .github/step7b-firstrun/cut-frames.swift 2>&1 || true; } | { grep -v deprecated || true; } | head -20 | python3 -u .gate/scrub.py || true
           if [ -x .gate/cut-frames ]; then echo "GATE cutter built"; else echo "GATE cutter NOT built"; fi
 
       - name: Part A repetitions
