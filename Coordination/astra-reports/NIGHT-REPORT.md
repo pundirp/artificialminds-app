@@ -1,4 +1,4 @@
-Status: HOLD. HOLD. Tablet rotation session 50586395471 failed near deadline. iPhone search, keyboard clearance, size picker and book return visually verified on 80b5c5f. e64f40f changes standalone sources, pending verification. See [the visual report](WALK-REPORT.md).
+Status: HOLD. In progress. Reader e64f40f includes the Sources change under test. Phone rotation, tablet baseline and failed gestures are recorded below. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
