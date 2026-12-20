@@ -24,7 +24,7 @@ struct SettingsView: View {
                     Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)
                     Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(effective)))
                         .padding(.vertical, 12)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 134))]) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: scale > 1.2 || choices.count == 1 ? 1 : 2)) {
                         ForEach(choices, id: \.self) { step in
                             let percent = Int((100 * step).rounded())
                             Button { model.chooseSize(step, scale: scale) } label: {
