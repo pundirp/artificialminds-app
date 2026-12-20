@@ -1,6 +1,6 @@
 # Artificial Minds candidate · 20 December
 
-**HOLD** for [9c5d360](https://github.com/pundirp/artificialminds-app/commit/9c5d3601bd831eb6a0e361975e9db0f801bc1497) on `astra/candidate`. This adds an iPad test only to app revision 09ae5bd. No release, submission or main change. Keep diagnostic branches separate.
+**HOLD** for [378f7c8](https://github.com/pundirp/artificialminds-app/commit/378f7c87962e131caa25f3a3bcb4d2f2c6a042fa) on `astra/candidate`. Only tests changed after app revision 09ae5bd. No release, submission or main change. Keep diagnostic branches separate.
 
 ## What is in the candidate
 
@@ -10,6 +10,7 @@
 - d4d3552 isolates the local test site by UUID across launches. FollowTheSiteUITests.testTheAppFollowsTheSite opens Menu before Settings.
 - 09ae5bd moves experiment Share clear of the Duo side rail and adds arrow shortcuts in the viewer. Build9FixTests.testViewerTitleCentredAndButtonsFixed measures against the picture centre on the folded Duo.
 - 9c5d360 updates ShellTests.testA01CardAfterCardAfterAScroll on iPad. The open title became a button. Check the Read control's title and hit target. The old static-text check failed twice.
+- 4480d9a starts Build9FixTests.testHomeBeforeFirstScroll with a fresh folder. The previous run finished Folding before the test started. A finished essay is excluded from Continue Reading. 378f7c8 checks the open Read title in the compact layout of ShellTests.testA01CardAfterCardAfterAScroll too.
 - [Seven site patches, proofs and application instructions](site-patches/SITE-CHANGES.md). The target pages are unchanged through site 3a3cee6. Patches remain separate.
 
 ## Mac results so far
@@ -23,11 +24,38 @@ Run | Device | Evidence
 [50639820888](https://github.com/pundirp/artificialminds-app/actions/runs/50639820888) | Mac and unsigned Release | 457 AMCore tests, no errors or failures. Release built, no test switch in binary.
 50639390089 | Duo | A 49, 0, 3. B 55, 6, 36.
 [50657863286](https://github.com/pundirp/artificialminds-app/actions/runs/50657863286) | Duo | 5, 2, 1. Alignment, both experiment shares, Mirror typing, site updates and rapid taps passed. The three viewer frames all show Refrigerator Blue, picture 21. testEscapeAfterArrows and testViewerHardwareKeysWithoutEditing failed twice. Escape after filing skipped.
-50639390089 | iPad | A 46, 0, 9. B running. Settings and open card failures awaiting retest.
+50639390089 | iPad | A 46, 0, 9. B 36, 2, 28. Mini 3, 0, 0. The Settings and open title failures passed in targeted reruns.
+50657863286 | SE, iPad and Release | SE 4, 0, 2. iPad 5, 0, 2. Both skip Escape after arrows and after filing. Unsigned Release succeeded, no test switch.
+50663100977 | iPad | Open title passed on 9c5d360.
+50668590020 | Three devices | Unread essay passed on all three. Open title passed on tablet and failed on both compact layouts.
+50676537343 | Three devices | SE and iPad both passed both checks on 378f7c8. Duo result pending.
+
+## Reader observations
+
+I inspected contact sheets of all 942 captures from the following four runs, with selected frames enlarged. The walks sample the screen after each gesture. They can skip text between stops.
+
+- 50662808870, iPad, 288 frames. All eleven essays reached Read next. Folding resumed in section one after the text-size walk, so the next run repeated the opening through the end. Four of five focused tests passed. The fifth was the completed-essay issue above.
+- 50666273348, iPad, 74 frames. About and Gallery expanded correctly. Mirror accepted text, Human revealed the answer, Grammar removed the subject, the room flickered and paused, and the chart gave both explanations. Folding reached the end.
+- 50666320719, iPad, 61 frames. All ten Human or Machine answers registered and the score appeared. A second attempt at the AI handle scrolled the page. All five focused tests passed.
+- 50668541485, Duo, 519 frames. All eleven essays reached the end on the cover. Home reopened offline with LoRA in Continue Reading. Restore was enabled only on relaunch in the first iPad follow-up. Check exact passage restoration separately. The app stayed light in dark system appearance. Mirror and Stitched Movie responded. Reveal showed zero choices, Grammar did not lift a subject, and the chart marker moved but the line needs confirmation.
+
+## Ten pictures to review first
+
+1. [50662808870 · 6](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50662808870-1/0006.jpg) Folding clears the robot at maximum text.
+2. [50666273348 · 4](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50666273348-1/0004.jpg) Still Point expanded above Today.
+3. [50666273348 · 8](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50666273348-1/0008.jpg) Refreshed About with the octopus.
+4. [50666320719 · 23](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50666320719-1/0023.jpg) Ten responses selected before Reveal.
+5. [50666273348 · 39](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50666273348-1/0039.jpg) Both rails placed and both explanations changed.
+6. [50662808870 · 130](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50662808870-1/0130.jpg) The archive frame is blank on iPad.
+7. [50668541485 · 220](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50668541485-1/0220.jpg) The same archive frame on the Duo cover.
+8. [50668541485 · 6](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50668541485-1/0006.jpg) The full title wraps but the masthead truncates on the Duo at maximum text.
+9. [50668541485 · 32](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50668541485-1/0032.jpg) Mirror Search shows the two reports.
+10. [50668541485 · 517](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50668541485-1/0517.jpg) LoRA ends with two suggestions, Copy link and Share.
 
 ## Open work
 
-Reconcile iPad, mini, SE and Release reruns. Investigate Duo keyboard delivery and verify the inner display independently. Complete the visual walk on the candidate. [Earlier ten priority pictures](WALK-REPORT.md#ten-pictures-to-review-first) are from the previous reader.
+- 50661140995 confirmed first responder focus on the Duo but no arrow event in the trace. 50665618343 could power the larger panel, then the test runner failed to launch. No inner-display sign-off. Check both arrows and Escape with hardware.
+- The 1958 newspaper is a valid 298,250 byte WebP embedded in the page. At both scroll stops the paper and caption were visible but the inset was blank. Retest at rest before changing CSS.
 
 ## Five minutes on a phone
 
