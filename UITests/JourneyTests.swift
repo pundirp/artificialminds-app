@@ -434,22 +434,21 @@ final class JourneyTests: XCTestCase {
         launch()
         guard openFromLatest("The AI-Future Canon") else { return XCTFail("no Canon") }
         waitShown()
-        let card = app.webViews.firstMatch.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
-        let link = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
-        var tapped = false
-        for _ in 0..<30 where !tapped {
-            if card.exists && card.isHittable { card.tap(); tapped = true }
-            else if link.exists && link.isHittable { link.tap(); tapped = true }
-            else { app.webViews.firstMatch.swipeUp(velocity: .fast) }
-        }
-        sleep(2)
+        let web = app.webViews.firstMatch
+        let card = web.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Open details for Exhalation")).firstMatch
+        guard scrollIntoView(card, in: web, steps: 12) else { return XCTFail("Cannot bring the first book into view") }
+        let y = card.frame.midY
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let buy = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Find on Amazon")).firstMatch
+        XCTAssertTrue(buy.waitForExistence(timeout: 6), "Book details are open")
         shot("27-canon-card-open")
         let back = app.buttons["Back"].firstMatch
-        note("27-canon-card", "card tapped: \(tapped); Back shown: \(back.exists && back.isHittable)")
-        XCTAssertTrue(back.exists, "Back while a Canon card is open")
-        XCTAssertTrue(tapped)
-        if back.exists { back.tap(); sleep(2); shot("27-canon-after-back") }
-        XCTAssertTrue(back.isHittable && (card.isHittable || link.isHittable), "Back restores the same book on its shelf")
+        XCTAssertTrue(back.isHittable, "Back while a Canon card is open")
+        back.tap()
+        XCTAssertTrue(buy.waitForNonExistence(timeout: 6))
+        shot("27-canon-after-back")
+        XCTAssertTrue(back.isHittable && card.exists, "Back restores the shelf")
+        if card.exists { XCTAssertEqual(card.frame.midY, y, accuracy: 12) }
     }
 
     func testLargerKeepsBars() {

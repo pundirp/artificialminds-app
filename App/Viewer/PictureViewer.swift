@@ -92,6 +92,7 @@ struct PictureViewer: View {
         // Nothing moves because a keyboard shows (blind C retest R2-C-01): the window's size alone sets the boxes.
         .ignoresSafeArea(.keyboard)
         .background(Theme.paper.ignoresSafeArea())
+        .onKeyPress(.escape) { dismiss(); return .handled }
         .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes the viewer (S-20)
         // Escape and the arrow keys, with the note open or not (B-07, S-21), through a UIKit key catcher.
         .background {

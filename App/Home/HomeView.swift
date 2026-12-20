@@ -73,6 +73,8 @@ struct ContinueStrip: View {
                 .padding(.vertical, 12)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(Text("\(Words.continueReading), \(c.piece.title)"))
+            .accessibilityIdentifier("continue-reading")
             .accessibilityHint(Text("\(Int(c.place.progress * 100)) percent read"))
             // UI tests only (step 6, A28): an option measured for the owner; the shipped strip grows with the text.
             .dynamicTypeSize(...(TestSwitch.a28CapContinue ? DynamicTypeSize.xxxLarge : .accessibility5))
@@ -583,7 +585,10 @@ struct HomeSplit: View {
             ScrollView {
                 Group {
                     if let id = open, let card = cards.first(where: { $0.id == id }) {
-                        OpenCardPanel(card: card, titleSize: 30).id(card.id).transition(.opacity)
+                        VStack(alignment: .leading, spacing: 16) {
+                            ContinueStrip()
+                            OpenCardPanel(card: card, titleSize: 30).id(card.id).transition(.opacity)
+                        }
                     } else {
                         VStack(alignment: .leading, spacing: 16) {
                             HomeIntro(copy: model.index?.home ?? .fallback, large: true)
@@ -617,39 +622,42 @@ struct HomeColumns: View {
         let headingWidth = min(360, width * 0.26) + 24
         let showHeading = width - 48 - 9 * (CGFloat(Layout.sliver) + 8) - 8 - headingWidth >= 420
         let sliver = CGFloat(showHeading ? Layout.sliver : Layout.narrowSliver)
-        HStack(alignment: .top, spacing: 0) {
-            if showHeading {
-                VStack(alignment: .leading, spacing: 16) {
-                    HomeIntro(copy: model.index?.home ?? .fallback, large: true)
-                    ContinueStrip()
-                }
-                .frame(width: min(360, width * 0.26))
-                .padding(.trailing, 24)
-            }
-            ForEach(cards) { card in
-                let isOpen = open == card.id
-                VStack(alignment: .leading, spacing: 8) {
-                    if isOpen {
-                        ScrollView { OpenCardPanel(card: card, titleSize: 28) }
-                    } else if let pic = card.picture {
-                        StoredImage(url: pic.url).frame(maxHeight: .infinity).accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 0) {
+            if !showHeading { ContinueStrip() }
+            HStack(alignment: .top, spacing: 0) {
+                if showHeading {
+                    VStack(alignment: .leading, spacing: 16) {
+                        HomeIntro(copy: model.index?.home ?? .fallback, large: true)
+                        ContinueStrip()
                     }
+                    .frame(width: min(360, width * 0.26))
+                    .padding(.trailing, 24)
                 }
-                .frame(width: isOpen ? nil : sliver)
-                .frame(maxWidth: isOpen ? .infinity : sliver, maxHeight: .infinity, alignment: .top)
-                .padding(.horizontal, 4)
-                .overlay(alignment: .leading) { Rectangle().fill(Theme.hair).frame(width: 1) }
-                .contentShape(Rectangle())
-                // Only a closed column opens on a tap; a tap on the open card's words does nothing, so the ten columns
-                // never all collapse under the reader's finger (review S-11).
-                .onTapGesture {
-                    guard !isOpen else { return }
-                    model.openHomeCard = card.id
-                    if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }
+                ForEach(cards) { card in
+                    let isOpen = open == card.id
+                    VStack(alignment: .leading, spacing: 8) {
+                        if isOpen {
+                            ScrollView { OpenCardPanel(card: card, titleSize: 28) }
+                        } else if let pic = card.picture {
+                            StoredImage(url: pic.url).frame(maxHeight: .infinity).accessibilityHidden(true)
+                        }
+                    }
+                    .frame(width: isOpen ? nil : sliver)
+                    .frame(maxWidth: isOpen ? .infinity : sliver, maxHeight: .infinity, alignment: .top)
+                    .padding(.horizontal, 4)
+                    .overlay(alignment: .leading) { Rectangle().fill(Theme.hair).frame(width: 1) }
+                    .contentShape(Rectangle())
+                    // Only a closed column opens on a tap; a tap on the open card's words does nothing, so the ten columns
+                    // never all collapse under the reader's finger (review S-11).
+                    .onTapGesture {
+                        guard !isOpen else { return }
+                        model.openHomeCard = card.id
+                        if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }
+                    }
+                    .accessibilityElement(children: isOpen ? .contain : .combine)
+                    .accessibilityLabel(isOpen ? Text("") : Text("\(card.piece.title)"))
+                    .accessibilityAddTraits(isOpen ? .isSelected : .isButton)   // App Review audit, item 11; S-18
                 }
-                .accessibilityElement(children: isOpen ? .contain : .combine)
-                .accessibilityLabel(isOpen ? Text("") : Text("\(card.piece.title)"))
-                .accessibilityAddTraits(isOpen ? .isSelected : .isButton)   // App Review audit, item 11; S-18
             }
         }
         .padding(.horizontal, 24)

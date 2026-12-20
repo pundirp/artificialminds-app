@@ -775,6 +775,7 @@ struct ContentsSheet: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("contents-" + c.id)
         .accessibilityAddTraits(c.id == current ? .isSelected : [])
     }
 }

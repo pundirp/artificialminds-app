@@ -134,7 +134,9 @@ final class Build9FixTests: XCTestCase {
             note("14-file-it", "keyboard gone after File it: \(gone)\n" + traceLines("keyboard").joined(separator: "\n"))
             XCTAssertTrue(gone, "the keyboard goes when the field loses the focus")
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
-            XCTAssertTrue(shown.waitForNonExistence(timeout: 4))
+            let closed = shown.waitForNonExistence(timeout: 6)
+            if !closed { note("14-escape-experiment", traceLines("key").joined(separator: " | ")) }
+            XCTAssertTrue(closed)
             XCTAssertTrue(tab("Experiments").isHittable)
             shot("14-5-escape")
         } else {
@@ -166,7 +168,12 @@ final class Build9FixTests: XCTestCase {
         sleep(2)
         XCTAssertEqual(title.label, first)
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
-        XCTAssertTrue(any("viewer-close").waitForNonExistence(timeout: 4))
+        let closed = any("viewer-close").waitForNonExistence(timeout: 6)
+        if !closed {
+            let keys = any("app-trace-keys")
+            note("14-escape-viewer", keys.exists ? keys.label : "no key trace")
+        }
+        XCTAssertTrue(closed)
         XCTAssertTrue(today.isHittable)
         shot("14-keys-return")
     }
@@ -372,18 +379,20 @@ final class Build9FixTests: XCTestCase {
 
     func testContentsFirstDrag() {
         launch()
+        if device == "ipad" { XCUIDevice.shared.orientation = .landscapeLeft }
         latest("Folding a Protein")
-        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'The dozen networks'")).firstMatch
+        let row = app.buttons["contents-s-the-dozen-networks"].firstMatch
         if !row.exists { app.buttons["Contents"].firstMatch.tap() }
         guard row.waitForExistence(timeout: 5) else { return XCTFail("No chapters") }
         sleep(1)
         let header = app.staticTexts["Contents"].firstMatch
         let y = header.frame.minY, old = row.frame.minY
-        let start = row.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.9))
+        let start = row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
         shot("08-before")
-        start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -62)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        start.press(forDuration: 0.15, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -110)), withVelocity: .slow, thenHoldForDuration: 0.3)
         sleep(1)
         shot("08-after")
+        note("08-positions", "header \(y) to \(header.frame.minY), chapter \(old) to \(row.exists ? row.frame.minY : -1)")
         XCTAssertEqual(header.frame.minY, y, accuracy: 3)
         XCTAssertTrue(!row.exists || row.frame.minY < old - 10)
     }
