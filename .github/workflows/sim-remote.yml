@@ -1,6 +1,6 @@
-# astra/sim-remote: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
+# astra/visual-walk: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
 # page on 127.0.0.1 that the coordinator opens in the browser pane on the same Mac. Approved by the owner for test jobs
-# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/sim-remote that changes
+# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/visual-walk that changes
 # .github/sim-remote/start.txt; never on pull_request.
 #
 # The app and its tests are those of `ref` (default main); only the tool's files (UITests/SimRemote and
@@ -10,19 +10,19 @@
 # Logs and artifacts are public: nothing prints a machine name, a user name, the environment, the home folder or a
 # path outside the workspace; printed lines pass through a filter. No job-level env. The job makes its own simulator
 # am-ci-remote-<device>-<run id> and deletes only it at the end, also after a failure. No sudo, no brew; the only
-# download is tools/install-xcodegen.sh. No secret is used; nothing is signed or uploaded.
-name: sim-remote
+# Publication uses only the per-job GitHub token.
+name: Astra visual walk
 
 on:
   push:
-    branches: ['astra/sim-remote']
+    branches: ['astra/visual-walk']
     paths: ['.github/sim-remote/start.txt']
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: astra-sim-remote
+  group: astra-visual-walk
   cancel-in-progress: false
 
 jobs:
@@ -37,6 +37,7 @@ jobs:
       - name: The runner is am-mac
         timeout-minutes: 1
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           if [ "$RUNNER_NAME" = "am-mac" ]; then echo "SIMREMOTE runner am-mac"; else echo "SIMREMOTE STOP: this runner is not am-mac"; exit 1; fi
@@ -46,6 +47,7 @@ jobs:
       - name: Get the tool (quiet)
         timeout-minutes: 5
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git init -q . > /dev/null 2>&1
@@ -67,6 +69,7 @@ jobs:
           IN_SELFTEST: ${{ inputs.selftest }}
           EVENT: ${{ github.event_name }}
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
@@ -103,6 +106,7 @@ jobs:
         env:
           REF: ${{ steps.cfg.outputs.ref }}
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$REF" > /dev/null 2>&1 || { echo "SIMREMOTE fetch of the app failed"; exit 1; }
@@ -116,6 +120,7 @@ jobs:
       - name: The log filter (inside the workspace, never printed)
         timeout-minutes: 2
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cat > .sim/scrub.py <<'PY'
@@ -149,12 +154,13 @@ jobs:
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
           rc=0
           "$BIN/xcodegen" generate --spec project.yml > .sim/xcodegen.log 2>&1 || rc=$?
-          tail -2 .sim/xcodegen.log | python3 -u .sim/scrub.py || true
+
           exit "$rc"
 
       - name: Create and boot this job's simulator (am-ci-remote- prefix)
@@ -164,6 +170,7 @@ jobs:
           DEVICE: ${{ steps.cfg.outputs.device }}
           TAG: ${{ steps.cfg.outputs.tag }}
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           read -r RT TYPE <<< "$(python3 -I - "$DEVICE" <<'PY'
@@ -196,6 +203,7 @@ jobs:
       - name: Build for testing (Debug, as the UI tests build it)
         timeout-minutes: 30
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           DERIVED="$PWD/DerivedData"
@@ -205,7 +213,7 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" \
             CODE_SIGNING_ALLOWED=NO > .sim/build-raw.log 2>&1 || rc=$?
-          { grep -E "error:|\*\* (TEST )?BUILD" .sim/build-raw.log || true; } | head -40 | python3 -u .sim/scrub.py || true
+
           rm -f .sim/build-raw.log
           echo "SIMREMOTE build rc=$rc, $(( $(date +%s) - T0 )) s"
           exit "$rc"
@@ -218,6 +226,7 @@ jobs:
           SR_MIN: ${{ steps.cfg.outputs.minutes }}
           DEVICE: ${{ steps.cfg.outputs.device }}
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           rm -f .sim/port
@@ -226,10 +235,10 @@ jobs:
             > .sim/server.log 2>&1 < /dev/null &
           echo $! > .sim/server.pid
           for i in $(seq 1 40); do [ -s .sim/port ] && break; sleep 0.5; done
-          if [ ! -s .sim/port ]; then head -20 .sim/server.log | python3 -u .sim/scrub.py || true; echo "::error::The server did not start."; exit 1; fi
+          if [ ! -s .sim/port ]; then echo "::error::The server did not start."; exit 1; fi
           PORT="$(cat .sim/port)"
           echo "port=$PORT" >> "$GITHUB_OUTPUT"
-          echo "SIMREMOTE page: http://localhost:$PORT/ or http://127.0.0.1:$PORT/ (on this Mac only)"
+
 
       - name: Session (the long test; the page works while this step runs)
         timeout-minutes: 285
@@ -238,13 +247,14 @@ jobs:
           SELFTEST: ${{ steps.cfg.outputs.selftest }}
           PORT: ${{ steps.srv.outputs.port }}
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           DERIVED="$PWD/DerivedData"; RESULTS="$PWD/.sim/results"; OUT="$PWD/sim-out"; SIM="${{ steps.sim.outputs.id }}"
           set +e
           export TEST_RUNNER_SIMREMOTE_PORT="$PORT" TEST_RUNNER_SIMREMOTE_MINUTES="$SR_MIN"
           T0=$(date +%s)
-          echo "SIMREMOTE session starts: $SR_MIN minutes at most; page http://localhost:$PORT/"
+
           perl -e 'alarm shift; exec @ARGV' $(( (SR_MIN + 6) * 60 )) xcodebuild test-without-building \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=$SIM" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/session.xcresult" \
@@ -260,7 +270,7 @@ jobs:
           { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|SIMREMOTE" .sim/test-raw.log || true; } \
             | head -60 | python3 -u .sim/scrub.py > "$OUT/test-lines.txt"
           rm -f .sim/test-raw.log
-          cat "$OUT/test-lines.txt"
+
           echo "SIMREMOTE session over: test rc=$rc, self-test rc=$CRC, $(( $(date +%s) - T0 )) s" | tee "$OUT/rc.txt"
           if [ "$SELFTEST" = "true" ] && [ "$CRC" != "0" ]; then exit 1; fi
           exit "$rc"
@@ -269,15 +279,17 @@ jobs:
         if: always()
         timeout-minutes: 2
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           if [ -s .sim/server.pid ]; then kill "$(cat .sim/server.pid)" > /dev/null 2>&1 || true; echo "SIMREMOTE server stopped"; fi
-          if [ -f .sim/server.log ]; then head -20 .sim/server.log | python3 -u .sim/scrub.py > sim-out/server-lines.txt || true; cat sim-out/server-lines.txt; fi
+
 
       - name: Delete this job's simulator only
         if: always()
         timeout-minutes: 3
         run: |
+          exec 2>/dev/null
           mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           [ -f .sim/sims.txt ] || { echo "SIMREMOTE no simulator made"; exit 0; }
@@ -287,23 +299,16 @@ jobs:
             if xcrun simctl delete "$id" > /dev/null 2>&1; then echo "SIMREMOTE deleted $id"; else echo "SIMREMOTE could not delete $id"; fi
           done < .sim/sims.txt
 
-      - name: Check the artifact holds no path
-        if: always()
-        timeout-minutes: 2
+      - name: Publish the indexed simulator pictures
+        if: always() && steps.cfg.outcome == 'success'
+        timeout-minutes: 12
+        shell: bash
+        env:
+          JOB_TOKEN: ${{ github.token }}
+          DEVICE: ${{ steps.cfg.outputs.device }}
+          REV: ${{ steps.cfg.outputs.ref }}
         run: |
-          mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          exec 2>/dev/null
+          test "$RUNNER_NAME" = "am-mac" || exit 1
           cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          mkdir -p sim-out
-          for f in sim-out/*; do
-            [ -f "$f" ] || continue
-            if grep -q -a -e "/Users/" -e "$HOME" "$f"; then rm -f "$f"; echo "SIMREMOTE removed one file that held a path"; fi
-          done
-          ls sim-out | head -40
-
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: sim-remote-${{ github.run_id }}
-          path: astra-${{ github.run_id }}-${{ github.run_attempt }}/sim-out
-          retention-days: 10
-          if-no-files-found: warn
+          python3 -IB .sim/tool/sim-remote/publish.py

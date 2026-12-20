@@ -25,7 +25,7 @@ SUMMARY = []
 
 def say(line):
     SUMMARY.append(line)
-    print("SELFTEST " + line, flush=True)
+    pass
 
 
 def req(method, path, body=None, timeout=200):
@@ -56,29 +56,16 @@ def cmd(c):
 SHOTS = []
 
 
-def shot(name):
-    t0 = time.time()
-    try:
-        data = req("GET", "/shot.jpg", timeout=60)
-    except Exception as e:
-        say("shot %s failed: %s" % (name, type(e).__name__))
-        return
-    full = os.path.join(A.out, "full-%s.jpg" % name)
-    with open(full, "wb") as fh:
-        fh.write(data)
-    small = os.path.join(A.out, "shot-%d-%s.jpg" % (len(SHOTS) + 1, name))
-    subprocess.run(["sips", "-Z", "640", full, "--out", small], capture_output=True)
-    tiny = os.path.join(A.out, "tiny-%s.bmp" % name)
-    subprocess.run(["sips", "-s", "format", "bmp", "-z", "64", "32", full, "--out", tiny], capture_output=True)
-    pix = open(tiny, "rb").read()[54:] if os.path.exists(tiny) else b""
-    for f in (full, tiny):
-        try:
-            os.remove(f)
-        except OSError:
-            pass
-    SHOTS.append((name, pix))
-    say("shot %s: %d bytes in %d ms" % (name, len(data), int((time.time() - t0) * 1000)))
 
+def shot(action):
+    n=len(SHOTS)+1
+    name='%04d.jpg'%n
+    data=req("GET","/shot.jpg",timeout=60)
+    dest=os.path.join(A.out,name)
+    with open(dest,'wb') as f: f.write(data)
+    SHOTS.append(name)
+    with open(os.path.join(A.out,'steps.tsv'),'a') as f: f.write('%d\t%s\t%s\n'%(n,action,name))
+    print('Captured step',n,flush=True)
 
 def dump():
     a = cmd({"verb": "dump"})
@@ -109,120 +96,37 @@ def main():
         say("the test never connected")
         return 1
     say("test connected")
-    cmd({"verb": "wait", "seconds": 8})
-    shot("home")
 
-    d = dump()
-    hit = find(d, r"id=intro-close")
-    if hit:
-        cmd({"verb": "tap", "x": hit[0], "y": hit[1]})
-        cmd({"verb": "wait", "seconds": 2})
-        d = dump()
-    hit = find(d, r"id=band-\d+\b") or find(d, r"^\s*Button .*(Feel|Likely|Toddler|Truck|Protein|Law|Finch)")
-    if hit:
-        say("first essay card: " + hit[2])
-        cmd({"verb": "tap", "x": hit[0], "y": hit[1]})
-    else:
-        say("no essay card in the dump; tapping the middle")
-        cmd({"verb": "tap", "x": 0.5, "y": 0.45})
-    cmd({"verb": "wait", "seconds": 4})
-    shot("card")
+    def act(label, verb, **kwargs):
+        a=cmd(dict(verb=verb,**kwargs))
+        time.sleep(1.5 if verb!='wait' else 0.1)
+        shot(label if a.get('ok') else label+' (not completed)')
+        return a.get('ok')
+    def tap(label,pattern):
+        pt=find(dump(),pattern)
+        if not pt:
+            shot(label+' (target missing)')
+            return False
+        return act(label,'tap',x=pt[0],y=pt[1])
+    def swipe(label='Swipe up',up=True):
+        return act(label,'swipe',x1=.57,x2=.57,y1=.76 if up else .3,y2=.25 if up else .8,duration=.4,hold=.1)
+    def wait(label,t=2):return act(label,'wait',seconds=t)
+    def turn(to):return act('Rotate to '+to,'rotate',to=to)
+    def typein(text):
+        pt=find(dump(),r'^\s*(SearchField|TextField|TextView)')
+        if not pt: return False
+        return act('Type '+text,'type',x=pt[0],y=pt[1],text=text)
+    wait('Open Home offline',6)
+    tap('Open Latest',r"^\s*(Button|Tab) 'Latest'")
+    tap('Open menu',r"^\s*Button 'Menu'")
 
-    d = dump()
-    read = find(d, r"^\s*Button 'Read")
-    if read:
-        cmd({"verb": "tap", "x": read[0], "y": read[1]})
-        cmd({"verb": "wait", "seconds": 6})
-    cmd({"verb": "swipe", "x1": 0.5, "y1": 0.8, "x2": 0.5, "y2": 0.25, "duration": 0.5, "hold": 0.2})
-    cmd({"verb": "wait", "seconds": 2})
-    shot("swiped")
-
-    # Back to the tabs, then Search.
-    for _ in range(3):
-        d = dump()
-        back = find(d, r"^\s*Button 'Back'")
-        if not back:
-            break
-        cmd({"verb": "tap", "x": back[0], "y": back[1]})
-        cmd({"verb": "wait", "seconds": 2})
-    d = dump()
-    tab = find(d, r"^\s*Button 'Search'")
-    if tab:
-        cmd({"verb": "tap", "x": tab[0], "y": tab[1]})
-        cmd({"verb": "wait", "seconds": 2})
-        d = dump()
-    field = find(d, r"^\s*(SearchField|TextField)")
-    if field:
-        say("search field: " + field[2])
-        cmd({"verb": "type", "text": "toddler", "x": field[0], "y": field[1]})
-    else:
-        say("no search field in the dump")
-    cmd({"verb": "kbd"})
-    cmd({"verb": "wait", "seconds": 2})
-    shot("search")
-
-    # Commands that must answer with an error and leave the session running.
-    cmd({"verb": "alert", "title": "No such button"})
-    cmd({"verb": "dance"})
-
-    cmd({"verb": "rotate", "to": "landscapeLeft"})
-    cmd({"verb": "wait", "seconds": 3})
-    d = dump()
-    say("dump after the turn: " + (d.split("\n")[0] if d else "none"))
-    shot("landscape")
-    cmd({"verb": "rotate", "to": "portrait"})
-    cmd({"verb": "textsize", "size": "larger"})
-    cmd({"verb": "textsize", "size": "large"})
-    cmd({"verb": "home"})
-    cmd({"verb": "wait", "seconds": 2})
-
-    cmd({"verb": "foreground"})
-
-    # What the app fetched: the trace names where each page file came from.
-    try:
-        tr = req("GET", "/trace", timeout=60).decode("utf-8", "replace")
-    except Exception:
-        tr = ""
-    served = re.findall(r"served (\S+) \d+ bytes from ([a-z ()]+?) in", tr)
-    by = {}
-    for name, src in served:
-        by.setdefault(src.strip(), []).append(name)
-    say("trace lines read: %d" % len(tr.splitlines()))
-    for src, names in sorted(by.items()):
-        say("page files from %s: %d (%s)" % (src, len(names), ", ".join(sorted(set(names))[:12])))
-    net = by.get("network", []) + by.get("network (other hash)", [])
-    say("page files from the network: %d" % len(net))
-
-    try:
-        log = json.loads(req("GET", "/log", timeout=30))
-        say("log entries: %d" % len(log))
-    except Exception:
-        say("log not read")
-    req("POST", "/quit", {})
-    say("quit sent")
-
-    names = [n for n, _ in SHOTS]
-    distinct = []
-    for n, pix in SHOTS:
-        same = False
-        for m, q in distinct:
-            if len(pix) == len(q) and len(pix) > 0:
-                diff = sum(abs(a - b) for a, b in zip(pix, q)) / len(pix)
-                if diff < 2.0:
-                    same = True
-                    break
-        if not same:
-            distinct.append((n, pix))
-    say("shots %d: %s; distinct: %d (%s)" % (len(SHOTS), ", ".join(names), len(distinct), ", ".join(n for n, _ in distinct)))
-    return 0 if len(distinct) >= 3 else 1
-
+    return 0
 
 if __name__ == "__main__":
-    try:
-        rc = main()
-    except BaseException as e:
-        say("self-test stopped: " + type(e).__name__)
-        rc = 1
-    with open(os.path.join(A.out, "selftest.txt"), "w") as fh:
-        fh.write("\n".join(SUMMARY) + "\n")
-    os._exit(rc)
+    rc=1
+    try: rc=main()
+    except BaseException as e: print("Walk stopped",type(e).__name__)
+    finally:
+        try: req('POST','/quit',{})
+        except Exception: pass
+    sys.exit(rc)

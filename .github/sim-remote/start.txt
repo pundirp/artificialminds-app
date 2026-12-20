@@ -1,6 +1,6 @@
 device: iPhone 17 Pro
-minutes: 15
-args: -uiTestingTrace -uiTestingOffline
-ref: 4841c75197b7381daedeaa8275ca0834822b9c97
+minutes: 10
+args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
+ref: 4116ea042551d4e5b9ceaf3a38b0f616379b15e8
 selftest: true
-run: 3
+run: 01-vision-proof
