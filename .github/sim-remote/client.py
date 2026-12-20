@@ -132,34 +132,19 @@ def main():
             if q and .15<q[1]<.88:return q
             swipe('Read down')
     wait('Home',3)
-    for p,target in [('human-or-machine',"Button 'Human'"),('grammar-trap',"Lift the subject"),('stitched-movie',"Start the flicker"),('where-the-light-begins',"The line where experience begins")]:
-        page(p)
-        q=seek(target,4)
-        if q:
-            if p=='where-the-light-begins':
-                act('Move boundary','swipe',x1=q[0],x2=q[0],y1=q[1],y2=q[1]-.13 if q[1]>.4 else q[1]+.14,duration=.6,hold=.2)
-            else:
-                act('Try '+p,'tap',x=q[0],y=q[1])
-        if p=='stitched-movie':
-            wait('Observe change')
-            b('Pause')
-        turn('landscapeLeft')
-        turn('portrait')
-        swipe('Read explanation')
+    act('Open second column','tap',x=.548,y=.38)
+    page('2a')
+    for i in range(5):flick('Read on')
+    wait('Closing material')
+    page('7')
+    q=seek("Open details for Exhalation",6)
+    if q:
+        act('Exhalation','tap',x=q[0],y=q[1])
+        b('Back')
     reset()
-    b('Latest')
-    turn('landscapeLeft')
-    turn('portrait')
-    b('Gallery')
-    turn('landscapeLeft')
-    turn('portrait')
-    tap('Open picture','id=gallery-today')
-    turn('landscapeLeft')
-    turn('portrait')
-    tap('Close picture','id=viewer-close')
-    b('Experiments')
-    turn('landscapeLeft')
-    turn('portrait')
+    b('Settings')
+    tap('About',"Button 'About Artificial Minds")
+    wait('About text')
 
     return 0
 

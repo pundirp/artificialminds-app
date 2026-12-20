@@ -1,6 +1,6 @@
-device: iPhone 17 Pro
-minutes: 12
+device: iPad Pro 13-inch (M5)
+minutes: 10
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: 80b5c5f22c05334c53b8afa90780e17f4230e5ca
+ref: dd24f6544f494edad6345dde3408429b5d9b3de5
 selftest: true
-run: interactions-phone
+run: tablet-main-end
