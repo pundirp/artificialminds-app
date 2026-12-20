@@ -28,6 +28,11 @@ final class SimRemoteTests: XCTestCase {
         guard let p = UInt16(env["SIMREMOTE_PORT"] ?? ""), p > 0 else {
             throw XCTSkip("sim-remote: run by .github/workflows/sim-remote.yml only (no SIMREMOTE_PORT)")
         }
+        #if targetEnvironment(simulator)
+        if let pose = NSClassFromString("AMOpenTestDuo") as? NSObject.Type {
+            _ = pose.perform(NSSelectorFromString("openForWalk"))
+        }
+        #endif
         port = p
         let minutes = min(max(Double(env["SIMREMOTE_MINUTES"] ?? "") ?? 180, 1), 290)
         let deadline = Date().addingTimeInterval(minutes * 60)
