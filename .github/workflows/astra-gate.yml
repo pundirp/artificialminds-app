@@ -15,7 +15,13 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"duo-keyboard","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing"}
+          - {"tag":"release","kind":"release","mini":false,"icon":false,"amdevice":"mac"}
+          - {"tag":"duo-b","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests -skip-testing:ArtificialMindsUITests/JourneyTests -skip-testing:ArtificialMindsUITests/RetestCTests -skip-testing:ArtificialMindsUITests/Step6ShellFixTests -skip-testing:ArtificialMindsUITests/VisitCountTests -skip-testing:ArtificialMindsUITests/OfflineTests -skip-testing:ArtificialMindsUITests/AppListsTests -skip-testing:ArtificialMindsUITests/WidgetAndSpotlightTests"}
+          - {"tag":"duo-a","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"a","sel":"-only-testing:ArtificialMindsUITests/JourneyTests -only-testing:ArtificialMindsUITests/RetestCTests -only-testing:ArtificialMindsUITests/Step6ShellFixTests -only-testing:ArtificialMindsUITests/VisitCountTests -only-testing:ArtificialMindsUITests/OfflineTests -only-testing:ArtificialMindsUITests/AppListsTests -only-testing:ArtificialMindsUITests/WidgetAndSpotlightTests"}
+          - {"tag":"iphone-a","mini":false,"icon":true,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"a","sel":"-only-testing:ArtificialMindsUITests/JourneyTests -only-testing:ArtificialMindsUITests/RetestCTests -only-testing:ArtificialMindsUITests/Step6ShellFixTests -only-testing:ArtificialMindsUITests/VisitCountTests -only-testing:ArtificialMindsUITests/OfflineTests -only-testing:ArtificialMindsUITests/AppListsTests -only-testing:ArtificialMindsUITests/WidgetAndSpotlightTests"}
+          - {"tag":"iphone-b","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-skip-testing:ArtificialMindsUITests/JourneyTests -skip-testing:ArtificialMindsUITests/RetestCTests -skip-testing:ArtificialMindsUITests/Step6ShellFixTests -skip-testing:ArtificialMindsUITests/VisitCountTests -skip-testing:ArtificialMindsUITests/OfflineTests -skip-testing:ArtificialMindsUITests/AppListsTests -skip-testing:ArtificialMindsUITests/WidgetAndSpotlightTests"}
+          - {"tag":"ipad-a","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"a","sel":"-only-testing:ArtificialMindsUITests/JourneyTests -only-testing:ArtificialMindsUITests/ShellRetestTests -only-testing:ArtificialMindsUITests/RetestCTests -only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/WidgetAndSpotlightTests -only-testing:ArtificialMindsUITests/HuntDeviceTests -only-testing:ArtificialMindsUITests/AppListsTests -skip-testing:ArtificialMindsUITests/OfflineTests -skip-testing:ArtificialMindsUITests/VisitCountTests -skip-testing:ArtificialMindsUITests/VisitLabelTests -skip-testing:ArtificialMindsUITests/JourneyTests/testReaderSurvivesProcessKill -skip-testing:ArtificialMindsUITests/JourneyTests/testSearchLandsOnPrivacy -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows -skip-testing:ArtificialMindsUITests/RetestCTests/testC08SiteDownLine -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C03KeepAndRemove -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C10ChapterAddressColdStart -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C13PictureAddressColdStart -skip-testing:ArtificialMindsUITests/ShellTests/testA20KeepStatesAgree -skip-testing:ArtificialMindsUITests/ShellTests/testC06ViewerOffline -skip-testing:ArtificialMindsUITests/ShellTests/testC11SaveToPhotos -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit -skip-testing:ArtificialMindsUITests/F18AddressTests"}
+          - {"tag":"ipad-b","mini":true,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests -skip-testing:ArtificialMindsUITests/OfflineTests -skip-testing:ArtificialMindsUITests/VisitCountTests -skip-testing:ArtificialMindsUITests/VisitLabelTests -skip-testing:ArtificialMindsUITests/JourneyTests/testReaderSurvivesProcessKill -skip-testing:ArtificialMindsUITests/JourneyTests/testSearchLandsOnPrivacy -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows -skip-testing:ArtificialMindsUITests/RetestCTests/testC08SiteDownLine -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C03KeepAndRemove -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C10ChapterAddressColdStart -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C13PictureAddressColdStart -skip-testing:ArtificialMindsUITests/ShellTests/testA20KeepStatesAgree -skip-testing:ArtificialMindsUITests/ShellTests/testC06ViewerOffline -skip-testing:ArtificialMindsUITests/ShellTests/testC11SaveToPhotos -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit -skip-testing:ArtificialMindsUITests/F18AddressTests -skip-testing:ArtificialMindsUITests/JourneyTests -skip-testing:ArtificialMindsUITests/ShellRetestTests -skip-testing:ArtificialMindsUITests/RetestCTests -skip-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -skip-testing:ArtificialMindsUITests/ReaderFixTests -skip-testing:ArtificialMindsUITests/WidgetAndSpotlightTests -skip-testing:ArtificialMindsUITests/HuntDeviceTests -skip-testing:ArtificialMindsUITests/AppListsTests"}
     defaults:
       run:
         shell: bash
@@ -27,7 +33,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "a2b387dff1458bd76d48b7c45e1db43dbc3f98cb" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -126,6 +132,12 @@ jobs:
           mkdir -p .gate/core-temp
           export TMPDIR="$PWD/.gate/core-temp"
           (python3 tools/check-privacy.py && python3 tools/sync-index-words.py --check-bundle && cd AMCore && swift test --parallel --xunit-output ../gate-out/core.xml) > gate-out/core.log 2>&1 || { tail -20 gate-out/core.log | python3 .gate/scrub.py; exit 1; }
+          python3 -I - <<'PY' 2>/dev/null
+          import xml.etree.ElementTree as E
+          tests=E.parse('gate-out/core.xml').findall('.//testcase')
+          print('GATE core',len(tests),'failures',sum(t.find('failure') is not None for t in tests),'errors',sum(t.find('error') is not None for t in tests),'skips',sum(t.find('skipped') is not None for t in tests))
+          assert tests and all(t.find('failure') is None and t.find('error') is None for t in tests)
+          PY
           echo passed > gate-out/core-rc.txt
           tail -5 gate-out/core.log | python3 .gate/scrub.py
       - name: Local simulator transport
@@ -148,79 +160,7 @@ jobs:
           assert s.count(a)==1
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
           PY
-          cat > UITests/AMTestKeyboard.m <<'ENDM'
-          // XCTest only. Virtual service pattern documented by apptects UG and auto-mobile
-          // https://gist.github.com/apptects/085207d48d163ac9c353aefee1cb6752
-          #import <Foundation/Foundation.h>
-          #if TARGET_OS_SIMULATOR
-          #import <dlfcn.h>
-          #import <mach/mach_time.h>
-          static NSDictionary *attrs;
-          static void changed(void *a,void *b,void *c,unsigned kind,void *d){}
-          static bool setValue(void *a,void *b,void *c,void *k,void *v){return false;}
-          static void *valueFor(void *a,void *b,void *c,void *k){
-              id result = attrs[(__bridge NSString *)k];
-              return (__bridge_retained void *)result;
-          }
-          static void *sample(void *a,void *b,void *c,unsigned kind,void *d,unsigned opts){return NULL;}
-          static int outputEvent(void *a,void *b,void *c,void *d){return (int)0xe00002c7;}
-          static struct {
-              typeof(changed) *notify;
-              typeof(setValue) *set;
-              typeof(valueFor) *copy;
-              typeof(sample) *sampleFn;
-              typeof(outputEvent) *send;
-          } handlers = {changed,setValue,valueFor,sample,outputEvent};
-          // Test-only keyboard on this isolated simulator. The app receives ordinary UIKit events.
-          @interface AMTestKeyboard : NSObject
-          @end
-          @implementation AMTestKeyboard
-          + (void)press:(NSNumber *)code {
-              if (![NSProcessInfo.processInfo.environment[@"SIMULATOR_DEVICE_NAME"] hasPrefix:@"am-ci-"]) return;
-              unsigned usage = code.unsignedIntValue;
-              if (usage != 79 && usage != 80 && usage != 41) return;
-              void *io=dlopen("/System/Library/Frameworks/IOKit.framework/IOKit",RTLD_NOW);
-              if(!io) return;
-          #define RESOLVE(ret,fn,params) ret (*fn) params = dlsym(io,#fn); if(!fn) return
-              RESOLVE(void *,IOHIDEventSystemClientCreateWithType,(void *,int,void *));
-              RESOLVE(void,IOHIDEventSystemClientSetDispatchQueue,(void *,dispatch_queue_t));
-              RESOLVE(void,IOHIDEventSystemClientActivate,(void *));
-              RESOLVE(void *,IOHIDVirtualServiceClientCreate,(void *,NSDictionary *,void *,void *,void *));
-              RESOLVE(CFTypeRef,IOHIDEventCreateKeyboardEvent,(void *,uint64_t,unsigned,unsigned,bool,unsigned));
-              RESOLVE(bool,IOHIDVirtualServiceClientDispatchEvent,(void *,CFTypeRef));
-              static void *keyboard;
-              static dispatch_queue_t queue;
-              if (!keyboard) {
-                  queue=dispatch_queue_create("test.duo.keyboard",DISPATCH_QUEUE_SERIAL);
-                  void *client=IOHIDEventSystemClientCreateWithType(NULL,2,NULL);
-                  if(!client) return;
-                  IOHIDEventSystemClientSetDispatchQueue(client,queue);
-                  IOHIDEventSystemClientActivate(client);
-                  attrs=@{@"Product":@"Duo test keyboard",@"Transport":@"Virtual",
-                      @"PrimaryUsage":@6,@"PrimaryUsagePage":@1,
-                      @"DeviceUsagePairs":@[@{@"DeviceUsage":@6,@"DeviceUsagePage":@1}]};
-                  keyboard=IOHIDVirtualServiceClientCreate(client,attrs,&handlers,NULL,NULL);
-                  if(!keyboard) return;
-                  [NSThread sleepForTimeInterval:1];
-              }
-              for (int i=0;i<2;i++) {
-                  CFTypeRef event=IOHIDEventCreateKeyboardEvent(NULL,mach_absolute_time(),7,usage,i==0,0);
-                  if(!event) return;
-                  IOHIDVirtualServiceClientDispatchEvent(keyboard,event);
-                  CFRelease(event);
-                  [NSThread sleepForTimeInterval:0.07];
-              }
-          }
-          @end
-          #endif
           
-          ENDM
-          python3 - <<'PYS' 2>/dev/null
-          from pathlib import Path
-          p=Path('UITests/Build9FixTests.swift')
-          s=p.read_text()
-          p.write_text(s[:s.index('    private func viewerKeys(')]+"    private func viewerKey(_ key: XCUIKeyboardKey) {\n        #if targetEnvironment(simulator)\n        if device == \"duo\", ProcessInfo.processInfo.environment[\"SIMULATOR_DEVICE_NAME\"]?.hasPrefix(\"am-ci-\") == true {\n            guard let keyboard = NSClassFromString(\"AMTestKeyboard\") as? NSObject.Type else {\n                XCTFail(\"Simulator keyboard unavailable\")\n                return\n            }\n            let usage = key == .rightArrow ? 79 : key == .leftArrow ? 80 : 41\n            _ = keyboard.perform(NSSelectorFromString(\"press:\"), with: NSNumber(value: usage))\n            return\n        }\n        #endif\n        app.typeKey(key, modifierFlags: [])\n    }\n\n    private func viewerKeys(checkEscape: Bool) throws {\n        app.launchArguments.append(\"-uiTestingTrace\")\n        launch()\n        tab(\"Gallery\").tap()\n        let today = any(\"gallery-today\")\n        guard today.waitForExistence(timeout: 10) else { return XCTFail(\"No picture\") }\n        today.tap()\n        let title = any(\"viewer-title\")\n        guard title.waitForExistence(timeout: 10) else { return XCTFail(\"No title\") }\n        sleep(1)\n        // Today can be the last picture in the collection.\n        let arrows = app.buttons.matching(NSPredicate(format: \"label BEGINSWITH 'Picture '\"))\n        let forward = arrows.count > 1 || arrows.firstMatch.label == \"Picture 2\"\n        let first = title.label\n        XCTAssertFalse(first.isEmpty)\n        shot(\"14-keys-start\")\n        viewerKey(forward ? XCUIKeyboardKey.rightArrow : XCUIKeyboardKey.leftArrow)\n        sleep(2)\n        XCTAssertTrue(title.exists)\n        XCTAssertNotEqual(title.label, first)\n        shot(\"14-keys-next\")\n        viewerKey(forward ? XCUIKeyboardKey.leftArrow : XCUIKeyboardKey.rightArrow)\n        sleep(2)\n        XCTAssertEqual(title.label, first)\n        guard checkEscape else { return }\n        viewerKey(XCUIKeyboardKey.escape)\n        let closed = any(\"viewer-close\").waitForNonExistence(timeout: 6)\n        if !closed {\n            let keys = any(\"app-trace-keys\")\n            note(\"14-escape-viewer\", keys.exists ? keys.label : \"no key trace\")\n            if device != \"duo\", keys.exists { try requireEscapeDelivery(keys.label) }\n        }\n        XCTAssertTrue(closed)\n        XCTAssertTrue(today.isHittable)\n        shot(\"14-keys-return\")\n    }\n\n"+s[s.index('    // MARK: Item 12'):])
-          PYS
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
@@ -324,7 +264,7 @@ jobs:
           { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:|Test session results|^[[:space:]]+[A-Za-z0-9_]+[.]test[A-Za-z0-9_]*[(][)]" .gate/test-raw.log || true; } \
             | python3 -u .gate/scrub.py > "$OUT/${{ matrix.tag }}-test-lines.txt"
 
-          { grep -E "failed|error:|\*\* TEST|Executed|Restarting" "$OUT/${{ matrix.tag }}-test-lines.txt" || true; } | head -150
+          { grep -E "failed|error:|\*\* TEST|Executed|Restarting" "$OUT/${{ matrix.tag }}-test-lines.txt" || true; } | head -150 | python3 .gate/scrub.py
           echo "GATE test rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/${{ matrix.tag }}-rc.txt"
           exit "$rc"
 
@@ -381,7 +321,7 @@ jobs:
           { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:" .gate/mini-raw.log || true; } \
             | python3 -u .gate/scrub.py > "$OUT/ipadmini-test-lines.txt"
           rm -f .gate/mini-raw.log
-          head -60 "$OUT/ipadmini-test-lines.txt"
+          head -60 "$OUT/ipadmini-test-lines.txt" | python3 .gate/scrub.py
           echo "GATE mini rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/ipadmini-rc.txt"
           exit "$rc"
 
@@ -406,7 +346,7 @@ jobs:
             -derivedDataPath "$PWD/DerivedData-release" \
             CODE_SIGNING_ALLOWED=NO > .gate/release-raw.log 2>&1 || rc=$?
           { grep -E "error:|warning: |\*\* BUILD" .gate/release-raw.log || true; } | python3 -u .gate/scrub.py > "$OUT/release-lines.txt"
-          head -80 "$OUT/release-lines.txt"
+          head -80 "$OUT/release-lines.txt" | python3 .gate/scrub.py
           echo "GATE release build rc=$rc, $(( $(date +%s) - T0 )) s" | tee -a "$OUT/release-lines.txt"
           grep -q "\*\* BUILD SUCCEEDED" .gate/release-raw.log || { echo "::error::The Release build for a device failed: the TestFlight archive would fail too."; exit 1; }
           rm -f .gate/release-raw.log
