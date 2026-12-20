@@ -1,4 +1,4 @@
-Status: HOLD for physical keyboard and visual QA. Combined candidate astra/reader 4116ea0. No merge or release.
+Status: HOLD. Proof reviewed. Comparison in progress. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
