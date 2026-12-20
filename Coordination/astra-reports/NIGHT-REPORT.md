@@ -1,4 +1,4 @@
-Status: HOLD. Proof reviewed. Comparison in progress. See [the visual report](WALK-REPORT.md).
+Status: HOLD. Proof and first phone baseline reviewed. Missing input reproduced on main. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
