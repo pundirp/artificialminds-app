@@ -24,7 +24,7 @@ final class Build9FixTests: XCTestCase {
     }
 
     private func shot(_ name: String) {
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        let a = XCTAttachment(screenshot: app.screenshot())
         a.name = "\(device)-B9-\(name)"
         a.lifetime = .keepAlways
         add(a)
@@ -133,9 +133,39 @@ final class Build9FixTests: XCTestCase {
             shot("14-4-after-file-it")
             note("14-file-it", "keyboard gone after File it: \(gone)\n" + traceLines("keyboard").joined(separator: "\n"))
             XCTAssertTrue(gone, "the keyboard goes when the field loses the focus")
+            app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+            XCTAssertTrue(shown.waitForNonExistence(timeout: 4))
+            XCTAssertTrue(tab("Experiments").isHittable)
+            shot("14-5-escape")
         } else {
             XCTFail("File it is not there to press")
         }
+    }
+
+    func testViewerHardwareKeysWithoutEditing() {
+        launch()
+        tab("Gallery").tap()
+        let today = any("gallery-today")
+        guard today.waitForExistence(timeout: 10) else { return XCTFail("No picture") }
+        today.tap()
+        let title = any("viewer-title")
+        guard title.waitForExistence(timeout: 10) else { return XCTFail("No title") }
+        sleep(1)
+        let first = title.label
+        XCTAssertFalse(first.isEmpty)
+        shot("14-keys-start")
+        app.typeKey(XCUIKeyboardKey.rightArrow, modifierFlags: [])
+        sleep(2)
+        XCTAssertTrue(title.exists)
+        XCTAssertNotEqual(title.label, first)
+        shot("14-keys-next")
+        app.typeKey(XCUIKeyboardKey.leftArrow, modifierFlags: [])
+        sleep(2)
+        XCTAssertEqual(title.label, first)
+        app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+        XCTAssertTrue(any("viewer-close").waitForNonExistence(timeout: 4))
+        XCTAssertTrue(today.isHittable)
+        shot("14-keys-return")
     }
 
     // MARK: Item 12, the viewer's title and buttons
