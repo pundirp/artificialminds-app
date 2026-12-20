@@ -1,6 +1,6 @@
 device: iPhone 17 Pro
 minutes: 10
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: f2d164e75b4729e5f0d327e6e6ef26d246cc610d
+ref: dd24f6544f494edad6345dde3408429b5d9b3de5
 selftest: true
-run: keyboard-retest
+run: main-endings
