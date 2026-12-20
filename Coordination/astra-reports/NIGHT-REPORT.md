@@ -1,6 +1,6 @@
 # Artificial Minds candidate · 20 December
 
-**HOLD** for [a2b387d](https://github.com/pundirp/artificialminds-app/commit/a2b387dff1458bd76d48b7c45e1db43dbc3f98cb) on `astra/candidate`. 2732102 and a2b387d change only the newspaper CSS following three test-only commits. Fresh verification pending. No release, submission or main change. Keep diagnostic branches separate.
+**HOLD** for [a2b387d](https://github.com/pundirp/artificialminds-app/commit/a2b387dff1458bd76d48b7c45e1db43dbc3f98cb) on `astra/candidate`. 2732102 and a2b387d change only the newspaper CSS following three test-only commits. See the [completed candidate review, ten pictures and five-minute checklist](CANDIDATE-REVIEW.md) and [verification summary](FINAL-VERIFICATION.md). They supersede the earlier results below. No release, submission or main change. Keep diagnostic branches separate.
 
 ## What is in the candidate
 
@@ -44,7 +44,7 @@ I inspected contact sheets of all 1,162 captures from the following seven runs, 
 
 - 50677214263, iPad, 15 frames on 2732102. The preview was blank but the enlarged article opened. Both light chart controls responded.
 
-## Ten pictures to review first
+## Earlier pictures before the clipping fix
 
 1. [50662808870 · 6](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50662808870-1/0006.jpg) Folding clears the robot at maximum text.
 2. [50666273348 · 4](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50666273348-1/0004.jpg) Still Point expanded above Today.
@@ -59,8 +59,8 @@ I inspected contact sheets of all 1,162 captures from the following seven runs, 
 
 ## Open work
 
-- 50661140995 confirmed first responder focus on the Duo but no arrow event in the trace. 50665618343 could power the larger panel, then the test runner failed to launch. No inner-display sign-off. Check both arrows and Escape with hardware.
-- The 1958 newspaper is a valid 298,250 byte WebP embedded in the page. At both scroll stops the paper and caption were visible but the inset was blank. The iPad diagnostic 50676864105 captured the same blank rectangle at rest before and after switching off multiply. Removing multiply and isolation alone did not fix the inline preview on the Duo cover. In 50678481181 WebKit reported a loaded 2,396 px wide scan with opaque, visible styling. The scan appeared at stage one after disabling transform and will-change on #fig-clipping. a2b387d applies just this additional override.
+- 50661140995 confirmed first responder focus on the Duo but no arrow event in the trace. 50665618343 could power the larger panel, then the test runner failed to launch. The later walk 50678141074 reached all eleven footers on the inner display. Check both arrows and Escape with hardware.
+- The 1958 newspaper is a valid 298,250 byte WebP embedded in the page. At both scroll stops the paper and caption were visible but the inset was blank. The iPad diagnostic 50676864105 captured the same blank rectangle at rest before and after switching off multiply. Removing multiply and isolation alone did not fix the inline preview on the Duo cover. In 50678481181 WebKit reported a loaded 2,396 px wide scan with opaque, visible styling. The scan appeared at stage one after disabling transform and will-change on #fig-clipping. a2b387d applies just this additional override. The scan now appears on all three screens in the [final checks](REVIEW-50679047314.md).
 
 ## Five minutes on a phone
 
