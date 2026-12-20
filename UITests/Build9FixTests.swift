@@ -440,11 +440,25 @@ final class Build9FixTests: XCTestCase {
         }
         shot("19-ending")
         XCTAssertTrue(copy.exists && copy.isHittable)
-        let related = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Artificial Minds and the Law")).allElementsBoundByIndex.last
-        guard let related, related.isHittable else { return XCTFail("Missing companion at article end") }
-        related.tap()
+        let title = "Artificial Minds and the Law"
+        let match = NSPredicate(format: "label CONTAINS[c] %@", title)
+        let links = web.links.matching(match).allElementsBoundByIndex
+        let labels = web.staticTexts.matching(match).allElementsBoundByIndex
+        let targets = links + labels
+        let safe = web.frame.intersection(app.windows.firstMatch.frame).insetBy(dx: 4, dy: 12)
+        note("19-targets", "links \(links.count), labels \(labels.count), viewport \(safe), copy \(copy.frame), candidates \(targets.map { $0.frame })")
+        guard let related = targets.last(where: {
+            let rect = $0.frame
+            return !rect.isEmpty && safe.contains(CGPoint(x: rect.midX, y: rect.midY)) && rect.midY < copy.frame.minY
+        }) else { return XCTFail("Companion not visible above Copy link") }
+        // As in JourneyTests, exercise the point the reader touches, then prove the destination.
+        related.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         sleep(3)
         shot("19-companion")
+        menu.tap()
+        let law = app.buttons["tile-2b"].firstMatch
+        XCTAssertTrue(law.waitForExistence(timeout: 5) && law.isSelected, "The Law essay opened")
+        app.buttons["Close"].firstMatch.tap()
         back.tap()
         XCTAssertTrue(copy.waitForExistence(timeout: 5) && copy.isHittable, "Back restores the article ending")
     }
