@@ -1,6 +1,6 @@
 device: iPhone 17 Pro
 minutes: 15
 args: -uiTestingTrace -uiTestingOffline
-ref: 9c2fef07191d8852903f92274286a42600c7a2ec
+ref: 4841c75197b7381daedeaa8275ca0834822b9c97
 selftest: true
-run: 2
+run: 3

@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sim-remote
+  group: astra-sim-remote
   cancel-in-progress: false
 
 jobs:
@@ -54,7 +54,7 @@ jobs:
           echo "SIMREMOTE tool at $(git rev-parse --short HEAD)"
           mkdir -p .sim/tool sim-out
           cp -R UITests/SimRemote .sim/tool/SimRemote
-          cp -R .github/sim-remote .sim/astra/sim-remote
+          cp -R .github/sim-remote .sim/tool/sim-remote
 
       - name: Settings
         id: cfg
@@ -78,7 +78,7 @@ jobs:
                   if x is not None and (x != "" or k == "args"):
                       v[k] = x
           else:
-              for line in open(".sim/astra/sim-remote/start.txt"):
+              for line in open(".sim/tool/sim-remote/start.txt"):
                   if ":" in line and not line.startswith("#"):
                       k, x = line.split(":", 1)
                       if k.strip() in v:
@@ -110,7 +110,7 @@ jobs:
           rm -rf UITests/SimRemote .github/sim-remote
           mkdir -p UITests .github
           cp -R .sim/tool/SimRemote UITests/SimRemote
-          cp -R .sim/astra/sim-remote .github/sim-remote
+          cp -R .sim/tool/sim-remote .github/sim-remote
           echo "SIMREMOTE app at $(git rev-parse --short HEAD); tool files laid over it"
 
       - name: The log filter (inside the workspace, never printed)
