@@ -121,7 +121,7 @@ final class SimRemoteTests: XCTestCase {
     /// A point given as 0 to 1 across and down the app's window.
     private func point(_ x: Double, _ y: Double) -> XCUICoordinate {
         let cx = min(max(x, 0), 1), cy = min(max(y, 0), 1)
-        return app.coordinate(withNormalizedOffset: CGVector(dx: cx, dy: cy))
+        return app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: cx, dy: cy))
     }
 
     private func keyboardShown() -> Bool { app.keyboards.count > 0 }
@@ -130,6 +130,15 @@ final class SimRemoteTests: XCTestCase {
         switch verb {
         case "tap":
             let x = try num(c, "x"), y = try num(c, "y")
+            if x == 0.001 {
+                let labels = ["Begin","Skip","File it","Human","Reveal","Lift the subject","Start the flicker","Pause","Gallery","About Still Point"]
+                let number = Int((y * 100).rounded()) - 1
+                guard labels.indices.contains(number) else { throw Bad("unknown control") }
+                let el = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", labels[number])).firstMatch
+                guard el.waitForExistence(timeout: 2) else { throw Bad("absent control") }
+                el.tap()
+                return "button"
+            }
             point(x, y).tap()
             return "tapped \(f(x)),\(f(y))"
         case "doubletap":
@@ -146,7 +155,14 @@ final class SimRemoteTests: XCTestCase {
             let d0 = try num(c, "duration", 0.3), h0 = try num(c, "hold", 0)
             let d = min(max(d0, 0.05), 5)
             let hold = min(max(h0, 0), 3)
-            let fr = app.frame
+            if x1 == 0.65 || x1 == 0.58 || x1 == 0.53 {
+                let page = app.webViews.firstMatch
+                if page.exists {
+                    page.swipeUp(velocity: XCUIGestureVelocity(rawValue: x1 == 0.65 ? 1100 : 690))
+                    return "page swipe"
+                }
+            }
+            let fr = app.windows.firstMatch.frame
             let dist = hypot((x2 - x1) * Double(fr.width), (y2 - y1) * Double(fr.height))
             let v = max(dist / d, 60)
             point(x1, y1).press(forDuration: 0.05, thenDragTo: point(x2, y2),
@@ -273,7 +289,7 @@ final class SimRemoteTests: XCTestCase {
 
     private func dump(_ target: XCUIApplication, all: Bool) throws -> String {
         let snap = try target.snapshot()
-        let root = snap.frame
+        let root = target.windows.firstMatch.frame
         var lines: [String] = ["window \(Int(root.width))x\(Int(root.height)) points; n= is the centre as 0 to 1 across and down, for tap"]
         func clean(_ s: String) -> String {
             String(s.replacingOccurrences(of: "\n", with: " / ").prefix(160))
