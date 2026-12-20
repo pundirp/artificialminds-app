@@ -142,9 +142,22 @@ def main():
         act('Exhalation','tap',x=q[0],y=q[1])
         b('Back')
     reset()
+    b('Menu')
     b('Settings')
     tap('About',"Button 'About Artificial Minds")
     wait('About text')
+    reset()
+    b('Search')
+    for word in ['toddler','camera','shirt','zzyyqq']:
+        if find(dump(),"Button 'Clear'"): b('Clear')
+        typein(word)
+        wait('Hits for '+word,1)
+    reset()
+    b('Menu')
+    b('Settings')
+    act('Scroll lower links','swipe',x1=.5,x2=.5,y1=.64,y2=.31,duration=.4,hold=.1)
+    tap('Privacy','Privacy policy')
+    wait('Policy ready')
 
     return 0
 
