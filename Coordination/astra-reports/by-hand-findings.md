@@ -6,6 +6,13 @@ Incomplete. Scripted walkthrough and XCTest results only. No visual sign-off. Th
 | --- | --- | --- | --- | --- | --- |
 | Can Artificial Minds Feel | Open tile 2, close the menu, scroll to Copy link, locate the companion | XCTest could reach Copy link but did not find a hittable Law link on either device | Open Artificial Minds and the Law and return to the same ending | High, may be an accessibility query issue | 50565498190, iphone-B9-19-ending and ipad-B9-19-ending, artifact IDs 17341940803 and 17341751341 |
 | Contents on iPad | Open a page, tap Contents, look for Close | The scripted client did not find Close after tapping. The regular-width sidebar may have closed on that tap | Toggle the column and keep the same page | Check visually before calling this a bug | 50565293575, shot-8-contents.jpg |
+| Home, iPad portrait | Open Folding a Protein from Latest and return without scrolling | No Continue button when the left heading column disappears | Continue should show the last essay | High, patched after the run | 50565016033, ipad-B9-06-home |
+| Mirror Search | Type test, File it, Escape | Software keyboard and File it passed on both. Escape left experiment visible | Return to Experiments | High, distinguish key delivery from handling | 50565016033, 14-3-after-typing, 14-4-after-file-it and 14-5-escape |
+| Viewer | Right or left then reverse and Escape | Arrows changed and restored the title. Escape did not dismiss | Return to Gallery | High | 50565016033, 14-keys-start, 14-keys-next, 14-keys-return |
+| Contents | Drag chapter II upwards 62 points | Heading stayed fixed but row movement was not established on either device | First drag should move an overflowing list | High | 50565016033, 08-before and 08-after |
+| Canon | Find Exhalation on the first shelf | Original test could not tap the card after repeated fast swipes. No conclusion about modal | Open book, Back restores its rank | High | 50565016033, 27-canon-card-open and 27-canon-after-back |
+
+[Phone test attachments](https://github.com/pundirp/artificialminds-app/actions/runs/50565016033/artifacts/17341593778) and [tablet test attachments](https://github.com/pundirp/artificialminds-app/actions/runs/50565016033/artifacts/17341282923). Names are XCTest attachment stems, not confirmed filenames.
 
 iPad Pro 13-inch M5, iOS 27.2 hosted. [Walkthrough](https://github.com/pundirp/artificialminds-app/actions/runs/50565293575/artifacts/17341676728) recorded ten distinct app images, typed toddler, turned to landscape and back, changed system size and returned from the background. No network page loads. The deliberately invalid command and alert probes in the self-test are expected.
 
