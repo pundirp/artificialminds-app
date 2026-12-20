@@ -1,4 +1,4 @@
-Status: HOLD. First comparisons on both devices. Typing succeeds on both. Gallery and phone spacing retests pending. See [the visual report](WALK-REPORT.md).
+Status: HOLD. Visual retests underway. Keyboard clips button edge. Search retained previous query, separate terms need rerun. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
