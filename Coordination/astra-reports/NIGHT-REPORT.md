@@ -1,4 +1,4 @@
-Status: In progress. No release approval. No branches cleared for merge.
+Status: In progress. Hold for verification.
 
 # Build 9 handoff
 
@@ -51,3 +51,8 @@ The original baseline is dd24f65, run 50339846122 on the owner's Mac with iOS 27
 | 20 | Latest used aspect fill. 4841c75 fits whole image. | testLatestArtworkForVisualComparison on both orientations |
 
 No owner changes to the site, release or upload workflows. No PR. No changes requested to email settings. GitHub's connected account records the commits with an [Astra] subject. Only the reader branch is the combined candidate. Do not merge test workflows, the report, or baseline branches into the app.
+
+## Hosted results
+50565498190 on both hosted devices: 3 of 4 passed per device. Empty map, search, no result and gallery disclosure passed, as did size recovery and Back to Settings. The companion link check failed after Copy link became hittable. Explicit related link labels and a tap plus selected-destination assertion in 4503d1e. Retest 50566927244 on fa458e1. No visual result inferred. JavaScriptCore with a DOM test double verified two links, one footer, disclosure, opening a citation, six destinations and rejection of scripted clicks.
+
+50565293575 hosted iPad succeeded, ten distinct shots, zero network page loads. See by-hand-findings.md for the missing Close probe. GitHub supplied the navigation artifact reference, but the approved workspace transfer failed at DNS. No manual screenshot review.
