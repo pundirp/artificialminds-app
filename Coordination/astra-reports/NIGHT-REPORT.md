@@ -1,4 +1,4 @@
-Status: HOLD. In progress. Reader e64f40f includes the Sources change under test. Phone rotation, tablet baseline and failed gestures are recorded below. See [the visual report](WALK-REPORT.md).
+Status: HOLD. In progress. Reader 84d524d centres About, awaiting review. Tablet Back and folded Sources verified at e64f40f. Older entries below refer to the builds named above each table. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
