@@ -17,3 +17,5 @@ Incomplete. Scripted walkthrough and XCTest results only. No visual sign-off. Th
 iPad Pro 13-inch M5, iOS 27.2 hosted. [Walkthrough](https://github.com/pundirp/artificialminds-app/actions/runs/50565293575/artifacts/17341676728) recorded ten distinct app images, typed toddler, turned to landscape and back, changed system size and returned from the background. No network page loads. The deliberately invalid command and alert probes in the self-test are expected.
 
 Manual coverage still needed: all twenty original findings with the before and after images, every essay and experiment, each Settings row, sharing without sending, smallest and largest text, both appearances and rotations in every screen. Do not treat a screenshot count as a pass.
+
+[Phone walkthrough](https://github.com/pundirp/artificialminds-app/actions/runs/50565095272/artifacts/17342256092) on iOS 27.2 recorded 11 shots, 10 distinct. The app returned from Contents, accepted the word toddler using the software keyboard and turned to landscape. The post-Contents shot was not distinct from the earlier screen, as expected on dismissal. No network page loads.
