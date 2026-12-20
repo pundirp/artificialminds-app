@@ -1,5 +1,7 @@
 # Site patches for Claude
 
+**Illustrations** · [Review the 318 changes and before/after pictures](illustrations/SITE-CHANGES.md). The 31 independent patches are in [illustrations/patches](illustrations/patches). The seven layout patches below pass an application check after the artwork changes. The two sets can be reviewed separately.
+
 Review only. Site base [pundirp/artificialminds at b48584598d79593a4a684ac5905bf4ccfe0bc133](https://github.com/pundirp/artificialminds/commit/b48584598d79593a4a684ac5905bf4ccfe0bc133). Each diff applies independently at the site root. Check with `git apply --check path/to/file.patch`. Nothing has been published.
 
 **Scope is inferred.** The build 9 owner findings cover 20 app items without identifying seven site faults. These seven candidates come from the reader sweeps in NOTES.md and the matching app code. Items 5 to 7 concern embedded pages. Retain the app workarounds until the bundled pages and older copies are tested. The separate round 24 navigation preview is outside this set.
