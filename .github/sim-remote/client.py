@@ -160,14 +160,14 @@ def main():
             prev=cur
         wait(key+' final view',1)
     def use(label,pattern,drag=0):
-        for n in range(4):
+        for n in range(7):
             pos=find(dump(),pattern)
             if pos and .10<pos[1]<.93:
                 x,y=pos[:2]
                 if drag:
                     return act(label,'swipe',x1=x,x2=x,y1=y,y2=max(.16,min(.84,y+drag)),duration=.6,hold=.25)
                 return act(label,'tap',x=x,y=y)
-            swipe('Seek '+label)
+            act('Align '+label,'swipe',x1=.53,x2=.53,y1=.72,y2=.44,duration=.62,hold=.25)
         shot(label+' missing')
         return False
     def common():
@@ -186,7 +186,7 @@ def main():
                 wait('Mirror result',2)
         page('human-or-machine')
         if tablet:act('Choose Human','tap',x=.12,y=.555)
-        else:use('Choose Human',r"Button 'Human")
+        else:use('Choose Human',r"(?i)button .*human\b")
         tap('Reveal responses',r"Button 'Reveal")
         wait('Read results',2)
         page('grammar-trap')
@@ -241,23 +241,19 @@ def main():
         common()
         return_offline()
         essays()
-    if inner():
-        unfolded()
-    else:
-        extremes()
-        common()
-        return_offline()
-        reset()
-        wait('Home before opening Duo',3)
-        for attempt in range(60):
-            if inner():break
-            time.sleep(5)
-        if inner():
-            unfolded()
-        else:
-            wait('Folded reader',2)
-            essays()
-            if inner():unfolded()
+    page('human-or-machine')
+    use('Select Human',r"(?i)button .*human\b")
+    tap('Reveal responses',r"Button 'Reveal")
+    wait('Choice result',2)
+    page('grammar-trap')
+    use('Lift subject',r'Lift the subject')
+    wait('Grammar result',2)
+    act('Open test Duo','launch',args='-uiTesting -uiTestingOffline -introDismissed YES -openTestDuo')
+    wait('Check window',3)
+    dims=cmd(dict(verb='state'))['frame']
+    wait('Measured window %d x %d'%tuple(dims),1)
+    if not inner():return 1
+    unfolded()
     reset()
     wait('Offline finish',2)
     return 0
