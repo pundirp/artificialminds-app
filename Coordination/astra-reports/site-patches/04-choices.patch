@@ -1,0 +1,15 @@
+Site base: pundirp/artificialminds b48584598d79593a4a684ac5905bf4ccfe0bc133
+
+diff --git a/can-artificial-minds-feel/c03-two-reports.html b/can-artificial-minds-feel/c03-two-reports.html
+index 19e793fbfb37116ea4e9b9188f7245345e38896e..221e46fa5bef3c8667df7e418b683adb50fae43e 100644
+--- a/can-artificial-minds-feel/c03-two-reports.html
++++ b/can-artificial-minds-feel/c03-two-reports.html
+@@ -190,7 +190,7 @@
+   .said em{font-style:italic}
+ 
+   /* ---- the two choice buttons ---- */
+-  .choices{display:flex;gap:.35rem;margin-top:auto}
++  .choices{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+   .choice{
+     font-family:var(--caps);
+     font-size:.58rem;
