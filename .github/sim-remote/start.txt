@@ -1,6 +1,6 @@
 device: iPad Pro 13-inch (M5)
 minutes: 22
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: 84d524d8ea401e7a08018f70ec436cb4a6da7df2
+ref: 73d7ca1ec81a6ffbd273ec853e48e04b968a7a81
 selftest: true
-run: tablet-controls
+run: tablet-folding-recheck
