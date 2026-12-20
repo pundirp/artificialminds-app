@@ -20,3 +20,34 @@ Passed locally on the Mac with the simulator service inaccessible: check-privacy
 Reference: design-v2/README.md and the owner's Artificial-Minds-Reader.html. The review branch uses the approved labels in that walkthrough. No new article prose. The short existing gallery description stands in for the missing introduction. About still uses the bundled copy. Keep both open. Further reading pairs are editorial proposals selected from the existing titles. All external share actions except Copy link are disabled in offline tests.
 
 Hosted 50564758232 Linux passed, both iPhone 17 Pro and iPad Pro 13-inch M5 builds stopped at ReaderView.swift:320 on iOS 27.2 with a Swift compiler diagnostic failure. No runtime result. Split the view and moved the bar outside the tablet column on astra/reader 9760024. Retest 50565016033 on astra/reader-checks a0e0ed0.
+
+Run 50565016033 core passed again and both hosted simulators built. The same compiler failure affected the old walk 50564838254, replaced by 50565095272 (astra/walk 0487ea8) and iPad 50565293575 (astra/walk-tablet fd76d51). UI source type-check passed locally. Updated legacy Settings routes in f0be094. Latest reader 5d4e072, navigation checks 50565498190 (astra/navigation-checks eb35f4f), comparison 50565562899 (astra/before 37b15e8). The first reader run logged 438 XCTest cases.
+
+## Findings and verification matrix
+
+The original baseline is dd24f65, run 50339846122 on the owner's Mac with iOS 27.3. Its coverage is limited to the first four. For the second group, use astra/before with the unchanged main app and only the new tests. The hosted candidates are iPhone 17 Pro and iPad Pro 13-inch M5, iOS 27.2 where confirmed by logs. Unless a result below explicitly says passed, these are changes awaiting proof.
+
+| No. | Cause and candidate | Evidence required |
+| --- | --- | --- |
+| 1 | Tiny reversals and taps toggled chrome. 4841c75 stops toggling. 9760024 pins the header outside the column. | testBackStaysFixedThroughReversals, inspect margins and rotation |
+| 2 | About is an older bundled page. No content refresh in scope. | Compare with the next approved site bundle |
+| 3 | Only native sharing existed. 56a3ee2 adds Copy link and five destinations. | Verify disclosure, copy and native popover. No external sends during tests |
+| 4 | 2.0 stored vs 1.35 displayed. 4841c75 clamps, 5d4e072 shows named choices with preview. | testSizeLimitAfterOldOvershoot, testLargerKeepsBars |
+| 5 | Storage mixed with Settings links. 5d4e072 groups and labels Safari. | Menu, Settings, About, Back |
+| 6 | Only scroll saves counted. 4841c75 tracks opened addresses separately. | PlaceTests and testHomeBeforeFirstScroll. Retain 97% rule now. Propose keeping the last title with a restart action after completion |
+| 7 | Old label. 28d2abf uses Companion article. | testHomeCompanionArticle |
+| 8 | Sheet expanded first. 4841c75 prioritizes scrolling. 5d4e072 marks current section. | testContentsFirstDrag, testContentsJumpFarDown |
+| 9 | Oversized Read pill. 56a3ee2 makes title and drawing open the essay. | Check expanded projects 2 and 6 separately |
+| 10 | Blank search. 56a3ee2 lists pieces and chapters before excerpts. | testEmptySearchMapAndGalleryIntroduction |
+| 11 | Grid showed credits. 28d2abf keeps them in detail. | testGalleryShowsNoModelNames and pictures |
+| 12 | Variable controls displaced title. 28d2abf reserves control positions. | testViewerTitleCentredAndButtonsFixed |
+| 13 | Full gallery introduction absent from bundle. 5d4e072 uses a disclosure with the existing description. Partial. | Obtain approved text and assets at next bundle refresh |
+| 14 | KeyCatcher reclaimed WebKit input. 28d2abf checks editable focus. 9c2fef0 extends coverage. | testMirrorSearchOneLineTakesTyping and testViewerHardwareKeysWithoutEditing |
+| 15 | Old root masthead too large. 56a3ee2 uses 20 pt type and icons, 44 pt targets. | Verify narrow window, accessibility and iPad |
+| 16 | Canon used a floating modal. 56a3ee2 styles it full-screen with compact art and handles Back using its existing dismissal. Partial, still web-backed. | testCanonCardKeepsBack |
+| 17 | Contents eligibility differed by page. 56a3ee2 requires essay with at least three chapters. | All eleven bundled essays, exclude utilities and experiments |
+| 18 | Always open appendices. 56a3ee2 folds recognized sections and reveals targets. | Check citation, search, chapter jump and old saved places across page structures |
+| 19 | Missing related links. 56a3ee2 adds pairs keyed by canonical path. | testMenuChaptersAndRelatedReading. Check selections against site source before release |
+| 20 | Latest used aspect fill. 4841c75 fits whole image. | testLatestArtworkForVisualComparison on both orientations |
+
+No owner changes to the site, release or upload workflows. No PR. No changes requested to email settings. GitHub's connected account records the commits with an [Astra] subject. Only the reader branch is the combined candidate. Do not merge test workflows, the report, or baseline branches into the app.
