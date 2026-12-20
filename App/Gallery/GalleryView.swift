@@ -36,13 +36,14 @@ struct GalleryView: View {
         // Width from a GeometryReader, not from state (see HomeView: that feedback hung the iPhone).
         GeometryReader { g in
             let side = CGFloat(Layout.side)
-            let inner = max(100, g.size.width.rounded() - side * 2)
+            let inner = g.size.width.rounded() - side * 2
             let rows = GalleryGrid.rows(pictures, width: Double(inner), gap: 10)
             // The row that holds a picture: the viewer's last picture is where the gallery comes back to (C-21).
             let rowOf: (String?) -> String? = { id in
                 guard let id, let k = rows.firstIndex(where: { $0.pictureIDs.contains(id) }) else { return nil }
                 return rowID(rows[k])
             }
+            if inner > 0 {
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -88,6 +89,9 @@ struct GalleryView: View {
                             .id(rowID(row))
                         }
                     }
+                    // A provisional phone-width row can survive the first iPad layout.
+                    // Rebuild the lazy row cache when the available pixel-rounded width changes.
+                    .id(inner)
                     .scrollTargetLayout()
                     .padding(.top, 12)
                     .padding(.bottom, 28)
@@ -123,6 +127,7 @@ struct GalleryView: View {
             }
             .onChange(of: model.backToTop) { _, r in
                 if r.tab == .gallery { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+            }
             }
             }
         }
