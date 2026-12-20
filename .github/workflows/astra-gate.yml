@@ -15,9 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"scan-ipad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testClippingAtRest"}
-          - {"tag":"scan-duo","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testClippingAtRest"}
-          - {"tag":"release","mini":false,"icon":false,"kind":"release","amdevice":"mac"}
+          - {"tag":"duo-window","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing"}
     defaults:
       run:
         shell: bash
@@ -150,28 +148,8 @@ jobs:
           assert s.count(a)==1
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
           PY
-          cat >> Contract/reader.js <<'JS'
-          ;document.addEventListener('DOMContentLoaded',function(){
-            const img=document.querySelector('.clip-pic img');
-            if(!img)return;
-            setTimeout(function(){
-              img.scrollIntoView({block:'center',behavior:'instant'});
-            },4500);
-          });
-          JS
-          cat >> UITests/Build9FixTests.swift <<'SWIFT'
-
-          extension Build9FixTests {
-              func testClippingAtRest() {
-                  app.launchArguments += ["-uiTestingFreshFolder","-uiTestingOffline","-uiTestingLateAddress","amsite://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"]
-                  launch()
-                  sleep(10)
-                  shot("archive-default")
-                  sleep(3)
-                  shot("archive-settled")
-              }
-          }
-          SWIFT
+          sed -i '' '/private func viewerKeys/,/shot("14-keys-return")/s/app.typeKey(/app.windows.firstMatch.typeKey(/g' UITests/Build9FixTests.swift
+          sed -i '' '/private func viewerKeys/,/shot("14-keys-return")/s/if keys.exists { try requireEscapeDelivery(keys.label) }/XCTFail("Escape never closed the viewer")/g' UITests/Build9FixTests.swift
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
