@@ -1,4 +1,4 @@
-Status: In progress. Hold for verification.
+Status: HOLD for physical keyboard and visual QA. Combined candidate astra/reader 4116ea0. No merge or release.
 
 # Build 9 handoff
 
@@ -68,3 +68,5 @@ Reader b2b2298 includes Continue outside the missing heading column and in the s
 50567677005 finished. See by-hand-findings.md. Canon passed both. Continue passed only on phone. Gesture check was unreliable and Escape delivery unconfirmed. Latest candidate 4116ea0 expands the tappable region of Continue and uses a single large sheet for Contents to eliminate expansion competition. Test the list's own swipe and require the sheet stays visible. Rotate after loading for tablet. 50569601009 (astra/recheck 1553b55) runs these and separates typing and arrow tests from Escape probes. Following the pre-existing B-07 limitation, an undelivered simulator Escape with no logged Escape event is an explicit skip and remains outstanding. A received event that fails still fails. Physical devices keep strict checks.
 
 50569601009 iPad Pro 13-inch M5 iOS 27.2, latest reader: 4 passed, 2 skipped, 0 failures. First swipe moved the chapter from y 222.5 to 76.5 while the heading stayed at 107.5. Continue reopened, Mirror Search typed and filed, arrows changed and restored the picture. Escape probes skipped because the simulator recorded no Escape. Phone baseline job 156025620578 on 50565562899 was cancelled without a usable result. Checked that the reader and recheck git trees differ only under .github. The hosted job separately forces offline mode in the disposable build directory.
+
+50569601009 iPhone 17 Pro iOS 27.2, 4 passed and 2 skipped with no failures. Contents chapter y 181.33 to -93.33, heading y 89.5 unchanged. Continue opened the right title, Mirror Search and viewer arrows passed. Same two Escape skips. Exact latest state on astra/reader also passed local privacy, 195-word sync, 11-essay recency and JavaScriptCore checks. Full suite and visual acceptance pending.
