@@ -1,4 +1,47 @@
-**HOLD · 20 December 2026**  
+# Artificial Minds candidate · 20 December
+
+**HOLD** for [9c5d360](https://github.com/pundirp/artificialminds-app/commit/9c5d3601bd831eb6a0e361975e9db0f801bc1497) on `astra/candidate`. This adds an iPad test only to app revision 09ae5bd. No release, submission or main change. Keep diagnostic branches separate.
+
+## What is in the candidate
+
+- 8d05bc2 merges feature/follow-the-site into the reader. The debug switches in TestSwitch.swift keep the late-address path and the site fixture port and watched file. All three are inert in Release. ReaderView, AppModel and PictureViewer include both lines of development.
+- 540253f bundles site b485845. About, Privacy and Where the Light Begins changed. Still Point was added and its introduction appears above Today. The 198 index words and required-reason privacy manifests passed. The bundle word check excludes gallery metadata in stillpoint/data.js.
+- 5020f15 qualifies AMCore.Picture in DeepHomeListsTests, DeepIndexDataTests, DeepListsPlaceTests, DeepOfflinePolicyTests, EdgeCaseTests and WidgetFitTests for the Mac SDK.
+- d4d3552 isolates the local test site by UUID across launches. FollowTheSiteUITests.testTheAppFollowsTheSite opens Menu before Settings.
+- 09ae5bd moves experiment Share clear of the Duo side rail and adds arrow shortcuts in the viewer. Build9FixTests.testViewerTitleCentredAndButtonsFixed measures against the picture centre on the folded Duo.
+- 9c5d360 updates ShellTests.testA01CardAfterCardAfterAScroll on iPad. The open title became a button. Check the Read control's title and hit target. The old static-text check failed twice.
+- [Seven site patches, proofs and application instructions](site-patches/SITE-CHANGES.md). The target pages are unchanged through site 3a3cee6. Patches remain separate.
+
+## Mac results so far
+
+Counts are passed, failed, skipped. Each line describes its own revision. Targeted checks do not replace a complete run.
+
+Run | Device | Evidence
+---|---|---
+[50639390089](https://github.com/pundirp/artificialminds-app/actions/runs/50639390089) | SE | A 48, 0, 4 including one retry on Canon Back. B 514, 2, 38. Site following and rapid taps failed.
+[50648404348](https://github.com/pundirp/artificialminds-app/actions/runs/50648404348) | SE | Both failing cases passed after isolating the site and fixing the Settings path.
+[50639820888](https://github.com/pundirp/artificialminds-app/actions/runs/50639820888) | Mac and unsigned Release | 457 AMCore tests, no errors or failures. Release built, no test switch in binary.
+50639390089 | Duo | A 49, 0, 3. B 55, 6, 36.
+[50657863286](https://github.com/pundirp/artificialminds-app/actions/runs/50657863286) | Duo | 5, 2, 1. Alignment, both experiment shares, Mirror typing, site updates and rapid taps passed. The three viewer frames all show Refrigerator Blue, picture 21. testEscapeAfterArrows and testViewerHardwareKeysWithoutEditing failed twice. Escape after filing skipped.
+50639390089 | iPad | A 46, 0, 9. B running. Settings and open card failures awaiting retest.
+
+## Open work
+
+Reconcile iPad, mini, SE and Release reruns. Investigate Duo keyboard delivery and verify the inner display independently. Complete the visual walk on the candidate. [Earlier ten priority pictures](WALK-REPORT.md#ten-pictures-to-review-first) are from the previous reader.
+
+## Five minutes on a phone
+
+1. Open Home offline. Switch cards twice and tap the red title. Look for the whole illustration.
+2. Scroll into the essay, turn sideways, then turn back. Find the same paragraph. Return and reopen.
+3. In Mirror Search, type a line and file it. Open Share, check the correct title and dismiss without sending.
+4. Read the Still Point introduction above Today. Open a picture, use both arrows and close. If a keyboard is attached, repeat with arrows and Escape.
+5. Switch to the largest text size. Check Folding and the Menu, Settings, About path. Restore the original size.
+
+## Earlier reader evidence
+
+
+
+<!-- history -->**HOLD · 20 December 2026**  
 Review [astra/reader at 28d1c59](https://github.com/pundirp/artificialminds-app/commit/28d1c59bf3069f3e27fd8b834ee024ac0f726ff9). This includes Claud’s four original fixes. Do not cherry-pick them twice. Keep `astra/visual-walk`, `astra/reports` and `astra/shots` out of the app. Main and release workflows were untouched.
 
 [Visual walkthrough and twenty findings](WALK-REPORT.md) · [Problems with photographs](by-hand-findings.md)
