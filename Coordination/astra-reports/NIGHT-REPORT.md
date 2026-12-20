@@ -11,3 +11,10 @@ Run 50340154276 stopped because argparse interpreted the dash-prefixed launch ar
 astra/first-four 9c2fef0 inherits Claud's 28d2abf and adds keyboard regression coverage. astra/checks run 50563773267 core passed on Linux. Phone and tablet queued. astra/sim-remote 50563888469 had an incorrect staging path on inspection, superseded by 50564156366 with the corrected staging path. Both queued. No manual pass.
 
 astra/faults-2 4841c75 builds on first-four. Latest fits the illustration, Settings bounds the stored value, Contents prefers scrolling, Continue Reading tracks the last opened page and the bar stays fixed. Review as an incremental diff. Tests pending.
+
+## Reader review
+astra/reader 56a3ee2 includes faults-2 and first-four. Test-only astra/reader-checks 4bc00a5, run 50564758232 on hosted Xcode. astra/walk 535165d runs the corrected tool on hosted Xcode, run 50564838254. The self-hosted queue exceeded ten minutes. No results inferred from queued or in-progress jobs.
+
+Passed locally on the Mac with the simulator service inaccessible: check-privacy, sync-index-words --check-bundle (195 entries, Still Point excluded by the tool), JavaScriptCore syntax, a legacy PlaceBook round trip and open/save/restore checks on all eleven essays, and Build9FixTests type checking. Temp copies with the classic SwiftUI state wrapper and an Observable conformance type-checked. Macro expansion is blocked locally. This does not establish that the app builds.
+
+Reference: design-v2/README.md and the owner's Artificial-Minds-Reader.html. The review branch uses the approved labels in that walkthrough. No new article prose. The short existing gallery description stands in for the missing introduction. About still uses the bundled copy. Keep both open. Further reading pairs are editorial proposals selected from the existing titles. All external share actions except Copy link are disabled in offline tests.
