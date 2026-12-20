@@ -1,6 +1,6 @@
 device: iPhone Duo
 minutes: 134
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: 378f7c87962e131caa25f3a3bcb4d2f2c6a042fa
+ref: 2732102ad956d3821780a3017d66e934bb7b849a
 selftest: true
-run: duo-open-verified
+run: duo-inner-reader
