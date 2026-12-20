@@ -109,13 +109,14 @@ struct OpenCardPanel: View {
                     .frame(maxWidth: .infinity)
                     .onTapGesture { open() }
             }
-            Text(openTitle(art))
+            Button { open() } label: { Text(openTitle(art)) }
+                .buttonStyle(.plain).multilineTextAlignment(.leading)
+                .accessibilityIdentifier(card.opensGallery ? Words.openGallery : Words.read)
                 .font(Theme.serif(titleSize, relativeTo: .title2))
                 .lineSpacing(titleSize * 0.12)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(Theme.red)
                 .padding(.top, titleSize * 0.875)
                 .padding(.bottom, titleSize * 0.375)
-                .onTapGesture { open() }
                 .accessibilityAddTraits([.isHeader, .isLink])
             if let line = card.piece.card?.line ?? card.piece.description {
                 Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
@@ -123,9 +124,6 @@ struct OpenCardPanel: View {
             if let when = art?.when ?? monthLine(card.piece.date) {
                 Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).padding(.top, 10)
             }
-            Button(card.opensGallery ? Words.openGallery : Words.read) { open() }
-                .buttonStyle(PillButtonStyle())
-                .padding(.top, 18)
             ForEach(card.also) { other in
                 Button {
                     model.go(.reader(pieceID: other.id, fragment: nil))
@@ -211,22 +209,14 @@ struct BandRow: View {
         .frame(height: rowHeight, alignment: .top)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(card.number). \(card.piece.title)"))
+        .accessibilityLabel(Text("\(card.piece.title)"))
         .accessibilityAddTraits(isOpen ? [.isButton, .isSelected] : .isButton)   // the open band is not shown by red alone (S-18)
         .accessibilityIdentifier("band-\(card.number)")
     }
 
     private func words(_ art: HomeArt.Card?) -> some View {
         HStack(alignment: .top, spacing: 0) {
-            Text(card.number)
-                .font(Theme.serif(26, relativeTo: .title3))
-                .foregroundStyle(isOpen ? Theme.red : Theme.ink)
-                .fixedSize()
-                .frame(minWidth: 34, alignment: .leading)
-                .padding(.leading, 12)
-                .padding(.trailing, 8)
-                .padding(.top, 8)
-            Text(closedTitle(card, art))
+            Text(closedTitle(card, art)).padding(.leading, 12)
                 .font(Theme.serif(titleSize).leading(.tight))
                 .foregroundStyle(isOpen ? Theme.red : Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -245,12 +235,6 @@ struct BandRow: View {
     private func wordsFloorProbe(_ art: HomeArt.Card?) -> some View {
         let longest = closedTitle(card, art).split(whereSeparator: { $0 == " " || $0 == "\n" }).map(String.init)
         return HStack(alignment: .top, spacing: 0) {
-            Text(card.number)
-                .font(Theme.serif(26, relativeTo: .title3))
-                .fixedSize()
-                .frame(minWidth: 34, alignment: .leading)
-                .padding(.leading, 12)
-                .padding(.trailing, 8)
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(longest.enumerated()), id: \.offset) { _, w in
                     Text(w).font(Theme.serif(titleSize).leading(.tight)).fixedSize()
@@ -262,7 +246,7 @@ struct BandRow: View {
         .fixedSize()
         .hidden()
         .accessibilityHidden(true)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { wordsFloor = $0 + 1 }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { wordsFloor = $0 + 13 }
     }
 
     private func slice(_ art: HomeArt.Card?, rowHeight: CGFloat, width sliceWidth: CGFloat) -> some View {
@@ -645,9 +629,6 @@ struct HomeColumns: View {
             ForEach(cards) { card in
                 let isOpen = open == card.id
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(card.number).font(Theme.serif(26)).foregroundStyle(isOpen ? Theme.red : Theme.ink)
-                        .lineLimit(1).minimumScaleFactor(0.5)          // "10" whole in its narrow column
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     if isOpen {
                         ScrollView { OpenCardPanel(card: card, titleSize: 28) }
                     } else if let pic = card.picture {
@@ -667,7 +648,7 @@ struct HomeColumns: View {
                     if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }
                 }
                 .accessibilityElement(children: isOpen ? .contain : .combine)
-                .accessibilityLabel(isOpen ? Text("") : Text("\(card.number). \(card.piece.title)"))
+                .accessibilityLabel(isOpen ? Text("") : Text("\(card.piece.title)"))
                 .accessibilityAddTraits(isOpen ? .isSelected : .isButton)   // App Review audit, item 11; S-18
             }
         }
@@ -737,12 +718,6 @@ struct OpenBand: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle().fill(Theme.red).frame(height: 2)
-            Text(card.number)
-                .font(Theme.serif(26, relativeTo: .title3))
-                .foregroundStyle(Theme.red)
-                .padding(.leading, 12)
-                .padding(.top, 8)
-                .accessibilityHidden(true)
             OpenCardPanel(card: card, titleSize: 26)
                 .padding(.horizontal, 16)
                 .padding(.top, 14)

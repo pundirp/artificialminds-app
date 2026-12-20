@@ -6,6 +6,7 @@ import AMCore
 enum BridgeEvent {
     case ready(headings: [(id: String, text: String, level: Int)])
     case place(ReadingPlace)
+    case book(Bool)
     case bars(up: Bool)
     case note(text: String)
     case picture(src: URL)
@@ -58,6 +59,7 @@ struct SiteWebView: UIViewRepresentable {
     var textFactor: Double = 1
     var insets: EdgeInsets = EdgeInsets()
     /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
+    var dismissBook = 0
     var jump: ReaderJump? = nil
     /// A key asked the page to scroll (B-19).
     var keyScroll = KeyScroll(page: false, down: true, token: 0)
@@ -422,6 +424,10 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.drawKick = drawKick
             context.coordinator.nudge(after: [0])
         }
+        if dismissBook != context.coordinator.bookToken {
+            context.coordinator.bookToken = dismissBook
+            context.coordinator.send(["type": "dismissBook"])
+        }
         if keyScroll.token != context.coordinator.keyToken {
             context.coordinator.keyToken = keyScroll.token
             context.coordinator.send(["type": "scroll", "page": keyScroll.page, "down": keyScroll.down])
@@ -552,6 +558,7 @@ struct SiteWebView: UIViewRepresentable {
         var parent: SiteWebView
         weak var web: WKWebView?
         var sentFactor: Double = 0
+        var bookToken = 0
         var jumpToken = 0
         var sentTop: CGFloat = -1
         var reloads = 0
@@ -699,6 +706,51 @@ struct SiteWebView: UIViewRepresentable {
         }
         #endif
 
+        private func installEnding() {
+            guard let page = parent.piece, page.kind == .essay, let index = parent.model.index else { return }
+            // The recommendations use addresses as keys so a renumbering cannot point to a different essay.
+            let essays = index.pieces.filter { $0.kind == .essay && $0.status.isShown }
+            let pairs: [String: [String]] = [
+                "/can-artificial-minds-feel/can-artificial-minds-feel.html": ["/artificial-minds-and-the-law/artificial-minds-and-the-law.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"],
+                "/artificial-minds-and-the-law/artificial-minds-and-the-law.html": ["/can-artificial-minds-feel/can-artificial-minds-feel.html", "/did-ai-write-this/a-likely-story.html"],
+                "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html": ["/artificial-mind-of-your-own/a-talking-machine-of-your-own.html", "/A-Salon-of-Witnesses/who-killed-aldous-finch.html"],
+                "/did-ai-write-this/a-likely-story.html": ["/artificial-minds-and-the-law/artificial-minds-and-the-law.html", "/lora-fine-tuning/same-camera-new-lens.html"],
+                "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html": ["/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html", "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"],
+                "/A-Salon-of-Witnesses/who-killed-aldous-finch.html": ["/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"],
+                "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html": ["/A-Salon-of-Witnesses/who-killed-aldous-finch.html", "/lora-fine-tuning/same-camera-new-lens.html"],
+                "/AI-future-canon/ai-future-canon.html": ["/can-artificial-minds-feel/can-artificial-minds-feel.html", "/did-ai-write-this/a-likely-story.html"],
+                "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html": ["/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"],
+                "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html": ["/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html", "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"],
+                "/lora-fine-tuning/same-camera-new-lens.html": ["/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"]
+            ]
+            let next = (pairs[page.url.path] ?? []).compactMap { path -> [String: String]? in
+                guard let p = essays.first(where: { $0.url.path == path }) else { return nil }
+                return ["url": p.url.path, "title": p.title, "art": p.listPicture?.url.path ?? ""]
+            }
+            send(["type": "ending", "links": next,
+                  "chapters": page.chapters.map(\.id),
+                  "sections": page.appendix.map { ["id": $0.id, "title": $0.title] }])
+        }
+
+        private func shareArticle(_ choice: String) {
+            guard let page = parent.piece, page.kind == .essay else { return }
+            let link = page.url.absoluteString
+            let endpoint: String
+            let key: String
+            switch choice {
+            case "Copy link": UIPasteboard.general.url = page.url; return
+            case "Email": endpoint = "mailto:"; key = "body"
+            case "WhatsApp": endpoint = "https://wa.me/"; key = "text"
+            case "LinkedIn": endpoint = "https://www.linkedin.com/sharing/share-offsite/"; key = "url"
+            case "X": endpoint = "https://twitter.com/intent/tweet"; key = "url"
+            case "Bluesky": endpoint = "https://bsky.app/intent/compose"; key = "text"
+            default: return
+            }
+            var components = URLComponents(string: endpoint)
+            components?.queryItems = [URLQueryItem(name: key, value: link)]
+            if let url = components?.url, !TestSwitch.offline { UIApplication.shared.open(url) }
+        }
+
         func send(_ message: [String: Any]) {
             var m = message
             m["v"] = 1
@@ -737,6 +789,10 @@ struct SiteWebView: UIViewRepresentable {
                   body["v"] as? Int == 1, let type = body["type"] as? String else { return }
             if type != "place" && type != "layout" { parent.model.trace("bridge \(type)") }
             switch type {
+            case "book":
+                parent.onEvent(.book(body["open"] as? Bool == true))
+            case "sendArticle":
+                if let choice = body["choice"] as? String { shareArticle(choice) }
             case "ready":
                 isReady = true
                 paintAsked = false
@@ -761,6 +817,7 @@ struct SiteWebView: UIViewRepresentable {
                       "reduceMotion": UIAccessibility.isReduceMotionEnabled,
                       "assistive": UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning,
                       "platform": "ios", "oldPlace": TestSwitch.old("S704")])
+                installEnding()
                 restore()
                 // The page is shown 0.8 s after "ready" when its last picture is still on its way, before WebKit's
                 // didFinish and its nudges: the essay could then stay white under the bars until a scroll (testers C-19

@@ -1,7 +1,7 @@
 import SwiftUI
 import AMCore
 
-/// Settings, as the mock draws it (round 9): Text size with its two buttons, Keep for offline with the
+/// Settings, as the mock draws it (round 9): Text size with a preview, Keep for offline with the
 /// sizes shown before anything starts (Guideline 4.2.3) and what the app keeps by itself, then About, Send a message
 /// (the app's own form) and the privacy policy (in the reader).
 struct SettingsView: View {
@@ -15,26 +15,28 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack {
-                        Text(Words.textSize).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                        Spacer()
-                        HStack(spacing: 0) {
-                            Button { model.adjustText(larger: false, scale: Double(bodySize / 17)) } label: {
-                                Text("A").font(.system(size: 14)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    let scale = Double(bodySize / 17)
+                    let limit = model.textLimit(scale: scale)
+                    let choices = [1.0, 1.1, 1.2, 1.35].filter { $0 < limit - 0.005 } + [limit]
+                    let effective = min(model.textStep, limit)
+                    let selected = choices.min { abs($0 - effective) < abs($1 - effective) }
+                    SmallCapsLabel(text: Words.textSize).padding(.top, 18)
+                    Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(effective)))
+                        .padding(.vertical, 12)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 134))]) {
+                        ForEach(choices, id: \.self) { step in
+                            let percent = Int((100 * step).rounded())
+                            Button { model.chooseSize(step, scale: scale) } label: {
+                                let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
+                                Text(name + " " + String(percent) + "%").underline(selected == step)
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                    .background(selected == step ? Theme.tint : Color.clear, in: Capsule())
                             }
-                            .accessibilityLabel(Text("Smaller"))
-                            .disabled(model.textStep <= 1.0)   // Draft words.
-                            Rectangle().fill(Theme.hair).frame(width: 1, height: 18)
-                            Button { model.adjustText(larger: true, scale: Double(bodySize / 17)) } label: {
-                                Text("A").font(.system(size: 20)).frame(width: 44, height: 44).contentShape(Rectangle())
-                            }
-                            .accessibilityLabel(Text("Larger"))
-                            .disabled(model.textStep >= model.textLimit(scale: Double(bodySize / 17)))    // Draft words.
+                            .foregroundStyle(selected == step ? Theme.red : Theme.ink)
+                            .accessibilityAddTraits(selected == step ? .isSelected : [])
+                            .accessibilityIdentifier("size-" + String(percent))
                         }
-                        .foregroundStyle(Theme.ink)
-                        .background(Capsule().fill(Theme.tint))
-                    }
-                    .settingsRow()
+                    }.settingsRow()
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
                     SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)

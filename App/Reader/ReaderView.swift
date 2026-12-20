@@ -51,7 +51,9 @@ struct ReaderView: View {
     @State private var note: String?
     @State private var showContents = false
     /// Where the Share button is, for the iPad's popover (B-05).
-    @State private var shareAnchor: CGRect = .zero
+    @State private var bookOpen = false
+    @State private var dismissBook = 0
+    @State private var selectedChapter: String?
     /// iPad: Contents stands as a column at the left, open from the start, as in the mock (sitting 9).
     @State private var columnOpen = true
     @State private var outerWidth: CGFloat = 0
@@ -111,7 +113,7 @@ struct ReaderView: View {
     var pageURL: URL? { piece?.url ?? target.url }
 
     /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
-    private var hasContents: Bool { !contents.chapters.isEmpty || !contents.appendix.isEmpty }
+    private var hasContents: Bool { piece?.kind == .essay && contents.chapters.count >= 3 }
     private var columnFits: Bool {
         // At the accessibility text sizes the 240 to 320 point column broke words inside ("Conte" / "nts", "Ontolog" /
         // "y: write"): Contents opens as the sheet there, as in a narrow window (step 4, F16).
@@ -128,7 +130,7 @@ struct ReaderView: View {
         readerStack
             .safeAreaInset(edge: .leading, spacing: 0) {
                 if columnFits && columnOpen {
-                    ContentsSheet(chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                    ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
                     }) { id in
                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
@@ -192,7 +194,7 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            jump: jump, keyScroll: keyScroll, drawKick: drawKick,
+                            dismissBook: dismissBook, jump: jump, keyScroll: keyScroll, drawKick: drawKick,
                             askAgain: !secondView, changeView: !secondView, onKey: { k in
                                 switch k {
                                 case "escape":
@@ -281,44 +283,13 @@ struct ReaderView: View {
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
         .navigationBarBackButtonHidden(true)
-        .toolbar(barsShown ? .visible : .hidden, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button { back() } label: { InkIcon("am-back-short", size: 26) }
-                    .accessibilityLabel(Words.back)
-            }
-            // Sitting 8: the system's capsules stay here. The mock's reader draws Back in one soft white pill and the
-            // three tools in another over the page, which is what iOS 27's grouped glass gives; the tab screens keep
-            // bare icons, as the mock's do.
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
-                    Button {
-                        if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } } else { showContents = true }
-                    } label: { InkIcon("am-contents", size: 26) }.accessibilityLabel(Words.contents)
-                }
-                if let url = pageURL, !target.withdrawn {
-                    Button {
-                        ShareSheet.present(ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
-                                                            picture: piece?.listPicture?.url), anchor: shareAnchor)
-                    } label: {
-                        InkIcon("am-share", size: 26)
-                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
-                    }.accessibilityLabel(Words.share)
-                    Menu {
-                        Section(Words.textSize) {
-                            Button("Larger") { model.adjustText(larger: true, scale: Double(bodySize / 17), page: piece) }   // Draft words.
-                                .disabled(model.textStep >= model.textLimit(scale: Double(bodySize / 17), page: piece))
-                            Button("Smaller") { model.adjustText(larger: false, scale: Double(bodySize / 17), page: piece) }
-                                .disabled(model.textStep <= 1.0)  // Draft words.
-                        }
-                        Button(Words.copyLink) { UIPasteboard.general.url = url }
-                    } label: { InkIcon("am-menu", size: 26) }
-                    .accessibilityLabel(Text("More"))
-                }
-            }
+        .toolbar(.hidden, for: .navigationBar)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            ReadingBar(back: back, contents: hasContents ? toggleContents : nil,
+                       piece: piece, url: target.withdrawn ? nil : pageURL)
         }
         .sheet(isPresented: $showContents) {
-            ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in
+            ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix) { id in
                 showContents = false
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
@@ -659,8 +630,10 @@ struct ReaderView: View {
             retry()
         case .place(let p):
             progress = p.progress
+            selectedChapter = p.headingID
             model.places.save(p)
             model.placesChanged()
+        case .book(let open): bookOpen = open
         case .bars:
             break // The owner chose a persistent reader header.
         case .note(let t): note = t
@@ -682,7 +655,13 @@ struct ReaderView: View {
         withAnimation(.easeOut(duration: 0.2)) { barsShown = true }
     }
 
+    private func toggleContents() {
+        if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } }
+        else { showContents = true }
+    }
+
     private func back() {
+        if bookOpen { dismissBook += 1; return }
         model.saveState()
         if model.readerPath.count > 1 { model.readerPath.removeLast(); return }
         let back = model.readerReturn
@@ -729,6 +708,7 @@ struct ContentsEntry: Identifiable, Hashable {
 
 /// Contents, as the mock's sheet: the chapters in the page's order, then the appendix under its small capitals.
 struct ContentsSheet: View {
+    var current: String? = nil
     var chapters: [ContentsEntry]
     var appendix: [ContentsEntry]
     /// The iPad's column closes itself; the sheet is dismissed.
@@ -773,7 +753,8 @@ struct ContentsSheet: View {
         Button { go(c.id) } label: {
             Text(c.number.map { "\($0). \(c.title)" } ?? c.title)
                 .font(Theme.serif(17))
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(c.id == current ? Theme.red : Theme.ink)
+                .underline(c.id == current)
                 .multilineTextAlignment(.leading)
                 // The same space above and below a title that wraps as round a one-line title (blind C retest R2-C-04).
                 .padding(.vertical, 11)
@@ -782,5 +763,6 @@ struct ContentsSheet: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(c.id == current ? .isSelected : [])
     }
 }

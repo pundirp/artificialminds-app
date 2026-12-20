@@ -1,0 +1,167 @@
+import SwiftUI
+import AMCore
+
+struct ReadingBar: View {
+    @Environment(AppModel.self) private var model
+    var back: (() -> Void)? = nil
+    var contents: (() -> Void)? = nil
+    var piece: Piece? = nil
+    var url: URL? = SiteURL.root
+    @State private var menu = false
+    @State private var settings = false
+    @State private var anchor = CGRect.zero
+    @State private var afterClose: (() -> Void)?
+    @State private var searching = false
+
+    var body: some View {
+        HStack(spacing: 0) {
+            if let back { icon("am-back-short", Words.back, back) }
+            Text(Words.appName).font(Theme.serif(20, relativeTo: .headline))
+                .lineLimit(1).minimumScaleFactor(0.55)
+                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("bar-title")
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let contents { icon("am-contents", Words.contents, contents) }
+            else {
+                icon("am-search", Words.search) {
+                    if back == nil { model.showSearch = true }
+                    else { searching = true; menu = true }
+                }.keyboardShortcut("f", modifiers: .command)
+            }
+            if let url {
+                icon("am-share", Words.share) {
+                    ShareSheet.present(ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? Words.appName,
+                                                        picture: piece?.listPicture?.url), anchor: anchor)
+                }.onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 }
+            }
+            icon("am-menu", "Menu") { searching = false; menu = true }
+        }
+        .foregroundStyle(Theme.ink).buttonStyle(.plain)
+        .padding(.leading, back == nil ? 16 : 2).padding(.trailing, 4)
+        .frame(minHeight: 48).background(Theme.paper)
+        .overlay(alignment: .bottom) { Divider() }
+        .sheet(isPresented: $menu, onDismiss: {
+            let next = afterClose
+            afterClose = nil
+            next?()
+        }) {
+            ReadingMenu(current: piece?.id, searching: searching, settings: {
+                afterClose = { if back == nil { model.showSettings = true } else { settings = true } }
+                menu = false
+            }, select: { destination in
+                afterClose = { model.open(destination) }
+                menu = false
+            })
+        }
+        .sheet(isPresented: $settings) { SettingsView() }
+    }
+
+    private func icon(_ name: String, _ label: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            InkIcon(name, size: 20).frame(width: 44, height: 44).contentShape(Rectangle())
+        }.accessibilityLabel(Text(label))
+    }
+}
+
+private struct ReadingMenu: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var size
+    var current: String?
+    var searching: Bool
+    var settings: () -> Void
+    var select: (URL) -> Void
+    @State private var query = ""
+    @State private var map = false
+    @FocusState private var focus: Bool
+
+    var body: some View {
+        let pages = (model.index?.pieces ?? []).filter { $0.status.isShown && ($0.kind == .essay || $0.kind == .gallery) }
+        VStack(spacing: 0) {
+            HStack {
+                InkIcon("am-search", size: 20)
+                TextField(Words.search, text: $query).focused($focus).submitLabel(.search)
+                Button { dismiss() } label: {
+                    InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44)
+                }.accessibilityLabel(Words.close)
+            }.padding(.top, 12)
+            HStack {
+                Button("Full site map") { map.toggle() }.accessibilityAddTraits(map ? .isSelected : [])
+                Spacer()
+                Button(Words.settings, action: settings)
+            }.frame(minHeight: 44)
+            Divider()
+            ScrollView {
+                if map || !query.isEmpty {
+                    ArticleMap(query: query, select: select)
+                } else {
+                    LazyVGrid(columns: size.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 134), spacing: 12)], spacing: 12) {
+                        ForEach(Array(pages.enumerated()), id: \.element.id) { index, page in
+                            tile(page, index + 1)
+                        }
+                    }.padding(.vertical, 14)
+                }
+                Button("About Artificial Minds") { select(SiteURL.root.appendingPathComponent("about/about.html")) }
+                    .frame(minHeight: 44)
+            }.scrollDismissesKeyboard(.interactively)
+        }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
+            .font(Theme.serif(17)).buttonStyle(.plain)
+            .onAppear { focus = searching }
+    }
+
+    private func tile(_ page: Piece, _ number: Int) -> some View {
+        let active = current == page.id
+        return Button { select(page.url) } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                if let picture = page.listPicture {
+                    StoredImage(url: picture.url, contentMode: .fit, alt: "")
+                        .frame(maxWidth: .infinity).frame(height: 92).background(Theme.red.opacity(0.045))
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                }
+                HStack(alignment: .firstTextBaseline, spacing: 7) {
+                    Text(String(number)).font(Theme.serif(25)).underline(active)
+                        .foregroundStyle(active ? Theme.red : Theme.ink)
+                    Text(page.title).fixedSize(horizontal: false, vertical: true)
+                }
+            }.padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.hair))
+                .contentShape(Rectangle())
+        }.accessibilityAddTraits(active ? .isSelected : [])
+    }
+}
+
+struct ArticleMap: View {
+    @Environment(AppModel.self) private var model
+    var query: String
+    var select: (URL) -> Void
+    @State private var expanded = Set<String>()
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach((model.index?.pieces ?? []).filter { $0.status.isShown }) { page in
+                let matches = page.chapters.filter { $0.title.localizedCaseInsensitiveContains(query) }
+                let all = query.isEmpty || page.title.localizedCaseInsensitiveContains(query)
+                if all || !matches.isEmpty {
+                    HStack {
+                        Button(page.title) { select(page.url) }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        if !page.chapters.isEmpty && query.isEmpty {
+                            Button {
+                                if !expanded.insert(page.id).inserted { expanded.remove(page.id) }
+                            } label: {
+                                Image(systemName: expanded.contains(page.id) ? "chevron.up" : "chevron.down").frame(width: 44, height: 44)
+                            }.accessibilityLabel(Words.contents)
+                        }
+                    }
+                    if expanded.contains(page.id) || !query.isEmpty {
+                        ForEach(all ? page.chapters : matches, id: \.id) { chapter in
+                            Button(chapter.title) {
+                                var parts = URLComponents(url: page.url, resolvingAgainstBaseURL: false)
+                                parts?.fragment = chapter.id
+                                if let url = parts?.url { select(url) }
+                            }.frame(minHeight: 44).padding(.leading, 18).foregroundStyle(Theme.inkSoft)
+                        }
+                    }
+                    Divider()
+                }
+            }
+        }.font(Theme.serif(17)).buttonStyle(.plain).multilineTextAlignment(.leading)
+    }
+}

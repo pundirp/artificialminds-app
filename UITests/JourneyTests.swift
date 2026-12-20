@@ -232,6 +232,7 @@ final class JourneyTests: XCTestCase {
 
     func testSettingsAndMessage() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         sleep(2)
         shot("07-settings")
@@ -446,13 +447,11 @@ final class JourneyTests: XCTestCase {
         let back = app.buttons["Back"].firstMatch
         note("27-canon-card", "card tapped: \(tapped); Back shown: \(back.exists && back.isHittable)")
         XCTAssertTrue(back.exists, "Back while a Canon card is open")
+        XCTAssertTrue(tapped)
         if back.exists { back.tap(); sleep(2); shot("27-canon-after-back") }
+        XCTAssertTrue(back.isHittable && (card.isHittable || link.isHittable), "Back restores the same book on its shelf")
     }
 
-    /// Tester A13: More > Larger keeps the bars, so Larger can be pressed again at once.
-    /// The text size is kept between launches, so the test starts from the standard step. At the largest sizes (AX5 in
-    /// the ui-matrix hunt) the reader's text is already at its ceiling and Larger is off; a press on it leaves the menu
-    /// open. That is not a failure: the menu is closed and the bars must still be there.
     func testLargerKeepsBars() {
         launch(["-textStep", "1"])
         guard openLawEssay() else { return XCTFail("no law essay") }
@@ -460,30 +459,20 @@ final class JourneyTests: XCTestCase {
         app.webViews.firstMatch.swipeUp(velocity: .slow)
         app.webViews.firstMatch.swipeDown(velocity: .slow)
         sleep(1)
-        var presses = 0
-        var atCeiling = false
-        for _ in 0..<2 {
-            let more = app.buttons["More"].firstMatch
-            guard more.waitForExistence(timeout: 3) else { break }
-            more.tap()
-            let larger = app.buttons["Larger"].firstMatch
-            guard larger.waitForExistence(timeout: 3) else { break }
-            if !larger.isEnabled {
-                atCeiling = true
-                // Close the menu with a tap beside it (it opens from the bar's right end).
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.6)).tap()
-                sleep(1)
-                break
+        for size in ["size-110", "size-120"] {
+            app.buttons["Menu"].firstMatch.tap()
+            app.buttons["Settings"].firstMatch.tap()
+            let choice = app.buttons[size].firstMatch
+            if choice.waitForExistence(timeout: 3) {
+                choice.tap()
+                XCTAssertTrue(choice.isSelected)
+            } else {
+                XCTAssertTrue(app.buttons["size-100"].firstMatch.isSelected && app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'size-'")).count == 1, "Only the ceiling may remove the other choices")
             }
-            larger.tap(); presses += 1
-            sleep(1)
+            app.buttons["Done"].firstMatch.tap()
+            XCTAssertTrue(app.buttons["Back"].firstMatch.isHittable)
         }
         shot("28-larger-twice")
-        let more = app.buttons["More"].firstMatch
-        let barsKept = more.waitForExistence(timeout: 3) && more.isHittable
-        note("28-larger", "Larger pressed \(presses) times; at the text ceiling: \(atCeiling); More still shown: \(barsKept)")
-        XCTAssertTrue(barsKept, "the bars stay after Larger")
-        if !atCeiling { XCTAssertEqual(presses, 2, "Larger twice without a scroll") }
     }
 
     /// Tester C-22: the place is saved as the reader reads, so a quit from the reader keeps it.

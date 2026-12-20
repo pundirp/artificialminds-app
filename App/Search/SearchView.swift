@@ -49,6 +49,12 @@ struct SearchView: View {
                     // in small capitals once over a run of lines, the matched words in bold. Grouping and order are
                     // the website's (AMCore SearchEngine), the rows are SearchLayout's.
                     LazyVStack(alignment: .leading, spacing: 0) {
+                        ArticleMap(query: model.searchQuery) { url in
+                            fieldFocused = false
+                            putKeyboardAway()
+                            model.readerReturn = .search
+                            model.open(url)
+                        }
                         ForEach(Array(results.groups.enumerated()), id: \.offset) { i, g in
                             group(g, first: i == 0)
                         }

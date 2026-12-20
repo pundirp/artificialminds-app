@@ -143,11 +143,8 @@ final class AppModel {
         max(1, min(1.35, (page?.textCeiling ?? 1.35) / max(scale, 0.01)))
     }
 
-    func adjustText(larger: Bool, scale: Double, page: Piece? = nil) {
-        let limit = textLimit(scale: scale, page: page)
-        let current = min(textStep, limit)
-        let next = (current * 100 + (larger ? 5 : -5)).rounded() / 100
-        textStep = max(1, min(limit, next))
+    func chooseSize(_ step: Double, scale: Double) {
+        textStep = max(1, min(textLimit(scale: scale), step))
         UserDefaults.standard.set(textStep, forKey: "textStep")
     }
 

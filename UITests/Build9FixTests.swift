@@ -340,19 +340,21 @@ final class Build9FixTests: XCTestCase {
     func testSizeLimitAfterOldOvershoot() {
         app.launchArguments += ["-textStep", "2.0"]
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let plus = app.buttons["Larger"].firstMatch
-        XCTAssertTrue(plus.waitForExistence(timeout: 5))
-        XCTAssertFalse(plus.isEnabled)
-        app.buttons["Smaller"].firstMatch.tap()
-        XCTAssertTrue(plus.isEnabled)
+        let large = app.buttons["size-135"].firstMatch
+        XCTAssertTrue(large.waitForExistence(timeout: 5))
+        XCTAssertTrue(large.isSelected)
+        app.buttons["size-120"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["size-120"].firstMatch.isSelected)
         shot("04-one-step-down")
         app.buttons["Done"].firstMatch.tap()
         latest("Artificial Minds and the Law")
         shot("04-smaller-page")
-        app.buttons["More"].firstMatch.tap()
-        XCTAssertTrue(plus.waitForExistence(timeout: 4))
-        XCTAssertTrue(plus.isEnabled)
+        app.buttons["Menu"].firstMatch.tap()
+        app.buttons["Settings"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["size-120"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["size-120"].firstMatch.isSelected)
     }
 
     func testHomeBeforeFirstScroll() {

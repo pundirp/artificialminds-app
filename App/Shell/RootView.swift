@@ -151,45 +151,12 @@ struct TabScreen<Content: View>: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // The mock's hairline under the bar.
-                Rectangle().fill(Theme.hair).frame(height: 1).accessibilityHidden(true)
+                ReadingBar()
                 if !model.online { OfflineLine() }
                 content()
             }
             .background(Theme.paper)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { model.showSettings = true } label: { InkIcon("am-settings", size: 26) }
-                        .accessibilityLabel(Words.settings)
-                }
-                // The mock's bare icons, not glass circles (as the reader's bar since sitting 5).
-                .sharedBackgroundVisibility(.hidden)
-                ToolbarItem(placement: .principal) {
-                    if serifTitle {
-                        // The whole name in a narrow window (B-22: "Artificial Mi…" at 375 points): it shrinks a little
-                        // before it would ever be cut.
-                        Text(title).font(Theme.serif(28, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                            .lineLimit(1).minimumScaleFactor(0.6)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("bar-title")
-                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
-                    } else {
-                        SmallCapsLabel(text: title, color: Theme.ink)
-                            .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                            .lineLimit(1).minimumScaleFactor(0.6)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("bar-title")
-                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { model.showSearch = true } label: { InkIcon("am-search", size: 26) }
-                        .accessibilityLabel(Words.search)
-                        .keyboardShortcut("f", modifiers: .command)   // B-19: Command-F opens search
-                }
-                .sharedBackgroundVisibility(.hidden)
-            }
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
 }

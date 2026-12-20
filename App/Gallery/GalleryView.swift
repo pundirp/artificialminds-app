@@ -47,6 +47,13 @@ struct GalleryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Color.clear.frame(height: 0).id(BackToTop.anchor)
+                    if let gallery = model.index?.pieces.first(where: { $0.kind == .gallery && $0.status.isShown }),
+                       let intro = gallery.description ?? gallery.card?.line {
+                        DisclosureGroup("About Still Point") {
+                            Text(intro).font(Theme.serif(17)).frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.vertical, 12)
+                        }.font(Theme.serif(19)).padding(.top, 14).frame(minHeight: 44)
+                    }
                     if let today {
                         TodayBlock(picture: today, width: inner)
                             .padding(.top, 20)

@@ -232,7 +232,11 @@
   function headingAbove(el) {
     var hs = article().querySelectorAll('h1[id], h2[id], h3[id], [data-chapter][id]'), found = null;
     var top = el.getBoundingClientRect().top;
-    for (var i = 0; i < hs.length; i++) { if (hs[i].getBoundingClientRect().top <= top + 1) found = hs[i]; else break; }
+    for (var j = 0; j < anchors.length; j++) {
+      if (anchors[j].getClientRects().length && anchors[j].getBoundingClientRect().top <= top + 1) found = anchors[j];
+    }
+    if (found) return found;
+    for (var i = 0; i < hs.length; i++) { if (!hs[i].getClientRects().length) continue; if (hs[i].getBoundingClientRect().top <= top + 1) found = hs[i]; else break; }
     return found;
   }
   function inBack(el) {
@@ -275,6 +279,7 @@
     return null;
   }
   function scrollToEl(el, fraction) {
+    reveal(el);
     jumpUntil = Date.now() + 700;   /* a jump is not the reader scrolling: the bars stay (tester B-04) */
     var r = el.getBoundingClientRect();
     /* instant, even on pages that set scroll-behavior: smooth (4, 5, 8): a smooth jump outlived the 700 ms and hid
@@ -448,9 +453,91 @@
 
 
   /* ------------------------------------------------------------ from the app */
+  var anchors = [];
+  function reveal(el) {
+    for (var node = el; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+  }
+  function ending(m) {
+    if (document.getElementById('am-ending')) return;
+    var node = function (tag, text) {
+      var n = document.createElement(tag);
+      if (text) n.textContent = text;
+      return n;
+    };
+    var root = article(), used = new Set();
+    anchors = m.chapters.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    m.sections.forEach(function (entry) {
+      var el = document.getElementById(entry.id);
+      if (!el || used.has(el) || /^(s-)?appendi(x|ces)$/.test(entry.id) || el.closest('details')) return;
+      used.add(el);
+      appendixIds[el.id] = true;
+      anchors.push(el);
+      var part = el.matches('h3.appx-h') ? el.parentElement : el;
+      if (!part.matches('section, div.leaf, div.col, h3.apx')) return;
+      var fold = node('details'), summary = node('summary', entry.title);
+      fold.className = 'am-fold';
+      part.before(fold);
+      fold.append(summary, part);
+      if (part.matches('h3.apx')) {
+        while (fold.nextElementSibling && !fold.nextElementSibling.matches('h2,h3,footer,script,nav,[data-end]')) {
+          fold.append(fold.nextElementSibling);
+        }
+      }
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a) {
+        try { reveal(document.getElementById(decodeURIComponent(a.hash.slice(1)))); } catch (_) {}
+      }
+    }, true);
+    var footer = node('div');
+    footer.id = 'am-ending';
+    footer.setAttribute('data-no-zoom', '');
+    if (m.links.length) footer.append(node('h3', 'Read next'));
+    m.links.forEach(function (link) {
+      var row = node('a');
+      row.href = link.url;
+      if (link.art) {
+        var pic = node('img');
+        pic.alt = ''; pic.src = link.art;
+        row.append(pic);
+      }
+      row.append(node('span', link.title));
+      footer.append(row);
+    });
+    var share = node('details');
+    share.append(node('summary', 'Share'));
+    ['Copy link', 'Email', 'WhatsApp', 'LinkedIn', 'X', 'Bluesky'].forEach(function (choice, i) {
+      var button = node('button', choice);
+      button.type = 'button';
+      button.addEventListener('click', function (e) {
+        if (e.isTrusted) post('sendArticle', { choice: choice });
+      });
+      (i ? share : footer).append(button);
+    });
+    footer.append(share);
+    root.append(footer);
+    var book = document.querySelector('#modal .modal-book');
+    if (book) {
+      var modal = book.closest('#modal');
+      modal.classList.add('am-book');
+      var notify = function () { post('book', { open: modal.classList.contains('open') }); };
+      new MutationObserver(notify).observe(modal, { attributes: true, attributeFilter: ['class'] });
+      notify();
+    }
+  }
+
   function receive(m) {
     if (!m || m.v !== V) return;
     switch (m.type) {
+      case 'ending': ending(m); break;
+      case 'dismissBook': {
+        var close = document.querySelector('.am-book.open #modalClose');
+        if (close) close.click(); else post('book', { open: false });
+        break;
+      }
       case 'env':
         env = m; textMax = m.textMax || 2; oldPlace = !!m.oldPlace;
         if (m.insets) setInsets(m.insets);
