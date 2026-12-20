@@ -1,6 +1,6 @@
 # Artificial Minds candidate · 20 December
 
-**HOLD** for [2732102](https://github.com/pundirp/artificialminds-app/commit/2732102ad956d3821780a3017d66e934bb7b849a) on `astra/candidate`. 2732102 changes the newspaper CSS following three test-only commits. The prior unsigned Release predates this CSS change. No release, submission or main change. Keep diagnostic branches separate.
+**HOLD** for [a2b387d](https://github.com/pundirp/artificialminds-app/commit/a2b387dff1458bd76d48b7c45e1db43dbc3f98cb) on `astra/candidate`. 2732102 and a2b387d change only the newspaper CSS following three test-only commits. Fresh verification pending. No release, submission or main change. Keep diagnostic branches separate.
 
 ## What is in the candidate
 
@@ -28,11 +28,11 @@ Run | Device | Evidence
 50657863286 | SE, iPad and Release | SE 4, 0, 2. iPad 5, 0, 2. Both skip Escape after arrows and after filing. Unsigned Release succeeded, no test switch.
 50663100977 | iPad | Open title passed on 9c5d360.
 50668590020 | Three devices | Unread essay passed on all three. Open title passed on tablet and failed on both compact layouts.
-50676537343 | Three devices | SE and iPad both passed both checks on 378f7c8. Duo result pending.
+50676537343 | Three devices | SE, iPad and Duo each passed both checks on 378f7c8 with no skips.
 
 ## Reader observations
 
-I inspected contact sheets of all 1,147 captures from the following six runs, with selected frames enlarged. The walks sample the screen after each gesture. They can skip text between stops.
+I inspected contact sheets of all 1,162 captures from the following seven runs, with selected frames enlarged. The walks sample the screen after each gesture. They can skip text between stops.
 
 - 50662808870, iPad, 288 frames. All eleven essays reached Read next. Folding resumed in section one after the text-size walk, so the next run repeated the opening through the end. Four of five focused tests passed. The fifth was the completed-essay issue above.
 - 50666273348, iPad, 74 frames. About and Gallery expanded correctly. Mirror accepted text, Human revealed the answer, Grammar removed the subject, the room flickered and paused, and the chart gave both explanations. Folding reached the end.
@@ -41,6 +41,8 @@ I inspected contact sheets of all 1,147 captures from the following six runs, wi
 
 - 50676832544, Duo, 172 frames. After the cover checks the window measured 669 × 951 points, Home used two columns and the extreme text sizes produced different layouts. All eleven essays opened. The scroll commands stayed at the opening on the inner display. The five experiment pages opened but taps did not reliably register. Offline relaunch showed Home.
 - 50677134042, Duo cover, 33 frames on 2732102. Frame 9 still has a blank archive image after removing isolation and multiply. Frames 10 and 11 show the actual article in the enlarged view. The chart markers moved. The quiz still reported zero responses and the lightning subject stayed in place.
+
+- 50677214263, iPad, 15 frames on 2732102. The preview was blank but the enlarged article opened. Both light chart controls responded.
 
 ## Ten pictures to review first
 
@@ -58,7 +60,7 @@ I inspected contact sheets of all 1,147 captures from the following six runs, wi
 ## Open work
 
 - 50661140995 confirmed first responder focus on the Duo but no arrow event in the trace. 50665618343 could power the larger panel, then the test runner failed to launch. No inner-display sign-off. Check both arrows and Escape with hardware.
-- The 1958 newspaper is a valid 298,250 byte WebP embedded in the page. At both scroll stops the paper and caption were visible but the inset was blank. The iPad diagnostic 50676864105 captured the same blank rectangle at rest before and after switching off multiply. Removing multiply and isolation alone did not fix the inline preview on the Duo cover.
+- The 1958 newspaper is a valid 298,250 byte WebP embedded in the page. At both scroll stops the paper and caption were visible but the inset was blank. The iPad diagnostic 50676864105 captured the same blank rectangle at rest before and after switching off multiply. Removing multiply and isolation alone did not fix the inline preview on the Duo cover. In 50678481181 WebKit reported a loaded 2,396 px wide scan with opaque, visible styling. The scan appeared at stage one after disabling transform and will-change on #fig-clipping. a2b387d applies just this additional override.
 
 ## Five minutes on a phone
 
