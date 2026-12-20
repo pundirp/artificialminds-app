@@ -1,6 +1,7 @@
 import Foundation
 import XCTest
 @testable import AMCore
+import struct AMCore.Picture
 
 // Deep tests for the lists (Home, Latest, Experiments), the gallery grid, Spotlight and reading places.
 // Helpers (DHLRandom, dhlPiece, dhlPicture, dhlCivil) live in DeepHomeListsTests.swift.

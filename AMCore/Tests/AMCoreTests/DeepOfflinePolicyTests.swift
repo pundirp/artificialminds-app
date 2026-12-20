@@ -1,6 +1,7 @@
 import Foundation
 import XCTest
 @testable import AMCore
+import struct AMCore.Picture
 
 /// A generated index, ledger and store, for the offline rules.
 struct DSSWorld {

@@ -1,5 +1,6 @@
 import XCTest
 @testable import AMCore
+import struct AMCore.Picture
 
 /// The cases outside/NOTES.md names: every 4:5 picture fills the small and the large; a square
 /// fills small and large; a 2:1 picture fills the medium; the egret keeps its bird.
