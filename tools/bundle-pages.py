@@ -12,18 +12,19 @@ Source: a local copy of the website (default /home/claude/web2/site-new, which m
 else the live site. Usage (from the repository root): tools/bundle-pages.py [site folder]
 Writes Pages/manifest.json: {"made": ..., "pages": {"<address>": {"name": "<file>", "hash": "<sha256>"}}}
 """
-import hashlib, json, os, re, shutil, sys, urllib.parse, urllib.request
+import html as markup, hashlib, json, os, re, shutil, sys, urllib.parse, urllib.request
 
 SITE = "https://artificial-minds.org/"
 SRC = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/web2/site-new"
 OUT = "Pages"
-EXTRA = [SITE + "about/about.html", SITE + "privacy/privacy.html"]
+EXTRA = [SITE + "about/about.html", SITE + "privacy/privacy.html", SITE + "stillpoint/stillpoint.html"]
 
 def get(url):
     path = urllib.parse.unquote(urllib.parse.urlparse(url).path).lstrip("/")
     local = os.path.join(SRC, path)
     if os.path.isfile(local):
         return open(local, "rb").read()
+    if os.path.isdir(SRC): raise FileNotFoundError(path)
     req = urllib.request.Request(url.replace(" ", "%20"), headers={"User-Agent": "artificial-minds-app-bundle"})
     with urllib.request.urlopen(req, timeout=60) as r:
         print("from the live site:", url, file=sys.stderr)
@@ -89,7 +90,18 @@ for page in todo:
 # Everything the pages ask for when shown (scripts, style sheets and SVG <image> load pictures too): crawled in WebKit
 # (tools/crawl-pages.mjs). A file a page asks for that the site copy does not have stops the tool (sweep D4, N4-01).
 PW = os.environ.get("PLAYWRIGHT_INDEX", "/usr/local/lib/python3.13/dist-packages/playwright/driver/package/index.js")
-if os.path.isdir(SRC) and os.path.exists(PW):
+# On a Mac without Playwright the same local sweep can run in system WebKit.
+# AM_WEBKIT_REQUESTS is a JSON array of paths requested from the local snapshot.
+requests = os.environ.get("AM_WEBKIT_REQUESTS")
+if requests:
+    asked = json.load(open(requests))
+    required = {urllib.parse.unquote(urllib.parse.urlparse(u).path) for u in todo}
+    if not os.path.isdir(SRC) or not required.issubset(asked):
+        sys.exit("Incomplete local WebKit sweep")
+    for path in asked:
+        if not path.startswith("/") or ".." in path.split("/"):
+            sys.exit("Invalid request path")
+elif os.path.isdir(SRC) and os.path.exists(PW):
     import subprocess, tempfile, socket
     port = 8700 + os.getpid() % 200
     server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"], cwd=SRC,
@@ -104,6 +116,7 @@ if os.path.isdir(SRC) and os.path.exists(PW):
         asked = json.load(open(os.path.join(tmp, "out.json")))
     finally:
         server.terminate()
+if requests or (os.path.isdir(SRC) and os.path.exists(PW)):
     added = 0
     for path in asked:
         a = SITE + urllib.parse.quote(path.lstrip("/"), safe="/")
@@ -129,6 +142,22 @@ if os.path.isdir(SRC) and os.path.exists(PW):
     print("other sizes of picture sets:", sizes)
 else:
     sys.exit("bundle-pages: the crawl needs the site copy and Playwright (PLAYWRIGHT_INDEX)")
+
+# The existing native Gallery disclosure uses only published words from this page.
+intro = get(SITE + "stillpoint/stillpoint.html").decode("utf-8")
+def plain(fragment):
+    return " ".join(markup.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
+def element(cls):
+    return re.search(r'<p class="' + cls + r'">(.*?)</p>', intro, re.S).group(1)
+body = re.search(r'<section class="text">(.*?)</section>', intro, re.S).group(1)
+body = re.sub(r'<span class="tip"[^>]*>(?:<span>[^<]*</span>)+</span>', '', body)
+paragraphs = [plain(t) for t in re.findall(r'<p>(.*?)</p>', body, re.S)]
+if len(paragraphs) != 2 or not all(paragraphs):
+    sys.exit("Still Point introduction changed shape")
+epigraph, credit = element("epi").split('<span class="by">')
+with open("Starter/stillpoint-intro.json", "w") as out:
+    json.dump(dict(kicker=plain(element("kick")), epigraph=plain(epigraph),
+                   credit=plain(credit), paragraphs=paragraphs), out, ensure_ascii=False, indent=2)
 
 # The index's hash and size of each page are the bundled bytes'.
 n = 0

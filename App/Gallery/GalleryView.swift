@@ -7,6 +7,16 @@ import AMCore
 /// cropped; an even number of columns so the Duo's fold falls between two (mock round 8). The model's name shows on
 /// the viewer alone (build 9, item 11).
 struct GalleryView: View {
+    private struct Introduction: Decodable {
+        let kicker, epigraph, credit: String
+        let paragraphs: [String]
+        static let bundled: Introduction? = {
+            guard let url = Bundle.main.url(forResource: "stillpoint-intro", withExtension: "json", subdirectory: "Starter"),
+                  let data = try? Data(contentsOf: url) else { return nil }
+            return try? JSONDecoder().decode(Introduction.self, from: data)
+        }()
+    }
+
     @Environment(AppModel.self) private var model
     @State private var restored = false
     @State private var openedPicture: String?
@@ -50,11 +60,24 @@ struct GalleryView: View {
                     Color.clear.frame(height: 0).id(BackToTop.anchor)
                     Text(Words.galleryName).font(Theme.serif(28, relativeTo: .title)).padding(.top, 16).accessibilityAddTraits(.isHeader)
                     if let gallery = model.index?.pieces.first(where: { $0.kind == .gallery && $0.status.isShown }),
-                       let intro = gallery.description ?? gallery.card?.line {
+                       Introduction.bundled != nil || gallery.description != nil || gallery.card?.line != nil {
                         DisclosureGroup("About Still Point") {
-                            SmallCapsLabel(text: "A Catalogue of Ninety-Nine Works").padding(.top, 12)
-                            Text(intro).font(Theme.serif(17)).frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.vertical, 12)
+                            VStack(alignment: .leading, spacing: 14) {
+                                if let intro = Introduction.bundled {
+                                    SmallCapsLabel(text: intro.kicker)
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(intro.epigraph).italic()
+                                        Text(intro.credit).font(Theme.serif(15)).foregroundStyle(.secondary)
+                                    }
+                                    ForEach(intro.paragraphs, id: \.self) { Text($0) }
+                                } else if let line = gallery.description ?? gallery.card?.line {
+                                    Text(line)
+                                }
+                            }
+                            .font(Theme.serif(17)).lineSpacing(3)
+                            .frame(maxWidth: 620, alignment: .leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 12)
                         }.font(Theme.serif(19)).padding(.top, 14).frame(minHeight: 44)
                     }
                     if let today {
