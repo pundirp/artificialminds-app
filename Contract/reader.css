@@ -35,6 +35,9 @@ html, body { overflow-x: clip !important; }
    card scrolls (sweep D4, N3-04: it floated down the card). */
 .modal { top: var(--am-top, 0px) !important; box-sizing: border-box; }
 /* Page 5's "whole page at full size" view: its fixed Close and the view itself below the bar (sweep D2-06). */
+/* WKWebView left the scanned page blank in the isolated multiply layer. */
+#fig-clipping .clip-pic { isolation: auto !important; }
+#fig-clipping .clip-pic img { mix-blend-mode: normal !important; }
 .clip-box { padding-top: calc(var(--am-top, 0px) + 3.6rem) !important; }
 .clip-close { top: calc(var(--am-top, 0px) + .75rem) !important; }
 
