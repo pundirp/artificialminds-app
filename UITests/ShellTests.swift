@@ -79,7 +79,9 @@ final class ShellTests: XCTestCase {
             usleep(300_000); shot("A01-01-tap")
             sleep(1); shot("A01-02-one-second")
             sleep(1); shot("A01-03-two-seconds")
-            let open3 = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Who Learns Faster'")).firstMatch
+            let open3 = app.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier == 'Read' AND label BEGINSWITH 'Who Learns Faster'")
+            ).firstMatch
             XCTAssertTrue(open3.waitForExistence(timeout: 2), "card 3's open title is drawn")
             XCTAssertTrue(any("band-2").exists, "card 2 is closed again")
             XCTAssertFalse(any("band-3").exists, "band 3 is open, not closed")
