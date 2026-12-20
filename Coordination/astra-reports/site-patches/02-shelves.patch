@@ -1,7 +1,7 @@
 Site base: pundirp/artificialminds b48584598d79593a4a684ac5905bf4ccfe0bc133
 
 diff --git a/AI-future-canon/ai-future-canon.html b/AI-future-canon/ai-future-canon.html
-index c92885e12890fb06990a90d57bdecac7750c542c..bfb3652784f99f6d95bc8ffa8baa40c492c5fae4 100644
+index c92885e12890fb06990a90d57bdecac7750c542c..6f9b1a12e36f9912503fb39c32e1317bb56df6ac 100644
 --- a/AI-future-canon/ai-future-canon.html
 +++ b/AI-future-canon/ai-future-canon.html
 @@ -238,13 +238,18 @@ html:not([data-ptr]) [role="button"].card:focus-visible .book-title{text-decorat
@@ -16,7 +16,7 @@ index c92885e12890fb06990a90d57bdecac7750c542c..bfb3652784f99f6d95bc8ffa8baa40c4
  .shelf-cover img{width:100%;border:1px solid var(--rule);display:block}
  /* a word longer than the title column wraps inside it and stays within the card */
  .shelf-title-wrap{overflow-wrap:break-word}
-+@container shelf (max-width:19rem){
++@container shelf (max-width:17rem){
 +  .shelf-head{grid-template-columns:2rem minmax(0,1fr)}
 +  .shelf-cover{max-width:7.4rem}
 +  .shelf-title-wrap{grid-column:1 / -1}

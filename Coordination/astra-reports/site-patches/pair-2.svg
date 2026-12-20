@@ -707,7 +707,7 @@ html:not([data-ptr]) [role="button"].card:focus-visible .book-title{text-decorat
 .shelf-cover img{width:100%;border:1px solid var(--rule);display:block}
 
 .shelf-title-wrap{overflow-wrap:break-word}
-@container shelf (max-width:436.05px){
+@container shelf (max-width:390.15px){
   .shelf-head{grid-template-columns:45.9px minmax(0,1fr)}
   .shelf-cover{max-width:169.83px}
   .shelf-title-wrap{grid-column:1 / -1}

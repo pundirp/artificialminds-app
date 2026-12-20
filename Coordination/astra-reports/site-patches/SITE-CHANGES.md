@@ -1,12 +1,12 @@
 # Site patches for Claude
 
-**Illustrations** · [Review the 318 changes and before/after pictures](illustrations/SITE-CHANGES.md). The 31 independent patches are in [illustrations/patches](illustrations/patches). The seven layout patches below pass an application check after the artwork changes. The two sets can be reviewed separately.
+**Illustrations** · [Review the 318 changes and before/after pictures](illustrations/SITE-CHANGES.md). The 31 independent patches are in [illustrations/patches](illustrations/patches). The two revised CSS patches do not overlap the illustration edits. The two sets can be reviewed separately.
 
 Review only. Site base [pundirp/artificialminds at b48584598d79593a4a684ac5905bf4ccfe0bc133](https://github.com/pundirp/artificialminds/commit/b48584598d79593a4a684ac5905bf4ccfe0bc133). Each diff applies independently at the site root. Check with `git apply --check path/to/file.patch`. Nothing has been published.
 
 **Scope is inferred.** The build 9 owner findings cover 20 app items without identifying seven site faults. These seven candidates come from the reader sweeps in NOTES.md and the matching app code. Items 5 to 7 concern embedded pages. Retain the app workarounds until the bundled pages and older copies are tested. The separate round 24 navigation preview is outside this set.
 
-**Visual evidence.** Download [Comparison.html](Comparison.html) for side-by-side browser examples. The SVG pairs below are illustrative reconstructions using isolated page elements, approximate dimensions and simulated reader bars. They require a browser with SVG foreignObject and CSS scope support. No patched-page screenshots or visual sign-off yet. The [shelf](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0023.jpg), [original dialog](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0024.jpg) and [later compact view](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586681274-1/0025.jpg) are existing app captures for context only.
+**Visual review.** [WebKit capture run 50631866322](https://github.com/pundirp/artificialminds-app/actions/runs/50631866322) on the self-hosted Mac. These are snapshots of full pages in an offline macOS WKWebView. The bundled HTML matched the five site blobs before patching. The right side includes the seven patches together. The test selects the pages’ reduced-motion styles to avoid capturing a transition. Gray bars simulate 64 px above and 34 px below the reader. They are test overlays. These are not iOS device captures. The optional [offline comparison](Comparison.html) shows simplified examples.
 
 **Checks.** The five page blobs matched the named site commit. All seven git diffs passed individual application checks and applied in sequence. The combined diff passed whitespace checks. Reader text and protected style and menu blocks stayed unchanged. No app source changes. Test in full pages before publishing.
 
@@ -16,15 +16,15 @@ Review only. Site base [pundirp/artificialminds at b48584598d79593a4a684ac5905bf
 
 The index links to ten headings that lack IDs. The reader guesses from heading text. Added the seven Finch and three Canon IDs from Starter/app.json. Check each fragment directly, including the apostrophe in Verity’s heading.
 
-![Chapter links, before and after illustration](pair-1.svg)
+All ten IDs occur exactly once. The test looked for the named heading and scrolled to it if present. The original pages stayed at the opening. The patched pages reached the cast and the second list of books.\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/1-original.jpg) | ![Patched page](screens/1-patched.jpg) |\n\nThe Next 50 in the Canon\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/10-original.jpg) | ![Patched page](screens/10-patched.jpg) |
 
 ## 2. [Book titles](02-shelves.patch)
 
 **The AI-Future Canon** · D2-02, Contract/reader.css
 
-On narrow shelves, the rank and cover leave very little room for titles and scores. When the card content is at most 19rem wide, the title and scores move below the cover. Check 320 and 390 px at ordinary and enlarged text.
+On narrow shelves, the rank and cover leave very little room for titles and scores. When the card content is at most 17rem wide, the title and scores move below the cover. Check 320 and 390 px at ordinary and enlarged text.
 
-![Book titles, before and after illustration](pair-2.svg)
+At 320 px with 135% text, Exhalation ran down the card a letter at a time. It now fits below the cover with both scores. Document width fell from 347 px to 320 px. At 390 px with ordinary text the title stays beside the cover.\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/2-original.jpg) | ![Patched page](screens/2-patched.jpg) |\n\nNormal text at 390 px\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/9-original.jpg) | ![Patched page](screens/9-patched.jpg) |
 
 ## 3. [Network links](03-networks.patch)
 
@@ -32,7 +32,7 @@ On narrow shelves, the rank and cover leave very little room for titles and scor
 
 An enlarged thumbnail and number squeeze the words. The phone layout now lets the text move below the picture when its 10rem allocation will not fit. Check the twelve links at 320 px with 135% text.
 
-![Network links, before and after illustration](pair-3.svg)
+At 320 px with 135% text, the first title ran off the right edge. Both visible titles now wrap within their cards.\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/3-original.jpg) | ![Patched page](screens/3-patched.jpg) |
 
 ## 4. [Answer buttons](04-choices.patch)
 
@@ -40,15 +40,15 @@ An enlarged thumbnail and number squeeze the words. The phone layout now lets th
 
 At larger text sizes Machine can run outside its card. Allow the existing flex row to wrap. Check all ten pairs, then reveal the answers and reset.
 
-![Answer buttons, before and after illustration](pair-4.svg)
+At 320 px with 135% text, Machine ran into the card border. At 280 px it extended off screen. The stacked choices keep the document at 280 px instead of 294 px.\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/4-original.jpg) | ![Patched page](screens/4-patched.jpg) |\n\nAt 280 px\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/8-original.jpg) | ![Patched page](screens/8-patched.jpg) |
 
 ## 5. [Clipping controls](05-clipping.patch)
 
 **A Talking Machine of Your Own** · D2-06, Contract/reader.css
 
-The fixed Close button can sit under an embedded reader toolbar. Both the control and the image area now account for the top inset, keeping the existing phone and desktop padding when it is zero.
+The fixed Close button can sit under an embedded reader toolbar. The button clears the top bar and the clipping viewport reserves room for both bars. With zero insets the original padding remains.
 
-![Clipping controls, before and after illustration](pair-5.svg)
+At 375 px the Close button moved from 13 px to 77 px from the top. It clears the simulated top bar and the image viewport ends above the lower bar.\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/5-original.jpg) | ![Patched page](screens/5-patched.jpg) |
 
 ## 6. [Book dialog](06-book-dialog.patch)
 
@@ -56,7 +56,7 @@ The fixed Close button can sit under an embedded reader toolbar. Both the contro
 
 A 90vh dialog can extend under reader controls. Account for both supplied insets and cap the scrollable dialog at the available height. Check Close and the last paragraph in portrait and landscape. This keeps the site’s dialog design.
 
-![Book dialog, before and after illustration](pair-6.svg)
+At 375 px the X moved from 43 px to 97 px from the top. The full button is visible. The book details still require scrolling.\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/6-original.jpg) | ![Patched page](screens/6-patched.jpg) |
 
 ## 7. [Pinned network cards](07-side-card.patch)
 
@@ -64,5 +64,5 @@ A 90vh dialog can extend under reader controls. Account for both supplied insets
 
 A tall card can extend past the available space while pinned. Subtract both insets from its height limit and allow internal vertical scrolling. The reader still sets the sticky top position. Check the last fact at 1100 by 700 with enlarged text, and check the static layout below 670 px high.
 
-![Pinned network cards, before and after illustration](pair-7.svg)
+At 1100 by 700 with 135% text, the test tried to scroll the first side card to its end. Only the patched card reaches the final Google, 2017 line while the essay stays in place. The test supplies the same sticky offset in both views.\n\n| Before | After |\n| --- | --- |\n| ![Original page](screens/7-original.jpg) | ![Patched page](screens/7-patched.jpg) |
 
