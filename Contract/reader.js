@@ -132,8 +132,11 @@
     /* At the very top, restoring the first text block can scroll an illustrated
        opening under the bar. Keep the actual top through the width change.
        Further down, continue to follow the same block and fraction. */
-    if (!oldPlace && p === keptPlace && keptY === 0) scrollTo({ top: 0, behavior: 'instant' });
-    else if (el && el.isConnected && el.getClientRects().length) scrollToEl(el, p.fraction);
+    if (!oldPlace && p === keptPlace && keptY === 0) {
+      if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    if (el && el.isConnected && el.getClientRects().length) scrollToEl(el, p.fraction);
     else applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
     keptPlace = p; keptEl = el; keptY = scrollY;
   }
