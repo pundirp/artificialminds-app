@@ -327,6 +327,11 @@ struct SiteWebView: UIViewRepresentable {
                 let fn = String(js[a.upperBound..<b.lowerBound])
                 let css = ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
+                    // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.
+                    + "@media(max-width: 540px) { .field:has(#rep) .fieldnote { margin-top: .5rem; line-height: 1.35; } "
+                    + ".field:has(#rep) .fieldrow { margin-top: .5rem; gap: .7rem; } "
+                    + ".foot:has(.skipall) { gap: 10px; flex-wrap: wrap; row-gap: 16px; } "
+                    + ".foot:has(.skipall) .meter { flex: 1 1 32px; max-width: 88px; } } "
                     + (textFactor > 1.05 ? ".choices { flex-wrap: wrap !important; } " : "")   // c03's buttons at a larger text (D2-12)
                     + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
                     // 44 points (sweep N3-05). This note stays outside the string: inside it, the CSS parser dropped
