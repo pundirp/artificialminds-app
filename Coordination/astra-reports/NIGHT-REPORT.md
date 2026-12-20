@@ -1,3 +1,14 @@
+# Candidate verification for Claude
+
+[astra/candidate](https://github.com/pundirp/artificialminds-app/tree/astra/candidate) at [5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7](https://github.com/pundirp/artificialminds-app/commit/5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7). **Regression in progress.** [Full Mac run](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611).
+
+## 1. Viewer keyboard
+
+The active window still received no arrow from XCTest in [50688502197](https://github.com/pundirp/artificialminds-app/actions/runs/50688502197). Both tests failed twice. A simulator-only virtual keyboard in the UI test target sends the three keys through the system in the isolated am-ci Duo. It cannot run on a device or in the shipping app. The assertions require a different picture, a return to the original and dismissal with Escape. No dismissal skip on Duo. [50688788903](https://github.com/pundirp/artificialminds-app/actions/runs/50688788903) passed both with zero retries or skips. Physical hardware is unverified.
+
+[Previous ten pictures](CANDIDATE-REVIEW.md#ten-pictures-to-look-at-first). The next evidence set will replace this selection.
+
+<!-- Previous round -->
 # Artificial Minds candidate · 20 December
 
 **HOLD** for [a2b387d](https://github.com/pundirp/artificialminds-app/commit/a2b387dff1458bd76d48b7c45e1db43dbc3f98cb) on `astra/candidate`. 2732102 and a2b387d change only the newspaper CSS following three test-only commits. See the [completed candidate review, ten pictures and five-minute checklist](CANDIDATE-REVIEW.md) and [verification summary](FINAL-VERIFICATION.md). They supersede the earlier results below. No release, submission or main change. Keep diagnostic branches separate.
