@@ -132,6 +132,7 @@ final class VisitCountTests: XCTestCase {
     /// address before the scheme handler sees it), so it never runs, and no count is built.
     func testSimulatorBuildSendsNothing() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let about = app.buttons["About Artificial Minds"].firstMatch
         XCTAssertTrue(about.waitForExistence(timeout: 8), "Settings opens")
@@ -161,6 +162,7 @@ final class VisitCountTests: XCTestCase {
     /// would be real.
     func testSendAMessageIsUntiedFromCounting() {
         launch(["-flag.countVisits", "YES"])
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let message = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Send a message")).firstMatch
         XCTAssertTrue(message.waitForExistence(timeout: 8), "Settings shows Send a message")

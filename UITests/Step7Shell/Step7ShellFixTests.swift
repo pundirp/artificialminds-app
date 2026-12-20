@@ -113,6 +113,7 @@ final class Step7ShellFixTests: S7SBase {
         var times: [String] = []
         for n in 1...rounds {
             for (row, k) in [("Privacy policy", "privacy"), ("About", "about")] {
+                app.buttons["Menu"].firstMatch.tap()
                 let settings = app.buttons["Settings"].firstMatch
                 guard settings.waitForExistence(timeout: 8) else { log("round \(n): no Settings button"); shot("s703-no-settings-\(n)"); return }
                 settings.tap(); sleep(2)
@@ -296,6 +297,7 @@ final class Step7ShellFixTests: S7SBase {
         executionTimeAllowance = 300
         launch()
         for (row, k) in [("Privacy policy", "privacy"), ("About", "about")] {
+            app.buttons["Menu"].firstMatch.tap()
             tapIt(app.buttons["Settings"].firstMatch, "Settings"); sleep(2)
             let b = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", row)).firstMatch
             guard b.waitForExistence(timeout: 4) else { log("no row \(row)"); continue }

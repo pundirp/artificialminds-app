@@ -287,6 +287,7 @@ final class ShellRetestTests: XCTestCase {
     func testEscapeOutsideReader() {
         launch()
         sleep(2)
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let done = app.buttons["Done"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5))
@@ -441,6 +442,7 @@ final class ShellRetestTests: XCTestCase {
             today.tap(); sleep(3); audit("AU-viewer")
             if any("viewer-close").exists { any("viewer-close").tap(); sleep(2) }
         }
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap(); sleep(3); audit("AU-settings")
         shot("AU-settings")
         if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(2) }

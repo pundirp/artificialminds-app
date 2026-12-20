@@ -146,6 +146,7 @@ final class ReaderFixTests: XCTestCase {
     /// Back from About brings Settings back once the reader has gone (app-review-6).
     func testBackReturnsToSettings() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let about = app.buttons["About Artificial Minds"].firstMatch
         XCTAssertTrue(about.waitForExistence(timeout: 8), "Settings opens")

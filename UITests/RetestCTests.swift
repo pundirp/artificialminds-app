@@ -109,11 +109,11 @@ final class RetestCTests: XCTestCase {
         guard openFromLatest("Artificial Minds and the Law") else { return XCTFail("no law essay") }
         _ = waitShown()
         sleep(1)
-        app.buttons["More"].firstMatch.tap()
+        app.buttons["Menu"].firstMatch.tap()
         sleep(2)
         shot("R2C01-2-reader-more")
         let readerKeyboards = app.keyboards.count
-        tapAway()
+        app.buttons["Close"].firstMatch.tap()
         let t = trace().split(separator: "\n").filter { $0.contains("keyboard") }.joined(separator: "\n")
         note("R2C01-reader", "keyboards: \(readerKeyboards)\n\(t.isEmpty ? "no keyboard in the trace" : t)")
         XCTAssertEqual(readerKeyboards, 0, "no keyboard with the reader's menu")
@@ -267,6 +267,7 @@ final class RetestCTests: XCTestCase {
     /// R2-C-03: the gallery's Remove frees what its Keep took, and the rows add up to the line under them.
     func testR2C03KeepAndRemove() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
         sleep(3)

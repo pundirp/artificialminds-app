@@ -274,7 +274,7 @@ final class HuntDeviceTests: XCTestCase {
             if t.exists { t.tap() }
             sleep(2)
             shot("01-\(name.lowercased())")
-            for (bar, e) in [("Settings", app.buttons["Settings"].firstMatch), ("Search", app.buttons["Search"].firstMatch)] {
+            for (bar, e) in [("Menu", app.buttons["Menu"].firstMatch), ("Search", app.buttons["Search"].firstMatch)] {
                 check(e.exists && e.isHittable, "\(name): the bar's \(bar) button is hittable (exists \(e.exists))")
             }
             geometry(name)
@@ -294,6 +294,7 @@ final class HuntDeviceTests: XCTestCase {
         launch()
         sleep(2)
         // Settings.
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let done = app.buttons["Done"].firstMatch
         check(done.waitForExistence(timeout: 8) && done.isHittable, "Settings: Done is hittable")
@@ -683,6 +684,7 @@ final class HuntDeviceTests: XCTestCase {
             sleep(2)
             keyboard("Gallery after the viewer")
         } else { fail("Gallery: Today's picture not hittable") }
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         sleep(3)
         keyboard("Settings")

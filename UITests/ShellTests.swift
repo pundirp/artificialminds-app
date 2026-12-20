@@ -489,6 +489,7 @@ final class ShellTests: XCTestCase {
         launch()
         sleep(20)   // the app's own keeping of the newest pieces runs meanwhile (C-15)
         // (Command-comma is the system's: on the iPad it opened the system's Settings app. The app does not take it.)
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let done = app.buttons["Done"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5))
@@ -602,6 +603,7 @@ final class ShellTests: XCTestCase {
     /// A20, A22: Keep: the row says Keeping while it keeps, and the sizes keep their units.
     func testA20KeepStatesAgree() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
         // An earlier test may have kept both sets: remove them first, so this one starts from nothing kept.

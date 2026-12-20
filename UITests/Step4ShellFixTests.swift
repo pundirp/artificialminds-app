@@ -428,6 +428,7 @@ final class Step4ShellFixTests: XCTestCase {
         let band = any("band-2")
         if band.exists && band.isHittable { band.tap(); sleep(2); audit("home-card-open") }
         for t in ["Latest", "Gallery", "Experiments"] { tab(t).tap(); sleep(3); audit(t.lowercased()) }
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         sleep(2)
         audit("settings")

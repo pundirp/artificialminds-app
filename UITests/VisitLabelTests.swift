@@ -35,6 +35,7 @@ final class VisitLabelTests: XCTestCase {
         var up = false
         for _ in 0..<40 where !up { up = app.buttons["Home"].firstMatch.exists || app.cells["Home"].firstMatch.exists; if !up { sleep(1) } }
         XCTAssertTrue(up, "Home appears")
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let about = app.buttons["About Artificial Minds"].firstMatch
         XCTAssertTrue(about.waitForExistence(timeout: 8), "Settings opens")
