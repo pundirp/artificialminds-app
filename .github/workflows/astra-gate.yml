@@ -15,9 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"ipad-first-scroll","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/ShellTests/testA01CardAfterCardAfterAScroll"}
-          - {"tag":"iphone-first-scroll","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/ShellTests/testA01CardAfterCardAfterAScroll"}
-          - {"tag":"duo-first-scroll","mini":false,"icon":false,"kind":"ci","type":"Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/ShellTests/testA01CardAfterCardAfterAScroll"}
+          - {"tag":"release","mini":false,"icon":false,"kind":"release","type":"","amdevice":"","suite":"","shard":"","sel":""}
     defaults:
       run:
         shell: bash
@@ -29,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "378f7c87962e131caa25f3a3bcb4d2f2c6a042fa" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "2732102ad956d3821780a3017d66e934bb7b849a" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -128,6 +126,13 @@ jobs:
           mkdir -p .gate/core-temp
           export TMPDIR="$PWD/.gate/core-temp"
           (python3 tools/check-privacy.py && python3 tools/sync-index-words.py --check-bundle && cd AMCore && swift test --parallel --xunit-output ../gate-out/core.xml) > gate-out/core.log 2>&1 || { tail -20 gate-out/core.log | python3 .gate/scrub.py; exit 1; }
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          rows=ET.parse('gate-out/core.xml').findall('.//testcase')
+          print('Core',len(rows),'failed',sum(r.find('failure') is not None or r.find('error') is not None for r in rows),'skipped',sum(r.find('skipped') is not None for r in rows))
+          assert len(rows)>=457
+          PY
+          grep -Ei 'privacy|198' gate-out/core.log | head -4 | python3 .gate/scrub.py || true
           echo passed > gate-out/core-rc.txt
           tail -5 gate-out/core.log | python3 .gate/scrub.py
       - name: Local simulator transport
@@ -375,3 +380,25 @@ jobs:
             if xcrun simctl delete "$id" > /dev/null 2>&1; then echo "GATE deleted $id"; else echo "GATE could not delete $id"; fi
           done < .gate/sims.txt
 
+
+      - name: Check the seven diffs in a disposable site checkout
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-release"
+          exec 2>/dev/null
+          git init -q proofs
+          git -C proofs fetch -q --depth=1 https://github.com/pundirp/artificialminds-app.git 88044dbd6d822e8aff505e1eeac5da00e7a21260
+          git -C proofs checkout -q FETCH_HEAD -- Coordination/astra-reports/site-patches
+          git init -q web
+          cd web
+          git fetch -q --depth=1 https://github.com/pundirp/artificialminds.git refs/heads/main
+          git checkout -q --detach FETCH_HEAD
+          git rev-parse HEAD
+          set -- ../proofs/Coordination/astra-reports/site-patches/0[1-7]-*.patch
+          test "$#" -eq 7
+          for file in "$@"; do
+            git apply --check --whitespace=error "$file"
+            echo "Checked $(basename "$file")"
+          done
+          for file in "$@"; do git apply --whitespace=error "$file"; done
+          git diff --check
+          echo "Seven applied together"
