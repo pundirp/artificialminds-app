@@ -19,3 +19,5 @@ iPad Pro 13-inch M5, iOS 27.2 hosted. [Walkthrough](https://github.com/pundirp/a
 Manual coverage still needed: all twenty original findings with the before and after images, every essay and experiment, each Settings row, sharing without sending, smallest and largest text, both appearances and rotations in every screen. Do not treat a screenshot count as a pass.
 
 [Phone walkthrough](https://github.com/pundirp/artificialminds-app/actions/runs/50565095272/artifacts/17342256092) on iOS 27.2 recorded 11 shots, 10 distinct. The app returned from Contents, accepted the word toddler using the software keyboard and turned to landscape. The post-Contents shot was not distinct from the earlier screen, as expected on dismissal. No network page loads.
+
+Resolution for the Law link: run 50566927244 passed on both form factors. The locator selected an off-screen duplicate. The test now uses visible geometry, selects by touch, checks tile 2b, then verifies Back. No manual pass inferred.

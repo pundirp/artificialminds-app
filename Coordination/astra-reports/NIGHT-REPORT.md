@@ -62,3 +62,5 @@ No owner changes to the site, release or upload workflows. No PR. No changes req
 Reader b2b2298 includes Continue outside the missing heading column and in the split detail, explicit VoiceOver label, SwiftUI Escape handling in addition to UIKit and more precise checks. Recheck 50567677005, test-only astra/recheck 7527200. The new Contents probe targets the native row by ID, uses 110 points instead of 62 and turns the iPad to landscape to ensure overflow. Canon now uses the existing controlled scroll helper and checks that book details appear. Check the original short gesture too before acceptance.
 
 50565095272 hosted iPhone 17 Pro, iOS 27.2 completed. Script and simulator self-test passed. 11 screenshots, 10 distinct, zero network page loads. This covers a scripted path and does not clear visual acceptance.
+
+50566927244 passed both devices (iOS 27.2) for reader 4503d1e. Confirmed why 50565498190 failed. The prior locator chose the last match from two links with the same label, at y -24205 on phone and -18616 on tablet. The displayed links were at y 546 and 982. Tapping the visible title selected tile 2b. Back restored the article ending on both.
