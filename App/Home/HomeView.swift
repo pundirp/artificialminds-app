@@ -70,7 +70,9 @@ struct ContinueStrip: View {
                     .frame(height: 2)
                     .accessibilityHidden(true)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 12)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("\(Words.continueReading), \(c.piece.title)"))

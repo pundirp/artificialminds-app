@@ -304,7 +304,7 @@ struct ReaderView: View {
                 showContents = false
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
-            .presentationDetents([.medium, .large])
+            .presentationDetents([.large])
             .presentationContentInteraction(.scrolls)
         }
         .sheet(item: Binding(get: { note.map { NoteText(text: $0) } }, set: { note = $0?.text })) { n in
@@ -732,6 +732,7 @@ struct ContentsSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text(Words.contents).font(Theme.serif(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                    .accessibilityIdentifier("contents-heading")
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button { if let onClose { onClose() } else { dismiss() } } label: {
@@ -757,6 +758,7 @@ struct ContentsSheet: View {
                 .padding(.horizontal, CGFloat(Layout.side))
                 .padding(.bottom, 24)
             }
+            .accessibilityIdentifier("contents-list")
         }
         .background(Theme.paper)
     }
