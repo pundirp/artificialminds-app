@@ -1,4 +1,4 @@
-Status: HOLD. iPhone baseline and candidate reviewed in part. Mirror filing fixed. Keyboard spacing needs work. See [the visual report](WALK-REPORT.md).
+Status: HOLD. Both baselines reviewed. iPad first gallery row malformed. Phone spacing change f2d164e awaits verification. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
