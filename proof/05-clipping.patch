@@ -1,7 +1,7 @@
 Site base: pundirp/artificialminds b48584598d79593a4a684ac5905bf4ccfe0bc133
 
 diff --git a/artificial-mind-of-your-own/a-talking-machine-of-your-own.html b/artificial-mind-of-your-own/a-talking-machine-of-your-own.html
-index c471f3dd11bafae01081aabf8411955cb10ea5a3..7fc82409264a4dae331c091f4a15e1a38314d64a 100644
+index c471f3dd11bafae01081aabf8411955cb10ea5a3..4b68041a4aaa8a119c7159a796a8726472b663f1 100644
 --- a/artificial-mind-of-your-own/a-talking-machine-of-your-own.html
 +++ b/artificial-mind-of-your-own/a-talking-machine-of-your-own.html
 @@ -1489,7 +1489,7 @@
@@ -9,7 +9,7 @@ index c471f3dd11bafae01081aabf8411955cb10ea5a3..7fc82409264a4dae331c091f4a15e1a3
  
    /* the whole page at full size, scrolled to the Navy column; the script opens it, and Escape, Close or a tap outside shuts it */
 -  .clip-box{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:3.6rem 16px 1.6rem;background:var(--clip-scrim)}
-+  .clip-box{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:calc(3.6rem + var(--am-top,0px)) 16px 1.6rem;background:var(--clip-scrim)}
++  .clip-box{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:calc(3.6rem + var(--am-top,0px)) 16px calc(1.6rem + var(--am-bottom,0px));background:var(--clip-scrim)}
    .clip-box[hidden]{display:none}
    .clip-box-inner{flex:1;min-height:0;display:flex;flex-direction:column;padding:.9rem;background:var(--old-card);border:1px solid var(--old-hair)}
    .clip-box p.clip-box-cap{margin:0 0 .7rem;font-size:.82rem;line-height:1.5;color:var(--old-dim)}
@@ -25,7 +25,7 @@ index c471f3dd11bafae01081aabf8411955cb10ea5a3..7fc82409264a4dae331c091f4a15e1a3
    html.clip-box-on, html.clip-box-on body{overflow:hidden}
    @media (max-width:640px){
 -    .clip-box{padding:3.4rem 12px 1.2rem}
-+    .clip-box{padding:calc(3.4rem + var(--am-top,0px)) 12px 1.2rem}
++    .clip-box{padding:calc(3.4rem + var(--am-top,0px)) 12px calc(1.2rem + var(--am-bottom,0px))}
      .clip-box-inner{padding:.75rem}
    }
  

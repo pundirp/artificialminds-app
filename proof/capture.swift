@@ -20,7 +20,7 @@ let cases:[(String,Int,Int,String,Double)] = [
  let src=try String(contentsOf:folder.appendingPathComponent(path),encoding:.utf8)
  let policy = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' file:; img-src data: file:; font-src data: file:; connect-src 'none'; base-uri 'none'\">"
  let url=folder.appendingPathComponent(path+".test.html")
- try src.replacingOccurrences(of:"<head>",with:"<head>"+policy).write(to:url,atomically:true,encoding:.utf8)
+ try src.replacingOccurrences(of:"(prefers-reduced-motion:reduce)",with:"all").replacingOccurrences(of:"(prefers-reduced-motion:no-preference)",with:"not all").replacingOccurrences(of:"<head>",with:"<head>"+policy).write(to:url,atomically:true,encoding:.utf8)
  let config=WKWebViewConfiguration()
  config.websiteDataStore = .nonPersistent()
  let web=WKWebView(frame:NSRect(x:0,y:0,width:w,height:h),configuration:config)
@@ -50,8 +50,8 @@ let cases:[(String,Int,Int,String,Double)] = [
  _ = try await web.evaluateJavaScript(initJS)
  let position="""
  (function(){let a=document.querySelector('\(sel)');if(!a)return 'no anchor';
- if(![5,6].includes(\(index)))scrollBy(0,a.getBoundingClientRect().top-([4,8].includes(\(index))?250:\(index)==7?80:12));
- let b=a.getBoundingClientRect();return [b.x,b.y,b.width,b.height,a.scrollHeight,document.documentElement.scrollWidth].map(Math.round).join(',')})()
+ if(![5,6].includes(\(index)))scrollBy(0,a.getBoundingClientRect().top-([4,8].includes(\(index))?250:\(index)==7?80:[2,9].includes(\(index))?100:12));
+ if(\(index)==7)a.scrollTop=a.scrollHeight;let b=a.getBoundingClientRect();return [b.x,b.y,b.width,b.height,a.scrollHeight,document.documentElement.scrollWidth].map(Math.round).join(',')})()
  """
  var metrics=""
  for delay:UInt64 in [250,550,800] {
@@ -59,7 +59,7 @@ let cases:[(String,Int,Int,String,Double)] = [
  metrics=try await web.evaluateJavaScript(position) as? String ?? "unknown"
  }
  let snap=WKSnapshotConfiguration()
- snap.snapshotWidth=NSNumber(value:Double(w)*min(1.0,900.0/Double(max(w,h)))/max(1.0,window.backingScaleFactor))
+ snap.snapshotWidth=NSNumber(value:Double(w)*min(1.0,900.0/Double(max(w,h))))
  let img=try await web.takeSnapshot(configuration:snap)
  guard let t=img.tiffRepresentation, let b=NSBitmapImageRep(data:t),let data=b.representation(using:.jpeg,properties:[.compressionFactor:0.9]) else {throw NSError(domain:"capture",code:1)}
  let name="\(index)-\(mode).jpg"
