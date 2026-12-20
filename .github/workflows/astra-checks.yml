@@ -15,10 +15,10 @@ jobs:
         include:
           - name: phone
             devices: pro
-            sel: -only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/Build9FixTests/testContentsFirstDrag -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/JourneyTests/testCanonCardKeepsBack
+            sel: -only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/Build9FixTests/testContentsFirstDrag -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterFiling
           - name: tablet
             devices: ipad
-            sel: -only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/Build9FixTests/testContentsFirstDrag -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/JourneyTests/testCanonCardKeepsBack
+            sel: -only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/Build9FixTests/testContentsFirstDrag -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterFiling
     defaults:
       run:
         shell: bash

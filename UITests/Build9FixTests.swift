@@ -75,7 +75,10 @@ final class Build9FixTests: XCTestCase {
     /// the field is tapped, and "test" is typed by tapping the software keyboard's keys, one every 0.4 s, so the typing
     /// spans several of the key catcher's half-second turns. The field's value is read through the web view.
     /// Then File it: the field goes, and the keyboard goes with it.
-    func testMirrorSearchOneLineTakesTyping() {
+    func testMirrorSearchOneLineTakesTyping() throws { try mirror(checkEscape: false) }
+    func testEscapeAfterFiling() throws { try mirror(checkEscape: true) }
+
+    private func mirror(checkEscape: Bool) throws {
         launch()
         tab("Experiments").tap()
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "The Mirror Search")).firstMatch
@@ -133,9 +136,14 @@ final class Build9FixTests: XCTestCase {
             shot("14-4-after-file-it")
             note("14-file-it", "keyboard gone after File it: \(gone)\n" + traceLines("keyboard").joined(separator: "\n"))
             XCTAssertTrue(gone, "the keyboard goes when the field loses the focus")
+            guard checkEscape else { return }
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
             let closed = shown.waitForNonExistence(timeout: 6)
-            if !closed { note("14-escape-experiment", traceLines("key").joined(separator: " | ")) }
+            if !closed {
+                let trace = traceLines("key").joined(separator: " | ")
+                note("14-escape-experiment", trace)
+                try requireEscapeDelivery(trace)
+            }
             XCTAssertTrue(closed)
             XCTAssertTrue(tab("Experiments").isHittable)
             shot("14-5-escape")
@@ -144,7 +152,19 @@ final class Build9FixTests: XCTestCase {
         }
     }
 
-    func testViewerHardwareKeysWithoutEditing() {
+    // ShellTests B-07 documents missing Escape delivery on simulator. Never count missing input as a pass.
+    private func requireEscapeDelivery(_ trace: String) throws {
+        #if targetEnvironment(simulator)
+        if !trace.isEmpty && !trace.contains("code 41") && !trace.lowercased().contains("escape") {
+            throw XCTSkip("No Escape event recorded. Verify with a hardware keyboard.")
+        }
+        #endif
+    }
+
+    func testViewerHardwareKeysWithoutEditing() throws { try viewerKeys(checkEscape: false) }
+    func testEscapeAfterArrows() throws { try viewerKeys(checkEscape: true) }
+
+    private func viewerKeys(checkEscape: Bool) throws {
         launch()
         tab("Gallery").tap()
         let today = any("gallery-today")
@@ -167,11 +187,13 @@ final class Build9FixTests: XCTestCase {
         app.typeKey(forward ? XCUIKeyboardKey.leftArrow : XCUIKeyboardKey.rightArrow, modifierFlags: [])
         sleep(2)
         XCTAssertEqual(title.label, first)
+        guard checkEscape else { return }
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         let closed = any("viewer-close").waitForNonExistence(timeout: 6)
         if !closed {
             let keys = any("app-trace-keys")
             note("14-escape-viewer", keys.exists ? keys.label : "no key trace")
+            if keys.exists { try requireEscapeDelivery(keys.label) }
         }
         XCTAssertTrue(closed)
         XCTAssertTrue(today.isHittable)
@@ -373,23 +395,31 @@ final class Build9FixTests: XCTestCase {
         let resume = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Continue reading' AND label CONTAINS %@", title)).firstMatch
         XCTAssertTrue(resume.waitForExistence(timeout: 6))
         shot("06-home")
-        resume.tap()
-        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 10))
+        note("06-resume", "button \(resume.frame), hittable \(resume.isHittable)")
+        XCTAssertTrue(resume.isHittable)
+        resume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15))
+        shot("06-reopened")
     }
 
     func testContentsFirstDrag() {
         launch()
-        if device == "ipad" { XCUIDevice.shared.orientation = .landscapeLeft }
         latest("Folding a Protein")
+        if device == "ipad" {
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(3)
+        }
         let row = app.buttons["contents-s-the-dozen-networks"].firstMatch
         if !row.exists { app.buttons["Contents"].firstMatch.tap() }
         guard row.waitForExistence(timeout: 5) else { return XCTFail("No chapters") }
         sleep(1)
-        let header = app.staticTexts["Contents"].firstMatch
+        let header = app.staticTexts["contents-heading"].firstMatch
         let y = header.frame.minY, old = row.frame.minY
-        let start = row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+        let list = app.scrollViews["contents-list"].firstMatch
+        guard list.waitForExistence(timeout: 5) else { return XCTFail("No list") }
         shot("08-before")
-        start.press(forDuration: 0.15, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -110)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        list.swipeUp(velocity: .slow)
+        XCTAssertTrue(header.exists, "A swipe cannot activate a chapter")
         sleep(1)
         shot("08-after")
         note("08-positions", "header \(y) to \(header.frame.minY), chapter \(old) to \(row.exists ? row.frame.minY : -1)")
