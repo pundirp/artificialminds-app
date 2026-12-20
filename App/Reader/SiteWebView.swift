@@ -468,6 +468,11 @@ struct SiteWebView: UIViewRepresentable {
     static let chromeCSS = """
     #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide, #share-panel, .sp-end { display: none !important; }
     section.write, #write-h, form#msg, #e-form, #done { display: none !important; }
+    main:has(> section.about + section.write) {
+        display: block !important;
+        max-width: 38rem;
+        margin-inline: auto !important;
+    }
     html { scroll-padding-top: 70px; }
     body { margin-top: 0 !important; }
 
