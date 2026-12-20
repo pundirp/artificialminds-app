@@ -1,0 +1,35 @@
+# 50586122186-1
+
+iPhone 17 Pro | dd24f6544f494edad6345dde3408429b5d9b3de5
+
+Step | Action | Picture
+--- | --- | ---
+1 | Home | [0001.jpg](0001.jpg)
+2 | Launch offline for 2a | [0002.jpg](0002.jpg)
+3 | Read 2a | [0003.jpg](0003.jpg)
+4 | Contents | [0004.jpg](0004.jpg)
+5 | First Contents drag | [0005.jpg](0005.jpg)
+6 | Return to start | [0006.jpg](0006.jpg)
+7 | Launch offline for 2a | [0007.jpg](0007.jpg)
+8 | Read 2a | [0008.jpg](0008.jpg)
+9 | Read down | [0009.jpg](0009.jpg)
+10 | Reverse slightly | [0010.jpg](0010.jpg)
+11 | Fast swipe | [0011.jpg](0011.jpg)
+12 | Fast swipe | [0012.jpg](0012.jpg)
+13 | Fast swipe | [0013.jpg](0013.jpg)
+14 | Fast swipe | [0014.jpg](0014.jpg)
+15 | Fast swipe | [0015.jpg](0015.jpg)
+16 | Fast swipe | [0016.jpg](0016.jpg)
+17 | Fast swipe | [0017.jpg](0017.jpg)
+18 | Fast swipe | [0018.jpg](0018.jpg)
+19 | Fast swipe | [0019.jpg](0019.jpg)
+20 | End of essay | [0020.jpg](0020.jpg)
+21 | Launch offline for 7 | [0021.jpg](0021.jpg)
+22 | Read 7 | [0022.jpg](0022.jpg)
+23 | Read down | [0023.jpg](0023.jpg)
+24 | Exhalation | [0024.jpg](0024.jpg)
+25 | Back | [0025.jpg](0025.jpg)
+26 | Reopen offline | [0026.jpg](0026.jpg)
+27 | Settings | [0027.jpg](0027.jpg)
+28 | About | [0028.jpg](0028.jpg)
+29 | About text | [0029.jpg](0029.jpg)
