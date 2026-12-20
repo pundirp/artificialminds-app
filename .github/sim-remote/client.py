@@ -132,12 +132,22 @@ def main():
             if q and .15<q[1]<.88:return q
             swipe('Read down')
     wait('Home',3)
-    act('Maximum size','textsize',size='accessibility-extra-extra-extra-large')
     page('9')
     turn('landscapeLeft')
     wait('Folding landscape settled',2)
     turn('portrait')
     wait('Folding portrait settled',2)
+    page('10')
+    turn('landscapeLeft')
+    wait('LoRA landscape settled',2)
+    turn('portrait')
+    wait('LoRA portrait settled',2)
+    swipe('Read below opening')
+    wait('Before turn in text',3)
+    turn('landscapeLeft')
+    wait('Check same text in landscape',3)
+    turn('portrait')
+    wait('Check same text in portrait',3)
     return 0
 
 if __name__ == "__main__":
