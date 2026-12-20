@@ -130,132 +130,33 @@ def main():
     def page(p):
         act('Launch offline for '+p,'launch',args='-uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES -uiTestingFreshFolder -uiTestingLateAddress '+pages[p])
         wait('Read '+p,5)
-    def flick(label):return act(label,'swipe',x1=.56,x2=.56,y1=.84,y2=.16,duration=.09,hold=0)
-    def seek(target,count):
-        for i in range(count):
-            q=find(dump(),target)
-            if q and .15<q[1]<.88:return q
-            swipe('Read down')
-    wait('Home offline',3)
-    tablet='iPad' in open('.github/sim-remote/start.txt').read()
-    def signature():
+    act('Open test Duo','launch',args='-uiTesting -uiTestingOffline -introDismissed YES -openTestDuo')
+    wait('Inner layout',3)
+    if min(cmd(dict(verb='state'))['frame'])<600:return 1
+    for key in ['grammar-trap','human-or-machine','stitched-movie','where-the-light-begins','mirror-search']:
+        page(key)
+        for i in range(6 if key!='mirror-search' else 13):
+            time.sleep(1.35)
+            shot(key+' scripted '+str(i))
+    def sample():
         f=os.path.join(A.out,SHOTS[-1])
         out='.sim/sample.bmp'
         subprocess.run(['sips','-s','format','bmp','-z','48','32',f,'--out',out],check=True,capture_output=True)
         data=open(out,'rb').read()
-        step=(len(data)-int.from_bytes(data[10:14],'little'))//48
-        return data[-step*41:-step*6]
-    def follow(key):
+        return data[-96*41:-96*6]
+    for key in ['5','2a','2b','3','4','6a','6b','7','8','9','10']:
         page(key)
-        prev=signature()
+        old=sample()
         still=0
-        for i in range(1,105):
-            x=.65 if still==0 else .58
-            act(key+' down '+str(i),'swipe',x1=x,x2=x,y1=.83,y2=.16,duration=.31,hold=.1)
-            time.sleep(.12)
-            cur=signature()
-            change=sum(abs(a-b) for a,b in zip(cur,prev))/len(cur)
-            still=still+1 if change<1.6 else 0
-            if still>=2:break
-            prev=cur
-        wait(key+' final view',1)
-    def use(label,pattern,drag=0):
-        for n in range(7):
-            pos=find(dump(),pattern)
-            if pos and .10<pos[1]<.93:
-                x,y=pos[:2]
-                if drag:
-                    return act(label,'swipe',x1=x,x2=x,y1=y,y2=max(.16,min(.84,y+drag)),duration=.6,hold=.25)
-                return act(label,'tap',x=x,y=y)
-            act('Align '+label,'swipe',x1=.53,x2=.53,y1=.72,y2=.44,duration=.62,hold=.25)
-        shot(label+' missing')
-        return False
-    def common():
-        reset()
-        b('Gallery')
-        use('About Still Point',r"About Still Point")
-        wait('Introduction above Today',2)
-        swipe('End of introduction')
-        page('about')
-        for i in range(3):swipe('About below the fold')
-        page('mirror-search')
-        if b('Begin') and b('Skip'):
-            if typein('blue sky'):
-                wait('Check entered line',1)
-                use('File it',r"Button 'File it")
-                wait('Mirror result',2)
-        page('human-or-machine')
-        if tablet:act('Choose Human','tap',x=.12,y=.555)
-        else:use('Choose Human',r"(?i)button .*human\b")
-        tap('Reveal responses',r"Button 'Reveal")
-        wait('Read results',2)
-        page('grammar-trap')
-        use('Lift subject',r'Lift the subject')
-        wait('Read what remains',2)
-        page('stitched-movie')
-        use('Start flicker',r"Button 'Start the flicker")
-        wait('Observe change',2)
-        use('Pause flicker',r"Button 'Pause")
-        page('where-the-light-begins')
-        if tablet:
-            act('Move experience line','swipe',x1=.119,y1=.71,x2=.119,y2=.62,duration=.65,hold=.25)
-            act('Position AI','swipe',x1=.365,y1=.877,x2=.365,y2=.747,duration=.7,hold=.25)
-        else:
-            for name,target in [('Move line','The line where experience begins'),('Position AI','Marker for artificial minds')]:
-                for step in range(5):
-                    q=find(dump(),target)
-                    if q and .16<q[1]<.92:
-                        x,y=q[:2]
-                        act(name,'swipe',x1=x,x2=x,y1=y,y2=y-.135 if y>.4 else y+.14,duration=.66,hold=.25)
-                        break
-                    act('Align chart','swipe',x1=.58,x2=.58,y1=.69,y2=.38,duration=.6,hold=.35)
-        wait('Read both explanations',2)
-    def extremes():
-        for mode,size in [('dark','accessibility-extra-extra-extra-large'),('light','extra-small')]:
-            act(mode,'appearance',mode=mode)
-            act(size,'textsize',size=size)
-            act('Relaunch offline at '+size,'launch',args='-uiTesting -uiTestingOffline -introDismissed YES -textStep '+('1.35' if mode=='dark' else '1.0'))
-            page('9')
-            swipe('Read at '+size)
-        act('Restore default text','textsize',size='large')
-    def return_offline():
-        act('Open LoRA offline','launch',args='-uiTesting -uiTestingOffline -introDismissed YES -uiTestingLateAddress '+pages['10'])
-        wait('LoRA open',5)
-        swipe('Find a passage')
-        swipe('Read the next passage')
-        wait('Let place settle',4)
-        act('Quit offline','terminate')
-        act('Restore offline','launch',args='-uiTesting -uiTestingOffline -uiTestingRestore -introDismissed YES')
-        wait('Restored page',4)
-    def inner():
-        try:
-            frame=cmd(dict(verb='state'))['frame']
-            return min(frame)>=600
-        except Exception:return False
-    def essays():
-        for key in ['2a','2b','3','4','5','6a','6b','7','8','9','10']:
-            follow(key)
-    def unfolded():
-        wait('Inner display confirmed',2)
-        extremes()
-        common()
-        return_offline()
-        essays()
-    page('human-or-machine')
-    use('Select Human',r"(?i)button .*human\b")
-    tap('Reveal responses',r"Button 'Reveal")
-    wait('Choice result',2)
-    page('grammar-trap')
-    use('Lift subject',r'Lift the subject')
-    wait('Grammar result',2)
-    act('Open test Duo','launch',args='-uiTesting -uiTestingOffline -introDismissed YES -openTestDuo')
-    wait('Check window',3)
-    dims=cmd(dict(verb='state'))['frame']
-    wait('Measured window %d x %d'%tuple(dims),1)
-    if not inner():return 1
-    unfolded()
+        for i in range(165):
+            time.sleep(1.13)
+            shot(key+' viewport '+str(i))
+            new=sample()
+            still=still+1 if sum(abs(a-b) for a,b in zip(new,old))/len(new)<.65 else 0
+            if still>=4:break
+            old=new
+        if key=='5' and i<8:return 1
     reset()
-    wait('Offline finish',2)
     return 0
 
 if __name__ == "__main__":
