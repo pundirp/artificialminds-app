@@ -342,7 +342,21 @@ struct SiteWebView: UIViewRepresentable {
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
-                let src = "(function(){" + fn + "\ntidyTop();" + (textFactor > 1.001 ? size : "") + "})();"
+                // WebKit centres the input without accounting for its two actions. Once the keyboard
+                // settles, scroll just far enough to reveal them if the field can remain visible.
+                let reveal = """
+                const field = document.getElementById('rep');
+                if (field) field.addEventListener('focus', function() {
+                    setTimeout(function() {
+                        const v = window.visualViewport, actions = field.parentElement.querySelector('.fieldrow');
+                        if (!v || !actions || document.activeElement !== field) return;
+                        const room = field.getBoundingClientRect().top - v.offsetTop - 12;
+                        const delta = actions.getBoundingClientRect().bottom - v.offsetTop - v.height + 16;
+                        if (delta > 0 && room > 0) window.scrollBy(0, Math.min(room, delta));
+                    }, 600);
+                });
+                """
+                let src = "(function(){" + fn + "\ntidyTop();" + (textFactor > 1.001 ? size : "") + reveal + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
