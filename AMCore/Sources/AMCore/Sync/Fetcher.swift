@@ -240,6 +240,11 @@ public actor Fetcher {
             // An empty 200 (a dropped connection, a captive portal) is a failed fetch: never kept, never in the
             // ledger; the catch below serves the kept copy instead, as for a network error.
             guard !data.isEmpty else { throw NetError.other("empty answer") }
+            // Bytes that do not match the index, for an address the device already has a copy of (kept or carried in
+            // the app): refused. The good copy stays in the ledger and in front of the reader, and the address is asked
+            // again at the next check (at most every 10 minutes). Only a file the device has never had is served and
+            // kept under its real hash, because the alternative is "This did not load." (follow the site, 1d).
+            if case .networkMismatch = provenance, hasCopy(key) { throw NetError.other(Self.mismatch) }
             // A store that cannot keep the file (the device is full) must not cost the reader the bytes that arrived
             // (app-review-4): they are served, marked as not kept, and left out of the ledger.
             do {
@@ -266,6 +271,15 @@ public actor Fetcher {
             }
             return Fetched(data: data, hash: real, mimeType: mime, provenance: provenance)
         }
+    }
+
+    /// The error of a download refused because it does not match the index while a good copy is on the device.
+    public static let mismatch = "the file does not match the index; the copy on the device stays"
+
+    /// True when the device has a copy of this address: kept in the store, or carried in the app.
+    func hasCopy(_ key: String) -> Bool {
+        if let h = ledger.files[key], store.has(h) { return true }
+        return bundle[key] != nil
     }
 
     /// Fetches the file behind a copy already served, at most every 10 minutes per address; failures are quiet.

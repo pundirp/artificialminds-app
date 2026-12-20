@@ -337,7 +337,7 @@ final class DeepIndexDiffTests: XCTestCase {
             if back.picturesAdded != d.picturesRemoved || back.picturesRemoved != d.picturesAdded { bad.append("pictures not symmetric") }
             let picsDiffer = Set(a.pictures.map(\.id)) != Set(b.pictures.map(\.id))
             if d.rotationChanged != (a.rotation != b.rotation || picsDiffer) { bad.append("rotationChanged \(d.rotationChanged)") }
-            if d.isEmpty != (d.added.isEmpty && d.changed.isEmpty && d.removed.isEmpty && d.picturesAdded.isEmpty && d.picturesRemoved.isEmpty && !d.rotationChanged) {
+            if d.isEmpty != (d.added.isEmpty && d.changed.isEmpty && d.removed.isEmpty && d.picturesAdded.isEmpty && d.picturesRemoved.isEmpty && !d.rotationChanged && !d.otherChanged) {
                 bad.append("isEmpty")
             }
             if !IndexDiff(old: a, new: a).isEmpty { bad.append("an index against itself is news") }

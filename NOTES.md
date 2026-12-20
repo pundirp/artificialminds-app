@@ -1074,3 +1074,12 @@ No tool made the words in `Starter/app.json` (the file came from the website's w
 Words: entities decoded, white space including U+00A0 made one plain space, ends trimmed; curly quotes, U+2011 and other typographic characters kept as the site writes them. A missing source stops the tool; a word with no source on the site would be listed for the owner (none today). Run it after `bundle-pages.py`, on the same site copy.
 
 Drift check: `tools/sync-index-words.py --check-bundle`, a step of the Linux job in `ci.yml`. The site map is not bundled, so it checks the words against what is: the bundled pages through `Pages/manifest.json` (description, share picture's alt, subtitle, the experiment cards) and `Starter/search-index.json`, the site's own file (`t` title, `b` card line, `l` label, top headings `h` for chapter titles in order, any heading for appendix titles). Not covered offline: the gallery's pages and `data.js` (not bundled) and chapter numbers.
+
+## Follow the site (17 December 2026): 1.0 follows the website from its first day
+
+The owner reversed the 1.0 decision of sitting 14 (Task 4, "1.0 shows the pages that shipped"): when the site publishes a new or changed article, installed apps show it with no App Store update. The app already followed `/app.json`; branch `feature/follow-the-site` closes the gaps and adds the guards, because every installed copy follows that file at once.
+- Schema 1.1 top-level `files` (Contract/app-json-v1.md, section 3a): About, the privacy policy and any picture or style sheet replaced under the same name refresh when listed with a hash. The app's own picture screens now use the listed hash (`AppModel.listedHash`).
+- An index that changes only such hashes, a caption, a move or Home's words is news (`IndexDiff.otherChanged`); before, it was kept on disk and shown only after the next launch.
+- A download that does not match its hash never replaces a copy on the device (Fetcher). A file that removes more than half the shown pieces at once is refused (`IndexError.tooManyRemoved`).
+- For the site's publish step: `Contract/SITE-SIDE.md`, `tools/check-pages.py` (with `tools/page-hooks.json`), and `am-index-check` (AMCore's `SiteCheck`, the app's own decoder).
+- Proof: `FollowTheSiteTests` and `SiteCheckTests` (AMCore, Linux); `FollowTheSiteUITests` against a local test server (`Testing/follow-site/`, Debug switch `-uiTestingSiteAt <port>`), run on the owner's Mac.

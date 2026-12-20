@@ -27,15 +27,19 @@ public struct ContentIndex: Sendable, Equatable {
     public var rotation: Rotation?
     /// Home's heading and introduction (mock README, "What Home needs"). Not published yet.
     public var home: HomeCopy?
+    /// Schema 1.1, optional: other files with their hashes, by address (Contract/app-json-v1.md, section 3a). About,
+    /// the privacy policy, and any picture, style sheet or font a page or a screen loads. The app's copy of a file
+    /// listed here is replaced when the hash changes, as a piece's page is. A build that predates 1.1 ignores it.
+    public var files: [FileRef]
     /// What was skipped or repaired while reading the file, for the debug log and the tests.
     public var warnings: [String]
 
     public init(schema: Int = 1, generated: String? = nil, site: URL, pieces: [Piece], moved: [Move] = [],
                 gallery: GalleryData? = nil, pictures: [Picture] = [], retired: [RetiredPicture] = [],
-                rotation: Rotation? = nil, home: HomeCopy? = nil, warnings: [String] = []) {
+                rotation: Rotation? = nil, home: HomeCopy? = nil, files: [FileRef] = [], warnings: [String] = []) {
         self.schema = schema; self.generated = generated; self.site = site; self.pieces = pieces
         self.moved = moved; self.gallery = gallery; self.pictures = pictures; self.retired = retired
-        self.rotation = rotation; self.home = home; self.warnings = warnings
+        self.rotation = rotation; self.home = home; self.files = files; self.warnings = warnings
     }
 }
 

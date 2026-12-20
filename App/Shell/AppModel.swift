@@ -98,6 +98,7 @@ final class AppModel {
         let stamped = (traceZero == .distantPast ? "" : "[\(Int(Date().timeIntervalSince(traceZero) * 1000)) ms] ") + line
         readerTrace.append(stamped)
         TraceFile.write(line)   // the whole trace, with the clock, for a test's video (step 7)
+        if let w = TestSwitch.watchFile, line.hasPrefix("served \(w) ") { watchedFile = line }
         if readerTrace.count > 60 { readerTrace.removeFirst(readerTrace.count - 60) }
         // The start watch's lines kept apart (step 7e): a page's file lines push them out of the 60 above.
         if ["load not started", "load started", "forced:", "cover lifted", "gave up", "no blank page", "has not answered"].contains(where: { line.contains($0) }) {
@@ -109,6 +110,8 @@ final class AppModel {
             if returnTrace.count > 12 { returnTrace.removeFirst(returnTrace.count - 12) }
         }
     }
+    /// UI tests only (`-uiTestingWatchFile`): the last line saying how the watched file was served (follow the site).
+    private(set) var watchedFile = ""
     /// UI tests only: the start watch's lines and the cover's lift, newest last (step 7e).
     private(set) var startTrace: [String] = []
     /// UI tests only: what came back at launch and the addresses from outside, newest last (fix/f18-address).
@@ -172,6 +175,10 @@ final class AppModel {
         // UI tests: `-uiTestingOffline` makes every request fail as with no connection, so what opens comes from
         // the store alone.
         var c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
+        #if DEBUG
+        // UI tests only: the site is a test server on 127.0.0.1 (follow the site, FollowTheSiteTests).
+        if let port = TestSwitch.siteAt, !Self.noNetwork { c = LocalSiteClient(port: port) }
+        #endif
         if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
         if let at = TestSwitch.cutAt { c = CutClient(inner: c, from: Date().addingTimeInterval(at), for: TestSwitch.cutFor) }
         // Every request tells the connection state what it found (step 6, F3 on the iPads: a cut that begins while the
@@ -508,6 +515,14 @@ final class AppModel {
         let left = 0.9 - Date().timeIntervalSince(start)
         if left > 0 { try? await Task.sleep(for: .seconds(left)) }
     }
+
+    /// The hashes the index lists, by address (pages, the files they load, and schema 1.1's top-level `files`), for the
+    /// app's own screens that draw a picture from the site. Built again when the index changes.
+    @ObservationIgnored private var listedHashes = IndexHashes()
+
+    /// The hash the index lists for this address, or nil: with a hash, a file replaced on the site under the same name
+    /// is fetched behind the copy on the device; with none, that copy answers (follow the site, 1b).
+    func listedHash(_ url: URL) -> String? { listedHashes.expected(for: url, in: index) }
 
     private func apply(_ i: ContentIndex) {
         let old = index

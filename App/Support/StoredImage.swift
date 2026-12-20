@@ -85,9 +85,11 @@ struct StoredImage: View {
         }
         var tries: [(URL, String?)] = []
         var noRoom = false
-        if let url, !MissingPictures.urls.contains(url) { tries.append((url, hash)) }
-        if let fallback, fallback != url { tries.append((fallback, nil)) }
-        for u in moreFallbacks where u != url && u != fallback { tries.append((u, nil)) }
+        // The hash the index lists for the address, when the caller gives none: a picture replaced on the site under
+        // the same name then arrives, as a page does (follow the site, 1b). Unlisted, the copy on the device answers.
+        if let url, !MissingPictures.urls.contains(url) { tries.append((url, hash ?? model.listedHash(url))) }
+        if let fallback, fallback != url { tries.append((fallback, model.listedHash(fallback))) }
+        for u in moreFallbacks where u != url && u != fallback { tries.append((u, model.listedHash(u))) }
         for (u, h) in tries {
             if Task.isCancelled { return }
             do {

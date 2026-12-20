@@ -9,23 +9,27 @@ import Foundation
 /// Asking with the same index costs one comparison of the pieces' storage.
 public struct IndexHashes: Sendable {
     private var pieces: [Piece]?
+    private var files: [FileRef]?
     private var table: [String: String] = [:]
 
     public init() {}
 
     /// The hash the index gives for this address, or nil when it gives none.
     public mutating func expected(for url: URL, in index: ContentIndex?) -> String? {
-        let now = index?.pieces
-        if now != pieces {
+        let now = index?.pieces, nowFiles = index?.files
+        if now != pieces || nowFiles != files {
             pieces = now
+            files = nowFiles
             table = Self.table(for: index)
         }
         return table[SiteURL.key(url)]
     }
 
-    /// Every hash the index gives: each piece's page, the files it loads and its companion page.
+    /// Every hash the index gives: the top-level `files` (schema 1.1: About, the privacy policy, pictures, fonts.css),
+    /// then each piece's page, the files it loads and its companion page. Where both name one address, the piece wins.
     public static func table(for index: ContentIndex?) -> [String: String] {
         var h: [String: String] = [:]
+        for f in index?.files ?? [] { if let x = f.hash { h[SiteURL.key(f.url)] = x } }
         for p in index?.pieces ?? [] {
             if let x = p.hash { h[SiteURL.key(p.url)] = x }
             for f in p.files { if let x = f.hash { h[SiteURL.key(f.url)] = x } }
