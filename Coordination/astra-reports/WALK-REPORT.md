@@ -1,6 +1,6 @@
 # Reader walk
 
-Visual retests underway. Keyboard clips button edge. Search retained previous query, separate terms need rerun.
+Baseline Back exits Canon. Reader comparison pending. Hold release.
 
 ## Review first
 
@@ -258,3 +258,37 @@ Picture | Step | Observation | Verdict | Change
 [50585789622 step 43](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50585789622-1/0043.jpg) | Rotate to portrait | Rotation loses place, returns to split Standard. | needs work | None
 [50585789622 step 44](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50585789622-1/0044.jpg) | Light mode | Same split after light setting. | needs work | None
 [50585789622 step 45](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50585789622-1/0045.jpg) | Reopen offline | Large banner persists on relaunch. | needs work | None
+
+## 50586122186 iPhone 17 Pro at dd24f6544f494edad6345dde3408429b5d9b3de5
+
+Picture | Step | Observation | Verdict | Change
+---|---|---|---|---
+[50586122186 step 1](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0001.jpg) | Home | Numbered Home visible. | good | None
+[50586122186 step 2](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0002.jpg) | Launch offline for 2a | Home during offline launch. | good | None
+[50586122186 step 3](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0003.jpg) | Read 2a | Full train drawing and large title. | good | None
+[50586122186 step 4](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0004.jpg) | Contents | Half sheet with four sections. | good | None
+[50586122186 step 5](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0005.jpg) | First Contents drag | Drag expands sheet with blank lower half. | needs work | None
+[50586122186 step 6](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0006.jpg) | Return to start | Drag shrinks sheet again. | needs work | None
+[50586122186 step 7](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0007.jpg) | Launch offline for 2a | Home returns. | good | None
+[50586122186 step 8](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0008.jpg) | Read 2a | Hero stable. | good | None
+[50586122186 step 9](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0009.jpg) | Read down | Opening paragraphs legible. | good | None
+[50586122186 step 10](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0010.jpg) | Reverse slightly | Small reversal retains controls in this pair. | good | None
+[50586122186 step 11](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0011.jpg) | Fast swipe | Memory diagram fits width. | good | None
+[50586122186 step 12](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0012.jpg) | Fast swipe | Portrait quotation inset cleanly. | good | None
+[50586122186 step 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0013.jpg) | Fast swipe | Social stories heading readable. | good | None
+[50586122186 step 14](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0014.jpg) | Fast swipe | Evidence section wraps cleanly. | good | None
+[50586122186 step 15](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0015.jpg) | Fast swipe | Venn diagram fits. | good | None
+[50586122186 step 16](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0016.jpg) | Fast swipe | Dense sources through 22. No next pair. | needs work | None
+[50586122186 step 17](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0017.jpg) | Fast swipe | Same final citation. | needs work | None
+[50586122186 step 18](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0018.jpg) | Fast swipe | Same end position. | needs work | None
+[50586122186 step 19](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0019.jpg) | Fast swipe | Same sources after swipe. | needs work | None
+[50586122186 step 20](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0020.jpg) | End of essay | End unchanged after waiting. | needs work | None
+[50586122186 step 21](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0021.jpg) | Launch offline for 7 | Home between essays. | good | None
+[50586122186 step 22](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0022.jpg) | Read 7 | Canon header, chairs and introduction fit. | good | None
+[50586122186 step 23](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0023.jpg) | Read down | Exhalation cover and scores above second book. | good | None
+[50586122186 step 24](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0024.jpg) | Exhalation | Floating card. Large cover pushes description below fold. | needs work | None
+[50586122186 step 25](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0025.jpg) | Back | Back exits to Home instead of restoring book list. | broken | None
+[50586122186 step 26](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0026.jpg) | Reopen offline | Canon progress on Home. | good | None
+[50586122186 step 27](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0027.jpg) | Settings | Settings links clear. | good | None
+[50586122186 step 28](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0028.jpg) | About | Old About copy above globe. No Contents. | needs work | None
+[50586122186 step 29](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50586122186-1/0029.jpg) | About text | Old copy stable after wait. | needs work | None

@@ -1,4 +1,4 @@
-Status: HOLD. Visual retests underway. Keyboard clips button edge. Search retained previous query, separate terms need rerun. See [the visual report](WALK-REPORT.md).
+Status: HOLD. Baseline Back exits Canon. Reader comparison pending. Hold release. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
