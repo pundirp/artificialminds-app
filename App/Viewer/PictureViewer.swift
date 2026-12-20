@@ -274,6 +274,7 @@ struct PictureViewer: View {
                 .frame(width: 52, height: 52)
                 .contentShape(Rectangle())
             }
+            .keyboardShortcut(key, modifiers: [])
             .accessibilityLabel(Text("Picture \(number)"))
         } else {
             Color.clear.frame(width: 52, height: 52)

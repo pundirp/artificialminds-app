@@ -165,6 +165,7 @@ final class Build9FixTests: XCTestCase {
     func testEscapeAfterArrows() throws { try viewerKeys(checkEscape: true) }
 
     private func viewerKeys(checkEscape: Bool) throws {
+        app.launchArguments.append("-uiTestingTrace")
         launch()
         tab("Gallery").tap()
         let today = any("gallery-today")
@@ -267,8 +268,17 @@ final class Build9FixTests: XCTestCase {
         note("12-\(tag)-frames", "window \(window)\nwith a note: title \(a.title) more \(a.more) about \(a.about.map { "\($0)" } ?? "-") close \(a.close) arrows \(a.arrows)\n"
              + "no note: title \(b.title) more \(b.more) close \(b.close) arrows \(b.arrows)")
         if centredOnScreen {
-            XCTAssertEqual(a.title.midX, window.midX, accuracy: 1, "\(tag): the title on the screen's centre line, picture with a note")
-            XCTAssertEqual(b.title.midX, window.midX, accuracy: 1, "\(tag): the title on the screen's centre line, picture with no note")
+            // The folded Duo reserves one side of the window for the system.
+            // Its picture is centred in the remaining area.
+            var centre = window.midX
+            if device == "duo" {
+                let images = app.images.matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'"))
+                let visible = images.allElementsBoundByIndex.filter { window.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }
+                guard let picture = visible.first else { return XCTFail("No visible picture for alignment") }
+                centre = picture.frame.midX
+            }
+            XCTAssertEqual(a.title.midX, centre, accuracy: 1, "\(tag): the title on the usable centre line, picture with a note")
+            XCTAssertEqual(b.title.midX, centre, accuracy: 1, "\(tag): the title on the usable centre line, picture with no note")
         } else {
             XCTAssertEqual(a.title.midX, b.title.midX, accuracy: 1, "\(tag): the title on one centre line for both pictures")
         }

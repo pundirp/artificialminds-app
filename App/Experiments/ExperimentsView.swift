@@ -106,6 +106,7 @@ struct ExperimentScreen: View {
     /// left under "This did not load.").
     @State private var machine = ReaderStateMachine(openedAt: Date())
     @State private var attempt = 0
+    @State private var sideRail = false
     @State private var shareAnchor: CGRect = .zero
     /// While the page is not yet drawn, its card's drawing on paper stands over it, with the reader's spinner from 1 s
     /// (step 7, S7-firstrun-02: 2 to 3 s of an empty white body under the bar). `-uiTestingOld S702`: none, as before.
@@ -208,31 +209,58 @@ struct ExperimentScreen: View {
             .toolbar {
                 // Escape closes, as in the reader (review R-22, tester B-19).
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { dismiss() } label: { Text(Words.close).font(Theme.serif(17, relativeTo: .body)).foregroundStyle(Theme.ink) }
-                        .keyboardShortcut(.cancelAction)
+                    closeButton
                 }
                 .sharedBackgroundVisibility(.hidden)
                 ToolbarItem(placement: .principal) {
-                    SmallCapsLabel(text: piece?.title ?? Words.experiment, color: Theme.ink)
-                        .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                        .lineLimit(1).minimumScaleFactor(0.6)
-                        .accessibilityAddTraits(.isHeader)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                    heading(piece)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    if let piece {
-                        Button { ShareSheet.present(ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url), anchor: shareAnchor) }
-                            label: {
-                                InkIcon("am-share", size: 26)
-                                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
-                            }.accessibilityLabel(Words.share)
-                    }
+                    shareButton(piece)
                 }
                 .sharedBackgroundVisibility(.hidden)
+            }
+            // The folded Duo places trailing toolbar items in the system rail.
+            // Keep Share inside the usable content area.
+            .toolbarVisibility(sideRail ? .hidden : .automatic, for: .navigationBar)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if sideRail {
+                    HStack(spacing: 6) {
+                        closeButton.frame(minWidth: 52, minHeight: 44)
+                        heading(piece).frame(maxWidth: .infinity)
+                        shareButton(piece).frame(width: 52)
+                    }.padding(.horizontal, 6).foregroundStyle(Theme.ink).background(Theme.paper)
+                }
             }
             .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
             .onKeyPress(.escape) { dismiss(); return .handled }
             .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes (hunt app-review-3)
+        }
+        .onGeometryChange(for: Bool.self) { g in
+            g.safeAreaInsets.trailing > 20 || g.safeAreaInsets.leading > 20
+        } action: { sideRail = $0 }
+    }
+
+    @ViewBuilder private var closeButton: some View {
+        Button { dismiss() } label: { Text(Words.close).font(Theme.serif(17, relativeTo: .body)).foregroundStyle(Theme.ink) }
+            .keyboardShortcut(.cancelAction)
+    }
+
+    @ViewBuilder private func heading(_ piece: Piece?) -> some View {
+        SmallCapsLabel(text: piece?.title ?? Words.experiment, color: Theme.ink)
+            .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+            .lineLimit(1).minimumScaleFactor(0.6)
+            .accessibilityAddTraits(.isHeader)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+
+    @ViewBuilder private func shareButton(_ piece: Piece?) -> some View {
+        if let piece {
+            Button { ShareSheet.present(ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url), anchor: shareAnchor) }
+                label: {
+                    InkIcon("am-share", size: 26).frame(width: 44, height: 44).contentShape(Rectangle())
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
+                }.accessibilityLabel(Words.share)
         }
     }
 
