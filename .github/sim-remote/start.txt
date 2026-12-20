@@ -1,6 +1,6 @@
-device: iPhone 17 Pro
-minutes: 22
+device: iPad Pro 13-inch (M5)
+minutes: 72
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: 28d1c59bf3069f3e27fd8b834ee024ac0f726ff9
+ref: 09ae5bda6cc642d7413baa243fc48b1ea7be3118
 selftest: true
-run: phone-rotation-final
+run: candidate-tablet-offline
