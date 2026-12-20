@@ -273,6 +273,11 @@ jobs:
 
           echo "SIMREMOTE session over: test rc=$rc, self-test rc=$CRC, $(( $(date +%s) - T0 )) s" | tee "$OUT/rc.txt"
           if [ "$SELFTEST" = "true" ] && [ "$CRC" != "0" ]; then exit 1; fi
+          unset TEST_RUNNER_SIMREMOTE_PORT TEST_RUNNER_SIMREMOTE_MINUTES
+          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" -parallel-testing-enabled NO -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/checks.xcresult" -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/Build9FixTests/testContentsFirstDrag -only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/Build9FixTests/testBackStaysFixedThroughReversals -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing > .sim/verification.log 2>&1
+          checked=$?
+          python3 -IB .github/sim-remote/check.py
+          if [ "$checked" != 0 ]; then echo 'Focused checks failed'; exit 1; fi
           exit "$rc"
 
       - name: Stop the server

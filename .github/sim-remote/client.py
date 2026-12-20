@@ -129,42 +129,56 @@ def main():
     def seek(target,count):
         for i in range(count):
             q=find(dump(),target)
-            if q and .105<q[1]<.91:return q
-            act('Read down','swipe',x1=.55,x2=.55,y1=.7,y2=.36,duration=.65,hold=.45)
+            if q and .15<q[1]<.88:return q
+            swipe('Read down')
     wait('Home',3)
-    for p,target in [('human-or-machine',"Button 'Human"),('grammar-trap',"Lift the subject"),('stitched-movie',"Start the flicker"),('where-the-light-begins',"The line where experience begins")]:
-        page(p)
-        q=seek(target,4)
-        if q:
-            if p=='where-the-light-begins':
-                act('Move boundary','swipe',x1=q[0],x2=q[0],y1=q[1],y2=q[1]-.13 if q[1]>.4 else q[1]+.14,duration=.6,hold=.2)
-            else:
-                act('Try '+p,'tap',x=q[0],y=q[1])
-        if p=='stitched-movie':
-            wait('Observe change')
-            b('Pause')
-        turn('landscapeLeft')
-        turn('portrait')
-        swipe('Read explanation')
-    page('mirror-search')
-    if b('Begin') and b('Skip'):
-        typein('blue sky')
-        wait('Keyboard')
-        b('File it')
+    def settings():
+        reset()
+        b('Menu')
+        b('Settings')
+    def lower():
+        act('Reveal storage and links','swipe',x1=.50,x2=.50,y1=.635,y2=.30,duration=.48,hold=.15)
+    settings()
+    for size in [110,120,135,100]:
+        tap('Size '+str(size),'id=size-'+str(size))
+    lower()
+    tap('About','About Artificial Minds')
+    wait('About layout')
     turn('landscapeLeft')
     turn('portrait')
-    for p in ['2a','2b','3','4','5','6a','6b','7','8','9','10']:
-        page(p)
-        turn('landscapeLeft')
-        turn('portrait')
-        for n in range(18):
-            flick('Read '+p+' section '+str(n+1))
-            if open(os.path.join(A.out,SHOTS[-1]),'rb').read()==open(os.path.join(A.out,SHOTS[-2]),'rb').read():break
-            if find(dump(),"Button 'Copy link'"):break
-        wait('Check end '+p,1)
-        if p=='2a':
-            tap('Expand sharing options',"DisclosureTriangle 'Share|Summary 'Share|StaticText 'Share'|Details 'Share")
-            swipe('Footer controls')
+    settings()
+    lower()
+    tap('Privacy policy','Privacy policy')
+    wait('Policy text')
+    turn('landscapeLeft')
+    turn('portrait')
+    page('9')
+    if not find(dump(),'id=contents-list'):b('Contents')
+    act('Scroll chapters','swipe',x1=.14,x2=.14,y1=.81,y2=.37,duration=.47,hold=.25)
+    turn('landscapeLeft')
+    turn('portrait')
+    reset()
+    tap('Continue Reading','id=continue-reading')
+    wait('Resume text')
+    reset()
+    b('Search')
+    typein('camera')
+    turn('landscapeLeft')
+    turn('portrait')
+    reset()
+    act('Dark system','appearance',mode='dark')
+    act('Minimum size','textsize',size='extra-small')
+    b('Menu')
+    b('Settings')
+    turn('landscapeLeft')
+    turn('portrait')
+    act('Maximum size','textsize',size='accessibility-extra-extra-extra-large')
+    lower()
+    lower()
+    act('Light system','appearance',mode='light')
+    reset()
+    turn('landscapeLeft')
+    turn('portrait')
 
     return 0
 

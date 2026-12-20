@@ -1,6 +1,6 @@
 device: iPad Pro 13-inch (M5)
-minutes: 45
+minutes: 22
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: e64f40f0928c50eab9153594f8fe8c496f4f7479
+ref: 84d524d8ea401e7a08018f70ec436cb4a6da7df2
 selftest: true
-run: tablet-library
+run: tablet-controls

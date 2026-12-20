@@ -31,6 +31,8 @@ def run():
         assert b'/Users/' not in target.read_bytes()
         lines.append(f'{num} | {action} | [{name}]({name})')
     (dest/'index.md').write_text('\n'.join(lines)+'\n')
+    if (source/'checks.md').exists():
+        (dest/'checks.md').write_text((source/'checks.md').read_text())
     git('add','--',folder)
     git('commit','-qm','[Astra] Simulator screenshots '+folder)
     token=os.environ.pop('JOB_TOKEN')
