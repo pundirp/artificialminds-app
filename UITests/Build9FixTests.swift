@@ -397,6 +397,9 @@ final class Build9FixTests: XCTestCase {
     }
 
     func testHomeBeforeFirstScroll() {
+        // This case opens an unread essay. A previous walk can leave it at its final page,
+        // where the reader correctly omits it from Continue Reading.
+        app.launchArguments.append("-uiTestingFreshFolder")
         launch()
         let title = "Folding a Protein"
         latest(title)
