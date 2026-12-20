@@ -15,10 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"duo-verify","mini":false,"icon":false,"kind":"ci","type":"Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testViewerTitleCentredAndButtonsFixed -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterFiling -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF5ExperimentShare -only-testing:ArtificialMindsUITests/FollowTheSiteUITests -only-testing:ArtificialMindsUITests/ShellTests/testA01RapidTaps"}
-          - {"tag":"iphone-verify","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testViewerTitleCentredAndButtonsFixed -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterFiling -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF5ExperimentShare"}
-          - {"tag":"ipad-verify","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testViewerTitleCentredAndButtonsFixed -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterFiling -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/ReaderFlowUITests/testF5ExperimentShare -only-testing:ArtificialMindsUITests/FollowTheSiteUITests"}
-          - {"tag":"release","mini":false,"icon":false,"kind":"release","type":"","amdevice":"","sel":""}
+          - {"tag":"duo-probe","mini":false,"icon":false,"kind":"ci","type":"Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing"}
     defaults:
       run:
         shell: bash
@@ -150,6 +147,21 @@ jobs:
           b='var blockRules: String { String(VisitCounter.contentRules(AppVisitCounter.mode).dropLast()) + #",{"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}}]"# }'
           assert s.count(a)==1
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
+          PY
+          for sub in '' ui io; do xcrun simctl help $sub 2>&1 | python3 .gate/scrub.py >> gate-out/simhelp.txt || true; done
+          python3 - <<'PY' 2>/dev/null
+          from pathlib import Path
+          p=Path('App/Support/KeyCatcher.swift')
+          s=p.read_text().replace('        func reclaim() {',r'''        func reclaim() {
+                      if right != nil {
+                          let who = UIResponder.am_current.map { String(describing: type(of:$0)) } ?? "none"
+                          KeyView.report?("key monitor active=\(window?.isKeyWindow == true) focused=\(isFirstResponder) responder=\(who)")
+                      }''')
+          p.write_text(s)
+          p=Path('UITests/Build9FixTests.swift')
+          s=p.read_text().replace('        XCTAssertNotEqual(title.label, first)', '''        note("key-delivery", any("app-trace-keys").label)
+                  XCTAssertNotEqual(title.label, first)''')
+          p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
