@@ -176,30 +176,26 @@ def main():
     wait('Inspect the 1958 scan',4)
     tap('Open page 25',r'Page 25 of The New York Times')
     wait('Check full size',2)
-    page('where-the-light-begins')
-    if tablet:
-        act('Place threshold','tap',x=.12,y=.62)
-        act('Place AI','tap',x=.37,y=.68)
-        wait('Inspect both responses',2)
-    else:
-        for i in range(2):
-            act('Align chart','swipe',x1=.58,x2=.58,y1=.69,y2=.38,duration=.6,hold=.35)
-        act('Place threshold','tap',x=.11,y=.54)
-        act('Place AI','tap',x=.59,y=.73)
-        wait('Inspect both handles',2)
-        swipe('Read responses')
-        wait('Inspect responses',2)
+    if not tablet:
         page('human-or-machine')
-        swipe('Find second choice')
-        act('Pick Human','tap',x=.245,y=.47)
+        act('Find first pair','swipe',x1=.53,x2=.53,y1=.72,y2=.44,duration=.62,hold=.25)
+        for yy in [.72,.68,.76,.64,.8,.60,.56,.52,.48,.44,.40,.36,.32,.28,.24]:
+            act('Select Human','tap',x=.25,y=yy)
+            if '1 of 10 chosen' in dump().lower(): break
         tap('Reveal',r"Button 'Reveal")
-        wait('Inspect selection',2)
-        page('grammar-trap')
-        swipe('Find lightning')
-        act('Remove lightning','tap',x=.16,y=.19)
-        wait('Inspect the remainder',2)
+        wait('Read score',3)
+    act('Open LoRA','launch',args='-uiTesting -uiTestingTrace -uiTestingOffline -uiTestingRestore -introDismissed YES -uiTestingLateAddress '+pages['10'])
+    wait('Camera',4)
+    swipe('Read LoRA')
+    swipe('Find a paragraph')
+    wait('Save position',5)
+    act('Quit','terminate')
+    act('Reopen with restore','launch',args='-uiTesting -uiTestingTrace -uiTestingOffline -uiTestingRestore -introDismissed YES')
+    wait('Inspect position',5)
+    if tap('Continue Reading',r"(?i)Same Camera"):
+        wait('After Continue Reading',4)
     reset()
-    wait('Offline finish',2)
+    wait('Finish',2)
     return 0
 
 if __name__ == "__main__":
