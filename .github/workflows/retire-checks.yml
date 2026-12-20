@@ -1,0 +1,32 @@
+name: Retire queued Astra checks
+on:
+  push:
+    branches: ['astra/retire-checks']
+    paths: ['.github/workflows/retire-checks.yml']
+permissions:
+  actions: write
+jobs:
+  retire:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 2
+    steps:
+      - name: Retire only the three old queued runs
+        shell: bash
+        env:
+          JOB_TOKEN: ${{ github.token }}
+        run: |
+          test "$RUNNER_NAME" = "am-mac" || exit 1
+          python3 -IB - 2>/dev/null <<'PY'
+          import os,json,urllib.request as http
+          base = 'https://api.github.com/repos/pundirp/artificialminds-app/actions/runs/'
+          headers = {'Authorization': 'Bearer '+os.environ['JOB_TOKEN']}
+          for n,branch,sha in [
+            (50563888469,'astra/sim-remote','f32bf9f72fb9329113548b87f0be9582b381b885'),
+            (50564156366,'astra/sim-remote','c313a305e0c6b4ff32f824f2e8ee8875c739a904'),
+            (50563773267,'astra/checks','b22e9c021fcf4bbd7beb19be33bfa579933c278d')]:
+              u=base+str(n)
+              r=json.load(http.urlopen(http.Request(u,headers=headers),timeout=15))
+              if r['head_branch']==branch and r['head_sha']==sha and r['status'] in ('queued','pending','waiting'):
+                  print(n,http.urlopen(http.Request(u+'/cancel',headers=headers,method='POST'),timeout=15).status)
+              else: print(n,'no longer queued')
+          PY
