@@ -1,14 +1,35 @@
-Status: HOLD. In progress. Reader 84d524d centres About, awaiting review. Tablet Back and folded Sources verified at e64f40f. Older entries below refer to the builds named above each table. See [the visual report](WALK-REPORT.md).
+**HOLD · 20 December 2026**  
+Review [astra/reader at 28d1c59](https://github.com/pundirp/artificialminds-app/commit/28d1c59bf3069f3e27fd8b834ee024ac0f726ff9). This includes Claud’s four original fixes. Do not cherry-pick them twice. Keep `astra/visual-walk`, `astra/reports` and `astra/shots` out of the app. Main and release workflows were untouched.
 
-## Review first
+[Visual walkthrough and twenty findings](WALK-REPORT.md) · [Problems with photographs](by-hand-findings.md)
 
-Use [astra/reader 4116ea0](https://github.com/pundirp/artificialminds-app/commit/4116ea042551d4e5b9ceaf3a38b0f616379b15e8) for review. Its ancestry includes the four fixes by Claud. Avoid cherry-picking the same fixes twice. Keep all test-only and coordination branches out of the release. No branch is cleared for merge.
+## Findings since the earlier handoff
 
-- Core: 438 XCTest cases passed on Linux in 50564758232, before later UI edits. AMCore did not change afterward. Latest local checks passed. The older simulator UI suites were only partly run. A successful targeted rerun does not certify all interactions.
-- [Latest focused run](https://github.com/pundirp/artificialminds-app/actions/runs/50569601009): iPhone 17 Pro and iPad Pro 13-inch M5 on hosted iOS 27.2. Per device, four passes, two skips, zero failures. Typing, arrows, Continue Reading and the first Contents swipe passed. Neither Escape probe received a recorded Escape. Test both with real keys.
-- [Unchanged Build 9](https://github.com/pundirp/artificialminds-app/actions/runs/50565562899): phone job cancelled, tablet completed. Tablet failed the older Continue before scroll, size ceiling and short chapter drag probes. The fixed header reversal check already passed on that baseline, so it did not reproduce the original complaint. The Latest test captures pictures and does not prove the crop. The redesigned size controls and changed gesture probe limit direct comparison. The latest Contents implementation uses a full-height sheet with no intermediate stop on phone.
-- [Findings and artifacts](by-hand-findings.md): no direct visual inspection. Use the original temporary GitHub artifacts for review before expiry. Inspect controls and typography at large sizes, verify all experiments and deep links, review the site-supplied Still Point text and About refresh, and run the complete existing gate on the owner's Mac. Verify the proposed related-essay pairs. Never infer approval from this report.
-- Test-only branch heads: astra/checks b22e9c0, astra/sim-remote c313a30, astra/reader-checks a0e0ed0, astra/walk 0487ea8, astra/walk-tablet fd76d51, astra/navigation-checks fa458e1, astra/before 37b15e8, astra/recheck 1553b55. The original self-hosted runs 50563773267, 50563888469 and 50564156366 were still queued at last check. They target older commits. Do not treat them as candidate runs. Review or cancel them before restarting the runner. No uploads or secrets used.
+- **Large text.** Five checks passed in 50591441511 even though the robot covered both title lines. The app now caps the picture column and allows wrapping. [73d7ca1](https://github.com/pundirp/artificialminds-app/commit/73d7ca1ec81a6ffbd273ec853e48e04b968a7a81) passed the same five checks on the 13-inch M5 iPad in [50632128231](https://github.com/pundirp/artificialminds-app/actions/runs/50632128231). The full heading is visible in the reopened view, step 34.
+- **Rotation.** The reader was aligning the first text block even at the very top. 9f2f8f6 keeps zero scroll offset at the top and otherwise uses the existing block and fraction. In [50632635537](https://github.com/pundirp/artificialminds-app/actions/runs/50632635537) compare steps 4, 6 and 8 for Folding, 26 to 30 for LoRA, then 32, 34 and 36 for the same passage mid-page.
+- **About and Still Point.** About sits in a centered column after 84d524d. Its earlier copy and the short gallery introduction remain. Use the approved next bundle. No new reader-facing words in this round.
+- **Evidence.** The Mac ran Xcode 27.3 and iOS 27.3 offline. Simulator gestures were scripted and screenshots inspected visually. The earlier download obstacle is resolved by the indexed JPEGs on astra/shots. The earlier queue was reconciled in 50584417219. Run 50631811503 ended early after a rotation command timeout.
+- **Gate.** Run the complete suite before release, including hardware Escape on a real keyboard. The 438 earlier core tests are historical. No physical-key confirmation. The app is intentionally light. An external share was never sent. A picture of a closed disclosure is not proof of destination behavior.
+
+## Verification at 28d1c59
+
+[Phone 50635531415](https://github.com/pundirp/artificialminds-app/actions/runs/50635531415) passed all five focused tests on the same revision. [Folding](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50635531415-1/0007.jpg) and [LoRA](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50635531415-1/0013.jpg) return with their drawings visible. The [definition before rotation](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50635531415-1/0015.jpg) stays in view [after rotation](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50635531415-1/0019.jpg). Reopening from Home shows the correct title but begins below the illustration in [step 26](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50635531415-1/0026.jpg). Check that separately from rotation.
+
+[Tablet 50634906789](https://github.com/pundirp/artificialminds-app/actions/runs/50634906789) passed all five checks. The first Contents swipe took 25.84 seconds in XCTest, compared with 323.02 and 323.52 on the preceding two runs. This revision skips redundant scroll requests at zero. Visual check: full illustration and title on returning to portrait. Verify timing again during the full gate.
+
+## Earlier verification at 9f2f8f6
+
+[Phone 50632766942](https://github.com/pundirp/artificialminds-app/actions/runs/50632766942) and [tablet 50632635537](https://github.com/pundirp/artificialminds-app/actions/runs/50632635537) each passed five focused tests with no skips. They cover the fixed Back bar, first Contents swipe, Continue Reading before a scroll, Mirror Search typing and viewer arrow keys. Tablet Contents took 323 seconds during repeated waits for idle. No claim of a clean full regression run.
+
+Phone steps 3 to 7 and 9 to 13 preserve illustrated openings through rotation. Steps 15 to 19 keep the adapter definition visible after scrolling. Step 26 reopens Folding at its heading, below the artwork. Correct essay, but check whether a reader who did not scroll should see the drawing on reopening.
+
+On the final tablet walk [50633784581](https://github.com/pundirp/artificialminds-app/actions/runs/50633784581), the two rails changed separate explanations in Where the light begins. The first Human answer registered and Reveal showed a score. The article footer opened all five Share choices. No destination was selected. Earlier missed taps were not sufficient evidence of a defect.
+
+Testing only: `astra/visual-walk` at f086c3b. The test branch `astra/rotation-check` points to the same commit as the reader. Do not merge it separately. Evidence: `astra/shots` folders named by run and attempt. Use the linked pictures in WALK-REPORT.md, as the evidence branch also receives unrelated runs. Gaps remain in the complete iPad essay walk, precise phone chart gesture, physical Escape and full regression. No change to the approved copy or release state.
+
+## Earlier work, retained for traceability
+
+The old branch recommendations and queue, visual access and testing status below refer to earlier builds. Use the current summary above.
 
 ## Chronological notes
 
