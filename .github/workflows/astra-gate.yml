@@ -1,0 +1,377 @@
+name: Candidate regression
+on:
+  push:
+    branches: [astra/compact-checks]
+    paths: [.github/workflows/astra-gate.yml]
+permissions:
+  contents: read
+jobs:
+  mac:
+    name: Mac ${{ matrix.tag }}
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 59
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - {"tag":"ipad-first-scroll","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/ShellTests/testA01CardAfterCardAfterAScroll"}
+          - {"tag":"iphone-first-scroll","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/ShellTests/testA01CardAfterCardAfterAScroll"}
+          - {"tag":"duo-first-scroll","mini":false,"icon":false,"kind":"ci","type":"Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testHomeBeforeFirstScroll -only-testing:ArtificialMindsUITests/ShellTests/testA01CardAfterCardAfterAScroll"}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get this commit (quiet)
+        timeout-minutes: 5
+        run: |
+          [ "$RUNNER_NAME" = am-mac ]
+          mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          git init -q . > /dev/null 2>&1
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "378f7c87962e131caa25f3a3bcb4d2f2c6a042fa" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null 2>&1
+          echo "GATE checked out $(git rev-parse --short HEAD)"
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: The log filter (inside the workspace, never printed)
+        timeout-minutes: 2
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          mkdir -p .gate gate-out artifacts
+          cat > .gate/scrub.py <<'PY'
+          # Replaces the workspace path, the home folder, the account name and the machine's names in each line.
+          import os, subprocess, sys
+          reps = []
+          for v, tag in ((os.environ.get("GITHUB_WORKSPACE", ""), "WS"), (os.environ.get("HOME", ""), "HOME")):
+              if len(v) > 3: reps.append((v, tag))
+          home = os.environ.get("HOME", "").rstrip("/")
+          if home: reps.append((os.path.basename(home), "ACCOUNT"))
+          for k in ("ComputerName", "LocalHostName", "HostName"):
+              try: v = subprocess.run(["scutil", "--get", k], capture_output=True, text=True).stdout.strip()
+              except Exception: v = ""
+              if len(v) > 2: reps.append((v, "MACHINE"))
+          n = os.uname().nodename
+          if len(n) > 2: reps.append((n, "MACHINE")); reps.append((n.split(".")[0], "MACHINE"))
+          reps = [r for r in reps if len(r[0]) > 2 and r[0] != "am-mac"]
+          reps.sort(key=lambda r: -len(r[0]))
+          src = open(sys.argv[1], errors="replace") if len(sys.argv) > 1 else sys.stdin
+          # A closed pipe or any error ends the filter silently: a traceback would print this file's path (run 50237286750).
+          try:
+              for line in src:
+                  for a, b in reps: line = line.replace(a, b)
+                  sys.stdout.write(line); sys.stdout.flush()
+          except BaseException:
+              os._exit(0)
+          PY
+          cat > .gate/summary.py <<'PY'
+          # Reads one xcresult's summary and tests JSON (already scrubbed) and writes a digest: every test case with its result,
+          # duration and repetitions (first run, retries, iterations), and the totals. Usage: summary.py NAME SUMMARY TESTS OUTDIR
+          import json, sys
+          name, sp, tp, out = sys.argv[1:5]
+          try: s = json.load(open(sp))
+          except Exception: s = {}
+          try: t = json.load(open(tp))
+          except Exception: t = {}
+          cases = []
+          def walk(n):
+              if n.get("nodeType") == "Test Case": cases.append(n)
+              for c in n.get("children", []) or []: walk(c)
+          for n in t.get("testNodes", []): walk(n)
+          rows = []
+          for c in cases:
+              reps = [x for x in c.get("children", []) or [] if x.get("nodeType") == "Repetition"]
+              msgs = []
+              def m(n):
+                  if n.get("nodeType") == "Failure Message": msgs.append(n.get("name", "")[:300])
+                  for x in n.get("children", []) or []: m(x)
+              m(c)
+              rows.append({"test": c.get("nodeIdentifier") or c.get("name"), "result": c.get("result"),
+                           "seconds": round(c.get("durationInSeconds") or 0, 1),
+                           "repetitions": [[x.get("name"), x.get("result"), round(x.get("durationInSeconds") or 0, 1)] for x in reps],
+                           "messages": msgs[:6]})
+          by = {}
+          for r in rows: by[r["result"]] = by.get(r["result"], 0) + 1
+          retried = [r for r in rows if len(r["repetitions"]) > 1]
+          head = {k: s.get(k) for k in ("result", "totalTestCount", "passedTests", "failedTests", "skippedTests", "expectedFailures", "startTime", "finishTime")}
+          dur = (s.get("finishTime") or 0) - (s.get("startTime") or 0)
+          json.dump({"name": name, "summary": head, "seconds": round(dur), "by_result": by, "cases": rows}, open(f"{out}/{name}-cases.json", "w"), indent=1)
+          with open(f"{out}/{name}-digest.txt", "w") as f:
+              f.write(f"GATE {name} {head} duration {round(dur)} s\n")
+              f.write(f"GATE {name} cases {len(rows)} by result {by}; with more than one run: {len(retried)}\n")
+              for r in rows:
+                  if r["result"] != "Passed" or len(r["repetitions"]) > 1 or r["messages"]:
+                      if r["result"] == "Skipped" and not r["messages"]: continue
+                      f.write(f"GATE CASE {r['result']} {r['test']} {r['seconds']} s runs {r['repetitions']} messages {r['messages']}\n")
+              sk = [r["test"] for r in rows if r["result"] == "Skipped"]
+              f.write(f"GATE {name} skipped ({len(sk)}): {', '.join(sk)}\n")
+          print(open(f"{out}/{name}-digest.txt").read())
+          
+          PY
+
+      - name: Xcode and runtimes
+        timeout-minutes: 3
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          xcodebuild -version
+          python3 - <<'PY'
+          import json, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          print("GATE iOS runtimes:", ", ".join(r["name"] + " (" + r.get("buildversion", "") + ")" for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")))
+          PY
+
+      - name: Core tests and bundle checks
+        if: matrix.kind == 'release'
+        timeout-minutes: 15
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          mkdir -p .gate/core-temp
+          export TMPDIR="$PWD/.gate/core-temp"
+          (python3 tools/check-privacy.py && python3 tools/sync-index-words.py --check-bundle && cd AMCore && swift test --parallel --xunit-output ../gate-out/core.xml) > gate-out/core.log 2>&1 || { tail -20 gate-out/core.log | python3 .gate/scrub.py; exit 1; }
+          echo passed > gate-out/core-rc.txt
+          tail -5 gate-out/core.log | python3 .gate/scrub.py
+      - name: Local simulator transport
+        if: matrix.kind == 'ci'
+        timeout-minutes: 5
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          (git init -q .gate/site && cd .gate/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git b48584598d79593a4a684ac5905bf4ccfe0bc133 && git checkout -q --detach FETCH_HEAD) > .gate/site.log 2>&1
+          # Only this disposable Debug build defaults to the local mirror.
+          sed -i '' 's/: URLSessionHTTPClient()/: LocalSiteClient(port: 49173)/' App/Shell/AppModel.swift
+          grep -q 'LocalSiteClient(port: 49173)' App/Shell/AppModel.swift
+          sed -i '' 's/case .outside(let url): UIApplication.shared.open(url)/case .outside: break/' App/Shell/AppModel.swift
+          sed -i '' 's/openURL(Provisional.messageFormURL)/_ = Provisional.messageFormURL/g' App/Settings/{SettingsView,MessageView}.swift
+          python3 - <<'PY' 2>/dev/null
+          from pathlib import Path
+          p=Path('App/Reader/SiteWebView.swift')
+          s=p.read_text()
+          a='var blockRules: String { VisitCounter.contentRules(AppVisitCounter.mode) }'
+          b='var blockRules: String { String(VisitCounter.contentRules(AppVisitCounter.mode).dropLast()) + #",{"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}}]"# }'
+          assert s.count(a)==1
+          p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
+          PY
+          python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
+      - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
+        timeout-minutes: 5
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
+          rc=0
+          "$BIN/xcodegen" generate --spec project.yml > .gate/xcodegen.log 2>&1 || rc=$?
+          tail -2 .gate/xcodegen.log | python3 -u .gate/scrub.py || true
+          exit "$rc"
+
+      - name: Create this job's simulator (am-ci-gate- prefix)
+        id: sim
+        if: matrix.kind != 'release'
+        timeout-minutes: 5
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          read -r RT TYPE <<< "$(python3 - "${{ matrix.type }}" <<'PY'
+          import json, re, subprocess, sys
+          want = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
+          r = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          types = [t for t in d["devicetypes"] if ("Duo" in t["name"] if want == "Duo" else t["name"] == want)]
+          rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          for t in types:
+              for x in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
+                      print(x["identifier"], t["identifier"]); raise SystemExit
+          print("- -")
+          PY
+          )"
+          if [ "$TYPE" = "-" ]; then echo "::error::No ${{ matrix.type }} with a runtime on this Mac."; exit 1; fi
+          NAME="am-ci-gate-${{ matrix.tag }}-${{ github.run_id }}"
+          id="$(xcrun simctl create "$NAME" "$TYPE" "$RT")"
+          echo "$id" >> .gate/sims.txt
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "GATE simulator $NAME ($TYPE) on $RT: $id"
+
+      - name: Build for testing
+        if: matrix.kind != 'release'
+        timeout-minutes: 25
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          DERIVED="$PWD/DerivedData"; OUT="$PWD/gate-out"
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" > /dev/null 2>&1 || true
+          T0=$(date +%s); rc=0
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO > .gate/build-raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .gate/build-raw.log || true; } | head -40 | python3 -u .gate/scrub.py || true
+          echo "$rc" > gate-out/build-rc.txt
+          echo "GATE build rc=$rc, $(( $(date +%s) - T0 )) s"
+          exit "$rc"
+
+      - name: Check the app's icon and bundle as an upload would (ci.yml, iPhone)
+        if: matrix.icon
+        timeout-minutes: 3
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          APP="DerivedData/Build/Products/Debug-iphonesimulator/ArtificialMinds.app"
+          plutil -p "$APP/Info.plist" | grep -E "CFBundleIcon|CFBundleIconName" || { echo "::error::No icon in the app's Info.plist: an upload would be refused."; exit 1; }
+          [ -f "$APP/Assets.car" ] || { echo "::error::No Assets.car in the app."; exit 1; }
+          plutil -p "$APP/PlugIns/TodaysPictureWidget.appex/Info.plist" | grep -E "CFBundleIdentifier|NSExtensionPointIdentifier"
+          echo "GATE icon check passed" | tee gate-out/icon-check.txt
+
+      - name: Test (ci.yml's Test step, this shard)
+        if: matrix.kind == 'ci'
+        timeout-minutes: 56
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.amdevice }}
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          python3 -m http.server 49173 --bind 127.0.0.1 --directory .gate/site > .gate/mirror.log 2>&1 &
+          mirror=$!
+          python3 Testing/follow-site/site-server.py .gate/fixtures .gate/port .gate/http.log > .gate/server.log 2>&1 &
+          fixture=$!
+          trap 'kill "$mirror" "$fixture" 2>/dev/null || true' EXIT
+          sleep 1
+          kill -0 "$mirror" "$fixture"
+          export TEST_RUNNER_AM_SITE_PORT="$(cat .gate/port)"
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"; SIM="${{ steps.sim.outputs.id }}"
+          set +e
+          xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+          xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
+          xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
+          SEL="${{ matrix.sel }}"
+          echo "GATE selection: $SEL"
+          # The step ends itself by an alarm before the job's hour, leaving time for the summary and the simulator's deletion.
+          LEFT=$(( JOB_T0 + 55 * 60 - $(date +%s) ))
+          echo "GATE test alarm $LEFT s"
+          T0=$(date +%s)
+          perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$SIM" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.tag }}.xcresult" $SEL \
+            > .gate/test-raw.log 2>&1
+          rc=$?
+          { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:|Test session results|^[[:space:]]+[A-Za-z0-9_]+[.]test[A-Za-z0-9_]*[(][)]" .gate/test-raw.log || true; } \
+            | python3 -u .gate/scrub.py > "$OUT/${{ matrix.tag }}-test-lines.txt"
+
+          { grep -E "failed|error:|\*\* TEST|Executed|Restarting" "$OUT/${{ matrix.tag }}-test-lines.txt" || true; } | head -150
+          echo "GATE test rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/${{ matrix.tag }}-rc.txt"
+          exit "$rc"
+
+      - name: The iPad mini's checks (as in ci.yml; the simulator is this job's own)
+        id: mini
+        if: always() && matrix.mini && steps.sim.outputs.id != ''
+        timeout-minutes: 12
+        continue-on-error: true
+        env:
+          TEST_RUNNER_AM_DEVICE: ipadmini
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          python3 -m http.server 49173 --bind 127.0.0.1 --directory .gate/site > .gate/mirror.log 2>&1 &
+          mirror=$!
+          python3 Testing/follow-site/site-server.py .gate/fixtures .gate/port .gate/http.log > .gate/server.log 2>&1 &
+          fixture=$!
+          trap 'kill "$mirror" "$fixture" 2>/dev/null || true' EXIT
+          sleep 1
+          kill -0 "$mirror" "$fixture"
+          export TEST_RUNNER_AM_SITE_PORT="$(cat .gate/port)"
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"
+          read -r RT TYPE TNAME <<< "$(python3 - <<'PY'
+          import json, re, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
+          r = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          types = sorted([t for t in d["devicetypes"] if t["name"].startswith("iPad mini")], key=lambda t: t["name"])
+          rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          for t in reversed(types):
+              for x in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
+                      print(x["identifier"], t["identifier"], t["name"].replace(" ", "_")); raise SystemExit
+          print("- - -")
+          PY
+          )"
+          if [ "$TYPE" = "-" ]; then echo "GATE no iPad mini on this Mac"; exit 0; fi
+          MINI="$(xcrun simctl create "am-ci-gate-ipadmini-${{ github.run_id }}" "$TYPE" "$RT")"
+          echo "$MINI" >> .gate/sims.txt
+          echo "id=$MINI" >> "$GITHUB_OUTPUT"
+          echo "GATE mini am-ci-gate-ipadmini-${{ github.run_id }} ($TNAME) on $RT: $MINI"
+          xcrun simctl shutdown "${{ steps.sim.outputs.id }}" > /dev/null 2>&1 || true
+          xcrun simctl boot "$MINI" > /dev/null 2>&1 || true
+          set +e
+          xcrun simctl bootstatus "$MINI" -b > /dev/null 2>&1
+          T0=$(date +%s)
+          perl -e 'alarm shift; exec @ARGV' 660 xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$MINI" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipadmini.xcresult" \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testHomeWordsFit \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testTabBarAtLargeText \
+            -only-testing:ArtificialMindsUITests/ShellRetestTests/testViewerZoomKeysShare \
+            > .gate/mini-raw.log 2>&1
+          rc=$?
+          { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:" .gate/mini-raw.log || true; } \
+            | python3 -u .gate/scrub.py > "$OUT/ipadmini-test-lines.txt"
+          rm -f .gate/mini-raw.log
+          head -60 "$OUT/ipadmini-test-lines.txt"
+          echo "GATE mini rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/ipadmini-rc.txt"
+          exit "$rc"
+
+      - name: The Duo's displays (as in ci.yml)
+        if: always() && matrix.amdevice == 'duo' && steps.sim.outputs.id != ''
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          { xcrun simctl io "${{ steps.sim.outputs.id }}" enumerate 2>&1 || true; } | head -60 | python3 -u .gate/scrub.py || true
+
+      - name: Release build for a device, unsigned (ci.yml; what the TestFlight archive compiles)
+        if: matrix.kind == 'release'
+        timeout-minutes: 25
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          OUT="$PWD/gate-out"
+          T0=$(date +%s); rc=0
+          xcodebuild build \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$PWD/DerivedData-release" \
+            CODE_SIGNING_ALLOWED=NO > .gate/release-raw.log 2>&1 || rc=$?
+          { grep -E "error:|warning: |\*\* BUILD" .gate/release-raw.log || true; } | python3 -u .gate/scrub.py > "$OUT/release-lines.txt"
+          head -80 "$OUT/release-lines.txt"
+          echo "GATE release build rc=$rc, $(( $(date +%s) - T0 )) s" | tee -a "$OUT/release-lines.txt"
+          grep -q "\*\* BUILD SUCCEEDED" .gate/release-raw.log || { echo "::error::The Release build for a device failed: the TestFlight archive would fail too."; exit 1; }
+          rm -f .gate/release-raw.log
+          # No test switch in a Release build (audit 23): their names must not be in the binary.
+          BIN="DerivedData-release/Build/Products/Release-iphoneos/ArtificialMinds.app/ArtificialMinds"
+          [ -f "$BIN" ] || { echo "::error::No Release binary."; exit 1; }
+          if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
+          echo "GATE Release binary holds no test switch." | tee -a "$OUT/release-lines.txt"
+
+      - name: Result summary (test names, results, retries, durations)
+        if: always() && matrix.kind != 'release' && matrix.kind != 'parta'
+        timeout-minutes: 6
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"
+          shopt -s nullglob
+          for r in "$RESULTS"/*.xcresult; do
+            b="$(basename "$r" .xcresult)"
+            xcrun xcresulttool get test-results summary --path "$r" > .gate/raw-summary.json 2> /dev/null || true
+            xcrun xcresulttool get test-results tests --path "$r" > .gate/raw-tests.json 2> /dev/null || true
+            python3 .gate/scrub.py .gate/raw-summary.json > "$OUT/$b-summary.json"
+            python3 .gate/scrub.py .gate/raw-tests.json > "$OUT/$b-tests.json"
+            rm -f .gate/raw-summary.json .gate/raw-tests.json
+            python3 -I .gate/summary.py "$b" "$OUT/$b-summary.json" "$OUT/$b-tests.json" "$OUT" || echo "GATE summary failed for $b"
+          done
+          ls "$OUT"
+
+      - name: Delete this job's simulators only
+        if: always()
+        timeout-minutes: 3
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          [ -f .gate/sims.txt ] || { echo "GATE no simulator made"; exit 0; }
+          while read -r id; do
+            [ -n "$id" ] || continue
+            xcrun simctl shutdown "$id" > /dev/null 2>&1 || true
+            if xcrun simctl delete "$id" > /dev/null 2>&1; then echo "GATE deleted $id"; else echo "GATE could not delete $id"; fi
+          done < .gate/sims.txt
+
