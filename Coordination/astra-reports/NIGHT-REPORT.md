@@ -1,4 +1,4 @@
-Status: HOLD. Proof and first phone baseline reviewed. Missing input reproduced on main. See [the visual report](WALK-REPORT.md).
+Status: HOLD. iPhone baseline and candidate reviewed in part. Mirror filing fixed. Keyboard spacing needs work. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
