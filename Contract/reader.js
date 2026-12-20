@@ -504,11 +504,9 @@
   function onScroll() {
     var y = scrollY, dy = y - lastY;
     lastY = y;
-    /* the app's one-point nudge that makes WebKit draw (and its way back) is not reading: no place is saved for it,
-       so an essay only opened does not take "Continue reading" (review R-12) */
+    /* Keep the navigation bar fixed. A draw nudge is not a reading position. */
     if (Math.abs(dy) <= 1.5) return;
     userScrolled = true;
-    if (Math.abs(dy) > 6 && Date.now() > jumpUntil) post('bars', { dir: dy > 0 ? 'down' : 'up', top: y < 8, end: y + innerHeight >= document.documentElement.scrollHeight - 8 });
     var now = Date.now();
     /* a glide after the finger keeps the reader's scroll going past the 2.5 s after the touch */
     if (now < userUntil) userUntil = Math.max(userUntil, now + 600);

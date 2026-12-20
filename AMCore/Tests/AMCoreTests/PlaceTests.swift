@@ -26,6 +26,24 @@ final class PlaceTests: XCTestCase {
         XCTAssertEqual(edited.last, .top)
     }
 
+    func testOpenBeforeScrollingAndReopenWithoutLosingPosition() throws {
+        let router = LinkRouter(index: Fixture.index)
+        let essay = try XCTUnwrap(Fixture.index.pieces.first { $0.id == "3" })
+        let other = try XCTUnwrap(Fixture.index.pieces.first { $0.id == "4" })
+        var book = try JSONDecoder().decode(PlaceBook.self, from: Data(#"{"places":{}}"#.utf8))
+        book.opened(essay)
+        XCTAssertNil(book.place(for: essay.url))
+        XCTAssertEqual(book.continueReading(router: router)?.place.progress, 0)
+        book = try JSONDecoder().decode(PlaceBook.self, from: JSONEncoder().encode(book))
+        XCTAssertEqual(book.continueReading(router: router)?.piece.id, essay.id)
+        book.save(place(SiteURL.key(essay.url), progress: 0.4, at: 20))
+        book.opened(other)
+        XCTAssertEqual(book.continueReading(router: router)?.piece.id, other.id)
+        book.opened(essay)
+        XCTAssertEqual(book.continueReading(router: router)?.place.progress, 0.4)
+        XCTAssertEqual(book.place(for: essay.url)?.path, [3, 1])
+    }
+
     func testContinueReading() throws {
         let lora = "https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html"
         let toddler = "https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"

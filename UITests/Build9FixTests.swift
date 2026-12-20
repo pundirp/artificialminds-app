@@ -151,15 +151,18 @@ final class Build9FixTests: XCTestCase {
         let title = any("viewer-title")
         guard title.waitForExistence(timeout: 10) else { return XCTFail("No title") }
         sleep(1)
+        // Today can be the last picture in the collection.
+        let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '"))
+        let forward = arrows.count > 1 || arrows.firstMatch.label == "Picture 2"
         let first = title.label
         XCTAssertFalse(first.isEmpty)
         shot("14-keys-start")
-        app.typeKey(XCUIKeyboardKey.rightArrow, modifierFlags: [])
+        app.typeKey(forward ? XCUIKeyboardKey.rightArrow : XCUIKeyboardKey.leftArrow, modifierFlags: [])
         sleep(2)
         XCTAssertTrue(title.exists)
         XCTAssertNotEqual(title.label, first)
         shot("14-keys-next")
-        app.typeKey(XCUIKeyboardKey.leftArrow, modifierFlags: [])
+        app.typeKey(forward ? XCUIKeyboardKey.leftArrow : XCUIKeyboardKey.rightArrow, modifierFlags: [])
         sleep(2)
         XCTAssertEqual(title.label, first)
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
@@ -308,5 +311,101 @@ final class Build9FixTests: XCTestCase {
         XCTAssertTrue(card.exists, "the open card's second piece is headed Companion article")
         let old = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Also in this project")).firstMatch
         XCTAssertFalse(old.exists, "the old heading is gone")
+    }
+
+    private func latest(_ title: String, open: Bool = true) {
+        tab("Latest").tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
+        _ = row.waitForExistence(timeout: 5)
+        for _ in 0..<12 where !row.exists || !row.isHittable { app.swipeUp(velocity: .slow) }
+        guard row.exists && row.isHittable else { return XCTFail("Missing row: " + title) }
+        sleep(1)
+        shot("20-" + title)
+        if !open { return }
+        row.tap()
+        let ready = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'cover lifted'")).firstMatch
+        XCTAssertTrue(ready.waitForExistence(timeout: 30))
+        sleep(1)
+    }
+
+    func testLatestArtworkForVisualComparison() {
+        launch()
+        latest("Same Camera", open: false)
+        // Compare the entire camera and both lenses with the bundled source.
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        shot("20-landscape")
+    }
+
+    func testSizeLimitAfterOldOvershoot() {
+        app.launchArguments += ["-textStep", "2.0"]
+        launch()
+        app.buttons["Settings"].firstMatch.tap()
+        let plus = app.buttons["Larger"].firstMatch
+        XCTAssertTrue(plus.waitForExistence(timeout: 5))
+        XCTAssertFalse(plus.isEnabled)
+        app.buttons["Smaller"].firstMatch.tap()
+        XCTAssertTrue(plus.isEnabled)
+        shot("04-one-step-down")
+        app.buttons["Done"].firstMatch.tap()
+        latest("Artificial Minds and the Law")
+        shot("04-smaller-page")
+        app.buttons["More"].firstMatch.tap()
+        XCTAssertTrue(plus.waitForExistence(timeout: 4))
+        XCTAssertTrue(plus.isEnabled)
+    }
+
+    func testHomeBeforeFirstScroll() {
+        launch()
+        let title = "Folding a Protein"
+        latest(title)
+        app.buttons["Back"].firstMatch.tap()
+        tab("Home").tap()
+        let resume = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Continue reading' AND label CONTAINS %@", title)).firstMatch
+        XCTAssertTrue(resume.waitForExistence(timeout: 6))
+        shot("06-home")
+        resume.tap()
+        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    func testContentsFirstDrag() {
+        launch()
+        latest("Folding a Protein")
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'The dozen networks'")).firstMatch
+        if !row.exists { app.buttons["Contents"].firstMatch.tap() }
+        guard row.waitForExistence(timeout: 5) else { return XCTFail("No chapters") }
+        sleep(1)
+        let header = app.staticTexts["Contents"].firstMatch
+        let y = header.frame.minY, old = row.frame.minY
+        let start = row.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.9))
+        shot("08-before")
+        start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -62)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        sleep(1)
+        shot("08-after")
+        XCTAssertEqual(header.frame.minY, y, accuracy: 3)
+        XCTAssertTrue(!row.exists || row.frame.minY < old - 10)
+    }
+
+    func testBackStaysFixedThroughReversals() {
+        launch()
+        latest("Folding a Protein")
+        let back = app.buttons["Back"].firstMatch
+        XCTAssertTrue(back.isHittable)
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.67, dy: 0.55))
+        func drag(_ points: CGFloat) {
+            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: points)), withVelocity: .slow, thenHoldForDuration: 0.3)
+            sleep(1)
+        }
+        let initialFrame = back.frame
+        drag(-220)
+        XCTAssertTrue(back.exists && back.isHittable)
+        XCTAssertEqual(back.frame, initialFrame)
+        drag(22)
+        shot("01-short-reversal")
+        XCTAssertTrue(back.exists && back.isHittable)
+        XCTAssertEqual(back.frame, initialFrame)
+        drag(130)
+        XCTAssertTrue(back.waitForExistence(timeout: 3) && back.isHittable)
+        shot("01-sustained")
     }
 }

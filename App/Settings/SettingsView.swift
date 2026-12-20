@@ -5,6 +5,7 @@ import AMCore
 /// sizes shown before anything starts (Guideline 4.2.3) and what the app keeps by itself, then About, Send a message
 /// (the app's own form) and the privacy policy (in the reader).
 struct SettingsView: View {
+    @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -18,15 +19,17 @@ struct SettingsView: View {
                         Text(Words.textSize).font(Theme.sans(17)).foregroundStyle(Theme.ink)
                         Spacer()
                         HStack(spacing: 0) {
-                            Button { model.textStep = max(1.0, model.textStep - 0.05) } label: {
+                            Button { model.adjustText(larger: false, scale: Double(bodySize / 17)) } label: {
                                 Text("A").font(.system(size: 14)).frame(width: 44, height: 44).contentShape(Rectangle())
                             }
-                            .accessibilityLabel(Text("Smaller"))   // Draft words.
+                            .accessibilityLabel(Text("Smaller"))
+                            .disabled(model.textStep <= 1.0)   // Draft words.
                             Rectangle().fill(Theme.hair).frame(width: 1, height: 18)
-                            Button { model.textStep = min(2.0, model.textStep + 0.05) } label: {
+                            Button { model.adjustText(larger: true, scale: Double(bodySize / 17)) } label: {
                                 Text("A").font(.system(size: 20)).frame(width: 44, height: 44).contentShape(Rectangle())
                             }
-                            .accessibilityLabel(Text("Larger"))    // Draft words.
+                            .accessibilityLabel(Text("Larger"))
+                            .disabled(model.textStep >= model.textLimit(scale: Double(bodySize / 17)))    // Draft words.
                         }
                         .foregroundStyle(Theme.ink)
                         .background(Capsule().fill(Theme.tint))

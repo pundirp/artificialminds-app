@@ -144,7 +144,7 @@ struct LatestRow: View {
         return layout {
             words.frame(maxWidth: .infinity, alignment: .leading)
             if let pic = row.piece.listPicture {
-                StoredImage(url: pic.url, alt: "").frame(width: 112, height: 84).accessibilityHidden(true)
+                StoredImage(url: pic.url, contentMode: .fit, alt: "").frame(width: 112, height: 84).accessibilityHidden(true)
             }
         }
         .padding(.vertical, 18)

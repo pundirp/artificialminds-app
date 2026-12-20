@@ -111,13 +111,27 @@ public enum RestoreStep: Sendable, Equatable {
 /// Places kept on the device, and the Continue reading rule.
 public struct PlaceBook: Codable, Sendable, Equatable {
     public var places: [String: ReadingPlace] = [:]
+    // Opening a page changes recency without manufacturing a restore target.
+    private var openedURL: String?
     public init() {}
+
+    public mutating func opened(_ piece: Piece, at date: Date = Date()) {
+        guard piece.kind == .essay, piece.status.isShown else { return }
+        let key = SiteURL.key(piece.url)
+        if places[key] != nil {
+            places[key]?.savedAt = date
+            openedURL = nil
+        } else {
+            openedURL = key
+        }
+    }
 
     /// A place is finished when the reader has passed this share of the page.
     public static let finished = 0.97
 
     public mutating func save(_ place: ReadingPlace) {
         if place.inBack, places[place.url] != nil { return }
+        if openedURL == place.url { openedURL = nil }
         places[place.url] = place
     }
 
@@ -126,6 +140,10 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     /// The essay last read and not finished, still live, after following moves. Experiments and
     /// the gallery are never "continued".
     public func continueReading(router: LinkRouter) -> (piece: Piece, place: ReadingPlace)? {
+        if let key = openedURL, let p = router.piece(forKey: key), p.kind == .essay, p.status.isShown {
+            return (p, ReadingPlace(url: key, pageHash: nil, key: "", path: [], quote: "",
+                                    headingID: nil, fraction: 0, progress: 0, savedAt: .distantPast))
+        }
         for place in places.values.sorted(by: { $0.savedAt > $1.savedAt }) {
             guard place.progress < Self.finished, let p = router.piece(forKey: place.url),
                   p.status.isShown, p.kind == .essay || { if case .unknown = p.kind { return true }; return false }() else { continue }
@@ -144,6 +162,9 @@ public struct PlaceBook: Codable, Sendable, Equatable {
             moved.url = SiteURL.key(p.url)
             if let existing = next[moved.url], existing.savedAt > moved.savedAt { continue }
             next[moved.url] = moved
+        }
+        if let key = openedURL {
+            openedURL = router.piece(forKey: key).flatMap { $0.status.isShown ? SiteURL.key($0.url) : nil }
         }
         places = next
     }

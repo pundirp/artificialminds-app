@@ -135,9 +135,21 @@ final class AppModel {
         trace("open \(what)")
     }
 
-    // Reading: the Aa step, 1.0 to 2.0 in steps of 0.05, kept in the app's own defaults
+    // Reading: the Aa step, 1.0 to 1.35 in steps of 0.05, kept in the app's own defaults
     // (UserDefaults, reason CA92.1 in PrivacyInfo.xcprivacy).
-    var textStep: Double = UserDefaults.standard.object(forKey: "textStep") as? Double ?? 1.0
+    private(set) var textStep = min(1.35, max(1.0, UserDefaults.standard.double(forKey: "textStep")))
+
+    func textLimit(scale: Double, page: Piece? = nil) -> Double {
+        max(1, min(1.35, (page?.textCeiling ?? 1.35) / max(scale, 0.01)))
+    }
+
+    func adjustText(larger: Bool, scale: Double, page: Piece? = nil) {
+        let limit = textLimit(scale: scale, page: page)
+        let current = min(textStep, limit)
+        let next = (current * 100 + (larger ? 5 : -5)).rounded() / 100
+        textStep = max(1, min(limit, next))
+        UserDefaults.standard.set(textStep, forKey: "textStep")
+    }
 
     // Services
     @ObservationIgnored let store: FileStore?

@@ -306,9 +306,10 @@ struct ReaderView: View {
                     }.accessibilityLabel(Words.share)
                     Menu {
                         Section(Words.textSize) {
-                            Button("Larger") { model.textStep = min(2.0, model.textStep + 0.05) }   // Draft words.
-                                .disabled(model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)) >= (piece?.textCeiling ?? 1.35))
-                            Button("Smaller") { model.textStep = max(1.0, model.textStep - 0.05) }  // Draft words.
+                            Button("Larger") { model.adjustText(larger: true, scale: Double(bodySize / 17), page: piece) }   // Draft words.
+                                .disabled(model.textStep >= model.textLimit(scale: Double(bodySize / 17), page: piece))
+                            Button("Smaller") { model.adjustText(larger: false, scale: Double(bodySize / 17), page: piece) }
+                                .disabled(model.textStep <= 1.0)  // Draft words.
                         }
                         Button(Words.copyLink) { UIPasteboard.general.url = url }
                     } label: { InkIcon("am-menu", size: 26) }
@@ -322,6 +323,7 @@ struct ReaderView: View {
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
             .presentationDetents([.medium, .large])
+            .presentationContentInteraction(.scrolls)
         }
         .sheet(item: Binding(get: { note.map { NoteText(text: $0) } }, set: { note = $0?.text })) { n in
             ScrollView { Text(n.text).font(Theme.serif(17)).padding(Layout.side) }
@@ -573,7 +575,13 @@ struct ReaderView: View {
             machine.arrived(now: Date())
             if was != machine.state { model.trace("bytes came: the failure line goes") }
         case .loaded:
-            if !pageLoaded { model.trace("page shown") }
+            if !pageLoaded {
+                model.trace("page shown")
+                if let piece, piece.kind == .essay {
+                    model.places.opened(piece)
+                    model.saveState()
+                }
+            }
             pageLoaded = true
             machine.loaded(now: Date())
             if let piece { model.markOpened(piece) }
@@ -653,10 +661,8 @@ struct ReaderView: View {
             progress = p.progress
             model.places.save(p)
             model.placesChanged()
-        case .bars(let up):
-            model.trace("bars \(up ? "up" : "down") side=\(sideBars ? "yes" : "no") size=\(Int(screenSize.width))x\(Int(screenSize.height))")
-            guard !sideBars && !systemSideBars else { return }
-            withAnimation(.easeOut(duration: 0.2)) { barsShown = up }
+        case .bars:
+            break // The owner chose a persistent reader header.
         case .note(let t): note = t
         case .picture(let src):
             if let id = model.index?.pictures.first(where: { $0.file == SiteURL.toWeb(src) || $0.sizes.values.contains { $0 == SiteURL.toWeb(src) } })?.id {
