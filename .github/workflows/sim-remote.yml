@@ -1,6 +1,6 @@
-# astra/sim-remote: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
+# astra/walk: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
 # page on 127.0.0.1 that the coordinator opens in the browser pane on the same Mac. Approved by the owner for test jobs
-# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/sim-remote that changes
+# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/walk that changes
 # .github/sim-remote/start.txt; never on pull_request.
 #
 # The app and its tests are those of `ref` (default main); only the tool's files (UITests/SimRemote and
@@ -15,34 +15,25 @@ name: sim-remote
 
 on:
   push:
-    branches: ['astra/sim-remote']
+    branches: ['astra/walk']
     paths: ['.github/sim-remote/start.txt']
 
 permissions:
   contents: read
 
 concurrency:
-  group: astra-sim-remote
+  group: astra-hosted-walk
   cancel-in-progress: false
 
 jobs:
   mac:
     name: Sim remote
-    runs-on: [self-hosted, pundir-mac]
+    runs-on: xcode-27
     timeout-minutes: 300
     defaults:
       run:
         shell: bash
     steps:
-      - name: The runner is am-mac
-        timeout-minutes: 1
-        run: |
-          mkdir -p "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          if [ "$RUNNER_NAME" = "am-mac" ]; then echo "SIMREMOTE runner am-mac"; else echo "SIMREMOTE STOP: this runner is not am-mac"; exit 1; fi
-
-      # A quiet checkout of this commit (public repository, no credentials): actions/checkout prints the runner's
-      # folders, which name the Mac's account; this step prints no path.
       - name: Get the tool (quiet)
         timeout-minutes: 5
         run: |

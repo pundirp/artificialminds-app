@@ -118,7 +118,7 @@ def main():
         cmd({"verb": "tap", "x": hit[0], "y": hit[1]})
         cmd({"verb": "wait", "seconds": 2})
         d = dump()
-    hit = find(d, r"id=band-\d+\b") or find(d, r"^\s*Button .*(Feel|Likely|Toddler|Truck|Protein|Law|Finch)")
+    hit = find(d, r"id=band-2\b") or find(d, r"^\s*Button .*(Feel|Likely|Toddler|Truck|Protein|Law|Finch)")
     if hit:
         say("first essay card: " + hit[2])
         cmd({"verb": "tap", "x": hit[0], "y": hit[1]})
@@ -129,7 +129,7 @@ def main():
     shot("card")
 
     d = dump()
-    read = find(d, r"^\s*Button 'Read")
+    read = find(d, r"id=Read\b|^\s*Button 'Read")
     if read:
         cmd({"verb": "tap", "x": read[0], "y": read[1]})
         cmd({"verb": "wait", "seconds": 6})
@@ -137,6 +137,23 @@ def main():
     cmd({"verb": "wait", "seconds": 2})
     shot("swiped")
 
+    def tapname(pattern, name):
+        item = find(dump(), pattern)
+        if not item:
+            say("missing " + name)
+            return False
+        cmd({"verb": "tap", "x": item[0], "y": item[1]})
+        cmd({"verb": "wait", "seconds": 2})
+        shot(name)
+        return True
+    if tapname(r"^\s*Button 'Menu'", "tiles"):
+        if tapname(r"^\s*Button 'Settings'", "settings"):
+            tapname(r"id=size-120", "large")
+            tapname(r"^\s*Button 'Done'", "after-size")
+        else:
+            tapname(r"^\s*Button 'Close'", "closed")
+    if tapname(r"^\s*Button 'Contents'", "contents"):
+        tapname(r"^\s*Button 'Close'", "after-contents")
     # Back to the tabs, then Search.
     for _ in range(3):
         d = dump()
