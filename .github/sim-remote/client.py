@@ -76,7 +76,7 @@ def find(text, pattern):
     for line in text.split("\n"):
         if re.search(pattern, line):
             m = re.search(r"n=([0-9.]+),([0-9.]+)", line)
-            if m:
+            if m and all(0<float(v)<1 for v in m.groups()):
                 return float(m.group(1)), float(m.group(2)), line.strip()[:120]
     return None
 
@@ -99,7 +99,7 @@ def main():
 
     def act(label, verb, **kwargs):
         a=cmd(dict(verb=verb,**kwargs))
-        time.sleep(1.5 if verb!='wait' else 0.1)
+        time.sleep(0.85 if verb!='wait' else 0.1)
         shot(label if a.get('ok') else label+' (not completed)')
         return a.get('ok')
     def tap(label,pattern):
@@ -116,9 +116,40 @@ def main():
         pt=find(dump(),r'^\s*(SearchField|TextField|TextView)')
         if not pt: return False
         return act('Type '+text,'type',x=pt[0],y=pt[1],text=text)
-    wait('Open Home offline',6)
-    tap('Open Latest',r"^\s*(Button|Tab) 'Latest'")
-    tap('Open menu',r"^\s*Button 'Menu'")
+    def b(label):return tap(label,r"^\s*(Button|Tab) '"+label+"'")
+    def reset():act('Reopen offline','launch',args='-uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES')
+    wait('Home',4)
+    tap('Expand Feel','id=band-2 ')
+    tap('Read Feel',"id=Read |id=band-title-2 |Button 'Read'")
+    wait('Reader',2)
+    swipe()
+    act('Reverse slightly','swipe',x1=.6,x2=.6,y1=.4,y2=.45,duration=.5,hold=.2)
+    b('Contents')
+    swipe('Scroll contents')
+    swipe('Return towards first section',False)
+    reset()
+    b('Home')
+    b('Search')
+    reset()
+    b('Menu')
+    b('Settings')
+    tap('Increase size','id=size-120 ')
+    swipe('More settings')
+    reset()
+    b('Latest')
+    tap('Open Law',"Button '.*Artificial Minds and the Law")
+    b('Share')
+    reset()
+    b('Gallery')
+    tap('Today','id=gallery-today')
+    tap('Next picture',"Button 'Next")
+    tap('Close picture','id=viewer-close')
+    swipe('Gallery grid')
+    b('Experiments')
+    tap('Mirror Search',"Button '.*Mirror Search")
+    wait('Experiment ready')
+    if b('Begin') and b('Skip'):
+        if typein('blue sky'): b('File it')
 
     return 0
 
