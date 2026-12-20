@@ -1,4 +1,4 @@
-Status: HOLD. Baseline Back exits Canon. Reader comparison pending. Hold release. See [the visual report](WALK-REPORT.md).
+Status: HOLD. HOLD. Six walks reviewed, through 50586122186. Tablet 50586395471 still in session beyond expected deadline. Phone 50586681274 pending. Current astra/reader 80b5c5f includes unverified adjustments to web scrolling, gallery sizing and text options. No new gate pass. The earlier 4116ea0 is the first comparison build. Do not merge the walk harness or evidence branches. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
