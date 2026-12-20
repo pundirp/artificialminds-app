@@ -164,6 +164,21 @@ final class Build9FixTests: XCTestCase {
     func testViewerHardwareKeysWithoutEditing() throws { try viewerKeys(checkEscape: false) }
     func testEscapeAfterArrows() throws { try viewerKeys(checkEscape: true) }
 
+    private func viewerKey(_ key: XCUIKeyboardKey) {
+        #if targetEnvironment(simulator)
+        if device == "duo", ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"]?.hasPrefix("am-ci-") == true {
+            guard let keyboard = NSClassFromString("AMTestKeyboard") as? NSObject.Type else {
+                XCTFail("Simulator keyboard unavailable")
+                return
+            }
+            let usage = key == .rightArrow ? 79 : key == .leftArrow ? 80 : 41
+            _ = keyboard.perform(NSSelectorFromString("press:"), with: NSNumber(value: usage))
+            return
+        }
+        #endif
+        app.typeKey(key, modifierFlags: [])
+    }
+
     private func viewerKeys(checkEscape: Bool) throws {
         app.launchArguments.append("-uiTestingTrace")
         launch()
@@ -180,21 +195,21 @@ final class Build9FixTests: XCTestCase {
         let first = title.label
         XCTAssertFalse(first.isEmpty)
         shot("14-keys-start")
-        app.typeKey(forward ? XCUIKeyboardKey.rightArrow : XCUIKeyboardKey.leftArrow, modifierFlags: [])
+        viewerKey(forward ? XCUIKeyboardKey.rightArrow : XCUIKeyboardKey.leftArrow)
         sleep(2)
         XCTAssertTrue(title.exists)
         XCTAssertNotEqual(title.label, first)
         shot("14-keys-next")
-        app.typeKey(forward ? XCUIKeyboardKey.leftArrow : XCUIKeyboardKey.rightArrow, modifierFlags: [])
+        viewerKey(forward ? XCUIKeyboardKey.leftArrow : XCUIKeyboardKey.rightArrow)
         sleep(2)
         XCTAssertEqual(title.label, first)
         guard checkEscape else { return }
-        app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+        viewerKey(XCUIKeyboardKey.escape)
         let closed = any("viewer-close").waitForNonExistence(timeout: 6)
         if !closed {
             let keys = any("app-trace-keys")
             note("14-escape-viewer", keys.exists ? keys.label : "no key trace")
-            if keys.exists { try requireEscapeDelivery(keys.label) }
+            if device != "duo", keys.exists { try requireEscapeDelivery(keys.label) }
         }
         XCTAssertTrue(closed)
         XCTAssertTrue(today.isHittable)
