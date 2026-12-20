@@ -88,7 +88,12 @@ final class ShellTests: XCTestCase {
             button(containing: "Can Artificial Minds Feel").tap(); sleep(1)
             button(containing: "Who Learns Faster").tap(); sleep(2)
             shot("A01-split")
-            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Who Learns Faster'")).firstMatch.exists)
+            // The open title is now the Read control. The closed column has the same words.
+            let title = app.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier == 'Read' AND label BEGINSWITH 'Who Learns Faster'")
+            ).firstMatch
+            XCTAssertTrue(title.exists, "The third card's title is the open reading control")
+            XCTAssertTrue(title.isHittable, "The title can open the essay")
         }
     }
 
