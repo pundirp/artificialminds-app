@@ -468,7 +468,25 @@
     };
     var root = article(), used = new Set();
     anchors = m.chapters.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    // Feel has a standalone sources heading, with the notes in its following sibling.
+    var heading = root.querySelector('div.chapter#sources');
+    var notes = heading && heading.nextElementSibling;
+    if (notes && notes.matches('section.leaf') && notes.querySelector('ol.notes') && !heading.closest('details')) {
+      var sources = node('details');
+      sources.className = 'am-fold';
+      heading.before(sources);
+      var label = node('summary');
+      label.textContent = heading.textContent.trim();
+      label.id = heading.id;
+      heading.remove();
+      sources.append(label, notes);
+      used.add(heading);
+      appendixIds[heading.id] = true;
+    }
     m.sections.forEach(function (entry) {
+      if (entry.title === 'Appendix' && m.sections.some(function (other) {
+        return other.id === entry.id && other.title !== entry.title;
+      })) return;
       var el = document.getElementById(entry.id);
       if (!el || used.has(el) || /^(s-)?appendi(x|ces)$/.test(entry.id) || el.closest('details')) return;
       used.add(el);
