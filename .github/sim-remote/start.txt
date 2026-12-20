@@ -1,6 +1,6 @@
-device: iPhone Duo
+device: iPad Pro 13-inch (M5)
 minutes: 25
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
 ref: a2b387dff1458bd76d48b7c45e1db43dbc3f98cb
 selftest: true
-run: fixed-duo-archive
+run: fixed-ipad-archive
