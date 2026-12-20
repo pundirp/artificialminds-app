@@ -20,7 +20,8 @@ struct SettingsView: View {
                     let choices = [1.0, 1.1, 1.2, 1.35].filter { $0 < limit - 0.005 } + [limit]
                     let effective = min(model.textStep, limit)
                     let selected = choices.min { abs($0 - effective) < abs($1 - effective) }
-                    SmallCapsLabel(text: Words.textSize).padding(.top, 18)
+                    SmallCapsLabel(text: "Reading").padding(.top, 18)
+                    Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)
                     Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(effective)))
                         .padding(.vertical, 12)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 134))]) {
@@ -39,7 +40,8 @@ struct SettingsView: View {
                     }.settingsRow()
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
-                    SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)
+                    SmallCapsLabel(text: "On this device").padding(.top, 26)
+                    Text(Words.keepForOffline).font(Theme.sans(17)).padding(.top, 12)
                     KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, changed: refreshKept).settingsRow()
                     KeepRow(set: .galleryPictures, title: Words.keepGallery, changed: refreshKept).settingsRow()
                     // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
@@ -64,8 +66,10 @@ struct SettingsView: View {
                     // "The app also keeps the essays you open and the three newest, …" is not shown in 1.0: every essay
                     // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
 
+                    SmallCapsLabel(text: Words.appName).padding(.top, 22)
                     NavRow(title: "About Artificial Minds") {   // the mock's words
-                        model.readerReturn = .settings; model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
+                        if model.readerPath.isEmpty { model.readerReturn = .settings }
+                        model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
                     .padding(.top, 8)
                     switch Provisional.messageRoute {
@@ -85,7 +89,8 @@ struct SettingsView: View {
                             .buttonStyle(.plain)
                     }
                     NavRow(title: Words.privacyPolicy) {
-                        model.readerReturn = .settings; model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
+                        if model.readerPath.isEmpty { model.readerReturn = .settings }
+                        model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
                     }
                     if AppModel.tracing {
                         // UI tests only: the trace's Send a message lines (the reader's trace label shows only in the reader).
@@ -147,7 +152,12 @@ struct NavRowLabel: View {
     var icon = "am-chevron-right"
     var body: some View {
         HStack {
-            Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
+                if icon == "am-open-external" {
+                    Text("Opens in Safari").font(Theme.sans(14)).foregroundStyle(Theme.grey).accessibilityHidden(true)
+                }
+            }
             Spacer()
             InkIcon(icon, size: 18).foregroundStyle(Theme.grey)
         }

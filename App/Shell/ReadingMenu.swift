@@ -34,6 +34,7 @@ struct ReadingBar: View {
                 }.onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 }
             }
             icon("am-menu", "Menu") { searching = false; menu = true }
+
         }
         .foregroundStyle(Theme.ink).buttonStyle(.plain)
         .padding(.leading, back == nil ? 16 : 2).padding(.trailing, 4)
@@ -125,7 +126,7 @@ private struct ReadingMenu: View {
             }.padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.hair))
                 .contentShape(Rectangle())
-        }.accessibilityAddTraits(active ? .isSelected : [])
+        }.accessibilityAddTraits(active ? .isSelected : []).accessibilityIdentifier("tile-" + page.id)
     }
 }
 

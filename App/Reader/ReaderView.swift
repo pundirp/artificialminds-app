@@ -50,7 +50,7 @@ struct ReaderView: View {
     @State private var progress: Double = 0
     @State private var note: String?
     @State private var showContents = false
-    /// Where the Share button is, for the iPad's popover (B-05).
+    /// A book closes before the reader returns to the previous essay.
     @State private var bookOpen = false
     @State private var dismissBook = 0
     @State private var selectedChapter: String?
@@ -130,7 +130,7 @@ struct ReaderView: View {
         readerStack
             .safeAreaInset(edge: .leading, spacing: 0) {
                 if columnFits && columnOpen {
-                    ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                    ContentsSheet(current: selectedChapter ?? contents.chapters.first?.id, chapters: contents.chapters, appendix: contents.appendix, onClose: {
                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
                     }) { id in
                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
@@ -300,7 +300,7 @@ struct ReaderView: View {
         .toolbar(.hidden, for: .navigationBar)
 
         .sheet(isPresented: $showContents) {
-            ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix) { id in
+            ContentsSheet(current: selectedChapter ?? contents.chapters.first?.id, chapters: contents.chapters, appendix: contents.appendix) { id in
                 showContents = false
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
@@ -642,7 +642,7 @@ struct ReaderView: View {
             retry()
         case .place(let p):
             progress = p.progress
-            selectedChapter = p.headingID
+            selectedChapter = p.headingID ?? contents.chapters.first?.id
             model.places.save(p)
             model.placesChanged()
         case .book(let open): bookOpen = open

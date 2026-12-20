@@ -410,4 +410,68 @@ final class Build9FixTests: XCTestCase {
         XCTAssertTrue(back.waitForExistence(timeout: 3) && back.isHittable)
         shot("01-sustained")
     }
+
+    func testMenuChaptersAndRelatedReading() {
+        launch()
+        let menu = app.buttons["Menu"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 8))
+        menu.tap()
+        let tile = app.buttons["tile-2a"].firstMatch
+        guard tile.waitForExistence(timeout: 5) else { return XCTFail("Missing illustrated article") }
+        shot("15-menu")
+        tile.tap()
+        let back = app.buttons["Back"].firstMatch
+        guard back.waitForExistence(timeout: 10) else { return XCTFail("Missing reader") }
+        XCTAssertTrue(app.buttons["Contents"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["Share"].firstMatch.exists)
+        let web = app.webViews.firstMatch
+        guard web.waitForExistence(timeout: 10) else { return XCTFail("Missing page") }
+        sleep(3)
+        shot("01-top")
+        menu.tap()
+        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        XCTAssertTrue(tile.isSelected)
+        shot("15-current")
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        let copy = web.buttons["Copy link"].firstMatch
+        for _ in 0..<36 where !copy.exists || !copy.isHittable {
+            web.swipeUp(velocity: .fast)
+        }
+        shot("19-ending")
+        XCTAssertTrue(copy.exists && copy.isHittable)
+        let related = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Artificial Minds and the Law")).allElementsBoundByIndex.last
+        guard let related, related.isHittable else { return XCTFail("Missing companion at article end") }
+        related.tap()
+        sleep(3)
+        shot("19-companion")
+        back.tap()
+        XCTAssertTrue(copy.waitForExistence(timeout: 5) && copy.isHittable, "Back restores the article ending")
+    }
+
+    func testEmptySearchMapAndGalleryIntroduction() {
+        launch()
+        app.buttons["Search"].firstMatch.tap()
+        let page = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Can Artificial Minds Feel")).firstMatch
+        XCTAssertTrue(page.waitForExistence(timeout: 6))
+        shot("10-empty-map")
+        let field = app.textFields["search-field"].firstMatch
+        guard field.waitForExistence(timeout: 5) else { return XCTFail("Missing field") }
+        field.tap()
+        field.typeText("toddler")
+        XCTAssertTrue(app.buttons.matching(identifier: "search-row").firstMatch.waitForExistence(timeout: 8))
+        shot("10-toddler")
+        field.typeText("xyzzyqqqq")
+        sleep(2)
+        XCTAssertFalse(app.buttons.matching(identifier: "search-row").firstMatch.exists)
+        shot("10-no-result")
+        app.terminate()
+        launch()
+        tab("Gallery").tap()
+        let intro = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "About Still Point")).firstMatch
+        guard intro.waitForExistence(timeout: 5) else { return XCTFail("Missing introduction") }
+        intro.tap()
+        shot("13-introduction")
+        XCTAssertTrue(app.buttons["gallery-today"].firstMatch.exists)
+    }
 }

@@ -108,16 +108,16 @@ struct RootView: View {
         })
         return TabView(selection: selection) {
             Tab(value: AppTab.home) {
-                TabScreen(title: Words.appName, serifTitle: true) { HomeView() }.tint(Theme.ink)
+                TabScreen { HomeView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.home, icon: "am-home", selected: model.tab == .home) }
             Tab(value: AppTab.latest) {
-                TabScreen(title: Words.Tab.latest) { LatestView() }.tint(Theme.ink)
+                TabScreen { LatestView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.latest, icon: "am-latest", selected: model.tab == .latest) }
             Tab(value: AppTab.gallery) {
-                TabScreen(title: Words.galleryName) { GalleryView() }.tint(Theme.ink)
+                TabScreen { GalleryView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.gallery, icon: "am-gallery", selected: model.tab == .gallery) }
             Tab(value: AppTab.experiments) {
-                TabScreen(title: Words.Tab.experiments) { ExperimentsView() }.tint(Theme.ink)
+                TabScreen { ExperimentsView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.experiments, icon: "am-experiments", selected: model.tab == .experiments) }
         }
         .tabViewStyle(.sidebarAdaptable)
@@ -140,12 +140,9 @@ struct AppTabLabel: View {
     }
 }
 
-/// One tab's screen: the app's top bar (Settings at the left, the title, Search at the right) and
-/// the offline line under it.
+/// Root tabs share a masthead and an offline notice.
 struct TabScreen<Content: View>: View {
     @Environment(AppModel.self) private var model
-    var title: String
-    var serifTitle = false
     @ViewBuilder var content: () -> Content
 
     var body: some View {
