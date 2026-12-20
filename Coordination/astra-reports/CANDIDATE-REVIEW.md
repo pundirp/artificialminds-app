@@ -45,7 +45,7 @@ Run | Scope | Result
 
 [50676537343](https://github.com/pundirp/artificialminds-app/actions/runs/50676537343) | 378f7c8 | SE, Duo and iPad each 2 / 0 / 0. The open title and unread essay checks passed without retries.
 [50677223902](https://github.com/pundirp/artificialminds-app/actions/runs/50677223902) | 2732102 | AMCore 457 / 0 / 0. Privacy and bundle checks passed. Unsigned Release built without the test switch. All seven patches applied individually and together to site 3a3cee6.
-[50678923831](https://github.com/pundirp/artificialminds-app/actions/runs/50678923831) | a2b387d | Clipping capture tests, Duo 1 / 0 / 0 and iPad 1 / 0 / 0. Core and Release pending.
+[50678923831](https://github.com/pundirp/artificialminds-app/actions/runs/50678923831) | a2b387d | Clipping capture tests, Duo 1 / 0 / 0 and iPad 1 / 0 / 0. Privacy and bundle checks succeeded. AMCore reached 457/457 and exited successfully. Unsigned Release built in 29 seconds. The test switch was absent.
 
 ## Reading through the candidate
 
@@ -55,11 +55,14 @@ I inspected each frame on numbered contact sheets and enlarged selected details.
 - [Duo cover, 519 frames](REVIEW-50668541485.md). 50668541485 reached all eleven endings. Mirror and Movie responded. On the largest setting the back label truncates. Home offered LoRA offline. The paper remains white in system dark appearance by design.
 - [First inner pass and archive checks, 220 frames](REVIEW-50676832544.md). 50676832544 opened the Duo simulator using a virtual hinge event in the test harness only. The window measured 669 × 951 points. Home expanded to two columns. Both size extremes were visible. The initial swipe commands stalled. On the cover Grammar removed It. 50677134042 and 50677214263 confirmed both chart controls and a blank inline newspaper despite working zoom.
 - [Second inner pass, 511 frames](REVIEW-50678141074.md). 50678141074 used direct web view gestures. Feel, Law, Toddler, Likely Story, Talking Machine, Finch, Attention, Canon, Truck, Folding and LoRA reached their footers in frames 65, 107, 144, 184, 229, 254, 295, 331, 396, 467 and 509 respectively. Mirror accepted text and showed both reports. Grammar removed the subject. Movie paused. Reveal followed a missed choice and the chart showed only the line. Frame 192 confirmed the missing inline scan here too.
+- [Diagnostic and final rechecks, 100 frames](REVIEW-50679047314.md). In 50678455604 the empty inset filled when the frame transform was removed. 2732102 removed isolation and multiply. a2b387d also removed rotation and will-change. The scan now displays inline on [iPad](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50679071347-1/0006.jpg), [Duo cover](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50679047314-1/0009.jpg) and the open display. Zoom worked on iPad and cover. On those two devices quitting offline and relaunching with restore enabled returned to the same passage with a small vertical shift. Compare frames 13 and 16 on iPad and 22 and 25 on the cover. In 50683235774 the open Duo registered four choices, scored two correct on Reveal and showed both the chart line and marker. This completes the five experiment interactions across the walks on both devices.
+
+The five review files cover 1,773 frames. The earlier misses are retained in their original sequence.
 
 ## Still open
 
 - Build9FixTests.testEscapeAfterArrows and testViewerHardwareKeysWithoutEditing failed twice on the Duo cover. The trace recorded no arrow despite first-responder focus. The image stayed on Refrigerator Blue. A physical keyboard is needed to distinguish simulator delivery from viewer behavior. Keep the failures visible. SE and iPad skipped two Escape probes each and Duo skipped Escape after filing.
-- 2732102 removed isolation and multiply on the clipping. a2b387d also removed the slight rotation. Inspect the inline scan before accepting this change.
+- The Duo cover shortens the back label at maximum text. The build still warns about actor isolation for isBoldTextEnabled.
 - The full sweep predates targeted fixes. A complete green run at the final SHA remains outstanding.
 
 ## Ten pictures to look at first
@@ -70,10 +73,10 @@ I inspected each frame on numbered contact sheets and enlarged selected details.
 4. [iPad, both chart explanations](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50666273348-1/0039.jpg)
 5. [Duo cover, largest text and shortened back label](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50668541485-1/0006.jpg)
 6. [Duo open, two columns](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50676832544-1/0021.jpg)
-7. [Duo open, Mirror reports](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50678141074-1/0012.jpg)
-8. [Duo open, blank newspaper before fix](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50678141074-1/0192.jpg)
-9. [Duo open, Folding comparison](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50678141074-1/0406.jpg)
-10. [Duo open, last footer](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50678141074-1/0509.jpg)
+7. [Duo open, four choices registered](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50683235774-1/0010.jpg)
+8. [Duo open, both chart controls](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50683235774-1/0022.jpg)
+9. [Duo open, newspaper before fix](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50678141074-1/0192.jpg)
+10. [Duo open, same newspaper after fix](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50683235774-1/0032.jpg)
 
 ## Site proposals
 
