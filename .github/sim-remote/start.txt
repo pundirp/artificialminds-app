@@ -1,6 +1,6 @@
-device: iPhone 17 Pro
+device: iPad Pro 13-inch (M5)
 minutes: 15
 args: -uiTesting -uiTestingTrace -uiTestingOffline
-ref: 97600248734277cc1c9697595042e60c7e18f933
+ref: f0be094806c0d3477a0c36a02e10fcd85a8c3bcc
 selftest: true
-run: 5
+run: 6

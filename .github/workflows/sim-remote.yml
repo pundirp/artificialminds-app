@@ -1,6 +1,6 @@
-# astra/walk: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
+# astra/walk-tablet: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
 # page on 127.0.0.1 that the coordinator opens in the browser pane on the same Mac. Approved by the owner for test jobs
-# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/walk that changes
+# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/walk-tablet that changes
 # .github/sim-remote/start.txt; never on pull_request.
 #
 # The app and its tests are those of `ref` (default main); only the tool's files (UITests/SimRemote and
@@ -15,14 +15,14 @@ name: sim-remote
 
 on:
   push:
-    branches: ['astra/walk']
+    branches: ['astra/walk-tablet']
     paths: ['.github/sim-remote/start.txt']
 
 permissions:
   contents: read
 
 concurrency:
-  group: astra-hosted-walk
+  group: astra-hosted-tablet
   cancel-in-progress: false
 
 jobs:
