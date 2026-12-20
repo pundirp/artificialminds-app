@@ -15,7 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"archive","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testClippingAtRest"}
+          - {"tag":"news","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testClippingAtRest"}
     defaults:
       run:
         shell: bash
@@ -27,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "378f7c87962e131caa25f3a3bcb4d2f2c6a042fa" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "2732102ad956d3821780a3017d66e934bb7b849a" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -154,7 +154,13 @@ jobs:
             if(!img)return;
             setTimeout(function(){
               img.scrollIntoView({block:'center',behavior:'instant'});
-              setTimeout(function(){img.style.setProperty('mix-blend-mode','normal','important')},10000);
+              const fig=img.closest('figure'), box=img.parentNode;
+              const mark=()=>{const c=getComputedStyle(img);fig.querySelector('.clip-lbl').textContent=[img.complete,img.naturalWidth,c.display,c.visibility,c.opacity,c.filter,img.getBoundingClientRect().width].join(' ')};
+              mark();
+              setTimeout(()=>{fig.style.cssText='transform:none!important;will-change:auto!important'; mark()},5500);
+              setTimeout(()=>{img.style.cssText='position:relative!important;z-index:2!important;visibility:visible!important;opacity:1!important;filter:none!important;transform:translateZ(0)';mark()},11000);
+              setTimeout(()=>{const copy=new Image();copy.src=img.src;box.replaceChildren(copy)},16500);
+              setTimeout(()=>{const canvas=document.createElement('canvas');canvas.width=960;canvas.height=646;canvas.style.width='100%';canvas.getContext('2d').drawImage(img,0,0,960,646);box.replaceChildren(canvas)},22000);
             },4500);
           });
           JS
@@ -167,8 +173,10 @@ jobs:
                   latest("A Talking Machine")
                   sleep(6)
                   shot("archive-default")
-                  sleep(10)
-                  shot("archive-normal")
+                  for n in 1...4 {
+                      usleep(5500000)
+                      shot("stage-\(n)")
+                  }
               }
           }
           SWIFT
