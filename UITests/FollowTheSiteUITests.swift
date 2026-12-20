@@ -26,6 +26,7 @@ final class FollowTheSiteUITests: XCTestCase {
         let e = try XCTUnwrap(control("/__am/expect"), "the server's expect.json")
         expect = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(e.utf8)) as? [String: Any])
         app = XCUIApplication()
+        app.launchEnvironment["AM_SITE_TEST_ID"] = UUID().uuidString
         app.launchArguments += ["-uiTesting", "-uiTestingTrace", "-uiTestingSiteAt", String(port), "-uiTestingWatchFile", "hero.webp",
                                 "-latestLastVisit", "", "-introDismissed", "YES"]
     }
@@ -308,7 +309,10 @@ final class FollowTheSiteUITests: XCTestCase {
 
         // About: the copy in the app at once, version B's About on the next open.
         for n in 1...2 {
-            app.buttons["Settings"].firstMatch.tap()
+            app.buttons["Menu"].firstMatch.tap()
+            let settings = app.buttons["Settings"].firstMatch
+            guard settings.waitForExistence(timeout: 6) else { check(false, "B: Settings in Menu"); break }
+            settings.tap()
             let row = button(containing: "About Artificial Minds")
             guard row.waitForExistence(timeout: 6) else { check(false, "B: About in Settings"); break }
             row.tap()

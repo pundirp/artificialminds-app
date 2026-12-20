@@ -15,6 +15,13 @@ enum AppPaths {
 
     static var container: URL {
         if firstLaunch || freshFolder { return firstLaunchFolder }
+        #if DEBUG
+        // Keep the test site's additions and removals across relaunches in this test only.
+        if TestSwitch.siteAt != nil, let key = ProcessInfo.processInfo.environment["AM_SITE_TEST_ID"],
+           let id = UUID(uuidString: key) {
+            return FileManager.default.temporaryDirectory.appendingPathComponent("site-test-\(id.uuidString)", isDirectory: true)
+        }
+        #endif
         if let u = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) { return u }
         // Not signed with the group (a unit test host, an unsigned simulator build): the app's own folder.
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
