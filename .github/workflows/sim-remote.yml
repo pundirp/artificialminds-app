@@ -1,6 +1,6 @@
-# astra/reader-walk: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
+# astra/scan-inspection: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
 # page on 127.0.0.1 that the coordinator opens in the browser pane on the same Mac. Approved by the owner for test jobs
-# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/reader-walk that changes
+# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/scan-inspection that changes
 # .github/sim-remote/start.txt; never on pull_request.
 #
 # The app and its tests are those of `ref` (default main); only the tool's files (UITests/SimRemote and
@@ -15,14 +15,14 @@ name: Astra visual walk
 
 on:
   push:
-    branches: ['astra/reader-walk']
+    branches: ['astra/scan-inspection']
     paths: ['.github/sim-remote/start.txt']
 
 permissions:
   contents: write
 
 concurrency:
-  group: astra-reader-walk
+  group: astra-scan-inspection
   cancel-in-progress: false
 
 jobs:
@@ -115,6 +115,29 @@ jobs:
           mkdir -p UITests .github
           cp -R .sim/tool/SimRemote UITests/SimRemote
           cp -R .sim/tool/sim-remote .github/sim-remote
+          cat >> Contract/reader.js <<'DIAG'
+          // Disposable offline WebKit comparison. No app or page is published.
+          ;(function(){
+            function compare(){
+              var im=document.querySelector('#fig-clipping .clip-pic img');
+              if(!im)return;
+              var box=im.parentElement, paper=box.parentElement;
+              function at(t,change){setTimeout(function(){change();im.scrollIntoView({block:'center',behavior:'instant'})},t*1000)}
+              at(3,function(){});
+              at(12,function(){paper.style.cssText='transform:none!important;will-change:auto!important'});
+              at(21,function(){im.style.cssText='position:relative!important;z-index:1!important;transform:translateZ(0)!important'});
+              at(30,function(){box.style.background='center / contain no-repeat url("'+im.src+'")'});
+              at(39,function(){
+                var cv=document.createElement('canvas');
+                cv.width=1100;cv.height=Math.round(cv.width*im.naturalHeight/im.naturalWidth);
+                cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+                cv.style.cssText='width:100%;height:auto;display:block';
+                box.style.background='none'; im.style.display='none'; box.appendChild(cv);
+              });
+            }
+            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',compare);else compare();
+          })();
+          DIAG
           python3 - <<'PY' 2>/dev/null
           from pathlib import Path
           p=Path('App/Reader/SiteWebView.swift')
