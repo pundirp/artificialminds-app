@@ -227,9 +227,39 @@ def main():
         act('Quit offline','terminate')
         act('Restore offline','launch',args='-uiTesting -uiTestingOffline -uiTestingRestore -introDismissed YES')
         wait('Restored page',4)
-    common()
-    return_offline()
-    follow('9')
+    def inner():
+        try:
+            frame=cmd(dict(verb='state'))['frame']
+            return min(frame)>=600
+        except Exception:return False
+    def essays():
+        for key in ['2a','2b','3','4','5','6a','6b','7','8','9','10']:
+            follow(key)
+    def unfolded():
+        wait('Inner display confirmed',2)
+        extremes()
+        common()
+        return_offline()
+        essays()
+    if inner():
+        unfolded()
+    else:
+        extremes()
+        common()
+        return_offline()
+        reset()
+        wait('Home before opening Duo',3)
+        for attempt in range(60):
+            if inner():break
+            time.sleep(5)
+        if inner():
+            unfolded()
+        else:
+            wait('Folded reader',2)
+            essays()
+            if inner():unfolded()
+    reset()
+    wait('Offline finish',2)
     return 0
 
 if __name__ == "__main__":

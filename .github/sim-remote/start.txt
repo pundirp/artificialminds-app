@@ -1,6 +1,6 @@
-device: iPad Pro 13-inch (M5)
-minutes: 42
+device: iPhone Duo
+minutes: 134
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: 9c5d3601bd831eb6a0e361975e9db0f801bc1497
+ref: 4480d9a277e50ef25472949a1714f7efcf8ea5cb
 selftest: true
-run: ipad-intro-and-experiments
+run: duo-reader-both-displays
