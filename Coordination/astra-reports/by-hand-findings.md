@@ -27,3 +27,5 @@ Update 50567677005, reader b2b2298. Canon book, dismissal and restored shelf pos
 [Latest tablet](https://github.com/pundirp/artificialminds-app/actions/runs/50569601009/artifacts/17343546167) passed Continue, typing and File it, arrows, and first swipe in landscape. Both Escape probes skipped. The two synthetic Escape failures remain open for physical keyboard review. The list test now swipes the list itself instead of holding down on a button.
 
 [Latest phone](https://github.com/pundirp/artificialminds-app/actions/runs/50569601009/artifacts/17343805594) passed the same four checks as the tablet, including first swipe in portrait. No Escape event on either path, both explicitly skipped. Download these temporary attachments before expiry for visual inspection. No images have been copied into shots/.
+
+[Build 9 iPad baseline](https://github.com/pundirp/artificialminds-app/actions/runs/50565562899/artifacts/17344037152) reproduced the missing Continue control, size overshoot and unsuccessful first drag probe. The reversal assertion passed on the old build too. Phone comparison cancelled. Historical screenshots remain on Actions only.

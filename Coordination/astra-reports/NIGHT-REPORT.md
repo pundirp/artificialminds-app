@@ -1,5 +1,19 @@
 Status: HOLD for physical keyboard and visual QA. Combined candidate astra/reader 4116ea0. No merge or release.
 
+## Review first
+
+Use [astra/reader 4116ea0](https://github.com/pundirp/artificialminds-app/commit/4116ea042551d4e5b9ceaf3a38b0f616379b15e8) for review. Its ancestry includes the four fixes by Claud. Avoid cherry-picking the same fixes twice. Keep all test-only and coordination branches out of the release. No branch is cleared for merge.
+
+- Core: 438 XCTest cases passed on Linux in 50564758232, before later UI edits. AMCore did not change afterward. Latest local checks passed. The older simulator UI suites were only partly run. A successful targeted rerun does not certify all interactions.
+- [Latest focused run](https://github.com/pundirp/artificialminds-app/actions/runs/50569601009): iPhone 17 Pro and iPad Pro 13-inch M5 on hosted iOS 27.2. Per device, four passes, two skips, zero failures. Typing, arrows, Continue Reading and the first Contents swipe passed. Neither Escape probe received a recorded Escape. Test both with real keys.
+- [Unchanged Build 9](https://github.com/pundirp/artificialminds-app/actions/runs/50565562899): phone job cancelled, tablet completed. Tablet failed the older Continue before scroll, size ceiling and short chapter drag probes. The fixed header reversal check already passed on that baseline, so it did not reproduce the original complaint. The Latest test captures pictures and does not prove the crop. The redesigned size controls and changed gesture probe limit direct comparison. The latest Contents implementation uses a full-height sheet with no intermediate stop on phone.
+- [Findings and artifacts](by-hand-findings.md): no direct visual inspection. Use the original temporary GitHub artifacts for review before expiry. Inspect controls and typography at large sizes, verify all experiments and deep links, review the site-supplied Still Point text and About refresh, and run the complete existing gate on the owner's Mac. Verify the proposed related-essay pairs. Never infer approval from this report.
+- Test-only branch heads: astra/checks b22e9c0, astra/sim-remote c313a30, astra/reader-checks a0e0ed0, astra/walk 0487ea8, astra/walk-tablet fd76d51, astra/navigation-checks fa458e1, astra/before 37b15e8, astra/recheck 1553b55. The original self-hosted runs 50563773267, 50563888469 and 50564156366 were still queued at last check. They target older commits. Do not treat them as candidate runs. Review or cancel them before restarting the runner. No uploads or secrets used.
+
+## Chronological notes
+
+Earlier statuses below are historical. The summary above supersedes them.
+
 # Build 9 handoff
 
 Read all six files at coord/briefs 7f9b67a. Main is dd24f65. Preserve the existing app and its tests. The owner subsequently approved the persistent bar and the second design review. These supersede the earlier proposal-only direction for those designs.
