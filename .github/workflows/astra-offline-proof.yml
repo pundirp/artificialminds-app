@@ -1,0 +1,57 @@
+name: Offline site comparison
+on:
+  push:
+    branches: ['astra/site-proof']
+    paths: ['proof/**']
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read the bundled pages
+        run: |
+          set -eu
+          exec >/dev/null 2>&1
+          mkdir "proof-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cd "proof-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 -q origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD -- Pages proof
+          python3 proof/prepare.py
+      - name: Compare offline WebKit snapshots
+        run: |
+          set -eu
+          exec >/dev/null 2>&1
+          cd "proof-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir result cache tmp
+          export TMPDIR="$PWD/tmp"
+          swiftc -module-cache-path "$PWD/cache" proof/capture.swift -o capture
+          echo 'Offline WebKit. Bounds are x, y, width, height, inner height, document width.' >result/index.md
+          perl -e 'alarm shift; exec @ARGV' 240 ./capture
+          test -f result/1-original.jpg
+          for f in result/*.jpg; do sips -Z 900 "$f" >/dev/null; done
+      - name: Save the comparison on the shots branch
+        env:
+          JOB_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          exec >/dev/null 2>&1
+          cd "proof-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git init -q shots
+          cd shots
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth=1 origin astra/shots
+          git reset --mixed FETCH_HEAD
+          dest="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$dest"
+          cp ../result/*.jpg ../result/index.md "$dest/"
+          git add -- "$dest"
+          git -c user.name=Astra -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "[Astra] Compare offline page renders $GITHUB_RUN_ID"
+          auth=$(printf 'x-access-token:%s' "$JOB_TOKEN" | base64 | tr -d '\n')
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push -q origin HEAD:refs/heads/astra/shots
