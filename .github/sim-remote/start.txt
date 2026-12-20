@@ -1,6 +1,6 @@
 device: iPad Pro 13-inch (M5)
 minutes: 22
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: 9f2f8f60d92a5ffbac49e9305d25dc36fe3509b1
+ref: 28d1c59bf3069f3e27fd8b834ee024ac0f726ff9
 selftest: true
-run: tablet-chart-and-footer
+run: tablet-idle-check
