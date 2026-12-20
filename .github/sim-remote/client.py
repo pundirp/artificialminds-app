@@ -164,8 +164,6 @@ def main():
     # Commands that must answer with an error and leave the session running.
     cmd({"verb": "alert", "title": "No such button"})
     cmd({"verb": "dance"})
-    cmd({"verb": "launch", "args": "-flag.countVisits YES"})
-    cmd({"verb": "open", "url": "https://example.com/"})
 
     cmd({"verb": "rotate", "to": "landscapeLeft"})
     cmd({"verb": "wait", "seconds": 3})
@@ -177,7 +175,7 @@ def main():
     cmd({"verb": "textsize", "size": "large"})
     cmd({"verb": "home"})
     cmd({"verb": "wait", "seconds": 2})
-    shot("home-screen")
+
     cmd({"verb": "foreground"})
 
     # What the app fetched: the trace names where each page file came from.

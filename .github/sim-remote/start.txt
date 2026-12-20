@@ -1,8 +1,6 @@
-# A push that changes this file runs .github/workflows/sim-remote.yml with these settings.
-# By hand: gh workflow run sim-remote.yml --ref tool/sim-remote -f device=... (see the workflow's inputs).
 device: iPhone 17 Pro
-minutes: 25
-args: -uiTestingTrace
-ref: main
+minutes: 15
+args: -uiTestingTrace -uiTestingOffline
+ref: 9c2fef07191d8852903f92274286a42600c7a2ec
 selftest: true
-run: 1
+run: 2
