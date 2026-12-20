@@ -235,25 +235,41 @@ def main():
     def essays():
         for key in ['2a','2b','3','4','5','6a','6b','7','8','9','10']:
             follow(key)
-    def unfolded():
-        wait('Inner display confirmed',2)
-        extremes()
-        common()
-        return_offline()
-        essays()
-    page('human-or-machine')
-    use('Select Human',r"(?i)button .*human\b")
-    tap('Reveal responses',r"Button 'Reveal")
-    wait('Choice result',2)
-    page('grammar-trap')
-    use('Lift subject',r'Lift the subject')
-    wait('Grammar result',2)
+    def control(n,label):
+        return act(label,'tap',x=.001,y=n/100)
     act('Open test Duo','launch',args='-uiTesting -uiTestingOffline -introDismissed YES -openTestDuo')
     wait('Check window',3)
-    dims=cmd(dict(verb='state'))['frame']
-    wait('Measured window %d x %d'%tuple(dims),1)
     if not inner():return 1
-    unfolded()
+    control(9,'Gallery')
+    control(10,'Introduction')
+    page('mirror-search')
+    control(1,'Begin')
+    control(2,'Skip')
+    typein('blue sky')
+    control(3,'File it')
+    wait('Read reports',2)
+    page('human-or-machine')
+    act('First pair','swipe',x1=.53,x2=.53,y1=.7,y2=.3,duration=.5,hold=.1)
+    control(4,'Choose Human')
+    control(5,'Reveal')
+    wait('Read score',2)
+    page('grammar-trap')
+    control(6,'Lift the subject')
+    wait('Read remaining words',2)
+    page('stitched-movie')
+    control(7,'Start flicker')
+    wait('Room',2)
+    control(8,'Pause')
+    page('where-the-light-begins')
+    for i in range(3):
+        q=find(dump(),'The line where experience begins')
+        if q and .2<q[1]<.78:break
+        act('Chart','swipe',x1=.53,x2=.53,y1=.7,y2=.3,duration=.5,hold=.1)
+    for name,pattern in [('Set threshold','The line where experience begins'),('Place marker','Marker for artificial minds')]:
+        q=find(dump(),pattern)
+        if q:act(name,'tap',x=q[0],y=.52 if name=='Set threshold' else .71)
+    wait('Chart result',2)
+    essays()
     reset()
     wait('Offline finish',2)
     return 0
