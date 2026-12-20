@@ -1,6 +1,6 @@
-device: iPad Pro 13-inch (M5)
+device: iPhone 17 Pro
 minutes: 15
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: b46728fc623f28732207f286e075325c334a51c9
+ref: 80b5c5f22c05334c53b8afa90780e17f4230e5ca
 selftest: true
-run: gallery-width
+run: reader-endings
