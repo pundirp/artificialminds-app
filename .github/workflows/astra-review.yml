@@ -26,7 +26,7 @@ jobs:
           for (base,count) in [("50668541485-1",519),("50666320719-1",61),("50631866322-1",20)] {
           for first in stride(from:1,through:count,by:30){
           let width=1200,height=1450
-          let rep=NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:width,pixelsHigh:height,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bytesPerPlane:0)!
+          let rep=NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:width,pixelsHigh:height,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0)!
           NSGraphicsContext.current=NSGraphicsContext(bitmapImageRep:rep)
           NSColor.darkGray.setFill()
           NSRect(x:0,y:0,width:width,height:height).fill()
@@ -42,7 +42,7 @@ jobs:
           }
           }
           SWIFT
-          swiftc -module-cache-path ./cache review.swift -o review > build.log 2>&1
+          swiftc -module-cache-path ./cache review.swift -o review > build.log 2>&1 || { grep '^review.swift:.*: error:' build.log | cut -c1-100; exit 1; }
           python3 -IB - <<'PY'
           import os, re, pathlib, subprocess, base64
           from pathlib import Path
