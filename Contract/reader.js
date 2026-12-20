@@ -499,6 +499,7 @@
     m.links.forEach(function (link) {
       var row = node('a');
       row.href = link.url;
+      row.setAttribute('aria-label', link.title);
       if (link.art) {
         var pic = node('img');
         pic.alt = ''; pic.src = link.art;

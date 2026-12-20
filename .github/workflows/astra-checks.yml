@@ -15,10 +15,10 @@ jobs:
         include:
           - name: phone
             devices: pro
-            sel: -only-testing:ArtificialMindsUITests/Build9FixTests/testMenuChaptersAndRelatedReading -only-testing:ArtificialMindsUITests/Build9FixTests/testEmptySearchMapAndGalleryIntroduction -only-testing:ArtificialMindsUITests/Build9FixTests/testSizeLimitAfterOldOvershoot -only-testing:ArtificialMindsUITests/ReaderFixTests/testBackReturnsToSettings
+            sel: -only-testing:ArtificialMindsUITests/Build9FixTests/testMenuChaptersAndRelatedReading
           - name: tablet
             devices: ipad
-            sel: -only-testing:ArtificialMindsUITests/Build9FixTests/testMenuChaptersAndRelatedReading -only-testing:ArtificialMindsUITests/Build9FixTests/testEmptySearchMapAndGalleryIntroduction -only-testing:ArtificialMindsUITests/Build9FixTests/testSizeLimitAfterOldOvershoot -only-testing:ArtificialMindsUITests/ReaderFixTests/testBackReturnsToSettings
+            sel: -only-testing:ArtificialMindsUITests/Build9FixTests/testMenuChaptersAndRelatedReading
     defaults:
       run:
         shell: bash
