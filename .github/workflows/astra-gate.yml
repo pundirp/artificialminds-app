@@ -15,7 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"duo-probe","mini":false,"icon":false,"kind":"ci","type":"Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing"}
+          - {"tag":"ipad-title","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ShellTests/testA01CardAfterCardAfterAScroll"}
     defaults:
       run:
         shell: bash
@@ -27,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "09ae5bda6cc642d7413baa243fc48b1ea7be3118" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "9c5d3601bd831eb6a0e361975e9db0f801bc1497" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -147,21 +147,6 @@ jobs:
           b='var blockRules: String { String(VisitCounter.contentRules(AppVisitCounter.mode).dropLast()) + #",{"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}}]"# }'
           assert s.count(a)==1
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
-          PY
-          for sub in '' ui io; do xcrun simctl help $sub 2>&1 | python3 .gate/scrub.py >> gate-out/simhelp.txt || true; done
-          python3 - <<'PY' 2>/dev/null
-          from pathlib import Path
-          p=Path('App/Support/KeyCatcher.swift')
-          s=p.read_text().replace('        func reclaim() {',r'''        func reclaim() {
-                      if right != nil {
-                          let who = UIResponder.am_current.map { String(describing: type(of:$0)) } ?? "none"
-                          KeyView.report?("key monitor active=\(window?.isKeyWindow == true) focused=\(isFirstResponder) responder=\(who)")
-                      }''')
-          p.write_text(s)
-          p=Path('UITests/Build9FixTests.swift')
-          s=p.read_text().replace('        XCTAssertNotEqual(title.label, first)', '''        note("key-delivery", any("app-trace-keys").label)
-                  XCTAssertNotEqual(title.label, first)''')
-          p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
