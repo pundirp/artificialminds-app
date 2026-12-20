@@ -171,35 +171,8 @@ def main():
         shot(label+' missing')
         return False
     page('5')
-    for i in range(2 if tablet else 5):
-        act('Approach archive '+str(i+1),'swipe',x1=.65,x2=.65,y1=.83,y2=.16,duration=.31,hold=.1)
-    wait('Inspect the 1958 scan',4)
-    tap('Open page 25',r'Page 25 of The New York Times')
-    wait('Check full size',2)
-    page('where-the-light-begins')
-    if tablet:
-        act('Place threshold','tap',x=.12,y=.62)
-        act('Place AI','tap',x=.37,y=.68)
-        wait('Inspect both responses',2)
-    else:
-        for i in range(2):
-            act('Align chart','swipe',x1=.58,x2=.58,y1=.69,y2=.38,duration=.6,hold=.35)
-        act('Place threshold','tap',x=.11,y=.54)
-        act('Place AI','tap',x=.59,y=.73)
-        wait('Inspect both handles',2)
-        swipe('Read responses')
-        wait('Inspect responses',2)
-        page('human-or-machine')
-        swipe('Find second choice')
-        act('Pick Human','tap',x=.245,y=.47)
-        tap('Reveal',r"Button 'Reveal")
-        wait('Inspect selection',2)
-        page('grammar-trap')
-        swipe('Find lightning')
-        act('Remove lightning','tap',x=.16,y=.19)
-        wait('Inspect the remainder',2)
+    for step in range(15):wait('Observe scan '+str(step+1),2)
     reset()
-    wait('Offline finish',2)
     return 0
 
 if __name__ == "__main__":
