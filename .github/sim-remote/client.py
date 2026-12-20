@@ -240,38 +240,35 @@ def main():
     act('Open test Duo','launch',args='-uiTesting -uiTestingOffline -introDismissed YES -openTestDuo')
     wait('Check window',3)
     if not inner():return 1
-    control(9,'Gallery')
-    control(10,'Introduction')
-    page('mirror-search')
-    control(1,'Begin')
-    control(2,'Skip')
-    typein('blue sky')
-    control(3,'File it')
-    wait('Read reports',2)
     page('human-or-machine')
-    act('First pair','swipe',x1=.53,x2=.53,y1=.7,y2=.3,duration=.5,hold=.1)
-    control(4,'Choose Human')
+    for i in range(5):
+        act('Align choices','swipe',x1=.53,x2=.53,y1=.7,y2=.3,duration=.5,hold=.1)
+        items=[]
+        itemsMemo=[]
+        for line in dump().splitlines():
+            if "Button " in line and re.search(r'\bHuman\b',line,re.I):
+                q=find(line,'Human')
+                if q and .11<q[1]<.84: items.append(q)
+        if not items and i==0:items=[(.18,.31),(.61,.31),(.18,.73),(.61,.73)]
+        for x,y,*_ in items:
+            if any(abs(x-u)<.02 and abs(y-v)<.02 for u,v in itemsMemo):continue
+            act("Choose Human","tap",x=x,y=y)
+            itemsMemo.append((x,y))
+        if i==3:break
     control(5,'Reveal')
-    wait('Read score',2)
-    page('grammar-trap')
-    control(6,'Lift the subject')
-    wait('Read remaining words',2)
-    page('stitched-movie')
-    control(7,'Start flicker')
-    wait('Room',2)
-    control(8,'Pause')
+    wait('Read score',3)
     page('where-the-light-begins')
-    for i in range(3):
-        q=find(dump(),'The line where experience begins')
-        if q and .2<q[1]<.78:break
-        act('Chart','swipe',x1=.53,x2=.53,y1=.7,y2=.3,duration=.5,hold=.1)
-    for name,pattern in [('Set threshold','The line where experience begins'),('Place marker','Marker for artificial minds')]:
-        q=find(dump(),pattern)
-        if q:act(name,'tap',x=q[0],y=.52 if name=='Set threshold' else .71)
-    wait('Chart result',2)
-    essays()
-    reset()
-    wait('Offline finish',2)
+    act('Chart','swipe',x1=.53,x2=.53,y1=.7,y2=.3,duration=.5,hold=.1)
+    act('Set line','tap',x=.164,y=.52)
+    for x in [.70,.76,.69]:
+        act('Set marker','tap',x=x,y=.71)
+    act('Read explanation','swipe',x1=.53,x2=.53,y1=.7,y2=.3,duration=.5,hold=.1)
+    page('5')
+    for i in range(6):
+        act('To archive','swipe',x1=.65,x2=.65,y1=.83,y2=.16,duration=.31,hold=.1)
+    wait('Scan at rest',5)
+    act('Earlier in clipping','swipe',x1=.45,x2=.45,y1=.3,y2=.66,duration=.6,hold=.1)
+    wait('Check clipping',3)
     return 0
 
 if __name__ == "__main__":
