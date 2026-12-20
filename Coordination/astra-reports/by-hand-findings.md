@@ -1,5 +1,21 @@
 # Simulator review
 
+## Visual findings on the Mac
+
+The images below are actual offline simulator frames on iOS 27.3. Interactions were scripted and the images reviewed visually. See [the walk](WALK-REPORT.md) for individual steps and [the handoff](NIGHT-REPORT.md) for scope.
+
+Screen | Steps | Actual | Expected | Priority | Evidence
+---|---|---|---|---|---
+Folding, iPad | Set the largest system text size and reopen from Home | The drawing covered the ends of both title lines. The fixed version fits in three lines. | Read every word and keep the drawing intact | High, fixed in 73d7ca1 | [Before](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50591441511-1/0055.jpg) · [After](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50632128231-1/0034.jpg)
+Illustrated openings, iPad | Turn the tablet and return before scrolling | Restoring the first text block cropped the drawing. The new version returns to the top. | Keep the first screen at the top | High, fixed in 9f2f8f6 | [Before](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50632128231-1/0010.jpg) · [After](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50632635537-1/0008.jpg)
+LoRA, iPad | Scroll to the adapter definition, turn twice | The same text and bulb illustration return | Keep the reading position away from the top | Regression check passed | [Before](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50632635537-1/0032.jpg) · [Landscape](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50632635537-1/0034.jpg) · [After](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50632635537-1/0036.jpg)
+About, iPad | Open from Settings and rotate | Single column is centered. Earlier copy remains | Apply approved copy in the next bundle | Content pending | [Landscape](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50591441511-1/0012.jpg)
+Home, iPad | Set maximum type and turn sideways | Experiments wraps inside the word in the sidebar | Give the label sufficient width | Medium, open | [Sidebar](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50591441511-1/0047.jpg)
+Where the light begins, phone | Drag the line and then the AI marker | Chart scrolled. AI still reads not placed | Both rails responded in the iPad retry. Repeat on phone | Phone only | [Tablet result](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50633784581-1/0006.jpg) · [After gesture](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50589915155-1/0015.jpg)
+Share, iPad | Scroll Feel to the bottom | Earlier taps missed. A tap on the disclosure opened all five choices after scrolling | Open options without sending anything | Verified, no sends | [Closed](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50633784581-1/0021.jpg) · [Open](https://raw.githubusercontent.com/pundirp/artificialminds-app/astra/shots/50633784581-1/0024.jpg)
+
+## Historical notes before screenshot access
+
 Incomplete. Scripted walkthrough and XCTest results only. No visual sign-off. The local simulator connection failed. GitHub returned an artifact reference but the workspace download helper failed at DNS. No local inspection or public reproduction of the images. Keep the original artifacts.
 
 | Screen | Steps | Actual | Expected | Priority | Evidence |
