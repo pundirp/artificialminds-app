@@ -1,6 +1,6 @@
-# astra/duo-inside: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
+# astra/inner-pages: the app in a simulator on the owner's Mac (self-hosted runner am-mac), used by hand through a web
 # page on 127.0.0.1 that the coordinator opens in the browser pane on the same Mac. Approved by the owner for test jobs
-# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/duo-inside that changes
+# with public logs. Runs by hand (workflow_dispatch) or on a push to astra/inner-pages that changes
 # .github/sim-remote/start.txt; never on pull_request.
 #
 # The app and its tests are those of `ref` (default main); only the tool's files (UITests/SimRemote and
@@ -10,19 +10,19 @@
 # Logs and artifacts are public: nothing prints a machine name, a user name, the environment, the home folder or a
 # path outside the workspace; printed lines pass through a filter. No job-level env. The job makes its own simulator
 # am-ci-remote-<device>-<run id> and deletes only it at the end, also after a failure. No sudo, no brew; the only
-# Publication uses only the per-job GitHub token.
-name: Astra visual walk
+# Local screenshots only. No uploads.
+name: Astra local inner screen inspection
 
 on:
   push:
-    branches: ['astra/duo-inside']
+    branches: ['astra/inner-pages']
     paths: ['.github/sim-remote/start.txt']
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: astra-duo-inside
+  group: astra-inner-pages
   cancel-in-progress: false
 
 jobs:
@@ -115,6 +115,22 @@ jobs:
           mkdir -p UITests .github
           cp -R .sim/tool/SimRemote UITests/SimRemote
           cp -R .sim/tool/sim-remote .github/sim-remote
+          cat >> Contract/reader.js <<'JS'
+          ;document.addEventListener('DOMContentLoaded',()=>{
+           if (!location.protocol.startsWith("amsite")) return;
+           const q=s=>document.querySelector(s), center=e=>e?.scrollIntoView({block:'center',behavior:'instant'});
+           setTimeout(()=>{
+           if(q('#revealBtn')){
+           document.querySelectorAll('.choice').forEach((e,i)=>{if(i%4===0||i%4===3)e.click()});
+           center(q('.choice'));setTimeout(()=>q('#revealBtn').click(),3200);return}
+           if(q('#fStart')){center(q('#fStart'));setTimeout(()=>q('#fStart').click(),1600);setTimeout(()=>q('#fPause').click(),5900);return}
+           if(q('#amark')){center(q('#amark'));setTimeout(()=>{for(let el of [q('#line'),q('#amark')])for(let i=0;i<8;i++)el.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,key:el.id==='line'?'ArrowUp':'ArrowDown'}))},2000);setTimeout(()=>scrollBy(0,270),5600);return}
+           if(q('#restore')&&q('[aria-label^="Lift the subject"]')){let el=q('[aria-label^="Lift the subject"]');center(el);setTimeout(()=>el.click(),1800);return}
+           if(q('#begin')&&q('#rep')){q('#begin').click();let timer=setInterval(()=>{if(q('#rep').getBoundingClientRect().width){clearInterval(timer);q('#rep').value='A quiet pause';q('#rep').dispatchEvent(new Event('input',{bubbles:true}));q('#filed').click()}},450);return}
+           const timer=setInterval(()=>{let old=scrollY;scrollBy({top:innerHeight*.77,behavior:'instant'});if(scrollY===old)clearInterval(timer)},1650)
+           },4200)
+          });
+          JS
           python3 - <<'PY' 2>/dev/null
           from pathlib import Path
           p=Path('App/Reader/SiteWebView.swift')
@@ -308,16 +324,3 @@ jobs:
             if xcrun simctl delete "$id" > /dev/null 2>&1; then echo "SIMREMOTE deleted $id"; else echo "SIMREMOTE could not delete $id"; fi
           done < .sim/sims.txt
 
-      - name: Publish the indexed simulator pictures
-        if: always() && steps.cfg.outcome == 'success'
-        timeout-minutes: 12
-        shell: bash
-        env:
-          JOB_TOKEN: ${{ github.token }}
-          DEVICE: ${{ steps.cfg.outputs.device }}
-          REV: ${{ steps.cfg.outputs.ref }}
-        run: |
-          exec 2>/dev/null
-          test "$RUNNER_NAME" = "am-mac" || exit 1
-          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          python3 -IB .sim/tool/sim-remote/publish.py
