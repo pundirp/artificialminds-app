@@ -1,6 +1,6 @@
 device: iPad Pro 13-inch (M5)
 minutes: 22
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
-ref: 73d7ca1ec81a6ffbd273ec853e48e04b968a7a81
+ref: 9f2f8f60d92a5ffbac49e9305d25dc36fe3509b1
 selftest: true
-run: tablet-disclosure
+run: tablet-disclosure-and-rotation
