@@ -1,6 +1,6 @@
 device: iPhone 17 Pro
-minutes: 15
+minutes: 12
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
 ref: 80b5c5f22c05334c53b8afa90780e17f4230e5ca
 selftest: true
-run: reader-endings
+run: interactions-phone

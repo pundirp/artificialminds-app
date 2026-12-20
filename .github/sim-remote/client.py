@@ -47,6 +47,9 @@ def cmd(c):
             a = {"ok": False, "text": "HTTP %d" % e.code}
     except Exception as e:
         a = {"ok": False, "text": "request failed: " + type(e).__name__}
+    if time.time()-t0>50 and not a.get("ok"):
+        shot("Command stalled")
+        raise TimeoutError()
     first = (a.get("text") or "").split("\n")[0][:160]
     say("%s %s -> %s in %d ms: %s" % (c["verb"], json.dumps({k: v for k, v in c.items() if k != "verb"}),
                                        "ok" if a.get("ok") else "NOT OK", int((time.time() - t0) * 1000), first))
@@ -99,7 +102,7 @@ def main():
 
     def act(label, verb, **kwargs):
         a=cmd(dict(verb=verb,**kwargs))
-        time.sleep(0.85 if verb!='wait' else 0.1)
+        time.sleep(0.65 if verb!='wait' else 0.1)
         shot(label if a.get('ok') else label+' (not completed)')
         return a.get('ok')
     def tap(label,pattern):
@@ -129,56 +132,34 @@ def main():
             if q and .15<q[1]<.88:return q
             swipe('Read down')
     wait('Home',3)
-    page('2a')
-    b('Contents')
-    swipe('First Contents drag')
-    swipe('Return to start',False)
-    page('2a')
-    swipe('Read down')
-    act('Reverse slightly','swipe',x1=.6,x2=.6,y1=.4,y2=.45,duration=.5,hold=.2)
-    for i in range(9):flick('Fast swipe')
-    wait('End of essay')
-    tap('Share options',"Button 'Share this|Button 'More sharing|Button 'More options")
-    page('7')
-    q=seek("Open details for Exhalation",10)
-    if q:
-        act('Exhalation','tap',x=q[0],y=q[1])
-        b('Back')
+    for p,target in [('human-or-machine',"Button 'Human'"),('grammar-trap',"Lift the subject"),('stitched-movie',"Start the flicker"),('where-the-light-begins',"The line where experience begins")]:
+        page(p)
+        q=seek(target,4)
+        if q:
+            if p=='where-the-light-begins':
+                act('Move boundary','swipe',x1=q[0],x2=q[0],y1=q[1],y2=q[1]-.13 if q[1]>.4 else q[1]+.14,duration=.6,hold=.2)
+            else:
+                act('Try '+p,'tap',x=q[0],y=q[1])
+        if p=='stitched-movie':
+            wait('Observe change')
+            b('Pause')
+        turn('landscapeLeft')
+        turn('portrait')
+        swipe('Read explanation')
     reset()
-    b('Menu')
-    b('Settings')
-    tap('About',"Button 'About Artificial Minds")
-    wait('About text')
-    b('Back')
-    tap('Privacy',"Button 'Privacy policy")
-    wait('Privacy text')
-    reset()
-    b('Search')
-    for word in ['toddler','camera','shirt','zzyyqq']:
-        if find(dump(),"Button 'Clear'"): b('Clear')
-        typein(word)
-        wait('Hits for '+word,1)
+    b('Latest')
     turn('landscapeLeft')
     turn('portrait')
-    reset()
-    b('Menu')
-    b('Settings')
-    tap('Large','id=size-120 ')
-    b('Done')
+    b('Gallery')
+    turn('landscapeLeft')
+    turn('portrait')
+    tap('Open picture','id=gallery-today')
+    turn('landscapeLeft')
+    turn('portrait')
+    tap('Close picture','id=viewer-close')
     b('Experiments')
-    tap('Mirror Search',"Button '.*Mirror Search")
-    wait('Experiment ready')
-    if b('Begin') and b('Skip'):
-        if typein('blue sky'):
-            wait('Check keyboard')
-            b('File it')
     turn('landscapeLeft')
     turn('portrait')
-    reset()
-    act('Largest','textsize',size='accessibility-extra-extra-extra-large')
-    b('Menu')
-    b('Settings')
-    swipe()
 
     return 0
 
