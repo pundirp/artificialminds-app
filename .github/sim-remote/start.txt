@@ -3,4 +3,4 @@ minutes: 22
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
 ref: 73d7ca1ec81a6ffbd273ec853e48e04b968a7a81
 selftest: true
-run: tablet-folding-recheck
+run: tablet-large-type-first
