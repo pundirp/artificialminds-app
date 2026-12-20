@@ -1,0 +1,104 @@
+name: Offline source refresh
+on:
+  push:
+    branches: [astra/refresh]
+    paths: [.github/workflows/refresh.yml]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 25
+    steps:
+      - name: Fetch pinned public trees without authentication
+        shell: bash
+        run: |
+          set -eu
+          [ "$RUNNER_NAME" = am-mac ]
+          mkdir "refresh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cd "refresh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir tmp cache
+          for repo in artificialminds artificialminds-app; do
+            if [ "$repo" = artificialminds ]; then ref=b48584598d79593a4a684ac5905bf4ccfe0bc133; else ref=8d05bc2c83c69669f1e478ee97389ba08ff820cd; fi
+            (git init -q "$repo" && cd "$repo" && git fetch -q --depth 1 "https://github.com/pundirp/$repo.git" "$ref" && git checkout -q --detach FETCH_HEAD && test "$(git rev-parse HEAD)" = "$ref") > "$repo.log" 2>&1 || { echo "Public fetch failed for $repo"; exit 1; }
+            echo "$repo $ref"
+          done
+      - name: Collect WebKit requests against the local source only
+        shell: bash
+        run: |
+          set -eu
+          cd "refresh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export TMPDIR="$PWD/tmp" CLANG_MODULE_CACHE_PATH="$PWD/cache"
+          cat > crawl.swift <<'SWIFT'
+          import WebKit
+          import Cocoa
+          let app = NSApplication.shared
+          app.setActivationPolicy(.prohibited)
+          let base = "http://127.0.0.1:" + CommandLine.arguments[1]
+          let pages = try! JSONDecoder().decode([String].self, from: Data(contentsOf: URL(fileURLWithPath:"urls.json")))
+          @MainActor func visit(_ path:String, _ width:Int, _ factor:Double) async throws {
+              let cfg = WKWebViewConfiguration()
+              cfg.websiteDataStore = .nonPersistent()
+              let frame = NSRect(x:0,y:0,width:width,height:900)
+              let web = WKWebView(frame:frame,configuration:cfg)
+              let window = NSWindow(contentRect:frame,styleMask:.borderless,backing:.buffered,defer:false)
+              window.contentView = web
+              window.setFrameOrigin(NSPoint(x:-10000,y:-10000))
+              window.orderBack(nil)
+              defer { window.orderOut(nil); web.stopLoading() }
+              web.load(URLRequest(url:URL(string:base+path)!))
+              for _ in 0..<200 {
+                  try await Task.sleep(nanoseconds:25_000_000)
+                  if !web.isLoading && web.url != nil {break}
+              }
+              let js = "var r=document.documentElement;r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)*"+String(factor)+")+'px';r.scrollHeight"
+              guard let h = try await web.evaluateJavaScript(js) as? Int,h>0 else {throw NSError(domain:"crawl",code:1)}
+              for y in stride(from:0,to:h,by:700) {
+                  _ = try await web.evaluateJavaScript("window.scrollTo(0,"+String(y)+")")
+                  try await Task.sleep(nanoseconds:40_000_000)
+              }
+              try await Task.sleep(nanoseconds:160_000_000)
+          }
+          Task { @MainActor in
+              do {
+                  for p in pages {
+                      for w in [390,820,1024,1366,320] {
+                          for f in [1.0,1.35] {try await visit(p,w,f)}
+                      }
+                      print("done",p); fflush(stdout)
+                  }
+                  exit(0)
+              } catch {print("crawl failed");exit(1)}
+          }
+          app.run()
+          SWIFT
+          cat > collect.py <<'PY'
+          import json,threading,subprocess,http.server,os,urllib.parse as u
+          from pathlib import Path
+          root=Path("artificialminds").resolve()
+          assert (root/"about/about.html").is_file()
+          ix=json.load(open('artificialminds-app/Starter/app.json'))
+          urls=[u.urlsplit(p['url']).path for p in ix['pieces'] if p.get('status','live')=='live' and p['kind'] in ('essay','experiment')]+['/about/about.html','/privacy/privacy.html','/stillpoint/stillpoint.html']
+          Path("urls.json").write_text(json.dumps(urls))
+          seen=set()
+          class H(http.server.SimpleHTTPRequestHandler):
+              def __init__(self,*a,**k): super().__init__(*a,directory=str(root),**k)
+              def log_message(self,*a): pass
+              def end_headers(self):
+                  self.send_header('Content-Security-Policy',"default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'")
+                  super().end_headers()
+              def do_GET(self):
+                  p=u.unquote(u.urlsplit(self.path).path)
+                  if root not in (root/p.lstrip('/')).resolve().parents: return self.send_error(403)
+                  seen.add(p)
+                  super().do_GET()
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),H)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          subprocess.run(['./crawl',str(server.server_port)],check=True)
+          server.shutdown()
+          assert set(urls)<=seen
+          Path('requests.json').write_text(json.dumps(sorted(seen)))
+          PY
+          swiftc -module-cache-path "$PWD/cache" crawl.swift -o crawl > compile.log 2>&1 || { echo 'Crawl compilation failed'; exit 1; }
+          python3 -IB collect.py >collect.log 2>&1 || { echo 'Local crawl failed'; exit 1; }
+          echo "Local WebKit sweep complete"
