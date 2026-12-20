@@ -158,9 +158,15 @@ struct ReaderView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
                 if abs(w - outerWidth) > 0.5 { outerWidth = w }
             }
+            .safeAreaInset(edge: .top, spacing: 0) { header }
     }
 
-    private var readerStack: some View {
+    private var header: some View {
+        let action: (() -> Void)? = hasContents ? { toggleContents() } : nil
+        return ReadingBar(back: { back() }, contents: action, piece: piece, url: target.withdrawn ? nil : pageURL)
+    }
+
+    private var pageLayers: some View {
         ZStack(alignment: .top) {
             Theme.paper.ignoresSafeArea()
                 .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { e in
@@ -264,6 +270,10 @@ struct ReaderView: View {
                 .animation(.easeInOut(duration: 0.2), value: liveSafeTop)
             }
         }
+    }
+
+    private var pageWithKeys: some View {
+        pageLayers
         // Where this stack starts on the screen: right under the bar (sitting 7).
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { y in
             // Only a settled place, and only before the page shows: while the reader slides up its top is further down
@@ -282,12 +292,13 @@ struct ReaderView: View {
                        line: { down in keyScroll = KeyScroll(page: false, down: down, token: keyScroll.token + 1) })
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
+    }
+
+    private var readerStack: some View {
+        pageWithKeys
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            ReadingBar(back: back, contents: hasContents ? toggleContents : nil,
-                       piece: piece, url: target.withdrawn ? nil : pageURL)
-        }
+
         .sheet(isPresented: $showContents) {
             ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix) { id in
                 showContents = false
@@ -333,7 +344,8 @@ struct ReaderView: View {
         if let piece, !(piece.chapters.isEmpty && piece.appendix.isEmpty) {
             let entry = { (c: Chapter) in ContentsEntry(id: c.id, title: c.title, number: c.num.flatMap { $0.isEmpty ? nil : $0 }) }
             // The appendix's own heading is the small capitals over its entries, not an entry.
-            let apx = piece.appendix.filter { $0.title.lowercased() != "appendix" }
+            var seen = Set<String>()
+            let apx = piece.appendix.filter { $0.title.lowercased() != "appendix" && seen.insert($0.id).inserted }
             return (piece.chapters.map(entry), apx.map(entry))
         }
         return (headings.filter { $0.level >= 2 }.map { ContentsEntry(id: $0.id, title: $0.text, number: nil) }, [])
