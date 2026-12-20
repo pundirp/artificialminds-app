@@ -473,6 +473,12 @@ struct SiteWebView: UIViewRepresentable {
         max-width: 38rem;
         margin-inline: auto !important;
     }
+    /* Folding: enlarged type also enlarges the rem-based picture. Reserve
+       room for the title and let each phrase wrap if it still needs to. */
+    @media (min-width: 1001px) {
+        .hero.hero-d { grid-template-columns: minmax(0, 1fr) min(25rem, 45%); }
+        .hero.hero-d h1 span { white-space: normal; }
+    }
     html { scroll-padding-top: 70px; }
     body { margin-top: 0 !important; }
 
