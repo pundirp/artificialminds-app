@@ -80,6 +80,19 @@ final class SimRemoteTests: XCTestCase {
             issues = []
             var answer: [String: Any] = ["id": id, "ok": ok, "text": text, "ms": Int(Date().timeIntervalSince(t0) * 1000)]
             answer.merge(state()) { a, _ in a }
+            if verb == "state" {
+                autoreleasepool {
+                    let image = XCUIScreen.main.screenshot().image
+                    let size = image.size
+                    let scale = min(1, 1250 / max(size.width, size.height))
+                    let box = CGRect(x: 0, y: 0, width: size.width * scale, height: size.height * scale)
+                    let format = UIGraphicsImageRendererFormat()
+                    format.scale = 1
+                    format.opaque = true
+                    let jpeg = UIGraphicsImageRenderer(size: box.size, format: format).jpegData(withCompressionQuality: 0.90) { _ in image.draw(in: box) }
+                    answer["picture"] = jpeg.base64EncodedString()
+                }
+            }
             post(answer)
         }
         print("SIMREMOTE session over")

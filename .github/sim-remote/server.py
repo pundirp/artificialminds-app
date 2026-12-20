@@ -229,7 +229,7 @@ class Session:
             with self.cv:
                 if self.quit:
                     ans = {"id": cid, "ok": False, "text": "the session has ended", "ms": 0}
-                    self.log.append({"cmd": c, "answer": ans, "at": time.strftime("%H:%M:%S")})
+                    self.log.append({"cmd": c, "answer": {k:v for k,v in ans.items() if k!="picture"}, "at": time.strftime("%H:%M:%S")})
                     return ans
                 self.pending.append(c)
                 self.cv.notify_all()
@@ -246,7 +246,7 @@ class Session:
                         why = "no answer within %d s; the command may still be running" % limit
                     ans = {"id": cid, "ok": False, "text": why}
             ans["wall_ms"] = int((time.time() - t0) * 1000)
-        self.note({"cmd": c, "answer": ans, "at": time.strftime("%H:%M:%S")})
+        self.note({"cmd": c, "answer": {k:v for k,v in ans.items() if k!="picture"}, "at": time.strftime("%H:%M:%S")})
         return ans
 
     def next_cmd(self):
@@ -338,7 +338,7 @@ def make_handler(s, port):
 
         def body(self):
             n = int(self.headers.get("Content-Length", "0") or 0)
-            if n < 0 or n > 200000:
+            if n < 0 or n > 2000000:
                 raise ValueError("body too large")
             raw = self.rfile.read(n) if n else b"{}"
             return json.loads(raw.decode("utf-8") or "{}")

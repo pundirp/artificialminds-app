@@ -3,7 +3,7 @@
 # essay card found through dump, swipes, types into the search field, turns the device, reads the trace, quits.
 # Saves six scaled shots and a summary into the output folder; exits 1 unless at least three shots differ.
 # Python standard library only; prints no path.
-import argparse
+import argparse,base64
 import hashlib
 import json
 import os
@@ -63,7 +63,9 @@ SHOTS = []
 def shot(action):
     n=len(SHOTS)+1
     name='%04d.jpg'%n
-    data=req("GET","/shot.jpg",timeout=60)
+    status=json.loads(req("POST","/cmd",{"verb":"state"}))
+    data=base64.b64decode(status["picture"])
+    with open('.sim/frames.tsv','a') as log:print(n,status.get('frame'),file=log)
     dest=os.path.join(A.out,name)
     with open(dest,'wb') as f: f.write(data)
     SHOTS.append(name)
@@ -72,7 +74,9 @@ def shot(action):
 
 def dump():
     a = cmd({"verb": "dump"})
-    return (a.get("text") or "") if a.get("ok") else ""
+    v=a.get("text","") if a.get("ok") else ""
+    with open('.sim/labels-%04d.txt'%len(SHOTS),'w') as f:f.write(v)
+    return v
 
 
 def find(text, pattern):
@@ -122,8 +126,9 @@ def main():
     def b(label):return tap(label,r"^\s*(Button|Tab) '"+label+"'")
     def reset():act('Reopen offline','launch',args='-uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES')
     pages={"1":"amsite://artificial-minds.org/stillpoint/stillpoint.html","3":"amsite://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html","4":"amsite://artificial-minds.org/did-ai-write-this/a-likely-story.html","5":"amsite://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html","7":"amsite://artificial-minds.org/AI-future-canon/ai-future-canon.html","8":"amsite://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html","9":"amsite://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html","10":"amsite://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html","2a":"amsite://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html","mirror-search":"amsite://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html","human-or-machine":"amsite://artificial-minds.org/can-artificial-minds-feel/c03-two-reports.html","grammar-trap":"amsite://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html","stitched-movie":"amsite://artificial-minds.org/can-artificial-minds-feel/c09-stitched-movie.html","where-the-light-begins":"amsite://artificial-minds.org/can-artificial-minds-feel/c08-where-light-begins.html","2b":"amsite://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html","6a":"amsite://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html","6b":"amsite://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"}
+    pages['about']='amsite://artificial-minds.org/about/about.html'
     def page(p):
-        act('Launch offline for '+p,'launch',args='-uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES -uiTestingLateAddress '+pages[p])
+        act('Launch offline for '+p,'launch',args='-uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES -uiTestingFreshFolder -uiTestingLateAddress '+pages[p])
         wait('Read '+p,5)
     def flick(label):return act(label,'swipe',x1=.56,x2=.56,y1=.84,y2=.16,duration=.09,hold=0)
     def seek(target,count):
@@ -144,9 +149,9 @@ def main():
         page(key)
         prev=signature()
         still=0
-        for i in range(1,81):
-            x=.54 if still==0 else .36
-            act(key+' down '+str(i),'swipe',x1=x,x2=x,y1=.82,y2=.18,duration=.32,hold=.08)
+        for i in range(1,105):
+            x=.65 if still==0 else .58
+            act(key+' down '+str(i),'swipe',x1=x,x2=x,y1=.83,y2=.16,duration=.31,hold=.1)
             time.sleep(.12)
             cur=signature()
             change=sum(abs(a-b) for a,b in zip(cur,prev))/len(cur)
@@ -155,9 +160,9 @@ def main():
             prev=cur
         wait(key+' final view',1)
     def use(label,pattern,drag=0):
-        for n in range(7):
+        for n in range(4):
             pos=find(dump(),pattern)
-            if pos and .13<pos[1]<.86:
+            if pos and .10<pos[1]<.93:
                 x,y=pos[:2]
                 if drag:
                     return act(label,'swipe',x1=x,x2=x,y1=y,y2=max(.16,min(.84,y+drag)),duration=.6,hold=.25)
@@ -165,40 +170,66 @@ def main():
             swipe('Seek '+label)
         shot(label+' missing')
         return False
-    for mode,size in [('dark','accessibility-extra-extra-extra-large'),('light','extra-small')]:
-        act(mode,'appearance',mode=mode)
-        act(size,'textsize',size=size)
+    def common():
         reset()
-        page('9')
-        swipe('Read at '+size)
-    act('Restore default text','textsize',size='large')
-    reset()
-    page('mirror-search')
-    if use('Begin',r"Button 'Begin"):
-        if typein('rain'):use('File it',r"Button 'File it")
-        else:use('Keep private',r"Button 'Keep it to myself")
-        wait('Mirror result',2)
-    page('human-or-machine')
-    use('Choose Human',r"Button 'Human'")
-    wait('Choice result',2)
-    page('grammar-trap')
-    use('Lift subject',r'Lift the subject')
-    wait('Rewritten sentence',2)
-    page('stitched-movie')
-    use('Start flicker',r"Button 'Start the flicker")
-    wait('Flicker running',2)
-    use('Pause flicker',r"Button 'Pause")
-    page('where-the-light-begins')
-    use('Move line',r'The line where experience begins',-.16)
-    use('Move AI',r'Marker for artificial minds',.17)
-    wait('Two positions',2)
-    reset()
-    wait('Offline relaunch',3)
-    for key in (['2a','2b','3','4','5','6a','6b','7','8','9','10'] if tablet else ['9','2a']):
-        follow(key)
-    page('1')
-    reset()
-    wait('Final offline Home',3)
+        b('Gallery')
+        use('About Still Point',r"About Still Point")
+        wait('Introduction above Today',2)
+        swipe('End of introduction')
+        page('about')
+        for i in range(3):swipe('About below the fold')
+        page('mirror-search')
+        if b('Begin') and b('Skip'):
+            if typein('blue sky'):
+                wait('Check entered line',1)
+                use('File it',r"Button 'File it")
+                wait('Mirror result',2)
+        page('human-or-machine')
+        if tablet:act('Choose Human','tap',x=.12,y=.555)
+        else:use('Choose Human',r"Button 'Human")
+        tap('Reveal responses',r"Button 'Reveal")
+        wait('Read results',2)
+        page('grammar-trap')
+        use('Lift subject',r'Lift the subject')
+        wait('Read what remains',2)
+        page('stitched-movie')
+        use('Start flicker',r"Button 'Start the flicker")
+        wait('Observe change',2)
+        use('Pause flicker',r"Button 'Pause")
+        page('where-the-light-begins')
+        if tablet:
+            act('Move experience line','swipe',x1=.119,y1=.71,x2=.119,y2=.62,duration=.65,hold=.25)
+            act('Position AI','swipe',x1=.365,y1=.877,x2=.365,y2=.747,duration=.7,hold=.25)
+        else:
+            for name,target in [('Move line','The line where experience begins'),('Position AI','Marker for artificial minds')]:
+                for step in range(5):
+                    q=find(dump(),target)
+                    if q and .16<q[1]<.92:
+                        x,y=q[:2]
+                        act(name,'swipe',x1=x,x2=x,y1=y,y2=y-.135 if y>.4 else y+.14,duration=.66,hold=.25)
+                        break
+                    act('Align chart','swipe',x1=.58,x2=.58,y1=.69,y2=.38,duration=.6,hold=.35)
+        wait('Read both explanations',2)
+    def extremes():
+        for mode,size in [('dark','accessibility-extra-extra-extra-large'),('light','extra-small')]:
+            act(mode,'appearance',mode=mode)
+            act(size,'textsize',size=size)
+            act('Relaunch offline at '+size,'launch',args='-uiTesting -uiTestingOffline -introDismissed YES -textStep '+('1.35' if mode=='dark' else '1.0'))
+            page('9')
+            swipe('Read at '+size)
+        act('Restore default text','textsize',size='large')
+    def return_offline():
+        act('Open LoRA offline','launch',args='-uiTesting -uiTestingOffline -introDismissed YES -uiTestingLateAddress '+pages['10'])
+        wait('LoRA open',5)
+        swipe('Find a passage')
+        swipe('Read the next passage')
+        wait('Let place settle',4)
+        act('Quit offline','terminate')
+        act('Restore offline','launch',args='-uiTesting -uiTestingOffline -uiTestingRestore -introDismissed YES')
+        wait('Restored page',4)
+    common()
+    return_offline()
+    follow('9')
     return 0
 
 if __name__ == "__main__":
