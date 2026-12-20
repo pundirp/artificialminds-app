@@ -1,4 +1,4 @@
-Status: HOLD. Both baselines reviewed. iPad first gallery row malformed. Phone spacing change f2d164e awaits verification. See [the visual report](WALK-REPORT.md).
+Status: HOLD. First comparisons on both devices. Typing succeeds on both. Gallery and phone spacing retests pending. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
