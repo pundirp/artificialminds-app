@@ -131,23 +131,74 @@ def main():
             q=find(dump(),target)
             if q and .15<q[1]<.88:return q
             swipe('Read down')
-    wait('Home',3)
-    page('9')
-    turn('landscapeLeft')
-    wait('Folding landscape settled',2)
-    turn('portrait')
-    wait('Folding portrait settled',2)
-    page('10')
-    turn('landscapeLeft')
-    wait('LoRA landscape settled',2)
-    turn('portrait')
-    wait('LoRA portrait settled',2)
-    swipe('Read below opening')
-    wait('Before turn in text',3)
-    turn('landscapeLeft')
-    wait('Check same text in landscape',3)
-    turn('portrait')
-    wait('Check same text in portrait',3)
+    wait('Home offline',3)
+    tablet='iPad' in open('.github/sim-remote/start.txt').read()
+    def signature():
+        f=os.path.join(A.out,SHOTS[-1])
+        out='.sim/sample.bmp'
+        subprocess.run(['sips','-s','format','bmp','-z','48','32',f,'--out',out],check=True,capture_output=True)
+        data=open(out,'rb').read()
+        step=(len(data)-int.from_bytes(data[10:14],'little'))//48
+        return data[-step*41:-step*6]
+    def follow(key):
+        page(key)
+        prev=signature()
+        still=0
+        for i in range(1,81):
+            x=.54 if still==0 else .36
+            act(key+' down '+str(i),'swipe',x1=x,x2=x,y1=.82,y2=.18,duration=.32,hold=.08)
+            time.sleep(.12)
+            cur=signature()
+            change=sum(abs(a-b) for a,b in zip(cur,prev))/len(cur)
+            still=still+1 if change<1.6 else 0
+            if still>=2:break
+            prev=cur
+        wait(key+' final view',1)
+    def use(label,pattern,drag=0):
+        for n in range(7):
+            pos=find(dump(),pattern)
+            if pos and .13<pos[1]<.86:
+                x,y=pos[:2]
+                if drag:
+                    return act(label,'swipe',x1=x,x2=x,y1=y,y2=max(.16,min(.84,y+drag)),duration=.6,hold=.25)
+                return act(label,'tap',x=x,y=y)
+            swipe('Seek '+label)
+        shot(label+' missing')
+        return False
+    for mode,size in [('dark','accessibility-extra-extra-extra-large'),('light','extra-small')]:
+        act(mode,'appearance',mode=mode)
+        act(size,'textsize',size=size)
+        reset()
+        page('9')
+        swipe('Read at '+size)
+    act('Restore default text','textsize',size='large')
+    reset()
+    page('mirror-search')
+    if use('Begin',r"Button 'Begin"):
+        if typein('rain'):use('File it',r"Button 'File it")
+        else:use('Keep private',r"Button 'Keep it to myself")
+        wait('Mirror result',2)
+    page('human-or-machine')
+    use('Choose Human',r"Button 'Human'")
+    wait('Choice result',2)
+    page('grammar-trap')
+    use('Lift subject',r'Lift the subject')
+    wait('Rewritten sentence',2)
+    page('stitched-movie')
+    use('Start flicker',r"Button 'Start the flicker")
+    wait('Flicker running',2)
+    use('Pause flicker',r"Button 'Pause")
+    page('where-the-light-begins')
+    use('Move line',r'The line where experience begins',-.16)
+    use('Move AI',r'Marker for artificial minds',.17)
+    wait('Two positions',2)
+    reset()
+    wait('Offline relaunch',3)
+    for key in (['2a','2b','3','4','5','6a','6b','7','8','9','10'] if tablet else ['9','2a']):
+        follow(key)
+    page('1')
+    reset()
+    wait('Final offline Home',3)
     return 0
 
 if __name__ == "__main__":
