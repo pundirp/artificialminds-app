@@ -3,4 +3,4 @@ minutes: 25
 args: -uiTesting -uiTestingTrace -uiTestingOffline -introDismissed YES
 ref: 2732102ad956d3821780a3017d66e934bb7b849a
 selftest: true
-run: ipad-archive
+run: scan-layout-diagnostic
