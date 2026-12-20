@@ -1,4 +1,4 @@
-Status: HOLD. HOLD. Tablet gallery and two-column size picker visually corrected. 50586395471 failed during the walk. Steps 45 to 52 show the simulator launcher around the session deadline. Rotation needs a short isolated repeat. Job logs returned 404. Latest reader 80b5c5f. See [the visual report](WALK-REPORT.md).
+Status: HOLD. HOLD. Tablet rotation session 50586395471 failed near deadline. iPhone search, keyboard clearance, size picker and book return visually verified on 80b5c5f. e64f40f changes standalone sources, pending verification. See [the visual report](WALK-REPORT.md).
 
 ## Review first
 
