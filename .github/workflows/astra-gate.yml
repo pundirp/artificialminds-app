@@ -15,7 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"duo-display","mini":false,"icon":false,"kind":"ci","type":"Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing"}
+          - {"tag":"archive","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/Build9FixTests/testClippingAtRest"}
     defaults:
       run:
         shell: bash
@@ -27,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "9c5d3601bd831eb6a0e361975e9db0f801bc1497" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "378f7c87962e131caa25f3a3bcb4d2f2c6a042fa" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -148,9 +148,30 @@ jobs:
           assert s.count(a)==1
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
           PY
-          sed -i '' '/let first = title.label/a\
-                  note("display-size", String(describing: app.windows.firstMatch.frame.size))
-          ' UITests/Build9FixTests.swift
+          cat >> Contract/reader.js <<'JS'
+          ;document.addEventListener('DOMContentLoaded',function(){
+            const img=document.querySelector('.clip-pic img');
+            if(!img)return;
+            setTimeout(function(){
+              img.scrollIntoView({block:'center',behavior:'instant'});
+              setTimeout(function(){img.style.setProperty('mix-blend-mode','normal','important')},10000);
+            },4500);
+          });
+          JS
+          cat >> UITests/Build9FixTests.swift <<'SWIFT'
+
+          extension Build9FixTests {
+              func testClippingAtRest() {
+                  app.launchArguments.append("-uiTestingFreshFolder")
+                  launch()
+                  latest("A Talking Machine")
+                  sleep(6)
+                  shot("archive-default")
+                  sleep(10)
+                  shot("archive-normal")
+              }
+          }
+          SWIFT
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
@@ -239,26 +260,6 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
-          xcrun simctl io "$SIM" enumerate > .gate/displays.txt 2>&1
-          python3 - "$SIM" <<'PY'
-          import subprocess, sys, re, pathlib
-          screens = []
-          for block in pathlib.Path('.gate/displays.txt').read_text().split('Port:'):
-              if 'Display class: 0' not in block: continue
-              uid = re.search(r'UUID: ([0-9A-Fa-f-]{36})',block)
-              w = re.search(r'Default width: (\d+)',block)
-              h = re.search(r'Default height: (\d+)',block)
-              if uid and w and h: screens.append((int(w[1]),int(h[1]),uid[1]))
-          print('Duo internal sizes',[(w,h) for w,h,u in screens])
-          if len(screens)==2 and len(set(w*h for w,h,u in screens))==2:
-              outer,inner=sorted(screens,key=lambda s:s[0]*s[1])
-              for display,mode in [(inner,'on'),(outer,'off')]:
-                  result=subprocess.run(['xcrun','simctl','io',sys.argv[1],'screenConfig','--display='+display[2],'power',mode],capture_output=True)
-                  print('Screen power',mode,result.returncode)
-                  if result.returncode:break
-          PY
-          sleep 3
-          xcrun simctl io "$SIM" enumerate > .gate/after.txt 2>&1
           SEL="${{ matrix.sel }}"
           echo "GATE selection: $SEL"
           # The step ends itself by an alarm before the job's hour, leaving time for the summary and the simulator's deletion.
