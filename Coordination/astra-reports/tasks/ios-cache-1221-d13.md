@@ -1,0 +1,11 @@
+# QA-055 · ios-cache-1221-d13
+
+Astra / Cache D13. astra/ios-cache-1221-d13 ded6efd25aa6a30d0cf20dd4483191ae711df446, direct D11 child 9eb2873f90832374a0f456121c70064ecd88b0d7. Frozen for C13 test assembly. Remote matched all three files.
+
+A JPEG thumbnail can decode from a fragment, even if the full image is mostly blank. The marker scan now skips length-prefixed application segments including EXIF thumbnails, checks scan and end markers in the main JPEG and allows trailing bytes. It borrows existing bytes and avoids a full-resolution pixel buffer. The ledger uses verifiedImagesV2 so D11 thumbnail-only approvals are rechecked once. Missing or invalid image aliases are still detached without removing shared page references.
+
+The Swift 6 isolated Apple and forced fallback runs both passed 9/9 tests with extracted models and the actual disk store. D11 accepted all 9 truncations of the 641649-byte grayscale JPEG plus 7 of 9 truncations of a 77830-byte EXIF version. D13 accepted 0 of 18. Full controls with trailing bytes and old-ledger recovery passed. Reproduce with ImageResponseTests.testTruncatedJPEGAndLegacyThumbnailApprovals on the assembled branch. All three files parsed.
+
+Using the synthetic macOS interpreter cache test in ios-cache-1221-d11.md, first currentLedger for 198 JPEGs took 354–442 ms, subsequent checks 2.88–3.50 ms. The interpreter already had a 311853056-byte peak before the scan, unchanged afterward. That does not measure incremental app memory. Separate optimized timing check was interrupted. No actual launch or device timing, runner or UI work.
+
+Independent Reader reported 18/18 rejected, D11 migration correct, 12/12 shipped samples accepted and 48/48 partial samples rejected. Residual synthetic limits include a removed middle segment or truncated data with an artificially appended end marker and an SVG root without content. No live-path evidence of those cases. This checks normal truncation, not arbitrary internal corruption. Independent integrated build and device checks pending.
