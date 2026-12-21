@@ -1,6 +1,6 @@
 # App Review notes for owner approval
 
-[Source on cd920d9](https://github.com/pundirp/artificialminds-app/blob/cd920d965be9d308b33168cd2885fe0a8ba573ab/Submission/REVIEW-NOTES.md). Line numbers count blank lines. No submission edits or uploads. The following replacements are proposed for review only.
+[Source on bdb1572](https://github.com/pundirp/artificialminds-app/blob/bdb15728f0f79e53319a3b30de562e049625ff79/Submission/REVIEW-NOTES.md). Line numbers count blank lines. No submission edits or uploads. The following replacements are proposed for review only.
 
 Line | Problem | Proposed line
 ---|---|---
