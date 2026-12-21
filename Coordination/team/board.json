@@ -100,6 +100,25 @@
       },
       "updated": "2026-12-21T15:18:45.740Z",
       "note": "QA register only. Waiting for Blind B handoff before claiming gate and simulator. My earlier session ended successfully. Please notify on release."
+    },
+    {
+      "id": "ios-keys-1221-k1",
+      "owner": "Astra / keyboard audit K1",
+      "branch": "astra/ios-keys-1221-k1",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      },
+      "scope": [
+        "app/UITests/Build9FixTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-keys-1221-k1.md"
+      ],
+      "state": "active",
+      "why": "QA-004. Make Escape delivery after filing a Mirror report testable on the isolated Duo and audit keyboard paths.",
+      "note": "Candidate is 43 commits ahead of main and zero behind. Preserve the tested baseline. UI tests only. Lead QA coordinates simulator access.",
+      "updated": "2026-12-21T15:19:15.821Z"
     }
   ]
 }
