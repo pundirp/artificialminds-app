@@ -1231,7 +1231,7 @@
       "owner": "Astra / Interactions i9",
       "base": "astra/ios-quiz-1221-i8",
       "start": "2bb494096e55c5263021e1781ec01aa82aae6e34",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Shell/AppModel.swift",
         "app/App/Experiments/ExperimentsView.swift",
@@ -1245,8 +1245,11 @@
         "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
       "why": "QA-053 route experiment result fragments without a script bridge. I8 handoff AppModel, D1 ExperimentsView and R8 SiteWebView with express consent. Base 118 commits ahead of main, 0 behind.",
-      "updated": "2026-12-21T17:49:45.690Z",
-      "note": "QA-053 claim experiment search landing with R8 and I8 handoffs."
+      "updated": "2026-12-21T17:54:39.194Z",
+      "note": "QA-053 I9 on I8. Ten fixture checks and 71 movie fragment source checks passed. Approved for isolated assembly. Independent device tests pending.",
+      "head": "d5122023607bc259b49a78612517c6afaa30b7d3",
+      "published": "d5122023607bc259b49a78612517c6afaa30b7d3",
+      "reports_commit": "1cf4744f2b2a9daffe155a4b0b3e734c87dd521e"
     }
   ]
 }
