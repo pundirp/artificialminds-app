@@ -2081,7 +2081,7 @@
       "owner": "Astra / Interactions i15",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-books-1221-i15",
         "site/lora-fine-tuning/same-camera-new-lens.html",
@@ -2093,8 +2093,10 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-069 book table reflow proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-069 claim isolated book table proposal.",
-      "updated": "2026-12-21T19:47:12.391Z"
+      "note": "QA-069 book table proposal in reports. Structural and 106 AppKit checks passed. Claude review and independent device checks pending.",
+      "updated": "2026-12-21T19:50:05.059Z",
+      "published": "47e49163531d8878abf8e69600548f0f076a0599",
+      "reports_commit": "b216e8b4be4e6d7f20429df24fbf670fca097263"
     }
   ]
 }
