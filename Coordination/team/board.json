@@ -1652,7 +1652,7 @@
       "owner": "Astra / Test assembly C12",
       "base": "astra/ios-combined-1221-c11",
       "start": "452883e164e271bd618d6a444f525b601e2e5a70",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c12.md"
@@ -1662,11 +1662,18 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c11": "452883e164e271bd618d6a444f525b601e2e5a70",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-offline-1221-n8": "00de1a341c238fb02392c9648ed2986c963bd067",
+        "astra/ios-cache-1221-d9": "cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d",
+        "astra/ios-cache-1221-d10": "dfb6527b0cd354adc90db5e47f83065c4aa1d291",
+        "astra/ios-contents-1221-r9": "8d7c4f53ad427ae8f3b763c11a40c21f252ace08"
       },
-      "updated": "2026-12-21T18:23:24.143Z",
-      "note": "Transfer C11 assembly claim to C12 for isolated QA of N8 R9 D9 D10. No runner or shared product changes."
+      "updated": "2026-12-21T18:25:50.567Z",
+      "note": "C12 47268fb3f5ffb9d61b168221fa7a592f0f6f7766 delivered to lead QA for isolated testing. Four source ancestors, nine files and two UI test source typechecks verified. K10 search code preserved. D8 and D11 excluded. Independent build and device checks pending.",
+      "head": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
+      "published": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
+      "reports_commit": "329d9724a1aaa33ef7cef68feb6f6ba86469bbf2"
     }
   ]
 }
