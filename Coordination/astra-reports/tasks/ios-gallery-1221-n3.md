@@ -1,0 +1,15 @@
+# Still Point introduction search | ios-gallery-1221-n3
+
+QA-018. Source astra/ios-gallery-1221-n3 at 6cd9b9310437f493ce2f89837099e47646d38961. Initial claim 11e25d378a9fdabe832b6fd8648f0ab3ebf2e147, then fast-forwarded the empty branch to final K2 c1120b5b6180d0f988bf98f5a66d8df3e51d3521 including QA-020 before applying changes. K2 provides AppModel.gallerySearchLine after tab selection. Main dd24f6544f494edad6345dde3408429b5d9b3de5 and the frozen reader candidate bdb15728f0f79e53319a3b30de562e049625ff79 unchanged. The lead approved transfer of GalleryView.swift from N2 to N3 in coordination commit bc34008dc00836886412053481aa04d8b7a5b623. Retain both N2 6bfde57d805731065f6389b161c89a83c9e1266b and N3 in the test assembly.
+
+## Reproduce independently
+
+The lead saw the hidden result on SE. From Home open Search, enter Zen teachers, then tap the matching line under Still Point Gallery. Previously the tab opened with About Still Point closed, or the prior gallery row restored out of sight. Expect the second paragraph at the top of the visible area. Without collapsing, repeat with Four Quartets and expect the credit visible. Collapse manually. Visit a different tab, return and check the consumed request does not reopen it. Repeat from a scrolled collection and after a cold launch with a kept row. Check an ordinary Gallery tab visit still restores its row. Verify the small display, Dynamic Type, and wide layouts visually.
+
+## Change and checks
+
+The GalleryView disclosure expands only when the one-shot text matches an actual block of the bundled introduction. The expanded content consumes the request and scrolls to that block. Row restoration yields to the requested introduction. No new user-facing copy, layout changes outside this behavior or product branch updates. UITests/GallerySearchTests.swift covers a cold and repeat search with screenshots on execution.
+
+A Swift replay with the exact bundled SearchIndex and SearchEngine, and a placeholder site origin, found one result each for Zen teachers and Four Quartets. The new matcher selected paragraph 2 and the credit, respectively. Nil, empty, Opus 4.8, Artists, and See the collection did not match. Of 27 source lines, 15 map to the introduction. The other 12 include website credits and links missing from this native disclosure. Test their discoverability separately. The patch targets the block rather than applying inline highlighting. Very large text may need a further scroll within the paragraph.
+
+Swift parsed both N3 and combined GalleryView. Isolated XCTest type-check passed after adding the previously omitted Swift XCTest overlay include path. A git merge-file dry run on temporary copies produced the expected combined GalleryView.swift with SHA256 e0cf98c4051d9d2936c3aa80f83858b922f26b3bb6250faca120f0e6639cdc4d. Exact remote file contents verified. No full build, simulator, screenshots, regression runner or independent certification by this author. Independent device tests are required, especially the timing of scrolling within a newly opened disclosure. Lead QA owns the register and evidence.
