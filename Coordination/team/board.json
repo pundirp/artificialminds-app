@@ -1221,7 +1221,6 @@
       "start": "2bb494096e55c5263021e1781ec01aa82aae6e34",
       "state": "review",
       "scope": [
-        "app/App/Experiments/ExperimentsView.swift",
         "app/App/Reader/SiteWebView.swift",
         "app/tools/test-experiment-landing.js",
         "app/Coordination/astra-reports/tasks/ios-expland-1221-i9.md"
@@ -1232,8 +1231,8 @@
         "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
       "why": "QA-053 route experiment result fragments without a script bridge. I8 handoff AppModel, D1 ExperimentsView and R8 SiteWebView with express consent. Base 118 commits ahead of main, 0 behind.",
-      "updated": "2026-12-21T17:58:57.608Z",
-      "note": "QA-053 I9 on I8. Ten fixture checks and 71 movie fragment source checks passed. Approved for isolated assembly. Independent device tests pending. app/App/Shell/AppModel.swift handed off to ios-panel-1221-i10 with owner consent.",
+      "updated": "2026-12-21T20:59:40.942Z",
+      "note": "QA-053 I9 on I8. Ten fixture checks and 71 movie fragment source checks passed. Approved for isolated assembly. Independent device tests pending. app/App/Shell/AppModel.swift handed off to ios-panel-1221-i10 with owner consent. Approved transfer of app/App/Experiments/ExperimentsView.swift to ios-experiments-1221-d19 on verified C22 for QA-075.",
       "head": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "published": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "reports_commit": "1cf4744f2b2a9daffe155a4b0b3e734c87dd521e"
@@ -2341,6 +2340,29 @@
       "head": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
       "published": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
       "reports_commit": "de2550d396386a3153901540281d9772e145a09f"
+    },
+    {
+      "id": "ios-experiments-1221-d19",
+      "owner": "Astra / Experiments D19",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-experiments-1221-d19",
+      "base": "astra/ios-combined-1221-c22",
+      "start": "127c933421f5fcea6c45aa685ed77e4516c0567f",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c22": "127c933421f5fcea6c45aa685ed77e4516c0567f",
+        "astra/ios-expland-1221-i9": "d5122023607bc259b49a78612517c6afaa30b7d3"
+      },
+      "state": "active",
+      "why": "QA-075. Keep the tapped Experiments card visible when layout changes behind a cover.",
+      "scope": [
+        "app/App/Experiments/ExperimentsView.swift",
+        "app/UITests/ExperimentsReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-experiments-1221-d19.md"
+      ],
+      "note": "I9 approved transfer only of ExperimentsView.swift. C22 includes I9, identical source, 164 ahead 0 behind main. Preserve ExperimentScreen and cold offset. No UI, runner or workflow.",
+      "updated": "2026-12-21T20:59:40.942Z"
     }
   ]
 }
