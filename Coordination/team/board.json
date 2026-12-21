@@ -3011,10 +3011,14 @@
       ],
       "base": "astra/ios-combined-1221-c29",
       "start": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
-      "state": "active",
+      "state": "review",
       "why": "Pundir relayed Fable request to consolidate existing app and website work. Freeze new fixes until Fable merges.",
-      "note": "Isolated unsigned compilation on astra/release-check-1221 pinned to C29. No simulator, no gate takeover and no new fixes.",
-      "updated": "2026-12-21T23:11:43.327Z"
+      "note": "FREEZE per Pundir until Fable merges. astra/release = C29 f10a1e8, delivered via ios-release-1221-h3-m001. Unsigned local build passed via temporary project. Standard verification 50922548521 queued. 51 patches in Coordination/astra-reports/website-release on astra/reports, 1196 hashes checked. No new fixes. Candidate remains bdb1572.",
+      "updated": "2026-12-21T23:20:36.826Z",
+      "published": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
+      "tested_base": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
+      "reports_commit": "39056058bdb97b97ff96343a06ac638cd4d9f145",
+      "website_package": "2971fbf1657fcd970016a697dbaf44daab0aaa34"
     }
   ]
 }
