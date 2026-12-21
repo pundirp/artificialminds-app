@@ -399,7 +399,7 @@ final class AppModel {
                 self.trace("screen kept \(key): unavailable in the current index")
                 return
             }
-            guard old || self.screenReturn.reopenNow(key) else {
+            guard old || self.screenReturn.reopenNow(key, restoring: route) else {
                 self.trace("screen kept \(key): not reopened, an address came in the pause")
                 return
             }
