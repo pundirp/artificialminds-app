@@ -1,6 +1,6 @@
 --- a/did-ai-write-this/a-likely-story.html
 +++ b/did-ai-write-this/a-likely-story.html
-@@ -443,8 +443,12 @@
+@@ -443,8 +443,9 @@
  
  .pcard{position:relative;border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:.6rem .8rem .7rem}
  .pcard p{margin:0;font-size:.72rem;line-height:1.62;text-align:left}
@@ -9,51 +9,59 @@
 +.pcard.clip button.tlabel{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;min-height:44px;padding:0;border:0;text-align:left;overflow-wrap:anywhere}
 +.pcard.clip button.tlabel::after{content:"";flex:none;width:.45rem;height:.45rem;margin-right:.15rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 +.pcard.clip button[aria-expanded=true]::after{transform:rotate(225deg)}
-+.pcard.clip.preview{padding-bottom:0}
-+.pcard.clip.preview p{max-height:7rem;overflow:hidden}
-+.pcard.clip.preview::after{content:"";pointer-events:none;position:absolute;left:0;right:0;bottom:0;height:2.4rem;background:linear-gradient(to bottom,var(--paper-clear),var(--paper))}
  .tlabel{display:block;font-size:.82rem;line-height:1.35;margin-bottom:.35rem}
  .pcard .dcap{float:left;font-size:2.9em;line-height:.8;padding:.06em .1em 0 0;color:var(--ink)}
  .tfoot{font-size:.82rem;line-height:1.35;margin:.35rem 0 0}
-@@ -784,7 +788,7 @@
+@@ -784,7 +785,6 @@
    .dcol .dial{margin:0;flex:none}
    .slot{min-height:0}
    .legend2{justify-content:flex-start}
 -  .pcard.clip{max-height:8rem}
-+  .pcard.clip.preview p{max-height:5.85rem}
    .bslot{width:auto}
    .js .btnrow{justify-content:flex-start}
    .sgrid .tlabel.sg,.sgrid .skey{margin-left:.45rem;margin-right:.45rem}
-@@ -954,7 +958,7 @@
+@@ -953,8 +953,6 @@
+ /* panels inside them, 8px: the two quiz passages, the passage cards in the Pangram figures, the white panel behind
     the scored paragraph, the timeline event boxes, and the two site lists in Figure 7 */
  .pass,.pcard,.sgrid .paperbg,.ev,.uselist{border-radius:8px}
- /* the white fade at the foot of a clipped passage card follows the card's rounded corners */
+-/* the white fade at the foot of a clipped passage card follows the card's rounded corners */
 -.pcard.clip::after{border-radius:0 0 7px 7px}
-+.pcard.clip.preview::after{border-radius:0 0 7px 7px}
  /* the 2x2 grid of sample rates: its outer corners round to 8px. The table switches to separate borders so the
     corners can round; each cell keeps one 1px line on each side it shares, so the grid draws the same lines. */
  table.quad{border-collapse:separate;border-spacing:0}
-@@ -2251,6 +2255,27 @@
+@@ -2251,6 +2249,39 @@
      requestAnimationFrame(step);
    }
  
 +  /* Keep the full text visible until its disclosure is functional. */
 +  document.querySelectorAll('.pfig .pcard.clip').forEach(function(card, i){
-+    var title = card.querySelector('.tlabel'), passage = card.querySelector('p');
-+    if(!title || !passage) return;
++    var title = card.querySelector('.tlabel'), lead = card.querySelector('.lead-in');
++    var tail = lead && lead.nextSibling;
++    if(!title || !tail || tail.nodeType !== 3 || tail.nextSibling) return;
++    var preview = tail.data.match(/^[^.!?]+[.!?]\s+[^.!?]+[.!?](?=\s+\S)/);
++    if(!preview) return;
++    var context = card.closest('.out')
++      ? card.closest('[data-row]').querySelector('.full .tlabel')
++      : card.closest('.pfig').querySelector('.figtitle');
++    if(!context) return;
++    var rest = document.createElement('span');
++    rest.id = 'pangram-passage-' + i;
++    rest.textContent = tail.data.slice(preview[0].length);
 +    var button = document.createElement('button');
 +    button.type = 'button';
 +    button.className = 'tlabel';
 +    button.textContent = title.textContent;
-+    if(!passage.id) passage.id = 'pangram-passage-' + i;
-+    button.setAttribute('aria-controls', passage.id);
++    button.setAttribute('aria-label', title.textContent + ', ' + context.textContent);
++    button.setAttribute('aria-controls', rest.id);
 +    function expand(open){
-+      card.classList.toggle('preview', !open);
++      rest.hidden = !open;
 +      button.setAttribute('aria-expanded', String(open));
 +    }
 +    button.addEventListener('click', function(){
 +      expand(button.getAttribute('aria-expanded') !== 'true');
 +    });
++    tail.after(rest);
++    tail.data = preview[0];
 +    title.replaceWith(button);
 +    expand(false);
 +  });
@@ -61,3 +69,13 @@
    /* reset every row to 'not run' */
    var rows = document.querySelectorAll('.pfig [data-row]');
    rows.forEach(function(r){
+@@ -2290,7 +2321,8 @@
+     var r = b.closest('[data-row]');
+     if(b.getAttribute('data-act') === 'hum' && r){
+       humanize(r);
+-      var nb = r.querySelector('.out .pbtn.run'); if(nb) nb.focus({preventScroll:true});
++      var nb = r.querySelector('.out .pcard button.tlabel') || r.querySelector('.out .pbtn.run');
++      if(nb) nb.focus();
+     }
+     if(b.getAttribute('data-act') === 'run' && r){
+       run(r);
