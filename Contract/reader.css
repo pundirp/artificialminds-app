@@ -79,3 +79,11 @@ html, body { overflow-x: clip !important; }
 #modal.am-book .modal-dialog { width: 100%; max-width: none; height: 100%; border: none; box-shadow: none; }
 #modal.am-book .modal-grid { max-width: 44rem; margin: auto; padding-bottom: calc(2rem + var(--am-bottom, 0px)); }
 #modal.am-book .modal-cover { max-width: 8rem; margin-inline: auto; }
+
+details.am-appendix > summary span { display: block; padding: .32rem 0; }
+details.am-appendix > summary span:first-child { display: inline; }
+details.am-appendix { width: 100%; padding-inline: 0; }
+details.am-appendix > summary { max-width: 44rem; margin-inline: auto; padding-inline: 1rem; }
+#modal.am-book #modalClose, body:has(.am-book.open) #modalBackdrop { display: none !important; }
+#modal.am-book.open .modal-dialog { border-radius: 0; animation: none; overscroll-behavior: contain; }
+#modal.am-book.open .modal-grid { padding-top: 1rem; }

@@ -410,6 +410,7 @@
     /* The block the search line named (its id, or its chapter): the words are looked for there first, and with no
        match the page lands on that block with nothing marked, never in another paragraph (sweep D3). */
     var scope = within ? (document.getElementById(within) || headingBySlug(within)) : null;
+    if (scope) reveal(scope);
     if (scope && /^h[1-6]$/i.test(scope.tagName)) scope = scope.closest('section, article') || null;
     /* Only a block where the reader can see the words (step 6, S6-webkit-01): 2b's map figure holds a hidden copy of
        the state it shows, and the words are looked for after it, in the list of the states. */
@@ -490,27 +491,41 @@
       used.add(heading);
       appendixIds[heading.id] = true;
     }
-    m.sections.forEach(function (entry) {
-      if (entry.title === 'Appendix' && m.sections.some(function (other) {
-        return other.id === entry.id && other.title !== entry.title;
-      })) return;
+    // Use the index's exact titles. Preserve IDs for citations, search and Contents.
+    var members = m.sections.filter(function (entry) {
       var el = document.getElementById(entry.id);
-      if (!el || used.has(el) || /^(s-)?appendi(x|ces)$/.test(entry.id) || el.closest('details')) return;
+      if (!el || !root.contains(el) || used.has(el) || el.closest('details') ||
+          entry.title === 'Appendix' || /^(s-)?appendi(x|ces)$/.test(entry.id)) return false;
       used.add(el);
       appendixIds[el.id] = true;
       anchors.push(el);
-      var part = el.matches('h3.appx-h') ? el.parentElement : el;
-      if (!part.matches('section, div.leaf, div.col, h3.apx')) return;
-      var fold = node('details'), summary = node('summary', entry.title);
-      fold.className = 'am-fold';
-      part.before(fold);
-      fold.append(summary, part);
-      if (part.matches('h3.apx')) {
-        while (fold.nextElementSibling && !fold.nextElementSibling.matches('h2,h3,footer,script,nav,[data-end]')) {
-          fold.append(fold.nextElementSibling);
+      return true;
+    });
+    if (members.length) {
+      var first = document.getElementById(members[0].id);
+      var last = document.getElementById(members[members.length - 1].id);
+      var parent = first.parentElement;
+      while (parent && parent !== root && !parent.contains(last)) parent = parent.parentElement;
+      var start = first;
+      while (start.parentElement !== parent) start = start.parentElement;
+      var stop = last;
+      while (stop.parentElement !== parent) stop = stop.parentElement;
+      // A Likely Story and Attention put the prose beside the heading.
+      if (stop.matches('h3.apx,div.part.leaf')) {
+        while (stop.nextElementSibling &&
+               !stop.nextElementSibling.matches('h2,h3,footer,script,nav,[data-end],.chapter,.section')) {
+          stop = stop.nextElementSibling;
         }
       }
-    });
+      var fold = node('details');
+      fold.className = 'am-fold am-appendix';
+      var summary = node('summary');
+      members.forEach(function (entry) { summary.append(node('span', entry.title)); });
+      start.before(fold);
+      fold.append(summary);
+      var after = stop.nextElementSibling;
+      while (fold.nextElementSibling && fold.nextElementSibling !== after) fold.append(fold.nextElementSibling);
+    }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (a) {
@@ -549,7 +564,39 @@
     if (book) {
       var modal = book.closest('#modal');
       modal.classList.add('am-book');
-      var notify = function () { post('book', { open: modal.classList.contains('open') }); };
+      // Use the site's book data with the reader's Back and a separate scroll position.
+      var shelfY = 0, origin, hiddenSiblings = [], opened = false;
+      var remember = function (event) {
+        if (opened) return;
+        shelfY = window.scrollY;
+        origin = event.target.closest && event.target.closest('[data-id]');
+      };
+      document.addEventListener('pointerdown', remember, true);
+      document.addEventListener('keydown', remember, true);
+      document.addEventListener('click', remember, true);
+      modal.setAttribute('role', 'main');
+      modal.removeAttribute('aria-modal');
+      var title = document.getElementById('modalTitle');
+      var notify = function () {
+        var open = modal.classList.contains('open');
+        if (open === opened) return;
+        opened = open;
+        if (open) {
+          for (var p = modal; p && p !== document.body; p = p.parentElement) {
+            Array.from(p.parentElement.children).forEach(function (s) {
+              if (s !== p && !s.inert) { s.inert = true; hiddenSiblings.push(s); }
+            });
+          }
+          modal.querySelector('.modal-dialog').scrollTop = 0;
+          if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+        } else {
+          hiddenSiblings.forEach(function (s) { s.inert = false; });
+          hiddenSiblings = [];
+          if (origin && origin.isConnected) origin.focus({ preventScroll: true });
+          scrollTo({ top: shelfY, behavior: 'instant' });
+        }
+        post('book', { open: open });
+      };
       new MutationObserver(notify).observe(modal, { attributes: true, attributeFilter: ['class'] });
       notify();
     }
@@ -851,6 +898,8 @@
      here first: with a pop-up of the page open, the key goes to the page, which closes it, and the app stays on the
      page. True when the page used the key (step 4, S4-webkit-02). */
   window.__amEscape = function () {
+    var closeBook = document.querySelector('.am-book.open #modalClose');
+    if (closeBook) { closeBook.click(); return true; }
     var d = openDialog();
     if (!d) return false;
     var state = function () { return [d.className, d.hidden, d.open, d.getAttribute('style'), !!openDialog()].join('|'); };

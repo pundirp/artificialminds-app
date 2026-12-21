@@ -113,7 +113,7 @@ struct ReaderView: View {
     var pageURL: URL? { piece?.url ?? target.url }
 
     /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
-    private var hasContents: Bool { piece?.kind == .essay && contents.chapters.count >= 3 }
+    private var hasContents: Bool { piece?.kind == .essay && !bookOpen && contents.chapters.count >= 3 }
     private var columnFits: Bool {
         // At the accessibility text sizes the 240 to 320 point column broke words inside ("Conte" / "nts", "Ontolog" /
         // "y: write"): Contents opens as the sheet there, as in a narrow window (step 4, F16).
@@ -351,9 +351,14 @@ struct ReaderView: View {
             // The appendix's own heading is the small capitals over its entries, not an entry.
             var seen = Set<String>()
             let apx = piece.appendix.filter { $0.title.lowercased() != "appendix" && seen.insert($0.id).inserted }
-            return (piece.chapters.map(entry), apx.map(entry))
+            var ids = Set<String>()
+            let chapters = piece.chapters.filter {
+                !$0.id.isEmpty && !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    && ids.insert($0.id).inserted
+            }
+            return (chapters.map(entry), apx.map(entry))
         }
-        return (headings.filter { $0.level >= 2 }.map { ContentsEntry(id: $0.id, title: $0.text, number: nil) }, [])
+        return (headings.filter { $0.level == 2 && !$0.id.isEmpty }.map { ContentsEntry(id: $0.id, title: $0.text, number: nil) }, [])
     }
 
     // MARK: The cover: the title and picture where the page will set them, then the page under them.
