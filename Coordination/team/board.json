@@ -1788,7 +1788,7 @@
         "astra/ios-cache-1221-d13": "ded6efd25aa6a30d0cf20dd4483191ae711df446",
         "astra/ios-combined-1221-c13": "3f72a26dc01025ec259af4c99345408130ca544e"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-057. Stop detached stale-copy refresh when Low Data Mode is enabled.",
       "scope": [
         "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
@@ -1796,8 +1796,11 @@
         "app/AMCore/Tests/AMCoreTests/RevalidationTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d14.md"
       ],
-      "note": "D12 and D13 verified identical to C13. Preserve foreground reads. C13 146 ahead 0 behind. No UI, runner or workflow.",
-      "updated": "2026-12-21T18:46:52.442Z"
+      "note": "QA-057 C13 follow-up 10/10 isolated tests. Delayed 503 and 200 blocked while constrained, resumed when allowed on 0bcde413f35414b6471b91e0406b5dc56c774399. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report a66bac2f61702ec5c94f19ffec71456a4aaf0e95.",
+      "updated": "2026-12-21T18:49:33.421Z",
+      "published": "0bcde413f35414b6471b91e0406b5dc56c774399",
+      "head": "0bcde413f35414b6471b91e0406b5dc56c774399",
+      "reports_commit": "a66bac2f61702ec5c94f19ffec71456a4aaf0e95"
     },
     {
       "id": "ios-combined-1221-c14",
