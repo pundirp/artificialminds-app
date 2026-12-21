@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T18:59:28.723Z",
-      "note": "C15 SE local preview, targeted returns across three layouts and Core checks queued. Earlier runs pending, evidence in register. Read-only Debug jobs only.",
-      "published": "995804a3898145310da1d418986ad8a770685d17"
+      "updated": "2026-12-21T19:21:46.379Z",
+      "note": "QA-066 Duo Law legend assigned. C16 read-only Debug Duo retest queued 50879016724. Frozen candidate unchanged.",
+      "published": "a27669f27c0ef5992e3fa12b7a9b5fe3d62d0030"
     },
     {
       "id": "ios-keys-1221-k1",
