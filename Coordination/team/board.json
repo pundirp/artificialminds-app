@@ -682,7 +682,7 @@
       "branch": "astra/ios-resume-1221-r6",
       "base": "astra/ios-combined-1221-c3",
       "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
@@ -693,7 +693,7 @@
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r6.md"
       ],
       "why": "QA-037. Preserve the Canon fiction or nonfiction selection with reading position over Home. Verified C3 includes I1 and R2, 87 ahead and zero behind main.",
-      "note": "R2 and I1 handoffs. Local tests only. No website changes or simulator.",
+      "note": "QA-037 Canon filter restoration, JavaScriptCore 60 passes, Swift two passes, 50-card website fixture and four local message roundtrips. No runner, UI or full suite. Lead coordinates independent verification.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -702,7 +702,9 @@
         "astra/ios-place-1221-r2": "38aee616c60dcc11aa3e2e4c90f5124315d8381f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T16:26:03.946Z"
+      "updated": "2026-12-21T16:30:26.359Z",
+      "published": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d",
+      "reports_commit": "dfd36edc699018272011f66eff90430f32a7c5ee"
     },
     {
       "id": "ios-settings-1221-d3",
