@@ -11,6 +11,18 @@ struct GalleryView: View {
     private struct Introduction: Decodable {
         let kicker, epigraph, credit: String
         let paragraphs: [String]
+        // A website result can name an artist or a link absent from the native introduction.
+        // Only expand for a line in the text actually displayed here.
+        enum Passage: Hashable { case kicker, epigraph, credit, paragraph(Int) }
+
+        func passage(for line: String?) -> Passage? {
+            guard let line, !line.isEmpty else { return nil }
+            if kicker.contains(line) { return .kicker }
+            if epigraph.contains(line) { return .epigraph }
+            if credit.contains(line) { return .credit }
+            return paragraphs.firstIndex { $0.contains(line) }.map(Passage.paragraph)
+        }
+
         static let bundled: Introduction? = {
             guard let url = Bundle.main.url(forResource: "stillpoint-intro", withExtension: "json", subdirectory: "Starter"),
                   let data = try? Data(contentsOf: url) else { return nil }
@@ -19,6 +31,7 @@ struct GalleryView: View {
     }
 
     @Environment(AppModel.self) private var model
+    @State private var introductionOpen = false
     @State private var restored = false
     @State private var openedPicture: String?
     // During a return to the top, passing rows must not become the new restore target.
@@ -64,15 +77,18 @@ struct GalleryView: View {
                     Text(Words.galleryName).font(Theme.serif(28, relativeTo: .title)).padding(.top, 16).accessibilityAddTraits(.isHeader)
                     if let gallery = model.index?.pieces.first(where: { $0.kind == .gallery && $0.status.isShown }),
                        Introduction.bundled != nil || gallery.description != nil || gallery.card?.line != nil {
-                        DisclosureGroup {
+                        DisclosureGroup(isExpanded: $introductionOpen) {
                             VStack(alignment: .leading, spacing: 14) {
                                 if let intro = Introduction.bundled {
-                                    SmallCapsLabel(text: intro.kicker)
+                                    SmallCapsLabel(text: intro.kicker).id(Introduction.Passage.kicker)
                                     VStack(alignment: .leading, spacing: 4) {
-                                        Text(intro.epigraph).italic()
+                                        Text(intro.epigraph).italic().id(Introduction.Passage.epigraph)
                                         Text(intro.credit).font(Theme.serif(15)).foregroundStyle(Theme.grey)
+                                            .id(Introduction.Passage.credit)
                                     }
-                                    ForEach(intro.paragraphs, id: \.self) { Text($0) }
+                                    ForEach(intro.paragraphs.indices, id: \.self) { i in
+                                        Text(intro.paragraphs[i]).id(Introduction.Passage.paragraph(i))
+                                    }
                                 } else if let line = gallery.description ?? gallery.card?.line {
                                     Text(line)
                                 }
@@ -81,10 +97,26 @@ struct GalleryView: View {
                             .frame(maxWidth: 620, alignment: .leading)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.vertical, 12)
+                            // The target only exists once the disclosure has opened. Also handle a
+                            // second search made while this introduction is already on screen.
+                            .onChange(of: model.gallerySearchLine, initial: true) { _, line in
+                                guard let target = Introduction.bundled?.passage(for: line) else { return }
+                                restored = true
+                                model.gallerySearchLine = nil
+                                proxy.scrollTo(target, anchor: .top)
+                            }
                         } label: {
                             Text("About Still Point").frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
                         }.font(Theme.serif(19)).padding(.top, 14)
+                        .onChange(of: model.gallerySearchLine, initial: true) { _, line in
+                            guard line != nil else { return }
+                            guard Introduction.bundled?.passage(for: line) != nil else {
+                                model.gallerySearchLine = nil
+                                return
+                            }
+                            introductionOpen = true
+                        }
                     }
                     if let today {
                         TodayBlock(picture: today, width: inner)
@@ -144,7 +176,8 @@ struct GalleryView: View {
             }
             .onAppear {
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
-                if !restored, let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)),
+                if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil,
+                   let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)),
                    r != rows.first.map(rowID) {
                     DispatchQueue.main.async { proxy.scrollTo(r, anchor: .top) }
                 }
