@@ -573,6 +573,14 @@ final class AppModel {
                 searchable.pages[i].sentences.removeAll { $0.heading < 0 }
             } else if page.kind == "experiment" {
                 searchable.pages[i].omitQuizReveal()
+                // The live meter replaces its three zero estimates before a reader can
+                // follow them. Later static paragraphs also share the mLost anchor.
+                if page.id == "c09-stitched-movie" {
+                    searchable.pages[i].sentences.removeAll { line in
+                        page.anchors.indices.contains(line.anchor) && page.anchors[line.anchor] == "mLost"
+                            && line.text.split(whereSeparator: { $0.isWhitespace }).contains { $0 == "0" || $0 == "0:00." }
+                    }
+                }
             }
         }
         search = SearchEngine(index: searchable)
@@ -717,17 +725,20 @@ final class AppModel {
 
     // MARK: Going places
 
-    func open(_ url: URL) { openResult(url, galleryLine: nil) }
+    func open(_ url: URL) { openResult(url, galleryLine: nil, fromSearch: false) }
 
-    func openResult(_ url: URL, galleryLine: String?) {
+    func openResult(_ url: URL, galleryLine: String?, fromSearch: Bool = true) {
         guard let router, launch == .ready else { trace("address waits for the tabs"); pendingURL = url; return }
         trace("address opens now")
-        navigate(router.route(url), galleryLine: galleryLine)
+        // Route.experiment carries the piece ID only. Keep the selected result on
+        // its presentation, including during a deferred sheet dismissal.
+        let fragment = fromSearch ? URLComponents(url: url, resolvingAgainstBaseURL: true)?.percentEncodedFragment : nil
+        navigate(router.route(url), galleryLine: galleryLine, experimentFragment: fragment)
     }
 
     func go(_ route: Route) { navigate(route, galleryLine: nil) }
 
-    private func navigate(_ route: Route, galleryLine: String?) {
+    private func navigate(_ route: Route, galleryLine: String?, experimentFragment: String? = nil) {
         gallerySearchLine = nil
         // Where Back returns from the reader (search, Settings) holds only for a route that opens the reader; any
         // other route forgets it, so a later essay's Back does not open Search out of nowhere (review R-05).
@@ -751,7 +762,7 @@ final class AppModel {
                 if coverIsOverSearch {
                     let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
                     closeCovers()
-                    later(after: going) { self.navigate(route, galleryLine: galleryLine) }
+                    later(after: going) { self.navigate(route, galleryLine: galleryLine, experimentFragment: experimentFragment) }
                     return
                 }
                 // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
@@ -763,7 +774,7 @@ final class AppModel {
                 let going: Presenter = showSearch ? .search : .settings
                 showSearch = false; showSettings = false
                 later(after: going) {
-                    self.navigate(route, galleryLine: galleryLine)
+                    self.navigate(route, galleryLine: galleryLine, experimentFragment: experimentFragment)
                     Task { @MainActor in try? await Task.sleep(for: .milliseconds(700)); self.curtain = false }
                 }
                 return
@@ -797,7 +808,7 @@ final class AppModel {
             pushReader(ReaderTarget(pieceID: nil, url: nil, fragment: nil, withdrawn: true, withdrawnTitle: title))
         case .experiment(let id):
             traceOpen("experiment \(id)")
-            let x = ExperimentTarget(pieceID: id)
+            let x = ExperimentTarget(pieceID: id, searchFragment: experimentFragment)
             if !readerPath.isEmpty {
                 // Over the reader, so Close returns to the essay (review R-02: "The Mirror Search" in essay 2a).
                 if readerExperiment != nil || readerPicture != nil {
@@ -956,7 +967,11 @@ struct ReaderTarget: Hashable {
 }
 
 struct PictureTarget: Identifiable, Hashable { var pictureID: String; var id: String { pictureID } }
-struct ExperimentTarget: Identifiable, Hashable { var pieceID: String; var id: String { pieceID } }
+struct ExperimentTarget: Identifiable, Hashable {
+    var pieceID: String
+    var searchFragment: String? = nil
+    var id: String { pieceID }
+}
 
 /// UI tests only (`-uiTestingPicturesSlow`): a picture answers after 20 s, everything else as usual (step 4, F21).
 struct SlowPicturesClient: HTTPClient {
