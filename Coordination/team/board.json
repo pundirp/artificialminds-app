@@ -2354,15 +2354,18 @@
         "astra/ios-combined-1221-c22": "127c933421f5fcea6c45aa685ed77e4516c0567f",
         "astra/ios-expland-1221-i9": "d5122023607bc259b49a78612517c6afaa30b7d3"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-075. Keep the tapped Experiments card visible when layout changes behind a cover.",
       "scope": [
         "app/App/Experiments/ExperimentsView.swift",
         "app/UITests/ExperimentsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-experiments-1221-d19.md"
       ],
-      "note": "I9 approved transfer only of ExperimentsView.swift. C22 includes I9, identical source, 164 ahead 0 behind main. Preserve ExperimentScreen and cold offset. No UI, runner or workflow.",
-      "updated": "2026-12-21T20:59:40.942Z"
+      "note": "QA-075 a6d9aa0858b237f457685c70bbf7e70fc91e8911 on C22. Swift SDK fixture, parse, 72/72 isolated return sequences. Independent native retest pending. Approved for isolated test assembly. Report e9330acbaa4c4f9208769515c507e7a00ffa8719.",
+      "updated": "2026-12-21T21:03:04.763Z",
+      "head": "a6d9aa0858b237f457685c70bbf7e70fc91e8911",
+      "published": "a6d9aa0858b237f457685c70bbf7e70fc91e8911",
+      "reports_commit": "e9330acbaa4c4f9208769515c507e7a00ffa8719"
     }
   ]
 }
