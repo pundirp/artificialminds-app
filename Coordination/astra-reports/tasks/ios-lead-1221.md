@@ -76,6 +76,12 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE baseline confirmed. Isolated replay 192/192. Device repair check pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
+| QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | Pending | Duo inner C2 repeated. Cold tall control passed |
+
+## Unfolded Duo comparison · C2 0a6cf6b · 50841373959
+
+- QA-065. At Large and 100% reading size start wide offline → Experiments → Can Artificial Minds Feel? → turn tall → Contents III. Expect the chapter number and entire title below the toolbar. The number is absent and the first heading line is cut off. Settings → Privacy → Back preserves the clipping. A short pull down reveals the full heading. Wide shows the correct chapter and selected row, including after the QA-001 detour. Return tall and jump to II or IV. Both clip. Cold relaunch tall clears the problem. Turn wide then tall again to restore the failure. Maximum text hides the whole first line of III. Wide top inset 48 versus tall 130 in the reader trace. Observed directly, screen publication on hold.
+- QA-001 did not return to the train illustration in this run. Baseline used 135% and this first comparison used 100%. More trials required.
 
 ## SE baseline · bdb1572 · portrait · run 50865810678
 
