@@ -666,6 +666,11 @@ struct ReaderView: View {
             // WebKit's page process died three times in a row: the reader starts again with its cover (review R-01).
             model.trace("reader starts again")
             retry()
+        case .restoredPosition(let headingID, let fraction):
+            // Reflect the resolved position, including a fallback after a page edit.
+            // Only a reader-selected place updates the saved history below.
+            progress = fraction
+            selectedChapter = headingID ?? contents.chapters.first?.id
         case .place(let p):
             progress = p.progress
             selectedChapter = p.headingID ?? contents.chapters.first?.id

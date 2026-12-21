@@ -746,6 +746,10 @@
           }
           keep(chapter);
           if ((m.tint || m.chosen) && keptPlace) post('place', keptPlace);
+          else if (m.restore && keptPlace) {
+            // Update the visible chapter without making a layout retry a new reading place.
+            post('restoredPosition', { headingId: keptPlace.headingId, progress: keptPlace.progress });
+          }
         }
         if (m.tint && how && how.kind !== 'top') tint(keptEl || blockAt(readingLine));
         break;
