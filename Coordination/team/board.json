@@ -2875,7 +2875,6 @@
       "start": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c29.md"
       ],
       "dependencies": {
@@ -2887,8 +2886,8 @@
         "astra/ios-starter-1221-d22": "f8c60bba300370bfa7c250013b0c186ffd9371fd"
       },
       "why": "Continue isolated testing on C28, 181 ahead of main and zero behind. Preserve C28 and include K12 and D22 only.",
-      "updated": "2026-12-21T22:07:06.056Z",
-      "note": "C29 delivered to lead QA. Five exact files verified and parsed in three Debug modes, device tests pending.",
+      "updated": "2026-12-21T23:09:47.056Z",
+      "note": "C29 delivered to lead QA. Five exact files verified and parsed in three Debug modes, device tests pending. Pundir directed consolidation for Fable. Only shared/release transferred to ios-release-1221-h3. C29 source preserved in review.",
       "head": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
       "published": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
       "reports_commit": "dd60985a95d3e4f04979248c495231e950b9f4e3"
@@ -2999,6 +2998,22 @@
       "note": "Review delivered. Branch fable/reports, commit 68ee50af954357740dd367a973cffd062cd8646b, path Coordination/fable-reports/coord-review-1221-f3.md. shared/agent-protocol is released and no protocol file was edited. The inbox request coord-review-1221-f3-m001 stays open for Astra to answer, and the Fable coordinator follows it.",
       "updated": "2026-12-21T23:01:53+00:00",
       "reports_commit": "68ee50af954357740dd367a973cffd062cd8646b"
+    },
+    {
+      "id": "ios-release-1221-h3",
+      "branch": "astra/release",
+      "owner": "Astra / consolidation H3",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/website-release",
+        "app/Coordination/astra-reports/tasks/ios-release-1221-h3.md"
+      ],
+      "base": "astra/ios-combined-1221-c29",
+      "start": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
+      "state": "active",
+      "why": "Pundir relayed Fable request to consolidate existing app and website work. Freeze new fixes until Fable merges.",
+      "note": "Preserve C29 tree. Isolated unsigned build only. No simulator or gate takeover. Candidate remains frozen.",
+      "updated": "2026-12-21T23:09:47.056Z"
     }
   ]
 }
