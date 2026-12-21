@@ -437,5 +437,48 @@
     c.send({ type: 'goto', steps, canonFilter: 'fiction', chosen: true });
     check('explicit link does not restore a filter', Number(c.chips[0].selected), 1);
   }
+  // Law's section IDs live on divider wrappers. Simulate a previous block
+  // extending across the reading line while a long jump settles. A fit to the
+  // topmost block alone incorrectly assigns the divider to Section 2.
+  for (const deferred of [false, true]) {
+    const p = page();
+    const second = p.block('sec2', 1080, 70);
+    const before = p.block('previous', 3080, 1002);
+    const third = p.block('sec3', 4080, 100);
+    p.block('body', 4200, 300);
+    p.block('sec4', 6080, 90);
+    p.start();
+    p.send({ type: 'ending', chapters: ['sec2', 'sec3', 'sec4'], links: [], sections: [] });
+    if (deferred) p.env.scrollTo = opts => { p.env.scrollY = opts.top; };
+    const steps = [{ kind: 'heading', id: third.id }];
+    const current = () => p.posted.filter(m => m.type === 'place').pop();
+    const isAt = id => Number(current() && current().headingId === id);
+    p.send({ type: 'goto', steps, chosen: true });
+    check('Law site map lands at section 3', third.getBoundingClientRect().top, 80);
+    check('Law site map reports the resolved chapter immediately', isAt('sec3'), 1);
+    if (deferred) p.fire('scroll');
+    p.advance(200);
+    check('Law programmatic scroll keeps the chapter', isAt('sec3'), 1);
+    check('Law saves the divider instead of previous text', current().path[0], 2);
+    p.env.innerWidth = 620;
+    third.y = 3580;
+    before.y -= 400;
+    p.fire('resize');
+    p.advance(1900);
+    check('Law rotation keeps the selected divider', third.getBoundingClientRect().top, 80);
+    p.jump('sec3');
+    p.advance(300);
+    check('Law repeat tap without a scroll event', isAt('sec3'), 1);
+    p.jump('sec4');
+    p.send({ type: 'goto', steps, unlessMoved: true });
+    check('Law newer Contents choice beats site map retries', isAt('sec4'), 1);
+    before.height = 750;
+    p.jump('sec3');
+    check('Law back from 4 to 3', isAt('sec3'), 1);
+    p.fire('touchstart');
+    p.scroll(second.y - 80);
+    p.advance(300);
+    check('Law manual return to 2 resumes geometry tracking', isAt('sec2'), 1);
+  }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();

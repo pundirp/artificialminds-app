@@ -121,14 +121,17 @@
   /* The place is kept with its block itself, so a turn puts back that very block (step 4,
      D2-08). The width is taken at the reader's first scroll if the page's "load" has not come yet (a slow picture):
      before, no place was kept until then, and a turn could not put it back. */
-  function keep() { keptPlace = currentPlace(); keptEl = keptPlace ? placeEl : null; keptY = scrollY; }
+  function keep(chapter) { keptPlace = currentPlace(null, chapter); keptEl = keptPlace ? placeEl : null; keptY = scrollY; }
   addEventListener('scroll', function () {
     scrollSeen = Date.now();
     if (!lastW) lastW = innerWidth;
     if (settling || innerWidth !== lastW) return;
     if (Date.now() > userUntil && Date.now() > jumpUntil) return;
     clearTimeout(keepT);
-    keepT = setTimeout(function () { if (innerWidth === lastW) keep(); }, 120);
+    keepT = setTimeout(function () {
+      // A jump can have saved the exact destination since this event.
+      if (innerWidth === lastW && (!keptPlace || scrollY !== keptY)) keep();
+    }, 120);
   }, { passive: true });
   function putBack(p, el) {
     jumpUntil = Date.now() + 700;
@@ -327,11 +330,14 @@
     restoringFilter = true;
     try { chip.click(); } finally { restoringFilter = false; }
   }
-  function currentPlace(sample) {
+  function currentPlace(sample, chapter) {
     var el = sample ? sample.el : blockAt(readingLine);
+    // A resolved chapter is authoritative on a direct jump. The first block at
+    // the rule can still belong to the previous section while layout settles.
+    if (chapter && (!el || headingAbove(el) !== chapter)) el = chapter;
     placeEl = el;
     if (!el) return null;
-    var h = headingAbove(el);
+    var h = chapter || headingAbove(el);
     var max = sample ? sample.max : Math.max(1, document.documentElement.scrollHeight - innerHeight);
     var place = {
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
@@ -386,8 +392,8 @@
       else if (s.kind === 'key') { el = findBy(function (b) { return placeKey(b.textContent) === s.key; }); }
       else if (s.kind === 'quote') { el = findBy(function (b) { return quote(b.textContent).indexOf(s.quote) === 0; }); }
       else if (s.kind === 'heading') { el = document.getElementById(s.id) || headingBySlug(s.id); }
-      else if (s.kind === 'top') { scrollTo({ top: 0, behavior: 'instant' }); return 'top'; }
-      if (el) { scrollToEl(el, s.fraction); return s.kind; }
+      else if (s.kind === 'top') { scrollTo({ top: 0, behavior: 'instant' }); return { kind: 'top' }; }
+      if (el) { scrollToEl(el, s.fraction); return { kind: s.kind, el: el }; }
     }
     return null;
   }
@@ -730,10 +736,18 @@
         /* An immediate turn may precede the first scroll event after a Contents
            jump. Cache the destination synchronously, even on a long page. */
         if (how) {
-          keep();
+          var chapter = how.kind === 'heading' && anchors.indexOf(how.el) !== -1 &&
+            how.el.getClientRects().length && article().contains(how.el) ? how.el : null;
+          if (chapter) {
+            // WebKit can deliver the programmatic scroll before or after this
+            // call. Neither should overwrite the destination with a second sample.
+            pendingLine = null;
+            lastY = scrollY;
+          }
+          keep(chapter);
           if ((m.tint || m.chosen) && keptPlace) post('place', keptPlace);
         }
-        if (m.tint && how && how !== 'top') tint(blockAt(readingLine));
+        if (m.tint && how && how.kind !== 'top') tint(keptEl || blockAt(readingLine));
         break;
       }
       case 'find': cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
