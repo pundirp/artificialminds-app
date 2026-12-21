@@ -653,6 +653,29 @@
       "note": "QA-036 Claude patch only. Temporary strict application passed with and without 05-clipping, eight mocked cases passed. Independent retest pending.",
       "published": "1fdc44cf68a3e6ebe7366ec418731507092e49c1",
       "reports_commit": "5935c09638b8578d1f900e36391cd16c12fac600"
+    },
+    {
+      "id": "ios-resume-1221-r5",
+      "owner": "Astra / resume-r5",
+      "branch": "astra/ios-resume-1221-r5",
+      "base": "astra/ios-combined-1221-c3",
+      "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
+      "state": "active",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/AMCore/Sources/AMCore/Sync/ScreenStates.swift",
+        "app/AMCore/Tests/AMCoreTests/ScreenReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-resume-1221-r5.md"
+      ],
+      "why": "QA-035. Track the restored picture identity so a later external address can dismiss the right viewer. Verified C3 includes D2 and R4, 87 ahead of main and zero behind.",
+      "note": "Sequential AppModel handoff from D2. Local Swift only. Lead owns simulator and independent checks.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/ios-combined-1221-c3": "f5593aff6ffee4b23fb496ba881d15ce376de803",
+        "astra/ios-offline-1221-d2": "36e572e9f71486efc6d5ab43251aa4a074bec32f"
+      },
+      "updated": "2026-12-21T16:24:07.382Z"
     }
   ]
 }
