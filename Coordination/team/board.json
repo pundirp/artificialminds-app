@@ -2855,15 +2855,18 @@
         "astra/ios-combined-1221-c28": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
         "astra/ios-starter-1221-d21": "3ad29d4dce50c56097b1f82df85e59ad8ec4228b"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA082 visible Latest card art missed after partial cache repair.",
       "scope": [
         "app/AMCore/Sources/AMCore/Store/StarterRecovery.swift",
         "app/AMCore/Tests/AMCoreTests/StarterRecoveryTests.swift",
         "app/Coordination/astra-reports/tasks/ios-starter-1221-d22.md"
       ],
-      "note": "C28 selected by lead, 181 ahead 0 behind main, 9 ahead 0 behind D21. D21 owner transfers helper and regression file only. Missing Latest #4 reproduced using 36,976-byte Starter file.",
-      "updated": "2026-12-21T22:03:16.142Z"
+      "note": "QA082 f8c60bba300370bfa7c250013b0c186ffd9371fd on C28. Two Swift parses, isolated SDK checks and three XCTest cases passed. Independent native retest pending. Approved for isolated test assembly. Report 0b11bbfc7e82e8382d383d0acf51d5f22a62c27d.",
+      "updated": "2026-12-21T22:05:19.441Z",
+      "head": "f8c60bba300370bfa7c250013b0c186ffd9371fd",
+      "published": "f8c60bba300370bfa7c250013b0c186ffd9371fd",
+      "reports_commit": "0b11bbfc7e82e8382d383d0acf51d5f22a62c27d"
     }
   ]
 }
