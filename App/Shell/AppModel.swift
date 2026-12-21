@@ -741,10 +741,12 @@ final class AppModel {
 
     private func navigate(_ route: Route, galleryLine: String?, experimentFragment: String? = nil) {
         gallerySearchLine = nil
-        // Where Back returns from the reader (search, Settings) holds only for a route that opens the reader; any
-        // other route forgets it, so a later essay's Back does not open Search out of nowhere (review R-05).
+        // Back belongs to the reader stack. A picture or experiment presented over
+        // that stack leaves it intact. A standalone cover has no reader to return from.
         switch route {
         case .reader, .sitePage, .withdrawn: break
+        case .experiment, .picture:
+            if readerPath.isEmpty { readerReturn = .none }
         default: readerReturn = .none
         }
         // A screen asked for while Search or Settings is up (an outside address, a result, About from Settings): the
