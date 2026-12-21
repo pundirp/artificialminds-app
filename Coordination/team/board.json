@@ -543,6 +543,28 @@
       "why": "QA-029. Open the matched Home introduction in Search without resetting its dismissal preference.",
       "note": "Lead assigned follow-up based on latest C2 test assembly 0a6cf6b, 77 ahead zero behind main, K3 verified ancestor. No HomeView, AppModel or runner edits.",
       "updated": "2026-12-21T16:09:58.454Z"
+    },
+    {
+      "id": "ios-resume-1221-r4",
+      "owner": "Astra / resume-r4",
+      "branch": "astra/ios-resume-1221-r4",
+      "base": "astra/ios-resume-1221-r3",
+      "start": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279",
+      "state": "active",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Links/KeptScreen.swift",
+        "app/AMCore/Tests/AMCoreTests/KeptScreenTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-resume-1221-r4.md"
+      ],
+      "why": "QA-034. Restore only pictures the viewer displays, avoiding unrelated fallback after a retirement. Fork verified R3, 78 commits over main and zero missing.",
+      "note": "AMCore helper and XCTest only. D2 retains AppModel. No simulator or runner.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/ios-resume-1221-r3": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279",
+        "astra/ios-offline-1221-d2": "36e572e9f71486efc6d5ab43251aa4a074bec32f"
+      },
+      "updated": "2026-12-21T16:10:29.607Z"
     }
   ]
 }
