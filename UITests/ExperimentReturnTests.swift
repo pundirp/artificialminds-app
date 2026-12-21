@@ -11,7 +11,7 @@ final class ExperimentReturnTests: XCTestCase {
             "-uiTestingLateAddress", "amsite://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5"
         ]
         app.launch()
-        func follow(_ text: String) {
+        func follow(_ text: String) -> XCUIElement {
             let match = NSPredicate(format: "elementType == %d AND label CONTAINS[c] %@",
                                     XCUIElement.ElementType.link.rawValue, text)
             let link = app.links.matching(match).firstMatch
@@ -23,6 +23,7 @@ final class ExperimentReturnTests: XCTestCase {
             }
             XCTAssertTrue(link.isHittable)
             link.tap()
+            return page
         }
         func capture(_ name: String) {
             let image = XCTAttachment(screenshot: app.screenshot())
@@ -33,16 +34,24 @@ final class ExperimentReturnTests: XCTestCase {
         let back = app.buttons["Back"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 25))
         sleep(2)
-        follow("Where the Light Begins")
+        // On a wide iPad the reader's open Contents column also has a Close button.
+        // Verify that the reader gets back exactly the controls it started with.
+        let closes = app.buttons.matching(NSPredicate(format: "label == %@", "Close"))
+        let readerCloseCount = closes.count
+        let essay = follow("Where the Light Begins")
         let close = app.buttons["Close"].firstMatch
         XCTAssertTrue(close.waitForExistence(timeout: 15))
         sleep(2)
         capture("experiment")
-        follow("From the essay")
-        XCTAssertTrue(close.waitForNonExistence(timeout: 10))
+        // This link identifies the experiment web view, independently of the bar layout.
+        let experiment = follow("From the essay")
+        let dismissed = experiment.waitForNonExistence(timeout: 10)
         // Let the deferred navigation complete, including the fallback after 1.5 seconds.
         sleep(2)
         capture("returned")
+        XCTAssertTrue(dismissed, "The experiment must close after following its return link")
+        XCTAssertTrue(essay.exists, "The original essay must be visible again")
+        XCTAssertEqual(closes.count, readerCloseCount)
         XCTAssertTrue(back.isHittable)
         back.tap()
         let closed = back.waitForNonExistence(timeout: 6)
