@@ -2575,7 +2575,7 @@
       "owner": "Astra / Gallery N11",
       "base": "astra/ios-combined-1221-c24",
       "start": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/App/Gallery/GalleryView.swift",
@@ -2589,8 +2589,11 @@
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
         "astra/ios-gallery-1221-n6": "9a0caf2b0c58f7211af68be80f778d77b129f0d7"
       },
-      "updated": "2026-12-21T21:33:15.831Z",
-      "note": "N6 hands off GalleryView.swift. No other scopes changed."
+      "updated": "2026-12-21T21:38:33.808Z",
+      "note": "QA-078 and QA-079 Gallery row restoration and adaptive heading. 240 isolated assertions and SDK type-checks with stand-ins passed. Native review pending. Isolated test assembly approved following independent review.",
+      "head": "b54957dc9ae39704612285a28874b9b74759a6cb",
+      "published": "b54957dc9ae39704612285a28874b9b74759a6cb",
+      "reports_commit": "a5a7feab2eaada0be7f0505e13f840528bbe06c2"
     },
     {
       "id": "ios-combined-1221-c26",
