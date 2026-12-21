@@ -2627,7 +2627,7 @@
       "branch": "astra/ios-combined-1221-c27",
       "base": "astra/ios-combined-1221-c26",
       "start": "d1c358a6ed18a23564453291e3e54a8c1435954a",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c27.md"
@@ -2641,8 +2641,11 @@
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
       "why": "Continue isolated testing on C26, 174 ahead of main and zero behind. Preserve C26 and include N11 only.",
-      "updated": "2026-12-21T21:40:52.379Z",
-      "note": "Lead approved isolated Gallery assembly on C26. No workflow, simulator, release or protected branch edits."
+      "updated": "2026-12-21T21:41:56.933Z",
+      "note": "C27 delivered to lead QA. Two N11 files verified unchanged, Swift syntax passed, device tests pending.",
+      "head": "49f65409223abfec96b2a61e43d7026356aec7c2",
+      "published": "49f65409223abfec96b2a61e43d7026356aec7c2",
+      "reports_commit": "03365db5ebdae9e400a24464ca71cb6e36075ee9"
     },
     {
       "id": "ios-tile-1221-n12",
