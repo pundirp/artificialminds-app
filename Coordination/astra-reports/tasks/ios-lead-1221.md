@@ -22,7 +22,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-008 | L | Empty menu still shows About | Navigation | 0050967 | SE C2 passed |
 | QA-009 | M | Split preview starts mid-text | Navigation | 8662043 | Phone and Duo. Retest C3 or later |
 | QA-010 | M | Footnote link inert | Interactions | e6e8e56 | Mini observed. Retest needed |
-| QA-011 | M | Stale chapter highlight | Reader | 47e33cf, 7539403 | SE C2 Finch passed, Law failed. R7 pending |
+| QA-011 | M | Stale chapter highlight | Reader | 47e33cf, 7539403 | SE C2 Finch passed, Law failed. R7 replay passed selection, two 12 px rotation offsets remain |
 | QA-012 | M | Search changes after Return | Keyboard | 2a7537b | SE C2 passed |
 | QA-013 | M | Search overrides later jump | Reader | 75242fb | Timing probe. Native reproduction pending |
 | QA-014 | M | Error page indexed | Keyboard | 4da3b71 | SE C2 passed |
@@ -52,10 +52,16 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-038 | M | Settings loses return row | Devices | 7679a6a | SE and Duo. 80 simulated passes |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE stale fixture. 281 isolated passes |
-| QA-041 | M | Attention labels too small | Interactions | bfcab92 | Site proposal. Review pending |
-| QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | Site proposal. Review pending |
-| QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C2 failed. Retest K6 |
-| QA-044 | M | Latest loses origin after resize | Devices | — | SE C2 observed. Control pending |
+| QA-041 | M | Attention labels too small | Interactions | bfcab92 | Site proposal. Static review passed, WebKit open |
+| QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | Site proposal. Static review passed, WebKit open |
+| QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C2 failed. K6 state replay passed, UI pending |
+| QA-044 | M | Latest loses origin after resize | Devices | 119a6c7 | 211 replay checks passed. Two lifecycle probes and native control pending |
+
+## Follow-up probes
+
+- QA-011 · After reading partway through Law section 3, Back → Continue Reading → Contents before touching the page. Is the restored chapter still highlighted? R7 logic review found a risk of a missing initial selection. Compare with scroll, tap, map and cold resume.
+- QA-044 · D5 119a6c7 requests the tapped title after a changed width or text size. Check immediate Back, unchanged controls and a cold list. Two modeled sequences delivered layout or content after the return task consumed its anchor.
+- [Page proposals](https://github.com/pundirp/artificialminds-app/tree/ea1da76f7a2e4d00598e12e99ad1efab0748f234/Coordination/astra-reports/site-patches) · 6 proposed patches, original tests and notes. No changes to the website or candidate. QA-041 and QA-042 preserve the 27 SVGs in the affected essay. Both patch orders and 140 modeled sizes independently checked.
 
 ## Findings
 
@@ -242,6 +248,9 @@ All three require screenshots, an assigned repair after reproduction, and indepe
 - C1 folded Duo [focused check](https://github.com/pundirp/artificialminds-app/actions/runs/50837085959/job/156899148024) 16 passed, same one menu failure as SE, zero skips. Includes Escape after filing. C2 0a6cf6b [walkthrough](https://github.com/pundirp/artificialminds-app/actions/runs/50841373959) queued. C3 f5593af assembled separately.
 
 ## Repair checks
+
+- [C1 iPad Pro](https://github.com/pundirp/artificialminds-app/actions/runs/50837085959/job/156899147563) 13 passed, 2 failed and 2 skipped. Filter assertion failed again. Fifth experiment failed at line 42 waiting for Close to disappear, before the single Back assertion. Both Escape cases skipped. C1 folded Duo 16 passed, filter failed, no skips. SE C2 screen 73 is cropped and can establish only section retention. All 54 linked SE C2 captures checked independently. Matching frames corroborate state, not timing.
+- [C6 SE](https://github.com/pundirp/artificialminds-app/actions/runs/50852806494) 2174918 combines R7, K6 and D5. Awaiting interactive verification.
 
 Comparison build C4 c69f55c includes C3 plus R5, R6 and D3 on an isolated branch.
 
