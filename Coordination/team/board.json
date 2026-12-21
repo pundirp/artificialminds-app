@@ -1337,15 +1337,17 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/AMCore/Sources/AMCore/Search/ReaderSearch.swift",
         "app/AMCore/Tests/AMCoreTests/ReaderSearchTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k9.md"
       ],
       "why": "QA-051 recover matching decomposed source text in updated catalogs.",
-      "note": "Lead assigned on frozen K8, 110 ahead and zero behind main. Swift decode probe reproduced regression. No runner or UI.",
-      "updated": "2026-12-21T18:07:42.169Z"
+      "note": "Frozen for isolated test assembly. Five isolated XCTest cases, 102 quoted titles and 446 fixture checks. Independent review pending. See report on astra/reports.",
+      "updated": "2026-12-21T18:10:11.735Z",
+      "head": "7de484aa7e5eb93a09d8bd1023bda78b0f4825b4",
+      "published": "7de484aa7e5eb93a09d8bd1023bda78b0f4825b4"
     },
     {
       "id": "ios-cache-1221-d8",
