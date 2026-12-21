@@ -2831,7 +2831,7 @@
         "astra/ios-search-1221-k8": "6809bc5717e8cda63025cfc711ebf1fe67a0faec",
         "astra/ios-search-1221-k10": "3f2d909c1c104b0216b861e62bc232c8a10b6593"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Shell/ReadingMenu.swift",
         "app/App/Search/SearchView.swift",
@@ -2839,8 +2839,10 @@
         "app/Coordination/astra-reports/tasks/ios-search-1221-k12.md"
       ],
       "why": "QA-083. Return from menu search should run full text Search while retaining chapter filtering.",
-      "note": "Lead assigned on C28, 181 ahead zero behind main. K8 and K10 ownership transfer. No UI or runner.",
-      "updated": "2026-12-21T21:58:48.594Z"
+      "note": "Frozen for isolated assembly. See task report for local checks and limitations. Independent native verification pending.",
+      "updated": "2026-12-21T22:01:48.745Z",
+      "head": "355138e15fb439392c5ffdd7225f2e003dbab5fb",
+      "published": "355138e15fb439392c5ffdd7225f2e003dbab5fb"
     }
   ]
 }
