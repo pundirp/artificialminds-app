@@ -2370,7 +2370,6 @@
       "start": "127c933421f5fcea6c45aa685ed77e4516c0567f",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c23.md"
       ],
       "dependencies": {
@@ -2384,8 +2383,8 @@
         "astra/ios-experiments-1221-d19": "a6d9aa0858b237f457685c70bbf7e70fc91e8911"
       },
       "why": "Continue isolated testing on C22, 164 ahead of main and zero behind. Preserve R13 and include D18, N9 and D19 only.",
-      "updated": "2026-12-21T21:07:11.790Z",
-      "note": "C23 delivered to lead QA. Six D18, N9 and D19 files verified unchanged, Swift syntax passed, device tests pending.",
+      "updated": "2026-12-21T21:21:46.623Z",
+      "note": "C23 delivered to lead QA. Six D18, N9 and D19 files verified unchanged, Swift syntax passed, device tests pending. Transferred shared/release to C24 for test assembly only.",
       "head": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
       "published": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
       "reports_commit": "d5157c00e239a29c5da8917ddc8239fb40124bf6"
@@ -2469,6 +2468,30 @@
       "head": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
       "published": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
       "reports_commit": "2d453edd346875010c06ac5360fbee3472c6175d"
+    },
+    {
+      "id": "ios-combined-1221-c24",
+      "owner": "Astra / Test assembly C24",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-combined-1221-c24",
+      "base": "astra/ios-combined-1221-c23",
+      "start": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c24.md"
+      ],
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
+        "astra/ios-book-1221-r14": "5d5d5c3481908ddfc686c81efa3c9c1375a6baf8",
+        "astra/ios-book-1221-n10": "515c9e1e43fbc80e7777ed858b194863e546a6e8"
+      },
+      "why": "Continue isolated testing on C23, 168 ahead of main and zero behind. Preserve C23 and include R14 and N10 only.",
+      "updated": "2026-12-21T21:21:46.623Z",
+      "note": "Lead approved isolated QA-003/077 test assembly on C23. No workflow, simulator, release or protected branch edits."
     }
   ]
 }
