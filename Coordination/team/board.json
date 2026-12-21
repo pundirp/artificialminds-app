@@ -2492,6 +2492,27 @@
       "why": "Continue isolated testing on C23, 168 ahead of main and zero behind. Preserve C23 and include R14 and N10 only.",
       "updated": "2026-12-21T21:21:46.623Z",
       "note": "Lead approved isolated QA-003/077 test assembly on C23. No workflow, simulator, release or protected branch edits."
+    },
+    {
+      "id": "ios-fixtures-1221-d20",
+      "owner": "Astra / Fixtures D20",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-fixtures-1221-d20",
+      "base": "astra/ios-combined-1221-c23",
+      "start": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d"
+      },
+      "state": "active",
+      "why": "Restore site refresh proofs with a valid WebP replacement and drawing.",
+      "scope": [
+        "app/AMCore/Tests/AMCoreTests/SiteRefreshProofTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-fixtures-1221-d20.md"
+      ],
+      "note": "C15 job 157032354035. C23 retains text image fixtures, 168 ahead 0 behind main. No app edits, UI, runner or workflow.",
+      "updated": "2026-12-21T21:23:07.112Z"
     }
   ]
 }
