@@ -954,7 +954,8 @@ struct SiteWebView: UIViewRepresentable {
                                          path: body["path"] as? [Int] ?? [], quote: body["quote"] as? String ?? "",
                                          headingID: body["headingId"] as? String,
                                          fraction: body["fraction"] as? Double ?? 0, progress: body["progress"] as? Double ?? 0,
-                                         inBack: body["inBack"] as? Bool ?? false, savedAt: Date())
+                                         inBack: body["inBack"] as? Bool ?? false, savedAt: Date(),
+                                         canonFilter: body["canonFilter"] as? String)
                 parent.onEvent(.place(place))
             case "bars":
                 // Bars never hide while VoiceOver, Voice Control or Switch Control runs.
@@ -1062,7 +1063,10 @@ struct SiteWebView: UIViewRepresentable {
                 case .top: return ["kind": "top"]
                 }
             }
-            send(["type": "goto", "steps": steps])
+            // Only a saved place restores its filter. Layout retries must respect newer choices.
+            var initial: [String: Any] = ["type": "goto", "steps": steps]
+            if let filter = place.canonFilter { initial["canonFilter"] = filter }
+            send(initial)
             for ms in RestoreStep.reapplyAfterMilliseconds {
                 DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in
                     self?.send(["type": "goto", "steps": steps])

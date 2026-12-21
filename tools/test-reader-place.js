@@ -30,7 +30,7 @@
       }
       now = end;
     }
-    function fire(name) { (listeners[name] || []).forEach(fn => fn({})); }
+    function fire(name, event = {}) { (listeners[name] || []).forEach(fn => fn(event)); }
     function scroll(y) {
       if (y !== env.scrollY) {
         env.scrollY = y;
@@ -384,6 +384,58 @@
     const inGap = p.posted.filter(m => m.type === 'place').pop();
     check('a gap keeps the following paragraph', inGap.path[0], 877);
     check('probe offset does not shift the saved reading line', inGap.fraction * 32, 0);
+  }
+  {
+    function canon() {
+      const p = page(), doc = p.env.document;
+      p.block('heading', 40, 150);
+      const book = p.block('Machinehood', 1400, 200);
+      const chips = ['all', 'fiction', 'nonfiction'].map(kind => ({
+        kind, selected: kind === 'all',
+        getAttribute(key) { return key === 'data-filter' ? kind : String(this.selected); },
+        closest(selector) { return selector === 'button[data-filter]' ? this : null; },
+        click() {
+          chips.forEach(c => { c.selected = c === this; });
+          book.y = kind === 'fiction' ? 800 : 1400;
+          p.fire('click', { target: this });
+        }
+      }));
+      const query = doc.querySelectorAll;
+      doc.querySelector = s => s === '#modal .modal-book' ? {} : null;
+      doc.querySelectorAll = s => s === '.controls button.chip[data-filter]' ? chips : query(s);
+      p.start();
+      p.chips = chips;
+      p.last = () => p.posted.filter(m => m.type === 'place').pop() || {};
+      return p;
+    }
+    const a = canon();
+    a.chips[1].click();
+    check('Fiction saved without scrolling', Number(a.last().canonFilter === 'fiction'), 1);
+    a.fire('touchstart');
+    a.scroll(770);
+    a.advance(300);
+    const saved = a.last();
+    check('Machinehood keeps Fiction', Number(saved.quote === 'Machinehood' && saved.canonFilter === 'fiction'), 1);
+    const b = canon(), steps = [{ kind: 'path', path: saved.path, fraction: saved.fraction }];
+    b.send({ type: 'goto', steps, canonFilter: saved.canonFilter });
+    check('filter applied before positioning Machinehood', b.env.scrollY, 770);
+    check('synthetic filter click does not overwrite saved place', b.posted.filter(m => m.type === 'place').length, 0);
+    b.chips[2].click();
+    check('Nonfiction saves immediately', Number(b.last().canonFilter === 'nonfiction'), 1);
+    b.send({ type: 'goto', steps });
+    check('delayed restore does not jump after a change', b.env.scrollY, 770);
+    const non = canon();
+    non.send({ type: 'goto', steps, canonFilter: b.last().canonFilter });
+    check('Nonfiction restores its pressed state', Number(non.chips[2].selected), 1);
+    b.chips[0].click();
+    check('All clears the filter', Number(b.last().canonFilter === undefined), 1);
+    const c = canon();
+    c.send({ type: 'goto', steps });
+    check('older places use All', Number(c.chips[0].selected), 1);
+    c.send({ type: 'goto', steps, canonFilter: 'unknown' });
+    check('unrecognized filter keeps All', Number(c.chips[0].selected), 1);
+    c.send({ type: 'goto', steps, canonFilter: 'fiction', chosen: true });
+    check('explicit link does not restore a filter', Number(c.chips[0].selected), 1);
   }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();
