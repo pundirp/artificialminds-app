@@ -18,13 +18,15 @@ public enum KeepPass {
     /// now, from the ledger and the store as they are at this moment, drops and forgets too. It runs inside the
     /// Fetcher's actor (as one ledger change), so no page can be stored or marked opened between the check and the
     /// delete: an essay the reader opened or stored after the pass planned stays on the device (hunt SAN-1).
-    /// The original gallery files that stand in for a picture with no small size of its own stay as well (sitting 3).
+    /// A visible original with no smaller size of its own stays as its thumbnail (sitting 3).
     public static func finish(_ planned: KeepPlan, index: ContentIndex, alwaysExtra: [URL], fetcher: Fetcher,
                               store: FileStore) async {
         guard !planned.drop.isEmpty || !planned.forget.isEmpty else { return }
         await fetcher.updateLedger { l in
             let now = OfflinePolicy.plan(index: index, ledger: l, stored: store.allHashes(), alwaysExtra: alwaysExtra)
-            let standIns = Set(index.pictures.filter { $0.sizes.isEmpty }.compactMap { l.files[SiteURL.key($0.file)] })
+            let standIns = Set(index.pictures.filter {
+                $0.sizes.isEmpty && TodaysPicture.isShown($0, in: index)
+            }.compactMap { l.files[SiteURL.key($0.file)] })
             for h in planned.drop.intersection(now.drop).subtracting(standIns) { store.remove(h) }
             for id in planned.forget.intersection(now.forget) { l.opened.removeValue(forKey: id) }
         }
