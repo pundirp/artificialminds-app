@@ -2104,7 +2104,7 @@
       "owner": "Astra / Interactions i16",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-canon-1221-i16",
         "site/AI-future-canon/ai-future-canon.html",
@@ -2116,8 +2116,10 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-071 Canon ranking table reflow proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-071 preserve all 70 rows, reflow narrow ranking and keep summary in view horizontally. Proposal only.",
-      "updated": "2026-12-21T20:10:17.541Z"
+      "note": "QA-071 ranking context proposal only. Strict apply, 560 cells and narrow width estimates passed. Claude and independent WebKit/VoiceOver review pending, including longer rows and sticky clearance. No site or app code edits.",
+      "updated": "2026-12-21T20:13:45.303Z",
+      "published": "25825484400a35499953b3f1455fbc11de16af32",
+      "reports_commit": "a50476b201602bcdefbf60e95bb6f59107564a98"
     }
   ]
 }
