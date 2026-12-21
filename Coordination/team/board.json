@@ -1167,7 +1167,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Gallery/GalleryView.swift",
         "app/UITests/GallerySearchCoverageTests.swift",
         "app/Coordination/astra-reports/tasks/ios-gallery-1221-n6.md"
       ],
@@ -1178,8 +1177,8 @@
         "astra/ios-notice-1221-d1": "57685fbffe7c2542b5da1fa02c44eed575783799",
         "astra/ios-combined-1221-c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
-      "updated": "2026-12-21T17:40:33.048Z",
-      "note": "N6 9a0caf2 verified atop C8. Swift parse, XCTest type-check, 15 destinations and 9 queries × 3 passes checked with JSON and URL stand-ins. No UI. Approved for isolated assembly. Handing off only AppModel.swift to I8 on N6.",
+      "updated": "2026-12-21T21:33:15.831Z",
+      "note": "N6 9a0caf2 verified atop C8. Swift parse, XCTest type-check, 15 destinations and 9 queries × 3 passes checked with JSON and URL stand-ins. No UI. Approved for isolated assembly. Handing off only AppModel.swift to I8 on N6. N6 transfers GalleryView.swift only to ios-gallery-1221-n11 on C24 after identity and ancestry checks.",
       "published": "9a0caf2b0c58f7211af68be80f778d77b129f0d7",
       "head": "9a0caf2b0c58f7211af68be80f778d77b129f0d7",
       "handoff": {
@@ -2570,6 +2569,29 @@
       "head": "c7e4816d43df207178a4affa6820417a38f8d1c0",
       "published": "c7e4816d43df207178a4affa6820417a38f8d1c0",
       "reports_commit": "2f90d30d5ff583298c68981d8f04f68873753cd4"
+    },
+    {
+      "id": "ios-gallery-1221-n11",
+      "branch": "astra/ios-gallery-1221-n11",
+      "owner": "Astra / Gallery N11",
+      "base": "astra/ios-combined-1221-c24",
+      "start": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Gallery/GalleryView.swift",
+        "app/UITests/GalleryReflowTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n11.md"
+      ],
+      "why": "QA-078 and QA-079. Retain the grid row on layout changes and adapt the collection heading. C24 includes all 171 commits over main.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+        "astra/ios-gallery-1221-n6": "9a0caf2b0c58f7211af68be80f778d77b129f0d7"
+      },
+      "updated": "2026-12-21T21:33:15.831Z",
+      "note": "N6 hands off GalleryView.swift. No other scopes changed."
     }
   ]
 }
