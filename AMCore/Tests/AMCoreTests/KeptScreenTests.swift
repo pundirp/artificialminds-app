@@ -42,4 +42,20 @@ final class KeptScreenTests: XCTestCase {
         router.index.pictures.removeAll()
         XCTAssertNil(router.keptScreen("picture:one", lastPicture: "two"))
     }
+
+    func testRetirementDuringLaunchNeverSelectsAnUnrelatedPicture() {
+        var router = catalog(.gallery)
+        router.index.pictures = ["other", "a", "b"].map { Picture(id: $0, title: $0, file: url, width: 1, height: 1) }
+        let key = "picture:a"
+        XCTAssertEqual(router.keptScreen(key, lastPicture: "b"), .picture(id: "b"))
+        router.index.pictures[2].retired = PieceDate(year: 2026)
+        XCTAssertEqual(router.keptScreen(key, lastPicture: "b"), .picture(id: "a"))
+        router.index.pictures[1].retired = PieceDate(year: 2026)
+        XCTAssertNil(router.keptScreen(key, lastPicture: "b"))
+        XCTAssertNil(router.keptScreen(key, lastPicture: nil))
+        router.index.pictures[2].retired = nil
+        XCTAssertEqual(router.keptScreen(key, lastPicture: "b"), .picture(id: "b"))
+        router.index.retired = [RetiredPicture(id: "b", date: nil)]
+        XCTAssertNil(router.keptScreen(key, lastPicture: "b"))
+    }
 }
