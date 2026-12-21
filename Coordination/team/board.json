@@ -479,22 +479,22 @@
       "branch": "astra/ios-resume-1221-r3",
       "base": "astra/ios-combined-1221-c2",
       "start": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
-      "state": "active",
+      "state": "review",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/AMCore/Sources/AMCore/Links/KeptScreen.swift",
         "app/AMCore/Tests/AMCoreTests/KeptScreenTests.swift",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r3.md"
       ],
       "why": "QA-033. Skip unavailable or incompatible saved screens after an index refresh during launch. Verified C2 retains all 77 commits over main and is zero behind.",
-      "note": "Sequential AppModel ownership before D2. Local Swift tests only. Lead owns UI and independent retest.",
+      "note": "AppModel.swift released for sequential handoff to ios-offline-1221-d2 on verified R3 efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279. All three files read back, 3 isolated XCTest cases passed, 12/12 simulated launch cases passed, independent review and UI pending. No further product edits.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c2": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2"
       },
-      "updated": "2026-12-21T16:02:26.905Z"
+      "updated": "2026-12-21T16:04:48.776Z",
+      "published": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279"
     }
   ]
 }
