@@ -11,3 +11,30 @@ public enum ReaderSearch {
         punctuation(title).localizedCaseInsensitiveContains(punctuation(query))
     }
 }
+
+extension SearchEngine {
+    /// Keep the site's phrase hits. Its phrase search only considers body lines, so
+    /// a quoted full title can otherwise list references without the article itself.
+    public func searchForReader(_ query: String, pass: SearchPass = .entered) -> SearchResults {
+        var result = search(query, pass: pass)
+        let folded = SearchText.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
+        guard folded.count > 2, folded.first == 34, folded.last == 34 else { return result }
+        let title = folded.dropFirst().dropLast()
+        guard let page = pages.first(where: { title.elementsEqual(SearchText.fold($0.title)) }) else {
+            return result
+        }
+
+        let hits: [SearchHit]
+        if let current = result.groups.firstIndex(where: { $0.page == page }) {
+            hits = result.groups.remove(at: current).hits
+        } else {
+            hits = []
+            result.total += 1
+        }
+        let span = MatchSpan(start: 0, end: page.title.unicodeScalars.count)
+        result.groups.insert(SearchGroup(page: page, hits: hits, titleSpans: [span],
+                                         contextSpans: [], named: true), at: 0)
+        result.status = .results(total: result.total, correction: nil, partial: nil)
+        return result
+    }
+}
