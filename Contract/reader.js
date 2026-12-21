@@ -58,7 +58,7 @@
     root.style.fontSize = (baseRoot * curFactor) + 'px';
     if (curFactor > 1.05) root.setAttribute('data-am-large', ''); else root.removeAttribute('data-am-large');
     root.style.setProperty('--am-factor', String(curFactor));
-    requestAnimationFrame(fitWide);
+    if (!settling) requestAnimationFrame(fitWide);
   }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
      outermost one that sticks out, keeps its size and scrolls sideways inside itself; nothing is cut or scaled. */
@@ -92,7 +92,10 @@
   /* The place is kept by content, not by offset, when the window changes size: a turn, the iPad's Contents column
      opening or closing (tester B-01, B-02). The place before the change is the last one read while scrolling. */
   var keptPlace = null, keptEl = null, lastW = 0;
-  var keepT = 0;
+  var keepT = 0, layoutGeneration = 0, settling = false;
+  /* A resize can produce several scroll events as the viewport, columns and pictures
+     change. None of those events should become the source of the next correction. */
+  function cancelLayout() { layoutGeneration++; settling = false; }
   /* Only the reader's own scrolling (a finger, a wheel, a key, and the glide after a finger) or the app's jumps move the
      kept place. A scroll WebKit makes by itself as the page gets shorter (the iPad's Contents column closing at "The final
      reply": the page clamped into the appendix, tester B retest B-02) is not a place the reader chose. */
@@ -113,7 +116,7 @@
       poll(n - 1);
     }, 200);
   }
-  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; poll(14); };
+  var userUntil = 0, byUser = function () { cancelLayout(); userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; poll(14); };
   ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, byUser, { passive: true }); });
   /* The place is kept with its block itself, so a turn puts back that very block (step 4,
      D2-08). The width is taken at the reader's first scroll if the page's "load" has not come yet (a slow picture):
@@ -122,7 +125,7 @@
   addEventListener('scroll', function () {
     scrollSeen = Date.now();
     if (!lastW) lastW = innerWidth;
-    if (innerWidth !== lastW) return;
+    if (settling || innerWidth !== lastW) return;
     if (Date.now() > userUntil && Date.now() > jumpUntil) return;
     clearTimeout(keepT);
     keepT = setTimeout(function () { if (innerWidth === lastW) keep(); }, 120);
@@ -132,7 +135,7 @@
     /* At the very top, restoring the first text block can scroll an illustrated
        opening under the bar. Keep the actual top through the width change.
        Further down, continue to follow the same block and fraction. */
-    if (!oldPlace && p === keptPlace && keptY === 0) {
+    if (!oldPlace && p === keptPlace && keptY >= 0 && keptY <= 1.5) {
       if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
@@ -140,36 +143,41 @@
     else applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
     keptPlace = p; keptEl = el; keptY = scrollY;
   }
+  function retainThroughLayout() {
+    clearTimeout(keepT);
+    clearTimeout(pollT);
+    flushPlace();
+    if (!keptPlace && document.body) keep();
+    var generation = ++layoutGeneration, width = innerWidth;
+    settling = true;
+    function restore() {
+      if (generation !== layoutGeneration || width !== innerWidth || !keptPlace) return;
+      putBack(keptPlace, keptEl);
+    }
+    requestAnimationFrame(function () {
+      if (document.body && width === innerWidth) fitWide();
+      restore();
+    });
+    [150, 400, 900, 1600].forEach(function (ms) {
+      setTimeout(function () {
+        restore();
+        if (ms === 1600 && generation === layoutGeneration) settling = false;
+      }, ms);
+    });
+  }
   addEventListener('resize', function () {
     var w = innerWidth;
-    if (w !== lastW && lastW) clearTimeout(pollT);
-    if (w !== lastW && lastW && scrolledSinceTurn) { scrolledSinceTurn = false; lastW = w; requestAnimationFrame(function () { fitWide(); keep(); }); return; }
-    if (w !== lastW && lastW) {
-      var p = keptPlace, pel = keptEl;
-      if (!p) { p = currentPlace(); pel = p ? placeEl : null; }
-      keptPlace = p; keptEl = pel;
-      requestAnimationFrame(function () {
-        fitWide();
-        if (p) putBack(p, pel);
-      });
-      /* the page keeps settling after a turn (pictures of the new width, pinned boxes, wide boxes): the place is put back
-         again a few times, until the reader touches the page (sweep D2-08, D4: 2b, 7 and 8 lost it) */
-      var touched = false, mark = function () { touched = true; };
-      addEventListener('touchstart', mark, { once: true, passive: true });
-      addEventListener('wheel', mark, { once: true, passive: true });
-      [150, 400, 900, 1600].forEach(function (ms) {
-        setTimeout(function () {
-          if (touched || !p || innerWidth !== w) return;
-          /* the place kept now: a place put back on load since the resize (the first launch's) wins over the one read
-             before it (step 7, S7-firstrun-04) */
-          if (!oldPlace && keptPlace) putBack(keptPlace, keptEl); else putBack(p, pel);
-        }, ms);
-      });
-    } else requestAnimationFrame(function () { fitWide(); });
+    if (w !== lastW && lastW && scrolledSinceTurn) {
+      scrolledSinceTurn = false;
+      cancelLayout();
+      clearTimeout(pollT);
+      requestAnimationFrame(function () { fitWide(); keep(); });
+    } else if (w !== lastW && lastW) retainThroughLayout();
+    else requestAnimationFrame(fitWide);
     lastW = w;
   });
   addEventListener('load', function () { lastW = innerWidth; if (!keptPlace) keep(); });
-  var movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
+  var contentsChosen = false, movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
   addEventListener('touchstart', markMoved, { passive: true });
   addEventListener('wheel', markMoved, { passive: true });
   addEventListener('keydown', markMoved, { passive: true });
@@ -213,11 +221,18 @@
     var t = g.getBoundingClientRect();
     return t.height > 0 ? t : r;
   }
-  function blockAt(y) {
-    var list = article().querySelectorAll(BLOCKS), best = null;
+  /* The Canon's shelf label stays pinned while a book passes underneath.
+     Keep the book and its fractional offset, including the gaps between its text. */
+  var placeBlocks = BLOCKS + ', article.shelf-card';
+  function blockAt(y, scope) {
+    var list = (scope || article()).querySelectorAll(placeBlocks), best = null;
     for (var i = 0; i < list.length; i++) {
       var r = textBox(list[i]);
-      if (r.height === 0) continue;
+      if (r.height === 0 || r.bottom <= y) continue;
+      if (list[i].closest('.shelf-sticky')) continue;
+      var side = list[i].closest('.netside > .stick');
+      if (side && getComputedStyle(side).position === 'sticky') continue;
+      if (list[i].matches('article.shelf-card') && r.top <= y) return list[i];
       if (r.top <= y && r.bottom > y) { best = list[i]; if (!list[i].querySelector(BLOCKS)) break; }
       if (r.top > y) { best = best || list[i]; break; }
     }
@@ -253,16 +268,43 @@
     return !!(h && appendixIds[h.id]);
   }
   var placeEl = null;   /* the block of the last place worked out (kept beside it: a place goes to the app as data) */
-  function currentPlace() {
-    var el = blockAt(readingLine);
+  function fractionAt(r) {
+    return r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0;
+  }
+  /* The width and block heights have already changed by the time resize fires.
+     Sample only the node and geometry during a glide. Defer path, key, heading
+     and the Swift message until scrolling stops or a layout change intervenes. */
+  function sampleLine() {
+    var el = null, section = null;
+    if (document.elementsFromPoint) {
+      var hits = document.elementsFromPoint(innerWidth / 2, readingLine), root = article();
+      for (var i = 0; i < hits.length; i++) {
+        if (!section && root.contains(hits[i])) section = hits[i].closest('section');
+        var block = hits[i].closest('article.shelf-card') || hits[i].closest(BLOCKS);
+        if (!block || !root.contains(block) || block.closest('.shelf-sticky')) continue;
+        var side = block.closest('.netside > .stick');
+        if (side && getComputedStyle(side).position === 'sticky') continue;
+        el = block;
+        break;
+      }
+    }
+    /* In a paragraph gap prefer the nearby section over walking a whole essay. */
+    if (!el && section && root.contains(section)) el = blockAt(readingLine, section);
+    if (!el) el = blockAt(readingLine);
+    return el ? { el: el, fraction: fractionAt(el.getBoundingClientRect()), y: scrollY,
+      max: Math.max(1, document.documentElement.scrollHeight - innerHeight) } : null;
+  }
+  function currentPlace(sample) {
+    var el = sample ? sample.el : blockAt(readingLine);
     placeEl = el;
     if (!el) return null;
-    var r = el.getBoundingClientRect(), h = headingAbove(el);
-    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    var h = headingAbove(el);
+    var max = sample ? sample.max : Math.max(1, document.documentElement.scrollHeight - innerHeight);
     return {
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
-      headingId: h ? h.id : null, fraction: r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0,
-      progress: Math.min(1, Math.max(0, scrollY / max)), inBack: inBack(el)
+      headingId: h ? (chapterIDs.get(h) || h.id) : null,
+      fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
+      progress: Math.min(1, Math.max(0, (sample ? sample.y : scrollY) / max)), inBack: inBack(el)
     };
   }
 
@@ -294,7 +336,7 @@
     scrollTo({ top: Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine), behavior: 'instant' });
   }
   function findBy(test) {
-    var list = article().querySelectorAll(BLOCKS);
+    var list = article().querySelectorAll(placeBlocks);
     for (var i = 0; i < list.length; i++) if (test(list[i])) return list[i];
     return null;
   }
@@ -461,7 +503,7 @@
 
 
   /* ------------------------------------------------------------ from the app */
-  var anchors = [];
+  var anchors = [], chapterIDs = new WeakMap();
   function reveal(el) {
     for (var node = el; node; node = node.parentElement) {
       if (node.tagName === 'DETAILS') node.open = true;
@@ -475,7 +517,16 @@
       return n;
     };
     var root = article(), used = new Set();
-    anchors = m.chapters.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    /* Finch and the Canon use index slugs, with no id on the actual headings.
+       Keep the index identity for the sidebar without changing the page's DOM. */
+    anchors = m.chapters.map(function (id) {
+      var el = document.getElementById(id);
+      if (el) return el;
+      el = headingBySlug(id);
+      if (!el || slug(el.textContent) !== slug(id)) return null;
+      chapterIDs.set(el, id);
+      return el;
+    }).filter(Boolean);
     // Feel has a standalone sources heading, with the notes in its following sibling.
     var heading = root.querySelector('div.chapter#sources');
     var notes = heading && heading.nextElementSibling;
@@ -617,23 +668,34 @@
         setRoot(m.text || 1);
         break;
       case 'text': {
-        var p = currentPlace();
-        jumpUntil = Date.now() + 900;   /* the text growing is not the reader scrolling: the bars stay (tester A13) */
+        /* Keep the illustrated opening at zero. A change of type can also
+           change the iPad sidebar width before the resize event arrives. */
+        if (document.body && !settling && innerWidth === lastW && Date.now() < userUntil) keep();
+        if (document.body) retainThroughLayout();
         setRoot(m.factor || 1);
-        if (p) applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
         break;
       }
       case 'insets': setInsets(m); break;
       case 'goto': {
-        /* a chapter's address is put back as the page settles, unless the reader has moved the page since (C retest R2-C-10) */
-        if (m.unlessMoved && movedSinceGoto) break;
-        if (!m.unlessMoved) movedSinceGoto = false;
+        /* A native Contents jump sends tint but never touches the web view.
+           Stop outstanding search, fragment and saved-place retries on this page.
+           A fresh explicit destination can always supersede the previous one. */
+        if (!m.tint && !m.chosen && (contentsChosen || (m.unlessMoved && movedSinceGoto))) break;
+        if (m.tint || m.chosen) contentsChosen = movedSinceGoto = !!m.tint;
         if (m.tint || m.chosen) chosenUntil = Date.now() + 1500;
+        cancelLayout();
+        pendingLine = null;
         var how = applySteps(m.steps || []);
+        /* An immediate turn may precede the first scroll event after a Contents
+           jump. Cache the destination synchronously, even on a long page. */
+        if (how) {
+          keep();
+          if ((m.tint || m.chosen) && keptPlace) post('place', keptPlace);
+        }
         if (m.tint && how && how !== 'top') tint(blockAt(readingLine));
         break;
       }
-      case 'find': chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
+      case 'find': cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
         movedSinceGoto = true; byUser();
@@ -660,19 +722,32 @@
   window.__amReceive = receive;
 
   /* ------------------------------------------------------------ to the app */
-  var placeT = 0;
+  var placeT = 0, pendingLine = null;
+  function flushPlace() {
+    clearTimeout(placeT);
+    var sample = pendingLine;
+    pendingLine = null;
+    if (!sample || !sample.el.isConnected) return;
+    keptPlace = currentPlace(sample);
+    keptEl = sample.el;
+    keptY = sample.y;
+    if (keptPlace) post('place', keptPlace);
+  }
   function onScroll() {
     var y = scrollY, dy = y - lastY;
     lastY = y;
     /* Keep the navigation bar fixed. A draw nudge is not a reading position. */
-    if (Math.abs(dy) <= 1.5) return;
+    if (settling || Math.abs(dy) <= 1.5) return;
     userScrolled = true;
     var now = Date.now();
     /* a glide after the finger keeps the reader's scroll going past the 2.5 s after the touch */
     if (now < userUntil) userUntil = Math.max(userUntil, now + 600);
     if (!oldPlace && now >= userUntil && now >= chosenUntil) return;
+    if (lastW && lastW !== innerWidth && !scrolledSinceTurn) return;
+    clearTimeout(keepT);
     clearTimeout(placeT);
-    placeT = setTimeout(function () { var p = currentPlace(); if (p) post('place', p); }, 150);
+    pendingLine = sampleLine();
+    placeT = setTimeout(flushPlace, 150);
   }
   function onClick(e) {
     var a = e.target.closest && e.target.closest('a[href]');
