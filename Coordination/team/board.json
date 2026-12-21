@@ -116,10 +116,11 @@
         "app/UITests/Build9FixTests.swift",
         "app/Coordination/astra-reports/tasks/ios-keys-1221-k1.md"
       ],
-      "state": "active",
+      "state": "review",
       "why": "QA-004. Make Escape delivery after filing a Mirror report testable on the isolated Duo and audit keyboard paths.",
-      "note": "Candidate is 43 commits ahead of main and zero behind. Preserve the tested baseline. UI tests only. Lead QA coordinates simulator access.",
-      "updated": "2026-12-21T15:19:15.821Z"
+      "note": "Test-only 5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4, report 9b2fb33442f0371d0c3e02f43d522f00e828cf21. Swift parse and readback passed. No simulator access. Awaiting independent Duo keyboard retest.",
+      "updated": "2026-12-21T15:24:09.005Z",
+      "head": "5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4"
     },
     {
       "id": "ios-nav-1221-n1",
