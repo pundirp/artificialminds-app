@@ -161,7 +161,6 @@
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
       "state": "review",
       "scope": [
-        "app/App/Reader/SiteWebView.swift",
         "app/App/Reader/ReaderView.swift",
         "app/UITests/SourceNoteTests.swift",
         "app/Coordination/astra-reports/tasks/ios-interact-1221-i1.md",
@@ -169,8 +168,8 @@
       ],
       "repository": "pundirp/artificialminds-app",
       "why": "QA-010 source links and QA-019 live experiment text size on the existing Swift bridge files. Lead reproduced the second issue on SE.",
-      "updated": "2026-12-21T15:36:40.898Z",
-      "note": "QA-010 and QA-019 ready for independent retest. Offline fixtures and isolated checks passed. Test assembly C1 approved, no simulator used. QA-020 analysis to K2.",
+      "updated": "2026-12-21T16:24:40.207Z",
+      "note": "Lead approved handoff of app/App/Reader/SiteWebView.swift alone to ios-resume-1221-r6 for QA-037 from C3 f5593af, identical to I1 12c2541. Other paths retained in review.",
       "published": "12c2541fca75c03940e58a4e8c6ee71fa8ed59ce",
       "reports_commit": "5ac5204755f63f59d98344fce7446811b0680e93"
     },
