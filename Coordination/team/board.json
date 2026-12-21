@@ -508,14 +508,13 @@
         "astra/ios-resume-1221-r3": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279"
       },
       "scope": [
-        "app/AMCore/Sources/AMCore/Store/KeepPass.swift",
         "app/AMCore/Tests/AMCoreTests/KeepPassTests.swift",
         "app/Coordination/astra-reports/tasks/ios-offline-1221-d2.md"
       ],
       "state": "review",
       "why": "QA-031 and QA-032. Check actual gallery availability and keep removal accessible after partial saves. Use R3 handoff at 78 commits ahead of main and none missing to retain QA-033.",
-      "note": "QA-031/032 D2 36e572e9f71486efc6d5ab43251aa4a074bec32f, parent R3 efb3b41. Four files read back, Swift parse passed, isolated XCTest 1/1 and button sweep 48/48, SwiftUI body with substitute wrappers. No runner or UI. Independent review and device verification pending, isolated test assembly approved. Report 9baf257e1625bad1abccebd6fb020f5837e88fde. AppModel.swift only released to ios-resume-1221-r5 for QA-035. D2 frozen and verified ancestor of C3 f5593aff6ffee4b23fb496ba881d15ce376de803 with identical AppModel.swift. Transferred app/App/Settings/SettingsView.swift to ios-settings-1221-d3 on verified C3 for QA-038.",
-      "updated": "2026-12-21T16:28:05.457Z",
+      "note": "QA-031/032 D2 36e572e9f71486efc6d5ab43251aa4a074bec32f, parent R3 efb3b41. Four files read back, Swift parse passed, isolated XCTest 1/1 and button sweep 48/48, SwiftUI body with substitute wrappers. No runner or UI. Independent review and device verification pending, isolated test assembly approved. Report 9baf257e1625bad1abccebd6fb020f5837e88fde. AppModel.swift only released to ios-resume-1221-r5 for QA-035. D2 frozen and verified ancestor of C3 f5593aff6ffee4b23fb496ba881d15ce376de803 with identical AppModel.swift. Transferred app/App/Settings/SettingsView.swift to ios-settings-1221-d3 on verified C3 for QA-038. Transferred app/AMCore/Sources/AMCore/Store/KeepPass.swift to ios-cache-1221-d9 on verified C10 for QA-059.",
+      "updated": "2026-12-21T18:13:43.150Z",
       "published": "36e572e9f71486efc6d5ab43251aa4a074bec32f",
       "head": "36e572e9f71486efc6d5ab43251aa4a074bec32f",
       "reports_commit": "9baf257e1625bad1abccebd6fb020f5837e88fde"
@@ -1426,6 +1425,29 @@
       "why": "QA-052 preserve submission intent when reopening search.",
       "note": "Lead assigned on frozen N7 on C10, 127 ahead and zero behind main. AppModel handoff from N7, SearchView from K8. No runner or UI.",
       "updated": "2026-12-21T18:11:43.433Z"
+    },
+    {
+      "id": "ios-cache-1221-d9",
+      "owner": "Astra / Cache D9",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d9",
+      "base": "astra/ios-combined-1221-c10",
+      "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
+        "astra/ios-offline-1221-d2": "36e572e9f71486efc6d5ab43251aa4a074bec32f"
+      },
+      "state": "active",
+      "why": "QA-059. Retired originals should not be exempted from cleanup for lack of thumbnails. Verified C10 126 ahead and zero behind main.",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Store/KeepPass.swift",
+        "app/AMCore/Tests/AMCoreTests/RetiredOriginalTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d9.md"
+      ],
+      "note": "D2 writer transfers KeepPass.swift only, identical on C10. Preserve visible and shared images. No runner or UI.",
+      "updated": "2026-12-21T18:13:43.150Z"
     }
   ]
 }
