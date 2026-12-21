@@ -2512,10 +2512,15 @@
       "why": "Restore site refresh proofs with a valid WebP replacement and drawing.",
       "scope": [
         "app/AMCore/Tests/AMCoreTests/SiteRefreshProofTests.swift",
+        "app/AMCore/Tests/AMCoreTests/DeepMutationTests.swift",
+        "app/AMCore/Tests/AMCoreTests/DeepStressFetchTests.swift",
+        "app/AMCore/Tests/AMCoreTests/SeedTests.swift",
+        "app/AMCore/Tests/AMCoreTests/LocalFileTests.swift",
+        "app/AMCore/Tests/AMCoreTests/ImageFixtures.swift",
         "app/Coordination/astra-reports/tasks/ios-fixtures-1221-d20.md"
       ],
-      "note": "C15 job 157032354035. C23 retains text image fixtures, 168 ahead 0 behind main. No app edits, UI, runner or workflow.",
-      "updated": "2026-12-21T21:23:07.112Z"
+      "note": "C15 job 157032354035. C23 retains text image fixtures, 168 ahead 0 behind main. No app edits, UI, runner or workflow. Additional text and arbitrary-byte image bodies in CSS, storage and seed tests. Shared valid fixtures.",
+      "updated": "2026-12-21T21:26:06.279Z"
     }
   ]
 }
