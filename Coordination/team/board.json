@@ -407,15 +407,15 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-search-1221-k2": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/UITests/SearchRoutingTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k3.md"
       ],
       "why": "QA-028. Route artwork excerpts to their native picture. QA-030. Investigate invalid utility and transient search hits.",
-      "note": "K3 frozen at 710bfdf358f6a20b5374405345b596c7b6d6856d, QA-028 and QA-030. App/Shell/AppModel.swift released for offline lead after publication and verified readback. Use K3 dependency. No further edits except report and coordination. C2 test assembly approved. Independent review pending.",
-      "updated": "2026-12-21T16:00:02.348Z",
+      "note": "K3 frozen at 710bfdf358f6a20b5374405345b596c7b6d6856d, QA-028 and QA-030. App/Shell/AppModel.swift released for offline lead after publication and verified readback. Use K3 dependency. No further edits except report and coordination. C2 test assembly approved. Independent review pending. Report 31fee49fd247c55e573dde694431e9e1a732534a.",
+      "updated": "2026-12-21T16:01:08.491Z",
       "head": "710bfdf358f6a20b5374405345b596c7b6d6856d"
     },
     {
