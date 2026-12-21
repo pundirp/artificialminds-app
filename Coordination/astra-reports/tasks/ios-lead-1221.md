@@ -114,10 +114,48 @@ These are source-based leads, not device passes or confirmed visual defects. Eac
 
 - QA-030 · Medium index probe · All devices, portrait. Search 10where. Expected no match. Bundled index replay yields an inactive Two Reports score with words joined. Also check browser tab and free to use under CC BY against native content. Navigation agent, screenshot, fix and device retest pending.
 
+## Repair checks
+
+- [C1 SE focused job](https://github.com/pundirp/artificialminds-app/actions/runs/50837085959/job/156899148385) on 14145a9. 14 passed, 1 failed, 2 skipped. QA-007 failed at ReadingMenuNavigationTests.swift line 61 checking Gallery absence while filtered. Investigate before attributing cause. Escape after arrows and Escape after filing skipped.
+- QA-023 independent synthetic check on 38aee61 restored all three slow glides with zero measured offset error. Very wide gaps still trigger fallback scans. Device checks pending.
+- QA-024 and QA-025 [proposed site patches](site-pangram-1221-i3.md) bb31a94 and 11b05b5. Independent review found focus order, duplicate names and collapsed preview accessibility concerns. Further revision needed. QA-022 independent simulated lifecycle replay passed 800 cycles. Neither is changed in the app bundle.
+- QA-027 [notice reflow](ios-notice-1221-d1.md) proposed 57685fb. Independent retest pending.
+
 ## Activity
 
 - [Six-layout interactive baseline](https://github.com/pundirp/artificialminds-app/actions/runs/50833246853) runs the frozen product via e2f7695, an isolated test workflow. SE, mini and folded Duo evidence linked above.
 - QA-004 test change [5f2a882](https://github.com/pundirp/artificialminds-app/commit/5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4) adds stricter Duo delivery checks. Product behavior unverified.
+
+## Journey coverage on bdb1572
+
+P means partially exercised by hand. A dash means no recorded walkthrough. Neither mark means a pass. Track the repaired builds separately. The test harness substitutes local content and blocks external openings. No live service or actual message delivery is covered.
+
+| Journey | SE | 17 Pro Max | Folded | Open | mini | Pro 13 |
+|---|---|---|---|---|---|---|
+| Initial launch and introduction | P | - | P | - | - | - |
+| Home and expanded cards | P | P | P | - | P | - |
+| Latest and offline banner | - | - | P | - | - | - |
+| Search | P | - | - | - | - | P |
+| Reading menu and map | P | - | - | - | - | - |
+| Settings and About | - | P | - | - | - | - |
+| Keep for offline and interrupted download | - | - | - | - | - | - |
+| Can Artificial Minds Feel? | P | - | - | - | P | - |
+| Artificial Minds and the Law | - | - | P | - | - | - |
+| Who Learns Faster | - | - | - | - | - | - |
+| A Likely Story | - | - | P | - | - | - |
+| A Talking Machine of Your Own | - | - | - | - | - | - |
+| Who Killed Aldous Finch? | P | - | - | - | - | - |
+| How Attention Works | P | - | - | - | - | - |
+| The AI-Future Canon | - | P | - | - | - | - |
+| Your Order Is on the Truck | - | - | - | - | P | - |
+| Folding a Protein, Folding a Shirt | - | P | - | - | - | P |
+| Same Camera, New Lens | - | - | - | - | - | - |
+| Still Point introduction and viewer | P | P | - | - | P | - |
+| Mirror Search | - | P | - | - | - | P |
+| Human or Machine? | P | - | - | - | - | - |
+| Grammar Trap | - | - | - | - | P | - |
+| Stitched Movie | - | - | - | - | P | - |
+| Where the Light Begins | - | - | - | - | P | - |
 
 ## Coverage
 
