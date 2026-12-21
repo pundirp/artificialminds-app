@@ -1431,12 +1431,11 @@
       "state": "review",
       "why": "QA-059. Retired originals should not be exempted from cleanup for lack of thumbnails. Verified C10 126 ahead and zero behind main.",
       "scope": [
-        "app/AMCore/Sources/AMCore/Store/KeepPass.swift",
         "app/AMCore/Tests/AMCoreTests/RetiredOriginalTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d9.md"
       ],
-      "note": "QA-059 1/1 isolated retirement test with shared control at cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d. Parsed, remote matched. Independent checks and build pending. Approved for isolated assembly. Report c92dd765fb6b180465acef3fa7efb1306a0b8173.",
-      "updated": "2026-12-21T18:20:26.987Z",
+      "note": "QA-059 1/1 isolated retirement test with shared control at cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d. Parsed, remote matched. Independent checks and build pending. Approved for isolated assembly. Report c92dd765fb6b180465acef3fa7efb1306a0b8173. Approved transfer of app/AMCore/Sources/AMCore/Store/KeepPass.swift to ios-settings-1221-d16 on verified C17 for QA-067.",
+      "updated": "2026-12-21T19:37:47.929Z",
       "published": "cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d",
       "head": "cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d",
       "reports_commit": "c92dd765fb6b180465acef3fa7efb1306a0b8173"
@@ -1939,12 +1938,11 @@
       "state": "review",
       "why": "QA-038. Keep the full Privacy row visible when Settings finishes loading at maximum type.",
       "scope": [
-        "app/App/Settings/SettingsView.swift",
         "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d15.md"
       ],
-      "note": "QA-038 263fc3ec23f9a973abe6bc7225880d0d57660c0f on C15. Swift 5/6 SDK source checks, parse, and isolated target replay 96/96. Independent native retest pending. Approved for isolated test assembly. Report 5b7eb66fc26c57b78b2da32d85c10a95da896fee.",
-      "updated": "2026-12-21T19:29:30.657Z",
+      "note": "QA-038 263fc3ec23f9a973abe6bc7225880d0d57660c0f on C15. Swift 5/6 SDK source checks, parse, and isolated target replay 96/96. Independent native retest pending. Approved for isolated test assembly. Report 5b7eb66fc26c57b78b2da32d85c10a95da896fee. Approved transfer of app/App/Settings/SettingsView.swift to ios-settings-1221-d16 on verified C17 for QA-067.",
+      "updated": "2026-12-21T19:37:47.928Z",
       "head": "263fc3ec23f9a973abe6bc7225880d0d57660c0f",
       "published": "263fc3ec23f9a973abe6bc7225880d0d57660c0f",
       "reports_commit": "5b7eb66fc26c57b78b2da32d85c10a95da896fee"
@@ -1975,6 +1973,31 @@
       "head": "600a3af9385780435a49b5b15258a1c819558d60",
       "published": "600a3af9385780435a49b5b15258a1c819558d60",
       "reports_commit": "6b0eba368c7ed843b2005feff2464e306441e538"
+    },
+    {
+      "id": "ios-settings-1221-d16",
+      "owner": "Astra / Settings D16",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-settings-1221-d16",
+      "base": "astra/ios-combined-1221-c17",
+      "start": "600a3af9385780435a49b5b15258a1c819558d60",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c17": "600a3af9385780435a49b5b15258a1c819558d60",
+        "astra/ios-settings-1221-d15": "263fc3ec23f9a973abe6bc7225880d0d57660c0f",
+        "astra/ios-cache-1221-d9": "cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d"
+      },
+      "state": "active",
+      "why": "QA-067. Make incomplete gallery Keep visible using actual available originals.",
+      "scope": [
+        "app/App/Settings/SettingsView.swift",
+        "app/AMCore/Sources/AMCore/Store/KeepPass.swift",
+        "app/AMCore/Tests/AMCoreTests/GalleryAvailabilityTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-settings-1221-d16.md"
+      ],
+      "note": "D15 and D9 transfer SettingsView.swift and KeepPass.swift. C17 identical files, 154 ahead 0 behind main. Preserve Settings return and removal. No UI, workflow or runner.",
+      "updated": "2026-12-21T19:37:47.929Z"
     }
   ]
 }
