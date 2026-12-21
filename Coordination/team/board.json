@@ -1160,7 +1160,7 @@
         "astra/ios-combined-1221-c7": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
         "astra/ios-settings-1221-d3": "7679a6aa07ee0f882d2534644d3979e12a7eab8a"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-038. Both native SE checks failed after the reader returned to Settings. Lead designated C7 includes 107 commits ahead of main and none missing.",
       "scope": [
         "app/App/Shell/RootView.swift",
@@ -1168,8 +1168,11 @@
         "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d7.md"
       ],
-      "note": "D3 writer transfers RootView, SettingsView and SettingsReturnTests after confirming all identical on C7. No runner, UI or workflows.",
-      "updated": "2026-12-21T17:29:04.145Z"
+      "note": "QA-038 ae167154a4386d8f5c44c4723062c7f76d73f628, C7 parent. All three files matched, parsed, ordering checks 96/96, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report 42afab702a90fb58bcb865488701337cd6a124eb.",
+      "updated": "2026-12-21T17:32:43.185Z",
+      "published": "ae167154a4386d8f5c44c4723062c7f76d73f628",
+      "head": "ae167154a4386d8f5c44c4723062c7f76d73f628",
+      "reports_commit": "42afab702a90fb58bcb865488701337cd6a124eb"
     }
   ]
 }
