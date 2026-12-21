@@ -264,7 +264,7 @@
       "owner": "Astra / Test assembly C1",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c1.md"
@@ -273,10 +273,20 @@
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
-        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-nav-1221-n1": "0050967bc9b5540d902cc5bc56e2058109ec5067",
+        "astra/ios-keys-1221-k1": "5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4",
+        "astra/ios-gallery-1221-n2": "6bfde57d805731065f6389b161c89a83c9e1266b",
+        "astra/ios-interact-1221-i1": "12c2541fca75c03940e58a4e8c6ee71fa8ed59ce",
+        "astra/ios-search-1221-k2": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521",
+        "astra/ios-place-1221-r1": "bfc5d564f1e0d65374550eb5b0b524c9efba88c6",
+        "astra/ios-gallery-1221-n3": "6cd9b9310437f493ce2f89837099e47646d38961"
       },
-      "updated": "2026-12-21T15:36:02.576Z",
-      "note": "Reserve integration for a disposable QA head only. Parents require named handoff. No shared branch edits, simulator or workflow."
+      "updated": "2026-12-21T15:40:55.501Z",
+      "note": "Test-only 14145a9. Verified all seven ancestors and 17 files, Swift syntax, 33 JS reader checks and experiment type. Lead QA to build and independently retest. No device signoff.",
+      "head": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
+      "published": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
+      "reports_commit": "c946dc26701b869835d176e92a05671dbf1f1c2c"
     }
   ]
 }
