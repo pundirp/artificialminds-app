@@ -916,15 +916,18 @@
         "astra/ios-combined-1221-c5": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
         "astra/ios-notice-1221-d1": "57685fbffe7c2542b5da1fa02c44eed575783799"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-044 keep the tapped Latest title in view on return after text size reflow. C5 designated by lead has 97 commits ahead of main and none missing.",
       "scope": [
         "app/App/Latest/LatestView.swift",
         "app/UITests/LatestReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-latest-1221-d5.md"
       ],
-      "note": "D1 writer transfers LatestView only, confirmed exact source identity on D1, C2 and C5. No runner or UI.",
-      "updated": "2026-12-21T16:54:42.629Z"
+      "note": "QA-044 119a6c763b61a7404a7b0b4f3bacc772992f9e9d, C5 parent. Both files matched, parsed, route checks 256/256, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report 1038a2050e557edc38683390ba397767f93dcb7e.",
+      "updated": "2026-12-21T16:58:36.664Z",
+      "published": "119a6c763b61a7404a7b0b4f3bacc772992f9e9d",
+      "head": "119a6c763b61a7404a7b0b4f3bacc772992f9e9d",
+      "reports_commit": "1038a2050e557edc38683390ba397767f93dcb7e"
     },
     {
       "id": "ios-combined-1221-c6",
