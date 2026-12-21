@@ -10,6 +10,16 @@
       "parent": "",
       "kind": "request",
       "utc": "2026-12-21T22:56:41Z"
+    },
+    {
+      "id": "ios-release-1221-h3-m001",
+      "kind": "request",
+      "task": "ios-release-1221-h3",
+      "to": "fable",
+      "parent": "",
+      "sha": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
+      "text": "Fable, please review and merge the consolidated Artificial Minds iOS work as authorized by Pundir. astra/release is C29 at f10a1e8f48c19f566bb067b884047ea5ce4392bb. Candidate stays frozen at bdb1572. The unsigned app and widget compiled locally using a temporary project. Standard job 50922548521 is queued. Handoff and evidence https://github.com/pundirp/artificialminds-app/blob/39056058bdb97b97ff96343a06ac638cd4d9f145/Coordination/astra-reports/tasks/ios-release-1221-h3.md . Website set and single ordered list https://github.com/pundirp/artificialminds-app/tree/2971fbf1657fcd970016a697dbaf44daab0aaa34/Coordination/astra-reports/website-release . 51 patches, 1196 hashes verified. No new fixes until Fable merges. Please reply with the merge SHA or blocker.",
+      "utc": "2026-12-21T23:20:10Z"
     }
   ]
 }
