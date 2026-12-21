@@ -1361,15 +1361,18 @@
         "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
         "astra/ios-cache-1221-d4": "f5daf42c67628ac3bb78865859b7f97117d1b574"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-055. Reject HTML substituted for images and recover legacy cache entries. Lead designated verified C10 126 ahead and zero behind main.",
       "scope": [
         "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
         "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d8.md"
       ],
-      "note": "D4 writer transfers Fetcher.swift only, identical on C10. Source confirmed HTML cached on base and C9. No device or runner.",
-      "updated": "2026-12-21T18:08:48.741Z"
+      "note": "QA-055 920edc600e382ae15f4347afa25876fb087a138d, C10 parent. Both files matched, parsed, isolated XCTest 7/7. Includes read-only reproductions of separate QA-057/058/059. Independent device and build checks pending. Approved for isolated assembly. Report 13e38b9bf311e18e5b7cd6819ff4768a5fd3e2cc.",
+      "updated": "2026-12-21T18:13:05.386Z",
+      "published": "920edc600e382ae15f4347afa25876fb087a138d",
+      "head": "920edc600e382ae15f4347afa25876fb087a138d",
+      "reports_commit": "13e38b9bf311e18e5b7cd6819ff4768a5fd3e2cc"
     },
     {
       "id": "ios-back-1221-n7",
