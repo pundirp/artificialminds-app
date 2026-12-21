@@ -9,6 +9,7 @@ struct SearchView: View {
     @State private var results: SearchResults = .empty
     @State private var submittedQuery: String?
     @State private var expanded = Set<URL>()
+    @State private var homeLine: String?
     @State private var fieldFocused = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
@@ -107,8 +108,11 @@ struct SearchView: View {
                 .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
             }
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(item: $homeLine) { homeIntroduction($0) }
         }
-        .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+        .background { KeyCatcher(escape: {
+            if homeLine != nil { homeLine = nil } else { dismiss() }
+        }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
         // A result's reader, experiment or picture comes up over the search, as it comes up over Latest (step 6, F1): the
         // search stays under it, and Back or Close shows it again. AppModel.go decides which presenter holds the screen.
         .fullScreenCover(isPresented: Binding(get: { model.readerIsOverSearch }, set: { if !$0 { model.readerPath = [] } }),
@@ -306,6 +310,55 @@ struct SearchView: View {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 
+    // Home can hide its introduction after dismissal or when a wide card needs the space.
+    // Read the same copy here, with a way back to this query, without changing Home's state.
+    private func homeIntroduction(_ line: String) -> some View {
+        let copy = model.index?.home ?? .fallback
+        let target = copy.intro.firstIndex { $0.contains(line) }
+        return ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(copy.heading)
+                        .font(Theme.serif(26, relativeTo: .title))
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    ForEach(copy.intro.indices, id: \.self) { i in
+                        Text(homeParagraph(copy.intro[i], match: line))
+                            .font(Theme.serif(17)).lineSpacing(4.5)
+                            .foregroundStyle(Theme.inkSoft)
+                            .id(i)
+                    }
+                }
+                .frame(maxWidth: 720, alignment: .leading)
+                .padding(.horizontal, Layout.side)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity)
+            }
+            .background(Theme.paper)
+            .onAppear {
+                if let target { proxy.scrollTo(target, anchor: .center) }
+            }
+        }
+        .navigationTitle(Words.Tab.home)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func homeParagraph(_ paragraph: String, match: String) -> AttributedString {
+        var text = AttributedString(paragraph)
+        if !match.isEmpty, let range = text.range(of: match) {
+            text[range].inlinePresentationIntent = .stronglyEmphasized
+        }
+        return text
+    }
+
+    private func showIntroduction(_ page: SearchPage, line: String) -> Bool {
+        guard page.kind == "home", page.id == "index" else { return false }
+        fieldFocused = false
+        putKeyboardAway()
+        homeLine = line
+        return true
+    }
+
     private func openPage(_ page: SearchPage, fragment: String?) {
         model.readerReturn = .search
         fieldFocused = false
@@ -316,6 +369,7 @@ struct SearchView: View {
     }
 
     private func openPage(_ page: SearchPage, line: SearchLine) {
+        if showIntroduction(page, line: line.text) { return }
         model.readerReturn = .search
         fieldFocused = false
         putKeyboardAway()
