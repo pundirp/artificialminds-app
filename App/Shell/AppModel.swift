@@ -77,6 +77,8 @@ final class AppModel {
     var curtain = false
     var showSettings = false
     var searchQuery = ""
+    /// One-shot target for an excerpt in the Gallery introduction. GalleryView consumes it after navigation.
+    var gallerySearchLine: String?
     /// The Home card open when the reader left, so Back returns to it.
     var openHomeCard: String?
     /// The Home band at the top of the screen, kept across a turn of the phone, which swaps Home's layout (tester A04).
@@ -540,17 +542,25 @@ final class AppModel {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    // LinkRouter treats the site's error page as Home. Omit it from both the bundled
+    // and refreshed app searches without changing the shared index on disk.
+    private static func appSearch(from index: SearchIndex) -> SearchEngine {
+        var searchable = index
+        searchable.pages.removeAll { SiteURL.relativePath($0.url) == "404.html" }
+        return SearchEngine(index: searchable)
+    }
+
     private func loadSearch() {
         // A kept file that no longer reads falls back to the bundled one (review R-09).
         let kept = (try? Data(contentsOf: AppPaths.index.appendingPathComponent("search-index.json"))).flatMap { try? SearchIndex.decode($0) }
-        if let s = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) { search = SearchEngine(index: s) }
+        if let s = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) { search = Self.appSearch(from: s) }
     }
 
     private func refreshSearchIndex() async {
         guard let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json"))),
               r.status == 200, let s = try? SearchIndex.decode(r.body) else { return }
         try? r.body.write(to: AppPaths.index.appendingPathComponent("search-index.json"), options: .atomic)
-        search = SearchEngine(index: s)
+        search = Self.appSearch(from: s)
     }
 
     /// Fetches what the app keeps by itself, in the background, unless in Low Data Mode. With `restart` false (a return
@@ -661,13 +671,18 @@ final class AppModel {
 
     // MARK: Going places
 
-    func open(_ url: URL) {
+    func open(_ url: URL) { openResult(url, galleryLine: nil) }
+
+    func openResult(_ url: URL, galleryLine: String?) {
         guard let router, launch == .ready else { trace("address waits for the tabs"); pendingURL = url; return }
         trace("address opens now")
-        go(router.route(url))
+        navigate(router.route(url), galleryLine: galleryLine)
     }
 
-    func go(_ route: Route) {
+    func go(_ route: Route) { navigate(route, galleryLine: nil) }
+
+    private func navigate(_ route: Route, galleryLine: String?) {
+        gallerySearchLine = nil
         // Where Back returns from the reader (search, Settings) holds only for a route that opens the reader; any
         // other route forgets it, so a later essay's Back does not open Search out of nowhere (review R-05).
         switch route {
@@ -690,7 +705,7 @@ final class AppModel {
                 if coverIsOverSearch {
                     let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
                     closeCovers()
-                    later(after: going) { self.go(route) }
+                    later(after: going) { self.navigate(route, galleryLine: galleryLine) }
                     return
                 }
                 // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
@@ -702,7 +717,7 @@ final class AppModel {
                 let going: Presenter = showSearch ? .search : .settings
                 showSearch = false; showSettings = false
                 later(after: going) {
-                    self.go(route)
+                    self.navigate(route, galleryLine: galleryLine)
                     Task { @MainActor in try? await Task.sleep(for: .milliseconds(700)); self.curtain = false }
                 }
                 return
@@ -712,7 +727,10 @@ final class AppModel {
         switch route {
         case .home: closeCovers(); tab = .home
         case .latest: closeCovers(); tab = .latest
-        case .gallery: closeCovers(); tab = .gallery
+        case .gallery:
+            closeCovers()
+            tab = .gallery
+            gallerySearchLine = galleryLine
         case .experiments: closeCovers(); tab = .experiments
         case .search(let q):
             searchQuery = q ?? ""
@@ -824,8 +842,13 @@ final class AppModel {
         if readerExperiment != nil || readerPicture != nil {
             let under = readerPath.last?.pieceID
             let going: Presenter = readerExperiment != nil ? .readerExperiment : .readerPicture
+            // Both return links in the fifth experiment name its subsection. Only the link
+            // from the page over this essay should dismiss without pushing another copy.
+            let returningFromLight = t.atTop && readerExperiment?.pieceID == "where-the-light-begins"
+                && t.fragment == "s4-5"
             readerExperiment = nil; readerPicture = nil
-            if t.pieceID != nil, t.pieceID == under, t.fragment == nil || t.fragment?.hasPrefix("experiments") == true { return }
+            if t.pieceID != nil, t.pieceID == under,
+               t.fragment == nil || t.fragment?.hasPrefix("experiments") == true || returningFromLight { return }
             later(after: going) { self.readerPath.append(t) }
         } else if presentedExperiment != nil || presentedPicture != nil {
             let going: Presenter = presentedExperiment != nil ? .experiment : .picture
