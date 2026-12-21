@@ -956,6 +956,27 @@
       "head": "217491805848d49985c7ee95b86d460be9b12683",
       "published": "217491805848d49985c7ee95b86d460be9b12683",
       "reports_commit": "0a83a365cc618c4e9a659ae9716d931eeba632a0"
+    },
+    {
+      "id": "ios-expreturn-1221-k7",
+      "owner": "Astra / experiment return K7",
+      "branch": "astra/ios-expreturn-1221-k7",
+      "base": "astra/ios-combined-1221-c6",
+      "start": "217491805848d49985c7ee95b86d460be9b12683",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c1": "14145a915cd1314eaa8ca242bcd8879dc173bcc4"
+      },
+      "state": "active",
+      "scope": [
+        "app/UITests/ExperimentReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-expreturn-1221-k7.md"
+      ],
+      "why": "QA-020. Check the experiment dismissal distinctly from the iPad Contents Close control after job 156899147563 failed at line 42.",
+      "note": "Lead assigned C6 2174918, 103 ahead zero behind main. C1 and C6 test identical. Test only, no UI, product or runner edits.",
+      "updated": "2026-12-21T17:03:17.801Z"
     }
   ]
 }
