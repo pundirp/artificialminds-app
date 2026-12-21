@@ -664,6 +664,10 @@ final class AppModel {
                         let got = try await fetcher.file(w.url, expected: w.hash)
                         if case .full? = got.notKept { throw StoreError.full }
                     } catch StoreError.full {
+                        // An unrelated download can hit a full disk while Remove is trying to
+                        // free space. Finish the planned cleanup against the current choices.
+                        guard !Task.isCancelled else { await self.keepEnded(generation); return }
+                        await KeepPass.finish(p, index: index, alwaysExtra: alwaysExtra, fetcher: fetcher, store: store)
                         // The device is full: say so, and leave no row "Keeping" for ever (review S-04).
                         await MainActor.run {
                             guard self.keepGeneration == generation else { return }
