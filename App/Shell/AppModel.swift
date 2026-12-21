@@ -540,17 +540,25 @@ final class AppModel {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    // LinkRouter treats the site's error page as Home. Omit it from both the bundled
+    // and refreshed app searches without changing the shared index on disk.
+    private static func appSearch(from index: SearchIndex) -> SearchEngine {
+        var searchable = index
+        searchable.pages.removeAll { SiteURL.relativePath($0.url) == "404.html" }
+        return SearchEngine(index: searchable)
+    }
+
     private func loadSearch() {
         // A kept file that no longer reads falls back to the bundled one (review R-09).
         let kept = (try? Data(contentsOf: AppPaths.index.appendingPathComponent("search-index.json"))).flatMap { try? SearchIndex.decode($0) }
-        if let s = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) { search = SearchEngine(index: s) }
+        if let s = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) { search = Self.appSearch(from: s) }
     }
 
     private func refreshSearchIndex() async {
         guard let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json"))),
               r.status == 200, let s = try? SearchIndex.decode(r.body) else { return }
         try? r.body.write(to: AppPaths.index.appendingPathComponent("search-index.json"), options: .atomic)
-        search = SearchEngine(index: s)
+        search = Self.appSearch(from: s)
     }
 
     /// Fetches what the app keeps by itself, in the background, unless in Low Data Mode. With `restart` false (a return

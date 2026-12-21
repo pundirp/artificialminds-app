@@ -1,9 +1,7 @@
 import XCTest
 
 final class SearchSubmissionTests: XCTestCase {
-    /// QA-012. The prefix search for "art" includes "artificial". Pressing Search should give
-    /// the same results whether it happens before or after the 400 ms typing pause.
-    func testQuickReturnKeepsSubmittedResults() {
+    private func openSearch() -> (XCUIApplication, XCUIElement) {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "-uiTestingOffline", "-uiTestingFreshFolder", "-introDismissed", "YES"]
@@ -13,6 +11,28 @@ final class SearchSubmissionTests: XCTestCase {
         search.tap()
         let field = app.textFields["search-field"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 8))
+        return (app, field)
+    }
+
+    /// QA-014. The site-only error page used to present an excerpt that linked to Home.
+    func testErrorPageIsNotAnAppSearchResult() {
+        let (app, field) = openSearch()
+        field.tap()
+        field.typeText("404\n")
+        let empty = app.staticTexts["Nothing on Artificial Minds has this word."].firstMatch
+        let noMatches = empty.waitForExistence(timeout: 5)
+        let image = XCTAttachment(screenshot: app.screenshot())
+        image.name = "QA-014-error-page"
+        image.lifetime = .keepAlways
+        add(image)
+        XCTAssertTrue(noMatches)
+        XCTAssertFalse(app.buttons["search-row"].firstMatch.exists)
+    }
+
+    /// QA-012. The prefix search for "art" includes "artificial". Pressing Search should give
+    /// the same results whether it happens before or after the 400 ms typing pause.
+    func testQuickReturnKeepsSubmittedResults() {
+        let (app, field) = openSearch()
         let count = app.staticTexts.matching(NSPredicate(format: "label MATCHES[c] %@", "^[0-9,]+ results?$")).firstMatch
         func settledCount(_ name: String) -> String {
             // Wait beyond the delayed update. Checking only the first frame misses the regression.
