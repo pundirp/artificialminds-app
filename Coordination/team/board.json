@@ -104,8 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T15:21:53.974Z",
-      "note": "Accepted Blind B handoff. Exclusive simulator and gate for all six layouts. Workflow only on astra/ios-lead-1221, pin bdb1572 and collect selected app screenshots. Independent retests to follow."
+      "updated": "2026-12-21T15:49:40.746Z",
+      "note": "SE, mini and folded Duo baseline evidence on astra/shots. Pro layouts and inner queued. C1 14145a9 focused checks in progress. Retain exclusive gate and simulator. Register through QA-027 includes unconfirmed probes.",
+      "published": "e405dbfdbca4acf03d9e414b0c4c6fab195e98f1"
     },
     {
       "id": "ios-keys-1221-k1",
