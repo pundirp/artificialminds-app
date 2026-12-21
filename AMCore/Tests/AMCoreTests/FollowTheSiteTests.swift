@@ -127,11 +127,11 @@ final class FollowTheSiteTests: XCTestCase {
         let start = try XCTUnwrap(startIndex)
         // The gallery's small pictures come with the app in Starter/files and are put in the store at first launch.
         let small = try XCTUnwrap(start.pictures.first?.smallFile)
-        let shippedSmall = Data("the gallery picture as shipped".utf8)
+        let shippedSmall = ImageFixtures.otherWebP
         await fetcher.seed([(small, shippedSmall)])
-        let newPicture = Data("a new picture under the old name".utf8)
+        let newPicture = ImageFixtures.webP
         let newFonts = Data("@font-face { font-family: x; }".utf8)
-        let newSmall = Data("a new gallery picture under the old name".utf8)
+        let newSmall = ImageFixtures.wideWebP
         await net.on(P.picture10.absoluteString, P.ok(newPicture))
         await net.on(P.fonts.absoluteString, P.ok(newFonts))
         await net.on(small.absoluteString, P.ok(newSmall))
