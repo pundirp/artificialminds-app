@@ -33,7 +33,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-019 | M | Experiment ignores live text sizing | Interactions | 12c2541 | SE C2 enlarged and retained answer |
 | QA-020 | M | Experiment return duplicates essay | Keyboard | c1120b5 | Mini C2 fifth card and one Back passed |
 | QA-021 | H | Last scroll lost on rotation | Reader | bfc5d56 | Timing replay. Native comparison pending |
-| QA-022 | L | Reading clock runs in background | Interactions | 127c0ff | Site patch. 800 simulated cycles passed |
+| QA-022 | L | Reading clock runs in background | Interactions | 127c0ff | SE preview passed twice. Stock pending |
 | QA-023 | M | Slow scroll not saved | Reader | 38aee61 | Three simulated glides passed |
 | QA-024 | M | Rewrite clipped | Interactions | fc521f5 | Site patch. Independent fixture passed |
 | QA-025 | L | Faint detector status | Interactions | 11b05b5 | Site patch. Native check pending |
@@ -49,7 +49,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
 | QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | Site patch. 224 isolated cases passed |
 | QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. Pro Max pending |
-| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 device retest pending |
+| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 About passed, Privacy partly clipped on SE preview |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE C6 dropped retired hits, added result opened |
 | QA-041 | M | Attention labels too small | Interactions | bfcab92 | SE local preview improved. Rotation QA-001 still open |
@@ -77,7 +77,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
 | QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | Duo inner C2 repeated. Cold tall control passed |
-| QA-066 | M | State legend cuts off personhood | Interactions | Pending | C2 wide confirmed. Large text control below |
+| QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
 
 ## Unfolded Duo comparison · C2 0a6cf6b · 50841373959
 
@@ -108,6 +108,14 @@ This local comparison uses offline flags. No changes to the website or frozen ca
 Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878241747.jpg) · [seP10 8](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878247356.jpg) · [seP10 9](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878249708.jpg) · [seP10 10](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878262313.jpg) · [seP10 11](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878266587.jpg) · [seP10 12](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878270897.jpg) · [seP10 13](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878278754.jpg) · [seP10 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878279988.jpg)
 
 Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
+
+## SE offline preview · 293c1a2 with six temporary patches from ea1da76 · 50872577575
+
+Portrait, 100% and Large unless indicated. Direct observations in job 157023038956. No exported screenshots. This local comparison leaves candidate and website unchanged.
+
+- QA-022. Open The Stitched Movie via Search, scroll to the timer. 0:15 before c11 at 14:23:15 → 0:17 after c12 at 14:23:25. Counter advanced to 0:21 then c13 at 14:23:31 → 0:23 on c14 at 14:23:49. Both interruptions excluded background time within transition overhead.
+- QA-053. Search blinked roughly → two results without placeholder zeros. First landed on They jump about, Close returned to search, second landed on Blinks. QA-054 catch the finder returned chapter fallback (103), your report 69 results starting in A Likely Story. Did not exhaust every fallback row.
+- QA-038. Menu → Settings → 135% → down to About → Back. Row held y453 to y454. Returned to 100%, set maximum system type, scroll to bottom, open Privacy → Back twice. Expected full row in view y446–577. Both returns left lower edge of policy clipped at y621, row begins y507. Improved from C6 but incomplete. Devices investigating.
 
 ## Unfolded Duo search and restore · C2 · 50841373959
 
