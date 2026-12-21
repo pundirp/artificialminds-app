@@ -20,10 +20,28 @@ extension SearchEngine {
         // the query so all highlighted ranges still refer to the original article text.
         let query = input.precomposedStringWithCanonicalMapping
         var result = search(query, pass: pass)
+        // Updated catalogs can also contain decomposed text. Retry a miss in
+        // that form, keeping the original line offsets and URL text directives.
+        // A combining mark can split a token, so require actual decomposed
+        // source text before accepting any fallback result.
+        if result.total == 0 {
+            let alternate = query.decomposedStringWithCanonicalMapping
+            if !alternate.utf8.elementsEqual(query.utf8) {
+                let retry = search(alternate, pass: pass)
+                func decomposed(_ text: String) -> Bool {
+                    !text.utf8.elementsEqual(text.precomposedStringWithCanonicalMapping.utf8)
+                }
+                if retry.groups.contains(where: { group in
+                    decomposed(group.page.title) || group.hits.contains { decomposed($0.line.text) }
+                }) {
+                    result = retry
+                }
+            }
+        }
         let folded = SearchText.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         guard folded.count > 2, folded.first == 34, folded.last == 34 else { return result }
         let title = folded.dropFirst().dropLast()
-        guard let page = pages.first(where: { title.elementsEqual(SearchText.fold($0.title)) }) else {
+        guard let page = pages.first(where: { title.elementsEqual(SearchText.fold($0.title.precomposedStringWithCanonicalMapping)) }) else {
             return result
         }
 

@@ -65,4 +65,26 @@ final class ReaderSearchTests: XCTestCase {
         XCTAssertEqual(hit.line.text, "Jürgen visits cafés.")
         XCTAssertEqual(hit.spans.first, MatchSpan(start: 0, end: 6))
     }
+
+    func testUpdatedCatalogWithDecomposedTextKeepsOriginalLinks() throws {
+        let json = #"""
+        {"v":2,"stems":{},"pieces":[
+          {"id":"test","t":"A se\u0301ance","u":"test.html","s":[["Ju\u0308rgen visits Sa\u0303o Paulo.",-1,2,-1]]}
+        ]}
+        """#
+        let engine = SearchEngine(index: try SearchIndex.decode(Data(json.utf8)))
+        for pass in [SearchPass.typing, .paused, .entered] {
+            for word in ["Jürgen", "São"] {
+                let raw = word.decomposedStringWithCanonicalMapping
+                let baseline = engine.search(raw, pass: pass)
+                XCTAssertEqual(baseline.total, 1)
+                XCTAssertEqual(engine.searchForReader(word, pass: pass), baseline)
+                XCTAssertEqual(engine.searchForReader(raw, pass: pass), baseline)
+                XCTAssertEqual(baseline.groups.first?.hits.first?.line.fragment, ":~:text=Ju%CC%88rgen%20visits")
+            }
+            let title = engine.searchForReader("\"A séance\"", pass: pass)
+            XCTAssertEqual(title.groups.first?.page.id, "test")
+            XCTAssertEqual(title.groups.first?.titleSpans.first?.end, 9)
+        }
+    }
 }
