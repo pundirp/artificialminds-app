@@ -918,12 +918,10 @@
       "state": "review",
       "why": "QA-044 keep the tapped Latest title in view on return after text size reflow. C5 designated by lead has 97 commits ahead of main and none missing.",
       "scope": [
-        "app/App/Latest/LatestView.swift",
-        "app/UITests/LatestReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-latest-1221-d5.md"
       ],
-      "note": "QA-044 119a6c763b61a7404a7b0b4f3bacc772992f9e9d, C5 parent. Both files matched, parsed, route checks 256/256, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report 1038a2050e557edc38683390ba397767f93dcb7e.",
-      "updated": "2026-12-21T16:58:36.664Z",
+      "note": "QA-044 119a6c763b61a7404a7b0b4f3bacc772992f9e9d, C5 parent. Both files matched, parsed, route checks 256/256, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report 1038a2050e557edc38683390ba397767f93dcb7e. Transferred app/App/Latest/LatestView.swift to ios-latest-1221-d6 on verified C7 for QA-044. Transferred app/UITests/LatestReturnTests.swift to ios-latest-1221-d6 on verified C7 for QA-044.",
+      "updated": "2026-12-21T17:17:16.957Z",
       "published": "119a6c763b61a7404a7b0b4f3bacc772992f9e9d",
       "head": "119a6c763b61a7404a7b0b4f3bacc772992f9e9d",
       "reports_commit": "1038a2050e557edc38683390ba397767f93dcb7e"
@@ -1052,6 +1050,29 @@
       "why": "QA-046 explicit Contents selection while the clipping is open. Contract/reader.js handoff from R8. 104 commits over main, 0 behind.",
       "updated": "2026-12-21T17:13:19.318Z",
       "note": "QA-046 claim reader.js transferred from R8 to coordinate clipping dismissal and sidebar selection. No page edits."
+    },
+    {
+      "id": "ios-latest-1221-d6",
+      "owner": "Astra / Latest D6",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-latest-1221-d6",
+      "base": "astra/ios-combined-1221-c7",
+      "start": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c7": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
+        "astra/ios-latest-1221-d5": "119a6c763b61a7404a7b0b4f3bacc772992f9e9d"
+      },
+      "state": "active",
+      "why": "QA-044. Keep return target for a late layout delivered after Back. C7 designated by lead has 107 commits ahead of main and none missing.",
+      "scope": [
+        "app/App/Latest/LatestView.swift",
+        "app/UITests/LatestReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-latest-1221-d6.md"
+      ],
+      "note": "D5 writer transfers LatestView and LatestReturnTests after verifying both identical on C7. MainActor replay missed 45/45 delayed changes. No runner or UI.",
+      "updated": "2026-12-21T17:17:16.957Z"
     }
   ]
 }
