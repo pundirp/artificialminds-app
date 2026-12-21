@@ -444,6 +444,7 @@ struct HomeBands: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Color.clear.frame(height: 0).id(BackToTop.anchor)
+                    TabOfflineNotice()
                     if !introDismissed {
                         HStack(alignment: .top) {
                             HomeIntro(copy: model.index?.home ?? .fallback)
@@ -563,6 +564,7 @@ struct HomeSplit: View {
         HStack(alignment: .top, spacing: 28) {
             ScrollViewReader { proxy in
             ScrollView {
+                TabOfflineNotice()
                 VStack(spacing: 0) {
                     ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
                         if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
@@ -642,7 +644,10 @@ struct HomeColumns: View {
                     let isOpen = open == card.id
                     VStack(alignment: .leading, spacing: 8) {
                         if isOpen {
-                            ScrollView { OpenCardPanel(card: card, titleSize: 28) }
+                            ScrollView {
+                                TabOfflineNotice()
+                                OpenCardPanel(card: card, titleSize: 28)
+                            }
                         } else if let pic = card.picture {
                             StoredImage(url: pic.url).frame(maxHeight: .infinity).accessibilityHidden(true)
                         }

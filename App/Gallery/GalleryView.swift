@@ -74,6 +74,7 @@ struct GalleryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Color.clear.frame(height: 0).id(BackToTop.anchor)
+                    TabOfflineNotice(listInset: CGFloat(Layout.side))
                     Text(Words.galleryName).font(Theme.serif(28, relativeTo: .title)).padding(.top, 16).accessibilityAddTraits(.isHeader)
                     if let gallery = model.index?.pieces.first(where: { $0.kind == .gallery && $0.status.isShown }),
                        Introduction.bundled != nil || gallery.description != nil || gallery.card?.line != nil {

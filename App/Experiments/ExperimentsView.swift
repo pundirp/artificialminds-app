@@ -20,6 +20,7 @@ struct ExperimentsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         Color.clear.frame(height: 0).id(BackToTop.anchor)
+                        TabOfflineNotice(listInset: CGFloat(Layout.side))
                         ForEach(Array(groups.enumerated()), id: \.offset) { _, grp in
                             if let essay = grp.essay {
                                 SmallCapsLabel(text: Words.fromTheEssay).padding(.top, 18).padding(.bottom, 8)
