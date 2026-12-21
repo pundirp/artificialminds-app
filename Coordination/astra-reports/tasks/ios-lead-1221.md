@@ -67,12 +67,12 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-053 | M | Experiment search drops the target passage | Interactions | d512202, f4a6d87 | Movie and all ten column labels passed isolated I10 retest |
 | QA-054 | M | Mirror Search offers hidden prompts and report | Interactions | f4a6d87 | SE C6 confirmed twice. I10 independent logic passed |
 | QA-055 | H | HTML mistaken for offline artwork | Devices | ded6efd | Confirmed on baseline SE without thumbnail. C13 SE bad and valid files distinguished. Recovery and Remove passed |
-| QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | SE baseline and folded C2 confirmed. N7 isolated 192/192 |
+| QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | SE C19 preview passed About and Mirror detour |
 | QA-057 | M | Low Data change during a download | Devices | a9b635b, 0bcde41 | C13 failed. Independent D14 simulated transitions passed |
 | QA-058 | H | Remove can fail on full disk | Devices | dfb6527 | Baseline failed on full disk. D10 isolated replay passed |
 | QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
-| QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE baseline and folded C2 maximum confirmed |
-| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | SE baseline, folded C2 and C10 Pro Max landscape |
+| QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE C19 preview passed at maximum |
+| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | C19 SE opening passed. Rotating open sheet failed both ways |
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE preview passed normal then mixed order. Folded pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
@@ -80,10 +80,16 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
 | QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C19 SE shows warning, 98 of 99 and retry. Count labels need review |
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15 failed. C19 Close passed both landscape directions and Search return |
-| QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
+| QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 confirmed. C19 local proposal reflows all three books |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
 | QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone at Large and maximum |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C15 mini portrait and landscape, three books |
+
+## SE C19 temporary preview · [50885104337](https://github.com/pundirp/artificialminds-app/actions/runs/50885104337/job/157066548669) · offline portrait unless noted
+
+- QA-069. 47e4916 on 57fcc12. Latest → Same Camera → Appendix A → down one screen. Webster’s prose now spans the text column at 135%, with 1,900 and 100 alongside their proper labels. Next screen shows 770 and 40, then Grose with 2,349 and 123. Maximum system text kept the latter pair visible. Temporary rendering pass.
+- QA-061 partial. Maximum system type opened Contents with selected Appendix A and then E visible. Law → A → maximum → Contents also passed opening. While open, rotate right. Only What comes next, Conclusion and APPENDIX show. Selected A is below the viewport. Close and reopen landscape. Full red selection present. Turn portrait then left without scrolling. A goes out of view again. Returned to Reader for revision.
+- QA-060. Back → reselect Latest → Keep for offline at maximum. Settings lands on offline heading and controls. QA-056. Large, 135% → About → menu → Full site map → The Mirror Search → Close shows About → Back shows Settings with About at y453. Reopen About → Back, same position. No new captures exported.
 
 ## SE C19 continued · 50884554152 · 157064631415
 
