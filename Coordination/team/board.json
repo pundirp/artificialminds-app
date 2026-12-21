@@ -253,6 +253,26 @@
       "why": "QA-018. Open the indexed Still Point introduction passage from Search. Requires K2 for AppModel.gallerySearchLine. Independent N2 return position fixes are to be retained at integration.",
       "updated": "2026-12-21T15:35:46.272Z",
       "note": "Lead-approved N2 GalleryView handoff to N3. Implement QA-018 against the K2 one-shot search result. Recheck K2 before publication. No simulator or runner."
+    },
+    {
+      "id": "ios-combined-1221-c1",
+      "branch": "astra/ios-combined-1221-c1",
+      "owner": "Astra / Test assembly C1",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c1.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Use frozen bdb1572, 43 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+      },
+      "updated": "2026-12-21T15:36:02.576Z",
+      "note": "Reserve integration for a disposable QA head only. Parents require named handoff. No shared branch edits, simulator or workflow."
     }
   ]
 }
