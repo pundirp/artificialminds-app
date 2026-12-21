@@ -833,6 +833,30 @@
       "head": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
       "published": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
       "reports_commit": "11388558415cc1c8bdabee24299e0ee1a898170c"
+    },
+    {
+      "id": "ios-resume-1221-r7",
+      "owner": "Astra / resume-r7",
+      "branch": "astra/ios-resume-1221-r7",
+      "base": "astra/ios-combined-1221-c5",
+      "start": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
+      "state": "active",
+      "scope": [
+        "app/Contract/reader.js",
+        "app/tools/test-reader-place.js",
+        "app/Coordination/astra-reports/tasks/ios-resume-1221-r7.md"
+      ],
+      "why": "QA-011 Law chapter underlining from the full site map. Use C5 verified 97 commits over main, zero behind, R6 ancestor.",
+      "note": "Reader bridge and focused tests only. No simulator or runner.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/ios-combined-1221-c5": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
+        "astra/ios-interact-1221-i1": "12c2541fca75c03940e58a4e8c6ee71fa8ed59ce",
+        "astra/ios-place-1221-r2": "38aee616c60dcc11aa3e2e4c90f5124315d8381f",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+      },
+      "updated": "2026-12-21T16:47:05.056Z"
     }
   ]
 }
