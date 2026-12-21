@@ -1635,11 +1635,10 @@
       "state": "review",
       "why": "QA-057. Replan background prefetch on a Low Data Mode transition.",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d12.md"
       ],
-      "note": "QA-057 D10 follow-up 2/2 isolated transition probes and 3/3 storage controls on a9b635bc4e57dfdd312cbd156e771f3590715ddb. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report 62a7f9fed53bad9fb12aaac2b1125a5b32ef16e0.",
-      "updated": "2026-12-21T18:25:17.920Z",
+      "note": "QA-057 D10 follow-up 2/2 isolated transition probes and 3/3 storage controls on a9b635bc4e57dfdd312cbd156e771f3590715ddb. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report 62a7f9fed53bad9fb12aaac2b1125a5b32ef16e0. Transferred app/App/Shell/AppModel.swift to ios-cache-1221-d14 on verified C13 for QA-057.",
+      "updated": "2026-12-21T18:46:52.442Z",
       "published": "a9b635bc4e57dfdd312cbd156e771f3590715ddb",
       "head": "a9b635bc4e57dfdd312cbd156e771f3590715ddb",
       "reports_commit": "62a7f9fed53bad9fb12aaac2b1125a5b32ef16e0"
@@ -1710,13 +1709,12 @@
       "state": "review",
       "why": "QA-055. Reject truncated JPEGs, including legacy D11 verified aliases.",
       "scope": [
-        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
         "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
         "app/AMCore/Sources/AMCore/Store/Ledger.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d13.md"
       ],
-      "note": "QA-055 frozen for C13, 9/9 isolated tests and zero of 18 partial JPEGs accepted on ded6efd25aa6a30d0cf20dd4483191ae711df446. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report dba40990b9b4c022b6ef381b493dc4a71f2d9f47.",
-      "updated": "2026-12-21T18:46:01.001Z",
+      "note": "QA-055 frozen for C13, 9/9 isolated tests and zero of 18 partial JPEGs accepted on ded6efd25aa6a30d0cf20dd4483191ae711df446. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report dba40990b9b4c022b6ef381b493dc4a71f2d9f47. Transferred app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d14 on verified C13 for QA-057.",
+      "updated": "2026-12-21T18:46:52.441Z",
       "published": "ded6efd25aa6a30d0cf20dd4483191ae711df446",
       "head": "ded6efd25aa6a30d0cf20dd4483191ae711df446",
       "reports_commit": "dba40990b9b4c022b6ef381b493dc4a71f2d9f47"
@@ -1775,6 +1773,32 @@
       "updated": "2026-12-21T18:45:45.311Z",
       "published": "638cff53cc2ae1574a220b23fdd6dc2963905fc3",
       "reports_commit": "a9ce1c91ba4fa41506538851fca92db312b46f53"
+    },
+    {
+      "id": "ios-cache-1221-d14",
+      "owner": "Astra / Cache D14",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d14",
+      "base": "astra/ios-combined-1221-c13",
+      "start": "3f72a26dc01025ec259af4c99345408130ca544e",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-cache-1221-d11": "9eb2873f90832374a0f456121c70064ecd88b0d7",
+        "astra/ios-cache-1221-d12": "a9b635bc4e57dfdd312cbd156e771f3590715ddb",
+        "astra/ios-cache-1221-d13": "ded6efd25aa6a30d0cf20dd4483191ae711df446",
+        "astra/ios-combined-1221-c13": "3f72a26dc01025ec259af4c99345408130ca544e"
+      },
+      "state": "active",
+      "why": "QA-057. Stop detached stale-copy refresh when Low Data Mode is enabled.",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
+        "app/App/Shell/AppModel.swift",
+        "app/AMCore/Tests/AMCoreTests/RevalidationTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d14.md"
+      ],
+      "note": "D12 and D13 verified identical to C13. Preserve foreground reads. C13 146 ahead 0 behind. No UI, runner or workflow.",
+      "updated": "2026-12-21T18:46:52.442Z"
     }
   ]
 }
