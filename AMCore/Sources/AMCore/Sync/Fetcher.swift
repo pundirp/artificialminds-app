@@ -83,7 +83,49 @@ public actor Fetcher {
         return hash == nil || b.hash == hash
     }
 
-    public func currentLedger() -> Ledger { ledger }
+    public func currentLedger() -> Ledger {
+        checkLegacyImages()
+        return ledger
+    }
+
+    /// Previous versions accepted a portal's HTML as a successful gallery download. Check the
+    /// saved image mappings once per fetcher, before reporting availability or planning a Keep.
+    /// Drop only the bad address. The same hash may legitimately serve an HTML page.
+    private var checkedImages = false
+    private func checkLegacyImages() {
+        guard !checkedImages else { return }
+        checkedImages = true
+        let invalid = ledger.files.compactMap { key, hash -> String? in
+            guard let url = URL(string: key), Self.isImage(url), FileStore.isHash(hash),
+                  let handle = try? FileHandle(forReadingFrom: store.path(for: hash)) else { return nil }
+            defer { try? handle.close() }
+            guard let prefix = try? handle.read(upToCount: 2048) else { return nil }
+            return Self.looksLikeHTML(prefix) ? key : nil
+        }
+        if !invalid.isEmpty {
+            updateLedger { ledger in
+                for key in invalid { ledger.files.removeValue(forKey: key) }
+            }
+        }
+    }
+
+    private static func isImage(_ url: URL) -> Bool {
+        MIME.type(for: url).hasPrefix("image/") ||
+            ["ico", "bmp", "tif", "tiff", "heic", "heif", "jxl", "apng"].contains(url.pathExtension.lowercased())
+    }
+
+    /// Detect an HTML document, without requiring a particular image encoding or an image MIME.
+    private static func looksLikeHTML(_ data: Data) -> Bool {
+        // Ordinary binary images need no text decoding.
+        if let first = data.first, first > 32 && first != 0x3c && first != 0xef { return false }
+        let space = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "\u{FEFF}"))
+        var start = String(decoding: data.prefix(2048), as: UTF8.self).trimmingCharacters(in: space).lowercased()
+        while start.hasPrefix("<!--"), let end = start.range(of: "-->") {
+            start = String(start[end.upperBound...]).trimmingCharacters(in: space)
+        }
+        return ["<!doctype html", "<html", "<head", "<body", "<title", "<meta", "<form", "<script"]
+            .contains { start.hasPrefix($0) }
+    }
 
     public func updateLedger(_ change: @Sendable (inout Ledger) -> Void) {
         let before = ledger
@@ -103,7 +145,8 @@ public actor Fetcher {
 
     /// The ledger to plan keeping from (`OfflinePolicy.plan`), and a mark of this moment to give `drop`.
     public func ledgerForKeeping() -> (ledger: Ledger, mark: KeepMark) {
-        (ledger, KeepMark(step: steps))
+        checkLegacyImages()
+        return (ledger, KeepMark(step: steps))
     }
 
     /// Removes from the store the hashes a keep plan drops, safely against the reader (SAN-1, SAN-5). Skipped are:
@@ -153,9 +196,10 @@ public actor Fetcher {
 
     /// The file at `url` (an https address on the site). `expected` is the hash the index gives.
     public func file(_ url: URL, expected: String?) async throws -> Fetched {
+        checkLegacyImages()
         let key = SiteURL.key(url)
         let mime = MIME.type(for: url)
-        if let h = expected, let d = store.data(h) {
+        if let h = expected, let d = store.data(h), !Self.isImage(url) || !Self.looksLikeHTML(d) {
             touch(h)
             return Fetched(data: d, hash: h, mimeType: mime, provenance: .store)
         }
@@ -200,6 +244,7 @@ public actor Fetcher {
     /// is none. For a stand-in shown at once while a larger file comes (step 4, F21: the viewer opened from the widget
     /// stayed blank while the 1200-pixel picture was fetched, though the gallery's small copy was on the device).
     public func localFile(_ url: URL) -> Fetched? {
+        checkLegacyImages()
         let key = SiteURL.key(url)
         let mime = MIME.type(for: url)
         if let b = bundle[key], let d = try? Data(contentsOf: b.file) {
@@ -300,7 +345,15 @@ public actor Fetcher {
             try Task.checkCancellation()   // no retry after cancellation, including a cache-busting GET
             do {
                 let r = try await client.send(HTTPRequest(url: url))
-                if r.status == 200 { return r.body }
+                if r.status == 200 {
+                    if Self.isImage(url) {
+                        let type = (r.headers["content-type"] ?? "").lowercased()
+                        if type.contains("text/html") || type.contains("application/xhtml+xml") || Self.looksLikeHTML(r.body) {
+                            throw NetError.other("HTML in place of an image")
+                        }
+                    }
+                    return r.body
+                }
                 if r.status == 404 || r.status == 410 { throw NetError.status(r.status) }
                 last = NetError.status(r.status)
             } catch NetError.offline {
