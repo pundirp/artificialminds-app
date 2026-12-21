@@ -6,6 +6,7 @@ import AMCore
 enum BridgeEvent {
     case ready(headings: [(id: String, text: String, level: Int)])
     case place(ReadingPlace)
+    case restoredPosition(headingID: String?, progress: Double)
     case book(Bool)
     case bars(up: Bool)
     case note(SourceNote)
@@ -894,7 +895,7 @@ struct SiteWebView: UIViewRepresentable {
             }
             guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any],
                   body["v"] as? Int == 1, let type = body["type"] as? String else { return }
-            if type != "place" && type != "layout" { parent.model.trace("bridge \(type)") }
+            if type != "place" && type != "restoredPosition" && type != "layout" { parent.model.trace("bridge \(type)") }
             switch type {
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
@@ -948,6 +949,10 @@ struct SiteWebView: UIViewRepresentable {
                     }
                 }
                 #endif
+            case "restoredPosition":
+                guard let progress = body["progress"] as? Double, progress.isFinite else { return }
+                parent.onEvent(.restoredPosition(headingID: body["headingId"] as? String,
+                                                 progress: min(1, max(0, progress))))
             case "place":
                 guard let piece = parent.piece, let key = body["key"] as? String else { return }
                 let place = ReadingPlace(url: SiteURL.key(piece.url), pageHash: piece.hash, key: key,
@@ -1064,12 +1069,12 @@ struct SiteWebView: UIViewRepresentable {
                 }
             }
             // Only a saved place restores its filter. Layout retries must respect newer choices.
-            var initial: [String: Any] = ["type": "goto", "steps": steps]
+            var initial: [String: Any] = ["type": "goto", "steps": steps, "restore": true]
             if let filter = place.canonFilter { initial["canonFilter"] = filter }
             send(initial)
             for ms in RestoreStep.reapplyAfterMilliseconds {
                 DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in
-                    self?.send(["type": "goto", "steps": steps])
+                    self?.send(["type": "goto", "steps": steps, "restore": true, "unlessMoved": true])
                 }
             }
             // After the last time it is put back: WebKit drawn where the place is, then the reader may lift its cover

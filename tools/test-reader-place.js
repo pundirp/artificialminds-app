@@ -480,5 +480,72 @@
     p.advance(300);
     check('Law manual return to 2 resumes geometry tracking', isAt('sec2'), 1);
   }
+  // Continue Reading has no explicit fragment. A saved-place jump must update
+  // Contents even before another gesture, without saving a newer place.
+  for (const [id, title, kind] of [
+    ['s4-5', 'Can they suffer?', 'path'],
+    ['s4-6', 'Can suffering exist without anyone to suffer?', 'path'],
+    ['s4-6', 'Can suffering exist without anyone to suffer?', 'key'],
+    ['s4-6', 'Can suffering exist without anyone to suffer?', 'quote']
+  ]) {
+    function feel() {
+      const p = page();
+      const chapters = ['ch1', 'ch2', 'ch3', 'ch4'];
+      chapters.forEach((chapter, i) => p.block(chapter, 180 + 2000 * i, 80));
+      const sub = p.block(id, 8080, 100);
+      sub.textContent = title;
+      sub.tagName = 'H3';
+      p.start();
+      p.send({ type: 'ending', chapters, links: [], sections: [] });
+      return p;
+    }
+    const first = feel();
+    first.fire('touchstart');
+    first.scroll(8025);
+    first.advance(220);
+    const saved = first.posted.filter(m => m.type === 'place').pop();
+    check(kind + ' saved under IV', Number(saved.headingId === 'ch4'), 1);
+    const p = feel();
+    const steps = [{ kind, [kind]: saved[kind], fraction: saved.fraction }, { kind: 'top' }];
+    const restore = { type: 'goto', steps, restore: true };
+    p.send(restore);
+    const positions = () => p.posted.filter(m => m.type === 'restoredPosition');
+    const position = positions().pop() || {};
+    check(kind + ' lands at the saved line', p.env.scrollY, 8025);
+    check(kind + ' selects IV before any scroll', Number(position.headingId === 'ch4'), 1);
+    check(kind + ' restores progress', position.progress * 39100, 8025);
+    const retry = { ...restore, unlessMoved: true };
+    for (const ms of [60, 140, 300]) { p.advance(ms); p.send(retry); }
+    check(kind + ' restoration leaves saved place unchanged', p.posted.filter(m => m.type === 'place').length, 0);
+    const count = positions().length;
+    p.fire('touchstart');
+    p.scroll(2100);
+    p.send(retry);
+    p.advance(250);
+    check(kind + ' manual scroll beats late restore', p.env.scrollY, 2100);
+    check(kind + ' no stale sidebar update', positions().length, count);
+    const moved = p.posted.filter(m => m.type === 'place').pop();
+    check(kind + ' next gesture saves II', Number(moved && moved.headingId === 'ch2'), 1);
+    const q = feel();
+    q.send(restore);
+    q.jump('ch3');
+    q.send(retry);
+    check(kind + ' Contents beats late restore', q.env.scrollY, 4100);
+  }
+  {
+    const p = page();
+    p.block('ch1', 100, 80);
+    p.block('ch4', 5080, 100);
+    p.start();
+    p.send({ type: 'ending', chapters: ['ch1', 'ch4'], links: [], sections: [] });
+    const read = () => p.posted.filter(m => m.type === 'restoredPosition').pop() || {};
+    p.send({ type: 'goto', restore: true, steps: [{ kind: 'quote', quote: 'missing' },
+      { kind: 'heading', id: 'ch4' }, { kind: 'top' }] });
+    check('edited page reports surviving heading', Number(read().headingId === 'ch4'), 1);
+    p.send({ type: 'goto', restore: true, steps: [{ kind: 'top' }] });
+    check('top fallback clears stale progress', read().progress, 0);
+    check('top fallback reports first chapter', Number(read().headingId === 'ch1'), 1);
+    check('fallback does not replace saved history', p.posted.filter(m => m.type === 'place').length, 0);
+  }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();
