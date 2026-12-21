@@ -2874,7 +2874,7 @@
       "branch": "astra/ios-combined-1221-c29",
       "base": "astra/ios-combined-1221-c28",
       "start": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c29.md"
@@ -2888,8 +2888,11 @@
         "astra/ios-starter-1221-d22": "f8c60bba300370bfa7c250013b0c186ffd9371fd"
       },
       "why": "Continue isolated testing on C28, 181 ahead of main and zero behind. Preserve C28 and include K12 and D22 only.",
-      "updated": "2026-12-21T22:06:01.974Z",
-      "note": "Lead approved isolated Search and Starter assembly on C28. No workflow, simulator, release or protected branch edits."
+      "updated": "2026-12-21T22:07:06.056Z",
+      "note": "C29 delivered to lead QA. Five exact files verified and parsed in three Debug modes, device tests pending.",
+      "head": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
+      "published": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
+      "reports_commit": "dd60985a95d3e4f04979248c495231e950b9f4e3"
     }
   ]
 }
