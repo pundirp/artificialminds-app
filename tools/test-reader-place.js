@@ -38,7 +38,7 @@
       }
     }
     const body = {
-      children: [],
+      children: [], querySelector() { return null; }, append() {},
       querySelectorAll(selector) {
         if (selector === '*' || selector.indexOf('[id]') !== -1) return [];
         return this.children.filter(el => !el.book || selector.includes('article.shelf-card'));
@@ -49,7 +49,10 @@
       documentElement: { style: { setProperty() {} }, setAttribute() {}, removeAttribute() {},
                          clientWidth: 740, scrollHeight: 40000 },
       querySelector() { return null; },
-      querySelectorAll() { return []; },
+      createElement() { return { append() {}, setAttribute() {}, addEventListener() {} }; },
+      querySelectorAll(selector) {
+        return selector === 'h1, h2, h3, h4' ? body.children.filter(el => el.tagName === 'H2') : [];
+      },
       getElementById(id) { return body.children.find(el => el.id === id); }
     };
     const env = {
@@ -168,6 +171,30 @@
     passage.height = 300;
     p.advance(1800);
     check('text reflow keeps the fraction of an actual passage', p.env.scrollY, 1570);
+  }
+  {
+    // Slugs here correspond to two headings with no id in the bundled HTML.
+    const chapters = [
+      ['the-next-50', 'The Next 50'],
+      ['veritys-rule-read-the-room-before-you-write-then-say-nothing-more',
+       "Verity's rule: read the room before you write, then say nothing more"]
+    ];
+    for (const [id, title] of chapters) {
+      const p = page();
+      p.block('opening', 100, 80);
+      const heading = p.block('', 1080, 30);
+      heading.tagName = 'H2';
+      heading.textContent = title;
+      p.block('paragraph', 1120, 200);
+      p.start();
+      p.send({ type: 'ending', chapters: [id], links: [], sections: [] });
+      p.jump(id);
+      p.fire('touchstart');
+      p.scroll(1100);
+      p.advance(400);
+      const saved = p.posted.filter(m => m.type === 'place').pop();
+      check('sidebar id after scrolling in ' + id, Number(saved && saved.headingId === id), 1);
+    }
   }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();

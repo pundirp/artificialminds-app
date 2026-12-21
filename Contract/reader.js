@@ -276,7 +276,7 @@
     var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     return {
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
-      headingId: h ? h.id : null, fraction: r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0,
+      headingId: h ? (chapterIDs.get(h) || h.id) : null, fraction: r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0,
       progress: Math.min(1, Math.max(0, scrollY / max)), inBack: inBack(el)
     };
   }
@@ -476,7 +476,7 @@
 
 
   /* ------------------------------------------------------------ from the app */
-  var anchors = [];
+  var anchors = [], chapterIDs = new WeakMap();
   function reveal(el) {
     for (var node = el; node; node = node.parentElement) {
       if (node.tagName === 'DETAILS') node.open = true;
@@ -490,7 +490,16 @@
       return n;
     };
     var root = article(), used = new Set();
-    anchors = m.chapters.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    /* Finch and the Canon use index slugs, with no id on the actual headings.
+       Keep the index identity for the sidebar without changing the page's DOM. */
+    anchors = m.chapters.map(function (id) {
+      var el = document.getElementById(id);
+      if (el) return el;
+      el = headingBySlug(id);
+      if (!el || slug(el.textContent) !== slug(id)) return null;
+      chapterIDs.set(el, id);
+      return el;
+    }).filter(Boolean);
     // Feel has a standalone sources heading, with the notes in its following sibling.
     var heading = root.querySelector('div.chapter#sources');
     var notes = heading && heading.nextElementSibling;
