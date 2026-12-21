@@ -2599,7 +2599,7 @@
       "branch": "astra/ios-combined-1221-c26",
       "base": "astra/ios-isolate-1221-c25",
       "start": "c7e4816d43df207178a4affa6820417a38f8d1c0",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c26.md"
@@ -2614,8 +2614,11 @@
         "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d"
       },
       "why": "Continue isolated testing on C25, 172 ahead of main and zero behind. Preserve C25 and include D20 only.",
-      "updated": "2026-12-21T21:33:50.479Z",
-      "note": "Lead approved isolated fixture assembly on C25. No workflow, simulator, release or protected branch edits."
+      "updated": "2026-12-21T21:34:57.774Z",
+      "note": "C26 delivered to lead QA. Seven D20 files verified unchanged, Swift syntax passed, device tests pending.",
+      "head": "d1c358a6ed18a23564453291e3e54a8c1435954a",
+      "published": "d1c358a6ed18a23564453291e3e54a8c1435954a",
+      "reports_commit": "167ae6de243687b4b3ccd1cd4ce9cff8be33c9d4"
     }
   ]
 }
