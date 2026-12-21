@@ -1727,7 +1727,6 @@
       "start": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c13.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Continue C12 47268fb, 140 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -1742,8 +1741,8 @@
         "astra/ios-cache-1221-d11": "9eb2873f90832374a0f456121c70064ecd88b0d7",
         "astra/ios-cache-1221-d13": "ded6efd25aa6a30d0cf20dd4483191ae711df446"
       },
-      "updated": "2026-12-21T18:46:25.938Z",
-      "note": "C13 3f72a26dc01025ec259af4c99345408130ca544e delivered to lead QA for isolated testing. Four source ancestors, five files and 68 isolated image checks verified. D14 dependency, no D14 change. Independent build and device checks pending.",
+      "updated": "2026-12-21T18:47:18.663Z",
+      "note": "C13 3f72a26dc01025ec259af4c99345408130ca544e delivered to lead QA for isolated testing. Four source ancestors, five files and 68 isolated image checks verified. D14 dependency, no D14 change. Independent build and device checks pending. Handed shared/release to C14 for isolated testing only.",
       "head": "3f72a26dc01025ec259af4c99345408130ca544e",
       "published": "3f72a26dc01025ec259af4c99345408130ca544e",
       "reports_commit": "8470dc0e4e53615539fb53fec8869eb54a332a21"
@@ -1799,6 +1798,28 @@
       ],
       "note": "D12 and D13 verified identical to C13. Preserve foreground reads. C13 146 ahead 0 behind. No UI, runner or workflow.",
       "updated": "2026-12-21T18:46:52.442Z"
+    },
+    {
+      "id": "ios-combined-1221-c14",
+      "branch": "astra/ios-combined-1221-c14",
+      "owner": "Astra / Test assembly C14",
+      "base": "astra/ios-combined-1221-c13",
+      "start": "3f72a26dc01025ec259af4c99345408130ca544e",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c14.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C13 3f72a26, 146 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-combined-1221-c13": "3f72a26dc01025ec259af4c99345408130ca544e",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "updated": "2026-12-21T18:47:18.663Z",
+      "note": "Transfer C13 assembly claim to C14 for isolated QA of R10. No runner or shared product changes."
     }
   ]
 }
