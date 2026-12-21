@@ -1511,11 +1511,10 @@
       "state": "review",
       "why": "QA-058. Let Remove finish when an unrelated download runs out of space.",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d10.md"
       ],
-      "note": "QA-058 3/3 isolated disk full probes at dfb6527b0cd354adc90db5e47f83065c4aa1d291. Parsed, remote matched. Independent checks and build pending. Approved for isolated assembly. Report 7d57b8ca2984fe8fd6d8ae43edcd9bd3f1bb1af4.",
-      "updated": "2026-12-21T18:20:26.987Z",
+      "note": "QA-058 3/3 isolated disk full probes at dfb6527b0cd354adc90db5e47f83065c4aa1d291. Parsed, remote matched. Independent checks and build pending. Approved for isolated assembly. Report 7d57b8ca2984fe8fd6d8ae43edcd9bd3f1bb1af4. Transferred app/App/Shell/AppModel.swift to ios-cache-1221-d12 on verified D10 for QA-057.",
+      "updated": "2026-12-21T18:22:55.882Z",
       "published": "dfb6527b0cd354adc90db5e47f83065c4aa1d291",
       "head": "dfb6527b0cd354adc90db5e47f83065c4aa1d291",
       "reports_commit": "7d57b8ca2984fe8fd6d8ae43edcd9bd3f1bb1af4"
@@ -1617,6 +1616,28 @@
       "why": "QA-062 Grammar Trap repeated rounds. Proposal only in app reports for Claude review. No site edits.",
       "updated": "2026-12-21T18:21:39.741Z",
       "note": "QA-062 claim isolated Grammar Trap proposal for Claude review."
+    },
+    {
+      "id": "ios-cache-1221-d12",
+      "owner": "Astra / Cache D12",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d12",
+      "base": "astra/ios-cache-1221-d10",
+      "start": "dfb6527b0cd354adc90db5e47f83065c4aa1d291",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-search-1221-k10": "3f2d909c1c104b0216b861e62bc232c8a10b6593",
+        "astra/ios-cache-1221-d10": "dfb6527b0cd354adc90db5e47f83065c4aa1d291"
+      },
+      "state": "active",
+      "why": "QA-057. Replan background prefetch on a Low Data Mode transition.",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d12.md"
+      ],
+      "note": "D10 released AppModel.swift. No change to explicit intent, on-demand fetch or OfflinePolicy. No UI, runner or workflow.",
+      "updated": "2026-12-21T18:22:55.882Z"
     }
   ]
 }
