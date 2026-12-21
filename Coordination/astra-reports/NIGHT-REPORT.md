@@ -43,6 +43,12 @@ Suite | Result
 
 This run covers 5a52c57 only. Repeat the entire matrix after candidate changes.
 
+## 3. Website generator
+
+[Script, tests and instructions](site-patches/app-json-generator/) at 6413954 plus README. Nine Python tests passed, including all three exact byte counts and hashes in SITE-SIDE.md, missing page, stale hash and loss of over half the live pieces. The rebuilt snapshot passed check-pages and am-index-check (17 pieces, 99 pictures, 1196 files). Use a separate last-good baseline for every publish. Review the date changes across 17 records before connecting the script. No website or publish script edits.
+
+[Mac proof on 25077a0](https://github.com/pundirp/artificialminds-app/actions/runs/50713933373/job/156490545783) passed once, no retry. Local A and B were both generated and Swift checked (1196 and 1199 hashes). FollowTheSiteUITests exercised replacement, a new essay, About on reopen and retention after bad responses.
+
 <!-- Previous round -->
 # Artificial Minds candidate · 20 December
 
