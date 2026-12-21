@@ -177,7 +177,7 @@
     lastW = w;
   });
   addEventListener('load', function () { lastW = innerWidth; if (!keptPlace) keep(); });
-  var movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
+  var contentsChosen = false, movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
   addEventListener('touchstart', markMoved, { passive: true });
   addEventListener('wheel', markMoved, { passive: true });
   addEventListener('keydown', markMoved, { passive: true });
@@ -650,9 +650,11 @@
       }
       case 'insets': setInsets(m); break;
       case 'goto': {
-        /* a chapter's address is put back as the page settles, unless the reader has moved the page since (C retest R2-C-10) */
-        if (m.unlessMoved && movedSinceGoto) break;
-        if (!m.unlessMoved) movedSinceGoto = false;
+        /* A native Contents jump sends tint but never touches the web view.
+           Stop outstanding search, fragment and saved-place retries on this page.
+           A fresh explicit destination can always supersede the previous one. */
+        if (!m.tint && !m.chosen && (contentsChosen || (m.unlessMoved && movedSinceGoto))) break;
+        if (m.tint || m.chosen) contentsChosen = movedSinceGoto = !!m.tint;
         if (m.tint || m.chosen) chosenUntil = Date.now() + 1500;
         cancelLayout();
         var how = applySteps(m.steps || []);

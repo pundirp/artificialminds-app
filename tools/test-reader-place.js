@@ -196,5 +196,42 @@
       check('sidebar id after scrolling in ' + id, Number(saved && saved.headingId === id), 1);
     }
   }
+  {
+    const p = page();
+    const hit = p.block('match', 1080, 60);
+    hit.textContent = 'a search result';
+    p.block('other', 4080, 60);
+    p.start();
+    p.send({ type: 'find', words: ['search', 'result'] });
+    p.advance(450);
+    check('search lands on the match', p.env.scrollY, 1000);
+    p.jump('other');
+    p.advance(6500);
+    check('Contents wins over delayed search', p.env.scrollY, 4000);
+  }
+  {
+    const p = page();
+    p.block('chapter', 1080, 60);
+    p.block('other', 4080, 60);
+    p.start();
+    const steps = [{ kind: 'heading', id: 'chapter' }];
+    p.send({ type: 'goto', steps, chosen: true });
+    p.advance(300);
+    p.jump('other');
+    p.send({ type: 'goto', steps, unlessMoved: true });
+    check('Contents wins over delayed fragment', p.env.scrollY, 4000);
+  }
+  {
+    const p = page();
+    p.block('saved', 1080, 60);
+    p.block('other', 4080, 60);
+    p.start();
+    const steps = [{ kind: 'path', path: [0], fraction: 0 }];
+    p.send({ type: 'goto', steps });
+    p.advance(50);
+    p.jump('other');
+    p.send({ type: 'goto', steps });
+    check('Contents wins over delayed saved place', p.env.scrollY, 4000);
+  }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();
