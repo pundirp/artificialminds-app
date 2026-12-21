@@ -1077,12 +1077,11 @@
       },
       "state": "review",
       "scope": [
-        "app/App/Shell/ReadingMenu.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k8.md"
       ],
       "why": "QA-049, QA-050, QA-051. Match typography in both maps, include quoted titles and normalize equivalent Unicode queries.",
-      "note": "K8 frozen. Isolated XCTest, corpus, parser checks passed. Independent checks pending. NFD source followup K9. Report on astra/reports. ReaderSearch and tests handed to K9. app/App/Search/SearchView.swift handed to K10.",
-      "updated": "2026-12-21T18:11:43.060Z",
+      "note": "K8 frozen. Isolated XCTest, corpus, parser checks passed. Independent checks pending. NFD source followup K9. Report on astra/reports. ReaderSearch and tests handed to K9. app/App/Search/SearchView.swift handed to K10. Verified unchanged on C28. Handoff of App/Shell/ReadingMenu.swift to K12.",
+      "updated": "2026-12-21T21:58:48.594Z",
       "head": "6809bc5717e8cda63025cfc711ebf1fe67a0faec",
       "published": "6809bc5717e8cda63025cfc711ebf1fe67a0faec"
     },
@@ -1400,13 +1399,12 @@
       },
       "state": "review",
       "scope": [
-        "app/App/Search/SearchView.swift",
         "app/UITests/SearchSubmissionTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k10.md"
       ],
       "why": "QA-052 preserve submission intent when reopening search.",
-      "note": "Frozen for isolated test assembly. Extracted handler 63/4/4/63, parsed, UI test Swift 5 typechecked. AppModel.swift handed to ios-cache-1221-d10. Independent review pending. See astra/reports.",
-      "updated": "2026-12-21T18:14:25.584Z",
+      "note": "Frozen for isolated test assembly. Extracted handler 63/4/4/63, parsed, UI test Swift 5 typechecked. AppModel.swift handed to ios-cache-1221-d10. Independent review pending. See astra/reports. Verified unchanged on C28. Handoff of App/Search/SearchView.swift to K12.",
+      "updated": "2026-12-21T21:58:48.594Z",
       "head": "3f2d909c1c104b0216b861e62bc232c8a10b6593",
       "published": "3f2d909c1c104b0216b861e62bc232c8a10b6593"
     },
@@ -2817,6 +2815,31 @@
       "why": "Consolidate dated evidence for Fable, frozen baseline 43 ahead and zero behind main.",
       "note": "Report only, no simulator or product changes.",
       "updated": "2026-12-21T21:55:18.061Z"
+    },
+    {
+      "id": "ios-search-1221-k12",
+      "owner": "Astra / menu full search K12",
+      "branch": "astra/ios-search-1221-k12",
+      "base": "astra/ios-combined-1221-c28",
+      "start": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c28": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
+        "astra/ios-search-1221-k8": "6809bc5717e8cda63025cfc711ebf1fe67a0faec",
+        "astra/ios-search-1221-k10": "3f2d909c1c104b0216b861e62bc232c8a10b6593"
+      },
+      "state": "active",
+      "scope": [
+        "app/App/Shell/ReadingMenu.swift",
+        "app/App/Search/SearchView.swift",
+        "app/UITests/MenuSearchTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k12.md"
+      ],
+      "why": "QA-083. Return from menu search should run full text Search while retaining chapter filtering.",
+      "note": "Lead assigned on C28, 181 ahead zero behind main. K8 and K10 ownership transfer. No UI or runner.",
+      "updated": "2026-12-21T21:58:48.594Z"
     }
   ]
 }
