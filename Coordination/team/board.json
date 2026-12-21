@@ -182,12 +182,13 @@
         "app/App/Search/SearchView.swift",
         "app/UITests/SearchSubmissionTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k2.md",
-        "app/App/Shell/AppModel.swift"
+        "app/App/Shell/AppModel.swift",
+        "app/UITests/ExperimentReturnTests.swift"
       ],
-      "state": "review",
-      "why": "QA-012, QA-014 and QA-015. Preserve submitted results, omit the utility 404 page from app search and reset expanded groups on a new query.",
-      "note": "QA-012/014/015 repairs and three UI tests at 66fc4f1c346e5b7451a4cebca2ce65a2a655dd34, report 0201ed648d73252196b0d055096a0d3b35119300. Swift parse, offline engine replay with extracted search handlers, filtered index, expansion rule and exact source readback passed. No device run by writer. Independent SearchSubmissionTests and interactive retest assigned to lead QA.",
-      "updated": "2026-12-21T15:31:29.599Z",
+      "state": "active",
+      "why": "QA-012, QA-014 and QA-015. Preserve submitted results, omit the utility 404 page from app search and reset expanded groups on a new query. QA-018 search to gallery introduction and QA-020 experiment to underlying essay return, per lead.",
+      "note": "Extend 66fc4f1c346e5b7451a4cebca2ce65a2a655dd34 in separate commits. Coordination with N2 for GalleryView consumer. Add one focused experiment return test. Keep simulator exclusive to lead.",
+      "updated": "2026-12-21T15:33:34.025Z",
       "head": "66fc4f1c346e5b7451a4cebca2ce65a2a655dd34"
     },
     {
