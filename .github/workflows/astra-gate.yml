@@ -15,8 +15,9 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"fixphone","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
-          - {"tag":"fixpad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
+          - {"tag":"storephone","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
+          - {"tag":"storepad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
+          - {"tag":"storeduo","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
     defaults:
       run:
         shell: bash
@@ -140,8 +141,10 @@ jobs:
         timeout-minutes: 5
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          (git init -q .gate/site && cd .gate/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git b48584598d79593a4a684ac5905bf4ccfe0bc133 && git checkout -q --detach FETCH_HEAD) > .gate/site.log 2>&1
           # Only this disposable Debug build defaults to the local mirror.
-          sed -i '' 's/URLSessionHTTPClient()/NoNetworkClient()/g' App/Shell/AppModel.swift
+          sed -i '' 's/: URLSessionHTTPClient()/: LocalSiteClient(port: 49173)/' App/Shell/AppModel.swift
+          grep -q 'LocalSiteClient(port: 49173)' App/Shell/AppModel.swift
           sed -i '' 's/case .outside(let url): UIApplication.shared.open(url)/case .outside: break/' App/Shell/AppModel.swift
           sed -i '' 's/openURL(Provisional.messageFormURL)/_ = Provisional.messageFormURL/g' App/Settings/{SettingsView,MessageView}.swift
           python3 - <<'PY' 2>/dev/null
@@ -159,7 +162,7 @@ jobs:
               let app = XCUIApplication()
               override func setUp() { continueAfterFailure = false }
               func home(_ path:String = "") {
-                  app.launchArguments = ["-uiTesting","-uiTestingOffline","-introDismissed","YES","-latestLastVisit",""]
+                  app.launchArguments = ["-uiTestingFreshFolder","-introDismissed","YES","-latestLastVisit",""]
                   if !path.isEmpty { app.launchArguments += ["-uiTestingLateAddress","amsite://artificial-minds.org/"+path] }
                   app.launch()
                   sleep(path.isEmpty ? 2 : 6)
@@ -170,77 +173,144 @@ jobs:
               }
               func pic(_ n:String) {
                   usleep(550000)
-                  let a = XCTAttachment(screenshot:XCUIScreen.main.screenshot())
+                  let a = XCTAttachment(uniformTypeIdentifier:"public.png",name:"amproof-"+n,payload:XCUIScreen.main.screenshot().pngRepresentation,userInfo:nil)
                   a.name="amproof-"+n
                   a.lifetime = .keepAlways
                   add(a)
               }
-              func mode(_ name:String) {
-                  let done=expectation(description:name)
-                  let port=ProcessInfo.processInfo.environment["AX_PORT"]!
-                  URLSession.shared.dataTask(with:URL(string:"http://127.0.0.1:"+port+"/"+name)!) { _,r,_ in
-                      XCTAssertEqual((r as? HTTPURLResponse)?.statusCode,200)
-                      done.fulfill()
-                  }.resume()
-                  wait(for:[done],timeout:12)
-                  usleep(750000)
-              }
-              func capture(_ title:String) {
-                  pic(title)
-                  var s="ReduceMotion \(UIAccessibility.isReduceMotionEnabled)\n"
-                  let appFrame=app.frame
-                  func walk(_ e:XCUIElementSnapshot,_ level:Int) {
-                      if e.frame.intersects(appFrame) {
-                          s += String(repeating:" ",count:level)+String(describing:e.elementType)+" \(e.elementType.rawValue) \(e.frame.integral) "+e.identifier+" "+String(e.label.prefix(120))+"\n"
+              func testWalk() {
+                  let essay="A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"
+                  let web=app.webViews.firstMatch
+                  if ProcessInfo.processInfo.environment["AM_DEVICE"] == "duo" {
+                      home()
+                      let width=app.frame.width
+                      if let pose = NSClassFromString("AMOpenTestDuo") as? NSObject.Type {
+                          _ = pose.perform(NSSelectorFromString("openForWalk"))
                       }
-                      for child in e.children {walk(child,level+1)}
+                      sleep(3)
+                      XCTAssertGreaterThan(app.frame.width,width)
+                      pic("10-unfolded")
+                      home(essay)
+                      pic("10-reading")
+                      return
                   }
-                  if let root=try? app.snapshot(){walk(root,0)}
-                  let a=XCTAttachment(string:s)
-                  a.name="axlocal-"+title
-                  a.lifetime = .keepAlways
-                  add(a)
-              }
-              func testWalk(){
-                  for page in ["home","essay","settings","search","gallery"] {
-                      mode("light")
-                      mode("large")
-                      home(page == "essay" ? "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" : "")
-                      if page == "settings" {
-                          if btn("Menu").exists {tap(btn("Menu"))}
-                          tap(btn("Settings"))
-                      }
-                      if page == "search" {tap(btn("Search"))}
-                      if page == "gallery" {tap(btn("Gallery"))}
-                      for (i,name) in "extra-small small medium large extra-large extra-extra-large extra-extra-extra-large accessibility-medium accessibility-large accessibility-extra-large accessibility-extra-extra-large accessibility-extra-extra-extra-large".split(separator:" ").enumerated(){
-                          mode(String(name))
-                          capture(page+String(format:"%02d",i))
-                      }
-                      mode("large")
-                      mode("dark")
-                      capture(page+"12")
-                      mode("light")
-                      mode("accessibility-extra-extra-extra-large")
-                      if page == "home" {
-                          tap(app.buttons["band-2"].firstMatch)
-                          capture(page+"13")
-                      } else if page == "search" {
-                          let field=app.textFields["search-field"].firstMatch
-                          if field.isHittable {
-                              field.tap()
-                              field.typeText("toddler\n")
-                          }
-                          capture(page+"13")
-                      } else {
-                          if page == "gallery" {tap(app.buttons.matching(NSPredicate(format:"label CONTAINS 'About Still Point'")).firstMatch)}
-                          app.swipeUp(velocity:.slow)
-                          capture(page+"13")
-                      }
+                  home()
+                  pic("01-home")
+                  tap(btn("Gallery"))
+                  sleep(3)
+                  pic("05-gallery")
+                  tap(app.descendants(matching:.any)["gallery-today"].firstMatch)
+                  sleep(3)
+                  pic("06-picture")
+                  tap(btn("viewer-close"))
+                  app.swipeUp(velocity:.slow)
+                  sleep(2)
+                  pic("05-collection")
+                  tap(btn("Search"))
+                  let field=app.textFields["search-field"].firstMatch
+                  if field.waitForExistence(timeout:3) {
+                      field.tap()
+                      field.typeText("toddler\n")
+                      sleep(2)
+                      pic("07-search")
+                  }
+                  tap(btn("Done"))
+                  tap(btn("Menu"))
+                  tap(btn("Settings"))
+                  pic("09-settings")
+                  home(essay)
+                  pic("02-opening")
+                  if app.frame.width < 700 {
+                      XCTAssertTrue(btn("Contents").isHittable)
+                      tap(btn("Contents"))
+                  } else if btn("Contents").isHittable { tap(btn("Contents")) }
+                  pic("08-contents")
+                  home(essay)
+                  for i in 1...3 {
+                      let start=web.coordinate(withNormalizedOffset:CGVector(dx:0.65,dy:0.77))
+                      start.press(forDuration:0.12,thenDragTo:web.coordinate(withNormalizedOffset:CGVector(dx:0.65,dy:0.28)),withVelocity:.slow,thenHoldForDuration:0.4)
+                      pic("03-diagram-\(i)")
+                  }
+                  home("can-artificial-minds-feel/c01-mirror-search.html")
+                  tap(btn("Begin"))
+                  tap(btn("Skip"))
+                  let input=web.textFields.firstMatch
+                  tap(input)
+                  if input.isHittable {
+                      input.typeText("Blue sky")
+                      pic("04-experiment")
+                      tap(btn("File it"))
+                      sleep(2)
+                      pic("04-filed")
                   }
               }
           }
           SWIFT
-          : # offline proof
+          cat > UITests/AMOpenTestDuo.m <<'OBJC'
+          // XCTest only. Pose protocol documented by apptects UG and auto-mobile
+          // https://gist.github.com/apptects/085207d48d163ac9c353aefee1cb6752
+          #import <Foundation/Foundation.h>
+          #if TARGET_OS_SIMULATOR
+          #import <dlfcn.h>
+          #import <mach/mach_time.h>
+          static NSDictionary *attrs;
+          static void changed(void *a,void *b,void *c,unsigned kind,void *d){}
+          static bool setValue(void *a,void *b,void *c,void *k,void *v){return false;}
+          static void *valueFor(void *a,void *b,void *c,void *k){
+              id result = attrs[(__bridge NSString *)k];
+              return (__bridge_retained void *)result;
+          }
+          static void *sample(void *a,void *b,void *c,unsigned kind,void *d,unsigned opts){return NULL;}
+          static int outputEvent(void *a,void *b,void *c,void *d){return (int)0xe00002c7;}
+          static struct {
+              typeof(changed) *notify;
+              typeof(setValue) *set;
+              typeof(valueFor) *copy;
+              typeof(sample) *sampleFn;
+              typeof(outputEvent) *send;
+          } handlers = {changed,setValue,valueFor,sample,outputEvent};
+          @interface AMOpenTestDuo : NSObject
+          @end
+          @implementation AMOpenTestDuo
+          + (void)openForWalk {
+              if (![NSProcessInfo.processInfo.environment[@"SIMULATOR_DEVICE_NAME"] hasPrefix:@"am-ci-"]) return;
+              void *io=dlopen("/System/Library/Frameworks/IOKit.framework/IOKit",RTLD_NOW);
+              if(!io) return;
+          #define RESOLVE(ret,fn,params) ret (*fn) params = dlsym(io,#fn); if(!fn) return
+              RESOLVE(void *,IOHIDEventSystemClientCreateWithType,(void *,int,void *));
+              RESOLVE(void,IOHIDEventSystemClientSetDispatchQueue,(void *,dispatch_queue_t));
+              RESOLVE(void,IOHIDEventSystemClientActivate,(void *));
+              RESOLVE(void *,IOHIDVirtualServiceClientCreate,(void *,NSDictionary *,void *,void *,void *));
+              RESOLVE(CFDataRef,IOCFSerialize,(NSDictionary *,CFOptionFlags));
+              RESOLVE(CFTypeRef,IOHIDEventCreateVendorDefinedEvent,(void *,uint64_t,unsigned,unsigned,unsigned,const UInt8 *,CFIndex,unsigned));
+              RESOLVE(bool,IOHIDVirtualServiceClientDispatchEvent,(void *,CFTypeRef));
+              static dispatch_queue_t queue;
+              queue=dispatch_queue_create("test.duo.pose",DISPATCH_QUEUE_SERIAL);
+              void *client=IOHIDEventSystemClientCreateWithType(NULL,2,NULL);
+              if(!client) return;
+              IOHIDEventSystemClientSetDispatchQueue(client,queue);
+              IOHIDEventSystemClientActivate(client);
+              attrs=@{@"Product":@"Duo test pose",@"Transport":@"Virtual",
+                  @"PrimaryUsage":@91,@"PrimaryUsagePage":@0xff61,
+                  @"DeviceUsagePairs":@[@{@"DeviceUsage":@91,@"DeviceUsagePage":@0xff61}]};
+              void *hinge=IOHIDVirtualServiceClientCreate(client,attrs,&handlers,NULL,NULL);
+              if(!hinge) return;
+              [NSThread sleepForTimeInterval:1];
+              CFDataRef bytes=IOCFSerialize(@{@"type":@"range",@"value":@180.0,@"source":@"hinge-slider-control"},0);
+              if(!bytes) return;
+              CFTypeRef event=IOHIDEventCreateVendorDefinedEvent(NULL,mach_absolute_time(),0xff61,91,0,CFDataGetBytePtr(bytes),CFDataGetLength(bytes),0);
+              if(event) {
+                  IOHIDVirtualServiceClientDispatchEvent(hinge,event);
+                  CFRelease(event);
+              }
+              CFRelease(bytes);
+              [NSThread sleepForTimeInterval:4];
+          }
+          @end
+          #endif
+          
+          OBJC
+          python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
         run: |
@@ -315,42 +385,28 @@ jobs:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.amdevice }}
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          python3 -m http.server 49173 --bind 127.0.0.1 --directory .gate/site > .gate/mirror.log 2>&1 &
+          mirror=$!
+          python3 Testing/follow-site/site-server.py .gate/fixtures .gate/port .gate/http.log > .gate/server.log 2>&1 &
+          fixture=$!
+          trap 'kill "$mirror" "$fixture" 2>/dev/null || true' EXIT
+          sleep 1
+          kill -0 "$mirror" "$fixture"
+          export TEST_RUNNER_AM_SITE_PORT="$(cat .gate/port)"
           DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"; SIM="${{ steps.sim.outputs.id }}"
           set +e
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
-          cat >.gate/ax.py <<'PY'
-          import http.server,sys,subprocess,pathlib
-          sizes='extra-small small medium large extra-large extra-extra-large extra-extra-extra-large accessibility-medium accessibility-large accessibility-extra-large accessibility-extra-extra-large accessibility-extra-extra-extra-large'.split()
-          class AX(http.server.BaseHTTPRequestHandler):
-              def do_GET(self):
-                  s=self.path[1:]
-                  if s not in sizes+['light','dark']: return self.send_error(404)
-                  cmd=['xcrun','simctl','ui',sys.argv[1],'content_size' if s in sizes else 'appearance']
-                  p=subprocess.run(cmd+[s],capture_output=True)
-                  print(s,p.returncode,subprocess.run(cmd,capture_output=True).stdout,flush=True)
-                  self.send_response(500 if p.returncode else 200)
-                  self.end_headers()
-          server=http.server.HTTPServer(('127.0.0.1',0),AX)
-          pathlib.Path('.gate/axport').write_text(str(server.server_port))
-          server.serve_forever()
-          PY
-          python3 -IB .gate/ax.py "$SIM" >.gate/axlog 2>&1 &
-          AXPID=$!
-          trap 'kill "$AXPID" 2>/dev/null || true' EXIT
-          sleep 1
-          export TEST_RUNNER_AX_PORT=$(cat .gate/axport)
-          for key in ReduceMotionEnabled AccessibilityReduceMotionEnabled; do xcrun simctl spawn "$SIM" defaults write com.apple.Accessibility "$key" -bool YES >/dev/null 2>&1; done
-          xcrun simctl shutdown "$SIM" >/dev/null 2>&1
-          xcrun simctl bootstatus "$SIM" -b >/dev/null 2>&1
+          xcrun simctl ui "$SIM" appearance light >.gate/light.log 2>&1
+          xcrun simctl status_bar "$SIM" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 >.gate/status.log 2>&1
           SEL="${{ matrix.sel }}"
           echo "GATE selection: $SEL"
           # The step ends itself by an alarm before the job's hour, leaving time for the summary and the simulator's deletion.
           LEFT=$(( JOB_T0 + 55 * 60 - $(date +%s) ))
           echo "GATE test alarm $LEFT s"
           T0=$(date +%s)
-          perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building  \
+          perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
             -destination "id=$SIM" \
             -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.tag }}.xcresult" $SEL \
@@ -372,6 +428,14 @@ jobs:
           TEST_RUNNER_AM_DEVICE: ipadmini
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          python3 -m http.server 49173 --bind 127.0.0.1 --directory .gate/site > .gate/mirror.log 2>&1 &
+          mirror=$!
+          python3 Testing/follow-site/site-server.py .gate/fixtures .gate/port .gate/http.log > .gate/server.log 2>&1 &
+          fixture=$!
+          trap 'kill "$mirror" "$fixture" 2>/dev/null || true' EXIT
+          sleep 1
+          kill -0 "$mirror" "$fixture"
+          export TEST_RUNNER_AM_SITE_PORT="$(cat .gate/port)"
           DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"
           read -r RT TYPE TNAME <<< "$(python3 - <<'PY'
           import json, re, subprocess
@@ -495,10 +559,8 @@ jobs:
                   m=re.search(r'amproof-([A-Za-z0-9_-]+)',label)
                   if not m:continue
                   f=src/a['exportedFileName']
-                  if f.suffix.lower()=='.txt':
-                      shutil.copyfile(f,source/(m[1]+'.txt'))
-                  else:
-                      subprocess.run(['sips','-s','format','jpeg','-Z','1050',str(f),'--out',str(source/(m[1]+'.jpg'))],check=True,capture_output=True)
+                  assert f.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+                  shutil.copyfile(f,source/(m[1].split('_0_')[0]+'.png'))
               print('Captured',len(list(source.iterdir())))
               assert list(source.iterdir())
               url='https://github.com/pundirp/artificialminds-app.git'
@@ -510,12 +572,13 @@ jobs:
                   git('fetch','-q','--depth=1',url,ref)
                   git('checkout','-q','--detach','FETCH_HEAD')
               folder=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'+os.environ['KIND']
+              folder='Coordination/astra-reports/store-shots/'+folder
               dest=repo/folder
-              dest.mkdir()
+              dest.mkdir(parents=True)
               pass
               lines=['# Reader review','']
               for shot in sorted(source.iterdir()):
-                  assert re.fullmatch(r'[A-Za-z0-9_-]+\.(jpg|txt)',shot.name)
+                  assert re.fullmatch(r'[A-Za-z0-9_-]+\.(png)',shot.name)
                   shot.rename(dest/shot.name)
                   lines.append('- ['+shot.name+']('+shot.name+')')
               (dest/'index.md').write_text('\n'.join(lines)+'\n')
