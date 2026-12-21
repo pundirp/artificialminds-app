@@ -1746,7 +1746,7 @@
       "branch": "astra/ios-resume-1221-r10",
       "base": "astra/ios-combined-1221-c12",
       "start": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/tools/test-reader-place.js",
         "app/Contract/reader.js",
@@ -1761,8 +1761,10 @@
         "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
         "astra/ios-clip-1221-i7": "0df740f0781597d5bc850b7b1df1bb0d3ffb7f9a"
       },
-      "note": "QA-001 Attention residual. Simulated stale width replay on C10/C12. I7 owner granted reader.js handoff, R8 test transferred. No simulator, site or runner.",
-      "updated": "2026-12-21T18:42:12.289Z"
+      "note": "QA-001. Frozen R10 approved for isolated assembly. JavaScriptCore C12 134 pass 8 fail, R10 142 pass and 33 clipping pass. Synthetic width event order. Independent SE stock and preview checks plus regression pending.",
+      "updated": "2026-12-21T18:45:45.311Z",
+      "published": "638cff53cc2ae1574a220b23fdd6dc2963905fc3",
+      "reports_commit": "a9ce1c91ba4fa41506538851fca92db312b46f53"
     }
   ]
 }
