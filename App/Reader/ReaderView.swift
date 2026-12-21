@@ -350,6 +350,7 @@ struct ReaderView: View {
         }
         // VoiceOver's two-finger scrub goes back, as the system's own Back does (hunt app-review-3).
         .accessibilityAction(.escape) { back() }
+        #if !AM_ISOLATED_REGRESSION
         .userActivity(ReaderActivity.type, isActive: piece != nil) { activity in
             guard let piece else { return }
             activity.title = piece.title
@@ -358,6 +359,7 @@ struct ReaderView: View {
             activity.isEligibleForPrediction = true
             activity.isEligibleForHandoff = false     // Handoff waits for 1.1 (plan, section 1)
         }
+        #endif
     }
 
     /// The piece's chapters from the index (the website's site map), or the page's own headings when the index

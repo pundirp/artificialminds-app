@@ -1,0 +1,2 @@
+// Dedicated local mirror on 127.0.0.1:49173. The follow-site test supplies its own port.
+OTHER_SWIFT_FLAGS = $(inherited) -D AM_ISOLATED_REGRESSION -D AM_ISOLATED_MIRROR

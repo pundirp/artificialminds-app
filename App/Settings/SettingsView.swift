@@ -92,8 +92,12 @@ struct SettingsView: View {
                         // openMessageForm: off in test builds, where Safari's visit to the live page would be counted
                         // (Pundir, 14 December 2026), so the row opens nothing and the address goes to the trace.
                         Button {
+                            #if AM_ISOLATED_REGRESSION
+                            model.trace("isolated regression: message handoff disabled")
+                            #else
                             if AppBuildFlags.current.isOn(.openMessageForm) { openURL(Provisional.messageFormURL) }
                             else { model.trace("send a message: not opened, openMessageForm off: \(Provisional.messageFormURL.absoluteString)") }
+                            #endif
                         } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
                             .buttonStyle(.plain)
                             .accessibilityHint("Opens in Safari")

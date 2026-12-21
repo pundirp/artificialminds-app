@@ -111,9 +111,11 @@ struct PictureViewer: View {
         }
         .alert(Words.photosNotAllowed, isPresented: $deniedAlert) {
             // Screen Time's restriction cannot be changed in the app's settings: no Settings button then (S-32).
+            #if !AM_ISOLATED_REGRESSION
             if !restricted {
                 Button(Words.settings) { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }
             }
+            #endif
             Button(Words.cancel, role: .cancel) {}
         }
         .alert(Words.alreadySaved, isPresented: Binding(get: { againPicture != nil }, set: { if !$0 { againPicture = nil } }),
@@ -254,9 +256,13 @@ struct PictureViewer: View {
                         model.trace("share asked at \(ShareAnchor.clock()) ms")
                         shareTarget = t
                     } label: { InkLabel(title: Words.share, icon: "am-share") }
+                    #if AM_ISOLATED_REGRESSION
+                    Button {} label: { InkLabel(title: Words.copyLink, icon: "am-copy-link") }.disabled(true)
+                    #else
                     Button { UIPasteboard.general.url = link; flash(Words.linkCopied) } label: {
                         InkLabel(title: Words.copyLink, icon: "am-copy-link")
                     }
+                    #endif
                 }
                 Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
             } label: {
@@ -299,6 +305,10 @@ struct PictureViewer: View {
     }
 
     /// Save to Photos (blind C-11): a picture saved before asks first, so a second tap does not add a copy unasked.
+    #if AM_ISOLATED_REGRESSION
+    private func save(_ p: Picture) {}
+    private func store(_ p: Picture) {}
+    #else
     private func save(_ p: Picture) {
         guard !saving.contains(p.id) else { return }   // a second tap while the first save runs adds nothing (S-07)
         if SavedPictures.contains(p.id) { againPicture = p } else { store(p) }
@@ -336,6 +346,7 @@ struct PictureViewer: View {
             }
         }
     }
+    #endif
 }
 
 /// The pictures saved to Photos from this app, by id, so a second save asks first.

@@ -36,6 +36,11 @@ final class WidgetAndSpotlightTests: XCTestCase {
 
     /// The journey: the app indexes, the home screen's search finds the essay by its title, a tap opens it in the reader.
     /// It records each step and asserts nothing the system draws (sitting 7).
+    #if AM_ISOLATED_REGRESSION
+    func testSpotlight() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testSpotlight() {
         let app = XCUIApplication()
         app.launchArguments += ["-uiTesting"]
@@ -103,4 +108,5 @@ final class WidgetAndSpotlightTests: XCTestCase {
         shot("16-spotlight-opened")
         note("16-spotlight-opened", opened ? reader.label : "the reader did not open; app state \(app.state.rawValue)")
     }
+    #endif
 }

@@ -85,7 +85,11 @@ final class F18AddressTests: XCTestCase {
     private func coldStart(_ args: [String], _ address: String) {
         app = XCUIApplication()
         app.launchArguments = args
+        #if AM_ISOLATED_REGRESSION
+        XCTFail("Unexpected system handoff in isolated regression")
+        #else
         app.open(URL(string: address)!)
+        #endif
     }
 
     private func appTrace() -> String {
@@ -95,8 +99,20 @@ final class F18AddressTests: XCTestCase {
 
     // MARK: Order 2: the address comes in the pause before the kept essay returns (the order seen on iOS 27.3)
 
+    #if AM_ISOLATED_REGRESSION
+    func testAddressInThePauseWins() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testAddressInThePauseWins() { addressInThePause(old: false) }
+    #endif
+    #if AM_ISOLATED_REGRESSION
+    func testAddressInThePauseBefore() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testAddressInThePauseBefore() throws { try diagnosticsOnly(); addressInThePause(old: true) }
+    #endif
 
     private func addressInThePause(old: Bool) {
         let tag = old ? "pause-before" : "pause"

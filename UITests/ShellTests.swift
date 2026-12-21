@@ -233,7 +233,11 @@ final class ShellTests: XCTestCase {
     private func openPicture(_ id: String) -> Bool {
         app.terminate()
         sleep(2)
+        #if AM_ISOLATED_REGRESSION
+        XCTFail("Unexpected system handoff in isolated regression")
+        #else
         app.open(URL(string: "https://artificial-minds.org/stillpoint/collection.html#\(id)")!)
+        #endif
         let up = any("viewer-close").waitForExistence(timeout: 30)
         sleep(3)
         return up && shownPicture()?.identifier == "viewer-picture-\(id)"
@@ -242,6 +246,11 @@ final class ShellTests: XCTestCase {
     /// A picture with no note has no "About this picture"; one with a note opens it, with its words. Night Wearing
     /// Jasmine's note is empty in the index: its About button opened an empty space, which failed B06 on every device
     /// on 14 December, the day it was Today's picture (run 49211965742).
+    #if AM_ISOLATED_REGRESSION
+    func testB06NoteOnlyWhereThereIsOne() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testB06NoteOnlyWhereThereIsOne() {
         launch()
         XCTAssertTrue(openPicture("night-wearing-jasmine"), "the viewer opens at Night Wearing Jasmine")
@@ -259,6 +268,7 @@ final class ShellTests: XCTestCase {
             XCTAssertTrue(text.exists && text.label.contains("lichen"), "with its words (\(text.exists ? text.label.prefix(40) : "none"))")
         }
     }
+    #endif
 
     private func openViewer() -> Bool {
         tab("Gallery").tap()
@@ -399,6 +409,11 @@ final class ShellTests: XCTestCase {
     }
 
     /// C-11: Save to Photos says it saved; a second save asks first; a refusal says so and offers Settings.
+    #if AM_ISOLATED_REGRESSION
+    func testC11SaveToPhotos() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testC11SaveToPhotos() {
         launch()
         XCTAssertTrue(openViewer())
@@ -432,6 +447,7 @@ final class ShellTests: XCTestCase {
         note("C11-refused", denied.label)
         if denied.buttons["Cancel"].exists { denied.buttons["Cancel"].tap() }
     }
+    #endif
 
     // MARK: Gallery, Latest, Experiments
 

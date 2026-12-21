@@ -76,12 +76,23 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
                 }
                 let f = try await fetcher.file(web, expected: expected)
                 guard !Task.isCancelled else { return }
+                #if AM_ISOLATED_REGRESSION
+                let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [
+                    "Content-Type": f.mimeType + (f.mimeType.hasPrefix("text/") ? "; charset=utf-8" : ""),
+                    "Content-Length": String(f.data.count),
+                    "Cache-Control": "no-store",
+                    "Access-Control-Allow-Origin": "amsite://artificial-minds.org",
+                    "X-DNS-Prefetch-Control": "off",
+                    "Content-Security-Policy": "default-src amsite: data: blob:; script-src amsite: 'unsafe-inline' 'unsafe-eval' blob:; style-src amsite: 'unsafe-inline'; connect-src amsite:; form-action 'none'; object-src 'none'; base-uri amsite:"
+                ])!
+                #else
                 let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [
                     "Content-Type": f.mimeType + (f.mimeType.hasPrefix("text/") ? "; charset=utf-8" : ""),
                     "Content-Length": String(f.data.count),
                     "Cache-Control": "no-store",
                     "Access-Control-Allow-Origin": "amsite://artificial-minds.org",
                 ])!
+                #endif
                 log?("served \(web.lastPathComponent) \(f.data.count) bytes from \(f.provenance.word) in \(Int(Date().timeIntervalSince(asked) * 1000)) ms")
                 unsafeTask.didReceive(response)
                 unsafeTask.didReceive(f.data)

@@ -675,7 +675,15 @@ struct SiteWebView: UIViewRepresentable {
     /// store; see NOTES, O1). The visit counter adds at most two exact addresses, by mode (AMCore's VisitCounter): the
     /// script `amsite://gc.zgo.at/count.js`, which the scheme handler serves from the app's copy, and in mode on the
     /// count `https://artificialminds.goatcounter.com/count?...`. Version 1 is in mode off everywhere, so it adds neither.
+    #if AM_ISOLATED_REGRESSION
+    // Keep the allowlist independent of analytics flags. A failed compilation
+    // leaves the existing empty holder in place and never loads a page.
+    @MainActor static var blockRules: String {
+        #"[{"trigger":{"url-filter":".*"},"action":{"type":"block"}},{"trigger":{"url-filter":"^amsite:"},"action":{"type":"ignore-previous-rules"}},{"trigger":{"url-filter":"^about:"},"action":{"type":"ignore-previous-rules"}},{"trigger":{"url-filter":"^data:"},"action":{"type":"ignore-previous-rules"}},{"trigger":{"url-filter":"^blob:"},"action":{"type":"ignore-previous-rules"}}]"#
+    }
+    #else
     @MainActor static var blockRules: String { VisitCounter.contentRules(AppVisitCounter.mode) }
+    #endif
     @MainActor static var compiled: WKContentRuleList?
 
     @MainActor static func withBlockList(_ then: @escaping @MainActor (WKContentRuleList?) -> Void) {
@@ -901,6 +909,9 @@ struct SiteWebView: UIViewRepresentable {
         }
 
         private func shareArticle(_ choice: String) {
+            #if AM_ISOLATED_REGRESSION
+            return
+            #else
             guard let page = parent.piece, page.kind == .essay else { return }
             let link = page.url.absoluteString
             let endpoint: String
@@ -917,6 +928,7 @@ struct SiteWebView: UIViewRepresentable {
             var components = URLComponents(string: endpoint)
             components?.queryItems = [URLQueryItem(name: key, value: link)]
             if let url = components?.url, !TestSwitch.offline { UIApplication.shared.open(url) }
+            #endif
         }
 
         func send(_ message: [String: Any]) {
@@ -1161,6 +1173,10 @@ struct SiteWebView: UIViewRepresentable {
 
         // MARK: Links: one table for every navigation, new windows included (technical design, section 5).
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+            #if AM_ISOLATED_REGRESSION
+            guard let scheme = action.request.url?.scheme?.lowercased(),
+                  [SiteURL.scheme, "about", "data", "blob"].contains(scheme) else { return .cancel }
+            #endif
             guard let url = action.request.url else { return .cancel }
             if action.targetFrame?.isMainFrame == true, let asked = request?.url, url.host == asked.host, url.path == asked.path {
                 loadStarted()

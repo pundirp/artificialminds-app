@@ -17,6 +17,10 @@ struct ShareSheet: UIViewControllerRepresentable {
     /// the sheet must forget it, or the next Share shows nothing (review R-08).
     var onDone: () -> Void = {}
 
+    #if AM_ISOLATED_REGRESSION
+    func makeUIViewController(context: Context) -> UIViewController { UIViewController() }
+    func updateUIViewController(_ vc: UIViewController, context: Context) {}
+    #else
     func makeUIViewController(context: Context) -> UIActivityViewController {
         let vc = UIActivityViewController(activityItems: [Item(url: url, title: title, loadImage: loadImage)], applicationActivities: nil)
         let done = onDone
@@ -24,6 +28,7 @@ struct ShareSheet: UIViewControllerRepresentable {
         return vc
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
+    #endif
 
     final class Item: NSObject, UIActivityItemSource {
         let url: URL, title: String
@@ -62,6 +67,9 @@ extension ShareSheet {
     @MainActor static func present(_ t: ShareTarget, anchor: CGRect) {
         // UI tests: the app's own part, from the press to the hand-over to UIKit, and the whole, to UIKit's "presented"
         // (step 4, F4 and F5), on the same clock as the viewer's Share.
+        #if AM_ISOLATED_REGRESSION
+        return
+        #else
         ShareAnchor.report?("share asked at \(ShareAnchor.clock()) ms")
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first,
@@ -76,6 +84,7 @@ extension ShareSheet {
         }
         ShareAnchor.report?("share presenting at \(ShareAnchor.clock()) ms")
         top.present(vc, animated: true) { ShareAnchor.report?("share presented at \(ShareAnchor.clock()) ms") }
+        #endif
     }
 }
 
@@ -154,6 +163,9 @@ struct ShareAnchor: UIViewRepresentable {
         /// Presents from the controller at the top of this window once nothing is being presented or dismissed there
         /// (the menu that asked may still be closing); gives up after about 2 s rather than present twice.
         func present(_ t: ShareTarget, tries: Int) {
+            #if AM_ISOLATED_REGRESSION
+            DispatchQueue.main.async { [weak self] in self?.onDone() }
+            #else
             guard let window else { onDone(); return }
             var top = window.rootViewController
             while let p = top?.presentedViewController { top = p }
@@ -175,6 +187,7 @@ struct ShareAnchor: UIViewRepresentable {
                 pop.permittedArrowDirections = [.down, .up]
             }
             top.present(vc, animated: true) { ShareAnchor.report?("share presented at \(ShareAnchor.clock()) ms") }
+            #endif
         }
     }
 }

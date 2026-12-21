@@ -124,6 +124,11 @@ final class JourneyTests: XCTestCase {
         shot("20-home-card-after-card")
     }
 
+    #if AM_ISOLATED_REGRESSION
+    func testTabsAndViewer() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testTabsAndViewer() {
         launch()
         for name in ["Latest", "Gallery", "Experiments"] {
@@ -154,6 +159,7 @@ final class JourneyTests: XCTestCase {
             if app.buttons["Close"].firstMatch.exists { app.buttons["Close"].firstMatch.tap() }
         }
     }
+    #endif
 
     func testReader() {
         launch()
@@ -230,6 +236,11 @@ final class JourneyTests: XCTestCase {
         note("04-search-landed", "row: \(said)\n" + (t.exists ? t.label : "no trace label"))
     }
 
+    #if AM_ISOLATED_REGRESSION
+    func testSettingsAndMessage() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testSettingsAndMessage() {
         launch()
         app.buttons["Menu"].firstMatch.tap()
@@ -252,6 +263,7 @@ final class JourneyTests: XCTestCase {
             shot("07-message")
         }
     }
+    #endif
 
     func testOfflineFirstLaunchUsesTheBundledIndex() {
         app.launchArguments += ["-uiTestingOffline"]
@@ -589,6 +601,11 @@ final class JourneyTests: XCTestCase {
     }
 
     /// Review R-08: Share, close the sheet, Share again: the sheet comes again.
+    #if AM_ISOLATED_REGRESSION
+    func testShareTwice() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testShareTwice() {
         launch()
         guard openLawEssay() else { return XCTFail("no law essay") }
@@ -607,6 +624,7 @@ final class JourneyTests: XCTestCase {
         note("32-share", "share sheet shown \(shown) of 2 times")
         XCTAssertEqual(shown, 2)
     }
+    #endif
 
     /// Review R-11: a search landing on the Privacy page opens at the sentence.
     func testSearchLandsOnPrivacy() {

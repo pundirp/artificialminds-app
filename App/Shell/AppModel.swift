@@ -3,6 +3,34 @@ import Network
 import WidgetKit
 import AMCore
 
+#if AM_ISOLATED_MIRROR && !AM_ISOLATED_REGRESSION
+#error("A mirror requires the isolated simulator configuration")
+#endif
+#if AM_ISOLATED_REGRESSION
+#if !DEBUG || !targetEnvironment(simulator)
+#error("Isolated regression requires a Debug simulator build")
+#endif
+
+// Never fall through to a real HTTP client, including when the system relaunches
+// the app without arguments. Only the explicit mirror build defaults to a server.
+enum IsolatedTransport {
+    static func port(_ args: [String], offline: Bool) -> UInt16? {
+        guard !offline else { return nil }
+        let keys = args.indices.filter { args[$0] == "-uiTestingSiteAt" }
+        if let i = keys.first {
+            guard keys.count == 1, i + 1 < args.count,
+                  let value = UInt16(args[i + 1]), value >= 1024,
+                  String(value) == args[i + 1] else { return nil }
+            return value
+        }
+        #if AM_ISOLATED_MIRROR
+        return 49173
+        #else
+        return nil
+        #endif
+    }
+}
+#endif
 /// The app's one model: the index, the store, the places, the connection and where to go next.
 /// Every screen reads from here; nothing below the SwiftUI layer decides content rules (those are
 /// in AMCore, tested on every build).
@@ -184,10 +212,17 @@ final class AppModel {
     init() {
         // UI tests: `-uiTestingOffline` makes every request fail as with no connection, so what opens comes from
         // the store alone.
+        #if AM_ISOLATED_REGRESSION
+        var c: any HTTPClient = NoNetworkClient()
+        if let port = IsolatedTransport.port(ProcessInfo.processInfo.arguments, offline: Self.noNetwork) {
+            c = LocalSiteClient(port: port)
+        }
+        #else
         var c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
         #if DEBUG
         // UI tests only: the site is a test server on 127.0.0.1 (follow the site, FollowTheSiteTests).
         if let port = TestSwitch.siteAt, !Self.noNetwork { c = LocalSiteClient(port: port) }
+        #endif
         #endif
         if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
         if let at = TestSwitch.cutAt { c = CutClient(inner: c, from: Date().addingTimeInterval(at), for: TestSwitch.cutFor) }
@@ -543,6 +578,7 @@ final class AppModel {
         if let search, search.pages.map(\.url) != searchSourceURLs.filter({ Self.searchable($0, router: router) }) {
             loadSearch()
         }
+        #if !AM_ISOLATED_REGRESSION
         var report: (@Sendable (String) -> Void)?
         if Self.tracing {
             report = { line in
@@ -551,6 +587,7 @@ final class AppModel {
             }
         }
         spotlight.update(old: old, new: i, report: report)
+        #endif
         openPending()
         WidgetCenter.shared.reloadAllTimelines()
     }
@@ -850,7 +887,11 @@ final class AppModel {
                 later(after: .experiment) { self.hostNewCover(); self.presentedPicture = p }
             } else { hostNewCover(); presentedPicture = p }
         case .samePage: break
+        #if AM_ISOLATED_REGRESSION
+        case .outside: break
+        #else
         case .outside(let url): UIApplication.shared.open(url)
+        #endif
         case .ignore: break
         }
     }

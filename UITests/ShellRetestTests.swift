@@ -119,6 +119,11 @@ final class ShellRetestTests: XCTestCase {
     /// link (the testers' steps): a double tap at a point of the picture zooms, a pinch zooms, the right arrow key shows
     /// the next picture, More raises no keyboard, Share hands the share sheet to the system at once (the app's trace),
     /// Escape closes.
+    #if AM_ISOLATED_REGRESSION
+    func testViewerZoomKeysShare() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testViewerZoomKeysShare() {
         launch()
         XCTAssertTrue(openViewerFromCell(), "the viewer opens from a gallery cell")
@@ -229,6 +234,7 @@ final class ShellRetestTests: XCTestCase {
             XCTAssertLessThan(last.whole - last.own, 20000, "the system's second share sheet is up within 20 s on a simulator")
         }
     }
+    #endif
 
     /// More, then Share; waits up to `wait` seconds for the system's sheet, takes a shot, closes the sheet (by Escape
     /// first when `escape`, which is recorded). Returns the seconds by the test's clock, or -1.

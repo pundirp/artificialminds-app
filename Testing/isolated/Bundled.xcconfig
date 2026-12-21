@@ -1,0 +1,2 @@
+// Apply only with the existing Debug configuration to both app and UI tests.
+OTHER_SWIFT_FLAGS = $(inherited) -D AM_ISOLATED_REGRESSION

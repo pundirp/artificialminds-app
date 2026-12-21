@@ -274,6 +274,11 @@ final class ReaderFlowUITests: XCTestCase {
 
     /// F4: the reader's Share, twice in one launch (the first after the simulator boots waits for the system's sharing
     /// service). The app hands the sheet over at once, and the page under the sheet stays drawn.
+    #if AM_ISOLATED_REGRESSION
+    func testF4ReaderShare() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testF4ReaderShare() {
         launch()
         let wide = app.windows.firstMatch.frame.width
@@ -296,8 +301,14 @@ final class ReaderFlowUITests: XCTestCase {
         XCTAssertTrue(first.pageKept && second.pageKept, "the page is drawn as before once the sheet has gone")
         XCTAssertFalse(tr.contains("page process ended"), "the page's process did not end")
     }
+    #endif
 
     /// F5: an experiment's Share (The Stitched Movie, then The Mirror Search), as F4.
+    #if AM_ISOLATED_REGRESSION
+    func testF5ExperimentShare() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testF5ExperimentShare() {
         launch()
         let wide = app.windows.firstMatch.frame.width
@@ -322,6 +333,7 @@ final class ReaderFlowUITests: XCTestCase {
         for t in times { XCTAssertLessThan(t.own, 1000, "the app hands the sheet to UIKit at once") }
         XCTAssertFalse(trace.contains("page process ended"), "the page's process did not end")
     }
+    #endif
 
     // MARK: F19: the end link of Human or Machine?
 
