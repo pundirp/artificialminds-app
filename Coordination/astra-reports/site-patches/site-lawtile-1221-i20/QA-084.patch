@@ -1,0 +1,73 @@
+--- a/artificial-minds-and-the-law/artificial-minds-and-the-law.html
++++ b/artificial-minds-and-the-law/artificial-minds-and-the-law.html
+@@ -1846,7 +1846,7 @@
+    that state: its name and group, then its story in two labelled parts, AI personhood and Chatbots. The state lifts on
+    the map and its tile lifts in the key. Pointing previews a state; a click, a tap or Enter keeps it; Escape or a click
+    away returns to Ohio. On a phone the strip is a sheet that rises from the bottom of the screen and closes with its
+-   button, with Escape, with a tap away from the figure, or when the map scrolls out of sight. The stories come from the
++   button, with Escape, with a tap away from the figure, or when the selected tile or map scrolls out of sight. The stories come from the
+    list of all fifty under the figure, so the page holds each story once. Without the script the key, the map and the
+    list stay. */
+ (function () {
+@@ -1981,7 +1981,13 @@
+   }
+ 
+   // ---- the sheet (phone)
++  var sheetWatch = null, revealTimer = null;
++  function stopWatchingSheet() {
++    clearTimeout(revealTimer);
++    if (sheetWatch) { sheetWatch.disconnect(); sheetWatch = null; }
++  }
+   function openSheet(st) {
++    stopWatchingSheet();
+     var was = !sheet.hidden;
+     if (st !== sheetSt) {
+       sheetSt = st;
+@@ -2003,8 +2009,17 @@
+     sheet.hidden = false;
+     sheet.scrollTop = 0;
+     more();
++    // The key follows the map on phones. Raising a tile can scroll the map
++    // away while the selected tile is still in sight. Watch its own source.
++    if (window.IntersectionObserver) {
++      var watch = new IntersectionObserver(function (entries) {
++        if (watch === sheetWatch && !sheet.hidden && !entries[entries.length - 1].isIntersecting) reset();
++      });
++      sheetWatch = watch;
++      watch.observe(anchor || fig.querySelector('.fm-map'));
++    }
+     // keep the chosen state above the sheet's top edge
+-    setTimeout(function () {
++    revealTimer = setTimeout(function () {
+       var an = anchor && anchor.isConnected ? anchor : lift;
+       var r = an.getBoundingClientRect(), top = window.innerHeight - sheet.getBoundingClientRect().height;
+       if (r.height && r.bottom > top - 12) window.scrollBy({ top: r.bottom - top + 24, behavior: reduce ? 'auto' : 'smooth' });
+@@ -2012,6 +2027,8 @@
+     }, was ? 30 : 240);
+   }
+   function closeSheet() {
++    stopWatchingSheet();
++    anchor = null;
+     sheet.hidden = true;
+     sheetSt = null;
+     sheet.classList.remove('more');
+@@ -2021,11 +2038,6 @@
+   sheet.addEventListener('scroll', more, { passive: true });
+   window.addEventListener('resize', more);
+   sheet.querySelector('.fm-close').addEventListener('click', function (ev) { ev.stopPropagation(); reset(); });
+-  if (window.IntersectionObserver) {
+-    new IntersectionObserver(function (en) {
+-      if (!en[0].isIntersecting && !sheet.hidden) reset();
+-    }).observe(fig.querySelector('.fm-map'));
+-  }
+ 
+   // ---- pointing: the map and the tiles preview with a mouse
+   fig.addEventListener('pointerover', function (ev) {
+@@ -2125,6 +2137,7 @@
+       if (nx) { setRoving(nx); nx.focus(); }
+     } else if (ev.key === 'Enter' || ev.key === ' ') {
+       ev.preventDefault();
++      anchor = null;
+       choose(st, false);
+     }
+   });
