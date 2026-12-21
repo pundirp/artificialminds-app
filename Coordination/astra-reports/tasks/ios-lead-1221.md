@@ -47,7 +47,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-033 | H | Removed essay opens blank | Reader | efb3b41 | SE C6 normal and delayed removal passed |
 | QA-034 | M | Retired artwork restored | Reader | a900102 | SE C6 delayed 100 → 99 passed |
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
-| QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | Site patch. 224 isolated cases passed |
+| QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | 17 Pro Max C10 local proposal passed both pan directions |
 | QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. C2 Pro Max failed before fix |
 | QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 Privacy partly clipped. D15 263fc3e retest pending |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
@@ -57,7 +57,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C6 passed protein → folding |
 | QA-044 | M | Latest loses origin after resize | Devices | 119a6c7, e9a403a | D6 restored 132 of 132 delayed targets. Intermediate widths still a risk |
 | QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Pro and SE C6 Law and Canon. R8 on-device retest pending |
-| QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | Independent 33 clipping and 162 timing cases passed. Native pending |
+| QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | C10 phone Contents passed. Split sidebar still pending |
 | QA-047 | M | Gallery indexes unavailable text | Navigation | 9a0caf2 | Mini C2 reproduced |
 | QA-048 | M | Quiz indexes hidden answers | Interactions | 2bb4940 | Mini C2 reproduced |
 | QA-049 | M | Map rejects ordinary punctuation | Keyboard | fb017b6 | Independent punctuation replay passed |
@@ -72,7 +72,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-058 | H | Remove can fail on full disk | Devices | dfb6527 | Baseline failed on full disk. D10 isolated replay passed |
 | QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
 | QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE baseline and folded C2 maximum confirmed |
-| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | SE baseline and folded C2 twice |
+| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | SE baseline, folded C2 and C10 Pro Max landscape |
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE preview passed normal then mixed order. Folded pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
@@ -82,7 +82,13 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
-| QA-071 | M | Full ranking loses book and score labels | Interactions | — | C2 phone at Large and maximum |
+| QA-071 | M | Full ranking loses book and score labels | Interactions | 2582548 proposal | C2 phone at Large and maximum |
+
+## iPhone 17 Pro Max · offline C10 preview · [50865474216](https://github.com/pundirp/artificialminds-app/actions/runs/50865474216/job/156998240520)
+
+- QA-036. On 293c1a2 plus temporary proposals ea1da76, opened A Talking Machine of Your Own → chapter 1 → archive scan. Tapped outside to dismiss, then The whole page at full size → landscape left → maximum text. About 168 usable pixels high vs about 30 before at the same display scale. Read a paragraph, panned sideways to Algeria. Close was visible. No on-site change.
+- QA-046. From the open scan chose chapter 2 through Contents. Overlay dismissed, correct chapter appeared, Contents highlighted 2. Phone route passes. Split sidebar still needs separate observation.
+- QA-061. Select Small glossary → Contents in maximum landscape. No selected entry visible until scrolling down, then Small glossary in red. Confirmed on this earlier build. No new screenshots exported.
 
 ## iPhone 17 Pro Max · C2 Canon comparison · 50841373959 job 156914154556
 
