@@ -1179,11 +1179,10 @@
       "owner": "Astra / Gallery N6",
       "base": "astra/ios-combined-1221-c8",
       "start": "50028b75bb996f5bda7eb3819de22ecd4cb392d9",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/App/Gallery/GalleryView.swift",
-        "app/App/Shell/AppModel.swift",
         "app/UITests/GallerySearchCoverageTests.swift",
         "app/Coordination/astra-reports/tasks/ios-gallery-1221-n6.md"
       ],
@@ -1194,8 +1193,15 @@
         "astra/ios-notice-1221-d1": "57685fbffe7c2542b5da1fa02c44eed575783799",
         "astra/ios-combined-1221-c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
-      "updated": "2026-12-21T17:37:16.428Z",
-      "note": "QA-047 reserve GalleryView from D1, AppModel installSearch, isolated UI test and report. Handoff AppModel to I8 once published."
+      "updated": "2026-12-21T17:40:33.048Z",
+      "note": "N6 9a0caf2 verified atop C8. Swift parse, XCTest type-check, 15 destinations and 9 queries × 3 passes checked with JSON and URL stand-ins. No UI. Approved for isolated assembly. Handing off only AppModel.swift to I8 on N6.",
+      "published": "9a0caf2b0c58f7211af68be80f778d77b129f0d7",
+      "head": "9a0caf2b0c58f7211af68be80f778d77b129f0d7",
+      "handoff": {
+        "to": "ios-quiz-1221-i8",
+        "path": "app/App/Shell/AppModel.swift",
+        "head": "9a0caf2b0c58f7211af68be80f778d77b129f0d7"
+      }
     }
   ]
 }
