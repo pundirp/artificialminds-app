@@ -1492,6 +1492,27 @@
       },
       "updated": "2026-12-21T18:16:51.838Z",
       "note": "QA-060 transfer RootView and SettingsView from D7 on C10. Reserve OfflineLine in Theme, offline Settings target and test."
+    },
+    {
+      "id": "ios-cache-1221-d10",
+      "owner": "Astra / Cache D10",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d10",
+      "base": "astra/ios-search-1221-k10",
+      "start": "3f2d909c1c104b0216b861e62bc232c8a10b6593",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-search-1221-k10": "3f2d909c1c104b0216b861e62bc232c8a10b6593"
+      },
+      "state": "active",
+      "why": "QA-058. Let Remove finish when an unrelated download runs out of space.",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d10.md"
+      ],
+      "note": "K10 handed over AppModel.swift on board ed1dcbba. K10 128 ahead and zero behind main. No UI, runner or workflow.",
+      "updated": "2026-12-21T18:17:08.522Z"
     }
   ]
 }
