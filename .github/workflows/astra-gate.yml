@@ -4,7 +4,7 @@ on:
     branches: [astra/gate]
     paths: [.github/workflows/astra-gate.yml]
 permissions:
-  contents: write
+  contents: read
 jobs:
   mac:
     name: Mac ${{ matrix.tag }}
@@ -15,9 +15,13 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"storephone","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
-          - {"tag":"storepad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
-          - {"tag":"storeduo","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
+          - {"tag":"release","kind":"release","mini":false,"icon":false,"amdevice":"mac"}
+          - {"tag":"duo-b","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests -skip-testing:ArtificialMindsUITests/JourneyTests -skip-testing:ArtificialMindsUITests/RetestCTests -skip-testing:ArtificialMindsUITests/Step6ShellFixTests -skip-testing:ArtificialMindsUITests/VisitCountTests -skip-testing:ArtificialMindsUITests/OfflineTests -skip-testing:ArtificialMindsUITests/AppListsTests -skip-testing:ArtificialMindsUITests/WidgetAndSpotlightTests"}
+          - {"tag":"duo-a","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"a","sel":"-only-testing:ArtificialMindsUITests/JourneyTests -only-testing:ArtificialMindsUITests/RetestCTests -only-testing:ArtificialMindsUITests/Step6ShellFixTests -only-testing:ArtificialMindsUITests/VisitCountTests -only-testing:ArtificialMindsUITests/OfflineTests -only-testing:ArtificialMindsUITests/AppListsTests -only-testing:ArtificialMindsUITests/WidgetAndSpotlightTests"}
+          - {"tag":"iphone-a","mini":false,"icon":true,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"a","sel":"-only-testing:ArtificialMindsUITests/JourneyTests -only-testing:ArtificialMindsUITests/RetestCTests -only-testing:ArtificialMindsUITests/Step6ShellFixTests -only-testing:ArtificialMindsUITests/VisitCountTests -only-testing:ArtificialMindsUITests/OfflineTests -only-testing:ArtificialMindsUITests/AppListsTests -only-testing:ArtificialMindsUITests/WidgetAndSpotlightTests"}
+          - {"tag":"iphone-b","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-skip-testing:ArtificialMindsUITests/JourneyTests -skip-testing:ArtificialMindsUITests/RetestCTests -skip-testing:ArtificialMindsUITests/Step6ShellFixTests -skip-testing:ArtificialMindsUITests/VisitCountTests -skip-testing:ArtificialMindsUITests/OfflineTests -skip-testing:ArtificialMindsUITests/AppListsTests -skip-testing:ArtificialMindsUITests/WidgetAndSpotlightTests"}
+          - {"tag":"ipad-a","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"a","sel":"-only-testing:ArtificialMindsUITests/JourneyTests -only-testing:ArtificialMindsUITests/ShellRetestTests -only-testing:ArtificialMindsUITests/RetestCTests -only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/WidgetAndSpotlightTests -only-testing:ArtificialMindsUITests/HuntDeviceTests -only-testing:ArtificialMindsUITests/AppListsTests -skip-testing:ArtificialMindsUITests/OfflineTests -skip-testing:ArtificialMindsUITests/VisitCountTests -skip-testing:ArtificialMindsUITests/VisitLabelTests -skip-testing:ArtificialMindsUITests/JourneyTests/testReaderSurvivesProcessKill -skip-testing:ArtificialMindsUITests/JourneyTests/testSearchLandsOnPrivacy -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows -skip-testing:ArtificialMindsUITests/RetestCTests/testC08SiteDownLine -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C03KeepAndRemove -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C10ChapterAddressColdStart -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C13PictureAddressColdStart -skip-testing:ArtificialMindsUITests/ShellTests/testA20KeepStatesAgree -skip-testing:ArtificialMindsUITests/ShellTests/testC06ViewerOffline -skip-testing:ArtificialMindsUITests/ShellTests/testC11SaveToPhotos -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit -skip-testing:ArtificialMindsUITests/F18AddressTests"}
+          - {"tag":"ipad-b","mini":true,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests -skip-testing:ArtificialMindsUITests/OfflineTests -skip-testing:ArtificialMindsUITests/VisitCountTests -skip-testing:ArtificialMindsUITests/VisitLabelTests -skip-testing:ArtificialMindsUITests/JourneyTests/testReaderSurvivesProcessKill -skip-testing:ArtificialMindsUITests/JourneyTests/testSearchLandsOnPrivacy -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2SlowPageShownWithNoTap -skip-testing:ArtificialMindsUITests/ReaderFlowUITests/testF2TryAgainLoadsAndShows -skip-testing:ArtificialMindsUITests/RetestCTests/testC08SiteDownLine -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C02LatePageShown -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C03KeepAndRemove -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C10ChapterAddressColdStart -skip-testing:ArtificialMindsUITests/RetestCTests/testR2C13PictureAddressColdStart -skip-testing:ArtificialMindsUITests/ShellTests/testA20KeepStatesAgree -skip-testing:ArtificialMindsUITests/ShellTests/testC06ViewerOffline -skip-testing:ArtificialMindsUITests/ShellTests/testC11SaveToPhotos -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen -skip-testing:ArtificialMindsUITests/Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit -skip-testing:ArtificialMindsUITests/F18AddressTests -skip-testing:ArtificialMindsUITests/JourneyTests -skip-testing:ArtificialMindsUITests/ShellRetestTests -skip-testing:ArtificialMindsUITests/RetestCTests -skip-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -skip-testing:ArtificialMindsUITests/ReaderFixTests -skip-testing:ArtificialMindsUITests/WidgetAndSpotlightTests -skip-testing:ArtificialMindsUITests/HuntDeviceTests -skip-testing:ArtificialMindsUITests/AppListsTests"}
     defaults:
       run:
         shell: bash
@@ -29,7 +33,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "cd920d965be9d308b33168cd2885fe0a8ba573ab" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "bdb15728f0f79e53319a3b30de562e049625ff79" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -156,154 +160,7 @@ jobs:
           assert s.count(a)==1
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
           PY
-          cat > UITests/ReviewShots.swift <<'SWIFT'
-          import XCTest
-          final class ReviewShots: XCTestCase {
-              let app = XCUIApplication()
-              override func setUp() { continueAfterFailure = false }
-              func home(_ path:String = "") {
-                  app.launchArguments = ["-uiTestingFreshFolder","-introDismissed","YES","-latestLastVisit",""]
-                  if !path.isEmpty { app.launchArguments += ["-uiTestingLateAddress","amsite://artificial-minds.org/"+path] }
-                  app.launch()
-                  sleep(path.isEmpty ? 2 : 6)
-              }
-              func btn(_ s:String)->XCUIElement { app.buttons.matching(NSPredicate(format:"label == %@ OR identifier == %@",s,s)).firstMatch }
-              func tap(_ e:XCUIElement){
-                  if e.waitForExistence(timeout:2) && e.isHittable { e.tap(); usleep(800000) }
-              }
-              func pic(_ n:String) {
-                  usleep(550000)
-                  let a = XCTAttachment(uniformTypeIdentifier:"public.png",name:"amproof-"+n,payload:XCUIScreen.main.screenshot().pngRepresentation,userInfo:nil)
-                  a.name="amproof-"+n
-                  a.lifetime = .keepAlways
-                  add(a)
-              }
-              func testWalk() {
-                  let essay="A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"
-                  let web=app.webViews.firstMatch
-                  if ProcessInfo.processInfo.environment["AM_DEVICE"] == "duo" {
-                      home()
-                      let width=app.frame.width
-                      if let pose = NSClassFromString("AMOpenTestDuo") as? NSObject.Type {
-                          _ = pose.perform(NSSelectorFromString("openForWalk"))
-                      }
-                      sleep(3)
-                      XCTAssertGreaterThan(app.frame.width,width)
-                      pic("10-unfolded")
-                      home(essay)
-                      pic("10-reading")
-                      return
-                  }
-                  home()
-                  pic("01-home")
-                  tap(btn("Gallery"))
-                  sleep(3)
-                  pic("05-gallery")
-                  tap(app.descendants(matching:.any)["gallery-today"].firstMatch)
-                  sleep(3)
-                  pic("06-picture")
-                  tap(btn("viewer-close"))
-                  tap(btn("Search"))
-                  let field=app.textFields["search-field"].firstMatch
-                  if field.waitForExistence(timeout:3) {
-                      field.tap()
-                      field.typeText("toddler\n")
-                      sleep(2)
-                      pic("07-search")
-                  }
-                  tap(btn("Done"))
-                  tap(btn("Menu"))
-                  tap(btn("Settings"))
-                  pic("09-settings")
-                  home(essay)
-                  pic("02-opening")
-                  if btn("Contents").isHittable { tap(btn("Contents")) }
-                  pic("08-contents")
-                  home(essay)
-                  for i in 1...3 {
-                      let start=web.coordinate(withNormalizedOffset:CGVector(dx:0.65,dy:0.77))
-                      start.press(forDuration:0.12,thenDragTo:web.coordinate(withNormalizedOffset:CGVector(dx:0.65,dy:0.28)),withVelocity:.slow,thenHoldForDuration:0.4)
-                      pic("03-diagram-\(i)")
-                  }
-                  home("can-artificial-minds-feel/c01-mirror-search.html")
-                  tap(btn("Begin"))
-                  tap(btn("Skip"))
-                  let input=web.textFields.firstMatch
-                  tap(input)
-                  if input.isHittable {
-                      input.typeText("Blue sky")
-                      pic("04-experiment")
-                      tap(btn("File it"))
-                      sleep(2)
-                      pic("04-filed")
-                  }
-              }
-          }
-          SWIFT
-          cat > UITests/AMOpenTestDuo.m <<'OBJC'
-          // XCTest only. Pose protocol documented by apptects UG and auto-mobile
-          // https://gist.github.com/apptects/085207d48d163ac9c353aefee1cb6752
-          #import <Foundation/Foundation.h>
-          #if TARGET_OS_SIMULATOR
-          #import <dlfcn.h>
-          #import <mach/mach_time.h>
-          static NSDictionary *attrs;
-          static void changed(void *a,void *b,void *c,unsigned kind,void *d){}
-          static bool setValue(void *a,void *b,void *c,void *k,void *v){return false;}
-          static void *valueFor(void *a,void *b,void *c,void *k){
-              id result = attrs[(__bridge NSString *)k];
-              return (__bridge_retained void *)result;
-          }
-          static void *sample(void *a,void *b,void *c,unsigned kind,void *d,unsigned opts){return NULL;}
-          static int outputEvent(void *a,void *b,void *c,void *d){return (int)0xe00002c7;}
-          static struct {
-              typeof(changed) *notify;
-              typeof(setValue) *set;
-              typeof(valueFor) *copy;
-              typeof(sample) *sampleFn;
-              typeof(outputEvent) *send;
-          } handlers = {changed,setValue,valueFor,sample,outputEvent};
-          @interface AMOpenTestDuo : NSObject
-          @end
-          @implementation AMOpenTestDuo
-          + (void)openForWalk {
-              if (![NSProcessInfo.processInfo.environment[@"SIMULATOR_DEVICE_NAME"] hasPrefix:@"am-ci-"]) return;
-              void *io=dlopen("/System/Library/Frameworks/IOKit.framework/IOKit",RTLD_NOW);
-              if(!io) return;
-          #define RESOLVE(ret,fn,params) ret (*fn) params = dlsym(io,#fn); if(!fn) return
-              RESOLVE(void *,IOHIDEventSystemClientCreateWithType,(void *,int,void *));
-              RESOLVE(void,IOHIDEventSystemClientSetDispatchQueue,(void *,dispatch_queue_t));
-              RESOLVE(void,IOHIDEventSystemClientActivate,(void *));
-              RESOLVE(void *,IOHIDVirtualServiceClientCreate,(void *,NSDictionary *,void *,void *,void *));
-              RESOLVE(CFDataRef,IOCFSerialize,(NSDictionary *,CFOptionFlags));
-              RESOLVE(CFTypeRef,IOHIDEventCreateVendorDefinedEvent,(void *,uint64_t,unsigned,unsigned,unsigned,const UInt8 *,CFIndex,unsigned));
-              RESOLVE(bool,IOHIDVirtualServiceClientDispatchEvent,(void *,CFTypeRef));
-              static dispatch_queue_t queue;
-              queue=dispatch_queue_create("test.duo.pose",DISPATCH_QUEUE_SERIAL);
-              void *client=IOHIDEventSystemClientCreateWithType(NULL,2,NULL);
-              if(!client) return;
-              IOHIDEventSystemClientSetDispatchQueue(client,queue);
-              IOHIDEventSystemClientActivate(client);
-              attrs=@{@"Product":@"Duo test pose",@"Transport":@"Virtual",
-                  @"PrimaryUsage":@91,@"PrimaryUsagePage":@0xff61,
-                  @"DeviceUsagePairs":@[@{@"DeviceUsage":@91,@"DeviceUsagePage":@0xff61}]};
-              void *hinge=IOHIDVirtualServiceClientCreate(client,attrs,&handlers,NULL,NULL);
-              if(!hinge) return;
-              [NSThread sleepForTimeInterval:1];
-              CFDataRef bytes=IOCFSerialize(@{@"type":@"range",@"value":@180.0,@"source":@"hinge-slider-control"},0);
-              if(!bytes) return;
-              CFTypeRef event=IOHIDEventCreateVendorDefinedEvent(NULL,mach_absolute_time(),0xff61,91,0,CFDataGetBytePtr(bytes),CFDataGetLength(bytes),0);
-              if(event) {
-                  IOHIDVirtualServiceClientDispatchEvent(hinge,event);
-                  CFRelease(event);
-              }
-              CFRelease(bytes);
-              [NSThread sleepForTimeInterval:4];
-          }
-          @end
-          #endif
           
-          OBJC
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
@@ -392,8 +249,6 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
-          xcrun simctl ui "$SIM" appearance light >.gate/light.log 2>&1
-          xcrun simctl status_bar "$SIM" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 >.gate/status.log 2>&1
           SEL="${{ matrix.sel }}"
           echo "GATE selection: $SEL"
           # The step ends itself by an alarm before the job's hour, leaving time for the summary and the simulator's deletion.
@@ -518,74 +373,6 @@ jobs:
             python3 -I .gate/summary.py "$b" "$OUT/$b-summary.json" "$OUT/$b-tests.json" "$OUT" || echo "GATE summary failed for $b"
           done
           ls "$OUT"
-
-      - name: Save only named reader captures
-        if: always()
-        timeout-minutes: 10
-        env:
-          JOB_TOKEN: ${{ github.token }}
-          KIND: ${{ matrix.tag }}
-        run: |
-          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
-          exec 2>/dev/null
-          xcrun xcresulttool export attachments --path "artifacts/$KIND.xcresult" --output-path exported >.gate/export.log
-          python3 -IB - <<'PY'
-          import os, re, pathlib, subprocess, base64
-          from pathlib import Path
-          source=Path('sim-out')
-          repo=Path('screens')
-          repo.mkdir(exist_ok=True)
-          def git(*args,ok=True):
-              p=subprocess.run(['git','-C',str(repo),*args],capture_output=True,check=ok)
-              return p.returncode
-          def run():
-              import json, shutil
-              def walk(o):
-                  if isinstance(o,list):
-                      for x in o:yield from walk(x)
-                  if isinstance(o,dict):
-                      if 'exportedFileName' in o: yield o
-                      for x in o.values():yield from walk(x)
-              src=Path('exported')
-              source.mkdir(exist_ok=True)
-              for a in walk(json.loads((src/'manifest.json').read_text())):
-                  label=a.get('suggestedHumanReadableName','')
-                  m=re.search(r'amproof-([A-Za-z0-9_-]+)',label)
-                  if not m:continue
-                  f=src/a['exportedFileName']
-                  assert f.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
-                  shutil.copyfile(f,source/(m[1].split('_0_')[0]+'.png'))
-              print('Captured',len(list(source.iterdir())))
-              assert list(source.iterdir())
-              url='https://github.com/pundirp/artificialminds-app.git'
-              git('init','-q')
-              git('config','user.name','Astra')
-              git('config','user.email','astra@example.invalid')
-              ref='refs/heads/astra/shots'
-              if git('ls-remote','--exit-code',url,ref,ok=False)==0:
-                  git('fetch','-q','--depth=1',url,ref)
-                  git('checkout','-q','--detach','FETCH_HEAD')
-              folder=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'+os.environ['KIND']
-              folder='Coordination/astra-reports/store-shots/'+folder
-              dest=repo/folder
-              dest.mkdir(parents=True)
-              pass
-              lines=['# Reader review','']
-              for shot in sorted(source.iterdir()):
-                  assert re.fullmatch(r'[A-Za-z0-9_-]+\.(png)',shot.name)
-                  shot.rename(dest/shot.name)
-                  lines.append('- ['+shot.name+']('+shot.name+')')
-              (dest/'index.md').write_text('\n'.join(lines)+'\n')
-              git('add','--',folder)
-              git('commit','-qm','[Astra] Simulator screenshots '+folder)
-              token=os.environ.pop('JOB_TOKEN')
-              os.environ.update(GIT_CONFIG_COUNT='1',GIT_CONFIG_KEY_0='http.https://github.com/.extraheader',GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+base64.b64encode(('x-access-token:'+token).encode()).decode())
-              git('push','-q',url,'HEAD:'+ref)
-              print('Published',len(lines)-2,'images')
-          try:run()
-          except Exception as e:print('Publication failed',type(e).__name__);raise SystemExit(1)
-          
-          PY
 
       - name: Delete this job's simulators only
         if: always()
