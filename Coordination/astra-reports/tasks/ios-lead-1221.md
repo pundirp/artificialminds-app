@@ -84,13 +84,22 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
 | QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone failed. SE C21 proposal passed |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C20 mini passed three books in both layouts |
-| QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C19 SE A and B, bundled control clear. Keyboard reproduced decoder failure |
-| QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C19 SE twice. Independent source confirmation |
+| QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C23 SE Privacy scales passed on A and B |
+| QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C23 SE 1 → 2 → 1 and valid control passed |
 | QA-075 | M | Experiments loses fifth row after resizing | Devices | a6d9aa0 | Pro 13 C2, unchanged size passed |
 | QA-076 | L | Nonfiction dates cross card borders | Interactions | ef70b62 proposal | C20 mini portrait maximum |
 | QA-077 | M | Cold launch leaves book detail | Navigation | 515c9e1 | C20 mini twice, warm control held |
-| QA-078 | M | Gallery drops opening row after text change | Navigation | Pending | C21 cover twice |
-| QA-079 | L | Collection headings split mid-word | Navigation | Pending | C21 cover maximum |
+| QA-078 | M | Gallery drops opening row after text change | Navigation | b54957d | C21 cover twice |
+| QA-079 | L | Collection headings split mid-word | Navigation | b54957d | C21 cover maximum |
+| QA-080 | Test | Blank Home preview art on fixture B | Devices | Investigating | C23 SE, check fixture assets |
+| QA-081 | L | Failed gallery tile indistinguishable from loading | Navigation | Pending | C23 SE local A and B |
+
+## C23 iPhone SE portrait · job 157115460840 · local controlled responses
+
+- QA-073 independent pass on Privacy. A → Keep Gallery → 98/99 → retry → maximum → Privacy showed scales. Back returned to the complete row. Fresh B → Keep → Kept → Privacy at Large showed scales too. This verifies the specific images, not every format or corrupted file.
+- QA-074 independent pass. A → Done → Gallery → down one screen → first tile. This did not load. Next showed the hand photo What Lay Here. Previous showed the same accurate error. B control showed the lichen photo in grid and viewer.
+- QA-080 probe. B after complete Keep → Gallery → Home. Gray Still Point strip and blank Feel, Canon and Truck previews. Expand Feel → gray art. Open full essay → complete train illustration. Back → gray preview persists. Devices checking fixture coverage. Expect matching artwork if supplied. No product verdict.
+- QA-081. A as above. First grid cell remained a blank gray rectangle before opening and after returning from the failed viewer. Expect a settled failure distinguishable from loading. B rendered immediately. Navigation assigned. Visual checks, no new export.
 
 ## C15 unfolded Duo · 157027589229 · local mirror and bundled offline
 
