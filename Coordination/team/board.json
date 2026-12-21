@@ -580,7 +580,6 @@
       "start": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c3.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Continue C2 0a6cf6b, 77 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -596,8 +595,8 @@
         "astra/ios-search-1221-k4": "e5d016b4826cd4b3a6cfbf80bd0a567c719d042c",
         "astra/ios-home-1221-n5": "8662043a621f5d2c1a979f0560e3b5b144a2a890"
       },
-      "updated": "2026-12-21T16:17:49.179Z",
-      "note": "C3 f5593aff6ffee4b23fb496ba881d15ce376de803 delivered to lead QA for isolated testing. All five ancestors, ten final files and Swift syntax verified. Independent build and device checks pending.",
+      "updated": "2026-12-21T16:32:09.934Z",
+      "note": "C3 f5593aff6ffee4b23fb496ba881d15ce376de803 delivered to lead QA for isolated testing. All five ancestors, ten final files and Swift syntax verified. Independent build and device checks pending. Handed shared/release to C4 for isolated testing only.",
       "head": "f5593aff6ffee4b23fb496ba881d15ce376de803",
       "published": "f5593aff6ffee4b23fb496ba881d15ce376de803",
       "reports_commit": "e8fceae4dd10688c53df31b5b2cd539ade39415f"
@@ -730,6 +729,28 @@
       ],
       "note": "D1 and D2 writer transfers RootView and SettingsView only, confirmed exact match to C3. No runner or UI. Lead independently tests.",
       "updated": "2026-12-21T16:28:05.457Z"
+    },
+    {
+      "id": "ios-combined-1221-c4",
+      "branch": "astra/ios-combined-1221-c4",
+      "owner": "Astra / Test assembly C4",
+      "base": "astra/ios-combined-1221-c3",
+      "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c4.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C3 f5593af, 87 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-combined-1221-c3": "f5593aff6ffee4b23fb496ba881d15ce376de803",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "updated": "2026-12-21T16:32:09.934Z",
+      "note": "Transfer C3 assembly claim to C4 for isolated QA of R5 R6 and D3. No runner or shared product changes."
     }
   ]
 }
