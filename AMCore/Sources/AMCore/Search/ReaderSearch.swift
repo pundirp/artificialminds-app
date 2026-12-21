@@ -16,14 +16,12 @@ extension SearchEngine {
     /// Keep the site's phrase hits. Its phrase search only considers body lines, so
     /// a quoted full title can otherwise list references without the article itself.
     public func searchForReader(_ input: String, pass: SearchPass = .entered) -> SearchResults {
-        // A pasted combining mark can otherwise split a word in two. Normalize only
-        // the query so all highlighted ranges still refer to the original article text.
         let query = input.precomposedStringWithCanonicalMapping
         var result = search(query, pass: pass)
         let folded = SearchText.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         guard folded.count > 2, folded.first == 34, folded.last == 34 else { return result }
         let title = folded.dropFirst().dropLast()
-        guard let page = pages.first(where: { title.elementsEqual(SearchText.fold($0.title)) }) else {
+        guard let page = pages.first(where: { title.elementsEqual(SearchText.fold($0.title.precomposedStringWithCanonicalMapping)) }) else {
             return result
         }
 
