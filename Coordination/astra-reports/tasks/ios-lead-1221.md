@@ -13,7 +13,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | ID | Priority | Observation | Owner | Proposed commit | Independent check or next step |
 |---|---|---|---|---|---|
 | QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | R10 638cff5 held SE stock and preview Figure 4. Duo pending |
-| QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE C2 held |
+| QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE and 17 Pro Max C2 held |
 | QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max. Native comparison pending |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
 | QA-005 | Test | Rotation stalls | Lead | — | iPad. Separate command time from app lag |
@@ -39,9 +39,9 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-025 | L | Faint detector status | Interactions | 11b05b5 | NOT RUN visible in SE and folded preview |
 | QA-026 | L | Verdict repeated | Interactions | — | Editorial decision open. Words untouched |
 | QA-027 | M | Offline notice crowds titles | Devices | 57685fb | SE C2 scrolls away. Folded C2 scrolls away |
-| QA-028 | H | Caption opens wrong destination | Keyboard | 08f2632 | SE C2 passed for egret. Original phone pending |
+| QA-028 | H | Caption opens wrong destination | Keyboard | 08f2632 | SE C2 egret passed. C2 phone passed both captions |
 | QA-029 | M | Home excerpt hidden | Keyboard | e5d016b | Phone reproduced. Retest C3 or later |
-| QA-030 | M | Hidden quiz score indexed | Keyboard | 710bfdf | SE C2 passed for 10where |
+| QA-030 | M | Hidden quiz score indexed | Keyboard | 710bfdf | SE and 17 Pro Max C2 passed for 10where |
 | QA-031 | H | Incomplete Gallery labelled Kept | Devices | 36e572e | SE C6 interrupted at zero passed. Unfolded retest pending |
 | QA-032 | M | Cannot cancel failed Keep | Devices | 36e572e | SE C6 offline and sustained cut both passed |
 | QA-033 | H | Removed essay opens blank | Reader | efb3b41 | SE C6 normal and delayed removal passed |
@@ -81,6 +81,12 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C13 SE twice, no wording change approved |
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
+| QA-070 | M | Fiction heading splits book cover in landscape | Interactions | — | C2 phone observed. Cause and baseline pending |
+
+## iPhone 17 Pro Max · independent C2 [50841373959](https://github.com/pundirp/artificialminds-app/actions/runs/50841373959/job/156914154556) · offline portrait
+
+- QA-028. Search egret → title → close → Search → description. Both show The Egret, Listening at 99/99. Clear and enter granite boulder. The caption opens Eight Hundred Years on One Stone at 1/99. QA-030. Clear → 10where → no result. Clear → folding → 33 results. QA-002. Tap the title → maximum type without scrolling. The full robot arm and shirt stay above the enlarged title. All three passed the original steps on C2.
+- QA-070. Large system text, standard reading. From Home open The AI-Future Canon → scroll down one viewport to put the second card halfway down → open book 2 → Back → landscape left. Expect a fixed heading flush with the reading area's upper edge. On the settled 796 × 367 preview the toolbar ends at y40. Rank 1, year 2019 and a slice of the first cover appear above the white Fiction strip at y93–139. The rest of the same cover appears underneath. Title obscured. Portrait returns correctly. Investigating after direct visual observation. No new screenshots exported.
 
 ## Unfolded Duo · C16 2b89722 · [50879016724](https://github.com/pundirp/artificialminds-app/actions/runs/50879016724/job/157045435319)
 
