@@ -64,10 +64,18 @@ struct LatestView: View {
                     guard visible, width > 0, let saved = origin else { return }
                     await Task.yield()
                     guard !Task.isCancelled, origin?.pieceID == saved.pieceID else { return }
+                    guard sections.contains(where: { $0.rows.contains { $0.piece.id == saved.pieceID } }) else {
+                        origin = nil
+                        return
+                    }
+                    // Back can reveal the old dimensions one frame before a size change arrives.
+                    // Leave that row in place until the new layout or the reader's next scroll.
+                    guard saved.layout != layout else { return }
                     origin = nil
-                    guard saved.layout != layout,
-                          sections.contains(where: { $0.rows.contains { $0.piece.id == saved.pieceID } }) else { return }
                     proxy.scrollTo(LatestTarget(pieceID: saved.pieceID), anchor: .top)
+                }
+                .onScrollPhaseChange { _, phase in
+                    if phase == .interacting || phase == .animating { origin = nil }
                 }
                 .onChange(of: model.tab) { _, tab in
                     if tab != .latest { origin = nil }
