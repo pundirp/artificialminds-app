@@ -218,13 +218,12 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Viewer/PictureViewer.swift",
         "app/UITests/GalleryReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-gallery-1221-n2.md"
       ],
       "why": "QA-016 and QA-017. Keep the last viewed artwork accurate and respect an explicit return to the gallery top. Base includes the tested reader 43 commits ahead of main with none missing.",
-      "updated": "2026-12-21T15:35:46.272Z",
-      "note": "QA-016 and QA-017, restoration fixes and two isolated UI tests at 6bfde57. Swift replay, parser and isolated test type checks passed. No simulator. Independent UI verification required. Task report ea964d1. Lead QA approved transfer of GalleryView.swift to ios-gallery-1221-n3 for a separate QA-018 change. Retain N2 and apply both deltas.",
+      "updated": "2026-12-21T20:51:38.082Z",
+      "note": "QA-016 and QA-017, restoration fixes and two isolated UI tests at 6bfde57. Swift replay, parser and isolated test type checks passed. No simulator. Independent UI verification required. Task report ea964d1. Lead QA approved transfer of GalleryView.swift to ios-gallery-1221-n3 for a separate QA-018 change. Retain N2 and apply both deltas. N2 approves PictureViewer.swift transfer only to ios-image-1221-n9 on C21 after ancestry and file identity verification.",
       "published": "6bfde57d805731065f6389b161c89a83c9e1266b",
       "tested_base": "bdb15728f0f79e53319a3b30de562e049625ff79",
       "reports_commit": "ea964d1a9c0100aac3e3188a331c1de122dbf1cb",
@@ -2313,6 +2312,29 @@
       "head": "127c933421f5fcea6c45aa685ed77e4516c0567f",
       "published": "127c933421f5fcea6c45aa685ed77e4516c0567f",
       "reports_commit": "5b7f10d559d6fca15c82fa949c63d39cabfb9a23"
+    },
+    {
+      "id": "ios-image-1221-n9",
+      "branch": "astra/ios-image-1221-n9",
+      "owner": "Astra / Gallery N9",
+      "base": "astra/ios-combined-1221-c21",
+      "start": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Viewer/PictureViewer.swift",
+        "app/App/Support/StoredImage.swift",
+        "app/Coordination/astra-reports/tasks/ios-image-1221-n9.md"
+      ],
+      "why": "QA-074. Use existing failure copy for invalid picture responses. Verified C21 includes all main and candidate work, 162 commits ahead of main.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c21": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+        "astra/ios-gallery-1221-n2": "6bfde57d805731065f6389b161c89a83c9e1266b"
+      },
+      "updated": "2026-12-21T20:51:38.082Z",
+      "note": "N2 hands off PictureViewer. D18 confirms Fetcher retains invalid image error."
     }
   ]
 }
