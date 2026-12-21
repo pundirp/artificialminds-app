@@ -66,11 +66,11 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-052 | M | Reopening Search loses submitted state | Keyboard | Pending | Mini C2 4 to 63 to 4 |
 | QA-053 | M | Experiment search drops the target passage | Interactions | d512202 | Mini C2 twice. Movie replay passed. Short labels still misroute in simulation |
 | QA-054 | M | Mirror Search offers hidden prompts and report | Interactions | f4a6d87 | SE C6 confirmed twice. I10 independent logic passed |
-| QA-055 | H | HTML mistaken for offline artwork | Devices | Pending | Confirmed in storage replay. SE queued |
-| QA-056 | M | Settings origin lost after nested overlay | Navigation | Pending | Swift replay. Device pending |
-| QA-057 | Probe | Low Data change during a download | Devices | Pending | Check policy and automatic requests |
-| QA-058 | H | Remove can fail on full disk | Devices | Pending | In-memory reproduction. Independent replay pending |
-| QA-059 | Probe | Retired original without variants persists | Devices | Pending | Verify catalog eligibility |
+| QA-055 | H | HTML mistaken for offline artwork | Devices | 920edc6 | Independently reproduced in storage replay. SE queued |
+| QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | Swift replay. Device pending |
+| QA-057 | M | Low Data change during a download | Devices | Pending | Background prefetch verified on both versions |
+| QA-058 | H | Remove can fail on full disk | Devices | Pending | Independent file store replay passed with space, failed on full disk |
+| QA-059 | L | Retired original without variants persists | Devices | Pending | Valid schema, synthetic catalog only |
 
 ## Additional recovery probes · bdb1572 and C9
 
@@ -141,7 +141,11 @@ Initial leads below. The later mini results above supersede these predictions. S
 - QA-051 · Search Jürgen with U+00FC, clear, repeat with u followed by U+0308. Expect one matching result for both. One then zero in Swift. Eleven accented controls varied with representation.
 - QA-052 · Submit art, note count, Done → Gallery → reopen Search and wait. Expected retained text and submitted result set to agree. The sheet may rebuild the results as an unsubmitted query. Verify count and intent before assigning a fix.
 
+[Storage reproductions](https://github.com/pundirp/artificialminds-app/blob/13e38b9bf311e18e5b7cd6819ff4768a5fd3e2cc/Coordination/astra-reports/tasks/ios-cache-1221-d8.md) · Independent Reader replay on baseline and C10 confirmed all four storage probes. QA-055 produced zero decodable images. QA-057 starts no prefetch when constrained at launch but continues after a mid-pass change. QA-058 deletion succeeded without a write error. QA-059 reproduced for inline and top-level retirement only when the record remained without variants. All 99 shipped pictures have variants. QA-051 K9 still misses mixed forms in a synthetic corpus.
+
 ## Focused checks · C5
+
+- [Duo job 156943683209](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153/job/156943683209) · 17 passed, two failed, no skips or retries. Both Settings return tests failed at line 38 exactly as on SE. This run predates D7.
 
 - [SE job 156943682719](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153/job/156943682719) · 20 cases, 16 passes, two failures, two skips, 901 seconds. No retries. Both QA-038 checks failed on line 38. The original button did not become hittable within five seconds after Back from About at Large / 135% and Privacy at maximum. Escape after arrows and Escape after filing skipped. No new screenshot was attached before the assertion failed. D3 remains open.
 - K8 independent Swift comparison passed on composed source. A decomposed entry with the same decomposed query regressed in a synthetic index. The bundled index is entirely NFC. Check changed indexes separately.
