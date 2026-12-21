@@ -140,16 +140,33 @@ struct AppTabLabel: View {
     }
 }
 
+/// Keep the full notice and Settings action. In short windows and at accessibility
+/// sizes, let them scroll away with the list instead of shrinking the reading area.
+struct TabOfflineNotice: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var heightClass
+    var inList = true
+    var listInset: CGFloat = 0
+
+    var body: some View {
+        let scrolls = typeSize.isAccessibilitySize || heightClass == .compact
+        if !model.online && inList == scrolls {
+            // The notice has its own side margins. Match its usual full width.
+            OfflineLine().padding(.horizontal, -listInset)
+        }
+    }
+}
+
 /// Root tabs share a masthead and an offline notice.
 struct TabScreen<Content: View>: View {
-    @Environment(AppModel.self) private var model
     @ViewBuilder var content: () -> Content
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 ReadingBar()
-                if !model.online { OfflineLine() }
+                TabOfflineNotice(inList: false)
                 content()
             }
             .background(Theme.paper)

@@ -25,6 +25,7 @@ struct LatestView: View {
                     // under "July 2026" on the iPad mini). The list is a few dozen rows, as Experiments' and Home's are.
                     VStack(alignment: .leading, spacing: 0) {
                         Color.clear.frame(height: 0).id(BackToTop.anchor)
+                        TabOfflineNotice(listInset: CGFloat(Layout.side))
                         ForEach(sections, id: \.key) { section in
                             LatestMonth(section: section, wide: wide, columns: columns, needsConnection: $needsConnection)
                         }
