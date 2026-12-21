@@ -1,10 +1,10 @@
-name: Interactive local page proposal comparison
+name: Interactive candidate walkthrough
 on:
   push:
     branches: [astra/ios-lead-1221]
     paths: [.github/workflows/astra-gate.yml]
 permissions:
-  contents: write
+  contents: read
 jobs:
   mac:
     name: Mac ${{ matrix.tag }}
@@ -27,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "293c1a2cd8802e1ad4def850649124beb5738f75" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "3f72a26dc01025ec259af4c99345408130ca544e" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -118,56 +118,12 @@ jobs:
           print("GATE iOS runtimes:", ", ".join(r["name"] + " (" + r.get("buildversion", "") + ")" for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")))
           PY
 
-      - name: Core tests and bundle checks
-        if: matrix.kind == 'release'
-        timeout-minutes: 15
-        run: |
-          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
-          mkdir -p .gate/core-temp
-          export TMPDIR="$PWD/.gate/core-temp"
-          (python3 tools/check-privacy.py && python3 tools/sync-index-words.py --check-bundle && cd AMCore && swift test --parallel --xunit-output ../gate-out/core.xml) > gate-out/core.log 2>&1 || { tail -20 gate-out/core.log | python3 .gate/scrub.py; exit 1; }
-          python3 -I - <<'PY' 2>/dev/null
-          import xml.etree.ElementTree as E
-          tests=E.parse('gate-out/core.xml').findall('.//testcase')
-          print('GATE core',len(tests),'failures',sum(t.find('failure') is not None for t in tests),'errors',sum(t.find('error') is not None for t in tests),'skips',sum(t.find('skipped') is not None for t in tests))
-          assert tests and all(t.find('failure') is None and t.find('error') is None for t in tests)
-          PY
-          echo passed > gate-out/core-rc.txt
-          tail -5 gate-out/core.log | python3 .gate/scrub.py
       - name: Local simulator transport
         if: matrix.kind == 'ci'
         timeout-minutes: 5
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           (git init -q .gate/site && cd .gate/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git b48584598d79593a4a684ac5905bf4ccfe0bc133 && git checkout -q --detach FETCH_HEAD) > .gate/site.log 2>&1
-          # A separate disposable preview of approved-for-testing site proposals.
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git ea1da76f7a2e4d00598e12e99ad1efab0748f234 >.gate/preview.log 2>&1
-          python3 - <<'PY'
-          from pathlib import Path
-          import hashlib,json,subprocess
-          spec=[["Coordination/astra-reports/site-patches/site-stitched-1221-i2/visibility.patch","can-artificial-minds-feel/c09-stitched-movie.html","76e024b34eda91d35cf2.html","dcd0525ce06736623f504b0b7324920e64dec101e77600ddb44ed2ba752b6207","4b68bdae4a12f00d5c74cb3716ea30af2ddffa233ee79fdd26c424218515f6ae"],["Coordination/astra-reports/site-patches/site-pangram-1221-i3/passages.patch","did-ai-write-this/a-likely-story.html","3788663d3b3ddc686677.html","f42082aa41b34cb2e7e149e988d67a4699b3ec78d669b22d9f7c420bc0c4ba4e","ff8bbf720028fadaee20b54d335f1c9d63a7e818f7ec3c491c378928e2f9a271"],["Coordination/astra-reports/site-patches/site-pangram-1221-i3/idle.patch","did-ai-write-this/a-likely-story.html","3788663d3b3ddc686677.html","c86a59a1af676f3e4f997ce2937ae39c8f44de22b2effd247f8e8456bf00ab00","ff8bbf720028fadaee20b54d335f1c9d63a7e818f7ec3c491c378928e2f9a271"],["Coordination/astra-reports/site-patches/site-clip-1221-i4/newspaper.patch","artificial-mind-of-your-own/a-talking-machine-of-your-own.html","6f64d223d040132a6311.html","842583b0080d9b26c9b7094204bddc525ba79227661c909bf2f11e9620544415","7325a3e52961574cf446e4b5aebaaf4e73e5da1bc30003b3e92cb0a4a92f4ca1"],["Coordination/astra-reports/site-patches/site-attention-1221-i5/layer.patch","A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html","f1444717d15a93c69827.html","259267776bbd3e0ca7d9c1ccccf7164951550db15d48da3a4a972caecbcd9692","8f69cba54e4f11b238bbb2d6dc4d38f52687176e3810201c9eff346216378f9c"],["Coordination/astra-reports/site-patches/site-attention-1221-i5/matrices.patch","A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html","f1444717d15a93c69827.html","a3ce699e3acd53abfbffa8965590e11c0e1efc36ba902697d77e78b753637634","8f69cba54e4f11b238bbb2d6dc4d38f52687176e3810201c9eff346216378f9c"]]
-          manifest=Path("Pages/manifest.json")
-          m=json.loads(manifest.read_text())
-          seen=set()
-          for file,rel,name,pdigest,original in spec:
-              patch=subprocess.check_output(["git","show","ea1da76f7a2e4d00598e12e99ad1efab0748f234:"+file])
-              assert hashlib.sha256(patch).hexdigest()==pdigest
-              entry=m["pages"]["https://artificial-minds.org/"+rel]
-              target=Path("Pages")/name
-              assert entry['name']==name and not target.is_symlink()
-              if name not in seen:
-                  assert original==entry['hash']==hashlib.sha256(target.read_bytes()).hexdigest()
-              h='--- a/'+rel+'\n+++ b/'+rel+'\n'
-              assert patch.startswith(h.encode())
-              patch=('--- a/Pages/'+name+'\n+++ b/Pages/'+name+'\n').encode()+patch[len(h):]
-              subprocess.run(["git","apply","--whitespace=nowarn","-"],input=patch,check=True)
-              entry["hash"]=hashlib.sha256(target.read_bytes()).hexdigest()
-              assert entry["hash"]!=original
-              seen.add(name)
-          assert len(seen)==4
-          manifest.write_text(json.dumps(m,ensure_ascii=False))
-          print("GATE local preview only, 6 proposals staged on 4 disposable HTML copies")
-          PY
           # Only this disposable Debug build defaults to the local mirror.
           sed -i '' 's/: URLSessionHTTPClient()/: LocalSiteClient(port: 49173)/' App/Shell/AppModel.swift
           grep -q 'LocalSiteClient(port: 49173)' App/Shell/AppModel.swift
@@ -237,10 +193,37 @@ jobs:
           s=s.replace(a,b).replace('    private var port: UInt16 = 0','    private let walkID = UUID().uuidString\n    private var port: UInt16 = 0')
           s=s.replace('            app.launchArguments = args','            if !version.isEmpty { app.launchEnvironment["AM_SITE_TEST_ID"] = walkID }\n            app.launchArguments = args')
           page=Path('.github/sim-remote/page.html')
-          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote preview ea1da76 on 293c1a2 ${{ matrix.tag }}</title>'))
+          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote invalid picture 3f72a26 ${{ matrix.tag }}</title>'))
           p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,shutil
+          from urllib.parse import urlsplit,unquote
+          root=Path('.gate/fixtures')
+          mirror=Path('.gate/site').resolve()
+          for item in json.loads(Path('Starter/app.json').read_text())['pictures']:
+              for url in [item['file'],*item['sizes'].values()]:
+                  rel=unquote(urlsplit(url).path).lstrip('/')
+                  src=(mirror/rel).resolve()
+                  assert src.is_relative_to(mirror) and src.is_file() and '..' not in Path(rel).parts
+                  for version in ('a',):
+                      dest=root/version/rel
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copyfile(src,dest)
+          p=Path('Testing/follow-site/site-server.py')
+          s=p.read_text()
+          anchor='        base = os.path.realpath(os.path.join(root, v))'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,'''        if v == "a" and rel.startswith("stillpoint/_img/") and "eight-hundred-years-on-one-stone" in rel:
+                      return self.answer(200, b"<html>Unavailable</html>", {"Content-Type": "text/html"})
+                  if v == "b":
+                      v = "a"
+          '''+anchor)
+          compile(s,str(p),'exec')
+          p.write_text(s)
+          PY
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
         run: |
@@ -253,7 +236,6 @@ jobs:
 
       - name: Create this job's simulator (am-ci-gate- prefix)
         id: sim
-        if: matrix.kind != 'release'
         timeout-minutes: 5
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
@@ -280,7 +262,6 @@ jobs:
           echo "GATE simulator $NAME ($TYPE) on $RT: $id"
 
       - name: Build for testing
-        if: matrix.kind != 'release'
         timeout-minutes: 25
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
@@ -296,17 +277,6 @@ jobs:
           echo "$rc" > gate-out/build-rc.txt
           echo "GATE build rc=$rc, $(( $(date +%s) - T0 )) s"
           exit "$rc"
-
-      - name: Check the app's icon and bundle as an upload would (ci.yml, iPhone)
-        if: matrix.icon
-        timeout-minutes: 3
-        run: |
-          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
-          APP="DerivedData/Build/Products/Debug-iphonesimulator/ArtificialMinds.app"
-          plutil -p "$APP/Info.plist" | grep -E "CFBundleIcon|CFBundleIconName" || { echo "::error::No icon in the app's Info.plist: an upload would be refused."; exit 1; }
-          [ -f "$APP/Assets.car" ] || { echo "::error::No Assets.car in the app."; exit 1; }
-          plutil -p "$APP/PlugIns/TodaysPictureWidget.appex/Info.plist" | grep -E "CFBundleIdentifier|NSExtensionPointIdentifier"
-          echo "GATE icon check passed" | tee gate-out/icon-check.txt
 
       - name: Test (ci.yml's Test step, this shard)
         if: matrix.kind == 'ci'
@@ -331,7 +301,7 @@ jobs:
           xcrun simctl ui "$SIM" appearance light >.gate/light.log 2>&1
           xcrun simctl status_bar "$SIM" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 >.gate/status.log 2>&1
           mkdir .sim
-          python3 -I .github/sim-remote/server.py --udid "$SIM" --dir .sim --page .github/sim-remote/page.html --device "${{ matrix.amdevice }}" --args="-uiTesting -uiTestingOffline -introDismissed YES" --minutes 32 --ports 18763 >.gate/hand.log 2>&1 &
+          python3 -I .github/sim-remote/server.py --udid "$SIM" --dir .sim --page .github/sim-remote/page.html --device "${{ matrix.amdevice }}" --args="-introDismissed YES" --minutes 32 --ports 18763 >.gate/hand.log 2>&1 &
           remote=$!
           trap 'kill "$remote" "$mirror" "$fixture" 2>/dev/null || true' EXIT
           sleep 1
@@ -356,99 +326,17 @@ jobs:
           echo "GATE test rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/${{ matrix.tag }}-rc.txt"
           exit "$rc"
 
-      - name: The iPad mini's checks (as in ci.yml; the simulator is this job's own)
-        id: mini
-        if: always() && matrix.mini && steps.sim.outputs.id != ''
-        timeout-minutes: 12
-        continue-on-error: true
-        env:
-          TEST_RUNNER_AM_DEVICE: ipadmini
-        run: |
-          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
-          python3 -m http.server 49173 --bind 127.0.0.1 --directory .gate/site > .gate/mirror.log 2>&1 &
-          mirror=$!
-          python3 Testing/follow-site/site-server.py .gate/fixtures .gate/port .gate/http.log > .gate/server.log 2>&1 &
-          fixture=$!
-          trap 'kill "$mirror" "$fixture" 2>/dev/null || true' EXIT
-          sleep 1
-          kill -0 "$mirror" "$fixture"
-          export TEST_RUNNER_AM_SITE_PORT="$(cat .gate/port)"
-          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"
-          read -r RT TYPE TNAME <<< "$(python3 - <<'PY'
-          import json, re, subprocess
-          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
-          r = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
-          types = sorted([t for t in d["devicetypes"] if t["name"].startswith("iPad mini")], key=lambda t: t["name"])
-          rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
-                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
-          for t in reversed(types):
-              for x in rts:
-                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
-                      print(x["identifier"], t["identifier"], t["name"].replace(" ", "_")); raise SystemExit
-          print("- - -")
-          PY
-          )"
-          if [ "$TYPE" = "-" ]; then echo "GATE no iPad mini on this Mac"; exit 0; fi
-          MINI="$(xcrun simctl create "am-ci-gate-ipadmini-${{ github.run_id }}" "$TYPE" "$RT")"
-          echo "$MINI" >> .gate/sims.txt
-          echo "id=$MINI" >> "$GITHUB_OUTPUT"
-          echo "GATE mini am-ci-gate-ipadmini-${{ github.run_id }} ($TNAME) on $RT: $MINI"
-          xcrun simctl shutdown "${{ steps.sim.outputs.id }}" > /dev/null 2>&1 || true
-          xcrun simctl boot "$MINI" > /dev/null 2>&1 || true
-          set +e
-          xcrun simctl bootstatus "$MINI" -b > /dev/null 2>&1
-          T0=$(date +%s)
-          perl -e 'alarm shift; exec @ARGV' 660 xcodebuild test-without-building \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=$MINI" -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/ipadmini.xcresult" \
-            -only-testing:ArtificialMindsUITests/ShellRetestTests/testHomeWordsFit \
-            -only-testing:ArtificialMindsUITests/ShellRetestTests/testTabBarAtLargeText \
-            -only-testing:ArtificialMindsUITests/ShellRetestTests/testViewerZoomKeysShare \
-            > .gate/mini-raw.log 2>&1
-          rc=$?
-          { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:" .gate/mini-raw.log || true; } \
-            | python3 -u .gate/scrub.py > "$OUT/ipadmini-test-lines.txt"
-          rm -f .gate/mini-raw.log
-          head -60 "$OUT/ipadmini-test-lines.txt" | python3 .gate/scrub.py
-          echo "GATE mini rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/ipadmini-rc.txt"
-          exit "$rc"
-
-      - name: The Duo's displays (as in ci.yml)
-        if: always() && matrix.amdevice == 'duo' && steps.sim.outputs.id != ''
-        timeout-minutes: 3
-        continue-on-error: true
-        run: |
-          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
-          { xcrun simctl io "${{ steps.sim.outputs.id }}" enumerate 2>&1 || true; } | head -60 | python3 -u .gate/scrub.py || true
-
-      - name: Release build for a device, unsigned (ci.yml; what the TestFlight archive compiles)
-        if: matrix.kind == 'release'
-        timeout-minutes: 25
-        run: |
-          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
-          OUT="$PWD/gate-out"
-          T0=$(date +%s); rc=0
-          xcodebuild build \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath "$PWD/DerivedData-release" \
-            CODE_SIGNING_ALLOWED=NO > .gate/release-raw.log 2>&1 || rc=$?
-          { grep -E "error:|warning: |\*\* BUILD" .gate/release-raw.log || true; } | python3 -u .gate/scrub.py > "$OUT/release-lines.txt"
-          head -80 "$OUT/release-lines.txt" | python3 .gate/scrub.py
-          echo "GATE release build rc=$rc, $(( $(date +%s) - T0 )) s" | tee -a "$OUT/release-lines.txt"
-          grep -q "\*\* BUILD SUCCEEDED" .gate/release-raw.log || { echo "::error::The Release build for a device failed: the TestFlight archive would fail too."; exit 1; }
-          rm -f .gate/release-raw.log
-          # No test switch in a Release build (audit 23): their names must not be in the binary.
-          BIN="DerivedData-release/Build/Products/Release-iphoneos/ArtificialMinds.app/ArtificialMinds"
-          [ -f "$BIN" ] || { echo "::error::No Release binary."; exit 1; }
-          if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
-          echo "GATE Release binary holds no test switch." | tee -a "$OUT/release-lines.txt"
-
       - name: Result summary (test names, results, retries, durations)
-        if: always() && matrix.kind != 'release' && matrix.kind != 'parta'
+        if: always() && matrix.kind != 'parta'
         timeout-minutes: 6
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          if [ -f .gate/http.log ]; then
+            for v in a b; do
+              n=$(grep -c "eight-hundred-years-on-one-stone.* $v$" .gate/http.log || true)
+              echo "GATE Gallery first picture requests version $v count $n"
+            done
+          fi
           RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"
           shopt -s nullglob
           for r in "$RESULTS"/*.xcresult; do
@@ -461,72 +349,6 @@ jobs:
             python3 -I .gate/summary.py "$b" "$OUT/$b-summary.json" "$OUT/$b-tests.json" "$OUT" || echo "GATE summary failed for $b"
           done
           ls "$OUT"
-
-      - name: Save only named reader captures
-        if: always()
-        timeout-minutes: 10
-        env:
-          JOB_TOKEN: ${{ github.token }}
-          KIND: ${{ matrix.tag }}
-        run: |
-          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
-          exec 2>/dev/null
-          xcrun xcresulttool export attachments --path "artifacts/$KIND.xcresult" --output-path exported >.gate/export.log
-          python3 -IB - <<'PY'
-          import os, re, pathlib, subprocess, base64
-          from pathlib import Path
-          source=Path('sim-out')
-          repo=Path('screens')
-          repo.mkdir(exist_ok=True)
-          def git(*args,ok=True):
-              p=subprocess.run(['git','-C',str(repo),*args],capture_output=True,check=ok)
-              return p.returncode
-          def run():
-              import json, shutil
-              def walk(o):
-                  if isinstance(o,list):
-                      for x in o:yield from walk(x)
-                  if isinstance(o,dict):
-                      if 'exportedFileName' in o: yield o
-                      for x in o.values():yield from walk(x)
-              src=Path('exported')
-              source.mkdir(exist_ok=True)
-              for a in walk(json.loads((src/'manifest.json').read_text())):
-                  label=a.get('suggestedHumanReadableName','')
-                  m=re.search(r'amproof-(walk-[0-9]+)',label)
-                  if not m:continue
-                  f=src/a['exportedFileName']
-                  if f.read_bytes()[:8]!=bytes.fromhex('89504e470d0a1a0a'):continue
-                  subprocess.run(['sips','-s','format','jpeg','-Z','900',str(f),'--out',str(source/(m[1]+'.jpg'))],check=True,capture_output=True)
-              print('Captured',len(list(source.iterdir())))
-              if not list(source.iterdir()):return
-              url='https://github.com/pundirp/artificialminds-app.git'
-              git('init','-q')
-              git('config','user.name','Astra')
-              git('config','user.email','astra@example.invalid')
-              ref='refs/heads/astra/shots'
-              git('fetch','-q','--depth=1',url,ref)
-              git('checkout','-q','--detach','FETCH_HEAD')
-              folder='ios-lead-1221/'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'+os.environ['KIND']
-              dest=repo/folder
-              dest.mkdir(parents=True)
-              pass
-              lines=['# Reader review','']
-              for shot in sorted(source.iterdir()):
-                  assert re.fullmatch(r'[A-Za-z0-9_-]+\.jpg',shot.name)
-                  shot.rename(dest/shot.name)
-                  lines.append('- ['+shot.name+']('+shot.name+')')
-              (dest/'index.md').write_text('\n'.join(lines)+'\n')
-              git('add','--',folder)
-              git('commit','-qm','[Astra] ios-lead-1221 293c1a2 interactive evidence only, pending review '+folder)
-              token=os.environ.pop('JOB_TOKEN')
-              os.environ.update(GIT_CONFIG_COUNT='1',GIT_CONFIG_KEY_0='http.https://github.com/.extraheader',GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+base64.b64encode(('x-access-token:'+token).encode()).decode())
-              git('push','-q',url,'HEAD:'+ref)
-              print('Published',len(lines)-2,'images')
-          try:run()
-          except Exception as e:print('Publication failed',type(e).__name__);raise SystemExit(1)
-          
-          PY
 
       - name: Delete this job's simulators only
         if: always()
