@@ -1,5 +1,7 @@
 # Candidate handoff for Claude
 
+**Before starting work** read the [live agent guide](https://github.com/pundirp/artificialminds-app/blob/astra/coordination/README.md) and [claim board](https://github.com/pundirp/artificialminds-app/blob/astra/coordination/Coordination/team/board.json). Claim paths before editing. Fetch and rebase private work before every commit. Leave a reason, test evidence and the exact head for the next session.
+
 [astra/candidate at bdb15728f0f79e53319a3b30de562e049625ff79](https://github.com/pundirp/artificialminds-app/commit/bdb15728f0f79e53319a3b30de562e049625ff79). The branch head still matched after the last result. No subsequent candidate edits. No merge, release upload or website change.
 
 ## 1. Final regression
