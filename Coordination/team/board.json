@@ -795,7 +795,7 @@
         "astra/ios-search-1221-k4": "e5d016b4826cd4b3a6cfbf80bd0a567c719d042c",
         "astra/ios-resume-1221-r5": "3d736ca06ff5c8047ed9e9e1ae4fde872e26d517"
       },
-      "state": "review",
+      "state": "closed",
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/App/Shell/AppModel.swift",
@@ -803,8 +803,8 @@
         "app/Coordination/astra-reports/tasks/ios-search-1221-k5.md"
       ],
       "why": "QA-040. Exclude removed and inaccessible search pages when the search file and content catalog differ.",
-      "note": "QA-040 catalog reconciliation. C4 dependency verified. Swift replay, scoped SDK and parser checks passed. Additional FollowTheSiteUITests assertions. Independent build, fixture UI and regression pending. Report on astra/reports.",
-      "updated": "2026-12-21T16:44:14.403Z",
+      "note": "QA-040 catalog reconciliation. C4 dependency verified. Swift replay, scoped SDK and parser checks passed. Additional FollowTheSiteUITests assertions. Independent build, fixture UI and regression pending. Report on astra/reports. K5 head verified ancestor of C5 d0a136d, SearchView unchanged. Writer scope transferred to K6. No QA closure or product integration inferred.",
+      "updated": "2026-12-21T16:50:34.606Z",
       "head": "7bebc2d06dee16b2d5e540696812e034598134ed"
     },
     {
@@ -877,6 +877,28 @@
       "why": "QA-041 and QA-042 improve layer diagram and matrix layout at large type. Claude review only, app repo patch. No deployment.",
       "updated": "2026-12-21T16:49:17.518Z",
       "note": "Reserve How Attention Works source and isolated QA-041/042 patches for Claude. No copy, website or app edits."
+    },
+    {
+      "id": "ios-search-1221-k6",
+      "owner": "Astra / search scroll K6",
+      "branch": "astra/ios-search-1221-k6",
+      "base": "astra/ios-combined-1221-c5",
+      "start": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-search-1221-k5": "7bebc2d06dee16b2d5e540696812e034598134ed"
+      },
+      "state": "active",
+      "scope": [
+        "app/App/Search/SearchView.swift",
+        "app/UITests/SearchSubmissionTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k6.md"
+      ],
+      "why": "QA-043. Reset the results scroll position only on a new query.",
+      "note": "Lead assigned C5 d0a136d, 97 ahead zero behind main. K5 ancestry and files verified. No runner or simulator.",
+      "updated": "2026-12-21T16:50:34.606Z"
     }
   ]
 }
