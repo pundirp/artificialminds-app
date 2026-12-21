@@ -739,7 +739,7 @@
       "owner": "Astra / Test assembly C4",
       "base": "astra/ios-combined-1221-c3",
       "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c4.md"
@@ -749,11 +749,17 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c3": "f5593aff6ffee4b23fb496ba881d15ce376de803",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-resume-1221-r5": "3d736ca06ff5c8047ed9e9e1ae4fde872e26d517",
+        "astra/ios-resume-1221-r6": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d",
+        "astra/ios-settings-1221-d3": "7679a6aa07ee0f882d2534644d3979e12a7eab8a"
       },
-      "updated": "2026-12-21T16:32:09.934Z",
-      "note": "Transfer C3 assembly claim to C4 for isolated QA of R5 R6 and D3. No runner or shared product changes."
+      "updated": "2026-12-21T16:34:18.872Z",
+      "note": "C4 c69f55c3f10ae8204c9874e1aa9a0757769bf46e delivered to lead QA for isolated testing. All three source ancestors, twelve files, Swift syntax and 60 reader checks verified. Independent build and device checks pending.",
+      "head": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
+      "published": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
+      "reports_commit": "a4b624c8f6d4614dc9973cfd5b1b05d9a5ed2e5b"
     }
   ]
 }
