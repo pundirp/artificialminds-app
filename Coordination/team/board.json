@@ -1908,7 +1908,7 @@
       "owner": "Astra / Interactions i13",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-lawkey-1221-i13",
         "site/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
@@ -1919,8 +1919,11 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
       "why": "QA-066 Law map legend reflow. Proposal only in app reports for Claude review. No site edits.",
-      "updated": "2026-12-21T19:20:17.953Z",
-      "note": "QA-066 claim Law map legend proposal for Claude review."
+      "updated": "2026-12-21T19:24:28.738Z",
+      "note": "QA-066 CSS proposal in reports. Strict application and 372 AppKit model cases passed. Claude review and independent rendering pending.",
+      "head": "3efaf35a51a006c545eff4cfc47d4d23367d5391",
+      "published": "3efaf35a51a006c545eff4cfc47d4d23367d5391",
+      "reports_commit": "1e4acdf508cee1511301d4808e51190b56222149"
     }
   ]
 }
