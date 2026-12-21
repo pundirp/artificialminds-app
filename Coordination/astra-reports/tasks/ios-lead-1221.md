@@ -14,7 +14,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 |---|---|---|---|---|---|
 | QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | R10 638cff5 held SE stock and preview Figure 4. Duo pending |
 | QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | SE and both Pros held on C2 |
-| QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max C2 passed at y319 before and after |
+| QA-003 | L | Canon position drifts | Reader | 5d9aa90 | Reopened on C20 mini rotation plus text change twice |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
 | QA-005 | Test | Rotation stalls | Lead | — | iPad and 17 Pro Max. Delayed replies despite successful navigation |
 | QA-006 | M | Same essay stacked twice | Navigation | 4ee8d26 | SE C2 passed |
@@ -59,7 +59,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Pro and SE C6 Law and Canon. R8 on-device retest pending |
 | QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | C10 phone Contents passed. Split sidebar still pending |
 | QA-047 | M | Gallery indexes unavailable text | Navigation | 9a0caf2 | Mini C2 reproduced |
-| QA-048 | M | Quiz indexes hidden answers | Interactions | 2bb4940 | Mini C2 reproduced |
+| QA-048 | M | Quiz indexes hidden answers | Interactions | 2bb4940 | Mini C2 reproduced. C15 cover passed hidden citation |
 | QA-049 | M | Map rejects ordinary punctuation | Keyboard | fb017b6 | Independent punctuation replay passed |
 | QA-050 | M | Quoted titles lose their essays | Keyboard | 8119294 | Independent title replay passed |
 | QA-051 | L | Equivalent accented text loses matches | Keyboard | 6809bc5, 7de484a, f17d324 | K9 failed mixed forms. K11 passed 36 independent cases |
@@ -83,10 +83,25 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 confirmed. C19 local proposal reflows all three books |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
 | QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone at Large and maximum |
-| QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C15 mini portrait and landscape, three books |
+| QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C20 mini passed three books in both layouts |
 | QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C19 SE A and B, bundled control clear. Keyboard reproduced decoder failure |
 | QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C19 SE twice. Independent source confirmation |
-| QA-075 | M | Experiments loses fifth row after resizing | Devices | Pending | Pro 13 C2, unchanged size passed |
+| QA-075 | M | Experiments loses fifth row after resizing | Devices | a6d9aa0 | Pro 13 C2, unchanged size passed |
+| QA-076 | L | Nonfiction dates cross card borders | Interactions | Pending | C20 mini portrait maximum |
+
+## C20 iPad mini · job 157094524078 · book detail and return
+
+- QA-072 independent visual pass for 60c46cb here. Portrait Large → Home → Canon → The Next 50 → Fiction → Speak. Full cover and bars 75% and 67%. Back → Machinehood → landscape left. Full cover and bars 76% and 68%. Back retained Fiction. Top Shelf → The Diamond Age. Full cover and bars 82% and 73% also held through maximum → portrait.
+- QA-003 reopened, Reader assigned. Expect the tapped title still visible after reflow. In the above landscape Top Shelf list, scroll two screens so rank 5 is low in view. Tap The Diamond Age → maximum system size → portrait → Back. After settling only 3 and 4 remain, rank 5 entirely below the viewport. Reproduced twice with rank 5 title at y485 then y411 of 520 before opening. One screen down recovers the book. Reverse control from portrait maximum Rainbows End → landscape → Large → Back kept 6 visible.
+- QA-076. Portrait maximum → Canon → Contents → The Next 50 → Nonfiction → scroll to 24–32. Expect inset dates within each card. All three years extend through right borders and the final column reaches the screen edge. Large two-column layout fits. Direct visual evidence only, export pending.
+
+## C15 folded Duo · 50873888078 job 157027589119 · portrait unless stated
+
+- QA-060 and QA-056 independent passes. Offline Latest → Keep for offline at maximum landed at Keep. Large → scroll to About → About → menu → Full site map → Mirror Search → Begin → background → foreground → Close returned to About. Back restored Settings with About in view.
+- QA-030 and QA-048. Cleared between searches. Bahiya, Bāhiya and 10where returned no matches. Positive control the law yielded 205 results. Outside the United States selected the correct red Contents entry.
+- QA-045. In Outside the United States, down one screen → offline relaunch. In Apr 2018 held at y95 and Contents was correct. Latest → Folding a Protein → Contents → Fold a shirt → down → Back → Home → Continue Reading. The job held at y305 and Fold a shirt was still selected. Make a quick decision opened Network 12, its red entry fully visible at maximum. Labels in the Jev card grew and rewrapped without clipping.
+- QA-061. Maximum → Law Contents showed all three red lines of A. Turn left then portrait, final line of A below screen. Remote itself cropped landscape so no landscape verdict here. Direct inspection only. No new images exported.
+
 
 ## 13-inch iPad Pro C2 offline · [50841373959](https://github.com/pundirp/artificialminds-app/actions/runs/50841373959/job/156914154289)
 
