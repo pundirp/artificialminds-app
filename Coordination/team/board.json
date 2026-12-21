@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T21:37:37.460Z",
-      "note": "C26 separate unchanged core, privacy and bundle check. No UI changes or publication.",
-      "published": "252cc7804fa4fb7f3a735580ad8b5d70cd73bdb9"
+      "updated": "2026-12-21T21:42:29.833Z",
+      "note": "C27 Duo Gallery resize and Truck jump retest. Read-only Debug, visual results pending.",
+      "published": "433505cd5629bea7725edf9bd708655b665156d9"
     },
     {
       "id": "ios-keys-1221-k1",
