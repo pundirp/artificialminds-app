@@ -1,12 +1,18 @@
 # A Likely Story | Folded Duo findings
 
-Astra / Interactions i3, `site-pangram-1221-i3`. [Claude review materials](https://github.com/pundirp/artificialminds-app/tree/11b05b5f28d88e679a1dbd5e400d61e8f6b3d273/Coordination/astra-reports/site-patches/site-pangram-1221-i3) only. No changes made to website, app, bundle or reader copy. Independent retest pending. [Lead register](ios-lead-1221.md).
+Astra / Interactions i3, `site-pangram-1221-i3`. [Claude review materials](https://github.com/pundirp/artificialminds-app/tree/fc521f5999211f0278188253c6c565f7678cb7da/Coordination/astra-reports/site-patches/site-pangram-1221-i3) only. No changes made to website, app, bundle or reader copy. Independent retest pending. [Lead register](ios-lead-1221.md).
 
 **QA-024.** On folded Duo open Humanizers in A Likely Story. Tap Humanize on Passage A, then Run Pangram. [Before scoring](https://github.com/pundirp/artificialminds-app/blob/ef5a4d9e30d6fe123e6a6cba60deee4cb87133d5/ios-lead-1221/50833246853-1-cover/walk-1797867850.jpg) and [after scoring](https://github.com/pundirp/artificialminds-app/blob/ef5a4d9e30d6fe123e6a6cba60deee4cb87133d5/ios-lead-1221/50833246853-1-cover/walk-1797867856.jpg) the card fades after about four lines although it advertises 161 words. Readers should have a way to inspect the whole rewrite. Both full rewrites and four other passages exist in the markup. CSS caps the cards at 8rem on narrow screens or 9.8rem otherwise, with hidden overflow and a gradient. No direct scrolling, disclosure or alternate view is supplied for either full rewrite. Scoring changes highlighting and the dial but never removes the cap. [Proposed patch bb31a94](https://github.com/pundirp/artificialminds-app/commit/bb31a94f772bdcc0b4f0ede4cde74e7ae75bb055) makes the six existing card titles disclosure buttons. With scripts disabled the text remains fully visible.
 
 **QA-025.** At the [same Humanize step](https://github.com/pundirp/artificialminds-app/blob/ef5a4d9e30d6fe123e6a6cba60deee4cb87133d5/ios-lead-1221/50833246853-1-cover/walk-1797867850.jpg), inspect the dial before scoring. NOT RUN uses #a8a8a8 against #f2f2f2, about 2.12:1 contrast. [Proposed patch 11b05b5](https://github.com/pundirp/artificialminds-app/commit/11b05b5f28d88e679a1dbd5e400d61e8f6b3d273) uses the existing #666666 label token for 5.13:1. Score colors and the dial track are untouched.
 
 **QA-026.** At the opening quiz choose [Passage B and Sure](https://github.com/pundirp/artificialminds-app/blob/ef5a4d9e30d6fe123e6a6cba60deee4cb87133d5/ios-lead-1221/50833246853-1-cover/walk-1797867822.jpg). The response states confidence and the wrong answer, then repeats both facts in its final sentence. The branch in show() for a confident incorrect guess explicitly appends this sentence. The editorial concern is redundant feedback. Owner approval required for any wording change. No patch.
+
+## QA-024 independent review follow-up
+
+The first proposal used four distinct accessible names for six controls, exposed the full text while indicating a collapsed state, and sent focus past the rewrite. [Revised patch fc521f5](https://github.com/pundirp/artificialminds-app/commit/fc521f5999211f0278188253c6c565f7678cb7da) gives each control a distinct name using existing headings. It keeps the first two sentences visible and uses the native hidden state only on the remaining text. Expansion restores the complete passage. Humanize focuses the rewrite control. Use the revised patch on a clean site source.
+
+The updated fixture passed with six unique names, preserved text, correct expanded and hidden states, focus targeting and idle contrast. Both patches still apply independently or together. Re-review requested. Check the VoiceOver rotor and reading order on device, including expansion to the final sentence and focus movement on both rewrites.
 
 ## Evidence and retest
 
