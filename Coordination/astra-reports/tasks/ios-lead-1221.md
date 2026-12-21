@@ -57,7 +57,13 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C2 failed. K6 state replay passed, UI pending |
 | QA-044 | M | Latest loses origin after resize | Devices | 119a6c7 | 211 replay checks passed. Two lifecycle probes and native control pending |
 | QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Pro twice. Independent replay passed. Device check pending |
-| QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | Pending | Pro landscape. Independent check pending |
+| QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135 | Pro landscape. Independent check pending |
+| QA-047 | M | Gallery indexes unavailable text | Keyboard | Pending | Source probe |
+| QA-048 | M | Experiment result points to hidden material | Keyboard | Pending | Source probe |
+| QA-049 | M | Map rejects ordinary punctuation | Keyboard | Pending | Swift replay |
+| QA-050 | M | Quoted titles lose their essays | Keyboard | Pending | Swift replay |
+| QA-051 | L | Equivalent accented text loses matches | Keyboard | Pending | Swift replay |
+| QA-052 | M | Reopening Search may lose submitted state | Keyboard | Pending | Unverified hypothesis |
 
 ## iPad Pro 13-inch · bdb1572 · 50833246853
 
@@ -67,12 +73,29 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 - Landscape left. Exports crop the right edge. Checked full width live. Followed the Talking Machine link, visited chapters 5, 6 and Where to go next. GraphCast opened Network 6. Walked the network sidebar, used the grid return, then both a thumbnail and title in the chapter III table. Back returned to the GraphCast link. [pad 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872760.jpg) · [pad 26](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872812.jpg) · [pad 37](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872872.jpg) · [pad 38](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872973.jpg) · [pad 39](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872978.jpg) · [pad 41](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872990.jpg) · [pad 42](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872995.jpg) · [pad 45](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873014.jpg)
 - QA-046 · Landscape left. A Talking Machine → 1 → scroll three screens → The whole page at full size. With the scan open, select Small glossary and then How do you run one yourself? in Contents. Selection moves twice, but the scan covers the destination. Close drops both choices and returns to chapter 1. Expected navigation to the selected section or sidebar disabled while modal. [pad 48](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873042.jpg) · [pad 50](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873055.jpg) · [pad 51](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873057.jpg) · [pad 52](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873059.jpg) · [pad 53](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873064.jpg)
 
+## Search probes · C7 f6d67e2
+
+Unverified on devices. Reproduce first in portrait on SE or mini. No screenshots or independent retests yet. Source and Swift checks are separate from visible failures.
+
+- QA-047 · Search curator, tap Curator. Expect the phrase in Still Point. The indexed words are absent from the native introduction. Repeat with 99 works and compare Zen teachers.
+- QA-048 · Search Bahiya, open the citation. Expect the matching passage to be reachable and the quiz unspoiled. The quiz opens at the start and hides the citation until Reveal. Compare thermostat in Where the Light Begins.
+- QA-049 · Menu → fine-tuning then fine‑tuning. Repeat Monday's lesson then Monday’s lesson. Expect the same set of essay and chapter shortcuts. Ordinary punctuation loses the map entries even where body results match.
+- QA-050 · Search with the quotation marks in "Artificial Minds and the Law" or "The AI-Future Canon". Expect the named title. Neither produces a result. "A Likely Story" returns a reference from another essay only. Fourteen of seventeen exact titles omitted their own page in isolation.
+- QA-051 · Search Jürgen with U+00FC, clear, repeat with u followed by U+0308. Expect one matching result for both. One then zero in Swift. Eleven accented controls varied with representation.
+- QA-052 · Submit art, note count, Done → Gallery → reopen Search and wait. Expected retained text and submitted result set to agree. The sheet may rebuild the results as an unsubmitted query. Verify count and intent before assigning a fix.
+
 ## Independent comparison queue
 
 - [C7 f6d67e2](https://github.com/pundirp/artificialminds-app/commit/f6d67e2090288f9c01b5e27ed8fc130cf9037ab9) contains C6 plus only R8 and K7. No candidate changes.
 - QA-045 · Navigation replayed Reader’s fix in four chapters. C6 restored the correct offset with no chapter event. R8 reported the right chapter and preserved an immediate scroll from IV to II. Independent 107/118 → 118/118. Verify on Pro before and after touching the screen.
 - QA-020 · Devices reviewed Keyboard’s test change. Both valid returns now pass including iPad with a second Close. Twelve negative cases rejected. A new copy of the same essay at the top can pass this selector, so verify that the fifth card remains visible and Back exits in one step.
 - [C2 interactive](https://github.com/pundirp/artificialminds-app/actions/runs/50841373959) · [C5 focused automation](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153) · [C6 offline and recovery](https://github.com/pundirp/artificialminds-app/actions/runs/50852806494). Compare each result only with the specified build.
+
+## Independent visual review
+
+- Navigation, Pro 13 frames 21 through 45. All 12 network landings accounted for. The introductory grid has no selected chapter, while the prose for II selects II. These are separate locations. No mismatch confirmed. Full width reviewed live by lead only.
+- Reader, Pro Max 60 through 108. Fiction card position changed by 118 pixels on the 414 × 900 export after reopening. Frames 102–104 support QA-011 and QA-037. Book detail round trips at 2, 23 and 70 held position. Same Camera sections 1 through 4, Conclusion and appendices A through E were visible. Repeat Appendix A at maximum to separate deliberate panning from initial landing.
+- Catalog scope is 72 chapter entries across 11 essays, plus Still Point and five experiments. Appendices, internal controls and cross-links require additional checks.
 
 ## Follow-up probes
 
