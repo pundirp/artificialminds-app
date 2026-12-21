@@ -486,15 +486,16 @@
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r3.md"
       ],
       "why": "QA-033. Skip unavailable or incompatible saved screens after an index refresh during launch. Verified C2 retains all 77 commits over main and is zero behind.",
-      "note": "AppModel.swift released for sequential handoff to ios-offline-1221-d2 on verified R3 efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279. All three files read back, 3 isolated XCTest cases passed, 12/12 simulated launch cases passed, independent review and UI pending. No further product edits.",
+      "note": "AppModel.swift released to ios-offline-1221-d2 at verified efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279. Three XCTest cases passed. 12/12 isolated timed replay passed, including follow-up with actual ScreenReturn after 9745ff3cfbbdbb69a0a682722dda968585f9d5a3. Independent review and UI pending. No further product edits.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c2": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2"
       },
-      "updated": "2026-12-21T16:04:48.776Z",
-      "published": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279"
+      "updated": "2026-12-21T16:06:25.357Z",
+      "published": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279",
+      "reports_commit": "9745ff3cfbbdbb69a0a682722dda968585f9d5a3"
     },
     {
       "id": "ios-offline-1221-d2",
