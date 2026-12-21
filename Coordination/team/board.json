@@ -2443,7 +2443,7 @@
       "owner": "Astra / Canon detail N10",
       "base": "astra/ios-book-1221-r14",
       "start": "5d5d5c3481908ddfc686c81efa3c9c1375a6baf8",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/Contract/reader.js",
@@ -2464,8 +2464,11 @@
         "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
         "astra/ios-resume-1221-r6": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d"
       },
-      "updated": "2026-12-21T21:15:20.855Z",
-      "note": "R14, R8 and I9 hand off individual verified paths. R6 closed."
+      "updated": "2026-12-21T21:20:53.234Z",
+      "note": "QA-077 retain the open Canon book with the shelf. R14 direct parent. JavaScriptCore and V8 159 + 38 each, isolated Swift model and bridge checks passed. Independent review and native relaunch pending. Approved isolated C24 assembly after independent review.",
+      "head": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
+      "published": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
+      "reports_commit": "2d453edd346875010c06ac5360fbee3472c6175d"
     }
   ]
 }
