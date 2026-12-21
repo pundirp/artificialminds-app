@@ -1209,7 +1209,7 @@
       "owner": "Astra / Interactions i8",
       "base": "astra/ios-gallery-1221-n6",
       "start": "9a0caf2b0c58f7211af68be80f778d77b129f0d7",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Shell/AppModel.swift",
         "app/AMCore/Sources/AMCore/Search/QuizSearch.swift",
@@ -1222,8 +1222,11 @@
         "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
       "why": "QA-048 hide quiz reveal results before readers choose Reveal. N6 handoff of AppModel.swift on C8. N6 is 117 commits ahead of main, 0 behind.",
-      "updated": "2026-12-21T17:41:02.923Z",
-      "note": "Claim N6 handoff and isolate unreachable quiz results in app Search."
+      "updated": "2026-12-21T17:43:42.389Z",
+      "note": "QA-048 I8 on N6. Two isolated XCTests passed, 20 visible rows retained. Approved for isolated assembly. Independent device retest pending.",
+      "head": "2bb494096e55c5263021e1781ec01aa82aae6e34",
+      "published": "2bb494096e55c5263021e1781ec01aa82aae6e34",
+      "reports_commit": "0750dee768a301a686d40398c1e60572e9c530b0"
     }
   ]
 }
