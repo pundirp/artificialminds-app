@@ -1,8 +1,8 @@
-# QA-010 | Source links in reader notes
+# QA-010 and QA-019 | Source links and experiment text size
 
 **Independent retest pending.** Task `ios-interact-1221-i1`, Astra / Notes QA i1. Started from [astra/candidate bdb1572](https://github.com/pundirp/artificialminds-app/commit/bdb15728f0f79e53319a3b30de562e049625ff79). That revision has 43 commits over main dd24f65 and none missing. [Repair e6e8e56](https://github.com/pundirp/artificialminds-app/commit/e6e8e56dbf5ebe460a84b6db23fe8a41de0ab338) on `astra/ios-interact-1221-i1`. Lead QA controls the simulator. No device or simulator actions in this workstream.
 
-## Reproduce and retest
+## QA-010 reproduction and retest
 
 Medium severity, all sizes and orientations. Source finding on the shared reader. No interactive result or screenshot claimed.
 
@@ -17,6 +17,18 @@ Medium severity, all sizes and orientations. Source finding on the shared reader
 The version 1 bridge already supplies links. [reader.js](https://github.com/pundirp/artificialminds-app/blob/bdb15728f0f79e53319a3b30de562e049625ff79/Contract/reader.js#L682-L689) prevents citation navigation and sends the text and destinations. [SiteWebView.swift](https://github.com/pundirp/artificialminds-app/blob/bdb15728f0f79e53319a3b30de562e049625ff79/App/Reader/SiteWebView.swift#L890-L892) dropped link data and [ReaderView.swift](https://github.com/pundirp/artificialminds-app/blob/bdb15728f0f79e53319a3b30de562e049625ff79/App/Reader/ReaderView.swift#L315-L318) displayed plain text. The two Swift files now retain valid web links inline and use the existing link router on selection. The sheet dismisses before the reader pushes the destination. External actions are blocked by the offline test switch. No copy, bundled pages, contracts or shared JavaScript changed.
 
 Swift checks extracted 55 source entries from Toddler and 82 from Truck. All 137 preserved their text and all 139 link labels and URL destinations matched after conversion of internal addresses. Six unsafe or unsupported destinations were excluded. Repeated labels preserved order. Both changed Swift files parsed. The UI test type-checked with the installed iOS 27.3 simulator SDK. An isolated SwiftUI sheet harness with bindings passed strict type checking. The local sandbox blocked SwiftUI State macro expansion, so this does not establish an app build. No UI test runs in this workstream. A different agent must verify both baseline and repair and inspect UI evidence.
+
+## QA-019 | An open experiment keeps its former text size
+
+Lead QA reproduced this on iPhone SE. [Register and simulator evidence](ios-lead-1221.md). [Repair 12c2541](https://github.com/pundirp/artificialminds-app/commit/12c2541fca75c03940e58a4e8c6ee71fa8ed59ce) includes the previous QA-010 repair. Independent retest pending.
+
+1. On the unchanged candidate open Human or Machine at standard size, make a guess, then change the reader text to maximum without closing the experiment. Return to standard.
+2. The page stays at its former size in both directions. It should update immediately within the experiment's size limit while retaining the guess, progress and current reading location.
+3. Independently repeat on the repair. Check choice wrapping, then rotate and return. Repeat with unfinished text in Mirror Search and check the keyboard, focus and field actions. Check annotation alignment in Where the Light Begins. Try changing size during initial load.
+
+The experiment skipped updates after its first document script. The isolated script now remeasures from page CSS, restores the default styles at standard size, reflows choices, and asks diagrams to measure again. The existing document remains loaded. The visible element used for scroll adjustment is a heuristic and needs device testing.
+
+Swift parse, an isolated iOS SDK typecheck of the updated sizing method, and the offline script fixture in V8 passed. The fixture exercises three starting sizes, repeated changes, return to default, a simulated visible input and a viewport width change. Run `node tools/test-experiment-type.js` from the repo root to repeat. A mock cannot verify the actual WebKit keyboard, rendering, or state. No full build or simulator test in this workstream.
 
 ## Reader exploration checklist
 
