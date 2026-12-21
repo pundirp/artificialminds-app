@@ -373,7 +373,6 @@
       "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
       "state": "review",
       "scope": [
-        "app/App/Shell/RootView.swift",
         "app/App/Latest/LatestView.swift",
         "app/App/Gallery/GalleryView.swift",
         "app/App/Experiments/ExperimentsView.swift",
@@ -387,8 +386,8 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-gallery-1221-n3": "6cd9b9310437f493ce2f89837099e47646d38961"
       },
-      "note": "QA-027 at 57685fb on C1, N3 preserved. Six-file parse and isolated SwiftUI + XCTest type checks passed with stubs. No UI certification. Lead QA to run OfflineNoticeTests and inspect Duo AX5, short landscape, relaunch and Settings. Task report 36de625. Lead QA and D1 approved transfer of HomeView.swift only to ios-home-1221-n5 for C2 QA-009 split panel correction.",
-      "updated": "2026-12-21T16:14:27.967Z",
+      "note": "QA-027 at 57685fb on C1, N3 preserved. Six-file parse and isolated SwiftUI + XCTest type checks passed with stubs. No UI certification. Lead QA to run OfflineNoticeTests and inspect Duo AX5, short landscape, relaunch and Settings. Task report 36de625. Lead QA and D1 approved transfer of HomeView.swift only to ios-home-1221-n5 for C2 QA-009 split panel correction. Transferred app/App/Shell/RootView.swift to ios-settings-1221-d3 on verified C3 for QA-038.",
+      "updated": "2026-12-21T16:28:05.457Z",
       "head": "57685fbffe7c2542b5da1fa02c44eed575783799",
       "published": "57685fbffe7c2542b5da1fa02c44eed575783799",
       "reports_commit": "36de6254115e2b0d338bed1fe0a94e176919a60b",
@@ -514,15 +513,14 @@
         "astra/ios-resume-1221-r3": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279"
       },
       "scope": [
-        "app/App/Settings/SettingsView.swift",
         "app/AMCore/Sources/AMCore/Store/KeepPass.swift",
         "app/AMCore/Tests/AMCoreTests/KeepPassTests.swift",
         "app/Coordination/astra-reports/tasks/ios-offline-1221-d2.md"
       ],
       "state": "review",
       "why": "QA-031 and QA-032. Check actual gallery availability and keep removal accessible after partial saves. Use R3 handoff at 78 commits ahead of main and none missing to retain QA-033.",
-      "note": "QA-031/032 D2 36e572e9f71486efc6d5ab43251aa4a074bec32f, parent R3 efb3b41. Four files read back, Swift parse passed, isolated XCTest 1/1 and button sweep 48/48, SwiftUI body with substitute wrappers. No runner or UI. Independent review and device verification pending, isolated test assembly approved. Report 9baf257e1625bad1abccebd6fb020f5837e88fde. AppModel.swift only released to ios-resume-1221-r5 for QA-035. D2 frozen and verified ancestor of C3 f5593aff6ffee4b23fb496ba881d15ce376de803 with identical AppModel.swift.",
-      "updated": "2026-12-21T16:23:37.642Z",
+      "note": "QA-031/032 D2 36e572e9f71486efc6d5ab43251aa4a074bec32f, parent R3 efb3b41. Four files read back, Swift parse passed, isolated XCTest 1/1 and button sweep 48/48, SwiftUI body with substitute wrappers. No runner or UI. Independent review and device verification pending, isolated test assembly approved. Report 9baf257e1625bad1abccebd6fb020f5837e88fde. AppModel.swift only released to ios-resume-1221-r5 for QA-035. D2 frozen and verified ancestor of C3 f5593aff6ffee4b23fb496ba881d15ce376de803 with identical AppModel.swift. Transferred app/App/Settings/SettingsView.swift to ios-settings-1221-d3 on verified C3 for QA-038.",
+      "updated": "2026-12-21T16:28:05.457Z",
       "published": "36e572e9f71486efc6d5ab43251aa4a074bec32f",
       "head": "36e572e9f71486efc6d5ab43251aa4a074bec32f",
       "reports_commit": "9baf257e1625bad1abccebd6fb020f5837e88fde"
@@ -705,6 +703,31 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
       "updated": "2026-12-21T16:26:03.946Z"
+    },
+    {
+      "id": "ios-settings-1221-d3",
+      "owner": "Astra / Settings D3",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-settings-1221-d3",
+      "base": "astra/ios-combined-1221-c3",
+      "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c3": "f5593aff6ffee4b23fb496ba881d15ce376de803",
+        "astra/ios-notice-1221-d1": "57685fbffe7c2542b5da1fa02c44eed575783799",
+        "astra/ios-offline-1221-d2": "36e572e9f71486efc6d5ab43251aa4a074bec32f"
+      },
+      "state": "active",
+      "why": "QA-038 restore the Settings row when returning from a linked page. Use verified C3 with all 87 commits ahead of main and none missing.",
+      "scope": [
+        "app/App/Shell/RootView.swift",
+        "app/App/Settings/SettingsView.swift",
+        "app/UITests/SettingsReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-settings-1221-d3.md"
+      ],
+      "note": "D1 and D2 writer transfers RootView and SettingsView only, confirmed exact match to C3. No runner or UI. Lead independently tests.",
+      "updated": "2026-12-21T16:28:05.457Z"
     }
   ]
 }
