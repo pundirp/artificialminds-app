@@ -162,30 +162,39 @@ extension EnvironmentValues {
     }
 }
 
-/// A sheet can be built before the reader dismissal supplies the link. Read the live target
-/// once the scroll view has both content and a viewport, then let the reader scroll freely.
+/// Keep controls appear in stages as the ledger and gallery originals are checked. The
+/// first non-empty layout can be several rows shorter than the final Settings sheet.
 private struct SettingsLinkReturn: ViewModifier {
     @Binding var target: SettingsView.Page?
     @State private var laidOut = false
-    @State private var position = ScrollPosition()
+    @State private var followPrivacy = false
+
+    private struct Heights: Equatable {
+        let content: CGFloat
+        let viewport: CGFloat
+        var ready: Bool { content > 0 && viewport > 0 }
+    }
 
     func body(content: Content) -> some View {
         ScrollViewReader { proxy in
             content
-                .scrollPosition($position)
-                .onScrollGeometryChange(for: Bool.self, of: {
-                    $0.contentSize.height > 0 && $0.containerSize.height > 0
-                }) { _, ready in laidOut = ready }
+                .onScrollPhaseChange { _, phase in
+                    if phase == .tracking || phase == .interacting { followPrivacy = false }
+                }
+                // Exclude the offset so scrolling to the link cannot itself trigger another jump.
+                .onScrollGeometryChange(for: Heights.self, of: {
+                    Heights(content: $0.contentSize.height,
+                            viewport: $0.containerSize.height - $0.contentInsets.top - $0.contentInsets.bottom)
+                }) { _, heights in
+                    laidOut = heights.ready
+                    if followPrivacy && heights.ready {
+                        proxy.scrollTo(SettingsView.Page.privacy, anchor: .center)
+                    }
+                }
                 .onChange(of: laidOut ? target : nil, initial: true) { _, page in
                     guard let page else { return }
-                    if page == .privacy {
-                        // The last row moves when the Keep controls above it finish loading.
-                        // Stay at the bottom through that reflow until the reader scrolls.
-                        position.scrollTo(edge: .bottom)
-                    } else {
-                        // Leave the space below the offline heading for the rows it describes.
-                        proxy.scrollTo(page, anchor: page == .offline ? .top : .center)
-                    }
+                    followPrivacy = page == .privacy
+                    proxy.scrollTo(page, anchor: page == .offline ? .top : .center)
                     target = nil
                 }
         }

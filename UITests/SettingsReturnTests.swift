@@ -56,6 +56,14 @@ final class SettingsReturnTests: XCTestCase {
                 XCTAssertLessThanOrEqual(row.maxY, original.maxY + 2, "Keep the original bottom clearance")
             }
         }
+        if privacy && startedBelowTop {
+            // A return must yield to manual scrolling, even as Settings finishes loading.
+            for _ in 0..<10 {
+                if top.exists && top.isHittable { break }
+                app.swipeDown(velocity: .slow)
+            }
+            XCTAssertTrue(top.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        }
         app.buttons["Done"].firstMatch.tap()
         openSettings()
         XCTAssertTrue(top.wait(for: \.isHittable, toEqual: true, timeout: 5))
