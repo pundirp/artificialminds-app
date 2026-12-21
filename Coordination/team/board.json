@@ -1553,7 +1553,6 @@
       "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
       "state": "review",
       "scope": [
-        "app/App/Reader/ReaderView.swift",
         "app/UITests/ContentsSelectionVisibilityTests.swift",
         "app/Coordination/astra-reports/tasks/ios-contents-1221-r9.md"
       ],
@@ -1565,8 +1564,8 @@
         "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
         "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77"
       },
-      "note": "QA-061. ReaderView parse and UI test typecheck passed. Isolated Contents view checked with substitute State storage after macro sandbox block. Independent UI, full build and regression pending. Frozen and released for C12 assembly.",
-      "updated": "2026-12-21T18:23:51.722Z",
+      "note": "QA-061. ReaderView parse and UI test typecheck passed. Isolated Contents view checked with substitute State storage after macro sandbox block. Independent UI, full build and regression pending. Frozen and released for C12 assembly. C15 includes R9 unchanged. ReaderView.swift transferred to ios-insets-1221-r11 for QA-065.",
+      "updated": "2026-12-21T19:11:27.171Z",
       "published": "8d7c4f53ad427ae8f3b763c11a40c21f252ace08",
       "reports_commit": "9e8dedd87f944f716863dfecad727309bd9379b5"
     },
@@ -1852,6 +1851,29 @@
       "head": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
       "published": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
       "reports_commit": "1b8fa345a133b80a0d3528ba4b64af6926199cc3"
+    },
+    {
+      "id": "ios-insets-1221-r11",
+      "owner": "Astra / insets-r11",
+      "branch": "astra/ios-insets-1221-r11",
+      "base": "astra/ios-combined-1221-c15",
+      "start": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
+      "state": "active",
+      "scope": [
+        "app/App/Reader/ReaderView.swift",
+        "app/UITests/ReaderInsetTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-insets-1221-r11.md"
+      ],
+      "why": "QA-065. Keep reader destinations clear of the toolbar after rotation. C15 includes R9, 150 ahead and zero behind main.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c15": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
+        "astra/ios-contents-1221-r9": "8d7c4f53ad427ae8f3b763c11a40c21f252ace08"
+      },
+      "note": "QA-065. C15 stack measures ignored after load outside a one-second window. Investigating order and delay during a turn, using a sustained header and offline UI test.",
+      "updated": "2026-12-21T19:11:27.171Z"
     }
   ]
 }
