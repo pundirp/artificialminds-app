@@ -76,7 +76,8 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE baseline confirmed. Isolated replay 192/192. Device repair check pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
-| QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | Pending | Duo inner C2 repeated. Cold tall control passed |
+| QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | Duo inner C2 repeated. Cold tall control passed |
+| QA-066 | M | State legend cuts off personhood | Interactions | Pending | C2 wide confirmed. Large text control below |
 
 ## Unfolded Duo comparison · C2 0a6cf6b · 50841373959
 
@@ -107,6 +108,14 @@ This local comparison uses offline flags. No changes to the website or frozen ca
 Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878241747.jpg) · [seP10 8](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878247356.jpg) · [seP10 9](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878249708.jpg) · [seP10 10](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878262313.jpg) · [seP10 11](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878266587.jpg) · [seP10 12](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878270897.jpg) · [seP10 13](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878278754.jpg) · [seP10 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878279988.jpg)
 
 Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
+
+## Unfolded Duo · C2 0a6cf6b · 50841373959 job 156914154511
+
+Direct simulator observations. New capture publication pending permission. Wide is remote portrait and tall is landscape left.
+
+- QA-066. Offline wide, reading 100%, maximum system type. Full site map → search law → In the United States → slight upward drag until the six-column legend appears. Expect all labels complete. Rightmost label cuts off mid-word after “personho”. Switching to system Large restores “personhood.” California tile shows selection.
+- QA-065. The same route at maximum type → turn tall → Contents → Outside the United States → Contents → The arguments. Section numbers disappear on all three headings, Section 4 returns wide. Contents correctly selects 2 then 4. Also repeated Feel III at 135% via Settings → Privacy → Back. Clipping persisted tall but wide returned to III with the correct highlight. QA-001 intermittent. Navigation independently modeled R11 at 210/210 vs C15 150/210. Check actual paper fade on C16.
+- Mirror Search. Completed all nine prompts with early advance, turn at 2, background at 3 and type change and turn at 5. Continue unlocked with elapsed time in background but no skipped prompt. Typed A reflectionx, deleted x, pressed onscreen Return. Corrected report appeared followed by machine response. QA-064 still visible. Menu zzzx → zero without unrelated rows. Full site map reset field. Repeating zzzx with Return dismissed keyboard. Refocus, delete all four, law → nested result opened correct section.
 
 ## Folded comparison · portrait · 0a6cf6b · run 50841373959
 
