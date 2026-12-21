@@ -1,10 +1,10 @@
-name: Focused combined repair checks
+name: Interactive candidate walkthrough
 on:
   push:
     branches: [astra/ios-lead-1221]
     paths: [.github/workflows/astra-gate.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   mac:
     name: Mac ${{ matrix.tag }}
@@ -15,9 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"checkse","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/FollowTheSiteUITests/testTheAppFollowsTheSite -only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/ReadingMenuNavigationTests -only-testing:ArtificialMindsUITests/GalleryReturnTests -only-testing:ArtificialMindsUITests/GallerySearchTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SearchSubmissionTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterFiling -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/Build9FixTests/testMenuChaptersAndRelatedReading -only-testing:ArtificialMindsUITests/Build9FixTests/testEmptySearchMapAndGalleryIntroduction"}
-          - {"tag":"checkcover","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/ReadingMenuNavigationTests -only-testing:ArtificialMindsUITests/GalleryReturnTests -only-testing:ArtificialMindsUITests/GallerySearchTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SearchSubmissionTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterFiling -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/Build9FixTests/testMenuChaptersAndRelatedReading -only-testing:ArtificialMindsUITests/Build9FixTests/testEmptySearchMapAndGalleryIntroduction"}
-          - {"tag":"checkpad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/ReadingMenuNavigationTests -only-testing:ArtificialMindsUITests/GalleryReturnTests -only-testing:ArtificialMindsUITests/GallerySearchTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SearchSubmissionTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterFiling -only-testing:ArtificialMindsUITests/Build9FixTests/testViewerHardwareKeysWithoutEditing -only-testing:ArtificialMindsUITests/Build9FixTests/testEscapeAfterArrows -only-testing:ArtificialMindsUITests/Build9FixTests/testMirrorSearchOneLineTakesTyping -only-testing:ArtificialMindsUITests/Build9FixTests/testMenuChaptersAndRelatedReading -only-testing:ArtificialMindsUITests/Build9FixTests/testEmptySearchMapAndGalleryIntroduction"}
+          - {"tag":"se","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
     defaults:
       run:
         shell: bash
@@ -29,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "217491805848d49985c7ee95b86d460be9b12683" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -121,7 +119,7 @@ jobs:
           PY
 
       - name: Core tests and bundle checks
-        if: matrix.tag == 'checkpad'
+        if: matrix.kind == 'release'
         timeout-minutes: 15
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
@@ -155,6 +153,64 @@ jobs:
           b='var blockRules: String { String(VisitCounter.contentRules(AppVisitCounter.mode).dropLast()) + #",{"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}}]"# }'
           assert s.count(a)==1
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
+          PY
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git dad472597aad7df07117da5d47a47cf81d066c3f >.gate/remote.log 2>&1
+          git checkout -q FETCH_HEAD -- .github/sim-remote UITests/SimRemote >.gate/tools.log 2>&1
+          python3 - <<'PY' 2>/dev/null
+          from pathlib import Path
+          p=Path('UITests/SimRemote/SimRemoteTests.swift')
+          s=p.read_text().replace('case "dump":','''case "dump":
+                      if (c["target"] as? String ?? "app") == "app" && app.state == .runningForeground {
+                          let window = app.windows.firstMatch
+                          let frame = window.frame
+                          let useWindow = frame.width > frame.height && app.frame.height > app.frame.width
+                          let shot = XCTAttachment(screenshot: useWindow ? window.screenshot() : app.screenshot())
+                          shot.name = "amproof-walk-" + String(Int(Date().timeIntervalSince1970 * 1000))
+                          shot.lifetime = .keepAlways
+                          add(shot)
+                      }''')
+          if "${{ matrix.tag }}" == "inner":
+              s=s.replace('        app.launch()', '''        app.launch()
+                  let originalWidth = app.frame.width
+                  if let pose = NSClassFromString("AMOpenTestDuo") as? NSObject.Type {
+                      _ = pose.perform(NSSelectorFromString("openForWalk"))
+                  }
+                  sleep(3)
+                  guard app.frame.width > originalWidth else { XCTFail("Duo did not open"); return }''',1)
+          if "${{ matrix.amdevice }}" == "duo":
+              page=Path('.github/sim-remote/page.html')
+              html=page.read_text()
+              for before, after in [
+                  ('"btn-refresh": function () { refresh(); }','"btn-refresh": function () { cmd({verb: "state"}); }'),
+                  ('function refresh() {','function refresh() { return;'),
+                  ('        refresh();\n        setTimeout(refresh, 700);','        if (a.picture) { shot.src = "data:image/jpeg;base64," + a.picture; everLoaded = true; }'),
+                  ('  refresh(); poll();','  cmd({verb: "state"}); poll();')
+              ]:
+                  assert before in html
+                  html=html.replace(before,after)
+              page.write_text(html)
+              s=s.replace('if verb == "state" {','if app.state == .runningForeground {').replace('XCUIScreen.main.screenshot().image','app.screenshot().image')
+          a='''            let args = c["args"] as? [String] ?? []
+                      app.terminate()'''
+          b='''            var args = c["args"] as? [String] ?? []
+                      app.terminate()
+                      let version = args.contains("-qaFixtureA") ? "a" : args.contains("-qaFixtureB") ? "b" : ""
+                      if !version.isEmpty {
+                          guard let sitePort = UInt16(ProcessInfo.processInfo.environment["AM_SITE_PORT"] ?? ""), sitePort > 0 else { throw Bad("test fixture absent") }
+                          let previous = port
+                          port = sitePort
+                          let reply = http("GET", "/__am/use?v=" + version, timeout: 5)
+                          port = previous
+                          guard reply?.0 == 200 else { throw Bad("test fixture unavailable") }
+                          args.removeAll { $0 == "-qaFixtureA" || $0 == "-qaFixtureB" }
+                          args += ["-uiTestingSiteAt", String(sitePort)]
+                      }'''
+          assert s.count(a)==1
+          s=s.replace(a,b).replace('    private var port: UInt16 = 0','    private let walkID = UUID().uuidString\n    private var port: UInt16 = 0')
+          s=s.replace('            app.launchArguments = args','            if !version.isEmpty { app.launchEnvironment["AM_SITE_TEST_ID"] = walkID }\n            app.launchArguments = args')
+          page=Path('.github/sim-remote/page.html')
+          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote 2174918 ${{ matrix.tag }}</title>'))
+          p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
@@ -208,7 +264,7 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" \
             CODE_SIGNING_ALLOWED=NO > .gate/build-raw.log 2>&1 || rc=$?
-          { grep -E "error:|\*\* (TEST )?BUILD" .gate/build-raw.log || true; } | head -40 | python3 -u .gate/scrub.py || true
+          { grep -E "error:|^ld:|duplicate symbol|^Undefined symbols|referenced from:|\*\* (TEST )?BUILD" .gate/build-raw.log || true; } | head -40 | python3 -u .gate/scrub.py || true
           echo "$rc" > gate-out/build-rc.txt
           echo "GATE build rc=$rc, $(( $(date +%s) - T0 )) s"
           exit "$rc"
@@ -246,6 +302,13 @@ jobs:
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           xcrun simctl ui "$SIM" appearance light >.gate/light.log 2>&1
           xcrun simctl status_bar "$SIM" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 >.gate/status.log 2>&1
+          mkdir .sim
+          python3 -I .github/sim-remote/server.py --udid "$SIM" --dir .sim --page .github/sim-remote/page.html --device "${{ matrix.amdevice }}" --args="-introDismissed YES" --minutes 32 --ports 18763 >.gate/hand.log 2>&1 &
+          remote=$!
+          trap 'kill "$remote" "$mirror" "$fixture" 2>/dev/null || true' EXIT
+          sleep 1
+          kill -0 "$remote" || exit 1
+          export TEST_RUNNER_SIMREMOTE_PORT=18763 TEST_RUNNER_SIMREMOTE_MINUTES=32
           SEL="${{ matrix.sel }}"
           echo "GATE selection: $SEL"
           # The step ends itself by an alarm before the job's hour, leaving time for the summary and the simulator's deletion.
@@ -370,6 +433,72 @@ jobs:
             python3 -I .gate/summary.py "$b" "$OUT/$b-summary.json" "$OUT/$b-tests.json" "$OUT" || echo "GATE summary failed for $b"
           done
           ls "$OUT"
+
+      - name: Save only named reader captures
+        if: always()
+        timeout-minutes: 10
+        env:
+          JOB_TOKEN: ${{ github.token }}
+          KIND: ${{ matrix.tag }}
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          exec 2>/dev/null
+          xcrun xcresulttool export attachments --path "artifacts/$KIND.xcresult" --output-path exported >.gate/export.log
+          python3 -IB - <<'PY'
+          import os, re, pathlib, subprocess, base64
+          from pathlib import Path
+          source=Path('sim-out')
+          repo=Path('screens')
+          repo.mkdir(exist_ok=True)
+          def git(*args,ok=True):
+              p=subprocess.run(['git','-C',str(repo),*args],capture_output=True,check=ok)
+              return p.returncode
+          def run():
+              import json, shutil
+              def walk(o):
+                  if isinstance(o,list):
+                      for x in o:yield from walk(x)
+                  if isinstance(o,dict):
+                      if 'exportedFileName' in o: yield o
+                      for x in o.values():yield from walk(x)
+              src=Path('exported')
+              source.mkdir(exist_ok=True)
+              for a in walk(json.loads((src/'manifest.json').read_text())):
+                  label=a.get('suggestedHumanReadableName','')
+                  m=re.search(r'amproof-(walk-[0-9]+)',label)
+                  if not m:continue
+                  f=src/a['exportedFileName']
+                  if f.read_bytes()[:8]!=bytes.fromhex('89504e470d0a1a0a'):continue
+                  subprocess.run(['sips','-s','format','jpeg','-Z','900',str(f),'--out',str(source/(m[1]+'.jpg'))],check=True,capture_output=True)
+              print('Captured',len(list(source.iterdir())))
+              if not list(source.iterdir()):return
+              url='https://github.com/pundirp/artificialminds-app.git'
+              git('init','-q')
+              git('config','user.name','Astra')
+              git('config','user.email','astra@example.invalid')
+              ref='refs/heads/astra/shots'
+              git('fetch','-q','--depth=1',url,ref)
+              git('checkout','-q','--detach','FETCH_HEAD')
+              folder='ios-lead-1221/'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'+os.environ['KIND']
+              dest=repo/folder
+              dest.mkdir(parents=True)
+              pass
+              lines=['# Reader review','']
+              for shot in sorted(source.iterdir()):
+                  assert re.fullmatch(r'[A-Za-z0-9_-]+\.jpg',shot.name)
+                  shot.rename(dest/shot.name)
+                  lines.append('- ['+shot.name+']('+shot.name+')')
+              (dest/'index.md').write_text('\n'.join(lines)+'\n')
+              git('add','--',folder)
+              git('commit','-qm','[Astra] ios-lead-1221 2174918 interactive evidence only, pending review '+folder)
+              token=os.environ.pop('JOB_TOKEN')
+              os.environ.update(GIT_CONFIG_COUNT='1',GIT_CONFIG_KEY_0='http.https://github.com/.extraheader',GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+base64.b64encode(('x-access-token:'+token).encode()).decode())
+              git('push','-q',url,'HEAD:'+ref)
+              print('Published',len(lines)-2,'images')
+          try:run()
+          except Exception as e:print('Publication failed',type(e).__name__);raise SystemExit(1)
+          
+          PY
 
       - name: Delete this job's simulators only
         if: always()
