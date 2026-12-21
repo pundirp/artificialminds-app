@@ -2126,7 +2126,7 @@
       "owner": "Astra / Interactions i17",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-ranking-1221-i17",
         "site/AI-future-canon/ai-future-canon.html",
@@ -2138,8 +2138,10 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-071 Canon ranking saved-position proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-071 supersedes i16 by explicit handoff. Preserve legacy element paths and avoid obscuring the sampled reading line.",
-      "updated": "2026-12-21T20:20:46.698Z"
+      "note": "QA-071 replacement for i16 only. No new wrapper or sticky header. Strict apply, 643 original paths and 560 values, 4 negative controls and width estimates passed. Needs independent restoration, VoiceOver and WebKit review. No site changes.",
+      "updated": "2026-12-21T20:23:00.563Z",
+      "published": "d06412a042390faa0c93979d62d271c93e777d45",
+      "reports_commit": "984a864da570bb6e91d5dadc13fb1b1141280f23"
     }
   ]
 }
