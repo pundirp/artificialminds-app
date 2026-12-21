@@ -72,7 +72,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-058 | H | Remove can fail on full disk | Devices | dfb6527 | Baseline failed on full disk. D10 isolated replay passed |
 | QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
 | QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE C19 preview passed at maximum |
-| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5, 00ac28c | C19 SE opening passed. Rotating open sheet failed both ways |
+| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5, 00ac28c | C19 turns failed. C24 SE both turns and manual override passed |
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE and folded Duo previews passed repeat attempts |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
@@ -93,8 +93,15 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-079 | L | Collection headings split mid-word | Navigation | b54957d | C21 cover maximum |
 | QA-080 | Test | Blank Home preview art on fixture B | Devices | Investigating | Missing 11 fixture images. Shipped controls pass |
 | QA-081 | L | Failed gallery tile indistinguishable from loading | Navigation | c50febf | C23 SE local A and B |
-| QA-082 | M | Missing starter art not restored with partial cache | Devices | 3ad29d4 | Controlled storage reproduction |
-| QA-083 | M | Menu Search silently misses Home matches | Keyboard | — | Pro C21 scope investigation |
+| QA-082 | M | Missing starter art not restored with partial cache | Devices | 3ad29d4, f8c60bb | Independent storage replay passed |
+| QA-083 | M | Menu Search silently misses Home matches | Keyboard | 355138e | Scope confirmed. Native retest pending |
+
+## SE C24 • [50902309704](https://github.com/pundirp/artificialminds-app/actions/runs/50902309704) • isolated offline 8ff3fac
+
+- QA-061 independent visual pass. Portrait Large → Latest → Settings → Extra large 135% → Done → Law → Contents → Appendix A → maximum system text → Contents. All three red lines visible. Turn right, portrait, left with Contents open. Full selection each time. Dismiss and reopen left, flick down to Legal person and rotate portrait. Manual position preserved. In the United States opened the matching section. No new screenshot export.
+- Latest first three illustrations visible at first observation 2.5 s after issuing the tap. Scroll down → A Likely Story has both writing hands. Home → Latest retained position. Latest again reset to December. Does not rule out Pro delays.
+- QA-082 follow-up. D21 on C28 missed the Starter-only 36,976-byte Latest writing hands image with CSS-only cache. Devices and Navigation independently reproduced and verified f8c60bb restores it without replacing updated data. QA-083 355138e passed Reader isolated 12-case pass. Both awaiting device replay.
+- QA-005 Pro 13 50895280983 second swipe timed out at 60,009 ms and also visibly moved to subsequent training rows. Session ended manually.
 
 ## Pro 13 C21 preview • continued visual inspection
 
