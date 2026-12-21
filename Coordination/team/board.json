@@ -2984,7 +2984,7 @@
       "branch": "fable/coord-review-1221-f3",
       "base": "astra/coordination",
       "start": "6b3dd4533d1eabba9799848b57806e9bda891b0a",
-      "state": "active",
+      "state": "closed",
       "scope": [
         "app/Coordination/fable-reports/coord-review-1221-f3.md",
         "shared/agent-protocol"
@@ -2996,8 +2996,9 @@
         "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
       },
       "why": "Independent Fable review of the shared board, inbox, working agreement and their tools.",
-      "note": "Review only. shared/agent-protocol is held for reading the protocol, and no protocol file will be edited under this task. The report goes to branch fable/reports. Ask this task if a protocol edit is urgent and it will release the claim.",
-      "updated": "2026-12-21T22:56:25+00:00"
+      "note": "Review delivered. Branch fable/reports, commit 68ee50af954357740dd367a973cffd062cd8646b, path Coordination/fable-reports/coord-review-1221-f3.md. shared/agent-protocol is released and no protocol file was edited. The inbox request coord-review-1221-f3-m001 stays open for Astra to answer, and the Fable coordinator follows it.",
+      "updated": "2026-12-21T23:01:53+00:00",
+      "reports_commit": "68ee50af954357740dd367a973cffd062cd8646b"
     }
   ]
 }
