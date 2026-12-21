@@ -2222,7 +2222,6 @@
       "start": "204a9dc8a668020b11fbef5feeb7eebab4a9409b",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c21.md"
       ],
       "dependencies": {
@@ -2233,8 +2232,8 @@
         "astra/ios-settings-1221-d17": "339268756860cb7579b27a8e5bc8025b880ed650"
       },
       "why": "Continue isolated testing on C20, 160 ahead of main and zero behind. Preserve R12 and include D17 only.",
-      "updated": "2026-12-21T20:38:56.595Z",
-      "note": "C21 delivered to lead QA. Two D17 files verified unchanged, Swift syntax passed, device tests pending.",
+      "updated": "2026-12-21T20:49:33.207Z",
+      "note": "C21 delivered to lead QA. Two D17 files verified unchanged, Swift syntax passed, device tests pending. Transferred shared/release to C22 for test assembly only.",
       "head": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
       "published": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
       "reports_commit": "6954b453f757385fd1498f54c3b1549e93beac85"
@@ -2288,6 +2287,29 @@
       ],
       "note": "D14 and D13 transfer own Fetcher and image tests from byte-identical C21, 162 ahead 0 behind main. No UI, runner or workflow.",
       "updated": "2026-12-21T20:48:49.937Z"
+    },
+    {
+      "id": "ios-combined-1221-c22",
+      "owner": "Astra / Test assembly C22",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-combined-1221-c22",
+      "base": "astra/ios-combined-1221-c21",
+      "start": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c22.md"
+      ],
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c21": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+        "astra/ios-contents-1221-r13": "00ac28c2b7e9e7ef57b9c59f88f27ab4f0b99414"
+      },
+      "why": "Continue isolated testing on C21, 162 ahead of main and zero behind. Preserve D17 and include R13 only.",
+      "updated": "2026-12-21T20:49:33.207Z",
+      "note": "Lead approved isolated QA-061 test assembly on C21. No workflow, simulator, release or protected branch edits."
     }
   ]
 }
