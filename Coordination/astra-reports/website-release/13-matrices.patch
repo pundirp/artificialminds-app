@@ -1,0 +1,26 @@
+--- a/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html
++++ b/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html
+@@ -351,6 +351,23 @@
+ @media (max-width: 680px) {
+   .mats .mpart, .mats .mrows { padding-left: .7rem; }
+ }
++/* Follow the actual reading column, including larger text in a wide viewport.
++   Preserve the relative scale of the 96.5 and 145 unit projections. */
++.fig.mats-fig { container-type: inline-size; }
++@container (max-width: 32rem) {
++  .mats-fig .mats .mrows, .mats-fig .mats .mpart { padding-left: 0; }
++  .mats .mrow {
++    grid-template-columns: minmax(0, 1fr);
++    grid-template-areas: "id" "slab" "use";
++    row-gap: .55rem; padding: .85rem 0;
++  }
++  .mats .mrow + .mrow { border-top: 1px solid var(--rule); }
++  .mats .mnum { width: 1.45em; height: 1.45em; font-size: .72rem; }
++  .mats .mslab { width: min(100%, 10.75rem); justify-self: center; }
++  .fig .mats .mslab svg { width: calc(100% * 96.5 / 145); margin-inline: auto; }
++  .fig .mats .ff .mrow:first-child .mslab svg { width: 100%; }
++  .mats .mname, .mats .muse { overflow-wrap: anywhere; }
++}
+ .note .gm-svg { display: block; min-width: 0; width: 100%; max-width: 330px; height: auto; margin: .7rem 0 .2rem; }
+ .gm-ray { stroke: var(--ink-faint); stroke-width: 1; }
+ .gm-red { stroke: var(--rubric); stroke-width: 2.2; }

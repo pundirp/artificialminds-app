@@ -1,0 +1,19 @@
+Site base: pundirp/artificialminds b48584598d79593a4a684ac5905bf4ccfe0bc133
+
+diff --git a/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html b/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html
+index 80d4e27e787aabc1473807b16c308b282c77f3a4..4611d1f811f0a55570f96451518747aa0a590e9d 100644
+--- a/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html
++++ b/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html
+@@ -477,10 +477,10 @@ ol.refs a{color:var(--ink-faint)}
+ @media (max-width:560px){
+   .runhead{flex-direction:column;align-items:flex-start;gap:.15rem}
+   ol.netgrid{grid-template-columns:minmax(0,1fr);gap:.4rem;margin-top:.7rem}
+-  a.gcard{flex-direction:row;align-items:center;gap:.8rem;padding:.35rem;border-radius:11px}
++  a.gcard{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.8rem;padding:.35rem;border-radius:11px}
+   a.gcard .g-art{flex:0 0 5.6rem;width:5.6rem;aspect-ratio:4 / 3;border-radius:7px}
+   a.gcard .g-art img{inset:.35rem;width:calc(100% - .7rem);height:calc(100% - .7rem);object-position:center}
+-  a.gcard .g-txt{padding:0 .3rem 0 0;flex:1}
++  a.gcard .g-txt{padding:0 .3rem 0 0;flex:1 1 10rem;min-width:0;overflow-wrap:anywhere}
+   aside.card26 .card-gs{display:flex}
+   aside.card26 dl{grid-template-columns:4.9rem minmax(0,1fr);row-gap:.3rem}
+   aside.card26 dd{margin-bottom:0}

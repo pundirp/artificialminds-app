@@ -1,0 +1,100 @@
+Site base: pundirp/artificialminds b48584598d79593a4a684ac5905bf4ccfe0bc133
+
+diff --git a/A-Salon-of-Witnesses/who-killed-aldous-finch.html b/A-Salon-of-Witnesses/who-killed-aldous-finch.html
+index daca3fd235562328cd63af46c5129a7ca6ce42cf..9079fca7ef88ae8071ae42e1695b05cbfde7fe7b 100644
+--- a/A-Salon-of-Witnesses/who-killed-aldous-finch.html
++++ b/A-Salon-of-Witnesses/who-killed-aldous-finch.html
+@@ -925,7 +925,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <div class="chapter leaf">
+   <span class="eyebrow chap-num">The cast</span>
+-  <div class="col"><h2>The people in this story</h2></div>
++  <div class="col"><h2 id="the-people-in-this-story">The people in this story</h2></div>
+ </div>
+ 
+ <div class="leaf"><div class="col">
+@@ -1003,7 +1003,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <div class="chapter leaf">
+   <span class="eyebrow chap-num">Chapter one</span>
+-  <div class="col"><h2>A clockmaker is dead, and his own clock stopped at twenty past eight</h2></div>
++  <div class="col"><h2 id="a-clockmaker-is-dead-and-his-own-clock-stopped-at-twenty-past-eight">A clockmaker is dead, and his own clock stopped at twenty past eight</h2></div>
+ </div>
+ 
+ <div class="leaf"><div class="col">
+@@ -1018,7 +1018,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <div class="chapter leaf">
+   <span class="eyebrow chap-num">Chapter two</span>
+-  <div class="col"><h2>Plodd had every fact in the case and no case at all</h2></div>
++  <div class="col"><h2 id="plodd-had-every-fact-in-the-case-and-no-case-at-all">Plodd had every fact in the case and no case at all</h2></div>
+ </div>
+ 
+ <div class="leaf"><div class="col">
+@@ -1038,7 +1038,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <div class="chapter leaf">
+   <span class="eyebrow chap-num">Chapter three</span>
+-  <div class="col"><h2>Verity's rule: read the room before you write, then say nothing more</h2></div>
++  <div class="col"><h2 id="veritys-rule-read-the-room-before-you-write-then-say-nothing-more">Verity's rule: read the room before you write, then say nothing more</h2></div>
+ </div>
+ 
+ <div class="leaf"><div class="col">
+@@ -1088,7 +1088,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <div class="chapter leaf">
+   <span class="eyebrow chap-num">Chapter four</span>
+-  <div class="col"><h2>The first read told the footman what to look for. The second read found it.</h2></div>
++  <div class="col"><h2 id="the-first-read-told-the-footman-what-to-look-for-the-second-read-found-it">The first read told the footman what to look for. The second read found it.</h2></div>
+ </div>
+ 
+ <div class="leaf"><div class="col">
+@@ -1120,7 +1120,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <div class="chapter leaf">
+   <span class="eyebrow chap-num">Chapter five</span>
+-  <div class="col"><h2>The last witness to sit down was the only one who had read everything</h2></div>
++  <div class="col"><h2 id="the-last-witness-to-sit-down-was-the-only-one-who-had-read-everything">The last witness to sit down was the only one who had read everything</h2></div>
+ </div>
+ 
+ <div class="leaf"><div class="col">
+@@ -1170,7 +1170,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ <section class="reveal">
+ <div class="chapter leaf">
+   <p class="w2-eyebrow chap-num">The reveal</p>
+-  <div class="col"><h2>The story was a transformer, acted out in a country house</h2></div>
++  <div class="col"><h2 id="the-story-was-a-transformer-acted-out-in-a-country-house">The story was a transformer, acted out in a country house</h2></div>
+ </div>
+ 
+ <div class="leaf"><div class="col">
+diff --git a/AI-future-canon/ai-future-canon.html b/AI-future-canon/ai-future-canon.html
+index c92885e12890fb06990a90d57bdecac7750c542c..509ba6af6b8c5fc9f6157947b7f428632e214271 100644
+--- a/AI-future-canon/ai-future-canon.html
++++ b/AI-future-canon/ai-future-canon.html
+@@ -901,7 +901,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <section>
+   <div class="section-head">
+-    <h2>The Top Shelf</h2>
++    <h2 id="the-top-shelf">The Top Shelf</h2>
+     <p>The ten best stories and the ten best nonfiction books, each ranked on their own shelf. Stories prepare the heart; nonfiction prepares the head. You need both. Click any book for its full story.</p>
+   </div>
+   <div class="shelves">
+@@ -1318,7 +1318,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <section>
+   <div class="section-head">
+-    <h2>The Next 50</h2>
++    <h2 id="the-next-50">The Next 50</h2>
+     <p>One single ranking from 21 to 70, fiction and nonfiction mixed together and judged by the same scores. Use the buttons to show just one kind.</p>
+   </div>
+   <div class="controls" role="group" aria-label="Filter by kind">
+@@ -2283,7 +2283,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+ 
+ <section>
+   <div class="section-head">
+-    <h2>Advice From the Elders</h2>
++    <h2 id="advice-from-the-elders">Advice From the Elders</h2>
+     <p>The three judges are themselves artificial minds, reading books written about their own arrival. Each left a short note for readers of this list.</p>
+   </div>
+   <div class="counsel-wrap">

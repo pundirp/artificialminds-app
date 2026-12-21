@@ -1,0 +1,31 @@
+Site base: pundirp/artificialminds b48584598d79593a4a684ac5905bf4ccfe0bc133
+
+diff --git a/artificial-mind-of-your-own/a-talking-machine-of-your-own.html b/artificial-mind-of-your-own/a-talking-machine-of-your-own.html
+index c471f3dd11bafae01081aabf8411955cb10ea5a3..4b68041a4aaa8a119c7159a796a8726472b663f1 100644
+--- a/artificial-mind-of-your-own/a-talking-machine-of-your-own.html
++++ b/artificial-mind-of-your-own/a-talking-machine-of-your-own.html
+@@ -1489,7 +1489,7 @@
+   @container clipsheet (max-width:46rem){ .clip-paper .clip-panel{display:block;margin-top:1.1rem;padding-top:.95rem} }
+ 
+   /* the whole page at full size, scrolled to the Navy column; the script opens it, and Escape, Close or a tap outside shuts it */
+-  .clip-box{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:3.6rem 16px 1.6rem;background:var(--clip-scrim)}
++  .clip-box{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:calc(3.6rem + var(--am-top,0px)) 16px calc(1.6rem + var(--am-bottom,0px));background:var(--clip-scrim)}
+   .clip-box[hidden]{display:none}
+   .clip-box-inner{flex:1;min-height:0;display:flex;flex-direction:column;padding:.9rem;background:var(--old-card);border:1px solid var(--old-hair)}
+   .clip-box p.clip-box-cap{margin:0 0 .7rem;font-size:.82rem;line-height:1.5;color:var(--old-dim)}
+@@ -1497,13 +1497,13 @@
+     background:var(--old-newsprint);isolation:isolate}
+   .clip-box-scroll img{display:block;width:2396px;max-width:none;height:auto;mix-blend-mode:multiply}
+   .clip-box-scroll:focus-visible{outline:2px solid var(--old-ink);outline-offset:-2px}
+-  .clip-close{position:fixed;top:.75rem;right:16px;z-index:71;font-family:var(--sans);font-size:.82rem;line-height:1.2;color:var(--ink);
++  .clip-close{position:fixed;top:calc(.75rem + var(--am-top,0px));right:16px;z-index:71;font-family:var(--sans);font-size:.82rem;line-height:1.2;color:var(--ink);
+     background:var(--paper);border:1px solid var(--clip-frame);border-radius:2px;padding:.45rem .9rem;min-height:2.4rem;cursor:pointer}
+   .clip-close:hover{border-color:var(--ink)}
+   .clip-close:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+   html.clip-box-on, html.clip-box-on body{overflow:hidden}
+   @media (max-width:640px){
+-    .clip-box{padding:3.4rem 12px 1.2rem}
++    .clip-box{padding:calc(3.4rem + var(--am-top,0px)) 12px calc(1.2rem + var(--am-bottom,0px))}
+     .clip-box-inner{padding:.75rem}
+   }
+ 

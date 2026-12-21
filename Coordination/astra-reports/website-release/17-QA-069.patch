@@ -1,0 +1,39 @@
+--- a/lora-fine-tuning/same-camera-new-lens.html
++++ b/lora-fine-tuning/same-camera-new-lens.html
+@@ -819,6 +819,19 @@
+ /* Appendix tables: the book table, the table of runs (it scrolls sideways on a phone) and the 25 answers */
+ .tbl{margin:1rem 0 1.62rem}
+ .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
++/* Only the three-book table. Give the prose a full line when the column
++   is narrow, including at larger text sizes. Keep the original table headers. */
++.book-scroll{container-type:inline-size;position:relative}
++@container (max-width:28rem){
++  .book-table,.book-table tbody{display:block}
++  .book-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
++  .book-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem;
++    border-bottom:1px solid var(--c-hairline);padding:.75rem 0}
++  .book-table td{display:block;min-width:0;padding:0;border:0;overflow-wrap:anywhere}
++  .book-table td:nth-child(-n+2){grid-column:1 / -1}
++  .book-table .book-label{display:block}
++  .book-table .book-label::before{content:attr(data-h)}
++}
+ /* A note above the runs table on narrow screens, where the table scrolls sideways (round 58) */
+ .scroll-cue{display:none;margin:0 0 .4rem}
+ @media (max-width:600px){.scroll-cue{display:block}}
+@@ -1403,11 +1416,11 @@
+ <h4 class="r-side-heading">The three books</h4>
+ <div class="col">
+ <p class="r-apx-text">The examples came from three books on Project Gutenberg. Each example pairs the request &ldquo;Define:&rdquo; and a word with the book&rsquo;s own entry for that word. Part of each set was held back to check the adapter during training.</p>
+-<div class="scroll"><table class="r-apx-table-ink tbl"><thead><tr><th scope="col" class="r-table-head">Book</th><th scope="col" class="r-table-head">Entries used</th><th scope="col" class="r-table-head">Trained on</th><th scope="col" class="r-table-head">Held back</th></tr></thead><tbody>
+-<tr><td><i>Webster&rsquo;s Unabridged Dictionary</i>, 1913</td><td>2,000 entries meant to be nouns, picked at random from 46,780, first definition only. A few verbs and adjectives slipped in, among them a verb sense of lap. The Webster adapter was trained on that sense, and Figure&nbsp;E shows the noun from the book</td><td>1,900</td><td>100</td></tr>
+-<tr><td><i>The Devil&rsquo;s Dictionary</i> (Ambrose Bierce, 1911)</td><td>810, with verse and signatures removed</td><td>770</td><td>40</td></tr>
+-<tr><td>Grose, <i>1811 Dictionary of the Vulgar Tongue</i></td><td>2,472, after a word filter removed 1,424 crude or sensitive entries and cross-references were dropped</td><td>2,349</td><td>123</td></tr>
+-</tbody></table></div>
++<div class="scroll book-scroll"><table class="r-apx-table-ink tbl book-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" id="book-col-1" scope="col" class="r-table-head">Book</th><th role="columnheader" id="book-col-2" scope="col" class="r-table-head">Entries used</th><th role="columnheader" id="book-col-3" scope="col" class="r-table-head">Trained on</th><th role="columnheader" id="book-col-4" scope="col" class="r-table-head">Held back</th></tr></thead><tbody role="rowgroup">
++<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span><i>Webster&rsquo;s Unabridged Dictionary</i>, 1913</td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>2,000 entries meant to be nouns, picked at random from 46,780, first definition only. A few verbs and adjectives slipped in, among them a verb sense of lap. The Webster adapter was trained on that sense, and Figure&nbsp;E shows the noun from the book</td><td role="cell" headers="book-col-3"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>1,900</td><td role="cell" headers="book-col-4"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>100</td></tr>
++<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span><i>The Devil&rsquo;s Dictionary</i> (Ambrose Bierce, 1911)</td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>810, with verse and signatures removed</td><td role="cell" headers="book-col-3"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>770</td><td role="cell" headers="book-col-4"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>40</td></tr>
++<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span>Grose, <i>1811 Dictionary of the Vulgar Tongue</i></td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>2,472, after a word filter removed 1,424 crude or sensitive entries and cross-references were dropped</td><td role="cell" headers="book-col-3"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>2,349</td><td role="cell" headers="book-col-4"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>123</td></tr>
++</tbody></table></div>
+ <p class="r-apx-text">The five test words were apple, ladder, umbrella, smartphone and password. They were left out of all three sets, together with any headword that contains one of them. The 25 words in the table at the end of this appendix are not headwords in any of the three sets. No training example defined a test word.</p>
+ 
+ </div>

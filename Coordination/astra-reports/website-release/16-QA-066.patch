@@ -1,0 +1,76 @@
+--- a/artificial-minds-and-the-law/artificial-minds-and-the-law.html
++++ b/artificial-minds-and-the-law/artificial-minds-and-the-law.html
+@@ -607,7 +607,7 @@
+    start, and ends at the sheet's right edge, where the text column ends, so it never reaches the window's edge.
+    Its left margin pulls it back over the side column and the gap. Everything else about the map is in pieces/map.css (round 14). */
+ @media (min-width:1001px){
+-  #fig-map{--fw:var(--sheet);width:var(--fw);margin-left:calc(-1 * (var(--margin-col) + var(--gutter)))}
++  #fig-map{--fw:min(var(--sheet),calc(100% + var(--margin-col) + var(--gutter)));width:var(--fw);margin-left:calc(-1 * (var(--margin-col) + var(--gutter)))}
+ }
+ /* The figure has no frame (Pundir, round 9), so its box has no line and no padding (kept from round 11, as in the
+    designer's preview). */
+@@ -637,9 +637,9 @@
+ /* ---- the key. Wide: six groups side by side, each a name and a definition over a row of tiles; the tiles of all the
+    groups stand on one line. Narrow: one group to a row, tiles on the left. */
+ #fig-map .fm-key{display:grid;grid-template-columns:1.6fr 1.25fr 1.6fr 1.3fr 1.05fr .85fr;grid-template-rows:auto auto;
+-  column-gap:1.15rem;row-gap:.8rem;padding:0 0 1.3rem;border-bottom:1px solid var(--c-hairline)}
+-#fig-map .fm-g{display:grid;grid-row:1 / span 2;grid-template-rows:subgrid;min-width:0;transition:opacity .16s ease-out}
+-#fig-map .fm-gl{color:var(--c-ink);align-self:start}
++  column-gap:1rem;row-gap:.8rem;padding:0 0 1.3rem;border-bottom:1px solid var(--c-hairline)}
++#fig-map .fm-g{display:grid;grid-row:1 / span 2;grid-template-rows:subgrid;min-width:0;transition:opacity .16s ease-out}
++#fig-map .fm-gl{color:var(--c-ink);align-self:start;min-width:0;overflow-wrap:anywhere}
+ #fig-map .fm-gl .r-bold{display:block}
+ #fig-map .fm-g.k-law .fm-gl .r-bold,#fig-map .fm-g.k-narrow .fm-gl .r-bold{color:var(--c-red)}
+ #fig-map .fm-gd{color:var(--c-grey)}
+@@ -748,23 +748,34 @@
+ #fig-map .fm-rl{margin:0}
+ #fig-map .fm-pt{margin:0}
+ 
+-@container (max-width:759.98px){
+-  #fig-map .fm-key{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;row-gap:1rem;column-gap:var(--fm-gap)}
+-  #fig-map .fm-g{grid-row:auto;grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:start}
+-  #fig-map .fm-g .fm-tiles{grid-column:1;grid-row:1;align-self:start;flex-wrap:nowrap}
+-  #fig-map .fm-g .fm-gl{grid-column:2;grid-row:1}
+-  #fig-map .fm-s{grid-template-columns:minmax(0,1fr);row-gap:.8rem}
+-  #fig-map .fm-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem}
+-}
+-@container (max-width:559.98px){
+-  #fig-map .fm-key{grid-template-columns:minmax(0,1fr);row-gap:.75rem;padding-bottom:1.1rem}
+-  #fig-map .fm-g{grid-template-columns:10.2rem minmax(0,1fr)}
+-  #fig-map .fm-g .fm-tiles{gap:4px;justify-content:flex-start}
+-  #fig-map .fm-tile{width:36px;height:44px;padding:5px 3px 2px}
+-  #fig-map .fm-glyph{width:28px;height:23px}
+-  #fig-map .fm-restsw{width:22px;height:17px}
+-  #fig-map .fm-orient{margin-bottom:.9rem}
+-  #fig-map .fm-read{display:none}
++/* The key needs room for four fixed-width tiles and for its longest word.
++   Only the key changes with type size. Keep the map and sheet thresholds. */
++@container (max-width:877px) or (max-width:45rem){
++  #fig-map .fm-key{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;row-gap:1rem;column-gap:var(--fm-gap)}
++  #fig-map .fm-g{grid-row:auto;grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:start}
++  #fig-map .fm-g .fm-tiles{grid-column:1;grid-row:1;align-self:start;flex-wrap:nowrap}
++  #fig-map .fm-g .fm-gl{grid-column:2;grid-row:1}
++}
++@container (max-width:559.98px) or (max-width:calc(330px + 13rem)){
++  #fig-map .fm-key{grid-template-columns:minmax(0,1fr);row-gap:.75rem;padding-bottom:1.1rem}
++  #fig-map .fm-g{grid-template-columns:156px minmax(0,1fr)}
++  #fig-map .fm-g .fm-tiles{gap:4px;justify-content:flex-start}
++  #fig-map .fm-tile{width:36px;height:44px;padding:5px 3px 2px}
++  #fig-map .fm-glyph{width:28px;height:23px}
++  #fig-map .fm-restsw{width:22px;height:17px}
++}
++@container (max-width:calc(156px + 5.5rem)){
++  #fig-map .fm-g{grid-template-columns:minmax(0,1fr);row-gap:.35rem}
++  #fig-map .fm-g .fm-gl{grid-column:1;grid-row:2}
++  #fig-map .fm-g .fm-tiles{flex-wrap:wrap}
++}
++@container (max-width:759.98px){
++  #fig-map .fm-s{grid-template-columns:minmax(0,1fr);row-gap:.8rem}
++  #fig-map .fm-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem}
++}
++@container (max-width:559.98px){
++  #fig-map .fm-orient{margin-bottom:.9rem}
++  #fig-map .fm-read{display:none}
+ }
+ 
+ /* ---- the sheet: on a phone the chosen state's story rises from the bottom of the screen, over the page */

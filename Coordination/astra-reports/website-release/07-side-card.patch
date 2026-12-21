@@ -1,0 +1,16 @@
+Site base: pundirp/artificialminds b48584598d79593a4a684ac5905bf4ccfe0bc133
+
+diff --git a/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html b/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html
+index 80d4e27e787aabc1473807b16c308b282c77f3a4..17e79a5505bc9f1e6ad9475422ac3bda9e0fcb50 100644
+--- a/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html
++++ b/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html
+@@ -271,7 +271,8 @@ section.chapter.net{grid-template-columns:minmax(0,1fr) var(--side);row-gap:0}
+ .net>.netside{grid-column:2;grid-row:1 / span 40;align-self:stretch;margin:0}
+ /* the drawing and the card stay in view together. On a short screen the drawing gives up height, so the whole card still shows. */
+ /* the card reaches a little past its column. The sheet clips 16px past the column on the right, so the card stops at 14px. */
+-.netside>.stick{position:sticky;top:.6rem;display:flex;flex-direction:column;max-height:calc(100vh - 1.2rem);
++.netside>.stick{position:sticky;top:.6rem;display:flex;flex-direction:column;max-height:calc(100vh - 1.2rem - var(--am-top,0px) - var(--am-bottom,0px));
++  overflow-y:auto;
+   margin:0 -14px 0 -.8rem;padding:.5rem;box-sizing:border-box;background:var(--paper);border:1px solid var(--card-line);border-radius:13px}
+ .netside>.stick>aside.card26{flex:none}
+ .net .chap-num{text-align:left;margin:0 0 .15rem}
