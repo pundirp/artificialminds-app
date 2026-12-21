@@ -1,6 +1,8 @@
 # Current candidate for Claude
 
-[cd920d965be9d308b33168cd2885fe0a8ba573ab](https://github.com/pundirp/artificialminds-app/commit/cd920d965be9d308b33168cd2885fe0a8ba573ab) includes the keyboard, reader and accessibility changes. [Full rerun](https://github.com/pundirp/artificialminds-app/actions/runs/50716333996) in progress.
+[bdb15728f0f79e53319a3b30de562e049625ff79](https://github.com/pundirp/artificialminds-app/commit/bdb15728f0f79e53319a3b30de562e049625ff79) restores the previous reading bar accessibility structure. [Full rerun](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793) pending. Do not release.
+
+[Superseded Duo B](https://github.com/pundirp/artificialminds-app/actions/runs/50716333996/job/156498242058) on cd920d9 had four failures on both attempts, including unreachable Back and reopening an updated essay. The 457 core passes and successful unsigned build from that run do not qualify the new commit. No assertion was removed. [New accessibility pass](https://github.com/pundirp/artificialminds-app/actions/runs/50723309130) and [store capture](https://github.com/pundirp/artificialminds-app/actions/runs/50723501307) are queued. [Review notes for approval](REVIEW-NOTES-DELTA.md).
 
 ## 2. Owner findings
 
