@@ -300,18 +300,51 @@
     return el ? { el: el, fraction: fractionAt(el.getBoundingClientRect()), y: scrollY,
       max: Math.max(1, document.documentElement.scrollHeight - innerHeight) } : null;
   }
+  /* The Canon's Next 50 filter changes which cards surround the saved block.
+     Let the page's own buttons update both the grid and their pressed states. */
+  var canonChips = null, restoringFilter = false;
+  function setupCanon() {
+    if (canonChips || !document.querySelector('#modal .modal-book')) return;
+    canonChips = Array.from(document.querySelectorAll('.controls button.chip[data-filter]'));
+    if (!canonChips.length) return;
+    addEventListener('click', function (event) {
+      if (restoringFilter || !event.target.closest) return;
+      var chip = event.target.closest('button[data-filter]');
+      if (canonChips.indexOf(chip) === -1) return;
+      /* The site's click handler has just run. A choice without another scroll
+         must survive Back, including a change to All during a restore retry. */
+      contentsChosen = movedSinceGoto = true;
+      cancelLayout();
+      pendingLine = null;
+      keep();
+      if (keptPlace) post('place', keptPlace);
+    });
+  }
+  function restoreCanon(filter) {
+    if (!canonChips || (filter !== 'fiction' && filter !== 'nonfiction')) return;
+    var chip = canonChips.find(function (c) { return c.getAttribute('data-filter') === filter; });
+    if (!chip || chip.getAttribute('aria-pressed') === 'true') return;
+    restoringFilter = true;
+    try { chip.click(); } finally { restoringFilter = false; }
+  }
   function currentPlace(sample) {
     var el = sample ? sample.el : blockAt(readingLine);
     placeEl = el;
     if (!el) return null;
     var h = headingAbove(el);
     var max = sample ? sample.max : Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    return {
+    var place = {
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
       headingId: h ? (chapterIDs.get(h) || h.id) : null,
       fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
       progress: Math.min(1, Math.max(0, (sample ? sample.y : scrollY) / max)), inBack: inBack(el)
     };
+    if (canonChips) {
+      var active = canonChips.find(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
+      var filter = active && active.getAttribute('data-filter');
+      if (filter === 'fiction' || filter === 'nonfiction') place.canonFilter = filter;
+    }
+    return place;
   }
 
   /* ------------------------------------------------------------ going back to a place */
@@ -669,6 +702,7 @@
         break;
       }
       case 'env':
+        setupCanon();
         env = m; textMax = m.textMax || 2; oldPlace = !!m.oldPlace;
         if (m.insets) setInsets(m.insets);
         setRoot(m.text || 1);
@@ -691,6 +725,7 @@
         if (m.tint || m.chosen) chosenUntil = Date.now() + 1500;
         cancelLayout();
         pendingLine = null;
+        if (!m.tint && !m.chosen) restoreCanon(m.canonFilter);
         var how = applySteps(m.steps || []);
         /* An immediate turn may precede the first scroll event after a Contents
            jump. Cache the destination synchronously, even on a long page. */
@@ -759,6 +794,7 @@
     placeT = setTimeout(flushPlace, 150);
   }
   function onClick(e) {
+    if (restoringFilter) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (a) {
       var href = a.getAttribute('href') || '';
@@ -875,6 +911,7 @@
   /* am-top-end */
 
   function ready() {
+    setupCanon();
     /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
     try { tidyTop(); } catch (e) {}
     /* headings the reader hides (About's "Send a message") are not offered in Contents (tester B-25) */

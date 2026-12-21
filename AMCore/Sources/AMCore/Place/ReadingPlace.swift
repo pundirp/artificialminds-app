@@ -21,13 +21,16 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var progress: Double
     /// In an appendix or the sources: the saved place is left alone (bridge `place.inBack`).
     public var inBack: Bool
+    /// The Canon's Next 50 subset. Missing in older places and for All 50.
+    public var canonFilter: String?
     public var savedAt: Date
 
     public init(url: String, pageHash: String?, key: String, path: [Int], quote: String, headingID: String?,
-                fraction: Double, progress: Double, inBack: Bool = false, savedAt: Date) {
+                fraction: Double, progress: Double, inBack: Bool = false, savedAt: Date, canonFilter: String? = nil) {
         self.url = url; self.pageHash = pageHash; self.key = key; self.path = path; self.quote = quote
         self.headingID = headingID; self.fraction = min(1, max(0, fraction)); self.progress = min(1, max(0, progress))
         self.inBack = inBack; self.savedAt = savedAt
+        self.canonFilter = canonFilter == "fiction" || canonFilter == "nonfiction" ? canonFilter : nil
     }
 }
 
