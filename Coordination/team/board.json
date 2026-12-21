@@ -977,11 +977,10 @@
       "scope": [
         "app/tools/test-reader-place.js",
         "app/Contract/bridge-v1.md",
-        "app/App/Reader/ReaderView.swift",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r8.md"
       ],
       "why": "QA-045. Restore the selected chapter and reader progress without saving a synthetic place. C6 103 ahead, zero behind main. R6 and R7 verified ancestors.",
-      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046. app/App/Reader/SiteWebView.swift handed off to ios-expland-1221-i9 with owner consent.",
+      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046. app/App/Reader/SiteWebView.swift handed off to ios-expland-1221-i9 with owner consent. C10 includes R8 unchanged. ReaderView.swift transferred to ios-contents-1221-r9 for QA-061.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -991,7 +990,7 @@
         "astra/ios-resume-1221-r7": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T17:49:45.690Z",
+      "updated": "2026-12-21T18:19:52.859Z",
       "published": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
       "reports_commit": "b8048cb28e1053443e50cebaa9ab1786ddb38f7c"
     },
@@ -1539,6 +1538,29 @@
       },
       "updated": "2026-12-21T18:18:54.265Z",
       "note": "Transfer C10 assembly claim to C11 for isolated QA of K10 and K11 including N7 and K9. No runner or shared product changes."
+    },
+    {
+      "id": "ios-contents-1221-r9",
+      "owner": "Astra / contents-r9",
+      "branch": "astra/ios-contents-1221-r9",
+      "base": "astra/ios-combined-1221-c10",
+      "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
+      "state": "active",
+      "scope": [
+        "app/App/Reader/ReaderView.swift",
+        "app/UITests/ContentsSelectionVisibilityTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-contents-1221-r9.md"
+      ],
+      "why": "QA-061. Keep the selected chapter visible on opening Contents at large text sizes. C10 includes R8, 126 ahead and zero behind main.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
+        "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77"
+      },
+      "note": "Lead assigned QA-061. R8 ReaderView.swift transferred after ancestor and file checks. No runner or simulator.",
+      "updated": "2026-12-21T18:19:52.859Z"
     }
   ]
 }
