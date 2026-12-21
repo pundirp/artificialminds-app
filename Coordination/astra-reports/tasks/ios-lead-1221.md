@@ -62,15 +62,29 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-048 | M | Quiz indexes hidden answers | Interactions | 2bb4940 | Mini C2 reproduced |
 | QA-049 | M | Map rejects ordinary punctuation | Keyboard | fb017b6 | Independent punctuation replay passed |
 | QA-050 | M | Quoted titles lose their essays | Keyboard | 8119294 | Independent title replay passed |
-| QA-051 | L | Equivalent accented text loses matches | Keyboard | 6809bc5, 7de484a | Decomposed source reproduced. K9 mixed result check pending |
-| QA-052 | M | Reopening Search loses submitted state | Keyboard | Pending | Mini C2 4 to 63 to 4 |
-| QA-053 | M | Experiment search drops the target passage | Interactions | d512202 | Mini C2 twice. Movie replay passed. Short labels still misroute in simulation |
+| QA-051 | L | Equivalent accented text loses matches | Keyboard | 6809bc5, 7de484a, f17d324 | K9 failed mixed forms. K11 passed 36 independent cases |
+| QA-052 | M | Reopening Search loses submitted state | Keyboard | 3f2d909 | Mini C2 4 to 63 to 4. Retest C11 |
+| QA-053 | M | Experiment search drops the target passage | Interactions | d512202, f4a6d87 | Movie and all ten column labels passed isolated I10 retest |
 | QA-054 | M | Mirror Search offers hidden prompts and report | Interactions | f4a6d87 | SE C6 confirmed twice. I10 independent logic passed |
-| QA-055 | H | HTML mistaken for offline artwork | Devices | 920edc6 | Independently reproduced in storage replay. SE queued |
-| QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | Swift replay. Device pending |
+| QA-055 | H | HTML mistaken for offline artwork | Devices | 920edc6 | D8 failed legacy alias and other invalid images. SE queued |
+| QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | Folded Duo C2 confirmed. N7 isolated 192/192 |
 | QA-057 | M | Low Data change during a download | Devices | Pending | Background prefetch verified on both versions |
-| QA-058 | H | Remove can fail on full disk | Devices | Pending | Independent file store replay passed with space, failed on full disk |
-| QA-059 | L | Retired original without variants persists | Devices | Pending | Valid schema, synthetic catalog only |
+| QA-058 | H | Remove can fail on full disk | Devices | dfb6527 | Independent file store replay passed with space, failed on full disk |
+| QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
+| QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | Folded C2 maximum confirmed |
+| QA-061 | M | Selected appendix offscreen | Reader | Pending | Folded C2 twice |
+| QA-062 | Probe | Four subjects after removing just one | Interactions | Pending | Folded C2 repeat attempt |
+
+## Folded comparison · portrait · 0a6cf6b · run 50841373959
+
+- QA-027. Offline Home and Latest at maximum. Notice scrolls away, tap selected Latest to recover top. Passed for scrolling.
+- QA-060. Latest → tap Keep for offline at maximum. Expected offline options in view, got the reading sample. Heading y1604 and Keep y2196 on 678-point display. At Large both visible, y487 and y573.
+- QA-056. From Latest open Settings via Keep → About → Back. Settings returns. Repeat with About → Menu → Full site map → Mirror Search → Close → Back. Expect Settings, actual Latest. N7 independent routing replay improved from 32/192 to 192/192 root Settings cases.
+- QA-045. Law → In the United States → Ohio, North Dakota, California → Close → expand All 50 states → background → foreground → scroll to Connecticut → offline relaunch. Correct place and expansion but Contents selects Legal person.
+- QA-061. Law → Appendix A → maximum text → Contents. Expected current item visible. Selected row begins at y924 below the 678-point viewport even after waiting. Scroll to Sources and tap it. Reopen Contents. Selected Sources begins at y1142.
+- QA-062. Grammar Trap → lift all four in reverse → Put them back → scroll up and lift just The lightning. Three controls still active. Expect completion feedback for the new attempt only after all four. Both completion and reset comments remain. Design intent under review.
+
+[C11](https://github.com/pundirp/artificialminds-app/commit/452883e164e271bd618d6a444f525b601e2e5a70) combines N7 and K9–11 on C10. D8 failed if a missing legacy image and an HTML page share a file and the page returns after the scan. Truncated PNG and mislabeled non-image bodies still accepted.
 
 ## Additional recovery probes · bdb1572 and C9
 
