@@ -79,7 +79,12 @@ final class AppModel {
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
     var showSettings = false
-    var searchQuery = ""
+    // SearchView is recreated after Done. Keep submission intent with the in-memory
+    // query, clearing it immediately on edit even if the same words are retyped.
+    var searchSubmitted = false
+    var searchQuery = "" {
+        didSet { if searchQuery != oldValue { searchSubmitted = false } }
+    }
     /// One-shot target for an excerpt in the Gallery introduction. GalleryView consumes it after navigation.
     var gallerySearchLine: String?
     /// The Home card open when the reader left, so Back returns to it.
@@ -793,6 +798,7 @@ final class AppModel {
             gallerySearchLine = galleryLine
         case .experiments: closeCovers(); tab = .experiments
         case .search(let q):
+            searchSubmitted = false
             searchQuery = q ?? ""
             if coverUp {
                 let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
