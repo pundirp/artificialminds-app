@@ -1833,7 +1833,7 @@
       "owner": "Astra / Test assembly C15",
       "base": "astra/ios-combined-1221-c14",
       "start": "ca8f87d93f269f31e60e233278edd93e0fea2109",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c15.md"
@@ -1843,11 +1843,15 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c14": "ca8f87d93f269f31e60e233278edd93e0fea2109",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-cache-1221-d14": "0bcde413f35414b6471b91e0406b5dc56c774399"
       },
-      "updated": "2026-12-21T18:49:12.879Z",
-      "note": "Transfer C14 assembly claim to C15 for isolated QA of D14. No runner or shared product changes."
+      "updated": "2026-12-21T18:51:02.734Z",
+      "note": "C15 b1f223202b52c56171478b85c5ecd5ac2edc90b2 delivered to lead QA for isolated testing. D14 ancestry, three files and five isolated XCTest cases verified. Independent build and device checks pending.",
+      "head": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
+      "published": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
+      "reports_commit": "1b8fa345a133b80a0d3528ba4b64af6926199cc3"
     }
   ]
 }
