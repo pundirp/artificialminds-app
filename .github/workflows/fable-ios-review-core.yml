@@ -1,0 +1,46 @@
+# Review only (Fable, task ios-review-1221-f1): the Linux job of ci.yml on the frozen candidate bdb1572.
+# Runs on a push to this one branch. No secret, no macOS runner, never pull_request. Not for merging.
+name: fable-ios-review-core
+
+on:
+  push:
+    branches: ['fable/ios-review-1221-f1']
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: AMCore on Linux (review of bdb1572)
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Privacy manifests declare every required-reason API the shipping code uses
+        # Apple refuses an upload with an undeclared one (rejection audit R01). A source scan, seconds long; the swift
+        # image may lack Python, so it is added when missing.
+        run: |
+          command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
+          python3 tools/check-privacy.py
+      - name: Starter/app.json's words equal the bundled pages and search index
+        # Step 5 (15 December 2026): seven of the index's words (card lines, a description, a subtitle, two chapter
+        # titles) kept older wording after Pages/ was refreshed, because no tool made them. tools/sync-index-words.py
+        # writes them from a site copy; this check reads Pages/ and Starter/search-index.json (no network) and fails
+        # when a word differs. html.parser is not in python3-minimal, so the full python3 is added when it is missing.
+        run: |
+          python3 -c "import html.parser, json, urllib.parse" 2>/dev/null || { apt-get update -qq && apt-get install -y -qq python3 >/dev/null; }
+          python3 tools/sync-index-words.py --check-bundle
+      - name: Test AMCore
+        working-directory: AMCore
+        # bash with pipefail: under the container's default sh the step took tee's status, so a failing test left the
+        # job green (hunt-all run 49368820228: HuntLiveSiteAssetsTests failed and the job passed).
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | tee ../core-tests.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: core-tests
+          path: core-tests.txt
