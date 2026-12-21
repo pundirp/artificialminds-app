@@ -114,12 +114,24 @@ These are source-based leads, not device passes or confirmed visual defects. Eac
 
 - QA-030 · Medium index probe · All devices, portrait. Search 10where. Expected no match. Bundled index replay yields an inactive Two Reports score with words joined. Also check browser tab and free to use under CC BY against native content. Navigation agent, screenshot, fix and device retest pending.
 
+## Offline and recovery probes
+
+All three require screenshots, an assigned repair after reproduction, and independent retest. Initial source reviews by Integration. Test on the SE in portrait first, then repeat in landscape and on larger devices. [Isolated baseline fixture job](https://github.com/pundirp/artificialminds-app/actions/runs/50840382378).
+
+- QA-031 · High · Begin keeping gallery pictures with slow requests. Terminate while Keeping, launch offline into the same store, reopen Settings. Expect an incomplete set until all files arrive. The persisted preference outlives the in-memory missing-file flag, risking a false Kept label. Devices agent verifying.
+- QA-032 · Medium · Interrupt connectivity during Keep. Check Settings while the store is incomplete. Expect a way to remove partial data. A failed download appears to offer only a disabled Keep button while offline. Devices agent verifying.
+- QA-033 · High · Open A Likely Story on test site A, terminate with reader visible, switch to test site B where it is absent, delay reopening by six seconds. Compare against the normal launch delay. Expect recovery to available content. A route captured before refresh can outlive the removed piece. Reader agent verifying.
+
 ## Repair checks
 
 - [C1 SE focused job](https://github.com/pundirp/artificialminds-app/actions/runs/50837085959/job/156899148385) on 14145a9. 14 passed, 1 failed, 2 skipped. QA-007 failed at ReadingMenuNavigationTests.swift line 61 checking Gallery absence while filtered. Investigate before attributing cause. Escape after arrows and Escape after filing skipped.
 - QA-023 independent synthetic check on 38aee61 restored all three slow glides with zero measured offset error. Very wide gaps still trigger fallback scans. Device checks pending.
-- QA-024 and QA-025 [proposed site patches](site-pangram-1221-i3.md) bb31a94 and 11b05b5. Independent review found focus order, duplicate names and collapsed preview accessibility concerns. Further revision needed. QA-022 independent simulated lifecycle replay passed 800 cycles. Neither is changed in the app bundle.
+- QA-024 and QA-025 [proposed site patches](site-pangram-1221-i3.md) bb31a94 and 11b05b5. Independent review found focus order, duplicate names and collapsed preview accessibility concerns. Revised fc521f5 passed independent fixture review for all three concerns. Live review remains open. QA-022 independent simulated lifecycle replay passed 800 cycles. Neither is changed in the app bundle.
 - QA-027 [notice reflow](ios-notice-1221-d1.md) proposed 57685fb. Independent retest pending.
+
+- QA-028 proposed 08f2632. Agent replay now resolves 305 caption routes across 99 artworks. Needs independent device check.
+- QA-007 proposed test correction cb1a68b scopes the Gallery check to the menu instead of the entire window. Do not close based on the test change.
+- The first unfolded job stopped at link time. The workflow generated a second helper with the same name as the one in the remote. [Retry](https://github.com/pundirp/artificialminds-app/actions/runs/50839980975) separates them. Test infrastructure only.
 
 ## Activity
 
