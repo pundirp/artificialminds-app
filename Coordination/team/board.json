@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T15:49:40.746Z",
-      "note": "SE, mini and folded Duo baseline evidence on astra/shots. Pro layouts and inner queued. C1 14145a9 focused checks in progress. Retain exclusive gate and simulator. Register through QA-027 includes unconfirmed probes.",
-      "published": "e405dbfdbca4acf03d9e414b0c4c6fab195e98f1"
+      "updated": "2026-12-21T16:21:48.493Z",
+      "note": "Interactive 17 Pro Max baseline complete for this session. SE and Duo C1 menu checks failed, retests pending. Unfolded baseline retry, local offline interruption and all C2 layouts queued. Retain exclusive simulator and gate.",
+      "published": "afb444dfaca407295e8152bbef2322c2cc55589d"
     },
     {
       "id": "ios-keys-1221-k1",
