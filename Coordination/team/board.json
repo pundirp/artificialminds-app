@@ -2107,7 +2107,6 @@
       "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-canon-1221-i16",
-        "site/AI-future-canon/ai-future-canon.html",
         "app/Coordination/astra-reports/tasks/site-canon-1221-i16.md"
       ],
       "repository": "pundirp/artificialminds-app",
@@ -2116,10 +2115,31 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-071 Canon ranking table reflow proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-071 ranking context proposal only. Strict apply, 560 cells and narrow width estimates passed. Claude and independent WebKit/VoiceOver review pending, including longer rows and sticky clearance. No site or app code edits.",
-      "updated": "2026-12-21T20:13:45.303Z",
+      "note": "QA-071 ranking context proposal only. Strict apply, 560 cells and narrow width estimates passed. Claude and independent WebKit/VoiceOver review pending, including longer rows and sticky clearance. No site or app code edits. Superseded by site-ranking-1221-i17 following independent review. Do not apply i16. Transferred site source scope only.",
+      "updated": "2026-12-21T20:20:46.698Z",
       "published": "25825484400a35499953b3f1455fbc11de16af32",
       "reports_commit": "a50476b201602bcdefbf60e95bb6f59107564a98"
+    },
+    {
+      "id": "site-ranking-1221-i17",
+      "branch": "astra/site-ranking-1221-i17",
+      "owner": "Astra / Interactions i17",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-ranking-1221-i17",
+        "site/AI-future-canon/ai-future-canon.html",
+        "app/Coordination/astra-reports/tasks/site-ranking-1221-i17.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      },
+      "why": "QA-071 Canon ranking saved-position proposal for Claude only. App base 43 commits ahead of main and zero behind.",
+      "note": "QA-071 supersedes i16 by explicit handoff. Preserve legacy element paths and avoid obscuring the sampled reading line.",
+      "updated": "2026-12-21T20:20:46.698Z"
     }
   ]
 }
