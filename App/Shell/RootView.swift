@@ -6,7 +6,7 @@ import AMCore
 /// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8).
 struct RootView: View {
     @Environment(AppModel.self) private var model
-    // Only a Back that reopens Settings may use the link from the dismissed sheet.
+    // Only Back from the reader reuses the last link. A tab notice supplies its own destination.
     @State private var settingsLink: SettingsView.Page?
     @State private var settingsReturn: SettingsView.Page?
 
@@ -19,7 +19,7 @@ struct RootView: View {
             case .ready where TestSwitch.plainTabs:
                 PlainTabsProbe()
             case .ready:
-                tabs
+                tabs.environment(\.settingsDestination, $settingsReturn)
             case .loadingName:
                 FirstLaunchView(needsConnection: false)
             case .firstVisitNeedsConnection:

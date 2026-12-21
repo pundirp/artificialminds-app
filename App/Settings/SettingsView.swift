@@ -5,7 +5,7 @@ import AMCore
 /// sizes shown before anything starts (Guideline 4.2.3) and what the app keeps by itself, then About, Send a message
 /// (the app's own form) and the privacy policy (in the reader).
 struct SettingsView: View {
-    enum Page: Hashable { case about, privacy }
+    enum Page: Hashable { case about, privacy, offline }
     private let returningTo: Binding<Page?>
     private let leaving: (Page) -> Void
 
@@ -52,6 +52,8 @@ struct SettingsView: View {
 
                     SmallCapsLabel(text: "On this device").padding(.top, 26)
                     Text(Words.keepForOffline).font(Theme.sans(17)).padding(.top, 12)
+                        .accessibilityIdentifier("settings-offline")
+                        .id(Page.offline)
                     KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, changed: refreshKept).settingsRow()
                     KeepRow(set: .galleryPictures, title: Words.keepGallery, changed: refreshKept).settingsRow()
                     // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
@@ -148,6 +150,18 @@ struct SettingsView: View {
     }
 }
 
+// The notice can sit above a tab or inside its list. Both use the current window's sheet.
+private struct SettingsDestinationKey: EnvironmentKey {
+    static let defaultValue: Binding<SettingsView.Page?> = .constant(nil)
+}
+
+extension EnvironmentValues {
+    var settingsDestination: Binding<SettingsView.Page?> {
+        get { self[SettingsDestinationKey.self] }
+        set { self[SettingsDestinationKey.self] = newValue }
+    }
+}
+
 /// A sheet can be built before the reader dismissal supplies the link. Read the live target
 /// once the scroll view has both content and a viewport, then let the reader scroll freely.
 private struct SettingsLinkReturn: ViewModifier {
@@ -162,7 +176,8 @@ private struct SettingsLinkReturn: ViewModifier {
                 }) { _, ready in laidOut = ready }
                 .onChange(of: laidOut ? target : nil, initial: true) { _, page in
                     guard let page else { return }
-                    proxy.scrollTo(page, anchor: .center)
+                    // Leave the space below the offline heading for the rows it describes.
+                    proxy.scrollTo(page, anchor: page == .offline ? .top : .center)
                     target = nil
                 }
         }
