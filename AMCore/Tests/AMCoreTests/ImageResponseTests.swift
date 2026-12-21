@@ -19,6 +19,44 @@ final class ImageResponseTests: XCTestCase {
     private let png = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")!
     private let html = Data("\u{FEFF}  <!-- login -->\n<!DOCTYPE HTML><html><body>Sign in</body></html>".utf8)
 
+    #if os(macOS)
+    func testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch() async throws {
+        // Read only the fixture bytes. The Fetcher must exercise the network and disk paths
+        // with an empty bundle, as on a fresh launch without starter files.
+        let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let pages = repo.appendingPathComponent("Pages")
+        let url = SiteURL.root.appendingPathComponent("img/privacy/scales-rice-768.avif")
+        let record = try XCTUnwrap(BundledFile.manifest(in: pages)[SiteURL.key(url)])
+        let bytes = try Data(contentsOf: record.file)
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = try FileStore(root: folder)
+        let media = try XCTUnwrap(bytes.range(of: Data("mdat".utf8)))
+        let prefixes = [1, 10, 50, 90, 99].map { bytes.count * $0 / 100 } + [media.lowerBound - 4]
+        for length in prefixes {
+            let partial = Data(bytes.prefix(length))
+            let server = ImageResponder(.init(status: 200, headers: ["Content-Type": "image/avif"], body: partial))
+            let result = try? await Fetcher(client: server, store: store).file(url, expected: nil)
+            XCTAssertNil(result)
+            XCTAssertTrue(store.allHashes().isEmpty)
+        }
+        let client = ImageResponder(.init(status: 200, headers: ["Content-Type": "application/octet-stream"], body: bytes))
+        let downloaded = try await Fetcher(client: client, store: store).file(url, expected: record.hash)
+        XCTAssertEqual(downloaded.provenance, .network)
+        XCTAssertEqual(downloaded.data, bytes)
+        var ledger = Ledger()
+        ledger.files[SiteURL.key(url)] = record.hash
+        let next = Fetcher(client: client, store: store, ledger: ledger)
+        let local = await next.localFile(url)
+        XCTAssertEqual(local?.data, bytes)
+        let hit = try await next.file(url, expected: record.hash)
+        XCTAssertEqual(hit.provenance, .store)
+        let calls = await client.requests
+        XCTAssertEqual(calls, 1)
+    }
+    #endif
+
     #if canImport(ImageIO)
     private func jpeg(size: Int, embedded: Bool) throws -> Data {
         var bytes = [UInt8](repeating: 0, count: size * size)

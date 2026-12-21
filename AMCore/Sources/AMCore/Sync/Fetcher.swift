@@ -158,8 +158,47 @@ public actor Fetcher {
         }
     }
 
+    /// ImageIO can render a preview even when an AVIF download ends inside the media
+    /// data. Check each outer ISO BMFF box without copying or decoding the full image.
+    private static func completeBoxes(_ data: Data) -> Bool {
+        data.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) -> Bool in
+            // Item bytes can be in a top-level mdat or an idat inside the meta box.
+            func hasPayload(from start: Int, to end: Int, inMeta: Bool) -> Bool {
+                var offset = start
+                var found = false
+                while offset < end {
+                    let remaining = end - offset
+                    guard remaining >= 8 else { return false }
+                    let size = UInt32(bigEndian: bytes.loadUnaligned(fromByteOffset: offset, as: UInt32.self))
+                    let type = UInt32(bigEndian: bytes.loadUnaligned(fromByteOffset: offset + 4, as: UInt32.self))
+                    let header = size == 1 ? 16 : 8
+                    guard remaining >= header else { return false }
+                    let length: UInt64
+                    switch size {
+                    case 0: length = UInt64(remaining)
+                    case 1:
+                        length = UInt64(bigEndian: bytes.loadUnaligned(fromByteOffset: offset + 8, as: UInt64.self))
+                    default: length = UInt64(size)
+                    }
+                    guard length >= header, length <= remaining else { return false }
+                    let next = offset + Int(length)
+                    if type == (inMeta ? 0x69646174 : 0x6d646174), length > header {
+                        found = true
+                    } else if !inMeta && type == 0x6d657461 && length >= header + 4 { // meta version and flags
+                        if hasPayload(from: offset + header + 4, to: next, inMeta: true) { found = true }
+                    }
+                    offset = next
+                }
+                return found
+            }
+            return hasPayload(from: 0, to: bytes.count, inMeta: false)
+        }
+    }
+
     private static func validImage(_ data: Data) -> Bool {
         guard !data.isEmpty else { return false }
+        let boxed = data.dropFirst(4).starts(with: "ftyp".utf8)
+        if boxed && !completeBoxes(data) { return false }
         let jpeg = data.starts(with: [255,216])
         if jpeg && !completeJPEG(data) { return false }
         // ImageIO can accept the beginning of a PNG before it has a complete last chunk.
@@ -171,8 +210,9 @@ public actor Fetcher {
         if let source = CGImageSourceCreateWithData(data as CFData, nil),
            CGImageSourceGetCount(source) > 0 {
             // Require a decodable frame. Status and metadata alone accept truncated images.
+            // A one-pixel request can fail for valid AVIF artwork, including Privacy.
             let options = [kCGImageSourceCreateThumbnailFromImageAlways: true,
-                           kCGImageSourceThumbnailMaxPixelSize: 1] as CFDictionary
+                           kCGImageSourceThumbnailMaxPixelSize: boxed ? 32 : 1] as CFDictionary
             if CGImageSourceCreateThumbnailAtIndex(source, 0, options) != nil,
                CGImageSourceGetStatusAtIndex(source, 0) == .statusComplete { return true }
         }
@@ -182,7 +222,7 @@ public actor Fetcher {
         if jpeg { return data.count > 16 }
         if data.starts(with: "GIF8".utf8) { return data.count > 13 && data.last == 59 }
         if data.starts(with: "RIFF".utf8) { return data.count >= 20 && data.dropFirst(8).starts(with: "WEBP".utf8) }
-        if data.count >= 24 && (data.dropFirst(4).starts(with: "ftyp".utf8) ||
+        if data.count >= 24 && (boxed ||
             data.starts(with: [73,73,42,0]) || data.starts(with: [77,77,0,42]) ||
             data.starts(with: [0,0,1,0]) || data.starts(with: [255,10]) ||
             data.starts(with: "BM".utf8)) { return true }
