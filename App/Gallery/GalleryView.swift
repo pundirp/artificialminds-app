@@ -149,16 +149,11 @@ struct GalleryView: View {
                             HStack(alignment: .top, spacing: 10) {
                                 ForEach(row.pictureIDs, id: \.self) { id in
                                     if let p = byID[id] {
-                                        Button {
+                                        GalleryTile(picture: p, height: CGFloat(row.height)) {
                                             gridOrigin = GridOrigin(picture: id, layout: layout)
                                             openedPicture = id
                                             model.presentedPicture = PictureTarget(pictureID: id)
-                                        } label: {
-                                            GalleryPicture(picture: p)
-                                                .frame(width: CGFloat(row.height * p.aspect), height: CGFloat(row.height))
                                         }
-                                        .buttonStyle(.plain)
-                                        .accessibilityLabel(p.title)
                                     }
                                 }
                             }
@@ -338,10 +333,40 @@ struct TodayBlock: View {
 struct GalleryPicture: View {
     var picture: Picture
     var large = false
+    var tileFailure: Binding<String?>? = nil
 
     var body: some View {
         StoredImage(url: picture.smallFile, tint: Color(css: picture.colour)?.opacity(0.12) ?? Theme.tint,
-                    alt: picture.title, fallback: picture.file)
+                    alt: picture.title, fallback: picture.file, tileFailure: tileFailure)
+    }
+}
+
+/// The tile stays a single button. Its tint alone means the picture is still
+/// loading. Indicate a failure only when both sizes have been tried.
+private struct GalleryTile: View {
+    let picture: Picture
+    let height: CGFloat
+    let open: () -> Void
+    @State private var failure: String?
+
+    var body: some View {
+        Button(action: open) {
+            GalleryPicture(picture: picture, tileFailure: $failure)
+                .frame(width: height * CGFloat(picture.aspect), height: height)
+                .overlay {
+                    if failure != nil {
+                        Image(systemName: "exclamationmark.triangle")
+                            .resizable().scaledToFit()
+                            .frame(maxWidth: 22, maxHeight: 22)
+                            .foregroundStyle(Theme.inkSoft)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(picture.title)
+        .accessibilityValue(Text(failure ?? ""), isEnabled: failure != nil)
     }
 }
 

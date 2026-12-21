@@ -52,6 +52,8 @@ struct StoredImage: View {
     /// A copy already on the device (the gallery's small copy), drawn at once while `url` comes from the network, so the
     /// viewer is never blank while it waits (step 4, F21: opened from the widget, white for 10 s). Never fetched.
     var standIn: URL? = nil
+    /// Compact Gallery tiles announce a failed load on the picture button.
+    var tileFailure: Binding<String?>? = nil
 
     @State private var image: UIImage?
     @State private var loadedURL: URL?
@@ -95,6 +97,7 @@ struct StoredImage: View {
         guard let fetcher = model.fetcher else { return }
         // Loaded already, or loaded from the stand-in because the address is known to be missing (review S-31).
         if image != nil, loadedURL == url || url.map({ MissingPictures.urls.contains($0) }) == true { return }
+        if tileFailure?.wrappedValue != nil { tileFailure?.wrappedValue = nil }
         // The stand-in first, from the device only, if nothing is drawn yet.
         if image == nil, let s = standIn, s != url, !TestSwitch.old("F21"), let f = await fetcher.localFile(s) {
             let data = f.data
@@ -136,6 +139,11 @@ struct StoredImage: View {
         guard !Task.isCancelled else { return }
         if tries.isEmpty, let url, MissingPictures.urls.contains(url) { reason = .response }
         // A stand-in on screen is a picture: no failure line over it.
-        if image == nil, let failedText { failure = reason.message(fallback: failedText) }
+        if image == nil {
+            if let failedText { failure = reason.message(fallback: failedText) }
+            if let tileFailure, !tries.isEmpty || url.map({ MissingPictures.urls.contains($0) }) == true {
+                tileFailure.wrappedValue = reason.message(fallback: Words.needsConnection)
+            }
+        }
     }
 }
