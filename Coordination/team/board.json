@@ -719,7 +719,7 @@
         "astra/ios-notice-1221-d1": "57685fbffe7c2542b5da1fa02c44eed575783799",
         "astra/ios-offline-1221-d2": "36e572e9f71486efc6d5ab43251aa4a074bec32f"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-038 restore the Settings row when returning from a linked page. Use verified C3 with all 87 commits ahead of main and none missing.",
       "scope": [
         "app/App/Shell/RootView.swift",
@@ -727,8 +727,11 @@
         "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d3.md"
       ],
-      "note": "D1 and D2 writer transfers RootView and SettingsView only, confirmed exact match to C3. No runner or UI. Lead independently tests.",
-      "updated": "2026-12-21T16:28:05.457Z"
+      "note": "QA-038 7679a6aa07ee0f882d2534644d3979e12a7eab8a, C3 parent. All three files matched, parsed, route checks 36/36, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report e979695f0dded998aeed6ea93be827ac191de993.",
+      "updated": "2026-12-21T16:32:50.002Z",
+      "published": "7679a6aa07ee0f882d2534644d3979e12a7eab8a",
+      "head": "7679a6aa07ee0f882d2534644d3979e12a7eab8a",
+      "reports_commit": "e979695f0dded998aeed6ea93be827ac191de993"
     },
     {
       "id": "ios-combined-1221-c4",
