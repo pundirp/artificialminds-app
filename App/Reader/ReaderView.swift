@@ -282,10 +282,10 @@ struct ReaderView: View {
         pageLayers
         // Where this stack starts on the screen: right under the bar (sitting 7).
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { y in
-            // Only a settled place, and only before the page shows: while the reader slides up its top is further down
-            // (168, then 116 on the iPhone), and once the bars hide on scroll the stack grows upward, which must not
-            // move the page.
-            guard !pageLoaded || (Date() < remeasureUntil && barsShown), y > 0, y < 200, abs(y - stackTop) > 0.5 else { return }
+            // QA-065. The header is persistent. A turn can deliver this measurement before the size callback
+            // or after its fallback window. Dropping it leaves Contents, links and search using the old bar height.
+            // The page's own scroll does not move this stack. Ignore transient offscreen frames and subpixel noise.
+            guard y > 0, y < 200, abs(y - stackTop) > 0.5 else { return }
             stackTop = y
             model.trace("stack top \(Int(y)), bars \(Int(topInset))")
         }
