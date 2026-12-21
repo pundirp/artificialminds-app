@@ -424,7 +424,7 @@
       "owner": "Astra / Menu n4",
       "base": "astra/ios-combined-1221-c1",
       "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -437,8 +437,12 @@
         "app/Coordination/astra-reports/tasks/ios-menu-1221-n4.md"
       ],
       "why": "QA-007. Resolve ambiguous global gallery selector at SE test line 61. The exact C1 assembly contains the failed test, previous N1 repairs, and peer updates. Never move candidate.",
-      "updated": "2026-12-21T15:56:15.788Z",
-      "note": "Claim N1 test handoff. Verify QA-007 filter and full map inside menu only with explicit postconditions and captures. No UI, runner, or product changes."
+      "updated": "2026-12-21T15:59:34.443Z",
+      "note": "QA-007 SE test scoped to menu results at cb1a68b. Preserves absence assert and adds field, state, hittability and diagnostic checks. Swift parse and isolated XCTest type-check passed. No simulator or runner. Independent SE verification required. Report 31ca154.",
+      "published": "cb1a68b601ebd4be67c7989daa2130d4264b11b0",
+      "head": "cb1a68b601ebd4be67c7989daa2130d4264b11b0",
+      "tested_base": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
+      "reports_commit": "31ca15466b2d205b9685ed5c5cb15dbb06b947c3"
     },
     {
       "id": "ios-combined-1221-c2",
