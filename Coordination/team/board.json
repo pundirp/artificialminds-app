@@ -639,7 +639,7 @@
       "owner": "Astra / Interactions i4",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-clip-1221-i4",
         "site/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
@@ -650,8 +650,10 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
       "why": "QA-036 newspaper viewer caption crowds the scan. Claude review only, app repo patch. No deployment.",
-      "updated": "2026-12-21T16:17:13.710Z",
-      "note": "Reserve QA-036 site input and isolated review patch. Preserve text and toolbar insets. No app or website edits."
+      "updated": "2026-12-21T16:20:51.104Z",
+      "note": "QA-036 Claude patch only. Temporary strict application passed with and without 05-clipping, eight mocked cases passed. Independent retest pending.",
+      "published": "1fdc44cf68a3e6ebe7366ec418731507092e49c1",
+      "reports_commit": "5935c09638b8578d1f900e36391cd16c12fac600"
     }
   ]
 }
