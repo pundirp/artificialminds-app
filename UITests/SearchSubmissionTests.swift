@@ -95,4 +95,42 @@ final class SearchSubmissionTests: XCTestCase {
         add(image)
         XCTAssertTrue(folded, "a new query starts with the first five hits")
     }
+
+    /// QA-043. Both terms have the same leading article. A new query should start
+    /// at its title even if the last query was left several chapters down.
+    func testNewQueryStartsAtFirstArticle() {
+        let (app, field) = openSearch()
+        let article = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@",
+                                                      "Folding a Protein, Folding a Shirt")).firstMatch
+        func submit(_ query: String, expected: String) {
+            let clear = app.buttons["Clear"].firstMatch
+            if clear.exists { clear.tap() }
+            field.tap()
+            field.typeText(query + "\n")
+            XCTAssertTrue(app.staticTexts[expected].firstMatch.waitForExistence(timeout: 6))
+            let visible = article.wait(for: \.isHittable, toEqual: true, timeout: 5)
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = "QA-043-" + query
+            shot.lifetime = .keepAlways
+            add(shot)
+            XCTAssertTrue(visible)
+            XCTAssertGreaterThanOrEqual(article.frame.minY, field.frame.maxY)
+        }
+        func scrollPastTitle() {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.37))
+            start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+            XCTAssertFalse(article.exists && article.isHittable)
+        }
+        submit("protein", expected: "40 results")
+        scrollPastTitle()
+        // Submitting unchanged words and dismissing the keyboard must keep the current place.
+        field.tap()
+        field.typeText("\n")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(article.exists && article.isHittable)
+        submit("folding", expected: "33 results")
+        scrollPastTitle()
+        submit("protein", expected: "40 results")
+    }
 }

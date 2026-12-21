@@ -7,6 +7,7 @@ struct SearchView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
+    @State private var resultsPosition = ScrollPosition()
     @State private var submittedQuery: String?
     @State private var expanded = Set<URL>()
     @State private var homeLine: String?
@@ -63,6 +64,7 @@ struct SearchView: View {
                     }
                     .padding(.vertical, 6)
                 }
+                .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
                 .clipped()
             }
@@ -72,8 +74,12 @@ struct SearchView: View {
             .padding(.top, 8)
             .frame(maxWidth: .infinity)
             .background(Theme.paper)
-            // Expanding one article belongs to this query. Back keeps the group open, a new query starts folded.
-            .onChange(of: model.searchQuery) { expanded.removeAll() }
+            // Position and expanded groups belong to this query. Keep both on Back,
+            // keyboard changes and later search passes for the same words.
+            .onChange(of: model.searchQuery) {
+                expanded.removeAll()
+                resultsPosition.scrollTo(edge: .top)
+            }
             // A catalog refresh can remove results while this sheet is open. Re-run even
             // a submitted query, keeping its exact-match behavior.
             .onChange(of: model.search.map(ObjectIdentifier.init)) {
