@@ -178,12 +178,14 @@
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/UITests/SearchSubmissionTests.swift",
-        "app/Coordination/astra-reports/tasks/ios-search-1221-k2.md"
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k2.md",
+        "app/App/Shell/AppModel.swift"
       ],
       "state": "active",
-      "why": "QA-012. Prevent a slower prefix search from replacing the submitted search results after Return.",
-      "note": "Branch off the frozen reader, 43 ahead and zero behind main. Isolated Swift SearchEngine replay with bundled index shows 4 entered vs 64 paused results for art. Lead QA coordinates independent simulator testing.",
-      "updated": "2026-12-21T15:24:36.109Z"
+      "why": "QA-012, QA-014 and QA-015. Preserve submitted results, omit the utility 404 page from app search and reset expanded groups on a new query.",
+      "note": "QA-012 2a7537bb93d9312ed0435a3810a92894a499d643 and report b2fb76a390f83fa372ffc5e9decf1bc5d0e16638. Swift replay passed. Extending scope for lead-assigned search issues, one isolated commit each. No runner access.",
+      "updated": "2026-12-21T15:27:54.864Z",
+      "head": "2a7537bb93d9312ed0435a3810a92894a499d643"
     },
     {
       "id": "ios-verify-1221-v1",
