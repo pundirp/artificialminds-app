@@ -1589,14 +1589,11 @@
       "state": "review",
       "why": "QA-055. Replace incomplete D8 HTML check with image validation and invalidate missing image aliases.",
       "scope": [
-        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
-        "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
         "app/AMCore/Tests/AMCoreTests/FetcherCancellationTests.swift",
-        "app/AMCore/Sources/AMCore/Store/Ledger.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d11.md"
       ],
-      "note": "QA-055 D8 follow-up isolated 8/8, synthetic 198 JPEG 329 ms first and about 3 ms subsequent on 9eb2873f90832374a0f456121c70064ecd88b0d7. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report ca37c898d47116f7b189ca5dbba346bf0df88abb.",
-      "updated": "2026-12-21T18:26:07.809Z",
+      "note": "QA-055 D8 follow-up isolated 8/8, synthetic 198 JPEG 329 ms first and about 3 ms subsequent on 9eb2873f90832374a0f456121c70064ecd88b0d7. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report ca37c898d47116f7b189ca5dbba346bf0df88abb. Transferred app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d13 on verified D11 for QA-055. Transferred app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift to ios-cache-1221-d13 on verified D11 for QA-055. Transferred app/AMCore/Sources/AMCore/Store/Ledger.swift to ios-cache-1221-d13 on verified D11 for QA-055.",
+      "updated": "2026-12-21T18:27:20.210Z",
       "published": "9eb2873f90832374a0f456121c70064ecd88b0d7",
       "head": "9eb2873f90832374a0f456121c70064ecd88b0d7",
       "reports_commit": "ca37c898d47116f7b189ca5dbba346bf0df88abb"
@@ -1697,6 +1694,29 @@
       "why": "QA-063 Optional marker touch target alternative. Proposal only in app reports for Claude review. No site edits.",
       "updated": "2026-12-21T18:26:43.417Z",
       "note": "QA-063 claim optional marker touch proposal for Claude review."
+    },
+    {
+      "id": "ios-cache-1221-d13",
+      "owner": "Astra / Cache D13",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d13",
+      "base": "astra/ios-cache-1221-d11",
+      "start": "9eb2873f90832374a0f456121c70064ecd88b0d7",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-cache-1221-d11": "9eb2873f90832374a0f456121c70064ecd88b0d7"
+      },
+      "state": "active",
+      "why": "QA-055. Reject truncated JPEGs, including legacy D11 verified aliases.",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
+        "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
+        "app/AMCore/Sources/AMCore/Store/Ledger.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d13.md"
+      ],
+      "note": "D11 independent review caught false positives. Preserve valid images, avoid full pixel decode. D11 128 ahead 0 behind. No UI, runner or workflow.",
+      "updated": "2026-12-21T18:27:20.210Z"
     }
   ]
 }
