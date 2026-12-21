@@ -1893,7 +1893,6 @@
       "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-lawkey-1221-i13",
-        "site/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
         "app/Coordination/astra-reports/tasks/site-lawkey-1221-i13.md"
       ],
       "repository": "pundirp/artificialminds-app",
@@ -1901,8 +1900,8 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
       "why": "QA-066 Law map legend reflow. Proposal only in app reports for Claude review. No site edits.",
-      "updated": "2026-12-21T19:24:28.738Z",
-      "note": "QA-066 CSS proposal in reports. Strict application and 372 AppKit model cases passed. Claude review and independent rendering pending.",
+      "updated": "2026-12-21T22:08:36.379Z",
+      "note": "QA-066 CSS proposal in reports. Strict application and 372 AppKit model cases passed. Claude review and independent rendering pending. Released site source scope only to site-lawtile-1221-i20 for QA084. QA066 i13 remains current.",
       "head": "3efaf35a51a006c545eff4cfc47d4d23367d5391",
       "published": "3efaf35a51a006c545eff4cfc47d4d23367d5391",
       "reports_commit": "1e4acdf508cee1511301d4808e51190b56222149"
@@ -2893,6 +2892,27 @@
       "head": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
       "published": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
       "reports_commit": "dd60985a95d3e4f04979248c495231e950b9f4e3"
+    },
+    {
+      "id": "site-lawtile-1221-i20",
+      "branch": "astra/site-lawtile-1221-i20",
+      "owner": "Astra / Interactions i20",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-lawtile-1221-i20",
+        "site/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+        "app/Coordination/astra-reports/tasks/site-lawtile-1221-i20.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      },
+      "why": "QA-084 Law map sheet dismissal proposal for Claude only. App base 43 commits ahead of main and zero behind.",
+      "note": "QA-084 Law sheet follow the chosen tile. Source handoff from i13. Verify QA066 both orders.",
+      "updated": "2026-12-21T22:08:36.379Z"
     }
   ]
 }
