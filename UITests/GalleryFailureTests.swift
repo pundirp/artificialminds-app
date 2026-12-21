@@ -9,13 +9,13 @@ final class GalleryFailureTests: XCTestCase {
 
     private func revealFirst(extraArguments: [String]) -> XCUIElement {
         continueAfterFailure = false
-        app.launchArguments = ["-uiTesting", "-uiTestingForgetPlace", "-introDismissed", "YES"] + extraArguments
+        app.launchArguments = ["-uiTesting", "-uiTestingGalleryDecode", "-uiTestingForgetPlace", "-introDismissed", "YES"] + extraArguments
         app.launch()
         let tab = app.tabBars.buttons["Gallery"].firstMatch
         let gallery = tab.waitForExistence(timeout: 8) ? tab : app.buttons["Gallery"].firstMatch
         XCTAssertTrue(gallery.waitForExistence(timeout: 30))
         gallery.tap()
-        let first = app.buttons[title].firstMatch
+        let first = app.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch
         for _ in 0..<16 {
             if first.exists && first.isHittable { break }
             let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
@@ -28,6 +28,7 @@ final class GalleryFailureTests: XCTestCase {
 
     func testBundledFirstPictureHasNoFailure() {
         let card = revealFirst(extraArguments: ["-uiTestingOffline", "-uiTestingFreshFolder"])
+        XCTAssertTrue(app.buttons["gallery-loaded-eight-hundred-years-on-one-stone"].firstMatch.waitForExistence(timeout: 10))
         let failure = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value IN %@",
             ["This did not load.", "This needs a connection.", "Not enough space on this device."]), object: card)
         failure.isInverted = true
@@ -57,9 +58,13 @@ final class GalleryFailureTests: XCTestCase {
         close.tap()
         XCTAssertTrue(close.waitForNonExistence(timeout: 8))
         failureVisible()
-        let second = app.buttons["What Lay Here"].firstMatch
-        XCTAssertTrue(second.exists)
-        XCTAssertNotEqual(second.value as? String, "This did not load.")
+        // A placeholder has no error value either. Require completed decoding
+        // of the adjacent tile, using the dedicated fixture from gate 1096b6a.
+        let second = app.buttons["gallery-loaded-what-lay-here"].firstMatch
+        XCTAssertTrue(second.waitForExistence(timeout: 12))
+        XCTAssertEqual(second.label, "What Lay Here")
+        XCTAssertTrue(second.isHittable)
+        XCTAssertFalse(app.buttons["gallery-loaded-eight-hundred-years-on-one-stone"].firstMatch.exists)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "QA-081 failed and valid grid tiles"
         shot.lifetime = .keepAlways

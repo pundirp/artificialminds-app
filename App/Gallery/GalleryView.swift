@@ -335,11 +335,11 @@ struct TodayBlock: View {
 struct GalleryPicture: View {
     var picture: Picture
     var large = false
-    var tileFailure: Binding<String?>? = nil
+    var tileState: Binding<GalleryTileState>? = nil
 
     var body: some View {
         StoredImage(url: picture.smallFile, tint: Color(css: picture.colour)?.opacity(0.12) ?? Theme.tint,
-                    alt: picture.title, fallback: picture.file, tileFailure: tileFailure)
+                    alt: picture.title, fallback: picture.file, tileState: tileState)
     }
 }
 
@@ -349,14 +349,16 @@ private struct GalleryTile: View {
     let picture: Picture
     let height: CGFloat
     let open: () -> Void
-    @State private var failure: String?
+    @State private var state = GalleryTileState.loading
+    private static let checkDecode = AppModel.uiTesting &&
+        ProcessInfo.processInfo.arguments.contains("-uiTestingGalleryDecode")
 
     var body: some View {
         Button(action: open) {
-            GalleryPicture(picture: picture, tileFailure: $failure)
+            GalleryPicture(picture: picture, tileState: $state)
                 .frame(width: height * CGFloat(picture.aspect), height: height)
                 .overlay {
-                    if failure != nil {
+                    if state.failure != nil {
                         Image(systemName: "exclamationmark.triangle")
                             .resizable().scaledToFit()
                             .frame(maxWidth: 22, maxHeight: 22)
@@ -368,7 +370,8 @@ private struct GalleryTile: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(picture.title)
-        .accessibilityValue(Text(failure ?? ""), isEnabled: failure != nil)
+        .accessibilityValue(Text(state.failure ?? ""), isEnabled: state.failure != nil)
+        .accessibilityIdentifier("gallery-loaded-" + picture.id, isEnabled: Self.checkDecode && state == .loaded)
     }
 }
 
