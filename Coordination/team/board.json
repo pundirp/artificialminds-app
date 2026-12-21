@@ -287,6 +287,26 @@
       "head": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
       "published": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
       "reports_commit": "c946dc26701b869835d176e92a05671dbf1f1c2c"
+    },
+    {
+      "id": "site-stitched-1221-i2",
+      "branch": "astra/site-stitched-1221-i2",
+      "owner": "Astra / Interactions i2",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-stitched-1221-i2",
+        "site/can-artificial-minds-feel/c09-stitched-movie.html",
+        "app/Coordination/astra-reports/tasks/site-stitched-1221-i2.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+      },
+      "why": "QA-022 visible time for Stitched Movie. Claude review only, app repo patch. No deployment.",
+      "updated": "2026-12-21T15:41:42.929Z",
+      "note": "Reserve site input and app patch for QA-022. No changes to the site or app."
     }
   ]
 }
