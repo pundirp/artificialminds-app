@@ -375,7 +375,6 @@
       "state": "review",
       "scope": [
         "app/App/Shell/RootView.swift",
-        "app/App/Home/HomeView.swift",
         "app/App/Latest/LatestView.swift",
         "app/App/Gallery/GalleryView.swift",
         "app/App/Experiments/ExperimentsView.swift",
@@ -389,11 +388,17 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-gallery-1221-n3": "6cd9b9310437f493ce2f89837099e47646d38961"
       },
-      "note": "QA-027 at 57685fb on C1, N3 preserved. Six-file parse and isolated SwiftUI + XCTest type checks passed with stubs. No UI certification. Lead QA to run OfflineNoticeTests and inspect Duo AX5, short landscape, relaunch and Settings. Task report 36de625.",
-      "updated": "2026-12-21T15:56:01.957Z",
+      "note": "QA-027 at 57685fb on C1, N3 preserved. Six-file parse and isolated SwiftUI + XCTest type checks passed with stubs. No UI certification. Lead QA to run OfflineNoticeTests and inspect Duo AX5, short landscape, relaunch and Settings. Task report 36de625. Lead QA and D1 approved transfer of HomeView.swift only to ios-home-1221-n5 for C2 QA-009 split panel correction.",
+      "updated": "2026-12-21T16:14:27.967Z",
       "head": "57685fbffe7c2542b5da1fa02c44eed575783799",
       "published": "57685fbffe7c2542b5da1fa02c44eed575783799",
-      "reports_commit": "36de6254115e2b0d338bed1fe0a94e176919a60b"
+      "reports_commit": "36de6254115e2b0d338bed1fe0a94e176919a60b",
+      "handoff": {
+        "to": "ios-home-1221-n5",
+        "path": "app/App/Home/HomeView.swift",
+        "head": "57685fbffe7c2542b5da1fa02c44eed575783799",
+        "integrated": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2"
+      }
     },
     {
       "id": "ios-search-1221-k3",
@@ -592,6 +597,29 @@
       },
       "updated": "2026-12-21T16:14:11.565Z",
       "note": "Transfer C2 assembly claim to C3 for isolated QA of R3 D2 R4 K4 and QA-009. No runner or shared product changes."
+    },
+    {
+      "id": "ios-home-1221-n5",
+      "branch": "astra/ios-home-1221-n5",
+      "owner": "Astra / Home n5",
+      "base": "astra/ios-combined-1221-c2",
+      "start": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "D1": "57685fbffe7c2542b5da1fa02c44eed575783799",
+        "C2": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2"
+      },
+      "scope": [
+        "app/App/Home/HomeView.swift",
+        "app/UITests/HomeSplitPositionTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-home-1221-n5.md"
+      ],
+      "why": "QA-009. A new split Home selection inherits the old detail scroll offset. C2 includes D1 notice placement and prior fixes.",
+      "updated": "2026-12-21T16:14:27.967Z",
+      "note": "Transfer only HomeView.swift from D1 to N5 for QA-009 on C2. Preserve list position and same-card returns. No simulator, runner or unrelated changes."
     }
   ]
 }
