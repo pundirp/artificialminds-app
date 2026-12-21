@@ -21,6 +21,8 @@ struct GalleryView: View {
     @Environment(AppModel.self) private var model
     @State private var restored = false
     @State private var openedPicture: String?
+    // During a return to the top, passing rows must not become the new restore target.
+    @State private var returningToTop = false
     /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when
     /// the app comes back, so a gallery left open shows the new day's picture (hunt app-review-9, review S-30).
     @State private var now = Date()
@@ -128,13 +130,17 @@ struct GalleryView: View {
             // The row at the top is noted as its first picture's id, so it means the same place at any column count
             // (review S-08). Noted, not driven: nothing here moves the scroll.
             .onScrollTargetVisibilityChange(idType: String.self) { ids in
+                guard !returningToTop else { return }
                 let ks = ids.compactMap { id in rows.firstIndex { rowID($0) == id } }
                 guard let k = ks.min() else { return }
                 LastPlace.save(rows[k].pictureIDs.first, LastPlace.galleryRow)
             }
             // A scroll by the reader wins over the picture last viewed (review S-08).
             .onScrollPhaseChange { _, phase in
-                if phase == .interacting { LastPlace.save(nil, LastPlace.galleryPicture) }
+                if phase == .interacting {
+                    returningToTop = false
+                    LastPlace.save(nil, LastPlace.galleryPicture)
+                }
             }
             .onAppear {
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
@@ -149,11 +155,16 @@ struct GalleryView: View {
                 // Back from the viewer at the row of the picture last shown, which may not be the one first tapped.
                 // Only when the viewer ended on another picture than the one tapped: a look at one picture moves nothing.
                 if closed, let last = LastPlace.read(LastPlace.galleryPicture), last != openedPicture, let r = rowOf(last) {
+                    returningToTop = false
                     proxy.scrollTo(r, anchor: .center)
                 }
             }
             .onChange(of: model.backToTop) { _, r in
-                if r.tab == .gallery { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                guard r.tab == .gallery else { return }
+                returningToTop = true
+                LastPlace.save(nil, LastPlace.galleryPicture)
+                LastPlace.save(nil, LastPlace.galleryRow)
+                withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
             }
             }
             }

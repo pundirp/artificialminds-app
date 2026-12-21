@@ -22,7 +22,7 @@ final class GalleryReturnTests: XCTestCase {
         app.launchArguments += ["-uiTesting", "-uiTestingOffline", "-uiTestingRestore", "-introDismissed", "YES"]
         if fresh { app.launchArguments.append("-uiTestingForgetPlace") }
         app.launch()
-        if fresh { XCTAssertTrue(gallery.waitForExistence(timeout: 30)) }
+        XCTAssertTrue(gallery.waitForExistence(timeout: 30))
     }
 
     private func capture(_ name: String) {
@@ -68,5 +68,26 @@ final class GalleryReturnTests: XCTestCase {
         XCTAssertTrue(app.buttons["viewer-close"].firstMatch.waitForExistence(timeout: 12))
         capture("QA-016-relaunch")
         verifyTitle(first)
+    }
+
+    func testRetappingGalleryWinsOverLastPictureAfterRelaunch() {
+        viewNextAndClose()
+        let today = app.buttons["gallery-today"].firstMatch
+        let picture = app.buttons[second].firstMatch
+        XCTAssertTrue(picture.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        XCTAssertFalse(today.exists && today.isHittable)
+        gallery.tap()
+        XCTAssertTrue(today.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        capture("QA-017-reset")
+        app.terminate()
+        launch(fresh: false)
+        XCTAssertTrue(gallery.waitForExistence(timeout: 30))
+        XCTAssertTrue(gallery.isSelected)
+        let restored = app.buttons["gallery-today"].firstMatch
+        XCTAssertTrue(restored.waitForExistence(timeout: 10))
+        // A late scroll to the old row can follow the initial frame.
+        XCTAssertFalse(restored.wait(for: \.isHittable, toEqual: false, timeout: 3))
+        capture("QA-017-relaunch")
+        XCTAssertTrue(restored.isHittable)
     }
 }
