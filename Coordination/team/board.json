@@ -2420,7 +2420,7 @@
       "owner": "Astra / Interactions i18",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-cards-1221-i18",
         "site/AI-future-canon/ai-future-canon.html",
@@ -2432,8 +2432,10 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-076 Canon Next 50 metadata proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-076 card metadata. Source handoff from i17, keep QA071 intact and verify compatibility.",
-      "updated": "2026-12-21T21:12:34.352Z"
+      "note": "QA-076 Canon card years. All 50 groups intact, both QA071 i17 patch orders identical, 77832 width estimates passed. Independent WebKit, position and VoiceOver checks pending. Proposal only.",
+      "updated": "2026-12-21T21:15:54.925Z",
+      "published": "ef70b62c5b1c4edd4350e72b3c78f11b87236c08",
+      "reports_commit": "7766c152c8d53ee55c19103eebd982a0c6b3104a"
     },
     {
       "id": "ios-book-1221-n10",
