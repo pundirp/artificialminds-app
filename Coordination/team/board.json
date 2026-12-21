@@ -1988,7 +1988,7 @@
         "astra/ios-settings-1221-d15": "263fc3ec23f9a973abe6bc7225880d0d57660c0f",
         "astra/ios-cache-1221-d9": "cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-067. Make incomplete gallery Keep visible using actual available originals.",
       "scope": [
         "app/App/Settings/SettingsView.swift",
@@ -1996,8 +1996,11 @@
         "app/AMCore/Tests/AMCoreTests/GalleryAvailabilityTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d16.md"
       ],
-      "note": "D15 and D9 transfer SettingsView.swift and KeepPass.swift. C17 identical files, 154 ahead 0 behind main. Preserve Settings return and removal. No UI, workflow or runner.",
-      "updated": "2026-12-21T19:37:47.929Z"
+      "note": "QA-067 fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f on C17. Swift SDK fixture, parse, 1 isolated XCTest, 100/100 counts. Independent native retest pending. Approved for isolated test assembly. Report bce02946d90786d43750eca648100983267d999c.",
+      "updated": "2026-12-21T19:40:18.127Z",
+      "head": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f",
+      "published": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f",
+      "reports_commit": "bce02946d90786d43750eca648100983267d999c"
     }
   ]
 }
