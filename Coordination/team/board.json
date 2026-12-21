@@ -15,7 +15,8 @@
         "shared/agent-protocol"
       ],
       "why": "Give independent sessions a common starting point and prevent lost changes.",
-      "note": "Bootstrap and test the registry. No product edits."
+      "note": "Startup instructions ready on astra/agent-start at d9743d26fd09c5e9891ab76b1353797794a9e114. Eight local Git tests passed. Reports pointer pending.",
+      "updated": "2026-12-21T15:10:20.485Z"
     },
     {
       "id": "ios-browser-1221",
