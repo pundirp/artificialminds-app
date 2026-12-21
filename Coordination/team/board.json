@@ -2322,7 +2322,7 @@
       "owner": "Astra / Gallery N9",
       "base": "astra/ios-combined-1221-c21",
       "start": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/App/Viewer/PictureViewer.swift",
@@ -2336,8 +2336,11 @@
         "astra/ios-combined-1221-c21": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
         "astra/ios-gallery-1221-n2": "6bfde57d805731065f6389b161c89a83c9e1266b"
       },
-      "updated": "2026-12-21T20:51:38.082Z",
-      "note": "N2 hands off PictureViewer. D18 confirms Fetcher retains invalid image error."
+      "updated": "2026-12-21T20:54:06.865Z",
+      "note": "QA-074 viewer and Save to Photos use existing Words.didNotLoad on invalid responses. Both Swift files parsed, 512 Swift 6 stubbed replay cases passed. D18 compatible. Independent review and native verification pending. Isolated test assembly approved following independent review.",
+      "head": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
+      "published": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
+      "reports_commit": "de2550d396386a3153901540281d9772e145a09f"
     }
   ]
 }
