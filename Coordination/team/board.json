@@ -1937,15 +1937,18 @@
         "astra/ios-offline-1221-n8": "00de1a341c238fb02392c9648ed2986c963bd067",
         "astra/ios-settings-1221-d7": "ae167154a4386d8f5c44c4723062c7f76d73f628"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-038. Keep the full Privacy row visible when Settings finishes loading at maximum type.",
       "scope": [
         "app/App/Settings/SettingsView.swift",
         "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d15.md"
       ],
-      "note": "N8 approved transfer of SettingsView.swift only. D7 transfers its own test. C15 identical files, 150 ahead 0 behind main. Preserve About and offline landings. No UI, workflow or runner.",
-      "updated": "2026-12-21T19:27:13.450Z"
+      "note": "QA-038 263fc3ec23f9a973abe6bc7225880d0d57660c0f on C15. Swift 5/6 SDK source checks, parse, and isolated target replay 96/96. Independent native retest pending. Approved for isolated test assembly. Report 5b7eb66fc26c57b78b2da32d85c10a95da896fee.",
+      "updated": "2026-12-21T19:29:30.657Z",
+      "head": "263fc3ec23f9a973abe6bc7225880d0d57660c0f",
+      "published": "263fc3ec23f9a973abe6bc7225880d0d57660c0f",
+      "reports_commit": "5b7eb66fc26c57b78b2da32d85c10a95da896fee"
     }
   ]
 }
