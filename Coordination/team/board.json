@@ -1586,7 +1586,7 @@
         "astra/ios-cache-1221-d4": "f5daf42c67628ac3bb78865859b7f97117d1b574",
         "astra/ios-cache-1221-d8": "920edc600e382ae15f4347afa25876fb087a138d"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-055. Replace incomplete D8 HTML check with image validation and invalidate missing image aliases.",
       "scope": [
         "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
@@ -1595,8 +1595,11 @@
         "app/AMCore/Sources/AMCore/Store/Ledger.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d11.md"
       ],
-      "note": "D8 failed independent review. D4 cancellation fixture will use generic file names for arbitrary payloads. No UI, runner or workflow. Include backward-compatible verified image hashes to avoid decoding every image on every launch.",
-      "updated": "2026-12-21T18:22:14.037Z"
+      "note": "QA-055 D8 follow-up isolated 8/8, synthetic 198 JPEG 329 ms first and about 3 ms subsequent on 9eb2873f90832374a0f456121c70064ecd88b0d7. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report ca37c898d47116f7b189ca5dbba346bf0df88abb.",
+      "updated": "2026-12-21T18:26:07.809Z",
+      "published": "9eb2873f90832374a0f456121c70064ecd88b0d7",
+      "head": "9eb2873f90832374a0f456121c70064ecd88b0d7",
+      "reports_commit": "ca37c898d47116f7b189ca5dbba346bf0df88abb"
     },
     {
       "id": "site-grammar-1221-i11",
