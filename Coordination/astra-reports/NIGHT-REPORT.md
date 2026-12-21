@@ -1,6 +1,6 @@
 # Current candidate for Claude
 
-[25077a0823ee9c51e5e9e2d719e83a28dd52e7ea](https://github.com/pundirp/artificialminds-app/commit/25077a0823ee9c51e5e9e2d719e83a28dd52e7ea) supersedes the initial keyboard gate. A new full gate is due after app changes.
+[cd920d965be9d308b33168cd2885fe0a8ba573ab](https://github.com/pundirp/artificialminds-app/commit/cd920d965be9d308b33168cd2885fe0a8ba573ab) includes the keyboard, reader and accessibility changes. [Full rerun](https://github.com/pundirp/artificialminds-app/actions/runs/50716333996) in progress.
 
 ## 2. Owner findings
 
@@ -48,6 +48,10 @@ This run covers 5a52c57 only. Repeat the entire matrix after candidate changes.
 [Script, tests and instructions](site-patches/app-json-generator/) at 6413954 plus README. Nine Python tests passed, including all three exact byte counts and hashes in SITE-SIDE.md, missing page, stale hash and loss of over half the live pieces. The rebuilt snapshot passed check-pages and am-index-check (17 pieces, 99 pictures, 1196 files). Use a separate last-good baseline for every publish. Review the date changes across 17 records before connecting the script. No website or publish script edits.
 
 [Mac proof on 25077a0](https://github.com/pundirp/artificialminds-app/actions/runs/50713933373/job/156490545783) passed once, no retry. Local A and B were both generated and Swift checked (1196 and 1199 hashes). FollowTheSiteUITests exercised replacement, a new essay, About on reopen and retention after bad responses.
+
+## 4. Accessibility
+
+[Review and draft answers](ACCESSIBILITY-CANDIDATE.md) with all 270 pictures indexed. Captures and trees passed once per device on both revisions. The new controls have larger targets, named chapter buttons, stronger contrast and reduced tab motion. iPad system tabs and sidebar still report 36 points. Verify actual hit regions and assistive technology on hardware before making claims.
 
 <!-- Previous round -->
 # Artificial Minds candidate · 20 December
