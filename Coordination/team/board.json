@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T17:14:20.299Z",
-      "note": "Baseline walkthrough reached all six layouts. C2 comparisons, C5 focused tests and C6 SE queued or active. Register through QA-046. No final signoff.",
-      "published": "05c8dc6f53c8bd61160c37e340c2c3ff5e5eaaf6"
+      "updated": "2026-12-21T18:07:24.275Z",
+      "note": "C6 SE completed. C2 interactive and C5 automation ongoing. C10 offline previews 50865474216 queued. No candidate or site edits.",
+      "published": "290c4060bb533f9b87a2de55988ff907ebcbe8ed"
     },
     {
       "id": "ios-keys-1221-k1",
