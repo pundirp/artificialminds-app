@@ -2913,6 +2913,26 @@
       "why": "QA-084 Law map sheet dismissal proposal for Claude only. App base 43 commits ahead of main and zero behind.",
       "note": "QA-084 Law sheet follow the chosen tile. Source handoff from i13. Verify QA066 both orders.",
       "updated": "2026-12-21T22:08:36.379Z"
+    },
+    {
+      "id": "team-protocol-1221-h2",
+      "branch": "astra/team-protocol-1221-h2",
+      "owner": "Astra / cross-product coordination H2",
+      "scope": [
+        "shared/agent-protocol",
+        "app/README.md",
+        "app/Coordination/team",
+        "app/AGENTS.md",
+        "app/CLAUDE.md",
+        "app/Coordination/astra-reports/tasks/ios-fable-1221-h1.md",
+        "app/Coordination/astra-reports/README.md"
+      ],
+      "base": "astra/coordination",
+      "start": "909cd94e33b6cf7d14aa3f1c7e93d60fdcab05e9",
+      "state": "active",
+      "why": "Coordinate Astra, Opus and Fable work across iOS, Mac and site with one durable GitHub protocol.",
+      "note": "Only coordination metadata, agent bootstrap and handoff documentation. No product changes.",
+      "updated": "2026-12-21T22:09:11.979Z"
     }
   ]
 }
