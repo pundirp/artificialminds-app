@@ -1037,7 +1037,7 @@
       "owner": "Astra / Interactions i6",
       "base": "astra/ios-resume-1221-r8",
       "start": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Contract/reader.js",
         "app/tools/test-reader-clipping.js",
@@ -1048,8 +1048,10 @@
         "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
       },
       "why": "QA-046 explicit Contents selection while the clipping is open. Contract/reader.js handoff from R8. 104 commits over main, 0 behind.",
-      "updated": "2026-12-21T17:13:19.318Z",
-      "note": "QA-046 claim reader.js transferred from R8 to coordinate clipping dismissal and sidebar selection. No page edits."
+      "updated": "2026-12-21T17:17:42.518Z",
+      "note": "QA-046 over R8. JavaScriptCore 15 clipping checks for both viewer versions and 118 place checks passed. Independent iPad history and sidebar retest pending.",
+      "published": "b66113576c2379cd5bbf15449b605b712207cd15",
+      "reports_commit": "a6c18c403535ef6fb03692d4ec4051512711f9ce"
     },
     {
       "id": "ios-latest-1221-d6",
