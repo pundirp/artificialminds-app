@@ -1604,7 +1604,7 @@
       "owner": "Astra / Interactions i11",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-grammar-1221-i11",
         "site/can-artificial-minds-feel/c05-grammar-trap.html",
@@ -1615,8 +1615,11 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
       "why": "QA-062 Grammar Trap repeated rounds. Proposal only in app reports for Claude review. No site edits.",
-      "updated": "2026-12-21T18:21:39.741Z",
-      "note": "QA-062 claim isolated Grammar Trap proposal for Claude review."
+      "updated": "2026-12-21T18:24:26.674Z",
+      "note": "QA-062 proposal in reports. Strict temporary application and 48 repeat-round sequences passed. Claude review and independent device retest pending.",
+      "head": "33f159c68e60bf5d98ee6644d6895f2c301f6b2d",
+      "published": "33f159c68e60bf5d98ee6644d6895f2c301f6b2d",
+      "reports_commit": "43b212064a1f4968b678c612b6bec309fb7f1207"
     },
     {
       "id": "ios-cache-1221-d12",
