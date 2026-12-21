@@ -30,6 +30,11 @@ struct GalleryView: View {
         }()
     }
 
+    /// Keep search and the disclosure's scroll targets in sync.
+    static func hasIntroductionPassage(_ text: String) -> Bool {
+        Introduction.bundled?.passage(for: text) != nil
+    }
+
     @Environment(AppModel.self) private var model
     @State private var introductionOpen = false
     @State private var restored = false
