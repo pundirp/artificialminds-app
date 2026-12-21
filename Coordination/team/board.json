@@ -1156,13 +1156,11 @@
       "state": "review",
       "why": "QA-038. Both native SE checks failed after the reader returned to Settings. Lead designated C7 includes 107 commits ahead of main and none missing.",
       "scope": [
-        "app/App/Shell/RootView.swift",
-        "app/App/Settings/SettingsView.swift",
         "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d7.md"
       ],
-      "note": "QA-038 ae167154a4386d8f5c44c4723062c7f76d73f628, C7 parent. All three files matched, parsed, ordering checks 96/96, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report 42afab702a90fb58bcb865488701337cd6a124eb.",
-      "updated": "2026-12-21T17:32:43.185Z",
+      "note": "QA-038 ae167154a4386d8f5c44c4723062c7f76d73f628, C7 parent. All three files matched, parsed, ordering checks 96/96, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report 42afab702a90fb58bcb865488701337cd6a124eb. Authorized transfer of app/App/Shell/RootView.swift,app/App/Settings/SettingsView.swift only to ios-offline-1221-n8 on verified C10 for QA-060.",
+      "updated": "2026-12-21T18:16:51.838Z",
       "published": "ae167154a4386d8f5c44c4723062c7f76d73f628",
       "head": "ae167154a4386d8f5c44c4723062c7f76d73f628",
       "reports_commit": "42afab702a90fb58bcb865488701337cd6a124eb"
@@ -1469,6 +1467,31 @@
       "why": "QA-051 index mixed canonical forms together without changing raw source or anchors.",
       "note": "Lead assigned on frozen K9, 111 ahead and zero behind main. Mixed-line source regression confirmed. No runner or UI.",
       "updated": "2026-12-21T18:14:53.240Z"
+    },
+    {
+      "id": "ios-offline-1221-n8",
+      "branch": "astra/ios-offline-1221-n8",
+      "owner": "Astra / Offline N8",
+      "base": "astra/ios-combined-1221-c10",
+      "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Shell/RootView.swift",
+        "app/App/Settings/SettingsView.swift",
+        "app/App/Support/Theme.swift",
+        "app/UITests/OfflineSettingsTargetTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-offline-1221-n8.md"
+      ],
+      "why": "QA-060. Reveal the offline section requested from a tab notice. C10 126 ahead, zero behind main. D7 explicitly hands off RootView and SettingsView only.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-settings-1221-d7": "ae167154a4386d8f5c44c4723062c7f76d73f628",
+        "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75"
+      },
+      "updated": "2026-12-21T18:16:51.838Z",
+      "note": "QA-060 transfer RootView and SettingsView from D7 on C10. Reserve OfflineLine in Theme, offline Settings target and test."
     }
   ]
 }
