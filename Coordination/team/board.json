@@ -2899,7 +2899,7 @@
       "owner": "Astra / Interactions i20",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-lawtile-1221-i20",
         "site/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
@@ -2911,8 +2911,10 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-084 Law map sheet dismissal proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-084 Law sheet follow the chosen tile. Source handoff from i13. Verify QA066 both orders.",
-      "updated": "2026-12-21T22:08:36.379Z"
+      "note": "QA-084 Law sheet source proposal only. 178 V8 checks, strict application and QA066 i13 both orders passed. Independent WebKit retest, motion, keyboard and VoiceOver review pending.",
+      "updated": "2026-12-21T22:11:28.934Z",
+      "published": "94e2f4086836bdf5453f14f2033963f476f9552c",
+      "reports_commit": "4243aa03d0141d0692b772220294905f49897a3f"
     },
     {
       "id": "team-protocol-1221-h2",
