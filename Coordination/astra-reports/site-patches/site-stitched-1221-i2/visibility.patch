@@ -1,0 +1,54 @@
+--- a/can-artificial-minds-feel/c09-stitched-movie.html
++++ b/can-artificial-minds-feel/c09-stitched-movie.html
+@@ -1322,7 +1322,8 @@
+   /* ------------------------------------------------------------------
+      2. Live estimate of unseen time in this experiment
+      ------------------------------------------------------------------ */
+-  var t0 = Date.now(),
++  var visibleMs = 0, visibleSince = null, meterTimer = null,
++      away = false,
+       mTime = document.getElementById("mTime"),
+       mBlinks = document.getElementById("mBlinks"),
+       mSacc = document.getElementById("mSacc"),
+@@ -1344,7 +1345,8 @@
+   }
+ 
+   function meter(){
+-    var secs = (Date.now() - t0)/1000;
++    var current = visibleSince === null ? 0 : performance.now() - visibleSince;
++    var secs = (visibleMs + current)/1000;
+     var blinks = secs/60 * BLINKS_PER_MIN;
+     var sacc = secs * SACC_PER_SEC;
+     var lost = blinks*BLINK_SEC + sacc*SACC_SEC;
+@@ -1353,8 +1355,29 @@
+     mSacc.textContent = round(sacc);
+     mLost.textContent = dur(lost);
+   }
+-  meter();
+-  window.setInterval(meter, 1000);
++
++  function syncVisibility(){
++    if(away || document.hidden){
++      if(visibleSince !== null){
++        visibleMs += performance.now() - visibleSince;
++        visibleSince = null;
++        window.clearInterval(meterTimer);
++        meterTimer = null;
++        meter();
++      }
++      /* Do not restart flashing on return. Leave Resume to the reader. */
++      if(st.running){ halt(); render(); }
++    } else if(visibleSince === null){
++      visibleSince = performance.now();
++      meter();
++      meterTimer = window.setInterval(meter, 1000);
++    }
++  }
++
++  document.addEventListener("visibilitychange", syncVisibility);
++  window.addEventListener("pagehide", function(){ away = true; syncVisibility(); });
++  window.addEventListener("pageshow", function(){ away = false; syncVisibility(); });
++  syncVisibility();
+ 
+   /* ------------------------------------------------------------------
+      3. Clock time collapsed to experienced time

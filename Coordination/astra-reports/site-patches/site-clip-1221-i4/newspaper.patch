@@ -1,0 +1,39 @@
+--- a/artificial-mind-of-your-own/a-talking-machine-of-your-own.html
++++ b/artificial-mind-of-your-own/a-talking-machine-of-your-own.html
+@@ -1532,6 +1532,28 @@
+    The clipping's torn paper sheet stays as it is. Pundir, 2 December 2026. */
+ .clip-box-inner{border-radius:13px}
+ .clip-box-scroll{border-radius:8px}
++/* The caption follows the full scan. Its grid track spans the sheet, but the text
++   stays the width of the viewing area at every horizontal scroll position. */
++.clip-box-scroll{
++  display:grid;grid-template-columns:minmax(2396px,100%);align-content:start;
++  justify-items:start;container-type:inline-size
++}
++.clip-box .clip-box-scroll p.clip-box-cap{
++  position:sticky;left:0;width:calc(100vw - 7rem);width:100cqi;max-width:100%;
++  margin:0;padding:.7rem;background:var(--old-card);overflow-wrap:anywhere
++}
++/* In a short viewport reserve only the actual height of Close, outside the scroll area.
++   The embedded reader's fixed top allowance already includes its toolbar. */
++@media (max-height:560px){
++  #clip-box.clip-box{
++    padding-top:calc(var(--am-top,0px) + 6px)!important;
++    padding-bottom:calc(var(--am-bottom,0px) + 6px);gap:6px
++  }
++  #clip-box .clip-close{
++    position:static;align-self:flex-end;flex:none;min-height:44px;padding:.2rem .75rem
++  }
++  #clip-box .clip-box-inner{padding:6px}
++}
+ 
+ /* Figure 10, the four parts of an open weights release: four cards in the network-card style.
+    The bracket lines beside the label go, and the label sits at the left above the cards. The outer frame goes,
+@@ -2192,6 +2214,7 @@
+                 var im = document.createElement('img');
+                 im.src = pic.currentSrc || pic.src; im.alt = pic.alt; im.width = 2396; im.height = 1614;
+                 sc.appendChild(im);
++                sc.appendChild(cap);
+                 cap.innerHTML = fig.querySelector('figcaption').innerHTML;
+               }
+               box.hidden = false;
