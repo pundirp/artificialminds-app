@@ -735,9 +735,12 @@
   }
   function onScroll() {
     var y = scrollY, dy = y - lastY;
+    if (settling) { lastY = y; return; }
+    /* Compare with the last accepted reading position. Isolated one-pixel
+       drawing nudges return to it, while slow swipes accumulate real travel.
+       Once a save is pending, keep the final small step of the gesture too. */
+    if (!pendingLine && Math.abs(dy) <= 1.5) return;
     lastY = y;
-    /* Keep the navigation bar fixed. A draw nudge is not a reading position. */
-    if (settling || Math.abs(dy) <= 1.5) return;
     userScrolled = true;
     var now = Date.now();
     /* a glide after the finger keeps the reader's scroll going past the 2.5 s after the touch */

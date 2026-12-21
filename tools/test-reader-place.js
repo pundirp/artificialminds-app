@@ -301,5 +301,46 @@
     check('glide saves once', saves.length, 1);
     check('saved final block rather than pinned text', saves.length ? saves[0].path[0] : -1, 3);
   }
+  for (const [start, step, count] of [[1050, 1, 80], [1130, -1, 79], [1050, 0.5, 83]]) {
+    const p = page();
+    p.block('hero', 500, 80);
+    const paragraph = p.block('target', 1080, 200);
+    p.block('following', 5000, 80);
+    p.start();
+    p.fire('touchstart');
+    p.scroll(start);
+    p.advance(250);
+    for (let i = 1; i <= count; i++) {
+      p.fire('touchmove');
+      p.scroll(start + step * i);
+      p.advance(16);
+    }
+    p.fire('touchend');
+    p.advance(50);
+    p.env.innerWidth = 980;
+    paragraph.y = 850;
+    p.fire('resize');
+    p.advance(2500);
+    const final = start + step * count;
+    const saves = p.posted.filter(m => m.type === 'place');
+    const label = 'slow scroll by ' + step + ' px';
+    check(label + ' after rotation', p.env.scrollY, final - 230);
+    check(label + ' saved once after first place', saves.length, 2);
+    check(label + ' saved actual offset', saves.length ? saves.pop().fraction * 200 : -1, final - 1000);
+  }
+  {
+    const p = page();
+    p.block('hero', 500, 80);
+    p.start();
+    p.fire('touchstart');
+    for (let i = 0; i < 10; i++) {
+      p.scroll(1);
+      p.advance(16);
+      p.scroll(0);
+      p.advance(16);
+    }
+    p.advance(300);
+    check('drawing nudges never save a place', p.posted.filter(m => m.type === 'place').length, 0);
+  }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();
