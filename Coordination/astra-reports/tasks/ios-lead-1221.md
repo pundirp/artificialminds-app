@@ -66,7 +66,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-052 | M | Reopening Search loses submitted state | Keyboard | 3f2d909 | Mini C2 4 to 63 to 4. Retest C11 |
 | QA-053 | M | Experiment search drops the target passage | Interactions | d512202, f4a6d87 | Movie and all ten column labels passed isolated I10 retest |
 | QA-054 | M | Mirror Search offers hidden prompts and report | Interactions | f4a6d87 | SE C6 confirmed twice. I10 independent logic passed |
-| QA-055 | H | HTML mistaken for offline artwork | Devices | ded6efd | Confirmed on baseline SE without thumbnail. C13 device comparison queued |
+| QA-055 | H | HTML mistaken for offline artwork | Devices | ded6efd | Confirmed on baseline SE without thumbnail. C13 SE bad and valid files distinguished. Recovery and Remove passed |
 | QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | SE baseline and folded C2 confirmed. N7 isolated 192/192 |
 | QA-057 | M | Low Data change during a download | Devices | a9b635b, 0bcde41 | C13 failed. Independent D14 simulated transitions passed |
 | QA-058 | H | Remove can fail on full disk | Devices | dfb6527 | Baseline failed on full disk. D10 isolated replay passed |
@@ -78,6 +78,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
 | QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | Duo inner C2 repeated. Cold tall control passed |
 | QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
+| QA-067 | M | Partial download silently returns to Keep and Remove | Devices | Pending | C13 SE twice, no wording change approved |
 
 ## Unfolded Duo comparison · C2 0a6cf6b · 50841373959
 
@@ -108,6 +109,14 @@ This local comparison uses offline flags. No changes to the website or frozen ca
 Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878241747.jpg) · [seP10 8](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878247356.jpg) · [seP10 9](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878249708.jpg) · [seP10 10](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878262313.jpg) · [seP10 11](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878266587.jpg) · [seP10 12](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878270897.jpg) · [seP10 13](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878278754.jpg) · [seP10 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878279988.jpg)
 
 Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
+
+## SE offline Gallery · C13 3f72a26 · 50873069153 job 157024711487
+
+Portrait, Large. Local fixture A returns HTTP 200 HTML for picture 1, B serves valid images. Direct visual observations. Export pending permission.
+
+- QA-055. First launch without starter thumbs → Settings → Keep Gallery. A stopped at 58 MB total without claiming Kept. Retried. First tile blank and viewer says This needs a connection, picture 2 valid, 1 still missing. Settings still incomplete. Fresh B reported Kept 44 MB at 60 MB total and showed the actual image.
+- With starter thumbnails and restore enabled, A gave 86 MB total, incomplete, and displayed fallback art. Return Home → relaunch B in same store → Kept 44 MB at 88 MB total without tapping Keep. Remove → relaunch A → Keep alone, 43 MB total.
+- QA-067. Both A attempts above. Expect a clear indication that only part of the Gallery is available. Instead progress disappears, bare 44 MB remains and Keep and Remove appear together. Retrying appears to do nothing. Distinct from QA-032 where Remove was unavailable. Preserve both actions. No new copy authorized.
 
 ## Humanizers · C10 offline preview · 293c1a2 plus ea1da76
 
