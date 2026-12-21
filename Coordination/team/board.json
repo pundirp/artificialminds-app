@@ -1012,7 +1012,7 @@
       "owner": "Astra / Test assembly C7",
       "base": "astra/ios-combined-1221-c6",
       "start": "217491805848d49985c7ee95b86d460be9b12683",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c7.md"
@@ -1022,11 +1022,16 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c6": "217491805848d49985c7ee95b86d460be9b12683",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
+        "astra/ios-expreturn-1221-k7": "81e05408f5bb509dfb5f6977c2c6a5538dacffc2"
       },
-      "updated": "2026-12-21T17:11:47.800Z",
-      "note": "Transfer C6 assembly claim to C7 for isolated QA of R8 and K7. No runner or shared product changes."
+      "updated": "2026-12-21T17:13:37.005Z",
+      "note": "C7 f6d67e2090288f9c01b5e27ed8fc130cf9037ab9 delivered to lead QA for isolated testing. Both source ancestors, six files, Swift syntax, UI test source typecheck and 118 reader checks verified. Independent build and device checks pending.",
+      "head": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
+      "published": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
+      "reports_commit": "efe461a8ce69d03efa888235ee1d356336371d29"
     },
     {
       "id": "ios-clip-1221-i6",
