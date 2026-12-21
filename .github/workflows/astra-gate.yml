@@ -15,9 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"mini","mini":false,"icon":false,"kind":"ci","type":"iPad mini (A20 Pro)","amdevice":"ipadmini","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
-          - {"tag":"phone","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
-          - {"tag":"pad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"se","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
     defaults:
       run:
         shell: bash
@@ -29,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "204a9dc8a668020b11fbef5feeb7eebab4a9409b" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "3d9140ba734a401be7ce35a9c4a7330f60285b91" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -195,10 +193,37 @@ jobs:
           s=s.replace(a,b).replace('    private var port: UInt16 = 0','    private let walkID = UUID().uuidString\n    private var port: UInt16 = 0')
           s=s.replace('            app.launchArguments = args','            if !version.isEmpty { app.launchEnvironment["AM_SITE_TEST_ID"] = walkID }\n            app.launchArguments = args')
           page=Path('.github/sim-remote/page.html')
-          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote 204a9dc ${{ matrix.tag }}</title>'))
+          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote invalid picture 3d9140b ${{ matrix.tag }}</title>'))
           p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,shutil
+          from urllib.parse import urlsplit,unquote
+          root=Path('.gate/fixtures')
+          mirror=Path('.gate/site').resolve()
+          for item in json.loads(Path('Starter/app.json').read_text())['pictures']:
+              for url in [item['file'],*item['sizes'].values()]:
+                  rel=unquote(urlsplit(url).path).lstrip('/')
+                  src=(mirror/rel).resolve()
+                  assert src.is_relative_to(mirror) and src.is_file() and '..' not in Path(rel).parts
+                  for version in ('a',):
+                      dest=root/version/rel
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copyfile(src,dest)
+          p=Path('Testing/follow-site/site-server.py')
+          s=p.read_text()
+          anchor='        base = os.path.realpath(os.path.join(root, v))'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,'''        if v == "a" and rel.startswith("stillpoint/_img/") and "eight-hundred-years-on-one-stone" in rel:
+                      return self.answer(200, b"<html>Unavailable</html>", {"Content-Type": "text/html"})
+                  if v == "b":
+                      v = "a"
+          '''+anchor)
+          compile(s,str(p),'exec')
+          p.write_text(s)
+          PY
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
         run: |
@@ -306,6 +331,12 @@ jobs:
         timeout-minutes: 6
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          if [ -f .gate/http.log ]; then
+            for v in a b; do
+              n=$(grep -c "eight-hundred-years-on-one-stone.* $v$" .gate/http.log || true)
+              echo "GATE Gallery first picture requests version $v count $n"
+            done
+          fi
           RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"
           shopt -s nullglob
           for r in "$RESULTS"/*.xcresult; do
