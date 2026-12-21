@@ -979,12 +979,11 @@
       "scope": [
         "app/tools/test-reader-place.js",
         "app/Contract/bridge-v1.md",
-        "app/App/Reader/SiteWebView.swift",
         "app/App/Reader/ReaderView.swift",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r8.md"
       ],
       "why": "QA-045. Restore the selected chapter and reader progress without saving a synthetic place. C6 103 ahead, zero behind main. R6 and R7 verified ancestors.",
-      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046.",
+      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046. app/App/Reader/SiteWebView.swift handed off to ios-expland-1221-i9 with owner consent.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -994,7 +993,7 @@
         "astra/ios-resume-1221-r7": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T17:12:36.499Z",
+      "updated": "2026-12-21T17:49:45.690Z",
       "published": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
       "reports_commit": "b8048cb28e1053443e50cebaa9ab1786ddb38f7c"
     },
@@ -1210,7 +1209,6 @@
       "start": "9a0caf2b0c58f7211af68be80f778d77b129f0d7",
       "state": "review",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/AMCore/Sources/AMCore/Search/QuizSearch.swift",
         "app/AMCore/Tests/AMCoreTests/QuizSearchTests.swift",
         "app/Coordination/astra-reports/tasks/ios-quiz-1221-i8.md"
@@ -1221,11 +1219,34 @@
         "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
       "why": "QA-048 hide quiz reveal results before readers choose Reveal. N6 handoff of AppModel.swift on C8. N6 is 117 commits ahead of main, 0 behind.",
-      "updated": "2026-12-21T17:43:42.389Z",
-      "note": "QA-048 I8 on N6. Two isolated XCTests passed, 20 visible rows retained. Approved for isolated assembly. Independent device retest pending.",
+      "updated": "2026-12-21T17:49:45.690Z",
+      "note": "QA-048 I8 on N6. Two isolated XCTests passed, 20 visible rows retained. Approved for isolated assembly. Independent device retest pending. app/App/Shell/AppModel.swift handed off to ios-expland-1221-i9 with owner consent.",
       "head": "2bb494096e55c5263021e1781ec01aa82aae6e34",
       "published": "2bb494096e55c5263021e1781ec01aa82aae6e34",
       "reports_commit": "0750dee768a301a686d40398c1e60572e9c530b0"
+    },
+    {
+      "id": "ios-expland-1221-i9",
+      "branch": "astra/ios-expland-1221-i9",
+      "owner": "Astra / Interactions i9",
+      "base": "astra/ios-quiz-1221-i8",
+      "start": "2bb494096e55c5263021e1781ec01aa82aae6e34",
+      "state": "active",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/App/Experiments/ExperimentsView.swift",
+        "app/App/Reader/SiteWebView.swift",
+        "app/tools/test-experiment-landing.js",
+        "app/Coordination/astra-reports/tasks/ios-expland-1221-i9.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
+      },
+      "why": "QA-053 route experiment result fragments without a script bridge. I8 handoff AppModel, D1 ExperimentsView and R8 SiteWebView with express consent. Base 118 commits ahead of main, 0 behind.",
+      "updated": "2026-12-21T17:49:45.690Z",
+      "note": "QA-053 claim experiment search landing with R8 and I8 handoffs."
     }
   ]
 }
