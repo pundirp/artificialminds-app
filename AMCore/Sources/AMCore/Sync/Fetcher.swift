@@ -245,6 +245,9 @@ public actor Fetcher {
             // again at the next check (at most every 10 minutes). Only a file the device has never had is served and
             // kept under its real hash, because the alternative is "This did not load." (follow the site, 1d).
             if case .networkMismatch = provenance, hasCopy(key) { throw NetError.other(Self.mismatch) }
+            // Remove can finish its drop while this task waits for the network. A late 200 from
+            // the cancelled pass must not put the file back. No actor suspension until ledger commit.
+            try Task.checkCancellation()
             // A store that cannot keep the file (the device is full) must not cost the reader the bytes that arrived
             // (app-review-4): they are served, marked as not kept, and left out of the ledger.
             do {
@@ -294,6 +297,7 @@ public actor Fetcher {
     func get(_ url: URL) async throws -> Data {
         var last: Error = NetError.other("no attempt")
         for attempt in 0...FetchPolicy.retries {
+            try Task.checkCancellation()   // no retry after cancellation, including a cache-busting GET
             do {
                 let r = try await client.send(HTTPRequest(url: url))
                 if r.status == 200 { return r.body }
