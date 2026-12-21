@@ -2652,7 +2652,7 @@
       "owner": "Astra / Gallery N12",
       "base": "astra/ios-gallery-1221-n11",
       "start": "b54957dc9ae39704612285a28874b9b74759a6cb",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/App/Gallery/GalleryView.swift",
@@ -2668,8 +2668,11 @@
         "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
-      "updated": "2026-12-21T21:41:28.714Z",
-      "note": "N11 and N9 GalleryView and StoredImage handoffs only. No overlap with QA080."
+      "updated": "2026-12-21T21:44:42.260Z",
+      "note": "QA-081 confirmed grid failures only. 477 assertions and SDK checks passed with stand-ins, native review pending. Isolated assembly approved after independent review.",
+      "head": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
+      "published": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
+      "reports_commit": "70dd361f5bcb343e67fe26ea47cf06b5e98ad404"
     },
     {
       "id": "ios-starter-1221-d21",
