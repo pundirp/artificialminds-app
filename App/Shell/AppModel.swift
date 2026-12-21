@@ -842,8 +842,13 @@ final class AppModel {
         if readerExperiment != nil || readerPicture != nil {
             let under = readerPath.last?.pieceID
             let going: Presenter = readerExperiment != nil ? .readerExperiment : .readerPicture
+            // Both return links in the fifth experiment name its subsection. Only the link
+            // from the page over this essay should dismiss without pushing another copy.
+            let returningFromLight = t.atTop && readerExperiment?.pieceID == "where-the-light-begins"
+                && t.fragment == "s4-5"
             readerExperiment = nil; readerPicture = nil
-            if t.pieceID != nil, t.pieceID == under, t.fragment == nil || t.fragment?.hasPrefix("experiments") == true { return }
+            if t.pieceID != nil, t.pieceID == under,
+               t.fragment == nil || t.fragment?.hasPrefix("experiments") == true || returningFromLight { return }
             later(after: going) { self.readerPath.append(t) }
         } else if presentedExperiment != nil || presentedPicture != nil {
             let going: Presenter = presentedExperiment != nil ? .experiment : .picture
