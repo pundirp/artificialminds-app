@@ -109,6 +109,10 @@ Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob
 
 Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
 
+## Unfolded Duo search and restore · C2 · 50841373959
+
+Wide, Large, offline. QA-012 art stayed at 4 on second submission. QA-014 returned no result for 404. QA-015 expanded protein then cleared and entered folding, which correctly showed Show 15 more. Opened All One Line at 70 from the brain coral excerpt. Info matched it. Relaunch restored 70, advanced one, relaunched to 71, closed back to Experiments. Gallery → first tile → relaunch restored 1. Close, retap Gallery and relaunch showed About Still Point and the daily picture at top. QA-016 and 017 passed this sequence. No new exported frames.
+
 ## Unfolded Duo · C2 0a6cf6b · 50841373959 job 156914154511
 
 Direct simulator observations. New capture publication pending permission. Wide is remote portrait and tall is landscape left.
