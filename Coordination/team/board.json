@@ -1027,6 +1027,26 @@
       },
       "updated": "2026-12-21T17:11:47.800Z",
       "note": "Transfer C6 assembly claim to C7 for isolated QA of R8 and K7. No runner or shared product changes."
+    },
+    {
+      "id": "ios-clip-1221-i6",
+      "branch": "astra/ios-clip-1221-i6",
+      "owner": "Astra / Interactions i6",
+      "base": "astra/ios-resume-1221-r8",
+      "start": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
+      "state": "active",
+      "scope": [
+        "app/Contract/reader.js",
+        "app/tools/test-reader-clipping.js",
+        "app/Coordination/astra-reports/tasks/ios-clip-1221-i6.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "why": "QA-046 explicit Contents selection while the clipping is open. Contract/reader.js handoff from R8. 104 commits over main, 0 behind.",
+      "updated": "2026-12-21T17:13:19.318Z",
+      "note": "QA-046 claim reader.js transferred from R8 to coordinate clipping dismissal and sidebar selection. No page edits."
     }
   ]
 }
