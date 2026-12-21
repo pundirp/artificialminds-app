@@ -2931,10 +2931,13 @@
       ],
       "base": "astra/coordination",
       "start": "909cd94e33b6cf7d14aa3f1c7e93d60fdcab05e9",
-      "state": "active",
+      "state": "closed",
       "why": "Coordinate Astra, Opus and Fable work across iOS, Mac and site with one durable GitHub protocol.",
-      "note": "Only coordination metadata, agent bootstrap and handoff documentation. No product changes.",
-      "updated": "2026-12-21T22:09:11.979Z"
+      "note": "Published verified cross-product agreement and inbox, 13 tests passed. Updated Fable handoff with lead QA report through QA084 and C29. Product entry files still need authorized adoption on app, Mac and website bases. Include the guide in assignments until then. No integration or QA signoff.",
+      "updated": "2026-12-21T22:17:04.386Z",
+      "reports_commit": "b63ec30ccb9f6d48261746da10d50efde4160141",
+      "protocol_commit": "b1689cda1e825759f8a17f78b5dd994cdc241b7f",
+      "bootstrap_commit": "3cc7eb4232d908acfdedfe2fdfea77ea26d4b0fe"
     }
   ]
 }
