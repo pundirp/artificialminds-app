@@ -49,7 +49,13 @@ struct ReadingBar: View {
                 afterClose = { if back == nil { model.showSettings = true } else { settings = true } }
                 menu = false
             }, select: { destination in
-                afterClose = { model.open(destination) }
+                // The current tile and its map heading just close the menu. A chapter
+                // carries a fragment and still opens its own destination.
+                if back != nil && destination == url {
+                    afterClose = nil
+                } else {
+                    afterClose = { model.open(destination) }
+                }
                 menu = false
             })
         }
@@ -76,24 +82,42 @@ private struct ReadingMenu: View {
     @FocusState private var focus: Bool
 
     var body: some View {
-        let pages = (model.index?.pieces ?? []).filter { $0.status.isShown && ($0.kind == .essay || $0.kind == .gallery) }
+        let shown = (model.index?.pieces ?? []).filter { $0.status.isShown }
+        let pages = shown.filter { $0.kind == .essay || $0.kind == .gallery }
+        let filter = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let about = "About Artificial Minds"
+        let showAbout = filter.isEmpty || about.localizedCaseInsensitiveContains(filter)
         VStack(spacing: 0) {
             HStack {
                 InkIcon("am-search", size: 20)
                 TextField(Words.search, text: $query).frame(minHeight: 44).focused($focus).submitLabel(.search)
+                    .onSubmit { focus = false }
                 Button { dismiss() } label: {
                     InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44).contentShape(Rectangle())
                 }.accessibilityLabel(Words.close)
             }.padding(.top, 12)
             HStack {
-                Button { map.toggle() } label: { Text("Full site map").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }.accessibilityAddTraits(map ? .isSelected : [])
+                Button {
+                    focus = false
+                    map = filter.isEmpty ? !map : true
+                    query = ""
+                } label: {
+                    Text("Full site map").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }.accessibilityAddTraits(map && filter.isEmpty ? .isSelected : [])
                 Spacer()
                 Button(action: settings) { Text(Words.settings).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
             }.frame(minHeight: 44)
             Divider()
             ScrollView {
-                if map || !query.isEmpty {
-                    ArticleMap(query: query, select: select)
+                if map || !filter.isEmpty {
+                    ArticleMap(query: filter, select: select)
+                    if !showAbout && !shown.contains(where: { page in
+                        page.title.localizedCaseInsensitiveContains(filter) ||
+                        page.chapters.contains { $0.title.localizedCaseInsensitiveContains(filter) }
+                    }) {
+                        Text(SearchWords.many(0)).foregroundStyle(Theme.inkSoft).padding(.vertical, 14)
+                            .accessibilityAddTraits(.updatesFrequently)
+                    }
                 } else {
                     LazyVGrid(columns: size.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 134), spacing: 12)], spacing: 12) {
                         ForEach(Array(pages.enumerated()), id: \.element.id) { index, page in
@@ -101,10 +125,13 @@ private struct ReadingMenu: View {
                         }
                     }.padding(.vertical, 14)
                 }
-                Button { select(SiteURL.root.appendingPathComponent("about/about.html")) } label: {
-                    Text("About Artificial Minds").frame(minHeight: 44).contentShape(Rectangle())
+                if showAbout {
+                    Button { select(SiteURL.root.appendingPathComponent("about/about.html")) } label: {
+                        Text(about).frame(minHeight: 44).contentShape(Rectangle())
+                    }
                 }
             }.scrollDismissesKeyboard(.interactively)
+                .id(filter)
         }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
             .font(Theme.serif(17)).buttonStyle(.plain)
             .onAppear { focus = searching }
