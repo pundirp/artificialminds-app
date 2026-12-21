@@ -117,6 +117,23 @@
       "why": "QA-004. Make Escape delivery after filing a Mirror report testable on the isolated Duo and audit keyboard paths.",
       "note": "Candidate is 43 commits ahead of main and zero behind. Preserve the tested baseline. UI tests only. Lead QA coordinates simulator access.",
       "updated": "2026-12-21T15:19:15.821Z"
+    },
+    {
+      "id": "ios-nav-1221-n1",
+      "branch": "astra/ios-nav-1221-n1",
+      "owner": "Astra / iOS menu n1",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Shell/ReadingMenu.swift",
+        "app/UITests/ReadingMenuNavigationTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-nav-1221-n1.md"
+      ],
+      "why": "QA-006, QA-007 and QA-008. Prevent duplicated reader pages and make menu filtering and full map work together. Base includes the tested reader 43 commits ahead of main with none missing.",
+      "updated": "2026-12-21T15:21:15.142Z",
+      "note": "Reserve menu and its UI tests for reader selection and filter fixes. Independent retest by lead QA required."
     }
   ]
 }
