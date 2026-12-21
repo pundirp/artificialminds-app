@@ -42,7 +42,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-028 | H | Caption opens wrong destination | Keyboard | 08f2632 | SE C2 egret passed. C2 phone passed both captions |
 | QA-029 | M | Home excerpt hidden | Keyboard | e5d016b | C21 folded Home result passed |
 | QA-030 | M | Hidden quiz score indexed | Keyboard | 710bfdf | SE and 17 Pro Max C2 passed for 10where |
-| QA-031 | H | Incomplete Gallery labelled Kept | Devices | 36e572e | SE C6 interrupted at zero passed. Unfolded retest pending |
+| QA-031 | H | Incomplete Gallery labelled Kept | Devices | 36e572e | SE C6 interrupted at zero passed. C15 unfolded partial held at 80 MB without false Kept |
 | QA-032 | M | Cannot cancel failed Keep | Devices | 36e572e | SE C6 offline and sustained cut both passed |
 | QA-033 | H | Removed essay opens blank | Reader | efb3b41 | SE C6 normal and delayed removal passed |
 | QA-034 | M | Retired artwork restored | Reader | a900102 | SE C6 delayed 100 → 99 passed |
@@ -91,6 +91,12 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-077 | M | Cold launch leaves book detail | Navigation | 515c9e1 | C20 mini twice, warm control held |
 | QA-078 | M | Gallery drops opening row after text change | Navigation | Pending | C21 cover twice |
 | QA-079 | L | Collection headings split mid-word | Navigation | Pending | C21 cover maximum |
+
+## C15 unfolded Duo · 157027589229 · local mirror and bundled offline
+
+- QA-031/032. Wide → Settings → Gallery Keep. 44 MB grew through 70 MB to 88 MB. Remove returned to 44 MB. Keep again, saw 25/99 and 56 MB, terminated, offline relaunch → Keep for offline. Total 80 MB, Keep disabled, Remove enabled, no false Kept. Remove returned to 44 MB. QA-067 still no count after this interruption on C15, before the new status changes.
+- Truck → Chapter 5 → down twice → footnote 33 opened the corresponding source. Maximum text → turn tall → drag handle up. Full source and wrapped URL readable without visiting it. Dismiss returned to the citation, Contents still highlighted Chapter 5 after Figure 9. QA-065 additional route on this older build. Return Large, choose Appendix A then B via Contents. Both began in body text without their headings. Repeat on newer builds.
+- QA-078 investigation. Navigation confirmed the picture position triangle currently has no drag or tap behavior. C21 tapping and dragging the line on 75 did nothing. Treat as a design question separate from the loss of row.
 
 ## Folded Duo C21 local proposals · portrait · 157110679781
 
