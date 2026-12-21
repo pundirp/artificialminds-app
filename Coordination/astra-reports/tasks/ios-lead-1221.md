@@ -12,7 +12,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 
 | ID | Priority | Observation | Owner | Proposed commit | Independent check or next step |
 |---|---|---|---|---|---|
-| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | iPad and Duo observed. SE C2 held. Original routes open |
+| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | SE preview failed twice. R10 638cff5 pending visual check |
 | QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE C2 held |
 | QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max. Native comparison pending |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
@@ -38,7 +38,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-024 | M | Rewrite clipped | Interactions | fc521f5 | Site patch. Independent fixture passed |
 | QA-025 | L | Faint detector status | Interactions | 11b05b5 | Site patch. Native check pending |
 | QA-026 | L | Verdict repeated | Interactions | — | Editorial decision open. Words untouched |
-| QA-027 | M | Offline notice crowds titles | Devices | 57685fb | SE C2 scrolls away. Folded retest pending |
+| QA-027 | M | Offline notice crowds titles | Devices | 57685fb | SE C2 scrolls away. Folded C2 scrolls away |
 | QA-028 | H | Caption opens wrong destination | Keyboard | 08f2632 | SE C2 passed for egret. Original phone pending |
 | QA-029 | M | Home excerpt hidden | Keyboard | e5d016b | Phone reproduced. Retest C3 or later |
 | QA-030 | M | Hidden quiz score indexed | Keyboard | 710bfdf | SE C2 passed for 10where |
@@ -66,7 +66,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-052 | M | Reopening Search loses submitted state | Keyboard | 3f2d909 | Mini C2 4 to 63 to 4. Retest C11 |
 | QA-053 | M | Experiment search drops the target passage | Interactions | d512202, f4a6d87 | Movie and all ten column labels passed isolated I10 retest |
 | QA-054 | M | Mirror Search offers hidden prompts and report | Interactions | f4a6d87 | SE C6 confirmed twice. I10 independent logic passed |
-| QA-055 | H | HTML mistaken for offline artwork | Devices | ded6efd | D8 and D11 failed image cases. D13 under review |
+| QA-055 | H | HTML mistaken for offline artwork | Devices | ded6efd | D13 independent cutoff checks passed. C13 3f72a26 pending device |
 | QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | Folded Duo C2 confirmed. N7 isolated 192/192 |
 | QA-057 | M | Low Data change during a download | Devices | a9b635b | Independent replay found retry still fires |
 | QA-058 | H | Remove can fail on full disk | Devices | dfb6527 | Baseline failed on full disk. D10 isolated replay passed |
@@ -76,6 +76,19 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | Navigation isolated replay 192/192. Device pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
+
+## SE preview · temporary bundled page proposals ea1da76 on 293c1a2 · 50865474216
+
+This local comparison uses offline flags. No changes to the website or frozen candidate. Portrait unless specified.
+
+- QA-041 and QA-042. Open the Aldous Finch card → companion How Attention Works → Contents → Inside each layer → scroll one screen. At Large, all twelve head labels are visible. Pan left to reach feed-forward and then right to return, keeping the caption stationary. Scroll down three screens through the dot product and Figure 4 to up-projection. The diagrams and descriptions stack without squeezed text. Increasing system text to its maximum enlarges the label and keeps the matrix visible. This supports the proposed layouts on this phone only.
+- QA-001 **failed twice**. At that up-projection row with maximum type, rotate left. Expected Figure 4. Figure 7 caption appears at y154. The previous heading is at y−4013 on a 375-point high landscape screen. Turning back restored Figure 4. With Large the same rotation held the matrix. Repeating at maximum showed Figure 7 for over a minute. Reducing to Large in landscape recovered the correct matrix. The trace reported scroll 16349 at both widths. R10 638cff5 passed the author's modeled late-layout tests, independent replay passed 143 cases and 672 timing variants. Height-only reflow at 1.601 seconds still failed, device checks pending. Must compare the stock bundle.
+- QA-005. The first jump appeared during a responsive rotation. Later rotations and Back produced long driver delays. The picture changed before the command receipt. Search opened after a timeout. No evidence of a crash. SE-only retry 50872577575 queued for other checks.
+- QA-055. D13 ded6efd independent local checks rejected the original HTML case, all 18 previous JPEG prefixes and 48 partial bundled images, and accepted the 12 intact controls. Median first validation of 198 synthetic images took 449 ms locally, subsequent verification 5.55 ms. This is not device timing. Malformed JPEGs with a retained end marker and an empty SVG root were still accepted in contrived cases. Real simulator cache replay remains open.
+
+Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878241747.jpg) · [seP10 8](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878247356.jpg) · [seP10 9](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878249708.jpg) · [seP10 10](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878262313.jpg) · [seP10 11](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878266587.jpg) · [seP10 12](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878270897.jpg) · [seP10 13](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878278754.jpg) · [seP10 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878279988.jpg)
+
+Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
 
 ## Folded comparison · portrait · 0a6cf6b · run 50841373959
 
