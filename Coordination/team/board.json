@@ -2398,7 +2398,7 @@
       "branch": "astra/ios-book-1221-r14",
       "base": "astra/ios-combined-1221-c23",
       "start": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
@@ -2412,8 +2412,10 @@
         "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
         "astra/ios-resume-1221-r10": "638cff53cc2ae1574a220b23fdd6dc2963905fc3"
       },
-      "note": "QA-003. App bridge stores raw shelf offset when a book opens regardless of reflow. Investigating title retention. No site changes.",
-      "updated": "2026-12-21T21:10:28.570Z"
+      "note": "QA-003 frozen for isolated assembly. Synthetic reader harness 159/159 vs C23 148/159 and timing matrix 200/200. Independent browser, simulator, build and full regression pending.",
+      "updated": "2026-12-21T21:14:15.239Z",
+      "published": "5d5d5c3481908ddfc686c81efa3c9c1375a6baf8",
+      "reports_commit": "c8280da93cf9fa1f24254a30b63f4dc11dd6d590"
     },
     {
       "id": "site-cards-1221-i18",
