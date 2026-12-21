@@ -1415,16 +1415,17 @@
         "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
         "astra/ios-search-1221-k8": "6809bc5717e8cda63025cfc711ebf1fe67a0faec"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/App/Search/SearchView.swift",
         "app/UITests/SearchSubmissionTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k10.md"
       ],
       "why": "QA-052 preserve submission intent when reopening search.",
-      "note": "Lead assigned on frozen N7 on C10, 127 ahead and zero behind main. AppModel handoff from N7, SearchView from K8. No runner or UI.",
-      "updated": "2026-12-21T18:11:43.433Z"
+      "note": "Frozen for isolated test assembly. Extracted handler 63/4/4/63, parsed, UI test Swift 5 typechecked. AppModel.swift handed to ios-cache-1221-d10. Independent review pending. See astra/reports.",
+      "updated": "2026-12-21T18:14:25.584Z",
+      "head": "3f2d909c1c104b0216b861e62bc232c8a10b6593",
+      "published": "3f2d909c1c104b0216b861e62bc232c8a10b6593"
     },
     {
       "id": "ios-cache-1221-d9",
