@@ -2224,7 +2224,7 @@
       "branch": "astra/ios-combined-1221-c21",
       "base": "astra/ios-combined-1221-c20",
       "start": "204a9dc8a668020b11fbef5feeb7eebab4a9409b",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c21.md"
@@ -2237,8 +2237,11 @@
         "astra/ios-settings-1221-d17": "339268756860cb7579b27a8e5bc8025b880ed650"
       },
       "why": "Continue isolated testing on C20, 160 ahead of main and zero behind. Preserve R12 and include D17 only.",
-      "updated": "2026-12-21T20:37:37.194Z",
-      "note": "Lead approved isolated QA-038 test assembly on C20. No workflow, simulator, release or protected branch edits."
+      "updated": "2026-12-21T20:38:56.595Z",
+      "note": "C21 delivered to lead QA. Two D17 files verified unchanged, Swift syntax passed, device tests pending.",
+      "head": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+      "published": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+      "reports_commit": "6954b453f757385fd1498f54c3b1549e93beac85"
     }
   ]
 }
