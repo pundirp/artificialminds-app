@@ -13,7 +13,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | ID | Priority | Observation | Owner | Proposed commit | Independent check or next step |
 |---|---|---|---|---|---|
 | QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | R10 638cff5 held SE stock and preview Figure 4. Duo pending |
-| QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE and 17 Pro Max C2 held |
+| QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | SE and both Pros held on C2 |
 | QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max C2 passed at y319 before and after |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
 | QA-005 | Test | Rotation stalls | Lead | — | iPad and 17 Pro Max. Delayed replies despite successful navigation |
@@ -27,11 +27,11 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-013 | M | Search overrides later jump | Reader | 75242fb | Timing probe. Native reproduction pending |
 | QA-014 | M | Error page indexed | Keyboard | 4da3b71 | SE C2 passed |
 | QA-015 | L | Expansion leaks across queries | Keyboard | 66fc4f1 | SE C2 passed |
-| QA-016 | M | Previous artwork restored | Navigation | 2c8423c | Mini C2 restored pictures 75 and 1. Pro pending |
+| QA-016 | M | Previous artwork restored | Navigation | 2c8423c | Mini and Pro C2 restored 75 then 1 |
 | QA-017 | M | Gallery top reset lost | Navigation | 6bfde57 | State replay. Did not reproduce on unfolded Duo |
 | QA-018 | M | Still Point excerpt hidden | Navigation and Keyboard | 11e25d3, 6cd9b93 | SE C2 passed |
 | QA-019 | M | Experiment ignores live text sizing | Interactions | 12c2541 | SE C2 enlarged and retained answer |
-| QA-020 | M | Experiment return duplicates essay | Keyboard | c1120b5 | Mini C2 fifth card and one Back passed |
+| QA-020 | M | Experiment return duplicates essay | Keyboard | c1120b5 | Mini and Pro C2 fifth card and one Back passed |
 | QA-021 | H | Last scroll lost on rotation | Reader | bfc5d56 | Timing replay. Native comparison pending |
 | QA-022 | L | Reading clock runs in background | Interactions | 127c0ff | SE preview passed twice. Stock pending |
 | QA-023 | M | Slow scroll not saved | Reader | 38aee61 | Three simulated glides passed |
@@ -84,8 +84,17 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
 | QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone at Large and maximum |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C15 mini portrait and landscape, three books |
-| QA-073 | H | Valid Privacy AVIF rejected | Devices | Pending | C19 SE A and B, bundled control clear. Keyboard reproduced decoder failure |
-| QA-074 | M | Invalid response blamed on connectivity | Navigation | Pending | C19 SE twice. Independent source confirmation |
+| QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C19 SE A and B, bundled control clear. Keyboard reproduced decoder failure |
+| QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C19 SE twice. Independent source confirmation |
+| QA-075 | M | Experiments loses fifth row after resizing | Devices | Pending | Pro 13 C2, unchanged size passed |
+
+## 13-inch iPad Pro C2 offline · [50841373959](https://github.com/pundirp/artificialminds-app/actions/runs/50841373959/job/156914154289)
+
+- QA-001 and QA-002. Original sequence from Experiments search folding → title → maximum → scroll to top → Large → Predict how a protein folds → landscape left → portrait. Image remained visible after resize. Network 8 and highlight held through both turns. Rapid 9 through 12 landed on 12. Back restored Search.
+- QA-016. Gallery → 74 → 75 → relaunch → 75 → Close → tile 1 → relaunch. Picture 1 returned. QA-020. Where the Light Begins → place line below worm, marker below stone → turn right → From the essay → card 5 → From the essay → Back. Both choices retained through rotation. Same chapter IV and card position on both visits. One Back returned to Experiments.
+- QA-075. After the above return, row 5 was missing from view. Isolated in landscape right. Scroll to bottom → Where the Light Begins → Close preserves the fifth row. Repeat but increase system text from Large to maximum before Close. Expect to see the originating row. Actual Mirror Search and only part of row 2 appear. No screenshots exported.
+- QA-038. C19 [SE focused run](https://github.com/pundirp/artificialminds-app/actions/runs/50885466025/job/157067809906) 7 passed, 1 failed. SettingsReturnTests.swift line 54 measured 687.5 vs allowed 668.0 in testPrivacyAtMaximumType. [C22 comparison queued](https://github.com/pundirp/artificialminds-app/actions/runs/50896340254).
+- QA-073. Independent ImageIO replay against 19 variants across six illustrations in Feel, Canon and Privacy. Original check failed all 19. D18 passed all 19 plus 285 truncated-file rejection controls. Specially malformed media boxes with practically no payload still require follow-up. iOS retest pending.
 
 ## SE local image failures · C19 57fcc12 · [50884554152](https://github.com/pundirp/artificialminds-app/actions/runs/50884554152/job/157064631415)
 
