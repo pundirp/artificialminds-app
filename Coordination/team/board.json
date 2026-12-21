@@ -760,6 +760,28 @@
       "head": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
       "published": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
       "reports_commit": "a4b624c8f6d4614dc9973cfd5b1b05d9a5ed2e5b"
+    },
+    {
+      "id": "ios-cache-1221-d4",
+      "owner": "Astra / Cache D4",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d4",
+      "base": "astra/ios-combined-1221-c3",
+      "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c3": "f5593aff6ffee4b23fb496ba881d15ce376de803"
+      },
+      "state": "active",
+      "why": "QA-039. Discard late HTTP success after removal cancels the originating fetch. Lead designated C3 keeps D2 with all 87 commits ahead of main and none missing.",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
+        "app/AMCore/Tests/AMCoreTests/FetcherCancellationTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d4.md"
+      ],
+      "note": "Reproduced 10/10 with C3 Fetcher, Ledger and FileStore plus delayed HTTP client. No UI or runner.",
+      "updated": "2026-12-21T16:34:47.933Z"
     }
   ]
 }
