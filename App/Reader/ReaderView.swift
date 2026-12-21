@@ -48,7 +48,8 @@ struct ReaderView: View {
     @State private var headings: [(id: String, text: String, level: Int)] = []
     @State private var barsShown = true
     @State private var progress: Double = 0
-    @State private var note: String?
+    @State private var note: SourceNote?
+    @State private var noteRoute: Route?
     @State private var showContents = false
     /// A book closes before the reader returns to the previous essay.
     @State private var bookOpen = false
@@ -312,9 +313,24 @@ struct ReaderView: View {
             .presentationDetents([.large])
             .presentationContentInteraction(.scrolls)
         }
-        .sheet(item: Binding(get: { note.map { NoteText(text: $0) } }, set: { note = $0?.text })) { n in
-            ScrollView { Text(n.text).font(Theme.serif(17)).padding(Layout.side) }
-                .presentationDetents([.fraction(0.4), .large])
+        .sheet(item: $note, onDismiss: followNoteLink) { n in
+            ScrollView {
+                Text(n.text)
+                    .font(Theme.serif(17))
+                    .tint(Theme.red)
+                    .padding(Layout.side)
+                    .environment(\.openURL, OpenURLAction { url in
+                        guard note?.id == n.id, let router = model.router else { return .discarded }
+                        let route = router.route(url, current: piece)
+                        if case .ignore = route { return .discarded }
+                        if case .outside = route, TestSwitch.offline { return .discarded }
+                        noteRoute = route
+                        note = nil
+                        return .handled
+                    })
+            }
+            .accessibilityIdentifier("reader-note")
+            .presentationDetents([.fraction(0.4), .large])
         }
         .task(id: attempt) { await watchSlow() }
         .onAppear {
@@ -682,6 +698,18 @@ struct ReaderView: View {
         else { showContents = true }
     }
 
+    // Let the sheet finish closing before pushing or presenting its destination.
+    private func followNoteLink() {
+        guard let route = noteRoute else { return }
+        noteRoute = nil
+        if case .samePage(let fragment) = route {
+            guard !fragment.isEmpty else { return }
+            jump = ReaderJump(id: fragment.removingPercentEncoding ?? fragment, token: (jump?.token ?? 0) + 1)
+        } else {
+            handle(.navigate(route))
+        }
+    }
+
     private func back() {
         if bookOpen { dismissBook += 1; return }
         model.saveState()
@@ -719,8 +747,6 @@ enum ReaderDismissal {
         f?()
     }
 }
-
-private struct NoteText: Identifiable { var text: String; var id: String { text } }
 
 struct ContentsEntry: Identifiable, Hashable {
     var id: String

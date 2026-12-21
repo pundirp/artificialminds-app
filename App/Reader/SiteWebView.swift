@@ -8,7 +8,7 @@ enum BridgeEvent {
     case place(ReadingPlace)
     case book(Bool)
     case bars(up: Bool)
-    case note(text: String)
+    case note(SourceNote)
     case picture(src: URL)
     case selection(quote: String, fragment: String)
     case navigate(Route)
@@ -30,6 +30,34 @@ enum BridgeEvent {
     /// WebKit did not start this web view's load, asked twice (step 7e, S7-firstrun-03e): the screen gives the page
     /// another web view (it bumps its id). Sent only when the screen allowed it (`changeView`).
     case notStarted
+}
+
+/// Use only the links the bridge extracted, in source order. Keep the note's
+/// exact wording, including plain text if a label is missing or truncated.
+struct SourceNote: Identifiable {
+    let id = UUID()
+    let text: AttributedString
+
+    init(items: [String], links: [[String: String]]) {
+        var remaining = items.joined(separator: "\n\n").prefix(4000)
+        var result = AttributedString()
+        for link in links.prefix(64) {
+            guard let raw = link["text"], let href = link["href"] else { continue }
+            let label = raw.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+            guard !label.isEmpty, let range = remaining.range(of: label) else { continue }
+            result.append(AttributedString(String(remaining[..<range.lowerBound])))
+            var span = AttributedString(String(remaining[range]))
+            if let url = URL(string: href), let host = url.host, !host.isEmpty,
+               url.user == nil, url.password == nil,
+               SiteURL.isOwn(url) || ["https", "http"].contains(url.scheme?.lowercased() ?? "") {
+                span[AttributeScopes.FoundationAttributes.LinkAttribute.self] = SiteURL.toWeb(url) ?? url
+            }
+            result.append(span)
+            remaining = remaining[range.upperBound...]
+        }
+        result.append(AttributedString(String(remaining)))
+        text = result
+    }
 }
 
 /// A key's scroll: a screen or a line, down or up; the token changes with every press.
@@ -292,6 +320,39 @@ struct SiteWebView: UIViewRepresentable {
         return makeWarm(model: model).map { ($0, false) }
     }
 
+    // Experiments have no reader bridge. This function stays in the isolated world and changes
+    // only layout, keeping the live page, answers and input focus across type changes.
+    private static let experimentType = """
+    (function(initial) {
+      const root = document.documentElement;
+      let factor, width;
+      function apply(next) {
+        if (next === factor && width === window.innerWidth) return;
+        const first = factor === undefined;
+        const live = !first && next !== factor;
+        const anchor = live && window.scrollY > 0
+          ? Array.from(document.querySelectorAll('p, li, h2, h3, figure, input')).find(function(el) {
+              const rect = el.getBoundingClientRect();
+              return rect.bottom > 0 && rect.top < window.innerHeight;
+            }) : null;
+        const top = anchor && anchor.getBoundingClientRect().top;
+        width = window.innerWidth;
+        factor = next;
+        root.toggleAttribute('data-am-large', factor > 1.05);
+        root.style.fontSize = '';
+        if (factor !== 1) root.style.fontSize = parseFloat(getComputedStyle(root).fontSize) * factor + 'px';
+        // Let the experiment remeasure diagrams just as it does after rotation.
+        if (live || (first && factor !== 1)) {
+          window.dispatchEvent(new Event('resize'));
+        }
+        if (anchor && anchor.isConnected) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+      }
+      apply(initial);
+      window.__amExperimentType = apply;
+      window.addEventListener('resize', function() { apply(factor); });
+    })
+    """
+
     /// The scripts for this page: reader.js, its style sheet and the site's chrome rules for an essay; for an
     /// experiment only the top of the page tidied and its text size. Set again on every take.
     @MainActor private func installScripts(_ controller: WKUserContentController, coordinator: Coordinator) {
@@ -332,13 +393,13 @@ struct SiteWebView: UIViewRepresentable {
                     + ".field:has(#rep) .fieldrow { margin-top: .5rem; gap: .7rem; } "
                     + ".foot:has(.skipall) { gap: 10px; flex-wrap: wrap; row-gap: 16px; } "
                     + ".foot:has(.skipall) .meter { flex: 1 1 32px; max-width: 88px; } } "
-                    + (textFactor > 1.05 ? ".choices { flex-wrap: wrap !important; } " : "")   // c03's buttons at a larger text (D2-12)
+                    + "html[data-am-large] .choices { flex-wrap: wrap !important; } "   // c03's buttons at a larger text (D2-12)
                     + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
                     // 44 points (sweep N3-05). This note stays outside the string: inside it, the CSS parser dropped
                     // the rule after it, the line's space below (step 4, S4-webkit-01).
                     + ".am-belongs a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; } "
                 // The reader's text size, as the reader sets it: the root font size times the factor (sweep D-F11).
-                let size = "var r=document.documentElement;r.style.fontSize='';r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)*\(min(textFactor, 1.35)))+'px';"
+                let size = Self.experimentType + "(\(min(textFactor, 1.35)));"
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
@@ -356,7 +417,7 @@ struct SiteWebView: UIViewRepresentable {
                     }, 600);
                 });
                 """
-                let src = "(function(){" + fn + "\ntidyTop();" + (textFactor > 1.001 ? size : "") + reveal + "})();"
+                let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
@@ -430,7 +491,10 @@ struct SiteWebView: UIViewRepresentable {
                 coordinator.escape { used in if !used { pass(key) } }
             }
         }
-        guard bridge else { return }
+        guard bridge else {
+            coordinator.resizeExperiment(in: web)
+            return
+        }
         if context.coordinator.sentFactor != textFactor {
             context.coordinator.sentFactor = textFactor
             context.coordinator.send(["type": "text", "factor": textFactor])
@@ -588,6 +652,19 @@ struct SiteWebView: UIViewRepresentable {
         var parent: SiteWebView
         weak var web: WKWebView?
         var sentFactor: Double = 0
+
+        // A late change during navigation must also reach the new document even when
+        // its atDocumentEnd script was created with the previous setting.
+        private var experimentReady = false
+        func resizeExperiment(in web: WKWebView, ready: Bool = false) {
+            guard !parent.bridge, !gone else { return }
+            if ready { experimentReady = true }
+            guard experimentReady, sentFactor != parent.textFactor else { return }
+            sentFactor = parent.textFactor
+            let js = "window.__amExperimentType && window.__amExperimentType(\(min(sentFactor, 1.35)))"
+            web.evaluateJavaScript(js, in: nil, in: SiteWebView.world) { _ in }
+        }
+
         var bookToken = 0
         var jumpToken = 0
         var sentTop: CGFloat = -1
@@ -888,8 +965,9 @@ struct SiteWebView: UIViewRepresentable {
                 // over a pop-up that stops the page from scrolling (tester C-23).
                 else if body["tap"] as? Bool == true { parent.onEvent(.bars(up: true)) }
             case "note":
-                let items = (body["items"] as? [String] ?? []).joined(separator: "\n\n")
-                parent.onEvent(.note(text: String(items.prefix(4000))))
+                let note = SourceNote(items: body["items"] as? [String] ?? [],
+                                      links: body["links"] as? [[String: String]] ?? [])
+                parent.onEvent(.note(note))
             case "head":
                 func rect(_ v: Any?) -> CGRect? {
                     guard let a = v as? [Double], a.count == 4 else { return nil }
@@ -1043,10 +1121,13 @@ struct SiteWebView: UIViewRepresentable {
             parent.model.trace("commit")
             parent.onEvent(.arrived)
             guard !parent.bridge else { return }
+            experimentReady = false
+            sentFactor = 0
             func poll(_ n: Int) {
                 webView.evaluateJavaScript("document.readyState !== 'loading' && !!document.body && document.body.innerText.length > 40") { [weak self] r, _ in
                     guard let self else { return }
                     if (r as? Bool) == true {
+                        self.resizeExperiment(in: webView, ready: true)
                         self.parent.model.trace("text there"); self.parent.onEvent(.loaded)
                         // Two of the page's frames later it is drawn: the experiment's cover can go (S7-firstrun-02).
                         webView.callAsyncJavaScript("await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
@@ -1066,6 +1147,7 @@ struct SiteWebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             parent.model.trace("didFinish")
+            resizeExperiment(in: webView, ready: true)
             reloads = 0   // counted per crash in a row, not for the web view's whole life (review R-01)
             if AppModel.tracing {
                 let model = parent.model
