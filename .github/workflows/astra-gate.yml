@@ -1,4 +1,4 @@
-name: Interactive candidate walkthrough
+name: Interactive local page proposal comparison
 on:
   push:
     branches: [astra/ios-lead-1221]
@@ -16,11 +16,6 @@ jobs:
       matrix:
         include:
           - {"tag":"se","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
-          - {"tag":"mini","mini":false,"icon":false,"kind":"ci","type":"iPad mini (A20 Pro)","amdevice":"ipadmini","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
-          - {"tag":"cover","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
-          - {"tag":"inner","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
-          - {"tag":"phone","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
-          - {"tag":"pad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
     defaults:
       run:
         shell: bash
@@ -129,6 +124,34 @@ jobs:
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           (git init -q .gate/site && cd .gate/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git b48584598d79593a4a684ac5905bf4ccfe0bc133 && git checkout -q --detach FETCH_HEAD) > .gate/site.log 2>&1
+          # A separate disposable preview of approved-for-testing site proposals.
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git 43b212064a1f4968b678c612b6bec309fb7f1207 >.gate/preview.log 2>&1
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,subprocess
+          spec=[["Coordination/astra-reports/site-patches/site-stitched-1221-i2/visibility.patch","can-artificial-minds-feel/c09-stitched-movie.html","76e024b34eda91d35cf2.html","dcd0525ce06736623f504b0b7324920e64dec101e77600ddb44ed2ba752b6207","4b68bdae4a12f00d5c74cb3716ea30af2ddffa233ee79fdd26c424218515f6ae"],["Coordination/astra-reports/site-patches/site-pangram-1221-i3/passages.patch","did-ai-write-this/a-likely-story.html","3788663d3b3ddc686677.html","f42082aa41b34cb2e7e149e988d67a4699b3ec78d669b22d9f7c420bc0c4ba4e","ff8bbf720028fadaee20b54d335f1c9d63a7e818f7ec3c491c378928e2f9a271"],["Coordination/astra-reports/site-patches/site-pangram-1221-i3/idle.patch","did-ai-write-this/a-likely-story.html","3788663d3b3ddc686677.html","c86a59a1af676f3e4f997ce2937ae39c8f44de22b2effd247f8e8456bf00ab00","ff8bbf720028fadaee20b54d335f1c9d63a7e818f7ec3c491c378928e2f9a271"],["Coordination/astra-reports/site-patches/site-clip-1221-i4/newspaper.patch","artificial-mind-of-your-own/a-talking-machine-of-your-own.html","6f64d223d040132a6311.html","842583b0080d9b26c9b7094204bddc525ba79227661c909bf2f11e9620544415","7325a3e52961574cf446e4b5aebaaf4e73e5da1bc30003b3e92cb0a4a92f4ca1"],["Coordination/astra-reports/site-patches/site-attention-1221-i5/layer.patch","A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html","f1444717d15a93c69827.html","259267776bbd3e0ca7d9c1ccccf7164951550db15d48da3a4a972caecbcd9692","8f69cba54e4f11b238bbb2d6dc4d38f52687176e3810201c9eff346216378f9c"],["Coordination/astra-reports/site-patches/site-attention-1221-i5/matrices.patch","A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html","f1444717d15a93c69827.html","a3ce699e3acd53abfbffa8965590e11c0e1efc36ba902697d77e78b753637634","8f69cba54e4f11b238bbb2d6dc4d38f52687176e3810201c9eff346216378f9c"],["Coordination/astra-reports/site-patches/site-grammar-1221-i11/QA-062.patch","can-artificial-minds-feel/c05-grammar-trap.html","3832d3da3ee3225507ff.html","23f5bed95834851d455158eece29c1e0088fffe9bba131658829b03677e6c818","4008e3d4891181b91a7218f6a39df430790db567fb6f26a4e678eab142e50d12"]]
+          manifest=Path("Pages/manifest.json")
+          m=json.loads(manifest.read_text())
+          seen=set()
+          for file,rel,name,pdigest,original in spec:
+              patch=subprocess.check_output(["git","show","43b212064a1f4968b678c612b6bec309fb7f1207:"+file])
+              assert hashlib.sha256(patch).hexdigest()==pdigest
+              entry=m["pages"]["https://artificial-minds.org/"+rel]
+              target=Path("Pages")/name
+              assert entry['name']==name and not target.is_symlink()
+              if name not in seen:
+                  assert original==entry['hash']==hashlib.sha256(target.read_bytes()).hexdigest()
+              h='--- a/'+rel+'\n+++ b/'+rel+'\n'
+              assert patch.startswith(h.encode())
+              patch=('--- a/Pages/'+name+'\n+++ b/Pages/'+name+'\n').encode()+patch[len(h):]
+              subprocess.run(["git","apply","--whitespace=nowarn","-"],input=patch,check=True)
+              entry["hash"]=hashlib.sha256(target.read_bytes()).hexdigest()
+              assert entry["hash"]!=original
+              seen.add(name)
+          assert len(seen)==5
+          manifest.write_text(json.dumps(m,ensure_ascii=False))
+          print("GATE local preview only, 7 proposals staged on 5 disposable HTML copies")
+          PY
           # Only this disposable Debug build defaults to the local mirror.
           sed -i '' 's/: URLSessionHTTPClient()/: LocalSiteClient(port: 49173)/' App/Shell/AppModel.swift
           grep -q 'LocalSiteClient(port: 49173)' App/Shell/AppModel.swift
@@ -198,7 +221,7 @@ jobs:
           s=s.replace(a,b).replace('    private var port: UInt16 = 0','    private let walkID = UUID().uuidString\n    private var port: UInt16 = 0')
           s=s.replace('            app.launchArguments = args','            if !version.isEmpty { app.launchEnvironment["AM_SITE_TEST_ID"] = walkID }\n            app.launchArguments = args')
           page=Path('.github/sim-remote/page.html')
-          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote b1f2232 ${{ matrix.tag }}</title>'))
+          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote preview 43b2120 on b1f2232 ${{ matrix.tag }}</title>'))
           p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
@@ -279,7 +302,7 @@ jobs:
           xcrun simctl ui "$SIM" appearance light >.gate/light.log 2>&1
           xcrun simctl status_bar "$SIM" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 >.gate/status.log 2>&1
           mkdir .sim
-          python3 -I .github/sim-remote/server.py --udid "$SIM" --dir .sim --page .github/sim-remote/page.html --device "${{ matrix.amdevice }}" --args="-introDismissed YES" --minutes 32 --ports 18763 >.gate/hand.log 2>&1 &
+          python3 -I .github/sim-remote/server.py --udid "$SIM" --dir .sim --page .github/sim-remote/page.html --device "${{ matrix.amdevice }}" --args="-uiTesting -uiTestingOffline -introDismissed YES" --minutes 32 --ports 18763 >.gate/hand.log 2>&1 &
           remote=$!
           trap 'kill "$remote" "$mirror" "$fixture" 2>/dev/null || true' EXIT
           sleep 1
