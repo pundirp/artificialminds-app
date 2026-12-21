@@ -277,15 +277,21 @@
   function sampleLine() {
     var el = null, section = null;
     if (document.elementsFromPoint) {
-      var hits = document.elementsFromPoint(innerWidth / 2, readingLine), root = article();
-      for (var i = 0; i < hits.length; i++) {
-        if (!section && root.contains(hits[i])) section = hits[i].closest('section');
-        var block = hits[i].closest('article.shelf-card') || hits[i].closest(BLOCKS);
-        if (!block || !root.contains(block) || block.closest('.shelf-sticky')) continue;
-        var side = block.closest('.netside > .stick');
-        if (side && getComputedStyle(side).position === 'sticky') continue;
-        el = block;
-        break;
+      var root = article();
+      /* Blank lines are common during a glide. Look just below the gap for
+         the next block before resorting to a walk from the top of the page.
+         Fractions still refer to the original reading line. */
+      for (var offset = 0; !el && offset <= 24; offset += 8) {
+        var hits = document.elementsFromPoint(innerWidth / 2, readingLine + offset);
+        for (var i = 0; i < hits.length; i++) {
+          if (!section && root.contains(hits[i])) section = hits[i].closest('section');
+          var block = hits[i].closest('article.shelf-card') || hits[i].closest(BLOCKS);
+          if (!block || !root.contains(block) || block.closest('.shelf-sticky')) continue;
+          var side = block.closest('.netside > .stick');
+          if (side && getComputedStyle(side).position === 'sticky') continue;
+          el = block;
+          break;
+        }
       }
     }
     /* In a paragraph gap prefer the nearby section over walking a whole essay. */
