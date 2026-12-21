@@ -30,13 +30,30 @@
       "branch": "astra/gate",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "closed",
       "scope": [
         "shared/simulator-remote",
         "shared/astra-gate"
       ],
       "why": "Keep the interactive simulator exclusive while another session tests bdb1572.",
-      "note": "External activity recorded by coordinator, not an instruction to the tester. Verify run 50827665457 and subsequent sessions before releasing."
+      "note": "Both interactive jobs for 50827665457 completed. Session finished. This does not certify app quality.",
+      "updated": "2026-12-21T15:17:39.188Z"
+    },
+    {
+      "id": "ios-blind-1221-b",
+      "owner": "Astra / Blind iOS QA B",
+      "branch": "astra/ios-blind-1221-b",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "shared/simulator-remote",
+        "shared/astra-gate",
+        "app/Coordination/astra-reports/tasks/ios-blind-1221-b.md"
+      ],
+      "why": "Independent exploratory review of the unchanged baseline before comparison with any other results.",
+      "note": "QA only. No product edits. Start from a clean session and seal observations first. Release simulator after use.",
+      "updated": "2026-12-21T15:17:39.188Z"
     }
   ]
 }
