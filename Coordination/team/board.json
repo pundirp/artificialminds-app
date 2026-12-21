@@ -1677,6 +1677,26 @@
       "head": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
       "published": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
       "reports_commit": "329d9724a1aaa33ef7cef68feb6f6ba86469bbf2"
+    },
+    {
+      "id": "site-marker-1221-i12",
+      "branch": "astra/site-marker-1221-i12",
+      "owner": "Astra / Interactions i12",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-marker-1221-i12",
+        "site/can-artificial-minds-feel/c08-where-light-begins.html",
+        "app/Coordination/astra-reports/tasks/site-marker-1221-i12.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+      },
+      "why": "QA-063 Optional marker touch target alternative. Proposal only in app reports for Claude review. No site edits.",
+      "updated": "2026-12-21T18:26:43.417Z",
+      "note": "QA-063 claim optional marker touch proposal for Claude review."
     }
   ]
 }
