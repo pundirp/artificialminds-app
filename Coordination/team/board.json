@@ -553,21 +553,23 @@
       "branch": "astra/ios-resume-1221-r4",
       "base": "astra/ios-resume-1221-r3",
       "start": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/AMCore/Sources/AMCore/Links/KeptScreen.swift",
         "app/AMCore/Tests/AMCoreTests/KeptScreenTests.swift",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r4.md"
       ],
       "why": "QA-034. Restore only pictures the viewer displays, avoiding unrelated fallback after a retirement. Fork verified R3, 78 commits over main and zero missing.",
-      "note": "AMCore helper and XCTest only. D2 retains AppModel. No simulator or runner.",
+      "note": "QA-034 only. Ignore retired pictures before reopening. Four isolated XCTest cases, R3 one failing case with four failed assertions, R4 all four passed. Navigation independent replay requested. UI and full regression open. QA-035 separate.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "astra/ios-resume-1221-r3": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279",
         "astra/ios-offline-1221-d2": "36e572e9f71486efc6d5ab43251aa4a074bec32f"
       },
-      "updated": "2026-12-21T16:10:29.607Z"
+      "updated": "2026-12-21T16:12:37.269Z",
+      "published": "a900102aaca90b3e527b0f496413608cf5d0cba2",
+      "reports_commit": "017b38947c7f376539eb486bc627fa2ed2e8abdd"
     }
   ]
 }
