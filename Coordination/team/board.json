@@ -68,18 +68,18 @@
       "branch": "astra/ios-place-1221-r1",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
         "app/Coordination/astra-reports/tasks/ios-place-1221-r1.md"
       ],
-      "why": "Repair QA-021 rapid rotation after scrolling, extending QA-001 through QA-003, QA-011 and QA-013 on the frozen 43-commit reader base.",
-      "note": "Independent timing tests on 75242fb found a residual window before the 120 ms cache or 150 ms save. Same scope, adding regression checks and a fast-scroll fix. Lead holds simulator.",
+      "why": "QA-001 through QA-003, QA-011, QA-013 and QA-021. Keep reading position and active chapter through rotation, text changes, relaunch and rapid navigation. Frozen base includes all 43 commits over main.",
+      "note": "Reader.js and local test only. JavaScriptCore synthetic layout checks on final test file 12 passed, 21 failed on bdb1572, 21 passed, 12 failed on 75242fb and 33 passed on bfc5d56. No simulator used. Independent verification needed. Lead holds the simulator. See task report on astra/reports.",
       "repository": "pundirp/artificialminds-app",
-      "updated": "2026-12-21T15:35:00.819Z",
-      "published": "75242fb64395f2dcd7f2ea3ef9e417466acc1daa",
-      "reports_commit": "94abb7b95fc48e725b1afd80567816e05af7a0c3",
+      "updated": "2026-12-21T15:38:53.325Z",
+      "published": "bfc5d564f1e0d65374550eb5b0b524c9efba88c6",
+      "reports_commit": "90d13f30886b6c7c5a06dfc2bd33b5938c6a8357",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       }
