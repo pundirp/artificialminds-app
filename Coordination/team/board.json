@@ -2503,7 +2503,7 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d"
       },
-      "state": "active",
+      "state": "review",
       "why": "Restore site refresh proofs with a valid WebP replacement and drawing.",
       "scope": [
         "app/AMCore/Tests/AMCoreTests/SiteRefreshProofTests.swift",
@@ -2515,8 +2515,11 @@
         "app/AMCore/Tests/AMCoreTests/FollowTheSiteTests.swift",
         "app/Coordination/astra-reports/tasks/ios-fixtures-1221-d20.md"
       ],
-      "note": "C15 job 157032354035. C23 retains text image fixtures, 168 ahead 0 behind main. No app edits, UI, runner or workflow. Additional text and arbitrary-byte image bodies in CSS, storage and seed tests. Shared valid fixtures. FollowTheSite tests use the same text picture with gallery hash changes.",
-      "updated": "2026-12-21T21:27:40.899Z"
+      "note": "C15 refresh tests d5efccb282e2c60b1de5ad6ae094b45f0084be2b on C23. Seven Swift parses and isolated Fetcher checks. Independent native retest pending. Approved for isolated test assembly. Report 3bf31cb473ff448d71f42024a9ba8dbd1f1aee29.",
+      "updated": "2026-12-21T21:29:13.483Z",
+      "head": "d5efccb282e2c60b1de5ad6ae094b45f0084be2b",
+      "published": "d5efccb282e2c60b1de5ad6ae094b45f0084be2b",
+      "reports_commit": "3bf31cb473ff448d71f42024a9ba8dbd1f1aee29"
     },
     {
       "id": "ios-isolate-1221-c25",
