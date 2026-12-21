@@ -985,7 +985,6 @@
       "start": "217491805848d49985c7ee95b86d460be9b12683",
       "state": "review",
       "scope": [
-        "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
         "app/Contract/bridge-v1.md",
         "app/App/Reader/SiteWebView.swift",
@@ -993,7 +992,7 @@
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r8.md"
       ],
       "why": "QA-045. Restore the selected chapter and reader progress without saving a synthetic place. C6 103 ahead, zero behind main. R6 and R7 verified ancestors.",
-      "note": "QA-045 saved-place chapter selection. 118 JavaScriptCore passes, Swift parse and isolated native event replay passed. No runner, UI or full suite. Lead coordinates independent verification.",
+      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -1003,7 +1002,7 @@
         "astra/ios-resume-1221-r7": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T17:07:56.033Z",
+      "updated": "2026-12-21T17:12:36.499Z",
       "published": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
       "reports_commit": "b8048cb28e1053443e50cebaa9ab1786ddb38f7c"
     },
