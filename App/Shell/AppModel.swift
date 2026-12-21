@@ -547,6 +547,18 @@ final class AppModel {
     private static func appSearch(from index: SearchIndex) -> SearchEngine {
         var searchable = index
         searchable.pages.removeAll { SiteURL.relativePath($0.url) == "404.html" }
+        for i in searchable.pages.indices {
+            let page = searchable.pages[i]
+            if page.kind == "pictures", page.id == "collection" {
+                // The web collection's introductory and download controls have no native
+                // destination. Keep the artwork headings and all lines under them.
+                searchable.pages[i].sentences.removeAll { $0.heading < 0 }
+            } else if page.kind == "experiment", page.id == "c03-two-reports" {
+                // The initial score is a placeholder replaced on reveal. The index joins
+                // the number and the next inline span, creating a word no reader sees.
+                searchable.pages[i].sentences.removeAll { $0.text.hasPrefix("Your score: 0 of ") }
+            }
+        }
         return SearchEngine(index: searchable)
     }
 

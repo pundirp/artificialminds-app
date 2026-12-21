@@ -329,7 +329,9 @@ struct SearchView: View {
         // The words keep their punctuation (a comma is part of the match: sweep D3), every sign encoded; the id, or
         // else the line's chapter, tells the reader which block to look in, and where to land if the words are not
         // found there (sweep D3: one-word lines landed on the word's first use).
-        if !line.isHeading && !f.contains(":~:text=") {
+        // Picture captions already point to the viewer by ID. A text directive would obscure that ID.
+        let pictureID = page.kind == "pictures" && !f.isEmpty
+        if !pictureID && !line.isHeading && !f.contains(":~:text=") {
             if f.isEmpty, let ch = line.chapterFragment, !ch.contains(":~:") { f = ch }
             let words = line.text.split(whereSeparator: { $0.isWhitespace }).prefix(8).map(String.init)
             let enc = words.compactMap { $0.addingPercentEncoding(withAllowedCharacters: .alphanumerics) }.joined(separator: "%20")
