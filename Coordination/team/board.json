@@ -1065,15 +1065,18 @@
         "astra/ios-combined-1221-c7": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
         "astra/ios-latest-1221-d5": "119a6c763b61a7404a7b0b4f3bacc772992f9e9d"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-044. Keep return target for a late layout delivered after Back. C7 designated by lead has 107 commits ahead of main and none missing.",
       "scope": [
         "app/App/Latest/LatestView.swift",
         "app/UITests/LatestReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-latest-1221-d6.md"
       ],
-      "note": "D5 writer transfers LatestView and LatestReturnTests after verifying both identical on C7. MainActor replay missed 45/45 delayed changes. No runner or UI.",
-      "updated": "2026-12-21T17:17:16.957Z"
+      "note": "QA-044 e9a403aeede930529fc468edf1308a0a4abb1564, C7 parent. Both files matched, parsed, timing checks 100/100, route checks 256/256, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report 84e916a121e579e6706e18165e1e50469aa26ea5.",
+      "updated": "2026-12-21T17:20:10.819Z",
+      "published": "e9a403aeede930529fc468edf1308a0a4abb1564",
+      "head": "e9a403aeede930529fc468edf1308a0a4abb1564",
+      "reports_commit": "84e916a121e579e6706e18165e1e50469aa26ea5"
     },
     {
       "id": "ios-search-1221-k8",
