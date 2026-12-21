@@ -1856,7 +1856,6 @@
       "start": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
       "state": "review",
       "scope": [
-        "app/App/Reader/ReaderView.swift",
         "app/UITests/ReaderInsetTests.swift",
         "app/Coordination/astra-reports/tasks/ios-insets-1221-r11.md"
       ],
@@ -1868,8 +1867,8 @@
         "astra/ios-combined-1221-c15": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
         "astra/ios-contents-1221-r9": "8d7c4f53ad427ae8f3b763c11a40c21f252ace08"
       },
-      "note": "QA-065. Frozen and released for isolated assembly. Swift parse and UI test typecheck passed. Synthetic timing 90/90 vs C15 30/90 and existing reader tests 143/143. Independent device checks, build and regression open, especially if clipping occurs with both stack and page top at 130.",
-      "updated": "2026-12-21T19:14:57.131Z",
+      "note": "QA-065. Frozen and released for isolated assembly. Swift parse and UI test typecheck passed. Synthetic timing 90/90 vs C15 30/90 and existing reader tests 143/143. Independent device checks, build and regression open, especially if clipping occurs with both stack and page top at 130. ReaderView.swift only transferred with explicit consent to ios-note-1221-i14.",
+      "updated": "2026-12-21T19:42:45.664Z",
       "published": "5d64ee00f952b6bcaf1988a5cb00f7005c247d50",
       "reports_commit": "e1f48008d9ff5e9fc783cbcfb9b149d196c3eaeb"
     },
@@ -2023,6 +2022,27 @@
       "why": "Continue isolated testing on C17, 154 ahead of main and zero behind. Preserve D15 and include D16 only.",
       "updated": "2026-12-21T19:42:02.593Z",
       "note": "Lead approved isolated QA-067 test assembly on C17. No workflow, simulator, release or protected branch edits."
+    },
+    {
+      "id": "ios-note-1221-i14",
+      "branch": "astra/ios-note-1221-i14",
+      "owner": "Astra / Interactions i14",
+      "base": "astra/ios-insets-1221-r11",
+      "start": "5d64ee00f952b6bcaf1988a5cb00f7005c247d50",
+      "state": "active",
+      "scope": [
+        "app/App/Reader/ReaderView.swift",
+        "app/UITests/SourceNoteDismissalTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-note-1221-i14.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "c15": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      },
+      "why": "QA-068 compact height note dismissal. R11 handoff atop C15, 151 commits ahead of main and zero behind.",
+      "note": "QA-068 claim compact note dismissal with R11 handoff.",
+      "updated": "2026-12-21T19:42:45.664Z"
     }
   ]
 }
