@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T18:35:15.883Z",
-      "note": "Folded comparison captured. Isolated baseline cache replay queued with local fixture, no external service.",
-      "published": "48bbfa1f286a15af735ffa89fb627e7778c91479"
+      "updated": "2026-12-21T18:54:42.427Z",
+      "note": "SE baseline confirmed QA055 in unseeded store. Read-only Debug comparisons C13 and C15 queued, no new screenshot publication.",
+      "published": "d04d56aeb68109e305eab0d4c6a8d12bb639f1ed"
     },
     {
       "id": "ios-keys-1221-k1",
