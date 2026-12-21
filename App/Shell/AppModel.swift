@@ -571,10 +571,8 @@ final class AppModel {
                 // The web collection's introductory and download controls have no native
                 // destination. Keep the artwork headings and all lines under them.
                 searchable.pages[i].sentences.removeAll { $0.heading < 0 }
-            } else if page.kind == "experiment", page.id == "c03-two-reports" {
-                // The initial score is a placeholder replaced on reveal. The index joins
-                // the number and the next inline span, creating a word no reader sees.
-                searchable.pages[i].sentences.removeAll { $0.text.hasPrefix("Your score: 0 of ") }
+            } else if page.kind == "experiment" {
+                searchable.pages[i].omitQuizReveal()
             }
         }
         search = SearchEngine(index: searchable)
