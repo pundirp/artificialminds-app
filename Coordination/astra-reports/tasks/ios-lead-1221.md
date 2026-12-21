@@ -56,7 +56,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | SE local preview improved. Rotation QA-001 still open |
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C6 passed protein → folding |
 | QA-044 | M | Latest loses origin after resize | Devices | 119a6c7, e9a403a | SE and mini C15 retained Same Camera after resizing |
-| QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Pro and SE C6 Law and Canon. R8 on-device retest pending |
+| QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | C15 folded passed Law and Fold a shirt. Broader checks pending |
 | QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | C10 phone Contents passed. Split sidebar still pending |
 | QA-047 | M | Gallery indexes unavailable text | Navigation | 9a0caf2 | Mini C2 reproduced |
 | QA-048 | M | Quiz indexes hidden answers | Interactions | 2bb4940 | Mini C2 reproduced. C15 cover passed hidden citation |
@@ -72,7 +72,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-058 | H | Remove can fail on full disk | Devices | dfb6527 | Baseline failed on full disk. D10 isolated replay passed |
 | QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
 | QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE C19 preview passed at maximum |
-| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | C19 SE opening passed. Rotating open sheet failed both ways |
+| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5, 00ac28c | C19 SE opening passed. Rotating open sheet failed both ways |
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE preview passed normal then mixed order. Folded pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
@@ -89,6 +89,13 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-075 | M | Experiments loses fifth row after resizing | Devices | a6d9aa0 | Pro 13 C2, unchanged size passed |
 | QA-076 | L | Nonfiction dates cross card borders | Interactions | ef70b62 proposal | C20 mini portrait maximum |
 | QA-077 | M | Cold launch leaves book detail | Navigation | 515c9e1 | C20 mini twice, warm control held |
+
+## Automated failures and follow-up schedule
+
+- [C15 checkpad](https://github.com/pundirp/artificialminds-app/actions/runs/50875245866/job/157032354035) failed before simulator creation. Privacy and bundle commands completed before Swift. SiteRefreshProofTests.testAPictureReplacedUnderTheSameNameNeedsTheIndexToListIt lines 183 and 185 received 16,300 bytes instead of 32 and two requests instead of one. Devices investigating fixture validity versus product regression. The log shows only the tail, so the total number of failures is unknown.
+- [C19 inner](https://github.com/pundirp/artificialminds-app/actions/runs/50885466025/job/157067809961) failed at the setup width comparison. No QA-065 verdict. [C24 retry](https://github.com/pundirp/artificialminds-app/actions/runs/50902698971) requires unfolded width ≥800 points and width greater than height before exercising the original chapter assertions.
+- [C24 independent checks](https://github.com/pundirp/artificialminds-app/actions/runs/50902483963) split the core and tablet jobs. [C24 interactive](https://github.com/pundirp/artificialminds-app/actions/runs/50902309704) checks QA-003 and QA-077. Include slow and immediate Back, immediate backgrounding after a scroll, reopening, explicit links and changed size. Simulated scroll without pointer input was overridden in eight of nine early restores. No VoiceOver device verdict.
+- [C23 mini preview](https://github.com/pundirp/artificialminds-app/actions/runs/50901631451) will test QA-076 together with QA-071. Devices independently checked unchanged 560 values and 50 card blocks. Local disposable preview only.
 
 ## SE C21 offline local proposals · 157101561714
 
