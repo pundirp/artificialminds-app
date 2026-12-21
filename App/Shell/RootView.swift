@@ -6,6 +6,9 @@ import AMCore
 /// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8).
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    // Only a Back that reopens Settings may use the link from the dismissed sheet.
+    @State private var settingsLink: SettingsView.Page?
+    @State private var settingsReturn: SettingsView.Page?
 
     var body: some View {
         @Bindable var model = model
@@ -60,7 +63,13 @@ struct RootView: View {
         // step 6, F1).
         .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty && !model.coversOverSearch },
                                               set: { if !$0 { model.readerPath = [] } }),
-                         onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
+                         onDismiss: {
+                             model.dismissed(.reader)
+                             settingsReturn = settingsLink
+                             settingsLink = nil
+                             ReaderDismissal.run()
+                             if !model.showSettings { settingsReturn = nil }
+                         }) {
             ReaderStack().environment(model)
         }
         .fullScreenCover(item: Binding(get: { model.coversOverSearch ? nil : model.presentedExperiment },
@@ -78,8 +87,11 @@ struct RootView: View {
                 // iPad: a full page, as the mock's search, not a small form sheet over the keyboard (sitting 8).
                 .presentationSizing(.page)
         }
-        .sheet(isPresented: $model.showSettings, onDismiss: { model.dismissed(.settings) }) {
-            SettingsView().environment(model)
+        .sheet(isPresented: $model.showSettings, onDismiss: {
+            settingsReturn = nil
+            model.dismissed(.settings)
+        }) { [settingsReturn] in
+            SettingsView(returningTo: settingsReturn) { settingsLink = $0 }.environment(model)
         }
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
         .onAppear {

@@ -5,6 +5,17 @@ import AMCore
 /// sizes shown before anything starts (Guideline 4.2.3) and what the app keeps by itself, then About, Send a message
 /// (the app's own form) and the privacy policy (in the reader).
 struct SettingsView: View {
+    enum Page: Hashable { case about, privacy }
+    @State private var position: ScrollPosition
+    private let leaving: (Page) -> Void
+
+    init(returningTo page: Page? = nil, leaving: @escaping (Page) -> Void = { _ in }) {
+        self.leaving = leaving
+        // The selected row survives reflow and rotation. A new sheet has no scroll target.
+        _position = State(initialValue: page.map { ScrollPosition(id: $0, anchor: .center) }
+                          ?? ScrollPosition(idType: Page.self))
+    }
+
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -21,6 +32,7 @@ struct SettingsView: View {
                     let effective = min(model.textStep, limit)
                     let selected = choices.min { abs($0 - effective) < abs($1 - effective) }
                     SmallCapsLabel(text: "Reading").padding(.top, 18)
+                        .accessibilityIdentifier("settings-reading")
                     Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)
                     Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(effective)))
                         .padding(.vertical, 12)
@@ -68,10 +80,11 @@ struct SettingsView: View {
 
                     SmallCapsLabel(text: Words.appName).padding(.top, 22)
                     NavRow(title: "About Artificial Minds") {   // the mock's words
-                        if model.readerPath.isEmpty { model.readerReturn = .settings }
+                        if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.about) }
                         model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
                     .padding(.top, 8)
+                    .id(Page.about)
                     switch Provisional.messageRoute {
                     case .safari:
                         // Owner's decision (NOTES, sitting 7): the About page's form, in Safari, on every real device,
@@ -89,9 +102,10 @@ struct SettingsView: View {
                             .buttonStyle(.plain)
                     }
                     NavRow(title: Words.privacyPolicy) {
-                        if model.readerPath.isEmpty { model.readerReturn = .settings }
+                        if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.privacy) }
                         model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
                     }
+                    .id(Page.privacy)
                     if AppModel.tracing {
                         // UI tests only: the trace's Send a message lines (the reader's trace label shows only in the reader).
                         Text(model.readerTrace.filter { $0.contains("send a message") }.suffix(3).joined(separator: "\n"))
@@ -99,9 +113,11 @@ struct SettingsView: View {
                             .accessibilityIdentifier("settings-trace")
                     }
                 }
+                .scrollTargetLayout()
                 .padding(.horizontal, CGFloat(Layout.side))
                 .padding(.bottom, 32)
             }
+            .scrollPosition($position)
             .background(Theme.paper)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
