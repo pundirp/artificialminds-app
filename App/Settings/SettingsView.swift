@@ -239,10 +239,11 @@ struct KeepRow: View {
     var title: String
     var changed: () -> Void = {}
     @State private var kept: Bool?
-    @State private var galleryComplete: Bool?
+    @State private var galleryCount: (available: Int, total: Int)?
     @State private var changing = false
     private var complete: Bool? {
-        self.set == .galleryPictures ? galleryComplete : !model.incompleteSets.contains(set)
+        if self.set == .galleryPictures { return galleryCount.map { $0.available == $0.total } }
+        return !model.incompleteSets.contains(set)
     }
     /// The essays and experiments row in 1.0: the app carries them all, so there is nothing to keep or remove.
     private var carried: Bool { self.set == .essaysAndExperiments && model.carriedBytes > 0 }
@@ -275,6 +276,19 @@ struct KeepRow: View {
                     Text(kept == true && complete == true ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                 }
+                if retry, set == .galleryPictures, let count = galleryCount {
+                    // Keep the viewer's count visible after an incomplete pass, even offline.
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Image(systemName: "exclamationmark.circle").foregroundStyle(Theme.red)
+                            .accessibilityHidden(true)
+                        Text("\(count.available) of \(count.total)")
+                            .font(Theme.sans(15)).foregroundStyle(Theme.ink)
+                            .accessibilityIdentifier("keep-gallery-available")
+                    }
+                    ProgressView(value: Double(count.available), total: Double(count.total))
+                        .tint(Theme.red)
+                        .accessibilityHidden(true)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
             if !stacked { Spacer() }
@@ -286,7 +300,7 @@ struct KeepRow: View {
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
                 actions {
                     if !kept || retry {
-                        Button { change(true) } label: { pill(Words.keep) }
+                        Button { change(true) } label: { pill(Words.keep, retry: retry) }
                             .buttonStyle(.plain)
                             .foregroundStyle(Theme.ink)
                             .disabled(!canKeep)
@@ -309,21 +323,24 @@ struct KeepRow: View {
             kept = ledger.keep.contains(set)
             guard kept == true, set == .galleryPictures, let index = model.index, let store = model.store else { return }
             let available = await Task.detached(priority: .utility) {
-                KeepPass.galleryComplete(index: index, ledger: ledger, stored: store.has,
-                                         carries: { fetcher.carries($0, hash: nil) })
+                KeepPass.galleryAvailability(index: index, ledger: ledger, stored: store.has,
+                                             carries: { fetcher.carries($0, hash: nil) })
             }.value
             guard !Task.isCancelled, revision == model.keepRevision, !changing else { return }
-            galleryComplete = available
+            galleryCount = available
         }
     }
 
-    private func pill(_ word: String) -> some View {
-        Text(word)
-            .font(Theme.sans(15, weight: .semibold))
-            .padding(.horizontal, 14)
-            .frame(minWidth: 64, minHeight: 44)
-            .background(Capsule().fill(Theme.tint))
-            .contentShape(Capsule())
+    private func pill(_ word: String, retry: Bool = false) -> some View {
+        HStack(spacing: 5) {
+            if retry { Image(systemName: "arrow.clockwise").accessibilityHidden(true) }
+            Text(word)
+        }
+        .font(Theme.sans(15, weight: .semibold))
+        .padding(.horizontal, 14)
+        .frame(minWidth: 64, minHeight: 44)
+        .background(Capsule().fill(Theme.tint))
+        .contentShape(Capsule())
     }
 
     private func change(_ on: Bool) {
@@ -333,7 +350,7 @@ struct KeepRow: View {
         Task {
             await model.fetcher?.updateLedger { l in if on { l.keep.insert(set) } else { l.keep.remove(set) } }
             kept = on
-            galleryComplete = nil
+            galleryCount = nil
             changing = false
             changed()
             model.planKeeping()
