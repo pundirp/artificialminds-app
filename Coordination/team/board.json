@@ -763,11 +763,10 @@
       "state": "review",
       "why": "QA-039. Discard late HTTP success after removal cancels the originating fetch. Lead designated C3 keeps D2 with all 87 commits ahead of main and none missing.",
       "scope": [
-        "app/AMCore/Tests/AMCoreTests/FetcherCancellationTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d4.md"
       ],
-      "note": "QA-039 f5daf42c67628ac3bb78865859b7f97117d1b574 on C3. Both files verified, 4/4 isolated XCTest cases passed vs 3 failed on C3. Disk probe 10/10 correct cancellation and 10/10 controls. No UI or runner. Independent verification pending. Approved for isolated assembly. Report b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58. Transferred app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d8 on verified C10 for QA-055.",
-      "updated": "2026-12-21T18:08:48.741Z",
+      "note": "QA-039 f5daf42c67628ac3bb78865859b7f97117d1b574 on C3. Both files verified, 4/4 isolated XCTest cases passed vs 3 failed on C3. Disk probe 10/10 correct cancellation and 10/10 controls. No UI or runner. Independent verification pending. Approved for isolated assembly. Report b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58. Transferred app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d8 on verified C10 for QA-055. Transferred code and test scope to ios-cache-1221-d11 on D8 for QA-055. D8 failed independent review, use follow-up after retest.",
+      "updated": "2026-12-21T18:20:26.987Z",
       "published": "f5daf42c67628ac3bb78865859b7f97117d1b574",
       "head": "f5daf42c67628ac3bb78865859b7f97117d1b574",
       "reports_commit": "b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58"
@@ -1357,12 +1356,10 @@
       "state": "review",
       "why": "QA-055. Reject HTML substituted for images and recover legacy cache entries. Lead designated verified C10 126 ahead and zero behind main.",
       "scope": [
-        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
-        "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d8.md"
       ],
-      "note": "QA-055 920edc600e382ae15f4347afa25876fb087a138d, C10 parent. Both files matched, parsed, isolated XCTest 7/7. Includes read-only reproductions of separate QA-057/058/059. Independent device and build checks pending. Approved for isolated assembly. Report 13e38b9bf311e18e5b7cd6819ff4768a5fd3e2cc.",
-      "updated": "2026-12-21T18:13:05.386Z",
+      "note": "QA-055 920edc600e382ae15f4347afa25876fb087a138d, C10 parent. Both files matched, parsed, isolated XCTest 7/7. Includes read-only reproductions of separate QA-057/058/059. Independent device and build checks pending. Approved for isolated assembly. Report 13e38b9bf311e18e5b7cd6819ff4768a5fd3e2cc. Transferred code and test scope to ios-cache-1221-d11 on D8 for QA-055. D8 failed independent review, use follow-up after retest.",
+      "updated": "2026-12-21T18:20:26.987Z",
       "published": "920edc600e382ae15f4347afa25876fb087a138d",
       "head": "920edc600e382ae15f4347afa25876fb087a138d",
       "reports_commit": "13e38b9bf311e18e5b7cd6819ff4768a5fd3e2cc"
@@ -1434,15 +1431,18 @@
         "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
         "astra/ios-offline-1221-d2": "36e572e9f71486efc6d5ab43251aa4a074bec32f"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-059. Retired originals should not be exempted from cleanup for lack of thumbnails. Verified C10 126 ahead and zero behind main.",
       "scope": [
         "app/AMCore/Sources/AMCore/Store/KeepPass.swift",
         "app/AMCore/Tests/AMCoreTests/RetiredOriginalTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d9.md"
       ],
-      "note": "D2 writer transfers KeepPass.swift only, identical on C10. Preserve visible and shared images. No runner or UI.",
-      "updated": "2026-12-21T18:13:43.150Z"
+      "note": "QA-059 1/1 isolated retirement test with shared control at cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d. Parsed, remote matched. Independent checks and build pending. Approved for isolated assembly. Report c92dd765fb6b180465acef3fa7efb1306a0b8173.",
+      "updated": "2026-12-21T18:20:26.987Z",
+      "published": "cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d",
+      "head": "cfd18b4c54ceb6b33ee5e1478d4c238c4bb0866d",
+      "reports_commit": "c92dd765fb6b180465acef3fa7efb1306a0b8173"
     },
     {
       "id": "ios-search-1221-k11",
@@ -1508,14 +1508,17 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-search-1221-k10": "3f2d909c1c104b0216b861e62bc232c8a10b6593"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-058. Let Remove finish when an unrelated download runs out of space.",
       "scope": [
         "app/App/Shell/AppModel.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d10.md"
       ],
-      "note": "K10 handed over AppModel.swift on board ed1dcbba. K10 128 ahead and zero behind main. No UI, runner or workflow.",
-      "updated": "2026-12-21T18:17:08.522Z"
+      "note": "QA-058 3/3 isolated disk full probes at dfb6527b0cd354adc90db5e47f83065c4aa1d291. Parsed, remote matched. Independent checks and build pending. Approved for isolated assembly. Report 7d57b8ca2984fe8fd6d8ae43edcd9bd3f1bb1af4.",
+      "updated": "2026-12-21T18:20:26.987Z",
+      "published": "dfb6527b0cd354adc90db5e47f83065c4aa1d291",
+      "head": "dfb6527b0cd354adc90db5e47f83065c4aa1d291",
+      "reports_commit": "7d57b8ca2984fe8fd6d8ae43edcd9bd3f1bb1af4"
     },
     {
       "id": "ios-combined-1221-c11",
@@ -1561,6 +1564,31 @@
       },
       "note": "Lead assigned QA-061. R8 ReaderView.swift transferred after ancestor and file checks. No runner or simulator.",
       "updated": "2026-12-21T18:19:52.859Z"
+    },
+    {
+      "id": "ios-cache-1221-d11",
+      "owner": "Astra / Cache D11",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d11",
+      "base": "astra/ios-cache-1221-d8",
+      "start": "920edc600e382ae15f4347afa25876fb087a138d",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
+        "astra/ios-cache-1221-d4": "f5daf42c67628ac3bb78865859b7f97117d1b574",
+        "astra/ios-cache-1221-d8": "920edc600e382ae15f4347afa25876fb087a138d"
+      },
+      "state": "active",
+      "why": "QA-055. Replace incomplete D8 HTML check with image validation and invalidate missing image aliases.",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
+        "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
+        "app/AMCore/Tests/AMCoreTests/FetcherCancellationTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d11.md"
+      ],
+      "note": "D8 failed independent review. D4 cancellation fixture will use generic file names for arbitrary payloads. No UI, runner or workflow.",
+      "updated": "2026-12-21T18:20:26.987Z"
     }
   ]
 }
