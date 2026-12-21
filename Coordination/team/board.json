@@ -1550,7 +1550,6 @@
       "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
       "state": "review",
       "scope": [
-        "app/UITests/ContentsSelectionVisibilityTests.swift",
         "app/Coordination/astra-reports/tasks/ios-contents-1221-r9.md"
       ],
       "why": "QA-061. Keep the selected chapter visible on opening Contents at large text sizes. C10 includes R8, 126 ahead and zero behind main.",
@@ -1561,8 +1560,8 @@
         "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
         "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77"
       },
-      "note": "QA-061. ReaderView parse and UI test typecheck passed. Isolated Contents view checked with substitute State storage after macro sandbox block. Independent UI, full build and regression pending. Frozen and released for C12 assembly. C15 includes R9 unchanged. ReaderView.swift transferred to ios-insets-1221-r11 for QA-065.",
-      "updated": "2026-12-21T19:11:27.171Z",
+      "note": "QA-061. ReaderView parse and UI test typecheck passed. Isolated Contents view checked with substitute State storage after macro sandbox block. Independent UI, full build and regression pending. Frozen and released for C12 assembly. C15 includes R9 unchanged. ReaderView.swift transferred to ios-insets-1221-r11 for QA-065. C21 includes this change unchanged. app/UITests/ContentsSelectionVisibilityTests.swift transferred by agreement to ios-contents-1221-r13.",
+      "updated": "2026-12-21T20:45:09.815Z",
       "published": "8d7c4f53ad427ae8f3b763c11a40c21f252ace08",
       "reports_commit": "9e8dedd87f944f716863dfecad727309bd9379b5"
     },
@@ -2031,7 +2030,6 @@
       "start": "5d64ee00f952b6bcaf1988a5cb00f7005c247d50",
       "state": "review",
       "scope": [
-        "app/App/Reader/ReaderView.swift",
         "app/UITests/SourceNoteDismissalTests.swift",
         "app/Coordination/astra-reports/tasks/ios-note-1221-i14.md"
       ],
@@ -2041,8 +2039,8 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-068 compact height note dismissal. R11 handoff atop C15, 151 commits ahead of main and zero behind.",
-      "note": "QA-068 I14 compact note Close. Swift parse and isolated type-checks passed. Approved for isolated assembly. Independent SE test and full build pending.",
-      "updated": "2026-12-21T19:45:29.242Z",
+      "note": "QA-068 I14 compact note Close. Swift parse and isolated type-checks passed. Approved for isolated assembly. Independent SE test and full build pending. C21 includes this change unchanged. app/App/Reader/ReaderView.swift transferred by agreement to ios-contents-1221-r13.",
+      "updated": "2026-12-21T20:45:09.815Z",
       "published": "b02d0460ce7190b16069007552fca9fca75682cf",
       "reports_commit": "553f4c9f883565122ce19d36c9bd6b88a800dd72"
     },
@@ -2242,6 +2240,30 @@
       "head": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
       "published": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
       "reports_commit": "6954b453f757385fd1498f54c3b1549e93beac85"
+    },
+    {
+      "id": "ios-contents-1221-r13",
+      "owner": "Astra / contents-r13",
+      "branch": "astra/ios-contents-1221-r13",
+      "base": "astra/ios-combined-1221-c21",
+      "start": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+      "state": "active",
+      "scope": [
+        "app/App/Reader/ReaderView.swift",
+        "app/UITests/ContentsSelectionVisibilityTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-contents-1221-r13.md"
+      ],
+      "why": "QA-061. Retain selected Contents row on resize without undoing deliberate browsing. C21 includes R9 and I14, 162 ahead and zero behind main.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c21": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+        "astra/ios-contents-1221-r9": "8d7c4f53ad427ae8f3b763c11a40c21f252ace08",
+        "astra/ios-note-1221-i14": "b02d0460ce7190b16069007552fca9fca75682cf"
+      },
+      "note": "QA-061. Investigating Contents resize after selected appendix opens, keeping manual scroll priority.",
+      "updated": "2026-12-21T20:45:09.815Z"
     }
   ]
 }
