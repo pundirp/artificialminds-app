@@ -27,7 +27,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-013 | M | Search overrides later jump | Reader | 75242fb | Timing probe. Native reproduction pending |
 | QA-014 | M | Error page indexed | Keyboard | 4da3b71 | SE C2 passed |
 | QA-015 | L | Expansion leaks across queries | Keyboard | 66fc4f1 | SE C2 passed |
-| QA-016 | M | Previous artwork restored | Navigation | 2c8423c | Mini reproduced. Retest needed |
+| QA-016 | M | Previous artwork restored | Navigation | 2c8423c | Mini and Pro reproduced. K7 addresses test selector. Retest product |
 | QA-017 | M | Gallery top reset lost | Navigation | 6bfde57 | State replay. Did not reproduce on unfolded Duo |
 | QA-018 | M | Still Point excerpt hidden | Navigation and Keyboard | 11e25d3, 6cd9b93 | SE C2 passed |
 | QA-019 | M | Experiment ignores live text sizing | Interactions | 12c2541 | SE C2 enlarged and retained answer |
@@ -56,7 +56,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | Site proposal. Static review passed, WebKit open |
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C2 failed. K6 state replay passed, UI pending |
 | QA-044 | M | Latest loses origin after resize | Devices | 119a6c7 | 211 replay checks passed. Two lifecycle probes and native control pending |
-| QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Twice on Pro. Independent replay and device check pending |
+| QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Pro twice. Independent replay passed. Device check pending |
 | QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | Pending | Pro landscape. Independent check pending |
 
 ## iPad Pro 13-inch · bdb1572 · 50833246853
@@ -66,6 +66,13 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 - QA-002 · Search folding, open the essay, set maximum and then Large at the top. The opening art disappears. Network 8 retained position through both rotations. [pad 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872685.jpg) · [pad 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872694.jpg) · [pad 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872702.jpg) · [pad 18](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872714.jpg) · [pad 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872728.jpg) · [pad 20](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872734.jpg)
 - Landscape left. Exports crop the right edge. Checked full width live. Followed the Talking Machine link, visited chapters 5, 6 and Where to go next. GraphCast opened Network 6. Walked the network sidebar, used the grid return, then both a thumbnail and title in the chapter III table. Back returned to the GraphCast link. [pad 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872760.jpg) · [pad 26](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872812.jpg) · [pad 37](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872872.jpg) · [pad 38](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872973.jpg) · [pad 39](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872978.jpg) · [pad 41](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872990.jpg) · [pad 42](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797872995.jpg) · [pad 45](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873014.jpg)
 - QA-046 · Landscape left. A Talking Machine → 1 → scroll three screens → The whole page at full size. With the scan open, select Small glossary and then How do you run one yourself? in Contents. Selection moves twice, but the scan covers the destination. Close drops both choices and returns to chapter 1. Expected navigation to the selected section or sidebar disabled while modal. [pad 48](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873042.jpg) · [pad 50](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873055.jpg) · [pad 51](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873057.jpg) · [pad 52](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873059.jpg) · [pad 53](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50833246853-1-pad/walk-1797873064.jpg)
+
+## Independent comparison queue
+
+- [C7 f6d67e2](https://github.com/pundirp/artificialminds-app/commit/f6d67e2090288f9c01b5e27ed8fc130cf9037ab9) contains C6 plus only R8 and K7. No candidate changes.
+- QA-045 · Navigation replayed Reader’s fix in four chapters. C6 restored the correct offset with no chapter event. R8 reported the right chapter and preserved an immediate scroll from IV to II. Independent 107/118 → 118/118. Verify on Pro before and after touching the screen.
+- QA-020 · Devices reviewed Keyboard’s test change. Both valid returns now pass including iPad with a second Close. Twelve negative cases rejected. A new copy of the same essay at the top can pass this selector, so verify that the fifth card remains visible and Back exits in one step.
+- [C2 interactive](https://github.com/pundirp/artificialminds-app/actions/runs/50841373959) · [C5 focused automation](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153) · [C6 offline and recovery](https://github.com/pundirp/artificialminds-app/actions/runs/50852806494). Compare each result only with the specified build.
 
 ## Follow-up probes
 
@@ -134,7 +141,7 @@ Lead QA checked the agents’ integrated changes on the third-generation SE, por
 - QA-041 · Medium accessibility · Interactions. Attention → Inside each layer → scroll to Fig 3. Tap heads, then increase system type to maximum. Caption grows, numbers remain about 7 px, tap does not enlarge. Expect readable labels. Pinch has not been ruled out. Site proposal bfcab92, independent retest pending. [seC2 46](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871624.jpg) · [seC2 47](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871630.jpg) · [seC2 48](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871638.jpg)
 - QA-042 · Medium readability · Interactions. Continue to Fig 4 at maximum. Expect descriptions to use available width. Art column reserves most space, leaving explanations wrapping at 1–3 words a line. Site proposal c81b2b2, independent retest pending. [seC2 51](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871660.jpg) · [seC2 52](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871665.jpg)
 - QA-043 · Medium · Keyboard and Search. Search protein, scroll down a screen, Clear, submit folding. Expect title first. Starts at Check eyes for disease. Short downward drag reveals title and five earlier chapters. Reproducible without expanding matches, also in reverse. K6 5c1efda, independent retest pending. [seC2 55](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871718.jpg) · [seC2 59](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871739.jpg) · [seC2 61](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871754.jpg) · [seC2 66](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871777.jpg) · [seC2 67](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871780.jpg)
-- QA-044 · Medium position probe · Devices. Offline Latest at maximum, scroll once, open Same Camera, lower system type to Large, Back. Expected Same Camera still visible. Latest now shows Attention, Who Learns Faster and A Likely Story. Repeat with no text change for control. No repair or independent verification yet. [seC2 80](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871885.jpg) · [seC2 81](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871900.jpg) · [seC2 82](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871907.jpg) · [seC2 83](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871910.jpg)
+- QA-044 · Medium position probe · Devices. Offline Latest at maximum, scroll once, open Same Camera, lower system type to Large, Back. Expected Same Camera still visible. Latest now shows Attention, Who Learns Faster and A Likely Story. Repeat with no text change for control. D5 replay described above. Interactive check open. [seC2 80](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871885.jpg) · [seC2 81](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871900.jpg) · [seC2 82](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871907.jpg) · [seC2 83](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50841373959-1-se/walk-1797871910.jpg)
 - C5 d0a136d incorporates D4 and K5. QA-040 passed 281 isolated checks on K5. 63 sampled active essay links retained their destinations. Verify on device with the stale catalog. [C5 focused run](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153).
 
 ## SE recovery · 50840382378 · bdb1572 · portrait unless indicated
@@ -278,7 +285,7 @@ Landscape phone exports 45–48 and 57–59 show a partial window. The right pan
 
 ## Activity
 
-- [Six-layout interactive baseline](https://github.com/pundirp/artificialminds-app/actions/runs/50833246853) runs the frozen product via e2f7695, an isolated test workflow. SE, mini and folded Duo evidence linked above.
+- [Six-layout interactive baseline](https://github.com/pundirp/artificialminds-app/actions/runs/50833246853) runs the frozen product via e2f7695, an isolated test workflow. Five layouts completed on this run. [Unfolded retry](https://github.com/pundirp/artificialminds-app/actions/runs/50839980975) completed separately after the test harness link failure.
 - QA-004 test change [5f2a882](https://github.com/pundirp/artificialminds-app/commit/5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4) adds stricter Duo delivery checks. Product behavior unverified.
 
 ## Journey coverage on bdb1572
@@ -288,17 +295,17 @@ P means partially exercised by hand. A dash means no recorded walkthrough. Neith
 | Journey | SE | 17 Pro Max | Folded | Open | mini | Pro 13 |
 |---|---|---|---|---|---|---|
 | Initial launch and introduction | P | - | P | - | - | - |
-| Home and expanded cards | P | P | P | P | P | - |
+| Home and expanded cards | P | P | P | P | P | P |
 | Latest and offline banner | - | - | P | P | - | - |
 | Search | P | P | - | - | - | P |
 | Reading menu and map | P | P | - | P | - | - |
 | Settings and About | P | P | - | P | - | - |
 | Keep for offline and interrupted download | P | - | - | P | - | - |
-| Can Artificial Minds Feel? | P | - | - | P | P | - |
+| Can Artificial Minds Feel? | P | - | - | P | P | P |
 | Artificial Minds and the Law | - | - | P | - | - | - |
 | Who Learns Faster | - | P | - | - | - | - |
 | A Likely Story | P | - | P | - | - | - |
-| A Talking Machine of Your Own | - | P | - | - | - | - |
+| A Talking Machine of Your Own | - | P | - | - | - | P |
 | Who Killed Aldous Finch? | P | - | - | - | - | - |
 | How Attention Works | P | - | - | - | - | - |
 | The AI-Future Canon | - | P | - | - | - | - |
@@ -310,7 +317,7 @@ P means partially exercised by hand. A dash means no recorded walkthrough. Neith
 | Human or Machine? | P | P | - | - | - | - |
 | Grammar Trap | - | - | - | - | P | - |
 | Stitched Movie | - | - | - | P | P | - |
-| Where the Light Begins | - | - | - | - | P | - |
+| Where the Light Begins | - | - | - | - | P | P |
 
 ## Coverage
 
