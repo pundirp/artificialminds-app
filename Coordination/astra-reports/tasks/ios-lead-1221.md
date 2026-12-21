@@ -79,7 +79,8 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | Duo inner C2 repeated. Cold tall control passed |
 | QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
 | QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C13 SE twice, no wording change approved |
-| QA-068 | M | Landscape source has no visible way back | Interactions | Pending | SE C15. Downward pull from body at top does work |
+| QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
+| QA-069 | L | Training table narrows prose to one or two words per line | Interactions | Pending | SE C15 135% and maximum type |
 
 ## Unfolded Duo comparison · C2 0a6cf6b · 50841373959
 
@@ -110,6 +111,13 @@ This local comparison uses offline flags. No changes to the website or frozen ca
 Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878241747.jpg) · [seP10 8](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878247356.jpg) · [seP10 9](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878249708.jpg) · [seP10 10](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878262313.jpg) · [seP10 11](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878266587.jpg) · [seP10 12](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878270897.jpg) · [seP10 13](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878278754.jpg) · [seP10 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878279988.jpg)
 
 Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
+
+## C15 SE continued · 50873888078 · portrait offline
+
+- QA-045. Search law → Outside the United States → down a screen → relaunch. After opening art flashed, In Apr 2018 returned at y116. Contents correctly selected Outside the United States without any scroll. QA-061 Appendix A → maximum system type → Contents. Full selection visible. Scroll to B Sources, tap, reopen. Also visible. QA-048 Bahiya returned no inaccessible answer.
+- QA-060 and 056. Latest at maximum text → Keep for offline reached the intended heading and storage controls. Reduce to Large → About → Menu → Full site map → Mirror Search → Close → About → Back → Settings at About → Done → Latest. Correct order throughout.
+- QA-069. Latest → Same Camera, New Lens → Contents → Appendix A → one screen down at 135% with Large system text. Same problem at 100% with maximum system size. Expected readable prose beside identifiable totals. In The three books, Entries used occupies about 75px of a 350px capture, often one word per line. Webster’s row alone exceeds the readable viewport, so the column labels disappear before its end. No text proven missing. Also inspected Part 3 figures D through H and apple/ladder comparisons.
+- QA-055. [C13 request counts](https://github.com/pundirp/artificialminds-app/actions/runs/50873069153/job/157024711487) across retries, viewer reopening and seeded and unseeded stores were 33 on A and 4 on B. This is an aggregate, not a retry count per user action.
 
 ## SE C15 · 50873888078 · b1f2232 · job 157027588942
 
