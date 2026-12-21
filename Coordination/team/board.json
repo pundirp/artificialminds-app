@@ -371,7 +371,6 @@
       "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
       "state": "review",
       "scope": [
-        "app/App/Gallery/GalleryView.swift",
         "app/App/Experiments/ExperimentsView.swift",
         "app/UITests/OfflineNoticeTests.swift",
         "app/Coordination/astra-reports/tasks/ios-notice-1221-d1.md"
@@ -383,8 +382,8 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-gallery-1221-n3": "6cd9b9310437f493ce2f89837099e47646d38961"
       },
-      "note": "QA-027 at 57685fb on C1, N3 preserved. Six-file parse and isolated SwiftUI + XCTest type checks passed with stubs. No UI certification. Lead QA to run OfflineNoticeTests and inspect Duo AX5, short landscape, relaunch and Settings. Task report 36de625. Lead QA and D1 approved transfer of HomeView.swift only to ios-home-1221-n5 for C2 QA-009 split panel correction. Transferred app/App/Shell/RootView.swift to ios-settings-1221-d3 on verified C3 for QA-038. Transferred app/App/Latest/LatestView.swift to ios-latest-1221-d5 on verified C5 for QA-044.",
-      "updated": "2026-12-21T16:54:42.629Z",
+      "note": "QA-027 at 57685fb on C1, N3 preserved. Six-file parse and isolated SwiftUI + XCTest type checks passed with stubs. No UI certification. Lead QA to run OfflineNoticeTests and inspect Duo AX5, short landscape, relaunch and Settings. Task report 36de625. Lead QA and D1 approved transfer of HomeView.swift only to ios-home-1221-n5 for C2 QA-009 split panel correction. Transferred app/App/Shell/RootView.swift to ios-settings-1221-d3 on verified C3 for QA-038. Transferred app/App/Latest/LatestView.swift to ios-latest-1221-d5 on verified C5 for QA-044. Authorized transfer of app/App/Gallery/GalleryView.swift only to ios-gallery-1221-n6 on verified C8 for QA-047.",
+      "updated": "2026-12-21T17:37:16.428Z",
       "head": "57685fbffe7c2542b5da1fa02c44eed575783799",
       "published": "57685fbffe7c2542b5da1fa02c44eed575783799",
       "reports_commit": "36de6254115e2b0d338bed1fe0a94e176919a60b",
@@ -1173,6 +1172,30 @@
       "published": "ae167154a4386d8f5c44c4723062c7f76d73f628",
       "head": "ae167154a4386d8f5c44c4723062c7f76d73f628",
       "reports_commit": "42afab702a90fb58bcb865488701337cd6a124eb"
+    },
+    {
+      "id": "ios-gallery-1221-n6",
+      "branch": "astra/ios-gallery-1221-n6",
+      "owner": "Astra / Gallery N6",
+      "base": "astra/ios-combined-1221-c8",
+      "start": "50028b75bb996f5bda7eb3819de22ecd4cb392d9",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Gallery/GalleryView.swift",
+        "app/App/Shell/AppModel.swift",
+        "app/UITests/GallerySearchCoverageTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n6.md"
+      ],
+      "why": "QA-047. Prevent search from opening an unrelated gallery position for text missing from the native introduction. C8 116 ahead, zero behind main. D1 explicitly hands off GalleryView only.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-notice-1221-d1": "57685fbffe7c2542b5da1fa02c44eed575783799",
+        "astra/ios-combined-1221-c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
+      },
+      "updated": "2026-12-21T17:37:16.428Z",
+      "note": "QA-047 reserve GalleryView from D1, AppModel installSearch, isolated UI test and report. Handoff AppModel to I8 once published."
     }
   ]
 }
