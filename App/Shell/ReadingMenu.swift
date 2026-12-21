@@ -86,7 +86,7 @@ private struct ReadingMenu: View {
         let pages = shown.filter { $0.kind == .essay || $0.kind == .gallery }
         let filter = query.trimmingCharacters(in: .whitespacesAndNewlines)
         let about = "About Artificial Minds"
-        let showAbout = filter.isEmpty || about.localizedCaseInsensitiveContains(filter)
+        let showAbout = filter.isEmpty || ReaderSearch.matches(about, query: filter)
         VStack(spacing: 0) {
             HStack {
                 InkIcon("am-search", size: 20)
@@ -112,8 +112,8 @@ private struct ReadingMenu: View {
                 if map || !filter.isEmpty {
                     ArticleMap(query: filter, select: select)
                     if !showAbout && !shown.contains(where: { page in
-                        page.title.localizedCaseInsensitiveContains(filter) ||
-                        page.chapters.contains { $0.title.localizedCaseInsensitiveContains(filter) }
+                        ReaderSearch.matches(page.title, query: filter) ||
+                        page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
                     }) {
                         Text(SearchWords.many(0)).foregroundStyle(Theme.inkSoft).padding(.vertical, 14)
                             .accessibilityAddTraits(.updatesFrequently)
@@ -166,8 +166,8 @@ struct ArticleMap: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach((model.index?.pieces ?? []).filter { $0.status.isShown }) { page in
-                let matches = page.chapters.filter { $0.title.localizedCaseInsensitiveContains(query) }
-                let all = query.isEmpty || page.title.localizedCaseInsensitiveContains(query)
+                let matches = page.chapters.filter { ReaderSearch.matches($0.title, query: query) }
+                let all = query.isEmpty || ReaderSearch.matches(page.title, query: query)
                 if all || !matches.isEmpty {
                     HStack {
                         Button { select(page.url) } label: {

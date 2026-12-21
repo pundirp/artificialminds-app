@@ -85,7 +85,7 @@ struct SearchView: View {
             .onChange(of: model.search.map(ObjectIdentifier.init)) {
                 let q = String(model.searchQuery.prefix(SearchCap.characters))
                 let pass: SearchPass = submittedQuery == model.searchQuery ? .entered : .paused
-                results = model.search?.search(q, pass: pass) ?? .empty
+                results = model.search?.searchForReader(q, pass: pass) ?? .empty
             }
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
@@ -95,10 +95,10 @@ struct SearchView: View {
                 submittedQuery = nil
                 // A pasted page is not a query: the first 200 characters are searched (review R-21).
                 let q = String(model.searchQuery.prefix(SearchCap.characters))
-                results = model.search?.search(q, pass: .typing) ?? .empty
+                results = model.search?.searchForReader(q, pass: .typing) ?? .empty
                 try? await Task.sleep(for: .milliseconds(400))
                 guard !Task.isCancelled, submittedQuery == nil else { return }
-                results = model.search?.search(q, pass: .paused) ?? .empty
+                results = model.search?.searchForReader(q, pass: .paused) ?? .empty
             }
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
@@ -159,7 +159,7 @@ struct SearchView: View {
             PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
                 submittedQuery = model.searchQuery
-                results = model.search?.search(String(model.searchQuery.prefix(SearchCap.characters)), pass: .entered) ?? .empty
+                results = model.search?.searchForReader(String(model.searchQuery.prefix(SearchCap.characters)), pass: .entered) ?? .empty
                 fieldFocused = false
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
