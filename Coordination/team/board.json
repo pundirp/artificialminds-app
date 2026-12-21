@@ -968,14 +968,15 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c1": "14145a915cd1314eaa8ca242bcd8879dc173bcc4"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/UITests/ExperimentReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-expreturn-1221-k7.md"
       ],
       "why": "QA-020. Check the experiment dismissal distinctly from the iPad Contents Close control after job 156899147563 failed at line 42.",
-      "note": "Lead assigned C6 2174918, 103 ahead zero behind main. C1 and C6 test identical. Test only, no UI, product or runner edits.",
-      "updated": "2026-12-21T17:03:17.801Z"
+      "note": "QA-020 test only. C6 verified. Reader and experiment Close distinguished by web views and prior inventory. One Back still required. Isolated Swift SDK and simulated selectors passed, independent device retest pending. Report on astra/reports.",
+      "updated": "2026-12-21T17:05:41.494Z",
+      "head": "81e05408f5bb509dfb5f6977c2c6a5538dacffc2"
     },
     {
       "id": "ios-resume-1221-r8",
