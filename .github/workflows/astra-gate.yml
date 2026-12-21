@@ -15,7 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"before","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
+          - {"tag":"after","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
     defaults:
       run:
         shell: bash
@@ -27,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "37b15e8fa212ac4891e956d87392872c21e581fb" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "25077a0823ee9c51e5e9e2d719e83a28dd52e7ea" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -210,6 +210,8 @@ jobs:
                   pic("08-contents")
                   home("A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#appendix")
                   pic("18-appendix")
+                  tap(app.webViews.buttons.matching(NSPredicate(format:"label CONTAINS 'What we simplified'")).firstMatch)
+                  pic("18-open")
                   for _ in 0..<6 { web.swipeUp(velocity: 4300) }
                   pic("19-end")
                   home("AI-future-canon/ai-future-canon.html")
