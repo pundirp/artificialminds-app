@@ -1,4 +1,10 @@
 import Foundation
+#if canImport(ImageIO)
+import ImageIO
+#endif
+#if canImport(FoundationXML)
+import FoundationXML
+#endif
 
 /// How a file was obtained, so the reader and the nightly log can tell.
 public enum Provenance: Sendable, Equatable {
@@ -83,7 +89,119 @@ public actor Fetcher {
         return hash == nil || b.hash == hash
     }
 
-    public func currentLedger() -> Ledger { ledger }
+    public func currentLedger() -> Ledger {
+        checkLegacyImages()
+        return ledger
+    }
+
+    /// Previous versions accepted a portal's HTML as a successful gallery download. Check the
+    /// saved image mappings once per fetcher, before reporting availability or planning a Keep.
+    /// Drop only the bad address. The same hash may legitimately serve an HTML page.
+    private var checkedImages = false
+    private func checkLegacyImages() {
+        guard !checkedImages else { return }
+        checkedImages = true
+        var byHash = [String: Bool]()
+        let invalid = ledger.files.compactMap { key, hash -> String? in
+            guard let url = URL(string: key), Self.isImage(url) else { return nil }
+            if let valid = byHash[hash] { return valid ? nil : key }
+            // A missing blob must lose its image alias too. A later page download can
+            // recreate that hash and make the old mapping appear usable again.
+            let valid = store.has(hash) && (ledger.verifiedImages.contains(hash) ||
+                (try? Data(contentsOf: store.path(for: hash), options: .mappedIfSafe)).map(Self.validImage) == true)
+            byHash[hash] = valid
+            return valid ? nil : key
+        }
+        let verified = Set(byHash.compactMap { $0.value ? $0.key : nil })
+        if !invalid.isEmpty || verified != ledger.verifiedImages {
+            updateLedger { ledger in
+                ledger.verifiedImages = verified
+                for key in invalid { ledger.files.removeValue(forKey: key) }
+            }
+        }
+    }
+
+    private static func isImage(_ url: URL) -> Bool {
+        MIME.type(for: url).hasPrefix("image/") ||
+            ["ico", "bmp", "tif", "tiff", "heic", "heif", "jxl", "apng"].contains(url.pathExtension.lowercased())
+    }
+
+    /// ImageIO can decode a thumbnail from a partial JPEG. Follow the outer stream to its
+    /// end marker, skipping length-prefixed segments (including any embedded thumbnail).
+    private static func completeJPEG(_ data: Data) -> Bool {
+        data.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) -> Bool in
+            guard let base = bytes.baseAddress else { return false }
+            var i = 2  // after SOI
+            var sawScan = false
+            while i < bytes.count {
+                guard let marker = memchr(base + i, 0xff, bytes.count - i) else { return false }
+                i = base.distance(to: marker)
+                while i < bytes.count && bytes[i] == 0xff { i += 1 }
+                guard i < bytes.count else { return false }
+                let code = bytes[i]
+                i += 1
+                switch code {
+                case 0x00, 0x01, 0xd0...0xd7: continue  // stuffed byte, TEM or restart
+                case 0xd8: return false  // new image before the outer image ended
+                case 0xd9: return sawScan  // allow trailing bytes
+                default:
+                    guard bytes.count - i >= 2 else { return false }
+                    let length = Int(bytes[i]) * 256 + Int(bytes[i + 1])
+                    guard length >= 2, length <= bytes.count - i else { return false }
+                    if code == 0xda { sawScan = true }
+                    i += length
+                }
+            }
+            return false
+        }
+    }
+
+    private static func validImage(_ data: Data) -> Bool {
+        guard !data.isEmpty else { return false }
+        let jpeg = data.starts(with: [255,216])
+        if jpeg && !completeJPEG(data) { return false }
+        // ImageIO can accept the beginning of a PNG before it has a complete last chunk.
+        let png = data.starts(with: [137,80,78,71,13,10,26,10])
+        if png && data.range(of: Data([0,0,0,0,73,69,78,68,174,66,96,130]), options: .backwards) == nil {
+            return false
+        }
+        #if canImport(ImageIO)
+        if let source = CGImageSourceCreateWithData(data as CFData, nil),
+           CGImageSourceGetCount(source) > 0 {
+            // Require a decodable frame. Status and metadata alone accept truncated images.
+            let options = [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                           kCGImageSourceThumbnailMaxPixelSize: 1] as CFDictionary
+            if CGImageSourceCreateThumbnailAtIndex(source, 0, options) != nil,
+               CGImageSourceGetStatusAtIndex(source, 0) == .statusComplete { return true }
+        }
+        #else
+        // The Linux index tool has no system image decoder. Recognize common binary containers.
+        if png { return data.count >= 57 && data.dropFirst(12).starts(with: "IHDR".utf8) }
+        if jpeg { return data.count > 16 }
+        if data.starts(with: "GIF8".utf8) { return data.count > 13 && data.last == 59 }
+        if data.starts(with: "RIFF".utf8) { return data.count >= 20 && data.dropFirst(8).starts(with: "WEBP".utf8) }
+        if data.count >= 24 && (data.dropFirst(4).starts(with: "ftyp".utf8) ||
+            data.starts(with: [73,73,42,0]) || data.starts(with: [77,77,0,42]) ||
+            data.starts(with: [0,0,1,0]) || data.starts(with: [255,10]) ||
+            data.starts(with: "BM".utf8)) { return true }
+        #endif
+        // SVG is XML. Only accept a complete document with an SVG root, never nested SVG in HTML.
+        guard let first = data.first, first <= 32 || [60,239,254,255].contains(first) else { return false }
+        let parser = XMLParser(data: data)
+        let root = VectorRoot()
+        parser.shouldProcessNamespaces = true
+        parser.delegate = root
+        parser.shouldResolveExternalEntities = false
+        return parser.parse() && root.name == "svg"
+    }
+
+    private final class VectorRoot: NSObject, XMLParserDelegate {
+        var name: String?
+        func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?,
+                    qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
+            if name == nil { name = elementName }
+        }
+    }
 
     public func updateLedger(_ change: @Sendable (inout Ledger) -> Void) {
         let before = ledger
@@ -103,7 +221,8 @@ public actor Fetcher {
 
     /// The ledger to plan keeping from (`OfflinePolicy.plan`), and a mark of this moment to give `drop`.
     public func ledgerForKeeping() -> (ledger: Ledger, mark: KeepMark) {
-        (ledger, KeepMark(step: steps))
+        checkLegacyImages()
+        return (ledger, KeepMark(step: steps))
     }
 
     /// Removes from the store the hashes a keep plan drops, safely against the reader (SAN-1, SAN-5). Skipped are:
@@ -153,9 +272,11 @@ public actor Fetcher {
 
     /// The file at `url` (an https address on the site). `expected` is the hash the index gives.
     public func file(_ url: URL, expected: String?) async throws -> Fetched {
+        checkLegacyImages()
         let key = SiteURL.key(url)
         let mime = MIME.type(for: url)
-        if let h = expected, let d = store.data(h) {
+        if let h = expected, let d = store.data(h),
+           !Self.isImage(url) || ledger.verifiedImages.contains(h) || Self.validImage(d) {
             touch(h)
             return Fetched(data: d, hash: h, mimeType: mime, provenance: .store)
         }
@@ -200,6 +321,7 @@ public actor Fetcher {
     /// is none. For a stand-in shown at once while a larger file comes (step 4, F21: the viewer opened from the widget
     /// stayed blank while the 1200-pixel picture was fetched, though the gallery's small copy was on the device).
     public func localFile(_ url: URL) -> Fetched? {
+        checkLegacyImages()
         let key = SiteURL.key(url)
         let mime = MIME.type(for: url)
         if let b = bundle[key], let d = try? Data(contentsOf: b.file) {
@@ -270,6 +392,7 @@ public actor Fetcher {
             }()
             updateLedger { l in
                 l.files[key] = kept
+                if Self.isImage(url) { l.verifiedImages.insert(kept) }
                 if let found { l.assets[key] = found }
             }
             return Fetched(data: data, hash: real, mimeType: mime, provenance: provenance)
@@ -300,7 +423,16 @@ public actor Fetcher {
             try Task.checkCancellation()   // no retry after cancellation, including a cache-busting GET
             do {
                 let r = try await client.send(HTTPRequest(url: url))
-                if r.status == 200 { return r.body }
+                try Task.checkCancellation()
+                if r.status == 200 {
+                    if Self.isImage(url) {
+                        let type = (r.headers["content-type"] ?? "").lowercased()
+                        if type.contains("text/html") || type.contains("application/xhtml+xml") || !Self.validImage(r.body) {
+                            throw NetError.other("Invalid image response")
+                        }
+                    }
+                    return r.body
+                }
                 if r.status == 404 || r.status == 410 { throw NetError.status(r.status) }
                 last = NetError.status(r.status)
             } catch NetError.offline {
