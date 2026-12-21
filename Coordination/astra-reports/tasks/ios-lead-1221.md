@@ -47,6 +47,17 @@ The baseline is 43 commits ahead of main dd24f65 and none behind. Keep it frozen
 - **Observed** Remote commands c23 and c24 timed out at 60,004 and 60,005 ms. Device eventually acted. Cause unresolved. Do not count this as a confirmed app freeze.
 - **Screenshot evidence** Session command log inspected live in job 156866407518. No durable screenshot. Recheck using separate timestamps for visible response and acknowledgement.
 - **Agent** ios-lead-1221 · **Fix commit** pending diagnosis · **Independent retest** pending.
+## SE observations · run 50833246853 · portrait
+
+All observations below are on bdb1572. Baseline image numbers refer to capture order within the SE job, awaiting export. No fixes have been accepted.
+
+- QA-008 and QA-007 reproduced in sequence with zzzx. About alone before and after Full site map. Captures 1–2. Proposed 0050967, independent retest pending.
+- QA-012 reproduced. Submit art immediately for 64 results, tap the unchanged field and Return again for 4. Captures 3–4. Proposed 2a7537b, independent retest pending.
+- QA-006 reproduced. Open Feel, swipe to the Wittgenstein passage, reselect tile 2. First Back stays in the essay. Second Back reaches Home. Captures 5–7. Proposed 4ee8d26, independent retest pending.
+- QA-014 · Medium · SE portrait. Search → Clear → 404 → tap the lone Page not found excerpt. Expected no error-page listing. Actual Home opens. Captures 8–9. Assigned ios-search-1221-k2. Commit and independent retest pending.
+- QA-011 reproduced. Open Finch → Contents → Verity’s rule → scroll a screen → Contents. The people in this story is underlined instead of Verity’s rule. Captures 11–12. Proposed 47e33cf, independent retest pending.
+- QA-001/002/003 proposed 5d9aa90, QA-013 proposed 75242fb, QA-010 proposed e6e8e56. All await independent retest.
+- First visit under the no-connection fixture showed Try again. Tapping it produced a spinner and returned to the prompt. Restoring the normal fixture showed the introduction and allowed dismissal. No inference about live connectivity.
 ## Reproduction queue
 
 These are source-based leads, not device passes or confirmed visual defects. Each is pending screenshot, fix commit and independent retest unless updated below. Test in both orientations unless limited below. Severity provisional.
@@ -73,7 +84,7 @@ Partial baseline only. Tests shared across both Pro devices include Mirror typin
 
 | Surface | Interactive observations | Outstanding |
 |---|---|---|
-| iPhone SE | Pending | Entire round |
+| iPhone SE | See SE observations | Partial |
 | iPhone 17 Pro Max | Switched cards, Canon detail and Back, rotation, offline reopening, Mirror Share dismissed, Still Point intro, 74 → 75 → 74, Settings → About → Back | Remaining journeys and findings |
 | Duo cover | Pending | Entire round |
 | Duo inner | Pending | Entire round |
