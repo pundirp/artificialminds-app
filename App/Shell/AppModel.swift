@@ -256,7 +256,12 @@ final class AppModel {
                 let siteHadFailed = self.link.siteFailed
                 var cameBack = false
                 self.setLink { cameBack = $0.path(ok) }
-                self.lowData = constrained
+                // Each keep pass captured the previous network policy. Stop its remaining
+                // prefetches on a constrained path and resume when the constraint lifts.
+                if self.lowData != constrained {
+                    self.lowData = constrained
+                    self.planKeeping()
+                }
                 if cameBack { await self.refresh(force: siteHadFailed) }
             }
         }
