@@ -88,6 +88,11 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C19 SE twice. Independent source confirmation |
 | QA-075 | M | Experiments loses fifth row after resizing | Devices | a6d9aa0 | Pro 13 C2, unchanged size passed |
 | QA-076 | L | Nonfiction dates cross card borders | Interactions | Pending | C20 mini portrait maximum |
+| QA-077 | M | Cold launch leaves book detail | Navigation | Investigating | C20 mini twice, warm control held |
+
+## C20 iPad mini · restore while inside a book
+
+- QA-077 · Portrait Large · offline restore. Canon → The Next 50 → Nonfiction → 32 Code Dependent → down to What it predicted → relaunch. Landed at ranks 31 and 32. Reopened 32 at the title. Repeated with background → foreground (position retained) then background → relaunch (shelf again). Reader expectation is to resume the passage after a cold start. Investigating whether shelf-only restoration is intentional. No new capture exported.
 
 ## C20 iPad mini · job 157094524078 · book detail and return
 
