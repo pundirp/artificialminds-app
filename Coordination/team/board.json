@@ -322,21 +322,23 @@
       "branch": "astra/ios-place-1221-r2",
       "base": "astra/ios-place-1221-r1",
       "start": "bfc5d564f1e0d65374550eb5b0b524c9efba88c6",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
         "app/Coordination/astra-reports/tasks/ios-place-1221-r2.md"
       ],
       "why": "QA-023 slow scrolling misses persisted reading position. Investigate excess layout work in paragraph gaps. Continue from R1 bfc5d56, 47 ahead of main with none missing.",
-      "note": "Lead requested follow-up on isolated R2 after C1. JavaScript and local test scope only. Independent device review pending.",
+      "note": "QA-023 and gap-performance follow-up. Same 49 JavaScriptCore checks, R1 38 passed 11 failed. R2 49 passed and no failures. 600-frame synthetic glide with 8 px paragraph gaps reads 600 boxes instead of 85245. Device performance and independent retest remain with lead. Test-only integration handoff to assembly agent.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c1": "14145a915cd1314eaa8ca242bcd8879dc173bcc4"
       },
-      "updated": "2026-12-21T15:48:12.082Z"
+      "updated": "2026-12-21T15:51:24.258Z",
+      "published": "38aee616c60dcc11aa3e2e4c90f5124315d8381f",
+      "reports_commit": "5adf1ca55190bbb6ecfaee200988e2e08c09cff7"
     },
     {
       "id": "site-pangram-1221-i3",
