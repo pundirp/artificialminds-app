@@ -773,15 +773,18 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c3": "f5593aff6ffee4b23fb496ba881d15ce376de803"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-039. Discard late HTTP success after removal cancels the originating fetch. Lead designated C3 keeps D2 with all 87 commits ahead of main and none missing.",
       "scope": [
         "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
         "app/AMCore/Tests/AMCoreTests/FetcherCancellationTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d4.md"
       ],
-      "note": "Reproduced 10/10 with C3 Fetcher, Ledger and FileStore plus delayed HTTP client. No UI or runner.",
-      "updated": "2026-12-21T16:34:47.933Z"
+      "note": "QA-039 f5daf42c67628ac3bb78865859b7f97117d1b574 on C3. Both files verified, 4/4 isolated XCTest cases passed vs 3 failed on C3. Disk probe 10/10 correct cancellation and 10/10 controls. No UI or runner. Independent verification pending. Approved for isolated assembly. Report b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58.",
+      "updated": "2026-12-21T16:37:34.382Z",
+      "published": "f5daf42c67628ac3bb78865859b7f97117d1b574",
+      "head": "f5daf42c67628ac3bb78865859b7f97117d1b574",
+      "reports_commit": "b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58"
     }
   ]
 }
