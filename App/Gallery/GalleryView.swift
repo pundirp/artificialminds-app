@@ -220,7 +220,9 @@ struct GalleryView: View {
                 // Back from the viewer at the row of the picture last shown, which may not be the one first tapped.
                 // A swipe in the viewer overrides the tapped row.
                 if closed, let last = LastPlace.read(LastPlace.galleryPicture), last != openedPicture, let r = rowOf(last) {
-                    gridOrigin = nil
+                    // Another size can land after Close. Only carry a live grid origin
+                    // forward, so a cancelled return or Today's picture stays independent.
+                    if gridOrigin != nil { gridOrigin = GridOrigin(picture: last, layout: layout) }
                     returningToTop = false
                     proxy.scrollTo(r, anchor: .center)
                 }
