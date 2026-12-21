@@ -8,7 +8,6 @@ struct SearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
-    @State private var submittedQuery: String?
     @State private var expanded = Set<URL>()
     @State private var homeLine: String?
     @State private var fieldFocused = false
@@ -84,20 +83,27 @@ struct SearchView: View {
             // a submitted query, keeping its exact-match behavior.
             .onChange(of: model.search.map(ObjectIdentifier.init)) {
                 let q = String(model.searchQuery.prefix(SearchCap.characters))
-                let pass: SearchPass = submittedQuery == model.searchQuery ? .entered : .paused
+                let pass: SearchPass = model.searchSubmitted ? .entered : .paused
                 results = model.search?.searchForReader(q, pass: pass) ?? .empty
             }
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
                 // Return can arrive before this task starts or during its pause. In either case the
                 // exact search wins until the query changes, including a trip back from the reader.
-                guard !Task.isCancelled, submittedQuery != model.searchQuery else { return }
-                submittedQuery = nil
+                guard !Task.isCancelled else { return }
                 // A pasted page is not a query: the first 200 characters are searched (review R-21).
                 let q = String(model.searchQuery.prefix(SearchCap.characters))
+                if model.searchSubmitted {
+                    // Recreate the exact results on a new sheet. Return or Back may
+                    // already have supplied them on this one.
+                    if results == .empty {
+                        results = model.search?.searchForReader(q, pass: .entered) ?? .empty
+                    }
+                    return
+                }
                 results = model.search?.searchForReader(q, pass: .typing) ?? .empty
                 try? await Task.sleep(for: .milliseconds(400))
-                guard !Task.isCancelled, submittedQuery == nil else { return }
+                guard !Task.isCancelled, !model.searchSubmitted else { return }
                 results = model.search?.searchForReader(q, pass: .paused) ?? .empty
             }
             .task {
@@ -158,7 +164,7 @@ struct SearchView: View {
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
             PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
-                submittedQuery = model.searchQuery
+                model.searchSubmitted = true
                 results = model.search?.searchForReader(String(model.searchQuery.prefix(SearchCap.characters)), pass: .entered) ?? .empty
                 fieldFocused = false
             }, onEscape: { dismiss() })

@@ -79,7 +79,12 @@ final class AppModel {
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
     var showSettings = false
-    var searchQuery = ""
+    // SearchView is recreated after Done. Keep submission intent with the in-memory
+    // query, clearing it immediately on edit even if the same words are retyped.
+    var searchSubmitted = false
+    var searchQuery = "" {
+        didSet { if searchQuery != oldValue { searchSubmitted = false } }
+    }
     /// One-shot target for an excerpt in the Gallery introduction. GalleryView consumes it after navigation.
     var gallerySearchLine: String?
     /// The Home card open when the reader left, so Back returns to it.
@@ -741,10 +746,12 @@ final class AppModel {
 
     private func navigate(_ route: Route, galleryLine: String?, experimentFragment: String? = nil) {
         gallerySearchLine = nil
-        // Where Back returns from the reader (search, Settings) holds only for a route that opens the reader; any
-        // other route forgets it, so a later essay's Back does not open Search out of nowhere (review R-05).
+        // Back belongs to the reader stack. A picture or experiment presented over
+        // that stack leaves it intact. A standalone cover has no reader to return from.
         switch route {
         case .reader, .sitePage, .withdrawn: break
+        case .experiment, .picture:
+            if readerPath.isEmpty { readerReturn = .none }
         default: readerReturn = .none
         }
         // A screen asked for while Search or Settings is up (an outside address, a result, About from Settings): the
@@ -791,6 +798,7 @@ final class AppModel {
             gallerySearchLine = galleryLine
         case .experiments: closeCovers(); tab = .experiments
         case .search(let q):
+            searchSubmitted = false
             searchQuery = q ?? ""
             if coverUp {
                 let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture

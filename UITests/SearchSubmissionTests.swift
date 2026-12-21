@@ -133,4 +133,41 @@ final class SearchSubmissionTests: XCTestCase {
         scrollPastTitle()
         submit("protein", expected: "40 results")
     }
+
+    /// QA-052. Done and a subsequent presentation must preserve whether Return was pressed.
+    func testReopeningPreservesSubmittedAndUnsubmittedSearches() {
+        let (app, field) = openSearch()
+        let count = app.staticTexts.matching(NSPredicate(format: "label MATCHES[c] %@", "^[0-9,]+ results?$")).firstMatch
+        func settled() -> String {
+            sleep(1) // Allow the delayed prefix pass to finish.
+            XCTAssertTrue(count.waitForExistence(timeout: 5))
+            return count.label
+        }
+        func reopen(_ name: String) -> String {
+            app.buttons["Done"].firstMatch.tap()
+            XCTAssertTrue(field.waitForNonExistence(timeout: 5))
+            let search = app.buttons["Search"].firstMatch
+            XCTAssertTrue(search.waitForExistence(timeout: 5))
+            search.tap()
+            XCTAssertTrue(field.waitForExistence(timeout: 5))
+            let value = settled()
+            let image = XCTAttachment(screenshot: app.screenshot())
+            image.name = "QA-052-" + name
+            image.lifetime = .keepAlways
+            add(image)
+            return value
+        }
+        field.tap()
+        field.typeText("art")
+        let prefix = settled()
+        field.typeText("\n")
+        let exact = settled()
+        XCTAssertNotEqual(prefix, exact)
+        XCTAssertEqual(reopen("submitted"), exact)
+        app.buttons["Clear"].firstMatch.tap()
+        field.tap()
+        field.typeText("art")
+        XCTAssertEqual(settled(), prefix)
+        XCTAssertEqual(reopen("typed"), prefix)
+    }
 }
