@@ -1,0 +1,11 @@
+--- a/did-ai-write-this/a-likely-story.html
++++ b/did-ai-write-this/a-likely-story.html
+@@ -462,7 +462,7 @@
+ .dial .num{font-family:var(--serif);font-size:27px;fill:var(--ink)}
+ .dial .pc{font-size:13px;fill:var(--ink-faint)}
+ .dial .cw{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;fill:var(--ink-faint)}
+-.dial .idle{display:none;font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;fill:var(--ink-ghost)}
++.dial .idle{display:none;font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;fill:var(--ink-faint)}
+ .dial .tick{stroke:var(--ink);stroke-width:1.6}
+ .dial .sv-lab{font-family:var(--sans);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;fill:var(--ink-faint)}
+ .dial.isidle .num,.dial.isidle .cw{display:none}
