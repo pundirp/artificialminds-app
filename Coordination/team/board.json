@@ -2803,6 +2803,20 @@
       "head": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
       "published": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
       "reports_commit": "a2aa8f162882f34af4c66dcfbd804519585196e6"
+    },
+    {
+      "id": "ios-fable-1221-h1",
+      "branch": "astra/ios-fable-1221-h1",
+      "owner": "Astra / Fable handoff H1",
+      "scope": [
+        "app/Coordination/astra-reports/tasks/ios-fable-1221-h1.md"
+      ],
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "why": "Consolidate dated evidence for Fable, frozen baseline 43 ahead and zero behind main.",
+      "note": "Report only, no simulator or product changes.",
+      "updated": "2026-12-21T21:55:18.061Z"
     }
   ]
 }
