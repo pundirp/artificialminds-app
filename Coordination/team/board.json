@@ -1834,7 +1834,6 @@
       "start": "ca8f87d93f269f31e60e233278edd93e0fea2109",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c15.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Continue C14 ca8f87d, 148 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -1846,8 +1845,8 @@
         "astra/ios-combined-1221-c14": "ca8f87d93f269f31e60e233278edd93e0fea2109",
         "astra/ios-cache-1221-d14": "0bcde413f35414b6471b91e0406b5dc56c774399"
       },
-      "updated": "2026-12-21T18:51:02.734Z",
-      "note": "C15 b1f223202b52c56171478b85c5ecd5ac2edc90b2 delivered to lead QA for isolated testing. D14 ancestry, three files and five isolated XCTest cases verified. Independent build and device checks pending.",
+      "updated": "2026-12-21T19:15:34.412Z",
+      "note": "C15 b1f223202b52c56171478b85c5ecd5ac2edc90b2 delivered to lead QA for isolated testing. D14 ancestry, three files and five isolated XCTest cases verified. Independent build and device checks pending. Handed shared/release to C16 for isolated testing only.",
       "head": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
       "published": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
       "reports_commit": "1b8fa345a133b80a0d3528ba4b64af6926199cc3"
@@ -1876,6 +1875,29 @@
       "updated": "2026-12-21T19:14:57.131Z",
       "published": "5d64ee00f952b6bcaf1988a5cb00f7005c247d50",
       "reports_commit": "e1f48008d9ff5e9fc783cbcfb9b149d196c3eaeb"
+    },
+    {
+      "id": "ios-combined-1221-c16",
+      "branch": "astra/ios-combined-1221-c16",
+      "owner": "Astra / Test assembly C16",
+      "base": "astra/ios-combined-1221-c15",
+      "start": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c16.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C15 b1f2232, 150 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-insets-1221-r11": "5d64ee00f952b6bcaf1988a5cb00f7005c247d50",
+        "astra/ios-combined-1221-c15": "b1f223202b52c56171478b85c5ecd5ac2edc90b2"
+      },
+      "updated": "2026-12-21T19:15:34.412Z",
+      "note": "Reserve C16 for QA-065 test assembly. C15 plus independently reviewed R11 only. No workflow, device or protected branch changes."
     }
   ]
 }
