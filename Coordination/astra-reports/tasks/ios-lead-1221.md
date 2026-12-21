@@ -89,11 +89,17 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-075 | M | Experiments loses fifth row after resizing | Devices | a6d9aa0 | Pro 13 C2, unchanged size passed |
 | QA-076 | L | Nonfiction dates cross card borders | Interactions | ef70b62 proposal | C20 mini portrait maximum |
 | QA-077 | M | Cold launch leaves book detail | Navigation | 515c9e1 | C20 mini twice, warm control held |
-| QA-078 | M | Gallery drops opening row after text change | Navigation | b54957d | C21 cover twice |
+| QA-078 | M | Gallery drops opening row after text change | Navigation | b54957d, f038884 | C21 cover twice |
 | QA-079 | L | Collection headings split mid-word | Navigation | b54957d | C21 cover maximum |
 | QA-080 | Test | Blank Home preview art on fixture B | Devices | Investigating | Missing 11 fixture images. Shipped controls pass |
-| QA-081 | L | Failed gallery tile indistinguishable from loading | Navigation | Pending | C23 SE local A and B |
-| QA-082 | M | Missing starter art not restored with partial cache | Devices | Investigating | Controlled storage reproduction |
+| QA-081 | L | Failed gallery tile indistinguishable from loading | Navigation | c50febf | C23 SE local A and B |
+| QA-082 | M | Missing starter art not restored with partial cache | Devices | 3ad29d4 | Controlled storage reproduction |
+| QA-083 | M | Menu Search silently misses Home matches | Keyboard | — | Pro C21 scope investigation |
+
+## Pro 13 landscape left Large • C21 preview 50895280983 • search comparison
+
+- QA-083 medium usability, Keyboard investigating scope. Offline Home → magnifier → getting wet → Return. Eight matches. Open first and see the bold Home sentence (QA-029 pass). Back → Done → ellipsis → Search → enter identical phrase → Return. Zero results with no explanation. Also zero from the expanded Canon ranking via ellipsis. Expected a consistent way to find the Home passage or visible distinction between scopes. No reason to count this as an indexing failure. Viewed live, screenshot export disabled. No fix or independent retest yet.
+- QA-078 Reader replayed N13 against predecessors, 37/37 vs 35/37 covering delayed reflow after swipe. QA-081 N14 and QA-082 D21 also assembled in c1a014d, awaiting device checks.
 
 ## Pro 13 interactive preview • [50895280983](https://github.com/pundirp/artificialminds-app/actions/runs/50895280983) • C21 with temporary proposals
 
