@@ -167,17 +167,25 @@ extension EnvironmentValues {
 private struct SettingsLinkReturn: ViewModifier {
     @Binding var target: SettingsView.Page?
     @State private var laidOut = false
+    @State private var position = ScrollPosition()
 
     func body(content: Content) -> some View {
         ScrollViewReader { proxy in
             content
+                .scrollPosition($position)
                 .onScrollGeometryChange(for: Bool.self, of: {
                     $0.contentSize.height > 0 && $0.containerSize.height > 0
                 }) { _, ready in laidOut = ready }
                 .onChange(of: laidOut ? target : nil, initial: true) { _, page in
                     guard let page else { return }
-                    // Leave the space below the offline heading for the rows it describes.
-                    proxy.scrollTo(page, anchor: page == .offline ? .top : .center)
+                    if page == .privacy {
+                        // The last row moves when the Keep controls above it finish loading.
+                        // Stay at the bottom through that reflow until the reader scrolls.
+                        position.scrollTo(edge: .bottom)
+                    } else {
+                        // Leave the space below the offline heading for the rows it describes.
+                        proxy.scrollTo(page, anchor: page == .offline ? .top : .center)
+                    }
                     target = nil
                 }
         }
