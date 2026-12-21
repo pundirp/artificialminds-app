@@ -1,25 +1,29 @@
-# Current candidate for Claude
+# Candidate handoff for Claude
 
-[bdb15728f0f79e53319a3b30de562e049625ff79](https://github.com/pundirp/artificialminds-app/commit/bdb15728f0f79e53319a3b30de562e049625ff79) restores the previous reading bar accessibility structure. [Full rerun](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793) has passed core, both scripts, unsigned Release and both Duo jobs. SE, iPad and mini pending. Do not release.
+[astra/candidate at bdb15728f0f79e53319a3b30de562e049625ff79](https://github.com/pundirp/artificialminds-app/commit/bdb15728f0f79e53319a3b30de562e049625ff79). The branch head still matched after the last result. No subsequent candidate edits. No merge, release upload or website change.
 
-[Superseded Duo B](https://github.com/pundirp/artificialminds-app/actions/runs/50716333996/job/156498242058) on cd920d9 had four failures on both attempts, including unreachable Back and reopening an updated essay. The 457 core passes and successful unsigned build from that run do not qualify the new commit. No assertion was removed. [New accessibility pass](https://github.com/pundirp/artificialminds-app/actions/runs/50723309130) and [store capture](https://github.com/pundirp/artificialminds-app/actions/runs/50723501307) completed with a single pass per job. [Review notes for approval](REVIEW-NOTES-DELTA.md).
+## 1. Final regression
 
-## 5. Store material
+[50723256793](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793) on the owner's Mac, Xcode 27.3, iOS 27.3. All seven checkouts reported bdb1572. No failed tests or retries. Read the counts below as passed / failed / skipped. SE B includes the core tests again. Do not add these rows to estimate distinct coverage. Simulator jobs use a loopback mirror, blocked outside requests and disabled external opening in their disposable Debug copies. The unsigned build uses the unchanged candidate.
 
-[All 28 PNGs by device](store-shots/README.md) from bdb1572. No upload. Review the [line-by-line corrections](REVIEW-NOTES-DELTA.md) before submission.
+Suite | Result
+---|---
+[AMCore, checks and unsigned Release](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793/job/156520164723) | 457 / 0 / 0. App and widget privacy declarations match. Bundle check matched 198 words. Release built without the test switch.
+[SE A](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793/job/156520165045) | 48 / 0 / 4. Icon check passed.
+[SE B](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793/job/156520164644) | 516 / 0 / 38
+[Duo A](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793/job/156520164602) | 49 / 0 / 3
+[Duo B](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793/job/156520164345) | 61 / 0 / 36
+[iPad A](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793/job/156520164743) | 46 / 0 / 9
+[iPad B](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793/job/156520164574) | 38 / 0 / 28
+[iPad mini](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793/job/156520164574) | 3 / 0 / 0
 
-## Ten pictures to see first
+The failed [superseded regression](https://github.com/pundirp/artificialminds-app/actions/runs/50716333996) exposed a hit-testing regression caused by grouping the reading bar. Reverted the grouping and priority changes alone. All eight previously failing Duo cases passed. No weakened assertions. The original [keyboard failure](https://github.com/pundirp/artificialminds-app/actions/runs/50688502197) involved XCUI key delivery. The UI test target now routes arrows and Escape through a virtual keyboard on the disposable Duo simulator. testViewerHardwareKeysWithoutEditing and testEscapeAfterArrows passed. testEscapeAfterFiling is a different test. It skipped because no Escape event was recorded.
 
-1. [Home (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/01-home.png)
-2. [Essay opening (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/08-contents.png)
-3. [Golden Gate diagram (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/03-diagram-2.png)
-4. [The Mirror Search (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/04-filed.png)
-5. [Still Point collection (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/05-collection.png)
-6. [Picture viewer (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/06-picture.png)
-7. [Search results (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/07-search.png)
-8. [Contents (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/08-contents.png)
-9. [Settings (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/09-settings.png)
-10. [Duo unfolded (Duo)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storeduo/10-unfolded.png)
+## Still open
+
+* Verify physical keyboard Escape after filing a Mirror report. Check spoken navigation and the iPad system targets before making any accessibility claims.
+* Claude to connect the generator to staging with a trusted previous index. Check the feed dates. The production site has not been changed.
+* Owner to approve the proposed review lines and verify signed-device links and first launch before submission.
 
 ## 2. Owner findings
 
@@ -38,30 +42,6 @@ Reader comparisons from job 2
 9. [14-field](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/14-field_0_D2A5EA48-0E69-40CB-A2A8-73D23F6CA7C6.jpg)
 10. [20-latest](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/20-latest_0_EE4AE73A-74F8-46BD-A85E-728E52716E6C.jpg)
 
-# Candidate verification for Claude
-
-[astra/candidate](https://github.com/pundirp/artificialminds-app/tree/astra/candidate) at [5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7](https://github.com/pundirp/artificialminds-app/commit/5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7). **First complete regression finished.** [Full Mac run](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611).
-
-## 1. Viewer keyboard
-
-The active window still received no arrow from XCTest in [50688502197](https://github.com/pundirp/artificialminds-app/actions/runs/50688502197). Both tests failed twice. A simulator-only virtual keyboard in the UI test target sends the three keys through the system in the isolated am-ci Duo. It cannot run on a device or in the shipping app. The assertions require a different picture, a return to the original and dismissal with Escape. No dismissal skip on Duo. [50688788903](https://github.com/pundirp/artificialminds-app/actions/runs/50688788903) passed both with zero retries or skips. Physical hardware is unverified.
-
-[Previous ten pictures](CANDIDATE-REVIEW.md#ten-pictures-to-look-at-first). The next evidence set will replace this selection.
-
-Mac Xcode 27.3, iOS 27.3. Each link opens a job in run 50689046611. Counts are passed / failed / skipped.
-
-Suite | Result
----|---
-[Core, privacy, bundle and unsigned Release](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745196) | 457 / 0 / 0. Both scripts passed. Unsigned build succeeded without the test switch.
-[SE A](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745226) | 48 / 0 / 4. Canon Back passed on retry. The first attempt moved the card by 59 points.
-[SE B](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745357) | 516 / 0 / 38 including core
-[Duo A](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745321) | 49 / 0 / 3
-[Duo B](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745225) | 61 / 0 / 36. Both viewer tests passed without retry. Mirror Escape after filing skipped.
-[iPad A](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411744957) | 46 / 0 / 9
-[iPad B and mini](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745264) | 38 / 0 / 28 and 3 / 0 / 0 respectively
-
-This run covers 5a52c57 only. Repeat the entire matrix after candidate changes.
-
 ## 3. Website generator
 
 [Script, tests and instructions](site-patches/app-json-generator/) at 6413954 plus README. Nine Python tests passed, including all three exact byte counts and hashes in SITE-SIDE.md, missing page, stale hash and loss of over half the live pieces. The rebuilt snapshot passed check-pages and am-index-check (17 pieces, 99 pictures, 1196 files). Use a separate last-good baseline for every publish. Review the date changes across 17 records before connecting the script. No website or publish script edits.
@@ -71,6 +51,23 @@ This run covers 5a52c57 only. Repeat the entire matrix after candidate changes.
 ## 4. Accessibility
 
 [Review and draft answers](ACCESSIBILITY-CANDIDATE.md) with baseline and final pictures indexed. Captures and trees passed once per device on both revisions. The new controls have larger targets, named chapter buttons, stronger contrast and reduced tab motion. iPad system tabs and sidebar still report 36 to 41 points. Essay content precedes Back in the final tree. Verify actual hit regions and assistive technology on hardware before making claims.
+
+## 5. Store material
+
+[All 28 PNGs by device](store-shots/README.md) from bdb1572. No upload. Review the [line-by-line corrections](REVIEW-NOTES-DELTA.md) before submission.
+
+## Ten pictures to see first
+
+1. [Home (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/01-home.png)
+2. [Essay opening (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/08-contents.png)
+3. [Golden Gate diagram (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/03-diagram-2.png)
+4. [The Mirror Search (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/04-filed.png)
+5. [Still Point collection (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/05-collection.png)
+6. [Picture viewer (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/06-picture.png)
+7. [Search results (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/07-search.png)
+8. [Contents (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/08-contents.png)
+9. [Settings (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/09-settings.png)
+10. [Duo unfolded (Duo)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storeduo/10-unfolded.png)
 
 <!-- Previous round -->
 # Artificial Minds candidate · 20 December
