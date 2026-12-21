@@ -1337,13 +1337,11 @@
       },
       "state": "review",
       "scope": [
-        "app/AMCore/Sources/AMCore/Search/ReaderSearch.swift",
-        "app/AMCore/Tests/AMCoreTests/ReaderSearchTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k9.md"
       ],
       "why": "QA-051 recover matching decomposed source text in updated catalogs.",
-      "note": "Frozen for isolated test assembly. Five isolated XCTest cases, 102 quoted titles and 446 fixture checks. Independent review pending. See report on astra/reports.",
-      "updated": "2026-12-21T18:10:11.735Z",
+      "note": "Frozen for isolated test assembly. Five isolated XCTest cases, 102 quoted titles and 446 fixture checks. Independent review pending. See report on astra/reports. ReaderSearch and tests handed to K11.",
+      "updated": "2026-12-21T18:14:53.240Z",
       "head": "7de484aa7e5eb93a09d8bd1023bda78b0f4825b4",
       "published": "7de484aa7e5eb93a09d8bd1023bda78b0f4825b4"
     },
@@ -1449,6 +1447,28 @@
       ],
       "note": "D2 writer transfers KeepPass.swift only, identical on C10. Preserve visible and shared images. No runner or UI.",
       "updated": "2026-12-21T18:13:43.150Z"
+    },
+    {
+      "id": "ios-search-1221-k11",
+      "owner": "Astra / canonical indexing K11",
+      "branch": "astra/ios-search-1221-k11",
+      "base": "astra/ios-search-1221-k9",
+      "start": "7de484aa7e5eb93a09d8bd1023bda78b0f4825b4",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "state": "active",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Search/ReaderSearch.swift",
+        "app/AMCore/Tests/AMCoreTests/ReaderSearchTests.swift",
+        "app/AMCore/Sources/AMCore/Search/SearchEngine.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k11.md"
+      ],
+      "why": "QA-051 index mixed canonical forms together without changing raw source or anchors.",
+      "note": "Lead assigned on frozen K9, 111 ahead and zero behind main. Mixed-line source regression confirmed. No runner or UI.",
+      "updated": "2026-12-21T18:14:53.240Z"
     }
   ]
 }
