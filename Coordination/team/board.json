@@ -7,7 +7,7 @@
       "branch": "astra/coordination",
       "base": "main",
       "start": "dd24f6544f494edad6345dde3408429b5d9b3de5",
-      "state": "active",
+      "state": "closed",
       "scope": [
         "app/Coordination/team",
         "app/AGENTS.md",
@@ -18,8 +18,11 @@
         "app/README.md"
       ],
       "why": "Give independent sessions a common starting point and prevent lost changes.",
-      "note": "Reserve the reports entry points for a one-time link to the team guide. Report base 1dd08685f48c77331008b24d0ebfd11c5ff29b29.",
-      "updated": "2026-12-21T15:10:51.283Z"
+      "note": "Coordination setup delivered. Read back 13 GitHub files and validated the board. All eight Git tests passed on published code. Claude to review and integrate the two startup files into the app and carry the rule to website and Mac. Existing sessions must read the live guide. No product changes.",
+      "updated": "2026-12-21T15:12:06.478Z",
+      "guide_commit": "dc797856454643d915a2cf216072101b30913f72",
+      "startup_commit": "d9743d26fd09c5e9891ab76b1353797794a9e114",
+      "reports_commit": "f71925fc0027099b65008f7b60ab8388a35102be"
     },
     {
       "id": "ios-browser-1221",
