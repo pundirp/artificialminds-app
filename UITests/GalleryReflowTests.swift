@@ -61,6 +61,33 @@ final class GalleryReflowTests: XCTestCase {
         XCTAssertTrue(app.buttons["gallery-today"].firstMatch.wait(for: \.isHittable, toEqual: true, timeout: 8))
     }
 
+    func testSwipedPictureFollowsLayoutAfterClosing() {
+        let device = XCUIDevice.shared
+        let initial = device.orientation
+        defer { device.orientation = initial }
+        device.orientation = .portrait
+        openGallery("UICTContentSizeCategoryL")
+        let card = app.buttons["Empty, All Three"].firstMatch
+        reveal(card)
+        card.tap()
+        let next = app.buttons["Picture 10"].firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 8))
+        next.tap()
+        XCTAssertTrue(app.buttons["Picture 9"].firstMatch.waitForExistence(timeout: 8))
+        let close = app.buttons["viewer-close"].firstMatch
+        close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 8))
+        let last = app.buttons["Where the Cold Broke"].firstMatch
+        for turn in [UIDeviceOrientation.landscapeLeft, .portrait] {
+            device.orientation = turn
+            XCTAssertTrue(last.wait(for: \.isHittable, toEqual: true, timeout: 8))
+            capture("QA-078 swiped return \(turn.rawValue)")
+        }
+        gallery.tap()
+        device.orientation = .landscapeLeft
+        XCTAssertTrue(app.buttons["gallery-today"].firstMatch.wait(for: \.isHittable, toEqual: true, timeout: 8))
+    }
+
     func testCollectionHeadingAtMaximumType() {
         let device = XCUIDevice.shared
         let initial = device.orientation

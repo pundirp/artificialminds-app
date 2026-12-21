@@ -149,16 +149,11 @@ struct GalleryView: View {
                             HStack(alignment: .top, spacing: 10) {
                                 ForEach(row.pictureIDs, id: \.self) { id in
                                     if let p = byID[id] {
-                                        Button {
+                                        GalleryTile(picture: p, height: CGFloat(row.height)) {
                                             gridOrigin = GridOrigin(picture: id, layout: layout)
                                             openedPicture = id
                                             model.presentedPicture = PictureTarget(pictureID: id)
-                                        } label: {
-                                            GalleryPicture(picture: p)
-                                                .frame(width: CGFloat(row.height * p.aspect), height: CGFloat(row.height))
                                         }
-                                        .buttonStyle(.plain)
-                                        .accessibilityLabel(p.title)
                                     }
                                 }
                             }
@@ -225,7 +220,9 @@ struct GalleryView: View {
                 // Back from the viewer at the row of the picture last shown, which may not be the one first tapped.
                 // A swipe in the viewer overrides the tapped row.
                 if closed, let last = LastPlace.read(LastPlace.galleryPicture), last != openedPicture, let r = rowOf(last) {
-                    gridOrigin = nil
+                    // Another size can land after Close. Only carry a live grid origin
+                    // forward, so a cancelled return or Today's picture stays independent.
+                    if gridOrigin != nil { gridOrigin = GridOrigin(picture: last, layout: layout) }
                     returningToTop = false
                     proxy.scrollTo(r, anchor: .center)
                 }
@@ -338,10 +335,43 @@ struct TodayBlock: View {
 struct GalleryPicture: View {
     var picture: Picture
     var large = false
+    var tileState: Binding<GalleryTileState>? = nil
 
     var body: some View {
         StoredImage(url: picture.smallFile, tint: Color(css: picture.colour)?.opacity(0.12) ?? Theme.tint,
-                    alt: picture.title, fallback: picture.file)
+                    alt: picture.title, fallback: picture.file, tileState: tileState)
+    }
+}
+
+/// The tile stays a single button. Its tint alone means the picture is still
+/// loading. Indicate a failure only when both sizes have been tried.
+private struct GalleryTile: View {
+    let picture: Picture
+    let height: CGFloat
+    let open: () -> Void
+    @State private var state = GalleryTileState.loading
+    private static let checkDecode = AppModel.uiTesting &&
+        ProcessInfo.processInfo.arguments.contains("-uiTestingGalleryDecode")
+
+    var body: some View {
+        Button(action: open) {
+            GalleryPicture(picture: picture, tileState: $state)
+                .frame(width: height * CGFloat(picture.aspect), height: height)
+                .overlay {
+                    if state.failure != nil {
+                        Image(systemName: "exclamationmark.triangle")
+                            .resizable().scaledToFit()
+                            .frame(maxWidth: 22, maxHeight: 22)
+                            .foregroundStyle(Theme.inkSoft)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(picture.title)
+        .accessibilityValue(Text(state.failure ?? ""), isEnabled: state.failure != nil)
+        .accessibilityIdentifier("gallery-loaded-" + picture.id, isEnabled: Self.checkDecode && state == .loaded)
     }
 }
 
