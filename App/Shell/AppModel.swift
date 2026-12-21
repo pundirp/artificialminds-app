@@ -77,6 +77,8 @@ final class AppModel {
     var curtain = false
     var showSettings = false
     var searchQuery = ""
+    /// One-shot target for an excerpt in the Gallery introduction. GalleryView consumes it after navigation.
+    var gallerySearchLine: String?
     /// The Home card open when the reader left, so Back returns to it.
     var openHomeCard: String?
     /// The Home band at the top of the screen, kept across a turn of the phone, which swaps Home's layout (tester A04).
@@ -669,13 +671,18 @@ final class AppModel {
 
     // MARK: Going places
 
-    func open(_ url: URL) {
+    func open(_ url: URL) { openResult(url, galleryLine: nil) }
+
+    func openResult(_ url: URL, galleryLine: String?) {
         guard let router, launch == .ready else { trace("address waits for the tabs"); pendingURL = url; return }
         trace("address opens now")
-        go(router.route(url))
+        navigate(router.route(url), galleryLine: galleryLine)
     }
 
-    func go(_ route: Route) {
+    func go(_ route: Route) { navigate(route, galleryLine: nil) }
+
+    private func navigate(_ route: Route, galleryLine: String?) {
+        gallerySearchLine = nil
         // Where Back returns from the reader (search, Settings) holds only for a route that opens the reader; any
         // other route forgets it, so a later essay's Back does not open Search out of nowhere (review R-05).
         switch route {
@@ -698,7 +705,7 @@ final class AppModel {
                 if coverIsOverSearch {
                     let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
                     closeCovers()
-                    later(after: going) { self.go(route) }
+                    later(after: going) { self.navigate(route, galleryLine: galleryLine) }
                     return
                 }
                 // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
@@ -710,7 +717,7 @@ final class AppModel {
                 let going: Presenter = showSearch ? .search : .settings
                 showSearch = false; showSettings = false
                 later(after: going) {
-                    self.go(route)
+                    self.navigate(route, galleryLine: galleryLine)
                     Task { @MainActor in try? await Task.sleep(for: .milliseconds(700)); self.curtain = false }
                 }
                 return
@@ -720,7 +727,10 @@ final class AppModel {
         switch route {
         case .home: closeCovers(); tab = .home
         case .latest: closeCovers(); tab = .latest
-        case .gallery: closeCovers(); tab = .gallery
+        case .gallery:
+            closeCovers()
+            tab = .gallery
+            gallerySearchLine = galleryLine
         case .experiments: closeCovers(); tab = .experiments
         case .search(let q):
             searchQuery = q ?? ""

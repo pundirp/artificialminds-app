@@ -337,7 +337,10 @@ struct SearchView: View {
         }
         var ok = CharacterSet.urlFragmentAllowed; ok.insert("%")
         if f.unicodeScalars.allSatisfy({ ok.contains($0) }) { c.percentEncodedFragment = f } else { c.fragment = f }
-        if let u = c.url { model.open(u) }
+        if let u = c.url {
+            // The native gallery has no web text-fragment handler. Carry the matching introduction line.
+            model.openResult(u, galleryLine: page.id == "stillpoint" ? line.text : nil)
+        }
     }
 }
 
