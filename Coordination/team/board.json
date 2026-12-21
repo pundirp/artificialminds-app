@@ -2685,7 +2685,7 @@
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
         "astra/ios-isolate-1221-c25": "c7e4816d43df207178a4affa6820417a38f8d1c0"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA082 missing bundled artwork in partial offline store.",
       "scope": [
         "app/App/Shell/AppModel.swift",
@@ -2694,8 +2694,11 @@
         "app/AMCore/Tests/AMCoreTests/StarterRecoveryTests.swift",
         "app/Coordination/astra-reports/tasks/ios-starter-1221-d21.md"
       ],
-      "note": "C24 production base 171 ahead 0 behind main. C25 owner approved AppModel transfer. Ordinary projection of C25-C27 matches C24. Restore only missing current bundled image assets. Preserve removal, newer bytes and test-only first launch.",
-      "updated": "2026-12-21T21:42:51.706Z"
+      "note": "QA082 3ad29d4dce50c56097b1f82df85e59ad8ec4228b on C24. Four Swift parses, isolated SDK checks and two XCTest cases passed. Independent native retest pending. Approved for isolated test assembly. Report 9ad5120fe935d5cfeec1e68cbe8f8c07d388035b.",
+      "updated": "2026-12-21T21:46:21.036Z",
+      "head": "3ad29d4dce50c56097b1f82df85e59ad8ec4228b",
+      "published": "3ad29d4dce50c56097b1f82df85e59ad8ec4228b",
+      "reports_commit": "9ad5120fe935d5cfeec1e68cbe8f8c07d388035b"
     },
     {
       "id": "ios-gallery-1221-n13",
