@@ -47,6 +47,25 @@ The baseline is 43 commits ahead of main dd24f65 and none behind. Keep it frozen
 - **Observed** Remote commands c23 and c24 timed out at 60,004 and 60,005 ms. Device eventually acted. Cause unresolved. Do not count this as a confirmed app freeze.
 - **Screenshot evidence** Session command log inspected live in job 156866407518. No durable screenshot. Recheck using separate timestamps for visible response and acknowledgement.
 - **Agent** ios-lead-1221 · **Fix commit** pending diagnosis · **Independent retest** pending.
+## Reproduction queue
+
+These are source-based leads, not device passes or confirmed visual defects. Each is pending screenshot, fix commit and independent retest unless updated below. Test in both orientations unless limited below. Severity provisional.
+
+| ID | Impact | Target | Steps | Expected | Predicted failure | Investigator |
+|---|---|---|---|---|---|---|
+| QA-006 | Medium | All | Open essay, scroll, Menu, choose current essay, Back | Leave essay | Duplicate stack entry | ios-nav-1221-n1 |
+| QA-007 | Medium | All | Menu, type folding, Full site map | Reveal entire map | Filter remains | ios-nav-1221-n1 |
+| QA-008 | Low | All | Menu, type zzzx | Empty result | Unrelated About remains | ios-nav-1221-n1 |
+| QA-009 | Medium | Split landscape | Scroll long expanded Home card, switch to another | Start at top | Old offset persists | Lead QA |
+| QA-010 | Medium | All | Your Order Is on the Truck, note 2 after weights stay fixed, tap internal Talking Machine address | Open essay | Note text loses link | ios-interact-1221-i1 |
+| QA-011 | Medium | All | Finch or Canon, Contents, later chapter, scroll, inspect highlight | Selected chapter | First chapter remains selected | ios-place-1221-r1 |
+| QA-012 | Medium | All | Search, enter prefix, submit immediately, wait one second | Submitted results remain | Delayed partial search replaces them | ios-keys-1221-k1 |
+| QA-013 | Medium | All | Search result to passage, choose another section within 3 seconds, wait 6 seconds | Last selection wins | Original scroll callback overrides selection | ios-place-1221-r1 |
+
+## Activity
+
+- [Six-layout interactive baseline](https://github.com/pundirp/artificialminds-app/actions/runs/50833246853) runs the frozen product via e2f7695, an isolated test workflow. Evidence pending.
+- QA-004 test change [5f2a882](https://github.com/pundirp/artificialminds-app/commit/5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4) adds stricter Duo delivery checks. Product behavior unverified.
 
 ## Coverage
 
