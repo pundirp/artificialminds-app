@@ -1,0 +1,36 @@
+name: Astra unsigned build verification
+on:
+  push:
+    branches: [astra/release-check-1221]
+    paths: [.github/workflows/astra-release-check.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 35
+    steps:
+      - name: Verify exact C29 source, unsigned app and widget
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_NAME" = am-mac
+          builddir=$(mktemp -d "$RUNNER_TEMP/astra-verify.XXXXXXXX")
+          cd "$builddir"
+          git init -q
+          git fetch --quiet --depth=1 https://github.com/pundirp/artificialminds-app.git f10a1e8f48c19f566bb067b884047ea5ce4392bb
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = f10a1e8f48c19f566bb067b884047ea5ce4392bb
+          git rev-parse HEAD
+          xcodebuild -version
+          BIN=$(sh tools/install-xcodegen.sh 2>install.log)
+          "$BIN/xcodegen" generate --spec project.yml >gen.log 2>&1
+          xcodebuild build -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$builddir/DD" -jobs 4 CODE_SIGNING_ALLOWED=NO >build.log 2>&1 || { grep 'error:' build.log | sed -E 's#^.*(/[^/]+\\.swift:)#\\1#' | grep -E '^/[a-zA-Z0-9_]+\.swift:[0-9]' | grep -v '/Users/' | head -10 || true; exit 1; }
+          grep -F '** BUILD SUCCEEDED **' build.log
+          APP=DD/Build/Products/Release-iphoneos/ArtificialMinds.app
+          test -x "$APP/ArtificialMinds"
+          test -d "$APP/PlugIns"
+          find "$APP/PlugIns" -name '*.appex' | grep -q .
+          strings "$APP/ArtificialMinds" >strings.log
+          if grep -Fq -- '-uiTesting' strings.log; then exit 1; fi
+          echo 'Verified unsigned Release app with extension and no UI test switch'
