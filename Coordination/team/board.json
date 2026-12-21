@@ -537,15 +537,16 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-search-1221-k3": "710bfdf358f6a20b5374405345b596c7b6d6856d"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/UITests/HomeSearchTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k4.md"
       ],
       "why": "QA-029. Open the matched Home introduction in Search without resetting its dismissal preference.",
-      "note": "Lead assigned follow-up based on latest C2 test assembly 0a6cf6b, 77 ahead zero behind main, K3 verified ancestor. No HomeView, AppModel or runner edits.",
-      "updated": "2026-12-21T16:09:58.454Z"
+      "note": "QA-029 Home passage now opens in Search, preserving dismissal. C2 dependency verified. SearchView + HomeSearchTests. Swift replay and isolated type-check passed. Independent build, interactive review and regression pending. Report on astra/reports.",
+      "updated": "2026-12-21T16:13:37.894Z",
+      "head": "e5d016b4826cd4b3a6cfbf80bd0a567c719d042c"
     },
     {
       "id": "ios-resume-1221-r4",
