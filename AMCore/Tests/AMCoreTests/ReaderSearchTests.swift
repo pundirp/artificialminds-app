@@ -45,4 +45,24 @@ final class ReaderSearchTests: XCTestCase {
             XCTAssertEqual(engine.searchForReader(query), engine.search(query))
         }
     }
+
+    func testCombiningMarksInPastedQueries() throws {
+        let json = #"""
+        {"v":2,"stems":{},"pieces":[
+          {"id":"test","t":"A séance","u":"test.html","s":[["Jürgen visits cafés.",-1,0,-1]]}
+        ]}
+        """#
+        let engine = SearchEngine(index: try SearchIndex.decode(Data(json.utf8)))
+        for pass in [SearchPass.typing, .paused, .entered] {
+            for word in ["Jürgen", "cafés", "\"A séance\""] {
+                let composed = engine.searchForReader(word, pass: pass)
+                let pasted = engine.searchForReader(word.decomposedStringWithCanonicalMapping, pass: pass)
+                XCTAssertGreaterThan(composed.total, 0)
+                XCTAssertEqual(pasted, composed)
+            }
+        }
+        let hit = try XCTUnwrap(engine.searchForReader("Ju\u{0308}rgen").groups.first?.hits.first)
+        XCTAssertEqual(hit.line.text, "Jürgen visits cafés.")
+        XCTAssertEqual(hit.spans.first, MatchSpan(start: 0, end: 6))
+    }
 }
