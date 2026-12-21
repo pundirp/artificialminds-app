@@ -2778,7 +2778,6 @@
       "start": "49f65409223abfec96b2a61e43d7026356aec7c2",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c28.md"
       ],
       "dependencies": {
@@ -2794,8 +2793,8 @@
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
       "why": "Continue isolated testing on C27, 176 ahead of main and zero behind. Preserve C27 and include D21 and N14 only.",
-      "updated": "2026-12-21T21:53:32.788Z",
-      "note": "C28 delivered to lead QA. Seven blobs unchanged, D21 startup delta applied while preserving C25 isolation. All eight parsed, device tests pending.",
+      "updated": "2026-12-21T22:06:01.974Z",
+      "note": "C28 delivered to lead QA. Seven blobs unchanged, D21 startup delta applied while preserving C25 isolation. All eight parsed, device tests pending. Transferred shared/release to C29 for test assembly only.",
       "head": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
       "published": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
       "reports_commit": "a2aa8f162882f34af4c66dcfbd804519585196e6"
@@ -2867,6 +2866,30 @@
       "head": "f8c60bba300370bfa7c250013b0c186ffd9371fd",
       "published": "f8c60bba300370bfa7c250013b0c186ffd9371fd",
       "reports_commit": "0b11bbfc7e82e8382d383d0acf51d5f22a62c27d"
+    },
+    {
+      "id": "ios-combined-1221-c29",
+      "owner": "Astra / Test assembly C29",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-combined-1221-c29",
+      "base": "astra/ios-combined-1221-c28",
+      "start": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c29.md"
+      ],
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c28": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
+        "astra/ios-search-1221-k12": "355138e15fb439392c5ffdd7225f2e003dbab5fb",
+        "astra/ios-starter-1221-d22": "f8c60bba300370bfa7c250013b0c186ffd9371fd"
+      },
+      "why": "Continue isolated testing on C28, 181 ahead of main and zero behind. Preserve C28 and include K12 and D22 only.",
+      "updated": "2026-12-21T22:06:01.974Z",
+      "note": "Lead approved isolated Search and Starter assembly on C28. No workflow, simulator, release or protected branch edits."
     }
   ]
 }
