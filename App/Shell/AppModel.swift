@@ -26,6 +26,8 @@ final class AppModel {
     var keepingSets: Set<KeepSet> = []
     /// Kept sets whose files did not all arrive in the last pass: their row offers Keep again (review S-05).
     var incompleteSets: Set<KeepSet> = []
+    /// Settings reads the ledger and checks local originals again when the index or pass changes.
+    private(set) var keepRevision = 0
     /// The last pass stopped because the device is full: Settings says "Not enough space on this device." (S-04).
     var storeFull = false
 
@@ -520,6 +522,7 @@ final class AppModel {
     private func apply(_ i: ContentIndex) {
         let old = index
         index = i
+        keepRevision += 1
         places.reconcile(router: LinkRouter(index: i))
         var report: (@Sendable (String) -> Void)?
         if Self.tracing {
@@ -575,6 +578,7 @@ final class AppModel {
         if !restart, keeping != nil { return }
         keeping?.cancel()
         keepGeneration += 1
+        keepRevision += 1
         let generation = keepGeneration
         let online = self.online, lowData = self.lowData
         // Kept always: the search text, and Home's own pictures (Starter/home-art.json) until the index lists them.
@@ -606,7 +610,10 @@ final class AppModel {
                 let todo = p.prefetch.filter { !fetcher.carries($0.url, hash: $0.hash) && tried.insert(SiteURL.key($0.url)).inserted }
                 if todo.isEmpty { break }
                 let sets = Set(todo.compactMap(rowOf))
-                await MainActor.run { self.keepProgress = (0, todo.count); self.keepingSets = sets }
+                await MainActor.run {
+                    guard self.keepGeneration == generation else { return }
+                    self.keepProgress = (0, todo.count); self.keepingSets = sets
+                }
                 for (i, w) in todo.enumerated() {
                     if Task.isCancelled { await self.keepEnded(generation); return }
                     do {
@@ -617,6 +624,7 @@ final class AppModel {
                     } catch StoreError.full {
                         // The device is full: say so, and leave no row "Keeping" for ever (review S-04).
                         await MainActor.run {
+                            guard self.keepGeneration == generation else { return }
                             self.storeFull = true; self.keepProgress = nil; self.keepingSets = []
                             self.keptBytes = store.size()
                         }
@@ -626,13 +634,19 @@ final class AppModel {
                         // A file only learnt from a page that the site does not have is not owed (hunt live-site-2).
                         if KeepPass.leavesIncomplete(error, want: w, learnt: learnt), let set = rowOf(w) { missed.insert(set) }
                     }
-                    if i % 5 == 4 { await MainActor.run { self.keepProgress = (i + 1, todo.count) } }
+                    if i % 5 == 4 {
+                        await MainActor.run {
+                            guard self.keepGeneration == generation else { return }
+                            self.keepProgress = (i + 1, todo.count)
+                        }
+                    }
                 }
             }
             // A newer pass replaced this one: it owns the rows, the progress and the drop (hunt SAN-1).
             if Task.isCancelled { await self.keepEnded(generation); return }
             let incomplete = missed
             await MainActor.run {
+                guard self.keepGeneration == generation else { return }
                 self.keepProgress = nil; self.keepingSets = []; self.incompleteSets = incomplete; self.storeFull = false
                 self.keptBytes = store.size()
             }
@@ -653,6 +667,7 @@ final class AppModel {
     private func keepEnded(_ generation: Int) {
         guard generation == keepGeneration else { return }
         keeping = nil; keepProgress = nil; keepingSets = []
+        keepRevision += 1
     }
 
     /// Where Back from the reader returns when it closes: the search with its query, or Settings (testers C-20, A19).
