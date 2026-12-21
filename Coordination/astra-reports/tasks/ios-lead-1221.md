@@ -14,7 +14,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 |---|---|---|---|---|---|
 | QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | R10 638cff5 held SE stock and preview Figure 4. Duo pending |
 | QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | SE and both Pros held on C2 |
-| QA-003 | L | Canon position drifts | Reader | 5d9aa90 | Reopened on C20 mini rotation plus text change twice |
+| QA-003 | L | Canon position drifts | Reader | 5d9aa90, 5d5d5c3 | Reopened on C20 mini rotation plus text change twice |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
 | QA-005 | Test | Rotation stalls | Lead | — | iPad and 17 Pro Max. Delayed replies despite successful navigation |
 | QA-006 | M | Same essay stacked twice | Navigation | 4ee8d26 | SE C2 passed |
@@ -49,7 +49,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
 | QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | 17 Pro Max C10 local proposal passed both pan directions |
 | QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. C2 Pro Max failed before fix. C15 mini retained Fiction |
-| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 Privacy partly clipped. D15 263fc3e failed on all three SE states. D17 3392687 pending |
+| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 Privacy partly clipped. D15 263fc3e failed on all three SE states. D17 3392687 passed SE C21 six returns |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE C6 dropped retired hits, added result opened |
 | QA-041 | M | Attention labels too small | Interactions | bfcab92 | SE local preview improved. Rotation QA-001 still open |
@@ -87,8 +87,14 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C19 SE A and B, bundled control clear. Keyboard reproduced decoder failure |
 | QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C19 SE twice. Independent source confirmation |
 | QA-075 | M | Experiments loses fifth row after resizing | Devices | a6d9aa0 | Pro 13 C2, unchanged size passed |
-| QA-076 | L | Nonfiction dates cross card borders | Interactions | Pending | C20 mini portrait maximum |
+| QA-076 | L | Nonfiction dates cross card borders | Interactions | ef70b62 proposal | C20 mini portrait maximum |
 | QA-077 | M | Cold launch leaves book detail | Navigation | Investigating | C20 mini twice, warm control held |
+
+## C21 SE portrait · 157097808122 · Settings returns
+
+- QA-038 independent pass D17 3392687. Three controls with maximum system type, flick to bottom and open Privacy twice per condition. A after 98/99 and retry, B after successful Gallery Keep, and bundled offline without Keep. All six Back actions restored the complete row at y446–577 of 621. Manual drag back to Reading held, Done → menu → Settings started at Reading. C22 automation pending.
+- QA-073 confirmed again. Both local servers showed a broken Privacy image after settling. Bundled offline showed the scales. C23 contains D18, separate retest queued. No new export.
+- QA-003 5d5d5c3 independent Keyboard simulation passed 159 checks, 768 displacements and 40 interruptions. A late artificial reset after Back can still displace the list. Check on mini. QA-077 source review confirms only shelf was persisted, repair assigned to Navigation.
 
 ## C20 iPad mini · restore while inside a book
 
