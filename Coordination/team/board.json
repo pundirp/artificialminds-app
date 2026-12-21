@@ -1592,10 +1592,11 @@
         "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
         "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
         "app/AMCore/Tests/AMCoreTests/FetcherCancellationTests.swift",
+        "app/AMCore/Sources/AMCore/Store/Ledger.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d11.md"
       ],
-      "note": "D8 failed independent review. D4 cancellation fixture will use generic file names for arbitrary payloads. No UI, runner or workflow.",
-      "updated": "2026-12-21T18:20:26.987Z"
+      "note": "D8 failed independent review. D4 cancellation fixture will use generic file names for arbitrary payloads. No UI, runner or workflow. Include backward-compatible verified image hashes to avoid decoding every image on every launch.",
+      "updated": "2026-12-21T18:22:14.037Z"
     },
     {
       "id": "site-grammar-1221-i11",
