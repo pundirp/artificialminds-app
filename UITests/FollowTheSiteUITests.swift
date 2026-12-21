@@ -221,6 +221,34 @@ final class FollowTheSiteUITests: XCTestCase {
         return found
     }
 
+    // B keeps the A search entries even though the catalog no longer contains essay 4.
+    // Other essays still match its title, so an empty or unresponsive sheet cannot pass.
+    private func checkSearchGroup(_ title: String, present: Bool, when: String) {
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"].firstMatch
+        guard field.waitForExistence(timeout: 5) else {
+            check(false, "\(when): Search opens")
+            return
+        }
+        let clear = app.buttons["Clear"].firstMatch
+        if clear.exists { clear.tap() }
+        field.tap()
+        field.typeText(title + "\n")
+        let groups = app.buttons.matching(identifier: "search-group")
+        check(groups.firstMatch.waitForExistence(timeout: 6), "\(when): search still returns matching articles")
+        if !present {
+            // This surviving group confirms the new query has replaced the previous one.
+            let survivor = groups.matching(NSPredicate(format: "label CONTAINS[c] %@", "The AI-Future Canon")).firstMatch
+            check(survivor.waitForExistence(timeout: 6), "\(when): matching published essay remains")
+        }
+        let match = groups.matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
+        let correct = present ? match.waitForExistence(timeout: 4) : match.waitForNonExistence(timeout: 4)
+        check(correct, "\(when): \(title) search group present = \(present)")
+        shot("search-inventory-\(when)")
+        app.buttons["Done"].firstMatch.tap()
+        _ = field.waitForNonExistence(timeout: 5)
+    }
+
     /// What must hold after version B, whatever was served since.
     private func checkB(_ when: String, full: Bool) {
         let newTitle = expect["newTitle"] as? String ?? "?"
@@ -231,6 +259,7 @@ final class FollowTheSiteUITests: XCTestCase {
         let picturesB = expect["picturesB"] as? Int ?? -1
         check(gallery(picturesB), "\(when): the gallery counts \(picturesB) pictures")
         check(search(expect["word"] as? String ?? "?"), "\(when): search finds the word only in version B")
+        checkSearchGroup(removed, present: false, when: when)
         guard full else { return }
         // Home: the new essay's card.
         tab("Home").tap()
@@ -269,6 +298,7 @@ final class FollowTheSiteUITests: XCTestCase {
         check(latestHas(removed, in: labelsA), "A: Latest lists \(removed)")
         check(!latestHas(newTitle, in: labelsA), "A: Latest has no new essay")
         check(gallery(expect["picturesA"] as? Int ?? -1), "A: the gallery counts \(expect["picturesA"] ?? "?") pictures")
+        checkSearchGroup(removed, present: true, when: "A")
         check(!search(word), "A: search does not find the word of version B")
         check(openFromLatest(essay), "A: essay 10 opens")
         check(waitShown(), "A: essay 10 shown")
