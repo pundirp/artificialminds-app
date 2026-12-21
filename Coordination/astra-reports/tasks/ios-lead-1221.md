@@ -84,6 +84,14 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
 | QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone at Large and maximum |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C15 mini portrait and landscape, three books |
+| QA-073 | H | Valid Privacy AVIF rejected | Devices | Pending | C19 SE A and B, bundled control clear. Keyboard reproduced decoder failure |
+| QA-074 | M | Invalid response blamed on connectivity | Navigation | Pending | C19 SE twice. Independent source confirmation |
+
+## SE local image failures · C19 57fcc12 · [50884554152](https://github.com/pundirp/artificialminds-app/actions/runs/50884554152/job/157064631415)
+
+- QA-073 **high**. Portrait SE, both fresh local stores A and B without starter pages. Settings → Keep Gallery → maximum system text → bottom → Privacy. Expected scales above the title. A large empty square with a blue question mark remains. Switch to normal bundled offline launch and repeat. Both scales appear. Keyboard independently tested all four Privacy hero AVIF variants. Each failed the 1px thumbnail used by the validator despite successful decoding at 8px and 32px and full size. Both fixture sets contain the images. Distinct from QA-055. Check other assets and preserve rejection of corrupt input. Reader impact on the original baseline still needs separate attribution.
+- QA-074. Fresh A store → Gallery → down → first tile → next → previous. The local server returns HTML with HTTP success instead of an image for picture 1. Picture 2 renders, picture 1 claims This needs a connection twice. Expect accurate feedback when the network works but the response is invalid. Independent code review by Keyboard confirmed a common fallback. No text change authorized. Both observations by live screen only.
+- Folded Duo C15 focused checks [50875245866](https://github.com/pundirp/artificialminds-app/actions/runs/50875245866/job/157032354223) executed three tests in 86 seconds, no failures. Earlier than the revised bounds assertions. C21 inventory 491 core and 181 UI tests before skips. The current local transport substitutes test code. It does not qualify as unchanged final regression.
 
 ## SE C19 temporary preview · [50885104337](https://github.com/pundirp/artificialminds-app/actions/runs/50885104337/job/157066548669) · offline portrait unless noted
 
