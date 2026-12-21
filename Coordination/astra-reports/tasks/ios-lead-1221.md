@@ -48,14 +48,14 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-034 | M | Retired artwork restored | Reader | a900102 | SE C6 delayed 100 → 99 passed |
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
 | QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | 17 Pro Max C10 local proposal passed both pan directions |
-| QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. C2 Pro Max failed before fix |
+| QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. C2 Pro Max failed before fix. C15 mini retained Fiction |
 | QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 Privacy partly clipped. D15 263fc3e retest pending |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE C6 dropped retired hits, added result opened |
 | QA-041 | M | Attention labels too small | Interactions | bfcab92 | SE local preview improved. Rotation QA-001 still open |
 | QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | SE local preview improved. Rotation QA-001 still open |
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C6 passed protein → folding |
-| QA-044 | M | Latest loses origin after resize | Devices | 119a6c7, e9a403a | D6 restored 132 of 132 delayed targets. Intermediate widths still a risk |
+| QA-044 | M | Latest loses origin after resize | Devices | 119a6c7, e9a403a | SE and mini C15 retained Same Camera after resizing |
 | QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Pro and SE C6 Law and Canon. R8 on-device retest pending |
 | QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | C10 phone Contents passed. Split sidebar still pending |
 | QA-047 | M | Gallery indexes unavailable text | Navigation | 9a0caf2 | Mini C2 reproduced |
@@ -82,7 +82,14 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
-| QA-071 | M | Full ranking loses book and score labels | Interactions | 2582548 proposal | C2 phone at Large and maximum |
+| QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone at Large and maximum |
+| QA-072 | M | Book detail loses cover and score bars | Reader | Pending | C15 mini portrait and landscape, three books |
+
+## iPad mini · C15 b1f2232 offline · [50873888078](https://github.com/pundirp/artificialminds-app/actions/runs/50873888078/job/157027589004)
+
+- QA-072. Portrait at Large. Home → Canon → The Next 50 → Fiction → Speak. Expect compact art and score bars as in the phone detail. Only the percentage labels and values remain. Back → Machinehood → pull down from the top → landscape left. Same absence, even after settling. Back restores illustrated cards with bars. Repeat via Top Shelf → The Diamond Age landscape. Same failure. Reader identified auto width collapse under inline-size containment. No new captures exported.
+- QA-037. After Speak → Back twice → relaunch offline → red title. Fiction retained, #53 and #61 above #66 and #68. The Next 50 correctly selected. QA-044. Landscape → Latest at maximum text → scroll down → Same Camera → Large → Back. Entire Same Camera row returned at the top.
+- QA-071. Independent review found a saved-position risk in the first proposal. Use d06412a instead, pending further checks. SE preview job 157054269096 exited 128 during transport setup before test. GitHub rejected retry while siblings are running.
 
 ## iPhone 17 Pro Max · offline C10 preview · [50865474216](https://github.com/pundirp/artificialminds-app/actions/runs/50865474216/job/156998240520)
 
