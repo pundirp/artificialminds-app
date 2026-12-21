@@ -54,16 +54,38 @@ final class ReadingMenuNavigationTests: XCTestCase {
     func testFullMapClearsFilterFromBothGridAndMap() {
         openMenu()
         let full = app.buttons["Full site map"].firstMatch
-        let gallery = app.buttons["Still Point Gallery"].firstMatch
-        for _ in 0..<2 {
+        let field = app.textFields.firstMatch
+        let chapter = "Predict how a protein folds"
+        let gallery = "Still Point Gallery"
+        // Home also exposes the Gallery title as a button. Identify the menu's own
+        // ScrollView with a chapter in filtered mode and its About link in full mode.
+        // Both anchors must be present when checking their respective contents.
+        let filtered = app.scrollViews.containing(.button, identifier: chapter).firstMatch
+        let complete = app.scrollViews.containing(.button, identifier: "About Artificial Minds").firstMatch
+        for start in ["grid", "map"] {
             filter("folding")
-            XCTAssertTrue(app.buttons["Predict how a protein folds"].firstMatch.waitForExistence(timeout: 5))
-            XCTAssertFalse(gallery.exists)
+            XCTAssertTrue(filtered.buttons[chapter].firstMatch.waitForExistence(timeout: 5))
+            XCTAssertEqual((field.value as? String)?.lowercased(), "folding")
+            capture("QA-007-filtered-from-\(start)")
+            let matches = app.buttons.matching(NSPredicate(format: "label == %@", gallery))
+            let evidence = XCTAttachment(string: matches.debugDescription)
+            evidence.name = "QA-007-gallery-buttons-from-\(start)"
+            evidence.lifetime = .keepAlways
+            add(evidence)
+            XCTAssertFalse(filtered.buttons[gallery].firstMatch.exists, "Unrelated map entry from \(start)")
+            XCTAssertTrue(filtered.buttons[chapter].firstMatch.exists)
+            XCTAssertFalse(full.isSelected)
+            XCTAssertTrue(full.isHittable)
             full.tap()
-            capture("QA-007-full-map")
-            XCTAssertTrue(gallery.waitForExistence(timeout: 5))
-            XCTAssertTrue(full.isSelected)
             XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+            let restored = complete.buttons[gallery].firstMatch
+            XCTAssertTrue(restored.waitForExistence(timeout: 5))
+            capture("QA-007-full-map-from-\(start)")
+            XCTAssertTrue(restored.isHittable)
+            XCTAssertTrue(full.isSelected)
+            XCTAssertTrue(field.exists)
+            let value = field.value as? String ?? ""
+            XCTAssertTrue(value.isEmpty || value == field.placeholderValue, "Uncleared filter: \(value)")
         }
         full.tap()
         XCTAssertTrue(app.buttons["tile-2a"].firstMatch.waitForExistence(timeout: 5))
