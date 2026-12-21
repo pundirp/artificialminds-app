@@ -101,7 +101,14 @@ struct PictureViewer: View {
                        right: { if i + 1 < pictures.count { withAnimation { current = pictures[i + 1].id } } })
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
-        .onAppear { if current.isEmpty { current = startID } }
+        .onAppear {
+            if current.isEmpty { current = startID }
+            // The saved screen already names the newly opened picture. Only a swipe
+            // or arrow in this viewer should override it or move the grid on Close.
+            if LastPlace.read(LastPlace.galleryPicture) != current {
+                LastPlace.save(nil, LastPlace.galleryPicture)
+            }
+        }
         .alert(Words.photosNotAllowed, isPresented: $deniedAlert) {
             // Screen Time's restriction cannot be changed in the app's settings: no Settings button then (S-32).
             if !restricted {
