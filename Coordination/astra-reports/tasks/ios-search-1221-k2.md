@@ -33,3 +33,21 @@ On any device, search folding. Expand Show 15 more in the first article, then Cl
 Replaying the display rule on the filtered bundled index returned 28 visible hits before the change and five with Show 23 more after. SearchSubmissionTests/testExpandedArticleIsScopedToOneQuery captures QA-015-new-search. Test the same-query Back route separately.
 
 Both changes passed Swift syntax checks and exact GitHub readback. These tests use the frozen offline index. Update the disclosure count fixtures deliberately if those articles change. The originating writer has not run either simulator or certified either repair. Lead QA owns the interactive evidence and independent results.
+
+## Extended search and experiment navigation work
+
+Final K2 tip [c1120b5](https://github.com/pundirp/artificialminds-app/commit/c1120b5b6180d0f988bf98f5a66d8df3e51d3521) includes the preceding three repairs and the two changes below. Five commits ahead of bdb1572. N3 is the separate GalleryView consumer for QA-018. Both the integration agent and N3 have the frozen K2 SHA.
+
+### QA-018 | Gallery introduction target
+
+[Search and model change](https://github.com/pundirp/artificialminds-app/commit/11e25d378a9fdabe832b6fd8648f0ab3ebf2e147). The native Gallery cannot follow a web text fragment. Carry the exact matching SearchLine through both deferred dismissal callbacks and assign it to the app instance once Gallery is selected. N3 must consume it once and clear the pending value, including when the search originated over Gallery. Ordinary Gallery opens and collection links carry no introduction text.
+
+After integrating N3, search for stillness and tap the introduction sentence. Check the matching paragraph appears under About Still Point and that subsequent ordinary visits do not jump back. Repeat starting in Gallery itself. Verify that a search result for a collection image still opens the correct viewer. The indexed introduction also contains some names which have no literal match in the bundled introduction. The consumer should not imply those lines have been highlighted.
+
+### QA-020 | Where the Light Begins returns to a second copy of its essay
+
+[AppModel change and UI test](https://github.com/pundirp/artificialminds-app/commit/c1120b5b6180d0f988bf98f5a66d8df3e51d3521). Both in-page return links point to #s4-5 instead of #experiments. When opened over its own essay, the experiment must uncover the existing reader. Replaying the extracted dismissal predicate for six cases changed only the in-page return from this experiment over this essay. A direct external address, a different underlying essay, another fragment or a different source retained the previous routing. Standalone experiment routing is outside the changed branch.
+
+Run ExperimentReturnTests/testFifthExperimentReturnsToOriginalEssay on both versions. In chapter IV of Can Artificial Minds Feel, open Where the Light Begins, tap From the essay, then Back once. Expect the prior screen, without an extra copy of the essay. Compare QA-020-experiment, QA-020-returned, QA-020-one-back. Repeat with the lower link. Also launch independently from Experiments and verify From the essay still reaches Can they suffer? at #s4-5.
+
+Swift syntax and source readback passed. No UI test run, visual certification or simulator use by this writer. Independent checks remain open for all five findings.
