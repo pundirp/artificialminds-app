@@ -2654,8 +2654,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Support/StoredImage.swift",
-        "app/UITests/GalleryFailureTests.swift",
         "app/Coordination/astra-reports/tasks/ios-tile-1221-n12.md"
       ],
       "why": "QA-081. Mark failed grid artwork while preserving successful and loading states. N11 contains C24 with 172 commits over main.",
@@ -2666,8 +2664,8 @@
         "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
-      "updated": "2026-12-21T21:45:24.644Z",
-      "note": "QA-081 confirmed grid failures only. 477 assertions and SDK checks passed with stand-ins, native review pending. Isolated assembly approved after independent review. Author transfers app/App/Gallery/GalleryView.swift only to ios-gallery-1221-n13 on N11 after ancestry and identity checks.",
+      "updated": "2026-12-21T21:47:50.071Z",
+      "note": "QA-081 confirmed grid failures only. 477 assertions and SDK checks passed with stand-ins, native review pending. Isolated assembly approved after independent review. Author transfers app/App/Gallery/GalleryView.swift only to ios-gallery-1221-n13 on N11 after ancestry and identity checks. Author transfers app/App/Support/StoredImage.swift only to ios-tile-1221-n14 on N13 after ancestry and identity checks. Author transfers app/UITests/GalleryFailureTests.swift only to ios-tile-1221-n14 on N13 after ancestry and identity checks.",
       "head": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
       "published": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
       "reports_commit": "70dd361f5bcb343e67fe26ea47cf06b5e98ad404"
@@ -2709,7 +2707,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Gallery/GalleryView.swift",
         "app/UITests/GalleryReflowTests.swift",
         "app/Coordination/astra-reports/tasks/ios-gallery-1221-n13.md"
       ],
@@ -2721,11 +2718,36 @@
         "astra/ios-gallery-1221-n11": "b54957dc9ae39704612285a28874b9b74759a6cb",
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
-      "updated": "2026-12-21T21:47:25.190Z",
-      "note": "QA-078 swiped selection retained after Close. Expanded 240 Swift callback assertions passed, native review pending. Hold assembly for N14.",
+      "updated": "2026-12-21T21:47:50.071Z",
+      "note": "QA-078 swiped selection retained after Close. Expanded 240 Swift callback assertions passed, native review pending. Hold assembly for N14. Author transfers app/App/Gallery/GalleryView.swift only to ios-tile-1221-n14 on N13 after ancestry and identity checks.",
       "head": "f0388848c5c4ecbdd8244fab6cc92025188f84cd",
       "published": "f0388848c5c4ecbdd8244fab6cc92025188f84cd",
       "reports_commit": "7a7a99fed35ef077eb505a5dae1f6674b145415d"
+    },
+    {
+      "id": "ios-tile-1221-n14",
+      "branch": "astra/ios-tile-1221-n14",
+      "owner": "Astra / Gallery N14",
+      "base": "astra/ios-gallery-1221-n13",
+      "start": "f0388848c5c4ecbdd8244fab6cc92025188f84cd",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Gallery/GalleryView.swift",
+        "app/App/Support/StoredImage.swift",
+        "app/UITests/GalleryFailureTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-tile-1221-n14.md"
+      ],
+      "why": "QA-081. Reject cancelled image decodes and verify successful tile recovery. N13 includes N12 and C24, 174 commits ahead of main.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-gallery-1221-n13": "f0388848c5c4ecbdd8244fab6cc92025188f84cd",
+        "astra/ios-tile-1221-n12": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
+        "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
+      },
+      "updated": "2026-12-21T21:47:50.071Z",
+      "note": "N13 GalleryView and N12 StoredImage plus GalleryFailureTests handoff."
     }
   ]
 }
