@@ -156,6 +156,26 @@
       "why": "QA-010. Preserve interactive footnote links in the native note sheet. Candidate is 43 commits ahead of main, none behind.",
       "updated": "2026-12-21T15:22:25.894Z",
       "note": "Claim QA-010 Swift note handling and offline test. Lead owns the simulator and independent review."
+    },
+    {
+      "id": "ios-search-1221-k2",
+      "owner": "Astra / search submission K2",
+      "branch": "astra/ios-search-1221-k2",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      },
+      "scope": [
+        "app/App/Search/SearchView.swift",
+        "app/UITests/SearchSubmissionTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k2.md"
+      ],
+      "state": "active",
+      "why": "QA-012. Prevent a slower prefix search from replacing the submitted search results after Return.",
+      "note": "Branch off the frozen reader, 43 ahead and zero behind main. Isolated Swift SearchEngine replay with bundled index shows 4 entered vs 64 paused results for art. Lead QA coordinates independent simulator testing.",
+      "updated": "2026-12-21T15:24:36.109Z"
     }
   ]
 }
