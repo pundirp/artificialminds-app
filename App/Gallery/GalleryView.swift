@@ -39,6 +39,16 @@ struct GalleryView: View {
     @State private var introductionOpen = false
     @State private var restored = false
     @State private var openedPicture: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private struct GridLayout: Equatable {
+        let width, height: CGFloat
+        let typeSize: DynamicTypeSize
+    }
+    private struct GridOrigin: Equatable {
+        let picture: String
+        let layout: GridLayout
+    }
+    @State private var gridOrigin: GridOrigin?
     // During a return to the top, passing rows must not become the new restore target.
     @State private var returningToTop = false
     /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when
@@ -68,6 +78,7 @@ struct GalleryView: View {
         GeometryReader { g in
             let side = CGFloat(Layout.side)
             let inner = g.size.width.rounded() - side * 2
+            let layout = GridLayout(width: inner, height: g.size.height.rounded(), typeSize: typeSize)
             let rows = GalleryGrid.rows(pictures, width: Double(inner), gap: 10)
             // The row that holds a picture: the viewer's last picture is where the gallery comes back to (C-21).
             let rowOf: (String?) -> String? = { id in
@@ -107,6 +118,7 @@ struct GalleryView: View {
                             // second search made while this introduction is already on screen.
                             .onChange(of: model.gallerySearchLine, initial: true) { _, line in
                                 guard let target = Introduction.bundled?.passage(for: line) else { return }
+                                gridOrigin = nil
                                 restored = true
                                 model.gallerySearchLine = nil
                                 proxy.scrollTo(target, anchor: .top)
@@ -128,15 +140,8 @@ struct GalleryView: View {
                         TodayBlock(picture: today, width: inner)
                             .padding(.top, 20)
                     }
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("The Collection")
-                            .font(Theme.serif(24, relativeTo: .title2))
-                            .foregroundStyle(Theme.ink)
-                            .accessibilityAddTraits(.isHeader)
-                        Spacer(minLength: 12)
-                        SmallCapsLabel(text: "All \(pictures.count) AI artworks")
-                    }
-                    .padding(.top, 28)
+                    CollectionHeading(count: pictures.count)
+                        .padding(.top, 28)
                     LazyVStack(alignment: .leading, spacing: 10) {
                         // Each row keyed by its pictures, not by its place in the list, whose rows change with the width
                         // (Latest's months keyed by place went missing on iOS 27.0, hunt ui-matrix-1).
@@ -144,7 +149,11 @@ struct GalleryView: View {
                             HStack(alignment: .top, spacing: 10) {
                                 ForEach(row.pictureIDs, id: \.self) { id in
                                     if let p = byID[id] {
-                                        Button { model.presentedPicture = PictureTarget(pictureID: id) } label: {
+                                        Button {
+                                            gridOrigin = GridOrigin(picture: id, layout: layout)
+                                            openedPicture = id
+                                            model.presentedPicture = PictureTarget(pictureID: id)
+                                        } label: {
                                             GalleryPicture(picture: p)
                                                 .frame(width: CGFloat(row.height * p.aspect), height: CGFloat(row.height))
                                         }
@@ -175,6 +184,7 @@ struct GalleryView: View {
             }
             // A scroll by the reader wins over the picture last viewed (review S-08).
             .onScrollPhaseChange { _, phase in
+                if phase == .tracking || phase == .interacting { gridOrigin = nil }
                 if phase == .interacting {
                     returningToTop = false
                     LastPlace.save(nil, LastPlace.galleryPicture)
@@ -189,17 +199,40 @@ struct GalleryView: View {
                 }
                 restored = true
             }
-            .onChange(of: model.presentedPicture?.pictureID) { _, id in if let id { openedPicture = id } }
+            .onChange(of: model.presentedPicture?.pictureID) { _, id in
+                if let id {
+                    if gridOrigin?.picture != id { gridOrigin = nil }
+                    openedPicture = id
+                }
+            }
+            .onChange(of: introductionOpen) { _, _ in gridOrigin = nil }
+            .onChange(of: model.tab) { _, tab in if tab != .gallery { gridOrigin = nil } }
+            // Closing an unchanged picture normally leaves the exact offset alone. A size
+            // change can arrive after the cover disappears, so keep the tapped ID until
+            // the next gesture. Resolve it in each new layout, never by old row index.
+            .task(id: model.presentedPicture == nil ? layout : nil) {
+                guard model.presentedPicture == nil, let saved = gridOrigin, saved.layout != layout else { return }
+                await Task.yield()
+                guard !Task.isCancelled, model.presentedPicture == nil, gridOrigin == saved,
+                      model.tab == .gallery, model.gallerySearchLine == nil else { return }
+                let picture = LastPlace.read(LastPlace.galleryPicture) ?? saved.picture
+                guard let r = rowOf(picture) else { gridOrigin = nil; return }
+                gridOrigin = GridOrigin(picture: picture, layout: layout)
+                returningToTop = false
+                proxy.scrollTo(r, anchor: .center)
+            }
             .onChange(of: model.presentedPicture == nil) { _, closed in
                 // Back from the viewer at the row of the picture last shown, which may not be the one first tapped.
-                // Only when the viewer ended on another picture than the one tapped: a look at one picture moves nothing.
+                // A swipe in the viewer overrides the tapped row.
                 if closed, let last = LastPlace.read(LastPlace.galleryPicture), last != openedPicture, let r = rowOf(last) {
+                    gridOrigin = nil
                     returningToTop = false
                     proxy.scrollTo(r, anchor: .center)
                 }
             }
             .onChange(of: model.backToTop) { _, r in
                 guard r.tab == .gallery else { return }
+                gridOrigin = nil
                 returningToTop = true
                 LastPlace.save(nil, LastPlace.galleryPicture)
                 LastPlace.save(nil, LastPlace.galleryRow)
@@ -211,6 +244,45 @@ struct GalleryView: View {
         // The day's turn can be posted off the main thread; the picture is reckoned on it.
         .onReceive(dayTurns) { _ in now = Date() }
         .onChange(of: scenePhase) { _, phase in if phase == .active { now = Date() } }
+    }
+}
+
+/// Keep the two labels on one baseline only when both fit at their natural sizes.
+private struct CollectionHeading: View {
+    let count: Int
+
+    private var title: some View {
+        Text("The Collection")
+            .font(Theme.serif(24, relativeTo: .title2))
+            .foregroundStyle(Theme.ink)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var total: some View {
+        SmallCapsLabel(text: "All \(count) AI artworks")
+    }
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                title.fixedSize()
+                Spacer(minLength: 12)
+                total.fixedSize()
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                ViewThatFits(in: .horizontal) {
+                    title.fixedSize()
+                    Text(verbatim: "The\nCollection")
+                        .font(Theme.serif(24, relativeTo: .title2))
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(2).minimumScaleFactor(0.65)
+                        .accessibilityLabel("The Collection")
+                        .accessibilityAddTraits(.isHeader)
+                }
+                total.fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
