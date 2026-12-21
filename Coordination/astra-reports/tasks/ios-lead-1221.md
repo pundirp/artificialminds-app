@@ -57,7 +57,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C6 passed protein → folding |
 | QA-044 | M | Latest loses origin after resize | Devices | 119a6c7, e9a403a | SE and mini C15 retained Same Camera after resizing |
 | QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | C15 folded passed Law and Fold a shirt. Broader checks pending |
-| QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | C10 phone Contents passed. Split sidebar still pending |
+| QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | C10 phone Contents passed. C21 Pro split sidebar passed in preview |
 | QA-047 | M | Gallery indexes unavailable text | Navigation | 9a0caf2 | Mini C2 reproduced |
 | QA-048 | M | Quiz indexes hidden answers | Interactions | 2bb4940 | Mini C2 reproduced. C15 cover passed hidden citation |
 | QA-049 | M | Map rejects ordinary punctuation | Keyboard | fb017b6 | Independent punctuation replay passed |
@@ -82,7 +82,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15 failed. C19 Close passed both landscape directions and Search return |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 confirmed. C19 local proposal reflows all three books |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C20 phone held both landscape directions |
-| QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone failed. SE C21 proposal passed |
+| QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone failed. SE C21 proposal passed, Pro landscape failed |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C20 mini passed three books in both layouts |
 | QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C23 SE Privacy scales passed on A and B |
 | QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C23 SE 1 → 2 → 1 and valid control passed |
@@ -94,6 +94,12 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-080 | Test | Blank Home preview art on fixture B | Devices | Investigating | Missing 11 fixture images. Shipped controls pass |
 | QA-081 | L | Failed gallery tile indistinguishable from loading | Navigation | Pending | C23 SE local A and B |
 | QA-082 | M | Missing starter art not restored with partial cache | Devices | Investigating | Controlled storage reproduction |
+
+## Pro 13 interactive preview • [50895280983](https://github.com/pundirp/artificialminds-app/actions/runs/50895280983) • C21 with temporary proposals
+
+- QA-046 independent lead retest, landscape left Large. Menu → Talking Machine → chapter 1 → down three screens → 1958 newspaper → whole page at full size → Small glossary in sidebar. Scan dismissed and glossary visibly selected and displayed. Chapter 4 then updated both. Pass on preview only.
+- QA-071 independent lead retest failed. Landscape left Large → Advice From the Elders → down → expand full ranking. Expect legible years and one score label each. With sidebar YEAR was four lines, 2019 split 20/19, fiction and duplicate Predictive and Preparation labels fractured. Closing sidebar still split years. At maximum text portrait showed readable cards. Turning left again without sidebar stacked YEAR vertically and duplicated broken labels. Returning to Large split Ye/ar. Reassigned to Interactions for i19.
+- Evidence viewed directly on simulator remote. No exported screenshots for this run. N14 c50febf passed Keyboard's four cancellation races against N13, pending native bad-image replay.
 
 ## C20 phone and isolated storage probe
 
