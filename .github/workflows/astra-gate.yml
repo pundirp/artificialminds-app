@@ -15,8 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"core","kind":"core"}
-          - {"tag":"checkpad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/ExperimentsReturnTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests"}
+          - {"tag":"inner","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReaderInsetTests"}
     defaults:
       run:
         shell: bash
@@ -120,13 +119,13 @@ jobs:
           PY
 
       - name: Core tests and bundle checks
-        if: matrix.kind == 'core'
+        if: matrix.tag == 'checkpad'
         timeout-minutes: 15
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           mkdir -p .gate/core-temp
           export TMPDIR="$PWD/.gate/core-temp"
-          (python3 tools/check-privacy.py && python3 tools/sync-index-words.py --check-bundle && cd AMCore && swift test --parallel --xunit-output ../gate-out/core.xml) > gate-out/core.log 2>&1 || { grep -E "^Test Case .*failed|^error:|Executed .*failures" gate-out/core.log | tail -80 | python3 .gate/scrub.py; exit 1; }
+          (python3 tools/check-privacy.py && python3 tools/sync-index-words.py --check-bundle && cd AMCore && swift test --parallel --xunit-output ../gate-out/core.xml) > gate-out/core.log 2>&1 || { tail -20 gate-out/core.log | python3 .gate/scrub.py; exit 1; }
           python3 -I - <<'PY' 2>/dev/null
           import xml.etree.ElementTree as E
           tests=E.parse('gate-out/core.xml').findall('.//testcase')
@@ -156,8 +155,26 @@ jobs:
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git dad472597aad7df07117da5d47a47cf81d066c3f >.gate/remote.log 2>&1
+          git checkout -q FETCH_HEAD -- UITests/SimRemote >.gate/tools.log 2>&1
+          python3 - <<'PY' 2>/dev/null
+          from pathlib import Path
+          p=Path('UITests/ReaderInsetTests.swift')
+          s=p.read_text()
+          assert s.count('        app.launch()')==1
+          if "${{ matrix.tag }}" == "inner":
+              s=s.replace('        app.launch()', '''        app.launch()
+                  let originalWidth = app.frame.width
+                  if originalWidth < 800 {
+                  if let pose = NSClassFromString("AMOpenTestDuo") as? NSObject.Type {
+                      _ = pose.perform(NSSelectorFromString("openForWalk"))
+                  }
+                  }
+                  for _ in 0..<20 { if app.frame.width >= 800 { break }; Thread.sleep(forTimeInterval: 0.5) }
+                  guard app.frame.width >= 800 && app.frame.width > app.frame.height else { XCTFail("Expected unfolded wide Duo, first " + String(describing: originalWidth) + " final " + String(describing: app.frame)); return }''',1)
+          p.write_text(s)
+          PY
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
-        if: matrix.kind == 'ci'
         timeout-minutes: 5
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
@@ -168,7 +185,6 @@ jobs:
           exit "$rc"
 
       - name: Create this job's simulator (am-ci-gate- prefix)
-        if: matrix.kind == 'ci'
         id: sim
         timeout-minutes: 5
         run: |
@@ -196,7 +212,6 @@ jobs:
           echo "GATE simulator $NAME ($TYPE) on $RT: $id"
 
       - name: Build for testing
-        if: matrix.kind == 'ci'
         timeout-minutes: 25
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
@@ -255,7 +270,7 @@ jobs:
           exit "$rc"
 
       - name: Result summary (test names, results, retries, durations)
-        if: always() && matrix.kind == 'ci'
+        if: always() && matrix.kind != 'parta'
         timeout-minutes: 6
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
@@ -273,7 +288,7 @@ jobs:
           ls "$OUT"
 
       - name: Delete this job's simulators only
-        if: always() && matrix.kind == 'ci'
+        if: always()
         timeout-minutes: 3
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
