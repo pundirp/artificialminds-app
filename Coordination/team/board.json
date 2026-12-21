@@ -2314,7 +2314,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Support/StoredImage.swift",
         "app/Coordination/astra-reports/tasks/ios-image-1221-n9.md"
       ],
       "why": "QA-074. Use existing failure copy for invalid picture responses. Verified C21 includes all main and candidate work, 162 commits ahead of main.",
@@ -2324,8 +2323,8 @@
         "astra/ios-combined-1221-c21": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
         "astra/ios-gallery-1221-n2": "6bfde57d805731065f6389b161c89a83c9e1266b"
       },
-      "updated": "2026-12-21T21:26:44.485Z",
-      "note": "QA-074 viewer and Save to Photos use existing Words.didNotLoad on invalid responses. Both Swift files parsed, 512 Swift 6 stubbed replay cases passed. D18 compatible. Independent review and native verification pending. Isolated test assembly approved following independent review. Owner approved transfer of App/Viewer/PictureViewer.swift only to ios-isolate-1221-c25 for simulator isolation.",
+      "updated": "2026-12-21T21:41:28.714Z",
+      "note": "QA-074 viewer and Save to Photos use existing Words.didNotLoad on invalid responses. Both Swift files parsed, 512 Swift 6 stubbed replay cases passed. D18 compatible. Independent review and native verification pending. Isolated test assembly approved following independent review. Owner approved transfer of App/Viewer/PictureViewer.swift only to ios-isolate-1221-c25 for simulator isolation. Author transfers app/App/Support/StoredImage.swift only to ios-tile-1221-n12 on N11 after ancestry and identity checks.",
       "head": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
       "published": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
       "reports_commit": "de2550d396386a3153901540281d9772e145a09f"
@@ -2578,7 +2577,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Gallery/GalleryView.swift",
         "app/UITests/GalleryReflowTests.swift",
         "app/Coordination/astra-reports/tasks/ios-gallery-1221-n11.md"
       ],
@@ -2589,8 +2587,8 @@
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
         "astra/ios-gallery-1221-n6": "9a0caf2b0c58f7211af68be80f778d77b129f0d7"
       },
-      "updated": "2026-12-21T21:38:33.808Z",
-      "note": "QA-078 and QA-079 Gallery row restoration and adaptive heading. 240 isolated assertions and SDK type-checks with stand-ins passed. Native review pending. Isolated test assembly approved following independent review.",
+      "updated": "2026-12-21T21:41:28.714Z",
+      "note": "QA-078 and QA-079 Gallery row restoration and adaptive heading. 240 isolated assertions and SDK type-checks with stand-ins passed. Native review pending. Isolated test assembly approved following independent review. Author transfers app/App/Gallery/GalleryView.swift only to ios-tile-1221-n12 on N11 after ancestry and identity checks.",
       "head": "b54957dc9ae39704612285a28874b9b74759a6cb",
       "published": "b54957dc9ae39704612285a28874b9b74759a6cb",
       "reports_commit": "a5a7feab2eaada0be7f0505e13f840528bbe06c2"
@@ -2645,6 +2643,31 @@
       "why": "Continue isolated testing on C26, 174 ahead of main and zero behind. Preserve C26 and include N11 only.",
       "updated": "2026-12-21T21:40:52.379Z",
       "note": "Lead approved isolated Gallery assembly on C26. No workflow, simulator, release or protected branch edits."
+    },
+    {
+      "id": "ios-tile-1221-n12",
+      "branch": "astra/ios-tile-1221-n12",
+      "owner": "Astra / Gallery N12",
+      "base": "astra/ios-gallery-1221-n11",
+      "start": "b54957dc9ae39704612285a28874b9b74759a6cb",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Gallery/GalleryView.swift",
+        "app/App/Support/StoredImage.swift",
+        "app/UITests/GalleryFailureTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-tile-1221-n12.md"
+      ],
+      "why": "QA-081. Mark failed grid artwork while preserving successful and loading states. N11 contains C24 with 172 commits over main.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-gallery-1221-n11": "b54957dc9ae39704612285a28874b9b74759a6cb",
+        "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
+        "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
+      },
+      "updated": "2026-12-21T21:41:28.714Z",
+      "note": "N11 and N9 GalleryView and StoredImage handoffs only. No overlap with QA080."
     }
   ]
 }
