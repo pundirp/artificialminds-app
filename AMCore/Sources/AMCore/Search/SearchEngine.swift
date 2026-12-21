@@ -84,7 +84,7 @@ public final class SearchEngine: @unchecked Sendable {
     }
     struct Line {
         var t: String
-        var f: U16
+        var f: U16 = []
         var head = false, card = false, sent = false
         var at: Double
         var ch: Int?            // index of its chapter heading in the page
@@ -145,21 +145,25 @@ public final class SearchEngine: @unchecked Sendable {
             var cur: Int?
             for h in heads { if h.ch { cur = h.i }; chapterOf.append(cur) }
             let context = parent.map { (p.label.map { $0 + " \u{00B7} " } ?? "") + $0.title } ?? ""
+            // Index canonical equivalents together. Keep source strings intact for
+            // display, text directives, and the final conversion of highlights.
+            let title = p.title.precomposedStringWithCanonicalMapping
+            let normalizedContext = context.precomposedStringWithCanonicalMapping
             var page = Page(id: p.id, title: p.title, url: p.url, kind: p.kind, order: order,
                             prose: p.kind != "pictures" && p.path != "404.html", context: context,
-                            ftitle: SearchText.fold(p.title), fcontext: SearchText.fold(context), heads: heads)
+                            ftitle: SearchText.fold(title), fcontext: SearchText.fold(normalizedContext), heads: heads)
             page.number = p.number ?? parent?.number ?? ""
             if page.prose { npages += 1 }
-            let fname = SearchText.fold(p.title + " \u{00B7} " + context)
-            let fown = SearchText.fold(p.title + (p.label.map { " \u{00B7} " + $0 } ?? ""))
+            let fname = SearchText.fold(title + " \u{00B7} " + normalizedContext)
+            let fown = SearchText.fold(title + (p.label.map { " \u{00B7} " + $0.precomposedStringWithCanonicalMapping } ?? ""))
             for t in SearchText.tokens(fname) { page.tset.insert(t.w) }
             page.otoks = SearchText.tokens(fown).map(\.w)
             page.oset = Set(page.otoks)
-            _ = learn(Array(p.title.utf16), page.ftitle, -1, &page, false)
+            _ = learn(Array(title.utf16), page.ftitle, -1, &page, false)
             var pl: [Line] = []
-            if let b = p.card { pl.append(Line(t: b, f: SearchText.fold(b), card: true, at: -2, ch: nil, frag: "")) }
+            if let b = p.card { pl.append(Line(t: b, card: true, at: -2, ch: nil, frag: "")) }
             for h in heads {
-                pl.append(Line(t: h.t, f: SearchText.fold(h.t), head: true, at: Double(h.i), ch: h.ch ? nil : chapterOf[h.i],
+                pl.append(Line(t: h.t, head: true, at: Double(h.i), ch: h.ch ? nil : chapterOf[h.i],
                                frag: h.link, headingID: Self.idOf(h.a)))
             }
             for (i, s) in p.sentences.enumerated() {
@@ -175,7 +179,7 @@ public final class SearchEngine: @unchecked Sendable {
                     if idAnchor.isEmpty, let h, h.a.hasPrefix(":~:text=") { frag += "&" + h.a.dropFirst(3) }
                 } else if !idAnchor.isEmpty { frag = idAnchor }
                 else if let h { frag = h.link }
-                pl.append(Line(t: s.text, f: SearchText.fold(s.text), sent: true, at: Double(s.heading) + 0.5 + Double(i) / 1e6,
+                pl.append(Line(t: s.text, sent: true, at: Double(s.heading) + 0.5 + Double(i) / 1e6,
                                ch: h.flatMap { chapterOf[$0.i] }, frag: frag, headingID: h.flatMap { Self.idOf($0.a) }))
             }
             pl = pl.enumerated().sorted { $0.element.at != $1.element.at ? $0.element.at < $1.element.at : $0.offset < $1.offset }.map(\.element)
@@ -186,10 +190,12 @@ public final class SearchEngine: @unchecked Sendable {
                 if recOf[part] == nil { recOf[part] = recs.count; recs.append(0); recPage.append(order) }
                 l.rec = recOf[part]!
                 l.idx = lines.count
+                let source = Array(l.t.precomposedStringWithCanonicalMapping.utf16)
+                l.f = SearchText.fold(source)
                 l.key = SearchText.trim(l.f)
                 l.toks = SearchText.tokens(l.f)
                 l.sw = l.toks.map(\.w).joined(separator: " ")
-                recs[l.rec] += learn(Array(l.t.utf16), l.f, l.idx, &page, l.sent, toks: l.toks)
+                recs[l.rec] += learn(source, l.f, l.idx, &page, l.sent, toks: l.toks)
                 page.lines.append(l.idx)
                 lines.append(l)
             }
@@ -925,7 +931,8 @@ public final class SearchEngine: @unchecked Sendable {
 
     // ---- the public search: rule 4's passes and rule 10's lines, as the website's run and draw
 
-    public func search(_ query: String, pass: SearchPass = .entered) -> SearchResults {
+    public func search(_ input: String, pass: SearchPass = .entered) -> SearchResults {
+        let query = input.precomposedStringWithCanonicalMapping
         let final = pass != .typing, complete = pass == .entered
         let f = SearchText.fold(query)
         if f.filter({ !SearchText.isSpace($0) }).count < 2 { return .empty }
@@ -964,7 +971,18 @@ public final class SearchEngine: @unchecked Sendable {
         var map: [Int] = []
         map.reserveCapacity(text.utf16.count + 1)
         var k = 0
-        for s in text.unicodeScalars { map.append(k); if s.value > 0xFFFF { map.append(k) }; k += 1 }
+        if text.utf8.elementsEqual(text.precomposedStringWithCanonicalMapping.utf8) {
+            for s in text.unicodeScalars { map.append(k); if s.value > 0xFFFF { map.append(k) }; k += 1 }
+        } else {
+            // A composed matching unit can represent several original scalars.
+            // Walk complete characters so the highlight includes their accents.
+            for character in text {
+                let raw = String(character)
+                let width = raw.precomposedStringWithCanonicalMapping.utf16.count
+                map.append(contentsOf: repeatElement(k, count: width))
+                k += raw.unicodeScalars.count
+            }
+        }
         map.append(k)
         return sp.map { MatchSpan(start: map[min($0.0, map.count - 1)], end: map[min($0.1, map.count - 1)]) }
     }
