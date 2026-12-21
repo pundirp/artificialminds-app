@@ -136,13 +136,18 @@ final class Build9FixTests: XCTestCase {
             shot("14-4-after-file-it")
             note("14-file-it", "keyboard gone after File it: \(gone)\n" + traceLines("keyboard").joined(separator: "\n"))
             XCTAssertTrue(gone, "the keyboard goes when the field loses the focus")
+            // A dismissed keyboard alone does not prove the report was filed. Check the rendered quote.
+            let quote = web.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "“test”")).firstMatch
+            XCTAssertTrue(quote.waitForExistence(timeout: 5), "the first report contains what the reader typed")
             guard checkEscape else { return }
-            app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+            hardwareKey(XCUIKeyboardKey.escape)
             let closed = shown.waitForNonExistence(timeout: 6)
             if !closed {
                 let trace = traceLines("key").joined(separator: " | ")
                 note("14-escape-experiment", trace)
-                try requireEscapeDelivery(trace)
+                shot("14-5-still-open")
+                // The isolated Duo uses the same virtual keyboard as the viewer. A missing close must fail.
+                if device != "duo" { try requireEscapeDelivery(trace) }
             }
             XCTAssertTrue(closed)
             XCTAssertTrue(tab("Experiments").isHittable)
@@ -164,7 +169,7 @@ final class Build9FixTests: XCTestCase {
     func testViewerHardwareKeysWithoutEditing() throws { try viewerKeys(checkEscape: false) }
     func testEscapeAfterArrows() throws { try viewerKeys(checkEscape: true) }
 
-    private func viewerKey(_ key: XCUIKeyboardKey) {
+    private func hardwareKey(_ key: XCUIKeyboardKey) {
         #if targetEnvironment(simulator)
         if device == "duo", ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"]?.hasPrefix("am-ci-") == true {
             guard let keyboard = NSClassFromString("AMTestKeyboard") as? NSObject.Type else {
@@ -195,16 +200,16 @@ final class Build9FixTests: XCTestCase {
         let first = title.label
         XCTAssertFalse(first.isEmpty)
         shot("14-keys-start")
-        viewerKey(forward ? XCUIKeyboardKey.rightArrow : XCUIKeyboardKey.leftArrow)
+        hardwareKey(forward ? XCUIKeyboardKey.rightArrow : XCUIKeyboardKey.leftArrow)
         sleep(2)
         XCTAssertTrue(title.exists)
         XCTAssertNotEqual(title.label, first)
         shot("14-keys-next")
-        viewerKey(forward ? XCUIKeyboardKey.leftArrow : XCUIKeyboardKey.rightArrow)
+        hardwareKey(forward ? XCUIKeyboardKey.leftArrow : XCUIKeyboardKey.rightArrow)
         sleep(2)
         XCTAssertEqual(title.label, first)
         guard checkEscape else { return }
-        viewerKey(XCUIKeyboardKey.escape)
+        hardwareKey(XCUIKeyboardKey.escape)
         let closed = any("viewer-close").waitForNonExistence(timeout: 6)
         if !closed {
             let keys = any("app-trace-keys")
