@@ -330,6 +330,7 @@ struct ReaderView: View {
                     })
             }
             .accessibilityIdentifier("reader-note")
+            .modifier(SourceNoteChrome())
             .presentationDetents([.fraction(0.4), .large])
         }
         .task(id: attempt) { await watchSlow() }
@@ -835,5 +836,32 @@ struct ContentsSheet: View {
         .accessibilityIdentifier("contents-" + c.id)
         .accessibilityAddTraits(c.id == current ? .isSelected : [])
         .id(c.id)
+    }
+}
+
+/// A sheet can occupy the entire screen in compact height. Keep Close
+/// outside the scroll view, with the full height available for the note.
+private struct SourceNoteChrome: ViewModifier {
+    @Environment(\.verticalSizeClass) private var height
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        HStack(alignment: .top, spacing: 0) {
+            content
+            if height == .compact {
+                Button { dismiss() } label: {
+                    InkIcon("am-close", size: 22).foregroundStyle(Theme.ink)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Theme.tint))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Words.close)
+                .accessibilityIdentifier("reader-note-close")
+                .padding(.trailing, CGFloat(Layout.side))
+                .padding(.top, 4)
+            }
+        }
     }
 }
