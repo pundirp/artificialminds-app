@@ -15,7 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"after","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
+          - {"tag":"links","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk -only-testing:ArtificialMindsUITests/JourneyTests/testCanonCardKeepsBack"}
     defaults:
       run:
         shell: bash
@@ -174,68 +174,20 @@ jobs:
                   a.lifetime = .keepAlways
                   add(a)
               }
-              func testWalk(){
-                  home()
-                  pic("15-home")
-                  tap(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Can Artificial Minds Feel'")).firstMatch)
-                  pic("09-card")
-                  app.swipeUp(velocity:.slow)
-                  pic("07-pair")
-                  tap(btn("Latest"))
-                  pic("20-latest")
-                  tap(btn("Gallery"))
-                  pic("11-gallery")
-                  tap(app.descendants(matching:.any)["gallery-today"].firstMatch)
-                  pic("12-viewer")
-                  tap(btn("viewer-close"))
-                  tap(app.buttons.matching(NSPredicate(format:"label CONTAINS 'About Still Point'")).firstMatch)
-                  pic("13-intro")
-                  home()
-                  tap(btn("Search"))
-                  pic("10-search")
-                  home()
-                  if btn("Menu").exists { tap(btn("Menu")) }
-                  tap(btn("Settings"))
-                  pic("05-settings")
-                  tap(btn("Text size"))
-                  pic("04-size")
-                  home("about/about.html")
-                  pic("02-about")
-                  pic("17-utility")
-                  let web=app.webViews.firstMatch
-                  home("A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html")
-                  web.swipeUp(velocity:.slow)
-                  pic("01-bar")
-                  tap(btn("Contents"))
-                  pic("08-contents")
+              func testWalk() {
                   home("A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#appendix")
-                  pic("18-appendix")
-                  tap(app.webViews.buttons.matching(NSPredicate(format:"label CONTAINS 'What we simplified'")).firstMatch)
-                  pic("18-open")
-                  for _ in 0..<6 { web.swipeUp(velocity: 4300) }
-                  pic("19-end")
-                  home("AI-future-canon/ai-future-canon.html")
-                  let book=web.descendants(matching:.any).matching(NSPredicate(format:"label BEGINSWITH 'Open details for Exhalation'")).firstMatch
-                  for _ in 0..<7 where !book.isHittable {web.swipeUp(velocity:.slow)}
-                  pic("16-shelf")
-                  tap(book)
-                  pic("16-book")
-                  tap(btn("Back"))
-                  pic("16-back")
-                  home("can-artificial-minds-feel/c01-mirror-search.html")
-                  tap(btn("Begin"))
-                  tap(btn("Skip"))
-                  let field=app.webViews.textFields.firstMatch
-                  tap(field)
-                  sleep(1)
-                  if app.keyboards.firstMatch.exists {field.typeText("Blue sky")}
-                  pic("14-field")
-                  home("artificial-minds-and-the-law/artificial-minds-and-the-law.html")
-                  tap(btn("Back"))
-                  pic("06-continue")
-                  home("artificial-minds-and-the-law/artificial-minds-and-the-law.html")
-                  tap(btn("Share"))
-                  pic("03-share")
+                  let web=app.webViews.firstMatch
+                  let more=web.buttons.matching(NSPredicate(format:"label == 'Share'")).firstMatch
+                  web.swipeUp(velocity:.fast)
+                  tap(more)
+                  web.swipeUp(velocity:.slow)
+                  pic("03-options")
+                  let next=web.links.matching(NSPredicate(format:"label BEGINSWITH 'Who Killed'")).firstMatch
+                  if next.isHittable {
+                      next.tap()
+                      sleep(3)
+                      pic("19-finch")
+                  }
               }
           }
           SWIFT
