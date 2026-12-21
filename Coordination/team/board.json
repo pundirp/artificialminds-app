@@ -137,6 +137,24 @@
       "why": "QA-006, QA-007 and QA-008. Prevent duplicated reader pages and make menu filtering and full map work together. Base includes the tested reader 43 commits ahead of main with none missing.",
       "updated": "2026-12-21T15:21:15.142Z",
       "note": "Reserve menu and its UI tests for reader selection and filter fixes. Independent retest by lead QA required."
+    },
+    {
+      "id": "ios-interact-1221-i1",
+      "branch": "astra/ios-interact-1221-i1",
+      "owner": "Astra / Notes QA i1",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/App/Reader/SiteWebView.swift",
+        "app/App/Reader/ReaderView.swift",
+        "app/UITests/SourceNoteTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-interact-1221-i1.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "why": "QA-010. Preserve interactive footnote links in the native note sheet. Candidate is 43 commits ahead of main, none behind.",
+      "updated": "2026-12-21T15:22:25.894Z",
+      "note": "Claim QA-010 Swift note handling and offline test. Lead owns the simulator and independent review."
     }
   ]
 }
