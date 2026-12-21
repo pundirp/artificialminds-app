@@ -70,6 +70,27 @@ final class ScreenReturnTests: XCTestCase {
         XCTAssertEqual(r.address(onScreen: essay), .open)
     }
 
+    func testLateAddressClosesThePictureActuallyRestored() {
+        var r = ScreenReturn()
+        XCTAssertEqual(r.ready(kept: "picture:a"), "picture:a")
+        XCTAssertTrue(r.reopenNow("picture:a", restoring: .picture(id: "b")))
+        XCTAssertEqual(r.phase, .shown("picture:b"))
+        var moved = r
+        XCTAssertEqual(moved.address(onScreen: "picture:a"), .open)
+        XCTAssertEqual(r.address(onScreen: "picture:b"), .closeKeptThenOpen)
+        XCTAssertEqual(r.address(onScreen: "picture:b"), .open)
+    }
+
+    func testSwipedPictureCannotBypassThePendingKeyOrAnEarlierAddress() {
+        var r = ScreenReturn()
+        _ = r.ready(kept: "picture:a")
+        var wrongKey = r
+        XCTAssertFalse(wrongKey.reopenNow("picture:b", restoring: .picture(id: "b")))
+        XCTAssertEqual(r.address(onScreen: nil), .open)
+        XCTAssertFalse(r.reopenNow("picture:a", restoring: .picture(id: "b")))
+        XCTAssertEqual(r.phase, .done)
+    }
+
     /// Every order of the three events gives the same end: never the kept screen over the address.
     func testEveryOrder() {
         enum E: CaseIterable { case ready, address, pauseEnds }

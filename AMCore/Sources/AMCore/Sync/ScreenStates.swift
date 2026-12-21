@@ -237,12 +237,15 @@ public struct ScreenReturn: Sendable, Equatable {
     }
 
     /// The pause is over and nothing else is up: true if the kept screen comes back now.
-    public mutating func reopenNow(_ key: String) -> Bool {
+    public mutating func reopenNow(_ key: String, restoring route: Route? = nil) -> Bool {
         guard phase == .due(key), !addressCame else {
             if case .due = phase { phase = .done }
             return false
         }
-        phase = .shown(key)
+        // A swipe before quitting can change the restored picture. Validate the original
+        // pending key above, then track the presenter that openScreenKey will report.
+        if case .picture(let id) = route { phase = .shown("picture:" + id) }
+        else { phase = .shown(key) }
         return true
     }
 
