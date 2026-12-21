@@ -407,15 +407,15 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-search-1221-k2": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521"
       },
-      "state": "review",
+      "state": "closed",
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/UITests/SearchRoutingTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k3.md"
       ],
       "why": "QA-028. Route artwork excerpts to their native picture. QA-030. Investigate invalid utility and transient search hits.",
-      "note": "K3 frozen at 710bfdf358f6a20b5374405345b596c7b6d6856d, QA-028 and QA-030. App/Shell/AppModel.swift released for offline lead after publication and verified readback. Use K3 dependency. No further edits except report and coordination. C2 test assembly approved. Independent review pending. Report 31fee49fd247c55e573dde694431e9e1a732534a.",
-      "updated": "2026-12-21T16:01:08.491Z",
+      "note": "K3 frozen at 710bfdf358f6a20b5374405345b596c7b6d6856d, QA-028 and QA-030. App/Shell/AppModel.swift released for offline lead after publication and verified readback. Use K3 dependency. No further edits except report and coordination. C2 test assembly approved. Independent review pending. Report 31fee49fd247c55e573dde694431e9e1a732534a. K3 head verified ancestor of C2 0a6cf6b, SearchView unchanged. Writer scope transferred to K4. No QA closure or product integration inferred.",
+      "updated": "2026-12-21T16:09:58.454Z",
       "head": "710bfdf358f6a20b5374405345b596c7b6d6856d"
     },
     {
@@ -521,6 +521,28 @@
       "why": "QA-031 and QA-032. Check actual gallery availability and keep removal accessible after partial saves. Use R3 handoff at 78 commits ahead of main and none missing to retain QA-033.",
       "note": "R3 AppModel release verified on cfb85bc. Local Swift checks only. Independent UI retest by lead.",
       "updated": "2026-12-21T16:05:28.869Z"
+    },
+    {
+      "id": "ios-search-1221-k4",
+      "owner": "Astra / Home results K4",
+      "branch": "astra/ios-search-1221-k4",
+      "base": "astra/ios-combined-1221-c2",
+      "start": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-search-1221-k3": "710bfdf358f6a20b5374405345b596c7b6d6856d"
+      },
+      "state": "active",
+      "scope": [
+        "app/App/Search/SearchView.swift",
+        "app/UITests/HomeSearchTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k4.md"
+      ],
+      "why": "QA-029. Open the matched Home introduction in Search without resetting its dismissal preference.",
+      "note": "Lead assigned follow-up based on latest C2 test assembly 0a6cf6b, 77 ahead zero behind main, K3 verified ancestor. No HomeView, AppModel or runner edits.",
+      "updated": "2026-12-21T16:09:58.454Z"
     }
   ]
 }
