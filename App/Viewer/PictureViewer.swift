@@ -314,12 +314,16 @@ struct PictureViewer: View {
             guard auth == .authorized || auth == .limited else { restricted = auth == .restricted; deniedAlert = true; return }
             guard let fetcher = model.fetcher else { return }
             // The picture as published, never the gallery's small copy: with no connection, the app's line for it.
-            let f: Fetched?
-            do { f = try await fetcher.file(p.file, expected: model.listedHash(p.file)) } catch StoreError.full {
-                // It arrived, but the device had no room for it: the line says so (hunt app-review-4).
-                flash(Words.deviceFull); return
-            } catch { f = nil }
-            guard let data = f?.data, UIImage(data: data) != nil else { flash(Words.needsConnection); return }
+            let data: Data
+            do {
+                data = try await fetcher.file(p.file, expected: model.listedHash(p.file)).data
+            } catch {
+                var reason = PictureLoadFailure.connection
+                reason.record(error)
+                flash(reason.message(fallback: Words.needsConnection))
+                return
+            }
+            guard UIImage(data: data) != nil else { flash(Words.didNotLoad); return }
             do {
                 // The file as published, not a re-encoded copy.
                 try await PHPhotoLibrary.shared().performChanges {

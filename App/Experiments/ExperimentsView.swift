@@ -1,6 +1,22 @@
 import SwiftUI
 import AMCore
 
+private struct ExperimentsLayout: Equatable {
+    let width: CGFloat
+    let height: CGFloat
+    let typeSize: DynamicTypeSize
+}
+
+private struct ExperimentCardID: Hashable {
+    let pieceID: String
+}
+
+private struct ExperimentOrigin {
+    let card: ExperimentCardID
+    // Nil after the first reflow. Another cover can open before the list is on screen.
+    let layout: ExperimentsLayout?
+}
+
 /// Experiments: the essay they come from, then each experiment with its number, title, line and sketch.
 /// One column of the website's cards at every width (blind B-28, B-30): five cards never fall into uneven rows (2 + 2 + 1,
 /// 3 + 2) or into one row of five small cards over an empty iPad. Each card is the site's card look (white, 1-pt border,
@@ -9,10 +25,16 @@ import AMCore
 struct ExperimentsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var origin: ExperimentOrigin?
 
     var body: some View {
         let groups = model.index.map(ExperimentList.groups) ?? []
         GeometryReader { g in
+            let layout = ExperimentsLayout(width: g.size.width.rounded(), height: g.size.height.rounded(),
+                                           typeSize: typeSize)
+            let visible = model.tab == .experiments && model.readerPath.isEmpty
+                && model.presentedExperiment == nil && model.presentedPicture == nil
             let column = min(760, max(100, g.size.width - 2 * CGFloat(Layout.side)))
             // The drawing's tile: 4:3, about a third of the card on a phone, up to 240 points on an iPad.
             let tile = min(240, max(112, column * 0.32))
@@ -24,20 +46,30 @@ struct ExperimentsView: View {
                         ForEach(Array(groups.enumerated()), id: \.offset) { _, grp in
                             if let essay = grp.essay {
                                 SmallCapsLabel(text: Words.fromTheEssay).padding(.top, 18).padding(.bottom, 8)
-                                Button { model.go(.reader(pieceID: essay.id, fragment: nil)) } label: {
+                                let card = ExperimentCardID(pieceID: essay.id)
+                                Button {
+                                    origin = ExperimentOrigin(card: card, layout: layout)
+                                    model.go(.reader(pieceID: essay.id, fragment: nil))
+                                } label: {
                                     ExperimentRowCard(piece: essay, number: nil, tile: tile)
                                 }
                                 .buttonStyle(.plain)
+                                .id(card)
                                 .accessibilityLabel(Text("\(Words.fromTheEssay): \(essay.title)"))
                             }
                             SmallCapsLabel(text: grp.experiments.count == 5 ? Words.fiveExperiments : Words.Tab.experiments)
                                 .padding(.top, 26).padding(.bottom, 8)
                             VStack(spacing: 12) {
                                 ForEach(Array(grp.experiments.enumerated()), id: \.element.id) { i, e in
-                                    Button { model.presentedExperiment = ExperimentTarget(pieceID: e.id) } label: {
+                                    let card = ExperimentCardID(pieceID: e.id)
+                                    Button {
+                                        origin = ExperimentOrigin(card: card, layout: layout)
+                                        model.presentedExperiment = ExperimentTarget(pieceID: e.id)
+                                    } label: {
                                         ExperimentRowCard(piece: e, number: i + 1, tile: tile)
                                     }
                                     .buttonStyle(.plain)
+                                    .id(card)
                                     .accessibilityLabel(Text("\(i + 1). \(e.title)" + (e.subtitle.map { ". \($0)" } ?? "")))   // the line too (S-19)
                                 }
                             }
@@ -48,8 +80,34 @@ struct ExperimentsView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .remembersScroll(LastPlace.experimentsOffset)
+                // Height matters even when both iPad orientations use the same capped column.
+                // A normal Close keeps the exact offset. A late resize, including one during
+                // the transition from an experiment into its essay, still knows the card.
+                .task(id: visible ? layout : nil) {
+                    guard visible, layout.width > 0, layout.height > 0,
+                          let saved = origin, saved.layout != layout else { return }
+                    await Task.yield()
+                    guard !Task.isCancelled, origin?.card == saved.card else { return }
+                    let id = saved.card.pieceID
+                    guard groups.contains(where: { group in
+                        group.essay?.id == id || group.experiments.contains { $0.id == id }
+                    }) else {
+                        origin = nil
+                        return
+                    }
+                    origin = ExperimentOrigin(card: saved.card, layout: nil)
+                    proxy.scrollTo(saved.card, anchor: .top)
+                }
+                .onScrollPhaseChange { _, phase in
+                    if phase == .interacting || phase == .animating { origin = nil }
+                }
+                .onChange(of: model.tab) { _, tab in
+                    if tab != .experiments { origin = nil }
+                }
                 .onChange(of: model.backToTop) { _, r in
-                    if r.tab == .experiments { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                    guard r.tab == .experiments else { return }
+                    origin = nil
+                    withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
                 }
             }
         }
