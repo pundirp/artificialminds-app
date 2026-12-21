@@ -6,6 +6,64 @@ Owner Astra / Lead iOS QA · ios-lead-1221 · 21 December 2026
 
 The baseline is 43 commits ahead of main dd24f65 and none behind. Keep it frozen. Each finding below uses that build and iOS 27.3 unless otherwise marked. A remote command receipt or green workflow is insufficient for a pass.
 
+## Lead QA report • 21 December 2026
+
+**The most important result is that repairs which look good on one device still fail on another.** The first ranking change worked on the SE but broke on the largest iPad. The Canon reopened correctly on a phone yet lost the active title on the mini after a resize. Test the same journeys again on one build before treating any repair as complete.
+
+[Original bdb1572](https://github.com/pundirp/artificialminds-app/commit/bdb15728f0f79e53319a3b30de562e049625ff79) remains on astra/candidate. [C29 f10a1e8](https://github.com/pundirp/artificialminds-app/tree/f10a1e8f48c19f566bb067b884047ea5ce4392bb) is a separate integration branch for testing. Main remains dd24f65. C29 includes the menu search and missing Latest picture changes. Its five changed files matched their source branches. Syntax checks passed. No comprehensive run on this revision has passed yet. Temporary website patches, including the ranking layout, are separate and have not been published to the site.
+
+### What the numbers mean
+
+- 84 tracked entries through QA-084. Ten high, 56 medium and 14 low describe product concerns, including timing probes and cases established only in controlled tests. Three more cover test limitations (004, 005, 080). One is a gesture design proposal (063). There is no claim of 84 independently confirmed app defects.
+- 77 of the 80 severity-rated rows reference a repair or proposed change at this checkpoint. The exceptions are 026, 064 and 084. A reference can describe an earlier unsuccessful attempt. Independent passes on specific devices are recorded below. Zero findings have completed every applicable check.
+- The baseline matrix near the end contains 24 journey groups across six configurations. 55 of 144 cells have partial baseline observations. All 12 content entries and all five experiments were sampled somewhere. Later targeted tests expand coverage but run across different revisions. No complete exploration round has finished.
+- The register links 437 distinct earlier screenshot URLs. Later observations specify build, route and visual result without image export. Automatic approval review blocked a workflow with screenshot write access and a dormant Release step. Subsequent workflows use read-only Debug jobs without either capability. Missing evidence remains open.
+
+### What changed for readers
+
+| Area | Independent evidence | Remaining risk |
+|---|---|---|
+| Reading and Contents | SE C24, 135% app and maximum system type. Law Appendix A remained visible after right, portrait and left turns. Scrolling manually to Legal person and turning back kept that choice. On the folded Duo, Continue Reading selected the right section in Law and Folding. | Recheck fast scroll immediately before rotation, Finch figures and interrupted chapter changes on unfolded Duo. |
+| Relaunch | SE C24 Law → US → All 50 states → background → foreground → Connecticut → offline relaunch. Connecticut stayed at y327 vs y328 on a 621-high image. Before any further scroll, Contents highlighted In the United States. | The mini lost a book detail on cold launch and missed rank 5 on return after text change and rotation. Verify 003, 037 and 077 together. |
+| Navigation | The mini opened a bundled essay from a footnote and returned to its marker. The Pro 13 preview dismissed an enlarged newspaper when Small glossary was chosen, then displayed and selected chapter 4. | Confirm the same result with final bundled content. Check partial sheet dismissal, Back after multiple menus and duplicate destinations. |
+| Search | Hidden quiz answers and error-page hits were removed in focused checks. Home search on the Pro returned eight hits for “getting wet” and opened the sentence. The menu returned zero on both Home and the Canon. K12 passed 12 isolated checks including the two eight-hit routes. | C29 needs real keyboard, Done, Escape, genuine zero matches, and Back to an earlier query underneath a reader. |
+| Offline data | Partial downloads no longer claimed complete in the SE and Duo checks. Invalid HTML and genuine artwork were distinguished. Valid AVIF scales appeared. D22 recovered the 36,976-byte Latest image left out of D21 in two independent storage replays. | Retest missing tiles, cancellation, Low Data, storage pressure, stale catalog updates and recovery on device. Briefly empty Latest rows on Pro still need timing. |
+| Gallery | Both iPads restored picture 75 then 1 in C2. Late resize and stale decode tests found flaws in earlier repairs. N13 passed 37/37 independent events. N14 passed four late-result races. | Folded Duo and SE need viewer swipe, change size, immediate Close, invalid tile and valid neighboring image retests. |
+| Experiments | All nine Mirror prompts were exercised with interruptions. Open answers survived resizing. Revised Grammar Trap and Humanizers examples passed observed SE and folded preview paths. | Recheck fifth item after resizing, keyboard and report state, answer-changing swipe region and wording. |
+| Layout and interaction | Pro 13 training tables retained three correct pairs of totals in both layouts. The ranking still broke in landscape. In Law, CA scrolled into place without a detail sheet three times on SE, while MO opened. | Test replacement i19 on Pro, i18 dates on mini, and QA-084 with both legend and direct map entry. |
+
+### Device coverage and next checks
+
+| Configuration | Baseline groups touched of 24 | Next targeted check |
+|---|---:|---|
+| iPhone SE | 15 | CA tile, gallery failure recovery, Settings and keyboard interruptions |
+| iPhone 17 Pro Max | 12 | Canon filter after restart, menu search, Latest cold and warm artwork |
+| Duo folded | 5 | Gallery 9 to 10 with text change, collection header, experiments |
+| Duo unfolded | 9 | Finch pan and rotation, map legend and chapter alignment |
+| iPad mini | 7 | Nonfiction dates, book detail restore, rank 5 after resize |
+| iPad Pro 13 | 7 | Wide ranking, fifth experiment return, new menu route and timing after rotation |
+
+These priorities precede a fresh six-configuration walkthrough. They do not replace the rest of the matrix.
+
+### Automated evidence and its limits
+
+| Revision | Observed result |
+|---|---|
+| [C5](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153) | 470 core passed. Privacy and bundle checks passed. Focused UI across SE, Duo and Pro totaled 47 passed, 7 failed and 4 skipped. Six failures covered Settings return. One involved the older experiment sidebar selector. |
+| [C15](https://github.com/pundirp/artificialminds-app/actions/runs/50875245866) | Three focused checks each on SE and Duo passed. The iPad job failed in core setup on the replacement-image fixture. |
+| [C19](https://github.com/pundirp/artificialminds-app/actions/runs/50885466025) | SE 7/8, maximum Privacy return failed. Duo inner width check failed before chapter assertions. |
+| [C22](https://github.com/pundirp/artificialminds-app/actions/runs/50896340254) | SE 3/3 on focused Settings and Contents checks, no skips or retries. |
+| C29 | Estimated 496 iOS core and 192 UI tests before exclusions. Inventory only. Check 19 isolation skips individually. Standard CI lacks the full Pro Max and unfolded matrix. |
+
+The interactive harness uses simulator-only changes, local content and controlled failures. Offline launch flags simulate connectivity conditions. They cannot establish every OS network transition. No live site, external sending or real-device behavior was tested. Two Pro swipe responses timed out after 60,007 and 60,009 ms even though both screens moved. Compare driver command times with app stall traces before calling this a freeze. The fixture missing 11 images is a separate test-data problem.
+
+### Remaining work in order
+
+1. Inspect queued job results and recover any expired interactive sessions. A completed remote workflow alone has no walkthrough credit. [C28 bad image](https://github.com/pundirp/artificialminds-app/actions/runs/50908549182), [Pro ranking](https://github.com/pundirp/artificialminds-app/actions/runs/50908974530), [C29 Search and Latest](https://github.com/pundirp/artificialminds-app/actions/runs/50910799797).
+2. Reproduce open cases and independently test the repair on the same route, plus the adjacent control. Keep the repair author separate from verification. Preserve app and site change boundaries.
+3. Resolve QA-026 repeated verdict and QA-064 browser-tab wording with Pundir before changing words. QA-063 is an intentional gesture area with an accidental-edit risk. Review the proposed interaction separately. Restore screenshot coverage only within approved boundaries.
+4. Run the entire matrix on a common revision with all adopted content changes. Verify every remaining issue or record explicit acceptance. Complete two consecutive comprehensive rounds without new significant issues. Run the complete automated regression on the unchanged final candidate, account for skipped checks and obtain independent Astra and Claude reviews. All four conditions remain open.
+
 ## Current register
 
 This table supersedes older progress notes in the walkthroughs. H, M and L mean high, medium and low. Test identifies a test limitation. IDs cover observations and probes, including source-only cases. They are not a count of confirmed product bugs. Commit IDs identify proposed changes on separate branches. Site changes remain proposals for Claude. Lead QA owns independent device checks unless noted. No item is closed across all devices.
@@ -56,7 +114,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | SE local preview improved. Rotation QA-001 still open |
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C6 passed protein → folding |
 | QA-044 | M | Latest loses origin after resize | Devices | 119a6c7, e9a403a | SE and mini C15 retained Same Camera after resizing |
-| QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | C15 folded passed Law and Fold a shirt. Broader checks pending |
+| QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | C15 folded passed Law and Fold a shirt. C24 SE Connecticut relaunch passed |
 | QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | C10 phone Contents passed. C21 Pro split sidebar passed in preview |
 | QA-047 | M | Gallery indexes unavailable text | Navigation | 9a0caf2 | Mini C2 reproduced |
 | QA-048 | M | Quiz indexes hidden answers | Interactions | 2bb4940 | Mini C2 reproduced. C15 cover passed hidden citation |
@@ -82,7 +140,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15 failed. C19 Close passed both landscape directions and Search return |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 confirmed. C19 local proposal reflows all three books |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C20 phone held both landscape directions |
-| QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone failed. SE C21 proposal passed, Pro landscape failed |
+| QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a, 7c14c5f proposals | C2 phone failed. SE C21 proposal passed, Pro landscape failed |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C20 mini passed three books in both layouts |
 | QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C23 SE Privacy scales passed on A and B |
 | QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C23 SE 1 → 2 → 1 and valid control passed |
