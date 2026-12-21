@@ -814,7 +814,6 @@
       "start": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c5.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Continue C4 c69f55c, 93 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -827,8 +826,8 @@
         "astra/ios-cache-1221-d4": "f5daf42c67628ac3bb78865859b7f97117d1b574",
         "astra/ios-search-1221-k5": "7bebc2d06dee16b2d5e540696812e034598134ed"
       },
-      "updated": "2026-12-21T16:45:32.657Z",
-      "note": "C5 d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe delivered to lead QA for isolated testing. Both source ancestors, five files and Swift syntax verified. Independent build and device checks pending.",
+      "updated": "2026-12-21T16:58:04.744Z",
+      "note": "C5 d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe delivered to lead QA for isolated testing. Both source ancestors, five files and Swift syntax verified. Independent build and device checks pending. Handed shared/release to C6 for isolated testing only.",
       "head": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
       "published": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
       "reports_commit": "11388558415cc1c8bdabee24299e0ee1a898170c"
@@ -926,6 +925,28 @@
       ],
       "note": "D1 writer transfers LatestView only, confirmed exact source identity on D1, C2 and C5. No runner or UI.",
       "updated": "2026-12-21T16:54:42.629Z"
+    },
+    {
+      "id": "ios-combined-1221-c6",
+      "branch": "astra/ios-combined-1221-c6",
+      "owner": "Astra / Test assembly C6",
+      "base": "astra/ios-combined-1221-c5",
+      "start": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c6.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C5 d0a136d, 97 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-combined-1221-c5": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "updated": "2026-12-21T16:58:04.744Z",
+      "note": "Transfer C5 assembly claim to C6 for isolated QA of R7 K6 and D5. No runner or shared product changes."
     }
   ]
 }
