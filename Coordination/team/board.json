@@ -1378,10 +1378,9 @@
       "owner": "Astra / Back N7",
       "base": "astra/ios-combined-1221-c10",
       "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/UITests/NestedSettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-back-1221-n7.md"
       ],
@@ -1392,8 +1391,15 @@
         "astra/ios-panel-1221-i10": "f4a6d87c38a6a530137d565c394123d38aa1c0a2",
         "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75"
       },
-      "updated": "2026-12-21T18:09:43.535Z",
-      "note": "QA-056 transfer AppModel from I10 on C10. Reserve nested Settings return navigation and tests. K10 next."
+      "updated": "2026-12-21T18:11:15.634Z",
+      "note": "N7 3c2b25a verified atop C10. Swift parse, XCTest SDK type-check and isolated Swift toggle / nested dismissal replay passed 70/70. No native test yet. Approved isolated assembly. Handing off only AppModel.swift to K10 on N7.",
+      "published": "3c2b25a98cdbf5c72e39e78a6550e80472bdc396",
+      "head": "3c2b25a98cdbf5c72e39e78a6550e80472bdc396",
+      "handoff": {
+        "to": "ios-search-1221-k10",
+        "path": "app/App/Shell/AppModel.swift",
+        "head": "3c2b25a98cdbf5c72e39e78a6550e80472bdc396"
+      }
     }
   ]
 }
