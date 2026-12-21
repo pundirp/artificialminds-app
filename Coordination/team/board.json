@@ -2684,12 +2684,10 @@
       "scope": [
         "app/App/Shell/AppModel.swift",
         "app/App/Shell/AppPaths.swift",
-        "app/AMCore/Sources/AMCore/Store/StarterRecovery.swift",
-        "app/AMCore/Tests/AMCoreTests/StarterRecoveryTests.swift",
         "app/Coordination/astra-reports/tasks/ios-starter-1221-d21.md"
       ],
-      "note": "QA082 3ad29d4dce50c56097b1f82df85e59ad8ec4228b on C24. Four Swift parses, isolated SDK checks and two XCTest cases passed. Independent native retest pending. Approved for isolated test assembly. Report 9ad5120fe935d5cfeec1e68cbe8f8c07d388035b.",
-      "updated": "2026-12-21T21:46:21.036Z",
+      "note": "QA082 3ad29d4dce50c56097b1f82df85e59ad8ec4228b on C24. Four Swift parses, isolated SDK checks and two XCTest cases passed. Independent native retest pending. Approved for isolated test assembly. Report 9ad5120fe935d5cfeec1e68cbe8f8c07d388035b. Approved transfer of app/AMCore/Sources/AMCore/Store/StarterRecovery.swift to ios-starter-1221-d22 on verified C28 for QA082 Latest per lead and D21 owner approval. Approved transfer of app/AMCore/Tests/AMCoreTests/StarterRecoveryTests.swift to ios-starter-1221-d22 on verified C28 for QA082 Latest per lead and D21 owner approval.",
+      "updated": "2026-12-21T22:03:16.142Z",
       "head": "3ad29d4dce50c56097b1f82df85e59ad8ec4228b",
       "published": "3ad29d4dce50c56097b1f82df85e59ad8ec4228b",
       "reports_commit": "9ad5120fe935d5cfeec1e68cbe8f8c07d388035b"
@@ -2843,6 +2841,29 @@
       "updated": "2026-12-21T22:01:48.745Z",
       "head": "355138e15fb439392c5ffdd7225f2e003dbab5fb",
       "published": "355138e15fb439392c5ffdd7225f2e003dbab5fb"
+    },
+    {
+      "id": "ios-starter-1221-d22",
+      "owner": "Astra / Starter D22",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-starter-1221-d22",
+      "base": "astra/ios-combined-1221-c28",
+      "start": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c28": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
+        "astra/ios-starter-1221-d21": "3ad29d4dce50c56097b1f82df85e59ad8ec4228b"
+      },
+      "state": "active",
+      "why": "QA082 visible Latest card art missed after partial cache repair.",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Store/StarterRecovery.swift",
+        "app/AMCore/Tests/AMCoreTests/StarterRecoveryTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-starter-1221-d22.md"
+      ],
+      "note": "C28 selected by lead, 181 ahead 0 behind main, 9 ahead 0 behind D21. D21 owner transfers helper and regression file only. Missing Latest #4 reproduced using 36,976-byte Starter file.",
+      "updated": "2026-12-21T22:03:16.142Z"
     }
   ]
 }
