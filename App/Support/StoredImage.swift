@@ -9,6 +9,30 @@ enum MissingPictures {
     static var urls = Set<URL>()
 }
 
+/// A response that cannot supply a picture is different from a missing connection.
+/// Keep the viewer and Save to Photos on the same failure wording.
+enum PictureLoadFailure {
+    case connection, response, full
+
+    mutating func record(_ error: any Error) {
+        // Storage failure takes priority across all attempted alternatives.
+        switch error {
+        case StoreError.full: self = .full
+        case NetError.status(_), NetError.other("Invalid image response"), NetError.other("empty answer"):
+            if self != .full { self = .response }
+        default: break
+        }
+    }
+
+    func message(fallback: String) -> String {
+        switch self {
+        case .full: Words.deviceFull
+        case .response: Words.didNotLoad
+        case .connection: fallback
+        }
+    }
+}
+
 /// A picture from the site, read from the device's store first (the same path the reader uses).
 /// It sits in a box of its own size and average colour and fades in over it, so nothing jumps
 /// when it arrives (mock round 7, "Fast and never blank").
@@ -31,10 +55,7 @@ struct StoredImage: View {
 
     @State private var image: UIImage?
     @State private var loadedURL: URL?
-    @State private var failed = false
-    /// The picture arrived but the device had no room to keep it (StoreError.full): the box says so, not that a
-    /// connection is needed (hunt app-review-4).
-    @State private var full = false
+    @State private var failure: String?
 
     var body: some View {
         // The tint takes the box it is given and the picture is laid over it, so a filling picture
@@ -56,8 +77,8 @@ struct StoredImage: View {
                 }
             }
             .overlay {
-                if image == nil, failed, let failedText {
-                    Text(full ? Words.deviceFull : failedText).font(Theme.serif(17)).foregroundStyle(Theme.inkSoft)
+                if image == nil, let failure {
+                    Text(failure).font(Theme.serif(17)).foregroundStyle(Theme.inkSoft)
                         .multilineTextAlignment(.center).padding(16)
                         .accessibilityIdentifier("picture-failed")
                 }
@@ -84,7 +105,7 @@ struct StoredImage: View {
             }
         }
         var tries: [(URL, String?)] = []
-        var noRoom = false
+        var reason = PictureLoadFailure.connection
         // The hash the index lists for the address, when the caller gives none: a picture replaced on the site under
         // the same name then arrives, as a page does (follow the site, 1b). Unlisted, the copy on the device answers.
         if let url, !MissingPictures.urls.contains(url) { tries.append((url, hash ?? model.listedHash(url))) }
@@ -100,20 +121,21 @@ struct StoredImage: View {
                 if let img {
                     withAnimation(.easeOut(duration: Motion.pictureFadeIn)) { image = img }
                     loadedURL = u
-                    failed = false
+                    failure = nil
                     return
                 }
                 MissingPictures.urls.insert(u)
-            } catch NetError.status(let s) where s == 404 || s == 410 {
-                MissingPictures.urls.insert(u)
-            } catch StoreError.full {
-                noRoom = true
+                if reason != .full { reason = .response }
             } catch {
-                // offline or a passing failure: try the next address, and this one again next time
+                if case NetError.status(let status) = error, status == 404 || status == 410 {
+                    MissingPictures.urls.insert(u)
+                }
+                reason.record(error)
             }
         }
-        full = noRoom
+        guard !Task.isCancelled else { return }
+        if tries.isEmpty, let url, MissingPictures.urls.contains(url) { reason = .response }
         // A stand-in on screen is a picture: no failure line over it.
-        if image == nil { failed = true }
+        if image == nil, let failedText { failure = reason.message(fallback: failedText) }
     }
 }
