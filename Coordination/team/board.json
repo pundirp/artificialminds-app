@@ -359,6 +359,32 @@
       "why": "QA-024/025 Pangram passage disclosure and idle contrast. QA-026 evidence only. Claude review only, app repo patch. No deployment.",
       "updated": "2026-12-21T15:49:04.089Z",
       "note": "Reserve site input and app patches for QA-024 and QA-025. Document QA-026 only. No website or app edits."
+    },
+    {
+      "id": "ios-notice-1221-d1",
+      "owner": "Astra / Offline notice D1",
+      "branch": "astra/ios-notice-1221-d1",
+      "base": "astra/ios-combined-1221-c1",
+      "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
+      "state": "active",
+      "scope": [
+        "app/App/Shell/RootView.swift",
+        "app/App/Home/HomeView.swift",
+        "app/App/Latest/LatestView.swift",
+        "app/App/Gallery/GalleryView.swift",
+        "app/App/Experiments/ExperimentsView.swift",
+        "app/UITests/OfflineNoticeTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-notice-1221-d1.md"
+      ],
+      "why": "QA-027. Keep offline status and Settings reachable without permanently covering small tab layouts.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-gallery-1221-n3": "6cd9b9310437f493ce2f89837099e47646d38961"
+      },
+      "note": "C1 contains integrated Gallery changes. N3 released GalleryView.swift. Lead retains exclusive device testing. No UI or runner work in D1.",
+      "updated": "2026-12-21T15:51:50.275Z"
     }
   ]
 }
