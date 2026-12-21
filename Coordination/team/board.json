@@ -2007,7 +2007,7 @@
       "branch": "astra/ios-combined-1221-c18",
       "base": "astra/ios-combined-1221-c17",
       "start": "600a3af9385780435a49b5b15258a1c819558d60",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c18.md"
@@ -2020,8 +2020,11 @@
         "astra/ios-settings-1221-d16": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f"
       },
       "why": "Continue isolated testing on C17, 154 ahead of main and zero behind. Preserve D15 and include D16 only.",
-      "updated": "2026-12-21T19:42:02.593Z",
-      "note": "Lead approved isolated QA-067 test assembly on C17. No workflow, simulator, release or protected branch edits."
+      "updated": "2026-12-21T19:43:44.081Z",
+      "note": "C18 delivered to lead QA. Three D16 files verified unchanged, Swift syntax passed, device tests pending.",
+      "head": "2fd40e5c35c39923882d26c38d637f75ca108a6e",
+      "published": "2fd40e5c35c39923882d26c38d637f75ca108a6e",
+      "reports_commit": "6347e538b8146dea2bf9d89b31e033442a0e1aea"
     },
     {
       "id": "ios-note-1221-i14",
