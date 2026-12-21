@@ -373,7 +373,6 @@
       "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
       "state": "review",
       "scope": [
-        "app/App/Latest/LatestView.swift",
         "app/App/Gallery/GalleryView.swift",
         "app/App/Experiments/ExperimentsView.swift",
         "app/UITests/OfflineNoticeTests.swift",
@@ -386,8 +385,8 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-gallery-1221-n3": "6cd9b9310437f493ce2f89837099e47646d38961"
       },
-      "note": "QA-027 at 57685fb on C1, N3 preserved. Six-file parse and isolated SwiftUI + XCTest type checks passed with stubs. No UI certification. Lead QA to run OfflineNoticeTests and inspect Duo AX5, short landscape, relaunch and Settings. Task report 36de625. Lead QA and D1 approved transfer of HomeView.swift only to ios-home-1221-n5 for C2 QA-009 split panel correction. Transferred app/App/Shell/RootView.swift to ios-settings-1221-d3 on verified C3 for QA-038.",
-      "updated": "2026-12-21T16:28:05.457Z",
+      "note": "QA-027 at 57685fb on C1, N3 preserved. Six-file parse and isolated SwiftUI + XCTest type checks passed with stubs. No UI certification. Lead QA to run OfflineNoticeTests and inspect Duo AX5, short landscape, relaunch and Settings. Task report 36de625. Lead QA and D1 approved transfer of HomeView.swift only to ios-home-1221-n5 for C2 QA-009 split panel correction. Transferred app/App/Shell/RootView.swift to ios-settings-1221-d3 on verified C3 for QA-038. Transferred app/App/Latest/LatestView.swift to ios-latest-1221-d5 on verified C5 for QA-044.",
+      "updated": "2026-12-21T16:54:42.629Z",
       "head": "57685fbffe7c2542b5da1fa02c44eed575783799",
       "published": "57685fbffe7c2542b5da1fa02c44eed575783799",
       "reports_commit": "36de6254115e2b0d338bed1fe0a94e176919a60b",
@@ -904,6 +903,29 @@
       "note": "QA-043 start each changed query at the top. C5 verified. SearchView and SearchSubmissionTests. Handler probe, bundled engine, parser and scoped SDK checked. Independent UI and build pending. Report on astra/reports.",
       "updated": "2026-12-21T16:52:57.365Z",
       "head": "5c1efdacd8319becfa56cae9fcb485224ccde625"
+    },
+    {
+      "id": "ios-latest-1221-d5",
+      "owner": "Astra / Latest D5",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-latest-1221-d5",
+      "base": "astra/ios-combined-1221-c5",
+      "start": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c5": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
+        "astra/ios-notice-1221-d1": "57685fbffe7c2542b5da1fa02c44eed575783799"
+      },
+      "state": "active",
+      "why": "QA-044 keep the tapped Latest title in view on return after text size reflow. C5 designated by lead has 97 commits ahead of main and none missing.",
+      "scope": [
+        "app/App/Latest/LatestView.swift",
+        "app/UITests/LatestReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-latest-1221-d5.md"
+      ],
+      "note": "D1 writer transfers LatestView only, confirmed exact source identity on D1, C2 and C5. No runner or UI.",
+      "updated": "2026-12-21T16:54:42.629Z"
     }
   ]
 }
