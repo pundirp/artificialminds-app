@@ -769,6 +769,8 @@ struct ContentsSheet: View {
     var go: (String) -> Void
     @Environment(\.dismiss) private var dismiss
 
+    @State private var browsing = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
@@ -788,18 +790,30 @@ struct ContentsSheet: View {
             .padding(.horizontal, CGFloat(Layout.side))
             .padding(.top, 22)
             .padding(.bottom, 8)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(chapters) { c in row(c) }
-                    if !appendix.isEmpty {
-                        SmallCapsLabel(text: "Appendix").padding(.top, 22).padding(.bottom, 4)   // Draft word, from the mock.
-                        ForEach(appendix) { c in row(c, rule: false) }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(chapters) { c in row(c) }
+                        if !appendix.isEmpty {
+                            SmallCapsLabel(text: "Appendix").padding(.top, 22).padding(.bottom, 4)   // Draft word, from the mock.
+                            ForEach(appendix) { c in row(c, rule: false) }
+                        }
                     }
+                    .padding(.horizontal, CGFloat(Layout.side))
+                    .padding(.bottom, 24)
                 }
-                .padding(.horizontal, CGFloat(Layout.side))
-                .padding(.bottom, 24)
+                .accessibilityIdentifier("contents-list")
+                .onScrollPhaseChange { _, phase in
+                    browsing = phase != .idle
+                }
+                .onChange(of: current, initial: true) {
+                    // The sheet opens with a selection. The sidebar can receive it
+                    // later, when the reader restores its place. No anchor means
+                    // only the minimum scroll needed to reveal the row.
+                    guard !browsing, let current else { return }
+                    proxy.scrollTo(current)
+                }
             }
-            .accessibilityIdentifier("contents-list")
         }
         .background(Theme.paper)
     }
@@ -820,5 +834,6 @@ struct ContentsSheet: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("contents-" + c.id)
         .accessibilityAddTraits(c.id == current ? .isSelected : [])
+        .id(c.id)
     }
 }
