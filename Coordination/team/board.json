@@ -2122,8 +2122,8 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-071 Canon ranking saved-position proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-071 replacement for i16 only. No new wrapper or sticky header. Strict apply, 643 original paths and 560 values, 4 negative controls and width estimates passed. Needs independent restoration, VoiceOver and WebKit review. No site changes. Transferred site source scope only to site-cards-1221-i18 for QA076. QA071 i17 remains current and independent.",
-      "updated": "2026-12-21T21:12:34.352Z",
+      "note": "QA-071 replacement for i16 only. No new wrapper or sticky header. Strict apply, 643 original paths and 560 values, 4 negative controls and width estimates passed. Needs independent restoration, VoiceOver and WebKit review. No site changes. Transferred site source scope only to site-cards-1221-i18 for QA076. QA071 i17 remains current and independent. Failed iPad wide preview, superseded by site-rankrows-1221-i19. Do not apply i17.",
+      "updated": "2026-12-21T21:52:13.718Z",
       "published": "d06412a042390faa0c93979d62d271c93e777d45",
       "reports_commit": "984a864da570bb6e91d5dadc13fb1b1141280f23"
     },
@@ -2416,7 +2416,6 @@
       "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-cards-1221-i18",
-        "site/AI-future-canon/ai-future-canon.html",
         "app/Coordination/astra-reports/tasks/site-cards-1221-i18.md"
       ],
       "repository": "pundirp/artificialminds-app",
@@ -2425,8 +2424,8 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-076 Canon Next 50 metadata proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-076 Canon card years. All 50 groups intact, both QA071 i17 patch orders identical, 77832 width estimates passed. Independent WebKit, position and VoiceOver checks pending. Proposal only.",
-      "updated": "2026-12-21T21:15:54.925Z",
+      "note": "QA-076 Canon card years. All 50 groups intact, both QA071 i17 patch orders identical, 77832 width estimates passed. Independent WebKit, position and VoiceOver checks pending. Proposal only. Transferred site source scope only to site-rankrows-1221-i19 for QA071. QA076 i18 remains current and independent.",
+      "updated": "2026-12-21T21:52:13.718Z",
       "published": "ef70b62c5b1c4edd4350e72b3c78f11b87236c08",
       "reports_commit": "7766c152c8d53ee55c19103eebd982a0c6b3104a"
     },
@@ -2751,6 +2750,27 @@
       "head": "c50febfb04425272c618d0a326ed16ba62449d39",
       "published": "c50febfb04425272c618d0a326ed16ba62449d39",
       "reports_commit": "639ac624cf5fb7f4de068b6049d90f5dc51e1e23"
+    },
+    {
+      "id": "site-rankrows-1221-i19",
+      "branch": "astra/site-rankrows-1221-i19",
+      "owner": "Astra / Interactions i19",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-rankrows-1221-i19",
+        "site/AI-future-canon/ai-future-canon.html",
+        "app/Coordination/astra-reports/tasks/site-rankrows-1221-i19.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      },
+      "why": "QA-071 Canon full ranking across widths proposal for Claude only. App base 43 commits ahead of main and zero behind.",
+      "note": "QA-071 full ranking supersedes i17. Source handoff from i18, verify both orders.",
+      "updated": "2026-12-21T21:52:13.718Z"
     }
   ]
 }
