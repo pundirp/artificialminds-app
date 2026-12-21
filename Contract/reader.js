@@ -116,7 +116,12 @@
       poll(n - 1);
     }, 200);
   }
-  var userUntil = 0, byUser = function () { cancelLayout(); userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; poll(14); };
+  var userUntil = 0, byUser = function () {
+    if (clippingBack) yieldClipping();
+    cancelLayout(); userUntil = Date.now() + 2500;
+    if (lastW && innerWidth !== lastW) scrolledSinceTurn = true;
+    poll(14);
+  };
   ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, byUser, { passive: true }); });
   /* The place is kept with its block itself, so a turn puts back that very block (step 4,
      D2-08). The width is taken at the reader's first scroll if the page's "load" has not come yet (a slow picture):
@@ -701,16 +706,23 @@
   /* The full-size newspaper closes through the page's own Escape handler. Its
      history.back() can restore the old scroll position after popstate. Wait for
      that traversal before landing, keeping only the last Contents choice. */
-  var clippingJump = null;
+  var clippingJump = null, clippingBack = null;
+  function yieldClipping() {
+    // A gesture or a newer action supersedes the queued sidebar selection.
+    if (clippingJump) clearTimeout(clippingJump.timer);
+    clippingJump = null;
+  }
   function afterClipping(m) {
     if (clippingJump) { clippingJump.message = m; return true; }
     var box = document.querySelector('#clip-box.clip-box');
     if (!box) return false;
     var wasOpen = !box.hidden;
+    if (!wasOpen && clippingBack) return false;
     if (wasOpen) window.__amEscape();
     if (!box.hidden || !window.history || !history.pushState) return false;
     // Close may already have hidden the scan while its Back is still pending.
     if (!wasOpen && !(history.state && history.state.clipOverlay)) return false;
+    clippingBack = { from: scrollY, box: box };
     var pending = clippingJump = { message: m };
     function land() {
       if (clippingJump !== pending) return;
@@ -723,11 +735,24 @@
     return true;
   }
   addEventListener('popstate', function () {
-    if (!clippingJump) return;
-    clearTimeout(clippingJump.timer);
-    clippingJump.timer = setTimeout(clippingJump.land, 0);
+    var back = clippingBack, pending = clippingJump;
+    if (!back || back.returning) return;
+    if (pending) clearTimeout(pending.timer);
+    back.returning = true;
+    back.beforeRestore = scrollY;
+    // WebKit may restore scroll on the next paint. If Back arrived after
+    // the fallback or a gesture, undo only a return to the clipping's origin.
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (clippingBack !== back) return;
+      clippingBack = null;
+      if (pending && pending === clippingJump) pending.land();
+      else if (back.box.hidden && Math.abs(scrollY - back.from) <= 1 && Math.abs(back.beforeRestore - scrollY) > 1) {
+        lastY = back.beforeRestore;
+        scrollTo({ top: back.beforeRestore, behavior: 'instant' });
+      }
+    }); });
   });
-  addEventListener('pagehide', function () { clippingJump = null; });
+  addEventListener('pagehide', function () { yieldClipping(); clippingBack = null; });
 
   function receive(m, afterHistory) {
     if (!m || m.v !== V) return;
@@ -786,7 +811,7 @@
         if (m.tint && how && how.kind !== 'top') tint(keptEl || blockAt(readingLine));
         break;
       }
-      case 'find': clippingJump = null; cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
+      case 'find': yieldClipping(); cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
         movedSinceGoto = true; byUser();
@@ -826,6 +851,10 @@
   }
   function onScroll() {
     var y = scrollY, dy = y - lastY;
+    if (clippingBack && clippingBack.returning) {
+      if (Math.abs(y - clippingBack.from) <= 1) return;
+      clippingBack.beforeRestore = y;
+    }
     if (settling || clippingJump) { lastY = y; return; }
     /* Compare with the last accepted reading position. Isolated one-pixel
        drawing nudges return to it, while slow swipes accumulate real travel.

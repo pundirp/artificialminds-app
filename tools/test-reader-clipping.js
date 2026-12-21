@@ -21,7 +21,7 @@
     log((ok ? 'PASS ' : 'FAIL ') + label);
   }
 
-  function fixture(mode) {
+  function fixture(mode, backDelay = 65, restoreDelay = 0) {
     const p = page(), w = p.env, d = w.document;
     p.block('ch1', 580, 80);
     p.block('ch4', 6080, 80);
@@ -71,8 +71,10 @@
         w.setTimeout(() => {
           this.state = null;
           p.fire('popstate', { state: null });
-          p.scroll(500); // WebKit may restore the entry after the event.
-        }, 65);
+          const restore = () => p.scroll(mode === 'different' ? 1500 : 500);
+          if (restoreDelay) w.setTimeout(restore, restoreDelay);
+          else restore();
+        }, backDelay);
       }
     };
     viewer(d, w, { href: 'local' }, w.history);
@@ -135,6 +137,60 @@
     p.fire('pagehide');
     p.advance(900);
     check('no deferred landing after pagehide', p.env.scrollY === 500);
+  }
+  // Bracket the fallback boundary and emulate scroll restoration one frame later.
+  for (const delay of [65, 499, 500, 501, 900]) {
+    for (const lag of [0, 16]) {
+      const p = fixture('normal', delay, lag);
+      p.link.click();
+      p.jump('ch4');
+      p.advance(10);
+      p.jump('glossary');
+      p.advance(1400);
+      const saves = p.posted.filter(m => m.type === 'place');
+      check('history ' + delay + ' ms, restore +' + lag + ' ms', p.env.scrollY === 12000 &&
+        p.box.hidden && p.backCount === 1 && saves.length === 1 && saves[0].headingId === 'glossary');
+    }
+  }
+  for (const event of ['touchstart', 'wheel']) {
+    for (const delay of [65, 900]) {
+      const p = fixture('normal', delay, 16);
+      p.pic.click();
+      p.jump('glossary');
+      p.advance(20);
+      p.fire(event);
+      p.scroll(6000);
+      p.advance(1400);
+      const saves = p.posted.filter(m => m.type === 'place');
+      check(event + ' before Back ' + delay, p.env.scrollY === 6000 &&
+        saves.length > 0 && saves.every(m => m.headingId === 'ch4'));
+    }
+  }
+  {
+    const p = fixture('normal', 900, 16);
+    p.link.click();
+    p.jump('glossary');
+    p.advance(600);
+    p.jump('ch4');
+    p.advance(700);
+    check('choice after fallback wins', p.env.scrollY === 6000 && p.backCount === 1);
+  }
+  for (const lag of [0, 16]) {
+    const p = fixture('normal', 65, lag);
+    p.link.click();
+    p.jump('glossary');
+    p.advance(70);
+    p.fire('touchstart');
+    p.scroll(6000);
+    p.advance(800);
+    check('gesture during paint wins with lag ' + lag, p.env.scrollY === 6000);
+  }
+  {
+    const p = fixture('different', 900);
+    p.link.click();
+    p.jump('glossary');
+    p.advance(1400);
+    check('unrelated offset left alone', p.env.scrollY === 1500);
   }
   if (failed) throw Error(failed + ' clipping checks failed');
 })();
