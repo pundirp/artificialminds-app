@@ -2938,6 +2938,66 @@
       "reports_commit": "b63ec30ccb9f6d48261746da10d50efde4160141",
       "protocol_commit": "b1689cda1e825759f8a17f78b5dd994cdc241b7f",
       "bootstrap_commit": "3cc7eb4232d908acfdedfe2fdfea77ea26d4b0fe"
+    },
+    {
+      "id": "ios-review-1221-f1",
+      "owner": "Fable / iOS review F1",
+      "branch": "fable/ios-review-1221-f1",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/fable-reports/ios-review-1221-f1.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "combined": "f10a1e8f48c19f566bb067b884047ea5ce4392bb"
+      },
+      "why": "Independent Fable review of the frozen candidate bdb1572 and of ios-combined-1221-c29 at f10a1e8.",
+      "note": "Read-only review. No product path is claimed and no Mac runner is used. The report goes to branch fable/reports.",
+      "updated": "2026-12-21T22:56:25+00:00"
+    },
+    {
+      "id": "site-review-1221-f2",
+      "owner": "Fable / site review F2",
+      "branch": "fable/site-review-1221-f2",
+      "base": "main",
+      "start": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+      "state": "active",
+      "scope": [
+        "app/Coordination/fable-reports/site-review-1221-f2.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "why": "Independent Fable review of the website patches and the app.json generator.",
+      "note": "Read-only review. No site path is claimed, nothing is applied and nothing is published. The report goes to branch fable/reports.",
+      "updated": "2026-12-21T22:56:25+00:00"
+    },
+    {
+      "id": "coord-review-1221-f3",
+      "owner": "Fable / coordination review F3",
+      "branch": "fable/coord-review-1221-f3",
+      "base": "astra/coordination",
+      "start": "6b3dd4533d1eabba9799848b57806e9bda891b0a",
+      "state": "active",
+      "scope": [
+        "app/Coordination/fable-reports/coord-review-1221-f3.md",
+        "shared/agent-protocol"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "why": "Independent Fable review of the shared board, inbox, working agreement and their tools.",
+      "note": "Review only. shared/agent-protocol is held for reading the protocol, and no protocol file will be edited under this task. The report goes to branch fable/reports. Ask this task if a protocol edit is urgent and it will release the claim.",
+      "updated": "2026-12-21T22:56:25+00:00"
     }
   ]
 }
