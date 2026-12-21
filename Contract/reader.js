@@ -698,7 +698,38 @@
     }
   }
 
-  function receive(m) {
+  /* The full-size newspaper closes through the page's own Escape handler. Its
+     history.back() can restore the old scroll position after popstate. Wait for
+     that traversal before landing, keeping only the last Contents choice. */
+  var clippingJump = null;
+  function afterClipping(m) {
+    if (clippingJump) { clippingJump.message = m; return true; }
+    var box = document.querySelector('#clip-box.clip-box');
+    if (!box) return false;
+    var wasOpen = !box.hidden;
+    if (wasOpen) window.__amEscape();
+    if (!box.hidden || !window.history || !history.pushState) return false;
+    // Close may already have hidden the scan while its Back is still pending.
+    if (!wasOpen && !(history.state && history.state.clipOverlay)) return false;
+    var pending = clippingJump = { message: m };
+    function land() {
+      if (clippingJump !== pending) return;
+      clippingJump = null;
+      if (box.hidden) receive(pending.message, true);
+    }
+    // A blocked history traversal must not strand the reader.
+    pending.timer = setTimeout(land, 500);
+    pending.land = land;
+    return true;
+  }
+  addEventListener('popstate', function () {
+    if (!clippingJump) return;
+    clearTimeout(clippingJump.timer);
+    clippingJump.timer = setTimeout(clippingJump.land, 0);
+  });
+  addEventListener('pagehide', function () { clippingJump = null; });
+
+  function receive(m, afterHistory) {
     if (!m || m.v !== V) return;
     switch (m.type) {
       case 'ending': ending(m); break;
@@ -726,11 +757,12 @@
         /* A native Contents jump sends tint but never touches the web view.
            Stop outstanding search, fragment and saved-place retries on this page.
            A fresh explicit destination can always supersede the previous one. */
-        if (!m.tint && !m.chosen && (contentsChosen || (m.unlessMoved && movedSinceGoto))) break;
+        if (!m.tint && !m.chosen && (clippingJump || contentsChosen || (m.unlessMoved && movedSinceGoto))) break;
         if (m.tint || m.chosen) contentsChosen = movedSinceGoto = !!m.tint;
         if (m.tint || m.chosen) chosenUntil = Date.now() + 1500;
         cancelLayout();
         pendingLine = null;
+        if (!afterHistory && (m.tint || m.chosen) && afterClipping(m)) break;
         if (!m.tint && !m.chosen) restoreCanon(m.canonFilter);
         var how = applySteps(m.steps || []);
         /* An immediate turn may precede the first scroll event after a Contents
@@ -754,7 +786,7 @@
         if (m.tint && how && how.kind !== 'top') tint(keptEl || blockAt(readingLine));
         break;
       }
-      case 'find': cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
+      case 'find': clippingJump = null; cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
         movedSinceGoto = true; byUser();
@@ -794,7 +826,7 @@
   }
   function onScroll() {
     var y = scrollY, dy = y - lastY;
-    if (settling) { lastY = y; return; }
+    if (settling || clippingJump) { lastY = y; return; }
     /* Compare with the last accepted reading position. Isolated one-pixel
        drawing nudges return to it, while slow swipes accumulate real travel.
        Once a save is pending, keep the final small step of the gesture too. */
