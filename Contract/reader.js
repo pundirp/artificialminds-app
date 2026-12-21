@@ -72,7 +72,11 @@
     if (curFactor <= 1.001) return;
     var list = document.body.querySelectorAll('*');
     for (var j = 0; j < list.length; j++) {
-      var el = list[j], r = el.getBoundingClientRect();
+      var el = list[j];
+      // A drawing's paths and labels are never independent scrolling boxes.
+      // Skip them before measuring, especially in long illustrated essays.
+      if (el.ownerSVGElement) continue;
+      var r = el.getBoundingClientRect();
       if (!r.width || (r.right <= W + 1 && r.left >= -1)) continue;
       /* a box that bleeds only to the left does so by design; anything past the right edge scrolls inside its box, so
          the page itself never pans sideways (sweep D4, N4-02; the page is also clipped at its edges by reader.css) */
@@ -91,7 +95,16 @@
   }
   /* The place is kept by content, not by offset, when the window changes size: a turn, the iPad's Contents column
      opening or closing (tester B-01, B-02). The place before the change is the last one read while scrolling. */
-  var keptPlace = null, keptEl = null, lastW = 0;
+  var keptPlace = null, keptEl = null, lastW = 0, lastClientWidth = 0;
+  // WebKit can report a turn before the final layout width is available.
+  // Track the document's client width as well as the window viewport.
+  function widthChanged() {
+    return lastW && (innerWidth !== lastW || document.documentElement.clientWidth !== lastClientWidth);
+  }
+  function rememberWidth() {
+    lastW = innerWidth;
+    lastClientWidth = document.documentElement.clientWidth;
+  }
   var keepT = 0, layoutGeneration = 0, settling = false;
   /* A resize can produce several scroll events as the viewport, columns and pictures
      change. None of those events should become the source of the next correction. */
@@ -111,15 +124,15 @@
     clearTimeout(pollT);
     if (n <= 0) return;
     pollT = setTimeout(function () {
-      if (!lastW) lastW = innerWidth;
-      if (innerWidth === lastW && Math.abs(scrollY - keptY) > 1 && Date.now() - scrollSeen > 150) keep();
+      if (!lastW) rememberWidth();
+      if (!widthChanged() && Math.abs(scrollY - keptY) > 1 && Date.now() - scrollSeen > 150) keep();
       poll(n - 1);
     }, 200);
   }
   var userUntil = 0, byUser = function () {
     if (clippingBack) yieldClipping();
     cancelLayout(); userUntil = Date.now() + 2500;
-    if (lastW && innerWidth !== lastW) scrolledSinceTurn = true;
+    if (widthChanged()) scrolledSinceTurn = true;
     poll(14);
   };
   ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, byUser, { passive: true }); });
@@ -129,13 +142,13 @@
   function keep(chapter) { keptPlace = currentPlace(null, chapter); keptEl = keptPlace ? placeEl : null; keptY = scrollY; }
   addEventListener('scroll', function () {
     scrollSeen = Date.now();
-    if (!lastW) lastW = innerWidth;
-    if (settling || innerWidth !== lastW) return;
+    if (!lastW) rememberWidth();
+    if (settling || widthChanged()) return;
     if (Date.now() > userUntil && Date.now() > jumpUntil) return;
     clearTimeout(keepT);
     keepT = setTimeout(function () {
       // A jump can have saved the exact destination since this event.
-      if (innerWidth === lastW && (!keptPlace || scrollY !== keptY)) keep();
+      if (!widthChanged() && (!keptPlace || scrollY !== keptY)) keep();
     }, 120);
   }, { passive: true });
   function putBack(p, el) {
@@ -159,7 +172,8 @@
     var generation = ++layoutGeneration, width = innerWidth;
     settling = true;
     function restore() {
-      if (generation !== layoutGeneration || width !== innerWidth || !keptPlace) return;
+      if (generation !== layoutGeneration || !keptPlace) return;
+      if (widthChanged()) { reconcileWidth(); return; }
       putBack(keptPlace, keptEl);
     }
     requestAnimationFrame(function () {
@@ -173,18 +187,25 @@
       }, ms);
     });
   }
-  addEventListener('resize', function () {
-    var w = innerWidth;
-    if (w !== lastW && lastW && scrolledSinceTurn) {
+  function reconcileWidth() {
+    if (!widthChanged()) return;
+    rememberWidth();
+    if (scrolledSinceTurn) {
       scrolledSinceTurn = false;
       cancelLayout();
       clearTimeout(pollT);
       requestAnimationFrame(function () { fitWide(); keep(); });
-    } else if (w !== lastW && lastW) retainThroughLayout();
+    } else retainThroughLayout();
+  }
+  addEventListener('resize', function () {
+    if (widthChanged()) reconcileWidth();
     else requestAnimationFrame(fitWide);
-    lastW = w;
   });
-  addEventListener('load', function () { lastW = innerWidth; if (!keptPlace) keep(); });
+  addEventListener('load', function () {
+    if (!lastW) rememberWidth();
+    else reconcileWidth();
+    if (!keptPlace) keep();
+  });
   var contentsChosen = false, movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
   addEventListener('touchstart', markMoved, { passive: true });
   addEventListener('wheel', markMoved, { passive: true });
@@ -215,6 +236,7 @@
     document.documentElement.style.scrollPaddingTop = ((i.top || 0) + 12) + 'px';   /* sweep D-F09: the real bar */
     if (stickies) { try { fixSticky(); } catch (e) {} }   /* a turn changes the bar (sweep D-P06) */
     /* the bars' inset can arrive after the page said where its title is (the Duo, sitting 9): say it again */
+    if (lastW) requestAnimationFrame(reconcileWidth);
     if (headSent) requestAnimationFrame(function () { requestAnimationFrame(postHead); });
   }
 
@@ -772,7 +794,7 @@
       case 'text': {
         /* Keep the illustrated opening at zero. A change of type can also
            change the iPad sidebar width before the resize event arrives. */
-        if (document.body && !settling && innerWidth === lastW && Date.now() < userUntil) keep();
+        if (document.body && !settling && !widthChanged() && Date.now() < userUntil) keep();
         if (document.body) retainThroughLayout();
         setRoot(m.factor || 1);
         break;
@@ -866,7 +888,7 @@
     /* a glide after the finger keeps the reader's scroll going past the 2.5 s after the touch */
     if (now < userUntil) userUntil = Math.max(userUntil, now + 600);
     if (!oldPlace && now >= userUntil && now >= chosenUntil) return;
-    if (lastW && lastW !== innerWidth && !scrolledSinceTurn) return;
+    if (widthChanged() && !scrolledSinceTurn) return;
     clearTimeout(keepT);
     clearTimeout(placeT);
     pendingLine = sampleLine();
@@ -1005,6 +1027,9 @@
                  interactive: !!document.querySelector('[data-interactive]') }
     });
     var ro = new ResizeObserver(function () {
+      // A page reflow can finish without another window resize. Height-only
+      // changes (e.g. opening a disclosure) must not move the reading line.
+      reconcileWidth();
       post('layout', { height: document.documentElement.scrollHeight });
     });
     ro.observe(document.body);
