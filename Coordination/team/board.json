@@ -1901,6 +1901,26 @@
       "published": "2b89722e85efbfe382ef6e890e3aa50a64e91b27",
       "head": "2b89722e85efbfe382ef6e890e3aa50a64e91b27",
       "reports_commit": "99b719b43a8f7ee51e22f65fcb2647c38c2ee59d"
+    },
+    {
+      "id": "site-lawkey-1221-i13",
+      "branch": "astra/site-lawkey-1221-i13",
+      "owner": "Astra / Interactions i13",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-lawkey-1221-i13",
+        "site/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+        "app/Coordination/astra-reports/tasks/site-lawkey-1221-i13.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+      },
+      "why": "QA-066 Law map legend reflow. Proposal only in app reports for Claude review. No site edits.",
+      "updated": "2026-12-21T19:20:17.953Z",
+      "note": "QA-066 claim Law map legend proposal for Claude review."
     }
   ]
 }
