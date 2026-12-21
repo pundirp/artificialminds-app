@@ -49,20 +49,20 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
 | QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | Site patch. 224 isolated cases passed |
 | QA-037 | M | Canon filter lost | Reader | 865ef67 | 12 isolated passes. Native check pending |
-| QA-038 | M | Settings loses return row | Devices | 7679a6a | SE and Duo. 80 simulated passes |
+| QA-038 | M | Settings loses return row | Devices | 7679a6a | **Failed** both C5 SE native checks despite 80 simulated passes |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE stale fixture. 281 isolated passes |
 | QA-041 | M | Attention labels too small | Interactions | bfcab92 | Site proposal. Static review passed, WebKit open |
 | QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | Site proposal. Static review passed, WebKit open |
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C2 failed. K6 state replay passed, UI pending |
-| QA-044 | M | Latest loses origin after resize | Devices | 119a6c7 | 211 replay checks passed. Two lifecycle probes and native control pending |
+| QA-044 | M | Latest loses origin after resize | Devices | 119a6c7, e9a403a | D6 restored 132 of 132 delayed targets. Intermediate widths still a risk |
 | QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Pro twice. Independent replay passed. Device check pending |
-| QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135 | Pro landscape. Independent check pending |
+| QA-046 | M | Sidebar choices discarded under full-size newspaper | Interactions | b661135, 0df740f | Independent 33 clipping and 162 timing cases passed. Native pending |
 | QA-047 | M | Gallery indexes unavailable text | Keyboard | Pending | Source probe |
 | QA-048 | M | Experiment result points to hidden material | Keyboard | Pending | Source probe |
-| QA-049 | M | Map rejects ordinary punctuation | Keyboard | Pending | Swift replay |
-| QA-050 | M | Quoted titles lose their essays | Keyboard | Pending | Swift replay |
-| QA-051 | L | Equivalent accented text loses matches | Keyboard | Pending | Swift replay |
+| QA-049 | M | Map rejects ordinary punctuation | Keyboard | fb017b6 | Independent punctuation replay passed |
+| QA-050 | M | Quoted titles lose their essays | Keyboard | 8119294 | Independent title replay passed |
+| QA-051 | L | Equivalent accented text loses matches | Keyboard | 6809bc5 | Independent starter-form replay passed. Decomposed source regression under investigation |
 | QA-052 | M | Reopening Search may lose submitted state | Keyboard | Pending | Unverified hypothesis |
 
 ## iPad Pro 13-inch · bdb1572 · 50833246853
@@ -83,6 +83,12 @@ Unverified on devices. Reproduce first in portrait on SE or mini. No screenshots
 - QA-050 · Search with the quotation marks in "Artificial Minds and the Law" or "The AI-Future Canon". Expect the named title. Neither produces a result. "A Likely Story" returns a reference from another essay only. Fourteen of seventeen exact titles omitted their own page in isolation.
 - QA-051 · Search Jürgen with U+00FC, clear, repeat with u followed by U+0308. Expect one matching result for both. One then zero in Swift. Eleven accented controls varied with representation.
 - QA-052 · Submit art, note count, Done → Gallery → reopen Search and wait. Expected retained text and submitted result set to agree. The sheet may rebuild the results as an unsubmitted query. Verify count and intent before assigning a fix.
+
+## Focused checks · C5
+
+- [SE job 156943682719](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153/job/156943682719) · 20 cases, 16 passes, two failures, two skips, 901 seconds. No retries. Both QA-038 checks failed on line 38. The original button did not become hittable within five seconds after Back from About at Large / 135% and Privacy at maximum. Escape after arrows and Escape after filing skipped. No new screenshot was attached before the assertion failed. D3 remains open.
+- K8 independent Swift comparison passed on composed source. A decomposed entry with the same decomposed query regressed in a synthetic index. The bundled index is entirely NFC. Check changed indexes separately.
+- I7 after I6 passed 33 clipping, 118 reading and 162 timing checks independently. Stress the sidebar under slow history, immediate stationary touch and interrupted jumps. A synthetic scroll restoration after two frames overwrote the selected chapter.
 
 ## Independent comparison queue
 
