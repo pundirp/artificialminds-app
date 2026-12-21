@@ -2811,10 +2811,11 @@
       ],
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "closed",
       "why": "Consolidate dated evidence for Fable, frozen baseline 43 ahead and zero behind main.",
-      "note": "Report only, no simulator or product changes.",
-      "updated": "2026-12-21T21:55:18.061Z"
+      "note": "Fable status and evidence index at c3a8728cb5e936a113d039916b2ae832f8ab26f4 in Coordination/astra-reports/tasks/ios-fable-1221-h1.md. Documentation only. QA continues under lead.",
+      "updated": "2026-12-21T21:59:34.680Z",
+      "reports_commit": "c3a8728cb5e936a113d039916b2ae832f8ab26f4"
     },
     {
       "id": "ios-search-1221-k12",
