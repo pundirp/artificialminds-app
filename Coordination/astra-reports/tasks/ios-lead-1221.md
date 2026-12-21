@@ -49,7 +49,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
 | QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | 17 Pro Max C10 local proposal passed both pan directions |
 | QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. C2 Pro Max failed before fix. C15 mini retained Fiction |
-| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 Privacy partly clipped. D15 263fc3e retest pending |
+| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 Privacy partly clipped. D15 263fc3e failed on all three SE states. D17 3392687 pending |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE C6 dropped retired hits, added result opened |
 | QA-041 | M | Attention labels too small | Interactions | bfcab92 | SE local preview improved. Rotation QA-001 still open |
@@ -78,12 +78,18 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
 | QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | C2 reproduced. Lead C16 visual pass on Feel and Law. Final pending |
 | QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
-| QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C13 SE twice, no wording change approved |
+| QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C19 SE shows warning, 98 of 99 and retry. Count labels need review |
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
 | QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone at Large and maximum |
-| QA-072 | M | Book detail loses cover and score bars | Reader | Pending | C15 mini portrait and landscape, three books |
+| QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C15 mini portrait and landscape, three books |
+
+## iPhone SE · C19 57fcc12 · portrait · [50884554152](https://github.com/pundirp/artificialminds-app/actions/runs/50884554152/job/157064631415)
+
+- QA-038 **failed**. At 100%, Large system type, start a local fresh store, Settings → Keep Gallery → after 98/99 retry once → maximum system type → flick to bottom → Privacy at y446–577 → Back. Both times the entire row was below the 621px viewport. About starts at y286. With complete local store B same result, About starts at y210. With standard bundled offline launch no local fixture, Privacy returns partly visible at y507 and the bottom of policy is clipped twice. Broken art on Privacy only seen with the synthetic server. Standard offline bundle shows scales. D17 pending.
+- QA-055 and QA-067. A returns HTML where picture 1 belongs. Large shows 110 of 116 files while keeping, then the warning icon, 98 of 99, progress line, retry arrow with Keep and Remove. At maximum all fit in a single screen after scrolling. Counts switch units without a label. 58 MB total. Gallery 1 blank, 2 renders, 1 shows This needs a connection despite a responding local server. Fresh valid B shows Kept 44 MB, total 60 MB and picture 1 renders. Warning and progress pass visual comparison. No wording changes. No screenshots exported.
+- QA-072 R12 isolated 202 modeled cases passed independent Keyboard review. [C20 controls](https://github.com/pundirp/artificialminds-app/actions/runs/50893223842) queued.
 
 ## iPad mini · C15 b1f2232 offline · [50873888078](https://github.com/pundirp/artificialminds-app/actions/runs/50873888078/job/157027589004)
 
