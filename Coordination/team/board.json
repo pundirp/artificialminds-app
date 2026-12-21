@@ -26,18 +26,27 @@
     },
     {
       "id": "ios-browser-1221",
-      "owner": "Astra / Test iOS Simulators (observed)",
+      "owner": "Astra / Test iOS Simulators (lead QA)",
       "branch": "astra/gate",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
       "state": "closed",
       "scope": [
         "shared/simulator-remote",
-        "shared/astra-gate"
+        "shared/astra-gate",
+        "app/.github/workflows/astra-gate.yml",
+        "app/Coordination/astra-reports/tasks/ios-browser-1221.md",
+        "app/ios-browser-1221"
       ],
       "why": "Keep the interactive simulator exclusive while another session tests bdb1572.",
-      "note": "Both interactive jobs for 50827665457 completed. Session finished. This does not certify app quality.",
-      "updated": "2026-12-21T15:17:39.188Z"
+      "note": "Continuing my observed session 50827665457, both jobs completed. Exclusive interactive testing and QA register. Frozen candidate is 43 ahead of main, 0 behind. Use it to preserve the tested reader.",
+      "updated": "2026-12-21T15:17:55.299Z",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
+      }
     },
     {
       "id": "ios-blind-1221-b",
