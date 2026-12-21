@@ -1,4 +1,4 @@
-name: Interactive candidate walkthrough
+name: Interactive local page proposal comparison
 on:
   push:
     branches: [astra/ios-lead-1221]
@@ -15,7 +15,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"se","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"pad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
     defaults:
       run:
         shell: bash
@@ -27,7 +27,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "c1a014d1cda999b424ae8a10062d349f4dd831c0" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "undefined" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -124,6 +124,34 @@ jobs:
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           (git init -q .gate/site && cd .gate/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git b48584598d79593a4a684ac5905bf4ccfe0bc133 && git checkout -q --detach FETCH_HEAD) > .gate/site.log 2>&1
+          # A separate disposable preview of approved-for-testing site proposals.
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git ef70b62c5b1c4edd4350e72b3c78f11b87236c08 7c14c5fc1b88dc31879ccd8a8846c2013553d8f7 >.gate/preview.log 2>&1
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,subprocess
+          spec=[["Coordination/astra-reports/site-patches/site-rankrows-1221-i19/QA-071.patch","AI-future-canon/ai-future-canon.html","e423dc07209f90673d26.html","208ac5eb4665bf89839068e1ee5b964898e9a2d46c4e9260840cb6708437729f","56bbf72470c1b680ca67eb96744e8e82cb6a06ea716a2d75b4103513bad68f9b"],["Coordination/astra-reports/site-patches/site-cards-1221-i18/QA-076.patch","AI-future-canon/ai-future-canon.html","e423dc07209f90673d26.html","78bc90815b7710f459debf39e2b1dcbf847f79221b89f1e93ded311c9963c293","56bbf72470c1b680ca67eb96744e8e82cb6a06ea716a2d75b4103513bad68f9b"]]
+          manifest=Path("Pages/manifest.json")
+          m=json.loads(manifest.read_text())
+          seen=set()
+          for file,rel,name,pdigest,original in spec:
+              patch=subprocess.check_output(["git","show",("ef70b62c5b1c4edd4350e72b3c78f11b87236c08" if file.endswith("076.patch") else "7c14c5fc1b88dc31879ccd8a8846c2013553d8f7")+":"+file])
+              assert hashlib.sha256(patch).hexdigest()==pdigest
+              entry=m["pages"]["https://artificial-minds.org/"+rel]
+              target=Path("Pages")/name
+              assert entry['name']==name and not target.is_symlink()
+              if name not in seen:
+                  assert original==entry['hash']==hashlib.sha256(target.read_bytes()).hexdigest()
+              h='--- a/'+rel+'\n+++ b/'+rel+'\n'
+              assert patch.startswith(h.encode())
+              patch=('--- a/Pages/'+name+'\n+++ b/Pages/'+name+'\n').encode()+patch[len(h):]
+              subprocess.run(["git","apply","--whitespace=nowarn","-"],input=patch,check=True)
+              entry["hash"]=hashlib.sha256(target.read_bytes()).hexdigest()
+              assert entry["hash"]!=original
+              seen.add(name)
+          assert len(seen)==1 and entry["hash"]=="7f230b5add3428c8a3b808fc30252eb64d25c574d252c20354d7f2faba4d198e"
+          manifest.write_text(json.dumps(m,ensure_ascii=False))
+          print("GATE local preview only, 2 proposals staged on 1 disposable HTML copies")
+          PY
           # Only this disposable Debug build defaults to the local mirror.
           sed -i '' 's/: URLSessionHTTPClient()/: LocalSiteClient(port: 49173)/' App/Shell/AppModel.swift
           grep -q 'LocalSiteClient(port: 49173)' App/Shell/AppModel.swift
@@ -193,37 +221,10 @@ jobs:
           s=s.replace(a,b).replace('    private var port: UInt16 = 0','    private let walkID = UUID().uuidString\n    private var port: UInt16 = 0')
           s=s.replace('            app.launchArguments = args','            if !version.isEmpty { app.launchEnvironment["AM_SITE_TEST_ID"] = walkID }\n            app.launchArguments = args')
           page=Path('.github/sim-remote/page.html')
-          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote invalid picture c1a014d ${{ matrix.tag }}</title>'))
+          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote preview i19 i18 on c1a014d ${{ matrix.tag }}</title>'))
           p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
-          python3 - <<'PY'
-          from pathlib import Path
-          import json,shutil
-          from urllib.parse import urlsplit,unquote
-          root=Path('.gate/fixtures')
-          mirror=Path('.gate/site').resolve()
-          for item in json.loads(Path('Starter/app.json').read_text())['pictures']:
-              for url in [item['file'],*item['sizes'].values()]:
-                  rel=unquote(urlsplit(url).path).lstrip('/')
-                  src=(mirror/rel).resolve()
-                  assert src.is_relative_to(mirror) and src.is_file() and '..' not in Path(rel).parts
-                  for version in ('a',):
-                      dest=root/version/rel
-                      dest.parent.mkdir(parents=True,exist_ok=True)
-                      shutil.copyfile(src,dest)
-          p=Path('Testing/follow-site/site-server.py')
-          s=p.read_text()
-          anchor='        base = os.path.realpath(os.path.join(root, v))'
-          assert s.count(anchor)==1
-          s=s.replace(anchor,'''        if v == "a" and rel.startswith("stillpoint/_img/") and "eight-hundred-years-on-one-stone" in rel:
-                      return self.answer(200, b"<html>Unavailable</html>", {"Content-Type": "text/html"})
-                  if v == "b":
-                      v = "a"
-          '''+anchor)
-          compile(s,str(p),'exec')
-          p.write_text(s)
-          PY
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
         timeout-minutes: 5
         run: |
@@ -301,7 +302,7 @@ jobs:
           xcrun simctl ui "$SIM" appearance light >.gate/light.log 2>&1
           xcrun simctl status_bar "$SIM" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 >.gate/status.log 2>&1
           mkdir .sim
-          python3 -I .github/sim-remote/server.py --udid "$SIM" --dir .sim --page .github/sim-remote/page.html --device "${{ matrix.amdevice }}" --args="-introDismissed YES" --minutes 32 --ports 18763 >.gate/hand.log 2>&1 &
+          python3 -I .github/sim-remote/server.py --udid "$SIM" --dir .sim --page .github/sim-remote/page.html --device "${{ matrix.amdevice }}" --args="-uiTesting -uiTestingOffline -introDismissed YES" --minutes 32 --ports 18763 >.gate/hand.log 2>&1 &
           remote=$!
           trap 'kill "$remote" "$mirror" "$fixture" 2>/dev/null || true' EXIT
           sleep 1
@@ -331,12 +332,6 @@ jobs:
         timeout-minutes: 6
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
-          if [ -f .gate/http.log ]; then
-            for v in a b; do
-              n=$(grep -c "eight-hundred-years-on-one-stone.* $v$" .gate/http.log || true)
-              echo "GATE Gallery first picture requests version $v count $n"
-            done
-          fi
           RESULTS="$PWD/artifacts"; OUT="$PWD/gate-out"
           shopt -s nullglob
           for r in "$RESULTS"/*.xcresult; do
