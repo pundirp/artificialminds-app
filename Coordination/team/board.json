@@ -973,11 +973,10 @@
       "start": "217491805848d49985c7ee95b86d460be9b12683",
       "state": "review",
       "scope": [
-        "app/Contract/bridge-v1.md",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r8.md"
       ],
       "why": "QA-045. Restore the selected chapter and reader progress without saving a synthetic place. C6 103 ahead, zero behind main. R6 and R7 verified ancestors.",
-      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046. app/App/Reader/SiteWebView.swift handed off to ios-expland-1221-i9 with owner consent. C10 includes R8 unchanged. ReaderView.swift transferred to ios-contents-1221-r9 for QA-061. C12 includes R8. tools/test-reader-place.js transferred to ios-resume-1221-r10 for QA-001.",
+      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046. app/App/Reader/SiteWebView.swift handed off to ios-expland-1221-i9 with owner consent. C10 includes R8 unchanged. ReaderView.swift transferred to ios-contents-1221-r9 for QA-061. C12 includes R8. tools/test-reader-place.js transferred to ios-resume-1221-r10 for QA-001. Authorized transfer of app/Contract/bridge-v1.md to ios-book-1221-n10 on verified R14.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -987,7 +986,7 @@
         "astra/ios-resume-1221-r7": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T18:42:12.289Z",
+      "updated": "2026-12-21T21:15:20.855Z",
       "published": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
       "reports_commit": "b8048cb28e1053443e50cebaa9ab1786ddb38f7c"
     },
@@ -1221,7 +1220,6 @@
       "start": "2bb494096e55c5263021e1781ec01aa82aae6e34",
       "state": "review",
       "scope": [
-        "app/App/Reader/SiteWebView.swift",
         "app/tools/test-experiment-landing.js",
         "app/Coordination/astra-reports/tasks/ios-expland-1221-i9.md"
       ],
@@ -1231,8 +1229,8 @@
         "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
       "why": "QA-053 route experiment result fragments without a script bridge. I8 handoff AppModel, D1 ExperimentsView and R8 SiteWebView with express consent. Base 118 commits ahead of main, 0 behind.",
-      "updated": "2026-12-21T20:59:40.942Z",
-      "note": "QA-053 I9 on I8. Ten fixture checks and 71 movie fragment source checks passed. Approved for isolated assembly. Independent device tests pending. app/App/Shell/AppModel.swift handed off to ios-panel-1221-i10 with owner consent. Approved transfer of app/App/Experiments/ExperimentsView.swift to ios-experiments-1221-d19 on verified C22 for QA-075.",
+      "updated": "2026-12-21T21:15:20.855Z",
+      "note": "QA-053 I9 on I8. Ten fixture checks and 71 movie fragment source checks passed. Approved for isolated assembly. Independent device tests pending. app/App/Shell/AppModel.swift handed off to ios-panel-1221-i10 with owner consent. Approved transfer of app/App/Experiments/ExperimentsView.swift to ios-experiments-1221-d19 on verified C22 for QA-075. Authorized transfer of app/App/Reader/SiteWebView.swift to ios-book-1221-n10 on verified R14.",
       "head": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "published": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "reports_commit": "1cf4744f2b2a9daffe155a4b0b3e734c87dd521e"
@@ -2400,7 +2398,6 @@
       "start": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
       "state": "review",
       "scope": [
-        "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
         "app/Coordination/astra-reports/tasks/ios-book-1221-r14.md"
       ],
@@ -2412,8 +2409,8 @@
         "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
         "astra/ios-resume-1221-r10": "638cff53cc2ae1574a220b23fdd6dc2963905fc3"
       },
-      "note": "QA-003 frozen for isolated assembly. Synthetic reader harness 159/159 vs C23 148/159 and timing matrix 200/200. Independent browser, simulator, build and full regression pending.",
-      "updated": "2026-12-21T21:14:15.239Z",
+      "note": "QA-003 frozen for isolated assembly. Synthetic reader harness 159/159 vs C23 148/159 and timing matrix 200/200. Independent browser, simulator, build and full regression pending. Authorized transfer of app/Contract/reader.js to ios-book-1221-n10 on verified R14.",
+      "updated": "2026-12-21T21:15:20.855Z",
       "published": "5d5d5c3481908ddfc686c81efa3c9c1375a6baf8",
       "reports_commit": "c8280da93cf9fa1f24254a30b63f4dc11dd6d590"
     },
@@ -2437,6 +2434,36 @@
       "why": "QA-076 Canon Next 50 metadata proposal for Claude only. App base 43 commits ahead of main and zero behind.",
       "note": "QA-076 card metadata. Source handoff from i17, keep QA071 intact and verify compatibility.",
       "updated": "2026-12-21T21:12:34.352Z"
+    },
+    {
+      "id": "ios-book-1221-n10",
+      "branch": "astra/ios-book-1221-n10",
+      "owner": "Astra / Canon detail N10",
+      "base": "astra/ios-book-1221-r14",
+      "start": "5d5d5c3481908ddfc686c81efa3c9c1375a6baf8",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/Contract/reader.js",
+        "app/Contract/bridge-v1.md",
+        "app/App/Reader/SiteWebView.swift",
+        "app/AMCore/Sources/AMCore/Place/ReadingPlace.swift",
+        "app/tools/test-canon-detail.js",
+        "app/AMCore/Tests/AMCoreTests/CanonBookPlaceTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-book-1221-n10.md"
+      ],
+      "why": "QA-077. Restore the open Canon book and inner reading line over relaunch. R14 adds shelf return to C23 and is 169 ahead of main with none missing.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-book-1221-r14": "5d5d5c3481908ddfc686c81efa3c9c1375a6baf8",
+        "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
+        "astra/ios-expland-1221-i9": "d5122023607bc259b49a78612517c6afaa30b7d3",
+        "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
+        "astra/ios-resume-1221-r6": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d"
+      },
+      "updated": "2026-12-21T21:15:20.855Z",
+      "note": "R14, R8 and I9 hand off individual verified paths. R6 closed."
     }
   ]
 }
