@@ -248,16 +248,21 @@
       },
       "scope": [
         "app/UITests/GallerySearchTests.swift",
-        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n3.md",
-        "app/App/Gallery/GalleryView.swift"
+        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n3.md"
       ],
       "why": "QA-018. Open the indexed Still Point introduction passage from Search. Requires K2 for AppModel.gallerySearchLine. Independent N2 return position fixes are to be retained at integration.",
-      "updated": "2026-12-21T15:39:20.448Z",
-      "note": "QA-018 introduction passage and retarget test at 6cd9b93. Swift replay, clean N2 composition, parser and isolated test type checks passed. No simulator. Independent UI verification required. Task report 8422858.",
+      "updated": "2026-12-21T15:50:41.987Z",
+      "note": "QA-018 introduction passage and retarget test at 6cd9b93. Swift replay, clean N2 composition, parser and isolated test type checks passed. No simulator. Independent UI verification required. Task report 8422858. Lead-approved transfer of GalleryView.swift only to ios-notice-1221-d1 for QA-027 after verifying N2/N3 combined source matches C1 14145a9.",
       "tested_base": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521",
       "published": "6cd9b9310437f493ce2f89837099e47646d38961",
       "head": "6cd9b9310437f493ce2f89837099e47646d38961",
-      "reports_commit": "84228588c911cd95d0dd04487a7319fbf9010a2c"
+      "reports_commit": "84228588c911cd95d0dd04487a7319fbf9010a2c",
+      "handoff": {
+        "path": "app/App/Gallery/GalleryView.swift",
+        "to": "ios-notice-1221-d1",
+        "head": "6cd9b9310437f493ce2f89837099e47646d38961",
+        "integrated": "14145a915cd1314eaa8ca242bcd8879dc173bcc4"
+      }
     },
     {
       "id": "ios-combined-1221-c1",
