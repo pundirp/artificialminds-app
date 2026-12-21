@@ -12,6 +12,9 @@ public enum StarterRecovery {
         }
         for piece in index.pieces where piece.status.isShown {
             guard let card = art.card(for: piece.url) else { continue }
+            // Latest can use a separate card image for this piece, for example a
+            // composite drawing where Home layers two individual illustrations.
+            if let thumbnail = piece.card?.url { consider(thumbnail) }
             for picture in card.pics { consider(picture.url) }
         }
         for picture in index.pictures where TodaysPicture.isShown(picture, in: index) {
