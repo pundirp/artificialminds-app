@@ -612,7 +612,7 @@
       "owner": "Astra / Home n5",
       "base": "astra/ios-combined-1221-c2",
       "start": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -626,8 +626,12 @@
         "app/Coordination/astra-reports/tasks/ios-home-1221-n5.md"
       ],
       "why": "QA-009. A new split Home selection inherits the old detail scroll offset. C2 includes D1 notice placement and prior fixes.",
-      "updated": "2026-12-21T16:14:27.967Z",
-      "note": "Transfer only HomeView.swift from D1 to N5 for QA-009 on C2. Preserve list position and same-card returns. No simulator, runner or unrelated changes."
+      "updated": "2026-12-21T16:18:13.722Z",
+      "note": "QA-009 new selection starts at top in split Home 8662043. Swift parse, isolated XCTest and selection logic passed. SwiftUI checked with stubbed wrappers. No simulator or runner. Independent landscape verification required. Report 3a37846.",
+      "published": "8662043a621f5d2c1a979f0560e3b5b144a2a890",
+      "head": "8662043a621f5d2c1a979f0560e3b5b144a2a890",
+      "tested_base": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
+      "reports_commit": "3a378464faca4f5c154bb0c7d511187ba311146c"
     },
     {
       "id": "site-clip-1221-i4",
