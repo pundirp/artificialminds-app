@@ -15,8 +15,8 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"axphone","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
-          - {"tag":"axpad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
+          - {"tag":"fixphone","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
+          - {"tag":"fixpad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/ReviewShots/testWalk"}
     defaults:
       run:
         shell: bash
@@ -28,7 +28,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "25077a0823ee9c51e5e9e2d719e83a28dd52e7ea" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "cd920d965be9d308b33168cd2885fe0a8ba573ab" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -219,6 +219,23 @@ jobs:
                       mode("large")
                       mode("dark")
                       capture(page+"12")
+                      mode("light")
+                      mode("accessibility-extra-extra-extra-large")
+                      if page == "home" {
+                          tap(app.buttons["band-2"].firstMatch)
+                          capture(page+"13")
+                      } else if page == "search" {
+                          let field=app.textFields["search-field"].firstMatch
+                          if field.isHittable {
+                              field.tap()
+                              field.typeText("toddler\n")
+                          }
+                          capture(page+"13")
+                      } else {
+                          if page == "gallery" {tap(app.buttons.matching(NSPredicate(format:"label CONTAINS 'About Still Point'")).firstMatch)}
+                          app.swipeUp(velocity:.slow)
+                          capture(page+"13")
+                      }
                   }
               }
           }
