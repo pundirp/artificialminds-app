@@ -892,15 +892,16 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-search-1221-k5": "7bebc2d06dee16b2d5e540696812e034598134ed"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/UITests/SearchSubmissionTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k6.md"
       ],
       "why": "QA-043. Reset the results scroll position only on a new query.",
-      "note": "Lead assigned C5 d0a136d, 97 ahead zero behind main. K5 ancestry and files verified. No runner or simulator.",
-      "updated": "2026-12-21T16:50:34.606Z"
+      "note": "QA-043 start each changed query at the top. C5 verified. SearchView and SearchSubmissionTests. Handler probe, bundled engine, parser and scoped SDK checked. Independent UI and build pending. Report on astra/reports.",
+      "updated": "2026-12-21T16:52:57.365Z",
+      "head": "5c1efdacd8319becfa56cae9fcb485224ccde625"
     }
   ]
 }
