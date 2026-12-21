@@ -12,11 +12,14 @@
         "app/Coordination/team",
         "app/AGENTS.md",
         "app/CLAUDE.md",
-        "shared/agent-protocol"
+        "shared/agent-protocol",
+        "app/Coordination/astra-reports/NIGHT-REPORT.md",
+        "app/Coordination/astra-reports/README.md",
+        "app/README.md"
       ],
       "why": "Give independent sessions a common starting point and prevent lost changes.",
-      "note": "Startup instructions ready on astra/agent-start at d9743d26fd09c5e9891ab76b1353797794a9e114. Eight local Git tests passed. Reports pointer pending.",
-      "updated": "2026-12-21T15:10:20.485Z"
+      "note": "Reserve the reports entry points for a one-time link to the team guide. Report base 1dd08685f48c77331008b24d0ebfd11c5ff29b29.",
+      "updated": "2026-12-21T15:10:51.283Z"
     },
     {
       "id": "ios-browser-1221",
