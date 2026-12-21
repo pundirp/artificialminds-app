@@ -2778,7 +2778,7 @@
       "branch": "astra/ios-combined-1221-c28",
       "base": "astra/ios-combined-1221-c27",
       "start": "49f65409223abfec96b2a61e43d7026356aec7c2",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c28.md"
@@ -2796,8 +2796,11 @@
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
       "why": "Continue isolated testing on C27, 176 ahead of main and zero behind. Preserve C27 and include D21 and N14 only.",
-      "updated": "2026-12-21T21:52:30.827Z",
-      "note": "Lead approved isolated Gallery and Starter assembly on C27. No workflow, simulator, release or protected branch edits."
+      "updated": "2026-12-21T21:53:32.788Z",
+      "note": "C28 delivered to lead QA. Seven blobs unchanged, D21 startup delta applied while preserving C25 isolation. All eight parsed, device tests pending.",
+      "head": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
+      "published": "c1a014d1cda999b424ae8a10062d349f4dd831c0",
+      "reports_commit": "a2aa8f162882f34af4c66dcfbd804519585196e6"
     }
   ]
 }
