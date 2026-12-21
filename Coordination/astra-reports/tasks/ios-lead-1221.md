@@ -95,6 +95,11 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-081 | L | Failed gallery tile indistinguishable from loading | Navigation | c50febf | C23 SE local A and B |
 | QA-082 | M | Missing starter art not restored with partial cache | Devices | 3ad29d4, f8c60bb | Independent storage replay passed |
 | QA-083 | M | Menu Search silently misses Home matches | Keyboard | 355138e | Scope confirmed. Native retest pending |
+| QA-084 | M | California tile moves but details stay hidden | Interactions | — | SE C24 reproduced three times |
+
+## SE C24 • QA-084 • state tile moves without showing the detail sheet
+
+- Medium, Interactions, no fix or independent verification yet. [50902309704](https://github.com/pundirp/artificialminds-app/actions/runs/50902309704) portrait offline Large → reading 135% → Latest → Law → Appendix A → maximum system → Contents → In the United States → down one screen. Tap CA tile near (31,466) on 350×621 remote. Expect California details and Close on one tap. Tile moves to y194 and appears raised without details, still absent after settling. Also repeated from y473 and y394. A second tap at y194 opens the California sheet. Direct Missouri map tap and MO tile from y567 open the Missouri panel. All 50 states expanded to Alabama and collapsed. Screen inspected directly, image export disabled.
 
 ## SE C24 • [50902309704](https://github.com/pundirp/artificialminds-app/actions/runs/50902309704) • isolated offline 8ff3fac
 
