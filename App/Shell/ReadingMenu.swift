@@ -49,7 +49,13 @@ struct ReadingBar: View {
                 afterClose = { if back == nil { model.showSettings = true } else { settings = true } }
                 menu = false
             }, select: { destination in
-                afterClose = { model.open(destination) }
+                // The current tile and its map heading just close the menu. A chapter
+                // carries a fragment and still opens its own destination.
+                if back != nil && destination == url {
+                    afterClose = nil
+                } else {
+                    afterClose = { model.open(destination) }
+                }
                 menu = false
             })
         }
