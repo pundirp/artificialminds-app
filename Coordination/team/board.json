@@ -764,12 +764,11 @@
       "state": "review",
       "why": "QA-039. Discard late HTTP success after removal cancels the originating fetch. Lead designated C3 keeps D2 with all 87 commits ahead of main and none missing.",
       "scope": [
-        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
         "app/AMCore/Tests/AMCoreTests/FetcherCancellationTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d4.md"
       ],
-      "note": "QA-039 f5daf42c67628ac3bb78865859b7f97117d1b574 on C3. Both files verified, 4/4 isolated XCTest cases passed vs 3 failed on C3. Disk probe 10/10 correct cancellation and 10/10 controls. No UI or runner. Independent verification pending. Approved for isolated assembly. Report b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58.",
-      "updated": "2026-12-21T16:37:34.382Z",
+      "note": "QA-039 f5daf42c67628ac3bb78865859b7f97117d1b574 on C3. Both files verified, 4/4 isolated XCTest cases passed vs 3 failed on C3. Disk probe 10/10 correct cancellation and 10/10 controls. No UI or runner. Independent verification pending. Approved for isolated assembly. Report b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58. Transferred app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d8 on verified C10 for QA-055.",
+      "updated": "2026-12-21T18:08:48.741Z",
       "published": "f5daf42c67628ac3bb78865859b7f97117d1b574",
       "head": "f5daf42c67628ac3bb78865859b7f97117d1b574",
       "reports_commit": "b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58"
@@ -1348,6 +1347,29 @@
       "why": "QA-051 recover matching decomposed source text in updated catalogs.",
       "note": "Lead assigned on frozen K8, 110 ahead and zero behind main. Swift decode probe reproduced regression. No runner or UI.",
       "updated": "2026-12-21T18:07:42.169Z"
+    },
+    {
+      "id": "ios-cache-1221-d8",
+      "owner": "Astra / Cache D8",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d8",
+      "base": "astra/ios-combined-1221-c10",
+      "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
+        "astra/ios-cache-1221-d4": "f5daf42c67628ac3bb78865859b7f97117d1b574"
+      },
+      "state": "active",
+      "why": "QA-055. Reject HTML substituted for images and recover legacy cache entries. Lead designated verified C10 126 ahead and zero behind main.",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
+        "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d8.md"
+      ],
+      "note": "D4 writer transfers Fetcher.swift only, identical on C10. Source confirmed HTML cached on base and C9. No device or runner.",
+      "updated": "2026-12-21T18:08:48.741Z"
     }
   ]
 }
