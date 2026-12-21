@@ -2149,7 +2149,7 @@
       "branch": "astra/ios-book-1221-r12",
       "base": "astra/ios-combined-1221-c19",
       "start": "57fcc121933d39153fcce2586ee906c4786c552c",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Contract/reader.css",
         "app/tools/test-canon-cover.html",
@@ -2163,8 +2163,10 @@
         "astra/ios-combined-1221-c15": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
         "astra/ios-combined-1221-c19": "57fcc121933d39153fcce2586ee906c4786c552c"
       },
-      "note": "QA-072. App-only cover width in reader.css. No site or ranking changes. Independent retest required.",
-      "updated": "2026-12-21T20:24:21.099Z"
+      "note": "QA-072 frozen for isolated assembly. Modeled width checks 33/33 vs 18/33, browser fixture JS syntax checked. Independent browser rendering, iPad mini and phone retest, complete regression pending.",
+      "updated": "2026-12-21T20:32:50.819Z",
+      "published": "60c46cbc1efc5fe47278c448da2e57bbafec203d",
+      "reports_commit": "14aed4df036cb25927f5806ac663a0da2589b94a"
     }
   ]
 }
