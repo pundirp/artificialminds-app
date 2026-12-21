@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T19:52:12.870Z",
-      "note": "SE C15 stock and preview held Figure 4. QA-069 table preview, QA-067 and 068 C19 Debug checks queued on the serial Mac. Candidate bdb1572 unchanged.",
-      "published": "39d3865f7bd6afb3c983f8b4fda91dd1076b8669"
+      "updated": "2026-12-21T19:59:57.795Z",
+      "note": "Internal browser only. C16 Duo inner visual retest QA-065 in progress. C19 focused Debug tests 50885466025 queued. No uploads. Candidate frozen.",
+      "published": "0b5d7e2ae67793aef8b93ef4d39bafb38005262b"
     },
     {
       "id": "ios-keys-1221-k1",
