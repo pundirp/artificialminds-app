@@ -8,7 +8,9 @@ extension LinkRouter {
         if parts[0] == "picture" {
             // Swiping can change the picture without changing the original presentation key.
             for candidate in [lastPicture, id].compactMap({ $0 }) {
-                if index.pictures.contains(where: { $0.id == candidate }) { return .picture(id: candidate) }
+                guard !index.retired.contains(where: { $0.id == candidate }),
+                      index.pictures.contains(where: { $0.id == candidate && $0.retired == nil }) else { continue }
+                return .picture(id: candidate)
             }
             return nil
         }
