@@ -1475,7 +1475,7 @@
       "owner": "Astra / Offline N8",
       "base": "astra/ios-combined-1221-c10",
       "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/App/Shell/RootView.swift",
@@ -1491,8 +1491,11 @@
         "astra/ios-settings-1221-d7": "ae167154a4386d8f5c44c4723062c7f76d73f628",
         "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75"
       },
-      "updated": "2026-12-21T18:16:51.838Z",
-      "note": "QA-060 transfer RootView and SettingsView from D7 on C10. Reserve OfflineLine in Theme, offline Settings target and test."
+      "updated": "2026-12-21T18:19:32.697Z",
+      "note": "N8 00de1a3 verified atop C10. Swift parse, isolated UI type-checks, 24 shortcut orderings and 144 controls passed. Independent Duo device retest and full build pending. Approved isolated assembly. Report 5b57f2e.",
+      "published": "00de1a341c238fb02392c9648ed2986c963bd067",
+      "head": "00de1a341c238fb02392c9648ed2986c963bd067",
+      "reports_commit": "5b57f2e42d9142ec724fc16ee81eac5bf1de73fc"
     },
     {
       "id": "ios-cache-1221-d10",
