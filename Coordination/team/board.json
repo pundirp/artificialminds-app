@@ -479,21 +479,21 @@
       "branch": "astra/ios-resume-1221-r3",
       "base": "astra/ios-combined-1221-c2",
       "start": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
-      "state": "review",
+      "state": "closed",
       "scope": [
         "app/AMCore/Sources/AMCore/Links/KeptScreen.swift",
         "app/AMCore/Tests/AMCoreTests/KeptScreenTests.swift",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r3.md"
       ],
       "why": "QA-033. Skip unavailable or incompatible saved screens after an index refresh during launch. Verified C2 retains all 77 commits over main and is zero behind.",
-      "note": "AppModel.swift released to ios-offline-1221-d2 at verified efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279. Three XCTest cases passed. 12/12 isolated timed replay passed, including follow-up with actual ScreenReturn after 9745ff3cfbbdbb69a0a682722dda968585f9d5a3. Independent review and UI pending. No further product edits.",
+      "note": "Verified frozen efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279 and report 9745ff3cfbbdbb69a0a682722dda968585f9d5a3. AppModel transferred to D2. KeptScreen.swift and KeptScreenTests.swift handed off for QA-034 on ios-resume-1221-r4. QA-033 independent device checks pending. No further R3 edits.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c2": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2"
       },
-      "updated": "2026-12-21T16:06:25.357Z",
+      "updated": "2026-12-21T16:09:37.721Z",
       "published": "efb3b4130e1e56fb87dde9a8e7ec8492c4eb4279",
       "reports_commit": "9745ff3cfbbdbb69a0a682722dda968585f9d5a3"
     },
