@@ -14,11 +14,15 @@ public struct Ledger: Codable, Sendable, Equatable {
     /// they are kept with it and the page opens whole with no connection.
     public var assets: [String: [URL]] = [:]
 
-    enum CodingKeys: String, CodingKey { case files, opened, keep, lastVisit, assets }
+    /// Successfully decoded image blobs, identified by content hash. Older ledgers start unverified.
+    var verifiedImages: Set<String> = []
+
+    enum CodingKeys: String, CodingKey { case files, opened, keep, lastVisit, assets, verifiedImages }
 
     /// Every field is optional on read, so a ledger written by an older build still loads.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
+        verifiedImages = try c.decodeIfPresent(Set<String>.self, forKey: .verifiedImages) ?? []
         files = try c.decodeIfPresent([String: String].self, forKey: .files) ?? [:]
         opened = try c.decodeIfPresent([String: Opened].self, forKey: .opened) ?? [:]
         keep = try c.decodeIfPresent(Set<KeepSet>.self, forKey: .keep) ?? []

@@ -21,7 +21,13 @@ final class ImageResponseTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: root) }
         let store = try FileStore(root: root)
         let url = SiteURL.root.appendingPathComponent("sample.webp")
-        for (type, body) in [("text/HTML; charset=utf-8", Data("Sign in".utf8)), ("application/octet-stream", html)] {
+        for (type, body) in [("text/HTML; charset=utf-8", Data("Sign in".utf8)), ("application/octet-stream", html),
+                             ("image/jpeg", Data("<div>Sign in</div>".utf8)),
+                             ("application/octet-stream", Data("<?xml version=\"1.0\"?><html>Sign in</html>".utf8)),
+                             ("image/jpeg", Data(("<!--" + String(repeating: " ", count: 2100) + "--><html>Login</html>").utf8)),
+                             ("text/plain", Data("Access denied".utf8)),
+                             ("application/json", Data("{\"error\":\"retry\"}".utf8)),
+                             ("image/png", png.prefix(16)), ("image/png", png.dropLast(8))] {
             let client = ImageResponder(.init(status: 200, headers: ["Content-Type": type], body: body))
             let fetcher = Fetcher(client: client, store: store)
             do {
@@ -64,12 +70,43 @@ final class ImageResponseTests: XCTestCase {
         XCTAssertEqual(got.provenance, .network)
         let after = await fetcher.currentLedger()
         XCTAssertTrue(KeepPass.galleryComplete(index: index, ledger: after, stored: store.has, carries: { $0 != url }))
+        XCTAssertTrue(Ledger.load(from: file).verifiedImages.contains(got.hash))
         let next = Fetcher(client: client, store: store, ledger: Ledger.load(from: file))
         let cached = try await next.file(url, expected: nil)
         XCTAssertEqual(cached.provenance, .store)
         XCTAssertEqual(cached.data, png)
         let requests = await client.requests
         XCTAssertEqual(requests, 1)
+    }
+
+    func testRestoringPageCannotResurrectMissingImageAliases() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try FileStore(root: root)
+        let index = Fixture.index
+        let full = try XCTUnwrap(index.pictures.first { TodaysPicture.isShown($0, in: index) }?.file)
+        let small = SiteURL.root.appendingPathComponent("thumb.webp")
+        let page = SiteURL.root.appendingPathComponent("page.html")
+        let hash = try store.put(html)
+        var old = Ledger()
+        old.keep.insert(.galleryPictures)
+        for url in [full, small, page] { old.files[SiteURL.key(url)] = hash }
+        old.verifiedImages.insert(hash) // missing blobs must be detached even if previously marked
+        store.remove(hash)
+        let client = ImageResponder(.init(status: 200, headers: ["Content-Type": "text/html"], body: html))
+        let fetcher = Fetcher(client: client, store: store, ledger: old)
+        _ = await fetcher.currentLedger()
+        let restored = try await fetcher.file(page, expected: nil)
+        XCTAssertEqual(restored.data, html)
+        let local = await fetcher.localFile(full)
+        let cached = try? await fetcher.file(full, expected: nil)
+        let expected = try? await fetcher.file(small, expected: hash)
+        XCTAssertNil(local)
+        XCTAssertNil(cached)
+        XCTAssertNil(expected)
+        let after = await fetcher.currentLedger()
+        XCTAssertEqual(after.files, [SiteURL.key(page): hash])
+        XCTAssertFalse(KeepPass.galleryComplete(index: index, ledger: after, stored: store.has, carries: { $0 != full }))
     }
 
     func testVectorImagesAndHTMLPagesRemainValid() async throws {

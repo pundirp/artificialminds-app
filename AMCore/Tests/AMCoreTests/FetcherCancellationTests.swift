@@ -37,7 +37,7 @@ final class FetcherCancellationTests: XCTestCase {
         let ledgerURL = folder.appendingPathComponent("ledger.json")
         let client = DelayedGalleryClient()
         let fetcher = Fetcher(client: client, store: store, ledgerURL: ledgerURL)
-        let url = URL(string: "https://artificial-minds.org/gallery/test.jpg")!
+        let url = URL(string: "https://artificial-minds.org/gallery/test.bin")!
         await fetcher.updateLedger { $0.keep.insert(.galleryPictures) }
         let old = Task { try await fetcher.file(url, expected: nil) }
         await client.waitForRequest()
@@ -73,7 +73,7 @@ final class FetcherCancellationTests: XCTestCase {
         let store = try FileStore(root: folder)
         let client = DelayedGalleryClient()
         let fetcher = Fetcher(client: client, store: store)
-        let url = URL(string: "https://artificial-minds.org/gallery/test.jpg")!
+        let url = URL(string: "https://artificial-minds.org/gallery/test.bin")!
         let task = Task { try await fetcher.file(url, expected: nil) }
         await client.waitForRequest()
         await client.finish(status: 503)
