@@ -5,6 +5,39 @@ import AMCore
 /// the piece at that sentence (technical design, section 9).
 struct SearchView: View {
     @Environment(AppModel.self) private var model
+
+    /// The largest text size of the field, its count and its note (hunt ui-matrix-5).
+    static let headerCap = DynamicTypeSize.accessibility1
+
+    var body: some View {
+        @Bindable var model = model
+        SearchContent(query: $model.searchQuery, submitted: $model.searchSubmitted)
+        // A result's reader, experiment or picture comes up over the search, as it comes up over Latest (step 6, F1): the
+        // search stays under it, and Back or Close shows it again. AppModel.go decides which presenter holds the screen.
+        .fullScreenCover(isPresented: Binding(get: { model.readerIsOverSearch }, set: { if !$0 { model.readerPath = [] } }),
+                         onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
+            ReaderStack().environment(model)
+        }
+        .fullScreenCover(item: Binding(get: { model.coversOverSearch ? model.presentedExperiment : nil },
+                                       set: { model.presentedExperiment = $0 }),
+                         onDismiss: { model.dismissed(.experiment) }) { target in
+            ExperimentScreen(pieceID: target.pieceID).environment(model)
+        }
+        .fullScreenCover(item: Binding(get: { model.coversOverSearch ? model.presentedPicture : nil },
+                                       set: { model.presentedPicture = $0 }),
+                         onDismiss: { model.dismissed(.picture) }) { target in
+            PictureViewer(startID: target.pictureID).environment(model)
+        }
+    }
+}
+
+/// A menu over the reader shares the results UI but has its own query. Only the
+/// original Search sheet hosts covers, even when that sheet is under this reader.
+struct SearchContent: View {
+    @Environment(AppModel.self) private var model
+    @Binding var query: String
+    @Binding var submitted: Bool
+    var readerDestination: ((_ url: URL, _ galleryLine: String?, _ passage: Bool) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
@@ -14,16 +47,12 @@ struct SearchView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
 
-    /// The largest text size of the field, its count and its note (hunt ui-matrix-5).
-    static let headerCap = DynamicTypeSize.accessibility1
-
     /// The column the project number hangs in (search.js `--hang`), and the gap after it.
     private let hang: CGFloat = 34
     private let gap: CGFloat = 10
 
     var body: some View {
-        @Bindable var model = model
-        let status = model.search == nil && model.searchQuery.count >= 2 ? SearchStatus.loading : results.status
+        let status = model.search == nil && query.count >= 2 ? SearchStatus.loading : results.status
         NavigationStack {
             VStack(alignment: .leading, spacing: 0) {
                 // The field and its note on paper, over the list: results pass cleanly under them, and no cut line of a
@@ -51,9 +80,10 @@ struct SearchView: View {
                     // in small capitals once over a run of lines, the matched words in bold. Grouping and order are
                     // the website's (AMCore SearchEngine), the rows are SearchLayout's.
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        ArticleMap(query: model.searchQuery) { url in
+                        ArticleMap(query: query) { url in
                             fieldFocused = false
                             putKeyboardAway()
+                            if let readerDestination { readerDestination(url, nil, false); return }
                             model.readerReturn = .search
                             model.open(url)
                         }
@@ -75,25 +105,25 @@ struct SearchView: View {
             .background(Theme.paper)
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
-            .onChange(of: model.searchQuery) {
+            .onChange(of: query) {
                 expanded.removeAll()
                 resultsPosition.scrollTo(edge: .top)
             }
             // A catalog refresh can remove results while this sheet is open. Re-run even
             // a submitted query, keeping its exact-match behavior.
             .onChange(of: model.search.map(ObjectIdentifier.init)) {
-                let q = String(model.searchQuery.prefix(SearchCap.characters))
-                let pass: SearchPass = model.searchSubmitted ? .entered : .paused
+                let q = String(query.prefix(SearchCap.characters))
+                let pass: SearchPass = submitted ? .entered : .paused
                 results = model.search?.searchForReader(q, pass: pass) ?? .empty
             }
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
-            .task(id: model.searchQuery) {
+            .task(id: query) {
                 // Return can arrive before this task starts or during its pause. In either case the
                 // exact search wins until the query changes, including a trip back from the reader.
                 guard !Task.isCancelled else { return }
                 // A pasted page is not a query: the first 200 characters are searched (review R-21).
-                let q = String(model.searchQuery.prefix(SearchCap.characters))
-                if model.searchSubmitted {
+                let q = String(query.prefix(SearchCap.characters))
+                if submitted {
                     // Recreate the exact results on a new sheet. Return or Back may
                     // already have supplied them on this one.
                     if results == .empty {
@@ -103,13 +133,13 @@ struct SearchView: View {
                 }
                 results = model.search?.searchForReader(q, pass: .typing) ?? .empty
                 try? await Task.sleep(for: .milliseconds(400))
-                guard !Task.isCancelled, !model.searchSubmitted else { return }
+                guard !Task.isCancelled, !submitted else { return }
                 results = model.search?.searchForReader(q, pass: .paused) ?? .empty
             }
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
                 // Back from a result, the query is there and the list is what the reader came back to: no keyboard over it.
-                if model.searchQuery.isEmpty { fieldFocused = true }
+                if query.isEmpty { fieldFocused = true }
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -132,29 +162,12 @@ struct SearchView: View {
         .background { KeyCatcher(escape: {
             if homeLine != nil { homeLine = nil } else { dismiss() }
         }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
-        // A result's reader, experiment or picture comes up over the search, as it comes up over Latest (step 6, F1): the
-        // search stays under it, and Back or Close shows it again. AppModel.go decides which presenter holds the screen.
-        .fullScreenCover(isPresented: Binding(get: { model.readerIsOverSearch }, set: { if !$0 { model.readerPath = [] } }),
-                         onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
-            ReaderStack().environment(model)
-        }
-        .fullScreenCover(item: Binding(get: { model.coversOverSearch ? model.presentedExperiment : nil },
-                                       set: { model.presentedExperiment = $0 }),
-                         onDismiss: { model.dismissed(.experiment) }) { target in
-            ExperimentScreen(pieceID: target.pieceID).environment(model)
-        }
-        .fullScreenCover(item: Binding(get: { model.coversOverSearch ? model.presentedPicture : nil },
-                                       set: { model.presentedPicture = $0 }),
-                         onDismiss: { model.dismissed(.picture) }) { target in
-            PictureViewer(startID: target.pictureID).environment(model)
-        }
     }
 
     /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it. At the
     /// accessibility sizes the count and Clear go on their own line under the field, so the typed words always have
     /// the field's whole width (blind A29: "136 RESULTS" filled the field and Clear broke into "C / LE").
     private func field(status: SearchStatus) -> some View {
-        @Bindable var model = model
         let count = SearchWords.count(status)
         let inside = !typeSize.isAccessibilitySize
         let box = HStack(spacing: 8) {
@@ -162,10 +175,10 @@ struct SearchView: View {
             // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose
             // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
-            PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
+            PlainSearchField(text: $query, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
-                model.searchSubmitted = true
-                results = model.search?.searchForReader(String(model.searchQuery.prefix(SearchCap.characters)), pass: .entered) ?? .empty
+                submitted = true
+                results = model.search?.searchForReader(String(query.prefix(SearchCap.characters)), pass: .entered) ?? .empty
                 fieldFocused = false
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
@@ -175,12 +188,12 @@ struct SearchView: View {
             if inside { countAndClear(count) }
         }
         .padding(.leading, 12)
-        .padding(.trailing, model.searchQuery.isEmpty || !inside ? 12 : 6)
+        .padding(.trailing, query.isEmpty || !inside ? 12 : 6)
         .frame(minHeight: 48)
         .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
         return VStack(alignment: .trailing, spacing: 2) {
             box
-            if !inside && (!count.isEmpty || !model.searchQuery.isEmpty) { countAndClear(count) }
+            if !inside && (!count.isEmpty || !query.isEmpty) { countAndClear(count) }
         }
     }
 
@@ -196,12 +209,12 @@ struct SearchView: View {
                     .fixedSize()
                     .accessibilityAddTraits(.updatesFrequently)
             }
-            if !count.isEmpty && !model.searchQuery.isEmpty {
+            if !count.isEmpty && !query.isEmpty {
                 // The count and Clear read as two things, not "8 RESULTS CLEAR" in one run (blind C-16).
                 Rectangle().fill(Theme.hair).frame(width: 1, height: 18).padding(.horizontal, 2).accessibilityHidden(true)
             }
-            if !model.searchQuery.isEmpty {
-                Button { model.searchQuery = ""; fieldFocused = true } label: {
+            if !query.isEmpty {
+                Button { query = ""; fieldFocused = true } label: {
                     Text(SearchWords.clear)
                         .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
                         .tracking(0.6)
@@ -379,9 +392,10 @@ struct SearchView: View {
     }
 
     private func openPage(_ page: SearchPage, fragment: String?) {
-        model.readerReturn = .search
         fieldFocused = false
         putKeyboardAway()
+        if let readerDestination { readerDestination(page.url, nil, false); return }
+        model.readerReturn = .search
         if TestSwitch.old("F1") { dismiss() }
         model.open(page.url)
         if model.showSearch && !model.coverIsOverSearch { dismiss() }
@@ -389,11 +403,13 @@ struct SearchView: View {
 
     private func openPage(_ page: SearchPage, line: SearchLine) {
         if showIntroduction(page, line: line.text) { return }
-        model.readerReturn = .search
         fieldFocused = false
         putKeyboardAway()
-        if TestSwitch.old("F1") { dismiss() }
-        defer { if model.showSearch && !model.coverIsOverSearch { dismiss() } }
+        if readerDestination == nil {
+            model.readerReturn = .search
+            if TestSwitch.old("F1") { dismiss() }
+        }
+        defer { if readerDestination == nil && model.showSearch && !model.coverIsOverSearch { dismiss() } }
         guard var c = URLComponents(url: page.url, resolvingAgainstBaseURL: true) else { return }
         // The website's link is already percent-encoded: set it as such, or "%20" becomes "%2520" (sitting 8).
         var f = line.isHeading ? line.headingID ?? line.fragment : line.fragment
@@ -414,7 +430,9 @@ struct SearchView: View {
         if f.unicodeScalars.allSatisfy({ ok.contains($0) }) { c.percentEncodedFragment = f } else { c.fragment = f }
         if let u = c.url {
             // The native gallery has no web text-fragment handler. Carry the matching introduction line.
-            model.openResult(u, galleryLine: page.id == "stillpoint" ? line.text : nil)
+            let galleryLine = page.id == "stillpoint" ? line.text : nil
+            if let readerDestination { readerDestination(u, galleryLine, true) }
+            else { model.openResult(u, galleryLine: galleryLine) }
         }
     }
 }

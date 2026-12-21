@@ -45,7 +45,20 @@ struct ReadingBar: View {
             afterClose = nil
             next?()
         }) {
-            ReadingMenu(current: piece?.id, searching: searching, settings: {
+            ReadingMenu(current: piece?.id, searching: searching, overReader: back != nil, submit: { query in
+                afterClose = {
+                    model.searchQuery = query
+                    model.searchSubmitted = true
+                    model.showSearch = true
+                }
+                menu = false
+            }, destination: { url, galleryLine, passage in
+                afterClose = {
+                    if passage { model.openResult(url, galleryLine: galleryLine) }
+                    else { model.open(url) }
+                }
+                menu = false
+            }, settings: {
                 afterClose = { if back == nil { model.showSettings = true } else { settings = true } }
                 menu = false
             }, select: { destination in
@@ -75,23 +88,56 @@ private struct ReadingMenu: View {
     @Environment(\.dynamicTypeSize) private var size
     var current: String?
     var searching: Bool
+    var overReader: Bool
+    var submit: (String) -> Void
+    var destination: (URL, String?, Bool) -> Void
     var settings: () -> Void
     var select: (URL) -> Void
     @State private var query = ""
     @State private var map = false
+    @State private var resultsVisible = false
+    @State private var submitted = false
     @FocusState private var focus: Bool
 
     var body: some View {
+        if resultsVisible {
+            SearchContent(query: Binding(get: { query }, set: { value in
+                if query != value { submitted = false }
+                query = value
+            }), submitted: $submitted, readerDestination: destination)
+        } else {
+            menuBody
+        }
+    }
+
+    private func runSearch() {
+        focus = false
+        let words = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !words.isEmpty else { return }
+        let term = String(words.prefix(SearchCap.characters))
+        // A reader may itself be presented over Search. Keep both that query
+        // and the current reading stack intact until a destination is chosen.
+        if overReader {
+            query = term
+            submitted = true
+            resultsVisible = true
+        } else {
+            submit(term)
+        }
+    }
+
+    private var menuBody: some View {
         let shown = (model.index?.pieces ?? []).filter { $0.status.isShown }
         let pages = shown.filter { $0.kind == .essay || $0.kind == .gallery }
         let filter = query.trimmingCharacters(in: .whitespacesAndNewlines)
         let about = "About Artificial Minds"
         let showAbout = filter.isEmpty || ReaderSearch.matches(about, query: filter)
-        VStack(spacing: 0) {
+        return VStack(spacing: 0) {
             HStack {
                 InkIcon("am-search", size: 20)
                 TextField(Words.search, text: $query).frame(minHeight: 44).focused($focus).submitLabel(.search)
-                    .onSubmit { focus = false }
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .onSubmit { runSearch() }
                 Button { dismiss() } label: {
                     InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44).contentShape(Rectangle())
                 }.accessibilityLabel(Words.close)
@@ -115,8 +161,10 @@ private struct ReadingMenu: View {
                         ReaderSearch.matches(page.title, query: filter) ||
                         page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
                     }) {
-                        Text(SearchWords.many(0)).foregroundStyle(Theme.inkSoft).padding(.vertical, 14)
-                            .accessibilityAddTraits(.updatesFrequently)
+                        Button(action: runSearch) {
+                            Text(Words.search).underline().foregroundStyle(Theme.red)
+                                .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                        }.accessibilityIdentifier("menu-full-search")
                     }
                 } else {
                     LazyVGrid(columns: size.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 134), spacing: 12)], spacing: 12) {
