@@ -23,7 +23,8 @@ final class SettingsReturnTests: XCTestCase {
         openSettings()
         let top = app.descendants(matching: .any).matching(identifier: "settings-reading").firstMatch
         XCTAssertTrue(top.wait(for: \.isHittable, toEqual: true, timeout: 5))
-        let link = app.buttons.matching(NSPredicate(format: "label ==[c] %@", title)).firstMatch
+        let match = NSPredicate(format: "label ==[c] %@", title)
+        let link = app.buttons.matching(match).firstMatch
         for _ in 0..<10 {
             if link.exists && link.isHittable { break }
             app.swipeUp(velocity: .slow)
@@ -35,13 +36,14 @@ final class SettingsReturnTests: XCTestCase {
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 12))
         back.tap()
         XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 8))
-        XCTAssertTrue(link.wait(for: \.isHittable, toEqual: true, timeout: 5),
-                      "Back must show the originating link without another swipe")
-        if startedBelowTop { XCTAssertFalse(top.exists && top.isHittable) }
+        let returnedLink = app.buttons.matching(match).firstMatch
+        let visible = returnedLink.wait(for: \.isHittable, toEqual: true, timeout: 5)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "QA-038 return to " + title
         shot.lifetime = .keepAlways
         add(shot)
+        XCTAssertTrue(visible, "Back must show the originating link without another swipe")
+        if startedBelowTop { XCTAssertFalse(top.exists && top.isHittable) }
         app.buttons["Done"].firstMatch.tap()
         openSettings()
         XCTAssertTrue(top.wait(for: \.isHittable, toEqual: true, timeout: 5))

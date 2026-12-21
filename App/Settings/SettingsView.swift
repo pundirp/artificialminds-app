@@ -6,14 +6,12 @@ import AMCore
 /// (the app's own form) and the privacy policy (in the reader).
 struct SettingsView: View {
     enum Page: Hashable { case about, privacy }
-    @State private var position: ScrollPosition
+    private let returningTo: Binding<Page?>
     private let leaving: (Page) -> Void
 
-    init(returningTo page: Page? = nil, leaving: @escaping (Page) -> Void = { _ in }) {
+    init(returningTo page: Binding<Page?> = .constant(nil), leaving: @escaping (Page) -> Void = { _ in }) {
+        returningTo = page
         self.leaving = leaving
-        // The selected row survives reflow and rotation. A new sheet has no scroll target.
-        _position = State(initialValue: page.map { ScrollPosition(id: $0, anchor: .center) }
-                          ?? ScrollPosition(idType: Page.self))
     }
 
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
@@ -113,11 +111,10 @@ struct SettingsView: View {
                             .accessibilityIdentifier("settings-trace")
                     }
                 }
-                .scrollTargetLayout()
                 .padding(.horizontal, CGFloat(Layout.side))
                 .padding(.bottom, 32)
             }
-            .scrollPosition($position)
+            .modifier(SettingsLinkReturn(target: returningTo))
             .background(Theme.paper)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -148,6 +145,27 @@ struct SettingsView: View {
     private func refreshKeptAsync() async {
         guard let ledger = await model.fetcher?.currentLedger() else { return }
         keptSets = [KeepSet.essaysAndExperiments, .galleryPictures].filter { ledger.keep.contains($0) }
+    }
+}
+
+/// A sheet can be built before the reader dismissal supplies the link. Read the live target
+/// once the scroll view has both content and a viewport, then let the reader scroll freely.
+private struct SettingsLinkReturn: ViewModifier {
+    @Binding var target: SettingsView.Page?
+    @State private var laidOut = false
+
+    func body(content: Content) -> some View {
+        ScrollViewReader { proxy in
+            content
+                .onScrollGeometryChange(for: Bool.self, of: {
+                    $0.contentSize.height > 0 && $0.containerSize.height > 0
+                }) { _, ready in laidOut = ready }
+                .onChange(of: laidOut ? target : nil, initial: true) { _, page in
+                    guard let page else { return }
+                    proxy.scrollTo(page, anchor: .center)
+                    target = nil
+                }
+        }
     }
 }
 

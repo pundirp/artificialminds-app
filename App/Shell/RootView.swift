@@ -90,8 +90,8 @@ struct RootView: View {
         .sheet(isPresented: $model.showSettings, onDismiss: {
             settingsReturn = nil
             model.dismissed(.settings)
-        }) { [settingsReturn] in
-            SettingsView(returningTo: settingsReturn) { settingsLink = $0 }.environment(model)
+        }) {
+            SettingsView(returningTo: $settingsReturn) { settingsLink = $0 }.environment(model)
         }
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
         .onAppear {
