@@ -62,10 +62,26 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-048 | M | Quiz indexes hidden answers | Interactions | 2bb4940 | Mini C2 reproduced |
 | QA-049 | M | Map rejects ordinary punctuation | Keyboard | fb017b6 | Independent punctuation replay passed |
 | QA-050 | M | Quoted titles lose their essays | Keyboard | 8119294 | Independent title replay passed |
-| QA-051 | L | Equivalent accented text loses matches | Keyboard | 6809bc5 | Independent starter-form replay passed. Decomposed source regression under investigation |
+| QA-051 | L | Equivalent accented text loses matches | Keyboard | 6809bc5, 7de484a | Decomposed source reproduced. K9 mixed result check pending |
 | QA-052 | M | Reopening Search loses submitted state | Keyboard | Pending | Mini C2 4 to 63 to 4 |
 | QA-053 | M | Experiment search drops the target passage | Interactions | d512202 | Mini C2 twice. Movie replay passed. Short labels still misroute in simulation |
 | QA-054 | M | Mirror Search offers hidden prompts and report | Interactions | f4a6d87 | SE C6 confirmed twice. I10 independent logic passed |
+| QA-055 | H | HTML mistaken for offline artwork | Devices | Pending | Confirmed in storage replay. SE queued |
+| QA-056 | M | Settings origin lost after nested overlay | Navigation | Pending | Swift replay. Device pending |
+| QA-057 | Probe | Low Data change during a download | Devices | Pending | Check policy and automatic requests |
+| QA-058 | H | Remove can fail on full disk | Devices | Pending | In-memory reproduction. Independent replay pending |
+| QA-059 | Probe | Retired original without variants persists | Devices | Pending | Verify catalog eligibility |
+
+## Additional recovery probes · bdb1572 and C9
+
+These are isolated logic runs without a simulator orientation or a screenshot. No user storage, network settings or account was touched. All remain open.
+
+- QA-055. Give an uncached Gallery original a 200 HTML body. Then make the JPEG available, decode the stored ledger and fetch again. Expected rejection followed by a real fetch. Both versions returned the saved HTML as JPEG and used one request total. C9 marked the gallery complete. [SE comparison queued](https://github.com/pundirp/artificialminds-app/actions/runs/50865810678).
+- QA-056. SE portrait plan. Settings → About → Menu → Full site map → Mirror Search → Close → Back. Expect Settings. Replay loses the return destination for experiments and pictures but retains it for a nested reader. Compare to About → Back.
+- QA-057. Start with an unconstrained path. Delay request one, report a constrained but connected path and release the request. Ten more requests proceeded, including five originals. Determine which background requests should stop under the existing policy.
+- QA-058. Seed five full Gallery originals, omit an always-kept resource and deselect Gallery. Simulate storage full during that unrelated fetch. Expected deselected originals to be reclaimed. All five remained because cleanup was skipped.
+- QA-059. Retire a stored picture with no alternate sizes, then run offline cleanup. The original survived. Check whether the stand-in exemption should apply only to current entries.
+- [C10](https://github.com/pundirp/artificialminds-app/commit/293c1a2cd8802e1ad4def850649124beb5738f75) includes the revised Settings return, experiment links and hidden-prompt filtering. [Isolated preview](https://github.com/pundirp/artificialminds-app/actions/runs/50865474216) also applies six proposals to temporary copies of four pages for offline inspection. Keep preview results separate from unchanged builds.
 
 ## SE comparison · portrait · C6 2174918 · 50852806494
 
