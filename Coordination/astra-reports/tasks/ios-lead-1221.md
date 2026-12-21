@@ -81,7 +81,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C19 SE shows warning, 98 of 99 and retry. Count labels need review |
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15 failed. C19 Close passed both landscape directions and Search return |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 confirmed. C19 local proposal reflows all three books |
-| QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
+| QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C20 phone held both landscape directions |
 | QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone failed. SE C21 proposal passed |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C20 mini passed three books in both layouts |
 | QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C23 SE Privacy scales passed on A and B |
@@ -91,8 +91,16 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-077 | M | Cold launch leaves book detail | Navigation | 515c9e1 | C20 mini twice, warm control held |
 | QA-078 | M | Gallery drops opening row after text change | Navigation | b54957d | C21 cover twice |
 | QA-079 | L | Collection headings split mid-word | Navigation | b54957d | C21 cover maximum |
-| QA-080 | Test | Blank Home preview art on fixture B | Devices | Investigating | C23 SE, check fixture assets |
+| QA-080 | Test | Blank Home preview art on fixture B | Devices | Investigating | Missing 11 fixture images. Shipped controls pass |
 | QA-081 | L | Failed gallery tile indistinguishable from loading | Navigation | Pending | C23 SE local A and B |
+| QA-082 | M | Missing starter art not restored with partial cache | Devices | Investigating | Controlled storage reproduction |
+
+## C20 phone and isolated storage probe
+
+- QA-070. 17 Pro Max portrait Large offline → Canon → down one screen → card 2 at y319 → open → Back → rotate left. Fiction flush against toolbar at y40. No cover slice above it. Right also flush. QA-005. Returning from right timed out after 60,015 ms but remote reconnected in portrait with card 2 at y319. Do not infer an app crash.
+- QA-080 is test setup. The first-launch local server omitted eleven of seventeen Home derivatives. All seventeen shipped images passed validation and image decoding. C20 bundled phone displayed Gallery, Feel, Canon and Truck art.
+- QA-082 source and controlled storage reproduction by Devices. No orientation dependency. Start with Starter Feel and one other cached entry, remove only the stored Feel blob from the test copy, migrate and restart offline. Expect the bundled 42,058-byte Feel image to recover. Other entry keeps ledger nonempty, seeding skipped, file unavailable. Selectively reseeding restores it. No native reproduction yet. Exclude deliberate removals and retirements from repair.
+- QA-078. Reader independently identified a remaining timing risk if a reader switches from A to B and closes before the final reflow. [C27 simulator comparison](https://github.com/pundirp/artificialminds-app/actions/runs/50905988024) queued.
 
 ## C23 iPhone SE portrait · job 157115460840 · local controlled responses
 
