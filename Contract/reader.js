@@ -108,7 +108,8 @@
   var keepT = 0, layoutGeneration = 0, settling = false;
   /* A resize can produce several scroll events as the viewport, columns and pictures
      change. None of those events should become the source of the next correction. */
-  function cancelLayout() { layoutGeneration++; settling = false; }
+  var bookReturn = null, bottomInset = 0;
+  function cancelLayout() { layoutGeneration++; settling = false; bookReturn = null; }
   /* Only the reader's own scrolling (a finger, a wheel, a key, and the glide after a finger) or the app's jumps move the
      kept place. A scroll WebKit makes by itself as the page gets shorter (the iPad's Contents column closing at "The final
      reply": the page clamped into the appendix, tester B retest B-02) is not a place the reader chose. */
@@ -172,9 +173,10 @@
     var generation = ++layoutGeneration, width = innerWidth;
     settling = true;
     function restore() {
-      if (generation !== layoutGeneration || !keptPlace) return;
+      if (generation !== layoutGeneration || (!keptPlace && !bookReturn)) return;
       if (widthChanged()) { reconcileWidth(); return; }
-      putBack(keptPlace, keptEl);
+      if (bookReturn) bookReturn();
+      else putBack(keptPlace, keptEl);
     }
     requestAnimationFrame(function () {
       if (document.body && width === innerWidth) fitWide();
@@ -183,7 +185,7 @@
     [150, 400, 900, 1600].forEach(function (ms) {
       setTimeout(function () {
         restore();
-        if (ms === 1600 && generation === layoutGeneration) settling = false;
+        if (ms === 1600 && generation === layoutGeneration) { settling = false; bookReturn = null; }
       }, ms);
     });
   }
@@ -233,6 +235,7 @@
     s.setProperty('--am-side', (i.side || 0) + 'px');
     if (i.side > 0) document.documentElement.setAttribute('data-am-side', ''); else document.documentElement.removeAttribute('data-am-side');
     readingLine = (i.top || 0) + 16;
+    bottomInset = i.bottom || 0;
     document.documentElement.style.scrollPaddingTop = ((i.top || 0) + 12) + 'px';   /* sweep D-F09: the real bar */
     if (stickies) { try { fixSticky(); } catch (e) {} }   /* a turn changes the bar (sweep D-P06) */
     /* the bars' inset can arrive after the page said where its title is (the Duo, sitting 9): say it again */
@@ -329,6 +332,37 @@
     if (!el) el = blockAt(readingLine);
     return el ? { el: el, fraction: fractionAt(el.getBoundingClientRect()), y: scrollY,
       max: Math.max(1, document.documentElement.scrollHeight - innerHeight) } : null;
+  }
+  /* The Canon closes back to the exact shelf offset unless the title moved
+     during detail. After a reflow keep its old screen position where possible,
+     clear of the pinned shelf heading, toolbar and home indicator. */
+  function rememberBook(card) {
+    var y = scrollY, title = card && card.querySelector('.book-title');
+    var before = title && title.getBoundingClientRect();
+    var width = innerWidth, height = innerHeight, line = readingLine, bottom = bottomInset;
+    var previous;
+    return function () {
+      var target = y;
+      if (before && title.isConnected && title.getClientRects().length) {
+        var rect = title.getBoundingClientRect(), top = scrollY + rect.top;
+        if (width !== innerWidth || height !== innerHeight || line !== readingLine || bottom !== bottomInset ||
+            Math.abs(top - y - before.top) > 1 || Math.abs(rect.height - before.height) > 1) {
+          var column = card.closest('.shelf-col');
+          var label = column && column.querySelector('.shelf-sticky');
+          var start = readingLine + (label ? label.getBoundingClientRect().height : 0);
+          var end = innerHeight - bottomInset - 12 - rect.height;
+          target = Math.max(0, top - Math.max(start, Math.min(before.top, end)));
+        }
+      }
+      if (target === previous) return;
+      var changed = previous !== undefined || Math.abs(target - y) > 1;
+      previous = target;
+      scrollTo({ top: target, behavior: 'instant' });
+      if (changed) {
+        pendingLine = sampleLine();
+        flushPlace();
+      } else keep();
+    };
   }
   /* The Canon's Next 50 filter changes which cards surround the saved block.
      Let the page's own buttons update both the grid and their pressed states. */
@@ -688,11 +722,11 @@
       var modal = book.closest('#modal');
       modal.classList.add('am-book');
       // Use the site's book data with the reader's Back and a separate scroll position.
-      var shelfY = 0, origin, hiddenSiblings = [], opened = false;
+      var returnToShelf, origin, hiddenSiblings = [], opened = false;
       var remember = function (event) {
         if (opened) return;
-        shelfY = window.scrollY;
         origin = event.target.closest && event.target.closest('[data-id]');
+        returnToShelf = origin ? rememberBook(origin) : null;
       };
       document.addEventListener('pointerdown', remember, true);
       document.addEventListener('keydown', remember, true);
@@ -705,6 +739,7 @@
         if (open === opened) return;
         opened = open;
         if (open) {
+          cancelLayout();
           for (var p = modal; p && p !== document.body; p = p.parentElement) {
             Array.from(p.parentElement.children).forEach(function (s) {
               if (s !== p && !s.inert) { s.inert = true; hiddenSiblings.push(s); }
@@ -716,7 +751,17 @@
           hiddenSiblings.forEach(function (s) { s.inert = false; });
           hiddenSiblings = [];
           if (origin && origin.isConnected) origin.focus({ preventScroll: true });
-          scrollTo({ top: shelfY, behavior: 'instant' });
+          if (returnToShelf) {
+            // Supersede restoration of the unrelated paragraph behind the detail.
+            // The normal layout retries handle late WebKit reflow, and user input cancels them.
+            cancelLayout();
+            pendingLine = null;
+            scrolledSinceTurn = false;
+            bookReturn = returnToShelf;
+            returnToShelf = null;
+            retainThroughLayout();
+            bookReturn();
+          }
         }
         post('book', { open: open });
       };
