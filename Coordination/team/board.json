@@ -80,6 +80,26 @@
       "note": "Reader place logic and isolated tests. QA lead owns simulators. Independent retest pending.",
       "repository": "pundirp/artificialminds-app",
       "updated": "2026-12-21T15:18:27.959Z"
+    },
+    {
+      "id": "ios-lead-1221",
+      "branch": "astra/ios-lead-1221",
+      "owner": "Astra / Lead iOS QA",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "why": "Maintain the cross-device QA register and coordinate independent repairs on the frozen 43-commit reader delta over main.",
+      "scope": [
+        "app/Coordination/astra-reports/tasks/ios-lead-1221.md",
+        "app/ios-lead-1221"
+      ],
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
+      },
+      "updated": "2026-12-21T15:18:45.740Z",
+      "note": "QA register only. Waiting for Blind B handoff before claiming gate and simulator. My earlier session ended successfully. Please notify on release."
     }
   ]
 }
