@@ -740,7 +740,6 @@
       "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c4.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Continue C3 f5593af, 87 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -754,8 +753,8 @@
         "astra/ios-resume-1221-r6": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d",
         "astra/ios-settings-1221-d3": "7679a6aa07ee0f882d2534644d3979e12a7eab8a"
       },
-      "updated": "2026-12-21T16:34:18.872Z",
-      "note": "C4 c69f55c3f10ae8204c9874e1aa9a0757769bf46e delivered to lead QA for isolated testing. All three source ancestors, twelve files, Swift syntax and 60 reader checks verified. Independent build and device checks pending.",
+      "updated": "2026-12-21T16:43:47.157Z",
+      "note": "C4 c69f55c3f10ae8204c9874e1aa9a0757769bf46e delivered to lead QA for isolated testing. All three source ancestors, twelve files, Swift syntax and 60 reader checks verified. Independent build and device checks pending. Handed shared/release to C5 for isolated testing only.",
       "head": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
       "published": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
       "reports_commit": "a4b624c8f6d4614dc9973cfd5b1b05d9a5ed2e5b"
@@ -808,6 +807,28 @@
       "why": "QA-040. Exclude removed and inaccessible search pages when the search file and content catalog differ.",
       "note": "Lead assigned C4 c69f55c, 93 ahead zero behind main. K4, R5 ancestry and files verified. R5 author approved AppModel transfer. Preserve test fixture. No runner or simulator.",
       "updated": "2026-12-21T16:39:36.637Z"
+    },
+    {
+      "id": "ios-combined-1221-c5",
+      "branch": "astra/ios-combined-1221-c5",
+      "owner": "Astra / Test assembly C5",
+      "base": "astra/ios-combined-1221-c4",
+      "start": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c5.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C4 c69f55c, 93 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-combined-1221-c4": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "updated": "2026-12-21T16:43:47.157Z",
+      "note": "Transfer C4 assembly claim to C5 for isolated QA of D4 and K5. No runner or shared product changes."
     }
   ]
 }
