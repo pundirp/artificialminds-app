@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T21:19:37.748Z",
-      "note": "Mini combined QA076 and QA071 disposable comparison. Read-only Debug, visual results pending.",
-      "published": "530c1320490142c4cb2118fe1fb3a3272224d614"
+      "updated": "2026-12-21T21:25:09.058Z",
+      "note": "C24 Chapter visibility with explicit unfolded wide Duo precondition. Read-only Debug, visual results pending.",
+      "published": "65b18e0ee945e16e188959a19cbe168a7290c684"
     },
     {
       "id": "ios-keys-1221-k1",
