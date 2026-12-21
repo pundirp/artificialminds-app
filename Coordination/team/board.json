@@ -2706,7 +2706,7 @@
       "owner": "Astra / Gallery N13",
       "base": "astra/ios-tile-1221-n12",
       "start": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/App/Gallery/GalleryView.swift",
@@ -2721,8 +2721,11 @@
         "astra/ios-gallery-1221-n11": "b54957dc9ae39704612285a28874b9b74759a6cb",
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
-      "updated": "2026-12-21T21:45:24.644Z",
-      "note": "N12 GalleryView and N11 GalleryReflowTests handoffs only."
+      "updated": "2026-12-21T21:47:25.190Z",
+      "note": "QA-078 swiped selection retained after Close. Expanded 240 Swift callback assertions passed, native review pending. Hold assembly for N14.",
+      "head": "f0388848c5c4ecbdd8244fab6cc92025188f84cd",
+      "published": "f0388848c5c4ecbdd8244fab6cc92025188f84cd",
+      "reports_commit": "7a7a99fed35ef077eb505a5dae1f6674b145415d"
     }
   ]
 }
