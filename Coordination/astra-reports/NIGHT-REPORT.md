@@ -1,14 +1,31 @@
 # Current candidate for Claude
 
-[bdb15728f0f79e53319a3b30de562e049625ff79](https://github.com/pundirp/artificialminds-app/commit/bdb15728f0f79e53319a3b30de562e049625ff79) restores the previous reading bar accessibility structure. [Full rerun](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793) pending. Do not release.
+[bdb15728f0f79e53319a3b30de562e049625ff79](https://github.com/pundirp/artificialminds-app/commit/bdb15728f0f79e53319a3b30de562e049625ff79) restores the previous reading bar accessibility structure. [Full rerun](https://github.com/pundirp/artificialminds-app/actions/runs/50723256793) has passed core, both scripts, unsigned Release and both Duo jobs. SE, iPad and mini pending. Do not release.
 
-[Superseded Duo B](https://github.com/pundirp/artificialminds-app/actions/runs/50716333996/job/156498242058) on cd920d9 had four failures on both attempts, including unreachable Back and reopening an updated essay. The 457 core passes and successful unsigned build from that run do not qualify the new commit. No assertion was removed. [New accessibility pass](https://github.com/pundirp/artificialminds-app/actions/runs/50723309130) and [store capture](https://github.com/pundirp/artificialminds-app/actions/runs/50723501307) are queued. [Review notes for approval](REVIEW-NOTES-DELTA.md).
+[Superseded Duo B](https://github.com/pundirp/artificialminds-app/actions/runs/50716333996/job/156498242058) on cd920d9 had four failures on both attempts, including unreachable Back and reopening an updated essay. The 457 core passes and successful unsigned build from that run do not qualify the new commit. No assertion was removed. [New accessibility pass](https://github.com/pundirp/artificialminds-app/actions/runs/50723309130) and [store capture](https://github.com/pundirp/artificialminds-app/actions/runs/50723501307) completed with a single pass per job. [Review notes for approval](REVIEW-NOTES-DELTA.md).
+
+## 5. Store material
+
+[All 28 PNGs by device](store-shots/README.md) from bdb1572. No upload. Review the [line-by-line corrections](REVIEW-NOTES-DELTA.md) before submission.
+
+## Ten pictures to see first
+
+1. [Home (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/01-home.png)
+2. [Essay opening (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/08-contents.png)
+3. [Golden Gate diagram (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/03-diagram-2.png)
+4. [The Mirror Search (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/04-filed.png)
+5. [Still Point collection (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/05-collection.png)
+6. [Picture viewer (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/06-picture.png)
+7. [Search results (iPad)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storepad/07-search.png)
+8. [Contents (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/08-contents.png)
+9. [Settings (iPhone)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storephone/09-settings.png)
+10. [Duo unfolded (Duo)](https://github.com/pundirp/artificialminds-app/blob/astra/shots/Coordination/astra-reports/store-shots/50723501307-1-storeduo/10-unfolded.png)
 
 ## 2. Owner findings
 
 [Twenty paired comparisons](TWENTY.md). The book opens with Back and returns to the same shelf position. The appendix disclosure names its sections. Contents counts distinct chapters. The existing Read next links were retained and exercised.
 
-Ten pictures to see first, in order
+Reader comparisons from job 2
 
 1. [16-book](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/16-book_0_4B4B7DC4-7192-4B90-88B4-FEFBF91B8730.jpg)
 2. [16-back](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/16-back_0_FD7F9297-E4C1-499F-B111-9AEDA28D056E.jpg)
@@ -53,7 +70,7 @@ This run covers 5a52c57 only. Repeat the entire matrix after candidate changes.
 
 ## 4. Accessibility
 
-[Review and draft answers](ACCESSIBILITY-CANDIDATE.md) with all 270 pictures indexed. Captures and trees passed once per device on both revisions. The new controls have larger targets, named chapter buttons, stronger contrast and reduced tab motion. iPad system tabs and sidebar still report 36 points. Verify actual hit regions and assistive technology on hardware before making claims.
+[Review and draft answers](ACCESSIBILITY-CANDIDATE.md) with baseline and final pictures indexed. Captures and trees passed once per device on both revisions. The new controls have larger targets, named chapter buttons, stronger contrast and reduced tab motion. iPad system tabs and sidebar still report 36 to 41 points. Essay content precedes Back in the final tree. Verify actual hit regions and assistive technology on hardware before making claims.
 
 <!-- Previous round -->
 # Artificial Minds candidate · 20 December
