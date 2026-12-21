@@ -68,16 +68,21 @@
       "branch": "astra/ios-place-1221-r1",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
         "app/Coordination/astra-reports/tasks/ios-place-1221-r1.md"
       ],
-      "why": "Repair QA-001 through QA-003 reading position loss after rotation, text changes and reloading. Candidate has 43 commits over main with none missing.",
-      "note": "Reader place logic and isolated tests. QA lead owns simulators. Independent retest pending.",
+      "why": "QA-001 through QA-003, QA-011 and QA-013. Keep reading position and active chapter through rotation, text changes, relaunch and rapid navigation. Frozen base includes all 43 commits over main.",
+      "note": "Reader.js and local test only. JavaScriptCore synthetic layout checks on final test file 2 passed, 13 failed on bdb1572, 15 passed on 75242fb. No simulator used. Independent verification needed. Lead holds the simulator. See task report on astra/reports.",
       "repository": "pundirp/artificialminds-app",
-      "updated": "2026-12-21T15:18:27.959Z"
+      "updated": "2026-12-21T15:26:57.704Z",
+      "published": "75242fb64395f2dcd7f2ea3ef9e417466acc1daa",
+      "reports_commit": "94abb7b95fc48e725b1afd80567816e05af7a0c3",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      }
     },
     {
       "id": "ios-lead-1221",
