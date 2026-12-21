@@ -2205,15 +2205,18 @@
         "astra/ios-settings-1221-d16": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f",
         "astra/ios-settings-1221-d15": "263fc3ec23f9a973abe6bc7225880d0d57660c0f"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-038. Reapply Privacy return after delayed gallery availability changes the sheet height.",
       "scope": [
         "app/App/Settings/SettingsView.swift",
         "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d17.md"
       ],
-      "note": "D15 and D16 transfer own Settings return tests and view from verified byte-identical C20, 160 ahead 0 behind main. No UI, runner or workflows.",
-      "updated": "2026-12-21T20:35:24.929Z"
+      "note": "QA-038 339268756860cb7579b27a8e5bc8025b880ed650 on C20. Swift SDK fixture, parse, 192/192 isolated event orders. Independent native retest pending. Approved for isolated test assembly. Report 95e8437d71f03ccc80278ccf9faf04e38a7cdd47.",
+      "updated": "2026-12-21T20:37:15.521Z",
+      "head": "339268756860cb7579b27a8e5bc8025b880ed650",
+      "published": "339268756860cb7579b27a8e5bc8025b880ed650",
+      "reports_commit": "95e8437d71f03ccc80278ccf9faf04e38a7cdd47"
     }
   ]
 }
