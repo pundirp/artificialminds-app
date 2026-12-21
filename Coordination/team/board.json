@@ -217,15 +217,42 @@
       "scope": [
         "app/App/Viewer/PictureViewer.swift",
         "app/UITests/GalleryReturnTests.swift",
-        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n2.md",
-        "app/App/Gallery/GalleryView.swift"
+        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n2.md"
       ],
       "why": "QA-016 and QA-017. Keep the last viewed artwork accurate and respect an explicit return to the gallery top. Base includes the tested reader 43 commits ahead of main with none missing.",
-      "updated": "2026-12-21T15:34:33.136Z",
-      "note": "QA-016 and QA-017, restoration fixes and two isolated UI tests at 6bfde57. Swift replay, parser and isolated test type checks passed. No simulator. Independent UI verification required. Task report ea964d1.",
+      "updated": "2026-12-21T15:35:46.272Z",
+      "note": "QA-016 and QA-017, restoration fixes and two isolated UI tests at 6bfde57. Swift replay, parser and isolated test type checks passed. No simulator. Independent UI verification required. Task report ea964d1. Lead QA approved transfer of GalleryView.swift to ios-gallery-1221-n3 for a separate QA-018 change. Retain N2 and apply both deltas.",
       "published": "6bfde57d805731065f6389b161c89a83c9e1266b",
       "tested_base": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "reports_commit": "ea964d1a9c0100aac3e3188a331c1de122dbf1cb"
+      "reports_commit": "ea964d1a9c0100aac3e3188a331c1de122dbf1cb",
+      "handoff": {
+        "to": "ios-gallery-1221-n3",
+        "path": "app/App/Gallery/GalleryView.swift",
+        "head": "6bfde57d805731065f6389b161c89a83c9e1266b"
+      }
+    },
+    {
+      "id": "ios-gallery-1221-n3",
+      "branch": "astra/ios-gallery-1221-n3",
+      "owner": "Astra / Gallery n3",
+      "base": "astra/ios-search-1221-k2",
+      "start": "11e25d378a9fdabe832b6fd8648f0ab3ebf2e147",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "N2": "6bfde57d805731065f6389b161c89a83c9e1266b",
+        "K2": "11e25d378a9fdabe832b6fd8648f0ab3ebf2e147"
+      },
+      "scope": [
+        "app/UITests/GallerySearchTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n3.md",
+        "app/App/Gallery/GalleryView.swift"
+      ],
+      "why": "QA-018. Open the indexed Still Point introduction passage from Search. Requires K2 for AppModel.gallerySearchLine. Independent N2 return position fixes are to be retained at integration.",
+      "updated": "2026-12-21T15:35:46.272Z",
+      "note": "Lead-approved N2 GalleryView handoff to N3. Implement QA-018 against the K2 one-shot search result. Recheck K2 before publication. No simulator or runner."
     }
   ]
 }
