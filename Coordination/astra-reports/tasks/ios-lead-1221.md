@@ -79,11 +79,17 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | C2 reproduced. Lead C16 visual pass on Feel and Law. Final pending |
 | QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
 | QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C19 SE shows warning, 98 of 99 and retry. Count labels need review |
-| QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
+| QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15 failed. C19 Close passed both landscape directions and Search return |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
 | QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone at Large and maximum |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C15 mini portrait and landscape, three books |
+
+## SE C19 continued · 50884554152 · 157064631415
+
+- QA-068. Search Jürgen → result → note 49 → maximum system size → expand and scroll through URL → landscape left → scroll. Close visible and stationary at the upper right. Tapping it returned to both paragraphs. Open 48 directly in landscape → turn right → Close → Back. Same Jürgen query and single result. No external links followed. Independent visual pass for the reported failure.
+- QA-055 and QA-067. Persistent test store with starter images. Start 43 MB, choose Keep for pictures on A. Warning at 98 of 99 and 86 MB. Picture 1 shows fallback without falsely claiming all originals. Relaunch B without another Keep. Viewer restored, Gallery now Kept 44 MB and total 88 MB. Remove → Keep only, total 60 MB then 43 MB on A relaunch. No new captures exported.
+- QA-001. Prior C15 mini session, Attention section 2 landscape near matrix operations → portrait → close Contents → maximum text. Figure 4 explanation stayed visible. At maximum, Contents showed Inside each layer correctly. Selecting Putting it together and shrinking type restored split view at section 3. Figure 12 horizontal movement inconclusive.
 
 ## iPhone SE · C19 57fcc12 · portrait · [50884554152](https://github.com/pundirp/artificialminds-app/actions/runs/50884554152/job/157064631415)
 
