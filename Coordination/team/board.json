@@ -1596,6 +1596,26 @@
       ],
       "note": "D8 failed independent review. D4 cancellation fixture will use generic file names for arbitrary payloads. No UI, runner or workflow.",
       "updated": "2026-12-21T18:20:26.987Z"
+    },
+    {
+      "id": "site-grammar-1221-i11",
+      "branch": "astra/site-grammar-1221-i11",
+      "owner": "Astra / Interactions i11",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-grammar-1221-i11",
+        "site/can-artificial-minds-feel/c05-grammar-trap.html",
+        "app/Coordination/astra-reports/tasks/site-grammar-1221-i11.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+      },
+      "why": "QA-062 Grammar Trap repeated rounds. Proposal only in app reports for Claude review. No site edits.",
+      "updated": "2026-12-21T18:21:39.741Z",
+      "note": "QA-062 claim isolated Grammar Trap proposal for Claude review."
     }
   ]
 }
