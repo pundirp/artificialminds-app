@@ -1202,6 +1202,28 @@
         "path": "app/App/Shell/AppModel.swift",
         "head": "9a0caf2b0c58f7211af68be80f778d77b129f0d7"
       }
+    },
+    {
+      "id": "ios-quiz-1221-i8",
+      "branch": "astra/ios-quiz-1221-i8",
+      "owner": "Astra / Interactions i8",
+      "base": "astra/ios-gallery-1221-n6",
+      "start": "9a0caf2b0c58f7211af68be80f778d77b129f0d7",
+      "state": "active",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/AMCore/Sources/AMCore/Search/QuizSearch.swift",
+        "app/AMCore/Tests/AMCoreTests/QuizSearchTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-quiz-1221-i8.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
+      },
+      "why": "QA-048 hide quiz reveal results before readers choose Reveal. N6 handoff of AppModel.swift on C8. N6 is 117 commits ahead of main, 0 behind.",
+      "updated": "2026-12-21T17:41:02.923Z",
+      "note": "Claim N6 handoff and isolate unreachable quiz results in app Search."
     }
   ]
 }
