@@ -2476,7 +2476,7 @@
       "branch": "astra/ios-combined-1221-c24",
       "base": "astra/ios-combined-1221-c23",
       "start": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c24.md"
@@ -2490,8 +2490,11 @@
         "astra/ios-book-1221-n10": "515c9e1e43fbc80e7777ed858b194863e546a6e8"
       },
       "why": "Continue isolated testing on C23, 168 ahead of main and zero behind. Preserve C23 and include R14 and N10 only.",
-      "updated": "2026-12-21T21:21:46.623Z",
-      "note": "Lead approved isolated QA-003/077 test assembly on C23. No workflow, simulator, release or protected branch edits."
+      "updated": "2026-12-21T21:23:50.398Z",
+      "note": "C24 delivered to lead QA. Seven R14 and N10 files verified unchanged, Swift and JS syntax passed, device tests pending.",
+      "head": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+      "published": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+      "reports_commit": "c43f55fe081b685c72d03ce7e01efd76622188e6"
     },
     {
       "id": "ios-fixtures-1221-d20",
