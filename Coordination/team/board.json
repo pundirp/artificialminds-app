@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "work": [
+    {
+      "id": "team-setup-1221",
+      "owner": "Astra / coordination session",
+      "branch": "astra/coordination",
+      "base": "main",
+      "start": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+      "state": "active",
+      "scope": [
+        "app/Coordination/team",
+        "app/AGENTS.md",
+        "app/CLAUDE.md",
+        "shared/agent-protocol"
+      ],
+      "why": "Give independent sessions a common starting point and prevent lost changes.",
+      "note": "Bootstrap and test the registry. No product edits."
+    },
+    {
+      "id": "ios-browser-1221",
+      "owner": "Astra / Test iOS Simulators (observed)",
+      "branch": "astra/gate",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "shared/simulator-remote",
+        "shared/astra-gate"
+      ],
+      "why": "Keep the interactive simulator exclusive while another session tests bdb1572.",
+      "note": "External activity recorded by coordinator, not an instruction to the tester. Verify run 50827665457 and subsequent sessions before releasing."
+    }
+  ]
+}
