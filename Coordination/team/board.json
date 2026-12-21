@@ -1084,15 +1084,13 @@
       },
       "state": "review",
       "scope": [
-        "app/AMCore/Sources/AMCore/Search/ReaderSearch.swift",
-        "app/AMCore/Tests/AMCoreTests/ReaderSearchTests.swift",
         "app/App/Shell/ReadingMenu.swift",
         "app/App/Search/SearchView.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k8.md"
       ],
       "why": "QA-049, QA-050, QA-051. Match typography in both maps, include quoted titles and normalize equivalent Unicode queries.",
-      "note": "K8 frozen. Isolated XCTest, corpus, parser checks passed. Independent checks pending. NFD source followup K9. Report on astra/reports.",
-      "updated": "2026-12-21T18:07:08.904Z",
+      "note": "K8 frozen. Isolated XCTest, corpus, parser checks passed. Independent checks pending. NFD source followup K9. Report on astra/reports. ReaderSearch and tests handed to K9.",
+      "updated": "2026-12-21T18:07:42.169Z",
       "head": "6809bc5717e8cda63025cfc711ebf1fe67a0faec",
       "published": "6809bc5717e8cda63025cfc711ebf1fe67a0faec"
     },
@@ -1325,6 +1323,27 @@
       },
       "updated": "2026-12-21T18:04:31.634Z",
       "note": "Transfer C9 assembly claim to C10 for isolated QA of I10. No runner or shared product changes."
+    },
+    {
+      "id": "ios-search-1221-k9",
+      "owner": "Astra / source normalization K9",
+      "branch": "astra/ios-search-1221-k9",
+      "base": "astra/ios-search-1221-k8",
+      "start": "6809bc5717e8cda63025cfc711ebf1fe67a0faec",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "state": "active",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Search/ReaderSearch.swift",
+        "app/AMCore/Tests/AMCoreTests/ReaderSearchTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k9.md"
+      ],
+      "why": "QA-051 recover matching decomposed source text in updated catalogs.",
+      "note": "Lead assigned on frozen K8, 110 ahead and zero behind main. Swift decode probe reproduced regression. No runner or UI.",
+      "updated": "2026-12-21T18:07:42.169Z"
     }
   ]
 }
