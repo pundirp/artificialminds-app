@@ -39,14 +39,15 @@ enum AppPaths {
         return Bundle.main.url(forResource: "app", withExtension: "json", subdirectory: "Starter").flatMap { try? Data(contentsOf: $0) }
     }
     /// The files bundled for a first launch with no connection (tools/bundle-files.py): address and data.
-    static var starterFiles: [(url: URL, data: Data)] {
+    static func starterFiles(only keys: Set<String>? = nil) -> [(url: URL, data: Data)] {
         guard !firstLaunch,
               let dir = Bundle.main.url(forResource: "files", withExtension: nil, subdirectory: "Starter"),
               let m = try? Data(contentsOf: dir.appendingPathComponent("manifest.json")),
               let o = try? JSONSerialization.jsonObject(with: m) as? [String: Any],
               let files = o["files"] as? [String: String] else { return [] }
         return files.compactMap { address, name in
-            guard let u = URL(string: address), let d = try? Data(contentsOf: dir.appendingPathComponent(name)) else { return nil }
+            guard let u = URL(string: address), keys?.contains(SiteURL.key(u)) != false,
+                  let d = try? Data(contentsOf: dir.appendingPathComponent(name)) else { return nil }
             return (u, d)
         }
     }

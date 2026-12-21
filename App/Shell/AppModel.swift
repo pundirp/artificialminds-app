@@ -234,11 +234,20 @@ final class AppModel {
         started = true
         watchTheClock()
         store?.sweepTemporary()
-        // A first launch: the bundled pictures and the newest essay go into the store, so Home, the gallery and
-        // one essay show with no connection (App Review audit, item 6). Later launches find them kept and skip.
-        if let fetcher, (await fetcher.currentLedger()).files.isEmpty {
-            let files = await Task.detached(priority: .userInitiated) { AppPaths.starterFiles }.value
-            await fetcher.seed(files)
+        // Check the saved catalog before restoring artwork. A partial store still needs its
+        // bundled pictures, but an updated catalog may have retired or replaced them.
+        let initialIndex = await sync.loadStored(starter: AppPaths.starterIndex)
+        if let fetcher, let initialIndex, !AppPaths.firstLaunch {
+            let ledger = await fetcher.currentLedger()
+            let fresh = await sync.fromStarter && ledger.files.isEmpty
+            let art = homeArt
+            let files = await Task.detached(priority: .userInitiated) {
+                if fresh { return AppPaths.starterFiles() }
+                return StarterRecovery.images(index: initialIndex, art: art, ledger: ledger) { keys in
+                    AppPaths.starterFiles(only: keys)
+                }
+            }.value
+            if !files.isEmpty { await fetcher.seed(files) }
         }
         keptBytes = store?.size() ?? 0
         Task.detached(priority: .utility) {
@@ -269,7 +278,7 @@ final class AppModel {
         }
         monitor.start(queue: DispatchQueue(label: "am.path"))
 
-        if let i = await sync.loadStored(starter: AppPaths.starterIndex) { apply(i) }
+        if let initialIndex { apply(initialIndex) }
         trace("launch: stored index in")
         // WebKit's page process and the rule list, ready before the first page is asked for (sitting 14).
         SiteWebView.prewarm(model: self)
