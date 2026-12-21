@@ -974,12 +974,11 @@
       "start": "217491805848d49985c7ee95b86d460be9b12683",
       "state": "review",
       "scope": [
-        "app/tools/test-reader-place.js",
         "app/Contract/bridge-v1.md",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r8.md"
       ],
       "why": "QA-045. Restore the selected chapter and reader progress without saving a synthetic place. C6 103 ahead, zero behind main. R6 and R7 verified ancestors.",
-      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046. app/App/Reader/SiteWebView.swift handed off to ios-expland-1221-i9 with owner consent. C10 includes R8 unchanged. ReaderView.swift transferred to ios-contents-1221-r9 for QA-061.",
+      "note": "QA-045 saved-place selection. JavaScriptCore 118 passes, Swift parse, isolated event replay passed. UI and full regression open. Frozen verified R8 b5799c8075d1492a5148b7d8c56fab7b5c0f7d77. Contract/reader.js only transferred to ios-clip-1221-i6 for QA-046. app/App/Reader/SiteWebView.swift handed off to ios-expland-1221-i9 with owner consent. C10 includes R8 unchanged. ReaderView.swift transferred to ios-contents-1221-r9 for QA-061. C12 includes R8. tools/test-reader-place.js transferred to ios-resume-1221-r10 for QA-001.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -989,7 +988,7 @@
         "astra/ios-resume-1221-r7": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T18:19:52.859Z",
+      "updated": "2026-12-21T18:42:12.289Z",
       "published": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
       "reports_commit": "b8048cb28e1053443e50cebaa9ab1786ddb38f7c"
     },
@@ -1097,7 +1096,6 @@
       "start": "b66113576c2379cd5bbf15449b605b712207cd15",
       "state": "review",
       "scope": [
-        "app/Contract/reader.js",
         "app/tools/test-reader-clipping.js",
         "app/Coordination/astra-reports/tasks/ios-clip-1221-i7.md"
       ],
@@ -1106,8 +1104,8 @@
         "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
       },
       "why": "QA-046 address independently reproduced late restoration and gesture races, handoff from I6. 105 commits over main, 0 behind.",
-      "updated": "2026-12-21T17:25:51.837Z",
-      "note": "QA-046 timing guard over I6. 33 clipping and 118 place checks passed. Independent recheck requested. Real iPad timing unverified.",
+      "updated": "2026-12-21T18:42:12.289Z",
+      "note": "QA-046 timing guard over I6. 33 clipping and 118 place checks passed. Independent recheck requested. Real iPad timing unverified. I7 owner approved transfer of app/Contract/reader.js only to ios-resume-1221-r10 for QA-001 on verified C12.",
       "published": "0df740f0781597d5bc850b7b1df1bb0d3ffb7f9a",
       "reports_commit": "090107adabf0c9318d708796c9eb24a12a91e71c"
     },
@@ -1741,6 +1739,30 @@
       },
       "updated": "2026-12-21T18:31:00.644Z",
       "note": "Transfer C12 assembly claim to C13 for isolated QA of D12 and D13 with D8 and D11 ancestry. No runner or shared product changes."
+    },
+    {
+      "id": "ios-resume-1221-r10",
+      "owner": "Astra / resume-r10",
+      "branch": "astra/ios-resume-1221-r10",
+      "base": "astra/ios-combined-1221-c12",
+      "start": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
+      "state": "active",
+      "scope": [
+        "app/tools/test-reader-place.js",
+        "app/Contract/reader.js",
+        "app/Coordination/astra-reports/tasks/ios-resume-1221-r10.md"
+      ],
+      "why": "QA-001. Reconcile missed width changes during rotation and preserve the last actual reading place. C12 includes R8 and I7, 140 ahead and zero behind main.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c12": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
+        "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
+        "astra/ios-clip-1221-i7": "0df740f0781597d5bc850b7b1df1bb0d3ffb7f9a"
+      },
+      "note": "QA-001 Attention residual. Simulated stale width replay on C10/C12. I7 owner granted reader.js handoff, R8 test transferred. No simulator, site or runner.",
+      "updated": "2026-12-21T18:42:12.289Z"
     }
   ]
 }
