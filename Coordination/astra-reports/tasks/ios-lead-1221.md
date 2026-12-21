@@ -42,16 +42,16 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-028 | H | Caption opens wrong destination | Keyboard | 08f2632 | SE C2 passed for egret. Original phone pending |
 | QA-029 | M | Home excerpt hidden | Keyboard | e5d016b | Phone reproduced. Retest C3 or later |
 | QA-030 | M | Hidden quiz score indexed | Keyboard | 710bfdf | SE C2 passed for 10where |
-| QA-031 | H | Incomplete Gallery labelled Kept | Devices | 36e572e | Unfolded confirmed. Logic passed. Native retest pending |
-| QA-032 | M | Cannot cancel failed Keep | Devices | 36e572e | SE confirmed. Logic passed. Native retest pending |
-| QA-033 | H | Removed essay opens blank | Reader | efb3b41 | SE confirmed twice. Logic passed. Native retest pending |
-| QA-034 | M | Retired artwork restored | Reader | a900102 | Source replay. Native test pending |
+| QA-031 | H | Incomplete Gallery labelled Kept | Devices | 36e572e | SE C6 interrupted at zero passed. Unfolded retest pending |
+| QA-032 | M | Cannot cancel failed Keep | Devices | 36e572e | SE C6 offline and sustained cut both passed |
+| QA-033 | H | Removed essay opens blank | Reader | efb3b41 | SE C6 normal and delayed removal passed |
+| QA-034 | M | Retired artwork restored | Reader | a900102 | SE C6 delayed 100 → 99 passed |
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
 | QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | Site patch. 224 isolated cases passed |
 | QA-037 | M | Canon filter lost | Reader | 865ef67 | 12 isolated passes. Native check pending |
-| QA-038 | M | Settings loses return row | Devices | 7679a6a | **Failed** both C5 SE native checks despite 80 simulated passes |
+| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 device retest pending |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
-| QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE stale fixture. 281 isolated passes |
+| QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE C6 dropped retired hits, added result opened |
 | QA-041 | M | Attention labels too small | Interactions | bfcab92 | Site proposal. Static review passed, WebKit open |
 | QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | Site proposal. Static review passed, WebKit open |
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C2 failed. K6 state replay passed, UI pending |
@@ -64,7 +64,18 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-050 | M | Quoted titles lose their essays | Keyboard | 8119294 | Independent title replay passed |
 | QA-051 | L | Equivalent accented text loses matches | Keyboard | 6809bc5 | Independent starter-form replay passed. Decomposed source regression under investigation |
 | QA-052 | M | Reopening Search loses submitted state | Keyboard | Pending | Mini C2 4 to 63 to 4 |
-| QA-053 | M | Experiment search drops the target passage | Interactions | Pending | Mini C2 twice |
+| QA-053 | M | Experiment search drops the target passage | Interactions | d512202 | Mini C2 twice. Movie replay passed. Short labels still misroute in simulation |
+| QA-054 | M | Mirror Search offers hidden prompts and report | Interactions | Pending | SE C6 confirmed twice |
+
+## SE comparison · portrait · C6 2174918 · 50852806494
+
+App-only frames pending export at session end. Independent checks by lead. No candidate changes.
+
+- QA-038. At 135% open About from below the fold. Back shows Reading with About below the viewport. At 100% and maximum system size scroll to Privacy and repeat. Back returns to top with Privacy at y3022. Both still fail. QA-044 Latest → Same Camera kept its row after Back at maximum size and after resizing to Large inside the essay.
+- QA-033 and 040. Local catalog A → A Likely Story → storm question → restore with B removing the essay. Both immediate and six-second delayed restoration recover to Home. Search a likely story returns 48 instead of 63 with no retired title or chapters. Follow Site Test Essay opens and Back restores results.
+- QA-034. B → search egret → swipe 99 to 100 → restore A with six-second pause. Expect nearest valid picture. The Egret, Listening returned as 99 of 99 and persisted through backgrounding.
+- QA-031 and 032. Slow Keep interrupted at zero, relaunch offline. No false Kept. Remove remained enabled and cleared pending state. Cut service at second one for 200 seconds, try Keep and tap Remove. Local reconnect and recheck stayed at 44 MB with Keep available.
+- QA-054 · Medium · Interactions. Search catch the finder and tap the exact row. Close, clear and submit your report. Tap sole result and scroll down. Both show only the Mirror introduction and Begin. Expect searchable passages to be reachable without skipping timed steps. Independently reproduced after Reader identified hidden panels. Repair and retest pending.
 
 ## iPad Pro 13-inch · bdb1572 · 50833246853
 
