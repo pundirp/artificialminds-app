@@ -15,7 +15,7 @@ The baseline is 43 commits ahead of main dd24f65 and none behind. Keep it frozen
 ### What the numbers mean
 
 - 84 tracked entries through QA-084. Ten high, 56 medium and 14 low describe product concerns, including timing probes and cases established only in controlled tests. Three more cover test limitations (004, 005, 080). One is a gesture design proposal (063). There is no claim of 84 independently confirmed app defects.
-- 77 of the 80 severity-rated rows reference a repair or proposed change at this checkpoint. The exceptions are 026, 064 and 084. A reference can describe an earlier unsuccessful attempt. Independent passes on specific devices are recorded below. Zero findings have completed every applicable check.
+- 78 of the 80 severity-rated rows reference a repair or proposed change at this checkpoint. The exceptions are 026 and 064. A reference can describe an earlier unsuccessful attempt. Independent passes on specific devices are recorded below. Zero findings have completed every applicable check.
 - The baseline matrix near the end contains 24 journey groups across six configurations. 55 of 144 cells have partial baseline observations. All 12 content entries and all five experiments were sampled somewhere. Later targeted tests expand coverage but run across different revisions. No complete exploration round has finished.
 - The register links 437 distinct earlier screenshot URLs. Later observations specify build, route and visual result without image export. Automatic approval review blocked a workflow with screenshot write access and a dormant Release step. Subsequent workflows use read-only Debug jobs without either capability. Missing evidence remains open.
 
@@ -153,11 +153,11 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-081 | L | Failed gallery tile indistinguishable from loading | Navigation | c50febf | C23 SE local A and B |
 | QA-082 | M | Missing starter art not restored with partial cache | Devices | 3ad29d4, f8c60bb | Independent storage replay passed |
 | QA-083 | M | Menu Search silently misses Home matches | Keyboard | 355138e | Scope confirmed. Native retest pending |
-| QA-084 | M | California tile moves but details stay hidden | Interactions | — | SE C24 reproduced three times |
+| QA-084 | M | California tile moves but details stay hidden | Interactions | 94e2f40 proposal | SE C24 reproduced three times. New patch awaits independent preview |
 
 ## SE C24 • QA-084 • state tile moves without showing the detail sheet
 
-- Medium, Interactions, no fix or independent verification yet. [50902309704](https://github.com/pundirp/artificialminds-app/actions/runs/50902309704) portrait offline Large → reading 135% → Latest → Law → Appendix A → maximum system → Contents → In the United States → down one screen. Tap CA tile near (31,466) on 350×621 remote. Expect California details and Close on one tap. Tile moves to y194 and appears raised without details, still absent after settling. Also repeated from y473 and y394. A second tap at y194 opens the California sheet. Direct Missouri map tap and MO tile from y567 open the Missouri panel. All 50 states expanded to Alabama and collapsed. Screen inspected directly, image export disabled.
+- Medium, Interactions, [94e2f40 proposal](https://github.com/pundirp/artificialminds-app/blob/94e2f4086836bdf5453f14f2033963f476f9552c/Coordination/astra-reports/site-patches/site-lawtile-1221-i20/QA-084.patch) tracks the selected tile when the map scrolls out. Author reports 178 checks. No independent preview yet. [50902309704](https://github.com/pundirp/artificialminds-app/actions/runs/50902309704) portrait offline Large → reading 135% → Latest → Law → Appendix A → maximum system → Contents → In the United States → down one screen. Tap CA tile near (31,466) on 350×621 remote. Expect California details and Close on one tap. Tile moves to y194 and appears raised without details, still absent after settling. Also repeated from y473 and y394. A second tap at y194 opens the California sheet. Direct Missouri map tap and MO tile from y567 open the Missouri panel. All 50 states expanded to Alabama and collapsed. Screen inspected directly, image export disabled.
 
 ## SE C24 • [50902309704](https://github.com/pundirp/artificialminds-app/actions/runs/50902309704) • isolated offline 8ff3fac
 
