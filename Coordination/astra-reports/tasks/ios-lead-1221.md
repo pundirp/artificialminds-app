@@ -96,6 +96,12 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-082 | M | Missing starter art not restored with partial cache | Devices | 3ad29d4 | Controlled storage reproduction |
 | QA-083 | M | Menu Search silently misses Home matches | Keyboard | — | Pro C21 scope investigation |
 
+## Pro 13 C21 preview • continued visual inspection
+
+- QA-069. Latest → Same Camera, New Lens → Appendix A → down → reselect Appendix A. Landscape left Large sidebar and maximum without sidebar showed readable training text. Rotate to portrait at maximum. Paired totals correctly matched Webster 1,900/100, Devil 770/40 and Grose 2,349/123. Pass on this preview.
+- QA-005. Same point → scroll down. Visible movement to the settings section despite remote timeout 60,007 ms, then reconnection around two minutes and another delayed swipe. C20 Pro Max also delayed returning Home via Back after portrait. Devices investigating driver. No crash established. Latest thumbnails appeared blank on C21 offline UI test relaunch, awaiting fixture check before assigning an app defect.
+- QA-083. Source confirms a title and section filter. Full Search on Return assigned to Keyboard. QA-071 replacement 7c14c5f preview [queued](https://github.com/pundirp/artificialminds-app/actions/runs/50908974530). All new screenshot observations remain local.
+
 ## Pro 13 landscape left Large • C21 preview 50895280983 • search comparison
 
 - QA-083 medium usability, Keyboard investigating scope. Offline Home → magnifier → getting wet → Return. Eight matches. Open first and see the bold Home sentence (QA-029 pass). Back → Done → ellipsis → Search → enter identical phrase → Return. Zero results with no explanation. Also zero from the expanded Canon ranking via ellipsis. Expected a consistent way to find the Home passage or visible distinction between scopes. No reason to count this as an indexing failure. Viewed live, screenshot export disabled. No fix or independent retest yet.
