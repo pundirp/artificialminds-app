@@ -1704,12 +1704,11 @@
       "state": "review",
       "why": "QA-055. Reject truncated JPEGs, including legacy D11 verified aliases.",
       "scope": [
-        "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
         "app/AMCore/Sources/AMCore/Store/Ledger.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d13.md"
       ],
-      "note": "QA-055 frozen for C13, 9/9 isolated tests and zero of 18 partial JPEGs accepted on ded6efd25aa6a30d0cf20dd4483191ae711df446. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report dba40990b9b4c022b6ef381b493dc4a71f2d9f47. Transferred app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d14 on verified C13 for QA-057.",
-      "updated": "2026-12-21T18:46:52.441Z",
+      "note": "QA-055 frozen for C13, 9/9 isolated tests and zero of 18 partial JPEGs accepted on ded6efd25aa6a30d0cf20dd4483191ae711df446. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report dba40990b9b4c022b6ef381b493dc4a71f2d9f47. Transferred app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d14 on verified C13 for QA-057. Approved transfer of app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift to ios-cache-1221-d18 on verified C21 for QA-073.",
+      "updated": "2026-12-21T20:48:49.937Z",
       "published": "ded6efd25aa6a30d0cf20dd4483191ae711df446",
       "head": "ded6efd25aa6a30d0cf20dd4483191ae711df446",
       "reports_commit": "dba40990b9b4c022b6ef381b493dc4a71f2d9f47"
@@ -1786,13 +1785,12 @@
       "state": "review",
       "why": "QA-057. Stop detached stale-copy refresh when Low Data Mode is enabled.",
       "scope": [
-        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
         "app/App/Shell/AppModel.swift",
         "app/AMCore/Tests/AMCoreTests/RevalidationTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d14.md"
       ],
-      "note": "QA-057 C13 follow-up 10/10 isolated tests. Delayed 503 and 200 blocked while constrained, resumed when allowed on 0bcde413f35414b6471b91e0406b5dc56c774399. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report a66bac2f61702ec5c94f19ffec71456a4aaf0e95.",
-      "updated": "2026-12-21T18:49:33.421Z",
+      "note": "QA-057 C13 follow-up 10/10 isolated tests. Delayed 503 and 200 blocked while constrained, resumed when allowed on 0bcde413f35414b6471b91e0406b5dc56c774399. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report a66bac2f61702ec5c94f19ffec71456a4aaf0e95. Approved transfer of app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d18 on verified C21 for QA-073.",
+      "updated": "2026-12-21T20:48:49.937Z",
       "published": "0bcde413f35414b6471b91e0406b5dc56c774399",
       "head": "0bcde413f35414b6471b91e0406b5dc56c774399",
       "reports_commit": "a66bac2f61702ec5c94f19ffec71456a4aaf0e95"
@@ -2266,6 +2264,30 @@
       "updated": "2026-12-21T20:47:39.411Z",
       "published": "00ac28c2b7e9e7ef57b9c59f88f27ab4f0b99414",
       "reports_commit": "1ef9dbdb57c1271a04c298d64c835d5d079469d3"
+    },
+    {
+      "id": "ios-cache-1221-d18",
+      "owner": "Astra / Cache D18",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-cache-1221-d18",
+      "base": "astra/ios-combined-1221-c21",
+      "start": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c21": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
+        "astra/ios-cache-1221-d14": "0bcde413f35414b6471b91e0406b5dc56c774399",
+        "astra/ios-cache-1221-d13": "ded6efd25aa6a30d0cf20dd4483191ae711df446"
+      },
+      "state": "active",
+      "why": "QA-073. Preserve valid AVIF images when validating downloaded and cached artwork.",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
+        "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-cache-1221-d18.md"
+      ],
+      "note": "D14 and D13 transfer own Fetcher and image tests from byte-identical C21, 162 ahead 0 behind main. No UI, runner or workflow.",
+      "updated": "2026-12-21T20:48:49.937Z"
     }
   ]
 }
