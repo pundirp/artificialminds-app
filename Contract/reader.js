@@ -146,7 +146,7 @@
   function retainThroughLayout() {
     clearTimeout(keepT);
     clearTimeout(pollT);
-    clearTimeout(placeT);
+    flushPlace();
     if (!keptPlace && document.body) keep();
     var generation = ++layoutGeneration, width = innerWidth;
     settling = true;
@@ -224,8 +224,8 @@
   /* The Canon's shelf label stays pinned while a book passes underneath.
      Keep the book and its fractional offset, including the gaps between its text. */
   var placeBlocks = BLOCKS + ', article.shelf-card';
-  function blockAt(y) {
-    var list = article().querySelectorAll(placeBlocks), best = null;
+  function blockAt(y, scope) {
+    var list = (scope || article()).querySelectorAll(placeBlocks), best = null;
     for (var i = 0; i < list.length; i++) {
       var r = textBox(list[i]);
       if (r.height === 0 || r.bottom <= y) continue;
@@ -268,16 +268,43 @@
     return !!(h && appendixIds[h.id]);
   }
   var placeEl = null;   /* the block of the last place worked out (kept beside it: a place goes to the app as data) */
-  function currentPlace() {
-    var el = blockAt(readingLine);
+  function fractionAt(r) {
+    return r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0;
+  }
+  /* The width and block heights have already changed by the time resize fires.
+     Sample only the node and geometry during a glide. Defer path, key, heading
+     and the Swift message until scrolling stops or a layout change intervenes. */
+  function sampleLine() {
+    var el = null, section = null;
+    if (document.elementsFromPoint) {
+      var hits = document.elementsFromPoint(innerWidth / 2, readingLine), root = article();
+      for (var i = 0; i < hits.length; i++) {
+        if (!section && root.contains(hits[i])) section = hits[i].closest('section');
+        var block = hits[i].closest('article.shelf-card') || hits[i].closest(BLOCKS);
+        if (!block || !root.contains(block) || block.closest('.shelf-sticky')) continue;
+        var side = block.closest('.netside > .stick');
+        if (side && getComputedStyle(side).position === 'sticky') continue;
+        el = block;
+        break;
+      }
+    }
+    /* In a paragraph gap prefer the nearby section over walking a whole essay. */
+    if (!el && section && root.contains(section)) el = blockAt(readingLine, section);
+    if (!el) el = blockAt(readingLine);
+    return el ? { el: el, fraction: fractionAt(el.getBoundingClientRect()), y: scrollY,
+      max: Math.max(1, document.documentElement.scrollHeight - innerHeight) } : null;
+  }
+  function currentPlace(sample) {
+    var el = sample ? sample.el : blockAt(readingLine);
     placeEl = el;
     if (!el) return null;
-    var r = el.getBoundingClientRect(), h = headingAbove(el);
-    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    var h = headingAbove(el);
+    var max = sample ? sample.max : Math.max(1, document.documentElement.scrollHeight - innerHeight);
     return {
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
-      headingId: h ? (chapterIDs.get(h) || h.id) : null, fraction: r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0,
-      progress: Math.min(1, Math.max(0, scrollY / max)), inBack: inBack(el)
+      headingId: h ? (chapterIDs.get(h) || h.id) : null,
+      fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
+      progress: Math.min(1, Math.max(0, (sample ? sample.y : scrollY) / max)), inBack: inBack(el)
     };
   }
 
@@ -657,6 +684,7 @@
         if (m.tint || m.chosen) contentsChosen = movedSinceGoto = !!m.tint;
         if (m.tint || m.chosen) chosenUntil = Date.now() + 1500;
         cancelLayout();
+        pendingLine = null;
         var how = applySteps(m.steps || []);
         /* An immediate turn may precede the first scroll event after a Contents
            jump. Cache the destination synchronously, even on a long page. */
@@ -694,7 +722,17 @@
   window.__amReceive = receive;
 
   /* ------------------------------------------------------------ to the app */
-  var placeT = 0;
+  var placeT = 0, pendingLine = null;
+  function flushPlace() {
+    clearTimeout(placeT);
+    var sample = pendingLine;
+    pendingLine = null;
+    if (!sample || !sample.el.isConnected) return;
+    keptPlace = currentPlace(sample);
+    keptEl = sample.el;
+    keptY = sample.y;
+    if (keptPlace) post('place', keptPlace);
+  }
   function onScroll() {
     var y = scrollY, dy = y - lastY;
     lastY = y;
@@ -705,8 +743,11 @@
     /* a glide after the finger keeps the reader's scroll going past the 2.5 s after the touch */
     if (now < userUntil) userUntil = Math.max(userUntil, now + 600);
     if (!oldPlace && now >= userUntil && now >= chosenUntil) return;
+    if (lastW && lastW !== innerWidth && !scrolledSinceTurn) return;
+    clearTimeout(keepT);
     clearTimeout(placeT);
-    placeT = setTimeout(function () { var p = currentPlace(); if (p) post('place', p); }, 150);
+    pendingLine = sampleLine();
+    placeT = setTimeout(flushPlace, 150);
   }
   function onClick(e) {
     var a = e.target.closest && e.target.closest('a[href]');

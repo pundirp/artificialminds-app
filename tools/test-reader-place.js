@@ -39,6 +39,7 @@
     }
     const body = {
       children: [], querySelector() { return null; }, append() {},
+      contains(el) { return this.children.includes(el); },
       querySelectorAll(selector) {
         if (selector === '*' || selector.indexOf('[id]') !== -1) return [];
         return this.children.filter(el => !el.book || selector.includes('article.shelf-card'));
@@ -232,6 +233,73 @@
     p.jump('other');
     p.send({ type: 'goto', steps });
     check('Contents wins over delayed saved place', p.env.scrollY, 4000);
+  }
+  // A finger lifts, the page glides, then rotation races the cache and persistence timers.
+  for (const ms of [0, 60, 115, 125, 145, 155, 300]) {
+    const p = page();
+    p.block('hero', 500, 80);
+    const paragraph = p.block('target', 1080, 200);
+    p.block('following', 5000, 80);
+    p.start();
+    p.fire('touchstart');
+    p.fire('touchend');
+    p.scroll(1050);
+    p.advance(ms);
+    p.env.innerWidth = 980;
+    paragraph.y = 850;
+    p.fire('resize');
+    p.advance(2500);
+    check('rotation after ' + ms + ' ms of glide', p.env.scrollY, 820);
+    const saved = p.posted.filter(m => m.type === 'place').pop();
+    check('saved target and fraction after ' + ms + ' ms', Number(!!saved &&
+      saved.path[0] === 1 && Math.abs(saved.fraction - 0.25) < 0.001), 1);
+  }
+  {
+    const p = page();
+    p.block('hero', 500, 80);
+    const hit = p.block('match', 1080, 200);
+    hit.textContent = 'a search result';
+    p.start();
+    p.send({ type: 'find', words: ['search', 'result'] });
+    p.advance(125);
+    p.env.innerWidth = 980;
+    hit.y = 850;
+    p.fire('resize');
+    p.advance(7000);
+    const saved = p.posted.filter(m => m.type === 'place').pop();
+    check('saved quick search on rotation', saved ? saved.path[0] : -1, 1);
+  }
+  {
+    // Exercise WebKit's fast hit-test path as well as the layout-only fallback above.
+    const p = page();
+    p.block('hero', 500, 80);
+    const pinned = p.block('pinned', 70, 30, { pinned: true });
+    const one = p.block('first', 1080, 200);
+    const two = p.block('second', 1680, 400);
+    const visible = [pinned, one, two];
+    for (const el of visible) {
+      const closest = el.closest.bind(el);
+      el.closest = selector => selector.startsWith('p,') ? el : closest(selector);
+    }
+    p.env.document.elementsFromPoint = (x, y) => visible.filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.top <= y && r.bottom > y;
+    });
+    p.start();
+    p.fire('touchstart');
+    p.scroll(1050);
+    p.advance(15);
+    p.scroll(1700);
+    p.env.innerWidth = 980;
+    two.y = 1410;
+    two.height = 200;
+    p.scroll(1100); // WebKit moved the page at its new width before resize.
+    p.fire('resize');
+    p.advance(2200);
+    check('glide uses last actual block before layout', p.env.scrollY, 1380);
+    const saves = p.posted.filter(m => m.type === 'place');
+    check('glide saves once', saves.length, 1);
+    check('saved final block rather than pinned text', saves.length ? saves[0].path[0] : -1, 3);
   }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();
