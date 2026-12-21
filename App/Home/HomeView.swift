@@ -573,6 +573,7 @@ struct HomeSplit: View {
                                                        pr: Layout.splitPicturePerBand, pr1: Layout.splitGalleryPicturePerBand, minWords: 112),
                                 titleSize: 15.75, isOpen: open == card.id, rowWidth: listWidth)
                             .onTapGesture {
+                                guard open != card.id else { return }
                                 model.openHomeCard = card.id
                                 if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }   // S-17
                             }
@@ -594,7 +595,7 @@ struct HomeSplit: View {
                     if let id = open, let card = cards.first(where: { $0.id == id }) {
                         VStack(alignment: .leading, spacing: 16) {
                             ContinueStrip()
-                            OpenCardPanel(card: card, titleSize: 30).id(card.id).transition(.opacity)
+                            OpenCardPanel(card: card, titleSize: 30)
                         }
                     } else {
                         VStack(alignment: .leading, spacing: 16) {
@@ -606,6 +607,10 @@ struct HomeSplit: View {
                 .padding(.top, 22)
                 .padding(.bottom, 24)
             }
+            // Each selection needs a fresh viewport, not just a new panel inside a
+            // scrolled viewport. Keep the list and the current card stable on Back.
+            .id(open)
+            .transition(.opacity)
         }
         .padding(.leading, 16)
         .padding(.trailing, 28)
