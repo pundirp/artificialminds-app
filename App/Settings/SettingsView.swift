@@ -181,8 +181,12 @@ struct KeepRow: View {
     var set: KeepSet
     var title: String
     var changed: () -> Void = {}
-    @State private var kept = false
-    private var incomplete: Bool { model.incompleteSets.contains(set) }
+    @State private var kept: Bool?
+    @State private var galleryComplete: Bool?
+    @State private var changing = false
+    private var complete: Bool? {
+        self.set == .galleryPictures ? galleryComplete : !model.incompleteSets.contains(set)
+    }
     /// The essays and experiments row in 1.0: the app carries them all, so there is nothing to keep or remove.
     private var carried: Bool { self.set == .essaysAndExperiments && model.carriedBytes > 0 }
 
@@ -191,7 +195,10 @@ struct KeepRow: View {
     var body: some View {
         // At the accessibility sizes the pill goes under the words, which then have the row's width and wrap by whole
         // words (tester A retest R2-a-10: "The gallery' / s pictures" beside the pill at AX5 on the SE).
-        let layout = typeSize.isAccessibilitySize
+        let retry = kept == true && complete == false && !model.keepingSets.contains(set)
+        let canKeep = model.online && !(retry && model.lowData)
+        let stacked = typeSize.isAccessibilitySize || retry
+        let layout = stacked
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
         layout {
             VStack(alignment: .leading, spacing: 4) {
@@ -201,42 +208,56 @@ struct KeepRow: View {
                     Text(Words.kept(Words.megabytes(model.carriedBytes)))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                         .accessibilityIdentifier("keep-carried")
-                } else if kept, model.keepingSets.contains(set), let p = model.keepProgress {
+                } else if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
                     Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
                         .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                         .accessibilityIdentifier("keep-progress")
                 } else if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
                     // "Kept" only when the files arrived; a set with files missing reads as not kept and offers Keep again
                     // (review S-05).
-                    Text(kept && !incomplete ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
+                    Text(kept == true && complete == true ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
-            if !typeSize.isAccessibilitySize { Spacer() }
+            if !stacked { Spacer() }
             // The pill is drawn inside the button's label, so the whole 44-point pill is what a finger hits (blind B-20,
             // C-17: the hit area was the word alone, 36 by 18).
-            if carried {
-                EmptyView()
-            } else if kept && incomplete && !model.keepingSets.contains(set) {
-                Button { change(true) } label: { pill(Words.keep) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Theme.ink)
-                    .disabled(!model.online)
-                    .opacity(model.online ? 1 : 0.4)
-            } else if kept {
-                Button(role: .destructive) { change(false) } label: { pill(Words.remove) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Theme.red)
-            } else {
-                Button { change(true) } label: { pill(Words.keep) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Theme.ink)
-                    .disabled(!model.online)
-                    .opacity(model.online ? 1 : 0.4)
+            if !carried, let kept {
+                // A failed Keep can be retried, or removed even without a connection.
+                let actions = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+                actions {
+                    if !kept || retry {
+                        Button { change(true) } label: { pill(Words.keep) }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Theme.ink)
+                            .disabled(!canKeep)
+                            .opacity(canKeep ? 1 : 0.4)
+                    }
+                    if kept {
+                        Button(role: .destructive) { change(false) } label: { pill(Words.remove) }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Theme.red)
+                    }
+                }
+                .disabled(changing)
             }
         }
-        .task { kept = await model.fetcher?.currentLedger().keep.contains(set) ?? false }
+        .task(id: model.keepRevision) {
+            let revision = model.keepRevision
+            guard let fetcher = model.fetcher else { return }
+            let ledger = await fetcher.currentLedger()
+            guard !Task.isCancelled, revision == model.keepRevision, !changing else { return }
+            kept = ledger.keep.contains(set)
+            guard kept == true, set == .galleryPictures, let index = model.index, let store = model.store else { return }
+            let available = await Task.detached(priority: .utility) {
+                KeepPass.galleryComplete(index: index, ledger: ledger, stored: store.has,
+                                         carries: { fetcher.carries($0, hash: nil) })
+            }.value
+            guard !Task.isCancelled, revision == model.keepRevision, !changing else { return }
+            galleryComplete = available
+        }
     }
 
     private func pill(_ word: String) -> some View {
@@ -249,10 +270,14 @@ struct KeepRow: View {
     }
 
     private func change(_ on: Bool) {
+        guard !changing else { return }
+        changing = true
         let set = self.set
         Task {
             await model.fetcher?.updateLedger { l in if on { l.keep.insert(set) } else { l.keep.remove(set) } }
             kept = on
+            galleryComplete = nil
+            changing = false
             changed()
             model.planKeeping()
         }

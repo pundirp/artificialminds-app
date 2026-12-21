@@ -3,6 +3,17 @@ import Foundation
 /// The parts of the app's keep pass (App/Shell/AppModel.swift `planKeeping`) that decide rather than fetch, here so
 /// they are tested on every build.
 public enum KeepPass {
+    /// A gallery Keep promises every visible original. The download queue can be empty offline or in
+    /// Low Data Mode, and a picture also kept for a widget or thumbnail may have reason .always.
+    public static func galleryComplete(index: ContentIndex, ledger: Ledger, stored: (String) -> Bool,
+                                       carries: (URL) -> Bool) -> Bool {
+        for picture in index.pictures where TodaysPicture.isShown(picture, in: index) {
+            if let hash = ledger.files[SiteURL.key(picture.file)], stored(hash) { continue }
+            if !carries(picture.file) { return false }
+        }
+        return true
+    }
+
     /// The end of a keep pass: deletes what `planned` dropped and forgets what it forgot, but only what a plan made
     /// now, from the ledger and the store as they are at this moment, drops and forgets too. It runs inside the
     /// Fetcher's actor (as one ledger change), so no page can be stored or marked opened between the check and the
