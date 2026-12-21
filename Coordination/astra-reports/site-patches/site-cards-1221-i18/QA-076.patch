@@ -1,0 +1,19 @@
+--- a/AI-future-canon/ai-future-canon.html
++++ b/AI-future-canon/ai-future-canon.html
+@@ -253,7 +253,15 @@
+ .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+ .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem 1.1rem;margin-top:var(--s2)}
+ .mini-card{padding:.9rem .85rem 1rem;display:flex;flex-direction:column}
+-.mini-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
++/* Respect the screen column caps, but allow fewer cards as the text grows.
++   The catalogue is at most 62rem wide. Six 10rem cards and five gaps cannot fit. */
++.controls + .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(10rem,var(--card-floor,0%))),1fr))}
++@media (max-width:1100px){.grid{--card-floor:30%}}
++@media (max-width:680px){.grid{--card-floor:45%}}
++@media (max-width:460px){.grid{--card-floor:100%}}
++.mini-top{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .5rem;margin-bottom:.6rem}
++.mini-top > span{flex:none}
++.mini-top .kind-chip{max-width:100%;overflow-wrap:anywhere}
+ .mini-card .book-title{font-size:.95rem}
+ .mini-card .book-author{font-size:.8rem}
+ .mini-card .synopsis{font-size:.76rem}
