@@ -1,4 +1,4 @@
-name: Interactive local page proposal comparison
+name: Focused combined repair checks
 on:
   push:
     branches: [astra/ios-lead-1221]
@@ -15,7 +15,9 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"se","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"checkse","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests"}
+          - {"tag":"checkcover","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests"}
+          - {"tag":"checkpad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests"}
     defaults:
       run:
         shell: bash
@@ -118,40 +120,28 @@ jobs:
           print("GATE iOS runtimes:", ", ".join(r["name"] + " (" + r.get("buildversion", "") + ")" for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")))
           PY
 
+      - name: Core tests and bundle checks
+        if: matrix.tag == 'checkpad'
+        timeout-minutes: 15
+        run: |
+          cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
+          mkdir -p .gate/core-temp
+          export TMPDIR="$PWD/.gate/core-temp"
+          (python3 tools/check-privacy.py && python3 tools/sync-index-words.py --check-bundle && cd AMCore && swift test --parallel --xunit-output ../gate-out/core.xml) > gate-out/core.log 2>&1 || { tail -20 gate-out/core.log | python3 .gate/scrub.py; exit 1; }
+          python3 -I - <<'PY' 2>/dev/null
+          import xml.etree.ElementTree as E
+          tests=E.parse('gate-out/core.xml').findall('.//testcase')
+          print('GATE core',len(tests),'failures',sum(t.find('failure') is not None for t in tests),'errors',sum(t.find('error') is not None for t in tests),'skips',sum(t.find('skipped') is not None for t in tests))
+          assert tests and all(t.find('failure') is None and t.find('error') is None for t in tests)
+          PY
+          echo passed > gate-out/core-rc.txt
+          tail -5 gate-out/core.log | python3 .gate/scrub.py
       - name: Local simulator transport
         if: matrix.kind == 'ci'
         timeout-minutes: 5
         run: |
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           (git init -q .gate/site && cd .gate/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git b48584598d79593a4a684ac5905bf4ccfe0bc133 && git checkout -q --detach FETCH_HEAD) > .gate/site.log 2>&1
-          # A separate disposable preview of approved-for-testing site proposals.
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git 43b212064a1f4968b678c612b6bec309fb7f1207 >.gate/preview.log 2>&1
-          python3 - <<'PY'
-          from pathlib import Path
-          import hashlib,json,subprocess
-          spec=[["Coordination/astra-reports/site-patches/site-stitched-1221-i2/visibility.patch","can-artificial-minds-feel/c09-stitched-movie.html","76e024b34eda91d35cf2.html","dcd0525ce06736623f504b0b7324920e64dec101e77600ddb44ed2ba752b6207","4b68bdae4a12f00d5c74cb3716ea30af2ddffa233ee79fdd26c424218515f6ae"],["Coordination/astra-reports/site-patches/site-pangram-1221-i3/passages.patch","did-ai-write-this/a-likely-story.html","3788663d3b3ddc686677.html","f42082aa41b34cb2e7e149e988d67a4699b3ec78d669b22d9f7c420bc0c4ba4e","ff8bbf720028fadaee20b54d335f1c9d63a7e818f7ec3c491c378928e2f9a271"],["Coordination/astra-reports/site-patches/site-pangram-1221-i3/idle.patch","did-ai-write-this/a-likely-story.html","3788663d3b3ddc686677.html","c86a59a1af676f3e4f997ce2937ae39c8f44de22b2effd247f8e8456bf00ab00","ff8bbf720028fadaee20b54d335f1c9d63a7e818f7ec3c491c378928e2f9a271"],["Coordination/astra-reports/site-patches/site-clip-1221-i4/newspaper.patch","artificial-mind-of-your-own/a-talking-machine-of-your-own.html","6f64d223d040132a6311.html","842583b0080d9b26c9b7094204bddc525ba79227661c909bf2f11e9620544415","7325a3e52961574cf446e4b5aebaaf4e73e5da1bc30003b3e92cb0a4a92f4ca1"],["Coordination/astra-reports/site-patches/site-attention-1221-i5/layer.patch","A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html","f1444717d15a93c69827.html","259267776bbd3e0ca7d9c1ccccf7164951550db15d48da3a4a972caecbcd9692","8f69cba54e4f11b238bbb2d6dc4d38f52687176e3810201c9eff346216378f9c"],["Coordination/astra-reports/site-patches/site-attention-1221-i5/matrices.patch","A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html","f1444717d15a93c69827.html","a3ce699e3acd53abfbffa8965590e11c0e1efc36ba902697d77e78b753637634","8f69cba54e4f11b238bbb2d6dc4d38f52687176e3810201c9eff346216378f9c"],["Coordination/astra-reports/site-patches/site-grammar-1221-i11/QA-062.patch","can-artificial-minds-feel/c05-grammar-trap.html","3832d3da3ee3225507ff.html","23f5bed95834851d455158eece29c1e0088fffe9bba131658829b03677e6c818","4008e3d4891181b91a7218f6a39df430790db567fb6f26a4e678eab142e50d12"]]
-          manifest=Path("Pages/manifest.json")
-          m=json.loads(manifest.read_text())
-          seen=set()
-          for file,rel,name,pdigest,original in spec:
-              patch=subprocess.check_output(["git","show","43b212064a1f4968b678c612b6bec309fb7f1207:"+file])
-              assert hashlib.sha256(patch).hexdigest()==pdigest
-              entry=m["pages"]["https://artificial-minds.org/"+rel]
-              target=Path("Pages")/name
-              assert entry['name']==name and not target.is_symlink()
-              if name not in seen:
-                  assert original==entry['hash']==hashlib.sha256(target.read_bytes()).hexdigest()
-              h='--- a/'+rel+'\n+++ b/'+rel+'\n'
-              assert patch.startswith(h.encode())
-              patch=('--- a/Pages/'+name+'\n+++ b/Pages/'+name+'\n').encode()+patch[len(h):]
-              subprocess.run(["git","apply","--whitespace=nowarn","-"],input=patch,check=True)
-              entry["hash"]=hashlib.sha256(target.read_bytes()).hexdigest()
-              assert entry["hash"]!=original
-              seen.add(name)
-          assert len(seen)==5
-          manifest.write_text(json.dumps(m,ensure_ascii=False))
-          print("GATE local preview only, 7 proposals staged on 5 disposable HTML copies")
-          PY
           # Only this disposable Debug build defaults to the local mirror.
           sed -i '' 's/: URLSessionHTTPClient()/: LocalSiteClient(port: 49173)/' App/Shell/AppModel.swift
           grep -q 'LocalSiteClient(port: 49173)' App/Shell/AppModel.swift
@@ -165,64 +155,6 @@ jobs:
           b='var blockRules: String { String(VisitCounter.contentRules(AppVisitCounter.mode).dropLast()) + #",{"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}}]"# }'
           assert s.count(a)==1
           p.write_text(s.replace(a,b).replace('UIApplication.shared.open(url)', '_ = url'))
-          PY
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git dad472597aad7df07117da5d47a47cf81d066c3f >.gate/remote.log 2>&1
-          git checkout -q FETCH_HEAD -- .github/sim-remote UITests/SimRemote >.gate/tools.log 2>&1
-          python3 - <<'PY' 2>/dev/null
-          from pathlib import Path
-          p=Path('UITests/SimRemote/SimRemoteTests.swift')
-          s=p.read_text().replace('case "dump":','''case "dump":
-                      if (c["target"] as? String ?? "app") == "app" && app.state == .runningForeground {
-                          let window = app.windows.firstMatch
-                          let frame = window.frame
-                          let useWindow = frame.width > frame.height && app.frame.height > app.frame.width
-                          let shot = XCTAttachment(screenshot: useWindow ? window.screenshot() : app.screenshot())
-                          shot.name = "amproof-walk-" + String(Int(Date().timeIntervalSince1970 * 1000))
-                          shot.lifetime = .keepAlways
-                          add(shot)
-                      }''')
-          if "${{ matrix.tag }}" == "inner":
-              s=s.replace('        app.launch()', '''        app.launch()
-                  let originalWidth = app.frame.width
-                  if let pose = NSClassFromString("AMOpenTestDuo") as? NSObject.Type {
-                      _ = pose.perform(NSSelectorFromString("openForWalk"))
-                  }
-                  sleep(3)
-                  guard app.frame.width > originalWidth else { XCTFail("Duo did not open"); return }''',1)
-          if "${{ matrix.amdevice }}" == "duo":
-              page=Path('.github/sim-remote/page.html')
-              html=page.read_text()
-              for before, after in [
-                  ('"btn-refresh": function () { refresh(); }','"btn-refresh": function () { cmd({verb: "state"}); }'),
-                  ('function refresh() {','function refresh() { return;'),
-                  ('        refresh();\n        setTimeout(refresh, 700);','        if (a.picture) { shot.src = "data:image/jpeg;base64," + a.picture; everLoaded = true; }'),
-                  ('  refresh(); poll();','  cmd({verb: "state"}); poll();')
-              ]:
-                  assert before in html
-                  html=html.replace(before,after)
-              page.write_text(html)
-              s=s.replace('if verb == "state" {','if app.state == .runningForeground {').replace('XCUIScreen.main.screenshot().image','app.screenshot().image')
-          a='''            let args = c["args"] as? [String] ?? []
-                      app.terminate()'''
-          b='''            var args = c["args"] as? [String] ?? []
-                      app.terminate()
-                      let version = args.contains("-qaFixtureA") ? "a" : args.contains("-qaFixtureB") ? "b" : ""
-                      if !version.isEmpty {
-                          guard let sitePort = UInt16(ProcessInfo.processInfo.environment["AM_SITE_PORT"] ?? ""), sitePort > 0 else { throw Bad("test fixture absent") }
-                          let previous = port
-                          port = sitePort
-                          let reply = http("GET", "/__am/use?v=" + version, timeout: 5)
-                          port = previous
-                          guard reply?.0 == 200 else { throw Bad("test fixture unavailable") }
-                          args.removeAll { $0 == "-qaFixtureA" || $0 == "-qaFixtureB" }
-                          args += ["-uiTestingSiteAt", String(sitePort)]
-                      }'''
-          assert s.count(a)==1
-          s=s.replace(a,b).replace('    private var port: UInt16 = 0','    private let walkID = UUID().uuidString\n    private var port: UInt16 = 0')
-          s=s.replace('            app.launchArguments = args','            if !version.isEmpty { app.launchEnvironment["AM_SITE_TEST_ID"] = walkID }\n            app.launchArguments = args')
-          page=Path('.github/sim-remote/page.html')
-          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote preview 43b2120 on b1f2232 ${{ matrix.tag }}</title>'))
-          p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
       - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
@@ -274,7 +206,7 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath "$DERIVED" \
             CODE_SIGNING_ALLOWED=NO > .gate/build-raw.log 2>&1 || rc=$?
-          { grep -E "error:|^ld:|duplicate symbol|^Undefined symbols|referenced from:|\*\* (TEST )?BUILD" .gate/build-raw.log || true; } | head -40 | python3 -u .gate/scrub.py || true
+          { grep -E "error:|\*\* (TEST )?BUILD" .gate/build-raw.log || true; } | head -40 | python3 -u .gate/scrub.py || true
           echo "$rc" > gate-out/build-rc.txt
           echo "GATE build rc=$rc, $(( $(date +%s) - T0 )) s"
           exit "$rc"
@@ -301,13 +233,6 @@ jobs:
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           xcrun simctl ui "$SIM" appearance light >.gate/light.log 2>&1
           xcrun simctl status_bar "$SIM" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 >.gate/status.log 2>&1
-          mkdir .sim
-          python3 -I .github/sim-remote/server.py --udid "$SIM" --dir .sim --page .github/sim-remote/page.html --device "${{ matrix.amdevice }}" --args="-uiTesting -uiTestingOffline -introDismissed YES" --minutes 32 --ports 18763 >.gate/hand.log 2>&1 &
-          remote=$!
-          trap 'kill "$remote" "$mirror" "$fixture" 2>/dev/null || true' EXIT
-          sleep 1
-          kill -0 "$remote" || exit 1
-          export TEST_RUNNER_SIMREMOTE_PORT=18763 TEST_RUNNER_SIMREMOTE_MINUTES=32
           SEL="${{ matrix.sel }}"
           echo "GATE selection: $SEL"
           # The step ends itself by an alarm before the job's hour, leaving time for the summary and the simulator's deletion.
