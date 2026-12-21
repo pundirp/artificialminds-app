@@ -1038,8 +1038,6 @@
       "start": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
       "state": "review",
       "scope": [
-        "app/Contract/reader.js",
-        "app/tools/test-reader-clipping.js",
         "app/Coordination/astra-reports/tasks/ios-clip-1221-i6.md"
       ],
       "repository": "pundirp/artificialminds-app",
@@ -1047,8 +1045,8 @@
         "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
       },
       "why": "QA-046 explicit Contents selection while the clipping is open. Contract/reader.js handoff from R8. 104 commits over main, 0 behind.",
-      "updated": "2026-12-21T17:17:42.518Z",
-      "note": "QA-046 over R8. JavaScriptCore 15 clipping checks for both viewer versions and 118 place checks passed. Independent iPad history and sidebar retest pending.",
+      "updated": "2026-12-21T17:22:06.296Z",
+      "note": "QA-046 immutable I6 b661135. Source and test ownership transferred to ios-clip-1221-i7 for navigation timing follow-up.",
       "published": "b66113576c2379cd5bbf15449b605b712207cd15",
       "reports_commit": "a6c18c403535ef6fb03692d4ec4051512711f9ce"
     },
@@ -1102,6 +1100,26 @@
       "why": "QA-049, QA-050, QA-051. Match typography in both maps, include quoted titles and normalize equivalent Unicode queries.",
       "note": "Lead assigned C7 f6d67e2, 107 ahead zero behind main. N1 explicitly approved ReadingMenu transfer. K6 ancestry verified. Preserve frozen website parity path. No simulator, runner or site activity.",
       "updated": "2026-12-21T17:19:23.016Z"
+    },
+    {
+      "id": "ios-clip-1221-i7",
+      "branch": "astra/ios-clip-1221-i7",
+      "owner": "Astra / Interactions i7",
+      "base": "astra/ios-clip-1221-i6",
+      "start": "b66113576c2379cd5bbf15449b605b712207cd15",
+      "state": "active",
+      "scope": [
+        "app/Contract/reader.js",
+        "app/tools/test-reader-clipping.js",
+        "app/Coordination/astra-reports/tasks/ios-clip-1221-i7.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "why": "QA-046 address independently reproduced late restoration and gesture races, handoff from I6. 105 commits over main, 0 behind.",
+      "updated": "2026-12-21T17:22:06.296Z",
+      "note": "QA-046 I6 handoff for delayed clipping history and gesture tests. No app bundle, workflow or site edits."
     }
   ]
 }
