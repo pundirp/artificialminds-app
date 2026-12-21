@@ -1956,7 +1956,6 @@
       "start": "2b89722e85efbfe382ef6e890e3aa50a64e91b27",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c17.md"
       ],
       "dependencies": {
@@ -1968,8 +1967,8 @@
         "astra/ios-settings-1221-d15": "263fc3ec23f9a973abe6bc7225880d0d57660c0f"
       },
       "why": "Continue isolated testing on C16, 152 ahead of main and zero behind. Preserve R11 and include D15 only.",
-      "updated": "2026-12-21T19:31:50.600Z",
-      "note": "C17 delivered to lead QA. Both D15 files verified unchanged, Swift syntax passed, device tests pending.",
+      "updated": "2026-12-21T19:42:02.593Z",
+      "note": "C17 delivered to lead QA. Both D15 files verified unchanged, Swift syntax passed, device tests pending. Transferred shared/release to C18 for test assembly only.",
       "head": "600a3af9385780435a49b5b15258a1c819558d60",
       "published": "600a3af9385780435a49b5b15258a1c819558d60",
       "reports_commit": "6b0eba368c7ed843b2005feff2464e306441e538"
@@ -2001,6 +2000,29 @@
       "head": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f",
       "published": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f",
       "reports_commit": "bce02946d90786d43750eca648100983267d999c"
+    },
+    {
+      "id": "ios-combined-1221-c18",
+      "owner": "Astra / Test assembly C18",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-combined-1221-c18",
+      "base": "astra/ios-combined-1221-c17",
+      "start": "600a3af9385780435a49b5b15258a1c819558d60",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c18.md"
+      ],
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c17": "600a3af9385780435a49b5b15258a1c819558d60",
+        "astra/ios-settings-1221-d16": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f"
+      },
+      "why": "Continue isolated testing on C17, 154 ahead of main and zero behind. Preserve D15 and include D16 only.",
+      "updated": "2026-12-21T19:42:02.593Z",
+      "note": "Lead approved isolated QA-067 test assembly on C17. No workflow, simulator, release or protected branch edits."
     }
   ]
 }
