@@ -191,6 +191,8 @@ Initial leads below. The later mini results above supersede these predictions. S
 
 ## Focused checks · C5
 
+- [Pro 13 job 156943682083](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153/job/156943682083) · 470 core passed with zero skips. Privacy and bundle step passed. UI 14 passed, 3 failed, 2 skipped, no retries. The two Settings returns failed at line 38. Fifth experiment failed at line 42 in the older test that does not account for the sidebar Close button. Both Escape cases skipped. C15 contains the later test and navigation changes. Across all three C5 jobs 47 UI passes, 7 failures and 4 skipped executions.
+
 - [Duo job 156943683209](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153/job/156943683209) · 17 passed, two failed, no skips or retries. Both Settings return tests failed at line 38 exactly as on SE. This run predates D7.
 
 - [SE job 156943682719](https://github.com/pundirp/artificialminds-app/actions/runs/50849855153/job/156943682719) · 20 cases, 16 passes, two failures, two skips, 901 seconds. No retries. Both QA-038 checks failed on line 38. The original button did not become hittable within five seconds after Back from About at Large / 135% and Privacy at maximum. Escape after arrows and Escape after filing skipped. No new screenshot was attached before the assertion failed. D3 remains open.
@@ -467,6 +469,10 @@ Partial baseline only. Tests shared across both Pro devices include Mirror typin
 | Duo inner | See unfolded Duo | Partial |
 | iPad mini | See mini observations | Partial |
 | iPad Pro 13 | Offline, search map, no results, delete and recover, title, Contents, chapter jump and rotation | Remaining journeys and findings |
+
+## Regression scope
+
+C15 inventory review identified an estimated 490 core and 179 UI tests before runtime skips. Standard CI omits Pro Max and unfolded Duo coverage, excludes 18 selectors on Pro and has only three mini smoke checks. Account separately for diagnostics, hardware-key delivery and four JavaScript suites. Temporary test substitutions and local page proposals are separate from unmodified product tests.
 
 ## Verification rules
 
