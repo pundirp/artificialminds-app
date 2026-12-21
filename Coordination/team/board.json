@@ -410,13 +410,13 @@
       "state": "active",
       "scope": [
         "app/App/Search/SearchView.swift",
-        "app/App/Shell/AppModel.swift",
         "app/UITests/SearchRoutingTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k3.md"
       ],
       "why": "QA-028. Route artwork excerpts to their native picture. QA-030. Investigate invalid utility and transient search hits.",
-      "note": "Lead requested follow-up on C1 14145a9, 67 ahead and zero behind main. K2 transferred explicitly after verifying ancestry and unchanged files. QA-029 deferred. No simulator access.",
-      "updated": "2026-12-21T15:53:38.726Z"
+      "note": "K3 frozen at 710bfdf358f6a20b5374405345b596c7b6d6856d, QA-028 and QA-030. App/Shell/AppModel.swift released for offline lead after publication and verified readback. Use K3 dependency. No further edits except report and coordination. C2 test assembly approved. Independent review pending.",
+      "updated": "2026-12-21T16:00:02.348Z",
+      "head": "710bfdf358f6a20b5374405345b596c7b6d6856d"
     },
     {
       "id": "ios-menu-1221-n4",
