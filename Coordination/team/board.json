@@ -1232,7 +1232,6 @@
       "start": "2bb494096e55c5263021e1781ec01aa82aae6e34",
       "state": "review",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/App/Experiments/ExperimentsView.swift",
         "app/App/Reader/SiteWebView.swift",
         "app/tools/test-experiment-landing.js",
@@ -1244,8 +1243,8 @@
         "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
       "why": "QA-053 route experiment result fragments without a script bridge. I8 handoff AppModel, D1 ExperimentsView and R8 SiteWebView with express consent. Base 118 commits ahead of main, 0 behind.",
-      "updated": "2026-12-21T17:54:39.194Z",
-      "note": "QA-053 I9 on I8. Ten fixture checks and 71 movie fragment source checks passed. Approved for isolated assembly. Independent device tests pending.",
+      "updated": "2026-12-21T17:58:57.608Z",
+      "note": "QA-053 I9 on I8. Ten fixture checks and 71 movie fragment source checks passed. Approved for isolated assembly. Independent device tests pending. app/App/Shell/AppModel.swift handed off to ios-panel-1221-i10 with owner consent.",
       "head": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "published": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "reports_commit": "1cf4744f2b2a9daffe155a4b0b3e734c87dd521e"
@@ -1278,6 +1277,28 @@
       "head": "34570812cbfbb9dbf6519ec293e32f270f7a812a",
       "published": "34570812cbfbb9dbf6519ec293e32f270f7a812a",
       "reports_commit": "7e67e68b51974f2ca7939a5b34d1190e08228329"
+    },
+    {
+      "id": "ios-panel-1221-i10",
+      "branch": "astra/ios-panel-1221-i10",
+      "owner": "Astra / Interactions i10",
+      "base": "astra/ios-expland-1221-i9",
+      "start": "d5122023607bc259b49a78612517c6afaa30b7d3",
+      "state": "active",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/AMCore/Sources/AMCore/Search/ExperimentPanelSearch.swift",
+        "app/AMCore/Tests/AMCoreTests/ExperimentPanelSearchTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-panel-1221-i10.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
+      },
+      "why": "QA-054 omit unreachable Mirror steps and QA-053 constrain labels to their column. I9 AppModel handoff. Base 119 commits ahead of main, 0 behind.",
+      "updated": "2026-12-21T17:58:57.608Z",
+      "note": "QA-054 and QA-053 claim panel search and column result scope on I9."
     }
   ]
 }
