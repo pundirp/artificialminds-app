@@ -439,6 +439,28 @@
       "why": "QA-007. Resolve ambiguous global gallery selector at SE test line 61. The exact C1 assembly contains the failed test, previous N1 repairs, and peer updates. Never move candidate.",
       "updated": "2026-12-21T15:56:15.788Z",
       "note": "Claim N1 test handoff. Verify QA-007 filter and full map inside menu only with explicit postconditions and captures. No UI, runner, or product changes."
+    },
+    {
+      "id": "ios-combined-1221-c2",
+      "branch": "astra/ios-combined-1221-c2",
+      "owner": "Astra / Test assembly C2",
+      "base": "astra/ios-combined-1221-c1",
+      "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c2.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C1 14145a9, 67 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-combined-1221-c1": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "updated": "2026-12-21T15:59:08.423Z",
+      "note": "C1 transfer for isolated D1 R2 N4 K3 test assembly. No runner or product branch changes."
     }
   ]
 }
