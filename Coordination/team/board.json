@@ -620,6 +620,26 @@
       "why": "QA-009. A new split Home selection inherits the old detail scroll offset. C2 includes D1 notice placement and prior fixes.",
       "updated": "2026-12-21T16:14:27.967Z",
       "note": "Transfer only HomeView.swift from D1 to N5 for QA-009 on C2. Preserve list position and same-card returns. No simulator, runner or unrelated changes."
+    },
+    {
+      "id": "site-clip-1221-i4",
+      "branch": "astra/site-clip-1221-i4",
+      "owner": "Astra / Interactions i4",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-clip-1221-i4",
+        "site/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
+        "app/Coordination/astra-reports/tasks/site-clip-1221-i4.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+      },
+      "why": "QA-036 newspaper viewer caption crowds the scan. Claude review only, app repo patch. No deployment.",
+      "updated": "2026-12-21T16:17:13.710Z",
+      "note": "Reserve QA-036 site input and isolated review patch. Preserve text and toolbar insets. No app or website edits."
     }
   ]
 }
