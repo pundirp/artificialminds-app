@@ -1707,7 +1707,7 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-cache-1221-d11": "9eb2873f90832374a0f456121c70064ecd88b0d7"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-055. Reject truncated JPEGs, including legacy D11 verified aliases.",
       "scope": [
         "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
@@ -1715,8 +1715,11 @@
         "app/AMCore/Sources/AMCore/Store/Ledger.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d13.md"
       ],
-      "note": "D11 independent review caught false positives. Preserve valid images, avoid full pixel decode. D11 128 ahead 0 behind. No UI, runner or workflow.",
-      "updated": "2026-12-21T18:27:20.210Z"
+      "note": "QA-055 frozen for C13, 9/9 isolated tests and zero of 18 partial JPEGs accepted on ded6efd25aa6a30d0cf20dd4483191ae711df446. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report dba40990b9b4c022b6ef381b493dc4a71f2d9f47.",
+      "updated": "2026-12-21T18:46:01.001Z",
+      "published": "ded6efd25aa6a30d0cf20dd4483191ae711df446",
+      "head": "ded6efd25aa6a30d0cf20dd4483191ae711df446",
+      "reports_commit": "dba40990b9b4c022b6ef381b493dc4a71f2d9f47"
     },
     {
       "id": "ios-combined-1221-c13",
