@@ -1124,7 +1124,6 @@
       "start": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c8.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Continue C7 f6d67e2, 107 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -1138,8 +1137,8 @@
         "astra/ios-search-1221-k8": "6809bc5717e8cda63025cfc711ebf1fe67a0faec",
         "astra/ios-clip-1221-i7": "0df740f0781597d5bc850b7b1df1bb0d3ffb7f9a"
       },
-      "updated": "2026-12-21T17:30:34.026Z",
-      "note": "C8 50028b75bb996f5bda7eb3819de22ecd4cb392d9 delivered to lead QA for isolated testing. All three source ancestors, eight files, Swift syntax, UI test source typecheck and 118 reader and 33 clipping checks verified. K8 owner confirmed immutable tip directly. Decomposed source text follow-up separate. Independent build and device checks pending.",
+      "updated": "2026-12-21T17:55:28.788Z",
+      "note": "C8 50028b75bb996f5bda7eb3819de22ecd4cb392d9 delivered to lead QA for isolated testing. All three source ancestors, eight files, Swift syntax, UI test source typecheck and 118 reader and 33 clipping checks verified. K8 owner confirmed immutable tip directly. Decomposed source text follow-up separate. Independent build and device checks pending. Handed shared/release to C9 for isolated testing only.",
       "head": "50028b75bb996f5bda7eb3819de22ecd4cb392d9",
       "published": "50028b75bb996f5bda7eb3819de22ecd4cb392d9",
       "reports_commit": "a1c9f584efc7127ce4e9913e75332d1539f54638"
@@ -1250,6 +1249,28 @@
       "head": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "published": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "reports_commit": "1cf4744f2b2a9daffe155a4b0b3e734c87dd521e"
+    },
+    {
+      "id": "ios-combined-1221-c9",
+      "branch": "astra/ios-combined-1221-c9",
+      "owner": "Astra / Test assembly C9",
+      "base": "astra/ios-combined-1221-c8",
+      "start": "50028b75bb996f5bda7eb3819de22ecd4cb392d9",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c9.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C8 50028b7, 116 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-combined-1221-c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "updated": "2026-12-21T17:55:28.788Z",
+      "note": "Transfer C8 assembly claim to C9 for isolated QA of D7 and I9 including N6 and I8. No runner or shared product changes."
     }
   ]
 }
