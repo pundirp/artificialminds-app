@@ -1,5 +1,21 @@
 import Foundation
 
+/// The open Canon detail is subordinate to its shelf position. No extra store or history.
+public struct CanonBookPlace: Codable, Sendable, Equatable {
+    public let id: String
+    public let title: String
+    public let block: String
+    public let fraction: Double
+    public let progress: Double
+
+    public init?(id: String, title: String, block: String, fraction: Double, progress: Double) {
+        guard !id.isEmpty, id.utf8.count <= 64, !title.isEmpty, title.utf8.count <= 512,
+              block.utf8.count <= 8, (0...1).contains(fraction), (0...1).contains(progress) else { return nil }
+        self.id = id; self.title = title; self.block = block
+        self.fraction = fraction; self.progress = progress
+    }
+}
+
 /// Where a reader is in a page: a block found by its text, never pixels (technical design, section 7).
 /// Survives rotation, folding, text size and edits to the page.
 public struct ReadingPlace: Codable, Sendable, Equatable {
@@ -23,6 +39,7 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var inBack: Bool
     /// The Canon's Next 50 subset. Missing in older places and for All 50.
     public var canonFilter: String?
+    public var canonBook: CanonBookPlace?
     public var savedAt: Date
 
     public init(url: String, pageHash: String?, key: String, path: [Int], quote: String, headingID: String?,

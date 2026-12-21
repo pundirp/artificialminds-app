@@ -1015,12 +1015,19 @@ struct SiteWebView: UIViewRepresentable {
                                                  progress: min(1, max(0, progress))))
             case "place":
                 guard let piece = parent.piece, let key = body["key"] as? String else { return }
-                let place = ReadingPlace(url: SiteURL.key(piece.url), pageHash: piece.hash, key: key,
+                var place = ReadingPlace(url: SiteURL.key(piece.url), pageHash: piece.hash, key: key,
                                          path: body["path"] as? [Int] ?? [], quote: body["quote"] as? String ?? "",
                                          headingID: body["headingId"] as? String,
                                          fraction: body["fraction"] as? Double ?? 0, progress: body["progress"] as? Double ?? 0,
                                          inBack: body["inBack"] as? Bool ?? false, savedAt: Date(),
                                          canonFilter: body["canonFilter"] as? String)
+                if let b = body["canonBook"] as? [String: Any],
+                   let id = b["id"] as? String, let title = b["title"] as? String,
+                   let block = b["block"] as? String, let fraction = b["fraction"] as? Double,
+                   let progress = b["progress"] as? Double {
+                    place.canonBook = CanonBookPlace(id: id, title: title, block: block,
+                                                    fraction: fraction, progress: progress)
+                }
                 parent.onEvent(.place(place))
             case "bars":
                 // Bars never hide while VoiceOver, Voice Control or Switch Control runs.
@@ -1131,6 +1138,10 @@ struct SiteWebView: UIViewRepresentable {
             // Only a saved place restores its filter. Layout retries must respect newer choices.
             var initial: [String: Any] = ["type": "goto", "steps": steps, "restore": true]
             if let filter = place.canonFilter { initial["canonFilter"] = filter }
+            if let book = place.canonBook {
+                initial["canonBook"] = ["id": book.id, "title": book.title, "block": book.block,
+                                        "fraction": book.fraction, "progress": book.progress] as [String: Any]
+            }
             send(initial)
             for ms in RestoreStep.reapplyAfterMilliseconds {
                 DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in

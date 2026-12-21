@@ -627,5 +627,133 @@
     p.advance(3000);
     check(signal + ' portrait again', env.scrollY, 16349);
   }
+  // QA-003. Use the real capture and modal observer, including a queued resize
+  // correction from the obscured shelf. All coordinates are CSS pixels.
+  function detail(top, mini, trigger = 'pointerdown') {
+    const p = page(), env = p.env, doc = env.document;
+    const earlier = p.block('earlier', 3020, 500, { book: true });
+    const card = p.block('rank5', 3000 + top - 40, 680, { book: true });
+    const title = p.block('title', 3000 + top, 60);
+    const label = p.block('Fiction', 64, 60, { pinned: true });
+    p.block('next', 12500, 200);
+    const column = { querySelector: () => label };
+    card.querySelector = s => s === '.book-title' ? title : null;
+    card.closest = s => s === '[data-id]' ? card : s === '.shelf-col' && !mini ? column : null;
+    card.focus = () => {};
+    let notify, open = false;
+    const modal = {
+      parentElement: doc.body, setAttribute() {}, removeAttribute() {},
+      classList: { add() {}, contains: () => open },
+      querySelector: () => ({ scrollTop: 0 })
+    };
+    env.MutationObserver = class { constructor(fn) { notify = fn; } observe() {} };
+    doc.querySelector = s => s === '#modal .modal-book' ? { closest: () => modal } : null;
+    p.start();
+    p.send({ type: 'ending', chapters: [], links: [], sections: [] });
+    p.scroll(3000);
+    p.fire(trigger, { target: card });
+    open = true;
+    notify();
+    return Object.assign(p, {
+      title, earlier,
+      close() { open = false; notify(); },
+      move(y, height = 96) { title.y = y; title.height = height; card.y = y - 40; },
+      turn() {
+        env.innerWidth = doc.documentElement.clientWidth = 560;
+        env.innerHeight = 660;
+        p.send({ type: 'insets', top: 76, bottom: 32 });
+        p.fire('resize');
+      }
+    });
+  }
+  {
+    const p = detail(840);
+    p.scroll(2400);
+    p.close();
+    p.advance(2000);
+    check('unchanged shelf keeps exact offset', p.env.scrollY, 3000);
+  }
+  for (const delay of [0, 125, 1800]) {
+    const p = detail(840);
+    p.send({ type: 'text', factor: 1.35 });
+    p.turn();
+    p.move(8300);
+    p.advance(delay);
+    p.close();
+    p.advance(2500);
+    check('rank 5 title after Back at ' + delay, p.title.getBoundingClientRect().bottom, 616);
+  }
+  for (const mini of [false, true]) {
+    const p = detail(10, mini);
+    p.turn();
+    p.move(1960);
+    p.close();
+    p.advance(2100);
+    check('clear header and shelf ' + mini, p.title.getBoundingClientRect().top, mini ? 92 : 152);
+  }
+  {
+    const p = detail(320);
+    p.close();
+    p.advance(100);
+    p.turn();
+    p.advance(280);
+    p.move(8500);
+    p.advance(2000);
+    check('late reflow after Back', p.title.getBoundingClientRect().top, 320);
+  }
+  {
+    const p = detail(320);
+    p.move(8700);
+    p.close();
+    check('text-only reflow', p.title.getBoundingClientRect().top, 320);
+    p.fire('touchstart');
+    p.scroll(8900);
+    p.move(9700);
+    p.advance(2200);
+    check('manual scroll wins after Back', p.env.scrollY, 8900);
+  }
+  {
+    const p = detail(320);
+    p.move(8700);
+    p.close();
+    p.jump('next');
+    p.move(9700);
+    p.advance(2200);
+    check('Contents wins after Back', p.env.scrollY, 12420);
+  }
+  for (const trigger of ['click', 'keydown']) {
+    const p = detail(340, false, trigger);
+    p.move(5900);
+    p.close();
+    p.advance(1700);
+    check(trigger + ' returns to title', p.title.getBoundingClientRect().top, 340);
+  }
+  {
+    const p = detail(410);
+    p.move(8600);
+    p.close();
+    p.advance(140);
+    p.move(3410, 60);
+    p.advance(2000);
+    check('reversed reflow returns to original offset', p.env.scrollY, 3000);
+    const saved = p.posted.filter(m => m.type === 'place').pop();
+    check('reversed reflow updates the kept place', saved ? saved.path[0] : -1, 0);
+  }
+  {
+    const p = detail(820);
+    p.move(7600, 820);
+    p.turn();
+    p.close();
+    p.advance(2000);
+    check('oversized title begins below Fiction', p.title.getBoundingClientRect().top, 152);
+  }
+  {
+    const p = detail(840);
+    p.move(9400);
+    p.title.isConnected = false;
+    p.close();
+    p.advance(2000);
+    check('detached title falls back to original offset', p.env.scrollY, 3000);
+  }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();
