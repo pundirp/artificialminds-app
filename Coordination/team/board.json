@@ -1779,12 +1779,11 @@
       "state": "review",
       "why": "QA-057. Stop detached stale-copy refresh when Low Data Mode is enabled.",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/AMCore/Tests/AMCoreTests/RevalidationTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d14.md"
       ],
-      "note": "QA-057 C13 follow-up 10/10 isolated tests. Delayed 503 and 200 blocked while constrained, resumed when allowed on 0bcde413f35414b6471b91e0406b5dc56c774399. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report a66bac2f61702ec5c94f19ffec71456a4aaf0e95. Approved transfer of app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d18 on verified C21 for QA-073.",
-      "updated": "2026-12-21T20:48:49.937Z",
+      "note": "QA-057 C13 follow-up 10/10 isolated tests. Delayed 503 and 200 blocked while constrained, resumed when allowed on 0bcde413f35414b6471b91e0406b5dc56c774399. Parsed and matched. Independent verification and build pending. Approved for isolated test assembly. Report a66bac2f61702ec5c94f19ffec71456a4aaf0e95. Approved transfer of app/AMCore/Sources/AMCore/Sync/Fetcher.swift to ios-cache-1221-d18 on verified C21 for QA-073. Owner approved transfer of App/Shell/AppModel.swift only to ios-isolate-1221-c25 for simulator isolation.",
+      "updated": "2026-12-21T21:26:44.485Z",
       "published": "0bcde413f35414b6471b91e0406b5dc56c774399",
       "head": "0bcde413f35414b6471b91e0406b5dc56c774399",
       "reports_commit": "a66bac2f61702ec5c94f19ffec71456a4aaf0e95"
@@ -2196,12 +2195,11 @@
       "state": "review",
       "why": "QA-038. Reapply Privacy return after delayed gallery availability changes the sheet height.",
       "scope": [
-        "app/App/Settings/SettingsView.swift",
         "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d17.md"
       ],
-      "note": "QA-038 339268756860cb7579b27a8e5bc8025b880ed650 on C20. Swift SDK fixture, parse, 192/192 isolated event orders. Independent native retest pending. Approved for isolated test assembly. Report 95e8437d71f03ccc80278ccf9faf04e38a7cdd47.",
-      "updated": "2026-12-21T20:37:15.521Z",
+      "note": "QA-038 339268756860cb7579b27a8e5bc8025b880ed650 on C20. Swift SDK fixture, parse, 192/192 isolated event orders. Independent native retest pending. Approved for isolated test assembly. Report 95e8437d71f03ccc80278ccf9faf04e38a7cdd47. Owner approved transfer of App/Settings/SettingsView.swift only to ios-isolate-1221-c25 for simulator isolation.",
+      "updated": "2026-12-21T21:26:44.485Z",
       "head": "339268756860cb7579b27a8e5bc8025b880ed650",
       "published": "339268756860cb7579b27a8e5bc8025b880ed650",
       "reports_commit": "95e8437d71f03ccc80278ccf9faf04e38a7cdd47"
@@ -2239,7 +2237,6 @@
       "start": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
       "state": "review",
       "scope": [
-        "app/App/Reader/ReaderView.swift",
         "app/UITests/ContentsSelectionVisibilityTests.swift",
         "app/Coordination/astra-reports/tasks/ios-contents-1221-r13.md"
       ],
@@ -2252,8 +2249,8 @@
         "astra/ios-contents-1221-r9": "8d7c4f53ad427ae8f3b763c11a40c21f252ace08",
         "astra/ios-note-1221-i14": "b02d0460ce7190b16069007552fca9fca75682cf"
       },
-      "note": "QA-061 frozen for isolated assembly. Swift parse, isolated view and UI test typecheck and 48 event policy checks passed. Independent SE rotation, manual scrolling, sidebar and full regression pending.",
-      "updated": "2026-12-21T20:47:39.411Z",
+      "note": "QA-061 frozen for isolated assembly. Swift parse, isolated view and UI test typecheck and 48 event policy checks passed. Independent SE rotation, manual scrolling, sidebar and full regression pending. Owner approved transfer of App/Reader/ReaderView.swift only to ios-isolate-1221-c25 for simulator isolation.",
+      "updated": "2026-12-21T21:26:44.485Z",
       "published": "00ac28c2b7e9e7ef57b9c59f88f27ab4f0b99414",
       "reports_commit": "1ef9dbdb57c1271a04c298d64c835d5d079469d3"
     },
@@ -2318,7 +2315,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Viewer/PictureViewer.swift",
         "app/App/Support/StoredImage.swift",
         "app/Coordination/astra-reports/tasks/ios-image-1221-n9.md"
       ],
@@ -2329,8 +2325,8 @@
         "astra/ios-combined-1221-c21": "3d9140ba734a401be7ce35a9c4a7330f60285b91",
         "astra/ios-gallery-1221-n2": "6bfde57d805731065f6389b161c89a83c9e1266b"
       },
-      "updated": "2026-12-21T20:54:06.865Z",
-      "note": "QA-074 viewer and Save to Photos use existing Words.didNotLoad on invalid responses. Both Swift files parsed, 512 Swift 6 stubbed replay cases passed. D18 compatible. Independent review and native verification pending. Isolated test assembly approved following independent review.",
+      "updated": "2026-12-21T21:26:44.485Z",
+      "note": "QA-074 viewer and Save to Photos use existing Words.didNotLoad on invalid responses. Both Swift files parsed, 512 Swift 6 stubbed replay cases passed. D18 compatible. Independent review and native verification pending. Isolated test assembly approved following independent review. Owner approved transfer of App/Viewer/PictureViewer.swift only to ios-isolate-1221-c25 for simulator isolation.",
       "head": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
       "published": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
       "reports_commit": "de2550d396386a3153901540281d9772e145a09f"
@@ -2447,7 +2443,6 @@
       "scope": [
         "app/Contract/reader.js",
         "app/Contract/bridge-v1.md",
-        "app/App/Reader/SiteWebView.swift",
         "app/AMCore/Sources/AMCore/Place/ReadingPlace.swift",
         "app/tools/test-canon-detail.js",
         "app/AMCore/Tests/AMCoreTests/CanonBookPlaceTests.swift",
@@ -2463,8 +2458,8 @@
         "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
         "astra/ios-resume-1221-r6": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d"
       },
-      "updated": "2026-12-21T21:20:53.234Z",
-      "note": "QA-077 retain the open Canon book with the shelf. R14 direct parent. JavaScriptCore and V8 159 + 38 each, isolated Swift model and bridge checks passed. Independent review and native relaunch pending. Approved isolated C24 assembly after independent review.",
+      "updated": "2026-12-21T21:26:44.485Z",
+      "note": "QA-077 retain the open Canon book with the shelf. R14 direct parent. JavaScriptCore and V8 159 + 38 each, isolated Swift model and bridge checks passed. Independent review and native relaunch pending. Approved isolated C24 assembly after independent review. Owner approved transfer of App/Reader/SiteWebView.swift only to ios-isolate-1221-c25 for simulator isolation.",
       "head": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
       "published": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
       "reports_commit": "2d453edd346875010c06ac5360fbee3472c6175d"
@@ -2521,6 +2516,53 @@
       ],
       "note": "C15 job 157032354035. C23 retains text image fixtures, 168 ahead 0 behind main. No app edits, UI, runner or workflow. Additional text and arbitrary-byte image bodies in CSS, storage and seed tests. Shared valid fixtures.",
       "updated": "2026-12-21T21:26:06.279Z"
+    },
+    {
+      "id": "ios-isolate-1221-c25",
+      "owner": "Astra / Simulator isolation C25",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-isolate-1221-c25",
+      "base": "astra/ios-combined-1221-c24",
+      "start": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+      "state": "active",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/App/Support/ShareSheet.swift",
+        "app/App/Reader/ReaderView.swift",
+        "app/App/Reader/SiteWebView.swift",
+        "app/App/Reader/SchemeHandler.swift",
+        "app/App/Settings/MessageView.swift",
+        "app/App/Settings/SettingsView.swift",
+        "app/App/Viewer/PictureViewer.swift",
+        "app/UITests/WidgetAndSpotlightTests.swift",
+        "app/Testing/isolated",
+        "app/UITests/JourneyTests.swift",
+        "app/UITests/RetestCTests.swift",
+        "app/UITests/ShellTests.swift",
+        "app/UITests/ShellRetestTests.swift",
+        "app/UITests/ReaderFlowUITests.swift",
+        "app/UITests/F18AddressTests.swift",
+        "app/UITests/Step4ShellFixTests.swift",
+        "app/UITests/VisitCountTests.swift",
+        "app/UITests/HuntDeviceTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-isolate-1221-c25.md"
+      ],
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
+        "astra/ios-book-1221-r14": "5d5d5c3481908ddfc686c81efa3c9c1375a6baf8",
+        "astra/ios-book-1221-n10": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
+        "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+        "astra/ios-settings-1221-d17": "339268756860cb7579b27a8e5bc8025b880ed650",
+        "astra/ios-cache-1221-d14": "0bcde413f35414b6471b91e0406b5dc56c774399",
+        "astra/ios-contents-1221-r13": "00ac28c2b7e9e7ef57b9c59f88f27ab4f0b99414",
+        "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf"
+      },
+      "why": "Lead-approved isolated Debug simulator test configuration. C24 is 171 ahead of main, none behind. Ordinary builds unchanged.",
+      "updated": "2026-12-21T21:26:44.485Z",
+      "note": "Owner-approved individual file handoffs verified against C24 by ancestry and identical blobs. No workflow, device or host edits."
     }
   ]
 }
