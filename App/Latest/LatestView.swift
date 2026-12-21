@@ -1,6 +1,21 @@
 import SwiftUI
 import AMCore
 
+private struct LatestLayout: Equatable {
+    let width: CGFloat
+    let typeSize: DynamicTypeSize
+}
+
+private struct LatestOrigin {
+    let pieceID: String
+    let layout: LatestLayout
+}
+
+/// Separate row IDs from month headings and the tab's back-to-top marker.
+private struct LatestTarget: Hashable {
+    let pieceID: String
+}
+
 /// Latest: every piece by date under month headings, "New" since the last visit, undated last.
 /// On a phone, rows ruled by hairlines. From 700 points wide (an iPad, a wide window), the rows are the website's cards
 /// (sitting 13's card look, as on the Experiments tab), two or three to a line under each month, in a column no wider
@@ -8,6 +23,8 @@ import AMCore
 struct LatestView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var origin: LatestOrigin?
     @AppStorage("latestLastVisit") private var lastVisitText = ""
     @State private var sections: [LatestSection] = []
     @State private var needsConnection = false
@@ -15,6 +32,9 @@ struct LatestView: View {
     var body: some View {
         GeometryReader { g in
             let width = g.size.width.rounded()
+            let layout = LatestLayout(width: width, typeSize: typeSize)
+            let visible = model.tab == .latest && model.readerPath.isEmpty
+                && model.presentedExperiment == nil && model.presentedPicture == nil
             let wide = width >= 700
             let columns = width >= 1100 ? 3 : 2
             ScrollViewReader { proxy in
@@ -27,7 +47,9 @@ struct LatestView: View {
                         Color.clear.frame(height: 0).id(BackToTop.anchor)
                         TabOfflineNotice(listInset: CGFloat(Layout.side))
                         ForEach(sections, id: \.key) { section in
-                            LatestMonth(section: section, wide: wide, columns: columns, needsConnection: $needsConnection)
+                            LatestMonth(section: section, wide: wide, columns: columns, needsConnection: $needsConnection) { id in
+                                origin = LatestOrigin(pieceID: id, layout: layout)
+                            }
                         }
                     }
                     .frame(maxWidth: wide ? CGFloat(1100) : CGFloat.infinity, alignment: .leading)
@@ -36,8 +58,24 @@ struct LatestView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .remembersScroll(LastPlace.latestOffset)
+                // A cover can hide Latest while the layout changes. Only reposition after reflow:
+                // a normal Back keeps the exact offset, and cold launches still use remembersScroll.
+                .task(id: visible ? layout : nil) {
+                    guard visible, width > 0, let saved = origin else { return }
+                    await Task.yield()
+                    guard !Task.isCancelled, origin?.pieceID == saved.pieceID else { return }
+                    origin = nil
+                    guard saved.layout != layout,
+                          sections.contains(where: { $0.rows.contains { $0.piece.id == saved.pieceID } }) else { return }
+                    proxy.scrollTo(LatestTarget(pieceID: saved.pieceID), anchor: .top)
+                }
+                .onChange(of: model.tab) { _, tab in
+                    if tab != .latest { origin = nil }
+                }
                 .onChange(of: model.backToTop) { _, r in
-                    if r.tab == .latest { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                    guard r.tab == .latest else { return }
+                    origin = nil
+                    withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
                 }
             }
         }
@@ -69,6 +107,7 @@ struct LatestMonth: View {
     var wide: Bool
     var columns: Int
     @Binding var needsConnection: Bool
+    var opening: (String) -> Void = { _ in }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -83,7 +122,7 @@ struct LatestMonth: View {
                     ForEach(lines, id: \.first!.id) { line in
                         HStack(alignment: .top, spacing: 12) {
                             ForEach(line) { row in
-                                LatestRow(row: row, card: true, needsConnection: $needsConnection)
+                                LatestRow(row: row, card: true, needsConnection: $needsConnection, opening: opening)
                                     .frame(maxWidth: .infinity, alignment: .topLeading)
                             }
                             // A short last line keeps the cards' width.
@@ -96,7 +135,7 @@ struct LatestMonth: View {
             } else {
                 ForEach(Array(section.rows.enumerated()), id: \.element.id) { i, row in
                     if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
-                    LatestRow(row: row, card: false, needsConnection: $needsConnection)
+                    LatestRow(row: row, card: false, needsConnection: $needsConnection, opening: opening)
                 }
             }
         }
@@ -122,16 +161,19 @@ struct LatestRow: View {
     /// The website's card (wide windows) or the phone's ruled row.
     var card: Bool
     @Binding var needsConnection: Bool
+    var opening: (String) -> Void = { _ in }
     @State private var kept = true
 
     var body: some View {
         let setBack = Availability.of(isKept: kept, online: model.online) == .setBack
         Button {
             if setBack { needsConnection = true; return }
+            opening(row.piece.id)
             model.go(LinkRouter(index: model.index!).route(row.piece.url))
         } label: {
             if card { cardLabel } else { rowLabel }
         }
+        .id(LatestTarget(pieceID: row.piece.id))
         .buttonStyle(.plain)
         .opacity(setBack ? Availability.setBackOpacity : 1)
         .accessibilityHint(setBack ? Text(Words.needsConnection) : Text(""))
