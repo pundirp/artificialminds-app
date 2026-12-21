@@ -2576,7 +2576,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/UITests/GalleryReflowTests.swift",
         "app/Coordination/astra-reports/tasks/ios-gallery-1221-n11.md"
       ],
       "why": "QA-078 and QA-079. Retain the grid row on layout changes and adapt the collection heading. C24 includes all 171 commits over main.",
@@ -2586,8 +2585,8 @@
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
         "astra/ios-gallery-1221-n6": "9a0caf2b0c58f7211af68be80f778d77b129f0d7"
       },
-      "updated": "2026-12-21T21:41:28.714Z",
-      "note": "QA-078 and QA-079 Gallery row restoration and adaptive heading. 240 isolated assertions and SDK type-checks with stand-ins passed. Native review pending. Isolated test assembly approved following independent review. Author transfers app/App/Gallery/GalleryView.swift only to ios-tile-1221-n12 on N11 after ancestry and identity checks.",
+      "updated": "2026-12-21T21:45:24.644Z",
+      "note": "QA-078 and QA-079 Gallery row restoration and adaptive heading. 240 isolated assertions and SDK type-checks with stand-ins passed. Native review pending. Isolated test assembly approved following independent review. Author transfers app/App/Gallery/GalleryView.swift only to ios-tile-1221-n12 on N11 after ancestry and identity checks. Author transfers app/UITests/GalleryReflowTests.swift only to ios-gallery-1221-n13 on N11 after ancestry and identity checks.",
       "head": "b54957dc9ae39704612285a28874b9b74759a6cb",
       "published": "b54957dc9ae39704612285a28874b9b74759a6cb",
       "reports_commit": "a5a7feab2eaada0be7f0505e13f840528bbe06c2"
@@ -2655,7 +2654,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Gallery/GalleryView.swift",
         "app/App/Support/StoredImage.swift",
         "app/UITests/GalleryFailureTests.swift",
         "app/Coordination/astra-reports/tasks/ios-tile-1221-n12.md"
@@ -2668,8 +2666,8 @@
         "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf",
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
-      "updated": "2026-12-21T21:44:42.260Z",
-      "note": "QA-081 confirmed grid failures only. 477 assertions and SDK checks passed with stand-ins, native review pending. Isolated assembly approved after independent review.",
+      "updated": "2026-12-21T21:45:24.644Z",
+      "note": "QA-081 confirmed grid failures only. 477 assertions and SDK checks passed with stand-ins, native review pending. Isolated assembly approved after independent review. Author transfers app/App/Gallery/GalleryView.swift only to ios-gallery-1221-n13 on N11 after ancestry and identity checks.",
       "head": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
       "published": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
       "reports_commit": "70dd361f5bcb343e67fe26ea47cf06b5e98ad404"
@@ -2698,6 +2696,30 @@
       ],
       "note": "C24 production base 171 ahead 0 behind main. C25 owner approved AppModel transfer. Ordinary projection of C25-C27 matches C24. Restore only missing current bundled image assets. Preserve removal, newer bytes and test-only first launch.",
       "updated": "2026-12-21T21:42:51.706Z"
+    },
+    {
+      "id": "ios-gallery-1221-n13",
+      "branch": "astra/ios-gallery-1221-n13",
+      "owner": "Astra / Gallery N13",
+      "base": "astra/ios-tile-1221-n12",
+      "start": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Gallery/GalleryView.swift",
+        "app/UITests/GalleryReflowTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n13.md"
+      ],
+      "why": "QA-078 follow-up. Keep swiped selection through late layouts. N12 contains N11 and C24, 173 commits ahead of main.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-tile-1221-n12": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
+        "astra/ios-gallery-1221-n11": "b54957dc9ae39704612285a28874b9b74759a6cb",
+        "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
+      },
+      "updated": "2026-12-21T21:45:24.644Z",
+      "note": "N12 GalleryView and N11 GalleryReflowTests handoffs only."
     }
   ]
 }
