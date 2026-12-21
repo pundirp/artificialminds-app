@@ -797,7 +797,7 @@
         "astra/ios-search-1221-k4": "e5d016b4826cd4b3a6cfbf80bd0a567c719d042c",
         "astra/ios-resume-1221-r5": "3d736ca06ff5c8047ed9e9e1ae4fde872e26d517"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/App/Shell/AppModel.swift",
@@ -805,8 +805,9 @@
         "app/Coordination/astra-reports/tasks/ios-search-1221-k5.md"
       ],
       "why": "QA-040. Exclude removed and inaccessible search pages when the search file and content catalog differ.",
-      "note": "Lead assigned C4 c69f55c, 93 ahead zero behind main. K4, R5 ancestry and files verified. R5 author approved AppModel transfer. Preserve test fixture. No runner or simulator.",
-      "updated": "2026-12-21T16:39:36.637Z"
+      "note": "QA-040 catalog reconciliation. C4 dependency verified. Swift replay, scoped SDK and parser checks passed. Additional FollowTheSiteUITests assertions. Independent build, fixture UI and regression pending. Report on astra/reports.",
+      "updated": "2026-12-21T16:44:14.403Z",
+      "head": "7bebc2d06dee16b2d5e540696812e034598134ed"
     },
     {
       "id": "ios-combined-1221-c5",
