@@ -237,7 +237,7 @@
       "owner": "Astra / Gallery n3",
       "base": "astra/ios-search-1221-k2",
       "start": "11e25d378a9fdabe832b6fd8648f0ab3ebf2e147",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -251,9 +251,12 @@
         "app/App/Gallery/GalleryView.swift"
       ],
       "why": "QA-018. Open the indexed Still Point introduction passage from Search. Requires K2 for AppModel.gallerySearchLine. Independent N2 return position fixes are to be retained at integration.",
-      "updated": "2026-12-21T15:37:21.545Z",
-      "note": "N3 sync to final K2 c1120b5b6180d0f988bf98f5a66d8df3e51d3521 containing QA-020. Fast-forwarded empty branch without edits. Retain N2 fixes at integration.",
-      "tested_base": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521"
+      "updated": "2026-12-21T15:39:20.448Z",
+      "note": "QA-018 introduction passage and retarget test at 6cd9b93. Swift replay, clean N2 composition, parser and isolated test type checks passed. No simulator. Independent UI verification required. Task report 8422858.",
+      "tested_base": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521",
+      "published": "6cd9b9310437f493ce2f89837099e47646d38961",
+      "head": "6cd9b9310437f493ce2f89837099e47646d38961",
+      "reports_commit": "84228588c911cd95d0dd04487a7319fbf9010a2c"
     },
     {
       "id": "ios-combined-1221-c1",
