@@ -346,7 +346,7 @@
       "owner": "Astra / Interactions i3",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-pangram-1221-i3",
         "site/did-ai-write-this/a-likely-story.html",
@@ -357,8 +357,10 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
       "why": "QA-024/025 Pangram passage disclosure and idle contrast. QA-026 evidence only. Claude review only, app repo patch. No deployment.",
-      "updated": "2026-12-21T15:49:04.089Z",
-      "note": "Reserve site input and app patches for QA-024 and QA-025. Document QA-026 only. No website or app edits."
+      "updated": "2026-12-21T15:52:54.416Z",
+      "note": "QA-024 and QA-025 Claude review patches only, QA-026 documented for owner. Temporary application and mock checks passed. Await independent device review.",
+      "published": "11b05b5f28d88e679a1dbd5e400d61e8f6b3d273",
+      "reports_commit": "9d8b3da70bbb5c5479cdbbe57ce3043ec359f4d3"
     },
     {
       "id": "ios-notice-1221-d1",
