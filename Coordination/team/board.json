@@ -2032,7 +2032,7 @@
       "owner": "Astra / Interactions i14",
       "base": "astra/ios-insets-1221-r11",
       "start": "5d64ee00f952b6bcaf1988a5cb00f7005c247d50",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Reader/ReaderView.swift",
         "app/UITests/SourceNoteDismissalTests.swift",
@@ -2044,8 +2044,10 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-068 compact height note dismissal. R11 handoff atop C15, 151 commits ahead of main and zero behind.",
-      "note": "QA-068 claim compact note dismissal with R11 handoff.",
-      "updated": "2026-12-21T19:42:45.664Z"
+      "note": "QA-068 I14 compact note Close. Swift parse and isolated type-checks passed. Approved for isolated assembly. Independent SE test and full build pending.",
+      "updated": "2026-12-21T19:45:29.242Z",
+      "published": "b02d0460ce7190b16069007552fca9fca75682cf",
+      "reports_commit": "553f4c9f883565122ce19d36c9bd6b88a800dd72"
     }
   ]
 }
