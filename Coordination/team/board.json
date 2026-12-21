@@ -2097,6 +2097,27 @@
       "updated": "2026-12-21T19:50:05.059Z",
       "published": "47e49163531d8878abf8e69600548f0f076a0599",
       "reports_commit": "b216e8b4be4e6d7f20429df24fbf670fca097263"
+    },
+    {
+      "id": "site-canon-1221-i16",
+      "branch": "astra/site-canon-1221-i16",
+      "owner": "Astra / Interactions i16",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-canon-1221-i16",
+        "site/AI-future-canon/ai-future-canon.html",
+        "app/Coordination/astra-reports/tasks/site-canon-1221-i16.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      },
+      "why": "QA-071 Canon ranking table reflow proposal for Claude only. App base 43 commits ahead of main and zero behind.",
+      "note": "QA-071 preserve all 70 rows, reflow narrow ranking and keep summary in view horizontally. Proposal only.",
+      "updated": "2026-12-21T20:10:17.541Z"
     }
   ]
 }
