@@ -7,6 +7,7 @@ struct SearchView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
+    @State private var submittedQuery: String?
     @State private var expanded = Set<URL>()
     @State private var fieldFocused = false
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -72,11 +73,16 @@ struct SearchView: View {
             .background(Theme.paper)
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
+                // Return can arrive before this task starts or during its pause. In either case the
+                // exact search wins until the query changes, including a trip back from the reader.
+                guard !Task.isCancelled, submittedQuery != model.searchQuery else { return }
+                submittedQuery = nil
                 // A pasted page is not a query: the first 200 characters are searched (review R-21).
                 let q = String(model.searchQuery.prefix(SearchCap.characters))
                 results = model.search?.search(q, pass: .typing) ?? .empty
                 try? await Task.sleep(for: .milliseconds(400))
-                if !Task.isCancelled { results = model.search?.search(q, pass: .paused) ?? .empty }
+                guard !Task.isCancelled, submittedQuery == nil else { return }
+                results = model.search?.search(q, pass: .paused) ?? .empty
             }
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
@@ -133,6 +139,7 @@ struct SearchView: View {
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
             PlainSearchField(text: $model.searchQuery, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
+                submittedQuery = model.searchQuery
                 results = model.search?.search(String(model.searchQuery.prefix(SearchCap.characters)), pass: .entered) ?? .empty
                 fieldFocused = false
             }, onEscape: { dismiss() })
