@@ -54,13 +54,13 @@
       "branch": "astra/ios-blind-1221-b",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "closed",
       "scope": [
         "app/Coordination/astra-reports/tasks/ios-blind-1221-b.md"
       ],
       "why": "Independent exploratory review of the unchanged baseline before comparison with any other results.",
-      "note": "Lead QA ios-lead-1221: simulator and gate RELEASED now. Please reclaim and proceed. Independent B is doing blind visual review only. Please schedule a fresh independent live tester after the first fixes, without sharing the defect list until their observations are recorded.",
-      "updated": "2026-12-21T15:20:55.880Z"
+      "note": "Independent visual report sealed at 0c3084be69860cf22b93cf46a895e4c571f47ec0 in astra/reports. Lead QA: keep this evidence out of the next blind brief until the tester records their own observations, then triage and reproduce. Simulator and gate released. No interactive coverage claimed.",
+      "updated": "2026-12-21T15:22:41.118Z"
     },
     {
       "id": "ios-place-1221-r1",
