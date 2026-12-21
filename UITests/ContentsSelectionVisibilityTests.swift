@@ -6,7 +6,10 @@ final class ContentsSelectionVisibilityTests: XCTestCase {
     func testReopeningContentsRevealsTheSelectedAppendixAtLargestType() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        XCUIDevice.shared.orientation = .portrait
+        let device = XCUIDevice.shared
+        let original = device.orientation
+        defer { device.orientation = original }
+        device.orientation = .portrait
         app.launchArguments = ["-uiTesting", "-uiTestingOffline", "-uiTestingFreshFolder",
                                "-introDismissed", "YES", "-UIPreferredContentSizeCategoryName",
                                "UICTContentSizeCategoryAccessibilityXXXL"]
@@ -47,6 +50,32 @@ final class ContentsSelectionVisibilityTests: XCTestCase {
             XCTAssertTrue(row.wait(for: \.isHittable, toEqual: true, timeout: 6))
             XCTAssertGreaterThanOrEqual(row.frame.minY, list.frame.minY - 2)
             XCTAssertLessThanOrEqual(row.frame.maxY, list.frame.maxY + 2)
+            // The SE's compact height used to put the entire selection below
+            // the sheet until the reader dismissed Contents and opened it again.
+            guard app.frame.width <= 430, app.frame.height <= 750 else { continue }
+            for orientation in [UIDeviceOrientation.landscapeRight, .portrait, .landscapeLeft] {
+                device.orientation = orientation
+                XCTAssertTrue(row.wait(for: \.isHittable, toEqual: true, timeout: 6))
+                XCTAssertTrue(row.isSelected)
+                XCTAssertGreaterThanOrEqual(row.frame.minY, list.frame.minY - 2)
+                XCTAssertLessThanOrEqual(row.frame.maxY, list.frame.maxY + 2)
+            }
+            if id == "appx-b" {
+                // Browse back toward the earlier chapters, then resize the
+                // open list. The selected appendix must not pull us back.
+                let first = app.buttons["contents-sec1"].firstMatch
+                for _ in 0..<12 {
+                    if first.exists && first.isHittable { break }
+                    list.swipeDown(velocity: .slow)
+                }
+                XCTAssertTrue(first.isHittable)
+                XCTAssertFalse(row.isHittable)
+                device.orientation = .portrait
+                device.orientation = .landscapeRight
+                XCTAssertTrue(list.wait(for: \.isHittable, toEqual: true, timeout: 6))
+                XCTAssertFalse(row.isHittable)
+            }
+            device.orientation = .portrait
         }
     }
 }
