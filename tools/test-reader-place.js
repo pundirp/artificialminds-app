@@ -46,8 +46,9 @@
       }
     };
     const document = {
-      body, readyState: 'loading', addEventListener() {},
-      documentElement: { style: { setProperty() {} }, setAttribute() {}, removeAttribute() {},
+      body, readyState: 'loading',
+      addEventListener(name, fn) { (listeners[name] || (listeners[name] = [])).push(fn); },
+      documentElement: { getAttribute() { return null; }, style: { setProperty() {} }, setAttribute() {}, removeAttribute() {},
                          clientWidth: 740, scrollHeight: 40000 },
       querySelector() { return null; },
       createElement() { return { append() {}, setAttribute() {}, addEventListener() {} }; },
@@ -57,6 +58,10 @@
       getElementById(id) { return body.children.find(el => el.id === id); }
     };
     const env = {
+      ResizeObserver: class {
+        constructor(fn) { this.fn = fn; }
+        observe() { env.layout = this.fn; }
+      },
       document, innerHeight: 900, innerWidth: 740, scrollY: 0,
       webkit: { messageHandlers: { am: { postMessage(m) { posted.push(m); } } } },
       Date: { now: () => now },
@@ -546,6 +551,81 @@
     check('top fallback clears stale progress', read().progress, 0);
     check('top fallback reports first chapter', Number(read().headingId === 'ch1'), 1);
     check('fallback does not replace saved history', p.posted.filter(m => m.type === 'place').length, 0);
+  }
+  {
+    const p = page(), body = p.env.document.body;
+    p.block('chapter', 300, 80);
+    p.start();
+    const query = body.querySelectorAll;
+    let vectorReads = 0, regularReads = 0;
+    const drawing = { ownerSVGElement: {}, getBoundingClientRect() { vectorReads++; return { width: 0 }; } };
+    const box = { getBoundingClientRect() { regularReads++; return { width: 0 }; } };
+    body.querySelectorAll = s => s === '*' ? [box, ...Array(3000).fill(drawing)] : query.call(body, s);
+    p.send({ type: 'text', factor: 1.35 });
+    p.advance(1600);
+    check('wide fitting still measures HTML boxes', regularReads, 1);
+    check('wide fitting skips geometry of SVG descendants', vectorReads, 0);
+  }
+
+  // QA-001. Model the measured SE scroll offset, not any particular font
+  // metrics. The figure shrinks as text above it wraps into fewer lines.
+  for (const signal of ['normal', 'body', 'column', 'inset', 'intermediate', 'touch']) {
+    const p = page(), env = p.env, doc = env.document.documentElement;
+    env.innerWidth = doc.clientWidth = 375;
+    env.innerHeight = 667;
+    p.block('inside-one-layer', 6500, 80);
+    const matrix = p.block('Figure 4', 9000, 1000);
+    const later = p.block('Figure 7', 13100, 600);
+    matrix.tagName = later.tagName = 'FIGURE';
+    p.start();
+    p.fire('DOMContentLoaded');
+    env.layout();
+    p.send({ type: 'insets', top: 68 });
+    p.jump('inside-one-layer');
+    p.advance(2000);
+    p.fire('touchstart');
+    p.scroll(9616);
+    p.fire('touchend');
+    p.advance(3500);
+    p.send({ type: 'text', factor: 1.35 });
+    matrix.y = 15033; matrix.height = 2000; later.y = 20000;
+    env.layout();
+    p.advance(3200);
+    check(signal + ' enlarged portrait', env.scrollY, 16349);
+    if (signal === 'intermediate') {
+      env.innerWidth = 610;
+      p.fire('resize');
+    }
+    if (signal === 'inset') p.fire('resize'); // before the new width
+    if (signal !== 'column') env.innerWidth = 667;
+    doc.clientWidth = 667; env.innerHeight = 375;
+    matrix.y = 10000; matrix.height = 1000; later.y = 16441;
+    if (signal === 'normal') p.fire('resize');
+    if (signal === 'touch') {
+      p.fire('touchstart');
+      p.scroll(16480);
+    }
+    if (signal === 'inset' || signal === 'normal') p.send({ type: 'insets', top: 76 });
+    else if (signal !== 'intermediate') env.layout();
+    p.advance(31000);
+    if (signal === 'touch') {
+      check('new touch wins over a late width report', env.scrollY, 16480);
+      continue;
+    }
+    const expected = signal === 'inset' || signal === 'normal' ? 10608 : 10616;
+    check(signal + ' retains Figure 4 in landscape', env.scrollY, expected);
+    doc.scrollHeight += 800;
+    p.scroll(expected + 50);
+    env.layout();
+    p.advance(1900);
+    check(signal + ' height-only report leaves the page alone', env.scrollY, expected + 50);
+    env.innerWidth = doc.clientWidth = 375; env.innerHeight = 667;
+    matrix.y = 15033; matrix.height = 2000; later.y = 20000;
+    p.send({ type: 'insets', top: 68 });
+    p.fire('resize');
+    env.layout();
+    p.advance(3000);
+    check(signal + ' portrait again', env.scrollY, 16349);
   }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();
