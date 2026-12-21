@@ -2071,6 +2071,27 @@
       "why": "Continue isolated testing on C18, 156 ahead of main and zero behind. Preserve R11 and include I14 only.",
       "updated": "2026-12-21T19:46:45.428Z",
       "note": "Lead approved isolated QA-068 test assembly on C18. No workflow, simulator, release or protected branch edits."
+    },
+    {
+      "id": "site-books-1221-i15",
+      "branch": "astra/site-books-1221-i15",
+      "owner": "Astra / Interactions i15",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Coordination/astra-reports/site-patches/site-books-1221-i15",
+        "site/lora-fine-tuning/same-camera-new-lens.html",
+        "app/Coordination/astra-reports/tasks/site-books-1221-i15.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
+      },
+      "why": "QA-069 book table reflow proposal for Claude only. App base 43 commits ahead of main and zero behind.",
+      "note": "QA-069 claim isolated book table proposal.",
+      "updated": "2026-12-21T19:47:12.391Z"
     }
   ]
 }
