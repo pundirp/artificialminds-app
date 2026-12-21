@@ -2472,7 +2472,6 @@
       "start": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c24.md"
       ],
       "dependencies": {
@@ -2484,8 +2483,8 @@
         "astra/ios-book-1221-n10": "515c9e1e43fbc80e7777ed858b194863e546a6e8"
       },
       "why": "Continue isolated testing on C23, 168 ahead of main and zero behind. Preserve C23 and include R14 and N10 only.",
-      "updated": "2026-12-21T21:23:50.398Z",
-      "note": "C24 delivered to lead QA. Seven R14 and N10 files verified unchanged, Swift and JS syntax passed, device tests pending.",
+      "updated": "2026-12-21T21:33:50.479Z",
+      "note": "C24 delivered to lead QA. Seven R14 and N10 files verified unchanged, Swift and JS syntax passed, device tests pending. Transferred shared/release to C26 for test assembly only.",
       "head": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
       "published": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
       "reports_commit": "c43f55fe081b685c72d03ce7e01efd76622188e6"
@@ -2592,6 +2591,31 @@
       },
       "updated": "2026-12-21T21:33:15.831Z",
       "note": "N6 hands off GalleryView.swift. No other scopes changed."
+    },
+    {
+      "id": "ios-combined-1221-c26",
+      "owner": "Astra / Test assembly C26",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-combined-1221-c26",
+      "base": "astra/ios-isolate-1221-c25",
+      "start": "c7e4816d43df207178a4affa6820417a38f8d1c0",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c26.md"
+      ],
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "d8d6e2f080041d6ae30086bab1580f026b54899a",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+        "astra/ios-isolate-1221-c25": "c7e4816d43df207178a4affa6820417a38f8d1c0",
+        "astra/ios-fixtures-1221-d20": "d5efccb282e2c60b1de5ad6ae094b45f0084be2b",
+        "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d"
+      },
+      "why": "Continue isolated testing on C25, 172 ahead of main and zero behind. Preserve C25 and include D20 only.",
+      "updated": "2026-12-21T21:33:50.479Z",
+      "note": "Lead approved isolated fixture assembly on C25. No workflow, simulator, release or protected branch edits."
     }
   ]
 }
