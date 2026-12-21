@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T20:52:00.398Z",
-      "note": "Retest Privacy bounds and rotating Contents on SE C22. Read-only Debug, visual results pending.",
-      "published": "305b9b7fe723a3eb9fcb68626de3e1aafaab7bbd"
+      "updated": "2026-12-21T21:00:31.610Z",
+      "note": "Recheck both Duo previews from single verified reports snapshot C21. Read-only Debug, visual results pending.",
+      "published": "cfca7b509e6d1262eafac8834a500aee9d76008b"
     },
     {
       "id": "ios-keys-1221-k1",
