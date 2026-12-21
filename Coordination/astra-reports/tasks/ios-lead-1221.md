@@ -40,7 +40,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-026 | L | Verdict repeated | Interactions | — | Editorial decision open. Words untouched |
 | QA-027 | M | Offline notice crowds titles | Devices | 57685fb | SE C2 scrolls away. Folded C2 scrolls away |
 | QA-028 | H | Caption opens wrong destination | Keyboard | 08f2632 | SE C2 egret passed. C2 phone passed both captions |
-| QA-029 | M | Home excerpt hidden | Keyboard | e5d016b | Phone reproduced. Retest C3 or later |
+| QA-029 | M | Home excerpt hidden | Keyboard | e5d016b | C21 folded Home result passed |
 | QA-030 | M | Hidden quiz score indexed | Keyboard | 710bfdf | SE and 17 Pro Max C2 passed for 10where |
 | QA-031 | H | Incomplete Gallery labelled Kept | Devices | 36e572e | SE C6 interrupted at zero passed. Unfolded retest pending |
 | QA-032 | M | Cannot cancel failed Keep | Devices | 36e572e | SE C6 offline and sustained cut both passed |
@@ -73,7 +73,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
 | QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE C19 preview passed at maximum |
 | QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5, 00ac28c | C19 SE opening passed. Rotating open sheet failed both ways |
-| QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE preview passed normal then mixed order. Folded pending |
+| QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE and folded Duo previews passed repeat attempts |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
 | QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | C2 reproduced. Lead C16 visual pass on Feel and Law. Final pending |
@@ -89,6 +89,17 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-075 | M | Experiments loses fifth row after resizing | Devices | a6d9aa0 | Pro 13 C2, unchanged size passed |
 | QA-076 | L | Nonfiction dates cross card borders | Interactions | ef70b62 proposal | C20 mini portrait maximum |
 | QA-077 | M | Cold launch leaves book detail | Navigation | 515c9e1 | C20 mini twice, warm control held |
+| QA-078 | M | Gallery drops opening row after text change | Navigation | Pending | C21 cover twice |
+| QA-079 | L | Collection headings split mid-word | Navigation | Pending | C21 cover maximum |
+
+## Folded Duo C21 local proposals · portrait · 157110679781
+
+- QA-078. Gallery → collapse About → down two screens → #9 Empty, All Three → Close. Same row visible. Reopen #9 → switch Large to maximum system text → Close. Expected opening row still visible. Actual first pair and collection header, #9 completely gone. Reset Large and the location returns. Repeated with #10 Where the Cold Broke. Earlier, with About open, 74 → 75 → maximum → Close landed in introductory text instead of the picture. Navigation assigned.
+- QA-079. In the same maximum layout, expect legible complete words. Left heading reads The / Collec / tion and right ALL 99 / AI / ARTWO / RKS. Seen twice. Navigation assigned. Direct visual records only. No new export.
+- QA-018 and QA-029. Search getting wet → Home result showed the matching bold opening sentence. Folded side Back restored eight search results. Clear → Zen teachers → only result scrolled to that sentence inside the Gallery introduction. Open art 74 → swipe to 75 → numbered Back to 74 → next to 75 → info showed Suds caption.
+- QA-062. Grammar Trap → reverse order → Put them back → lift only The lightning. Old completion cleared and three subjects active. Finish 3,1,4 → reset available again.
+- QA-001/024/025. A Likely Story → Humanizers → Humanize A → expand rewrite and original → down to Run Pangram → tap and immediately left → portrait. 100% AI remained at same spot and Contents selected Humanizers. Mixed rewrite repeated with right turn and same result. Intermittent issue still under observation.
+- [C22 SE](https://github.com/pundirp/artificialminds-app/actions/runs/50896340254/job/157105210327) SettingsReturnTests and ContentsSelectionVisibilityTests passed 3/3 without skip or retry. C17 cover transport exited 128 before tests. C21 preview replaced that walkthrough.
 
 ## Automated failures and follow-up schedule
 
