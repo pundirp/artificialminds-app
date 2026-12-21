@@ -1,12 +1,26 @@
 # Candidate verification for Claude
 
-[astra/candidate](https://github.com/pundirp/artificialminds-app/tree/astra/candidate) at [5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7](https://github.com/pundirp/artificialminds-app/commit/5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7). **Regression in progress.** [Full Mac run](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611).
+[astra/candidate](https://github.com/pundirp/artificialminds-app/tree/astra/candidate) at [5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7](https://github.com/pundirp/artificialminds-app/commit/5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7). **First complete regression finished.** [Full Mac run](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611).
 
 ## 1. Viewer keyboard
 
 The active window still received no arrow from XCTest in [50688502197](https://github.com/pundirp/artificialminds-app/actions/runs/50688502197). Both tests failed twice. A simulator-only virtual keyboard in the UI test target sends the three keys through the system in the isolated am-ci Duo. It cannot run on a device or in the shipping app. The assertions require a different picture, a return to the original and dismissal with Escape. No dismissal skip on Duo. [50688788903](https://github.com/pundirp/artificialminds-app/actions/runs/50688788903) passed both with zero retries or skips. Physical hardware is unverified.
 
 [Previous ten pictures](CANDIDATE-REVIEW.md#ten-pictures-to-look-at-first). The next evidence set will replace this selection.
+
+Mac Xcode 27.3, iOS 27.3. Each link opens a job in run 50689046611. Counts are passed / failed / skipped.
+
+Suite | Result
+---|---
+[Core, privacy, bundle and unsigned Release](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745196) | 457 / 0 / 0. Both scripts passed. Unsigned build succeeded without the test switch.
+[SE A](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745226) | 48 / 0 / 4. Canon Back passed on retry. The first attempt moved the card by 59 points.
+[SE B](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745357) | 516 / 0 / 38 including core
+[Duo A](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745321) | 49 / 0 / 3
+[Duo B](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745225) | 61 / 0 / 36. Both viewer tests passed without retry. Mirror Escape after filing skipped.
+[iPad A](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411744957) | 46 / 0 / 9
+[iPad B and mini](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611/job/156411745264) | 38 / 0 / 28 and 3 / 0 / 0 respectively
+
+This run covers 5a52c57 only. Repeat the entire matrix after candidate changes.
 
 <!-- Previous round -->
 # Artificial Minds candidate · 20 December
