@@ -2527,7 +2527,6 @@
       "start": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
       "state": "review",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/App/Support/ShareSheet.swift",
         "app/App/Reader/ReaderView.swift",
         "app/App/Reader/SiteWebView.swift",
@@ -2562,8 +2561,8 @@
         "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf"
       },
       "why": "Lead-approved isolated Debug simulator test configuration. C24 is 171 ahead of main, none behind. Ordinary builds unchanged.",
-      "updated": "2026-12-21T21:32:45.531Z",
-      "note": "Debug isolation opt-in for independent review only. No runner or native tests. See report for unavailable coverage and limitations.",
+      "updated": "2026-12-21T21:42:51.706Z",
+      "note": "Debug isolation opt-in for independent review only. No runner or native tests. See report for unavailable coverage and limitations. Approved transfer of app/App/Shell/AppModel.swift to ios-starter-1221-d21 on verified C24 for D21 per integration approval, ordinary C25-C27 projection identical.",
       "head": "c7e4816d43df207178a4affa6820417a38f8d1c0",
       "published": "c7e4816d43df207178a4affa6820417a38f8d1c0",
       "reports_commit": "2f90d30d5ff583298c68981d8f04f68873753cd4"
@@ -2671,6 +2670,31 @@
       },
       "updated": "2026-12-21T21:41:28.714Z",
       "note": "N11 and N9 GalleryView and StoredImage handoffs only. No overlap with QA080."
+    },
+    {
+      "id": "ios-starter-1221-d21",
+      "owner": "Astra / Starter D21",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-starter-1221-d21",
+      "base": "astra/ios-combined-1221-c24",
+      "start": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
+        "astra/ios-isolate-1221-c25": "c7e4816d43df207178a4affa6820417a38f8d1c0"
+      },
+      "state": "active",
+      "why": "QA082 missing bundled artwork in partial offline store.",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/App/Shell/AppPaths.swift",
+        "app/AMCore/Sources/AMCore/Store/StarterRecovery.swift",
+        "app/AMCore/Tests/AMCoreTests/StarterRecoveryTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-starter-1221-d21.md"
+      ],
+      "note": "C24 production base 171 ahead 0 behind main. C25 owner approved AppModel transfer. Ordinary projection of C25-C27 matches C24. Restore only missing current bundled image assets. Preserve removal, newer bytes and test-only first launch.",
+      "updated": "2026-12-21T21:42:51.706Z"
     }
   ]
 }
