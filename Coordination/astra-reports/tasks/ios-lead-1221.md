@@ -35,8 +35,8 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-021 | H | Last scroll lost on rotation | Reader | bfc5d56 | Timing replay. Native comparison pending |
 | QA-022 | L | Reading clock runs in background | Interactions | 127c0ff | SE preview passed twice. Stock pending |
 | QA-023 | M | Slow scroll not saved | Reader | 38aee61 | Three simulated glides passed |
-| QA-024 | M | Rewrite clipped | Interactions | fc521f5 | Site patch. Independent fixture passed |
-| QA-025 | L | Faint detector status | Interactions | 11b05b5 | Site patch. Native check pending |
+| QA-024 | M | Rewrite clipped | Interactions | fc521f5 | SE and folded Duo preview expanded through both endings |
+| QA-025 | L | Faint detector status | Interactions | 11b05b5 | NOT RUN visible in SE and folded preview |
 | QA-026 | L | Verdict repeated | Interactions | — | Editorial decision open. Words untouched |
 | QA-027 | M | Offline notice crowds titles | Devices | 57685fb | SE C2 scrolls away. Folded C2 scrolls away |
 | QA-028 | H | Caption opens wrong destination | Keyboard | 08f2632 | SE C2 passed for egret. Original phone pending |
@@ -49,7 +49,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
 | QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | Site patch. 224 isolated cases passed |
 | QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. Pro Max pending |
-| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 About passed, Privacy partly clipped on SE preview |
+| QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 Privacy partly clipped. D15 263fc3e retest pending |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE C6 dropped retired hits, added result opened |
 | QA-041 | M | Attention labels too small | Interactions | bfcab92 | SE local preview improved. Rotation QA-001 still open |
@@ -108,6 +108,14 @@ This local comparison uses offline flags. No changes to the website or frozen ca
 Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878241747.jpg) · [seP10 8](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878247356.jpg) · [seP10 9](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878249708.jpg) · [seP10 10](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878262313.jpg) · [seP10 11](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878266587.jpg) · [seP10 12](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878270897.jpg) · [seP10 13](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878278754.jpg) · [seP10 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878279988.jpg)
 
 Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
+
+## Humanizers · C10 offline preview · 293c1a2 plus ea1da76
+
+SE 50872577575, folded Duo 50865474216 job 156998240037. Portrait at Large and 100%, local proposals only. Direct observations without exported captures.
+
+- QA-024/025. Home → A Likely Story twice → Contents → Humanizers → scroll a screen → Humanize. NOT RUN legible. Ran both Pangram controls and expanded rewrites before or after scoring. Endings of both 161 and 265 words visible. Original 130 on Duo and 260 on SE also expandable through final lines. Both scores 100%, highlighted text visible even after maximum type on SE.
+- QA-001, additional intermittent route. Duo cover, expand Passage A and its rewrite → scroll to Run Pangram → tap and immediately turn left → portrait. Expected to remain by the score. Instead Appendix A, confirmed by Contents. Returned manually, both expansions and 100% score retained. Delayed repeat and immediate turn on collapsed mixed rewrite held. Cover landscape remote showed black padding and cropped right side, judged the settled portrait result. Compare newer reader with same patches.
+- QA-066. Reader independently modeled 31,080 widths and font combinations. No group width failures. Visually check MO tile, neighboring taps and legend on actual WebKit.
 
 ## SE offline preview · 293c1a2 with six temporary patches from ea1da76 · 50872577575
 
