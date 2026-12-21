@@ -1747,8 +1747,6 @@
       "start": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
       "state": "review",
       "scope": [
-        "app/tools/test-reader-place.js",
-        "app/Contract/reader.js",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r10.md"
       ],
       "why": "QA-001. Reconcile missed width changes during rotation and preserve the last actual reading place. C12 includes R8 and I7, 140 ahead and zero behind main.",
@@ -1760,8 +1758,8 @@
         "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77",
         "astra/ios-clip-1221-i7": "0df740f0781597d5bc850b7b1df1bb0d3ffb7f9a"
       },
-      "note": "QA-001. Frozen R10 approved for isolated assembly. JavaScriptCore C12 134 pass 8 fail, R10 142 pass and 33 clipping pass. Synthetic width event order. Independent SE stock and preview checks plus regression pending.",
-      "updated": "2026-12-21T18:45:45.311Z",
+      "note": "QA-001. Frozen R10 approved for isolated assembly. JavaScriptCore C12 134 pass 8 fail, R10 142 pass and 33 clipping pass. Synthetic width event order. Independent SE stock and preview checks plus regression pending. C23 includes this change unchanged. app/Contract/reader.js transferred by agreement to ios-book-1221-r14. C23 includes this change unchanged. app/tools/test-reader-place.js transferred by agreement to ios-book-1221-r14.",
+      "updated": "2026-12-21T21:10:28.570Z",
       "published": "638cff53cc2ae1574a220b23fdd6dc2963905fc3",
       "reports_commit": "a9ce1c91ba4fa41506538851fca92db312b46f53"
     },
@@ -2394,6 +2392,29 @@
       "head": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
       "published": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
       "reports_commit": "d5157c00e239a29c5da8917ddc8239fb40124bf6"
+    },
+    {
+      "id": "ios-book-1221-r14",
+      "owner": "Astra / book-r14",
+      "branch": "astra/ios-book-1221-r14",
+      "base": "astra/ios-combined-1221-c23",
+      "start": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
+      "state": "active",
+      "scope": [
+        "app/Contract/reader.js",
+        "app/tools/test-reader-place.js",
+        "app/Coordination/astra-reports/tasks/ios-book-1221-r14.md"
+      ],
+      "why": "QA-003. Keep the opened Canon title visible after reflow and preserve unchanged offsets. C23 includes R10, 168 ahead and zero behind main.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
+        "astra/ios-resume-1221-r10": "638cff53cc2ae1574a220b23fdd6dc2963905fc3"
+      },
+      "note": "QA-003. App bridge stores raw shelf offset when a book opens regardless of reflow. Investigating title retention. No site changes.",
+      "updated": "2026-12-21T21:10:28.570Z"
     }
   ]
 }
