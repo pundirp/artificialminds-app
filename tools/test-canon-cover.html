@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>QA-072 Canon cover and scores</title>
+<!-- Serve the repository root locally and open /tools/test-canon-cover.html.
+     Use the bundled dialog and styles without running the site's scripts or fetching its art. -->
+<pre id="result">Checking Canon book detail…</pre>
+<iframe title="Book detail" style="position:absolute;left:-2000px;height:1000px;border:0"></iframe>
+<script>
+const result = document.querySelector('#result');
+async function read(path) {
+  const response = await fetch('../' + path);
+  if (!response.ok) throw Error(path + ' ' + response.status);
+  return response.text();
+}
+async function run() {
+  const index = JSON.parse(await read('Pages/manifest.json'));
+  const page = index.pages['https://artificial-minds.org/AI-future-canon/ai-future-canon.html'];
+  const template = document.createElement('template');
+  template.innerHTML = await read('Pages/' + page.name);
+  const frame = document.querySelector('iframe');
+  await new Promise(resolve => {
+    frame.onload = resolve;
+    frame.srcdoc = '<!doctype html><title>Book</title><body></body>';
+  });
+  const doc = frame.contentDocument;
+  const style = doc.createElement('style');
+  style.textContent = [...template.content.querySelectorAll('style')].map(s => s.textContent).join('\n')
+    + '\n' + await read('Contract/reader.css') + '\n* { animation: none !important; }';
+  doc.head.append(style);
+  const modal = template.content.querySelector('#modal');
+  modal.classList.add('open', 'am-book');
+  const image = modal.querySelector('#modalCover');
+  image.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"/>');
+  for (const bar of modal.querySelectorAll('.meter-fill')) bar.style.width = '70%';
+  doc.body.append(modal);
+  await image.decode();
+  const failures = [];
+  let count = 0;
+  for (const rem of [17, 19, 25.65]) {
+    doc.documentElement.style.fontSize = rem + 'px';
+    for (const width of [320, 375, 430, 680, 681, 744, 1133, 1032, 1376, 744, 375]) {
+      frame.style.width = width + 'px';
+      await new Promise(requestAnimationFrame);
+      const art = image.getBoundingClientRect();
+      const bars = [...modal.querySelectorAll('.meter-fill')].map(b => b.getBoundingClientRect().width);
+      const ok = Math.abs(art.width - 8 * rem) < 1 && art.height > art.width
+        && bars.length === 2 && bars.every(w => w > 3 * rem);
+      if (!ok) failures.push({ width, rem, cover: art.width, bars });
+      count++;
+    }
+  }
+  result.textContent = failures.length ? 'FAIL ' + JSON.stringify(failures, null, 2) : 'PASS ' + count;
+}
+run().catch(error => { result.textContent = 'ERROR ' + error; });
+</script>
