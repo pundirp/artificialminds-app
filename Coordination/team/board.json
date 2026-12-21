@@ -1457,7 +1457,7 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
       },
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/AMCore/Sources/AMCore/Search/ReaderSearch.swift",
         "app/AMCore/Tests/AMCoreTests/ReaderSearchTests.swift",
@@ -1465,8 +1465,10 @@
         "app/Coordination/astra-reports/tasks/ios-search-1221-k11.md"
       ],
       "why": "QA-051 index mixed canonical forms together without changing raw source or anchors.",
-      "note": "Lead assigned on frozen K9, 111 ahead and zero behind main. Mixed-line source regression confirmed. No runner or UI.",
-      "updated": "2026-12-21T18:14:53.240Z"
+      "note": "Frozen for isolated test assembly. Seven Swift XCTest cases, 12 assertion failures on K9 and zero on K11, mixed forms and spans, 446 fixture snapshots identical, 102 quoted title controls. Independent review pending. Report on astra/reports.",
+      "updated": "2026-12-21T18:17:37.162Z",
+      "head": "f17d324da9df4a3fc57ce02bad6b3cb71c9b6655",
+      "published": "f17d324da9df4a3fc57ce02bad6b3cb71c9b6655"
     },
     {
       "id": "ios-offline-1221-n8",
