@@ -294,7 +294,7 @@
       "owner": "Astra / Interactions i2",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-stitched-1221-i2",
         "site/can-artificial-minds-feel/c09-stitched-movie.html",
@@ -305,8 +305,10 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
       "why": "QA-022 visible time for Stitched Movie. Claude review only, app repo patch. No deployment.",
-      "updated": "2026-12-21T15:41:42.929Z",
-      "note": "Reserve site input and app patch for QA-022. No changes to the site or app."
+      "updated": "2026-12-21T15:44:21.913Z",
+      "note": "QA-022 patch only for Claude review. Strict temporary git application and offline visibility tests passed. Independent simulator verification pending.",
+      "published": "127c0ff7d6c215be94a398c6b3de96548f885247",
+      "reports_commit": "e04df8fed47bd8345471455dc8e0541293e1488e"
     }
   ]
 }
