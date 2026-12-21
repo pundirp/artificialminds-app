@@ -573,6 +573,7 @@ final class AppModel {
                 searchable.pages[i].sentences.removeAll { $0.heading < 0 }
             } else if page.kind == "experiment" {
                 searchable.pages[i].omitQuizReveal()
+                searchable.pages[i].preparePanelResults()
                 // The live meter replaces its three zero estimates before a reader can
                 // follow them. Later static paragraphs also share the mLost anchor.
                 if page.id == "c09-stitched-movie" {
