@@ -1,0 +1,17 @@
+# QA-009 | Split Home scroll position
+
+Task ios-home-1221-n5, branch astra/ios-home-1221-n5, published 8662043a621f5d2c1a979f0560e3b5b144a2a890. The test assembly C2 0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2 provides the existing Home layout, D1 offline changes and other reader fixes. D1 57685fbffe7c2542b5da1fa02c44eed575783799 and C2 HomeView were identical. D1 authorized transfer of just HomeView to N5, recorded in 1e4351bc50675c9b9e17303cef33930dd4cfed9e. No changes to the frozen base bdb15728f0f79e53319a3b30de562e049625ff79 or main dd24f6544f494edad6345dde3408429b5d9b3de5.
+
+## Evidence and fix
+
+Lead QA reproduced this on the frozen candidate in iPhone 17 Pro Max landscape left. With Continue Reading present, select Who Learns Faster on the left. Scroll the right pane to the bottom, then select A Talking Machine. The right pane retains the old offset and hides most of the new illustration. Manually scrolling to the top and then selecting A Likely Story shows the artwork intact.
+
+HomeSplit used the card ID only on OpenCardPanel inside one persistent scroll view. The change gives the right scroll view the selection identity and opacity transition. A different selection gets a new viewport. Repeated selection does nothing. Returning to the same card leaves that identity unchanged. No scroll commands run on return. This applies whether or not Continue Reading is present. The left list still keeps its own scroll reader, including D1's offline notice. Narrow HomeBands and wide HomeColumns are unchanged. HomeColumns instantiates a distinct scroll view inside the selected column, so the former shared viewport issue is specific to HomeSplit.
+
+## Independent verification needed
+
+* Run HomeSplitPositionTests on iPhone 17 Pro Max landscape. It opens a fresh essay, uses the Continue Reading button as a fixed reference at the top of each detail, checks same-card stability and compares the next selection to the original top within three points. It records three screenshots on execution. It explicitly skips widths outside the split range.
+* Also exercise both directions of landscape, split-size tablet windows, with and without Continue Reading, Reduce Motion on and off, and a card long enough to scroll. Confirm the left list stays in place. Re-tap the selected card while scrolled. Open its reader and return. Neither action should reset the panel. Change cards and verify the new illustration starts fully in view. Check scrolling during a fast second selection, plus rotation through bands and columns. A layout change can reconstruct the split view and is not a promise to preserve an exact pixel offset across layouts.
+* The new fade includes the Continue Reading strip. Inspect visually for any unwanted flash. Verify simultaneous recognition of the two accessibility targets and the offline notice on short landscape screens.
+
+Changed source parsed. Isolated XCTest type-check passed. The SwiftUI macro server was blocked by sandbox restrictions, so a separate check type-checked the extracted view body with supporting types and property-wrapper replacements. Extracted tap and appearance logic retained selection identity on repeats and returns, changed it on new selections and respected both motion branches. This did not render the app or simulate actual geometry. Exact remote contents verified. No simulator, runner, full build, screenshots or self-certification by writer. Lead QA owns original and retest images.
