@@ -63,6 +63,23 @@
       "why": "Independent exploratory review of the unchanged baseline before comparison with any other results.",
       "note": "QA only. No product edits. Start from a clean session and seal observations first. Release simulator after use.",
       "updated": "2026-12-21T15:17:39.188Z"
+    },
+    {
+      "id": "ios-place-1221-r1",
+      "owner": "Astra / reader-place-r1",
+      "branch": "astra/ios-place-1221-r1",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "scope": [
+        "app/Contract/reader.js",
+        "app/tools/test-reader-place.js",
+        "app/Coordination/astra-reports/tasks/ios-place-1221-r1.md"
+      ],
+      "why": "Repair QA-001 through QA-003 reading position loss after rotation, text changes and reloading. Candidate has 43 commits over main with none missing.",
+      "note": "Reader place logic and isolated tests. QA lead owns simulators. Independent retest pending.",
+      "repository": "pundirp/artificialminds-app",
+      "updated": "2026-12-21T15:18:27.959Z"
     }
   ]
 }
