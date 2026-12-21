@@ -47,6 +47,45 @@ final class StarterRecoveryTests: XCTestCase {
         }
     }
 
+    func testLatestCompositeIsRecoveredAlongsideItsSeparateHomeLayers() async throws {
+        var index = Fixture.index
+        let i = try XCTUnwrap(index.pieces.firstIndex { $0.id == "4" })
+        let piece = index.pieces[i]
+        let thumbnail = try XCTUnwrap(piece.listPicture?.url)
+        let art = try HomeArt.decode(Data(contentsOf: StarterTests.starter.appendingPathComponent("home-art.json")))
+        let layers = try XCTUnwrap(art.card(for: piece.url)?.pics.map(\.url))
+        XCTAssertFalse(layers.contains(thumbnail))
+
+        let root = tempDir()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try FileStore(root: root)
+        let url = root.appendingPathComponent("ledger.json")
+        let net = FakeNetwork()
+        let original = Fetcher(client: net, store: store, ledgerURL: url)
+        _ = await original.seed([(thumbnail, starter)] + layers.map { ($0, replacement) })
+        store.remove(SHA256Hex.hash(starter))
+
+        let f = Fetcher(client: net, store: store, ledger: Ledger.load(from: url), ledgerURL: url)
+        let ledger = await f.currentLedger()
+        XCTAssertFalse(ledger.files.isEmpty)
+        XCTAssertNil(ledger.files[SiteURL.key(thumbnail)])
+        let repair = StarterRecovery.images(index: index, art: art, ledger: ledger) { keys in
+            XCTAssertTrue(keys.contains(SiteURL.key(thumbnail)))
+            XCTAssertTrue(keys.isDisjoint(with: layers.map(SiteURL.key)))
+            return [(thumbnail, starter)]
+        }
+        let count = await f.seed(repair)
+        XCTAssertEqual(count, 1)
+        let restored = try await f.file(thumbnail, expected: nil)
+        XCTAssertEqual(restored.data, starter)
+        let requests = await net.requests()
+        XCTAssertTrue(requests.isEmpty)
+
+        index.pieces[i].status = .withdrawn
+        let withdrawn = StarterRecovery.images(index: index, art: art, ledger: ledger) { _ in [(thumbnail, starter)] }
+        XCTAssertTrue(withdrawn.isEmpty)
+    }
+
     func testOnlyVisibleThumbnailWithMatchingHashIsRestored() throws {
         var index = Fixture.index
         index.pictures = Array(index.pictures.prefix(5))
