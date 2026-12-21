@@ -91,7 +91,9 @@ struct SearchView: View {
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }.fontWeight(.semibold)   // the mock's word
+                    Button { dismiss() } label: {
+                        Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                    }.buttonStyle(.plain)   // the mock's word
                         .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
                 }
                 .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
@@ -137,7 +139,7 @@ struct SearchView: View {
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
             // (fix-shell run 1: the grey box stood 120 points tall on the Duo), up to the header's cap (body: 28 points
             // at accessibility1 against 17 at the standard size).
-            .frame(height: min(fieldHeight, 44 * 28 / 17))
+            .frame(height: max(44, min(fieldHeight, 44 * 28 / 17)))
             if inside { countAndClear(count) }
         }
         .padding(.leading, 12)
@@ -209,7 +211,7 @@ struct SearchView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .contentShape(Rectangle())
+                .frame(minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(.isHeader)
@@ -352,7 +354,7 @@ struct PlainSearchField: UIViewRepresentable {
         f.adjustsFontForContentSizeCategory = false   // set from SwiftUI's size in updateUIView
         f.textColor = UIColor(Theme.ink)
         f.tintColor = UIColor(Theme.ink)
-        f.placeholder = placeholder
+        f.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [.foregroundColor: UIColor(Theme.grey)])
         f.returnKeyType = .search
         f.autocapitalizationType = .none
         f.autocorrectionType = .no

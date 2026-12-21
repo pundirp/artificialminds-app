@@ -6,6 +6,7 @@ import AMCore
 /// (sitting 13's card look, as on the Experiments tab), two or three to a line under each month, in a column no wider
 /// than 1100 points, so a title and its drawing stay together (blind B-12: phone rows stretched across 1032 points).
 struct LatestView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
     @AppStorage("latestLastVisit") private var lastVisitText = ""
     @State private var sections: [LatestSection] = []
@@ -35,7 +36,7 @@ struct LatestView: View {
                 }
                 .remembersScroll(LastPlace.latestOffset)
                 .onChange(of: model.backToTop) { _, r in
-                    if r.tab == .latest { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                    if r.tab == .latest { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
                 }
             }
         }

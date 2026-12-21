@@ -31,7 +31,7 @@ struct SettingsView: View {
                                 let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
                                 Text(name + " " + String(percent) + "%").underline(selected == step)
                                     .frame(maxWidth: .infinity, minHeight: 44)
-                                    .background(selected == step ? Theme.tint : Color.clear, in: Capsule())
+                                    .background(selected == step ? Theme.tint : Color.clear, in: Capsule()).contentShape(Rectangle())
                             }
                             .foregroundStyle(selected == step ? Theme.red : Theme.ink)
                             .accessibilityAddTraits(selected == step ? .isSelected : [])
@@ -112,7 +112,9 @@ struct SettingsView: View {
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }.fontWeight(.semibold)   // the mock's word
+                    Button { dismiss() } label: {
+                        Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                    }.buttonStyle(.plain)   // the mock's word
                         .keyboardShortcut(.cancelAction)                  // Escape closes Settings (B-19)
                 }
                 .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)

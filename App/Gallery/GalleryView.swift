@@ -7,6 +7,7 @@ import AMCore
 /// cropped; an even number of columns so the Duo's fold falls between two (mock round 8). The model's name shows on
 /// the viewer alone (build 9, item 11).
 struct GalleryView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private struct Introduction: Decodable {
         let kicker, epigraph, credit: String
         let paragraphs: [String]
@@ -61,13 +62,13 @@ struct GalleryView: View {
                     Text(Words.galleryName).font(Theme.serif(28, relativeTo: .title)).padding(.top, 16).accessibilityAddTraits(.isHeader)
                     if let gallery = model.index?.pieces.first(where: { $0.kind == .gallery && $0.status.isShown }),
                        Introduction.bundled != nil || gallery.description != nil || gallery.card?.line != nil {
-                        DisclosureGroup("About Still Point") {
+                        DisclosureGroup {
                             VStack(alignment: .leading, spacing: 14) {
                                 if let intro = Introduction.bundled {
                                     SmallCapsLabel(text: intro.kicker)
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(intro.epigraph).italic()
-                                        Text(intro.credit).font(Theme.serif(15)).foregroundStyle(.secondary)
+                                        Text(intro.credit).font(Theme.serif(15)).foregroundStyle(Theme.grey)
                                     }
                                     ForEach(intro.paragraphs, id: \.self) { Text($0) }
                                 } else if let line = gallery.description ?? gallery.card?.line {
@@ -78,7 +79,10 @@ struct GalleryView: View {
                             .frame(maxWidth: 620, alignment: .leading)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.vertical, 12)
-                        }.font(Theme.serif(19)).padding(.top, 14).frame(minHeight: 44)
+                        } label: {
+                            Text("About Still Point").frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }.font(Theme.serif(19)).padding(.top, 14)
                     }
                     if let today {
                         TodayBlock(picture: today, width: inner)
@@ -149,7 +153,7 @@ struct GalleryView: View {
                 }
             }
             .onChange(of: model.backToTop) { _, r in
-                if r.tab == .gallery { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                if r.tab == .gallery { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
             }
             }
             }

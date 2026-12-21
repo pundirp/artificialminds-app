@@ -15,10 +15,10 @@ struct ReadingBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            if let back { icon("am-back-short", Words.back, back) }
+            if let back { icon("am-back-short", Words.back, back).accessibilitySortPriority(2) }
             Text(Words.appName).font(Theme.serif(20, relativeTo: .headline))
                 .lineLimit(1).minimumScaleFactor(0.55)
-                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("bar-title")
+                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("bar-title").accessibilitySortPriority(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let contents { icon("am-contents", Words.contents, contents) }
             else {
@@ -39,6 +39,8 @@ struct ReadingBar: View {
         .foregroundStyle(Theme.ink).buttonStyle(.plain)
         .padding(.leading, back == nil ? 16 : 2).padding(.trailing, 4)
         .frame(minHeight: 48).background(Theme.paper)
+        .accessibilityElement(children: .contain)
+        .accessibilitySortPriority(1)
         .overlay(alignment: .bottom) { Divider() }
         .sheet(isPresented: $menu, onDismiss: {
             let next = afterClose
@@ -80,15 +82,15 @@ private struct ReadingMenu: View {
         VStack(spacing: 0) {
             HStack {
                 InkIcon("am-search", size: 20)
-                TextField(Words.search, text: $query).focused($focus).submitLabel(.search)
+                TextField(Words.search, text: $query).frame(minHeight: 44).focused($focus).submitLabel(.search)
                 Button { dismiss() } label: {
-                    InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44)
+                    InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44).contentShape(Rectangle())
                 }.accessibilityLabel(Words.close)
             }.padding(.top, 12)
             HStack {
-                Button("Full site map") { map.toggle() }.accessibilityAddTraits(map ? .isSelected : [])
+                Button { map.toggle() } label: { Text("Full site map").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }.accessibilityAddTraits(map ? .isSelected : [])
                 Spacer()
-                Button(Words.settings, action: settings)
+                Button(action: settings) { Text(Words.settings).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
             }.frame(minHeight: 44)
             Divider()
             ScrollView {
@@ -101,8 +103,9 @@ private struct ReadingMenu: View {
                         }
                     }.padding(.vertical, 14)
                 }
-                Button("About Artificial Minds") { select(SiteURL.root.appendingPathComponent("about/about.html")) }
-                    .frame(minHeight: 44)
+                Button { select(SiteURL.root.appendingPathComponent("about/about.html")) } label: {
+                    Text("About Artificial Minds").frame(minHeight: 44).contentShape(Rectangle())
+                }
             }.scrollDismissesKeyboard(.interactively)
         }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
             .font(Theme.serif(17)).buttonStyle(.plain)
@@ -142,22 +145,26 @@ struct ArticleMap: View {
                 let all = query.isEmpty || page.title.localizedCaseInsensitiveContains(query)
                 if all || !matches.isEmpty {
                     HStack {
-                        Button(page.title) { select(page.url) }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        Button { select(page.url) } label: {
+                            Text(page.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+                        }
                         if !page.chapters.isEmpty && query.isEmpty {
                             Button {
                                 if !expanded.insert(page.id).inserted { expanded.remove(page.id) }
                             } label: {
-                                Image(systemName: expanded.contains(page.id) ? "chevron.up" : "chevron.down").frame(width: 44, height: 44)
-                            }.accessibilityLabel(Words.contents)
+                                Image(systemName: expanded.contains(page.id) ? "chevron.up" : "chevron.down").frame(width: 44, height: 44).contentShape(Rectangle())
+                            }.accessibilityLabel(Text(Words.contents + ", " + page.title))
                         }
                     }
                     if expanded.contains(page.id) || !query.isEmpty {
                         ForEach(all ? page.chapters : matches, id: \.id) { chapter in
-                            Button(chapter.title) {
+                            Button {
                                 var parts = URLComponents(url: page.url, resolvingAgainstBaseURL: false)
                                 parts?.fragment = chapter.id
                                 if let url = parts?.url { select(url) }
-                            }.frame(minHeight: 44).padding(.leading, 18).foregroundStyle(Theme.inkSoft)
+                            } label: {
+                                Text(chapter.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+                            }.padding(.leading, 18).foregroundStyle(Theme.inkSoft)
                         }
                     }
                     Divider()

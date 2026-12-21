@@ -113,14 +113,17 @@ struct OpenCardPanel: View {
                     .frame(maxWidth: .infinity)
                     .onTapGesture { open() }
             }
-            Button { open() } label: { Text(openTitle(art)) }
+            Button { open() } label: {
+                Text(openTitle(art))
+                    .padding(.top, titleSize * 0.875)
+                    .padding(.bottom, titleSize * 0.375)
+                    .frame(minHeight: 44).contentShape(Rectangle())
+            }
                 .buttonStyle(.plain).multilineTextAlignment(.leading)
                 .accessibilityIdentifier(card.opensGallery ? Words.openGallery : Words.read)
                 .font(Theme.serif(titleSize, relativeTo: .title2))
                 .lineSpacing(titleSize * 0.12)
                 .foregroundStyle(Theme.red)
-                .padding(.top, titleSize * 0.875)
-                .padding(.bottom, titleSize * 0.375)
                 .accessibilityAddTraits([.isHeader, .isLink])
             if let line = card.piece.card?.line ?? card.piece.description {
                 Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
@@ -489,7 +492,7 @@ struct HomeBands: View {
             }
             .onChange(of: model.backToTop) { _, r in
                 // A tap on Home when Home is shown: back to the introduction (review S-29).
-                if r.tab == .home { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) }; model.homeTopCard = nil }
+                if r.tab == .home { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }; model.homeTopCard = nil }
             }
         }
         .onAppear {

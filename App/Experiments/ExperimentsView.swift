@@ -7,6 +7,7 @@ import AMCore
 /// 13-pt corners, the drawing on its pale tile), its drawing at the left, larger as the window grows; the essay's card
 /// above them is drawn the same way, so its drawing is no thumbnail beside a full-width row.
 struct ExperimentsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -47,7 +48,7 @@ struct ExperimentsView: View {
                 }
                 .remembersScroll(LastPlace.experimentsOffset)
                 .onChange(of: model.backToTop) { _, r in
-                    if r.tab == .experiments { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                    if r.tab == .experiments { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
                 }
             }
         }
