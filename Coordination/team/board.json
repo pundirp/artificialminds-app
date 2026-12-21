@@ -1727,7 +1727,7 @@
       "owner": "Astra / Test assembly C13",
       "base": "astra/ios-combined-1221-c12",
       "start": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c13.md"
@@ -1737,11 +1737,18 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c12": "47268fb3f5ffb9d61b168221fa7a592f0f6f7766",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-cache-1221-d12": "a9b635bc4e57dfdd312cbd156e771f3590715ddb",
+        "astra/ios-cache-1221-d8": "920edc600e382ae15f4347afa25876fb087a138d",
+        "astra/ios-cache-1221-d11": "9eb2873f90832374a0f456121c70064ecd88b0d7",
+        "astra/ios-cache-1221-d13": "ded6efd25aa6a30d0cf20dd4483191ae711df446"
       },
-      "updated": "2026-12-21T18:31:00.644Z",
-      "note": "Transfer C12 assembly claim to C13 for isolated QA of D12 and D13 with D8 and D11 ancestry. No runner or shared product changes."
+      "updated": "2026-12-21T18:46:25.938Z",
+      "note": "C13 3f72a26dc01025ec259af4c99345408130ca544e delivered to lead QA for isolated testing. Four source ancestors, five files and 68 isolated image checks verified. D14 dependency, no D14 change. Independent build and device checks pending.",
+      "head": "3f72a26dc01025ec259af4c99345408130ca544e",
+      "published": "3f72a26dc01025ec259af4c99345408130ca544e",
+      "reports_commit": "8470dc0e4e53615539fb53fec8869eb54a332a21"
     },
     {
       "id": "ios-resume-1221-r10",
