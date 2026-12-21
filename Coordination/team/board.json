@@ -678,7 +678,7 @@
       "branch": "astra/ios-resume-1221-r6",
       "base": "astra/ios-combined-1221-c3",
       "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
-      "state": "review",
+      "state": "closed",
       "scope": [
         "app/Contract/bridge-v1.md",
         "app/App/Reader/SiteWebView.swift",
@@ -687,7 +687,7 @@
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r6.md"
       ],
       "why": "QA-037. Preserve the Canon fiction or nonfiction selection with reading position over Home. Verified C3 includes I1 and R2, 87 ahead and zero behind main.",
-      "note": "QA-037 local checks passed, independent UI and full regression with lead. C5 verified descendant, identical reader.js/test. Release these two paths to ios-resume-1221-r7 for QA-011 Law route. No further product edits.",
+      "note": "QA-037 local checks passed, independent UI and full regression with lead. C5 verified descendant, identical reader.js/test. Release these two paths to ios-resume-1221-r7 for QA-011 Law route. No further product edits. Verified C6 ancestor. Frozen, reader paths transferred to ios-resume-1221-r8.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -696,7 +696,7 @@
         "astra/ios-place-1221-r2": "38aee616c60dcc11aa3e2e4c90f5124315d8381f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T16:46:38.973Z",
+      "updated": "2026-12-21T17:04:59.148Z",
       "published": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d",
       "reports_commit": "dfd36edc699018272011f66eff90430f32a7c5ee"
     },
@@ -837,14 +837,14 @@
       "branch": "astra/ios-resume-1221-r7",
       "base": "astra/ios-combined-1221-c5",
       "start": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
-      "state": "review",
+      "state": "closed",
       "scope": [
         "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r7.md"
       ],
       "why": "QA-011 Law chapter underlining from the full site map. Use C5 verified 97 commits over main, zero behind, R6 ancestor.",
-      "note": "QA-011 Law from site map. JavaScriptCore C5 68 passes 10 failures, R7 78 passes. Controlled overlap, actual SE geometry unconfirmed.. No runner, UI or full suite. Lead coordinates independent verification.",
+      "note": "QA-011 Law from site map. JavaScriptCore C5 68 passes 10 failures, R7 78 passes. Controlled overlap, actual SE geometry unconfirmed.. No runner, UI or full suite. Lead coordinates independent verification. Verified C6 ancestor. Frozen, reader paths transferred to ios-resume-1221-r8.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -853,7 +853,7 @@
         "astra/ios-place-1221-r2": "38aee616c60dcc11aa3e2e4c90f5124315d8381f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T16:51:03.377Z",
+      "updated": "2026-12-21T17:05:00.222Z",
       "published": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
       "reports_commit": "85c58e118e43fa93987f80b0fac01c2347524bdd"
     },
@@ -976,6 +976,34 @@
       "why": "QA-020. Check the experiment dismissal distinctly from the iPad Contents Close control after job 156899147563 failed at line 42.",
       "note": "Lead assigned C6 2174918, 103 ahead zero behind main. C1 and C6 test identical. Test only, no UI, product or runner edits.",
       "updated": "2026-12-21T17:03:17.801Z"
+    },
+    {
+      "id": "ios-resume-1221-r8",
+      "owner": "Astra / resume-r8",
+      "branch": "astra/ios-resume-1221-r8",
+      "base": "astra/ios-combined-1221-c6",
+      "start": "217491805848d49985c7ee95b86d460be9b12683",
+      "state": "active",
+      "scope": [
+        "app/Contract/reader.js",
+        "app/tools/test-reader-place.js",
+        "app/Contract/bridge-v1.md",
+        "app/App/Reader/SiteWebView.swift",
+        "app/App/Reader/ReaderView.swift",
+        "app/Coordination/astra-reports/tasks/ios-resume-1221-r8.md"
+      ],
+      "why": "QA-045. Restore the selected chapter and reader progress without saving a synthetic place. C6 103 ahead, zero behind main. R6 and R7 verified ancestors.",
+      "note": "Handoffs from I1, R6 and R7. Lead owns UI and independent checks.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/ios-combined-1221-c6": "217491805848d49985c7ee95b86d460be9b12683",
+        "astra/ios-interact-1221-i1": "12c2541fca75c03940e58a4e8c6ee71fa8ed59ce",
+        "astra/ios-resume-1221-r6": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d",
+        "astra/ios-resume-1221-r7": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d"
+      },
+      "updated": "2026-12-21T17:05:00.222Z"
     }
   ]
 }
