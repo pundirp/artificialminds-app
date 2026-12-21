@@ -1,0 +1,39 @@
+--- a/can-artificial-minds-feel/c05-grammar-trap.html
++++ b/can-artificial-minds-feel/c05-grammar-trap.html
+@@ -1140,6 +1140,15 @@
+     if(!btn){ return; }
+ 
+     busy = true;
++    // Keep the explanation after restore until the next accepted lift.
++    if(lifted === 0){
++      summary.hidden = true;
++      summary.classList.remove("show");
++      if(note){
++        note.classList.remove("show");
++        note.setAttribute("aria-hidden", "true");
++      }
++    }
+     if(hint){ hint.style.opacity = "0"; }
+ 
+     var word = btn.textContent;
+@@ -1205,7 +1214,7 @@
+     if(lifted >= LINES.length){
+       window.setTimeout(function(){
+         summary.hidden = false;
+-        requestAnimationFrame(function(){ summary.classList.add("show"); });
++        requestAnimationFrame(function(){ if(!summary.hidden){ summary.classList.add("show"); } });
+       }, reduced ? 0 : 900);
+     }
+   }
+@@ -1220,7 +1229,10 @@
+       for(var i=0;i<items.length;i++){ items[i].parentNode.removeChild(items[i]); }
+       tray.appendChild(trayEmpty);
+       if(hint){ hint.style.opacity = ""; }
+-      if(note){ note.classList.add("show"); }
++      if(note){
++        note.removeAttribute("aria-hidden");
++        note.classList.add("show");
++      }
+     });
+   }
+ 
