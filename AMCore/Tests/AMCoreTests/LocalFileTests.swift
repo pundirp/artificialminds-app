@@ -10,9 +10,9 @@ final class LocalFileTests: XCTestCase {
         let f = Fetcher(client: net, store: try FileStore(root: tempDir()))
         let small = URL(string: "https://artificial-minds.org/stillpoint/images/x-400.webp")!
         let large = URL(string: "https://artificial-minds.org/stillpoint/images/x-1200.webp")!
-        _ = await f.seed([(small, Data([7, 7]))])
+        _ = await f.seed([(small, ImageFixtures.webP)])
         let got = await f.localFile(small)
-        XCTAssertEqual(got?.data, Data([7, 7]))
+        XCTAssertEqual(got?.data, ImageFixtures.webP)
         let none = await f.localFile(large)
         XCTAssertNil(none, "a file the device lacks is not fetched")
         let asked = await net.requests()
@@ -23,12 +23,12 @@ final class LocalFileTests: XCTestCase {
         let dir = tempDir()
         let file = dir.appendingPathComponent("p.webp")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        try Data([1, 2]).write(to: file)
+        try ImageFixtures.otherWebP.write(to: file)
         let u = URL(string: "https://artificial-minds.org/a/p.webp")!
         let f = Fetcher(client: FakeNetwork(), store: try FileStore(root: tempDir()),
                         bundle: [SiteURL.key(u): BundledFile(file: file, hash: "h")])
         let got = await f.localFile(u)
-        XCTAssertEqual(got?.data, Data([1, 2]))
+        XCTAssertEqual(got?.data, ImageFixtures.otherWebP)
     }
 
     /// Every gallery picture's small copy is among the files a first launch puts on the device (Starter/files), so

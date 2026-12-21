@@ -158,7 +158,7 @@ final class DeepStressFetcherTests: XCTestCase {
         let net = DSSNet()
         let (f, store, ledgerURL) = try make(net)
         let picture = URL(string: "https://artificial-minds.org/stress/unkept.webp")!
-        let body = Data(repeating: 0x42, count: 5_000)
+        let body = ImageFixtures.webP
         await net.on(picture, delay: 0, dssOK(body))
         // A file where the store's folder should be: every rename into it fails (Linux has no way to fill a disk here;
         // `.full` takes the same path).

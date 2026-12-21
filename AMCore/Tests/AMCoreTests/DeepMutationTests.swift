@@ -119,14 +119,21 @@ final class DeepMutationSyncTests: XCTestCase {
         let css = u("/css/site.css"), png = u("/img/plain.png")
         await net.on(css.absoluteString, .success(HTTPResponse(status: 200, body: Data(
             "body{background:url(bg.png)} @font-face{src:url('/fonts/a.woff2') format('woff2')}".utf8))))
-        await net.on(png.absoluteString, .success(HTTPResponse(status: 200, body: Data("url(not-a-file.png)".utf8))))
+        // Also keep a UTF-8 control, since a PNG cannot be decoded as UTF-8 even if the CSS guard is removed.
+        let note = u("/img/note.txt")
+        await net.on(note.absoluteString, .success(HTTPResponse(status: 200, body: Data("url(not-a-file.png)".utf8))))
+        let image = ImageFixtures.pngWithCSSComment
+        XCTAssertNotNil(image.range(of: Data("url(not-a-file.png)".utf8)))
+        await net.on(png.absoluteString, .success(HTTPResponse(status: 200, body: image)))
         let fetcher = Fetcher(client: net, store: try FileStore(root: tempDir()))
         _ = try await fetcher.file(css, expected: nil)
         _ = try await fetcher.file(png, expected: nil)
+        _ = try await fetcher.file(note, expected: nil)
         let ledger = await fetcher.currentLedger()
         let learnt = Set((ledger.assets[SiteURL.key(css)] ?? []).map(SiteURL.key))
         XCTAssertEqual(learnt, [SiteURL.key(u("/css/bg.png")), SiteURL.key(u("/fonts/a.woff2"))])
         XCTAssertNil(ledger.assets[SiteURL.key(png)], "a picture loads nothing")
+        XCTAssertNil(ledger.assets[SiteURL.key(note)], "plain text is not a style sheet")
         XCTAssertTrue(ledger.assets(of: css).contains { SiteURL.key($0) == SiteURL.key(u("/fonts/a.woff2")) })
     }
 

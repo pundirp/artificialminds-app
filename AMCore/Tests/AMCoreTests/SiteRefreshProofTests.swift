@@ -97,11 +97,12 @@ final class SiteRefreshProofTests: XCTestCase {
         var addresses = shipped.pieces.filter { $0.status.isShown && $0.kind != .gallery }.map(\.url)
         XCTAssertEqual(addresses.count, 16)
         addresses += [Self.picture10, Self.fonts, Self.privacy, Self.about]
-        for u in addresses { await net.on(u.absoluteString, Self.ok(edited)) }
+        for u in addresses { await net.on(u.absoluteString, Self.ok(u == Self.picture10 ? ImageFixtures.webP : edited)) }
 
         for u in addresses {
             let f = try await open(u, sync, fetcher)
             XCTAssertEqual(f.provenance, .bundle, "\(u.lastPathComponent) comes from the app's own copy")
+            if u == Self.picture10 { XCTAssertNotEqual(f.data, ImageFixtures.webP) }
             XCTAssertNotEqual(f.data, edited, "\(u.lastPathComponent) shows the words of the build")
         }
         for u in addresses {
@@ -152,7 +153,8 @@ final class SiteRefreshProofTests: XCTestCase {
         let net = FakeNetwork()
         let (sync, fetcher, store) = try await app(net)
         let shippedPicture = try Data(contentsOf: Self.bundle[SiteURL.key(Self.picture10)]!.file)
-        let newPicture = Data("a new picture under the old name".utf8)
+        let newPicture = ImageFixtures.webP
+        XCTAssertNotEqual(newPicture, shippedPicture)
         let newFonts = Data("@font-face { font-family: x; }".utf8)
         await net.on(Self.picture10.absoluteString, Self.ok(newPicture))
         await net.on(Self.fonts.absoluteString, Self.ok(newFonts))
@@ -180,6 +182,7 @@ final class SiteRefreshProofTests: XCTestCase {
         XCTAssertEqual(first.provenance, .staleStore); XCTAssertEqual(first.data, shippedPicture)
         await waitUntilStored(h, in: store)
         let second = try await open(Self.picture10, sync, fetcher)
+        XCTAssertEqual(second.provenance, .store)
         XCTAssertEqual(second.data, newPicture)
         n = await requests(net, to: Self.picture10)
         XCTAssertEqual(n, 1)
@@ -208,7 +211,7 @@ final class SiteRefreshProofTests: XCTestCase {
         }))
         await net.on(essay.absoluteString, Self.ok(page))
         await net.on(exp.absoluteString, Self.ok(xpage))
-        await net.on(drawing.absoluteString, Self.ok(Data("drawing".utf8)))
+        await net.on(drawing.absoluteString, Self.ok(ImageFixtures.webP))
 
         let outcome = await sync.refresh(force: true)
         guard case .updated(let diff) = outcome else { return XCTFail("\(outcome)") }
@@ -227,6 +230,7 @@ final class SiteRefreshProofTests: XCTestCase {
         XCTAssertEqual(x.provenance, .network)
         let d = try await open(drawing, sync, fetcher)
         XCTAssertEqual(d.provenance, .network, "the card's drawing comes from the site")
+        XCTAssertEqual(d.data, ImageFixtures.webP)
 
         // Opened once, it stays readable offline.
         await net.on(essay.absoluteString, .failure(.offline))
