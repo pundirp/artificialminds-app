@@ -126,8 +126,40 @@ public actor Fetcher {
             ["ico", "bmp", "tif", "tiff", "heic", "heif", "jxl", "apng"].contains(url.pathExtension.lowercased())
     }
 
+    /// ImageIO can decode a thumbnail from a partial JPEG. Follow the outer stream to its
+    /// end marker, skipping length-prefixed segments (including any embedded thumbnail).
+    private static func completeJPEG(_ data: Data) -> Bool {
+        data.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) -> Bool in
+            guard let base = bytes.baseAddress else { return false }
+            var i = 2  // after SOI
+            var sawScan = false
+            while i < bytes.count {
+                guard let marker = memchr(base + i, 0xff, bytes.count - i) else { return false }
+                i = base.distance(to: marker)
+                while i < bytes.count && bytes[i] == 0xff { i += 1 }
+                guard i < bytes.count else { return false }
+                let code = bytes[i]
+                i += 1
+                switch code {
+                case 0x00, 0x01, 0xd0...0xd7: continue  // stuffed byte, TEM or restart
+                case 0xd8: return false  // new image before the outer image ended
+                case 0xd9: return sawScan  // allow trailing bytes
+                default:
+                    guard bytes.count - i >= 2 else { return false }
+                    let length = Int(bytes[i]) * 256 + Int(bytes[i + 1])
+                    guard length >= 2, length <= bytes.count - i else { return false }
+                    if code == 0xda { sawScan = true }
+                    i += length
+                }
+            }
+            return false
+        }
+    }
+
     private static func validImage(_ data: Data) -> Bool {
         guard !data.isEmpty else { return false }
+        let jpeg = data.starts(with: [255,216])
+        if jpeg && !completeJPEG(data) { return false }
         // ImageIO can accept the beginning of a PNG before it has a complete last chunk.
         let png = data.starts(with: [137,80,78,71,13,10,26,10])
         if png && data.range(of: Data([0,0,0,0,73,69,78,68,174,66,96,130]), options: .backwards) == nil {
@@ -145,7 +177,7 @@ public actor Fetcher {
         #else
         // The Linux index tool has no system image decoder. Recognize common binary containers.
         if png { return data.count >= 57 && data.dropFirst(12).starts(with: "IHDR".utf8) }
-        if data.starts(with: [255,216,255]) { return data.count > 16 && data.suffix(2).elementsEqual([255,217]) }
+        if jpeg { return data.count > 16 }
         if data.starts(with: "GIF8".utf8) { return data.count > 13 && data.last == 59 }
         if data.starts(with: "RIFF".utf8) { return data.count >= 20 && data.dropFirst(8).starts(with: "WEBP".utf8) }
         if data.count >= 24 && (data.dropFirst(4).starts(with: "ftyp".utf8) ||

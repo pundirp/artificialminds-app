@@ -17,7 +17,11 @@ public struct Ledger: Codable, Sendable, Equatable {
     /// Successfully decoded image blobs, identified by content hash. Older ledgers start unverified.
     var verifiedImages: Set<String> = []
 
-    enum CodingKeys: String, CodingKey { case files, opened, keep, lastVisit, assets, verifiedImages }
+    enum CodingKeys: String, CodingKey {
+        case files, opened, keep, lastVisit, assets
+        // Ignore old thumbnail-only approvals. Revalidate the stored bytes once on upgrade.
+        case verifiedImages = "verifiedImagesV2"
+    }
 
     /// Every field is optional on read, so a ledger written by an older build still loads.
     public init(from decoder: Decoder) throws {

@@ -1,5 +1,8 @@
 import Foundation
 import XCTest
+#if canImport(ImageIO)
+import ImageIO
+#endif
 @testable import AMCore
 
 private actor ImageResponder: HTTPClient {
@@ -15,6 +18,69 @@ private actor ImageResponder: HTTPClient {
 final class ImageResponseTests: XCTestCase {
     private let png = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")!
     private let html = Data("\u{FEFF}  <!-- login -->\n<!DOCTYPE HTML><html><body>Sign in</body></html>".utf8)
+
+    #if canImport(ImageIO)
+    private func jpeg(size: Int, embedded: Bool) throws -> Data {
+        var bytes = [UInt8](repeating: 0, count: size * size)
+        for i in bytes.indices {
+            let row = i / size, col = i % size
+            bytes[i] = UInt8(truncatingIfNeeded: row * 3 + col / 4 + col * row / 240)
+        }
+        let provider = try XCTUnwrap(CGDataProvider(data: Data(bytes) as CFData))
+        let image = try XCTUnwrap(CGImage(width: size, height: size, bitsPerComponent: 8, bitsPerPixel: 8,
+            bytesPerRow: size, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: 0),
+            provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent))
+        let out = NSMutableData()
+        let dest = try XCTUnwrap(CGImageDestinationCreateWithData(out, "public.jpeg" as CFString, 1, nil))
+        CGImageDestinationAddImage(dest, image, [kCGImageDestinationLossyCompressionQuality: 0.73,
+                                                 kCGImageDestinationEmbedThumbnail: embedded] as CFDictionary)
+        XCTAssertTrue(CGImageDestinationFinalize(dest))
+        return out as Data
+    }
+
+    func testTruncatedJPEGAndLegacyThumbnailApprovals() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let index = Fixture.index
+        let url = try XCTUnwrap(index.pictures.first { TodaysPicture.isShown($0, in: index) }?.file)
+        for size in [1500, 600] {
+            let bytes = try jpeg(size: size, embedded: size == 600)
+            let store = try FileStore(root: root.appendingPathComponent(String(size)))
+            for pct in [1, 5, 10, 20, 40, 50, 75, 90, 99] {
+                let short = Data(bytes.prefix(bytes.count * pct / 100))
+                let client = ImageResponder(.init(status: 200, headers: ["Content-Type": "image/jpeg"], body: short))
+                let fetcher = Fetcher(client: client, store: store)
+                let value = try? await fetcher.file(url, expected: nil)
+                XCTAssertNil(value, "Accepted \(size) at \(pct)%")
+                let after = await fetcher.currentLedger()
+                XCTAssertFalse(KeepPass.galleryComplete(index: index, ledger: after, stored: store.has,
+                                                        carries: { $0 != url }))
+            }
+
+            // The previous check could verify only the embedded preview inside APP1.
+            let hash = try store.put(Data(bytes.prefix(bytes.count / 10)))
+            var old = Ledger()
+            old.keep.insert(.galleryPictures)
+            old.files[SiteURL.key(url)] = hash
+            let file = root.appendingPathComponent("legacy.json")
+            var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(old)) as? [String: Any])
+            json.removeValue(forKey: "verifiedImagesV2")
+            json["verifiedImages"] = [hash]
+            try JSONSerialization.data(withJSONObject: json).write(to: file)
+            let trailing = bytes + Data([0, 0, 0])
+            let client = ImageResponder(.init(status: 200, body: trailing))
+            let recovered = Fetcher(client: client, store: store, ledger: Ledger.load(from: file), ledgerURL: file)
+            let stale = await recovered.localFile(url)
+            XCTAssertNil(stale)
+            let migrated = Ledger.load(from: file)
+            XCTAssertTrue(migrated.keep.contains(.galleryPictures))
+            XCTAssertNil(migrated.files[SiteURL.key(url)])
+            let restored = try await recovered.file(url, expected: nil)
+            XCTAssertEqual(restored.data, trailing)
+            XCTAssertTrue(Ledger.load(from: file).verifiedImages.contains(restored.hash))
+        }
+    }
+    #endif
 
     func testPortalNeverCachedAsPicture() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
