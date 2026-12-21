@@ -658,20 +658,19 @@
       "start": "f5593aff6ffee4b23fb496ba881d15ce376de803",
       "state": "review",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/AMCore/Sources/AMCore/Sync/ScreenStates.swift",
         "app/AMCore/Tests/AMCoreTests/ScreenReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r5.md"
       ],
       "why": "QA-035. Track the restored picture identity so a later external address can dismiss the right viewer. Verified C3 includes D2 and R4, 87 ahead of main and zero behind.",
-      "note": "QA-035 stale presenter key, verified 10 Swift tests plus isolated late-address replay. No runner, UI or full suite. Lead coordinates independent verification.",
+      "note": "QA-035. 10 Swift tests and isolated late-address replay passed. No runner/UI, independent retest remains with lead. C4 c69f55c3f10ae8204c9874e1aa9a0757769bf46e verified descendant with identical AppModel.swift. AppModel handed off to ios-search-1221-k5. No further product edits.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "astra/ios-combined-1221-c3": "f5593aff6ffee4b23fb496ba881d15ce376de803",
         "astra/ios-offline-1221-d2": "36e572e9f71486efc6d5ab43251aa4a074bec32f"
       },
-      "updated": "2026-12-21T16:27:11.309Z",
+      "updated": "2026-12-21T16:39:09.361Z",
       "published": "3d736ca06ff5c8047ed9e9e1ae4fde872e26d517",
       "reports_commit": "bbe82f9af2de3c00e6b868ea92b9964a25ee649d"
     },
