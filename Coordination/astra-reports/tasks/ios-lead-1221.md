@@ -66,16 +66,24 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-052 | M | Reopening Search loses submitted state | Keyboard | 3f2d909 | Mini C2 4 to 63 to 4. Retest C11 |
 | QA-053 | M | Experiment search drops the target passage | Interactions | d512202, f4a6d87 | Movie and all ten column labels passed isolated I10 retest |
 | QA-054 | M | Mirror Search offers hidden prompts and report | Interactions | f4a6d87 | SE C6 confirmed twice. I10 independent logic passed |
-| QA-055 | H | HTML mistaken for offline artwork | Devices | ded6efd | D13 independent cutoff checks passed. C13 3f72a26 pending device |
-| QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | Folded Duo C2 confirmed. N7 isolated 192/192 |
-| QA-057 | M | Low Data change during a download | Devices | a9b635b | Independent replay found retry still fires |
+| QA-055 | H | HTML mistaken for offline artwork | Devices | ded6efd | Confirmed on baseline SE without thumbnail. C13 device comparison queued |
+| QA-056 | M | Settings origin lost after nested overlay | Navigation | 3c2b25a | SE baseline and folded C2 confirmed. N7 isolated 192/192 |
+| QA-057 | M | Low Data change during a download | Devices | a9b635b, 0bcde41 | C13 failed. Independent D14 simulated transitions passed |
 | QA-058 | H | Remove can fail on full disk | Devices | dfb6527 | Baseline failed on full disk. D10 isolated replay passed |
 | QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
-| QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | Folded C2 maximum confirmed |
-| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | Folded C2 twice |
+| QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE baseline and folded C2 maximum confirmed |
+| QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | SE baseline and folded C2 twice |
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | Navigation isolated replay 192/192. Device pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
+
+## SE baseline · bdb1572 · portrait · run 50865810678
+
+- QA-055. With the ordinary starter cache, Settings → Keep Gallery and a later Remove → Keep appeared successful. Even after relaunch the viewer could display the bundled 600-pixel fallback. The offline launch used a separate store, so that observation does not show the original was kept.
+- Reproduce on unseeded first launch (-uiTestingFirstLaunch, fixture A). Serve HTTP 200 HTML instead of image bytes for all variants of Eight Hundred Years on One Stone from the local test server. Settings → Keep Gallery → wait for completion → Done → Gallery → scroll → first tile. Expected incomplete status with a retry. Actual “Kept on this device, 44 MB” with a blank tile and “This needs a connection.” Picture 2 opened, returning to 1 failed. Settings still claimed completion. The same steps in a fresh store with fixture B (valid files) gave the same success label and a working tile and viewer. This is a controlled failure case, not a claim about the live service. Screens observed directly. Further screenshot publication paused.
+- QA-056. Latest → Keep for offline → About → Back returned to Settings. Repeat opening Menu → Full site map → The Mirror Search inside About, then Close → Back. Skips Settings and returns to Latest.
+- QA-060. Latest → maximum system text → Keep for offline. Only Reading and the text sample were visible. QA-061. Law → Contents → Appendix A → maximum system text → Contents. The selected item is not visible until scrolling down one screen.
+- C15 b1f2232 adds R10 and D14 to C13. D14 independently stopped a 503 retry and a late 200 write under simulated Low Data while preserving foreground reads and later refresh. Six read-only simulator jobs queued on 50873888078. No comprehensive round completed.
 
 ## SE preview · temporary bundled page proposals ea1da76 on 293c1a2 · 50865474216
 
