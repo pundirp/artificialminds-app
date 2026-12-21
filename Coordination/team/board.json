@@ -840,14 +840,14 @@
       "branch": "astra/ios-resume-1221-r7",
       "base": "astra/ios-combined-1221-c5",
       "start": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Contract/reader.js",
         "app/tools/test-reader-place.js",
         "app/Coordination/astra-reports/tasks/ios-resume-1221-r7.md"
       ],
       "why": "QA-011 Law chapter underlining from the full site map. Use C5 verified 97 commits over main, zero behind, R6 ancestor.",
-      "note": "Reader bridge and focused tests only. No simulator or runner.",
+      "note": "QA-011 Law from site map. JavaScriptCore C5 68 passes 10 failures, R7 78 passes. Controlled overlap, actual SE geometry unconfirmed.. No runner, UI or full suite. Lead coordinates independent verification.",
       "repository": "pundirp/artificialminds-app",
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
@@ -856,7 +856,9 @@
         "astra/ios-place-1221-r2": "38aee616c60dcc11aa3e2e4c90f5124315d8381f",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
-      "updated": "2026-12-21T16:47:05.056Z"
+      "updated": "2026-12-21T16:51:03.377Z",
+      "published": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
+      "reports_commit": "85c58e118e43fa93987f80b0fac01c2347524bdd"
     },
     {
       "id": "site-attention-1221-i5",
