@@ -33,4 +33,18 @@ final class SearchRoutingTests: XCTestCase {
         XCTAssertTrue(app.textFields["search-field"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(caption.waitForExistence(timeout: 10))
     }
+
+    func testSearchOmitsUnreachableWebControls() {
+        let app = search("10where")
+        XCTAssertTrue(app.staticTexts["Nothing on Artificial Minds has these words."].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["search-row"].firstMatch.exists)
+
+        let field = app.textFields["search-field"].firstMatch
+        app.buttons["Clear"].firstMatch.tap()
+        field.tap()
+        field.typeText("free to use under CC BY\n")
+        XCTAssertTrue(app.staticTexts["Nothing has all these words. These results have the most of them."].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons.matching(identifier: "search-row")
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "free to use under CC BY")).firstMatch.exists)
+    }
 }
