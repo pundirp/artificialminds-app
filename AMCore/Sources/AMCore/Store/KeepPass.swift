@@ -7,11 +7,24 @@ public enum KeepPass {
     /// Low Data Mode, and a picture also kept for a widget or thumbnail may have reason .always.
     public static func galleryComplete(index: ContentIndex, ledger: Ledger, stored: (String) -> Bool,
                                        carries: (URL) -> Bool) -> Bool {
+        let count = galleryAvailability(index: index, ledger: ledger, stored: stored, carries: carries)
+        return count.available == count.total
+    }
+
+    /// A finished pass may have attempted all files and still be missing originals. Count
+    /// visible pictures, including bundled originals, without counting their smaller sizes.
+    public static func galleryAvailability(index: ContentIndex, ledger: Ledger, stored: (String) -> Bool,
+                                           carries: (URL) -> Bool) -> (available: Int, total: Int) {
+        var available = 0, total = 0
         for picture in index.pictures where TodaysPicture.isShown(picture, in: index) {
-            if let hash = ledger.files[SiteURL.key(picture.file)], stored(hash) { continue }
-            if !carries(picture.file) { return false }
+            total += 1
+            if let hash = ledger.files[SiteURL.key(picture.file)], stored(hash) {
+                available += 1
+            } else if carries(picture.file) {
+                available += 1
+            }
         }
-        return true
+        return (available, total)
     }
 
     /// The end of a keep pass: deletes what `planned` dropped and forgets what it forgot, but only what a plan made
