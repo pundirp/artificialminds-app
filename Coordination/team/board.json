@@ -452,7 +452,6 @@
       "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c2.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Continue C1 14145a9, 67 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -467,8 +466,8 @@
         "astra/ios-menu-1221-n4": "cb1a68b601ebd4be67c7989daa2130d4264b11b0",
         "astra/ios-search-1221-k3": "710bfdf358f6a20b5374405345b596c7b6d6856d"
       },
-      "updated": "2026-12-21T16:03:07.264Z",
-      "note": "C2 0a6cf6b delivered to lead for testing. Four parent tips and all twelve changed blobs verified. Swift syntax passed on ten files, JS reader replay 49/49. No device signoff. AppModel handed off from K3 for QA-033.",
+      "updated": "2026-12-21T16:14:11.565Z",
+      "note": "C2 0a6cf6b delivered to lead for testing. Four parent tips and all twelve changed blobs verified. Swift syntax passed on ten files, JS reader replay 49/49. No device signoff. AppModel handed off from K3 for QA-033. Handed shared/release to C3 for isolated testing only.",
       "head": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
       "published": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
       "reports_commit": "43e1d60a9f8177407535e390f6659d05141cea46"
@@ -571,6 +570,28 @@
       "updated": "2026-12-21T16:12:37.269Z",
       "published": "a900102aaca90b3e527b0f496413608cf5d0cba2",
       "reports_commit": "017b38947c7f376539eb486bc627fa2ed2e8abdd"
+    },
+    {
+      "id": "ios-combined-1221-c3",
+      "branch": "astra/ios-combined-1221-c3",
+      "owner": "Astra / Test assembly C3",
+      "base": "astra/ios-combined-1221-c2",
+      "start": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c3.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C2 0a6cf6b, 77 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-combined-1221-c2": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "updated": "2026-12-21T16:14:11.565Z",
+      "note": "Transfer C2 assembly claim to C3 for isolated QA of R3 D2 R4 K4 and QA-009. No runner or shared product changes."
     }
   ]
 }
