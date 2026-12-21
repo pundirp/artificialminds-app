@@ -1304,7 +1304,6 @@
       "start": "34570812cbfbb9dbf6519ec293e32f270f7a812a",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c10.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Continue C9 3457081, 124 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -1316,8 +1315,8 @@
         "astra/ios-combined-1221-c9": "34570812cbfbb9dbf6519ec293e32f270f7a812a",
         "astra/ios-panel-1221-i10": "f4a6d87c38a6a530137d565c394123d38aa1c0a2"
       },
-      "updated": "2026-12-21T18:08:07.022Z",
-      "note": "C10 293c1a2cd8802e1ad4def850649124beb5738f75 delivered to lead QA for isolated testing. I10 ancestry, three files and four isolated experiment search tests verified. Substitute JSONValue decoder. Independent build and device checks pending.",
+      "updated": "2026-12-21T18:18:54.265Z",
+      "note": "C10 293c1a2cd8802e1ad4def850649124beb5738f75 delivered to lead QA for isolated testing. I10 ancestry, three files and four isolated experiment search tests verified. Substitute JSONValue decoder. Independent build and device checks pending. Handed shared/release to C11 for isolated testing only.",
       "head": "293c1a2cd8802e1ad4def850649124beb5738f75",
       "published": "293c1a2cd8802e1ad4def850649124beb5738f75",
       "reports_commit": "2f7a1050ebfcbecf34b44c79250cd1c29846ae0c"
@@ -1515,6 +1514,28 @@
       ],
       "note": "K10 handed over AppModel.swift on board ed1dcbba. K10 128 ahead and zero behind main. No UI, runner or workflow.",
       "updated": "2026-12-21T18:17:08.522Z"
+    },
+    {
+      "id": "ios-combined-1221-c11",
+      "branch": "astra/ios-combined-1221-c11",
+      "owner": "Astra / Test assembly C11",
+      "base": "astra/ios-combined-1221-c10",
+      "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
+      "state": "active",
+      "scope": [
+        "shared/release",
+        "app/Coordination/astra-reports/tasks/ios-combined-1221-c11.md"
+      ],
+      "why": "Isolated test assembly commissioned by lead QA. Continue C10 293c1a2, 126 ahead of main and zero behind. No release actions or changes to shared product branches.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+      },
+      "updated": "2026-12-21T18:18:54.265Z",
+      "note": "Transfer C10 assembly claim to C11 for isolated QA of K10 and K11 including N7 and K9. No runner or shared product changes."
     }
   ]
 }
