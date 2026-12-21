@@ -2277,15 +2277,18 @@
         "astra/ios-cache-1221-d14": "0bcde413f35414b6471b91e0406b5dc56c774399",
         "astra/ios-cache-1221-d13": "ded6efd25aa6a30d0cf20dd4483191ae711df446"
       },
-      "state": "active",
+      "state": "review",
       "why": "QA-073. Preserve valid AVIF images when validating downloaded and cached artwork.",
       "scope": [
         "app/AMCore/Sources/AMCore/Sync/Fetcher.swift",
         "app/AMCore/Tests/AMCoreTests/ImageResponseTests.swift",
         "app/Coordination/astra-reports/tasks/ios-cache-1221-d18.md"
       ],
-      "note": "D14 and D13 transfer own Fetcher and image tests from byte-identical C21, 162 ahead 0 behind main. No UI, runner or workflow.",
-      "updated": "2026-12-21T20:48:49.937Z"
+      "note": "QA-073 9b86cfa9db7d40e268d964a71b698c4f8c56cc8b on C21. Swift SDK fixture, parse, 19/19 valid AVIF, 95/95 incomplete rejected. Independent native retest pending. Approved for isolated test assembly. Report 2f34885027d144d500e7a40da2a5583aa2b44a44.",
+      "updated": "2026-12-21T20:53:34.502Z",
+      "head": "9b86cfa9db7d40e268d964a71b698c4f8c56cc8b",
+      "published": "9b86cfa9db7d40e268d964a71b698c4f8c56cc8b",
+      "reports_commit": "2f34885027d144d500e7a40da2a5583aa2b44a44"
     },
     {
       "id": "ios-combined-1221-c22",
