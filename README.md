@@ -1,8 +1,12 @@
 # Artificial Minds | Start here
 
+**Astra, Opus, Fable and delegated agents** · [Working agreement](Coordination/team/WORKING-AGREEMENT.md) · [Live ownership](Coordination/team/board.json) · [Shared inbox](Coordination/team/messages.json) · [Read and validate requests](Coordination/team/inbox.py) · [Fable handoff](https://github.com/pundirp/artificialminds-app/blob/astra/reports/Coordination/astra-reports/tasks/ios-fable-1221-h1.md)
+
+Start every session by fetching GitHub and checking your task and team inbox. Record decisions, exact SHAs, responsibilities and evidence here so another session can resume without private chat history. Inbox entries require explicit reading and acknowledgement. A GitHub login alone cannot distinguish multiple agents. The team.py writer commands identify Astra only. Opus and Fable use their authorized identities and the equivalent manual steps below.
+
 This branch is the live coordination desk for the iOS app, Mac app and website. [Read the board](Coordination/team/board.json) before starting. [Read the latest app handoff](https://github.com/pundirp/artificialminds-app/blob/astra/reports/Coordination/astra-reports/NIGHT-REPORT.md). Never merge this branch into the product. Its other files are an old snapshot.
 
-**One task, one named session, one isolated checkout, one writer.** All agents use the same board, including Claude and child agents. Give each writer a unique ID such as ios-search-1221-j4. Pass this URL, task ID, scope and base SHA to every delegate. Review-only workers can read the same snapshot independently. If they need to edit, split the scope first. A shared GitHub login cannot identify a session.
+**One task, one named session, one isolated checkout, one writer.** All agents use the same board, including Opus, Fable and child agents. Give each writer a unique ID such as ios-search-1221-j4. Pass this URL, task ID, scope and base SHA to every delegate. Review-only workers can read the same snapshot independently. If they need to edit, split the scope first. A shared GitHub login cannot identify a session.
 
 ## 1. Establish what is current
 
@@ -79,7 +83,7 @@ python3 "$KIT/team.py" note "$TASK" --owner "$OWNER" --state review \
   --note "Exact head, run links, results, limitations and next action"
 ```
 
-Claude or the designated integrator checks both remote heads, diffs, tests, signoffs and overlapping work again. Integrate one change at a time. If the base or candidate changes, refresh dependent work and repeat required gates on the exact resulting head. Inspect actual tests, including skips and retries. No change after the release gate. No Astra merge to main. Only after verifying integration, cancellation or documented handoff may the owner close the claim.
+The designated integrator checks both remote heads, diffs, tests, signoffs and overlapping work again. Integrate one change at a time. If the base or candidate changes, refresh dependent work and repeat required gates on the exact resulting head. Inspect actual tests, including skips and retries. No change after the release gate. No Astra merge to main. Only after verifying integration, cancellation or documented handoff may the owner close the claim.
 
 ```sh
 python3 "$KIT/team.py" finish "$TASK" --owner "$OWNER" --state merged \
