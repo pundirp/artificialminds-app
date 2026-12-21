@@ -121,6 +121,7 @@ struct ExperimentScreen: View {
 
     var body: some View {
         let piece = model.piece(pieceID)
+        let target = model.readerExperiment ?? model.presentedExperiment
         NavigationStack {
             Group {
                 if let piece {
@@ -128,6 +129,7 @@ struct ExperimentScreen: View {
                     // again on a failure, or after the wait of ReaderStateMachine (step 6, F2); never a blank page for good.
                     ZStack {
                         SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
+                                    fragment: target?.pieceID == pieceID ? target?.searchFragment : nil,
                                     textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                                     onKey: { k in if k == "escape" { dismiss() } },
                                     onEvent: { e in

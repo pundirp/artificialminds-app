@@ -321,6 +321,65 @@ struct SiteWebView: UIViewRepresentable {
         return makeWarm(model: model).map { ($0, false) }
     }
 
+    // Search links carry an element ID and/or an encoded text directive. Run once
+    // between the experiment's paint frames, in isolation with no message handler.
+    private static let experimentLanding = #"""
+    (function() {
+      function decode(s) { try { return decodeURIComponent(s); } catch (_) { return s; } }
+      const [id, directive = ''] = fragment.split(':~:text=');
+      const anchor = id && document.getElementById(decode(id));
+      const parts = directive.split('&')[0].split(',');
+      const prefix = parts[0].endsWith('-') ? decode(parts.shift().slice(0, -1)) : '';
+      const phrase = decode(parts[0] || '');
+      function fold(s) { return s.normalize('NFC').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim(); }
+      function find(root, words) {
+        const nodes = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const spans = [];
+        let text = '', node, block, space = false;
+        while ((node = nodes.nextNode())) {
+          const el = node.parentElement;
+          if (!node.data.trim()) { space = true; continue; }
+          if (!el || el.closest('script, style, nav, [hidden], [aria-hidden="true"]')) continue;
+          if (!el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          if (!range.getClientRects().length) continue;
+          const next = el.closest('p, li, h2, h3, figcaption, blockquote');
+          if (text && (space || /^\s/.test(node.data) || block !== next)) text += ' ';
+          spans.push({at: text.length, node});
+          text += fold(node.data);
+          block = next;
+          space = /\s$/.test(node.data);
+        }
+        const i = text.indexOf(words);
+        if (i < 0) return null;
+        const at = i + words.length - fold(phrase).length;
+        const span = spans.reverse().find(s => s.at <= at);
+        if (!span) return null;
+        const range = document.createRange();
+        range.selectNodeContents(span.node);
+        // Offsets in folded text omit leading and repeated whitespace.
+        let offset = 0, end = -1;
+        for (const token of span.node.data.matchAll(/\S+/g)) {
+          end += 1 + fold(token[0]).length;
+          if (end > at - span.at) {
+            offset = token.index;
+            break;
+          }
+        }
+        range.setStart(span.node, offset);
+        return range.getClientRects()[0];
+      }
+      let rect;
+      if (fold(phrase)) {
+        const words = fold(prefix + ' ' + phrase);
+        rect = (anchor && find(anchor, words)) || find(document.body, words);
+      }
+      if (!rect && anchor) rect = anchor.getClientRects()[0];
+      if (rect) window.scrollBy({top: rect.top - Math.min(80, innerHeight * 0.15), behavior: 'instant'});
+    })();
+    """#
+
     // Experiments have no reader bridge. This function stays in the isolated world and changes
     // only layout, keeping the live page, answers and input focus across type changes.
     private static let experimentType = """
@@ -432,7 +491,8 @@ struct SiteWebView: UIViewRepresentable {
         var request: URLRequest?
         if let target = SiteURL.toScheme(url) {
             var c = URLComponents(url: target, resolvingAgainstBaseURL: true)
-            if let f = fragment, !f.contains(":~:") { c?.fragment = f }   // a text link goes through reader.js find (sitting 8)
+            // Experiment results land after layout. The initial request must not scroll separately.
+            if bridge, let f = fragment, !f.contains(":~:") { c?.fragment = f }
             request = URLRequest(url: c?.url ?? target)
         }
         // The rule list goes in before the first load, so the page never reaches another host. No rule list, no page:
@@ -1139,8 +1199,11 @@ struct SiteWebView: UIViewRepresentable {
                         self.resizeExperiment(in: webView, ready: true)
                         self.parent.model.trace("text there"); self.parent.onEvent(.loaded)
                         // Two of the page's frames later it is drawn: the experiment's cover can go (S7-firstrun-02).
-                        webView.callAsyncJavaScript("await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
-                                                    arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
+                        let fragment = self.parent.fragment ?? ""
+                        let landing = fragment.isEmpty ? "" : SiteWebView.experimentLanding
+                        let frames = "await new Promise(r => requestAnimationFrame(r));"
+                        webView.callAsyncJavaScript(frames + landing + frames + "return true;",
+                                                    arguments: ["fragment": fragment], in: nil, in: .defaultClient) { [weak self] _ in
                             MainActor.assumeIsolated {
                                 guard let self, !self.gone else { return }
                                 self.parent.model.trace("painted")
