@@ -537,15 +537,15 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-search-1221-k3": "710bfdf358f6a20b5374405345b596c7b6d6856d"
       },
-      "state": "review",
+      "state": "closed",
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/UITests/HomeSearchTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k4.md"
       ],
       "why": "QA-029. Open the matched Home introduction in Search without resetting its dismissal preference.",
-      "note": "QA-029 Home passage now opens in Search, preserving dismissal. C2 dependency verified. SearchView + HomeSearchTests. Swift replay and isolated type-check passed. Independent build, interactive review and regression pending. Report on astra/reports.",
-      "updated": "2026-12-21T16:13:37.894Z",
+      "note": "QA-029 Home passage now opens in Search, preserving dismissal. C2 dependency verified. SearchView + HomeSearchTests. Swift replay and isolated type-check passed. Independent build, interactive review and regression pending. Report on astra/reports. K4 head verified ancestor of C4 c69f55c, SearchView unchanged. Writer scope transferred to K5. No QA closure or product integration inferred.",
+      "updated": "2026-12-21T16:39:36.637Z",
       "head": "e5d016b4826cd4b3a6cfbf80bd0a567c719d042c"
     },
     {
@@ -784,6 +784,30 @@
       "published": "f5daf42c67628ac3bb78865859b7f97117d1b574",
       "head": "f5daf42c67628ac3bb78865859b7f97117d1b574",
       "reports_commit": "b22e2766fdc5d7ae0e1f798c1d9eb4f3835feb58"
+    },
+    {
+      "id": "ios-search-1221-k5",
+      "owner": "Astra / search reconciliation K5",
+      "branch": "astra/ios-search-1221-k5",
+      "base": "astra/ios-combined-1221-c4",
+      "start": "c69f55c3f10ae8204c9874e1aa9a0757769bf46e",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-search-1221-k4": "e5d016b4826cd4b3a6cfbf80bd0a567c719d042c",
+        "astra/ios-resume-1221-r5": "3d736ca06ff5c8047ed9e9e1ae4fde872e26d517"
+      },
+      "state": "active",
+      "scope": [
+        "app/App/Search/SearchView.swift",
+        "app/App/Shell/AppModel.swift",
+        "app/UITests/FollowTheSiteUITests.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k5.md"
+      ],
+      "why": "QA-040. Exclude removed and inaccessible search pages when the search file and content catalog differ.",
+      "note": "Lead assigned C4 c69f55c, 93 ahead zero behind main. K4, R5 ancestry and files verified. R5 author approved AppModel transfer. Preserve test fixture. No runner or simulator.",
+      "updated": "2026-12-21T16:39:36.637Z"
     }
   ]
 }
