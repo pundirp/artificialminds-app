@@ -2528,7 +2528,7 @@
       "branch": "astra/ios-isolate-1221-c25",
       "base": "astra/ios-combined-1221-c24",
       "start": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Shell/AppModel.swift",
         "app/App/Support/ShareSheet.swift",
@@ -2565,8 +2565,11 @@
         "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf"
       },
       "why": "Lead-approved isolated Debug simulator test configuration. C24 is 171 ahead of main, none behind. Ordinary builds unchanged.",
-      "updated": "2026-12-21T21:26:44.485Z",
-      "note": "Owner-approved individual file handoffs verified against C24 by ancestry and identical blobs. No workflow, device or host edits."
+      "updated": "2026-12-21T21:32:45.531Z",
+      "note": "Debug isolation opt-in for independent review only. No runner or native tests. See report for unavailable coverage and limitations.",
+      "head": "c7e4816d43df207178a4affa6820417a38f8d1c0",
+      "published": "c7e4816d43df207178a4affa6820417a38f8d1c0",
+      "reports_commit": "2f90d30d5ff583298c68981d8f04f68873753cd4"
     }
   ]
 }
