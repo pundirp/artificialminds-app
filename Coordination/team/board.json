@@ -243,7 +243,7 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "N2": "6bfde57d805731065f6389b161c89a83c9e1266b",
-        "K2": "11e25d378a9fdabe832b6fd8648f0ab3ebf2e147"
+        "K2": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521"
       },
       "scope": [
         "app/UITests/GallerySearchTests.swift",
@@ -251,8 +251,9 @@
         "app/App/Gallery/GalleryView.swift"
       ],
       "why": "QA-018. Open the indexed Still Point introduction passage from Search. Requires K2 for AppModel.gallerySearchLine. Independent N2 return position fixes are to be retained at integration.",
-      "updated": "2026-12-21T15:35:46.272Z",
-      "note": "Lead-approved N2 GalleryView handoff to N3. Implement QA-018 against the K2 one-shot search result. Recheck K2 before publication. No simulator or runner."
+      "updated": "2026-12-21T15:37:21.545Z",
+      "note": "N3 sync to final K2 c1120b5b6180d0f988bf98f5a66d8df3e51d3521 containing QA-020. Fast-forwarded empty branch without edits. Retain N2 fixes at integration.",
+      "tested_base": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521"
     },
     {
       "id": "ios-combined-1221-c1",
