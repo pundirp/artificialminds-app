@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T16:48:12.472Z",
-      "note": "Baseline bdb1572 and isolated C2 device checks underway. C5 d0a136d focused run 50849855153 queued. Retain exclusive remote.",
-      "published": "695e11dc1bf0c9ec28f1173293d9738841f62684"
+      "updated": "2026-12-21T17:14:20.299Z",
+      "note": "Baseline walkthrough reached all six layouts. C2 comparisons, C5 focused tests and C6 SE queued or active. Register through QA-046. No final signoff.",
+      "published": "05c8dc6f53c8bd61160c37e340c2c3ff5e5eaaf6"
     },
     {
       "id": "ios-keys-1221-k1",
