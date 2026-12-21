@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T21:45:41.987Z",
-      "note": "C27 isolated Debug verification and iPad Settings plus experiment returns. Read-only Debug, visual results pending.",
-      "published": "e09e1c36b8a4ba83d51976e93aabb9398892bf4c"
+      "updated": "2026-12-21T21:46:49.593Z",
+      "note": "Mini Canon two-patch preview pinned separately to each reviewed branch. Read-only Debug, visual results pending.",
+      "published": "a8eadb4e396b49f331b388d332f09f022435d2f4"
     },
     {
       "id": "ios-keys-1221-k1",
