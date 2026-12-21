@@ -2142,6 +2142,29 @@
       "updated": "2026-12-21T20:23:00.563Z",
       "published": "d06412a042390faa0c93979d62d271c93e777d45",
       "reports_commit": "984a864da570bb6e91d5dadc13fb1b1141280f23"
+    },
+    {
+      "id": "ios-book-1221-r12",
+      "owner": "Astra / book-r12",
+      "branch": "astra/ios-book-1221-r12",
+      "base": "astra/ios-combined-1221-c19",
+      "start": "57fcc121933d39153fcce2586ee906c4786c552c",
+      "state": "active",
+      "scope": [
+        "app/Contract/reader.css",
+        "app/tools/test-canon-cover.html",
+        "app/Coordination/astra-reports/tasks/ios-book-1221-r12.md"
+      ],
+      "why": "QA-072. Retain compact Canon art and score bars in two-column detail. C19 includes C15 reader.css and Canon unchanged, 158 ahead and zero behind main.",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c15": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
+        "astra/ios-combined-1221-c19": "57fcc121933d39153fcce2586ee906c4786c552c"
+      },
+      "note": "QA-072. App-only cover width in reader.css. No site or ranking changes. Independent retest required.",
+      "updated": "2026-12-21T20:24:21.099Z"
     }
   ]
 }
