@@ -376,9 +376,9 @@ final class AppModel {
         // Read once: the screen saves its key again when it opens (RootView). A screen that cannot come back (its
         // piece gone, a sheet or an address first) leaves no key behind to come back on a later launch.
         if kept != nil, !TestSwitch.old("F18L") { LastPlace.save(nil, LastPlace.openScreen) }
-        let route = kept.flatMap(keptRoute)
+        let eligible = kept.flatMap { keptRoute($0) == nil ? nil : $0 }
         let old = TestSwitch.old("F18R")
-        guard let key = old ? (route == nil ? nil : kept) : screenReturn.ready(kept: route == nil ? nil : kept), let route else {
+        guard let key = old ? eligible : screenReturn.ready(kept: eligible) else {
             trace(kept == nil ? "launch: ready, no address, no screen kept"
                   : "launch: ready; screen kept \(kept ?? "") does not come back (an address came first, or it is gone)")
             return
@@ -389,6 +389,12 @@ final class AppModel {
             guard !self.coverUp, !self.showSearch, !self.showSettings, self.pendingURL == nil else {
                 if !old { self.screenReturn.reopenSkipped() }
                 self.trace("screen kept \(key): not reopened, something else is up")
+                return
+            }
+            // A launch refresh may replace the stored index while the tabs settle.
+            guard let route = self.keptRoute(key) else {
+                if !old { self.screenReturn.reopenSkipped() }
+                self.trace("screen kept \(key): unavailable in the current index")
                 return
             }
             guard old || self.screenReturn.reopenNow(key) else {
@@ -402,22 +408,7 @@ final class AppModel {
 
     /// The route of a kept screen ("reader:<id>" and the rest), or nil if it cannot come back.
     private func keptRoute(_ key: String) -> Route? {
-        let parts = key.split(separator: ":", maxSplits: 1).map(String.init)
-        guard parts.count == 2 else { return nil }
-        switch parts[0] {
-        case "reader" where piece(parts[1]) != nil:
-            return .reader(pieceID: parts[1], fragment: nil)
-        case "experiment" where piece(parts[1]) != nil:
-            return .experiment(pieceID: parts[1])
-        case "picture":
-            // The picture last shown in the viewer, which a swipe may have moved on from the one it opened at.
-            let ids = Set(index?.pictures.map(\.id) ?? [])
-            let shown = LastPlace.read(LastPlace.galleryPicture)
-            guard let id = [shown, parts[1]].compactMap({ $0 }).first(where: { ids.contains($0) }) else { return nil }
-            return .picture(id: id)
-        default:
-            return nil
-        }
+        router?.keptScreen(key, lastPicture: LastPlace.read(LastPlace.galleryPicture))
     }
 
     /// A page or experiment failed to load although the system says the network is there (a dead Wi-Fi, a captive
