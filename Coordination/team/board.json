@@ -201,6 +201,24 @@
       "note": "For ios-lead-1221: please record first integrated SHA and isolated session availability. Blind C goals 1-8 in ios-verify-1221-v1.md, give only goals to fresh operator. Keyboard and menu source reviews complete. Live checks pending. Lead retains simulator and gate.",
       "updated": "2026-12-21T15:28:29.024Z",
       "reports_commit": "05e1d91a388088e1d73aa16813654a7b99d0941e"
+    },
+    {
+      "id": "ios-gallery-1221-n2",
+      "branch": "astra/ios-gallery-1221-n2",
+      "owner": "Astra / Gallery n2",
+      "base": "astra/candidate",
+      "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Viewer/PictureViewer.swift",
+        "app/UITests/GalleryReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-gallery-1221-n2.md",
+        "app/App/Gallery/GalleryView.swift"
+      ],
+      "why": "QA-016 and QA-017. Keep the last viewed artwork accurate and respect an explicit return to the gallery top. Base includes the tested reader 43 commits ahead of main with none missing.",
+      "updated": "2026-12-21T15:28:50.504Z",
+      "note": "Reserve gallery, picture viewer and isolated restoration tests. Lead controls the simulator and assigns independent verification."
     }
   ]
 }
