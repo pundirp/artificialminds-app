@@ -68,6 +68,8 @@ public actor Fetcher {
     /// When each address was last asked of the network behind a copy served at once, so it is asked at most every
     /// 10 minutes.
     var revalidated: [String: Date] = [:]
+    private var lowData = false
+    private(set) var revalidating: [String: Task<Void, Never>] = [:]
     /// Counts the fetcher's steps (fetches begun, files stored or served, ledger changes).
     var steps: UInt64 = 0
     /// The step at which each stored hash was last stored or served.
@@ -408,12 +410,29 @@ public actor Fetcher {
         return bundle[key] != nil
     }
 
+    /// A refresh started behind a stale copy can outlive the keep pass that asked for it.
+    /// Cancel only those background requests. A reader can still fetch a missing page.
+    public func setLowDataMode(_ constrained: Bool) {
+        lowData = constrained
+        guard constrained else { return }
+        for (key, task) in revalidating {
+            task.cancel()
+            revalidated.removeValue(forKey: key) // eligible again as soon as the constraint lifts
+        }
+        revalidating.removeAll()
+    }
+
     /// Fetches the file behind a copy already served, at most every 10 minutes per address; failures are quiet.
     func revalidate(_ url: URL, expected: String?) {
         let key = SiteURL.key(url)
+        guard !lowData, !Task.isCancelled, revalidating[key] == nil else { return }
         if let t = revalidated[key], Date().timeIntervalSince(t) < FetchPolicy.indexInterval { return }
         revalidated[key] = Date()
-        Task { _ = try? await self.fetchAndKeep(url, expected: expected) }
+        revalidating[key] = Task {
+            _ = try? await self.fetchAndKeep(url, expected: expected)
+            // A cancelled task may finish after a replacement started for the same key.
+            if !Task.isCancelled { self.revalidating.removeValue(forKey: key) }
+        }
     }
 
     /// One GET with one retry. A 404 or 410 is not retried.

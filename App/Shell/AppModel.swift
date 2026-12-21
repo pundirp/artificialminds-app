@@ -260,6 +260,8 @@ final class AppModel {
                 // prefetches on a constrained path and resume when the constraint lifts.
                 if self.lowData != constrained {
                     self.lowData = constrained
+                    if constrained { self.keeping?.cancel() }
+                    await self.fetcher?.setLowDataMode(constrained)
                     self.planKeeping()
                 }
                 if cameBack { await self.refresh(force: siteHadFailed) }
