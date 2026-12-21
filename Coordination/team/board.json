@@ -277,7 +277,6 @@
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
       "state": "review",
       "scope": [
-        "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c1.md"
       ],
       "why": "Isolated test assembly commissioned by lead QA. Use frozen bdb1572, 43 ahead of main and zero behind. No release actions or changes to shared product branches.",
@@ -293,8 +292,8 @@
         "astra/ios-place-1221-r1": "bfc5d564f1e0d65374550eb5b0b524c9efba88c6",
         "astra/ios-gallery-1221-n3": "6cd9b9310437f493ce2f89837099e47646d38961"
       },
-      "updated": "2026-12-21T15:40:55.501Z",
-      "note": "Test-only 14145a9. Verified all seven ancestors and 17 files, Swift syntax, 33 JS reader checks and experiment type. Lead QA to build and independently retest. No device signoff.",
+      "updated": "2026-12-21T15:58:19.440Z",
+      "note": "C1 immutable 14145a9 handed to lead QA. Transfer shared/release to ios-combined-1221-c2 test assembly only, retain C1 report.",
       "head": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
       "published": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
       "reports_commit": "c946dc26701b869835d176e92a05671dbf1f1c2c"
