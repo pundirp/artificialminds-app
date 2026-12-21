@@ -1284,7 +1284,6 @@
       "start": "d5122023607bc259b49a78612517c6afaa30b7d3",
       "state": "review",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/AMCore/Sources/AMCore/Search/ExperimentPanelSearch.swift",
         "app/AMCore/Tests/AMCoreTests/ExperimentPanelSearchTests.swift",
         "app/Coordination/astra-reports/tasks/ios-panel-1221-i10.md"
@@ -1295,8 +1294,8 @@
         "c8": "50028b75bb996f5bda7eb3819de22ecd4cb392d9"
       },
       "why": "QA-054 omit unreachable Mirror steps and QA-053 constrain labels to their column. I9 AppModel handoff. Base 119 commits ahead of main, 0 behind.",
-      "updated": "2026-12-21T18:01:34.946Z",
-      "note": "QA-054 and QA-053 I10 on I9. Four isolated XCTests and ten column landing cases passed. Approved for isolated assembly. Independent device tests pending.",
+      "updated": "2026-12-21T18:09:43.535Z",
+      "note": "QA-054 and QA-053 I10 on I9. Four isolated XCTests and ten column landing cases passed. Approved for isolated assembly. Independent device tests pending. Authorized transfer of app/App/Shell/AppModel.swift only to ios-back-1221-n7 on verified C10 for QA-056.",
       "head": "f4a6d87c38a6a530137d565c394123d38aa1c0a2",
       "published": "f4a6d87c38a6a530137d565c394123d38aa1c0a2",
       "reports_commit": "af9ec820e83bf21ec29da5276107611bdcd53deb"
@@ -1370,6 +1369,29 @@
       ],
       "note": "D4 writer transfers Fetcher.swift only, identical on C10. Source confirmed HTML cached on base and C9. No device or runner.",
       "updated": "2026-12-21T18:08:48.741Z"
+    },
+    {
+      "id": "ios-back-1221-n7",
+      "branch": "astra/ios-back-1221-n7",
+      "owner": "Astra / Back N7",
+      "base": "astra/ios-combined-1221-c10",
+      "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
+      "state": "active",
+      "repository": "pundirp/artificialminds-app",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/UITests/NestedSettingsReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-back-1221-n7.md"
+      ],
+      "why": "QA-056. Keep Settings when an experiment or picture temporarily covers its reader. C10 126 ahead, zero behind main. I10 explicitly hands off AppModel only.",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-panel-1221-i10": "f4a6d87c38a6a530137d565c394123d38aa1c0a2",
+        "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75"
+      },
+      "updated": "2026-12-21T18:09:43.535Z",
+      "note": "QA-056 transfer AppModel from I10 on C10. Reserve nested Settings return navigation and tests. K10 next."
     }
   ]
 }
