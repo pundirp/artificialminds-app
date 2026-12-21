@@ -137,12 +137,11 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Shell/ReadingMenu.swift",
         "app/Coordination/astra-reports/tasks/ios-nav-1221-n1.md"
       ],
       "why": "QA-006, QA-007 and QA-008. Prevent duplicated reader pages and make menu filtering and full map work together. Base includes the tested reader 43 commits ahead of main with none missing.",
-      "updated": "2026-12-21T15:56:15.788Z",
-      "note": "QA-006 to QA-008, menu fixes and three isolated UI tests at 0050967. Parser and isolated type checks passed with noted stand-ins. No simulator, independent UI verification required. See task report dc78957. Lead QA approved transfer of ReadingMenuNavigationTests.swift only to ios-menu-1221-n4 for C1 QA-007 SE test investigation.",
+      "updated": "2026-12-21T17:19:23.016Z",
+      "note": "QA-006 to QA-008, menu fixes and three isolated UI tests at 0050967. Parser and isolated type checks passed with noted stand-ins. No simulator, independent UI verification required. See task report dc78957. Lead QA approved transfer of ReadingMenuNavigationTests.swift only to ios-menu-1221-n4 for C1 QA-007 SE test investigation. N1 approved scoped handoff of ReadingMenu.swift to K8. C7 ancestor and identical source verified.",
       "published": "0050967bc9b5540d902cc5bc56e2058109ec5067",
       "tested_base": "bdb15728f0f79e53319a3b30de562e049625ff79",
       "reports_commit": "dc78957810e431dd425be79b6b0c923bf226221e",
@@ -891,15 +890,15 @@
         "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-search-1221-k5": "7bebc2d06dee16b2d5e540696812e034598134ed"
       },
-      "state": "review",
+      "state": "closed",
       "scope": [
         "app/App/Search/SearchView.swift",
         "app/UITests/SearchSubmissionTests.swift",
         "app/Coordination/astra-reports/tasks/ios-search-1221-k6.md"
       ],
       "why": "QA-043. Reset the results scroll position only on a new query.",
-      "note": "QA-043 start each changed query at the top. C5 verified. SearchView and SearchSubmissionTests. Handler probe, bundled engine, parser and scoped SDK checked. Independent UI and build pending. Report on astra/reports.",
-      "updated": "2026-12-21T16:52:57.365Z",
+      "note": "QA-043 start each changed query at the top. C5 verified. SearchView and SearchSubmissionTests. Handler probe, bundled engine, parser and scoped SDK checked. Independent UI and build pending. Report on astra/reports. K6 head verified ancestor of C7 f6d67e2, SearchView unchanged. Writer scope transferred to K8. No QA closure or product integration inferred.",
+      "updated": "2026-12-21T17:19:22.574Z",
       "head": "5c1efdacd8319becfa56cae9fcb485224ccde625"
     },
     {
@@ -1075,6 +1074,31 @@
       ],
       "note": "D5 writer transfers LatestView and LatestReturnTests after verifying both identical on C7. MainActor replay missed 45/45 delayed changes. No runner or UI.",
       "updated": "2026-12-21T17:17:16.957Z"
+    },
+    {
+      "id": "ios-search-1221-k8",
+      "owner": "Astra / search matching K8",
+      "branch": "astra/ios-search-1221-k8",
+      "base": "astra/ios-combined-1221-c7",
+      "start": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-search-1221-k6": "5c1efdacd8319becfa56cae9fcb485224ccde625",
+        "astra/ios-nav-1221-n1": "0050967bc9b5540d902cc5bc56e2058109ec5067"
+      },
+      "state": "active",
+      "scope": [
+        "app/AMCore/Sources/AMCore/Search/ReaderSearch.swift",
+        "app/AMCore/Tests/AMCoreTests/ReaderSearchTests.swift",
+        "app/App/Shell/ReadingMenu.swift",
+        "app/App/Search/SearchView.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k8.md"
+      ],
+      "why": "QA-049, QA-050, QA-051. Match typography in both maps, include quoted titles and normalize equivalent Unicode queries.",
+      "note": "Lead assigned C7 f6d67e2, 107 ahead zero behind main. N1 explicitly approved ReadingMenu transfer. K6 ancestry verified. Preserve frozen website parity path. No simulator, runner or site activity.",
+      "updated": "2026-12-21T17:19:23.016Z"
     }
   ]
 }
