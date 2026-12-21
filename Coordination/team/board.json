@@ -517,10 +517,13 @@
         "app/AMCore/Tests/AMCoreTests/KeepPassTests.swift",
         "app/Coordination/astra-reports/tasks/ios-offline-1221-d2.md"
       ],
-      "state": "active",
+      "state": "review",
       "why": "QA-031 and QA-032. Check actual gallery availability and keep removal accessible after partial saves. Use R3 handoff at 78 commits ahead of main and none missing to retain QA-033.",
-      "note": "R3 AppModel release verified on cfb85bc. Local Swift checks only. Independent UI retest by lead.",
-      "updated": "2026-12-21T16:05:28.869Z"
+      "note": "QA-031/032 D2 36e572e9f71486efc6d5ab43251aa4a074bec32f, parent R3 efb3b41. Four files read back, Swift parse passed, isolated XCTest 1/1 and button sweep 48/48, SwiftUI body with substitute wrappers. No runner or UI. Independent review and device verification pending, isolated test assembly approved. Report 9baf257e1625bad1abccebd6fb020f5837e88fde.",
+      "updated": "2026-12-21T16:11:02.249Z",
+      "published": "36e572e9f71486efc6d5ab43251aa4a074bec32f",
+      "head": "36e572e9f71486efc6d5ab43251aa4a074bec32f",
+      "reports_commit": "9baf257e1625bad1abccebd6fb020f5837e88fde"
     },
     {
       "id": "ios-search-1221-k4",
