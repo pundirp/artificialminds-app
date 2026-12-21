@@ -1553,7 +1553,7 @@
       "branch": "astra/ios-contents-1221-r9",
       "base": "astra/ios-combined-1221-c10",
       "start": "293c1a2cd8802e1ad4def850649124beb5738f75",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Reader/ReaderView.swift",
         "app/UITests/ContentsSelectionVisibilityTests.swift",
@@ -1567,8 +1567,10 @@
         "astra/ios-combined-1221-c10": "293c1a2cd8802e1ad4def850649124beb5738f75",
         "astra/ios-resume-1221-r8": "b5799c8075d1492a5148b7d8c56fab7b5c0f7d77"
       },
-      "note": "Lead assigned QA-061. R8 ReaderView.swift transferred after ancestor and file checks. No runner or simulator.",
-      "updated": "2026-12-21T18:19:52.859Z"
+      "note": "QA-061. ReaderView parse and UI test typecheck passed. Isolated Contents view checked with substitute State storage after macro sandbox block. Independent UI, full build and regression pending. Frozen and released for C12 assembly.",
+      "updated": "2026-12-21T18:23:51.722Z",
+      "published": "8d7c4f53ad427ae8f3b763c11a40c21f252ace08",
+      "reports_commit": "9e8dedd87f944f716863dfecad727309bd9379b5"
     },
     {
       "id": "ios-cache-1221-d11",
