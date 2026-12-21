@@ -71,6 +71,8 @@ struct SearchView: View {
             .padding(.top, 8)
             .frame(maxWidth: .infinity)
             .background(Theme.paper)
+            // Expanding one article belongs to this query. Back keeps the group open, a new query starts folded.
+            .onChange(of: model.searchQuery) { expanded.removeAll() }
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
                 // Return can arrive before this task starts or during its pause. In either case the

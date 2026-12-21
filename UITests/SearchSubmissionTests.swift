@@ -65,4 +65,34 @@ final class SearchSubmissionTests: XCTestCase {
         field.typeText("art")
         XCTAssertEqual(settledCount("retyped"), prefix)
     }
+
+    /// QA-015. Both bundled searches lead with the same article, with 20 and 28 text hits.
+    func testExpandedArticleIsScopedToOneQuery() {
+        let (app, field) = openSearch()
+        field.tap()
+        field.typeText("folding\n")
+        func findMore(_ title: String) -> XCUIElement {
+            let button = app.buttons[title].firstMatch
+            for _ in 0..<4 {
+                if button.waitForExistence(timeout: 1), button.isHittable { break }
+                app.swipeUp()
+            }
+            return button
+        }
+        let first = findMore("Show 15 more")
+        XCTAssertTrue(first.isHittable)
+        first.tap()
+        XCTAssertTrue(first.waitForNonExistence(timeout: 5))
+
+        app.buttons["Clear"].firstMatch.tap()
+        field.tap()
+        field.typeText("protein\n")
+        let next = findMore("Show 23 more")
+        let folded = next.exists && next.isHittable
+        let image = XCTAttachment(screenshot: app.screenshot())
+        image.name = "QA-015-new-search"
+        image.lifetime = .keepAlways
+        add(image)
+        XCTAssertTrue(folded, "a new query starts with the first five hits")
+    }
 }
