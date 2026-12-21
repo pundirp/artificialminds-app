@@ -716,13 +716,10 @@
       "state": "review",
       "why": "QA-038 restore the Settings row when returning from a linked page. Use verified C3 with all 87 commits ahead of main and none missing.",
       "scope": [
-        "app/App/Shell/RootView.swift",
-        "app/App/Settings/SettingsView.swift",
-        "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d3.md"
       ],
-      "note": "QA-038 7679a6aa07ee0f882d2534644d3979e12a7eab8a, C3 parent. All three files matched, parsed, route checks 36/36, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report e979695f0dded998aeed6ea93be827ac191de993.",
-      "updated": "2026-12-21T16:32:50.002Z",
+      "note": "QA-038 7679a6aa07ee0f882d2534644d3979e12a7eab8a, C3 parent. All three files matched, parsed, route checks 36/36, UI tests type-checked iOS SDK Swift 5 and 6, isolated SwiftUI check with substitute State. Independent device and build checks pending. Approved for isolated assembly. Report e979695f0dded998aeed6ea93be827ac191de993. Transferred app/App/Shell/RootView.swift to ios-settings-1221-d7 on verified C7 for QA-038. Transferred app/App/Settings/SettingsView.swift to ios-settings-1221-d7 on verified C7 for QA-038. Transferred app/UITests/SettingsReturnTests.swift to ios-settings-1221-d7 on verified C7 for QA-038.",
+      "updated": "2026-12-21T17:29:04.145Z",
       "published": "7679a6aa07ee0f882d2534644d3979e12a7eab8a",
       "head": "7679a6aa07ee0f882d2534644d3979e12a7eab8a",
       "reports_commit": "e979695f0dded998aeed6ea93be827ac191de993"
@@ -1143,6 +1140,30 @@
       },
       "updated": "2026-12-21T17:26:25.440Z",
       "note": "Transfer C7 assembly claim to C8 for isolated QA of D6 K8 and I7. No runner or shared product changes."
+    },
+    {
+      "id": "ios-settings-1221-d7",
+      "owner": "Astra / Settings D7",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-settings-1221-d7",
+      "base": "astra/ios-combined-1221-c7",
+      "start": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c7": "f6d67e2090288f9c01b5e27ed8fc130cf9037ab9",
+        "astra/ios-settings-1221-d3": "7679a6aa07ee0f882d2534644d3979e12a7eab8a"
+      },
+      "state": "active",
+      "why": "QA-038. Both native SE checks failed after the reader returned to Settings. Lead designated C7 includes 107 commits ahead of main and none missing.",
+      "scope": [
+        "app/App/Shell/RootView.swift",
+        "app/App/Settings/SettingsView.swift",
+        "app/UITests/SettingsReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-settings-1221-d7.md"
+      ],
+      "note": "D3 writer transfers RootView, SettingsView and SettingsReturnTests after confirming all identical on C7. No runner, UI or workflows.",
+      "updated": "2026-12-21T17:29:04.145Z"
     }
   ]
 }
