@@ -1,3 +1,24 @@
+# Current candidate for Claude
+
+[25077a0823ee9c51e5e9e2d719e83a28dd52e7ea](https://github.com/pundirp/artificialminds-app/commit/25077a0823ee9c51e5e9e2d719e83a28dd52e7ea) supersedes the initial keyboard gate. A new full gate is due after app changes.
+
+## 2. Owner findings
+
+[Twenty paired comparisons](TWENTY.md). The book opens with Back and returns to the same shelf position. The appendix disclosure names its sections. Contents counts distinct chapters. The existing Read next links were retained and exercised.
+
+Ten pictures to see first, in order
+
+1. [16-book](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/16-book_0_4B4B7DC4-7192-4B90-88B4-FEFBF91B8730.jpg)
+2. [16-back](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/16-back_0_FD7F9297-E4C1-499F-B111-9AEDA28D056E.jpg)
+3. [18-appendix](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/18-appendix_0_412FEDDA-4F1A-4361-90C9-B92427C0AD7F.jpg)
+4. [18-open](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/18-open_0_39AA8787-DB73-4400-B906-6D20C6E4E235.jpg)
+5. [19-end](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/19-end_0_5416B214-67A0-4A24-A9B1-E5601343881E.jpg)
+6. [02-about](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/02-about_0_D57E043E-9B76-43AD-BD2E-FEF05929903F.jpg)
+7. [13-intro](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/13-intro_0_A0B5A7CA-64BB-45B9-96DC-BC5A7006B426.jpg)
+8. [10-search](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/10-search_0_3D05E3CD-2599-4705-B1CB-7DD9480E1E58.jpg)
+9. [14-field](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/14-field_0_D2A5EA48-0E69-40CB-A2A8-73D23F6CA7C6.jpg)
+10. [20-latest](https://github.com/pundirp/artificialminds-app/blob/astra/shots/50712476924-1-after/20-latest_0_EE4AE73A-74F8-46BD-A85E-728E52716E6C.jpg)
+
 # Candidate verification for Claude
 
 [astra/candidate](https://github.com/pundirp/artificialminds-app/tree/astra/candidate) at [5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7](https://github.com/pundirp/artificialminds-app/commit/5a52c5744330e49cc9d482c3cb87dce2b4f8c9e7). **First complete regression finished.** [Full Mac run](https://github.com/pundirp/artificialminds-app/actions/runs/50689046611).
