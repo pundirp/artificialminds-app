@@ -76,11 +76,18 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE preview passed normal then mixed order. Folded pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
-| QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | Duo inner C2 repeated. Cold tall control passed |
+| QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | C2 reproduced. Lead C16 visual pass on Feel and Law. Final pending |
 | QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
 | QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C13 SE twice, no wording change approved |
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
+
+## Unfolded Duo · C16 2b89722 · [50879016724](https://github.com/pundirp/artificialminds-app/actions/runs/50879016724/job/157045435319)
+
+- QA-065 independent visual comparison by lead. Same steps as C2. Wide offline → Experiments → Feel → tall → Contents III → Settings → Privacy → Back. Chapter number, both title lines and subtitle clear below the toolbar. II and IV also clear. At 135% jump to II and rotate wide then tall. Label still visible. At maximum system type jump to III and background then foreground. No clipping.
+- Latest → Law → Outside the United States → tall. Section 3 readable and Contents correct. At maximum type choose In the United States → wide → tall → Outside the United States → The arguments. All three section numbers visible where C2 concealed them. Scrolled through 4.1 to 4.3, jumped to Conclusion and swiped into Appendix A. Contents selected A. Read-only session, no new screenshot publication. Repeat on final build.
+- On an initial restored Home the left list was low. A clean bundled offline relaunch started at Still Point Gallery. Unable to isolate a defect.
+- Focused Debug checks [50885466025](https://github.com/pundirp/artificialminds-app/actions/runs/50885466025) queued for C19.
 
 ## Unfolded Duo comparison · C2 0a6cf6b · 50841373959
 
