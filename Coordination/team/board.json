@@ -450,7 +450,7 @@
       "owner": "Astra / Test assembly C2",
       "base": "astra/ios-combined-1221-c1",
       "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c2.md"
@@ -460,11 +460,18 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c1": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-notice-1221-d1": "57685fbffe7c2542b5da1fa02c44eed575783799",
+        "astra/ios-place-1221-r2": "38aee616c60dcc11aa3e2e4c90f5124315d8381f",
+        "astra/ios-menu-1221-n4": "cb1a68b601ebd4be67c7989daa2130d4264b11b0",
+        "astra/ios-search-1221-k3": "710bfdf358f6a20b5374405345b596c7b6d6856d"
       },
-      "updated": "2026-12-21T15:59:08.423Z",
-      "note": "C1 transfer for isolated D1 R2 N4 K3 test assembly. No runner or product branch changes."
+      "updated": "2026-12-21T16:03:07.264Z",
+      "note": "C2 0a6cf6b delivered to lead for testing. Four parent tips and all twelve changed blobs verified. Swift syntax passed on ten files, JS reader replay 49/49. No device signoff. AppModel handed off from K3 for QA-033.",
+      "head": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
+      "published": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
+      "reports_commit": "43e1d60a9f8177407535e390f6659d05141cea46"
     },
     {
       "id": "ios-resume-1221-r3",
