@@ -153,7 +153,7 @@
       "owner": "Astra / Notes QA i1",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/App/Reader/SiteWebView.swift",
         "app/App/Reader/ReaderView.swift",
@@ -162,8 +162,10 @@
       ],
       "repository": "pundirp/artificialminds-app",
       "why": "QA-010. Preserve interactive footnote links in the native note sheet. Candidate is 43 commits ahead of main, none behind.",
-      "updated": "2026-12-21T15:22:25.894Z",
-      "note": "Claim QA-010 Swift note handling and offline test. Lead owns the simulator and independent review."
+      "updated": "2026-12-21T15:29:56.119Z",
+      "note": "QA-010 ready for independent checks. 137 fixtures, 139 links, Swift parse, binding harness and UI test type-check passed. Full build and simulator pending lead. See report for 11 essays and 5 experiments.",
+      "published": "e6e8e56dbf5ebe460a84b6db23fe8a41de0ab338",
+      "reports_commit": "72eed53c923cbef2340161b6f0bc80a10e468e79"
     },
     {
       "id": "ios-search-1221-k2",
