@@ -12,7 +12,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 
 | ID | Priority | Observation | Owner | Proposed commit | Independent check or next step |
 |---|---|---|---|---|---|
-| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | SE preview failed twice. R10 638cff5 pending visual check |
+| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | Stock SE jumped to Figure 8 and preview to 7. R10 638cff5 pending |
 | QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE C2 held |
 | QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max. Native comparison pending |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
@@ -52,8 +52,8 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 device retest pending |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE C6 dropped retired hits, added result opened |
-| QA-041 | M | Attention labels too small | Interactions | bfcab92 | Site proposal. Static review passed, WebKit open |
-| QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | Site proposal. Static review passed, WebKit open |
+| QA-041 | M | Attention labels too small | Interactions | bfcab92 | SE local preview improved. Rotation QA-001 still open |
+| QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | SE local preview improved. Rotation QA-001 still open |
 | QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C6 passed protein → folding |
 | QA-044 | M | Latest loses origin after resize | Devices | 119a6c7, e9a403a | D6 restored 132 of 132 delayed targets. Intermediate widths still a risk |
 | QA-045 | M | Continue Reading restores paragraph but selects I | Reader | b5799c8 | Pro and SE C6 Law and Canon. R8 on-device retest pending |
@@ -73,11 +73,15 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
 | QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE baseline and folded C2 maximum confirmed |
 | QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | SE baseline and folded C2 twice |
-| QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | Navigation isolated replay 192/192. Device pending |
+| QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE baseline confirmed. Isolated replay 192/192. Device repair check pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
 
 ## SE baseline · bdb1572 · portrait · run 50865810678
+
+- [Local server counts](https://github.com/pundirp/artificialminds-app/actions/runs/50865810678/job/156999434395) for QA-055 show six picture 1 requests under A and three under B across the whole session. All 99 thumbnails ship with the app. A standard launch can fall back to them.
+- QA-001. From Home open the Aldous Finch card → companion How Attention Works → Contents → Inside each layer → scroll four screens to Figure 4 → maximum system size → landscape left. The first turn retained the combining matrix. Return to portrait → short drag from (175,502) to (175,450) in the 350 × 621 remote picture → wait for the up-projection heading to settle near y190 → landscape left. Expected that same matrix, actual Figure 8. Rotation acknowledged within 239 ms. Background → foreground still showed Figure 8. Offline relaunch restored Figure 4. A slow simulator command is not required for this bug. R10 still misses modeled height-only changes later than 1.6 seconds. Exact device cause unresolved.
+- QA-062. Experiments → Grammar Trap → tap four subjects in sentence order → Put them back → scroll up → tap only I in the third sentence. Expected only current-round information. “Four subjects, lifted” and the prior reset message remain. SE confirms the folded Duo result with a different order.
 
 - QA-055. With the ordinary starter cache, Settings → Keep Gallery and a later Remove → Keep appeared successful. Even after relaunch the viewer could display the bundled 600-pixel fallback. The offline launch used a separate store, so that observation does not show the original was kept.
 - Reproduce on unseeded first launch (-uiTestingFirstLaunch, fixture A). Serve HTTP 200 HTML instead of image bytes for all variants of Eight Hundred Years on One Stone from the local test server. Settings → Keep Gallery → wait for completion → Done → Gallery → scroll → first tile. Expected incomplete status with a retry. Actual “Kept on this device, 44 MB” with a blank tile and “This needs a connection.” Picture 2 opened, returning to 1 failed. Settings still claimed completion. The same steps in a fresh store with fixture B (valid files) gave the same success label and a working tile and viewer. This is a controlled failure case, not a claim about the live service. Screens observed directly. Further screenshot publication paused.
@@ -428,13 +432,13 @@ P means partially exercised by hand. A dash means no recorded walkthrough. Neith
 |---|---|---|---|---|---|---|
 | Initial launch and introduction | P | - | P | - | - | - |
 | Home and expanded cards | P | P | P | P | P | P |
-| Latest and offline banner | - | - | P | P | - | - |
+| Latest and offline banner | P | - | P | P | - | - |
 | Search | P | P | - | - | - | P |
 | Reading menu and map | P | P | - | P | - | - |
 | Settings and About | P | P | - | P | - | - |
 | Keep for offline and interrupted download | P | - | - | P | - | - |
 | Can Artificial Minds Feel? | P | - | - | P | P | P |
-| Artificial Minds and the Law | - | - | P | - | - | - |
+| Artificial Minds and the Law | P | - | P | - | - | - |
 | Who Learns Faster | - | P | - | - | - | - |
 | A Likely Story | P | - | P | - | - | - |
 | A Talking Machine of Your Own | - | P | - | - | - | P |
@@ -447,7 +451,7 @@ P means partially exercised by hand. A dash means no recorded walkthrough. Neith
 | Still Point introduction and viewer | P | P | - | P | P | - |
 | Mirror Search | - | P | - | P | - | P |
 | Human or Machine? | P | P | - | - | - | - |
-| Grammar Trap | - | - | - | - | P | - |
+| Grammar Trap | P | - | - | - | P | - |
 | Stitched Movie | - | - | - | P | P | - |
 | Where the Light Begins | - | - | - | - | P | P |
 
