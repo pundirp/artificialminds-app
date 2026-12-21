@@ -367,6 +367,96 @@
   /* The Canon's Next 50 filter changes which cards surround the saved block.
      Let the page's own buttons update both the grid and their pressed states. */
   var canonChips = null, restoringFilter = false;
+  /* The Canon detail scrolls inside the page. Keep its anchor separate from
+     the underlying article, including the genre and the exact Back target. */
+  var canonDetail = null;
+  function bookPlaces(dialog) {
+    var shelf, active, pending, saveTimer, generation = 0;
+    function blocks() { return dialog.querySelectorAll('h5, p, li, .verdict-head'); }
+    function save() {
+      clearTimeout(saveTimer);
+      if (!active) return;
+      var maximum = Math.max(1, dialog.scrollHeight - dialog.clientHeight);
+      var progress = Math.max(0, Math.min(1, dialog.scrollTop / maximum));
+      var line = dialog.getBoundingClientRect().top + 16;
+      var key = '', fraction = 0;
+      if (progress > 0 && progress < 1) {
+        var list = blocks();
+        for (var i = 0; i < list.length; i++) {
+          var r = list[i].getBoundingClientRect();
+          if (r.height && r.top <= line && line < r.bottom) {
+            key = placeKey(list[i].textContent);
+            fraction = (line - r.top) / r.height;
+            break;
+          }
+        }
+      }
+      post('place', Object.assign({}, shelf, { canonBook: {
+        id: active.id, title: active.title, block: key, fraction: fraction, progress: progress
+      }}));
+    }
+    function cancel() { generation++; }
+    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(function (name) {
+      dialog.addEventListener(name, cancel, { passive: true });
+    });
+    dialog.addEventListener('scroll', function () {
+      if (!active) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(save, 120);
+    }, { passive: true });
+    function identity(card) {
+      var heading = card && card.querySelector('.book-title');
+      return heading && { id: card.getAttribute('data-id'), title: heading.textContent.trim() };
+    }
+    return {
+      capture: function () { shelf = currentPlace(); },
+      reopen: function (saved) {
+        if (active || !saved) return;
+        // IDs are positional. Do not open another title if the list changed.
+        var cards = document.querySelectorAll('.card[data-id]');
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i], info = identity(card);
+          if (!info || info.id !== saved.id || info.title !== saved.title || !card.getClientRects().length) continue;
+          card.click();
+          if (dialog.closest('.am-book.open')) pending = saved;
+          return;
+        }
+      },
+      open: function (card) {
+        active = shelf && identity(card);
+        var saved = pending, token = ++generation;
+        pending = null;
+        if (!active || !saved || active.id !== saved.id || active.title !== saved.title) { save(); return; }
+        function restore() {
+          if (!active || token !== generation) return;
+          var y = saved.progress * Math.max(0, dialog.scrollHeight - dialog.clientHeight);
+          if (saved.block) {
+            var list = blocks();
+            for (var i = 0; i < list.length; i++) {
+              if (placeKey(list[i].textContent) !== saved.block) continue;
+              var r = list[i].getBoundingClientRect();
+              if (!r.height) continue;
+              y = dialog.scrollTop + r.top - dialog.getBoundingClientRect().top - 16 + saved.fraction * r.height;
+              break;
+            }
+          }
+          dialog.scrollTop = y;
+        }
+        restore();
+        requestAnimationFrame(restore);
+        [150, 500, 1200].forEach(function (ms) { setTimeout(restore, ms); });
+      },
+      close: function () {
+        cancel();
+        clearTimeout(saveTimer);
+        active = pending = shelf = null;
+      },
+      save: save,
+      showing: function () { return !!active; },
+      scroll: function (dy) { cancel(); dialog.scrollTop += dy; }
+    };
+  }
+
   function setupCanon() {
     if (canonChips || !document.querySelector('#modal .modal-book')) return;
     canonChips = Array.from(document.querySelectorAll('.controls button.chip[data-filter]'));
@@ -722,11 +812,13 @@
       var modal = book.closest('#modal');
       modal.classList.add('am-book');
       // Use the site's book data with the reader's Back and a separate scroll position.
+      var dialog = modal.querySelector('.modal-dialog');
       var returnToShelf, origin, hiddenSiblings = [], opened = false;
       var remember = function (event) {
         if (opened) return;
         origin = event.target.closest && event.target.closest('[data-id]');
         returnToShelf = origin ? rememberBook(origin) : null;
+        if (canonDetail && origin) canonDetail.capture();
       };
       document.addEventListener('pointerdown', remember, true);
       document.addEventListener('keydown', remember, true);
@@ -734,6 +826,7 @@
       modal.setAttribute('role', 'main');
       modal.removeAttribute('aria-modal');
       var title = document.getElementById('modalTitle');
+      if (title && dialog) canonDetail = bookPlaces(dialog);
       var notify = function () {
         var open = modal.classList.contains('open');
         if (open === opened) return;
@@ -745,9 +838,13 @@
               if (s !== p && !s.inert) { s.inert = true; hiddenSiblings.push(s); }
             });
           }
-          modal.querySelector('.modal-dialog').scrollTop = 0;
+          movedSinceGoto = true;
+          pendingLine = null;
+          dialog.scrollTop = 0;
+          if (canonDetail) canonDetail.open(origin);
           if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
         } else {
+          if (canonDetail) canonDetail.close();
           hiddenSiblings.forEach(function (s) { s.inert = false; });
           hiddenSiblings = [];
           if (origin && origin.isConnected) origin.focus({ preventScroll: true });
@@ -761,6 +858,7 @@
             returnToShelf = null;
             retainThroughLayout();
             bookReturn();
+            if (canonDetail && keptPlace) post('place', keptPlace);
           }
         }
         post('book', { open: open });
@@ -875,6 +973,7 @@
             post('restoredPosition', { headingId: keptPlace.headingId, progress: keptPlace.progress });
           }
         }
+        if (canonDetail && m.restore && !m.unlessMoved && !m.tint && !m.chosen) canonDetail.reopen(m.canonBook);
         if (m.tint && how && how.kind !== 'top') tint(keptEl || blockAt(readingLine));
         break;
       }
@@ -884,10 +983,11 @@
         movedSinceGoto = true; byUser();
         var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
         var by = m.page ? Math.max(40, innerHeight - top - 48) : 48;
+        if (canonDetail && canonDetail.showing()) { canonDetail.scroll(m.down ? by : -by); break; }
         scrollBy({ top: m.down ? by : -by, behavior: 'instant' });
         break;
       }
-      case 'pause': document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
+      case 'pause': if (canonDetail) canonDetail.save(); document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
       case 'resume': document.documentElement.removeAttribute('data-am-paused'); break;
       case 'getSelection': sendSelection(); break;
     }
@@ -917,6 +1017,7 @@
     if (keptPlace) post('place', keptPlace);
   }
   function onScroll() {
+    if (canonDetail && canonDetail.showing()) return;
     var y = scrollY, dy = y - lastY;
     if (clippingBack && clippingBack.returning) {
       if (Math.abs(y - clippingBack.from) <= 1) return;
