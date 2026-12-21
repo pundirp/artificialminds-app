@@ -15,10 +15,10 @@ struct ReadingBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            if let back { icon("am-back-short", Words.back, back).accessibilitySortPriority(2) }
+            if let back { icon("am-back-short", Words.back, back) }
             Text(Words.appName).font(Theme.serif(20, relativeTo: .headline))
                 .lineLimit(1).minimumScaleFactor(0.55)
-                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("bar-title").accessibilitySortPriority(1)
+                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("bar-title")
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let contents { icon("am-contents", Words.contents, contents) }
             else {
@@ -39,8 +39,6 @@ struct ReadingBar: View {
         .foregroundStyle(Theme.ink).buttonStyle(.plain)
         .padding(.leading, back == nil ? 16 : 2).padding(.trailing, 4)
         .frame(minHeight: 48).background(Theme.paper)
-        .accessibilityElement(children: .contain)
-        .accessibilitySortPriority(1)
         .overlay(alignment: .bottom) { Divider() }
         .sheet(isPresented: $menu, onDismiss: {
             let next = afterClose
