@@ -301,5 +301,89 @@
     check('glide saves once', saves.length, 1);
     check('saved final block rather than pinned text', saves.length ? saves[0].path[0] : -1, 3);
   }
+  for (const [start, step, count] of [[1050, 1, 80], [1130, -1, 79], [1050, 0.5, 83]]) {
+    const p = page();
+    p.block('hero', 500, 80);
+    const paragraph = p.block('target', 1080, 200);
+    p.block('following', 5000, 80);
+    p.start();
+    p.fire('touchstart');
+    p.scroll(start);
+    p.advance(250);
+    for (let i = 1; i <= count; i++) {
+      p.fire('touchmove');
+      p.scroll(start + step * i);
+      p.advance(16);
+    }
+    p.fire('touchend');
+    p.advance(50);
+    p.env.innerWidth = 980;
+    paragraph.y = 850;
+    p.fire('resize');
+    p.advance(2500);
+    const final = start + step * count;
+    const saves = p.posted.filter(m => m.type === 'place');
+    const label = 'slow scroll by ' + step + ' px';
+    check(label + ' after rotation', p.env.scrollY, final - 230);
+    check(label + ' saved once after first place', saves.length, 2);
+    check(label + ' saved actual offset', saves.length ? saves.pop().fraction * 200 : -1, final - 1000);
+  }
+  {
+    const p = page();
+    p.block('hero', 500, 80);
+    p.start();
+    p.fire('touchstart');
+    for (let i = 0; i < 10; i++) {
+      p.scroll(1);
+      p.advance(16);
+      p.scroll(0);
+      p.advance(16);
+    }
+    p.advance(300);
+    check('drawing nudges never save a place', p.posted.filter(m => m.type === 'place').length, 0);
+  }
+  {
+    // A long essay with 8 px gaps, no enclosing sections and 600 glide frames.
+    // Count DOM calls rather than relying on the speed of the host machine.
+    const p = page(), doc = p.env.document, paragraphs = [];
+    let reads = 0, scans = 0, probes = 0;
+    for (let i = 0; i < 1200; i++) {
+      const el = p.block('p' + i, 40 * i, 32);
+      const bounds = el.getBoundingClientRect.bind(el);
+      el.getBoundingClientRect = () => { reads++; return bounds(); };
+      el.closest = s => s.startsWith('p,') ? el : null;
+      paragraphs.push(el);
+    }
+    const list = doc.body.querySelectorAll.bind(doc.body);
+    doc.body.querySelectorAll = s => {
+      if (s.includes('article.shelf-card')) scans++;
+      return list(s);
+    };
+    doc.elementsFromPoint = (x, y) => {
+      probes++;
+      const pos = p.env.scrollY + y;
+      return pos % 40 < 32 ? [paragraphs[Math.floor(pos / 40)]] : [];
+    };
+    p.start();
+    reads = scans = probes = 0;
+    p.fire('touchstart');
+    for (let i = 0; i < 600; i++) {
+      p.fire('touchmove');
+      p.scroll(21202 + i * 23);
+      p.advance(16);
+    }
+    log('glide layout reads ' + reads + ', whole-essay scans ' + scans + ', hit tests ' + probes);
+    check('no full scans during paragraph gaps', scans, 0);
+    check('bounded geometry calls per frame', Number(reads <= 1200 && probes <= 1200), 1);
+    p.advance(300);
+    const saves = p.posted.filter(m => m.type === 'place');
+    check('long glide sends one final place', saves.length, 1);
+    check('long glide saves the final paragraph', saves[0].path[0], Math.floor((21202 + 599 * 23 + 80) / 40));
+    p.scroll(34995); // Reading line 35075 lies between paragraphs 876 and 877.
+    p.advance(300);
+    const inGap = p.posted.filter(m => m.type === 'place').pop();
+    check('a gap keeps the following paragraph', inGap.path[0], 877);
+    check('probe offset does not shift the saved reading line', inGap.fraction * 32, 0);
+  }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();
