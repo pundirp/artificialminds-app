@@ -866,7 +866,7 @@
       "owner": "Astra / Interactions i5",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-attention-1221-i5",
         "site/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
@@ -877,8 +877,10 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d"
       },
       "why": "QA-041 and QA-042 improve layer diagram and matrix layout at large type. Claude review only, app repo patch. No deployment.",
-      "updated": "2026-12-21T16:49:17.518Z",
-      "note": "Reserve How Attention Works source and isolated QA-041/042 patches for Claude. No copy, website or app edits."
+      "updated": "2026-12-21T16:54:09.679Z",
+      "note": "QA-041/042 Claude-only patches. Strict independent and combined application, unchanged SVGs and 63 sizing checks passed. Independent reader retest pending.",
+      "published": "c81b2b205ebd9106a0229f4202685fec9154a235",
+      "reports_commit": "e7c4b9d56c3f8e3f5072a335894a3afa8bc17005"
     },
     {
       "id": "ios-search-1221-k6",
