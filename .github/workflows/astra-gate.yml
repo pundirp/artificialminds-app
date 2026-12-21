@@ -15,7 +15,12 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {"tag":"offline","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"se","mini":false,"icon":false,"kind":"ci","type":"iPhone SE (3rd generation)","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"mini","mini":false,"icon":false,"kind":"ci","type":"iPad mini (A20 Pro)","amdevice":"ipadmini","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"cover","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"inner","mini":false,"icon":false,"kind":"ci","type":"iPhone Duo","amdevice":"duo","suite":"duo","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"phone","mini":false,"icon":false,"kind":"ci","type":"iPhone 17 Pro Max","amdevice":"iphone","suite":"iphone","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
+          - {"tag":"pad","mini":false,"icon":false,"kind":"ci","type":"iPad Pro 13-inch (M5)","amdevice":"ipad","suite":"ipad","shard":"b","sel":"-only-testing:ArtificialMindsUITests/SimRemoteTests/testRemoteSession"}
     defaults:
       run:
         shell: bash
@@ -27,7 +32,7 @@ jobs:
           mkdir "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           cd "gate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.tag }}"
           git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "bdb15728f0f79e53319a3b30de562e049625ff79" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2" > /dev/null 2>&1 || { echo "GATE fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "GATE checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -205,6 +210,8 @@ jobs:
           assert s.count(a)==1
           s=s.replace(a,b).replace('    private var port: UInt16 = 0','    private let walkID = UUID().uuidString\n    private var port: UInt16 = 0')
           s=s.replace('            app.launchArguments = args','            if !version.isEmpty { app.launchEnvironment["AM_SITE_TEST_ID"] = walkID }\n            app.launchArguments = args')
+          page=Path('.github/sim-remote/page.html')
+          page.write_text(page.read_text().replace('<title>Sim remote</title>', '<title>Sim remote 0a6cf6b ${{ matrix.tag }}</title>'))
           p.write_text(s)
           PY
           python3 Testing/follow-site/make-sites.py .gate/fixtures > .gate/fixtures.log 2>&1
@@ -485,7 +492,7 @@ jobs:
                   lines.append('- ['+shot.name+']('+shot.name+')')
               (dest/'index.md').write_text('\n'.join(lines)+'\n')
               git('add','--',folder)
-              git('commit','-qm','[Astra] ios-lead-1221 bdb1572 interactive evidence only, pending review '+folder)
+              git('commit','-qm','[Astra] ios-lead-1221 0a6cf6b interactive evidence only, pending review '+folder)
               token=os.environ.pop('JOB_TOKEN')
               os.environ.update(GIT_CONFIG_COUNT='1',GIT_CONFIG_KEY_0='http.https://github.com/.extraheader',GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+base64.b64encode(('x-access-token:'+token).encode()).decode())
               git('push','-q',url,'HEAD:'+ref)
