@@ -771,6 +771,7 @@ struct ContentsSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var browsing = false
+    @State private var manuallyScrolled = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -806,12 +807,23 @@ struct ContentsSheet: View {
                 .accessibilityIdentifier("contents-list")
                 .onScrollPhaseChange { _, phase in
                     browsing = phase != .idle
+                    if phase == .interacting || phase == .decelerating { manuallyScrolled = true }
+                }
+                // A turn can shrink the viewport and rewrap the rows in separate passes.
+                // Follow both sizes, never the scroll offset. A deliberate scroll takes
+                // priority until another selection or a new presentation of Contents.
+                .onScrollGeometryChange(for: [CGSize].self) { geometry in
+                    [geometry.containerSize, geometry.contentSize]
+                } action: { _, _ in
+                    guard !browsing, !manuallyScrolled, let current else { return }
+                    proxy.scrollTo(current)
                 }
                 .onChange(of: current, initial: true) {
                     // The sheet opens with a selection. The sidebar can receive it
                     // later, when the reader restores its place. No anchor means
                     // only the minimum scroll needed to reveal the row.
                     guard !browsing, let current else { return }
+                    manuallyScrolled = false
                     proxy.scrollTo(current)
                 }
             }
