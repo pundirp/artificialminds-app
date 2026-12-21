@@ -2730,7 +2730,7 @@
       "owner": "Astra / Gallery N14",
       "base": "astra/ios-gallery-1221-n13",
       "start": "f0388848c5c4ecbdd8244fab6cc92025188f84cd",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/App/Gallery/GalleryView.swift",
@@ -2746,8 +2746,11 @@
         "astra/ios-tile-1221-n12": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
-      "updated": "2026-12-21T21:47:50.071Z",
-      "note": "N13 GalleryView and N12 StoredImage plus GalleryFailureTests handoff."
+      "updated": "2026-12-21T21:50:04.304Z",
+      "note": "QA-081 cancellation and decoded image controls. Zero stale results across eight cases, 477 plus 49 controls passed. Independent verification pending. Isolated assembly approved after N13 and N14 review.",
+      "head": "c50febfb04425272c618d0a326ed16ba62449d39",
+      "published": "c50febfb04425272c618d0a326ed16ba62449d39",
+      "reports_commit": "639ac624cf5fb7f4de068b6049d90f5dc51e1e23"
     }
   ]
 }
