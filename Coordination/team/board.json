@@ -104,9 +104,9 @@
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
         "gate": "7b912e2a3b1bd0251de19d6b71a306e94bfd9ad5"
       },
-      "updated": "2026-12-21T21:25:09.058Z",
-      "note": "C24 Chapter visibility with explicit unfolded wide Duo precondition. Read-only Debug, visual results pending.",
-      "published": "65b18e0ee945e16e188959a19cbe168a7290c684"
+      "updated": "2026-12-21T21:37:37.460Z",
+      "note": "C26 separate unchanged core, privacy and bundle check. No UI changes or publication.",
+      "published": "252cc7804fa4fb7f3a735580ad8b5d70cd73bdb9"
     },
     {
       "id": "ios-keys-1221-k1",
