@@ -82,13 +82,18 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15 failed. C19 Close passed both landscape directions and Search return |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 confirmed. C19 local proposal reflows all three books |
 | QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
-| QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone at Large and maximum |
+| QA-071 | M | Full ranking loses book and score labels | Interactions | d06412a proposal | C2 phone failed. SE C21 proposal passed |
 | QA-072 | M | Book detail loses cover and score bars | Reader | 60c46cb | C20 mini passed three books in both layouts |
 | QA-073 | H | Valid AVIF images rejected | Devices | 9b86cfa | C19 SE A and B, bundled control clear. Keyboard reproduced decoder failure |
 | QA-074 | M | Invalid response blamed on connectivity | Navigation | 7eb1cc9 | C19 SE twice. Independent source confirmation |
 | QA-075 | M | Experiments loses fifth row after resizing | Devices | a6d9aa0 | Pro 13 C2, unchanged size passed |
 | QA-076 | L | Nonfiction dates cross card borders | Interactions | ef70b62 proposal | C20 mini portrait maximum |
-| QA-077 | M | Cold launch leaves book detail | Navigation | Investigating | C20 mini twice, warm control held |
+| QA-077 | M | Cold launch leaves book detail | Navigation | 515c9e1 | C20 mini twice, warm control held |
+
+## SE C21 offline local proposals · 157101561714
+
+- QA-071 d06412a. Finch final section → menu → Full site map → Canon → Advice From the Elders → scroll below The Sage → expand ranking. Read labelled cards at Large and maximum. Side drag on rank 2 kept the title and scores. Flick to 25 Army of None. Predictive 88% and Preparation 77% stayed paired. Landscape kept the beginning of 25. Portrait, background and foreground restored the full entry.
+- QA-041/042 and QA-001. From 25 → map → How Attention Works → Inside each layer → down. All 12 heads legible at Large, pan to feed-forward and back without caption movement. Maximum enlarged the numbers with horizontal panning. Figure 4 Q/K/V descriptions used available width. K returned to identical spot after left and portrait. Back restored the open ranking at 25. Back again restored Finch at Now match the story to the machine. Visual review only. These site proposals are absent from the unmodified candidate.
 
 ## C21 SE portrait · 157097808122 · Settings returns
 
