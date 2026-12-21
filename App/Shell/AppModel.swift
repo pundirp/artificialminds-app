@@ -560,7 +560,14 @@ final class AppModel {
         searchable.pages.removeAll { !Self.searchable($0.url, router: router) }
         for i in searchable.pages.indices {
             let page = searchable.pages[i]
-            if page.kind == "pictures", page.id == "collection" {
+            if page.id == "stillpoint" {
+                // Only the native introduction can receive a passage link. The website also
+                // indexes a teaser, artist tooltip, credits and controls absent from the grid.
+                searchable.pages[i].sentences.removeAll { !GalleryView.hasIntroductionPassage($0.text) }
+                if let card = page.card, !GalleryView.hasIntroductionPassage(card) {
+                    searchable.pages[i].card = nil
+                }
+            } else if page.kind == "pictures", page.id == "collection" {
                 // The web collection's introductory and download controls have no native
                 // destination. Keep the artwork headings and all lines under them.
                 searchable.pages[i].sentences.removeAll { $0.heading < 0 }
