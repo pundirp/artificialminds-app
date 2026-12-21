@@ -935,7 +935,7 @@
       "owner": "Astra / Test assembly C6",
       "base": "astra/ios-combined-1221-c5",
       "start": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c6.md"
@@ -945,11 +945,17 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c5": "d0a136d4943bd4650d5f65a898ceb9cc8fa7e6fe",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-resume-1221-r7": "753940376c2f18ce99f41a59e8fc8544b37bed3f",
+        "astra/ios-search-1221-k6": "5c1efdacd8319becfa56cae9fcb485224ccde625",
+        "astra/ios-latest-1221-d5": "119a6c763b61a7404a7b0b4f3bacc772992f9e9d"
       },
-      "updated": "2026-12-21T16:58:04.744Z",
-      "note": "Transfer C5 assembly claim to C6 for isolated QA of R7 K6 and D5. No runner or shared product changes."
+      "updated": "2026-12-21T17:00:39.230Z",
+      "note": "C6 217491805848d49985c7ee95b86d460be9b12683 delivered to lead QA for isolated testing. All three source ancestors, six files, Swift syntax, UI test source typecheck and 78 reader checks verified. SwiftUI macro probe limited locally. Independent build and device checks pending.",
+      "head": "217491805848d49985c7ee95b86d460be9b12683",
+      "published": "217491805848d49985c7ee95b86d460be9b12683",
+      "reports_commit": "0a83a365cc618c4e9a659ae9716d931eeba632a0"
     }
   ]
 }
