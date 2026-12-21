@@ -1937,11 +1937,10 @@
       "state": "review",
       "why": "QA-038. Keep the full Privacy row visible when Settings finishes loading at maximum type.",
       "scope": [
-        "app/UITests/SettingsReturnTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d15.md"
       ],
-      "note": "QA-038 263fc3ec23f9a973abe6bc7225880d0d57660c0f on C15. Swift 5/6 SDK source checks, parse, and isolated target replay 96/96. Independent native retest pending. Approved for isolated test assembly. Report 5b7eb66fc26c57b78b2da32d85c10a95da896fee. Approved transfer of app/App/Settings/SettingsView.swift to ios-settings-1221-d16 on verified C17 for QA-067.",
-      "updated": "2026-12-21T19:37:47.928Z",
+      "note": "QA-038 263fc3ec23f9a973abe6bc7225880d0d57660c0f on C15. Swift 5/6 SDK source checks, parse, and isolated target replay 96/96. Independent native retest pending. Approved for isolated test assembly. Report 5b7eb66fc26c57b78b2da32d85c10a95da896fee. Approved transfer of app/App/Settings/SettingsView.swift to ios-settings-1221-d16 on verified C17 for QA-067. Approved transfer of app/UITests/SettingsReturnTests.swift to ios-settings-1221-d17 on verified C20 for QA-038.",
+      "updated": "2026-12-21T20:35:24.929Z",
       "head": "263fc3ec23f9a973abe6bc7225880d0d57660c0f",
       "published": "263fc3ec23f9a973abe6bc7225880d0d57660c0f",
       "reports_commit": "5b7eb66fc26c57b78b2da32d85c10a95da896fee"
@@ -1989,13 +1988,12 @@
       "state": "review",
       "why": "QA-067. Make incomplete gallery Keep visible using actual available originals.",
       "scope": [
-        "app/App/Settings/SettingsView.swift",
         "app/AMCore/Sources/AMCore/Store/KeepPass.swift",
         "app/AMCore/Tests/AMCoreTests/GalleryAvailabilityTests.swift",
         "app/Coordination/astra-reports/tasks/ios-settings-1221-d16.md"
       ],
-      "note": "QA-067 fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f on C17. Swift SDK fixture, parse, 1 isolated XCTest, 100/100 counts. Independent native retest pending. Approved for isolated test assembly. Report bce02946d90786d43750eca648100983267d999c.",
-      "updated": "2026-12-21T19:40:18.127Z",
+      "note": "QA-067 fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f on C17. Swift SDK fixture, parse, 1 isolated XCTest, 100/100 counts. Independent native retest pending. Approved for isolated test assembly. Report bce02946d90786d43750eca648100983267d999c. Approved transfer of app/App/Settings/SettingsView.swift to ios-settings-1221-d17 on verified C20 for QA-038.",
+      "updated": "2026-12-21T20:35:24.929Z",
       "head": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f",
       "published": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f",
       "reports_commit": "bce02946d90786d43750eca648100983267d999c"
@@ -2192,6 +2190,30 @@
       "head": "204a9dc8a668020b11fbef5feeb7eebab4a9409b",
       "published": "204a9dc8a668020b11fbef5feeb7eebab4a9409b",
       "reports_commit": "da885864bad0a2f9dbb9f758aadb44189ef19fc1"
+    },
+    {
+      "id": "ios-settings-1221-d17",
+      "owner": "Astra / Settings D17",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-settings-1221-d17",
+      "base": "astra/ios-combined-1221-c20",
+      "start": "204a9dc8a668020b11fbef5feeb7eebab4a9409b",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-combined-1221-c20": "204a9dc8a668020b11fbef5feeb7eebab4a9409b",
+        "astra/ios-settings-1221-d16": "fafe34ec0cde8a653b93e3e16acad1b0bc15cc2f",
+        "astra/ios-settings-1221-d15": "263fc3ec23f9a973abe6bc7225880d0d57660c0f"
+      },
+      "state": "active",
+      "why": "QA-038. Reapply Privacy return after delayed gallery availability changes the sheet height.",
+      "scope": [
+        "app/App/Settings/SettingsView.swift",
+        "app/UITests/SettingsReturnTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-settings-1221-d17.md"
+      ],
+      "note": "D15 and D16 transfer own Settings return tests and view from verified byte-identical C20, 160 ahead 0 behind main. No UI, runner or workflows.",
+      "updated": "2026-12-21T20:35:24.929Z"
     }
   ]
 }
