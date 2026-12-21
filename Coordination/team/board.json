@@ -1308,7 +1308,7 @@
       "owner": "Astra / Test assembly C10",
       "base": "astra/ios-combined-1221-c9",
       "start": "34570812cbfbb9dbf6519ec293e32f270f7a812a",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c10.md"
@@ -1318,11 +1318,15 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c9": "34570812cbfbb9dbf6519ec293e32f270f7a812a",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-panel-1221-i10": "f4a6d87c38a6a530137d565c394123d38aa1c0a2"
       },
-      "updated": "2026-12-21T18:04:31.634Z",
-      "note": "Transfer C9 assembly claim to C10 for isolated QA of I10. No runner or shared product changes."
+      "updated": "2026-12-21T18:08:07.022Z",
+      "note": "C10 293c1a2cd8802e1ad4def850649124beb5738f75 delivered to lead QA for isolated testing. I10 ancestry, three files and four isolated experiment search tests verified. Substitute JSONValue decoder. Independent build and device checks pending.",
+      "head": "293c1a2cd8802e1ad4def850649124beb5738f75",
+      "published": "293c1a2cd8802e1ad4def850649124beb5738f75",
+      "reports_commit": "2f7a1050ebfcbecf34b44c79250cd1c29846ae0c"
     },
     {
       "id": "ios-search-1221-k9",
