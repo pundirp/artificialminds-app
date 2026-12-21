@@ -212,7 +212,7 @@
       "owner": "Astra / Gallery n2",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
         "app/App/Viewer/PictureViewer.swift",
@@ -221,8 +221,11 @@
         "app/App/Gallery/GalleryView.swift"
       ],
       "why": "QA-016 and QA-017. Keep the last viewed artwork accurate and respect an explicit return to the gallery top. Base includes the tested reader 43 commits ahead of main with none missing.",
-      "updated": "2026-12-21T15:28:50.504Z",
-      "note": "Reserve gallery, picture viewer and isolated restoration tests. Lead controls the simulator and assigns independent verification."
+      "updated": "2026-12-21T15:34:33.136Z",
+      "note": "QA-016 and QA-017, restoration fixes and two isolated UI tests at 6bfde57. Swift replay, parser and isolated test type checks passed. No simulator. Independent UI verification required. Task report ea964d1.",
+      "published": "6bfde57d805731065f6389b161c89a83c9e1266b",
+      "tested_base": "bdb15728f0f79e53319a3b30de562e049625ff79",
+      "reports_commit": "ea964d1a9c0100aac3e3188a331c1de122dbf1cb"
     }
   ]
 }
