@@ -8,7 +8,7 @@ enum BridgeEvent {
     case place(ReadingPlace)
     case book(Bool)
     case bars(up: Bool)
-    case note(text: String)
+    case note(SourceNote)
     case picture(src: URL)
     case selection(quote: String, fragment: String)
     case navigate(Route)
@@ -30,6 +30,34 @@ enum BridgeEvent {
     /// WebKit did not start this web view's load, asked twice (step 7e, S7-firstrun-03e): the screen gives the page
     /// another web view (it bumps its id). Sent only when the screen allowed it (`changeView`).
     case notStarted
+}
+
+/// Use only the links the bridge extracted, in source order. Keep the note's
+/// exact wording, including plain text if a label is missing or truncated.
+struct SourceNote: Identifiable {
+    let id = UUID()
+    let text: AttributedString
+
+    init(items: [String], links: [[String: String]]) {
+        var remaining = items.joined(separator: "\n\n").prefix(4000)
+        var result = AttributedString()
+        for link in links.prefix(64) {
+            guard let raw = link["text"], let href = link["href"] else { continue }
+            let label = raw.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+            guard !label.isEmpty, let range = remaining.range(of: label) else { continue }
+            result.append(AttributedString(String(remaining[..<range.lowerBound])))
+            var span = AttributedString(String(remaining[range]))
+            if let url = URL(string: href), let host = url.host, !host.isEmpty,
+               url.user == nil, url.password == nil,
+               SiteURL.isOwn(url) || ["https", "http"].contains(url.scheme?.lowercased() ?? "") {
+                span[AttributeScopes.FoundationAttributes.LinkAttribute.self] = SiteURL.toWeb(url) ?? url
+            }
+            result.append(span)
+            remaining = remaining[range.upperBound...]
+        }
+        result.append(AttributedString(String(remaining)))
+        text = result
+    }
 }
 
 /// A key's scroll: a screen or a line, down or up; the token changes with every press.
@@ -888,8 +916,9 @@ struct SiteWebView: UIViewRepresentable {
                 // over a pop-up that stops the page from scrolling (tester C-23).
                 else if body["tap"] as? Bool == true { parent.onEvent(.bars(up: true)) }
             case "note":
-                let items = (body["items"] as? [String] ?? []).joined(separator: "\n\n")
-                parent.onEvent(.note(text: String(items.prefix(4000))))
+                let note = SourceNote(items: body["items"] as? [String] ?? [],
+                                      links: body["links"] as? [[String: String]] ?? [])
+                parent.onEvent(.note(note))
             case "head":
                 func rect(_ v: Any?) -> CGRect? {
                     guard let a = v as? [Double], a.count == 4 else { return nil }
