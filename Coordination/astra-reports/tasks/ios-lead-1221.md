@@ -14,9 +14,9 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 |---|---|---|---|---|---|
 | QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | R10 638cff5 held SE stock and preview Figure 4. Duo pending |
 | QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE and 17 Pro Max C2 held |
-| QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max. Native comparison pending |
+| QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max C2 passed at y319 before and after |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
-| QA-005 | Test | Rotation stalls | Lead | — | iPad. Separate command time from app lag |
+| QA-005 | Test | Rotation stalls | Lead | — | iPad and 17 Pro Max. Delayed replies despite successful navigation |
 | QA-006 | M | Same essay stacked twice | Navigation | 4ee8d26 | SE C2 passed |
 | QA-007 | M | Full map retains filter | Navigation | 0050967 | SE C2 passed manually. Retest automation cb1a68b |
 | QA-008 | L | Empty menu still shows About | Navigation | 0050967 | SE C2 passed |
@@ -48,7 +48,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-034 | M | Retired artwork restored | Reader | a900102 | SE C6 delayed 100 → 99 passed |
 | QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
 | QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | Site patch. 224 isolated cases passed |
-| QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. Pro Max pending |
+| QA-037 | M | Canon filter lost | Reader | 865ef67 | SE C6 reopened at Machinehood. C2 Pro Max failed before fix |
 | QA-038 | M | Settings loses return row | Devices | 7679a6a, ae16715 | **Failed** C5 automated and C6 by hand. D7 Privacy partly clipped. D15 263fc3e retest pending |
 | QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
 | QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE C6 dropped retired hits, added result opened |
@@ -81,7 +81,15 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C13 SE twice, no wording change approved |
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
 | QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
-| QA-070 | M | Fiction heading splits book cover in landscape | Interactions | — | C2 phone observed. Cause and baseline pending |
+| QA-070 | M | Fiction heading splits book cover in landscape | Reader and Interactions | 5d64ee0 under review | C2 phone observed. Possible QA-065 duplicate |
+| QA-071 | M | Full ranking loses book and score labels | Interactions | — | C2 phone at Large and maximum |
+
+## iPhone 17 Pro Max · C2 Canon comparison · 50841373959 job 156914154556
+
+- QA-003. Portrait offline. After one screen, book 2 border y319. Book 2 → Back → left → portrait → Home → offline relaunch → red title. Border y319 again after loading. QA-005 driver timed out at 60,013 ms on Back but Home appeared. No crash demonstrated.
+- QA-037. Contents → The Next 50 → Fiction → scroll one screen → Speak (#66) → Back → background and foreground. Both times Machinehood and Speak remain at the same position. Home → relaunch offline → expanded title instead restores Machinehood and Ways of Being (#62 nonfiction). Compare 865ef67. The full table remained expanded on a separate direct relaunch.
+- QA-070. Interactions reproduced an offset with C2 inset timing in isolation. Treat as a possible second symptom of QA-065 pending visual R11 comparison. Check a cold landscape scroll and both rotations with and without opening a book.
+- QA-071. Portrait Large. Contents → Advice From the Elders → down one screen → See the full ranking as a table → swipe left over first row → down one screen. Expect to associate each score with a book and metric. The disclosure label also scrolls sideways and loses its beginning. The title and rank go entirely off the left and both score labels scroll away vertically. At maximum type the whole view is disconnected pairs of numbers beside a clipped genre. Swiping back reveals ranks 25–28 including Army of None and The Coming Wave but hides their scores. Repeated at both sizes visually. No new screenshots exported.
 
 ## iPhone 17 Pro Max · independent C2 [50841373959](https://github.com/pundirp/artificialminds-app/actions/runs/50841373959/job/156914154556) · offline portrait
 
