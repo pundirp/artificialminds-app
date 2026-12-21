@@ -186,10 +186,10 @@
         "app/App/Shell/AppModel.swift",
         "app/UITests/ExperimentReturnTests.swift"
       ],
-      "state": "review",
+      "state": "closed",
       "why": "QA-012, QA-014 and QA-015. Preserve submitted results, omit the utility 404 page from app search and reset expanded groups on a new query. QA-018 search to gallery introduction and QA-020 experiment to underlying essay return, per lead.",
-      "note": "Frozen five-commit K2 series c1120b5b6180d0f988bf98f5a66d8df3e51d3521, report 30f1765b2fb1dea43115d197d8f150ed72c7cd01. QA-012/014/015 search, QA-018 intent producer (requires N3), QA-020 return from fifth experiment. Swift parse, offline search replay, routing predicate checks and source readback passed. No simulator run by writer. N3 and integration notified. Independent UI tests and interactive verification open.",
-      "updated": "2026-12-21T15:38:19.078Z",
+      "note": "Frozen five-commit K2 series c1120b5b6180d0f988bf98f5a66d8df3e51d3521, report 30f1765b2fb1dea43115d197d8f150ed72c7cd01. QA-012/014/015 search, QA-018 intent producer (requires N3), QA-020 return from fifth experiment. Swift parse, offline search replay, routing predicate checks and source readback passed. No simulator run by writer. N3 and integration notified. Independent UI tests and interactive verification open. K2 head verified ancestor of C1 14145a9, unchanged paths. Writer scope transferred to K3. No QA closure or product integration inferred.",
+      "updated": "2026-12-21T15:53:38.726Z",
       "head": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521"
     },
     {
@@ -387,6 +387,29 @@
       },
       "note": "C1 contains integrated Gallery changes. N3 released GalleryView.swift. Lead retains exclusive device testing. No UI or runner work in D1.",
       "updated": "2026-12-21T15:51:50.275Z"
+    },
+    {
+      "id": "ios-search-1221-k3",
+      "owner": "Astra / search routing K3",
+      "branch": "astra/ios-search-1221-k3",
+      "base": "astra/ios-combined-1221-c1",
+      "start": "14145a915cd1314eaa8ca242bcd8879dc173bcc4",
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
+        "astra/ios-search-1221-k2": "c1120b5b6180d0f988bf98f5a66d8df3e51d3521"
+      },
+      "state": "active",
+      "scope": [
+        "app/App/Search/SearchView.swift",
+        "app/App/Shell/AppModel.swift",
+        "app/UITests/SearchRoutingTests.swift",
+        "app/Coordination/astra-reports/tasks/ios-search-1221-k3.md"
+      ],
+      "why": "QA-028. Route artwork excerpts to their native picture. QA-030. Investigate invalid utility and transient search hits.",
+      "note": "Lead requested follow-up on C1 14145a9, 67 ahead and zero behind main. K2 transferred explicitly after verifying ancestry and unchanged files. QA-029 deferred. No simulator access.",
+      "updated": "2026-12-21T15:53:38.726Z"
     }
   ]
 }
