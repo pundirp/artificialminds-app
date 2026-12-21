@@ -2756,7 +2756,7 @@
       "owner": "Astra / Interactions i19",
       "base": "astra/candidate",
       "start": "bdb15728f0f79e53319a3b30de562e049625ff79",
-      "state": "active",
+      "state": "review",
       "scope": [
         "app/Coordination/astra-reports/site-patches/site-rankrows-1221-i19",
         "site/AI-future-canon/ai-future-canon.html",
@@ -2768,8 +2768,10 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "why": "QA-071 Canon full ranking across widths proposal for Claude only. App base 43 commits ahead of main and zero behind.",
-      "note": "QA-071 full ranking supersedes i17. Source handoff from i18, verify both orders.",
-      "updated": "2026-12-21T21:52:13.718Z"
+      "note": "QA-071 replaces failed i17. Original 643 paths, 560 values, both QA076 i18 patch orders and 91872 width estimates passed. Needs independent iPad preview and accessibility review. Proposal only.",
+      "updated": "2026-12-21T21:54:47.388Z",
+      "published": "7c14c5fc1b88dc31879ccd8a8846c2013553d8f7",
+      "reports_commit": "4e596fa6a516d749bd6d80c1b7536dd0335beffd"
     },
     {
       "id": "ios-combined-1221-c28",
