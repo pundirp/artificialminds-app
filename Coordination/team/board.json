@@ -1882,7 +1882,7 @@
       "owner": "Astra / Test assembly C16",
       "base": "astra/ios-combined-1221-c15",
       "start": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c16.md"
@@ -1896,8 +1896,11 @@
         "astra/ios-insets-1221-r11": "5d64ee00f952b6bcaf1988a5cb00f7005c247d50",
         "astra/ios-combined-1221-c15": "b1f223202b52c56171478b85c5ecd5ac2edc90b2"
       },
-      "updated": "2026-12-21T19:15:34.412Z",
-      "note": "Reserve C16 for QA-065 test assembly. C15 plus independently reviewed R11 only. No workflow, device or protected branch changes."
+      "updated": "2026-12-21T19:17:12.194Z",
+      "note": "C16 2b89722e85efbfe382ef6e890e3aa50a64e91b27 delivered for independent testing. Verified both R11 blobs and Swift syntax. Native checks pending.",
+      "published": "2b89722e85efbfe382ef6e890e3aa50a64e91b27",
+      "head": "2b89722e85efbfe382ef6e890e3aa50a64e91b27",
+      "reports_commit": "99b719b43a8f7ee51e22f65fcb2647c38c2ee59d"
     }
   ]
 }
