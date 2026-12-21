@@ -12,6 +12,7 @@ final class AppModel {
     // Content
     private(set) var index: ContentIndex?
     private(set) var search: SearchEngine?
+    @ObservationIgnored private var searchSourceURLs: [URL] = []
     private(set) var launch: LaunchState = .loadingName
     var places = PlaceBook()
 
@@ -523,7 +524,13 @@ final class AppModel {
         let old = index
         index = i
         keepRevision += 1
-        places.reconcile(router: LinkRouter(index: i))
+        let router = LinkRouter(index: i)
+        places.reconcile(router: router)
+        // Content and search are fetched separately. Drop removed pages before the next
+        // request can suspend or fail, and restore pages when the catalog admits them again.
+        if let search, search.pages.map(\.url) != searchSourceURLs.filter({ Self.searchable($0, router: router) }) {
+            loadSearch()
+        }
         var report: (@Sendable (String) -> Void)?
         if Self.tracing {
             report = { line in
@@ -536,11 +543,21 @@ final class AppModel {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
-    // LinkRouter treats the site's error page as Home. Omit it from both the bundled
-    // and refreshed app searches without changing the shared index on disk.
-    private static func appSearch(from index: SearchIndex) -> SearchEngine {
-        var searchable = index
-        searchable.pages.removeAll { SiteURL.relativePath($0.url) == "404.html" }
+    // Search page IDs differ from piece IDs. Resolve addresses exactly as a tap would,
+    // including old names and moves. The site's error page also routes to Home.
+    private static func searchable(_ url: URL, router: LinkRouter) -> Bool {
+        switch router.route(url) {
+        case .home: return SiteURL.relativePath(url) != "404.html"
+        case .reader, .experiment, .picture, .gallery, .sitePage: return true
+        default: return false
+        }
+    }
+
+    private func installSearch(_ source: SearchIndex) {
+        guard let router else { return }
+        searchSourceURLs = source.pages.map(\.url)
+        var searchable = source
+        searchable.pages.removeAll { !Self.searchable($0.url, router: router) }
         for i in searchable.pages.indices {
             let page = searchable.pages[i]
             if page.kind == "pictures", page.id == "collection" {
@@ -553,20 +570,26 @@ final class AppModel {
                 searchable.pages[i].sentences.removeAll { $0.text.hasPrefix("Your score: 0 of ") }
             }
         }
-        return SearchEngine(index: searchable)
+        search = SearchEngine(index: searchable)
     }
 
     private func loadSearch() {
         // A kept file that no longer reads falls back to the bundled one (review R-09).
         let kept = (try? Data(contentsOf: AppPaths.index.appendingPathComponent("search-index.json"))).flatMap { try? SearchIndex.decode($0) }
-        if let s = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) { search = Self.appSearch(from: s) }
+        guard let source = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) else {
+            searchSourceURLs = []
+            search = nil
+            return
+        }
+        installSearch(source)
     }
 
     private func refreshSearchIndex() async {
-        guard let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json"))),
+        guard let index, let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json"))),
+              self.index == index,
               r.status == 200, let s = try? SearchIndex.decode(r.body) else { return }
         try? r.body.write(to: AppPaths.index.appendingPathComponent("search-index.json"), options: .atomic)
-        search = Self.appSearch(from: s)
+        installSearch(s)
     }
 
     /// Fetches what the app keeps by itself, in the background, unless in Low Data Mode. With `restart` false (a return

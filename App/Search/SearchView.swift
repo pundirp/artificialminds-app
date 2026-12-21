@@ -74,6 +74,13 @@ struct SearchView: View {
             .background(Theme.paper)
             // Expanding one article belongs to this query. Back keeps the group open, a new query starts folded.
             .onChange(of: model.searchQuery) { expanded.removeAll() }
+            // A catalog refresh can remove results while this sheet is open. Re-run even
+            // a submitted query, keeping its exact-match behavior.
+            .onChange(of: model.search.map(ObjectIdentifier.init)) {
+                let q = String(model.searchQuery.prefix(SearchCap.characters))
+                let pass: SearchPass = submittedQuery == model.searchQuery ? .entered : .paused
+                results = model.search?.search(q, pass: pass) ?? .empty
+            }
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
             .task(id: model.searchQuery) {
                 // Return can arrive before this task starts or during its pause. In either case the
