@@ -6,6 +6,57 @@ Owner Astra / Lead iOS QA · ios-lead-1221 · 21 December 2026
 
 The baseline is 43 commits ahead of main dd24f65 and none behind. Keep it frozen. Each finding below uses that build and iOS 27.3 unless otherwise marked. A remote command receipt or green workflow is insufficient for a pass.
 
+## Current register
+
+This table supersedes older progress notes in the walkthroughs. H, M and L mean high, medium and low. Test identifies a test limitation. IDs cover observations and probes, including source-only cases. They are not a count of confirmed product bugs. Commit IDs identify proposed changes on separate branches. Site changes remain proposals for Claude. Lead QA owns independent device checks unless noted. No item is closed across all devices.
+
+| ID | Priority | Observation | Owner | Proposed commit | Independent check or next step |
+|---|---|---|---|---|---|
+| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | iPad and Duo observed. SE C2 held. Original routes open |
+| QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE C2 held |
+| QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max. Native comparison pending |
+| QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
+| QA-005 | Test | Rotation stalls | Lead | — | iPad. Separate command time from app lag |
+| QA-006 | M | Same essay stacked twice | Navigation | 4ee8d26 | SE C2 passed |
+| QA-007 | M | Full map retains filter | Navigation | 0050967 | SE C2 passed manually. Retest automation cb1a68b |
+| QA-008 | L | Empty menu still shows About | Navigation | 0050967 | SE C2 passed |
+| QA-009 | M | Split preview starts mid-text | Navigation | 8662043 | Phone and Duo. Retest C3 or later |
+| QA-010 | M | Footnote link inert | Interactions | e6e8e56 | Mini observed. Retest needed |
+| QA-011 | M | Stale chapter highlight | Reader | 47e33cf, 7539403 | SE C2 Finch passed, Law failed. R7 pending |
+| QA-012 | M | Search changes after Return | Keyboard | 2a7537b | SE C2 passed |
+| QA-013 | M | Search overrides later jump | Reader | 75242fb | Timing probe. Native reproduction pending |
+| QA-014 | M | Error page indexed | Keyboard | 4da3b71 | SE C2 passed |
+| QA-015 | L | Expansion leaks across queries | Keyboard | 66fc4f1 | SE C2 passed |
+| QA-016 | M | Previous artwork restored | Navigation | 2c8423c | Mini reproduced. Retest needed |
+| QA-017 | M | Gallery top reset lost | Navigation | 6bfde57 | State replay. Did not reproduce on unfolded Duo |
+| QA-018 | M | Still Point excerpt hidden | Navigation and Keyboard | 11e25d3, 6cd9b93 | SE C2 passed |
+| QA-019 | M | Experiment ignores live text sizing | Interactions | 12c2541 | SE C2 enlarged and retained answer |
+| QA-020 | M | Experiment return duplicates essay | Keyboard | c1120b5 | Mini reproduced. Retest needed |
+| QA-021 | H | Last scroll lost on rotation | Reader | bfc5d56 | Timing replay. Native comparison pending |
+| QA-022 | L | Reading clock runs in background | Interactions | 127c0ff | Site patch. 800 simulated cycles passed |
+| QA-023 | M | Slow scroll not saved | Reader | 38aee61 | Three simulated glides passed |
+| QA-024 | M | Rewrite clipped | Interactions | fc521f5 | Site patch. Independent fixture passed |
+| QA-025 | L | Faint detector status | Interactions | 11b05b5 | Site patch. Native check pending |
+| QA-026 | L | Verdict repeated | Interactions | — | Editorial decision open. Words untouched |
+| QA-027 | M | Offline notice crowds titles | Devices | 57685fb | SE C2 scrolls away. Folded retest pending |
+| QA-028 | H | Caption opens wrong destination | Keyboard | 08f2632 | SE C2 passed for egret. Original phone pending |
+| QA-029 | M | Home excerpt hidden | Keyboard | e5d016b | Phone reproduced. Retest C3 or later |
+| QA-030 | M | Hidden quiz score indexed | Keyboard | 710bfdf | SE C2 passed for 10where |
+| QA-031 | H | Incomplete Gallery labelled Kept | Devices | 36e572e | Unfolded confirmed. Logic passed. Native retest pending |
+| QA-032 | M | Cannot cancel failed Keep | Devices | 36e572e | SE confirmed. Logic passed. Native retest pending |
+| QA-033 | H | Removed essay opens blank | Reader | efb3b41 | SE confirmed twice. Logic passed. Native retest pending |
+| QA-034 | M | Retired artwork restored | Reader | a900102 | Source replay. Native test pending |
+| QA-035 | M | Wrong viewer after late link | Reader | 3d736ca | 76 isolated cases passed |
+| QA-036 | M | Newspaper squeezed in landscape | Interactions | 1fdc44c | Site patch. 224 isolated cases passed |
+| QA-037 | M | Canon filter lost | Reader | 865ef67 | 12 isolated passes. Native check pending |
+| QA-038 | M | Settings loses return row | Devices | 7679a6a | SE and Duo. 80 simulated passes |
+| QA-039 | L | Late file write after removal | Devices | f5daf42 | 100 disk cancellation and 100 control passes |
+| QA-040 | H | Removed essay still searchable | Keyboard | 7bebc2d | SE stale fixture. 281 isolated passes |
+| QA-041 | M | Attention labels too small | Interactions | bfcab92 | Site proposal. Review pending |
+| QA-042 | M | Matrix explanation squeezed | Interactions | c81b2b2 | Site proposal. Review pending |
+| QA-043 | M | New search skips title | Keyboard | 5c1efda | SE C2 failed. Retest K6 |
+| QA-044 | M | Latest loses origin after resize | Devices | — | SE C2 observed. Control pending |
+
 ## Findings
 
 ### QA-001 · High · Reader moves to another chapter on rotation
@@ -152,14 +203,14 @@ All observations below are on bdb1572. Baseline image numbers refer to capture o
 - QA-020 · Medium · All sizes, pending device evidence. Feel chapter IV → Where the Light Begins → return to chapter four → Back. Expected Home after one Back. Source suggests another copy of Feel. K2 proposed c1120b5, mini reproduced via Experiments. Home path and retest pending.
 
 [Per-essay interaction inventory](ios-interact-1221-i1.md)
-## Reproduction queue
+## Original reproduction queue
 
 These are source-based leads, not device passes or confirmed visual defects. Each is pending screenshot, fix commit and independent retest unless updated above. Test in both orientations unless limited below. Severity provisional.
 
 | ID | Impact | Target | Steps | Expected | Predicted failure | Investigator |
 |---|---|---|---|---|---|---|
 | QA-006 | Medium | All | Open essay, scroll, Menu, choose current essay, Back | Leave essay | Duplicate stack entry | ios-nav-1221-n1 |
-| QA-007 | Medium | All | Menu, type folding, Full site map | Reveal entire map | Filter remains | ios-nav-1221-n1 |
+| QA-007 | Medium | All | Menu, type zzzx, Full site map | Reveal entire map | Filter remains | ios-nav-1221-n1 |
 | QA-008 | Low | All | Menu, type zzzx | Empty result | Unrelated About remains | ios-nav-1221-n1 |
 | QA-009 | Medium | Split landscape | Scroll long expanded Home card, switch to another | Start at top | Old offset persists | Lead QA |
 | QA-010 | Medium | All | Your Order Is on the Truck, note 2 after weights stay fixed, tap internal Talking Machine address | Open essay | Note text loses link | ios-interact-1221-i1 |
@@ -167,7 +218,7 @@ These are source-based leads, not device passes or confirmed visual defects. Eac
 | QA-012 | Medium | All | Search, enter prefix, submit immediately, wait one second | Submitted results remain | Delayed partial search replaces them | ios-search-1221-k2 |
 | QA-013 | Medium | All | Search result to passage, choose another section within 3 seconds, wait 6 seconds | Last selection wins | Original scroll callback overrides selection | ios-place-1221-r1 |
 
-## Additional source checks
+## Original source checks
 
 - Independent reviewer replayed the search handlers with the bundled index. QA-012 went from 4 → 64 on the baseline to 4 → 4 on C1. QA-014 went from one result to zero. QA-015 correctly clears expansion in replay. Simulator retests pending.
 - QA-028 · High routing probe · All devices, start portrait. Search white egret. Compare the title with the descriptive result. Expected both to open The Egret, Listening. Source replay predicts that adding a web text fragment prevents recognition of the artwork ID. Navigation agent, screenshot, fix and device retest pending.
