@@ -12,7 +12,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 
 | ID | Priority | Observation | Owner | Proposed commit | Independent check or next step |
 |---|---|---|---|---|---|
-| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | R10 638cff5 held SE stock Figure 4. Diagram and Duo retests pending |
+| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | R10 638cff5 held SE stock and preview Figure 4. Duo pending |
 | QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE C2 held |
 | QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max. Native comparison pending |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
@@ -73,14 +73,14 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-059 | L | Retired original without variants persists | Devices | cfd18b4 | Valid schema, synthetic catalog only |
 | QA-060 | M | Keep shortcut opens Reading | Navigation | 00de1a3 | SE baseline and folded C2 maximum confirmed |
 | QA-061 | M | Selected appendix offscreen | Reader | 8d7c4f5 | SE baseline and folded C2 twice |
-| QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE baseline confirmed. Isolated replay 192/192. Device repair check pending |
+| QA-062 | M | Four subjects after removing just one | Interactions | 33f159c patch | SE preview passed normal then mixed order. Folded pending |
 | QA-063 | Proposal | Scrolling changes a reader’s answer | Interactions | 03b2f548 proposal | Navigation 168/168 isolated gestures. Intentional drag region |
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
 | QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | Duo inner C2 repeated. Cold tall control passed |
 | QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
 | QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C13 SE twice, no wording change approved |
 | QA-068 | M | Landscape source has no visible way back | Interactions | b02d046 | SE C15. Downward pull from body at top does work |
-| QA-069 | L | Training table narrows prose to one or two words per line | Interactions | Pending | SE C15 135% and maximum type |
+| QA-069 | L | Training table narrows prose to one or two words per line | Interactions | 47e4916 | SE C15 135% and maximum type |
 
 ## Unfolded Duo comparison · C2 0a6cf6b · 50841373959
 
@@ -111,6 +111,14 @@ This local comparison uses offline flags. No changes to the website or frozen ca
 Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878241747.jpg) · [seP10 8](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878247356.jpg) · [seP10 9](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878249708.jpg) · [seP10 10](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878262313.jpg) · [seP10 11](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878266587.jpg) · [seP10 12](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878270897.jpg) · [seP10 13](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878278754.jpg) · [seP10 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878279988.jpg)
 
 Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
+
+## Temporary SE preview · 50875017195 · C15 plus seven proposals from 43b2120
+
+Job 157031540055, offline portrait unless stated. Inspected directly without exported frames. Site changes remain proposals.
+
+- QA-062. Experiments → Grammar Trap → down one screen. Lift 1–4, Put them back, scroll up, lift only subject 3. Old completion cleared, counter held I, no stale reset comment. Finished 4, 1, 2 and observed completion with the reset control available again.
+- QA-041/042 and QA-001. Finch companion → Inside each layer. Panned the twelve heads to feed-forward and back without moving caption. Four more screens to Figure 4. Maximum system size now leaves the full width for text. Turn left, portrait, short drag as in stock, turn left, portrait, right, background, foreground. Up-projection remained visible throughout. No jump to Figure 7 as on C10.
+- QA-063. Repeated cover finding on SE. Put both markers between Fish and Bee then swiped at x291 from y476 to y231. AI marker moved to Infant/Dog. Swipe at x125 scrolled normally. Deliberate full-height hit region, change remains a proposal.
 
 ## C15 SE continued · 50873888078 · portrait offline
 
