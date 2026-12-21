@@ -1805,7 +1805,7 @@
       "owner": "Astra / Test assembly C14",
       "base": "astra/ios-combined-1221-c13",
       "start": "3f72a26dc01025ec259af4c99345408130ca544e",
-      "state": "active",
+      "state": "review",
       "scope": [
         "shared/release",
         "app/Coordination/astra-reports/tasks/ios-combined-1221-c14.md"
@@ -1815,11 +1815,15 @@
       "dependencies": {
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5",
         "site": "756d1448096724332f2d19f2705afa64ab41d14d",
+        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79",
         "astra/ios-combined-1221-c13": "3f72a26dc01025ec259af4c99345408130ca544e",
-        "astra/candidate": "bdb15728f0f79e53319a3b30de562e049625ff79"
+        "astra/ios-resume-1221-r10": "638cff53cc2ae1574a220b23fdd6dc2963905fc3"
       },
-      "updated": "2026-12-21T18:47:18.663Z",
-      "note": "Transfer C13 assembly claim to C14 for isolated QA of R10. No runner or shared product changes."
+      "updated": "2026-12-21T18:48:27.848Z",
+      "note": "C14 ca8f87d93f269f31e60e233278edd93e0fea2109 delivered to lead QA for isolated testing. R10 ancestry, both files, 142 reader and 33 clipping checks verified. Late height-only reflow remains a risk. Independent build and device checks pending.",
+      "head": "ca8f87d93f269f31e60e233278edd93e0fea2109",
+      "published": "ca8f87d93f269f31e60e233278edd93e0fea2109",
+      "reports_commit": "176c727859a677f5f5ec3e004c164ae8f95198be"
     }
   ]
 }
