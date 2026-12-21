@@ -12,7 +12,7 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 
 | ID | Priority | Observation | Owner | Proposed commit | Independent check or next step |
 |---|---|---|---|---|---|
-| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | Stock SE jumped to Figure 8 and preview to 7. R10 638cff5 pending |
+| QA-001 | H | Rotation changes chapter | Reader | 5d9aa90 | R10 638cff5 held SE stock Figure 4. Diagram and Duo retests pending |
 | QA-002 | M | Opening art scrolls out | Reader | 5d9aa90 | Both Pros. SE C2 held |
 | QA-003 | L | Canon position drifts | Reader | 5d9aa90 | 17 Pro Max. Native comparison pending |
 | QA-004 | Test | Escape delivery | Keyboard | 5f2a882 | Duo automation passed. SE skipped. Manual delivery open |
@@ -78,7 +78,8 @@ This table supersedes older progress notes in the walkthroughs. H, M and L mean 
 | QA-064 | L | Mirror tells readers they have a browser tab | Interactions | Wording approval pending | Observed on folded C2 |
 | QA-065 | H | Rotation hides headings on subsequent chapter jumps | Reader | 5d64ee0 | Duo inner C2 repeated. Cold tall control passed |
 | QA-066 | M | State legend cuts off personhood | Interactions | 3efaf35 patch | C2 wide confirmed. Large text control below |
-| QA-067 | M | Partial download silently returns to Keep and Remove | Devices | Pending | C13 SE twice, no wording change approved |
+| QA-067 | M | Partial download silently returns to Keep and Remove | Devices | fafe34e | C13 SE twice, no wording change approved |
+| QA-068 | M | Landscape source has no visible way back | Interactions | Pending | SE C15. Downward pull from body at top does work |
 
 ## Unfolded Duo comparison · C2 0a6cf6b · 50841373959
 
@@ -109,6 +110,14 @@ This local comparison uses offline flags. No changes to the website or frozen ca
 Diagram comparison [seP10 7](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878241747.jpg) · [seP10 8](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878247356.jpg) · [seP10 9](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878249708.jpg) · [seP10 10](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878262313.jpg) · [seP10 11](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878266587.jpg) · [seP10 12](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878270897.jpg) · [seP10 13](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878278754.jpg) · [seP10 14](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878279988.jpg)
 
 Rotation, return, control and repetition [seP10 15](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878281500.jpg) · [seP10 16](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878285896.jpg) · [seP10 17](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878287342.jpg) · [seP10 19](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878293887.jpg) · [seP10 21](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878366381.jpg) · [seP10 22](https://github.com/pundirp/artificialminds-app/blob/astra/shots/ios-lead-1221/50865474216-1-se/walk-1797878427658.jpg)
+
+## SE C15 · 50873888078 · b1f2232 · job 157027588942
+
+Offline with restore, 100%, Large unless stated. Direct observations without export.
+
+- QA-001. Replayed Finch → companion → Inside each layer → four screen scrolls → maximum system text → left → portrait → drag from 175,502 to 175,450 → left. First turn held combining matrix, second held up-projection instead of jumping to Figure 8. Background and cold launch held Figure 4 after a visible flash of the opening illustration. Contents highlighted Inside each layer. Back returned to the expanded card.
+- QA-052. Submit art → Done → Gallery → reopen Search. Held 3 results. QA-050 quoted Artificial Minds and the Law returned its title. QA-051 both forms of Jürgen returned the same one result. Opened at the highlighted paragraph and Contents correctly selected Four abilities models still lack.
+- QA-068. From that paragraph, reference 48 opened the expected note, tap outside → reference 49 → maximum type → pull sheet handle up → scroll to URL → landscape left. Expect visible dismissal control. Full screen without handle or close button. Pulling down from near the top summoned the simulator notification shade. After dismissing that, dragging down from within the citation at scroll top returned to the exact paragraphs. Usability issue, no permanent trap. No outside links opened.
 
 ## SE offline Gallery · C13 3f72a26 · 50873069153 job 157024711487
 
