@@ -1,5 +1,6 @@
-# The independent check of a merge (task corners-1222-f11): f5's finger tests on an iPhone 17 Pro, corner tests on an
-# iPhone SE and an iPad, at once in one job of under 20 minutes on the owner's Mac. Not for main. Pattern of
+# The independent check of a merge (task corners-1222-f11): a clean Debug and an unsigned Release build, then f5's
+# finger tests and the corner tests on iPhone SE and iPad simulators, at once in one job of under 20 minutes on the
+# owner's Mac. Not for main. Pattern of
 # gate/dd24f65 (6362b7a): a quiet fetch, every printed line filtered, everything in the workspace, only this job's
 # simulators deleted. No secret. Every test launches the app offline.
 name: fable-corners-mac
@@ -20,7 +21,7 @@ jobs:
   check:
     name: Check
     runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 22
+    timeout-minutes: 24
     defaults:
       run:
         shell: bash
@@ -52,8 +53,8 @@ jobs:
           rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
                        key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
           types = get("devicetypes")
-          for key, want in (("pro", "iPhone 17 Pro"), ("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)")):
-              fit = [t for t in types if t["name"] == want or key == "ipad" and t["name"].startswith(want)]
+          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)"), ("iphone-b", "iPhone SE (3rd generation)"), ("ipad-b", "iPad Pro 13-inch (M5)")):
+              fit = [t for t in types if t["name"] == want or "iPad" in want and t["name"].startswith(want)]
               print(key, *next((t["identifier"], x["identifier"]) for t in fit for x in rts
                                if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", []))))
           PY
@@ -70,7 +71,7 @@ jobs:
             done
           done < .corner/sims.txt
 
-      - name: Build for testing
+      - name: Debug build for the simulator, clean
         timeout-minutes: 6
         run: |
           read -r _ FIRST < .corner/sims.txt
@@ -81,13 +82,31 @@ jobs:
           rm -f .corner/build-raw.log
           exit "$rc"
 
-      - name: Test on the three
+      - name: Release build for a device, unsigned, clean
+        id: release
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          T0=$(date +%s); rc=0
+          xcodebuild build -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$PWD/DerivedData-release" CODE_SIGNING_ALLOWED=NO > .corner/release-raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* BUILD" .corner/release-raw.log || true; } | sort -u | head -40 | python3 -I -u tools/fable-corners/scrub.py || true
+          grep -q "\*\* BUILD SUCCEEDED" .corner/release-raw.log || rc=1
+          rm -f .corner/release-raw.log
+          BIN="DerivedData-release/Build/Products/Release-iphoneos/ArtificialMinds.app/ArtificialMinds"
+          if [ "$rc" = 0 ]; then
+            if strings "$BIN" 2> /dev/null | grep -q -- "-uiTesting"; then echo "CORNER a test switch is in the Release binary"; rc=1; else echo "CORNER no test switch in the Release binary"; fi
+          fi
+          echo "CORNER release build rc=$rc, $(( $(date +%s) - T0 )) s"
+          exit "$rc"
+
+      - name: Test on the four
         timeout-minutes: 19
         run: |
           set +e
           exec 2> /dev/null    # bash names this step's script, and so the home folder, when the clock ends a test run
           pass() {   # key, simulator, the line of mac.txt, the result's name
-            local SEL="" t LEFT=$(( JOB_T0 + 18 * 60 - $(date +%s) ))
+            local SEL="" t LEFT=$(( JOB_T0 + 19 * 60 - $(date +%s) ))
             grep -q "^$3:" tools/fable-corners/mac.txt && [ "$LEFT" -gt 60 ] || return 0
             for t in $(grep "^$3:" tools/fable-corners/mac.txt | cut -d' ' -f2-); do
               case "$t" in -*) SEL="$SEL -skip-testing:ArtificialMindsUITests/${t#-}";; *) SEL="$SEL -only-testing:ArtificialMindsUITests/$t";; esac; done
@@ -99,22 +118,14 @@ jobs:
             ( pass "$key" "$id" "$key" "$key"; a=$?; pass "$key" "$id" "$key-last" "$key-last"; b=$?; exit $(( a + b > 0 )) ) &
             echo $! >> .corner/pids
           done < .corner/sims.txt
-          # Where the iPad's app spends its time while its last test runs (a turn left it busy in run 51005317203).
-          PAD="$(grep '^ipad ' .corner/sims.txt | cut -d' ' -f2)"
-          ( while [ ! -f .corner/done ]; do sleep 40; pid="$(pgrep -f "$PAD.*ArtificialMinds.app/ArtificialMinds" | head -1)"
-              [ -n "$pid" ] && [ -f .corner/ipad-last.xcresult/Info.plist -o -d .corner/ipad-last.xcresult ] && sample "$pid" 2 -file ".corner/sample-$(date +%s).txt" > /dev/null 2>&1; done ) &
           code=0
           for p in $(cat .corner/pids); do wait "$p" || code=1; done
-          touch .corner/done
-          for key in pro iphone ipad; do
-            { grep -E "^CORNER|^FINGER|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE|not received|not idle|quiesce" ".corner/$key-raw.log" || true; } \
+          for key in iphone ipad iphone-b ipad-b; do
+            { grep -E "^CORNER|^FINGER|^SG\\||Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE|not received|not idle|quiesce" ".corner/$key-raw.log" || true; } \
               | cut -c1-1500 | python3 -I -u tools/fable-corners/scrub.py > "corner-out/$key.txt"
             echo "=== $key"; cat "corner-out/$key.txt"
           done
           rm -f .corner/*-raw.log
-          for f in .corner/sample-*.txt; do
-            [ -f "$f" ] && { echo "--- $(basename "$f")"; sed -n '/Call graph/,/Total number/p' "$f" | grep -E "in (ArtificialMinds|SwiftUI|SwiftUICore|QuartzCore|UIKitCore|WebKit)" | head -60; }
-          done | cut -c1-220 | python3 -I -u tools/fable-corners/scrub.py > corner-out/ipad-samples.txt
           echo "CORNER tests $(( $(date +%s) - JOB_T0 )) s into the job"
           exit "$code"
 
@@ -122,7 +133,7 @@ jobs:
         if: always()
         timeout-minutes: 3
         run: |
-          for key in pro iphone ipad iphone-last ipad-last; do
+          for key in iphone ipad iphone-b ipad-b iphone-b-last ipad-b-last; do
             [ -d ".corner/$key.xcresult" ] || continue
             xcrun xcresulttool export attachments --path ".corner/$key.xcresult" --output-path ".corner/shots-$key" > /dev/null 2>&1 || true
             mkdir -p "corner-out/$key"

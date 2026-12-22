@@ -3,9 +3,6 @@
 name: fable-corners
 
 on:
-  push:
-    branches: [fable/corners-1222-f11]
-    paths: ['tools/fable-corners/run.txt']
   workflow_dispatch:
 
 permissions:
