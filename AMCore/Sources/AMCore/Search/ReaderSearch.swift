@@ -10,6 +10,20 @@ public enum ReaderSearch {
     public static func matches(_ title: String, query: String) -> Bool {
         punctuation(title).localizedCaseInsensitiveContains(punctuation(query))
     }
+
+    /// The words the list of pieces under the search field is filtered by. With no result and no title of its own to
+    /// show, the list is whole (an empty filter), so a search that finds nothing still leads to every piece (the
+    /// owner's finding 10).
+    public static func mapQuery(_ query: String, titles: [String], hasResults: Bool) -> String {
+        hasResults || titles.contains { matches($0, query: query) } ? query : ""
+    }
+}
+
+extension SearchPass {
+    /// The pass the Search key runs in the app. It is the one the website shows when typing pauses, so pressing Search
+    /// keeps the results the reader is looking at. The website's own Enter drops the words that only begin with the
+    /// last one: "octopus" fell from 3 results to 1 as "octopuses" went (blind list B13).
+    public static let searchKey = SearchPass.paused
 }
 
 extension SearchEngine {
