@@ -1,0 +1,16 @@
+000 root [root] 2705 ms: at the tabs after 1 taps
+000 tap [menu] 1882 ms: tap 'Menu' id= [327,22 44x44]
+000 drag [menu-lower] 1343 ms: dragged
+001 tap [attention-open] 3112 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [193,467 165x223]
+087 walk [attention] 193146 ms: stopped at 85 screens, the end not reached
+087 root [root] 1938 ms: at the tabs after 1 taps
+087 tap [ls] 1554 ms: tap 'Search' id= [239,22 44x44]
+088 type [ls-typed] 462 ms: typed 'memory', keyboard shown before
+089 type [ls-return] 357 ms: typed '
+', keyboard shown before
+090 drag [ls-rested] 1245 ms: rested and dragged
+091 drag [ls-rested-2] 1282 ms: rested and dragged
+092 drag [ls-rested-3] 1207 ms: rested and dragged
+093 drag [ls-lower] 1407 ms: dragged
+094 drag [ls-lower-2] 1370 ms: dragged
+094 root [root] 1607 ms: at the tabs after 1 taps

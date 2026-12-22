@@ -1,0 +1,28 @@
+000 root [root] 2741 ms: at the tabs after 1 taps
+000 tap [menu] 1947 ms: tap 'Menu' id= [696,98 44x44]
+000 drag [menu-lower] 1540 ms: dragged
+001 tap [attention-open] 2868 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [284,371 175x223]
+042 walk [attention] 96566 ms: stopped at 40 screens, the end not reached
+042 root [root] 1992 ms: at the tabs after 1 taps
+042 tap [ls] 1599 ms: tap 'Search' id= [608,98 44x44]
+043 type [ls-typed] 481 ms: typed 'memory', keyboard shown before
+044 type [ls-return] 418 ms: typed '
+', keyboard shown before
+045 drag [ls-rested] 1628 ms: rested and dragged
+046 drag [ls-rested-2] 1629 ms: rested and dragged
+047 drag [ls-rested-3] 1500 ms: rested and dragged
+048 drag [ls-lower] 1442 ms: dragged
+049 drag [ls-lower-2] 1435 ms: dragged
+049 root [root] 1654 ms: at the tabs after 1 taps
+049 root [root] 110 ms: at the tabs after 0 taps
+049 tap [menu] 1578 ms: tap 'Menu' id= [696,98 44x44]
+049 drag [menu-lower] 1028 ms: dragged
+050 tap [col-open] 1697 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [284,607 175x223]
+051 tap [col-closed] 5887 ms: tap 'Close' id= [174,102 44x44]
+052 drag [col-read] 3281 ms: dragged
+053 rotate [col-left] 435 ms: turned to left
+054 rotate [col-back] 394 ms: turned to portrait
+055 fling [col-end] 36866 ms: flung 42
+056 rotate [col-end-left] 421 ms: turned to left
+057 rotate [col-end-back] 410 ms: turned to portrait
+058 tap [col-again] 5789 ms: tap 'Contents' id= [608,34 44x44]
