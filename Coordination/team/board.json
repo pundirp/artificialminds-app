@@ -3040,10 +3040,11 @@
         "app/Starter/files/manifest.json",
         "app/Starter/files/8c56ee8b52c80b6c358b.jpg"
       ],
-      "state": "active",
+      "state": "review",
       "why": "Present twelve articles without changing saved IDs",
-      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
-      "updated": "2026-12-22T02:48:48.018Z"
+      "note": "Twelve display numbers with stable IDs, 2b and 6b as full cards, gallery route and experiment parents preserved. Header labels filtered in both directions. Address-driven animation and reading links. Added missing offline Attention seed after SeedTests in 50956533141 and 50957069007. Verify saved screens, column fit and offline art by hand. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough.",
+      "updated": "2026-12-22T03:01:55Z",
+      "published": "1ff2cc0cefb44ce417fa41f1d874fd51d8319321"
     },
     {
       "id": "ios-accents-1221-a2",
@@ -3061,10 +3062,11 @@
         "app/AMCore/Tests/AMCoreTests/Fixtures/deep-search-expected.json",
         "app/AMCore/Tests/AMCoreTests/Fixtures/fuzz-expected.json"
       ],
-      "state": "active",
+      "state": "review",
       "why": "Align Swift parity coverage with the website NFC patch",
-      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
-      "updated": "2026-12-22T02:41:44.448Z"
+      "note": "Updated three parity tests and regenerated expected answers without dropping cases. Apply only Coordination/astra-reports/site-patches/ios-accents-1221-a2/search.patch to website d8d6e2f080041d6ae30086bab1580f026b54899a after review. Website unchanged. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough.",
+      "updated": "2026-12-22T03:01:55Z",
+      "published": "fde98edabae34137fe698a44334a641759c8ce64"
     },
     {
       "id": "ios-retry-1221-a3",
@@ -3077,10 +3079,11 @@
         "app/App/Reader/ReaderView.swift",
         "app/App/Gallery/GalleryView.swift"
       ],
-      "state": "active",
+      "state": "review",
       "why": "Clear book state on retry and compile the gallery test flag only in Debug",
-      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
-      "updated": "2026-12-22T02:34:50.866Z"
+      "note": "Retry resets bookOpen. Release compiles a constant false for the gallery decode check. Still needs manual Canon page failure and Back check. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough.",
+      "updated": "2026-12-22T03:01:55Z",
+      "published": "67f59327da59b0847a85fc31dc1b88ca1be77223"
     },
     {
       "id": "ios-type-1221-a4",
@@ -3092,10 +3095,11 @@
       "scope": [
         "app/Coordination/astra-reports/tasks/ios-type-1221-a4.md"
       ],
-      "state": "active",
+      "state": "review",
       "why": "Explain the text limit and propose a range without changing behavior",
-      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
-      "updated": "2026-12-22T02:34:50.866Z"
+      "note": "Proposal only. Settings previously allowed 2.0 but default rendering was capped at 1.35. Owner decision needed on 100 to 200 percent in five-point increments with reflow, system scaling and per-page validation.",
+      "updated": "2026-12-22T03:01:55Z",
+      "published": "12ce28febe99f6f2f7651841d69b36c76a479786"
     },
     {
       "id": "ios-hosted-1221-a5",
@@ -3107,10 +3111,11 @@
       "scope": [
         "app/.github/workflows/astra-postmerge.yml"
       ],
-      "state": "active",
+      "state": "review",
       "why": "Run branch checks exclusively on GitHub hosted workers",
-      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
-      "updated": "2026-12-22T02:34:50.866Z"
+      "note": "Verification only. Do not merge this branch. Three code heads applied to 9dbb4ae in temporary checkouts. No self-hosted use. Earlier run lacked curl in the Swift container. Website replay moved to hosted Ubuntu. Verified at ca59027ed141e4f3bdb98b2ce1ba978c51c95576. Redundant fallback 50958139306 uses identical product heads. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough.",
+      "updated": "2026-12-22T03:01:55Z",
+      "published": "58c295f64d599eedb7e23a17a36f0e04805720b4"
     }
   ]
 }
