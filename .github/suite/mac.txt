@@ -1,2 +1,3 @@
-# Run 11 on 22e06213 (build 11): the iPad, shell, reader and search first; the SE's shards ran in runs 9 and 10.
-jobs: ipad-c ipad-b ipad-f ipad-n ipad-g ipad-h ipad-a ipad-e ipad-d ipad-j ipad-k ipad-i se-k se-j se-i release
+# Run 11 on 22e06213 (build 11): three Duo failures again with pictures, the rest of the SE, then the rest of the iPad.
+# ipad-b, ipad-c and ipad-n ran in run 10.
+jobs: duo:HomeSearchTests+MenuSearchTests/testReturnFromHomeMenuFindsPassage+ReaderColumnTests/testSwipeOnTheColumnScrolls se-j se-k ipad-f ipad-g ipad-h ipad-a ipad-e ipad-d ipad-k ipad-j ipad-i se-i release
