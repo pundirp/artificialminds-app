@@ -1,0 +1,88 @@
+# The owner's twenty findings on build 9, tested the way a finger does them (task ios-twenty-1221-f5). A branch check,
+# not for main. No secret. GitHub's own runner. Build steps as in ci.yml.
+name: fable-finger-tests
+
+on:
+  push:
+    branches: [fable/twenty-1221-f5]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fable-finger-tests
+  cancel-in-progress: false
+
+jobs:
+  finger:
+    name: FingerTests on an iPhone
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/artifacts
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The live site cannot be reached from this machine
+        # The tests launch offline already. This holds even if a switch were missed: no visit is ever counted.
+        run: |
+          printf '0.0.0.0 artificial-minds.org\n0.0.0.0 www.artificial-minds.org\n' | sudo tee -a /etc/hosts >/dev/null
+          ! curl -sS -m 5 -o /dev/null https://artificial-minds.org/ 2>/dev/null
+
+      - name: Xcode and project
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Choose the simulator
+        id: sim
+        run: |
+          id="$(python3 tools/pick-simulator.py iPhone 'iPhone 17 Pro' 'iPhone 17')"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|BUILD" build.log | sort -u | head -40; exit 1; }
+          grep -E "BUILD" build.log | tail -1
+
+      - name: Test
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
+          for d in com.apple.Preferences com.apple.keyboard.preferences; do
+            xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write "$d" DidShowContinuousPathIntroduction -bool true || true
+          done
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/finger.xcresult" \
+            -only-testing:ArtificialMindsUITests/FingerTests > test.log 2>&1 || code=$?
+          grep -E "^FINGER|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE" test.log | cut -c1-1500
+          exit "${code:-0}"
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          mkdir -p "$RESULTS/shots"
+          [ -d "$RESULTS/finger.xcresult" ] && xcrun xcresulttool export attachments --path "$RESULTS/finger.xcresult" --output-path "$RESULTS/shots" || true
+          ls "$RESULTS/shots" | wc -l
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: finger-shots
+          path: artifacts/shots
+          if-no-files-found: warn
+          retention-days: 7
