@@ -1,0 +1,10 @@
+000 root [root] 2373 ms: at the tabs after 1 taps
+000 root [root] 121 ms: at the tabs after 0 taps
+000 tap [menu] 1612 ms: tap 'Menu' id= [392,64 44x44]
+001 tap [feel-135-open] 1761 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [226,176 198x176]
+082 walk [feel-135] 190694 ms: stopped at 80 screens, the end not reached
+082 root [root] 1893 ms: at the tabs after 1 taps
+082 tap [menu] 1598 ms: tap 'Menu' id= [392,64 44x44]
+082 drag [menu-lower] 1043 ms: dragged
+083 tap [canon-135-open] 1766 ms: tap '9, The AI-Future Canon' id=tile-7 [16,559 198x177]
+164 walk [canon-135] 168277 ms: stopped at 80 screens, the end not reached

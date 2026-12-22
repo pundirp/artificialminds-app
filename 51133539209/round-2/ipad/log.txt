@@ -1,0 +1,10 @@
+000 root [root] 2383 ms: at the tabs after 1 taps
+000 tap [m] 1701 ms: tap 'Menu' id= [984,98 44x44]
+000 tap [s] 1799 ms: tap 'Settings' id= [728,414 61x44]
+001 tap [size-135] 1757 ms: tap 'Extra large 135%' id=size-135 [520,639 264x44]
+001 root [root] 1640 ms: at the tabs after 1 taps
+001 root [root] 122 ms: at the tabs after 0 taps
+001 tap [menu] 1692 ms: tap 'Menu' id= [984,98 44x44]
+001 drag [menu-lower] 1068 ms: dragged
+002 tap [truck-135-open] 1825 ms: tap '10, Your Order Is on the Truck' id=tile-8 [242,728 174x223]
+097 walk [truck-135] 381786 ms: end after 94 screens
