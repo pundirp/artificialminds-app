@@ -1,0 +1,41 @@
+--- a/site-map/search.js
++++ b/site-map/search.js
+@@ -73,6 +73,7 @@
+   };
+   var MARKS = /[\u0300-\u036f]/g;
+   function fold(s) {
++    s = s.normalize('NFC');
+     var out = '';
+     for (var i = 0; i < s.length; i++) {
+       var c = s.charAt(i), m = SAME[c], code = s.charCodeAt(i);
+@@ -113,6 +114,8 @@
+   });
+ 
+   function Engine(data) {
++    // Compose displayed text too. Highlight offsets must refer to the same UTF-16 string.
++    // Keep the caller's index, identities and link fields untouched.
+     if (!data || data.v !== 2 || !Array.isArray(data.pieces) || !data.pieces.length) throw new Error('index');
+     var PAGES = [], LINES = [], RECS = [], POST = Object.create(null), AVG = 1;
+     var VOCAB = Object.create(null), BYLEN = Object.create(null), SORTED = [];
+@@ -139,6 +142,13 @@
+ 
+     /* ---- reading the index (rule 3: records are chapters) */
+     var byId = {};
++    data = Object.assign({}, data, { pieces: data.pieces.map(function (p) {
++      function composeRow(row) { return [row[0].normalize('NFC')].concat(row.slice(1)); }
++      return Object.assign({}, p, {
++        t: p.t.normalize('NFC'), b: p.b && p.b.normalize('NFC'), l: p.l && p.l.normalize('NFC'),
++        h: p.h.map(composeRow), s: p.s.map(composeRow)
++      });
++    }) });
+     data.pieces.forEach(function (p) { byId[p.id] = p; });
+     Object.keys(data.stems || {}).forEach(function (s) {
+       GROUP[s] = data.stems[s];
+@@ -489,6 +499,7 @@
+               .replace(/&#?[a-z0-9]+;/gi, function (m) { return Array(m.length + 1).join(' '); });
+     }
+     function parse(q0) {
++      q0 = q0.normalize('NFC');
+       var q = clean(q0), f = fold(q), toks = [], seen = {}, phrases = [], seq = [], m;
+       var re = /"([^"]*)("|$)/g;
+       while ((m = re.exec(f))) {

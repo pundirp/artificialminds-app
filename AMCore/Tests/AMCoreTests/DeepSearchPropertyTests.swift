@@ -198,7 +198,7 @@ final class DeepSearchPropertyTests: XCTestCase {
         let odd = [" ", "a", "I ", "\u{3000}x\u{3000}", "\u{301}\u{301}", "🧠", "a\u{200B}", "\"\"", "''", "-", "ab", "a b", "é", "e\u{301}"]
         for _ in 0..<150 { qs.append((0..<r.int(4)).map { _ in r.pick(odd) }.joined()) }
         for q in qs {
-            let nonSpace = SearchText.fold(q).filter { !SearchText.isSpace($0) }.count
+            let nonSpace = SearchText.fold(q.precomposedStringWithCanonicalMapping).filter { !SearchText.isSpace($0) }.count
             for p in DeepSearch.passes {
                 let res = DeepSearch.now.search(q, pass: p)
                 let tag = "[\(p)] \"\(DeepSearch.shown(q))\""

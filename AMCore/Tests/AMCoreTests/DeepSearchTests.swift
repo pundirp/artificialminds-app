@@ -108,7 +108,14 @@ final class DeepSearchParityTests: XCTestCase {
     func testEveryVocabularyWordTypedFirstHalf() { DeepSearch.run("vocabulary", keep: { $0 % 2 == 0 }, only: "t") }
     func testEveryVocabularyWordTypedSecondHalf() { DeepSearch.run("vocabulary", keep: { $0 % 2 == 1 }, only: "t") }
     func testEveryPrefixOfTheCommonestWords() { DeepSearch.run("prefixes") }
-    func testAccentsDiacriticsAndLookAlikeLetters() { DeepSearch.run("accents") }
+    func testAccentsDiacriticsAndLookAlikeLetters() {
+        DeepSearch.run("accents")
+        for pass in [SearchPass.typing, .paused, .entered] {
+            XCTAssertEqual(DeepSearch.now.search("cafe\u{301}", pass: pass),
+                           DeepSearch.now.search("café", pass: pass))
+            XCTAssertEqual(DeepSearch.now.search("e\u{301}", pass: pass), .empty)
+        }
+    }
     func testPunctuationInsideWords() { DeepSearch.run("punctuation") }
     func testNumbers() { DeepSearch.run("numbers") }
     func testQuotedPhrases() { DeepSearch.run("phrases") }
