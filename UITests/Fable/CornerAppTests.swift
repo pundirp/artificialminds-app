@@ -262,7 +262,9 @@ final class CornerAppTests: CornerCase {
             for _ in 0..<5 { drag(-0.6) }
             sleep(3)
             let r = readable
-            let line = pageItems().first { $0.type == .staticText && (20...110).contains($0.label.count) && r.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }
+            let all = pageItems(), times = Dictionary(all.filter { $0.type == .staticText }.map { ($0.label, 1) }, uniquingKeysWith: +)
+            // Words the page has once: a chapter's name stands in the list of chapters and over the chapter.
+            let line = all.first { $0.type == .staticText && times[$0.label] == 1 && (20...110).contains($0.label.count) && r.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }
             again()
             let shown = waitShown("your-order-is-on-the-truck.html", 25)
             sleep(3)
