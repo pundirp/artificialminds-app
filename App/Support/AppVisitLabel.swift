@@ -7,9 +7,7 @@ import AMCore
 @MainActor
 enum AppVisitLabel {
     static let label: String = {
-        let info = ProcessInfo.processInfo
-        let device = VisitLabel.device(onMac: info.isiOSAppOnMac || info.isMacCatalystApp,
-                                       padIdiom: UIDevice.current.userInterfaceIdiom == .pad,
+        let device = VisitLabel.device(padIdiom: UIDevice.current.userInterfaceIdiom == .pad,
                                        model: modelIdentifier)
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
         #if targetEnvironment(simulator)

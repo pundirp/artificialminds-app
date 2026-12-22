@@ -38,7 +38,7 @@ In order. **O** = owner (Pundir), **E** = engineer. "AUDIT #n" points to `Submis
 
 ## 5. App Store Connect, the version page (the app record exists: bundle ID `org.artificial-minds.app`, SKU AM-001)
 
-23. **O** The record lists iOS and macOS. Fill in and submit only the iOS version; leave macOS empty until 1.1.
+23. **O** Fill in and submit the iOS version.
 24. **O** Agreements: in Business > Agreements, check that no agreement is pending acceptance (the free apps terms must be active).
 25. **O** App Information: name, subtitle, category (the build says Books; Primary category is chosen here), content rights (whether the app shows third-party content: the owner's call for AI-made pictures). Age rating questionnaire: Unrestricted Web Access No, User-Generated Content No (or Yes if published messages count, with in-app sending), Messaging and Chat No, Advertising No, Parental Controls and Age Assurance No; then each content question for the essays as written (violence, mature themes, medical topics) ([age ratings](https://developer.apple.com/help/app-store-connect/reference/age-ratings)). The plan expects 9+.
 26. **O** App Privacy: privacy policy URL, then the answers in APP-PRIVACY.md (section A, or B if in-app sending).
