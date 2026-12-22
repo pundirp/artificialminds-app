@@ -72,6 +72,7 @@ jobs:
           done < .corner/sims.txt
 
       - name: Debug build for the simulator, clean
+        id: debug
         timeout-minutes: 6
         run: |
           read -r _ FIRST < .corner/sims.txt
@@ -84,7 +85,6 @@ jobs:
 
       - name: Release build for a device, unsigned, clean
         id: release
-        continue-on-error: true
         timeout-minutes: 6
         run: |
           T0=$(date +%s); rc=0
@@ -101,6 +101,7 @@ jobs:
           exit "$rc"
 
       - name: Test on the four
+        if: always() && steps.debug.outcome == 'success'
         timeout-minutes: 19
         run: |
           set +e

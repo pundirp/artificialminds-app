@@ -5,3 +5,4 @@ iphone-b: CornerSearchTests SearchGalleryFixTests
 ipad-b: CornerSearchTests SearchGalleryFixTests
 iphone-b-last: CornerAppTests/testRelaunchInAbout CornerAppTests/testOutsideLinkLeavesTheAppAndTheArticleStays CornerExperimentTests/testMirrorSearchEveryLineToTheEnd
 ipad-b-last: CornerAppTests/testRelaunchInAbout CornerAppTests/testOutsideLinkLeavesTheAppAndTheArticleStays CornerAppTests/testRelaunchReturnsToEveryScreen
+# Builds report on their own.
