@@ -492,7 +492,7 @@ struct SiteWebView: UIViewRepresentable {
                     // the rule after it, the line's space below (step 4, S4-webkit-01).
                     + ".am-belongs a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; } "
                 // The reader's text size, as the reader sets it: the root font size times the factor (sweep D-F11).
-                let size = Self.experimentType + "(\(min(textFactor, 1.35)));"
+                let size = Self.experimentType + "(\(min(textFactor, ReadingScale.maximum)));"
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
@@ -763,7 +763,7 @@ struct SiteWebView: UIViewRepresentable {
             if ready { experimentReady = true }
             guard experimentReady, sentFactor != parent.textFactor else { return }
             sentFactor = parent.textFactor
-            let js = "window.__amExperimentType && window.__amExperimentType(\(min(sentFactor, 1.35)))"
+            let js = "window.__amExperimentType && window.__amExperimentType(\(min(sentFactor, ReadingScale.maximum)))"
             web.evaluateJavaScript(js, in: nil, in: SiteWebView.world) { _ in }
         }
 
@@ -1025,7 +1025,7 @@ struct SiteWebView: UIViewRepresentable {
                 }
                 parent.onEvent(.ready(headings: heads.map { (id: $0.0, text: $0.1, level: $0.2) }))
                 parent.model.trace(String(format: "text factor %.2f", parent.textFactor))
-                send(["type": "env", "text": parent.textFactor, "textMax": parent.piece?.textCeiling ?? 1.35,
+                send(["type": "env", "text": parent.textFactor, "textMax": parent.piece?.textCeiling ?? ReadingScale.maximum,
                       "insets": ["top": parent.insets.top, "bottom": parent.insets.bottom, "side": 0],
                       "reduceMotion": UIAccessibility.isReduceMotionEnabled,
                       "assistive": UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning,

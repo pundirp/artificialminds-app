@@ -189,8 +189,7 @@ public struct Piece: Sendable, Equatable, Identifiable {
     public var companion: Companion?
     public var files: [FileRef]
     public var text: FileRef?
-    /// The largest text factor the page stays inside 320 CSS px at (1.00 to 2.00). Nil: 1.35,
-    /// today's measured ceiling (plan section 3).
+    /// Optional page-specific limit. An explicit smaller limit always wins.
     public var textMax: Double?
 
     /// A second page that belongs to the piece (the gallery's collection page).
@@ -221,7 +220,19 @@ public struct Piece: Sendable, Equatable, Identifiable {
     /// The line under the title.
     public var line: String? { card?.line ?? subtitle ?? description }
     /// The text factor ceiling to apply in the reader.
-    public var textCeiling: Double { min(2.0, max(1.0, textMax ?? 1.35)) }
+    public var textCeiling: Double { ReadingScale.clamp(textMax ?? ReadingScale.maximum) }
+}
+
+/// Reader preference and page bounds. Compute each stop from an integer to avoid
+/// drift when moving between saved percentages and the stepper.
+public enum ReadingScale {
+    public static let maximum = 2.0
+    public static func clamp(_ value: Double) -> Double { min(maximum, max(1, value)) }
+
+    public static func stops(system: Double) -> [Double] {
+        let limit = clamp(maximum / max(system, 0.01))
+        return (20...40).map { Double($0) / 20 }.filter { $0 < limit - 0.005 } + [limit]
+    }
 }
 
 // MARK: - Pictures

@@ -176,12 +176,12 @@ final class AppModel {
         trace("open \(what)")
     }
 
-    // Reading: the Aa step, 1.0 to 1.35 in steps of 0.05, kept in the app's own defaults
+    // Reading: the Aa step, 1.0 to 2.0 in steps of 0.05, kept in the app's own defaults
     // (UserDefaults, reason CA92.1 in PrivacyInfo.xcprivacy).
-    private(set) var textStep = min(1.35, max(1.0, UserDefaults.standard.double(forKey: "textStep")))
+    private(set) var textStep = ReadingScale.clamp(UserDefaults.standard.double(forKey: "textStep"))
 
     func textLimit(scale: Double, page: Piece? = nil) -> Double {
-        max(1, min(1.35, (page?.textCeiling ?? 1.35) / max(scale, 0.01)))
+        ReadingScale.clamp((page?.textCeiling ?? ReadingScale.maximum) / max(scale, 0.01))
     }
 
     func chooseSize(_ step: Double, scale: Double) {
@@ -1019,7 +1019,7 @@ final class AppModel {
     /// The text factor for a page: the Aa step times Dynamic Type's body scale, capped by the page's
     /// measured ceiling (technical design, section 6).
     func textFactor(for piece: Piece?, dynamicTypeScale: Double) -> Double {
-        min(textStep * dynamicTypeScale, piece?.textCeiling ?? 1.35)
+        min(textStep * dynamicTypeScale, piece?.textCeiling ?? ReadingScale.maximum)
     }
 }
 

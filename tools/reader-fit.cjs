@@ -17,7 +17,6 @@ let figures = 0, labels = 0, checks = 0;
 async function check(browser, piece) {
   const exp = piece.kind === 'experiment';
   const page = await browser.newPage({ reducedMotion:'reduce', serviceWorkers:'block' });
-  page.on('console',m=>{if(m.text().startsWith('B1 '))console.log(m.text())});
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     const file = pages['https://artificial-minds.org'+url.pathname];
@@ -56,7 +55,6 @@ async function check(browser, piece) {
         });
         const narrow = document.querySelector('#fig-vector-search .fig-narrow');
         if(narrow && shown(narrow)) {
-          console.log('B1',getComputedStyle(narrow).getPropertyValue('--t-fine'),getComputedStyle(narrow.querySelector('text')).fontSize);
           const words = [...narrow.querySelectorAll('text')];
           for(const t of words) {
             const box=t.getBBox();
@@ -87,9 +85,45 @@ async function check(browser, piece) {
       checks++; figures+=result.figures; labels+=result.labels;
       if(result.bad.length) errors.add([piece.id,width,factor,result.bad.slice(0,10).join(',')].join(' '));
     }
-    if(piece.id==='mirror-search') {
-      await page.locator('#begin').click({timeout:3000});
-      if(await page.locator('#p-intro.on').count()) errors.add('Begin did not advance');
+    if (exp) {
+      const click = selector=>page.locator(selector).first().click({timeout:3500});
+      const check = (ok,action)=>{ if(!ok) errors.add([piece.id,width,max,action].join(' ')); };
+      try {
+        switch (piece.id) {
+          case 'mirror-search':
+            await click('#begin');
+            check(await page.locator('.panel.on[data-step]').isVisible(),'begin');
+            await click('.skipall');
+            await click('#skipinput');
+            check(await page.locator('#after').isVisible(),'skip');
+            break;
+          case 'human-or-machine':
+            await click('.choice');
+            check(await page.locator('.choice').first().getAttribute('aria-pressed')==='true','guess');
+            await click('#revealBtn');
+            check(await page.locator('body.revealed').count()===1,'reveal');
+            break;
+          case 'grammar-trap':
+            await click('.tok.subj');
+            await page.locator('#trayEmpty').waitFor({state:'detached',timeout:2500});
+            await click('#restore');
+            check(await page.locator('#trayEmpty').isVisible(),'restore');
+            break;
+          case 'stitched-movie':
+            const label=await page.locator('#cBtn').innerText();
+            await click('#cBtn');
+            check(await page.locator('#cBtn').innerText()!==label,'close gaps');
+            break;
+          case 'where-the-light-begins':
+            for(const id of ['#line','#amark']){
+              const slider=page.locator(id);
+              await slider.press('Home');
+              const start=await slider.getAttribute('aria-valuenow');
+              await slider.press('End');
+              check(start!==await slider.getAttribute('aria-valuenow'),id);
+            }
+        }
+      } catch(e) { check(false,e.message.split('\n').slice(0,3).join(' ')); }
     }
   }
   console.log('Checked',piece.id);

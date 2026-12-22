@@ -25,15 +25,28 @@ struct SettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     let scale = Double(bodySize / 17)
+                    let stops = ReadingScale.stops(system: scale)
                     let limit = model.textLimit(scale: scale)
-                    let choices = [1.0, 1.1, 1.2, 1.35].filter { $0 < limit - 0.005 } + [limit]
+                    let choices = [1.0, 1.1, 1.2, 1.35].filter { $0 <= limit }
                     let effective = min(model.textStep, limit)
-                    let selected = choices.min { abs($0 - effective) < abs($1 - effective) }
+                    let position = stops.indices.min { abs(stops[$0] - effective) < abs(stops[$1] - effective) } ?? 0
+                    let selected = stops[position]
                     SmallCapsLabel(text: "Reading").padding(.top, 18)
                         .accessibilityIdentifier("settings-reading")
                     Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)
                     Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(effective)))
                         .padding(.vertical, 12)
+                    Stepper(value: Binding(
+                        get: { position },
+                        set: { i in model.chooseSize(stops[i], scale: scale) }
+                    ), in: 0...(stops.count - 1)) {
+                        Text(String(Int((selected * 100).rounded())) + "%").monospacedDigit()
+                    }
+                    .accessibilityIdentifier("reading-scale")
+                    .accessibilityLabel(Text(Words.textSize))
+                    .accessibilityValue(Text(String(Int((selected * 100).rounded())) + "%"))
+                    .disabled(stops.count == 1)
+                    .frame(minHeight: 44)
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: scale > 1.2 || choices.count == 1 ? 1 : 2)) {
                         ForEach(choices, id: \.self) { step in
                             let percent = Int((100 * step).rounded())

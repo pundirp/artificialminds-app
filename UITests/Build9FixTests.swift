@@ -396,17 +396,19 @@ final class Build9FixTests: XCTestCase {
         shot("20-landscape")
     }
 
-    func testSizeLimitAfterOldOvershoot() {
+    func testTwoHundredPercentAndSavedPreset() {
         app.launchArguments += ["-textStep", "2.0"]
         launch()
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let large = app.buttons["size-135"].firstMatch
-        XCTAssertTrue(large.waitForExistence(timeout: 5))
-        XCTAssertTrue(large.isSelected)
+        let size = app.steppers["reading-scale"].firstMatch
+        XCTAssertTrue(size.waitForExistence(timeout: 5))
+        XCTAssertEqual(size.value as? String, "200%")
+        app.buttons["size-135"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["size-135"].firstMatch.isSelected)
         app.buttons["size-120"].firstMatch.tap()
         XCTAssertTrue(app.buttons["size-120"].firstMatch.isSelected)
-        shot("04-one-step-down")
+        shot("04-smaller-preset")
         app.buttons["Done"].firstMatch.tap()
         latest("Artificial Minds and the Law")
         shot("04-smaller-page")
