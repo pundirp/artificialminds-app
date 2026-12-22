@@ -1,5 +1,5 @@
 {
-"ipad": [
+"all": [
 {
 "do": "root",
 "name": "root",
@@ -8,240 +8,27 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "exp-tab",
+"label": "Experiments",
 "type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "likely",
-"need": true
-},
-{
-"do": "tap",
-"name": "likely-open",
-"id": "tile-4",
-"settle": 2.5,
-"need": true,
-"group": "likely",
-"hit": true
-},
-{
-"do": "walk",
-"name": "likely",
-"max": 90,
-"group": "likely"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "talking",
-"need": true
-},
-{
-"do": "tap",
-"name": "talking-open",
-"id": "tile-5",
-"settle": 2.5,
-"need": true,
-"group": "talking",
-"hit": true
-},
-{
-"do": "walk",
-"name": "talking",
-"max": 90,
-"group": "talking"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "finch",
-"need": true
-},
-{
-"do": "tap",
-"name": "finch-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "finch",
-"hit": true
-},
-{
-"do": "walk",
-"name": "finch",
-"max": 90,
-"group": "finch"
-}
-],
-"duo": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "attention",
-"need": true
-},
-{
-"do": "tap",
-"name": "attention-open",
-"id": "tile-6b",
-"settle": 2.5,
-"need": true,
-"group": "attention",
-"hit": true
-},
-{
-"do": "walk",
-"name": "attention",
-"max": 90,
-"group": "attention"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "canon",
-"need": true
-},
-{
-"do": "tap",
-"name": "canon-open",
-"id": "tile-7",
-"settle": 2.5,
-"need": true,
-"group": "canon",
-"hit": true
-},
-{
-"do": "walk",
-"name": "canon",
-"max": 120,
-"group": "canon"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
+"settle": 1.5,
 "shot": false
 },
 {
 "do": "tap",
-"name": "book-canon",
-"id": "tile-7",
-"hit": true,
-"settle": 2.5,
-"need": true,
-"group": "book"
-},
-{
-"do": "until",
-"has": "Open details for The Lifecycle",
-"name": "book-in-sight",
-"group": "book"
-},
-{
-"do": "tap",
-"name": "book-open",
-"has": "Open details for The Lifecycle",
-"settle": 2.5,
-"group": "book"
-},
-{
-"do": "walk",
-"name": "book",
-"max": 4,
-"group": "book"
-},
-{
-"do": "shot",
-"name": "book-dump",
-"dump": true,
-"group": "book"
-},
-{
-"do": "tap",
-"name": "book-back",
-"label": "Back",
+"name": "exp1-open",
+"has": "The Mirror Search",
 "type": "button",
 "settle": 2,
-"group": "book"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "truck",
-"need": true
-},
-{
-"do": "tap",
-"name": "truck-open",
-"id": "tile-8",
-"settle": 2.5,
 "need": true,
-"group": "truck",
-"hit": true
+"group": "exp1",
+"wait": 4
 },
 {
 "do": "walk",
-"name": "truck",
-"max": 90,
-"group": "truck"
+"name": "exp1",
+"max": 16,
+"group": "exp1"
 },
 {
 "do": "root",
@@ -251,126 +38,117 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "exp-tab",
+"label": "Experiments",
 "type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "folding",
-"need": true
-},
-{
-"do": "tap",
-"name": "folding-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "folding",
-"hit": true
-},
-{
-"do": "walk",
-"name": "folding",
-"max": 90,
-"group": "folding"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "camera",
-"need": true
-},
-{
-"do": "tap",
-"name": "camera-open",
-"id": "tile-10",
-"settle": 2.5,
-"need": true,
-"group": "camera",
-"hit": true
-},
-{
-"do": "walk",
-"name": "camera",
-"max": 90,
-"group": "camera"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
+"settle": 1.5,
 "shot": false
 },
 {
 "do": "tap",
-"name": "end-open",
-"id": "tile-3",
-"hit": true,
-"settle": 2.5,
+"name": "exp2-open",
+"has": "Human or Machine",
+"type": "button",
+"settle": 2,
 "need": true,
-"group": "fin"
-},
-{
-"do": "fling",
-"times": 26,
-"name": "fin",
-"settle": 1.5,
-"group": "fin"
-},
-{
-"do": "tap",
-"name": "end-readmore",
-"has": "Where to read more",
-"wait": 3,
-"settle": 1.5,
-"group": "fin"
+"group": "exp2",
+"wait": 4
 },
 {
 "do": "walk",
-"name": "end-further-reading",
-"max": 6,
-"group": "fin"
+"name": "exp2",
+"max": 16,
+"group": "exp2"
 },
 {
-"do": "fling",
-"times": 8,
-"name": "end-again",
-"settle": 1.2,
-"group": "fin"
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "end-share",
-"has": "Share, Share",
+"name": "exp-tab",
+"label": "Experiments",
 "type": "button",
-"wait": 2,
 "settle": 1.5,
-"group": "fin"
+"shot": false
 },
 {
-"do": "drag",
-"y1": 0.8,
-"y2": 0.4,
-"name": "end-share-2",
-"dump": true,
-"group": "fin"
+"do": "tap",
+"name": "exp3-open",
+"has": "The Grammar Trap",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "exp3",
+"wait": 4
+},
+{
+"do": "walk",
+"name": "exp3",
+"max": 16,
+"group": "exp3"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp4-open",
+"has": "The Stitched Movie",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "exp4",
+"wait": 4
+},
+{
+"do": "walk",
+"name": "exp4",
+"max": 16,
+"group": "exp4"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp5-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "exp5",
+"wait": 4
+},
+{
+"do": "walk",
+"name": "exp5",
+"max": 16,
+"group": "exp5"
 }
 ]
 }
