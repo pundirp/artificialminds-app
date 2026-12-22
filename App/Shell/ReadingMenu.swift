@@ -99,6 +99,7 @@ private struct ReadingMenu: View {
     @State private var resultsVisible = false
     @State private var submitted = false
     @FocusState private var focus: Bool
+    @State private var drag = DragGuard()
 
     var body: some View {
         if resultsVisible {
@@ -157,12 +158,12 @@ private struct ReadingMenu: View {
             Divider()
             ScrollView {
                 if map || !filter.isEmpty {
-                    ArticleMap(query: filter, select: select)
+                    ArticleMap(query: filter, drag: drag, select: select)
                     if !showAbout && !shown.contains(where: { page in
                         ReaderSearch.matches(page.title, query: filter) ||
                         page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
                     }) {
-                        Button(action: runSearch) {
+                        Button { drag.tap { runSearch() } } label: {
                             Text(Words.search).underline().foregroundStyle(Theme.red)
                                 .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
                         }.accessibilityIdentifier("menu-full-search")
@@ -175,11 +176,11 @@ private struct ReadingMenu: View {
                     }.padding(.vertical, 14)
                 }
                 if showAbout {
-                    Button { select(SiteURL.root.appendingPathComponent("about/about.html")) } label: {
+                    Button { drag.tap { select(SiteURL.root.appendingPathComponent("about/about.html")) } } label: {
                         Text(about).frame(minHeight: 44).contentShape(Rectangle())
                     }
                 }
-            }.scrollDismissesKeyboard(.interactively)
+            }.scrollDismissesKeyboard(.interactively).notesDrags(drag)
                 .id(filter)
         }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
             .font(Theme.serif(17)).buttonStyle(.plain)
@@ -188,7 +189,7 @@ private struct ReadingMenu: View {
 
     private func tile(_ page: Piece, _ number: Int) -> some View {
         let active = current == page.id
-        return Button { select(page.url) } label: {
+        return Button { drag.tap { select(page.url) } } label: {
             VStack(alignment: .leading, spacing: 10) {
                 if let picture = page.listPicture {
                     // Some drawings have clear paper and some a white sheet. Multiplied, both take the box's tint, so
@@ -213,6 +214,8 @@ private struct ReadingMenu: View {
 struct ArticleMap: View {
     @Environment(AppModel.self) private var model
     var query: String
+    /// The list's drags: a finger that scrolls it opens nothing.
+    var drag: DragGuard
     var select: (URL) -> Void
     @State private var expanded = Set<String>()
     var body: some View {
@@ -222,12 +225,12 @@ struct ArticleMap: View {
                 let all = query.isEmpty || ReaderSearch.matches(page.title, query: query)
                 if all || !matches.isEmpty {
                     HStack {
-                        Button { select(page.url) } label: {
+                        Button { drag.tap { select(page.url) } } label: {
                             Text(page.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                         }
                         if !page.chapters.isEmpty && query.isEmpty {
                             Button {
-                                if !expanded.insert(page.id).inserted { expanded.remove(page.id) }
+                                drag.tap { if !expanded.insert(page.id).inserted { expanded.remove(page.id) } }
                             } label: {
                                 Image(systemName: expanded.contains(page.id) ? "chevron.up" : "chevron.down").frame(width: 44, height: 44).contentShape(Rectangle())
                             }.accessibilityLabel(Text(Words.contents + ", " + page.title))
@@ -238,7 +241,7 @@ struct ArticleMap: View {
                             Button {
                                 var parts = URLComponents(url: page.url, resolvingAgainstBaseURL: false)
                                 parts?.fragment = chapter.id
-                                if let url = parts?.url { select(url) }
+                                if let url = parts?.url { drag.tap { select(url) } }
                             } label: {
                                 Text(chapter.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                             }.padding(.leading, 18).foregroundStyle(Theme.inkSoft)

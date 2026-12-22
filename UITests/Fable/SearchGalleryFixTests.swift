@@ -246,6 +246,51 @@ final class SearchGalleryFixTests: XCTestCase {
         XCTAssertTrue(reach("Show 23 more").exists)
     }
 
+    /// The Menu's site map, a list in a sheet as Search is: a drag that began on a row opens nothing, a tap still opens.
+    func testScrollingTheMenusListOpensNothing() {
+        continueAfterFailure = true
+        for (name, press, speed) in [("slow", 0.1, XCUIGestureVelocity.slow), ("fast", 0.1, .fast)] {
+            launch()
+            app.buttons["Menu"].firstMatch.tap()
+            let map = app.buttons["Full site map"].firstMatch
+            XCTAssertTrue(map.waitForExistence(timeout: 10))
+            map.tap()
+            sleep(1)
+            for part in 1...2 {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.8))
+                    .press(forDuration: press, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.4)),
+                           withVelocity: speed, thenHoldForDuration: 0.2)
+                sleep(3)
+                let still = map.exists && map.isHittable
+                log("menu drag \(name) \(part): menu still up \(still)")
+                XCTAssertTrue(still, "\(name) \(part)")
+            }
+            shot("menu-drag-\(name)")
+            let row = app.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.minY > map.frame.maxY + 60 && $0.frame.width > 150 }
+            row?.tap()
+            XCTAssertTrue(map.waitForNonExistence(timeout: 10), "\(name): a tap opens")
+            app.terminate()
+        }
+    }
+
+    /// Duet's item 14: "Done" stays in sight while the results scroll, and closes Search.
+    func testDoneStaysInSightInSearch() {
+        launch()
+        let field = openSearch()
+        field.typeText("memory\n")
+        sleep(2)
+        let done = app.buttons["Done"].firstMatch
+        let was = done.frame
+        for _ in 0..<4 { app.swipeUp(velocity: .slow) }
+        sleep(1)
+        shot("14-done")
+        log("14 done \(was) then \(done.frame) window \(window)")
+        XCTAssertTrue(done.isHittable)
+        XCTAssertEqual(done.frame, was)
+        done.tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 8))
+    }
+
     // MARK: Gallery
 
     /// Finding 13, by the owner's decision of 22 December: a quiet line at the top of the gallery that opens the
@@ -323,6 +368,71 @@ final class SearchGalleryFixTests: XCTestCase {
             let fold = app.buttons.matching(NSPredicate(format: "label CONTAINS 'About Still Point'")).firstMatch
             XCTAssertEqual(today.frame.midX, fold.frame.midX, accuracy: 2)
             XCUIDevice.shared.orientation = .portrait
+        }
+    }
+
+    /// The pictures of the collection in sight, by title.
+    private func inSight() -> Set<String> {
+        let list = window.insetBy(dx: 0, dy: 60)
+        return Set(app.scrollViews.firstMatch.buttons.allElementsBoundByIndex.filter {
+            let f = $0.frame
+            return f.width > 40 && f.height > 60 && list.contains(CGPoint(x: f.midX, y: f.midY)) && $0.identifier != "gallery-today"
+        }.map(\.label))
+    }
+
+    /// Corner finding 5: a turn keeps the pictures that were in sight, on its side and upright again.
+    func testTurnKeepsThePicturesInSight() {
+        launch()
+        tab("Gallery").tap()
+        XCTAssertTrue(app.buttons["gallery-today"].firstMatch.waitForExistence(timeout: 10))
+        for depth in 1...3 {
+            for _ in 0..<3 { app.swipeUp(velocity: .slow) }
+            sleep(1)
+            let before = inSight()
+            shot("turn-\(depth)-1-upright")
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(3)
+            let side = inSight()
+            shot("turn-\(depth)-2-side")
+            XCUIDevice.shared.orientation = .portrait
+            sleep(3)
+            let after = inSight()
+            shot("turn-\(depth)-3-upright")
+            log("turn \(depth): before \(before.sorted()) | side \(side.sorted()) | after \(after.sorted())")
+            XCTAssertFalse(before.isEmpty)
+            XCTAssertFalse(before.isDisjoint(with: side), "depth \(depth): on its side")
+            XCTAssertFalse(before.isDisjoint(with: after), "depth \(depth): upright again")
+        }
+    }
+
+    /// Corner finding 7: a relaunch comes back to the same pictures after one short scroll, a longer one, and none.
+    func testRelaunchKeepsTheGallerysPlace() {
+        continueAfterFailure = true
+        for (name, drags) in [("none", 0), ("short", 1), ("two", 2), ("long", 6)] {
+            launch(["-uiTestingRestore", "-uiTestingForgetPlace"])
+            tab("Gallery").tap()
+            let today = app.buttons["gallery-today"].firstMatch
+            XCTAssertTrue(today.waitForExistence(timeout: 10))
+            for _ in 0..<drags {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)),
+                           withVelocity: .slow, thenHoldForDuration: 0.2)
+            }
+            sleep(2)
+            let before = inSight()
+            let probe = app.scrollViews.firstMatch.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.height > 60 }
+            let label = probe?.label ?? "", was = probe?.frame.minY ?? 0
+            shot("relaunch-\(name)-1")
+            app.terminate()
+            launch(["-uiTestingRestore"])
+            sleep(3)
+            let now = app.scrollViews.firstMatch.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+            let at = now.exists ? now.frame.minY : -9999
+            shot("relaunch-\(name)-2")
+            log("relaunch \(name): '\(label)' from \(was) to \(at); in sight \(before.count), kept \(before.intersection(inSight()).count)")
+            XCTAssertEqual(at, was, accuracy: window.height * 0.25, name)
+            if drags == 0 { XCTAssertEqual(at, was, accuracy: 2, name) }
+            app.terminate()
         }
     }
 

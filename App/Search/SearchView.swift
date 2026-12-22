@@ -41,19 +41,8 @@ struct SearchContent: View {
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
-    /// The reader's last drag of the list. A plain box: noting it draws nothing.
-    private final class Drag { var held = false; var moved: CFTimeInterval = 0; var ended: CFTimeInterval = 0 }
-    @State private var drag = Drag()
-    /// Runs a row's tap, unless the finger was scrolling. A finger that rested a tenth of a second on a row and then
-    /// scrolled the list still opened that row as it lifted (iPhone SE, run 51003513664).
-    private func tap(_ action: () -> Void) {
-        // VoiceOver and Switch Control press a row with no finger on it, also just after they scrolled the list.
-        if !UIAccessibility.isVoiceOverRunning && !UIAccessibility.isSwitchControlRunning {
-            let now = CACurrentMediaTime()
-            if (drag.held && now - drag.moved < 2) || now - drag.ended < 0.15 { return }
-        }
-        action()
-    }
+    /// A finger that scrolls the list opens nothing in it.
+    @State private var drag = DragGuard()
     @State private var expanded = Set<URL>()
     @State private var homeLine: String?
     @State private var fieldFocused = false
@@ -67,6 +56,8 @@ struct SearchContent: View {
     var body: some View {
         let status = model.search == nil && query.count >= 2 ? SearchStatus.loading : results.status
         NavigationStack {
+            VStack(spacing: 0) {
+            header
             VStack(alignment: .leading, spacing: 0) {
                 // The field and its note on paper, over the list: results pass cleanly under them, and no cut line of a
                 // result shows above the field (blind A21).
@@ -93,8 +84,8 @@ struct SearchContent: View {
                     // in small capitals once over a run of lines, the matched words in bold. Grouping and order are
                     // the website's (AMCore SearchEngine), the rows are SearchLayout's.
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        ArticleMap(query: mapQuery) { url in
-                            tap {
+                        ArticleMap(query: mapQuery, drag: drag) { url in
+                            drag.tap {
                                 fieldFocused = false
                                 putKeyboardAway()
                                 if let readerDestination { readerDestination(url, nil, false); return }
@@ -110,11 +101,7 @@ struct SearchContent: View {
                 }
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
-                .onScrollGeometryChange(for: CGFloat.self, of: { $0.contentOffset.y }) { _, _ in drag.moved = CACurrentMediaTime() }
-                .onScrollPhaseChange { old, new in
-                    drag.held = new == .interacting
-                    if old == .interacting { drag.ended = CACurrentMediaTime() }
-                }
+                .notesDrags(drag)
                 .clipped()
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
@@ -122,6 +109,7 @@ struct SearchContent: View {
             .padding(.horizontal, Layout.side)
             .padding(.top, 8)
             .frame(maxWidth: .infinity)
+            }
             .background(Theme.paper)
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
@@ -161,27 +149,32 @@ struct SearchContent: View {
                 // Back from a result, the query is there and the list is what the reader came back to: no keyboard over it.
                 if query.isEmpty { fieldFocused = true }
             }
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    SmallCapsLabel(text: Words.search, color: Theme.ink)
-                        .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                        .accessibilityAddTraits(.isHeader)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { dismiss() } label: {
-                        Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                    }.buttonStyle(.plain)   // the mock's word
-                        .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
-                }
-                .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
-            }
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $homeLine) { homeIntroduction($0) }
         }
         .background { KeyCatcher(escape: {
             if homeLine != nil { homeLine = nil } else { dismiss() }
         }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+    }
+
+    /// The title and Done, over the list and never on it, as Settings has them: on the folded Duo the system's bar slid
+    /// away as the results scrolled, and Done with it (Duet's walk, item 14).
+    private var header: some View {
+        ZStack {
+            SmallCapsLabel(text: Words.search, color: Theme.ink)
+                .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+                .accessibilityAddTraits(.isHeader)
+            HStack {
+                Spacer()
+                Button { dismiss() } label: {
+                    Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }.buttonStyle(.plain)   // the mock's word
+                    .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
+        .padding(.horizontal, CGFloat(Layout.side))
+        .padding(.top, 6)
     }
 
     /// The query for the list of pieces: every piece when neither the search nor a title has these words.
@@ -258,7 +251,7 @@ struct SearchContent: View {
     /// One article: the number large in its hanging column, the title beside it, then its rows.
     private func group(_ g: SearchGroup, first: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button { tap { openPage(g.page, fragment: nil) } } label: {
+            Button { drag.tap { openPage(g.page, fragment: nil) } } label: {
                 HStack(alignment: .firstTextBaseline, spacing: gap) {
                     Text(g.page.number)
                         .font(Theme.serif(22, relativeTo: .title3))
@@ -293,13 +286,13 @@ struct SearchContent: View {
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
-                        Button { tap { openPage(g.page, line: row.hit.line) } } label: { rowView(row) }
+                        Button { drag.tap { openPage(g.page, line: row.hit.line) } } label: { rowView(row) }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("search-row")
                             .overlay(alignment: .top) { if k > 0 { Rectangle().fill(Theme.hair).frame(height: 1) } }
                     }
                     if !all {
-                        Button { tap { expanded.insert(g.page.url) } } label: {
+                        Button { drag.tap { expanded.insert(g.page.url) } } label: {
                             Text(SearchWords.more(g.hits.count - 5))
                                 .font(Theme.serif(15, relativeTo: .subheadline))
                                 .underline(color: Theme.hair)
@@ -397,6 +390,7 @@ struct SearchContent: View {
                 if let target { proxy.scrollTo(target, anchor: .center) }
             }
         }
+        .toolbar(.visible, for: .navigationBar)
         .navigationTitle(Words.Tab.home)
         .navigationBarTitleDisplayMode(.inline)
     }
