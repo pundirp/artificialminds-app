@@ -14,7 +14,7 @@ inc = []
 for i, t in enumerate(tags):
     if t == "release":
         inc.append({"tag": t, "kind": "release", "type": "", "amdevice": "", "sel": "", "mini": False, "diag": ""}); continue
-    m = re.match(r"(se|ipad|duo)(?:-([a-m])|:(\S+))$", t)
+    m = re.match(r"(se|ipad|duo)(?:-([a-n])|:(\S+))$", t)
     dev, shard, names = m.groups()
     items = names.split("+") if names else [c for c in cfg["shards"][shard] if c.split("/")[0] in found]
     sel = ["-only-testing:ArtificialMindsUITests/" + x for x in items]

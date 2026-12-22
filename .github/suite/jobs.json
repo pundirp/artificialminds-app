@@ -83,6 +83,10 @@
    "Step7ShellFixTests/test3_S701SearchBack",
    "Step7ShellFixTests/test5_S702Experiment",
    "Step7ShellFixTests/test7_S706Settings"
+  ],
+  "n": [
+   "ReaderOutsideTests",
+   "ReaderColumnTests"
   ]
  },
  "ipad_skip": [
