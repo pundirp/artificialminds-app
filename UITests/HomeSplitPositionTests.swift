@@ -33,7 +33,8 @@ final class HomeSplitPositionTests: XCTestCase {
         tab("Latest").tap()
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Folding a Protein")).firstMatch
         _ = row.waitForExistence(timeout: 5)
-        for _ in 0..<12 where !row.exists || !row.isHittable { app.swipeUp(velocity: .slow) }
+        // Short drags: a whole swipe on a phone held sideways went past the row.
+        for _ in 0..<20 where !row.exists || !row.isHittable { drag(app, by: -0.3) }
         XCTAssertTrue(row.exists && row.isHittable)
         row.tap()
         let ready = app.staticTexts.matching(NSPredicate(
@@ -54,7 +55,8 @@ final class HomeSplitPositionTests: XCTestCase {
         XCTAssertGreaterThan(detail.frame.minX, third.frame.midX)
         let start = resume.frame.minY
         capture("top")
-        detail.swipeUp()
+        // A short drag, so the strip stays on the smallest screen: scrolled away, it leaves the tree.
+        drag(detail, by: -0.12)
         capture("scrolled")
         XCTAssertLessThan(resume.frame.minY, start - 10)
         let offset = resume.frame.minY
@@ -68,5 +70,11 @@ final class HomeSplitPositionTests: XCTestCase {
         capture("next-card")
         XCTAssertTrue(resume.wait(for: \.isHittable, toEqual: true, timeout: 5))
         XCTAssertEqual(resume.frame.minY, start, accuracy: 3, "The next illustration must start at the top")
+    }
+
+    private func drag(_ e: XCUIElement, by share: CGFloat) {
+        let a = e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+        a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 0, dy: e.frame.height * share)),
+                withVelocity: .slow, thenHoldForDuration: 0.2)
     }
 }

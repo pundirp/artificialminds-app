@@ -128,16 +128,15 @@ struct LatestMonth: View {
             if wide {
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(lines, id: \.first!.id) { line in
+                        // The cards of a line share its whole width. Most months hold one piece, and a card kept to
+                        // its column left the right half of a wide screen blank (Duet's item 15).
                         HStack(alignment: .top, spacing: 12) {
                             ForEach(line) { row in
                                 LatestRow(row: row, card: true, needsConnection: $needsConnection, opening: opening)
                                     .frame(maxWidth: .infinity, alignment: .topLeading)
                             }
-                            // A short last line keeps the cards' width.
-                            ForEach(line.count..<columns, id: \.self) { _ in
-                                Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
-                            }
                         }
+                        .fixedSize(horizontal: false, vertical: true)
                     }
                 }
             } else {
@@ -224,7 +223,7 @@ struct LatestRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(8)
-        .frame(maxWidth: .infinity, minHeight: 115, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: 115, maxHeight: .infinity, alignment: .topLeading)
         .siteCard()
     }
 
@@ -248,6 +247,13 @@ struct LatestRow: View {
                 Text(row.piece.title).font(Theme.serif(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            // The piece's own line, as on Home's open card: a wide card has the room for it.
+            if card, let line = row.piece.line {
+                Text(line).font(Theme.serif(16)).lineSpacing(4).foregroundStyle(Theme.inkSoft)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
             }
         }
     }
