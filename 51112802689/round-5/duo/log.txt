@@ -1,0 +1,25 @@
+000 root [root] 1625 ms: at the tabs after 1 taps
+000 tap [menu] 1560 ms: tap 'Menu' id= [819,1 44x44]
+001 tap [likely-open-open] 1652 ms: tap '5, A Likely Story' id=tile-4 [165,357 146x246]
+047 walk [likely-open] 120263 ms: (held by way 4) stopped at 45 screens, the end not reached
+047 root [root] 2266 ms: at the tabs after 1 taps
+048 host [size-ax5] 510 ms: host textsize accessibility-extra-extra-extra-large: ok
+048 root [root] 91 ms: at the tabs after 0 taps
+049 tap [home-ax5] 1557 ms: tap 'Home' id= [881,434 44x58]
+052 walk [home-scroll-ax5] 6501 ms: (held by way 5) stopped at 3 screens, the end not reached
+053 tap [latest-ax5] 1582 ms: tap 'Latest' id= [881,484 44x57]
+054 tap [gallery-ax5] 1618 ms: tap 'Gallery' id= [881,534 44x58]
+055 tap [experiments-ax5] 1555 ms: tap 'Experiments' id= [881,584 44x58]
+056 tap [menu-ax5] 1576 ms: tap 'Menu' id= [819,1 44x44]
+057 tap [settings-ax5] 1615 ms: tap 'Settings' id= [613,85 172x65]
+062 walk [settings-ax5] 12406 ms: (held by way 5) end after 4 screens
+062 root [root] 1699 ms: at the tabs after 1 taps
+063 tap [search-ax5] 1569 ms: tap 'Search' id= [731,1 44x44]
+064 type [search-done-ax5] 5309 ms: typed 'memory
+', keyboard NOT shown before | XCTest: Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 38661, label: 'Artificial Minds'
+Element debug description:
+Attributes: Application, 0x12af68a00, pid: 38661, label: 'Artificial Minds'
+Element subtree:
+ →Application, 0x12af
+065 drag [search-scrolled-ax5] 1172 ms: dragged
+065 root [root] 1572 ms: at the tabs after 1 taps
