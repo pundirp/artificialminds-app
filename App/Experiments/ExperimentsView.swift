@@ -306,7 +306,11 @@ struct ExperimentScreen: View {
     }
 
     @ViewBuilder private var closeButton: some View {
-        Button { dismiss() } label: { Text(Words.close).font(Theme.serif(17, relativeTo: .body)).foregroundStyle(Theme.ink) }
+        // The same arrow as an essay's Back (Duet's B19); VoiceOver still says Close, because the screen goes down.
+        Button { dismiss() } label: {
+            InkIcon("am-back-short", size: 20).foregroundStyle(Theme.ink).frame(width: 44, height: 44).contentShape(Rectangle())
+        }
+            .accessibilityLabel(Text(Words.close))
             .keyboardShortcut(.cancelAction)
     }
 

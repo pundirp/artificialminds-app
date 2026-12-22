@@ -353,6 +353,13 @@ final class AppModel {
         loadSearch()
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
         openPending()
+        #if DEBUG
+        if TestSwitch.force("SLOWCOVERS") {
+            for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                for window in scene.windows { window.layer.speed = 0.2 }
+            }
+        }
+        #endif
         if let late = TestSwitch.lateAddress {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.openFromOutside(late, via: "a test's late address") }
         }
@@ -429,6 +436,9 @@ final class AppModel {
     func openFromOutside(_ url: URL, via: String) {
         trace("address in by \(via): \(url.absoluteString)")
         if TestSwitch.old("F18R") { open(url); return }
+        #if DEBUG
+        if TestSwitch.force("BUSY") { Self.holdMain(until: Date().addingTimeInterval(6)) }
+        #endif
         let onScreen = openScreenKey
         switch screenReturn.address(onScreen: onScreen) {
         case .open:
@@ -440,9 +450,65 @@ final class AppModel {
                 open(url)   // something else is over it: the address's own route decides, as before
                 return
             }
-            closeCovers()
-            later(after: going) { self.open(url) }
+            if TestSwitch.old("F7R") {
+                closeCovers()
+                later(after: going) { self.open(url) }
+                return
+            }
+            // One essay follows another in the reader that is up: no cover goes down and comes back, so none can be lost.
+            // Closed while still on its way up, the old essay went and the asked-for page never came: the tabs stood
+            // there (main c1eb05f, run 50965419029, on slow simulators; 22 December).
+            if going == .reader, readerPath.count == 1, let page = readerTarget(for: url) {
+                if let id = page.pieceID, let p = piece(id) { markOpened(p) }
+                traceOpen("reader \(page.pieceID ?? "page"), in the reader that is up")
+                readerPath = [page]
+                return
+            }
+            whenCoversRest { [weak self] in
+                guard let self else { return }
+                // The reader may have closed it in the meantime.
+                guard self.openScreenKey == onScreen else { self.open(url); return }
+                self.closeCovers()
+                self.later(after: going) { self.open(url) }
+            }
         }
+    }
+
+    #if DEBUG
+    private static func holdMain(until end: Date) {
+        guard Date() < end else { return }
+        Thread.sleep(forTimeInterval: 0.45)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) { holdMain(until: end) }
+    }
+    #endif
+
+    /// The page an address opens in the reader, or nil when it leads elsewhere (a tab, an experiment, a picture).
+    private func readerTarget(for url: URL) -> ReaderTarget? {
+        guard let router, launch == .ready else { return nil }
+        switch router.route(url) {
+        case .reader(let id, let fragment): return ReaderTarget(pieceID: id, url: nil, fragment: fragment)
+        default: return nil
+        }
+    }
+
+    /// Runs `f` when no screen is on its way up or down. SwiftUI drops a change asked for in the middle of one. After
+    /// 5 s it runs in any case.
+    private func whenCoversRest(tries: Int = 100, _ f: @escaping @MainActor () -> Void) {
+        guard tries > 0, Self.coversMove else { f(); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in self?.whenCoversRest(tries: tries - 1, f) }
+    }
+
+    private static var coversMove: Bool {
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            for window in scene.windows {
+                var c = window.rootViewController
+                while let v = c {
+                    if v.isBeingPresented || v.isBeingDismissed { return true }
+                    c = v.presentedViewController
+                }
+            }
+        }
+        return false
     }
 
     /// What covered the tabs, kept across a quit as "reader:<id>", "picture:<id>" or "experiment:<id>" (RootView saves
@@ -968,26 +1034,30 @@ final class AppModel {
 
     /// Runs `f` once the screen shown by `presenter` has gone: when its dismissal has finished (`dismissed`, from the
     /// presenter's onDismiss), not after a fixed 450 ms, which a slow device could outlast (review app-review-6). If
-    /// SwiftUI never reports the dismissal, `f` still runs after 1.5 s.
+    /// SwiftUI never reports the dismissal, `f` still runs after 1.5 s, once nothing moves.
     func later(after presenter: Presenter, _ f: @escaping @MainActor () -> Void) {
         afterDismissalCount += 1
         let id = afterDismissalCount
         afterDismissal.append(AfterDismissal(id: id, presenter: presenter, run: f))
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(1500))
-            self.runAfterDismissal { $0.id == id }
+            guard !TestSwitch.old("F7R") else { self.runAfterDismissal { $0.id == id }; return }
+            // On a slow device the screen can still be moving: a screen asked for now would be dropped.
+            self.whenCoversRest { self.runAfterDismissal { $0.id == id } }
         }
     }
 
     /// The screen shown by `presenter` has gone (its onDismiss): what waited for it comes now, one turn of the main
     /// loop later so the presenter has settled.
     func dismissed(_ presenter: Presenter) {
+        if !afterDismissal.isEmpty { trace("what goes before the address: \(presenter) has gone") }
         DispatchQueue.main.async { [weak self] in self?.runAfterDismissal { $0.presenter == presenter } }
     }
 
     private func runAfterDismissal(_ which: (AfterDismissal) -> Bool) {
         let due = afterDismissal.filter(which)
         guard !due.isEmpty else { return }
+        trace("what goes before the address: now what waited for it")
         afterDismissal.removeAll(where: which)
         for d in due { d.run() }
     }

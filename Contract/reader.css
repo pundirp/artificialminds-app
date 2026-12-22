@@ -118,6 +118,11 @@ html[data-am-large] :is(figure, figcaption, th, td) {
 /* A Likely Story: the last mark on the axis, "20%", stands half outside its drawing. */
 #ratefig svg { overflow: visible; }
 html[data-am-large] th { overflow-wrap: normal; }
+/* A Likely Story's table of watermarks: its middle column is a hair too narrow for its own heading, which read
+   "WATERMAR" on phones and the iPad mini. */
+.tbox th:nth-child(2) { white-space: nowrap; padding-inline: .2rem !important; }
+@media (max-width: 620px) { .tbox tr { grid-template-columns: minmax(0, 1fr) 6.6rem !important; } }
+@media (min-width: 620.02px) { .tbox th:nth-child(2), .tbox td:nth-child(2) { width: 6.6rem !important; } }
 html[data-am-large] figure :is(svg[viewBox], img, video, canvas) {
   max-inline-size: 100%;
 }
