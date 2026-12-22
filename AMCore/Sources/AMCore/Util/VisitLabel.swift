@@ -8,7 +8,6 @@ public enum VisitLabel {
     public enum Device: String, Sendable, CaseIterable {
         case iPhone = "iPhone"
         case iPad = "iPad"
-        case mac = "Mac"
         case iPhoneDuo = "iPhone Duo"
     }
 
@@ -19,11 +18,9 @@ public enum VisitLabel {
 
     /// The device from what the system says about itself. The window's size plays no part (the owner ruled it out).
     /// - Parameters:
-    ///   - onMac: ProcessInfo's isiOSAppOnMac or isMacCatalystApp.
     ///   - padIdiom: UIDevice's userInterfaceIdiom is .pad.
     ///   - model: the hardware model identifier, such as "iPhone19,4" ("" when unknown).
-    public static func device(onMac: Bool, padIdiom: Bool, model: String) -> Device {
-        if onMac { return .mac }
+    public static func device(padIdiom: Bool, model: String) -> Device {
         if duoModels.contains(model) { return .iPhoneDuo }
         if padIdiom { return .iPad }
         return .iPhone

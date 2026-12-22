@@ -245,8 +245,8 @@ final class ReaderLayerFixTests: XCTestCase {
         keyboard.perform(NSSelectorFromString("press:"), with: NSNumber(value: 41))
     }
 
-    /// Escape on a keyboard closes every experiment, before and after its page is touched (the Mac agent: Where the Light
-    /// Begins stayed open).
+    /// Escape on a keyboard closes every experiment, before and after its page is touched (Where the Light Begins had
+    /// stayed open).
     func testEscapeClosesEveryExperiment() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"]?.hasPrefix("am-ci-") == true, "the test keyboard answers only on a simulator named am-ci-")
         for page in ["c08-where-light-begins.html", "c01-mirror-search.html", "c03-two-reports.html", "c05-grammar-trap.html", "c09-stitched-movie.html"] {

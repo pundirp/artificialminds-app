@@ -57,14 +57,13 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.app
         PROVISIONING_PROFILE_SPECIFIER: $(AM_APP_PROFILE)       # empty unless the API-signed TestFlight run sets it
         PRODUCT_NAME: ArtificialMinds
-        TARGETED_DEVICE_FAMILY: "1,2"         # iPhone (the Duo included) and iPad; the Mac waits for 1.1
-        SUPPORTS_MACCATALYST: NO
+        TARGETED_DEVICE_FAMILY: "1,2"         # iPhone (the Duo included) and iPad
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         # The UI code has not met a compiler yet (sitting 1, Linux). It builds in Swift 5 mode with
-        # minimal concurrency checking until the first Mac build; sitting 2 moves it to Swift 6.
+        # minimal concurrency checking until the first build in Xcode; sitting 2 moves it to Swift 6.
         SWIFT_VERSION: "5.0"
         SWIFT_STRICT_CONCURRENCY: complete     # sitting 2: complete checking, as warnings in Swift 5 mode, to list what Swift 6 will refuse
     entitlements:
