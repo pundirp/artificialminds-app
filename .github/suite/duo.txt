@@ -1,0 +1,2 @@
+# Run 1, on GitHub runners: every Duo shard on main 81d3831c with the test updates.
+jobs: duo-a duo-b duo-f duo-e duo-g duo-c duo-d duo-h

@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        run: python3 .github/suite/plan.py | tee -a "$GITHUB_OUTPUT"
+        run: python3 .github/suite/plan.py .github/suite/mac.txt | tee -a "$GITHUB_OUTPUT"
 
   mac:
     name: Mac ${{ matrix.tag }}

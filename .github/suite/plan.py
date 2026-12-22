@@ -1,6 +1,6 @@
 # Turns the "jobs:" line of mac.txt (se-a ipad-b release ...) into the job matrix. A class or test may follow a device
 # tag as se:Class or se:Class/test+Class2 for a short rerun.
-import json, pathlib, re
+import json, pathlib, re, sys
 cfg = json.load(open(".github/suite/jobs.json"))
 found = set()
 for f in pathlib.Path("UITests").rglob("*.swift"):
@@ -8,7 +8,7 @@ for f in pathlib.Path("UITests").rglob("*.swift"):
 named = {c for v in cfg["shards"].values() for c in v}
 cfg["shards"]["g"] += sorted(found - named)
 tags = []
-for line in open(".github/suite/mac.txt"):
+for line in open(sys.argv[1]):
     if line.startswith("jobs:"): tags = line.split()[1:]
 inc = []
 for i, t in enumerate(tags):
