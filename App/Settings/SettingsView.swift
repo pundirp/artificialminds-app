@@ -175,8 +175,8 @@ struct SettingsView: View {
 private struct SettingsSizing: PresentationSizing {
     var large: Bool
     func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize {
-        large ? PagePresentationSizing().proposedSize(for: root, context: context)
-              : FormPresentationSizing().proposedSize(for: root, context: context)
+        large ? PagePresentationSizing.page.proposedSize(for: root, context: context)
+              : FormPresentationSizing.form.proposedSize(for: root, context: context)
     }
 }
 
