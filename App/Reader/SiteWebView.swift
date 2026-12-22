@@ -963,6 +963,7 @@ struct SiteWebView: UIViewRepresentable {
                     self.parent.model.trace(String(format: "painted (%.0f ms after asking)", Date().timeIntervalSince(started) * 1000))
                     #if DEBUG
                     self.drawEnded()
+                    self.steady?.painted()
                     #endif
                     self.parent.onEvent(.painted)
                 }
@@ -972,6 +973,13 @@ struct SiteWebView: UIViewRepresentable {
         init(parent: SiteWebView) { self.parent = parent }
 
         #if DEBUG
+        /// Tests of a still page (SteadyWatch): on only with AM_STEADY.
+        private var steady: SteadyWatch?
+        private func watchSteady() {
+            guard SteadyWatch.seconds > 0, let web else { return }
+            steady = SteadyWatch(web) { [weak self] in self?.parent.model.trace($0) }
+        }
+
         // MARK: Step 7c diagnostics (DrawDiag.on only)
         private var drawToken = 0
         private var stuck = false
@@ -1149,6 +1157,9 @@ struct SiteWebView: UIViewRepresentable {
                       "platform": "ios", "oldPlace": TestSwitch.old("S704")])
                 installEnding()
                 restore()
+                #if DEBUG
+                watchSteady()
+                #endif
                 // The page is shown 0.8 s after "ready" when its last picture is still on its way, before WebKit's
                 // didFinish and its nudges: the essay could then stay white under the bars until a scroll (testers C-19
                 // and A retest R2-a-09, "Can Artificial Minds Feel?" on the SE). Nudged as the cover lifts and after.
@@ -1415,6 +1426,7 @@ struct SiteWebView: UIViewRepresentable {
             #if DEBUG
             if DrawDiag.on && parent.bridge { parent.model.trace("draw: at didFinish: " + DrawDiag.ui(webView)) }
             // UI tests only: a test hands in a script that measures the page, and reads its answer in the trace.
+            if !parent.bridge { watchSteady() }
             if TestSwitch.uiTesting, let probe = ProcessInfo.processInfo.environment["AM_PROBE"] { measure(webView, with: probe) }
             #endif
             parent.onEvent(.loaded)
@@ -1427,6 +1439,7 @@ struct SiteWebView: UIViewRepresentable {
         /// draw it: a move and its undo in the same turn of the run loop could cancel out before WebKit saw either
         /// (R2-a-09: a white page until the reader scrolled). A scroll the reader is making is left alone.
         func nudge(after delays: [Double]) {
+            if TestSwitch.force("NONUDGE") { return }
             for delay in delays {
                 DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web, weak self] in
                     #if DEBUG
