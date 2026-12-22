@@ -1,4 +1,4 @@
-run 9: iPhone Duo folded and unfolded at the largest and smallest text, dark, offline, turned, and the ends of long essays; iPad Pro 13-inch at the largest and smallest text, dark, offline
-devices: ipad duo
+run 10: iPhone Duo folded and unfolded at the largest and smallest text, dark, offline, turned, and the ends of long essays; the About page is left out of the pictures
+devices: duo
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
 wait: 30

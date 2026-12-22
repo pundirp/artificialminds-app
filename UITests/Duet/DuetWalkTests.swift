@@ -91,6 +91,7 @@ final class DuetWalkTests: XCTestCase {
     }
 
     private func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
+        if verb != "drag" { look = true }
         switch verb {
         case "launch":
             let more = s["args"] as? [String] ?? []
@@ -174,6 +175,10 @@ final class DuetWalkTests: XCTestCase {
                     guard b.firstMatch.exists else { continue }
                     for k in 0..<min(b.count, 4) where b.element(boundBy: k).isHittable { b.element(boundBy: k).tap(); tapped = true; break }
                     if tapped { break }
+                }
+                if !tapped, app.buttons["Done"].exists, !app.buttons["Done"].isHittable {   // scrolled away: back up to it, as a reader would
+                    for _ in 0..<4 where !app.buttons["Done"].isHittable { drag(0.5, 0.3, 0.5, 0.85, 0.15, 0) ; Thread.sleep(forTimeInterval: 0.6) }
+                    if app.buttons["Done"].isHittable { continue }
                 }
                 if !tapped { return "at the tabs after \(i) taps" }
                 Thread.sleep(forTimeInterval: 1.0)
@@ -303,9 +308,12 @@ final class DuetWalkTests: XCTestCase {
 
     private func shot(_ name: String, _ given: UIImage? = nil) {
         count += 1
+        if look { personal = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'About me'")).firstMatch.exists; look = false }
+        if personal { return }   // the About page holds a person's name: no picture of it is kept
         let img = given ?? picture(), number = count, dir = self.dir
         writer.async { [self] in write(img, name, number, dir) }
     }
+    private var look = true, personal = false
     private let writer = DispatchQueue(label: "duet.pictures", qos: .userInitiated)
     private func write(_ img: UIImage, _ name: String, _ count: Int, _ dir: String) {
         let long = max(img.size.width, img.size.height) * img.scale
