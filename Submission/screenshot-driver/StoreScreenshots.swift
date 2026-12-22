@@ -340,9 +340,14 @@ final class StoreScreenshots: XCTestCase {
             return
         }
         sleep(1)
-        // On its side the app's own screenshot comes the right way up (it covers the whole screen, status bar included).
+        // Always the whole screen. On its side the bitmap stays upright-shaped and carries its turn as orientation data,
+        // which finish.py applies. The app's own screenshot cuts the turned window's shape out of that bitmap: a picture
+        // on its side with a black strip (run 51137818649).
+        let screen = XCUIScreen.main.screenshot()
         let win = app.windows.firstMatch.frame
-        let screen = win.width > win.height ? app.screenshot() : XCUIScreen.main.screenshot()
+        if win.width > win.height {
+            print("LIBRARY \(name): window \(win), screen \(screen.image.size) at \(screen.image.scale)x, turn \(screen.image.imageOrientation.rawValue)")
+        }
         let a = XCTAttachment(screenshot: screen)
         a.name = "\(slot)__lib__\(section)__\(name)"
         a.lifetime = .keepAlways
