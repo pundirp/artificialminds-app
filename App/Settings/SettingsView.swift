@@ -16,36 +16,38 @@ struct SettingsView: View {
 
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         @Bindable var model = model
         NavigationStack {
+            VStack(spacing: 0) {
+            header
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
+                    // The page's size, not a multiple of the system's: the four sizes are the same four at every
+                    // system text size, and the sample is as large as the page's text will be.
                     let scale = Double(bodySize / 17)
-                    let limit = model.textLimit(scale: scale)
-                    let choices = [1.0, 1.1, 1.2, 1.35].filter { $0 < limit - 0.005 } + [limit]
-                    let effective = min(model.textStep, limit)
-                    let selected = choices.min { abs($0 - effective) < abs($1 - effective) }
+                    let size = ReadingSize.factor(step: model.textStep, scale: scale)
+                    let selected = ReadingSize.selected(step: model.textStep, scale: scale)
                     SmallCapsLabel(text: "Reading").padding(.top, 18)
                         .accessibilityIdentifier("settings-reading")
                     Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)
-                    Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(effective)))
+                    Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(size / scale)))
+                        .accessibilityIdentifier("size-sample")
                         .padding(.vertical, 12)
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: scale > 1.2 || choices.count == 1 ? 1 : 2)) {
-                        ForEach(choices, id: \.self) { step in
-                            let percent = Int((100 * step).rounded())
-                            Button { model.chooseSize(step, scale: scale) } label: {
-                                let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
-                                Text(name + " " + String(percent) + "%").underline(selected == step)
-                                    .frame(maxWidth: .infinity, minHeight: 44)
-                                    .background(selected == step ? Theme.tint : Color.clear, in: Capsule()).contentShape(Rectangle())
+                    // Plain stacks: in a lazy grid the sizes under the screen's foot were never made at the largest
+                    // system text on an iPhone SE, so they could not be scrolled to.
+                    let across = scale > 1.2 ? 1 : 2
+                    VStack(spacing: 8) {
+                        ForEach(Array(stride(from: 0, to: ReadingSize.offered.count, by: across)), id: \.self) { first in
+                            HStack(spacing: 8) {
+                                ForEach(ReadingSize.offered[first..<min(first + across, ReadingSize.offered.count)], id: \.self) {
+                                    sizeButton($0, scale: scale, chosen: selected == $0)
+                                }
                             }
-                            .foregroundStyle(selected == step ? Theme.red : Theme.ink)
-                            .accessibilityAddTraits(selected == step ? .isSelected : [])
-                            .accessibilityIdentifier("size-" + String(percent))
                         }
                     }.settingsRow()
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
@@ -66,8 +68,8 @@ struct SettingsView: View {
                     }
                     // Everything on the device for reading: what the app carries (every essay and experiment, with
                     // their files) and what it has fetched (Home's and the gallery's pictures, the gallery kept at
-                    // full size). The rows above add up to it (blind C-18, C retest R2-C-03).
-                    Text("On this device now: \(Words.megabytes(model.keptBytes + model.carriedBytes))")   // Draft words, for the owner.
+                    // full size). The rows above add up to it (blind C-18, C retest R2-C-03, DeviceSizes).
+                    Text("On this device now: \(Words.megabytes(model.deviceSizes.total))")   // Draft words, for the owner.
                         .font(Theme.sans(15)).foregroundStyle(Theme.ink)
                         .padding(.top, 10)
                         .padding(.bottom, 14)
@@ -121,27 +123,51 @@ struct SettingsView: View {
                 .padding(.bottom, 32)
             }
             .modifier(SettingsLinkReturn(target: returningTo))
-            .background(Theme.paper)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    SmallCapsLabel(text: Words.settings, color: Theme.ink)
-                        .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                        .accessibilityAddTraits(.isHeader)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { dismiss() } label: {
-                        Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                    }.buttonStyle(.plain)   // the mock's word
-                        .keyboardShortcut(.cancelAction)                  // Escape closes Settings (B-19)
-                }
-                .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
+            .clipped()
             }
+            .background(Theme.paper)
+            .toolbar(.hidden, for: .navigationBar)
         }
+        .presentationSizing(SettingsSizing(large: typeSize.isAccessibilitySize))
         .tint(Theme.ink)
         .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
         .task { await refreshKeptAsync() }
+    }
+
+    private func sizeButton(_ step: Double, scale: Double, chosen: Bool) -> some View {
+        let percent = Int((100 * step).rounded())
+        let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
+        return Button { model.chooseSize(step, scale: scale) } label: {
+            Text(name + " " + String(percent) + "%").underline(chosen)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(chosen ? Theme.tint : Color.clear, in: Capsule()).contentShape(Rectangle())
+        }
+        .foregroundStyle(chosen ? Theme.red : Theme.ink)
+        .accessibilityAddTraits(chosen ? .isSelected : [])
+        .accessibilityIdentifier("size-" + String(percent))
+    }
+
+    /// The title and Done, over the list and never on it: the system's bar let the sample text show through behind
+    /// the title as the list scrolled (Duet's B16).
+    private var header: some View {
+        ZStack {
+            SmallCapsLabel(text: Words.settings, color: Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("settings-title")
+            HStack {
+                Spacer()
+                Button { dismiss() } label: {
+                    Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }.buttonStyle(.plain)   // the mock's word
+                    .keyboardShortcut(.cancelAction)                  // Escape closes Settings (B-19)
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
+        .padding(.horizontal, CGFloat(Layout.side))
+        .padding(.vertical, 6)
+        .background(Theme.paper)
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
+        .zIndex(1)
     }
 
     @State private var keptSets: [KeepSet] = []
@@ -149,8 +175,19 @@ struct SettingsView: View {
 
     private func refreshKept() { Task { await refreshKeptAsync() } }
     private func refreshKeptAsync() async {
+        model.refreshKeptBytes()
         guard let ledger = await model.fetcher?.currentLedger() else { return }
         keptSets = [KeepSet.essaysAndExperiments, .galleryPictures].filter { ledger.keep.contains($0) }
+    }
+}
+
+/// On an iPad Settings is the system's form sheet. At the accessibility text sizes that sheet holds a few words at a
+/// time, so Settings then takes a page (Duet's B32). An iPhone's sheet has one size either way.
+private struct SettingsSizing: PresentationSizing {
+    var large: Bool
+    func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize {
+        large ? PagePresentationSizing.page.proposedSize(for: root, context: context)
+              : FormPresentationSizing.form.proposedSize(for: root, context: context)
     }
 }
 
@@ -276,7 +313,7 @@ struct KeepRow: View {
                 Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
                 if carried {
                     // Every essay and experiment is in the app itself (sitting 14): kept, with nothing to fetch or remove.
-                    Text(Words.kept(Words.megabytes(model.carriedBytes)))
+                    Text(Words.kept(Words.megabytes(model.deviceSizes.essays)))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                         .accessibilityIdentifier("keep-carried")
                 } else if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
@@ -286,7 +323,10 @@ struct KeepRow: View {
                 } else if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
                     // "Kept" only when the files arrived; a set with files missing reads as not kept and offers Keep again
                     // (review S-05).
-                    Text(kept == true && complete == true ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
+                    // Kept, the row gives what is on the device, so the rows add up to the line under them.
+                    let whole = kept == true && complete == true
+                    let own = set == .galleryPictures ? model.deviceSizes.gallery : 0
+                    Text(whole ? Words.kept(Words.megabytes(own > 0 ? own : size)) : Words.megabytes(size))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                 }
                 if retry, set == .galleryPictures, let count = galleryCount {

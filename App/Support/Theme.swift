@@ -85,19 +85,22 @@ struct OfflineLine: View {
             Text(Words.offlineLine)
                 .font(Theme.sans(15))
                 .foregroundStyle(Theme.inkSoft)
-            Button {
-                destination.wrappedValue = .offline
-                model.showSettings = true
-            } label: {
-                Text(Words.keepForOffline).font(Theme.sans(15)).underline()
-                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-            }.foregroundStyle(Theme.ink).buttonStyle(.plain)
+            // With everything kept there is nothing to offer: the line stands alone.
+            if !model.everythingKept {
+                Button {
+                    destination.wrappedValue = .offline
+                    model.showSettings = true
+                } label: {
+                    Text(Words.keepForOffline).font(Theme.sans(15)).underline()
+                        .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }.foregroundStyle(Theme.ink).buttonStyle(.plain)
+            }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(.horizontal, Layout.side)
         .padding(.top, 8)
-        .padding(.bottom, 2)
+        .padding(.bottom, model.everythingKept ? 8 : 2)
         .background(Theme.tint)
     }
 }
