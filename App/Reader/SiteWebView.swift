@@ -400,6 +400,54 @@ struct SiteWebView: UIViewRepresentable {
     }
     html[data-am-large] .face.front .choices { grid-column: 1 / -1; grid-row: 3; }
     html[data-am-large] .choice { min-width: 0; white-space: normal; }
+    /* The fixed footer needs a second row before its action reaches the edge. */
+    html[data-am-large] .bar:has(#revealBtn) { padding-inline: 12px; }
+    html[data-am-large] .barin:has(#revealBtn),
+    html[data-am-large] .unit:has(#revealBtn) {
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    html[data-am-large] #revealBtn { padding-inline: 12px; white-space: normal; }
+    html[data-am-large] :is(h1, .lede, .dek, .tok, .sent, .tally, .hint) {
+      overflow-wrap: anywhere !important;
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal;
+    }
+    html[data-am-large] h1 { font-size: min(2.1rem, 11vw) !important; }
+    html[data-am-large] .head > div { min-width: 0; }
+    html[data-am-large] .exercise-grid { display: block; }
+    html[data-am-large] .sent .tok { max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+    html[data-am-large] .sent button.tok { margin: 0; padding-inline: 4px; }
+    html[data-am-large] :is(main, .wrap) { padding-inline: clamp(12px, 4vw, 40px); }
+    html[data-am-large] main:has(#cBtn) :is(figure, .controls, section) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    html[data-am-large] main .controls button { min-width: 0; padding-inline: 12px; white-space: normal; }
+    html[data-am-large] .tb-track { width: auto; margin-inline: 8px; }
+    /* Keep the marker and the ten names on the same plate. Let the
+       explanatory column move below it rather than squeeze both. */
+    html[data-am-large] .wrap:has(#spectrum),
+    html[data-am-large] .wrap:has(#spectrum) :is(.stage, .closing, .panel) {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: min(100%, 860px);
+      row-gap: 12px;
+    }
+    html[data-am-large] .wrap:has(#spectrum) > *,
+    html[data-am-large] .wrap:has(#spectrum) :is(.stage, .closing, .panel) > * {
+      grid-column: 1;
+      min-width: 0;
+    }
+    html[data-am-large] #spectrum {
+      --mk-w: clamp(106px, 35vw, 160px);
+      padding-inline: 6px;
+      padding-bottom: 106px;
+    }
+    html[data-am-large] #spectrum #row { margin-inline: 30px calc(var(--mk-w) + 19px); grid-auto-rows: minmax(76px, 1fr); }
+    html[data-am-large] #spectrum .cell { gap: 5px; }
+    html[data-am-large] #spectrum .cell .name { white-space: normal; font-size: min(.7rem, 16px); line-height: 1.2; }
+    html[data-am-large] #spectrum .amark .chip { padding: 5px; gap: 4px; }
+    html[data-am-large] #spectrum .dragzone.formark { width: calc(var(--mk-w) + 14px); }
     html[data-am-large] #stage:has(#p-intro.on) { padding-block: 12px; }
     html[data-am-large] #p-intro .glyph { max-height: 48px; margin-block: 0 8px; }
     html[data-am-large] #p-intro h1 { margin-block: .35em; }

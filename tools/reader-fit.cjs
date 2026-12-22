@@ -61,6 +61,7 @@ async function check(browser, piece) {
             if(box.x < -1 || box.x+box.width>341) bad.add('B1 '+t.textContent.slice(0,16));
             if(box.y<450 && box.x>10 && box.x+box.width>332) bad.add('B1 box');
             if(box.y>500 && box.y<675 && box.x<10 && box.x+box.width>176) bad.add('B2 bar');
+            if(box.y>824 && box.y<975 && box.x<10 && box.x+box.width>148) bad.add('B2 score');
             if(box.y>750 && box.y<780 && (box.x<0 || box.x+box.width>256 || (box.x<130 && box.x+box.width>127) || (box.x>130 && box.x<140))) bad.add('B2 words');
           }
         }
@@ -76,9 +77,9 @@ async function check(browser, piece) {
           if (r.left < -2 || r.right>innerWidth+2) {
             const scroller=el.closest('.scroll,.scroller');
             if (!scroller || !['auto','scroll'].includes(getComputedStyle(scroller).overflowX) || rect(scroller).right>innerWidth+2)
-              bad.add('edge '+identity(el)+' '+Math.round(r.right));
+              bad.add('edge '+identity(el)+' '+Math.round(r.left)+'..'+Math.round(r.right)+' parent '+identity(el.parentElement));
           }
-          if (el.matches('button,figcaption,.lede,h1') && el.scrollWidth>el.clientWidth+3 && el.clientWidth>0) bad.add('width '+identity(el));
+          if (el.matches('button,figcaption,.lede,h1') && el.scrollWidth>el.clientWidth+3 && el.clientWidth>0) bad.add('width '+identity(el)+' '+el.scrollWidth+'/'+el.clientWidth);
         }
         return {bad:[...bad],figures:document.querySelectorAll('figure').length,labels:all.filter(shown).length};
       },{exp,baseline});
@@ -104,7 +105,7 @@ async function check(browser, piece) {
             check(await page.locator('body.revealed').count()===1,'reveal');
             break;
           case 'grammar-trap':
-            await click('.tok.subj');
+            for(let i=0;i<4;i++) await click('.tok.subj');
             await page.locator('#trayEmpty').waitFor({state:'detached',timeout:2500});
             await click('#restore');
             check(await page.locator('#trayEmpty').isVisible(),'restore');
