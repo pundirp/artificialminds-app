@@ -353,6 +353,13 @@ final class AppModel {
         loadSearch()
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
         openPending()
+        #if DEBUG
+        if TestSwitch.force("SLOWCOVERS") {
+            for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                for window in scene.windows { window.layer.speed = 0.2 }
+            }
+        }
+        #endif
         if let late = TestSwitch.lateAddress {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.openFromOutside(late, via: "a test's late address") }
         }

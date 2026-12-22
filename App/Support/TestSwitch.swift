@@ -74,6 +74,7 @@ enum TestSwitch {
     /// SWALLOW1 (step 7e): the reader's first load is not asked for, and asking again starts it. SWALLOW2: both loads of
     /// the first web view are not asked for, and the second web view starts it (SiteWebView.swallowLeft).
     /// SPARESILENT (step 7e): a spare's blank page never counts as loaded, so its page process seems never to answer.
+    /// SLOWCOVERS: screens go up and down five times slower, as on a phone that is short of time (fix-reader2, F7R).
     static func force(_ name: String) -> Bool { forced.contains(name) }
     private static let forced: Set<String> = list("-uiTestingForce")
     private static func list(_ name: String) -> Set<String> {

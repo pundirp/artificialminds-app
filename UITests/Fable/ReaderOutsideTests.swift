@@ -27,10 +27,9 @@ final class ReaderOutsideTests: XCTestCase {
 
     private var back: XCUIElement { app.buttons["Back"].firstMatch }
 
-    /// The essay is up at a quit: opened by an address, so no list has to be scrolled.
-    private func leaveAnEssayOpen() -> Bool {
-        start(base + ["-uiTestingForgetPlace", "-uiTestingLateAddress",
-                      "https://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"])
+    /// A screen is up at a quit: opened by an address, so no list has to be scrolled.
+    private func leaveOpen(_ page: String) -> Bool {
+        start(base + ["-uiTestingForgetPlace", "-uiTestingLateAddress", "https://artificial-minds.org/" + page])
         let up = app.webViews.staticTexts.firstMatch.waitForExistence(timeout: 60)
         sleep(3)
         app.terminate()
@@ -38,34 +37,48 @@ final class ReaderOutsideTests: XCTestCase {
         return up
     }
 
-    /// The kept essay comes back `lead` seconds before the address, so the address meets its cover on the way up.
-    func testAddressWhileTheKeptEssayIsComingUp() { addressDuringTheWayUp(old: false) }
+    private let essay = "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"
+    private let experiment = "can-artificial-minds-feel/c09-stitched-movie.html"
 
-    /// The way before the fix, recorded and not judged (TEST_RUNNER_AM_DIAG=1).
-    func testAddressWhileTheKeptEssayIsComingUpBefore() throws {
-        try XCTSkipUnless(ProcessInfo.processInfo.environment["AM_DIAG"] == "1", "diagnostics")
-        addressDuringTheWayUp(old: true)
+    /// The kept screen comes back `lead` seconds before the address, so the address meets its cover on the way up.
+    /// `slow`: covers move five times slower, as on a phone that is short of time.
+    private func address(over page: String, lead: Double, slow: Bool, old: Bool = false) {
+        let what = "\((page as NSString).lastPathComponent) lead \(lead) slow \(slow) old \(old)"
+        guard leaveOpen(page) else { return XCTFail("nothing to leave open: \(what)") }
+        start(base + ["-uiTestingReopenPause", String(4 - lead), "-uiTestingLateAddress", chapter]
+              + (old ? ["-uiTestingOld", "F7R"] : []) + (slow ? ["-uiTestingForce", "SLOWCOVERS"] : []))
+        let heading = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'How does it learn'")).firstMatch
+        let opened = heading.waitForExistence(timeout: old ? 20 : 40)
+        sleep(2)
+        shot(what.replacingOccurrences(of: ".html", with: "").replacingOccurrences(of: " ", with: "-"))
+        let there = back.exists
+        if there { back.tap() }
+        let gone = back.waitForNonExistence(timeout: 12) && !app.buttons["Close"].firstMatch.exists
+        let kept = app.staticTexts["app-trace-return"].firstMatch
+        print("RL|\(what): opened \(opened) back \(there) then the tabs \(gone); " + (kept.exists ? kept.label.replacingOccurrences(of: "\n", with: " ; ") : "none"))
+        app.terminate()
+        if old { return }
+        XCTAssertTrue(opened, "the address opens its chapter: \(what)")
+        XCTAssertTrue(gone, "one Back returns to the tabs: \(what)")
     }
 
-    private func addressDuringTheWayUp(old: Bool) {
-        for lead in [0.03, 0.35, 1.2] {
-            guard leaveAnEssayOpen() else { XCTFail("no essay to leave open"); continue }
-            start(base + ["-uiTestingReopenPause", String(4 - lead), "-uiTestingLateAddress", chapter] + (old ? ["-uiTestingOld", "F7R"] : []))
-            let heading = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'How does it learn'")).firstMatch
-            let opened = heading.waitForExistence(timeout: old ? 12 : 30)
-            sleep(1)
-            shot("\(old ? "old-" : "")lead-\(lead)")
-            print("RL|old \(old) lead \(lead) opened \(opened) back \(back.exists)")
-            if back.exists { back.tap(); sleep(3) }
-            let stillUp = back.exists
-            let whole = app.staticTexts["app-trace"].firstMatch, kept = app.staticTexts["app-trace-return"].firstMatch
-            print("RL|old \(old) lead \(lead) after one Back a screen is up \(stillUp); return trace: " + (kept.exists ? kept.label.replacingOccurrences(of: "\n", with: " ; ") : "none"))
-            print("RL|old \(old) lead \(lead) trace: " + (whole.exists ? String(whole.label.suffix(1800)).replacingOccurrences(of: "\n", with: " ; ") : "none"))
-            app.terminate()
-            if old { continue }
-            XCTAssertTrue(opened, "the address opens its chapter, \(lead) s after the kept essay")
-            XCTAssertFalse(stillUp, "one Back returns to the tabs, \(lead) s after the kept essay")
-        }
+    func testAddressWhileTheKeptEssayIsComingUp() {
+        address(over: essay, lead: 0.03, slow: false)
+        address(over: essay, lead: 0.35, slow: true)
+        address(over: essay, lead: 1.2, slow: true)
+    }
+
+    func testAddressWhileTheKeptExperimentIsComingUp() {
+        address(over: experiment, lead: 0.35, slow: false)
+        address(over: experiment, lead: 0.35, slow: true)
+        address(over: experiment, lead: 3.4, slow: true)
+    }
+
+    /// The way before the fix, recorded and not judged (TEST_RUNNER_AM_DIAG=1).
+    func testAddressBefore() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["AM_DIAG"] == "1", "diagnostics")
+        for lead in [0.35, 1.2, 3.4] { address(over: essay, lead: lead, slow: true, old: true) }
+        for lead in [0.35, 3.4] { address(over: experiment, lead: lead, slow: true, old: true) }
     }
 
     /// Every file of the page fails: the reader says so, and Try again asks again.
