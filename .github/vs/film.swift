@@ -13,10 +13,10 @@ let a = CommandLine.arguments
 let name = a[2], high = Double(a[3])!, rec = Double(a[4])!, from = Double(a[5])!, to = Double(a[6])!, folder = a[7]
 let asset = AVURLAsset(url: URL(fileURLWithPath: a[1]))
 let done = DispatchSemaphore(value: 0)
-nonisolated(unsafe) var track: AVAssetTrack?
-Task { track = try? await asset.loadTracks(withMediaType: .video).first; done.signal() }
+nonisolated(unsafe) var found: AVAssetTrack?
+Task { found = try? await asset.loadTracks(withMediaType: .video).first; done.signal() }
 done.wait()
-guard let track, let reader = try? AVAssetReader(asset: asset) else { print("VS|\(name)|NO FILM"); exit(1) }
+guard let track = found, let reader = try? AVAssetReader(asset: asset) else { print("VS|\(name)|NO FILM"); exit(1) }
 let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange])
 reader.add(out); reader.startReading()
 
@@ -63,7 +63,9 @@ while let s = out.copyNextSampleBuffer() {
                     let ys = y0 + r * th, xs = x0 + k * tw
                     var tlo = 255, thi = 0, d0 = 0, n = 0
                     for y in Swift.stride(from: ys, to: ys + th, by: 2) { for x in Swift.stride(from: xs, to: xs + tw, by: 2) {
-                        let v = Int(c[y * w + x]); tlo = min(tlo, v); thi = max(thi, v); d0 += abs(v - Int(p[y * w + x])); n += 1
+                        let v: Int = Int(c[y * w + x])
+                        let was: Int = Int(p[y * w + x])
+                        tlo = min(tlo, v); thi = max(thi, v); d0 += abs(v - was); n += 1
                     } }
                     guard thi - tlo > 60 else { continue }   // nothing to see a move by
                     full += 1
@@ -72,7 +74,11 @@ while let s = out.copyNextSampleBuffer() {
                     var best = d0, at = 0
                     for m in -R...R where m != 0 {
                         var d = 0
-                        for y in Swift.stride(from: ys, to: ys + th, by: 2) { for x in Swift.stride(from: xs, to: xs + tw, by: 2) { d += abs(Int(c[y * w + x]) - Int(p[(y - m) * w + x])) } }
+                        for y in Swift.stride(from: ys, to: ys + th, by: 2) { for x in Swift.stride(from: xs, to: xs + tw, by: 2) {
+                            let new: Int = Int(c[y * w + x])
+                            let was: Int = Int(p[(y - m) * w + x])
+                            d += abs(new - was)
+                        } }
                         if d < best { best = d; at = m }
                     }
                     if at != 0 && Double(best) < 0.5 * Double(d0) { votes[at, default: 0] += 1 }
@@ -90,11 +96,18 @@ while let s = out.copyNextSampleBuffer() {
 }
 if let f = flatFrom, textured { flats.append((f, last)) }
 func n(_ x: Double) -> String { String(format: "%.2f", x) }
-let start = from == 0 ? 0 : from - rec
-let settle = events.last { $0.kind == "scene" || abs($0.pt) > 3 }?.t ?? 0
+let start: Double = from == 0 ? 0 : from - rec
+let settle: Double = events.last { $0.kind == "scene" || abs($0.pt) > 3 }?.t ?? 0
 let after = events.filter { $0.t > settle && $0.kind == "move" }
-print("VS|\(name)|film \(w)x\(h) frames \(frames) in window \(seen), last at \(n(last - start)) s|last scene change at \(n(settle - start)) s|MOVES AFTER IT \(after.count): "
-      + after.map { "\(n($0.t - start))s \(n($0.pt))pt share \(n($0.share))" }.joined(separator: ", "))
-print("VS|\(name)|small moves in whole window \(events.filter { $0.kind == "move" && abs($0.pt) <= 3 }.count), scenes "
-      + events.filter { $0.kind == "scene" }.suffix(12).map { n($0.t - start) }.joined(separator: " ")
-      + "|flat page after something was drawn: " + (flats.isEmpty ? "none" : flats.map { "\(n($0.0 - start))s for \(n($0.1 - $0.0))s" }.joined(separator: ", ")))
+var moves: [String] = []
+for e in after { moves.append(n(e.t - start) + "s " + n(e.pt) + "pt share " + n(e.share)) }
+let small: Int = events.filter { $0.kind == "move" && abs($0.pt) <= 3 }.count
+var scenes: [String] = []
+for e in events.filter({ $0.kind == "scene" }).suffix(12) { scenes.append(n(e.t - start)) }
+var blank: [String] = []
+for f in flats { blank.append(n(f.0 - start) + "s for " + n(f.1 - f.0) + "s") }
+let head: String = "VS|\(name)|"
+print(head + "film \(w)x\(h) frames \(frames) in window \(seen), last at " + n(last - start) + " s|last scene change at " + n(settle - start) + " s")
+print(head + "MOVES AFTER IT \(after.count): " + moves.joined(separator: ", "))
+print(head + "small moves in whole window \(small), scenes " + scenes.joined(separator: " "))
+print(head + "flat page after something was drawn: " + (blank.isEmpty ? "none" : blank.joined(separator: ", ")))

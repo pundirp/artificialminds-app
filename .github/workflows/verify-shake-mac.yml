@@ -114,7 +114,7 @@ jobs:
             { grep -E "error:|\*\* (TEST )?BUILD" .vs/build.log || true; } | head -30 | python3 -u .vs/scrub.py
             echo "VS build of ${tree/#./fix} rc=$rc, $(( $(date +%s) - JOB_T0 )) s"; [ "$rc" = 0 ] || bad=1
           done
-          xcrun swiftc -O .github/vs/film.swift -o .vs/film > .vs/film.log 2>&1 || { python3 -u .vs/scrub.py .vs/film.log | grep error: | head; bad=1; }
+          [ "${{ matrix.kind }}" != film ] || xcrun swiftc -O .github/vs/film.swift -o .vs/film > .vs/film.log 2>&1 || { python3 -u .vs/scrub.py .vs/film.log | grep error: | head; bad=1; }
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
           exit "$bad"
       - name: Film, main beside the fix
