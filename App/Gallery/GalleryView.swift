@@ -350,8 +350,12 @@ private struct GalleryTile: View {
     let height: CGFloat
     let open: () -> Void
     @State private var state = GalleryTileState.loading
+    #if DEBUG
     private static let checkDecode = AppModel.uiTesting &&
         ProcessInfo.processInfo.arguments.contains("-uiTestingGalleryDecode")
+    #else
+    private static let checkDecode = false
+    #endif
 
     var body: some View {
         Button(action: open) {

@@ -489,6 +489,7 @@ struct ReaderView: View {
     }
 
     private func retry() {
+        bookOpen = false
         machine.retry(now: Date())
         pageLoaded = false; head = nil; landed = false; coverGone = false; restoreSettled = false; painted = false
         waitingForDraw = false
