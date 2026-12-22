@@ -1,0 +1,33 @@
+001 launch [first-open] 4922 ms: launched with []
+001 root [root] 127 ms: at the tabs after 0 taps
+002 tap [home] 1810 ms: tap 'Home' id= [25,588 96x54]
+003 tap [latest] 1854 ms: tap 'Latest' id= [93,588 96x54]
+010 walk [latest] 11166 ms: stopped at 6 screens, the end not reached
+011 tap [gallery] 1645 ms: tap 'Gallery' id= [161,588 96x54]
+012 tap [experiments] 1572 ms: tap 'Experiments' id= [229,588 120x54]
+015 walk [experiments] 7325 ms: end after 2 screens
+015 root [root] 142 ms: at the tabs after 0 taps
+016 tap [menu-open] 1599 ms: tap 'Menu' id= [327,22 44x44]
+021 walk [menu] 9144 ms: stopped at 5 screens, the end not reached
+021 drag [menu-up] 995 ms: dragged
+021 drag [menu-up2] 993 ms: dragged
+022 tap [site-map] 1710 ms: tap 'Full site map' id= [16,76 98x44]
+022 root [root] 1522 ms: at the tabs after 1 taps
+022 tap [menu-again] 1568 ms: tap 'Menu' id= [327,22 44x44]
+023 tap [settings] 1696 ms: tap 'Settings' id= [297,76 61x44]
+025 walk [settings] 5455 ms: end after 1 screens
+025 root [root] 1529 ms: at the tabs after 1 taps
+025 tap [e] 1590 ms: tap 'Experiments' id= [229,588 120x54]
+026 tap [x5-open] 1624 ms: tapped after a scroll by the test: '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id= [22,756 331x156]
+027 until [x5-column] 2141 ms: in sight after 1 swipes: 'Crow' id= [107,429 30x15]
+028 drag [x5-swipe-middle] 1043 ms: dragged
+029 drag [x5-swipe-right] 1018 ms: dragged
+030 drag [x5-swipe-fast] 654 ms: dragged
+031 until [x5-column-2] 37497 ms: NEVER IN SIGHT label=Crow
+032 dragel [x5-line] 1448 ms: OFF SCREEN 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [26,944 161x3]
+033 dragel [x5-marker] 1512 ms: OFF SCREEN 'A column of ten things, an adult human at the top and a stone at the bottom, wit' id= [26,773 323x467]
+042 walk [x5-rest] 16673 ms: stopped at 8 screens, the end not reached
+042 root [root] 1603 ms: at the tabs after 1 taps
+042 tap [menu] 1545 ms: tap 'Menu' id= [327,22 44x44]
+043 tap [likely-open] 1677 ms: tap '5, A Likely Story' id=tile-4 [16,559 165x200]
+104 walk [likely] 155830 ms: stopped at 60 screens, the end not reached
