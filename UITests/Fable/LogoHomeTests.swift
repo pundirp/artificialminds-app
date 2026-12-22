@@ -140,6 +140,7 @@ final class LogoHomeTests: XCTestCase {
         any("open-card-read").tap()
         waitShown()
         openSecond("2a")
+        let size = app.readerLogo.frame.width
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Full site map"].firstMatch.tap()
         let row = app.buttons["The Mirror Search"].firstMatch
@@ -152,6 +153,7 @@ final class LogoHomeTests: XCTestCase {
         sleep(3)
         shot("experiment")
         let close = app.buttons["Close"].firstMatch
+        XCTAssertEqual(app.readerLogo.frame.width, size, accuracy: 2, "the logo is as large as in the reader")
         XCTAssertTrue(close.isHittable && close.frame.minX > app.readerLogo.frame.maxX, "Close stands at the right of the logo")
         app.readerLogo.tap()
         XCTAssertTrue(experiment.waitForNonExistence(timeout: 8))
@@ -180,7 +182,7 @@ final class LogoHomeTests: XCTestCase {
         assertFreshHome("home-from-settings")
     }
 
-    func testReaderBarHoldsTheLogoAlone() {
+    func testReaderBarHoldsTheLogoAlone() throws {
         openCard(5)
         any("open-card-read").tap()
         waitShown()
@@ -190,11 +192,18 @@ final class LogoHomeTests: XCTestCase {
         XCTAssertEqual(app.readerLogo.label, "Home")
         XCTAssertFalse(app.buttons["Back"].exists, "no Back")
         let bar = CGRect(x: 0, y: logo.minY - 4, width: app.frame.width, height: logo.height + 8)
-        let words = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Artificial Minds'")).allElementsBoundByIndex
-            .filter { !$0.frame.isEmpty && bar.intersects($0.frame) }
-        XCTAssertEqual(words.count, 0, "no text 'Artificial Minds' in the bar")
-        let left = app.buttons.allElementsBoundByIndex.filter { !$0.frame.isEmpty && bar.contains($0.frame) && $0.frame.minX < logo.minX }
-        XCTAssertEqual(left.count, 0, "nothing stands before the logo")
+        // One picture of the tree, so an element that goes meanwhile (the page still loads) cannot fail the reading.
+        var parts: [XCUIElementSnapshot] = []
+        func walk(_ s: XCUIElementSnapshot) {
+            if !s.frame.isEmpty && bar.contains(CGPoint(x: s.frame.midX, y: s.frame.midY)) && (5..<80).contains(s.frame.height) { parts.append(s) }
+            s.children.forEach(walk)
+        }
+        walk(try app.snapshot())
+        XCTAssertFalse(parts.isEmpty)
+        XCTAssertFalse(parts.contains { $0.elementType == .staticText && $0.label.localizedCaseInsensitiveContains("Artificial Minds") },
+                       "no text 'Artificial Minds' in the bar")
+        XCTAssertFalse(parts.contains { ($0.elementType == .button || $0.elementType == .image) && $0.frame.minX < logo.minX - 1 },
+                       "nothing stands before the logo")
         // By eye of the pixels: paper from the screen's edge to the logo, ink in the logo.
         let picture = app.screenshot().image, scale = picture.size.width * picture.scale / app.frame.width
         XCTAssertEqual(ink(picture, CGRect(x: 2, y: logo.minY + 6, width: logo.minX - 4, height: logo.height - 12), scale), 0, "no arrow before the logo")

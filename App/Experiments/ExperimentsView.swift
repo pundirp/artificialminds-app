@@ -315,7 +315,7 @@ struct ExperimentScreen: View {
     private var wide: Bool { hSize == .regular }
 
     private var logo: some View {
-        BarLogo(label: Words.Tab.home, identifier: "reader-home").dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        BarLogo(label: Words.Tab.home, identifier: "reader-home", ownWidth: true).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     @ViewBuilder private var closeButton: some View {

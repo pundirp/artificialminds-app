@@ -1,2 +1,2 @@
-# Run 1: the new tests on the SE and the iPad, and the Release build.
-jobs: se:LogoHomeTests ipad:LogoHomeTests release
+# Run 2: the new tests again, the Release build, then every class that touches Home, the bar or the way back.
+jobs: se:LogoHomeTests ipad:LogoHomeTests release se-g se-c se-b se-k se-j se-f se-n se-e se-d se-a se-h se-i ipad-g ipad-c ipad-b ipad-j ipad-k ipad-n ipad-e ipad-d ipad-f

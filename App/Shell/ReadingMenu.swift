@@ -9,6 +9,8 @@ struct BarLogo: View {
     /// What VoiceOver calls it: "Home" over a tab, the app's name on the tabs, which have a Home button of their own.
     var label: String
     var identifier: String
+    /// In a system toolbar, which offers an item no width: the drawing then keeps its own.
+    var ownWidth = false
     /// The website's height on a wide page. It grows with the reader's text; the bar caps that.
     @ScaledMetric(relativeTo: .headline) private var height: CGFloat = 16
 
@@ -16,6 +18,7 @@ struct BarLogo: View {
         Button { model.goHome() } label: {
             Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit)
                 .frame(maxWidth: height * 2203 / 276, maxHeight: height, alignment: .leading)
+                .frame(width: ownWidth ? height * 2203 / 276 : nil)
                 .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain).foregroundStyle(Theme.ink)
