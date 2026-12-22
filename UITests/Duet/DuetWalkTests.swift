@@ -102,6 +102,11 @@ final class DuetWalkTests: XCTestCase {
             return "launched with \(more)"
         case "tap", "press", "double":
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            // On the open Duo a point measured from the app lands on the cover screen, so the thing itself is tapped.
+            if duoOpen {
+                if verb == "press" { e.press(forDuration: num(s, "seconds", 1.2)) } else if verb == "double" { e.doubleTap() } else { e.tap() }
+                return "\(verb) \(what)"
+            }
             let f = e.frame, w = app.frame
             let p: XCUICoordinate
             let c = CGPoint(x: f.midX, y: f.midY)
@@ -124,9 +129,10 @@ final class DuetWalkTests: XCTestCase {
             return "dragged"
         case "dragel":  // takes hold of a thing on the page and moves it by a part of the screen
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
-            let f = e.frame, w = app.frame, c = CGPoint(x: f.midX, y: f.midY)
+            let f = e.frame, w = area, c = CGPoint(x: f.midX, y: f.midY)
             guard w.contains(c) else { return "OFF SCREEN \(what)" }
-            let p = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
+            let p = duoOpen ? e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                : app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
             p.press(forDuration: 0.15, thenDragTo: p.withOffset(CGVector(dx: num(s, "dx", 0) * w.width, dy: num(s, "dy", 0) * w.height)),
                     withVelocity: XCUIGestureVelocity(rawValue: 220), thenHoldForDuration: 0.3)
             return "moved \(what)"
@@ -141,7 +147,7 @@ final class DuetWalkTests: XCTestCase {
         case "until":   // small swipes until the thing is in sight
             for i in 0..<Int(num(s, "max", 25)) {
                 if let (e, what) = find(s, wait: 0.2) {
-                    let f = e.frame, w = app.frame
+                    let f = e.frame, w = area
                     if f.midY > w.minY + w.height * 0.12 && f.midY < w.minY + w.height * 0.86 && f.height > 0 { return "in sight after \(i) swipes: \(what)" }
                 }
                 let up = (s["dir"] as? String ?? "up") == "up"
@@ -214,19 +220,35 @@ final class DuetWalkTests: XCTestCase {
             let now = print8(img)
             if near(now, last) {
                 same += 1
-                if same >= 2 { return "end after \(n - 2) screens" }
+                if duoOpen && n <= 4 { anchor += 1; if n < 4 { same = 0 }; continue }   // nothing moved: hold the page by another thing
+                if same >= 2 { return "\(duoOpen ? "(held by way \(anchor)) " : "")end after \(n - 2) screens" }
                 continue
             }
             same = 0; last = now
             shot(name + String(format: "-%03d", n), img)
         }
-        return "stopped at \(most) screens, the end not reached"
+        return "\(duoOpen ? "(held by way \(anchor)) " : "")stopped at \(most) screens, the end not reached"
     }
 
-    private func at(_ x: Double, _ y: Double) -> XCUICoordinate { app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+    /// The part of the world the app fills. On the open Duo the app's own frame comes with its sides swapped.
+    private var area: CGRect {
+        let f = app.frame
+        guard duoOpen else { return f }
+        let turned = XCUIDevice.shared.orientation.isLandscape, long = max(f.width, f.height), short = min(f.width, f.height)
+        return CGRect(x: 0, y: 0, width: turned ? short : long, height: turned ? long : short)
+    }
+    private var anchor = 0
+    private func at(_ x: Double, _ y: Double) -> XCUICoordinate {
+        guard duoOpen else { return app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+        let ways: [XCUIElement] = [app.windows.firstMatch, app.webViews.firstMatch, app.scrollViews.firstMatch, app.buttons.firstMatch]
+        let there = ways.filter { $0.exists }
+        guard !there.isEmpty else { return app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+        let e = there[anchor % there.count], a = area, f = e.frame
+        return e.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: Double(a.width) * x - Double(f.minX), dy: Double(a.height) * y - Double(f.minY)))
+    }
 
     private func drag(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ seconds: Double, _ hold: Double) {
-        let f = app.frame
+        let f = area
         let dx: Double = (x2 - x1) * Double(f.width), dy: Double = (y2 - y1) * Double(f.height)
         let d: Double = (dx * dx + dy * dy).squareRoot()
         at(x1, y1).press(forDuration: 0.02, thenDragTo: at(x2, y2), withVelocity: XCUIGestureVelocity(rawValue: CGFloat(max(60, d / max(seconds, 0.05)))),
@@ -273,7 +295,7 @@ final class DuetWalkTests: XCTestCase {
         // Turned, the app's own picture comes out cut, so there the screen that is lit is taken whole.
         if ProcessInfo.processInfo.environment["DUET_KEY"] == "duo" {
             let turned = XCUIDevice.shared.orientation.isLandscape
-            if turned { return (duoOpen ? XCUIScreen.screens.last ?? .main : .main).screenshot().image }
+            if turned && !duoOpen { return XCUIScreen.main.screenshot().image }
             return app.windows.firstMatch.exists ? app.screenshot().image : XCUIScreen.main.screenshot().image
         }
         return XCUIScreen.main.screenshot().image
