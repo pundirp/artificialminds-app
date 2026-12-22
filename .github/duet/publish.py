@@ -77,6 +77,11 @@ def take(name, art):
                 os.makedirs(folder + "/close", exist_ok=True)
                 for tag, b in zip("ab", boxes):
                     scaled(im.crop(b)).save(f"{folder}/close/{parts[1][:-4]}-{tag}.jpg", quality=50, optimize=True)
+        elif n.endswith(".mp4") and re.fullmatch(r"(home|grid|viewer|still)-[a-z0-9-]+\.mp4", parts[1]):   # films of the tabs, never of About
+            open("film.mp4", "wb").write(z.read(n))
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "film.mp4", "-fps_mode", "passthrough", "-vf", "scale=600:-2", "-c:v", "libx264", "-crf", "20",
+                                "-preset", "medium", "-an", "-movflags", "+faststart", f"{folder}/{parts[1]}"], capture_output=True)
+            print("DUET film", name, n, "kept" if r.returncode == 0 else "could not be made smaller", flush=True)
     for key, files in rows.items():
         log = ""
         try: log = z.read(f"{key}/log.txt").decode()
