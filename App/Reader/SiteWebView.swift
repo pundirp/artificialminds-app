@@ -1014,6 +1014,25 @@ struct SiteWebView: UIViewRepresentable {
             #endif
         }
 
+        #if DEBUG
+        /// Asks the test's script every half second and traces each new answer; an empty answer means it is still at work.
+        private func measure(_ web: WKWebView, with probe: String, last: String = "") {
+            guard !gone else { return }
+            web.evaluateJavaScript(probe, in: nil, in: SiteWebView.world) { [weak self, weak web] result in
+                MainActor.assumeIsolated {
+                    guard let self, let web else { return }
+                    var answer = last
+                    switch result {
+                    case .success(let v): if let s = v as? String, !s.isEmpty { answer = s }
+                    case .failure(let e): answer = "{\"error\":\"\((e as NSError).code)\"}"
+                    }
+                    if answer != last { self.parent.model.trace("PROBE " + answer) }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.measure(web, with: probe, last: answer) }
+                }
+            }
+        }
+        #endif
+
         func send(_ message: [String: Any]) {
             var m = message
             m["v"] = 1
@@ -1346,6 +1365,8 @@ struct SiteWebView: UIViewRepresentable {
             }
             #if DEBUG
             if DrawDiag.on && parent.bridge { parent.model.trace("draw: at didFinish: " + DrawDiag.ui(webView)) }
+            // UI tests only: a test hands in a script that measures the page, and reads its answer in the trace.
+            if TestSwitch.uiTesting, let probe = ProcessInfo.processInfo.environment["AM_PROBE"] { measure(webView, with: probe) }
             #endif
             parent.onEvent(.loaded)
             // A page loaded while its view was barely visible can stay unpainted until it scrolls (testers A14, C-19:
