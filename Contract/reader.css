@@ -93,7 +93,7 @@ details.am-appendix > summary { max-width: 44rem; margin-inline: auto; padding-i
 /* SVG text and its boxes share viewBox coordinates. Cancel the root multiplier
    only for the drawing's type tokens. Captions and adjacent prose still grow.
    Existing fixed-pixel drawings keep their own sizes. */
-html svg[viewBox] {
+html svg {
   --t-fine: calc(.7rem / var(--am-factor, 1));
   --t-small: calc(.82rem / var(--am-factor, 1));
   --t-body: calc(1rem / var(--am-factor, 1));
@@ -107,3 +107,5 @@ html[data-am-large] :is(figure, figcaption, th, td) {
 html[data-am-large] figure :is(svg[viewBox], img, video, canvas) {
   max-inline-size: 100%;
 }
+
+html[data-am-large] .portraits .portrait figcaption { white-space: normal; }

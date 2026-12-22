@@ -395,6 +395,11 @@ struct SiteWebView: UIViewRepresentable {
       overflow-wrap: anywhere;
     }
     html[data-am-large] :is(.fieldrow, .choices, .foot:has(.skipall)) { flex-wrap: wrap; }
+    html[data-am-large] .grid:has(.choices) {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)) !important;
+    }
+    html[data-am-large] .face.front .choices { grid-column: 1 / -1; grid-row: 3; }
+    html[data-am-large] .choice { min-width: 0; white-space: normal; }
     html[data-am-large] #stage:has(#p-intro.on) { padding-block: 12px; }
     html[data-am-large] #p-intro .glyph { max-height: 48px; margin-block: 0 8px; }
     html[data-am-large] #p-intro h1 { margin-block: .35em; }
