@@ -3,3 +3,4 @@ se | iPhone SE (3rd generation) | SteadyPageTests
 max | iPhone 17 Pro Max | SteadyPageTests
 ipad | iPad Pro 13-inch (M5) | SteadyPageTests/testAJumpLandsAndStays SteadyPageTests/testAboutIsStillFromAColdStart JourneyTests/testContentsJumpFarDown
 se2 | iPhone SE (3rd generation) | JourneyTests/testReader JourneyTests/testFirstPaintTimes JourneyTests/testPlaceKeptAfterQuitInReader JourneyTests/testReaderSurvivesProcessKill JourneyTests/testContentsJumpFarDown JourneyTests/testLinksBetweenEssayAndExperiments ReaderFixTests ReaderFlowUITests/testF2TryAgainLoadsAndShows ReaderLayerStep4Tests ReaderLayerFixTests/testCopyLinkSaysSo ReaderLayerFixTests/testExperimentsHoldAtEverySize
+# Fresh numbers for each page.

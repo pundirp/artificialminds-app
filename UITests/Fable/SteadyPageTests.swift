@@ -26,16 +26,27 @@ final class SteadyPageTests: XCTestCase {
         app.launch()
     }
 
+    /// The last measurement read: a second page of the same launch has one of its own.
+    private var seen = ""
+    /// The newest lines of the open page's trace.
+    private func tail() -> String? {
+        let t = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-tail'")).firstMatch
+        return t.exists ? t.label : nil
+    }
+
     /// The numbers of the page now open, waited for.
     private func numbers(_ name: String) -> [String: Any]? {
-        let trace = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-tail' AND label CONTAINS 'STEADY {'")).firstMatch
-        guard trace.waitForExistence(timeout: 70),
-              let line = trace.label.components(separatedBy: "\n").last(where: { $0.contains("STEADY {") }),
+        let holds = NSPredicate { [self] _, _ in
+            tail()?.components(separatedBy: "\n").last { $0.contains("STEADY {") }.map { $0 != seen } ?? false
+        }
+        guard XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: holds, object: nil)], timeout: 70) == .completed, let label = tail(),
+              let line = label.components(separatedBy: "\n").last(where: { $0.contains("STEADY {") }),
               let at = line.range(of: "STEADY "),
               let r = (try? JSONSerialization.jsonObject(with: Data(line[at.upperBound...].utf8))) as? [String: Any] else {
             XCTFail("\(name): no measurement")
             return nil
         }
+        seen = line
         print("STEADY|\(name) window \(app.windows.firstMatch.frame.size) \(line[at.upperBound...])")
         return r
     }
@@ -46,8 +57,9 @@ final class SteadyPageTests: XCTestCase {
         return v.count > 1 ? (v[1] as? Double ?? .infinity) - low : 0
     }
 
-    private func isStill(_ name: String) {
+    private func isStill(_ name: String, after offset: Double = -1) {
         guard let r = numbers(name) else { return }
+        XCTAssertGreaterThan(((r["after"] as? [String: Any])?["offset"] as? [Any])?.first as? Double ?? -2, offset, "\(name): where it stands")
         XCTAssertGreaterThan(r["frames"] as? Int ?? 0, 120, "\(name): enough frames were read")
         for key in ["offset", "drawn", "webTop", "page.scrollY", "page.head", "page.text"] {
             guard let t = travel(r, key) else {
@@ -146,10 +158,7 @@ final class SteadyPageTests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         for _ in 0..<12 where !row.isHittable { app.swipeUp(velocity: .slow) }
         row.tap()
-        sleep(2)
-        guard let r = numbers("essay kept place") else { return }
-        XCTAssertGreaterThan(((r["after"] as? [String: Any])?["offset"] as? [Double] ?? []).first ?? 0, 100, "it came back to the place and held it")
-        isStill("essay kept place")
+        isStill("essay kept place", after: 100)
     }
 
     /// A jump from Contents lands drawn, and the page then stands still.
