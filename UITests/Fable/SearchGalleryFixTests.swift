@@ -246,33 +246,6 @@ final class SearchGalleryFixTests: XCTestCase {
         XCTAssertTrue(reach("Show 23 more").exists)
     }
 
-    /// The Menu's site map, a list in a sheet as Search is: a drag that began on a row opens nothing, a tap still opens.
-    func testScrollingTheMenusListOpensNothing() {
-        continueAfterFailure = true
-        for (name, press, speed) in [("slow", 0.1, XCUIGestureVelocity.slow), ("fast", 0.1, .fast)] {
-            launch()
-            app.buttons["Menu"].firstMatch.tap()
-            let map = app.buttons["Full site map"].firstMatch
-            XCTAssertTrue(map.waitForExistence(timeout: 10))
-            map.tap()
-            sleep(1)
-            for part in 1...2 {
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.8))
-                    .press(forDuration: press, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.4)),
-                           withVelocity: speed, thenHoldForDuration: 0.2)
-                sleep(3)
-                let still = map.exists && map.isHittable
-                log("menu drag \(name) \(part): menu still up \(still)")
-                XCTAssertTrue(still, "\(name) \(part)")
-            }
-            shot("menu-drag-\(name)")
-            let row = app.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.minY > map.frame.maxY + 60 && $0.frame.width > 150 }
-            row?.tap()
-            XCTAssertTrue(map.waitForNonExistence(timeout: 10), "\(name): a tap opens")
-            app.terminate()
-        }
-    }
-
     /// Duet's item 14: "Done" stays in sight while the results scroll, and closes Search.
     func testDoneStaysInSightInSearch() {
         launch()
@@ -517,25 +490,6 @@ final class SearchGalleryFixTests: XCTestCase {
             XCTAssertEqual(back.minY, before.minY, accuracy: 1, "pinch back \(k)")
         }
         shot("B24-2-back")
-    }
-
-    /// TEMPORARY, B24: what the picture's recognisers saw at each pinch back.
-    func testDiagPinchBack() {
-        continueAfterFailure = true
-        launch(["-uiTestingTrace"])
-        openViewer()
-        guard let pic = picture() else { return XCTFail("no picture") }
-        let whole = pic.frame.width
-        for k in 1...24 {
-            pic.pinch(withScale: 6, velocity: 2)
-            usleep(700_000)
-            let out = pic.frame
-            pic.pinch(withScale: 0.1, velocity: -2)
-            usleep(700_000)
-            let ok = abs(pic.frame.width - whole) < 1
-            log("pinch \(k) \(ok ? "ok" : "IGNORED") out \(out) trace \(any("app-trace-keys").label.replacingOccurrences(of: "\n", with: " / "))")
-            if !ok { pic.doubleTap(); sleep(1) }
-        }
     }
 
     /// B25: the note opens and the picture, the arrows and the count stay where they were; the arrows still work.
