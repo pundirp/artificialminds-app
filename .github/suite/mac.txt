@@ -1,2 +1,0 @@
-# Run 6 on main 1aece27: the merged tree. The new tests on both devices, the Release build, and what earlier runs left open.
-jobs: se:LogoHomeTests ipad:LogoHomeTests release se:ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered+SearchGalleryFixTests/testScrollingTheResultsOpensNothing+SteadyPageTests ipad:SearchGalleryFixTests/testScrollingTheResultsOpensNothing+SteadyPageTests
