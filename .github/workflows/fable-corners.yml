@@ -1,10 +1,13 @@
-# Corner tests of the whole app on an iPhone SE and an iPad (task corners-1222-f11). A branch check, not for main.
-# No secret. GitHub's own runners. Build steps as in ci.yml.
+# Corner tests of the whole app on an iPhone SE and an iPad (task corners-1222-f11), on the owner's Mac. A branch check,
+# not for main. Pattern of gate/dd24f65 (6362b7a) and duet/walk: a quiet fetch, every printed line through a filter,
+# everything inside the job's workspace, simulators named am-ci-<run id>-<job>-<device> and only those deleted. No
+# secret, no signing. Every test launches the app offline, so nothing asks the live site.
 name: fable-corners
 
 on:
   push:
     branches: [fable/corners-1222-f11]
+    paths: ['tools/fable-corners/run.txt']
   workflow_dispatch:
 
 permissions:
@@ -15,108 +18,156 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  bundle:
-    name: The bundle's links, files and numbers
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
     steps:
       - uses: actions/checkout@v7
       - run: python3 tools/fable-corners/check-bundle.py
+      - id: p
+        run: echo "jobs=$(grep '^jobs:' tools/fable-corners/run.txt | cut -d' ' -f2- | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
 
   corners:
-    name: Corners on ${{ matrix.device }}
-    runs-on: xcode-27
-    timeout-minutes: 240
+    name: Corners ${{ matrix.job }}
+    needs: plan
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 30
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
-        include:
-          - {device: iphone, family: iPhone, model: "iPhone SE (3rd generation)"}
-          - {device: ipad, family: iPad, model: "iPad Pro 13-inch (M5)"}
-    env:
-      DERIVED: ${{ github.workspace }}/DerivedData
-      RESULTS: ${{ github.workspace }}/artifacts
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v7
-
-      - name: The site and the test's outside hosts cannot be reached from this machine
+      - name: Get this commit (quiet)
+        timeout-minutes: 4
         run: |
-          for h in artificial-minds.org www.artificial-minds.org arxiv.org huggingface.co openai.com cdn.openai.com en.wikipedia.org; do
-            printf '0.0.0.0 %s\n' "$h" | sudo tee -a /etc/hosts >/dev/null
-          done
-          ! curl -sS -m 5 -o /dev/null https://artificial-minds.org/ 2>/dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2) ;; *) echo "CORNER STOP: another runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
+          git init -q . > /dev/null 2>&1
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null 2>&1 || { echo "CORNER fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null 2>&1
+          echo "CORNER checked out $(git rev-parse --short HEAD)"
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+          mkdir -p .corner corner-out
 
-      - name: Xcode and project
+      - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
+        timeout-minutes: 4
         run: |
-          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
           xcodebuild -version
-          BIN="$(sh tools/install-xcodegen.sh)"
-          "$BIN/xcodegen" generate --spec project.yml
+          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
+          rc=0
+          "$BIN/xcodegen" generate --spec project.yml > .corner/xcodegen.log 2>&1 || rc=$?
+          tail -2 .corner/xcodegen.log | python3 -I -u tools/fable-corners/scrub.py || true
+          exit "$rc"
 
-      - name: Create the named simulator if the image lacks it
+      - name: Create this job's two simulators
+        timeout-minutes: 5
         run: |
-          python3 - "${{ matrix.model }}" <<'PY'
+          for key in iphone ipad; do
+            read -r RT TYPE <<< "$(python3 -I - "$key" <<'PY'
           import json, re, subprocess, sys
-          name = sys.argv[1]
-          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
-          if any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable")):
-              print("present:", name); sys.exit(0)
-          tid = next((t["identifier"] for t in d["devicetypes"] if t["name"] == name), "")
-          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
-                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
-                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
-          if not tid or not rts: print("cannot create", name); sys.exit(0)
-          print(subprocess.check_output(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], text=True))
+          want = {"iphone": "iPhone SE (3rd generation)", "ipad": "iPad Pro 13-inch (M5)"}[sys.argv[1]]
+          get = lambda k: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", k]))[k]
+          types = [t for t in get("devicetypes") if t["name"].startswith(want)]
+          rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          for t in types:
+              for x in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
+                      print(x["identifier"], t["identifier"]); raise SystemExit
+          print("- -")
           PY
-
-      - name: Choose the simulator
-        id: sim
-        run: |
-          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} '${{ matrix.model }}')"
-          echo "id=$id" >> "$GITHUB_OUTPUT"
-          xcrun simctl list devices | grep "$id"
+          )"
+            [ "$TYPE" != "-" ] || { echo "CORNER no $key with a runtime"; exit 1; }
+            id="$(xcrun simctl create "am-ci-$GITHUB_RUN_ID-${{ matrix.job }}-$key" "$TYPE" "$RT" 2> /dev/null)"
+            echo "$key $id" >> .corner/sims.txt
+            echo "CORNER simulator $key: $TYPE on $RT"
+            xcrun simctl boot "$id" > /dev/null 2>&1 < /dev/null || true
+          done
+          while read -r key id; do
+            xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null || true
+            for dom in com.apple.Preferences com.apple.keyboard.preferences; do
+              xcrun simctl spawn "$id" defaults write "$dom" DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 < /dev/null || true
+            done
+          done < .corner/sims.txt
 
       - name: Build for testing
+        timeout-minutes: 10
         run: |
-          set -o pipefail
-          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
-          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
-          xcodebuild build-for-testing \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sim.outputs.id }}" \
-            -derivedDataPath "$DERIVED" \
-            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|BUILD" build.log | sort -u | head -40; exit 1; }
-          grep -E "BUILD" build.log | tail -1
+          read -r _ FIRST < .corner/sims.txt
+          T0=$(date +%s); rc=0
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
+            -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > .corner/build-raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .corner/build-raw.log || true; } | sort -u | head -40 | python3 -I -u tools/fable-corners/scrub.py || true
+          rm -f .corner/build-raw.log
+          echo "CORNER build rc=$rc, $(( $(date +%s) - T0 )) s"
+          exit "$rc"
 
-      - name: Test
-        timeout-minutes: 200
+      - name: Test on both
+        timeout-minutes: 27
         run: |
-          set -o pipefail
-          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
-          for d in com.apple.Preferences com.apple.keyboard.preferences; do
-            xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write "$d" DidShowContinuousPathIntroduction -bool true || true
+          set +e
+          SEL=""
+          for t in $(grep '^${{ matrix.job }}:' tools/fable-corners/run.txt | cut -d' ' -f2-); do SEL="$SEL -only-testing:ArtificialMindsUITests/$t"; done
+          LEFT=$(( JOB_T0 + 26 * 60 - $(date +%s) ))
+          while read -r key id; do
+            perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
+              -resultBundlePath "$PWD/.corner/$key.xcresult" $SEL > ".corner/$key-raw.log" 2>&1 < /dev/null &
+            echo $! >> .corner/pids
+          done < .corner/sims.txt
+          code=0
+          for p in $(cat .corner/pids); do wait "$p" || code=1; done
+          for key in iphone ipad; do
+            { grep -E "^CORNER|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE" ".corner/$key-raw.log" || true; } \
+              | cut -c1-1500 | python3 -I -u tools/fable-corners/scrub.py > "corner-out/$key.txt"
+            echo "=== $key"; cat "corner-out/$key.txt"
           done
-          only="$(grep -v '^#' tools/fable-corners/run.txt | sed 's/^/-only-testing:ArtificialMindsUITests\//' | tr '\n' ' ')"
-          xcodebuild test-without-building \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sim.outputs.id }}" \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 1500 -maximum-test-execution-time-allowance 1500 \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/corners.xcresult" $only > test.log 2>&1 || code=$?
-          grep -E "^CORNER|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE" test.log | cut -c1-1500
-          exit "${code:-0}"
+          rm -f .corner/*-raw.log
+          echo "CORNER tests $(( $(date +%s) - JOB_T0 )) s into the job"
+          exit "$code"
 
-      - name: Export screenshots
+      - name: Pictures
         if: always()
+        timeout-minutes: 2
         run: |
-          mkdir -p "$RESULTS/shots"
-          [ -d "$RESULTS/corners.xcresult" ] && xcrun xcresulttool export attachments --path "$RESULTS/corners.xcresult" --output-path "$RESULTS/shots" || true
-          cp test.log "$RESULTS/shots/" || true
-          ls "$RESULTS/shots" | wc -l
+          for key in iphone ipad; do
+            [ -d ".corner/$key.xcresult" ] || continue
+            xcrun xcresulttool export attachments --path ".corner/$key.xcresult" --output-path ".corner/shots-$key" > /dev/null 2>&1 || true
+            mkdir -p "corner-out/$key"
+            python3 -I - ".corner/shots-$key" "corner-out/$key" <<'PY' || echo "CORNER pictures failed"
+          import json, os, re, shutil, sys
+          src, dst = sys.argv[1:]
+          f = os.path.join(src, "manifest.json")
+          for t in json.load(open(f)) if os.path.exists(f) else []:
+              for i, a in enumerate(t.get("attachments", [])):
+                  n = a.get("suggestedHumanReadableName") or a["exportedFileName"]
+                  if n.startswith("corner-"): shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, re.sub(r"_\d+_[0-9A-F-]{36}", "", n)))
+          PY
+            ls "corner-out/$key" | wc -l
+          done
+
+      - name: Delete this job's simulators only
+        if: always()
+        timeout-minutes: 2
+        run: |
+          [ -f .corner/sims.txt ] || exit 0
+          for p in $(cat .corner/pids 2> /dev/null); do kill "$p" 2> /dev/null || true; done
+          while read -r key id; do
+            [ -n "$id" ] || continue
+            xcrun simctl shutdown "$id" > /dev/null 2>&1 < /dev/null || true
+            if xcrun simctl delete "$id" > /dev/null 2>&1 < /dev/null; then echo "CORNER deleted $key"; else echo "CORNER could not delete $key"; fi
+          done < .corner/sims.txt
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: corners-${{ matrix.device }}
-          path: artifacts/shots
+          name: corners-${{ matrix.job }}
+          path: corner-out
           if-no-files-found: warn
           retention-days: 7
