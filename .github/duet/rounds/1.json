@@ -2,6 +2,125 @@
 "all": [
 {
 "do": "net",
+"to": "slow",
+"name": "net-slow",
+"shot": false,
+"settle": 0
+},
+{
+"do": "film",
+"name": "grid-fling-slow",
+"shot": false,
+"settle": 0.4
+},
+{
+"do": "launch",
+"name": "launch",
+"settle": 5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f0",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f1",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f2",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f3",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f4",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 1.5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "down",
+"name": "u0",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "down",
+"name": "u1",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "down",
+"name": "u2",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 1.5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "net",
 "to": "phone",
 "name": "net-phone",
 "shot": false,
@@ -9,7 +128,7 @@
 },
 {
 "do": "film",
-"name": "home-first",
+"name": "grid-fling-phone",
 "shot": false,
 "settle": 0.4
 },
@@ -20,115 +139,98 @@
 "shot": false
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.9,
-"hold": 0,
-"settle": 1.5,
-"name": "a",
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.9,
-"hold": 0,
-"settle": 1.5,
-"name": "b",
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.9,
-"hold": 0,
-"settle": 1.5,
-"name": "c",
-"shot": false
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "film",
-"name": "home-again",
-"shot": false,
-"settle": 0.4
-},
-{
-"do": "launch",
-"name": "launch",
-"settle": 5,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.9,
-"hold": 0,
-"settle": 1.5,
-"name": "a",
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.9,
-"hold": 0,
-"settle": 1.5,
-"name": "b",
-"shot": false
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "home-top",
-"label": "Home",
+"name": "g",
+"label": "Gallery",
 "type": "button",
-"settle": 1.5
-},
-{
-"do": "film",
-"name": "home-cards",
-"shot": false,
-"settle": 0.4
-},
-{
-"do": "tap",
-"name": "card",
-"has": "A Likely Story",
-"type": "button",
-"wait": 2,
 "settle": 2,
 "shot": false
 },
 {
 "do": "tap",
-"name": "card-2",
-"has": "Folding a Protein",
+"name": "g",
+"label": "Gallery",
 "type": "button",
-"wait": 2,
-"settle": 2,
+"settle": 1.5,
 "shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f0",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f1",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f2",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f3",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "up",
+"name": "f4",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 1.5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "down",
+"name": "u0",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "down",
+"name": "u1",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "fling",
+"times": 1,
+"dir": "down",
+"name": "u2",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 1.5,
+"name": "w",
+"shot": false,
+"settle": 0
 },
 {
 "do": "cut",
