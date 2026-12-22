@@ -151,7 +151,7 @@ final class DuetWalkTests: XCTestCase {
                     if f.midY > w.minY + w.height * 0.12 && f.midY < w.minY + w.height * 0.86 && f.height > 0 { return "in sight after \(i) swipes: \(what)" }
                 }
                 let up = (s["dir"] as? String ?? "up") == "up"
-                drag(0.5, up ? 0.75 : 0.3, 0.5, up ? 0.35 : 0.7, 0.3, 0.1)
+                drag(0.5, num(s, "from", up ? 0.75 : 0.3), 0.5, num(s, "to", up ? 0.35 : 0.7), 0.3, 0.1)
             }
             return "NEVER IN SIGHT \(spec(s))"
         case "type":

@@ -1,4 +1,4 @@
-run 8: iPhone Duo unfolded, every tab and essay; iPad Pro 13-inch, the other essays, the owner findings, experiments, text sizes, dark, offline (steps corrected), clean pictures, on either runner of the same Mac
+run 9: iPhone Duo folded and unfolded at the largest and smallest text, dark, offline, turned, and the ends of long essays; iPad Pro 13-inch at the largest and smallest text, dark, offline
 devices: ipad duo
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
 wait: 30
