@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tag: se, runs: [self-hosted, pundir-mac], minutes: 18, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderColumnTests/testSwipeOnTheColumnScrolls -only-testing:ArtificialMindsUITests/ExperimentsReturnTests -only-testing:ArtificialMindsUITests/F18AddressTests -only-testing:ArtificialMindsUITests/JourneyTests/testReaderFailed -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentsHoldAtEverySize -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testEssaysHoldAtEverySize -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMoreEssaysHoldAtEverySize -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentMargins -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMirrorSearchByFinger" }
+          - { tag: se, runs: [xcode-27], minutes: 70, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderColumnTests/testSwipeOnTheColumnScrolls -only-testing:ArtificialMindsUITests/ExperimentsReturnTests -only-testing:ArtificialMindsUITests/F18AddressTests -only-testing:ArtificialMindsUITests/JourneyTests/testReaderFailed -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentsHoldAtEverySize -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testEssaysHoldAtEverySize -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMoreEssaysHoldAtEverySize -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentMargins -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMirrorSearchByFinger" }
     defaults:
       run:
         shell: bash
