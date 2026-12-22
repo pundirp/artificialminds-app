@@ -523,6 +523,19 @@ struct ZoomHost: UIViewRepresentable {
 
         func viewForZooming(in scrollView: UIScrollView) -> UIView? { host?.view }
 
+        /// A pinch owns the fingers from its start: the pages around the picture let go of them (see ZoomScrollView).
+        func scrollViewWillBeginZooming(_ sv: UIScrollView, with view: UIView?) {
+            guard let pinch = sv.pinchGestureRecognizer, [.began, .changed].contains(pinch.state), !TestSwitch.old("B24") else { return }
+            var up = sv.superview
+            while let v = up {
+                if let pages = v as? UIScrollView, pages.panGestureRecognizer.isEnabled {
+                    pages.panGestureRecognizer.isEnabled = false   // off and on again ends a drag under way
+                    pages.panGestureRecognizer.isEnabled = true
+                }
+                up = v.superview
+            }
+        }
+
         /// Back at the whole picture: exactly the box again.
         func scrollViewDidEndZooming(_ sv: UIScrollView, with view: UIView?, atScale scale: CGFloat) {
             // Pinched back almost to the whole picture: the rest of the way, so it is never left a little enlarged, where
@@ -581,7 +594,14 @@ struct ZoomHost: UIViewRepresentable {
 /// Keeps the picture's view the size of the box while it is not zoomed (the box changes with the window).
 /// Only when the box's size changes: a layout pass during the first frames of a zoom (zoom scale still about 1) used to
 /// put the picture back to its whole size and cancel the zoom a double tap had just started (R2-a-06).
-final class ZoomScrollView: UIScrollView {
+final class ZoomScrollView: UIScrollView, UIGestureRecognizerDelegate {
+    /// The pinch is recognised beside any drag. A pinch back was ignored whole once in ten on an iPad and left the
+    /// picture enlarged (blind list B24): the likely cause is the pages' own drag taking the fingers first.
+    /// UIScrollView is the delegate of its own recognisers and asks this method.
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+        g === pinchGestureRecognizer && !TestSwitch.old("B24")
+    }
+
     weak var content: UIView?
     var pulling = false
     private var laidOutFor: CGSize = .zero

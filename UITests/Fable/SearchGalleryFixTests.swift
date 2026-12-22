@@ -210,7 +210,7 @@ final class SearchGalleryFixTests: XCTestCase {
         if window.width > 600 {
             XCUIDevice.shared.orientation = .landscapeLeft
             sleep(3)
-            tab("Gallery").tap()
+            for _ in 0..<4 { app.swipeDown(velocity: .fast) }
             sleep(2)
             shot("B15-3-landscape")
             log("B15 landscape today \(today.frame) window \(window)")
@@ -290,6 +290,36 @@ final class SearchGalleryFixTests: XCTestCase {
             XCTAssertEqual(back.minY, before.minY, accuracy: 1, "pinch back \(k)")
         }
         shot("B24-2-back")
+    }
+
+    /// B24 again, forty times, first as the viewer was before the fix (counted, nothing asserted), then as it is.
+    func testPinchBackFortyTimesBeforeAndAfter() {
+        continueAfterFailure = true
+        for old in [true, false] {
+            launch(old ? ["-uiTestingOld", "B24"] : [])
+            openViewer()
+            guard let pic = picture() else { return XCTFail("no picture") }
+            let whole = pic.frame.width
+            var stuckOut = 0, stuckBack = 0
+            for _ in 1...40 {
+                pic.pinch(withScale: 6, velocity: 2)
+                usleep(700_000)
+                if pic.frame.width < whole * 1.3 { stuckOut += 1; continue }
+                pic.pinch(withScale: 0.1, velocity: -2)
+                usleep(700_000)
+                if abs(pic.frame.width - whole) > 1 {
+                    stuckBack += 1
+                    pic.doubleTap()
+                    sleep(1)
+                }
+            }
+            log("B24 forty, \(old ? "before the fix" : "with the fix"): pinch out ignored \(stuckOut), pinch back ignored \(stuckBack)")
+            if !old {
+                XCTAssertEqual(stuckOut, 0)
+                XCTAssertEqual(stuckBack, 0)
+            }
+            app.terminate()
+        }
     }
 
     /// B25: the note opens and the picture, the arrows and the count stay where they were; the arrows still work.
