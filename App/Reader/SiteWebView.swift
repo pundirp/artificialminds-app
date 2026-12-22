@@ -413,6 +413,8 @@ struct SiteWebView: UIViewRepresentable {
       min-height: 44px;
       box-shadow: 0 0 0 6px var(--paper, white);
     }
+    .field[data-am-short] { display: flex; flex-direction: column; }
+    .field[data-am-short] .fieldnote { order: 1; }
     /* The Mirror Search holds the second report and the text back for five seconds after the line is filed. The held
        text kept its room, so a swipe led to an empty screen (B3). It takes its room when it shows. */
     #after:has(> #body[style*="hidden"]) > :not(#reports), main:has(> #after > #body[style*="hidden"]) ~ .expwrap { display: none !important; }
@@ -506,19 +508,28 @@ struct SiteWebView: UIViewRepresentable {
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
-                // WebKit centres the input without accounting for its two actions. Once the keyboard
-                // settles, scroll just far enough to reveal them if the field can remain visible.
+                // WebKit centres the input without accounting for its two actions. Once the keyboard settles, scroll just
+                // far enough to reveal them. The keyboard can come later than a fixed wait (the folded Duo: "File it" was
+                // out of reach in two tries of four), so every change of the visible room asks again. Where the note
+                // between the field and its actions leaves no room for both, the actions go above the note.
                 let reveal = """
                 const field = document.getElementById('rep');
-                if (field) field.addEventListener('focus', function() {
-                    setTimeout(function() {
-                        const v = window.visualViewport, actions = field.parentElement.querySelector('.fieldrow');
-                        if (!v || !actions || document.activeElement !== field) return;
-                        const room = field.getBoundingClientRect().top - v.offsetTop - 12;
-                        const delta = actions.getBoundingClientRect().bottom - v.offsetTop - v.height + 16;
-                        if (delta > 0 && room > 0) window.scrollBy(0, Math.min(room, delta));
-                    }, 600);
-                });
+                if (field && window.visualViewport) {
+                    const v = window.visualViewport, box = field.closest('.field'), actions = field.parentElement.querySelector('.fieldrow');
+                    let timer = 0;
+                    const fit = function() {
+                        if (!actions || document.activeElement !== field) return;
+                        const need = function() { return actions.getBoundingClientRect().bottom - v.offsetTop - v.height + 16; };
+                        const room = function() { return field.getBoundingClientRect().top - v.offsetTop - 12; };
+                        if (need() > room() && box) box.setAttribute('data-am-short', '');
+                        const delta = need();
+                        if (delta > 0) window.scrollBy(0, Math.min(Math.max(room(), 0), delta));
+                    };
+                    const soon = function() { clearTimeout(timer); timer = setTimeout(fit, 120); };
+                    field.addEventListener('focus', function() { [600, 1200, 2000].forEach(function(ms) { setTimeout(fit, ms); }); });
+                    field.addEventListener('input', soon);
+                    v.addEventListener('resize', soon);
+                }
                 """
                 let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
@@ -970,6 +981,8 @@ struct SiteWebView: UIViewRepresentable {
             }
             var components = URLComponents(string: endpoint)
             components?.queryItems = [URLQueryItem(name: key, value: link)]
+            // An email carries the piece's title as its subject.
+            if choice == "Email" { components?.queryItems?.insert(URLQueryItem(name: "subject", value: page.title), at: 0) }
             if let url = components?.url, !TestSwitch.offline { UIApplication.shared.open(url) }
             #endif
         }
