@@ -21,7 +21,13 @@ struct HomeView: View {
                 switch Layout.home(width: Double(width)) {
                 case .bands: HomeBands(cards: cards, width: width)
                 case .split: HomeSplit(cards: cards, width: width)
-                case .columns: HomeColumns(cards: cards, width: width)
+                case .columns:
+                    let closedWidth = CGFloat(max(0, cards.count - 1)) * (CGFloat(Layout.narrowSliver) + 8)
+                    if width - 48 - closedWidth - 8 >= 420 {
+                        HomeColumns(cards: cards, width: width)
+                    } else {
+                        HomeSplit(cards: cards, width: width)
+                    }
                 }
             }
             .frame(width: g.size.width, height: g.size.height)
@@ -617,7 +623,7 @@ struct HomeColumns: View {
         // The heading column stays only while the open card keeps at least 420 points beside it (review S-12: the fixed
         // 1150 left the open card 231 points).
         let headingWidth = min(360, width * 0.26) + 24
-        let showHeading = width - 48 - 9 * (CGFloat(Layout.sliver) + 8) - 8 - headingWidth >= 420
+        let showHeading = width - 48 - CGFloat(max(0, cards.count - 1)) * (CGFloat(Layout.sliver) + 8) - 8 - headingWidth >= 420
         let sliver = CGFloat(showHeading ? Layout.sliver : Layout.narrowSliver)
         VStack(alignment: .leading, spacing: 0) {
             if !showHeading { ContinueStrip() }

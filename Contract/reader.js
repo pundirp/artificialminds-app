@@ -1070,8 +1070,7 @@
   /* ------------------------------------------------------------ the top of the page (sitting 8, the owner's words)
      No running head above the page: the site's home link and menu go (the app's bar does that), and a line that
      sits there to say what the page belongs to ("A reading list for the age of AI") moves
-     to after the date line, or, on a page with none, to the end of the title's block, in small capitals. Pages
-     with such a line today: 2a, 2b, 6a, 6b and 7. The website's page is not changed; only the reader's copy. */
+     to after the date line, or, on a page with none, to the end of the title's block, in small capitals. Obsolete project labels are dropped. The website's page is not changed; only the reader's copy. */
   /* am-top-begin */
   function tidyTop() {
     var rh = document.querySelector('.runhead'), lines = [];
@@ -1084,7 +1083,7 @@
         /* the same link since 11 December 2026: Astra's arrow image and no "←" in its text; known by where it goes */
         var href = c.getAttribute && c.getAttribute('href');
         if (href && /^(\.\.\/|\/)?(index\.html)?$/.test(href.split('#')[0])) return;
-        if (c.matches('.companion') || /^a companion to\b/i.test(t)) {
+        if (c.matches('.companion, .rh-comp') || /^(?:a )?companion to\b/i.test(t)) {
           c.classList.add('am-hide');
           return;
         }
