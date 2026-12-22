@@ -427,7 +427,8 @@ final class FingerTests: XCTestCase {
         for _ in 0..<4 where (button()?.frame.midY ?? 0) > window.midY { drag(-0.2) }
         guard let b = button() else { return XCTFail("\(title): the button went off the screen") }
         shot("18-\(tag)-closed")
-        let near = pageItems().filter { $0.type == .staticText && $0.frame.intersects(readable) }.map(\.label)
+        // Any type: the button's section names are not plain texts to the accessibility layer (run 50962575816).
+        let near = pageItems().filter { !$0.label.isEmpty && $0.frame.height < 200 && $0.frame.intersects(readable) }.map(\.label)
         say("18 \(title): the button '\(b.label)' at \(b.frame); on the screen: \(near.map { String($0.prefix(50)) })")
         XCTAssertTrue(near.contains { $0.localizedCaseInsensitiveContains("Appendix") }, "the word Appendix stands with the button")
         for n in names { XCTAssertTrue(near.contains { $0.contains(n) }, "the button names \(n)") }
@@ -453,7 +454,7 @@ final class FingerTests: XCTestCase {
     /// "B. Sources". The owner's words: "Keep the appendix collapsed".
     func test18AppendixOpensTheLaw() {
         appendix("Artificial Minds and the Law", last: "Conclusion", names: ["Key bills and laws", "Sources"],
-                 inside: ["Senate Bill 1159", "Laws, bills and official records"], tag: "law")
+                 inside: ["Became law in five states", "Laws, bills and official records"], tag: "law")
     }
 
     /// Measured, not judged, because the owner has not said what he wants here: an essay read to its end while an older
@@ -481,6 +482,7 @@ final class FingerTests: XCTestCase {
     func test19FurtherReadingAtTheEnd() {
         launch()
         openFromLatest("A Likely Story")
+        jump(to: "In summary")
         let end = app.webViews.staticTexts["Read next"].firstMatch
         toTheEnd(end)
         XCTAssertTrue(isOnScreen(end), "Read next at the end")
