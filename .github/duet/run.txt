@@ -1,4 +1,4 @@
-run 8: iPhone Duo unfolded, every tab and essay; iPad Pro 13-inch, the other essays, the owner findings, experiments, text sizes, dark, offline (steps corrected), clean pictures
+run 8: iPhone Duo unfolded, every tab and essay; iPad Pro 13-inch, the other essays, the owner findings, experiments, text sizes, dark, offline (steps corrected), clean pictures, on either runner of the same Mac
 devices: ipad duo
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
 wait: 30

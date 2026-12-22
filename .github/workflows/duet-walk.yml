@@ -3,7 +3,7 @@
 # signing, nothing uploaded to Apple. Pattern of gate/dd24f65 (6362b7a) and of Astra's walkthrough: a quiet fetch, every
 # printed line through a filter, everything inside the job's workspace, simulators named am-ci-duet-<key>-<run id>, only
 # those deleted. The app is main as it is: this branch adds only UITests/Duet and .github/duet. The app asks a copy of
-# the public site repository on 127.0.0.1:49173, never the live site.
+# the public site repository on 127.0.0.1:49273, never the live site.
 name: duet-walk
 
 on:
@@ -31,7 +31,7 @@ jobs:
       - name: The runner is am-mac
         timeout-minutes: 1
         run: |
-          if [ "$RUNNER_NAME" = "am-mac" ]; then echo "DUET runner am-mac"; else echo "DUET STOP: this runner is not am-mac"; exit 1; fi
+          if [ "$RUNNER_NAME" = "am-mac" ] || [ "$RUNNER_NAME" = "am-mac-2" ]; then echo "DUET runner $RUNNER_NAME"; else echo "DUET STOP: this runner is not am-mac or am-mac-2"; exit 1; fi
 
       - name: Get this commit and the site's public copy (quiet)
         timeout-minutes: 8
@@ -120,14 +120,14 @@ jobs:
       - name: Start the site copy and the walkers
         timeout-minutes: 5
         run: |
-          nohup python3 -I -m http.server 49173 --bind 127.0.0.1 --directory .duet/site > .duet/mirror.log 2>&1 < /dev/null &
+          nohup python3 -I -m http.server 49273 --bind 127.0.0.1 --directory .duet/site > .duet/mirror.log 2>&1 < /dev/null &
           echo $! > .duet/mirror.pid
           sleep 1; kill -0 "$(cat .duet/mirror.pid)" 2> /dev/null || { echo "DUET the site copy did not start"; exit 1; }
           MIN=$(( (JOB_T0 + 53 * 60 - $(date +%s)) / 60 ))
           while read -r key id; do
             W="$PWD/.duet/$key"
             nohup python3 -I .github/duet/hostd.py "$id" "$W" > /dev/null 2>&1 < /dev/null &
-            TEST_RUNNER_DUET_DIR="$W" TEST_RUNNER_DUET_KEY="$key" TEST_RUNNER_DUET_SITE_PORT=49173 TEST_RUNNER_DUET_MINUTES="$MIN" \
+            TEST_RUNNER_DUET_DIR="$W" TEST_RUNNER_DUET_KEY="$key" TEST_RUNNER_DUET_SITE_PORT=49273 TEST_RUNNER_DUET_MINUTES="$MIN" \
               nohup perl -e 'alarm shift; exec @ARGV' $(( MIN * 60 + 60 )) xcodebuild test-without-building \
               -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
               -resultBundlePath "$PWD/.duet/results/$key.xcresult" -only-testing:ArtificialMindsUITests/DuetWalkTests/testWalk \
