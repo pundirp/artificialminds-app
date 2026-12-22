@@ -1,4 +1,0 @@
-# Run 3: a kept place and a jump, then the rest of the reader tests.
-max | iPhone 17 Pro Max | SteadyPageTests
-ipad | iPad Pro 13-inch (M5) | SteadyPageTests
-se | iPhone SE (3rd generation) | SteadyPageTests ReaderColumnTests ReaderOutsideTests ReaderFlowUITests/testF2SlowPageShownWithNoTap ReaderFlowUITests/testF19EndLinks JourneyTests/testCanonCardKeepsBack JourneyTests/testLargerKeepsBars JourneyTests/testSearchLandsOnPrivacy JourneyTests/testReaderFailed
