@@ -1,2 +1,3 @@
-run 4
+run 5
 tests: ShellFixTests
+suite: OfflineNoticeTests OfflineSettingsTargetTests SettingsReturnTests NestedSettingsReturnTests HomeSplitPositionTests HomeSearchTests LatestReturnTests MenuSearchTests ReadingMenuNavigationTests Build9FixTests ShellTests ShellRetestTests JourneyTests

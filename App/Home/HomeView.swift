@@ -101,13 +101,16 @@ struct OpenCardPanel: View {
     @Environment(AppModel.self) private var model
     var card: HomeCard
     var titleSize: CGFloat = 26
+    /// The drawing's largest height, where the introduction stands over the card: Read then stays on the screen.
+    var drawingHeight: CGFloat = .infinity
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
         VStack(alignment: .leading, spacing: 0) {
             if let art, !art.pics.isEmpty {
                 ArtDrawing(card: art)
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                     .onTapGesture { open() }
                     .accessibilityHidden(true)
@@ -613,7 +616,7 @@ struct HomeSplit: View {
                             .accessibilityIdentifier("home-intro")
                     }
                     ContinueStrip()
-                    if let shown { OpenCardPanel(card: shown, titleSize: 30) }
+                    if let shown { OpenCardPanel(card: shown, titleSize: 30, drawingHeight: open == nil || bothFit ? 330 : .infinity) }
                 }
                 .frame(maxWidth: 640, alignment: .leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
