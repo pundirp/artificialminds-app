@@ -12,6 +12,8 @@ final class DragGuard {
 
     /// Runs a row's tap, unless the finger was scrolling the list.
     func tap(_ action: () -> Void) {
+        // `-uiTestingOld DRAG`: as before the guard, so one run compares the two (Debug builds only).
+        if TestSwitch.old("DRAG") { action(); return }
         // VoiceOver and Switch Control press a row with no finger on it, also just after they scrolled the list.
         if !UIAccessibility.isVoiceOverRunning && !UIAccessibility.isSwitchControlRunning {
             let now = CACurrentMediaTime()

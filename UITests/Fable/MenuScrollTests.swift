@@ -83,6 +83,66 @@ final class MenuScrollTests: XCTestCase {
         XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15), "a tap on a row opens")
     }
 
+    /// Settings is a list in a sheet too. Six drags that begin on a text size and six on the About row, first as
+    /// Settings was (`-uiTestingOld DRAG`, counted alone), then as it is. A tap still works.
+    func testScrollingSettingsSetsNothing() {
+        let plain = app.launchArguments
+        for old in [true, false] {
+            app.terminate()
+            app.launchArguments = plain + (old ? ["-uiTestingOld", "DRAG"] : [])
+            app.launch()
+            XCTAssertTrue(app.buttons["Menu"].firstMatch.waitForExistence(timeout: 40))
+            let title = app.descendants(matching: .any)["settings-title"].firstMatch
+            func openSettings() {
+                if title.exists { return }
+                app.buttons["Menu"].firstMatch.tap()
+                app.buttons["Settings"].firstMatch.tap()
+                XCTAssertTrue(title.waitForExistence(timeout: 10))
+                sleep(1)
+            }
+            func move(_ from: CGPoint, by dy: CGFloat, rest: TimeInterval) {
+                let zero = app.windows.firstMatch.coordinate(withNormalizedOffset: .zero)
+                zero.withOffset(CGVector(dx: from.x, dy: from.y))
+                    .press(forDuration: rest, thenDragTo: zero.withOffset(CGVector(dx: from.x, dy: from.y + dy)),
+                           withVelocity: .slow, thenHoldForDuration: 0.2)
+                sleep(1)
+            }
+            let standard = app.buttons["size-100"].firstMatch, large = app.buttons["size-135"].firstMatch
+            var set = 0, left = 0
+            openSettings()
+            if !standard.isSelected { standard.tap(); sleep(1) }
+            for k in 0..<6 {
+                move(CGPoint(x: large.frame.midX, y: large.frame.midY), by: -160, rest: [0.1, 0.4, 0.8][k % 3])
+                if large.isSelected { set += 1 }
+                // Back to the list's top, from its margin, where nothing can be pressed.
+                move(CGPoint(x: title.frame.midX, y: title.frame.maxY + 40), by: 200, rest: 0.05)
+                openSettings()
+                if !standard.isSelected { standard.tap(); sleep(1) }
+            }
+            for k in 0..<6 {
+                openSettings()
+                let about = app.buttons["About Artificial Minds"].firstMatch
+                for _ in 0..<6 where !(about.exists && about.isHittable && about.frame.midY < app.windows.firstMatch.frame.maxY - 60) {
+                    app.swipeUp(velocity: .slow)
+                }
+                let room = app.windows.firstMatch.frame.maxY - 30 - about.frame.midY
+                move(CGPoint(x: about.frame.minX + 60, y: about.frame.midY), by: min(200, room), rest: [0.1, 0.4, 0.8][k % 3])
+                if app.buttons["Back"].firstMatch.exists { left += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) }
+            }
+            log("settings \(old ? "before the guard" : "with the guard"): size set \(set) of 6, About opened \(left) of 6")
+            if !old {
+                XCTAssertEqual(set, 0)
+                XCTAssertEqual(left, 0)
+                openSettings()
+                for _ in 0..<4 where !large.isHittable { app.swipeDown(velocity: .slow); openSettings() }
+                large.tap(); sleep(1)
+                XCTAssertTrue(large.isSelected, "a tap sets the size")
+                standard.tap(); sleep(1)
+                XCTAssertTrue(standard.isSelected)
+            }
+        }
+    }
+
     func testATapOnATileOpens() {
         openMenu(siteMap: false)
         let tile = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' AND NOT (identifier == 'tile-1')")).firstMatch

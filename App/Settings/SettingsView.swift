@@ -19,6 +19,8 @@ struct SettingsView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    /// A finger that scrolls Settings sets nothing in it.
+    @State private var drag = DragGuard()
 
     var body: some View {
         @Bindable var model = model
@@ -56,8 +58,8 @@ struct SettingsView: View {
                     Text(Words.keepForOffline).font(Theme.sans(17)).padding(.top, 12)
                         .accessibilityIdentifier("settings-offline")
                         .id(Page.offline)
-                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, changed: refreshKept).settingsRow()
-                    KeepRow(set: .galleryPictures, title: Words.keepGallery, changed: refreshKept).settingsRow()
+                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, drag: drag, changed: refreshKept).settingsRow()
+                    KeepRow(set: .galleryPictures, title: Words.keepGallery, drag: drag, changed: refreshKept).settingsRow()
                     // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
                     // "Kept" only when it is done, so the rows and the line below agree (blind A20, C-15).
                     if model.storeFull {
@@ -81,7 +83,7 @@ struct SettingsView: View {
                     // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
 
                     SmallCapsLabel(text: Words.appName).padding(.top, 22)
-                    NavRow(title: "About Artificial Minds") {   // the mock's words
+                    NavRow(title: "About Artificial Minds", drag: drag) {   // the mock's words
                         if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.about) }
                         model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
@@ -94,12 +96,14 @@ struct SettingsView: View {
                         // openMessageForm: off in test builds, where Safari's visit to the live page would be counted
                         // (Pundir, 14 December 2026), so the row opens nothing and the address goes to the trace.
                         Button {
+                            drag.tap {
                             #if AM_ISOLATED_REGRESSION
                             model.trace("isolated regression: message handoff disabled")
                             #else
                             if AppBuildFlags.current.isOn(.openMessageForm) { openURL(Provisional.messageFormURL) }
                             else { model.trace("send a message: not opened, openMessageForm off: \(Provisional.messageFormURL.absoluteString)") }
                             #endif
+                            }
                         } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
                             .buttonStyle(.plain)
                             .accessibilityHint("Opens in Safari")
@@ -107,7 +111,7 @@ struct SettingsView: View {
                         NavigationLink { MessageView() } label: { NavRowLabel(title: Words.sendMessage) }
                             .buttonStyle(.plain)
                     }
-                    NavRow(title: Words.privacyPolicy) {
+                    NavRow(title: Words.privacyPolicy, drag: drag) {
                         if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.privacy) }
                         model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
                     }
@@ -122,6 +126,7 @@ struct SettingsView: View {
                 .padding(.horizontal, CGFloat(Layout.side))
                 .padding(.bottom, 32)
             }
+            .notesDrags(drag)
             .modifier(SettingsLinkReturn(target: returningTo))
             .clipped()
             }
@@ -137,7 +142,7 @@ struct SettingsView: View {
     private func sizeButton(_ step: Double, scale: Double, chosen: Bool) -> some View {
         let percent = Int((100 * step).rounded())
         let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
-        return Button { model.chooseSize(step, scale: scale) } label: {
+        return Button { drag.tap { model.chooseSize(step, scale: scale) } } label: {
             Text(name + " " + String(percent) + "%").underline(chosen)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(chosen ? Theme.tint : Color.clear, in: Capsule()).contentShape(Rectangle())
@@ -277,9 +282,10 @@ struct NavRowLabel: View {
 
 struct NavRow: View {
     var title: String
+    var drag: DragGuard
     var action: () -> Void
     var body: some View {
-        Button(action: action) { NavRowLabel(title: title) }.buttonStyle(.plain)
+        Button { drag.tap(action) } label: { NavRowLabel(title: title) }.buttonStyle(.plain)
     }
 }
 
@@ -287,6 +293,7 @@ struct KeepRow: View {
     @Environment(AppModel.self) private var model
     var set: KeepSet
     var title: String
+    var drag: DragGuard
     var changed: () -> Void = {}
     @State private var kept: Bool?
     @State private var galleryCount: (available: Int, total: Int)?
@@ -353,14 +360,14 @@ struct KeepRow: View {
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
                 actions {
                     if !kept || retry {
-                        Button { change(true) } label: { pill(Words.keep, retry: retry) }
+                        Button { drag.tap { change(true) } } label: { pill(Words.keep, retry: retry) }
                             .buttonStyle(.plain)
                             .foregroundStyle(Theme.ink)
                             .disabled(!canKeep)
                             .opacity(canKeep ? 1 : 0.4)
                     }
                     if kept {
-                        Button(role: .destructive) { change(false) } label: { pill(Words.remove) }
+                        Button(role: .destructive) { drag.tap { change(false) } } label: { pill(Words.remove) }
                             .buttonStyle(.plain)
                             .foregroundStyle(Theme.red)
                     }
