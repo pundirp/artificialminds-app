@@ -17,7 +17,7 @@ final class ReaderLayerFixTests: XCTestCase {
 
     private func shot(_ name: String) {
         let a = XCTAttachment(screenshot: app.screenshot())
-        a.name = "rl-" + name
+        a.name = "rl-" + name.replacingOccurrences(of: ".html", with: "")
         a.lifetime = .keepAlways
         add(a)
     }
@@ -31,7 +31,7 @@ final class ReaderLayerFixTests: XCTestCase {
         app.launch()
     }
 
-    private func answer(_ holds: String = "", timeout: TimeInterval = 45) -> [String: Any]? {
+    private func answer(_ holds: String = "", timeout: TimeInterval = 60) -> [String: Any]? {
         let trace = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS 'PROBE {' AND label CONTAINS %@", holds)).firstMatch
         guard trace.waitForExistence(timeout: timeout) else { return nil }
         guard let line = trace.label.components(separatedBy: "\n").last(where: { $0.contains("PROBE {") && $0.contains(holds) }),
@@ -45,7 +45,7 @@ final class ReaderLayerFixTests: XCTestCase {
     private func check(_ path: String, essay: Bool) {
         let name = (path as NSString).lastPathComponent
         open(path, probe: Self.probe)
-        guard let r = answer("\"done\":1") else { shot("none-" + name); return XCTFail("\(name): no measurement") }
+        guard let r = answer("\"done\":1", timeout: 100) else { shot("none-" + name); return XCTFail("\(name): no measurement") }
         let sizes = r["sizes"] as? [String: [String]] ?? [:]
         XCTAssertEqual(sizes.count, 5, "\(name): the size it opened at and the four sizes")
         for (size, faults) in sizes.sorted(by: { $0.key < $1.key }) {

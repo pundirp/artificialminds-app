@@ -405,7 +405,11 @@ struct SiteWebView: UIViewRepresentable {
     html[data-am-large] #p-intro h1 { margin-block: .35em; }
     html[data-am-large] #p-intro .lede { margin-bottom: .6em; }
     /* On the shortest screens it is below the edge at the site's own size too. */
-    #p-intro #begin { position: sticky; bottom: calc(12px + var(--am-bottom, 0px)); z-index: 1; }
+    /* While it is pinned, a band of the page's paper runs beside and under it, so no line of words shows in part. */
+    #p-intro #begin {
+      position: sticky; bottom: calc(12px + var(--am-bottom, 0px)); z-index: 1;
+      box-shadow: 0px 0px 0 6px var(--paper, white), 90px 0px 0 6px var(--paper, white), 180px 0px 0 6px var(--paper, white), 270px 0px 0 6px var(--paper, white), 360px 0px 0 6px var(--paper, white), 450px 0px 0 6px var(--paper, white), 540px 0px 0 6px var(--paper, white), 630px 0px 0 6px var(--paper, white), 0px 14px 0 6px var(--paper, white), 90px 14px 0 6px var(--paper, white), 180px 14px 0 6px var(--paper, white), 270px 14px 0 6px var(--paper, white), 360px 14px 0 6px var(--paper, white), 450px 14px 0 6px var(--paper, white), 540px 14px 0 6px var(--paper, white), 630px 14px 0 6px var(--paper, white);
+    }
     html[data-am-large] #p-intro #begin {
       position: sticky;
       bottom: calc(12px + var(--am-bottom, 0px));
@@ -413,7 +417,6 @@ struct SiteWebView: UIViewRepresentable {
       display: block;
       margin: 0;
       min-height: 44px;
-      box-shadow: 0 0 0 6px var(--paper, white);
     }
     body { padding-bottom: var(--am-bottom, 0px) !important; }
     .bar:has(#revealBtn) { padding-bottom: calc(.55rem + var(--am-bottom, 0px)) !important; }

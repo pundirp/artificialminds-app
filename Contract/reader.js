@@ -149,6 +149,24 @@
     }
     return false;
   }
+  /* A line of words in a drawing that runs past the drawing's edge is set smaller until it fits. A Likely Story's
+     "The upright line on each bar" was cut on every phone, at the site's own size too. */
+  function fitLabels() {
+    var fitted = document.querySelectorAll('text[data-am-fit]');
+    for (var i = 0; i < fitted.length; i++) { fitted[i].style.removeProperty('font-size'); fitted[i].removeAttribute('data-am-fit'); }
+    var small = [], list = document.querySelectorAll('figure svg text');
+    for (var j = 0; j < list.length; j++) {
+      var t = list[j], svg = t.ownerSVGElement, r = t.getBoundingClientRect();
+      if (!r.width || r.height > r.width || svg.closest('.am-wide, .scroller, .scroll')) continue;
+      while (svg.ownerSVGElement) svg = svg.ownerSVGElement;
+      var edge = svg.getBoundingClientRect(), room = edge.right - r.left;
+      if (r.right > edge.right + 3 && r.left > edge.left && room > r.width / 2) small.push([t, room / r.width]);
+    }
+    small.forEach(function (s) {
+      s[0].style.setProperty('font-size', parseFloat(getComputedStyle(s[0]).fontSize) * s[1] * 0.985 + 'px', 'important');
+      s[0].setAttribute('data-am-fit', '');
+    });
+  }
   function holdFigures() {
     held.forEach(function (h) {
       h[1].reverse().forEach(function (was) {
@@ -222,6 +240,7 @@
     /* Only for a text set larger than the page's own: at its own size the page's layout is the site's, and a picture
        that bleeds past its frame does so on purpose (sweep D2-05: 6a's manor was cut; D2-14, 5's torn edge). */
     holdFigures();
+    fitLabels();
     if (curFactor <= 1.001) return;
     var list = document.body.querySelectorAll('*');
     for (var j = 0; j < list.length; j++) {
