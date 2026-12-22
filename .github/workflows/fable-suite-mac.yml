@@ -1,4 +1,4 @@
-# The full UI test suite on the owner's Mac, in shards of at most 20 minutes, one job at a time. Temporary: runs on pushes
+# The full UI test suite on the owner's Mac, in shards of at most 20 minutes, two jobs at a time (the coordinator, 10:30 UTC). Temporary: runs on pushes
 # to fable/suite-1222-f6 that change .github/suite/mac.txt; never on pull_request; removed when the suite is done.
 # Built from the gate's pattern (gate-mac.yml, 6362b7a): quiet checkout, filtered output, no path or machine name, own
 # simulators am-ci-<tag>-<run id>, deleted at the end. No secret, nothing signed or uploaded.
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: fable-suite-mac
+  group: fable-suite-mac-two
   cancel-in-progress: false
 
 jobs:
@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 32
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     defaults:
       run:
@@ -172,6 +172,8 @@ jobs:
           xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           SEL="${{ matrix.sel }}"
+          # The step 7 proofs skip themselves unless they get an output folder (inside the workspace, never printed).
+          if [ "${{ matrix.diag }}" = yes ]; then mkdir -p .suite/s7; export TEST_RUNNER_S7_OUT="$PWD/.suite/s7"; echo "SUITE step 7 proofs switched on"; fi
           echo "SUITE selection: $SEL"
           DEADLINE=$(( $(date +%s) + 1320 )); T0=$(date +%s)
           # The simulator settles before the first test (run 51017699312: a busy Mac, and XCTest could not reach the
@@ -202,6 +204,7 @@ jobs:
           done
           { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:|Test session results|^[[:space:]]+[A-Za-z0-9_]+[.]test[A-Za-z0-9_]*[(][)]" .suite/test-raw.log || true; } \
             | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-test-lines.txt"
+          { grep -E "^S7[A-Z]*[|]" .suite/test-raw.log || true; } | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-proofs.txt"
           # The steps of each failing test, filtered, for the report.
           python3 -I .github/suite/failures.py .suite/test-raw.log | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-failures.txt"
           rm -f .suite/test-raw.log

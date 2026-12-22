@@ -13,13 +13,13 @@ for line in open(sys.argv[1]):
 inc = []
 for i, t in enumerate(tags):
     if t == "release":
-        inc.append({"tag": t, "kind": "release", "type": "", "amdevice": "", "sel": "", "mini": False}); continue
-    m = re.match(r"(se|ipad|duo)(?:-([a-k])|:(\S+))$", t)
+        inc.append({"tag": t, "kind": "release", "type": "", "amdevice": "", "sel": "", "mini": False, "diag": ""}); continue
+    m = re.match(r"(se|ipad|duo)(?:-([a-m])|:(\S+))$", t)
     dev, shard, names = m.groups()
-    items = names.split("+") if names else [c for c in cfg["shards"][shard] if c in found]
+    items = names.split("+") if names else [c for c in cfg["shards"][shard] if c.split("/")[0] in found]
     sel = ["-only-testing:ArtificialMindsUITests/" + x for x in items]
     if dev == "ipad": sel += ["-skip-testing:ArtificialMindsUITests/" + x for x in cfg["ipad_skip"]]
     typ, am = cfg["devices"][dev]
     inc.append({"tag": f"{dev}-{shard}" if shard else f"{dev}-r{i}", "kind": "ui", "type": typ, "amdevice": am,
-                "sel": " ".join(sel), "mini": dev == "ipad" and shard == "c"})
+                "sel": " ".join(sel), "mini": dev == "ipad" and shard == "c", "diag": "yes" if shard in ("l", "m") else ""})
 print("matrix=" + json.dumps({"include": inc}))

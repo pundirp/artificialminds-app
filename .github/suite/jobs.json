@@ -69,6 +69,19 @@
   ],
   "k": [
    "SearchGalleryFixTests"
+  ],
+  "l": [
+   "Step7eStartTests",
+   "Step7bCoverTests/testA1_ForcedNoPaintNoStart",
+   "Step7bCoverTests/testA3_ForcedNoLoad",
+   "Step7bCoverTests/testB1_SettingsSpinner"
+  ],
+  "m": [
+   "Step7ShellFixTests/test0_S703PrivacyAboutRepeated",
+   "Step7ShellFixTests/test1_S704PlaceOverQuits",
+   "Step7ShellFixTests/test3_S701SearchBack",
+   "Step7ShellFixTests/test5_S702Experiment",
+   "Step7ShellFixTests/test7_S706Settings"
   ]
  },
  "ipad_skip": [
