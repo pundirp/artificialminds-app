@@ -632,6 +632,8 @@ final class AppModel {
         #endif
         openPending()
         WidgetCenter.shared.reloadAllTimelines()
+        // Offline no keep pass runs at launch: what is kept is read here, so the offline line knows.
+        refreshKeptBytes()
     }
 
     // Search page IDs differ from piece IDs. Resolve addresses exactly as a tap would,

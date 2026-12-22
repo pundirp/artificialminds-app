@@ -337,7 +337,9 @@ struct PlacedPicture: View {
             }
             .offset(x: CGFloat(pl.x), y: CGFloat(pl.y))
             .frame(width: box.width, height: box.height, alignment: .topLeading)
-            .background(tint.opacity(0.25))
+            // A drawing narrower than its slice stands on paper: the tint showed as a grey bar at each side of its
+            // white sheet (the Law and Attention rows, as B18 in the Menu).
+            .background(pl.x > 0.5 || CGFloat(pl.x) + w < box.width - 0.5 ? Theme.paper : tint.opacity(0.25))
         } else {
             StoredImage(url: pic.url, tint: tint.opacity(0.25), alt: "")
                 .frame(width: box.width, height: box.height)

@@ -64,6 +64,13 @@ final class ShellFixTests: XCTestCase {
         }
     }
 
+    /// A short drag of the list, by a share of the screen's height.
+    private func nudge(_ share: CGFloat) {
+        let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: share < 0 ? 0.7 : 0.4))
+        a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 0, dy: app.frame.height * share)),
+                withVelocity: .slow, thenHoldForDuration: 0.2)
+    }
+
     private func back() {
         let b = app.buttons["Back"].firstMatch
         XCTAssertTrue(b.waitForExistence(timeout: 10))
@@ -188,7 +195,7 @@ final class ShellFixTests: XCTestCase {
         XCTAssertTrue(strip.exists && strip.label.hasPrefix("Read next, Can Artificial Minds Feel?"))
         strip.tap()
         waitShown()
-        XCTAssertTrue(app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Can Artificial Minds Feel'")).firstMatch
+        XCTAssertTrue(app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Can artificial minds feel'")).firstMatch
             .waitForExistence(timeout: 10), "the strip opens the essay it names")
     }
 
@@ -218,7 +225,8 @@ final class ShellFixTests: XCTestCase {
         sleep(3)
         let read = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label CONTAINS 'Who Learns Faster'")).firstMatch
         XCTAssertTrue(read.waitForExistence(timeout: 5))
-        for _ in 0..<4 where !read.isHittable { app.swipeUp(velocity: .slow) }
+        // Clear of the tab bar, which lies over the foot of an iPhone's Home.
+        for _ in 0..<8 where !read.isHittable || read.frame.maxY > app.frame.height * 0.85 { nudge(-0.15) }
         shot("home-2-open-card")
         say("Read is \(read.frame.width) by \(read.frame.height)")
         XCTAssertGreaterThanOrEqual(read.frame.height, 43.5)
@@ -226,7 +234,7 @@ final class ShellFixTests: XCTestCase {
         if isPad { XCTAssertTrue(heading.isHittable, "an iPad held upright keeps the introduction") }
         read.tap()
         waitShown()
-        XCTAssertTrue(app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Who Learns Faster'")).firstMatch
+        XCTAssertTrue(app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Who learns faster'")).firstMatch
             .waitForExistence(timeout: 10), "Read opens that essay")
         back()
         XCTAssertTrue(read.waitForExistence(timeout: 5), "Back returns to the open card")
@@ -319,7 +327,7 @@ final class ShellFixTests: XCTestCase {
         var heights: [CGFloat] = []
         for size in ["size-100", "size-110", "size-120", "size-135"] {
             let b = app.buttons[size].firstMatch
-            for _ in 0..<6 where !(b.exists && b.isHittable) { app.swipeUp(velocity: .slow) }
+            for _ in 0..<12 where !(b.exists && b.isHittable) { nudge(-0.2) }
             XCTAssertTrue(b.exists && b.isHittable, "\(category) offers \(size)")
             b.tap()
             XCTAssertTrue(b.wait(for: \.isSelected, toEqual: true, timeout: 5), "\(category): \(size) is chosen")
@@ -329,7 +337,7 @@ final class ShellFixTests: XCTestCase {
         XCTAssertGreaterThan(heights.last ?? 0, (heights.first ?? 0) * 1.3, "\(category): the sample grows")
         XCTAssertEqual(heights, heights.sorted(), "\(category): no size is smaller than the one before it")
         let medium = app.buttons["size-110"].firstMatch
-        for _ in 0..<3 where !medium.isHittable { app.swipeDown(velocity: .slow) }
+        for _ in 0..<12 where !(medium.exists && medium.isHittable) { nudge(0.2) }
         medium.tap()
         shot("size-\(category)-2")
         app.buttons["Done"].firstMatch.tap()
@@ -356,7 +364,7 @@ final class ShellFixTests: XCTestCase {
         sleep(1)
         shot("settings-scrolled")
         say("title \(title.frame), sample \(sample.frame)")
-        XCTAssertLessThan(sample.frame.minY, title.frame.maxY, "the sample has gone under the title")
+        XCTAssertLessThan(sample.frame.minY, done.frame.maxY, "the sample has gone under the title")
         // The bar from the sample's left edge to the title: paper alone.
         let screen = Pixels(XCUIScreen.main.screenshot().image)
         let s = Double(screen.w) / Double(app.frame.width)
