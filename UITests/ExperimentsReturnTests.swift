@@ -40,6 +40,11 @@ final class ExperimentsReturnTests: XCTestCase {
         if viaEssay {
             let label = NSPredicate(format: "label CONTAINS[c] %@", "Can artificial minds feel?")
             let essay = app.webViews.links.matching(label).firstMatch
+            // A phone on its side at the largest text shows the title alone: the link stands below the screen's edge, so
+            // it is scrolled to, as a reader does.
+            XCTAssertTrue(essay.waitForExistence(timeout: 12))
+            for _ in 0..<6 where !essay.isHittable { app.webViews.firstMatch.swipeUp(velocity: .slow) }
+            print("RL|essay link \(essay.frame) window \(app.frame)")
             XCTAssertTrue(essay.wait(for: \.isHittable, toEqual: true, timeout: 12))
             essay.tap()
             let back = app.buttons["Back"].firstMatch

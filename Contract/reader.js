@@ -162,6 +162,28 @@
       var edge = svg.getBoundingClientRect(), room = edge.right - r.left;
       if (r.right > edge.right + 3 && r.left > edge.left && room > r.width / 2) small.push([t, room / r.width]);
     }
+    /* Figure 7 of the Attention essay: the lines in the dashed "KV cache" box ran over its edge and its arrow. The lines
+       of one box keep one size. */
+    var boxes = [];
+    document.querySelectorAll('.fig.f6 svg').forEach(function (svg) {
+      if (!svg.getClientRects().length) return;
+      var rects = Array.prototype.map.call(svg.querySelectorAll('rect'), function (e) { return e.getBoundingClientRect(); });
+      svg.querySelectorAll('text').forEach(function (t) {
+        var r = t.getBoundingClientRect(), mid = r.top + r.height / 2, best = null;
+        rects.forEach(function (b) {
+          if (b.left <= r.left + 1 && b.right > r.left + 4 && b.top <= mid && b.bottom >= mid &&
+              (!best || b.width * b.height < best.width * best.height)) best = b;
+        });
+        if (!best) return;
+        var group = boxes.find(function (g) { return g.box === best; });
+        if (!group) boxes.push(group = { box: best, fit: 1, lines: [] });
+        group.lines.push(t);
+        if (r.right > best.right - 2) group.fit = Math.min(group.fit, (best.right - 6 - r.left) / r.width);
+      });
+    });
+    boxes.forEach(function (g) {
+      if (g.fit < 1 && g.fit > 0.6) g.lines.forEach(function (t) { small.push([t, g.fit]); });
+    });
     small.forEach(function (s) {
       s[0].style.setProperty('font-size', parseFloat(getComputedStyle(s[0]).fontSize) * s[1] * 0.985 + 'px', 'important');
       s[0].setAttribute('data-am-fit', '');
