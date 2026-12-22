@@ -1,0 +1,17 @@
+000 root [root] 1739 ms: at the tabs after 1 taps
+000 root [root] 114 ms: at the tabs after 0 taps
+000 tap [menu] 1621 ms: tap 'Menu' id= [392,64 44x44]
+000 drag [menu-lower] 1026 ms: dragged
+001 tap [attention-135-open] 1807 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [226,325 198x223]
+072 walk [attention-135] 168374 ms: stopped at 70 screens, the end not reached
+072 root [root] 3181 ms: at the tabs after 1 taps
+072 tap [menu] 1957 ms: tap 'Menu' id= [392,64 44x44]
+073 tap [law-end-open] 1869 ms: tap '3, Artificial Minds and the Law' id=tile-2b [16,365 198x199]
+074 fling [law-end] 36574 ms: flung 42
+101 walk [law-end-up] 81585 ms: stopped at 26 screens, the end not reached
+101 root [root] 2771 ms: at the tabs after 1 taps
+101 tap [menu] 1603 ms: tap 'Menu' id= [392,64 44x44]
+101 drag [menu-lower] 1015 ms: dragged
+102 tap [canon-end-open] 1733 ms: tap '9, The AI-Future Canon' id=tile-7 [16,564 198x177]
+103 fling [canon-end] 19523 ms: flung 42
+126 walk [canon-end-up] 43622 ms: stopped at 22 screens, the end not reached

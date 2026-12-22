@@ -1,0 +1,11 @@
+000 root [root] 3038 ms: at the tabs after 1 taps
+000 root [root] 113 ms: at the tabs after 0 taps
+000 tap [menu] 1599 ms: tap 'Menu' id= [354,64 44x44]
+001 tap [likely-135-open] 1748 ms: tap '5, A Likely Story' id=tile-4 [16,600 179x200]
+077 walk [likely-135] 206716 ms: stopped at 75 screens, the end not reached
+077 root [root] 2377 ms: at the tabs after 1 taps
+077 tap [menu] 1587 ms: tap 'Menu' id= [354,64 44x44]
+077 drag [menu-lower] 1016 ms: dragged
+078 tap [truck-end-open] 1737 ms: tap '10, Your Order Is on the Truck' id=tile-8 [207,645 179x177]
+079 fling [truck-end] 37198 ms: flung 42
+125 walk [truck-end-up] 153112 ms: stopped at 45 screens, the end not reached

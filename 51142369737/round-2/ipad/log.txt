@@ -1,0 +1,10 @@
+000 root [root] 3086 ms: at the tabs after 1 taps
+000 root [root] 122 ms: at the tabs after 0 taps
+000 tap [menu] 1680 ms: tap 'Menu' id= [984,98 44x44]
+001 tap [toddler-135-open] 1811 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [242,685 174x200]
+042 walk [toddler-135] 111772 ms: stopped at 40 screens, the end not reached
+042 root [root] 2373 ms: at the tabs after 1 taps
+042 tap [menu] 1633 ms: tap 'Menu' id= [984,98 44x44]
+042 drag [menu-lower] 1056 ms: dragged
+043 tap [finch-135-open] 1800 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [242,493 174x223]
+070 walk [finch-135] 65906 ms: end after 26 screens
