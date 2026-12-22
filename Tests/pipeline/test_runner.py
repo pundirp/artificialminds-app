@@ -170,7 +170,7 @@ class Runner(unittest.TestCase):
     def test_fewer_unit_tests_than_expected(self):
         status, out = self.unit(expect_tests=4)
         self.assertEqual(status, 1)
-        self.assertIn("3 unit tests ran, the register expects 4", out)
+        self.assertIn("3 unit tests ran, skips counted, and the register expects 4", out)
 
     def test_more_unit_tests_than_expected_is_a_note(self):
         status, out = self.unit(expect_tests=2)

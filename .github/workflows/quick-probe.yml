@@ -1,0 +1,14 @@
+name: Quick probe
+on:
+  push:
+    branches: ['fable/testing-quick']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift --version
+      - run: python3 tools/test.py quick --kind unit

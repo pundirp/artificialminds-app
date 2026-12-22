@@ -196,7 +196,7 @@ def judge_unit(row, root, text, r):
                   "skipped": {n: reasons.get(n, "no reason given") for n in sorted(skipped)},
                   "slowest": [[n, seconds[n]] for n in sorted(seconds, key=seconds.get, reverse=True)[:10]]}
     if len(result) < expect:
-        r["why"].append(f"{len(result)} unit tests ran, the register expects {expect}")
+        r["why"].append(f"{len(result)} unit tests ran, skips counted, and the register expects {expect}")
     elif len(result) > expect:
         r.setdefault("notes", []).append(f"{len(result)} unit tests ran and the register expects {expect}: raise "
                                          f"expect_tests of {row['id']} to {len(result)}")
@@ -261,7 +261,7 @@ def as_text(s, markdown=False):
         lines += [f"0 rows: the register holds nothing for {title} yet.", ""]
     for r in s["results"]:
         t = r.get("tests")
-        extra = f", {t['reported']} tests" if t else ""
+        extra = f", {t['passed']} tests passed, {t['failed']} failed, {len(t['skipped'])} skipped" if t else ""
         lines.append(f"{item}{b(r['status'])}  {r['id']}: {r['name']} ({seconds_words(r['seconds'])}{extra})")
         for w in r["why"] + r.get("notes", []):
             lines.append(f"{'  - ' if markdown else '      '}{w}")

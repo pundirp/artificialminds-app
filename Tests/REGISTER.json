@@ -36,7 +36,9 @@
    "cwd": "AMCore",
    "limit_seconds": 360,
    "expect_tests": 518,
-   "allowed_skips": {},
+   "allowed_skips": {
+    "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone"
+   },
    "not_on_linux": {
     "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch": "it opens a picture with ImageIO, which Apple's systems alone have",
     "ImageResponseTests/testTruncatedJPEGAndLegacyThumbnailApprovals": "it opens a picture with ImageIO, which Apple's systems alone have"

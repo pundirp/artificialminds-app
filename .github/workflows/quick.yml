@@ -53,6 +53,9 @@ jobs:
       - name: Start the clock
         run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
+      - name: Test the runner itself, without the runner
+        # A runner that forgets a failure would forget this one too, so its own tests also run on their own.
+        run: python3 -m unittest discover -s Tests/pipeline
       - name: Run the checks
         run: python3 tools/test.py quick --kind check
       - uses: actions/upload-artifact@v7
