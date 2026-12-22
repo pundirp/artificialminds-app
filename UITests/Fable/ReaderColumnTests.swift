@@ -62,12 +62,12 @@ final class ReaderColumnTests: XCTestCase {
         }
         shot("column-swiped")
         // The marker, held and carried up.
-        let ask = words("Where do artificial minds go?")
+        let ask = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH 'Marker for artificial minds'")).firstMatch
         for _ in 0..<8 where !(ask.exists && ask.frame.maxY < window.height * 0.85) { finger(from: CGPoint(x: 8, y: window.height * 0.8), by: -120) }
         let held = ask.exists ? ask.frame : .zero
         print("RL|marker \(held)")
         XCTAssertGreaterThan(held.height, 4)
-        finger(from: CGPoint(x: held.midX, y: held.midY), by: -200, hold: 0.2)
+        finger(from: CGPoint(x: held.maxX - 40, y: held.midY), by: -200, hold: 0.2)
         shot("column-marker")
         XCTAssertFalse(noMarker.exists, "the marker carried up is placed")
         XCTAssertTrue(noLine.exists, "and the line is not")
