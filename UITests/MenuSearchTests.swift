@@ -23,9 +23,15 @@ final class MenuSearchTests: XCTestCase {
     }
 
     private func results(_ app: XCUIApplication, _ phrase: String, count: Int) {
-        let field = app.textFields["search-field"].firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 10))
-        XCTAssertEqual(field.value as? String, phrase)
+        // The menu's search can stand over an earlier Search sheet, whose field is still in the tree: the one a finger
+        // reaches is the one that counts.
+        XCTAssertTrue(app.textFields["search-field"].firstMatch.waitForExistence(timeout: 10))
+        var field: XCUIElement?
+        for _ in 0..<20 where field == nil {
+            field = app.textFields.matching(identifier: "search-field").allElementsBoundByIndex.last { $0.isHittable }
+            if field == nil { usleep(500_000) }
+        }
+        XCTAssertEqual(field?.value as? String, phrase)
         let label = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "\(count) results")).firstMatch
         XCTAssertTrue(label.waitForExistence(timeout: 10))
         let image = XCTAttachment(screenshot: app.screenshot())

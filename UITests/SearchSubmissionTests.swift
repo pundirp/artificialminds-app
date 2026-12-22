@@ -74,9 +74,11 @@ final class SearchSubmissionTests: XCTestCase {
         field.typeText("folding\n")
         func findMore(_ title: String) -> XCUIElement {
             let button = app.buttons[title].firstMatch
-            for _ in 0..<4 {
-                if button.waitForExistence(timeout: 1), button.isHittable { break }
-                app.swipeUp()
+            // Short slow drags: on a small phone a full swipe carried the button past the screen.
+            for _ in 0..<20 where !(button.exists && button.isHittable) {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)),
+                           withVelocity: .slow, thenHoldForDuration: 0.2)
             }
             return button
         }
