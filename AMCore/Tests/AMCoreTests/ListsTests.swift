@@ -4,11 +4,9 @@ import XCTest
 final class ListsTests: XCTestCase {
     func testHomeCards() {
         let cards = HomeList.cards(Fixture.index)
-        XCTAssertEqual(cards.map(\.number), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"])
+        XCTAssertEqual(cards.map(\.number), (1...12).map { String($0) })
+        XCTAssertEqual(cards.map(\.id), ["1","2a","2b","3","4","5","6a","6b","7","8","9","10"])
         XCTAssertTrue(cards[0].opensGallery)
-        XCTAssertEqual(cards[1].also.map(\.id), ["2b"])
-        XCTAssertEqual(cards[5].also.map(\.id), ["6b"])
-        XCTAssertTrue(cards[2].also.isEmpty)
     }
 
     func testLatest() {

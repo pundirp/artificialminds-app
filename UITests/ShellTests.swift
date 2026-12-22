@@ -75,7 +75,7 @@ final class ShellTests: XCTestCase {
             band(2); sleep(2)
             app.swipeUp(velocity: .slow)
             sleep(1)
-            band(3)
+            band(4)
             usleep(300_000); shot("A01-01-tap")
             sleep(1); shot("A01-02-one-second")
             sleep(1); shot("A01-03-two-seconds")
@@ -84,7 +84,7 @@ final class ShellTests: XCTestCase {
             ).firstMatch
             XCTAssertTrue(open3.waitForExistence(timeout: 2), "card 3's open title is drawn")
             XCTAssertTrue(any("band-2").exists, "card 2 is closed again")
-            XCTAssertFalse(any("band-3").exists, "band 3 is open, not closed")
+            XCTAssertFalse(any("band-4").exists, "band 4 is open, not closed")
         } else {
             // The list beside the open card, or the columns (iPad): one card after another.
             button(containing: "Can Artificial Minds Feel").tap(); sleep(1)
@@ -132,7 +132,7 @@ final class ShellTests: XCTestCase {
         if isPad && list.exists { list.swipeUp(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
         sleep(1)
         shot("A04-1-before")
-        let topBefore = (1...10).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
+        let topBefore = (1...12).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
         note("A04-top-before", "\(String(describing: topBefore))")
         print("A04 window \(app.windows.firstMatch.frame) top band before the turn: \(String(describing: topBefore))")
         XCUIDevice.shared.orientation = .landscapeLeft
@@ -141,7 +141,7 @@ final class ShellTests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         sleep(3)
         shot("A04-3-after")
-        let topAfter = (1...10).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
+        let topAfter = (1...12).first { any("band-\($0)").exists && any("band-\($0)").isHittable }
         note("A04-top-after", "\(String(describing: topAfter))")
         // On a phone the open card is drawn in place of its band, so band 5 may not be there to ask.
         let fiveOpen = any("band-5").exists && any("band-5").isSelected

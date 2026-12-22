@@ -75,13 +75,13 @@ final class JourneyTests: XCTestCase {
             for i in 1...6 { shot(String(format: "13-opening-%02d", i)); usleep(120_000) }
             sleep(2)
             shot("01-home-open")
-            // "Companion article" (once "Also in this project"), the website's short card (sitting 13), further down the open card.
+            // The next article now has its own Home card.
             app.swipeUp(velocity: .slow)
             sleep(2)
-            shot("01-home-open-also")
+            shot("01-home-next")
             app.swipeDown(velocity: .slow)
             sleep(1)
-            // Card 4's hand and card 6's lamp move while their card is open.
+            // Card 5's hand and card 7's lamp move while their card is open.
             let manor = button(containing: "Who Killed Aldous Finch")
             if manor.waitForExistence(timeout: 3) {
                 manor.tap()
@@ -292,7 +292,7 @@ final class JourneyTests: XCTestCase {
         shot("11-upright-reader-scrolled")
     }
 
-    /// The top of the page as the owner asked (sitting 8): no line, no space, the companion line after the date.
+    /// The top of the page as the owner asked (sitting 8): no line, no space, no companion label.
     /// The law essay is in testReader; here an essay whose line sits under its byline, and an experiment.
     func testTopOfPages() {
         launch()

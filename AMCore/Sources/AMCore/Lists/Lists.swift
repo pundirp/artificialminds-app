@@ -1,11 +1,9 @@
 import Foundation
 
-/// Home's cards in the website's order: one per project, numbered as the website numbers them,
-/// with the project's second piece as "Companion article" (Words.alsoInProject).
+/// Home follows article order. A saved selection always uses the piece ID.
 public struct HomeCard: Sendable, Equatable, Identifiable {
     public var piece: Piece
     public var number: String
-    public var also: [Piece]
     public var id: String { piece.id }
     /// Card 1 opens the gallery tab; every other card opens the reader.
     public var opensGallery: Bool { piece.kind == .gallery }
@@ -18,15 +16,9 @@ public enum HomeList {
         let shown = index.pieces.filter { $0.status.isShown }
         var cards: [HomeCard] = []
         for p in shown where p.kind != .experiment {
-            // A part of a project or of a piece is not a card of its own (PartOf: both meanings of partOf).
-            switch PartOf.resolve(p, in: index) {
-            case .project, .piece: continue
-            case .unknown, .none: break
-            }
-            let also = shown.filter { q in
-                q.id != p.id && q.kind != .experiment && q.project != nil && q.project == p.project
-            }
-            cards.append(HomeCard(piece: p, number: p.project ?? String(cards.count + 1), also: also))
+            // Legacy indexes grouped articles by project. Only actual child pieces stay nested.
+            if case .piece? = PartOf.resolve(p, in: index) { continue }
+            cards.append(HomeCard(piece: p, number: String(cards.count + 1)))
         }
         return cards
     }

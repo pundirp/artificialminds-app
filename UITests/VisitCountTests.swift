@@ -210,17 +210,17 @@ final class VisitCountTests: XCTestCase {
         XCTAssertFalse(h.contains("count.js served: 0 "), "count.js came from the app's copy: \(h)")
         XCTAssertTrue(h.contains("mode: dryRun"), h)
 
-        // 2. A link in the essay to another essay: the companion line at the top. The next reader is pushed.
-        let (companion, lawPage) = link("A companion to")
+        // 2. A link in the essay to another essay: Read next at the end. The next reader is pushed.
+        let (recommendation, lawPage) = link("Can Artificial Minds Feel")
         var pushed = false
-        if scrollIntoView(companion, in: lawPage) {
-            companion.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        if scrollIntoView(recommendation, in: lawPage) {
+            recommendation.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             c = waitForCounts(2)
             sleep(4)
             c = counts()
             pushed = c.count >= 2
         }
-        say("after the companion link: \(c)")
+        say("after the recommendation link: \(c)")
         XCTAssertEqual(c.count, 2, "one count for the essay the link opened: \(c)")
         if c.count >= 2 { XCTAssertEqual(path(c[1]), feel, c[1]); checkSource(c[1]) }
 

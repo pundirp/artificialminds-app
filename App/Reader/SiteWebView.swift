@@ -588,8 +588,7 @@ struct SiteWebView: UIViewRepresentable {
 
     /// The website's own top bar and menu, hidden from the app side: the selectors the site uses today (its
     /// `.runhead` home link, the site menu and its dots, the menu's fallback link) and the `data-site-chrome` mark the
-    /// website will add (w6 contract), so it keeps working when that is live. The companion line stays: it is a link
-    /// to another piece, not chrome.
+    /// website will add (w6 contract), so it keeps working when that is live. reader.js filters obsolete project labels.
     static let chromeCSS = """
     #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide, #share-panel, .sp-end { display: none !important; }
     section.write, #write-h, form#msg, #e-form, #done { display: none !important; }
@@ -883,10 +882,11 @@ struct SiteWebView: UIViewRepresentable {
         #endif
 
         private func installEnding() {
-            guard let page = parent.piece, page.kind == .essay, let index = parent.model.index else { return }
+            guard let page = parent.piece, (page.kind == .essay || page.kind == .gallery), let index = parent.model.index else { return }
             // The recommendations use addresses as keys so a renumbering cannot point to a different essay.
             let essays = index.pieces.filter { $0.kind == .essay && $0.status.isShown }
             let pairs: [String: [String]] = [
+                "/stillpoint/stillpoint.html": ["/lora-fine-tuning/same-camera-new-lens.html", "/can-artificial-minds-feel/can-artificial-minds-feel.html"],
                 "/can-artificial-minds-feel/can-artificial-minds-feel.html": ["/artificial-minds-and-the-law/artificial-minds-and-the-law.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"],
                 "/artificial-minds-and-the-law/artificial-minds-and-the-law.html": ["/can-artificial-minds-feel/can-artificial-minds-feel.html", "/did-ai-write-this/a-likely-story.html"],
                 "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html": ["/artificial-mind-of-your-own/a-talking-machine-of-your-own.html", "/A-Salon-of-Witnesses/who-killed-aldous-finch.html"],
@@ -912,7 +912,7 @@ struct SiteWebView: UIViewRepresentable {
             #if AM_ISOLATED_REGRESSION
             return
             #else
-            guard let page = parent.piece, page.kind == .essay else { return }
+            guard let page = parent.piece, page.kind == .essay || page.kind == .gallery else { return }
             let link = page.url.absoluteString
             let endpoint: String
             let key: String

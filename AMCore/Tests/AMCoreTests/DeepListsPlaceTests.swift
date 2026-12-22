@@ -25,7 +25,7 @@ final class DeepListsTests: XCTestCase {
     }
 
     /// Home's cards over generated indexes: one card for every shown piece that is not an experiment and not a part
-    /// of another, in the index's order, each with the other shown pieces of its project as "also".
+    /// of another, in the index's order.
     func testHomeCardsOverGeneratedIndexes() {
         var rng = DHLRandom(41)
         var fails = 0
@@ -51,17 +51,14 @@ final class DeepListsTests: XCTestCase {
             let shown = pieces.filter { $0.status.isShown }
             let want = shown.filter { p in
                 guard p.kind != .experiment else { return false }
-                switch PartOf.resolve(p, in: index) { case .project?, .piece?: return false; default: return true }
+                switch PartOf.resolve(p, in: index) { case .piece?: return false; default: return true }
             }
             if cards.map(\.piece.id) != want.map(\.id) { fail("round \(round): cards \(cards.map(\.piece.id)), expected \(want.map(\.id))"); continue }
             if Set(cards.map(\.id)).count != cards.count { fail("round \(round): a card twice") }
-            for c in cards {
-                let also = shown.filter { $0.id != c.piece.id && $0.kind != .experiment && $0.project != nil && $0.project == c.piece.project }
-                if c.also.map(\.id) != also.map(\.id) { fail("round \(round): card \(c.piece.id) also \(c.also.map(\.id)), expected \(also.map(\.id))") }
-                if c.also.contains(where: { !$0.status.isShown || $0.kind == .experiment || $0.id == c.piece.id }) { fail("round \(round): card \(c.piece.id) lists a hidden piece") }
+            for (offset, c) in cards.enumerated() {
                 if c.opensGallery != (c.piece.kind == .gallery) { fail("round \(round): card \(c.piece.id) opens the wrong tab") }
                 if c.number.isEmpty { fail("round \(round): card \(c.piece.id) has no number") }
-                if let p = c.piece.project, c.number != p { fail("round \(round): card \(c.piece.id) of project \(p) is numbered \(c.number)") }
+                if c.number != String(offset + 1) { fail("nonsequential Home number") }
             }
         }
         XCTAssertEqual(fails, 0)
