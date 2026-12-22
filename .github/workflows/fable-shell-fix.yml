@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-shell-fix-4
+  group: fable-shell-fix-5
   cancel-in-progress: false
 jobs:
   mac:
@@ -80,6 +80,8 @@ jobs:
       - name: Fingers
         timeout-minutes: 24
         run: |
+          # When the clock ends the run, bash names its own script on stderr: that line must not reach the public log.
+          exec 2> /dev/null
           SIM="${{ steps.sim.outputs.id }}"
           python3 .github/shellfix/server.py "$PWD" "$PWD/.gate/port.txt" > /dev/null 2>&1 &
           SERVER=$!
