@@ -53,7 +53,7 @@ jobs:
           rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
                        key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
           types = get("devicetypes")
-          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)"), ("old", "iPad Pro 13-inch (M5)")):
+          for key, want in (("iphone", "iPhone SE (3rd generation)"),):
               fit = [t for t in types if t["name"] == want or "iPad" in want and t["name"].startswith(want)]
               print(key, *next((t["identifier"], x["identifier"]) for t in fit for x in rts
                                if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", []))))

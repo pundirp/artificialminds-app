@@ -80,6 +80,45 @@ final class CornerArticleTests: CornerCase {
         return out
     }
 
+    /// Folding on the SE, the link "Who Learns Faster" above the sources: Back came 46 points off once (stage 2 of run
+    /// 51005317087), and in run 51083741528 a tap on it opened nothing. Does the page move by itself there?
+    func testFoldingTheLinkAboveTheSources() {
+        launch()
+        guard openArticle("Folding a Protein") else { return fault("Folding does not open") }
+        func contents(_ words: String) {
+            app.buttons["Contents"].firstMatch.tap()
+            sleep(1)
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", words)).allElementsBoundByIndex.last
+            guard let row else { return fault("no '\(words)' in Contents") }
+            for _ in 0..<8 where !row.isHittable { app.swipeUp(velocity: .slow) }
+            row.tap()
+            sleep(2)
+        }
+        let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Who Learns Faster'")).firstMatch
+        var lost = 0, off = 0
+        for k in 0..<6 {
+            contents("Sources")
+            // Odd tries go past it first and come back from below, as the reading test did.
+            if k % 2 == 1 { drag(-0.6); drag(-0.6) }
+            guard bring(link, most: 20) else { fault("the link is not reached"); continue }
+            var stood: [Int] = []
+            for _ in 0..<5 { stood.append(Int(link.frame.midY)); usleep(700_000) }
+            let f = link.frame, old = finished
+            shot("above-sources-\(k + 1)-before")
+            tapPoint(CGPoint(x: f.midX, y: f.midY))
+            let up = waitShown("who-learns-faster-a-toddler-or-a-chatbot.html", 20, after: old)
+            if !up { lost += 1; shot("above-sources-\(k + 1)-lost"); say("try \(k + 1): stood at \(stood), then \(Int(f.midY)) and \(Int(f.height)) high, readable from \(Int(readable.minY)); NOT opened"); continue }
+            sleep(2)
+            back()
+            sleep(2)
+            let after = Int(link.frame.midY)
+            if abs(after - Int(f.midY)) > 12 { off += 1; shot("above-sources-\(k + 1)-off") }
+            say("try \(k + 1): stood at \(stood), then \(Int(f.midY)); opened; after Back at \(after)")
+        }
+        say("the link above the sources: 6 tries, \(lost) opened nothing, \(off) came back elsewhere")
+        if lost + off > 0 { fault("the link above the sources: \(lost) lost, \(off) off, of 6") }
+    }
+
     private func read(_ article: (id: String, latest: String, file: String)) {
         launch()
         guard openArticle(article.latest) else { shot("\(article.id)-not-open"); return fault("\(article.id): it does not open") }
