@@ -159,7 +159,8 @@ final class ShellFixTests: XCTestCase {
         openFromLatest(title)
         read(20)
         let more = app.webViews.staticTexts["Read next"].firstMatch
-        for _ in 0..<45 where !(more.exists && more.isHittable) { app.swipeUp(velocity: .fast) }
+        // The appendix and the sources stand open under the text: on the SE, 45 swipes ended in the sources.
+        for _ in 0..<90 where !(more.exists && more.isHittable) { app.swipeUp(velocity: .fast) }
         XCTAssertTrue(more.exists && more.isHittable, "the end is reached")
         for _ in 0..<4 { app.swipeUp(velocity: .fast) }
         sleep(2)
