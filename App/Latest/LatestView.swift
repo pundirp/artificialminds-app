@@ -211,10 +211,12 @@ struct LatestRow: View {
             ZStack {
                 RoundedRectangle(cornerRadius: SiteCard.tileCorner).fill(SiteCard.tile)
                 if let pic = row.piece.listPicture {
-                    StoredImage(url: pic.url, tint: .clear, contentMode: .fit, alt: "")
+                    // A drawing on a white sheet takes the tile's tint, as the ones with clear paper do (B18).
+                    StoredImage(url: pic.url, tint: .clear, contentMode: .fit, alt: "").blendMode(.multiply)
                         .padding(8)
                 }
             }
+            .compositingGroup()
             .frame(width: 132, height: 99)
             .accessibilityHidden(true)
             words

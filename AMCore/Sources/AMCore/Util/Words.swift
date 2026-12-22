@@ -15,6 +15,8 @@ public enum Words {
     public static let openGallery = "Open the gallery"
     public static let alsoInProject = "Companion article"
     public static let continueReading = "Continue reading"
+    /// The heading over the next essays at an essay's end, here over Home's strip when no essay is part read.
+    public static let readNext = "Read next"
     public static let new = "New"
     public static let updated = "Updated"
     public static let share = "Share"

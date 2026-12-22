@@ -37,6 +37,9 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var progress: Double
     /// In an appendix or the sources: the saved place is left alone (bridge `place.inBack`).
     public var inBack: Bool
+    /// The end of the essay's own text was on the screen (reader.js `atEnd`): the appendix, the sources and the rows
+    /// under the essay come after it. Nil in places saved before it was sent.
+    public var atEnd: Bool?
     /// The Canon's Next 50 subset. Missing in older places and for All 50.
     public var canonFilter: String?
     public var canonBook: CanonBookPlace?
@@ -129,15 +132,70 @@ public enum RestoreStep: Sendable, Equatable {
 }
 
 /// Places kept on the device, and the Continue reading rule.
+///
+/// The rule: Continue reading shows the essay most recently read for a meaningful time and not finished. A glance at
+/// another essay (a search result looked at and closed) does not take its place. Once that essay is finished, the
+/// strip offers the unfinished one read before it, and if there is none, the next essay the reader has not opened, in
+/// the site's order (`strip`). Until any essay has been read for that long, it shows the essay opened last. (The
+/// owner's decision, 22 December 2026: Home always shows the strip.)
 public struct PlaceBook: Codable, Sendable, Equatable {
     public var places: [String: ReadingPlace] = [:]
     // Opening a page changes recency without manufacturing a restore target.
     private var openedURL: String?
+    /// The essays read for a meaningful time. Optional: a file saved before this rule has none.
+    private var read: [String: Reading]?
+    /// Every essay ever opened, by address.
+    private var seen: Set<String>?
+    /// The page on screen now. Never written to disk.
+    private var visit: Visit?
+    /// What a page's first post replaced, when it came before the page was said to be open.
+    private var early: Early?
+    /// The page just closed: its script can still post one last place while the reader slides away.
+    private var closing: Closing?
     public init() {}
 
+    private enum CodingKeys: String, CodingKey { case places, openedURL, read, seen }
+    /// What is kept on the device; the page on screen is not part of it.
+    public static func == (a: PlaceBook, b: PlaceBook) -> Bool {
+        a.places == b.places && a.openedURL == b.openedURL && a.read == b.read && a.seen == b.seen
+    }
+
+
+    private struct Reading: Codable, Sendable, Equatable {
+        /// The last moment it was being read.
+        var at: Date
+        var finished: Bool
+        /// How far down the page the text ended, when it was finished.
+        var end: Double?
+    }
+    private struct Visit: Sendable, Equatable {
+        var url: String
+        var last: Date
+        var seconds: Double = 0
+        var finished: Bool
+        var end: Double?
+        /// The place kept before this visit, put back if the visit was a glance at a line.
+        var before: ReadingPlace?
+        /// The last place in the essay's own text in this visit.
+        var inText: Double?
+    }
+    private struct Early: Sendable, Equatable { var url: String; var before: ReadingPlace? }
+    private struct Closing: Sendable, Equatable { var url: String; var at: Date; var putBack: Bool }
+
+    /// A place is finished when the reader has passed this share of the page. A page that says where its text ends
+    /// (`ReadingPlace.atEnd`) is finished there, which is well before this share when an appendix stands open under it.
+    public static let finished = 0.97
+    /// An essay open this many seconds in one visit has been read, not glanced at.
+    public static let meaningfulSeconds = 20.0
+    /// Between two signs of the reader (a scroll, a close), at most this many seconds count.
+    static let longestPause = 60.0
+
+    /// The essay's page is on screen.
     public mutating func opened(_ piece: Piece, at date: Date = Date()) {
         guard piece.kind == .essay, piece.status.isShown else { return }
         let key = SiteURL.key(piece.url)
+        begin(key, at: date)
+        seen = (seen ?? []).union([key])
         if places[key] != nil {
             places[key]?.savedAt = date
             openedURL = nil
@@ -146,30 +204,139 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         }
     }
 
-    /// A place is finished when the reader has passed this share of the page.
-    public static let finished = 0.97
+    /// The page on screen was closed or covered by another page. `atLine`: it had been opened at a line of its own (a
+    /// search result, a chapter's address). A glance there leaves the place of an essay being read where it was.
+    public mutating func closed(atLine: Bool = false, at date: Date = Date()) {
+        tick(date)
+        guard let v = visit else { return }
+        visit = nil
+        // The last lines of an essay read before can take less than the meaningful time.
+        if v.finished, !atLine { read?[v.url]?.finished = true; read?[v.url]?.end = v.end }
+        var putBack = false
+        if atLine, v.seconds < Self.meaningfulSeconds, read?[v.url] != nil, let before = v.before,
+           let now = places[v.url], abs(now.progress - before.progress) > 0.1 {
+            places[v.url] = before
+            putBack = true
+        }
+        closing = Closing(url: v.url, at: date, putBack: putBack)
+    }
+
+    /// The app left the screen: the time until it returns is not reading.
+    public mutating func paused(at date: Date = Date()) { tick(date) }
+    public mutating func resumed(at date: Date = Date()) { visit?.last = date }
+
+    private mutating func begin(_ url: String, at date: Date) {
+        closing = nil
+        if visit?.url == url { tick(date); return }
+        tick(date)
+        let before = early.flatMap { $0.url == url ? $0.before : nil } ?? places[url]
+        early = nil
+        visit = Visit(url: url, last: date, finished: read?[url]?.finished ?? false, end: read?[url]?.end, before: before)
+    }
+
+    private mutating func tick(_ date: Date) {
+        guard var v = visit else { return }
+        v.seconds += min(Self.longestPause, max(0, date.timeIntervalSince(v.last)))
+        v.last = max(v.last, date)
+        visit = v
+        guard v.seconds >= Self.meaningfulSeconds else { return }
+        var all = read ?? [:]
+        all[v.url] = Reading(at: v.last, finished: v.finished, end: v.end)
+        read = all
+    }
 
     public mutating func save(_ place: ReadingPlace) {
+        if let c = closing, c.url == place.url, visit == nil, place.savedAt.timeIntervalSince(c.at) < 2 {
+            if !c.putBack, !(place.inBack && places[place.url] != nil) { places[place.url] = place }
+            return
+        }
+        if visit?.url == place.url {
+            note(place)
+            tick(place.savedAt)
+        } else if early?.url != place.url {
+            early = Early(url: place.url, before: places[place.url])
+        }
         if place.inBack, places[place.url] != nil { return }
         if openedURL == place.url { openedURL = nil }
         places[place.url] = place
     }
 
+    /// Finished: the end of the essay's own text has been on the screen, or a scroll went from the text into the
+    /// appendix or the sources (a jump there from Contents is not). Started again: back in the first half of the text.
+    private mutating func note(_ place: ReadingPlace) {
+        guard var v = visit else { return }
+        if place.inBack {
+            if let from = v.inText ?? v.before?.progress, place.progress >= from, place.progress - from < 0.1 {
+                v.finished = true
+                v.end = v.end ?? from
+            }
+        } else {
+            if place.atEnd ?? (place.progress >= Self.finished) {
+                v.finished = true
+                v.end = place.progress
+            } else if place.progress < (v.end ?? 1) / 2 {
+                v.finished = false
+                v.end = nil
+            }
+            v.inText = place.progress
+        }
+        visit = v
+    }
+
     public func place(for url: URL) -> ReadingPlace? { places[SiteURL.key(url)] }
 
-    /// The essay last read and not finished, still live, after following moves. Experiments and
-    /// the gallery are never "continued".
+    /// The strip's essay and its place (the rule is above the type), still live, after following moves. Experiments
+    /// and the gallery are never "continued".
     public func continueReading(router: LinkRouter) -> (piece: Piece, place: ReadingPlace)? {
-        if let key = openedURL, let p = router.piece(forKey: key), p.kind == .essay, p.status.isShown {
-            return (p, ReadingPlace(url: key, pageHash: nil, key: "", path: [], quote: "",
-                                    headingID: nil, fraction: 0, progress: 0, savedAt: .distantPast))
+        func essay(_ key: String) -> Piece? {
+            guard let p = router.piece(forKey: key), p.status.isShown else { return nil }
+            if p.kind == .essay { return p }
+            if case .unknown = p.kind { return p }
+            return nil
         }
+        func unread(_ key: String) -> ReadingPlace {
+            ReadingPlace(url: key, pageHash: nil, key: "", path: [], quote: "",
+                         headingID: nil, fraction: 0, progress: 0, savedAt: .distantPast)
+        }
+        let known = (read ?? [:]).filter { essay($0.key) != nil }
+        if !known.isEmpty {
+            for (key, r) in known.sorted(by: { $0.value.at != $1.value.at ? $0.value.at > $1.value.at : $0.key < $1.key }) {
+                let place = places[key] ?? unread(key)
+                if !r.finished, place.progress < Self.finished, let p = essay(key) { return (p, place) }
+            }
+            return nil
+        }
+        if let key = openedURL, let p = essay(key), p.kind == .essay { return (p, unread(key)) }
         for place in places.values.sorted(by: { $0.savedAt > $1.savedAt }) {
-            guard place.progress < Self.finished, let p = router.piece(forKey: place.url),
-                  p.status.isShown, p.kind == .essay || { if case .unknown = p.kind { return true }; return false }() else { continue }
+            guard place.progress < Self.finished, let p = essay(place.url) else { continue }
             return (p, place)
         }
         return nil
+    }
+
+    /// What Home's strip shows: the essay to go on with, or the next one to read.
+    public struct Strip: Sendable, Equatable {
+        public var piece: Piece
+        public var progress: Double
+        /// Not opened yet: the strip says Read next.
+        public var isNext: Bool
+    }
+
+    /// Never empty while an essay is unfinished. A first launch offers the first essay of the site's order.
+    public func strip(router: LinkRouter) -> Strip? {
+        if let c = continueReading(router: router) { return Strip(piece: c.piece, progress: c.place.progress, isNext: false) }
+        let essays = router.index.pieces.filter { $0.kind == .essay && $0.status.isShown }
+        func key(_ p: Piece) -> String { SiteURL.key(p.url) }
+        // After the essay finished last, then round to the first.
+        let last = (read ?? [:]).filter(\.value.finished).max { $0.value.at != $1.value.at ? $0.value.at < $1.value.at : $0.key < $1.key }
+        let from = last.flatMap { l in essays.firstIndex { key($0) == l.key } }.map { $0 + 1 } ?? 0
+        let order = essays[min(from, essays.count)...] + essays[..<min(from, essays.count)]
+        if let p = order.first(where: { places[key($0)] == nil && read?[key($0)] == nil && seen?.contains(key($0)) != true }) {
+            return Strip(piece: p, progress: 0, isNext: true)
+        }
+        // Every essay has been opened: one only glanced at.
+        guard let p = order.first(where: { read?[key($0)]?.finished != true && (places[key($0)]?.progress ?? 0) < Self.finished }) else { return nil }
+        return Strip(piece: p, progress: places[key(p)]?.progress ?? 0, isNext: false)
     }
 
     /// After a new index: places of withdrawn or vanished pieces go; moved pieces take their place
@@ -186,6 +353,16 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         if let key = openedURL {
             openedURL = router.piece(forKey: key).flatMap { $0.status.isShown ? SiteURL.key($0.url) : nil }
         }
+        var kept: [String: Reading] = [:]
+        for (key, r) in read ?? [:] {
+            guard let p = router.piece(forKey: key), p.status != .withdrawn else { continue }
+            let now = SiteURL.key(p.url)
+            if let existing = kept[now], existing.at > r.at { continue }
+            kept[now] = r
+        }
+        read = kept.isEmpty ? nil : kept
+        seen = seen.map { Set($0.compactMap { router.piece(forKey: $0).map { SiteURL.key($0.url) } }) }
+        if let v = visit { visit?.url = router.piece(forKey: v.url).map { SiteURL.key($0.url) } ?? v.url }
         places = next
     }
 }

@@ -50,6 +50,17 @@ final class AppModel {
     /// What the app carries for reading (Pages/: every essay and experiment with every file they load), read once at
     /// launch. Settings counts it as on the device (blind C retest R2-C-03).
     var carriedBytes: Int = 0
+    /// The gallery's full-size pictures in the store, in bytes: their row in Settings once they are kept.
+    private(set) var galleryBytes: Int = 0
+    /// The reader asked to keep the gallery, and every picture of it has arrived.
+    private(set) var galleryAsked = false
+    private(set) var galleryKept = false
+    private(set) var essaysKept = false
+    /// Nothing is left to keep, so the offline line has nothing to offer.
+    var everythingKept: Bool { galleryKept && (carriedBytes > 0 || essaysKept) }
+    var deviceSizes: DeviceSizes {
+        DeviceSizes(carried: carriedBytes, stored: keptBytes, galleryStored: galleryBytes, galleryKept: galleryAsked)
+    }
     /// The sets the running pass is fetching for: only their rows say "Keeping" (review S-03; the app's own passes for
     /// the newest pieces or the widget belong to no row).
     var keepingSets: Set<KeepSet> = []
@@ -77,7 +88,18 @@ final class AppModel {
 
     // Navigation
     var tab: AppTab = .home
-    var readerPath: [ReaderTarget] = []
+    var readerPath: [ReaderTarget] = [] { didSet { readerMoved(from: oldValue) } }
+    /// Continue reading counts the time an essay is on screen (PlaceBook), so it is told when a page closes, when
+    /// another covers it, and when Back uncovers it. A page tells it by itself that it has opened (ReaderView).
+    private func readerMoved(from old: [ReaderTarget]) {
+        guard old.last != readerPath.last else { return }
+        if let gone = old.last { places.closed(atLine: gone.fragment != nil) }
+        if readerPath.count < old.count, let id = readerPath.last?.pieceID, let p = piece(id) { places.opened(p) }
+        if !old.isEmpty { saveState() }
+    }
+    /// The time the app is away is not reading time.
+    func readingPaused() { places.paused() }
+    func readingResumed() { places.resumed() }
     var presentedPicture: PictureTarget?
     var presentedExperiment: ExperimentTarget?
     /// An experiment or picture opened from a link inside the reader: presented over the reader, so Close returns to
@@ -176,16 +198,13 @@ final class AppModel {
         trace("open \(what)")
     }
 
-    // Reading: the Aa step, 1.0 to 1.35 in steps of 0.05, kept in the app's own defaults
+    // Reading: the text step (ReadingSize), kept in the app's own defaults
     // (UserDefaults, reason CA92.1 in PrivacyInfo.xcprivacy).
-    private(set) var textStep = min(1.35, max(1.0, UserDefaults.standard.double(forKey: "textStep")))
+    private(set) var textStep = ReadingSize.kept(UserDefaults.standard.double(forKey: "textStep"))
 
-    func textLimit(scale: Double, page: Piece? = nil) -> Double {
-        max(1, min(1.35, (page?.textCeiling ?? 1.35) / max(scale, 0.01)))
-    }
-
-    func chooseSize(_ step: Double, scale: Double) {
-        textStep = max(1, min(textLimit(scale: scale), step))
+    /// One of Settings' four sizes, whatever the system's text size is.
+    func chooseSize(_ size: Double, scale: Double) {
+        textStep = ReadingSize.step(for: size, scale: scale)
         UserDefaults.standard.set(textStep, forKey: "textStep")
     }
 
@@ -248,12 +267,26 @@ final class AppModel {
         if Self.tracing { ShareAnchor.report = { [weak self] line in MainActor.assumeIsolated { self?.trace(line) } } }
     }
 
+    @ObservationIgnored private var keptReads = 0
     /// "On this device now" read again while a Keep runs, so it grows with the row's "Keeping" (blind A20).
     func refreshKeptBytes() {
-        guard let store else { return }
+        guard let store, let fetcher, let index else { return }
+        let incomplete = incompleteSets
+        keptReads += 1
+        let turn = keptReads
         Task.detached(priority: .utility) {
-            let n = store.size()
-            await MainActor.run { self.keptBytes = n }
+            let ledger = await fetcher.currentLedger()
+            let files = Set(index.pictures.filter { TodaysPicture.isShown($0, in: index) }
+                .compactMap { ledger.files[SiteURL.key($0.file)] })
+            let n = store.size(), gallery = store.size(of: files)
+            let asked = ledger.keep.contains(.galleryPictures)
+            let whole = asked && KeepPass.galleryComplete(index: index, ledger: ledger, stored: store.has, carries: { fetcher.carries($0, hash: nil) })
+            let essays = ledger.keep.contains(.essaysAndExperiments) && !incomplete.contains(.essaysAndExperiments)
+            await MainActor.run {
+                guard turn == self.keptReads else { return }   // a later reading is on its way
+                self.keptBytes = n; self.galleryBytes = gallery
+                self.galleryAsked = asked; self.galleryKept = whole; self.essaysKept = essays
+            }
         }
     }
 
@@ -417,6 +450,7 @@ final class AppModel {
     /// gallery; now the essay (at its kept place) or the picture comes back over the tab it was opened from.
     var openScreenKey: String? {
         if let id = readerPath.last?.pieceID { return "reader:" + id }
+        if let page = readerPath.last?.url { return "page:" + page.absoluteString }
         if let p = presentedPicture { return "picture:" + p.pictureID }
         if let x = presentedExperiment { return "experiment:" + x.pieceID }
         return nil
@@ -599,6 +633,8 @@ final class AppModel {
         #endif
         openPending()
         WidgetCenter.shared.reloadAllTimelines()
+        // Offline no keep pass runs at launch: what is kept is read here, so the offline line knows.
+        refreshKeptBytes()
     }
 
     // Search page IDs differ from piece IDs. Resolve addresses exactly as a tap would,
@@ -767,6 +803,7 @@ final class AppModel {
         guard generation == keepGeneration else { return }
         keeping = nil; keepProgress = nil; keepingSets = []
         keepRevision += 1
+        refreshKeptBytes()
     }
 
     /// Where Back from the reader returns when it closes: the search with its query, or Settings (testers C-20, A19).
@@ -1014,12 +1051,12 @@ final class AppModel {
         return ledger?.files[SiteURL.key(piece.url)].map { store.has($0) } ?? false
     }
 
-    var continueReading: (piece: Piece, place: ReadingPlace)? { router.flatMap { places.continueReading(router: $0) } }
+    var homeStrip: PlaceBook.Strip? { router.flatMap { places.strip(router: $0) } }
 
     /// The text factor for a page: the Aa step times Dynamic Type's body scale, capped by the page's
     /// measured ceiling (technical design, section 6).
     func textFactor(for piece: Piece?, dynamicTypeScale: Double) -> Double {
-        min(textStep * dynamicTypeScale, piece?.textCeiling ?? 1.35)
+        ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling: piece?.textCeiling ?? ReadingSize.largest)
     }
 }
 

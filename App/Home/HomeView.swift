@@ -1,8 +1,10 @@
 import SwiftUI
 import AMCore
 
-/// Home, drawn by the app from the index (mock round 7, "Home, drawn by the app"). Three layouts by
-/// window width: bands under 600, the list beside the open card from 600 to 999, columns from 1000.
+/// Home, drawn by the app from the index (mock round 7, "Home, drawn by the app"). Two layouts by
+/// window width: bands under 600, and from 600 the titled list beside the open card.
+/// The mock's columns from 1000 points are gone: on an iPad they were strips of pictures 44 points wide with no titles
+/// and no introduction (Duet's B8). Every iPad now has the list with its titles, as the iPhone has.
 ///
 /// Not yet to the mock: the slices are cropped centred, because the website's hand framing
 /// (`frame`, `ink`, `bs`...) and the gallery's six-picture mosaic are not in the index yet; the
@@ -20,14 +22,7 @@ struct HomeView: View {
             Group {
                 switch Layout.home(width: Double(width)) {
                 case .bands: HomeBands(cards: cards, width: width)
-                case .split: HomeSplit(cards: cards, width: width)
-                case .columns:
-                    let closedWidth = CGFloat(max(0, cards.count - 1)) * (CGFloat(Layout.narrowSliver) + 8)
-                    if width - 48 - closedWidth - 8 >= 420 {
-                        HomeColumns(cards: cards, width: width)
-                    } else {
-                        HomeSplit(cards: cards, width: width)
-                    }
+                case .split, .columns: HomeSplit(cards: cards, width: width, height: g.size.height)
                 }
             }
             .frame(width: g.size.width, height: g.size.height)
@@ -60,30 +55,33 @@ struct HomeIntro: View {
 struct ContinueStrip: View {
     @Environment(AppModel.self) private var model
     var body: some View {
-        if let c = model.continueReading {
+        if let c = model.homeStrip {
+            let label = c.isNext ? Words.readNext : Words.continueReading
             Button {
                 model.go(.reader(pieceID: c.piece.id, fragment: nil))
             } label: {
                 VStack(alignment: .leading, spacing: 5) {
-                    SmallCapsLabel(text: Words.continueReading)
+                    SmallCapsLabel(text: label)
                     Text(c.piece.title).font(Theme.serif(17)).foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
-                    GeometryReader { g in
-                        ZStack(alignment: .leading) {
-                            Rectangle().fill(Theme.hair)
-                            Rectangle().fill(Theme.ink).frame(width: g.size.width * c.place.progress)
+                    if !c.isNext {
+                        GeometryReader { g in
+                            ZStack(alignment: .leading) {
+                                Rectangle().fill(Theme.hair)
+                                Rectangle().fill(Theme.ink).frame(width: g.size.width * c.progress)
+                            }
                         }
+                        .frame(height: 2)
+                        .accessibilityHidden(true)
                     }
-                    .frame(height: 2)
-                    .accessibilityHidden(true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 12)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text("\(Words.continueReading), \(c.piece.title)"))
+            .accessibilityLabel(Text("\(label), \(c.piece.title)"))
             .accessibilityIdentifier("continue-reading")
-            .accessibilityHint(Text("\(Int(c.place.progress * 100)) percent read"))
+            .accessibilityHint(c.isNext ? Text("") : Text("\(Int(c.progress * 100)) percent read"))
             // UI tests only (step 6, A28): an option measured for the owner; the shipped strip grows with the text.
             .dynamicTypeSize(...(TestSwitch.a28CapContinue ? DynamicTypeSize.xxxLarge : .accessibility5))
         }
@@ -97,19 +95,22 @@ func monthLine(_ d: PieceDate?) -> String? {
     return "\(months[d.month - 1]) \(d.year)"
 }
 
-/// The open card's words and Read pill (bands, beside the list, and the open column). A tap on the open card's
-/// picture or title opens the piece (the second tap; the first opened the card).
+/// The open card's words and Read (bands, and beside the list). A tap on the open card's picture, title or Read opens
+/// the piece (the second tap; the first opened the card).
 struct OpenCardPanel: View {
     @Environment(AppModel.self) private var model
     var card: HomeCard
     var titleSize: CGFloat = 26
+    /// The drawing's largest height, where the introduction stands over the card: Read then stays on the screen.
+    var drawingHeight: CGFloat = .infinity
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
         VStack(alignment: .leading, spacing: 0) {
             if let art, !art.pics.isEmpty {
                 ArtDrawing(card: art)
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                     .onTapGesture { open() }
                     .accessibilityHidden(true)
@@ -137,6 +138,21 @@ struct OpenCardPanel: View {
             if let when = art?.when ?? monthLine(card.piece.date) {
                 Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).padding(.top, 10)
             }
+            // The way in, in words (Duet's B9). A quiet line of text, since the owner found the black pill too big
+            // (finding 9): 17 points, with a finger's 44 around it.
+            Button { open() } label: {
+                HStack(spacing: 4) {
+                    Text(card.opensGallery ? Words.openGallery : Words.read).font(Theme.sans(17, weight: .semibold))
+                    InkIcon("am-chevron-right", size: 16)
+                }
+                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Theme.red)
+            .padding(.top, 4)
+            .accessibilityLabel(Text("\(card.opensGallery ? Words.openGallery : Words.read), \(card.piece.title)"))
+            .accessibilityIdentifier("open-card-read")
         }
     }
 
@@ -192,7 +208,8 @@ struct BandRow: View {
         // "Still / Point / Galler / y" on the iPad mini in a 628-point window at the default size, and full screen at
         // XXXL and AX3). The picture strip is cropped a little more; a word is never broken.
         let shownSlice = rowWidth.map { max(0, min(sliceWidth, $0 - ceil(wordsFloor))) } ?? sliceWidth
-        HStack(alignment: .top, spacing: 0) {
+        // The title is centred beside its picture, so one line does not sit high in the row (Duet's B34).
+        HStack(alignment: .center, spacing: 0) {
             words(art)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 }
                 .background(alignment: .topLeading) { wordsFloorProbe(art) }
@@ -219,8 +236,7 @@ struct BandRow: View {
                 .foregroundStyle(isOpen ? Theme.red : Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 11)
-                .padding(.bottom, 9)
+                .padding(.vertical, 10)
                 .padding(.trailing, 10)
                 .accessibilityIdentifier("band-title-\(card.number)")
         }
@@ -324,7 +340,9 @@ struct PlacedPicture: View {
             }
             .offset(x: CGFloat(pl.x), y: CGFloat(pl.y))
             .frame(width: box.width, height: box.height, alignment: .topLeading)
-            .background(tint.opacity(0.25))
+            // A drawing narrower than its slice stands on paper: the tint showed as a grey bar at each side of its
+            // white sheet (the Law and Attention rows, as B18 in the Menu).
+            .background(pl.x > 0.5 || CGFloat(pl.x) + w < box.width - 0.5 ? Theme.paper : tint.opacity(0.25))
         } else {
             StoredImage(url: pic.url, tint: tint.opacity(0.25), alt: "")
                 .frame(width: box.width, height: box.height)
@@ -541,17 +559,26 @@ struct HomeBands: View {
     }
 }
 
-// MARK: - 600 to 999: the list at the left, the open card beside it
+// MARK: - 600 and up: the list at the left, the open card beside it
 
 struct HomeSplit: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     var cards: [HomeCard]
     var width: CGFloat
+    var height: CGFloat
     @State private var open: String?
 
     var body: some View {
-        let listWidth = min(400, max(300, width * 0.42))
+        let listWidth = width >= 1000 ? min(520, width * 0.4) : min(400, max(300, width * 0.42))
+        let band = CGFloat(width >= 1000 ? Layout.wideBandHeight : Layout.splitBandHeight)
+        // Room for the introduction and a card: every iPad. A phone on its side has the introduction alone until a
+        // card is chosen, and the chosen card alone after.
+        let roomy = height >= 700
+        // The introduction stays over the card the reader chooses where both fit (an iPad held upright).
+        let bothFit = height >= 1000 && typeSize <= .xLarge
+        let shown = cards.first { $0.id == open } ?? (roomy ? cards.first : nil)
         HStack(alignment: .top, spacing: 28) {
             ScrollViewReader { proxy in
             ScrollView {
@@ -559,10 +586,10 @@ struct HomeSplit: View {
                 VStack(spacing: 0) {
                     ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
                         if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
-                        BandRow(card: card, height: CGFloat(Layout.splitBandHeight),
-                                sliceWidth: sliceWidth(card, rowWidth: listWidth, band: CGFloat(Layout.splitBandHeight),
+                        BandRow(card: card, height: band,
+                                sliceWidth: sliceWidth(card, rowWidth: listWidth, band: band,
                                                        pr: Layout.splitPicturePerBand, pr1: Layout.splitGalleryPicturePerBand, minWords: 112),
-                                titleSize: 15.75, isOpen: open == card.id, rowWidth: listWidth)
+                                titleSize: width >= 1000 ? 18 : 15.75, isOpen: shown?.id == card.id, rowWidth: listWidth)
                             .onTapGesture {
                                 guard open != card.id else { return }
                                 model.openHomeCard = card.id
@@ -582,19 +609,17 @@ struct HomeSplit: View {
             }
             .frame(width: listWidth)
             ScrollView {
-                Group {
-                    if let id = open, let card = cards.first(where: { $0.id == id }) {
-                        VStack(alignment: .leading, spacing: 16) {
-                            ContinueStrip()
-                            OpenCardPanel(card: card, titleSize: 30)
-                        }
-                    } else {
-                        VStack(alignment: .leading, spacing: 16) {
-                            HomeIntro(copy: model.index?.home ?? .fallback, large: true)
-                            ContinueStrip()
-                        }
+                VStack(alignment: .leading, spacing: 16) {
+                    if open == nil || bothFit {
+                        HomeIntro(copy: model.index?.home ?? .fallback, large: true)
+                            .accessibilityElement(children: .contain)
+                            .accessibilityIdentifier("home-intro")
                     }
+                    ContinueStrip()
+                    if let shown { OpenCardPanel(card: shown, titleSize: 30, drawingHeight: open == nil || bothFit ? 330 : .infinity) }
                 }
+                .frame(maxWidth: 640, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 22)
                 .padding(.bottom, 24)
             }
@@ -606,69 +631,6 @@ struct HomeSplit: View {
         .padding(.leading, 16)
         .padding(.trailing, 28)
         .onAppear { open = model.openHomeCard }
-    }
-}
-
-// MARK: - 1000 and up: the website's columns
-
-struct HomeColumns: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    var cards: [HomeCard]
-    var width: CGFloat
-    @State private var open: String?
-
-    var body: some View {
-        // The heading column goes when the open card would get less than 420 points (mock round 7).
-        // The heading column stays only while the open card keeps at least 420 points beside it (review S-12: the fixed
-        // 1150 left the open card 231 points).
-        let headingWidth = min(360, width * 0.26) + 24
-        let showHeading = width - 48 - CGFloat(max(0, cards.count - 1)) * (CGFloat(Layout.sliver) + 8) - 8 - headingWidth >= 420
-        let sliver = CGFloat(showHeading ? Layout.sliver : Layout.narrowSliver)
-        VStack(alignment: .leading, spacing: 0) {
-            if !showHeading { ContinueStrip() }
-            HStack(alignment: .top, spacing: 0) {
-                if showHeading {
-                    VStack(alignment: .leading, spacing: 16) {
-                        HomeIntro(copy: model.index?.home ?? .fallback, large: true)
-                        ContinueStrip()
-                    }
-                    .frame(width: min(360, width * 0.26))
-                    .padding(.trailing, 24)
-                }
-                ForEach(cards) { card in
-                    let isOpen = open == card.id
-                    VStack(alignment: .leading, spacing: 8) {
-                        if isOpen {
-                            ScrollView {
-                                TabOfflineNotice()
-                                OpenCardPanel(card: card, titleSize: 28)
-                            }
-                        } else if let pic = card.picture {
-                            StoredImage(url: pic.url).frame(maxHeight: .infinity).accessibilityHidden(true)
-                        }
-                    }
-                    .frame(width: isOpen ? nil : sliver)
-                    .frame(maxWidth: isOpen ? .infinity : sliver, maxHeight: .infinity, alignment: .top)
-                    .padding(.horizontal, 4)
-                    .overlay(alignment: .leading) { Rectangle().fill(Theme.hair).frame(width: 1) }
-                    .contentShape(Rectangle())
-                    // Only a closed column opens on a tap; a tap on the open card's words does nothing, so the columns
-                    // never all collapse under the reader's finger (review S-11).
-                    .onTapGesture {
-                        guard !isOpen else { return }
-                        model.openHomeCard = card.id
-                        if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }
-                    }
-                    .accessibilityElement(children: isOpen ? .contain : .combine)
-                    .accessibilityLabel(isOpen ? Text("") : Text("\(card.piece.title)"))
-                    .accessibilityAddTraits(isOpen ? .isSelected : .isButton)   // App Review audit, item 11; S-18
-                }
-            }
-        }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 16)
-        .onAppear { open = model.openHomeCard ?? cards.first?.id }
     }
 }
 

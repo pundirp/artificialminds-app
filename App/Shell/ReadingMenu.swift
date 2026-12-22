@@ -18,6 +18,7 @@ struct ReadingBar: View {
             if let back { icon("am-back-short", Words.back, back) }
             Text(Words.appName).font(Theme.serif(20, relativeTo: .headline))
                 .lineLimit(1).minimumScaleFactor(0.55)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // the bar's name stays a label at the largest text
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("bar-title")
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let contents { icon("am-contents", Words.contents, contents) }
@@ -190,8 +191,11 @@ private struct ReadingMenu: View {
         return Button { select(page.url) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 if let picture = page.listPicture {
-                    StoredImage(url: picture.url, contentMode: .fit, alt: "")
+                    // Some drawings have clear paper and some a white sheet. Multiplied, both take the box's tint, so
+                    // no box shows a white sheet between two bars of pink (Duet's B18).
+                    StoredImage(url: picture.url, tint: .clear, contentMode: .fit, alt: "").blendMode(.multiply)
                         .frame(maxWidth: .infinity).frame(height: 92).background(Theme.red.opacity(0.045))
+                        .compositingGroup()
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 HStack(alignment: .firstTextBaseline, spacing: 7) {

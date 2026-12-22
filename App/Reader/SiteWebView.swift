@@ -1151,6 +1151,7 @@ struct SiteWebView: UIViewRepresentable {
                                          fraction: body["fraction"] as? Double ?? 0, progress: body["progress"] as? Double ?? 0,
                                          inBack: body["inBack"] as? Bool ?? false, savedAt: Date(),
                                          canonFilter: body["canonFilter"] as? String)
+                place.atEnd = body["atEnd"] as? Bool
                 if let b = body["canonBook"] as? [String: Any],
                    let id = b["id"] as? String, let title = b["title"] as? String,
                    let block = b["block"] as? String, let fraction = b["fraction"] as? Double,
