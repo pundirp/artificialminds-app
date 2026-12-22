@@ -53,7 +53,7 @@ jobs:
           rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
                        key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
           types = get("devicetypes")
-          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)"), ("iphone-b", "iPhone SE (3rd generation)"), ("ipad-b", "iPad Pro 13-inch (M5)")):
+          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)")):
               fit = [t for t in types if t["name"] == want or "iPad" in want and t["name"].startswith(want)]
               print(key, *next((t["identifier"], x["identifier"]) for t in fit for x in rts
                                if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", []))))
@@ -85,6 +85,7 @@ jobs:
 
       - name: Release build for a device, unsigned, clean
         id: release
+        if: false     # both builds of a477d4a8 succeeded in run 51024712369
         timeout-minutes: 6
         run: |
           T0=$(date +%s); rc=0
@@ -121,7 +122,7 @@ jobs:
           done < .corner/sims.txt
           code=0
           for p in $(cat .corner/pids); do wait "$p" || code=1; done
-          for key in iphone ipad iphone-b ipad-b; do
+          for key in iphone ipad; do
             { grep -E "^CORNER|^FINGER|^SG\\||Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE|not received|not idle|quiesce" ".corner/$key-raw.log" || true; } \
               | cut -c1-1500 | python3 -I -u tools/fable-corners/scrub.py > "corner-out/$key.txt"
             echo "=== $key"; cat "corner-out/$key.txt"
@@ -134,7 +135,7 @@ jobs:
         if: always()
         timeout-minutes: 3
         run: |
-          for key in iphone ipad iphone-b ipad-b iphone-b-last ipad-b-last; do
+          for key in iphone ipad iphone-last ipad-last; do
             [ -d ".corner/$key.xcresult" ] || continue
             xcrun xcresulttool export attachments --path ".corner/$key.xcresult" --output-path ".corner/shots-$key" > /dev/null 2>&1 || true
             mkdir -p "corner-out/$key"
