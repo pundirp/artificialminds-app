@@ -484,6 +484,11 @@ struct ZoomHost: UIViewRepresentable {
         context.coordinator.host = host
         context.coordinator.scrollView = sv
 
+        #if DEBUG
+        for g in [sv.pinchGestureRecognizer, sv.panGestureRecognizer] as [UIGestureRecognizer?] {
+            g?.addTarget(context.coordinator, action: #selector(Coordinator.diag(_:)))   // TEMPORARY, B24
+        }
+        #endif
         let double = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.doubleTap(_:)))
         double.numberOfTapsRequired = 2
         // Recognised together with any other gesture on the way (the page view's, SwiftUI's own in the picture), so
@@ -533,6 +538,14 @@ struct ZoomHost: UIViewRepresentable {
             sv.contentSize = sv.bounds.size
             sv.contentOffset = .zero
         }
+
+        #if DEBUG
+        @objc func diag(_ g: UIGestureRecognizer) {   // TEMPORARY, B24
+            guard g.state != .changed, let sv = scrollView else { return }
+            let p = (g as? UIPinchGestureRecognizer).map { "pinch \(String(format: "%.2f", $0.scale))" } ?? "pan"
+            KeyCatcher.KeyView.report?("key \(p) state \(g.state.rawValue) touches \(g.numberOfTouches) zoom \(String(format: "%.2f", sv.zoomScale))")
+        }
+        #endif
 
         @objc func doubleTap(_ r: UITapGestureRecognizer) {
             guard let sv = scrollView, let v = host?.view else { return }

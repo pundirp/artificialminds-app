@@ -84,6 +84,7 @@ struct GalleryView: View {
         case .head(let y, _): LastPlace.save("@\(Int(y))", LastPlace.galleryRow)
         case nil: LastPlace.save(nil, LastPlace.galleryRow)
         }
+        model.trace("gallery place: rests at \(Int(y)), rows from \(Int(rest.rowsTop)), kept \(LastPlace.read(LastPlace.galleryRow) ?? "none")")
     }
 
     /// Brings the noted place back, once the new layout stands. `height`: the scroll's own height.

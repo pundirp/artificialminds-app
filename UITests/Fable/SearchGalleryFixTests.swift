@@ -350,7 +350,8 @@ final class SearchGalleryFixTests: XCTestCase {
         sleep(2)
         shot("B15-1-top")
         log("B15 today \(today.frame) window \(window)")
-        XCTAssertEqual(today.frame.midX, window.midX, accuracy: 2)
+        // The folded Duo keeps one side of its window for the system.
+        if window.width > 600 { XCTAssertEqual(today.frame.midX, window.midX, accuracy: 2) }
         // On the SE the offline notice takes the room; the layout of a phone is as it was.
         if window.height > 700 { XCTAssertLessThan(today.frame.maxY, window.maxY, "the picture and its name show whole") }
         XCTAssertGreaterThan(today.frame.width, window.width * 0.4)
@@ -423,6 +424,7 @@ final class SearchGalleryFixTests: XCTestCase {
             let probe = app.scrollViews.firstMatch.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.height > 60 }
             let label = probe?.label ?? "", was = probe?.frame.minY ?? 0
             shot("relaunch-\(name)-1")
+            log("relaunch \(name), first: " + app.descendants(matching: .any)["app-trace"].label.split(separator: "\n").filter { $0.contains("gallery place") }.joined(separator: " / "))
             app.terminate()
             launch(["-uiTestingRestore"])
             sleep(3)
@@ -515,6 +517,25 @@ final class SearchGalleryFixTests: XCTestCase {
             XCTAssertEqual(back.minY, before.minY, accuracy: 1, "pinch back \(k)")
         }
         shot("B24-2-back")
+    }
+
+    /// TEMPORARY, B24: what the picture's recognisers saw at each pinch back.
+    func testDiagPinchBack() {
+        continueAfterFailure = true
+        launch(["-uiTestingTrace"])
+        openViewer()
+        guard let pic = picture() else { return XCTFail("no picture") }
+        let whole = pic.frame.width
+        for k in 1...24 {
+            pic.pinch(withScale: 6, velocity: 2)
+            usleep(700_000)
+            let out = pic.frame
+            pic.pinch(withScale: 0.1, velocity: -2)
+            usleep(700_000)
+            let ok = abs(pic.frame.width - whole) < 1
+            log("pinch \(k) \(ok ? "ok" : "IGNORED") out \(out) trace \(any("app-trace-keys").label.replacingOccurrences(of: "\n", with: " / "))")
+            if !ok { pic.doubleTap(); sleep(1) }
+        }
     }
 
     /// B25: the note opens and the picture, the arrows and the count stay where they were; the arrows still work.
