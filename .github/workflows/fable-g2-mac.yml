@@ -81,7 +81,7 @@ jobs:
           for line in open(".github/fable-g2/mac.txt"):
               if "|" not in line or line.startswith("#"): continue
               tag, want, sel = [x.strip() for x in line.split("|")]
-              t = next(t for t in types if t["name"] == want)
+              t = next((t for t in types if t["name"] == want), None) or next(t for t in types if t["name"].startswith(want.split(" (")[0]))
               rt = next(x for x in rts if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])))
               id = sim("create", "am-ci-%s-%s" % (sys.argv[1], tag), t["identifier"], rt["identifier"]).strip()
               open(".gate/sims.txt", "a").write(id + "\n")

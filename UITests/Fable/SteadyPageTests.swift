@@ -57,7 +57,22 @@ final class SteadyPageTests: XCTestCase {
             }
             XCTAssertLessThanOrEqual(t, 0.5, "\(name): \(key) moved by \(t) points with nobody touching the page")
         }
-        if name.hasPrefix("about") { XCTAssertGreaterThan(r["globe"] as? Int ?? 0, 30, "\(name): the globe turns") }
+    }
+
+    /// The part of the screen below the bar, without the status bar's clock.
+    private func screen() -> UIImage? {
+        guard let c = app.screenshot().image.cgImage else { return nil }
+        return c.cropping(to: CGRect(x: 0, y: CGFloat(c.height) * 0.2, width: CGFloat(c.width) * 0.95, height: CGFloat(c.height) * 0.7)).map { UIImage(cgImage: $0) }
+    }
+
+    /// The globe on the screen turns: two pictures of a page that stands still differ.
+    private func globeTurns(_ name: String) {
+        let globe = app.webViews.images.matching(NSPredicate(format: "label BEGINSWITH 'A globe with its mountains'")).firstMatch
+        for _ in 0..<4 where !globe.exists || globe.frame.maxY > app.frame.height * 0.88 { app.webViews.firstMatch.swipeUp(velocity: .slow) }
+        sleep(2)
+        let one = screen()?.pngData()
+        usleep(1_500_000)
+        XCTAssertTrue(one != nil && one != screen()?.pngData(), "\(name): the globe turns")
     }
 
     /// A finger still scrolls the page, and it stays where the finger left it.
@@ -77,6 +92,8 @@ final class SteadyPageTests: XCTestCase {
     func testAboutIsStillFromAColdStart() {
         launch(about)
         isStill("about cold")
+        fingerScrolls(app.webViews.staticTexts["About me"].firstMatch, "about cold")
+        globeTurns("about cold")
     }
 
     func testAboutIsStillFromTheMenu() {
@@ -117,9 +134,58 @@ final class SteadyPageTests: XCTestCase {
         XCTAssertLessThanOrEqual((settled.max() ?? 0) - (settled.min() ?? 0), 0.5)
     }
 
-    /// The same app without the app's own one-point pushes: what is left moves by itself.
-    func testAboutWithoutThePushes() {
-        launch(about, ["-uiTestingForce", "NONUDGE"])
-        isStill("about nopush")
+    /// A kept place: the essay opened again comes back to it and stays still.
+    func testAKeptPlaceIsStill() {
+        launch(essay)
+        XCTAssertNotNil(numbers("essay first"))
+        for _ in 0..<2 { fingerScrolls(app.webViews.staticTexts["A Likely Story"].firstMatch, "essay first") }
+        app.buttons["Back"].firstMatch.tap()
+        let inBar = app.tabBars.buttons["Latest"].firstMatch
+        (inBar.waitForExistence(timeout: 15) ? inBar : app.buttons["Latest"].firstMatch).tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'A Likely Story'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        for _ in 0..<12 where !row.isHittable { app.swipeUp(velocity: .slow) }
+        row.tap()
+        sleep(2)
+        guard let r = numbers("essay kept place") else { return }
+        XCTAssertGreaterThan(((r["after"] as? [String: Any])?["offset"] as? [Double] ?? []).first ?? 0, 100, "it came back to the place and held it")
+        isStill("essay kept place")
+    }
+
+    /// A jump from Contents lands drawn, and the page then stands still.
+    func testAJumpLandsAndStays() {
+        launch("feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html")
+        XCTAssertNotNil(numbers("truck"))
+        let row = app.buttons["The final reply"].firstMatch
+        if !row.exists { app.buttons["Contents"].firstMatch.tap() }
+        XCTAssertTrue(row.waitForExistence(timeout: 8))
+        let head = app.webViews.staticTexts["The final reply"].firstMatch
+        for _ in 0..<8 where !row.isHittable { app.scrollViews["contents-list"].swipeUp(velocity: .slow) }
+        row.tap()
+        var tops: [CGFloat] = []
+        let end = Date().addingTimeInterval(3)
+        while Date() < end { tops.append(head.exists ? head.frame.minY : -1) }
+        let last = tops.last ?? -1
+        let landed = tops.drop { abs($0 - last) > 1.5 }
+        print("STEADY|jump: \(tops.count) readings, last \(last), after landing \(landed.count) from \(landed.min() ?? -1) to \(landed.max() ?? -1)")
+        XCTAssertGreaterThan(landed.count, 10)
+        XCTAssertLessThanOrEqual((landed.max() ?? 0) - (landed.min() ?? 0), 0.5, "the page stands still after the jump")
+        XCTAssertTrue(last > 0 && last < app.frame.height / 2, "the chapter is at the top")
+        let a = XCTAttachment(screenshot: app.screenshot()); a.name = "steady-jump"; a.lifetime = .keepAlways; add(a)
+        XCTAssertGreaterThan(screen()?.pngData()?.count ?? 0, 60_000, "words are drawn, not white paper")
+    }
+
+    /// The app before the fix, on demand: the measure sees its pushes.
+    func testTheOldPushesAreSeen() {
+        launch(about, ["-uiTestingOld", "NUDGE"])
+        guard let r = numbers("about old") else { return }
+        XCTAssertGreaterThanOrEqual(travel(r, "offset") ?? 0, 0.9)
+    }
+
+    /// A page with nothing drawn on the screen still gets the push that makes WebKit draw.
+    func testABlankPageIsStillPushed() {
+        launch(about, probe: "document.body.style.visibility = 'hidden'; ''")
+        guard let r = numbers("about blank") else { return }
+        XCTAssertGreaterThanOrEqual(travel(r, "offset") ?? 0, 0.9, "a blank page is asked to draw")
     }
 }
