@@ -1,0 +1,33 @@
+{
+ "about": "Breaks of the pipeline's rules that are known and wait for their end. check_rules.py prints each one on every run and fails on any that is not here. 'where' is the name of the job or step.",
+ "exceptions": [
+  {
+   "rule": "continue-on-error",
+   "file": ".github/workflows/ci.yml",
+   "where": "App on ${{ matrix.device }}",
+   "reason": "the old Duo job may fail without turning the run red; it goes when ci.yml's app jobs are retired",
+   "date": "2026-12-22"
+  },
+  {
+   "rule": "continue-on-error",
+   "file": ".github/workflows/ci.yml",
+   "where": "The iPad mini's checks (the smallest iPad; testers' B-16, R2-B-02, R2-B-07)",
+   "reason": "the old iPad mini step may fail without turning the run red; it goes when ci.yml's app jobs are retired",
+   "date": "2026-12-22"
+  },
+  {
+   "rule": "continue-on-error",
+   "file": ".github/workflows/ci.yml",
+   "where": "The Duo's displays (no supported way to unfold it; this lists what simctl sees)",
+   "reason": "the step prints a list and tests nothing; it goes when ci.yml's app jobs are retired",
+   "date": "2026-12-22"
+  },
+  {
+   "rule": "screen-tests-on-hosted-mac",
+   "file": ".github/workflows/ci.yml",
+   "where": "app",
+   "reason": "the old screen tests run on GitHub's Macs until the merge gate on the owner's Mac replaces them",
+   "date": "2026-12-22"
+  }
+ ]
+}

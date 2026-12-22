@@ -1,0 +1,75 @@
+# The tests of the app, and the register
+
+`Tests/REGISTER.json` is the list of everything the tests cover. It has one row for each behaviour or check.
+`tools/test.py` reads the list, runs the rows of a level and prints one summary.
+
+    python3 tools/test.py quick                              the whole quick check
+    python3 tools/test.py quick --allow-missing-toolchain    the same on a machine without Swift
+    python3 tools/test.py quick --only bundle-words          one row, while you work on it
+    python3 tools/test.py quick --list                       what the level holds
+
+On a machine without Swift the unit tests are shown as "skipped: no Swift toolchain" and the run fails. The flag above
+lets the rest pass, and the summary says that a part is missing. No workflow may use that flag.
+
+What each run prints is also in `artifacts/test-results/`: the summary, and the full output of each row in `logs/`.
+
+## The levels
+
+- `quick` runs on every push, on Linux alone, in at most 5 minutes.
+- `gate` runs when a branch is ready to merge. It has no rows yet.
+- `full` runs after a build that the owner will look at. It has no rows yet.
+
+A level fails when a row fails, when a row that was to run did not, or when the level takes longer than its budget.
+Nothing is tried a second time.
+
+## How to add a row
+
+Every row has the five fields that describe the behaviour:
+
+- `id`: small letters, digits and hyphens. It never changes.
+- `name`: what is true for the reader when the test passes, in plain words.
+- `area`: the part of the app, for example "Search" or "Privacy". Use an area that is there if one fits.
+- `levels`: one or more of `quick`, `gate`, `full`.
+- `devices`: the simulators it needs. Leave the list empty for a check without a screen.
+
+The rest tells the runner what to do:
+
+- `kind`: `unit` for the Swift tests, `check` for a check tool, `pages` for article layout in a browser. In the
+  workflow each kind has a job of its own.
+- `run`: the command, as a list of words. It runs from the top of the repository, or from `cwd`.
+- `tests`: the files that hold the test. A screen test in `UITests/Behaviours/` is named `Class/testName`.
+- `must_print`: a pattern that the output holds when the check did its work, with `at_least` for how many times. It
+  stops a check that ends well and checked nothing.
+- `limit_seconds`: when to stop a check that hangs. The default is 120.
+
+A check passes with exit status 0. When it cannot do its work it prints a line that starts with `SKIPPED:` and the
+reason, and the level fails.
+
+A file under `Tests/` that is no test itself, such as a shared library, goes in `helpers` with a reason.
+
+Before a new check counts, spoil what it checks in a copy of the repository and see it fail with a clear message.
+
+## The unit tests
+
+The row `unit-amcore` covers all of `AMCore/Tests/AMCoreTests`. When you add unit tests, raise `expect_tests` by as
+many. The runner also reads the test files, and fails when a test is written there and did not run.
+`not_on_linux` names the tests that need Apple's systems. `allowed_skips` names the tests that may skip. Each has a
+reason.
+
+## The rules
+
+`Tests/pipeline/check_rules.py` reads the workflows and the tests and fails on what the testing system does not allow.
+Its first lines list the rules. The breaks that are known are in `Tests/pipeline/known-exceptions.json`, each with a
+reason and a date, and every run prints them.
+
+`Tests/pipeline/old-screen-tests.txt` lists the old test classes in `UITests/`. No class may join them: new screen
+tests go in `UITests/Behaviours/`.
+
+## The bundle and the website
+
+The quick check compares the bundled pages with themselves. The website changes on its own days, so comparing the app
+with the website is a command of its own. It needs a copy of the published website:
+
+    python3 tools/test.py link-drift --site <folder>
+
+The quick check does not run it. The full run will.

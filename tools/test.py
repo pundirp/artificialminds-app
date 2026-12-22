@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+"""The one way to run a level of the app's tests.
+
+  python3 tools/test.py quick                       every check of the quick level, one after the other
+  python3 tools/test.py quick --kind unit           one kind alone: unit, check or pages (the workflow's jobs)
+  python3 tools/test.py quick --only ID [ID ...]    chosen rows alone, while you work
+  python3 tools/test.py quick --combine FOLDER      join the jobs' summaries into the level's one summary
+  python3 tools/test.py quick --list                what the level holds, without running it
+  python3 tools/test.py link-drift --site FOLDER    the bundle and the app's words against a copy of the website
+
+What a level holds is written in Tests/REGISTER.json (Tests/README.md says how). The runner compares what was to run
+with what ran and prints one summary. The exit status is 1 when a check failed, when a check that was to run did not,
+or when the level took longer than its budget. Python 3 standard library only.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEVELS = ("quick", "gate", "full")
+KINDS = ("unit", "check", "pages")
+FIELDS = ("id", "name", "area", "levels", "devices")
+UNIT_TESTS = "AMCore/Tests/AMCoreTests"
+DEFAULT_LIMIT = 120          # seconds a row may take when it gives no limit of its own
+
+
+class Bad(Exception):
+    """The register or the call is wrong: nothing can be said about the tests."""
+
+
+# ---------------------------------------------------------------- the register
+
+def load_register(root):
+    path = os.path.join(root, "Tests", "REGISTER.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            reg = json.load(f)
+    except (OSError, ValueError) as e:
+        raise Bad(f"Tests/REGISTER.json cannot be read: {e}")
+    faults = register_faults(reg)
+    if faults:
+        raise Bad("Tests/REGISTER.json is not right:\n  " + "\n  ".join(faults))
+    return reg
+
+
+def register_faults(reg):
+    faults, seen = [], set()
+    for level in LEVELS:
+        if level not in reg.get("levels", {}):
+            faults.append(f"levels: {level} is missing")
+    for i, row in enumerate(reg.get("rows", [])):
+        name = row.get("id") or f"row {i + 1}"
+        for field in FIELDS:
+            if field not in row:
+                faults.append(f"{name}: no {field}")
+        if row.get("id") in seen:
+            faults.append(f"{name}: the id is used twice")
+        seen.add(row.get("id"))
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(row.get("id"))):
+            faults.append(f"{name}: an id holds small letters, digits and hyphens alone")
+        levels = row.get("levels") or []
+        if not levels:
+            faults.append(f"{name}: it belongs to no level, so it would never run")
+        faults += [f"{name}: no level is called {x}" for x in levels if x not in LEVELS]
+        if row.get("kind") not in KINDS:
+            faults.append(f"{name}: kind is {row.get('kind')}, not one of {', '.join(KINDS)}")
+        if not row.get("run"):
+            faults.append(f"{name}: no command to run")
+        if not row.get("tests"):
+            faults.append(f"{name}: names no test file")
+        if row.get("kind") == "unit" and not row.get("expect_tests"):
+            faults.append(f"{name}: a unit row gives expect_tests")
+    return faults
+
+
+# ---------------------------------------------------------------- running one row
+
+def run_command(command, cwd, limit, log):
+    """Runs a command, keeps all it prints in a file. Returns (exit status or None when it ran out of time, text)."""
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    with open(log, "wb") as f:
+        p = subprocess.Popen(command, cwd=cwd, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                             start_new_session=True)
+        try:
+            code = p.wait(timeout=limit)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)     # the whole group: a test runner starts others
+            p.wait()
+            code = None
+        except BaseException:
+            os.killpg(p.pid, signal.SIGKILL)
+            raise
+    with open(log, encoding="utf-8", errors="replace") as f:
+        return code, f.read()
+
+
+def run_row(row, root, out):
+    """Runs one row. The result holds status (passed, failed, skipped), seconds and the reasons in plain words."""
+    r = {"id": row["id"], "name": row["name"], "kind": row["kind"], "status": "failed", "seconds": 0.0, "why": []}
+    command = list(row["run"])
+    if command[0] == "python3":
+        command[0] = sys.executable
+    elif not shutil.which(command[0]):
+        r["status"] = "skipped"
+        r["why"] = ["no Swift toolchain" if command[0] == "swift" else f"{command[0]} is not installed"]
+        r["no_toolchain"] = command[0] == "swift"
+        return r
+    limit = row.get("limit_seconds", DEFAULT_LIMIT)
+    began = time.time()
+    code, text = run_command(command, os.path.join(root, row.get("cwd", ".")), limit,
+                             os.path.join(out, "logs", row["id"] + ".txt"))
+    r["seconds"] = round(time.time() - began, 1)
+    if code is None:
+        r["why"].append(f"it was stopped after its limit of {limit} seconds")
+    elif code != 0:
+        r["why"].append(f"it ended with exit status {code}")
+    judge = judge_unit if row["kind"] == "unit" else judge_check
+    judge(row, root, text, r)
+    if not r["why"]:
+        r["status"] = "passed"
+    elif r.pop("said_skipped", False) and code == 0:
+        r["status"] = "skipped"
+    if r["status"] == "failed" and "tail" not in r:
+        r["tail"] = [x for x in text.splitlines() if x.strip()][-25:]
+    return r
+
+
+def judge_check(row, root, text, r):
+    """A check passes when it ends with status 0, says that it skipped nothing and prints what shows it did its work."""
+    for line in text.splitlines():
+        m = re.match(r"SKIPPED: *(.*)", line) or re.match(r"OK \((.*skipped=\d+.*)\)$", line)
+        if m:
+            r["said_skipped"] = True
+            r["why"].append("part of it was skipped: " + (m[1] or "no reason given"))
+    proof = row.get("must_print")
+    if proof:
+        need, got = row.get("at_least", 1), len(re.findall(proof, text, re.M))
+        if got < need:
+            r["said_skipped"] = False
+            r["why"].append(f"it printed \"{proof}\" {got} time(s), at least {need} were expected")
+
+
+# ---------------------------------------------------------------- the unit tests
+
+def tests_in_tree(root, folder=UNIT_TESTS):
+    """Every Class/testName written in the Swift files of a folder, by reading them."""
+    names = set()
+    for base, _, files in os.walk(os.path.join(root, folder)):
+        for file in files:
+            if not file.endswith(".swift"):
+                continue
+            current = None
+            with open(os.path.join(base, file), encoding="utf-8") as f:
+                for line in f:
+                    m = re.match(r"(?:@\w+ +|final +|open +|public +)*(?:class|extension) +(\w+)", line)
+                    if m:
+                        current = m[1]
+                    m = re.match(r" +(?:@\w+ +|final +)*func +(test\w*) *\( *\)", line)
+                    if m and current:
+                        names.add(f"{current}/{m[1]}")
+    return names
+
+
+def read_swift_test(text):
+    """What `swift test --parallel --verbose` says about each test: passed, failed or skipped, with skip reasons."""
+    result, seconds, reasons, errors = {}, {}, {}, {}
+    for m in re.finditer(r"Test Case '(?:\w+\.)?(\w+)\.(\w+)' (passed|failed|skipped) \(([\d.]+) seconds\)", text):
+        result[f"{m[1]}/{m[2]}"] = m[3]
+        seconds[f"{m[1]}/{m[2]}"] = float(m[4])
+    for m in re.finditer(r"([\w+.-]+\.swift:\d+): (?:error: )?(?:\w+\.)?(\w+)\.(test\w*) : (.*)", text):
+        name, words = f"{m[2]}/{m[3]}", m[4]
+        if "Test skipped" in words:
+            reasons[name] = words.split("Test skipped", 1)[1].lstrip(": -") or "no reason given"
+        elif ": error: " in m[0]:
+            errors.setdefault(name, []).append(f"{m[1]}: {words}")
+    started = {f"{a}/{b}" for a, b in re.findall(r"\[\d+/\d+\] Testing \w+\.(\w+)/(\w+)", text)}
+    return result, seconds, reasons, errors, started
+
+
+def judge_unit(row, root, text, r):
+    result, seconds, reasons, errors, started = read_swift_test(text)
+    allowed, elsewhere = row.get("allowed_skips", {}), row.get("not_on_linux", {})
+    ran = {n for n, s in result.items() if s != "skipped"}
+    skipped = {n for n, s in result.items() if s == "skipped"}
+    failed = {n for n, s in result.items() if s == "failed"}
+    written = tests_in_tree(root)
+    lost = sorted(written - set(result) - set(elsewhere))
+    expect = row["expect_tests"]
+    r["tests"] = {"expected": expect, "reported": len(result), "passed": len(ran - failed), "failed": len(failed),
+                  "skipped": {n: reasons.get(n, "no reason given") for n in sorted(skipped)},
+                  "slowest": [[n, seconds[n]] for n in sorted(seconds, key=seconds.get, reverse=True)[:10]]}
+    if len(result) < expect:
+        r["why"].append(f"{len(result)} unit tests ran, the register expects {expect}")
+    elif len(result) > expect:
+        r.setdefault("notes", []).append(f"{len(result)} unit tests ran and the register expects {expect}: raise "
+                                         f"expect_tests of {row['id']} to {len(result)}")
+    if lost:
+        r["why"].append(f"{len(lost)} written in {UNIT_TESTS} did not run: " + ", ".join(lost[:10]) +
+                        (" and more" if len(lost) > 10 else ""))
+    for n in sorted(failed):
+        r["why"].append(f"{n} failed: " + " / ".join(errors.get(n, ["no message"])[:3]))
+    for n in sorted((started | set(errors)) - set(result)):
+        r["why"].append(f"{n} started and gave no result: it crashed or was stopped")
+    for n in sorted(skipped - set(allowed)):
+        r["why"].append(f"{n} was skipped and is not in allowed_skips: {reasons.get(n, 'no reason given')}")
+    for n in sorted(set(allowed) & ran):
+        r.setdefault("notes", []).append(f"{n} is in allowed_skips and ran: take it out of the list")
+
+
+# ---------------------------------------------------------------- the summary
+
+def seconds_words(s):
+    return f"{s:.0f} s" if s < 90 else f"{int(s) // 60} min {int(s) % 60:02d} s"
+
+
+def summarise(level, scope, expected, results, seconds, budget, allow_missing=False):
+    """Compares what was to run with what ran. `expected` is a list of rows, `results` what came back."""
+    by = {r["id"]: r for r in results}
+    s = {"level": level, "scope": scope, "expected": len(expected), "seconds": round(seconds, 1),
+         "budget_seconds": budget, "results": [], "problems": []}
+    counts = dict(passed=0, failed=0, skipped=0, missing=0)
+    for row in expected:
+        r = by.get(row["id"])
+        if r is None:
+            r = {"id": row["id"], "name": row["name"], "kind": row["kind"], "status": "missing", "seconds": 0,
+                 "why": ["it was to run and did not"]}
+        counts[r["status"]] += 1
+        s["results"].append(r)
+        if r["status"] == "passed" or (r.get("no_toolchain") and allow_missing):
+            continue
+        s["problems"].append(f"{r['id']}: {r['status']}")
+    s.update(counts, ran=counts["passed"] + counts["failed"])
+    s["partial"] = scope != "whole level" or (counts["skipped"] > 0 and allow_missing)
+    s["over_budget"] = bool(budget and seconds > budget)
+    if s["over_budget"]:
+        s["problems"].append(f"over budget: {seconds_words(seconds)}, the level has {seconds_words(budget)}")
+    s["ok"] = not s["problems"]
+    return s
+
+
+def as_text(s, markdown=False):
+    b = (lambda x: f"**{x}**") if markdown else (lambda x: x)
+    item = "- " if markdown else "  "
+    title = f"{s['level']} ({s['scope']})"
+    verdict = "PASSED" if s["ok"] else "FAILED"
+    if s["ok"] and s["partial"]:
+        verdict = "PASSED for this part of the level alone"
+    over = "yes" if s["over_budget"] else "no"
+    budget = f" of {seconds_words(s['budget_seconds'])}" if s["budget_seconds"] else ", no budget set yet"
+    lines = [("### " if markdown else "==== ") + f"{title}: {verdict}", "",
+             f"{s['expected']} to run, {s['ran']} ran, {s['passed']} passed, {s['failed']} failed, "
+             f"{s['skipped']} skipped, {s['missing']} did not run. Time {seconds_words(s['seconds'])}{budget}. "
+             f"Over budget: {over}.", ""]
+    if not s["expected"]:
+        lines += [f"0 rows: the register holds nothing for {title} yet.", ""]
+    for r in s["results"]:
+        t = r.get("tests")
+        extra = f", {t['reported']} tests" if t else ""
+        lines.append(f"{item}{b(r['status'])}  {r['id']}: {r['name']} ({seconds_words(r['seconds'])}{extra})")
+        for w in r["why"] + r.get("notes", []):
+            lines.append(f"{'  - ' if markdown else '      '}{w}")
+        for n, why in (t["skipped"] if t else {}).items():
+            lines.append(f"{'  - ' if markdown else '      '}skipped inside: {n}: {why}")
+    if s["problems"]:
+        lines += ["", b("Not right:")] + [item + p for p in s["problems"]]
+    return "\n".join(lines) + "\n"
+
+
+def finish(s, out, name):
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, name + ".json"), "w", encoding="utf-8") as f:
+        json.dump(s, f, indent=1)
+        f.write("\n")
+    with open(os.path.join(out, name + ".md"), "w", encoding="utf-8") as f:
+        f.write(as_text(s, markdown=True))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(as_text(s, markdown=True) + "\n")
+    print()
+    print(as_text(s), end="")
+    return 0 if s["ok"] else 1
+
+
+# ---------------------------------------------------------------- the commands
+
+def level_command(a, root):
+    reg = load_register(root)
+    rows = [r for r in reg["rows"] if a.command in r["levels"]]
+    budget = reg["levels"][a.command].get("budget_seconds")
+    if a.list:
+        for r in rows:
+            print(f"{r['kind']:6} {r['id']}: {r['name']}")
+        print(f"{len(rows)} rows")
+        return 0
+    if a.combine:
+        return combine(a, rows, budget)
+    scope = "whole level"
+    if a.kind:
+        rows, scope = [r for r in rows if r["kind"] == a.kind], f"kind {a.kind}"
+    if a.only:
+        unknown = set(a.only) - {r["id"] for r in rows}
+        if unknown:
+            raise Bad("no such row in this level: " + ", ".join(sorted(unknown)))
+        rows, scope = [r for r in rows if r["id"] in a.only], "chosen rows"
+    if not rows and a.kind != "pages":           # the page checks are being built; every other empty set is a mistake
+        raise Bad(f"the register holds nothing for {a.command}, {scope}: nothing would be tested")
+    began = float(os.environ.get("AM_JOB_STARTED") or time.time())
+    results = []
+    for row in rows:
+        print(f"-- {row['id']}: {row['name']}", flush=True)
+        r = run_row(row, root, a.out)
+        results.append(r)
+        print(f"   {r['status']} in {seconds_words(r['seconds'])}", flush=True)
+        for line in r.get("tail", []) if r["status"] == "failed" else []:
+            print("   | " + line)
+        for name, sec in r.get("tests", {}).get("slowest", []):
+            print(f"   slow: {sec:.1f} s {name}")
+    ended = time.time()
+    s = summarise(a.command, scope, rows, results, ended - began, budget, a.allow_missing_toolchain)
+    s["started_at"], s["ended_at"] = began, ended
+    return finish(s, a.out, f"{a.command}-{a.kind or ('chosen' if a.only else 'all')}")
+
+
+def combine(a, rows, budget):
+    """The level's one summary from the summaries its jobs wrote. A job that wrote none shows as rows not run."""
+    parts = []
+    for base, _, files in os.walk(a.combine):
+        for file in sorted(files):
+            if file.startswith(a.command + "-") and file.endswith(".json"):
+                with open(os.path.join(base, file), encoding="utf-8") as f:
+                    parts.append(json.load(f))
+    results = [r for p in parts for r in p["results"] if r["status"] != "missing"]
+    twice = sorted({r["id"] for r in results if sum(x["id"] == r["id"] for x in results) > 1})
+    if parts:
+        seconds = max(time.time(), *(p["ended_at"] for p in parts)) - min(p["started_at"] for p in parts)
+    else:
+        seconds = 0
+    s = summarise(a.command, "whole level", rows, results, seconds, budget)
+    s["problems"] += [f"{x}: two jobs ran it" for x in twice]
+    if not parts:
+        s["problems"].append("no job left a summary")
+    if not rows:
+        s["problems"].append("the register holds nothing for this level")
+    s["ok"] = not s["problems"]
+    return finish(s, a.out, a.command)
+
+
+def link_drift(a, root):
+    """Not part of the quick check: the website changes on its own days, so this can fail with no change in the app."""
+    if not a.site or not os.path.isfile(os.path.join(a.site, "index.html")):
+        raise Bad("link-drift needs --site FOLDER, a copy of the published website")
+    site, py = os.path.abspath(a.site), sys.executable
+    rows = [
+        {"id": "drift-bundle", "name": "Every bundled file is the website's own copy", "kind": "check",
+         "run": [py, "Tests/link/check_bundle.py", "--site", site], "must_print": r"^RESULT 0 FAIL"},
+        {"id": "drift-hooks", "name": "The website's pages still have the marks the app relies on", "kind": "check",
+         "run": [py, "tools/check-pages.py", site, "--index", "Starter/app.json", "--baseline",
+                 "tools/page-hooks.json"], "must_print": r"^OK$"},
+        {"id": "drift-words", "name": "Titles, card lines and chapters equal the website's", "kind": "check",
+         "run": [py, "tools/sync-index-words.py", site, "--dry-run"], "must_print": r"^0 field\(s\) changed"},
+    ]
+    began = time.time()
+    results = []
+    for row in rows:
+        print(f"-- {row['id']}: {row['name']}", flush=True)
+        r = run_row(row, root, a.out)
+        results.append(r)
+        for line in r.get("tail", []):
+            print("   | " + line[:300])
+    return finish(summarise("link-drift", "whole level", rows, results, time.time() - began, None), a.out,
+                  "link-drift")
+
+
+def main(argv=None, root=ROOT):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=LEVELS + ("link-drift",))
+    ap.add_argument("--kind", choices=KINDS)
+    ap.add_argument("--only", nargs="+", metavar="ID")
+    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--combine", metavar="FOLDER")
+    ap.add_argument("--site", metavar="FOLDER")
+    ap.add_argument("--out", default=os.path.join(root, "artifacts", "test-results"))
+    ap.add_argument("--allow-missing-toolchain", action="store_true",
+                    help="on a machine without Swift: run the rest and do not fail for the unit tests")
+    a = ap.parse_args(argv)
+    a.out = os.path.abspath(a.out)
+    try:
+        return link_drift(a, root) if a.command == "link-drift" else level_command(a, root)
+    except Bad as e:
+        print(f"STOPPED: {e}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

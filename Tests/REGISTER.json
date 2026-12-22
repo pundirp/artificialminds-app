@@ -1,0 +1,276 @@
+{
+ "about": "What the tests of this app cover. Tests/README.md says how to read it and how to add a row.",
+ "levels": {
+  "quick": {
+   "budget_seconds": 300
+  },
+  "gate": {
+   "budget_seconds": 1200
+  },
+  "full": {
+   "budget_seconds": null
+  }
+ },
+ "helpers": {
+  "Tests/pipeline/scan_log.py": "a tool for the Mac jobs that come later; test_scan_log.py tests it"
+ },
+ "rows": [
+  {
+   "id": "unit-amcore",
+   "name": "The app's logic does what its unit tests say",
+   "area": "Logic with no screen",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "unit",
+   "run": [
+    "swift",
+    "test",
+    "--parallel",
+    "--verbose"
+   ],
+   "tests": [
+    "AMCore/Tests/AMCoreTests"
+   ],
+   "cwd": "AMCore",
+   "limit_seconds": 360,
+   "expect_tests": 518,
+   "allowed_skips": {},
+   "not_on_linux": {
+    "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch": "it opens a picture with ImageIO, which Apple's systems alone have",
+    "ImageResponseTests/testTruncatedJPEGAndLegacyThumbnailApprovals": "it opens a picture with ImageIO, which Apple's systems alone have"
+   }
+  },
+  {
+   "id": "privacy-manifests",
+   "name": "The privacy manifests declare exactly the Apple interfaces the code uses",
+   "area": "Privacy",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "tools/check-privacy.py"
+   ],
+   "tests": [
+    "tools/check-privacy.py"
+   ],
+   "must_print": "^Privacy manifests declare exactly"
+  },
+  {
+   "id": "isolated-build",
+   "name": "The test build that is cut off from the network cannot reach it",
+   "area": "Privacy",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Testing/isolated/check.py"
+   ],
+   "tests": [
+    "Testing/isolated/check.py"
+   ],
+   "must_print": "^Static checks passed"
+  },
+  {
+   "id": "bundle-words",
+   "name": "Titles, card lines and chapters in the app equal the bundled pages",
+   "area": "Site and app link",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "tools/sync-index-words.py",
+    "--check-bundle"
+   ],
+   "tests": [
+    "tools/sync-index-words.py"
+   ],
+   "must_print": "^OK: \\d+ words"
+  },
+  {
+   "id": "bundle-complete",
+   "name": "Every link, anchor and file inside the bundled pages leads somewhere",
+   "area": "Site and app link",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Tests/link/check_bundle.py"
+   ],
+   "tests": [
+    "Tests/link/check_bundle.py"
+   ],
+   "must_print": "^RESULT 0 FAIL"
+  },
+  {
+   "id": "bundle-hooks",
+   "name": "The bundled pages have the marks the app's reader relies on",
+   "area": "Site and app link",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "tools/check-pages.py",
+    "Pages",
+    "--index",
+    "Starter/app.json",
+    "--baseline",
+    "tools/page-hooks.json"
+   ],
+   "tests": [
+    "tools/check-pages.py"
+   ],
+   "must_print": "^OK$"
+  },
+  {
+   "id": "reader-place",
+   "name": "The reader's place is found again after a new text size, a turn or new content",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-reader-place.js"
+   ],
+   "tests": [
+    "tools/test-reader-place.js"
+   ],
+   "must_print": "^PASS ",
+   "at_least": 158
+  },
+  {
+   "id": "reader-clipping",
+   "name": "The full-size newspaper view opens and closes and leaves the reader's place alone",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-reader-clipping.js"
+   ],
+   "tests": [
+    "tools/test-reader-clipping.js"
+   ],
+   "must_print": "^PASS ",
+   "at_least": 33
+  },
+  {
+   "id": "canon-detail",
+   "name": "A Canon book opens, closes and keeps its place",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-canon-detail.js"
+   ],
+   "tests": [
+    "tools/test-canon-detail.js"
+   ],
+   "must_print": "^38 Canon detail checks passed"
+  },
+  {
+   "id": "experiment-landing",
+   "name": "A search result opens an experiment at the right line",
+   "area": "Search",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-experiment-landing.js"
+   ],
+   "tests": [
+    "tools/test-experiment-landing.js"
+   ],
+   "must_print": "^10 experiment landing checks passed"
+  },
+  {
+   "id": "experiment-type",
+   "name": "An open experiment follows the text size and keeps the reader's answer",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-experiment-type.js"
+   ],
+   "tests": [
+    "tools/test-experiment-type.js"
+   ],
+   "must_print": "^Experiment type script passed"
+  },
+  {
+   "id": "pipeline-rules",
+   "name": "The workflows and the tests keep the testing system's rules",
+   "area": "Pipelines",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Tests/pipeline/check_rules.py"
+   ],
+   "tests": [
+    "Tests/pipeline/check_rules.py"
+   ],
+   "must_print": "^\\d+ rules read, 0 new break"
+  },
+  {
+   "id": "pipeline-self-tests",
+   "name": "The runner, the rule checker and the log scan catch what they are for",
+   "area": "Pipelines",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tests/pipeline"
+   ],
+   "tests": [
+    "Tests/pipeline/test_runner.py",
+    "Tests/pipeline/test_rules.py",
+    "Tests/pipeline/test_scan_log.py"
+   ],
+   "must_print": "^Ran [1-9]\\d* tests"
+  }
+ ]
+}
