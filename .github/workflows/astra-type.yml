@@ -1,0 +1,33 @@
+name: Reader layout
+on:
+  push:
+    branches: ['astra/ios-webkit-1221-t3']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: c1eb05f266e6cd48c891855a9844e772a4916faf
+          persist-credentials: false
+      - name: Apply the designated branch changes over the current integration snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = c1eb05f266e6cd48c891855a9844e772a4916faf
+          git fetch --no-tags --depth=1 https://github.com/pundirp/artificialminds-app.git 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
+          for rev in ae15b28bfb62195418d10aa2a6a9d5348994a8c1; do
+            git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
+            git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --3way --index
+          done
+          git diff --cached --stat
+
+      - name: Check the offline bundle and experiment controls
+        run: |
+          npm install --prefix /tmp/layout --no-audit --no-fund --ignore-scripts playwright@1.56.1
+          NODE_PATH=/tmp/layout/node_modules node tools/reader-fit.cjs 1.35
