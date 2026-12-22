@@ -131,6 +131,50 @@ final class CornerTurnTests: CornerCase {
         if !lost.isEmpty { fault("a tap on a picture opens nothing: \(lost) of \(tries)") }
     }
 
+    /// In run 51072325726 a picture tapped after a pull after a turn stayed shut, 7 of 8 times on an iPad. Which part of
+    /// that sequence loses the tap: the turn, the pull in the turn, or the pull alone?
+    func testAPictureOpensAfterAPullAndATurn() {
+        launch()
+        tab("Gallery").tap()
+        sleep(2)
+        waits(off: true)
+        drag(-0.6); drag(-0.6)
+        sleep(2)
+        var lost: [String: Int] = [:], tries: [String: Int] = [:]
+        func attempt(_ kind: String) {
+            drag(-0.25); drag(0.25)
+            sleep(1)
+            thaw()
+            let r = readable.insetBy(dx: 0, dy: 70)
+            guard let p = pictures().first(where: { r.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) else { return say("\(kind): no picture in reach") }
+            tries[kind, default: 0] += 1
+            let e = app.buttons.matching(NSPredicate(format: "label == %@", p.label)).firstMatch, close = any("viewer-close")
+            func tap() -> Bool { tapPoint(CGPoint(x: p.frame.midX, y: p.frame.midY)); return close.waitForExistence(timeout: 4) }
+            var up = tap()
+            let now = e.exists ? e.frame : .zero
+            say("\(kind): '\(p.label)' at \(Int(p.frame.midX)),\(Int(p.frame.midY)), 4 s later at \(Int(now.midX)),\(Int(now.midY)): opened \(up)")
+            if !up {
+                lost[kind, default: 0] += 1
+                shot("pull-lost-\(kind)-\(tries[kind]!)")
+                if now.width > 0 { tapPoint(CGPoint(x: now.midX, y: now.midY)); up = close.waitForExistence(timeout: 4) }
+                say("\(kind): a second tap where it stands now: opened \(up)")
+            }
+            if up { close.tap(); _ = close.waitForNonExistence(timeout: 5) }
+            sleep(1)
+        }
+        for _ in 0..<4 { attempt("no turn") }
+        for i in 0..<8 {
+            let side = i % 2 == 0, was = window
+            XCUIDevice.shared.orientation = side ? .landscapeLeft : .portrait
+            let t = Date()
+            while Date().timeIntervalSince(t) < 6 { thaw(); let w = window; if (w.width > w.height) == side && w != was { break } }
+            if i < 4 { attempt(side ? "pulled in the turn to its side" : "pulled in the turn back") }
+            else { sleep(3); attempt(side ? "pulled 3 s after the turn to its side" : "pulled 3 s after the turn back") }
+        }
+        say("tries \(tries), lost \(lost)")
+        if !lost.isEmpty { fault("a tap on a picture opens nothing: \(lost) of \(tries)") }
+    }
+
     /// How far a finger must pull the Menu down before it closes. Only counts; nothing here can fail.
     func testHowFarAPullClosesTheMenu() {
         launch()

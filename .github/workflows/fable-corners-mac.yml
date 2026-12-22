@@ -53,7 +53,7 @@ jobs:
           rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
                        key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
           types = get("devicetypes")
-          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)"), ("old", "iPad Pro 13-inch (M5)"), ("mid", "iPhone SE (3rd generation)")):
+          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)"), ("old", "iPad Pro 13-inch (M5)")):
               fit = [t for t in types if t["name"] == want or "iPad" in want and t["name"].startswith(want)]
               print(key, *next((t["identifier"], x["identifier"]) for t in fit for x in rts
                                if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", []))))
@@ -88,7 +88,7 @@ jobs:
         run: |
           read -r _ FIRST < .corner/sims.txt
           BIN="$(cd "$(sh tools/install-xcodegen.sh 2> /dev/null)" && pwd)"
-          for one in old:22e062132af67df960104e3cca73a95f2aa4c611 mid:78441416215f033880352190f6491a9b3ff7931c; do
+          for one in old:22e062132af67df960104e3cca73a95f2aa4c611; do
             D="${one%%:*}"
             git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${one#*:}" > /dev/null 2>&1
             mkdir -p "$D" && git archive HEAD | tar -x -C "$D" && rm -rf "$D/App" "$D/AMCore" && git archive FETCH_HEAD App AMCore | tar -x -C "$D"
@@ -147,7 +147,7 @@ jobs:
           done < .corner/sims.txt
           code=0
           for p in $(cat .corner/pids); do wait "$p" || code=1; done
-          for key in iphone old mid ipad; do
+          for key in iphone old ipad; do
             { grep -E "^CORNER|^FINGER|^SG\\||^RL\\||^F18ADDR.*FAIL|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE|not received|not idle|quiesce" ".corner/$key-raw.log" || true; } \
               | cut -c1-1500 | python3 -I -u tools/fable-corners/scrub.py > "corner-out/$key.txt"
             echo "=== $key"; cat "corner-out/$key.txt"

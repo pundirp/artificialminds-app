@@ -1,5 +1,3 @@
 # The one Mac job: simulator, then its tests; a leading minus skips one; "-first" runs before the others there, "-last" after.
-iphone: CornerTurnTests/testAPictureOpensAfterATurn
-mid: CornerTurnTests/testHowFarAPullClosesTheMenu
-ipad: CornerTurnTests/testAPictureOpensAfterATurn
-old: CornerTurnTests/testAPictureOpensAfterATurn
+ipad: CornerTurnTests/testAPictureOpensAfterAPullAndATurn
+old: CornerTurnTests/testAPictureOpensAfterAPullAndATurn
