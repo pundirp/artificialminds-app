@@ -29,7 +29,7 @@ final class ContinueReadingRuleTests: XCTestCase {
         XCTAssertEqual(strip, "3", "also while the glance is on screen")
         book.closed(atLine: true, at: at(210))
         XCTAssertEqual(strip, "3")
-        XCTAssertEqual(book.continueReading(router: router)?.place.progress, 0.4)
+        XCTAssertEqual(book.continueReading(router: router)?.place.progress ?? 0, 0.4, accuracy: 0.0001)
         XCTAssertEqual(book.place(for: essay("4").url)?.progress, 0.88, "the glanced essay still opens where it was left")
     }
 
@@ -49,17 +49,43 @@ final class ContinueReadingRuleTests: XCTestCase {
         XCTAssertEqual(book.continueReading(router: router)?.place.progress, 0)
     }
 
-    func testAFinishedEssayLeavesAndAGlanceDoesNotFillItsPlace() {
-        book.opened(essay("4"), at: at(0)); scroll("4", to: 0.5, at: 2); book.closed(at: at(5))
+    private var offer: String? { book.strip(router: router).map { ($0.isNext ? "next " : "") + $0.piece.id } }
+
+    /// The owner's decision of 22 December: Home always shows the strip.
+    func testAfterFinishingTheStripOffersTheOlderUnfinishedEssay() {
+        read("4", to: 0.5, start: 0, seconds: 60)
+        read("5", to: 0.3, start: 100, seconds: 60)
+        XCTAssertEqual(offer, "5")
+        read("3", to: 1, start: 200, seconds: 100)
+        XCTAssertEqual(offer, "5", "the most recent other unfinished essay")
+        read("5", from: 0.3, to: 1, start: 400, seconds: 60)
+        XCTAssertEqual(offer, "4")
+    }
+
+    func testWithNothingUnfinishedTheStripOffersTheNextUnopened() {
+        let order = Fixture.index.pieces.filter { $0.kind == .essay && $0.status.isShown }.map(\.id)
+        let at3 = order.firstIndex(of: "3")!
+        XCTAssertEqual(offer, "next " + order[0], "a first launch: the first essay of the site's order")
+        // The one after essay 3 was glanced at from a search, so it has been opened: the one after that is next.
+        book.opened(essay(order[at3 + 1]), at: at(0)); scroll(order[at3 + 1], to: 0.5, at: 2); book.closed(atLine: true, at: at(5))
         read("3", to: 1, start: 10, seconds: 100)
-        XCTAssertNil(strip, "nothing read is unfinished: an essay only glanced at does not come back")
-        read("5", to: 0.3, start: 200, seconds: 60)
-        read("3", from: 0.9, to: 1, start: 300, seconds: 60)
-        XCTAssertNil(strip, "the newest essay is finished: no strip, and no older essay in its place")
-        XCTAssertEqual(book.continueReading(router: router, offersOlder: true)?.piece.id, "5",
-                       "the other way: the unfinished essay that was really read, never the one glanced at")
-        read("4", to: 0.6, start: 400, seconds: 30)
-        XCTAssertEqual(strip, "4", "the next essay read brings the strip back")
+        XCTAssertNil(strip, "nothing read is unfinished")
+        XCTAssertEqual(offer, "next " + order[at3 + 2], "never the essay glanced at")
+        // The last essay of the order finished: round to the first unopened.
+        read(order.last!, to: 1, start: 200, seconds: 60)
+        XCTAssertEqual(offer, "next " + order.first { $0 != "3" && $0 != order[at3 + 1] }!)
+    }
+
+    func testTheStripShowsUntilEveryEssayIsFinished() {
+        let order = Fixture.index.pieces.filter { $0.kind == .essay && $0.status.isShown }.map(\.id)
+        for (i, id) in order.enumerated() {
+            XCTAssertNotNil(offer, "before essay \(id)")
+            if i == 0 { book.opened(essay(id), at: at(0)); scroll(id, to: 0.2, at: 1); book.closed(at: at(3)) }
+            else { read(id, to: 1, start: Double(i) * 1000, seconds: 60) }
+        }
+        XCTAssertEqual(offer, order[0], "the one only glanced at is the last left")
+        read(order[0], to: 1, start: 90_000, seconds: 60)
+        XCTAssertNil(offer, "every essay is finished")
     }
 
     func testFinishedHoldsAfterALookBackAndEndsWithANewStart() {
@@ -98,7 +124,7 @@ final class ContinueReadingRuleTests: XCTestCase {
         book.opened(essay("3"), at: at(200)); scroll("3", to: 0.88, at: 201)
         book.closed(atLine: true, at: at(208))
         scroll("3", to: 0.88, at: 208.2)   // the page's last post while it slides away
-        XCTAssertEqual(book.place(for: essay("3").url)?.progress, 0.4)
+        XCTAssertEqual(book.place(for: essay("3").url)?.progress ?? 0, 0.4, accuracy: 0.0001)
         // Opened from Home and moved on a little, however briefly: that is reading on.
         book.opened(essay("3"), at: at(300)); scroll("3", to: 0.42, at: 303); book.closed(at: at(305))
         XCTAssertEqual(book.place(for: essay("3").url)?.progress, 0.42)

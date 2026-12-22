@@ -148,13 +148,8 @@ final class ShellFixTests: XCTestCase {
         XCTAssertTrue(app.webViews.firstMatch.exists, "the strip opens the essay")
     }
 
-    /// One essay read part way, then another read to its end: no strip, and the older essay does not come back.
-    func testAFinishedEssayLeavesTheStrip() {
-        launch()
-        openFromLatest("Who Learns Faster")
-        read(24)
-        back()
-        openFromLatest("Same Camera")
+    private func readToTheEnd(_ title: String) {
+        openFromLatest(title)
         read(20)
         let more = app.webViews.staticTexts["Read next"].firstMatch
         for _ in 0..<45 where !(more.exists && more.isHittable) { app.swipeUp(velocity: .fast) }
@@ -165,8 +160,36 @@ final class ShellFixTests: XCTestCase {
         back()
         tab("Home").tap()
         sleep(2)
-        shot("continue-4-finished")
-        XCTAssertFalse(strip.exists, "a finished essay leaves no strip: \(strip.exists ? strip.label : "")")
+    }
+
+    /// The owner's decision of 22 December: Home always shows the strip. After an essay is finished it offers the older
+    /// unfinished one.
+    func testAFinishedEssayGivesWayToTheOlderOne() {
+        launch()
+        openFromLatest("Who Learns Faster")
+        read(24)
+        back()
+        readToTheEnd("Same Camera")
+        shot("continue-4-older")
+        say("finished, with an older one part read: \(strip.exists ? strip.label : "none")")
+        XCTAssertTrue(strip.exists && strip.label == "Continue reading, Who Learns Faster, a Toddler or a Chatbot?")
+    }
+
+    /// With nothing part read it offers the next essay not opened: on a first launch the first one, after the last essay
+    /// of the order the first again.
+    func testWithNothingUnfinishedTheNextEssayIsOffered() {
+        launch()
+        XCTAssertTrue(strip.waitForExistence(timeout: 8), "a first launch has the strip")
+        shot("continue-5-first-launch")
+        XCTAssertTrue(strip.label.hasPrefix("Read next, Can Artificial Minds Feel?"), strip.label)
+        readToTheEnd("Same Camera")
+        shot("continue-6-next")
+        say("finished, with nothing else read: \(strip.exists ? strip.label : "none")")
+        XCTAssertTrue(strip.exists && strip.label.hasPrefix("Read next, Can Artificial Minds Feel?"))
+        strip.tap()
+        waitShown()
+        XCTAssertTrue(app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Can Artificial Minds Feel'")).firstMatch
+            .waitForExistence(timeout: 10), "the strip opens the essay it names")
     }
 
     // MARK: 2. Home (B8, B9, B34, owner's 9)

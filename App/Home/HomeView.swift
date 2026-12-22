@@ -55,30 +55,33 @@ struct HomeIntro: View {
 struct ContinueStrip: View {
     @Environment(AppModel.self) private var model
     var body: some View {
-        if let c = model.continueReading {
+        if let c = model.homeStrip {
+            let label = c.isNext ? Words.readNext : Words.continueReading
             Button {
                 model.go(.reader(pieceID: c.piece.id, fragment: nil))
             } label: {
                 VStack(alignment: .leading, spacing: 5) {
-                    SmallCapsLabel(text: Words.continueReading)
+                    SmallCapsLabel(text: label)
                     Text(c.piece.title).font(Theme.serif(17)).foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
-                    GeometryReader { g in
-                        ZStack(alignment: .leading) {
-                            Rectangle().fill(Theme.hair)
-                            Rectangle().fill(Theme.ink).frame(width: g.size.width * c.place.progress)
+                    if !c.isNext {
+                        GeometryReader { g in
+                            ZStack(alignment: .leading) {
+                                Rectangle().fill(Theme.hair)
+                                Rectangle().fill(Theme.ink).frame(width: g.size.width * c.progress)
+                            }
                         }
+                        .frame(height: 2)
+                        .accessibilityHidden(true)
                     }
-                    .frame(height: 2)
-                    .accessibilityHidden(true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 12)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text("\(Words.continueReading), \(c.piece.title)"))
+            .accessibilityLabel(Text("\(label), \(c.piece.title)"))
             .accessibilityIdentifier("continue-reading")
-            .accessibilityHint(Text("\(Int(c.place.progress * 100)) percent read"))
+            .accessibilityHint(c.isNext ? Text("") : Text("\(Int(c.progress * 100)) percent read"))
             // UI tests only (step 6, A28): an option measured for the owner; the shipped strip grows with the text.
             .dynamicTypeSize(...(TestSwitch.a28CapContinue ? DynamicTypeSize.xxxLarge : .accessibility5))
         }

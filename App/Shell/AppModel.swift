@@ -1048,7 +1048,7 @@ final class AppModel {
         return ledger?.files[SiteURL.key(piece.url)].map { store.has($0) } ?? false
     }
 
-    var continueReading: (piece: Piece, place: ReadingPlace)? { router.flatMap { places.continueReading(router: $0) } }
+    var homeStrip: PlaceBook.Strip? { router.flatMap { places.strip(router: $0) } }
 
     /// The text factor for a page: the Aa step times Dynamic Type's body scale, capped by the page's
     /// measured ceiling (technical design, section 6).
