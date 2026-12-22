@@ -328,7 +328,7 @@ final class ShellFixTests: XCTestCase {
         for size in ["size-100", "size-110", "size-120", "size-135"] {
             let b = app.buttons[size].firstMatch
             for _ in 0..<12 where !(b.exists && b.isHittable) { nudge(-0.2) }
-            XCTAssertTrue(b.exists && b.isHittable, "\(category) offers \(size)")
+            if !(b.exists && b.isHittable) { shot("size-\(category)-missing"); return XCTFail("\(category) offers \(size)") }
             b.tap()
             XCTAssertTrue(b.wait(for: \.isSelected, toEqual: true, timeout: 5), "\(category): \(size) is chosen")
             heights.append(sample.frame.height)

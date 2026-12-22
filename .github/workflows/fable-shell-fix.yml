@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-shell-fix
+  group: fable-shell-fix-2
   cancel-in-progress: false
 jobs:
   mac:
@@ -22,7 +22,6 @@ jobs:
       matrix:
         include:
           - { tag: se, type: "iPhone SE (3rd generation)" }
-          - { tag: ipad, type: "iPad Pro 13-inch (M5)" }
     defaults:
       run:
         shell: bash
@@ -134,7 +133,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { device: iphone, family: iPhone, names: "'iPhone SE (3rd generation)' 'iPhone 17e' 'iPhone 17'" }
           - { device: ipad, family: iPad, names: "'iPad Pro 13-inch (M5)'" }
     steps:
       - uses: actions/checkout@v7
@@ -162,10 +160,12 @@ jobs:
             xcrun simctl spawn "$SIM" defaults write "$d" DidShowContinuousPathIntroduction -bool true || true
           done
           ONLY=(); for t in $(grep '^suite:' .github/shellfix/run.txt | cut -d: -f2-); do ONLY+=("-only-testing:ArtificialMindsUITests/$t"); done
+          python3 .github/shellfix/server.py "$PWD" "$PWD/port.txt" > /dev/null 2>&1 & sleep 2
+          export TEST_RUNNER_AM_KEEP_PORT="$(cat port.txt)"
           rc=0
           xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
             -derivedDataPath DerivedData -resultBundlePath r.xcresult "${ONLY[@]}" > test.log 2>&1 || rc=$?
-          grep -E "Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test" test.log | cut -c1-500
+          grep -E "^SHELL|Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test" test.log | cut -c1-500
           exit "$rc"
       - name: Pictures
         if: always()

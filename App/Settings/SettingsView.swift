@@ -38,18 +38,16 @@ struct SettingsView: View {
                     Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(size / scale)))
                         .accessibilityIdentifier("size-sample")
                         .padding(.vertical, 12)
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: scale > 1.2 ? 1 : 2)) {
-                        ForEach(ReadingSize.offered, id: \.self) { step in
-                            let percent = Int((100 * step).rounded())
-                            Button { model.chooseSize(step, scale: scale) } label: {
-                                let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
-                                Text(name + " " + String(percent) + "%").underline(selected == step)
-                                    .frame(maxWidth: .infinity, minHeight: 44)
-                                    .background(selected == step ? Theme.tint : Color.clear, in: Capsule()).contentShape(Rectangle())
+                    // Plain stacks: in a lazy grid the sizes under the screen's foot were never made at the largest
+                    // system text on an iPhone SE, so they could not be scrolled to.
+                    let across = scale > 1.2 ? 1 : 2
+                    VStack(spacing: 8) {
+                        ForEach(Array(stride(from: 0, to: ReadingSize.offered.count, by: across)), id: \.self) { first in
+                            HStack(spacing: 8) {
+                                ForEach(ReadingSize.offered[first..<min(first + across, ReadingSize.offered.count)], id: \.self) {
+                                    sizeButton($0, scale: scale, chosen: selected == $0)
+                                }
                             }
-                            .foregroundStyle(selected == step ? Theme.red : Theme.ink)
-                            .accessibilityAddTraits(selected == step ? .isSelected : [])
-                            .accessibilityIdentifier("size-" + String(percent))
                         }
                     }.settingsRow()
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
@@ -134,6 +132,19 @@ struct SettingsView: View {
         .tint(Theme.ink)
         .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
         .task { await refreshKeptAsync() }
+    }
+
+    private func sizeButton(_ step: Double, scale: Double, chosen: Bool) -> some View {
+        let percent = Int((100 * step).rounded())
+        let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
+        return Button { model.chooseSize(step, scale: scale) } label: {
+            Text(name + " " + String(percent) + "%").underline(chosen)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(chosen ? Theme.tint : Color.clear, in: Capsule()).contentShape(Rectangle())
+        }
+        .foregroundStyle(chosen ? Theme.red : Theme.ink)
+        .accessibilityAddTraits(chosen ? .isSelected : [])
+        .accessibilityIdentifier("size-" + String(percent))
     }
 
     /// The title and Done, over the list and never on it: the system's bar let the sample text show through behind
