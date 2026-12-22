@@ -58,7 +58,10 @@ struct ContinueStrip: View {
         if let c = model.homeStrip {
             let label = c.isNext ? Words.readNext : Words.continueReading
             Button {
+                // Offered to read, it opens at its top, also when it was once read to its end.
+                model.nextReaderAtTop = c.isNext
                 model.go(.reader(pieceID: c.piece.id, fragment: nil))
+                model.nextReaderAtTop = false
             } label: {
                 VStack(alignment: .leading, spacing: 5) {
                     SmallCapsLabel(text: label)

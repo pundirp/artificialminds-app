@@ -87,7 +87,9 @@ final class ContinueReadingRuleTests: XCTestCase {
         }
         XCTAssertEqual(offer, order[0], "the one only glanced at is the last left")
         read(order[0], to: 1, start: 90_000, seconds: 60)
-        XCTAssertNil(offer, "every essay is finished")
+        XCTAssertEqual(offer, "next " + order[1], "every essay is finished: round again, after the last one")
+        read(order[1], to: 0.1, start: 95_000, seconds: 60)
+        XCTAssertEqual(offer, order[1], "and read again it is the essay to go on with")
     }
 
     func testFinishedHoldsAfterALookBackAndEndsWithANewStart() {

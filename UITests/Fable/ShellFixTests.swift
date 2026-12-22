@@ -481,4 +481,86 @@ final class ShellFixTests: XCTestCase {
             XCTAssertLessThan(Double(white) / Double(max(1, all)), 0.01, "tile \(id) has no white sheet in its box")
         }
     }
+
+    // MARK: Duet's items 13, 14 and 15
+
+    /// Item 13: at the largest text both names in the Menu stand on one line.
+    func testMenuNamesStayWholeAtTheLargestText() {
+        launch(category: "AccessibilityXXXL")
+        app.buttons["Menu"].firstMatch.tap()
+        let map = app.buttons["Full site map"].firstMatch, settings = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        sleep(1)
+        shot("menu-largest")
+        say("map \(map.frame), settings \(settings.frame)")
+        for b in [map, settings] {
+            XCTAssertTrue(b.isHittable)
+            XCTAssertLessThan(b.frame.height, 90, "\(b.label) is one line")
+            XCTAssertGreaterThanOrEqual(b.frame.minX, 0)
+            XCTAssertLessThanOrEqual(b.frame.maxX, app.frame.width + 0.5)
+        }
+        XCTAssertFalse(map.frame.insetBy(dx: 1, dy: 1).intersects(settings.frame))
+        settings.tap()
+        XCTAssertTrue(any("settings-title").waitForExistence(timeout: 10))
+    }
+
+    /// Item 13, on an iPad: all four tabs stay in the bar at every text size, and the screens keep the reader's size.
+    func testEveryTabStaysInTheBar() throws {
+        guard isPad else { throw XCTSkip("the floating bar is the iPad's") }
+        var heights: [CGFloat] = []
+        for category in ["L", "XXXL", "AccessibilityXXXL"] {
+            launch(category: category)
+            sleep(2)
+            shot("tabs-\(category)")
+            for name in ["Home", "Latest", "Gallery", "Experiments"] {
+                let b = tab(name)
+                XCTAssertTrue(b.exists && b.isHittable, "\(category): \(name) is in the bar")
+                say("\(category) \(name) \(b.exists ? "\(b.frame)" : "none")")
+            }
+            tab("Experiments").tap()
+            XCTAssertTrue(tab("Experiments").wait(for: \.isSelected, toEqual: true, timeout: 5))
+            tab("Latest").tap()
+            let title = app.staticTexts["The AI-Future Canon"].firstMatch
+            for _ in 0..<12 where !(title.exists && title.isHittable) { nudge(-0.25) }
+            heights.append(title.exists ? title.frame.height : 0)
+            shot("tabs-\(category)-latest")
+        }
+        say("a title in Latest is \(heights.map { Int($0) }) points high")
+        XCTAssertGreaterThan(heights[2], heights[0] * 1.8, "the largest text still reaches the screens")
+        XCTAssertGreaterThan(heights[1], heights[0] * 1.1)
+    }
+
+    /// Item 14: Done stays while Settings scrolls, and closes it.
+    func testDoneStaysInSight() {
+        launch()
+        openSettings()
+        let done = app.buttons["Done"].firstMatch
+        let at = done.frame
+        for _ in 0..<4 { nudge(-0.35) }
+        shot("done-scrolled")
+        say("Done was at \(at), is at \(done.exists ? "\(done.frame)" : "nowhere")")
+        XCTAssertTrue(done.exists && done.isHittable, "Done is in sight at the foot of Settings")
+        XCTAssertEqual(done.frame.minY, at.minY, accuracy: 1)
+        done.tap()
+        XCTAssertTrue(any("settings-title").waitForNonExistence(timeout: 5))
+    }
+
+    /// Item 15: on a wide screen the cards of Latest fill the width, a month with one piece too.
+    func testLatestFillsAWideScreen() throws {
+        launch()
+        if isPad == false { XCUIDevice.shared.orientation = .landscapeLeft; sleep(2) }
+        let width = app.frame.width
+        guard width >= 700 else { throw XCTSkip("a narrow screen has rows") }
+        tab("Latest").tap()
+        sleep(2)
+        shot("latest-wide-1")
+        for title in ["Artificial Minds and the Law", "The AI-Future Canon"] {   // each alone in its month
+            let card = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
+            for _ in 0..<12 where !(card.exists && card.isHittable) { nudge(-0.25) }
+            say("\(title): \(card.frame) of \(width)")
+            XCTAssertGreaterThan(card.frame.width, min(width, 1100) * 0.8, "\(title) fills its line")
+        }
+        shot("latest-wide-2")
+        XCUIDevice.shared.orientation = .portrait
+    }
 }
