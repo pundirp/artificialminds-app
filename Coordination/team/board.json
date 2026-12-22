@@ -119,13 +119,12 @@
         "main": "dd24f6544f494edad6345dde3408429b5d9b3de5"
       },
       "scope": [
-        "app/UITests/Build9FixTests.swift",
         "app/Coordination/astra-reports/tasks/ios-keys-1221-k1.md"
       ],
       "state": "review",
       "why": "QA-004. Make Escape delivery after filing a Mirror report testable on the isolated Duo and audit keyboard paths.",
-      "note": "Test-only 5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4, report 9b2fb33442f0371d0c3e02f43d522f00e828cf21. Swift parse and readback passed. No simulator access. Awaiting independent Duo keyboard retest.",
-      "updated": "2026-12-21T15:24:09.005Z",
+      "note": "Test-only 5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4, report 9b2fb33442f0371d0c3e02f43d522f00e828cf21. Swift parse and readback passed. No simulator access. Awaiting independent Duo keyboard retest. After merge 9dbb4ae owner assigned app/UITests/Build9FixTests.swift to ios-twelve-1221-a1.",
+      "updated": "2026-12-22T02:34:50.866Z",
       "head": "5f2a8822fb4debffe5bdc50e6adcbe6c6c49b6d4"
     },
     {
@@ -609,13 +608,11 @@
         "C2": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2"
       },
       "scope": [
-        "app/App/Home/HomeView.swift",
-        "app/UITests/HomeSplitPositionTests.swift",
         "app/Coordination/astra-reports/tasks/ios-home-1221-n5.md"
       ],
       "why": "QA-009. A new split Home selection inherits the old detail scroll offset. C2 includes D1 notice placement and prior fixes.",
-      "updated": "2026-12-21T16:18:13.722Z",
-      "note": "QA-009 new selection starts at top in split Home 8662043. Swift parse, isolated XCTest and selection logic passed. SwiftUI checked with stubbed wrappers. No simulator or runner. Independent landscape verification required. Report 3a37846.",
+      "updated": "2026-12-22T02:34:50.866Z",
+      "note": "QA-009 new selection starts at top in split Home 8662043. Swift parse, isolated XCTest and selection logic passed. SwiftUI checked with stubbed wrappers. No simulator or runner. Independent landscape verification required. Report 3a37846. After merge 9dbb4ae owner assigned app/App/Home/HomeView.swift, app/UITests/HomeSplitPositionTests.swift to ios-twelve-1221-a1.",
       "published": "8662043a621f5d2c1a979f0560e3b5b144a2a890",
       "head": "8662043a621f5d2c1a979f0560e3b5b144a2a890",
       "tested_base": "0a6cf6b669521c5c2c47b12bffc17db9bc8d10e2",
@@ -2435,7 +2432,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/Contract/reader.js",
         "app/Contract/bridge-v1.md",
         "app/AMCore/Sources/AMCore/Place/ReadingPlace.swift",
         "app/tools/test-canon-detail.js",
@@ -2452,8 +2448,8 @@
         "astra/ios-combined-1221-c23": "da026ac7a9fa1c38756ea75e55c085ce44def41d",
         "astra/ios-resume-1221-r6": "865ef676865bbe1c6dda1ae622f9d6784fe8fb9d"
       },
-      "updated": "2026-12-21T21:26:44.485Z",
-      "note": "QA-077 retain the open Canon book with the shelf. R14 direct parent. JavaScriptCore and V8 159 + 38 each, isolated Swift model and bridge checks passed. Independent review and native relaunch pending. Approved isolated C24 assembly after independent review. Owner approved transfer of App/Reader/SiteWebView.swift only to ios-isolate-1221-c25 for simulator isolation.",
+      "updated": "2026-12-22T02:34:50.866Z",
+      "note": "QA-077 retain the open Canon book with the shelf. R14 direct parent. JavaScriptCore and V8 159 + 38 each, isolated Swift model and bridge checks passed. Independent review and native relaunch pending. Approved isolated C24 assembly after independent review. Owner approved transfer of App/Reader/SiteWebView.swift only to ios-isolate-1221-c25 for simulator isolation. After merge 9dbb4ae owner assigned app/Contract/reader.js to ios-twelve-1221-a1.",
       "head": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
       "published": "515c9e1e43fbc80e7777ed858b194863e546a6e8",
       "reports_commit": "2d453edd346875010c06ac5360fbee3472c6175d"
@@ -2524,22 +2520,15 @@
       "state": "review",
       "scope": [
         "app/App/Support/ShareSheet.swift",
-        "app/App/Reader/ReaderView.swift",
-        "app/App/Reader/SiteWebView.swift",
         "app/App/Reader/SchemeHandler.swift",
         "app/App/Settings/MessageView.swift",
         "app/App/Settings/SettingsView.swift",
         "app/App/Viewer/PictureViewer.swift",
         "app/UITests/WidgetAndSpotlightTests.swift",
         "app/Testing/isolated",
-        "app/UITests/JourneyTests.swift",
         "app/UITests/RetestCTests.swift",
-        "app/UITests/ShellTests.swift",
-        "app/UITests/ShellRetestTests.swift",
         "app/UITests/ReaderFlowUITests.swift",
         "app/UITests/F18AddressTests.swift",
-        "app/UITests/Step4ShellFixTests.swift",
-        "app/UITests/VisitCountTests.swift",
         "app/UITests/HuntDeviceTests.swift",
         "app/Coordination/astra-reports/tasks/ios-isolate-1221-c25.md"
       ],
@@ -2557,8 +2546,8 @@
         "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf"
       },
       "why": "Lead-approved isolated Debug simulator test configuration. C24 is 171 ahead of main, none behind. Ordinary builds unchanged.",
-      "updated": "2026-12-21T21:42:51.706Z",
-      "note": "Debug isolation opt-in for independent review only. No runner or native tests. See report for unavailable coverage and limitations. Approved transfer of app/App/Shell/AppModel.swift to ios-starter-1221-d21 on verified C24 for D21 per integration approval, ordinary C25-C27 projection identical.",
+      "updated": "2026-12-22T02:34:50.866Z",
+      "note": "Debug isolation opt-in for independent review only. No runner or native tests. See report for unavailable coverage and limitations. Approved transfer of app/App/Shell/AppModel.swift to ios-starter-1221-d21 on verified C24 for D21 per integration approval, ordinary C25-C27 projection identical. After merge 9dbb4ae owner assigned app/App/Reader/SiteWebView.swift, app/UITests/JourneyTests.swift, app/UITests/ShellTests.swift, app/UITests/ShellRetestTests.swift, app/UITests/Step4ShellFixTests.swift, app/UITests/VisitCountTests.swift to ios-twelve-1221-a1. After merge 9dbb4ae owner assigned app/App/Reader/ReaderView.swift to ios-retry-1221-a3.",
       "head": "c7e4816d43df207178a4affa6820417a38f8d1c0",
       "published": "c7e4816d43df207178a4affa6820417a38f8d1c0",
       "reports_commit": "2f90d30d5ff583298c68981d8f04f68873753cd4"
@@ -2726,7 +2715,6 @@
       "state": "review",
       "repository": "pundirp/artificialminds-app",
       "scope": [
-        "app/App/Gallery/GalleryView.swift",
         "app/App/Support/StoredImage.swift",
         "app/UITests/GalleryFailureTests.swift",
         "app/Coordination/astra-reports/tasks/ios-tile-1221-n14.md"
@@ -2739,8 +2727,8 @@
         "astra/ios-tile-1221-n12": "4d654e10b4ff18a9ee928f75fdf8a00324f25b19",
         "astra/ios-combined-1221-c24": "8ff3fac6c1ddc790ecb0f642b446914ff648aeff"
       },
-      "updated": "2026-12-21T21:50:04.304Z",
-      "note": "QA-081 cancellation and decoded image controls. Zero stale results across eight cases, 477 plus 49 controls passed. Independent verification pending. Isolated assembly approved after N13 and N14 review.",
+      "updated": "2026-12-22T02:34:50.866Z",
+      "note": "QA-081 cancellation and decoded image controls. Zero stale results across eight cases, 477 plus 49 controls passed. Independent verification pending. Isolated assembly approved after N13 and N14 review. After merge 9dbb4ae owner assigned app/App/Gallery/GalleryView.swift to ios-retry-1221-a3.",
       "head": "c50febfb04425272c618d0a326ed16ba62449d39",
       "published": "c50febfb04425272c618d0a326ed16ba62449d39",
       "reports_commit": "639ac624cf5fb7f4de068b6049d90f5dc51e1e23"
@@ -3019,6 +3007,107 @@
       "tested_base": "f10a1e8f48c19f566bb067b884047ea5ce4392bb",
       "reports_commit": "39056058bdb97b97ff96343a06ac638cd4d9f145",
       "website_package": "2971fbf1657fcd970016a697dbaf44daab0aaa34"
+    },
+    {
+      "id": "ios-twelve-1221-a1",
+      "owner": "Astra / post-merge a1",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-twelve-1221-a1",
+      "base": "main",
+      "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
+      "scope": [
+        "app/Starter/app.json",
+        "app/Starter/search-index.json",
+        "app/Starter/home-art.json",
+        "app/App/Home/HomeView.swift",
+        "app/App/Reader/SiteWebView.swift",
+        "app/Contract/reader.js",
+        "app/AMCore/Sources/AMCore/Lists/Lists.swift",
+        "app/AMCore/Sources/AMCore/Util/Words.swift",
+        "app/AMCore/Sources/AMCore/Home/HomeArt.swift",
+        "app/AMCore/Tests/AMCoreTests/ListsTests.swift",
+        "app/AMCore/Tests/AMCoreTests/HomeArtTests.swift",
+        "app/AMCore/Tests/AMCoreTests/DeepListsPlaceTests.swift",
+        "app/AMCore/Tests/AMCoreTests/IndexDecodingTests.swift",
+        "app/AMCore/Tests/AMCoreTests/TwelveArticleTests.swift",
+        "app/UITests/Build9FixTests.swift",
+        "app/UITests/JourneyTests.swift",
+        "app/UITests/VisitCountTests.swift",
+        "app/UITests/ShellTests.swift",
+        "app/UITests/ShellRetestTests.swift",
+        "app/UITests/HomeSplitPositionTests.swift",
+        "app/UITests/Step4ShellFixTests.swift"
+      ],
+      "state": "active",
+      "why": "Present twelve articles without changing saved IDs",
+      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
+      "updated": "2026-12-22T02:34:50.866Z"
+    },
+    {
+      "id": "ios-accents-1221-a2",
+      "owner": "Astra / post-merge a2",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-accents-1221-a2",
+      "base": "main",
+      "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
+      "scope": [
+        "app/AMCore/Tests/AMCoreTests/DeepSearchTests.swift",
+        "app/AMCore/Tests/AMCoreTests/DeepSearchPropertyTests.swift",
+        "app/AMCore/Tests/AMCoreTests/SearchFuzzParityTests.swift",
+        "app/AMCore/Tests/AMCoreTests/Fixtures/accent-parity.json",
+        "app/Coordination/astra-reports/site-patches/ios-accents-1221-a2",
+        "site/site-map/search.js"
+      ],
+      "state": "active",
+      "why": "Align Swift parity coverage with the website NFC patch",
+      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
+      "updated": "2026-12-22T02:34:50.866Z"
+    },
+    {
+      "id": "ios-retry-1221-a3",
+      "owner": "Astra / post-merge a3",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-retry-1221-a3",
+      "base": "main",
+      "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
+      "scope": [
+        "app/App/Reader/ReaderView.swift",
+        "app/App/Gallery/GalleryView.swift"
+      ],
+      "state": "active",
+      "why": "Clear book state on retry and compile the gallery test flag only in Debug",
+      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
+      "updated": "2026-12-22T02:34:50.866Z"
+    },
+    {
+      "id": "ios-type-1221-a4",
+      "owner": "Astra / post-merge a4",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-type-1221-a4",
+      "base": "main",
+      "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
+      "scope": [
+        "app/Coordination/astra-reports/tasks/ios-type-1221-a4.md"
+      ],
+      "state": "active",
+      "why": "Explain the text limit and propose a range without changing behavior",
+      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
+      "updated": "2026-12-22T02:34:50.866Z"
+    },
+    {
+      "id": "ios-hosted-1221-a5",
+      "owner": "Astra / post-merge a5",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-hosted-1221-a5",
+      "base": "main",
+      "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
+      "scope": [
+        "app/.github/workflows/astra-postmerge.yml"
+      ],
+      "state": "active",
+      "why": "Run branch checks exclusively on GitHub hosted workers",
+      "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
+      "updated": "2026-12-22T02:34:50.866Z"
     }
   ]
 }
