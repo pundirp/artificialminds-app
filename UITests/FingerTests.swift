@@ -72,6 +72,8 @@ final class FingerTests: XCTestCase {
         tab("Latest").tap()
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
         _ = row.waitForExistence(timeout: 10)
+        // Latest keeps its place: back to its top first, then down.
+        for _ in 0..<4 where !(row.exists && isOnScreen(row) && row.isHittable) { app.swipeDown(velocity: .fast) }
         for _ in 0..<14 where !(row.exists && isOnScreen(row) && row.isHittable) { drag(-0.35) }
         guard row.exists && row.isHittable else { return XCTFail("no row in Latest for \(title)") }
         row.tap()
@@ -240,7 +242,10 @@ final class FingerTests: XCTestCase {
         let sizes = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'size-'")).allElementsBoundByIndex.map(\.label)
         say("4 at XXXL the sizes offered are \(sizes)")
         shot("04-settings-xxxl")
-        XCTAssertGreaterThanOrEqual(sizes.count, 2, "Settings offers more than one text size")
+        // Run 50955483632 offered "Standard 100%" and "Medium 103%": two names, one size to the eye. The smallest step
+        // the same screen offers at the usual text size is 10 percent, so that is what counts as a choice here.
+        let most = sizes.compactMap { Int($0.filter(\.isNumber)) }.max() ?? 0
+        XCTAssertGreaterThanOrEqual(most, 110, "Settings offers a size a reader can tell from the first: \(sizes)")
     }
 
     // MARK: 6, Continue reading
@@ -291,37 +296,42 @@ final class FingerTests: XCTestCase {
 
     // MARK: 10, search
 
-    func test10SearchFindsAndOpens() {
+    /// Types a word, taps the first result, checks the word is on the screen, and comes back to the same results.
+    private func search(_ word: String, opensExperiment: Bool) {
         launch()
         app.buttons["Search"].firstMatch.tap()
         let field = app.textFields["search-field"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))
-        let map = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Folding a Protein")).firstMatch
+        let map = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Can Artificial Minds Feel")).firstMatch
         XCTAssertTrue(map.waitForExistence(timeout: 8), "the empty search lists the pieces")
         shot("10-empty")
         field.tap()
-        field.typeText("thermostat")
+        field.typeText(word)
         let rows = app.buttons.matching(identifier: "search-row")
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 30), "a result shows")
         sleep(1)
         let count = rows.count
-        say("10 thermostat: \(count) rows, first '\(rows.firstMatch.exists ? rows.firstMatch.label.prefix(90) : "")'")
-        shot("10-results")
+        let first = rows.firstMatch.exists ? rows.firstMatch.label : ""
+        say("10 \(word): \(count) rows, first '\(first.prefix(120))'")
+        shot("10-results-\(word)")
         XCTAssertGreaterThanOrEqual(count, 1)
         guard count > 0 else { return }
         rows.firstMatch.tap()
-        waitShown()
-        sleep(3)
-        let hit = pageItems().filter { $0.type == .staticText && $0.label.localizedCaseInsensitiveContains("thermostat") }
-        say("10 the word on the page at \(hit.map { "\(Int($0.frame.minY)) to \(Int($0.frame.maxY))" }), readable \(readable)")
-        shot("10-opened")
-        XCTAssertFalse(hit.isEmpty, "the page that opened has the word")
+        let close = app.buttons["Close"].firstMatch
+        if opensExperiment { XCTAssertTrue(close.waitForExistence(timeout: 20), "the experiment opens") } else { waitShown() }
+        sleep(5)
+        let hit = pageItems().filter { $0.type == .staticText && $0.label.localizedCaseInsensitiveContains(word) }
+        say("10 the word is on the page \(hit.count) times, on the screen \(hit.filter { $0.frame.intersects(readable) }.count) times")
+        shot("10-opened-\(word)")
         XCTAssertTrue(hit.contains { $0.frame.intersects(readable) }, "the word is on the screen, not somewhere down the page")
-        back()
-        XCTAssertTrue(field.waitForExistence(timeout: 8), "Back returns to the search")
-        XCTAssertEqual(field.value as? String, "thermostat", "with its words")
+        if opensExperiment { close.tap(); sleep(1) } else { back() }
+        XCTAssertTrue(field.waitForExistence(timeout: 8), "coming out returns to the search")
+        XCTAssertEqual(field.value as? String, word, "with its words")
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 8), "and its results")
     }
+
+    func test10SearchOpensAnEssay() { search("watermark", opensExperiment: false) }
+    func test10SearchOpensAnExperiment() { search("thermostat", opensExperiment: true) }
 
     // MARK: 13, the Still Point introduction
 
@@ -388,41 +398,84 @@ final class FingerTests: XCTestCase {
         }
     }
 
-    func test18AppendixButtonShowsTheSections() {
+    /// Contents, then a chapter: the way to the far end of a long page.
+    private func jump(to chapter: String) {
+        app.buttons["Contents"].firstMatch.tap()
+        let list = app.scrollViews["contents-list"].firstMatch
+        XCTAssertTrue(list.waitForExistence(timeout: 6))
+        let row = list.buttons.matching(NSPredicate(format: "label CONTAINS %@", chapter)).firstMatch
+        for _ in 0..<5 where !(row.exists && row.isHittable) { list.swipeUp(velocity: .slow) }
+        row.tap()
+        XCTAssertTrue(list.waitForNonExistence(timeout: 6))
+        sleep(2)
+    }
+
+    /// Reads on from the last chapter to the appendix. The button must name its sections, hide their text (`inside`)
+    /// until it is tapped, and show it then.
+    private func appendix(_ title: String, last: String, names: [String], inside: [String], tag: String) {
         launch()
-        openFromLatest("Artificial Minds and the Law")
-        let end = app.webViews.staticTexts["Read next"].firstMatch
-        toTheEnd(end)
-        XCTAssertTrue(isOnScreen(end), "the end of the essay")
-        sleep(1)
-        shot("18-closed")
-        // The lowest thing on the page that carries the first appendix's name is the button at the end.
-        let name = "Key bills and laws"
-        func buttonFrame() -> Seen? {
-            pageItems().filter { $0.label.contains(name) && $0.frame.height > 20 && $0.frame.minY < end.frame.minY }
+        openFromLatest(title)
+        jump(to: last)
+        func button() -> Seen? {
+            pageItems().filter { i in i.label.contains(names[0]) && i.frame.height > 10 && readable.contains(CGPoint(x: i.frame.midX, y: i.frame.midY)) }
                 .max { $0.frame.minY < $1.frame.minY }
         }
-        let inside = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Senate Bill 1159")).firstMatch
-        XCTAssertFalse(inside.exists && isOnScreen(inside), "the appendix starts closed")
-        for _ in 0..<8 {
-            if let b = buttonFrame(), readable.insetBy(dx: 0, dy: 40).contains(CGPoint(x: b.frame.midX, y: b.frame.midY)) { break }
-            drag(0.3)
-        }
-        guard let b = buttonFrame(), readable.contains(CGPoint(x: b.frame.midX, y: b.frame.midY)) else {
-            shot("18-no-button"); return XCTFail("no appendix button on the screen")
-        }
-        shot("18-button")
+        var found = button()
+        for _ in 0..<40 where found == nil { drag(-0.4); found = button() }
+        guard found != nil else { shot("18-\(tag)-no-button"); return XCTFail("\(title): no appendix button") }
+        // Up to the upper half, so what follows the button shows as well.
+        for _ in 0..<4 where (button()?.frame.midY ?? 0) > window.midY { drag(-0.2) }
+        guard let b = button() else { return XCTFail("\(title): the button went off the screen") }
+        shot("18-\(tag)-closed")
         let near = pageItems().filter { $0.type == .staticText && $0.frame.intersects(readable) }.map(\.label)
-        say("18 the button reads '\(b.label)' (type \(b.type.rawValue)); on the screen with it: \(near)")
-        XCTAssertTrue(near.contains { $0.localizedCaseInsensitiveContains("Appendix") } || b.label.localizedCaseInsensitiveContains("Appendix"),
-                      "the word Appendix stands with the button")
-        XCTAssertTrue(near.contains { $0.contains("Sources") } || b.label.contains("Sources"), "the button names its sections")
+        say("18 \(title): the button '\(b.label)' at \(b.frame); on the screen: \(near.map { String($0.prefix(50)) })")
+        XCTAssertTrue(near.contains { $0.localizedCaseInsensitiveContains("Appendix") }, "the word Appendix stands with the button")
+        for n in names { XCTAssertTrue(near.contains { $0.contains(n) }, "the button names \(n)") }
+        func shown(_ words: String) -> XCUIElement {
+            app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", words)).firstMatch
+        }
+        for words in inside {
+            XCTAssertFalse(shown(words).exists, "\(title): '\(words)' belongs to the appendix and must be hidden while it is closed")
+        }
         let w = window
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: b.frame.midX - w.minX, dy: b.frame.midY - w.minY)).tap()
-        XCTAssertTrue(inside.waitForExistence(timeout: 6), "a tap shows the appendix's own text")
-        for _ in 0..<6 where !isOnScreen(inside) { drag(-0.3) }
-        shot("18-open")
-        XCTAssertTrue(isOnScreen(inside), "the appendix can be read")
+        sleep(1)
+        shot("18-\(tag)-open")
+        for words in inside { XCTAssertTrue(shown(words).waitForExistence(timeout: 6), "\(title): a tap shows '\(words)'") }
+    }
+
+    func test18AppendixOpensALikelyStory() {
+        appendix("A Likely Story", last: "In summary", names: ["Most-visited tools", "Sources", "Timeline"],
+                 inside: ["No one source counts how much writing"], tag: "likely")
+    }
+
+    /// Run 50955483632, by accident: the Law essay's 123 sources stood open under a closed appendix button that names
+    /// "B. Sources". The owner's words: "Keep the appendix collapsed".
+    func test18AppendixOpensTheLaw() {
+        appendix("Artificial Minds and the Law", last: "Conclusion", names: ["Key bills and laws", "Sources"],
+                 inside: ["Senate Bill 1159", "Laws, bills and official records"], tag: "law")
+    }
+
+    /// Measured, not judged, because the owner has not said what he wants here: an essay read to its end while an older
+    /// one is unfinished. What does Home then offer?
+    func test06AfterAnEssayIsFinished() {
+        launch()
+        openFromLatest("A Likely Story")
+        for _ in 0..<3 { drag(-0.5) }
+        sleep(2)
+        back()
+        openFromLatest("Who Killed Aldous Finch")
+        jump(to: "The story was a transformer")
+        let end = app.webViews.staticTexts["Read next"].firstMatch
+        toTheEnd(end)
+        XCTAssertTrue(isOnScreen(end))
+        for _ in 0..<3 { fling() }
+        sleep(3)
+        back()
+        tab("Home").tap()
+        sleep(2)
+        shot("06-after-finishing")
+        say("6 Finch read to its end after a part of A Likely Story: '\(strip.exists ? strip.label : "no strip")'")
     }
 
     func test19FurtherReadingAtTheEnd() {
