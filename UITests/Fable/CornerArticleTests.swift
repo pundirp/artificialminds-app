@@ -25,7 +25,14 @@ final class CornerArticleTests: CornerCase {
         Way(words: "Where the Light Begins", file: "c08-where-light-begins.html", experiment: true),
     ]
 
-    private func link(_ label: String) -> XCUIElement { app.webViews.links.matching(NSPredicate(format: "label == %@", label)).firstMatch }
+    /// The link with these words that stands nearest `y` on the screen now (an article may name another twice).
+    private func link(_ label: String, near y: CGFloat) -> XCUIElement {
+        let all = app.webViews.links.matching(NSPredicate(format: "label == %@", label))
+        let n = min(all.count, 6)
+        guard n > 1 else { return all.firstMatch }
+        let at = (0..<n).map { (i: $0, off: abs(all.element(boundBy: $0).frame.midY - y)) }.min { $0.off < $1.off }!
+        return all.element(boundBy: at.i)
+    }
 
     /// Taps a link on screen, checks what opened, comes back and compares the link's place.
     private func follow(_ e: XCUIElement, _ way: Way, from what: String) {
@@ -62,10 +69,10 @@ final class CornerArticleTests: CornerCase {
     }
 
     /// The links to other pages among these items: the first of each destination, from the top down.
-    private func plan(_ items: [Seen], above limit: CGFloat, skip: Set<String>) -> [(label: String, y: CGFloat, way: Way)] {
+    private func plan(_ items: [Seen], above limit: CGFloat, skip: Set<String>, own: String) -> [(label: String, y: CGFloat, way: Way)] {
         var seen = skip, out: [(String, CGFloat, Way)] = []
         for i in items.sorted(by: { $0.frame.minY < $1.frame.minY }) where i.type == .link && i.frame.height > 4 && i.frame.midY < limit {
-            guard let w = ways.first(where: { i.label.contains($0.words) }), !seen.contains(w.words) else { continue }
+            guard let w = ways.first(where: { i.label.contains($0.words) && $0.file != own }), !seen.contains(w.words) else { continue }
             seen.insert(w.words)
             out.append((i.label, i.frame.midY, w))
         }
@@ -75,6 +82,7 @@ final class CornerArticleTests: CornerCase {
     private func read(_ article: (id: String, latest: String, file: String)) {
         launch()
         guard openArticle(article.latest) else { shot("\(article.id)-not-open"); return fault("\(article.id): it does not open") }
+        freeze()
         shot("\(article.id)-top")
         let first = pageItems()
         let end = first.last { $0.label == "Read next" }?.frame.midY ?? 0
@@ -85,13 +93,13 @@ final class CornerArticleTests: CornerCase {
         if !unnamed.isEmpty { fault("\(article.id): \(unnamed.count) buttons or links with no VoiceOver label, first at \(unnamed[0].frame)") }
 
         // Down the page to its end, looking at every screen.
-        var pending = plan(first, above: end > 0 ? end : .greatestFiniteMagnitude, skip: [])
+        var pending = plan(first, above: end > 0 ? end : .greatestFiniteMagnitude, skip: [], own: article.file)
         say("\(article.id): links to follow: \(pending.map { "\($0.way.words) at \(Int($0.y))" })")
         var last = look(), gone: CGFloat = 0, still = 0, blank = 0, slow = 0, drags = 0
         let step: CGFloat = 0.6
         while drags < 260 {
             if let next = pending.first, next.y - gone < r.maxY {
-                follow(link(next.label), next.way, from: article.id)
+                follow(link(next.label, near: next.y - gone), next.way, from: article.id)
                 pending.removeFirst()
                 gone = max(gone, next.y - r.midY)
                 last = look()
@@ -122,7 +130,7 @@ final class CornerArticleTests: CornerCase {
         }
         say("\(article.id): the end after \(drags) drags, \(slow) screens drawn late")
         shot("\(article.id)-end")
-        for p in pending { follow(link(p.label), p.way, from: article.id) }
+        for p in pending { follow(link(p.label, near: p.y - gone), p.way, from: article.id) }
         ending(article)
     }
 
@@ -145,30 +153,37 @@ final class CornerArticleTests: CornerCase {
                 shot("\(article.id)-appendix-open")
                 say("\(article.id): appendix button '\(s.label.prefix(80))' at \(s.frame); Read next \(Int(away)) below it closed, \(Int(open)) open")
                 if open < away + 60 { fault("\(article.id): the appendix button opens nothing") }
-                let inside = plan(pageItems(), above: head.frame.minY, skip: []).filter { $0.y > s.frame.midY }
-                for p in inside { follow(link(p.label), p.way, from: article.id + " appendix") }
+                let inside = plan(pageItems(), above: head.frame.minY, skip: [], own: article.file).filter { $0.y > s.frame.midY }
+                for p in inside { follow(link(p.label, near: p.y), p.way, from: article.id + " appendix") }
                 // Back up to the button and close it.
-                let named = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", names[0]))
-                let again = (0..<min(named.count, 12)).map { named.element(boundBy: $0) }.first { abs($0.frame.height - s.frame.height) < 8 && abs($0.frame.minX - s.frame.minX) < 8 }
-                if let again, bring(again, most: 60) {
-                    let f = again.frame
-                    tapPoint(CGPoint(x: f.midX, y: f.midY))
+                func button() -> Seen? {    // its first name stands above the section's own heading, at the button's left edge
+                    pageItems().filter { t in names.contains { t.label.contains($0) } && t.frame.height > 8 && abs(t.frame.minX - s.frame.minX) < 4 }.min { $0.frame.minY < $1.frame.minY }
+                }
+                for _ in 0..<60 { if let t = button(), t.frame.midY > readable.minY + 20 { break }; drag(0.6) }
+                if let t = button(), t.frame.midY > readable.minY + 20 {
+                    tapPoint(CGPoint(x: t.frame.midX, y: t.frame.midY))
                     sleep(2)
-                    let shut = head.frame.minY - again.frame.minY
+                    let shut = head.frame.minY - t.frame.minY
+                    shot("\(article.id)-appendix-shut")
                     say("\(article.id): closed again, Read next \(Int(shut)) below the button")
-                    if abs(shut - away) > 30 { shot("\(article.id)-appendix-stays"); fault("\(article.id): the appendix does not close: \(Int(away)) before, \(Int(shut)) after") }
+                    if abs(shut - away) > 30 { fault("\(article.id): the appendix does not close: \(Int(away)) before, \(Int(shut)) after") }
                 } else { fault("\(article.id): the open appendix's button cannot be reached again") }
-            } else { shot("\(article.id)-no-appendix"); fault("\(article.id): no appendix button naming \(names)") }
+            } else {
+                // The owner decided on 22 December that the appendix stands open: then its headings are simply on the page.
+                let open = pageItems().contains { s in names.contains { s.label.contains($0) } }
+                say("\(article.id): no appendix button; its words on the page: \(open)")
+                if !open { shot("\(article.id)-no-appendix"); fault("\(article.id): neither an appendix button nor its words: \(names)") }
+            }
         }
         guard bring(head, most: 60) else { return fault("\(article.id): Read next cannot be reached again") }
-        let below = pageItems().filter { $0.type == .link && $0.frame.minY > head.frame.minY && $0.frame.height >= 30 }
+        let headY = head.frame.minY
+        let below = pageItems().filter { $0.type == .link && $0.frame.minY > headY - 2 && $0.frame.height > 4 }
         let onward = below.filter { l in ways.contains { l.label.contains($0.words) } }
         say("\(article.id): Read next offers \(onward.map(\.label))")
         if Set(onward.map(\.label)).count != 2 { fault("\(article.id): Read next offers \(onward.count) articles, not 2") }
         for l in onward.prefix(2) {
             guard let w = ways.first(where: { l.label.contains($0.words) }) else { continue }
-            let all = app.webViews.links.matching(NSPredicate(format: "label == %@", l.label))
-            follow(all.element(boundBy: max(0, all.count - 1)), w, from: article.id + " end")
+            follow(link(l.label, near: l.frame.midY), w, from: article.id + " end")
         }
         // Copy link: a reader must see that it did something.
         let copy = app.webViews.buttons["Copy link"].firstMatch
@@ -190,6 +205,7 @@ final class CornerArticleTests: CornerCase {
             shot("\(article.id)-share")
         }
         back()
+        thaw()
         if !tab("Latest").isHittable { fault("\(article.id): Back at the end does not return to Latest") }
     }
 

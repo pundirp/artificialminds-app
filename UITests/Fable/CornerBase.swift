@@ -20,7 +20,8 @@ class CornerCase: XCTestCase {
         super.tearDown()
     }
 
-    func say(_ text: String) { print("CORNER \(device) \(name.split(separator: " ").last?.dropLast() ?? ""): \(text)") }
+    private let began = Date()
+    func say(_ text: String) { print("CORNER \(device) \(Int(Date().timeIntervalSince(began)))s \(name.split(separator: " ").last?.dropLast() ?? ""): \(text)") }
 
     func fault(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
         say("FAULT " + text)
@@ -39,11 +40,17 @@ class CornerCase: XCTestCase {
 
     func launch(_ arguments: [String] = CornerCase.fresh) {
         app.launchArguments = arguments
+        thaw()
         app.launch()
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 60), "Home is up")
     }
 
-    var window: CGRect { app.windows.firstMatch.frame }
+    /// On a long article every question to the accessibility layer takes seconds, so the window and the bar are asked
+    /// for once (`freeze`) and again after a launch or a turn (`thaw`).
+    private var frozen: (window: CGRect, readable: CGRect)?
+    func freeze() { thaw(); let r = readable, w = window; frozen = (w, r) }
+    func thaw() { frozen = nil }
+    var window: CGRect { frozen?.window ?? app.windows.firstMatch.frame }
     func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
     func tab(_ name: String) -> XCUIElement {
@@ -55,6 +62,7 @@ class CornerCase: XCTestCase {
 
     /// The part of the screen under the app's bar and above the tab bar or the home indicator.
     var readable: CGRect {
+        if let frozen { return frozen.readable }
         let w = window, back = app.buttons["Menu"].firstMatch
         let top = back.exists && back.frame.maxY < w.height * 0.3 ? back.frame.maxY : w.minY + w.height * 0.12
         return CGRect(x: w.minX, y: top, width: w.width, height: w.maxY - top - 24)
@@ -76,15 +84,21 @@ class CornerCase: XCTestCase {
     /// Brings an element of a list or page into the readable part by drags; false when it cannot.
     @discardableResult
     func bring(_ e: XCUIElement, most: Int = 24) -> Bool {
-        guard e.waitForExistence(timeout: 10) else { return false }
-        for _ in 0..<most {
+        guard e.waitForExistence(timeout: 10) else { say("bring: no such element"); return false }
+        var trail: [Int] = []
+        for i in 0..<most {
             let f = e.frame, r = readable
-            if f.midY > r.minY + 10 && f.midY < r.maxY - 40 { return true }
+            // Clear of a bar the page itself pins at its foot (Human or Machine?).
+            if f.midY > r.minY + 10 && f.midY < r.maxY - 90 { return true }
+            trail.append(Int(f.midY))
             let gap = f.midY > r.midY ? f.midY - r.midY : r.midY - f.midY
             let share = min(0.6, max(0.08, gap / window.height))
-            drag(f.midY > r.midY ? -share : share)
+            // Something under the finger may take it: every third try goes from the margin.
+            drag(f.midY > r.midY ? -share : share, x: i % 3 == 2 ? 0.96 : 0.62)
         }
-        return e.frame.midY > readable.minY && e.frame.midY < readable.maxY
+        let f = e.frame, ok = f.midY > readable.minY && f.midY < readable.maxY - 20
+        if !ok { say("bring: '\(e.label.prefix(30))' stood at \(trail), now \(f), readable \(readable)") }
+        return ok
     }
 
     // MARK: What the screen shows, in pixels

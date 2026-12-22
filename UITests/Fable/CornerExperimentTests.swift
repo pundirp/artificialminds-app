@@ -90,7 +90,7 @@ final class CornerExperimentTests: CornerCase {
         guard bring(next, most: 40) else { return fault("no link to the next experiment at the end") }
         shot("mirror-row")
         next.tap()
-        if !web.buttons["Machine"].firstMatch.waitForExistence(timeout: 30) { fault("the link to Human or Machine? does not open it") }
+        if !text("0 of 10 chosen").waitForExistence(timeout: 30) { fault("the link to Human or Machine? does not open it") }
         sleep(2)
         close("Human or Machine? from the row")
     }
@@ -98,7 +98,11 @@ final class CornerExperimentTests: CornerCase {
     func testHumanOrMachineAllTenAndTheScore() {
         launch()
         guard openExperiment("Human or Machine") else { return fault("it does not open") }
-        let human = web.buttons.matching(NSPredicate(format: "label == 'Human'")), machine = web.buttons.matching(NSPredicate(format: "label == 'Machine'"))
+        // The page's toggles (aria-pressed) are not plain buttons to the accessibility layer: anything named so but bare words.
+        func choices(_ name: String) -> XCUIElementQuery {
+            web.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue))
+        }
+        let human = choices("Human"), machine = choices("Machine")
         XCTAssertTrue(human.firstMatch.waitForExistence(timeout: 10))
         say("Human \(human.count), Machine \(machine.count)")
         XCTAssertEqual(human.count, 10)
@@ -108,6 +112,7 @@ final class CornerExperimentTests: CornerCase {
             let want = "\(i + 1) of 10 chosen"
             if !text(want).waitForExistence(timeout: 3) { fault("the count does not say '\(want)'") }
         }
+        if human.firstMatch.exists { say("a chosen toggle is type \(human.firstMatch.elementType.rawValue), value '\((human.firstMatch.value as? String) ?? "")', selected \(human.firstMatch.isSelected)") }
         let reveal = button("Reveal")
         XCTAssertTrue(reveal.waitForExistence(timeout: 4), "the button says Reveal once all ten are chosen")
         press(reveal, "Reveal")
@@ -124,7 +129,7 @@ final class CornerExperimentTests: CornerCase {
     func testGrammarTrapLiftsAndPutsBack() {
         launch()
         guard openExperiment("The Grammar Trap") else { return fault("it does not open") }
-        for (word, after) in [("It", "Raining"), ("The lightning", "Flashing"), ("I", "is happening"), ("I", "Curiosity")] {
+        for (word, after) in [("It", "There was never an it"), ("The lightning", "Nietzsche’s example. One"), ("I", "is happening"), ("I", "Curiosity")] {
             let b = web.buttons.matching(NSPredicate(format: "label == %@", "Lift the subject: " + word)).firstMatch
             press(b, "lift '\(word)'")
             if !text(after).waitForExistence(timeout: 4) { fault("'\(after)' does not come when '\(word)' is lifted") }

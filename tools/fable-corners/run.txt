@@ -1,9 +1,12 @@
 # What the next run does: the jobs, one after another on the Mac, each on an iPhone SE and an iPad at once.
-jobs: exp art-d app-b
+jobs: exp-2 art-a art-b art-c art-d art-e art-f app-a
 exp: CornerExperimentTests
-art-a: CornerArticleTests/test01StillPoint CornerArticleTests/test02Feel CornerArticleTests/test03Law CornerArticleTests/test04Toddler
-art-b: CornerArticleTests/test05Likely CornerArticleTests/test06Talking CornerArticleTests/test07Finch
-art-c: CornerArticleTests/test08Attention CornerArticleTests/test09Canon CornerArticleTests/test10Truck
-art-d: CornerArticleTests/test11Folding CornerArticleTests/test12Lora
+exp-2: CornerExperimentTests/testHumanOrMachineAllTenAndTheScore CornerExperimentTests/testGrammarTrapLiftsAndPutsBack CornerArticleTests/test12Lora
+art-a: CornerArticleTests/test07Finch CornerArticleTests/test08Attention
+art-b: CornerArticleTests/test03Law CornerArticleTests/test04Toddler
+art-c: CornerArticleTests/test02Feel CornerArticleTests/test05Likely
+art-d: CornerArticleTests/test06Talking CornerArticleTests/test01StillPoint
+art-e: CornerArticleTests/test11Folding CornerArticleTests/test09Canon
+art-f: CornerArticleTests/test10Truck
 app-a: CornerAppTests/testAppSizesOnEveryTab CornerAppTests/testSystemSizeUsual CornerAppTests/testSystemSizeXXXL CornerAppTests/testSystemSizeLargest
 app-b: CornerAppTests/testEveryButtonHasAName CornerAppTests/testTurnKeepsThePlaceOnEveryTab CornerAppTests/testTurnKeepsThePlaceInPages CornerAppTests/testRelaunchReturnsToEveryScreen CornerAppTests/testRelaunchInAbout CornerAppTests/testOutsideLinkLeavesTheAppAndTheArticleStays CornerAppTests/testAddressesFromOutside
