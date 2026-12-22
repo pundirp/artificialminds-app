@@ -212,6 +212,39 @@ final class ReaderLayerFixTests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
     }
 
+    /// "Copy link" at an essay's end says that it worked, then goes back to its own words.
+    func testCopyLinkSaysSo() {
+        open("A-Salon-of-Witnesses/who-killed-aldous-finch.html", size: "1")
+        let contents = app.buttons["Contents"].firstMatch
+        XCTAssertTrue(contents.wait(for: \.isHittable, toEqual: true, timeout: 45))
+        sleep(2)
+        let list = app.scrollViews["contents-list"].firstMatch
+        if !list.exists { contents.tap() }
+        XCTAssertTrue(list.waitForExistence(timeout: 8))
+        let last = app.buttons["contents-the-story-was-a-transformer-acted-out-in-a-country-house"].firstMatch
+        for _ in 0..<4 where !(last.exists && last.isHittable) { list.swipeUp(velocity: .slow) }
+        last.tap()
+        sleep(2)
+        let copy = app.webViews.buttons["Copy link"].firstMatch
+        let window = app.windows.firstMatch.frame
+        for _ in 0..<25 where !(copy.exists && copy.isHittable && copy.frame.maxY < window.maxY - 40) { app.swipeUp(velocity: .fast) }
+        guard copy.exists, copy.isHittable else { shot("copy-missing"); return XCTFail("no Copy link at the end") }
+        copy.tap()
+        let done = app.webViews.buttons["Link copied"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 1.9), "it says that the link is copied")
+        shot("copied")
+        XCTAssertTrue(copy.waitForExistence(timeout: 6), "and goes back")
+        app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Share'")).firstMatch.tap()
+        XCTAssertTrue(app.webViews.buttons["WhatsApp"].firstMatch.waitForExistence(timeout: 4), "Share opens its choices")
+        say("copy link and share answered")
+    }
+
+    /// The Escape key of a hardware keyboard attached to this simulator (AMTestKeyboard; its usage number is 41).
+    private func escapeKey() {
+        guard let keyboard = NSClassFromString("AMTestKeyboard") as? NSObject.Type else { return XCTFail("no test keyboard") }
+        keyboard.perform(NSSelectorFromString("press:"), with: NSNumber(value: 41))
+    }
+
     /// Escape on a keyboard closes every experiment, before and after its page is touched (the Mac agent: Where the Light
     /// Begins stayed open).
     func testEscapeClosesEveryExperiment() {
@@ -222,7 +255,7 @@ final class ReaderLayerFixTests: XCTestCase {
                 XCTAssertTrue(close.waitForExistence(timeout: 45) && app.webViews.staticTexts.firstMatch.waitForExistence(timeout: 30), page)
                 sleep(3)
                 if touched { app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02)).tap(); sleep(2) }
-                app.typeKey(.escape, modifierFlags: [])
+                escapeKey()
                 let gone = close.waitForNonExistence(timeout: 6)
                 let keys = app.staticTexts["experiment-trace-tail"].firstMatch
                 say("escape \(page) touched \(touched) closed \(gone) \(gone || !keys.exists ? "" : keys.label.components(separatedBy: "\n").filter { $0.contains("key") }.suffix(4).joined(separator: " ; "))")

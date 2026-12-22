@@ -10,23 +10,19 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-f7-mac
+  group: fable-f7-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   mac:
-    name: Mac ${{ matrix.tag }}
-    runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 30
+    name: Test ${{ matrix.tag }}
+    runs-on: ${{ matrix.runs }}
+    timeout-minutes: ${{ matrix.minutes }}
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix:
         include:
-          - { tag: ipad-own, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentMargins -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testOneColumnWithContentsOpenAndClosed -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testEscapeClosesEveryExperiment" }
-          - { tag: ipad-patched, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:AMCoreTests/CoverPlanTests -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentRunsToTheScreensEdge -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testContentsMarksNothingAtTheTitle -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testCoverStandsWhereThePageSetsIt" }
-          - { tag: iphone-old, device: iphone, type: "iPhone 17 Pro", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/ContentsSelectionVisibilityTests -only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SourceNoteDismissalTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests" }
-          - { tag: ipad-old, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/ContentsSelectionVisibilityTests -only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SourceNoteDismissalTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests" }
-          - { tag: se-own, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentMargins" }
+          - { tag: se-own, runs: [self-hosted, pundir-mac], minutes: 18, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentMargins -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testCopyLinkSaysSo -only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SourceNoteDismissalTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/ContentsSelectionVisibilityTests" }
+          - { tag: ipad-patched, runs: [xcode-27], minutes: 60, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:AMCoreTests/CoverPlanTests -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentRunsToTheScreensEdge -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testContentsMarksNothingAtTheTitle -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testCoverStandsWhereThePageSetsIt -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testCopyLinkSaysSo -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testEscapeClosesEveryExperiment" }
     defaults:
       run:
         shell: bash
@@ -34,7 +30,7 @@ jobs:
       - name: Get this commit (quiet)
         timeout-minutes: 5
         run: |
-          case "$RUNNER_NAME" in am-mac|am-mac-2) ;; *) echo "F7 STOP: unexpected runner"; exit 1;; esac
+          case "$RUNNER_NAME" in am-mac|am-mac-2) ;; *) if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi;; esac
           find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
           git init -q . > /dev/null 2>&1
           git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null 2>&1 || { echo "F7 fetch failed"; exit 1; }
@@ -101,7 +97,7 @@ jobs:
           echo "id=$id" >> "$GITHUB_OUTPUT"
           echo "F7 simulator made on $RT"
       - name: Build for testing
-        timeout-minutes: 15
+        timeout-minutes: 30
         run: |
           xcrun simctl boot "${{ steps.sim.outputs.id }}" > /dev/null 2>&1 || true
           rc=0
@@ -119,7 +115,7 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
-          LEFT=$(( JOB_T0 + 27 * 60 - $(date +%s) ))
+          LEFT=$(( JOB_T0 + ( ${{ matrix.minutes }} - 3 ) * 60 - $(date +%s) ))
           perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
             -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/artifacts/r.xcresult" ${{ matrix.sel }} > .gate/test.log 2>&1

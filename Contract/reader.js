@@ -934,12 +934,20 @@
       footer.append(row);
     });
     var share = node('details');
+    var copied = 0;
     share.append(node('summary', 'Share'));
     ['Copy link', 'Email', 'WhatsApp', 'LinkedIn', 'X', 'Bluesky'].forEach(function (choice, i) {
       var button = node('button', choice);
       button.type = 'button';
+      if (!i) button.setAttribute('aria-live', 'polite');
       button.addEventListener('click', function (e) {
         if (e.isTrusted) post('sendArticle', { choice: choice });
+        /* the same words the picture viewer and the site use (AMCore Words.linkCopied) */
+        if (!i && e.isTrusted) {
+          button.textContent = 'Link copied';
+          clearTimeout(copied);
+          copied = setTimeout(function () { button.textContent = choice; }, 2000);
+        }
       });
       (i ? share : footer).append(button);
     });
