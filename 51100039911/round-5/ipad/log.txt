@@ -1,0 +1,17 @@
+000 root [root] 3185 ms: at the tabs after 1 taps
+000 tap [e] 1576 ms: tap 'Experiments' id= [602,36 129x36]
+001 tap [x2-open] 1595 ms: tap '2. Human or Machine?. Guess who wrote each one.' id= [136,649 760x196]
+002 tap [x2-choice] 6219 ms: NOT FOUND label=Human type=button
+003 tap [x2-reveal] 1952 ms: tap 'Reveal anyway' id= [847,1307 155x39]
+005 walk [x2-after] 6350 ms: end after 1 screens
+005 root [root] 1693 ms: at the tabs after 1 taps
+005 tap [e] 1592 ms: tap 'Experiments' id= [602,36 129x36]
+006 tap [x3-open] 1598 ms: tap '3. The Grammar Trap. Take the word I out. See what is left.' id= [136,857 760x196]
+007 tap [x3-word] 3242 ms: NOT FOUND label=It
+013 walk [x3] 14277 ms: end after 5 screens
+013 root [root] 1683 ms: at the tabs after 1 taps
+013 tap [e] 1615 ms: tap 'Experiments' id= [602,36 129x36]
+014 tap [x4-open] 1593 ms: tap '4. The Stitched Movie. Check whether experience really runs unbroken.' id= [136,1065 760x196]
+015 until [x4-button] 2415 ms: in sight after 1 swipes: 'Start the flicker' id= [223,839 152x49]
+022 tap [x4-start] 2052 ms: tap 'Start the flicker' id= [223,623 152x49]
+030 walk [x4] 18579 ms: end after 7 screens
