@@ -36,6 +36,51 @@
 "name": "likely-135",
 "max": 75,
 "group": "likely-135"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "truck-end-open",
+"id": "tile-8",
+"settle": 2.5,
+"need": true,
+"group": "truck-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "truck-end",
+"group": "truck-end"
+},
+{
+"do": "walk",
+"name": "truck-end-up",
+"max": 45,
+"from": 0.3,
+"to": 0.72,
+"group": "truck-end"
 }
 ],
 "max": [
@@ -91,43 +136,35 @@
 "settle": 0.8
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
 "name": "menu",
 "label": "Menu",
 "type": "button",
 "shot": false,
-"settle": 1.0,
-"group": "canon-135",
-"need": true
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.35,
-"name": "menu-lower",
-"shot": false,
-"settle": 0.8
+"settle": 1.0
 },
 {
 "do": "tap",
-"name": "canon-135-open",
-"id": "tile-7",
+"name": "law-end-open",
+"id": "tile-2b",
 "settle": 2.5,
 "need": true,
-"group": "canon-135",
+"group": "law-end",
 "hit": true
 },
 {
+"do": "fling",
+"times": 42,
+"name": "law-end",
+"group": "law-end"
+},
+{
 "do": "walk",
-"name": "canon-135",
-"max": 2,
-"group": "canon-135"
+"name": "law-end-up",
+"max": 26,
+"from": 0.3,
+"to": 0.72,
+"group": "law-end"
 },
 {
 "do": "root",
