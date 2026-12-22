@@ -1,0 +1,23 @@
+# Pushes the pictures of one walk run named in .github/duet/publish.txt to duet/shots, on GitHub's Linux machine.
+name: duet-publish2
+on:
+  push:
+    branches: ['duet/walk2']
+    paths: ['.github/duet/publish.txt']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      actions: read
+    env:
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -c "import PIL" 2> /dev/null || python3 -m pip install -q pillow
+      - run: python3 -u src/.github/duet/publish.py "$(cat src/.github/duet/publish.txt)"

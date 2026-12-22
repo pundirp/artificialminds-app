@@ -15,7 +15,11 @@ assert re.fullmatch(r"\d+", run)
 def api(path):
     r = urllib.request.Request("https://api.github.com/repos/" + repo + path,
                                headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"})
-    return json.load(urllib.request.urlopen(r, timeout=60))
+    for n in range(20):   # GitHub answers 503 now and then
+        try: return json.load(urllib.request.urlopen(r, timeout=60))
+        except OSError:
+            if n == 19: raise
+            time.sleep(5 + 2 * n)
 
 
 def git(*a, ok=True):

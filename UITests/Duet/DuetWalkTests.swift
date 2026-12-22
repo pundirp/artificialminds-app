@@ -123,7 +123,8 @@ final class DuetWalkTests: XCTestCase {
             at(num(s, "x", 0.5), num(s, "y", 0.5)).tap()
             return "tapped \(num(s, "x", 0.5)), \(num(s, "y", 0.5))"
         case "pinch":
-            app.pinch(withScale: CGFloat(num(s, "scale", 2)), velocity: CGFloat(num(s, "scale", 2) > 1 ? 2 : -2))
+            let pic = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'")).firstMatch
+            (pic.exists ? pic : app).pinch(withScale: CGFloat(num(s, "scale", 2)), velocity: CGFloat(num(s, "scale", 2) > 1 ? 2 : -2))
             return "pinched"
         case "drag":
             if s["rest"] != nil {   // a finger that rests first and then scrolls
