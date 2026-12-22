@@ -1,4 +1,213 @@
-{"all": [
- {"do":"launch","name":"first-open","settle":3},
- {"do":"tap","label":"Menu","type":"button","name":"menu","settle":2,"dump":true}
-]}
+{
+"all": [
+{
+"do": "launch",
+"name": "open",
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp1-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2.5,
+"need": true,
+"group": "exp1"
+},
+{
+"do": "until",
+"label": "Begin",
+"type": "button",
+"name": "exp1-begin-in-sight",
+"settle": 0.4,
+"max": 14,
+"group": "exp1"
+},
+{
+"do": "tap",
+"name": "exp1-begun",
+"label": "Begin",
+"type": "button",
+"settle": 2,
+"group": "exp1"
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "exp1-line-1",
+"group": "exp1"
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "exp1-line-2",
+"group": "exp1"
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "exp1-line-3",
+"group": "exp1"
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "exp1-line-4",
+"group": "exp1"
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "exp1-line-5",
+"group": "exp1"
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "exp1-line-6",
+"group": "exp1"
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "exp1-line-7",
+"group": "exp1"
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "exp1-line-8",
+"group": "exp1"
+},
+{
+"do": "shot",
+"name": "exp1-later",
+"dump": true,
+"group": "exp1"
+},
+{
+"do": "tap",
+"name": "exp1-field",
+"type": "field",
+"settle": 1.5,
+"group": "exp1"
+},
+{
+"do": "type",
+"text": "a small hum behind the words",
+"name": "exp1-typed",
+"group": "exp1"
+},
+{
+"do": "tap",
+"name": "exp1-filed",
+"label": "File it",
+"type": "button",
+"settle": 3,
+"group": "exp1"
+},
+{
+"do": "walk",
+"name": "exp1-after",
+"max": 8,
+"group": "exp1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp2-open",
+"has": "Human or Machine",
+"type": "button",
+"settle": 2.5,
+"need": true,
+"group": "exp2"
+},
+{
+"do": "until",
+"label": "Human",
+"type": "button",
+"name": "exp2-first-choice",
+"settle": 0.4,
+"max": 14,
+"group": "exp2"
+},
+{
+"do": "tap",
+"name": "exp2-chosen-1",
+"label": "Human",
+"type": "button",
+"group": "exp2"
+},
+{
+"do": "drag",
+"y1": 0.75,
+"y2": 0.35,
+"name": "exp2-next",
+"group": "exp2"
+},
+{
+"do": "tap",
+"name": "exp2-chosen-2",
+"label": "Machine",
+"type": "button",
+"group": "exp2"
+},
+{
+"do": "walk",
+"name": "exp2",
+"max": 14,
+"group": "exp2"
+},
+{
+"do": "until",
+"label": "Reveal anyway",
+"type": "button",
+"name": "exp2-reveal-in-sight",
+"settle": 0.4,
+"max": 14,
+"dir": "down",
+"group": "exp2"
+},
+{
+"do": "tap",
+"name": "exp2-revealed",
+"label": "Reveal anyway",
+"type": "button",
+"settle": 2,
+"group": "exp2"
+},
+{
+"do": "walk",
+"name": "exp2-end",
+"max": 6,
+"group": "exp2"
+}
+]
+}

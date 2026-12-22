@@ -26,6 +26,7 @@ final class DuetWalkTests: XCTestCase {
         port = env["DUET_SITE_PORT"] ?? "49173"
         let end = Date().addingTimeInterval(60 * (Double(env["DUET_MINUTES"] ?? "") ?? 50))
         app = XCUIApplication()
+        if let quick = NSClassFromString("AMDuetQuick") as? NSObject.Type { _ = quick.perform(NSSelectorFromString("start")) }
         XCUIDevice.shared.orientation = .portrait
         let fm = FileManager.default
         try? "ready".write(toFile: root + "/READY", atomically: true, encoding: .utf8)
@@ -56,13 +57,17 @@ final class DuetWalkTests: XCTestCase {
     private func flush() { try? (lines.joined(separator: "\n") + "\n").write(toFile: dir + "/log.txt", atomically: true, encoding: .utf8) }
     private func num(_ s: [String: Any], _ k: String, _ d: Double) -> Double { (s[k] as? NSNumber)?.doubleValue ?? d }
 
+    private var skipping = ""
     private func run(_ s: [String: Any]) {
+        let group = s["group"] as? String ?? ""
+        if !group.isEmpty && group == skipping { say("--- skipped [\(s["name"] as? String ?? "")]: \(group) could not be opened"); return }
         let verb = s["do"] as? String ?? "shot"
         let name = s["name"] as? String ?? verb
         issues = []
         let t0 = Date()
         var text = perform(verb, s, name)
         let ms = Int(Date().timeIntervalSince(t0) * 1000)
+        if (s["need"] as? Bool) ?? false, text.contains("NOT FOUND") || text.contains("NEVER") { skipping = group }
         // Frames straight after the act, to see what jumps.
         let burst = Int(num(s, "burst", 0))
         if burst > 0 { for i in 1...burst { shot(name + String(format: "-b%02d", i)); usleep(UInt32(num(s, "gap", 0.12) * 1_000_000)) } }
@@ -86,6 +91,7 @@ final class DuetWalkTests: XCTestCase {
             app = XCUIApplication()
             app.launchArguments = ["-uiTestingSiteAt", port] + more
             app.launch()
+            _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             return "launched with \(more)"
         case "tap", "press", "double":
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
@@ -139,6 +145,19 @@ final class DuetWalkTests: XCTestCase {
             let o: [String: UIDeviceOrientation] = ["portrait": .portrait, "left": .landscapeLeft, "right": .landscapeRight]
             XCUIDevice.shared.orientation = o[s["to"] as? String ?? "portrait"] ?? .portrait
             return "turned to \(s["to"] as? String ?? "portrait")"
+        case "root":    // back to the tabs, by the buttons a reader has
+            for i in 0..<8 {
+                var tapped = false
+                for word in ["Back", "Close", "Done", "Cancel"] {
+                    let b = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier != 'intro-close'", word))
+                    guard b.firstMatch.exists else { continue }
+                    for k in 0..<min(b.count, 4) where b.element(boundBy: k).isHittable { b.element(boundBy: k).tap(); tapped = true; break }
+                    if tapped { break }
+                }
+                if !tapped { return "at the tabs after \(i) taps" }
+                Thread.sleep(forTimeInterval: 1.0)
+            }
+            return "NOT at the tabs"
         case "home": XCUIDevice.shared.press(.home); return "home"
         case "front": app.activate(); return "back in front"
         case "terminate": app.terminate(); return "quit"
@@ -166,21 +185,23 @@ final class DuetWalkTests: XCTestCase {
 
     /// One screen after another to the end, a picture of each, with a slow drag that does not fling.
     private func walk(_ s: [String: Any], _ name: String) -> String {
-        let most = Int(num(s, "max", 80)), top = num(s, "to", 0.14), bottom = num(s, "from", 0.86)
+        let most = Int(num(s, "max", 80)), top = num(s, "to", 0.2), bottom = num(s, "from", 0.82)
         var last: [UInt8] = [], same = 0, n = 0
-        shot(name + "-000"); last = print8()
+        let begin = picture()
+        shot(name + "-000", begin); last = print8(begin)
         while n < most {
             n += 1
-            drag(num(s, "x", 0.5), bottom, num(s, "x", 0.5), top, num(s, "seconds", 0.45), 0.12)
-            Thread.sleep(forTimeInterval: num(s, "settle", 0.35))
-            let now = print8()
+            drag(num(s, "x", 0.5), bottom, num(s, "x", 0.5), top, num(s, "seconds", 0.4), num(s, "hold", 0.2))
+            Thread.sleep(forTimeInterval: num(s, "settle", 0.3))
+            let img = picture()
+            let now = print8(img)
             if near(now, last) {
                 same += 1
                 if same >= 2 { return "end after \(n - 2) screens" }
                 continue
             }
             same = 0; last = now
-            shot(name + String(format: "-%03d", n))
+            shot(name + String(format: "-%03d", n), img)
         }
         return "stopped at \(most) screens, the end not reached"
     }
@@ -231,9 +252,9 @@ final class DuetWalkTests: XCTestCase {
         return XCUIScreen.main.screenshot().image
     }
 
-    private func shot(_ name: String) {
+    private func shot(_ name: String, _ given: UIImage? = nil) {
         count += 1
-        let img = picture()
+        let img = given ?? picture()
         let long = max(img.size.width, img.size.height) * img.scale
         let want: CGFloat = 1500
         let k = min(1, want / long)
@@ -245,8 +266,7 @@ final class DuetWalkTests: XCTestCase {
     }
 
     /// A small grey print of the screen without the status bar, to know when a page has stopped moving.
-    private func print8() -> [UInt8] {
-        let img = picture()
+    private func print8(_ img: UIImage) -> [UInt8] {
         let w = 48, h = 96
         guard let cg = img.cgImage, let c = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w,
                                                       space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return [] }

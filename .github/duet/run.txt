@@ -1,5 +1,4 @@
-run 2: the blind pass, a fresh install again (iPhone 17 Pro and iPad Pro 13-inch); run 1's pictures are published too
+run 3: the blind pass, part two: the experiments used, the gallery, the cards on Home (iPhone 17 Pro and iPad Pro 13-inch)
 devices: pro ipad
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
-wait: 540
-also-publish: 50951067767
+wait: 420
