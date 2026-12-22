@@ -440,9 +440,57 @@ final class AppModel {
                 open(url)   // something else is over it: the address's own route decides, as before
                 return
             }
-            closeCovers()
-            later(after: going) { self.open(url) }
+            if TestSwitch.old("F7R") {
+                closeCovers()
+                later(after: going) { self.open(url) }
+                return
+            }
+            // One essay follows another in the reader that is up: no cover goes down and comes back, so none can be lost.
+            // Closed while still on its way up, the old essay went and the asked-for page never came: the tabs stood
+            // there (main c1eb05f, run 50965419029, on slow simulators; 22 December).
+            if going == .reader, readerPath.count == 1, let page = readerTarget(for: url) {
+                if let id = page.pieceID, let p = piece(id) { markOpened(p) }
+                traceOpen("reader \(page.pieceID ?? "page"), in the reader that is up")
+                readerPath = [page]
+                return
+            }
+            whenCoversRest { [weak self] in
+                guard let self else { return }
+                // The reader may have closed it in the meantime.
+                guard self.openScreenKey == onScreen else { self.open(url); return }
+                self.closeCovers()
+                self.later(after: going) { self.open(url) }
+            }
         }
+    }
+
+    /// The page an address opens in the reader, or nil when it leads elsewhere (a tab, an experiment, a picture).
+    private func readerTarget(for url: URL) -> ReaderTarget? {
+        guard let router, launch == .ready else { return nil }
+        switch router.route(url) {
+        case .reader(let id, let fragment): return ReaderTarget(pieceID: id, url: nil, fragment: fragment)
+        default: return nil
+        }
+    }
+
+    /// Runs `f` when no screen is on its way up or down. SwiftUI drops a change asked for in the middle of one. After
+    /// 5 s it runs in any case.
+    private func whenCoversRest(tries: Int = 100, _ f: @escaping @MainActor () -> Void) {
+        guard tries > 0, Self.coversMove else { f(); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in self?.whenCoversRest(tries: tries - 1, f) }
+    }
+
+    private static var coversMove: Bool {
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            for window in scene.windows {
+                var c = window.rootViewController
+                while let v = c {
+                    if v.isBeingPresented || v.isBeingDismissed { return true }
+                    c = v.presentedViewController
+                }
+            }
+        }
+        return false
     }
 
     /// What covered the tabs, kept across a quit as "reader:<id>", "picture:<id>" or "experiment:<id>" (RootView saves
@@ -968,14 +1016,16 @@ final class AppModel {
 
     /// Runs `f` once the screen shown by `presenter` has gone: when its dismissal has finished (`dismissed`, from the
     /// presenter's onDismiss), not after a fixed 450 ms, which a slow device could outlast (review app-review-6). If
-    /// SwiftUI never reports the dismissal, `f` still runs after 1.5 s.
+    /// SwiftUI never reports the dismissal, `f` still runs after 1.5 s, once nothing moves.
     func later(after presenter: Presenter, _ f: @escaping @MainActor () -> Void) {
         afterDismissalCount += 1
         let id = afterDismissalCount
         afterDismissal.append(AfterDismissal(id: id, presenter: presenter, run: f))
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(1500))
-            self.runAfterDismissal { $0.id == id }
+            guard !TestSwitch.old("F7R") else { self.runAfterDismissal { $0.id == id }; return }
+            // On a slow device the screen can still be moving: a screen asked for now would be dropped.
+            self.whenCoversRest { self.runAfterDismissal { $0.id == id } }
         }
     }
 

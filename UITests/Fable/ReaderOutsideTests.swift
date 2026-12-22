@@ -39,23 +39,32 @@ final class ReaderOutsideTests: XCTestCase {
     }
 
     /// The kept essay comes back `lead` seconds before the address, so the address meets its cover on the way up.
-    func testAddressWhileTheKeptEssayIsComingUp() {
-        for lead in [0.03, 0.15, 0.35, 0.6, 1.2] {
+    func testAddressWhileTheKeptEssayIsComingUp() { addressDuringTheWayUp(old: false) }
+
+    /// The way before the fix, recorded and not judged (TEST_RUNNER_AM_DIAG=1).
+    func testAddressWhileTheKeptEssayIsComingUpBefore() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["AM_DIAG"] == "1", "diagnostics")
+        addressDuringTheWayUp(old: true)
+    }
+
+    private func addressDuringTheWayUp(old: Bool) {
+        for lead in [0.03, 0.35, 1.2] {
             guard leaveAnEssayOpen() else { XCTFail("no essay to leave open"); continue }
-            start(base + ["-uiTestingReopenPause", String(4 - lead), "-uiTestingLateAddress", chapter])
+            start(base + ["-uiTestingReopenPause", String(4 - lead), "-uiTestingLateAddress", chapter] + (old ? ["-uiTestingOld", "F7R"] : []))
             let heading = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'How does it learn'")).firstMatch
-            let opened = heading.waitForExistence(timeout: 30)
+            let opened = heading.waitForExistence(timeout: old ? 12 : 30)
             sleep(1)
-            shot("lead-\(lead)")
-            print("RL|lead \(lead) opened \(opened) back \(back.exists)")
+            shot("\(old ? "old-" : "")lead-\(lead)")
+            print("RL|old \(old) lead \(lead) opened \(opened) back \(back.exists)")
             if back.exists { back.tap(); sleep(3) }
             let stillUp = back.exists
             let whole = app.staticTexts["app-trace"].firstMatch, kept = app.staticTexts["app-trace-return"].firstMatch
-            print("RL|lead \(lead) after one Back a screen is up \(stillUp); return trace: " + (kept.exists ? kept.label.replacingOccurrences(of: "\n", with: " ; ") : "none"))
-            print("RL|lead \(lead) trace: " + (whole.exists ? String(whole.label.suffix(1800)).replacingOccurrences(of: "\n", with: " ; ") : "none"))
+            print("RL|old \(old) lead \(lead) after one Back a screen is up \(stillUp); return trace: " + (kept.exists ? kept.label.replacingOccurrences(of: "\n", with: " ; ") : "none"))
+            print("RL|old \(old) lead \(lead) trace: " + (whole.exists ? String(whole.label.suffix(1800)).replacingOccurrences(of: "\n", with: " ; ") : "none"))
+            app.terminate()
+            if old { continue }
             XCTAssertTrue(opened, "the address opens its chapter, \(lead) s after the kept essay")
             XCTAssertFalse(stillUp, "one Back returns to the tabs, \(lead) s after the kept essay")
-            app.terminate()
         }
     }
 

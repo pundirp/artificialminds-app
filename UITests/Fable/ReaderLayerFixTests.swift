@@ -266,15 +266,9 @@ final class ReaderLayerFixTests: XCTestCase {
         }
     }
 
-    // MARK: B20 and B33, which need two small changes outside the reader layer (App/Experiments/ExperimentsView.swift and
-    // App/Reader/ReaderView.swift). They run when AM_OTHER_LANES is set.
+    // MARK: B20 and B33
 
-    private func needsOtherLanes() throws {
-        try XCTSkipIf(ProcessInfo.processInfo.environment["AM_OTHER_LANES"] == nil, "waits for the two changes outside the reader layer")
-    }
-
-    func testExperimentRunsToTheScreensEdge() throws {
-        try needsOtherLanes()
+    func testExperimentRunsToTheScreensEdge() {
         for page in ["c09-stitched-movie.html", "c03-two-reports.html"] {
             open("can-artificial-minds-feel/" + page, size: "1")
             let web = app.webViews.firstMatch
@@ -290,8 +284,7 @@ final class ReaderLayerFixTests: XCTestCase {
         }
     }
 
-    func testContentsMarksNothingAtTheTitle() throws {
-        try needsOtherLanes()
+    func testContentsMarksNothingAtTheTitle() {
         open("did-ai-write-this/a-likely-story.html", size: "1")
         let contents = app.buttons["Contents"].firstMatch
         XCTAssertTrue(contents.wait(for: \.isHittable, toEqual: true, timeout: 45))
@@ -314,7 +307,6 @@ final class ReaderLayerFixTests: XCTestCase {
     /// The cover holds the title where the page will set it, at every iPad width (Attention's title lost its first line
     /// behind the picture at 960 points).
     func testCoverStandsWhereThePageSetsIt() throws {
-        try needsOtherLanes()
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "iPad")
         XCUIDevice.shared.orientation = .landscapeLeft
         defer { XCUIDevice.shared.orientation = .portrait }
