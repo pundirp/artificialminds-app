@@ -1,2 +1,2 @@
-# Run 3: the same app code as run 2; the classes nearest to the change first, both devices.
-jobs: ipad-g se-k se-b ipad-c se-j ipad-b se-f se-n ipad-j se-e se-d ipad-k ipad-n
+# Run 4 on the newest main: the new tests and the Release build again, the iPad's shard b in halves, and the two tests run 3 left open.
+jobs: ipad:ReaderFlowUITests+ReaderLayerStep4Tests+ReaderInsetTests ipad:Step6ShellFixTests+ReaderFixTests+SourceNoteTests+SourceNoteDismissalTests+ContentsSelectionVisibilityTests se:LogoHomeTests ipad:LogoHomeTests release se:ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered+SearchGalleryFixTests/testScrollingTheResultsOpensNothing

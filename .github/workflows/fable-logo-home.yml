@@ -208,7 +208,7 @@ jobs:
           # The steps of each failing test, filtered, for the report.
           python3 -I .github/suite/failures.py .suite/test-raw.log | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-failures.txt"
           rm -f .suite/test-raw.log
-          { grep -E "failed|error:|\*\* TEST|Executed|Restarting" "$OUT/${{ matrix.tag }}-test-lines.txt" || true; } | head -150
+          { grep -E "passed|skipped|failed|error:|\*\* TEST|Executed|Restarting" "$OUT/${{ matrix.tag }}-test-lines.txt" || true; } | head -150
           echo "SUITE test rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/${{ matrix.tag }}-rc.txt"
           exit "$rc"
 
