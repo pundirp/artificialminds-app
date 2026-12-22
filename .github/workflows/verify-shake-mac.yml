@@ -144,6 +144,7 @@ jobs:
             essay) cold "$SIM" old/$P main-essay $ESSAY 2 16 "$H"; cold "$SIM" $P fix-essay $ESSAY 10 16 "$H" ;;
             experiment) cold "$SIM" old/$P main-experiment $EXP 2 16 "$H"; cold "$SIM" $P fix-experiment $EXP 10 16 "$H" ;;
             busy) for x in about:$ABOUT essay:$ESSAY experiment:$EXP; do cold "$SIM" $P "fix-busy-${x%%:*}" "${x#*:}" 2 24 "$H" -uiTestingForce BUSY; done ;;
+            busyboth) for x in about:$ABOUT experiment:$EXP; do for t in main:old/$P fix:$P; do cold "$SIM" "${t#*:}" "${t%%:*}-busy-${x%%:*}" "${x#*:}" 4 18 "$H" -uiTestingForce BUSY; done; done ;;
             kill) for x in experiment:$EXP essay:$ESSAY; do for t in main:old/$P fix:$P; do bash .github/vs/kill.sh "$SIM" "${t#*:}" "${t%%:*}-kill-${x%%:*}" "${x#*:}" "$H"; done; done ;;
             jumps) filmtest . fix testContentsJumps; filmtest old main testContentsJumps ;;
             kept) filmtest . fix testKeptPlace; filmtest old main testKeptPlace ;;

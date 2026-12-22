@@ -7,7 +7,10 @@ xcrun simctl terminate "$SIM" $ID > /dev/null 2>&1; xcrun simctl uninstall "$SIM
 xcrun simctl launch "$SIM" $ID -uiTesting -uiTestingTrace -uiTestingOffline -latestLastVisit "" -introDismissed YES -textStep 1 -uiTestingLateAddress "https://artificial-minds.org/$PAGE" > /dev/null 2>&1
 sleep 14
 . .github/vs/rec.sh start "$SIM"
-PIDS="$(xcrun simctl spawn "$SIM" launchctl list | awk '/WebContent/ && $1 ~ /^[0-9]+$/ { print $1 }')"
+# Only children of this job's own simulator (its launchd_sim is found by the simulator's id).
+LS="$(pgrep -f "launchd_sim.*$SIM" | head -1)"
+PIDS="$([ -n "$LS" ] && pgrep -P "$LS" -f WebKit.WebContent)"
+echo "VS|$NAME|own simulator's root found: ${LS:+yes}"
 for p in $PIDS; do kill -9 "$p"; done
 echo "VS|$NAME|page processes ended: $(echo $PIDS | wc -w | tr -d ' ')"
 sleep 8

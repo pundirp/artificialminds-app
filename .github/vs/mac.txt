@@ -1,3 +1,4 @@
-# Run 4: the first-load tests that run 2 had no time for, and the kept place test with the suite's mended word reader.
+# Run 4: what run 2 had no time for, the page process ended (run 3 found none to end), and the slow case on main too.
 # tag | kind (film, tests, s7) | device | points high | parts or tests
 s7b-se | s7 | iPhone SE (3rd generation) | 667 | Step7ShellFixTests/test1_S704PlaceOverQuits Step7bCoverTests/testB1_SettingsSpinner Step7eStartTests
+kill-se | film | iPhone SE (3rd generation) | 667 | kill busyboth
