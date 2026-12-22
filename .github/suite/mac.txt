@@ -1,2 +1,2 @@
-# Run 12 on 22e06213 (build 11): the step 7 proofs, and every test that needed an update, again.
-jobs: se-l se-m se:HomeSplitPositionTests+ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered+ShellTests/testA01RapidTaps ipad:GalleryReflowTests+GalleryReturnTests duo:HomeSearchTests+MenuSearchTests/testReturnFromHomeMenuFindsPassage+ReaderColumnTests/testSwipeOnTheColumnScrolls+HomeSplitPositionTests
+# Run 13 on 22e06213 (build 11), on the owner's Mac: the Duo shards that GitHub had no machines for.
+jobs: duo-a duo-b duo-d duo-j duo-k
