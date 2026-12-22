@@ -2,12 +2,62 @@
 
 Written by `Submission/screenshot-driver/finish.py` in the workflow `store-screenshots.yml`. Do not edit by hand.
 
-`main` commit the app was built from: ipad a7b615fdb896249e09dedb00436c1639b784ed88, iphone a7b615fdb896249e09dedb00436c1639b784ed88
+`main` commit the app was built from: duo 81d3831cf25cae319b33f7fc6c41329f7268a153
+
+This run took duo alone. Kept from an earlier run: iphone c1eb05f266e6cd48c891855a9844e772a4916faf, ipad a7b615fdb896249e09dedb00436c1639b784ed88.
 
 Each file was re-saved as 8-bit RGB PNG. Colour type 2 is RGB with no alpha channel. The last column but one counts elements whose identifier holds "trace" at the moment of the picture.
 
 | File | Pixels | Format | Colour | Bytes | Hidden labels | Result |
 |---|---|---|---|---|---|---|
+| plain/iphone-duo-outer/01-home.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 634,816 | 0 | OK |
+| plain/iphone-duo-outer/02-search.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 210,874 | 0 | OK |
+| plain/iphone-duo-outer/03-reader.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 144,182 | 0 | OK |
+| plain/iphone-duo-outer/04-gallery.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 1,065,112 | 0 | OK |
+| plain/iphone-duo-outer/05-viewer.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 1,772,183 | 0 | OK |
+| plain/iphone-duo-outer/06-settings-offline.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 206,040 | 0 | OK |
+| plain/iphone-duo-outer/07-latest.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 576,153 | 0 | OK |
+| plain/iphone-duo-outer/08-experiments.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 369,440 | 0 | OK |
+| sources/iphone-duo-outer/21-home.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 634,431 | 0 | OK |
+| sources/iphone-duo-outer/22-finch-cover.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 855,165 | 0 | OK |
+| sources/iphone-duo-outer/23-finch-chapter.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 318,744 | 0 | OK |
+| sources/iphone-duo-outer/24-toddler-cover.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 711,127 | 0 | OK |
+| sources/iphone-duo-outer/25-toddler-chapter.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 252,346 | 0 | OK |
+| sources/iphone-duo-outer/26-law-cover.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 898,718 | 0 | OK |
+| sources/iphone-duo-outer/27-law-sources.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 366,253 | 0 | OK |
+| sources/iphone-duo-outer/28-lora-adapters.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 384,043 | 0 | OK |
+| sources/iphone-duo-outer/29-lora-adapters-more.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 929,151 | 0 | OK |
+| sources/iphone-duo-outer/30-light.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 279,513 | 0 | OK |
+| sources/iphone-duo-outer/31-light-column.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 267,093 | 0 | OK |
+| sources/iphone-duo-outer/32-quiz.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 305,389 | 0 | OK |
+| sources/iphone-duo-outer/33-quiz-more.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 193,317 | 0 | OK |
+| sources/iphone-duo-outer/34-collection.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 2,066,296 | 0 | OK |
+| sources/iphone-duo-outer/35-work-lichen.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 2,594,653 | 0 | OK |
+| sources/iphone-duo-outer/36-work-window.png | 1398 x 2034 | PNG | RGB, bit depth 8, colour type 2 | 783,430 | 0 | OK |
+| plain/iphone-dynamic-island-medium/01-home.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 722,929 | 0 | OK |
+| plain/iphone-dynamic-island-medium/02-search.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 207,601 | 0 | OK |
+| plain/iphone-dynamic-island-medium/03-reader.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 109,196 | 0 | OK |
+| plain/iphone-dynamic-island-medium/04-gallery.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 1,441,831 | 0 | OK |
+| plain/iphone-dynamic-island-medium/05-viewer.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 1,840,194 | 0 | OK |
+| plain/iphone-dynamic-island-medium/06-settings-offline.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 196,362 | 0 | OK |
+| plain/iphone-dynamic-island-medium/07-latest.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 606,465 | 0 | OK |
+| plain/iphone-dynamic-island-medium/08-experiments.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 415,099 | 0 | OK |
+| sources/iphone-dynamic-island-medium/21-home.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 723,981 | 0 | OK |
+| sources/iphone-dynamic-island-medium/22-finch-cover.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 879,633 | 0 | OK |
+| sources/iphone-dynamic-island-medium/23-finch-chapter.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 311,250 | 0 | OK |
+| sources/iphone-dynamic-island-medium/24-toddler-cover.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 766,490 | 0 | OK |
+| sources/iphone-dynamic-island-medium/25-toddler-chapter.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 259,610 | 0 | OK |
+| sources/iphone-dynamic-island-medium/26-law-cover.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 940,559 | 0 | OK |
+| sources/iphone-dynamic-island-medium/27-law-sources.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 406,828 | 0 | OK |
+| sources/iphone-dynamic-island-medium/28-lora-adapters.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 633,631 | 0 | OK |
+| sources/iphone-dynamic-island-medium/29-lora-adapters-more.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 1,195,011 | 0 | OK |
+| sources/iphone-dynamic-island-medium/30-light.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 268,579 | 0 | OK |
+| sources/iphone-dynamic-island-medium/31-light-column.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 270,792 | 0 | OK |
+| sources/iphone-dynamic-island-medium/32-quiz.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 284,619 | 0 | OK |
+| sources/iphone-dynamic-island-medium/33-quiz-more.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 184,693 | 0 | OK |
+| sources/iphone-dynamic-island-medium/34-collection.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 2,356,465 | 0 | OK |
+| sources/iphone-dynamic-island-medium/35-work-lichen.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 2,795,116 | 0 | OK |
+| sources/iphone-dynamic-island-medium/36-work-window.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 877,913 | 0 | OK |
 | plain/ipad-13-inch/01-home.png | 2064 x 2752 | PNG | RGB, bit depth 8, colour type 2 | 2,140,489 | 0 | OK |
 | plain/ipad-13-inch/02-search.png | 2064 x 2752 | PNG | RGB, bit depth 8, colour type 2 | 736,632 | 0 | OK |
 | plain/ipad-13-inch/03-reader.png | 2064 x 2752 | PNG | RGB, bit depth 8, colour type 2 | 1,321,361 | 0 | OK |
@@ -32,33 +82,9 @@ Each file was re-saved as 8-bit RGB PNG. Colour type 2 is RGB with no alpha chan
 | sources/ipad-13-inch/34-collection.png | 2064 x 2752 | PNG | RGB, bit depth 8, colour type 2 | 3,846,254 | 0 | OK |
 | sources/ipad-13-inch/35-work-lichen.png | 2064 x 2752 | PNG | RGB, bit depth 8, colour type 2 | 6,972,663 | 0 | OK |
 | sources/ipad-13-inch/36-work-window.png | 2064 x 2752 | PNG | RGB, bit depth 8, colour type 2 | 1,532,612 | 0 | OK |
-| plain/iphone-dynamic-island-medium/01-home.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 569,400 | 0 | OK |
-| plain/iphone-dynamic-island-medium/02-search.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 219,196 | 0 | OK |
-| plain/iphone-dynamic-island-medium/03-reader.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 867,068 | 0 | OK |
-| plain/iphone-dynamic-island-medium/04-gallery.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 853,746 | 0 | OK |
-| plain/iphone-dynamic-island-medium/05-viewer.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 393,997 | 0 | OK |
-| plain/iphone-dynamic-island-medium/06-settings-offline.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 108,235 | 0 | OK |
-| plain/iphone-dynamic-island-medium/07-latest.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 697,356 | 0 | OK |
-| plain/iphone-dynamic-island-medium/08-experiments.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 409,560 | 0 | OK |
-| sources/iphone-dynamic-island-medium/21-home.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 569,317 | 0 | OK |
-| sources/iphone-dynamic-island-medium/22-finch-cover.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 900,152 | 0 | OK |
-| sources/iphone-dynamic-island-medium/23-finch-chapter.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 313,028 | 0 | OK |
-| sources/iphone-dynamic-island-medium/24-toddler-cover.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 771,615 | 0 | OK |
-| sources/iphone-dynamic-island-medium/25-toddler-chapter.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 265,382 | 0 | OK |
-| sources/iphone-dynamic-island-medium/26-law-cover.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 968,135 | 0 | OK |
-| sources/iphone-dynamic-island-medium/27-law-sources.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 410,162 | 0 | OK |
-| sources/iphone-dynamic-island-medium/28-lora-adapters.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 626,014 | 0 | OK |
-| sources/iphone-dynamic-island-medium/29-lora-adapters-more.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 1,056,677 | 0 | OK |
-| sources/iphone-dynamic-island-medium/30-light.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 270,389 | 0 | OK |
-| sources/iphone-dynamic-island-medium/31-light-column.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 256,066 | 0 | OK |
-| sources/iphone-dynamic-island-medium/32-quiz.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 286,983 | 0 | OK |
-| sources/iphone-dynamic-island-medium/33-quiz-more.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 197,825 | 0 | OK |
-| sources/iphone-dynamic-island-medium/34-collection.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 2,454,074 | 0 | OK |
-| sources/iphone-dynamic-island-medium/35-work-lichen.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 2,795,533 | 0 | OK |
-| sources/iphone-dynamic-island-medium/36-work-window.png | 1206 x 2622 | PNG | RGB, bit depth 8, colour type 2 | 886,792 | 0 | OK |
 
-Pictures: 48. Result: all OK.
+Pictures: 24 in this run. Result: all OK.
 
-- iphone-dynamic-island-medium: 24 pictures from the iPhone 17 Pro simulator
-- ipad-13-inch: 24 pictures from the iPad Pro 13-inch (M5) simulator
-- iphone-duo-outer: none taken in this run
+- iphone-dynamic-island-medium: none taken in this run
+- ipad-13-inch: none taken in this run
+- iphone-duo-outer: 24 pictures from the iPhone Duo simulator, folded
