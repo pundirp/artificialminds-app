@@ -24,18 +24,11 @@ jobs:
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in dac1a0527c6d0d1573530ef40067fca132f36505 50dcb5cec812c7102deabbfd2ec602ff0b0ae535 67f59327da59b0847a85fc31dc1b88ca1be77223; do
+          for rev in d4843248fa9b9a27d5980cdce1fe39bbb20503a1 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
             git diff 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
           done
           git diff --cached --stat
-      - name: Check website patch against original source
-        run: |
-          mkdir -p /tmp/check/site-map
-          curl -fsSL https://raw.githubusercontent.com/pundirp/artificialminds/d8d6e2f080041d6ae30086bab1580f026b54899a/site-map/search.js -o /tmp/check/site-map/search.js
-          patch="$PWD/Coordination/astra-reports/site-patches/ios-accents-1221-a2/search.patch"
-          cd /tmp/check
-          git apply --check "$patch"
       - name: Privacy manifests
         if: always()
         run: |
@@ -71,7 +64,7 @@ jobs:
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in dac1a0527c6d0d1573530ef40067fca132f36505 50dcb5cec812c7102deabbfd2ec602ff0b0ae535 67f59327da59b0847a85fc31dc1b88ca1be77223; do
+          for rev in d4843248fa9b9a27d5980cdce1fe39bbb20503a1 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
             git diff 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
           done
@@ -114,3 +107,39 @@ jobs:
             -derivedDataPath "$DERIVED" ONLY_ACTIVE_ARCH=NO ARCHS=arm64 \
             CODE_SIGNING_ALLOWED=NO | tee debug-build.log | grep -E "error:|\*\* (TEST )?BUILD" || true
           grep -q "BUILD SUCCEEDED" debug-build.log || { echo "::error::The Debug build failed."; exit 1; }
+
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
+          persist-credentials: false
+      - name: Apply three independent job diffs to the exact merged base
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
+          for rev in d4843248fa9b9a27d5980cdce1fe39bbb20503a1 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
+            git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
+            git diff 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
+          done
+          git diff --cached --stat
+      - name: Apply the proposed website patch and reproduce the search fixtures
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/proof"
+          mkdir -p "$proof/site-map"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/pundirp/artificialminds/d8d6e2f080041d6ae30086bab1580f026b54899a/site-map/search.js -o "$proof/site-map/search.js"
+          patch="$PWD/Coordination/astra-reports/site-patches/ios-accents-1221-a2/search.patch"
+          (cd "$proof" && git apply --check "$patch" && git apply "$patch")
+          js="$proof/site-map/search.js"
+          src=AMCore/Tests/AMCoreTests/Fixtures
+          cp -R "$src" "$proof/fixtures"
+          node AMCore/Tests/tools/search-expected.mjs "$js" "$src/search-index.json" "$src/fuzz-queries.json" "$proof/fuzz.json"
+          cmp "$src/fuzz-expected.json" "$proof/fuzz.json"
+          node AMCore/Tests/tools/deep-search.mjs "$js" "$proof/fixtures"
+          cmp "$src/deep-search-expected.json" "$proof/fixtures/deep-search-expected.json"
+          node --check Contract/reader.js
