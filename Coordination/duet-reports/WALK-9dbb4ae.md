@@ -4,6 +4,8 @@
 
 Commit tested: `9dbb4ae` on `main`, an unchanged Debug build. Machine: the owner's Mac runner. System: iOS 27.3. Runs so far: 50951067767, 50952018005, 50956423784 and 50958555282.
 
+**One slip against the brief's fourth rule.** In run 50961196931, on the iPhone 17 Pro Max simulator, I opened the share panel to photograph it and it did not close. The next tap was meant for the Home tab and landed on "Open in Safari" ([the panel just before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-1/max/048-turned-tabs.jpg)). Safari came up with the address of the live site's front page and was in front for about two seconds. The live site may have received one visit from this at about 10:18 in the evening of December 21, New York time. I stopped my next run before it could start. The test tool now quits the app whenever the share panel is open and refuses to tap anything named Safari. I looked through my other runs and found no other case.
+
 ## 1. The blind list
 
 I made this list before I opened any list of known faults. It was frozen on December 22, 2026 and has not been changed since. It covers the iPhone 17 Pro and the iPad Pro 13-inch (M5), each with a fresh install. The order is by how much a reader would mind.
@@ -55,3 +57,5 @@ I made this list before I opened any list of known faults. It was frozen on Dece
 - Essays open with no network: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/051-offline-essay.jpg).
 - Closing a picture returns you to the same place in the gallery: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-3/pro/023-viewer-closed.jpg).
 - Home on its side on the iPhone uses two columns well: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/027-home-landscape.jpg).
+
+## 2. The owner's twenty findings from build 9
