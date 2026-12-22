@@ -79,7 +79,10 @@ def take(name, art):
         if git("push", "-q", "origin", "HEAD:refs/heads/duet/shots", ok=False).returncode == 0:
             print("DUET published", name, made, "pictures", flush=True); return
         git("fetch", "-q", "--depth", "1", "origin", "duet/shots", ok=False)
-        if git("rebase", "-q", "FETCH_HEAD", ok=False).returncode: git("rebase", "--abort", ok=False)
+        # Only this round's folder goes on top of what is there now, so nothing that was taken out comes back.
+        here = git("rev-parse", "HEAD").stdout.strip()
+        git("reset", "-q", "--hard", "FETCH_HEAD"); git("checkout", here, "--", f"{run}/{name}"); git("add", "-A")
+        git("commit", "-q", "-m", f"[Duet] Pictures of run {run}, {name} (app: main 9dbb4ae)", ok=False)
         time.sleep(3)
     print("DUET could not push", name, flush=True)
 
