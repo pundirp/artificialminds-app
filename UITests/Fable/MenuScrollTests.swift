@@ -143,6 +143,32 @@ final class MenuScrollTests: XCTestCase {
         }
     }
 
+    /// A tap on a list at rest always opens. Ten times: the Menu scrolled down to About, by a finger (slowly and with a
+    /// fling) or by the test's own scroll to the row, which no finger makes, then one tap on About at once.
+    func testTenTapsOnAboutAfterAScroll() {
+        var opened = 0
+        for k in 0..<10 {
+            openMenu(siteMap: k % 2 == 1)
+            let about = app.buttons["About Artificial Minds"].firstMatch
+            if k % 5 != 4 {
+                let fling = k % 5 >= 2
+                for _ in 0..<12 where !(about.exists && about.isHittable) { drag(0.85, 0.2, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow) }
+                let f = about.frame
+                app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + 40, dy: f.midY)).tap()
+            } else {
+                about.tap()
+            }
+            let up = app.buttons["Back"].firstMatch.waitForExistence(timeout: 12)
+            log("about \(k + 1), \(k % 2 == 1 ? "map" : "tiles"), \(k % 5 == 4 ? "the test's own scroll" : k % 5 >= 2 ? "fling" : "slow drag"): \(up ? "opened" : "NOTHING")")
+            if up { opened += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) }
+            else {
+                let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "\(device)-about-\(k + 1)"; a.lifetime = .keepAlways; add(a)
+            }
+        }
+        log("about: \(opened) of 10 opened")
+        XCTAssertEqual(opened, 10)
+    }
+
     func testATapOnATileOpens() {
         openMenu(siteMap: false)
         let tile = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' AND NOT (identifier == 'tile-1')")).firstMatch

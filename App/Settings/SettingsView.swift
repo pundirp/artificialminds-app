@@ -125,8 +125,8 @@ struct SettingsView: View {
                 }
                 .padding(.horizontal, CGFloat(Layout.side))
                 .padding(.bottom, 32)
+                .watchesDrags(drag)
             }
-            .notesDrags(drag)
             .modifier(SettingsLinkReturn(target: returningTo))
             .clipped()
             }

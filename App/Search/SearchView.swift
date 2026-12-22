@@ -98,10 +98,10 @@ struct SearchContent: View {
                         }
                     }
                     .padding(.vertical, 6)
+                    .watchesDrags(drag)
                 }
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
-                .notesDrags(drag)
                 .clipped()
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
