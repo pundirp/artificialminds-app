@@ -382,10 +382,79 @@ struct SiteWebView: UIViewRepresentable {
 
     // Experiments have no reader bridge. This function stays in the isolated world and changes
     // only layout, keeping the live page, answers and input focus across type changes.
+    // The experiment world has no reader bridge. Keep the same accessible
+    // Begin control in flow, pinned only until its natural position is visible.
+    private static let experimentLayout = """
+    html[data-am-large] :is(main, article, header, .panel, .field, .stage, .choices, .fieldrow, .xc) {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    html[data-am-large] :is(button, input, textarea) {
+      max-inline-size: 100%;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+    html[data-am-large] :is(.fieldrow, .choices, .foot:has(.skipall)) { flex-wrap: wrap; }
+    html[data-am-large] .grid:has(.choices) {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)) !important;
+    }
+    html[data-am-large] .face.front .choices { grid-column: 1 / -1; grid-row: 3; }
+    html[data-am-large] .choice { min-width: 0; white-space: normal; }
+    html[data-am-large] #stage:has(#p-intro.on) { padding-block: 12px; }
+    html[data-am-large] #p-intro .glyph { max-height: 48px; margin-block: 0 8px; }
+    html[data-am-large] #p-intro h1 { margin-block: .35em; }
+    html[data-am-large] #p-intro .lede { margin-bottom: .6em; }
+    /* On the shortest screens it is below the edge at the site's own size too. */
+    /* While it is pinned, a band of the page's paper runs beside and under it, so no line of words shows in part. */
+    #p-intro #begin {
+      position: sticky; bottom: calc(12px + var(--am-bottom, 0px)); z-index: 1;
+      box-shadow: 0px 0px 0 6px var(--paper, white), 90px 0px 0 6px var(--paper, white), 180px 0px 0 6px var(--paper, white), 270px 0px 0 6px var(--paper, white), 360px 0px 0 6px var(--paper, white), 450px 0px 0 6px var(--paper, white), 540px 0px 0 6px var(--paper, white), 630px 0px 0 6px var(--paper, white), 0px 14px 0 6px var(--paper, white), 90px 14px 0 6px var(--paper, white), 180px 14px 0 6px var(--paper, white), 270px 14px 0 6px var(--paper, white), 360px 14px 0 6px var(--paper, white), 450px 14px 0 6px var(--paper, white), 540px 14px 0 6px var(--paper, white), 630px 14px 0 6px var(--paper, white);
+    }
+    html[data-am-large] #p-intro #begin {
+      position: sticky;
+      bottom: calc(12px + var(--am-bottom, 0px));
+      z-index: 1;
+      display: block;
+      margin: 0;
+      min-height: 44px;
+    }
+    body { padding-bottom: var(--am-bottom, 0px) !important; }
+    .bar:has(#revealBtn) { padding-bottom: calc(.55rem + var(--am-bottom, 0px)) !important; }
+    .field[data-am-short] { display: flex; flex-direction: column; }
+    .field[data-am-short] .fieldnote { order: 1; }
+    /* The Mirror Search holds the second report and the text back for five seconds after the line is filed. The held
+       text kept its room, so a swipe led to an empty screen (B3). It takes its room when it shows. */
+    #after:has(> #body[style*="hidden"]) > :not(#reports), #after:has(> #body[style*="hidden"]) ~ .expwrap { display: none !important; }
+    /* The Stitched Movie: the film strips stand on the same margin as their labels and captions (B21). */
+    .tb-sheet .tb-track { width: auto; margin-inline: var(--tb-pad, 12px); }
+    /* Where the Light Begins: "From the essay" and the row of experiments in the title's column (B22). */
+    .wrap:has(> .stage) > :is(.am-belongs, .expnav) { grid-column: 2 !important; }
+    @media (max-width: 1000px) { .wrap:has(> .stage) > :is(.am-belongs, .expnav) { grid-column: 1 !important; } }
+    /* Human or Machine?: once revealed, the text runs in a narrow column. The row of experiments stands on it (B23). */
+    body.revealed .wrap > .expnav { max-width: var(--measure); margin-inline: auto; }
+    """
+
     private static let experimentType = """
     (function(initial) {
       const root = document.documentElement;
-      let factor, width;
+      let factor, width, base, pass = 0;
+      // Where the Light Begins sizes its boxes from each other and comes to rest after a few passes. One pass left the
+      // rail and "Drag up to place" at the old height, over the names. Asked again until several passes agree.
+      function remeasure() {
+        const mine = ++pass;
+        let last = '', calm = 0, tries = 0;
+        (function again() {
+          if (mine !== pass) return;
+          window.dispatchEvent(new Event('resize'));
+          const now = Array.from(document.querySelectorAll('#spectrum, #row, #baseline')).map(function(el) {
+            const box = el.getBoundingClientRect();
+            return Math.round(box.top + window.scrollY) + ',' + Math.round(box.height);
+          }).join('|');
+          calm = now === last ? calm + 1 : 0;
+          last = now;
+          if (calm < 3 && ++tries < 25) setTimeout(again, 100);
+        })();
+      }
       function apply(next) {
         if (next === factor && width === window.innerWidth) return;
         const first = factor === undefined;
@@ -396,20 +465,28 @@ struct SiteWebView: UIViewRepresentable {
               return rect.bottom > 0 && rect.top < window.innerHeight;
             }) : null;
         const top = anchor && anchor.getBoundingClientRect().top;
-        width = window.innerWidth;
+        // Re-measure only when a breakpoint can change. Reading the root on
+        // successive size changes can pick up the previous scaled size in WebKit.
+        if (first || width !== window.innerWidth) {
+          root.style.removeProperty('font-size');
+          base = parseFloat(getComputedStyle(root).fontSize);
+          width = window.innerWidth;
+        }
         factor = next;
         root.toggleAttribute('data-am-large', factor > 1.05);
-        root.style.fontSize = '';
-        if (factor !== 1) root.style.fontSize = parseFloat(getComputedStyle(root).fontSize) * factor + 'px';
+        root.style.fontSize = factor === 1 ? '' : base * factor + 'px';
         // Let the experiment remeasure diagrams just as it does after rotation.
         if (live || (first && factor !== 1)) {
-          window.dispatchEvent(new Event('resize'));
+          remeasure();
         }
         if (anchor && anchor.isConnected) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
       }
       apply(initial);
       window.__amExperimentType = apply;
       window.addEventListener('resize', function() { apply(factor); });
+      const late = function() { if (factor !== 1) remeasure(); };
+      window.addEventListener('load', late);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(late);
     })
     """
 
@@ -446,7 +523,7 @@ struct SiteWebView: UIViewRepresentable {
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }),
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
                 let fn = String(js[a.upperBound..<b.lowerBound])
-                let css = ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
+                let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
                     // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.
                     + "@media(max-width: 540px) { .field:has(#rep) .fieldnote { margin-top: .5rem; line-height: 1.35; } "
@@ -463,19 +540,28 @@ struct SiteWebView: UIViewRepresentable {
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
-                // WebKit centres the input without accounting for its two actions. Once the keyboard
-                // settles, scroll just far enough to reveal them if the field can remain visible.
+                // WebKit centres the input without accounting for its two actions. Once the keyboard settles, scroll just
+                // far enough to reveal them. The keyboard can come later than a fixed wait (the folded Duo: "File it" was
+                // out of reach in two tries of four), so every change of the visible room asks again. Where the note
+                // between the field and its actions leaves no room for both, the actions go above the note.
                 let reveal = """
                 const field = document.getElementById('rep');
-                if (field) field.addEventListener('focus', function() {
-                    setTimeout(function() {
-                        const v = window.visualViewport, actions = field.parentElement.querySelector('.fieldrow');
-                        if (!v || !actions || document.activeElement !== field) return;
-                        const room = field.getBoundingClientRect().top - v.offsetTop - 12;
-                        const delta = actions.getBoundingClientRect().bottom - v.offsetTop - v.height + 16;
-                        if (delta > 0 && room > 0) window.scrollBy(0, Math.min(room, delta));
-                    }, 600);
-                });
+                if (field && window.visualViewport) {
+                    const v = window.visualViewport, box = field.closest('.field'), actions = field.parentElement.querySelector('.fieldrow');
+                    let timer = 0;
+                    const fit = function() {
+                        if (!actions || document.activeElement !== field) return;
+                        const need = function() { return actions.getBoundingClientRect().bottom - v.offsetTop - v.height + 16; };
+                        const room = function() { return field.getBoundingClientRect().top - v.offsetTop - 12; };
+                        if (need() > room() && box) box.setAttribute('data-am-short', '');
+                        const delta = need();
+                        if (delta > 0) window.scrollBy(0, Math.min(Math.max(room(), 0), delta));
+                    };
+                    const soon = function() { clearTimeout(timer); timer = setTimeout(fit, 120); };
+                    field.addEventListener('focus', function() { [600, 1200, 2000].forEach(function(ms) { setTimeout(fit, ms); }); });
+                    field.addEventListener('input', soon);
+                    v.addEventListener('resize', soon);
+                }
                 """
                 let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
@@ -727,9 +813,20 @@ struct SiteWebView: UIViewRepresentable {
         func resizeExperiment(in web: WKWebView, ready: Bool = false) {
             guard !parent.bridge, !gone else { return }
             if ready { experimentReady = true }
+            // The page keeps clear of the home indicator by itself once its view reaches the screen's edge (B20).
+            (web as? KeyedWebView)?.onSafeArea = { [weak self, weak web] in
+                if let self, let web { self.sendBottom(web) }
+            }
+            if ready { sendBottom(web) }
             guard experimentReady, sentFactor != parent.textFactor else { return }
             sentFactor = parent.textFactor
             let js = "window.__amExperimentType && window.__amExperimentType(\(min(sentFactor, 1.35)))"
+            web.evaluateJavaScript(js, in: nil, in: SiteWebView.world) { _ in }
+        }
+
+        private func sendBottom(_ web: WKWebView) {
+            guard !parent.bridge, !gone, experimentReady else { return }
+            let js = "document.documentElement.style.setProperty('--am-bottom', '\(Double(web.safeAreaInsets.bottom))px')"
             web.evaluateJavaScript(js, in: nil, in: SiteWebView.world) { _ in }
         }
 
@@ -927,9 +1024,30 @@ struct SiteWebView: UIViewRepresentable {
             }
             var components = URLComponents(string: endpoint)
             components?.queryItems = [URLQueryItem(name: key, value: link)]
+            // An email carries the piece's title as its subject.
+            if choice == "Email" { components?.queryItems?.insert(URLQueryItem(name: "subject", value: page.title), at: 0) }
             if let url = components?.url, !TestSwitch.offline { UIApplication.shared.open(url) }
             #endif
         }
+
+        #if DEBUG
+        /// Asks the test's script every half second and traces each new answer; an empty answer means it is still at work.
+        private func measure(_ web: WKWebView, with probe: String, last: String = "") {
+            guard !gone else { return }
+            web.evaluateJavaScript(probe, in: nil, in: SiteWebView.world) { [weak self, weak web] result in
+                MainActor.assumeIsolated {
+                    guard let self, let web else { return }
+                    var answer = last
+                    switch result {
+                    case .success(let v): if let s = v as? String, !s.isEmpty { answer = s }
+                    case .failure(let e): answer = "{\"error\":\"\((e as NSError).code)\"}"
+                    }
+                    if answer != last { self.parent.model.trace("PROBE " + answer) }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.measure(web, with: probe, last: answer) }
+                }
+            }
+        }
+        #endif
 
         func send(_ message: [String: Any]) {
             var m = message
@@ -1263,6 +1381,8 @@ struct SiteWebView: UIViewRepresentable {
             }
             #if DEBUG
             if DrawDiag.on && parent.bridge { parent.model.trace("draw: at didFinish: " + DrawDiag.ui(webView)) }
+            // UI tests only: a test hands in a script that measures the page, and reads its answer in the trace.
+            if TestSwitch.uiTesting, let probe = ProcessInfo.processInfo.environment["AM_PROBE"] { measure(webView, with: probe) }
             #endif
             parent.onEvent(.loaded)
             // A page loaded while its view was barely visible can stay unpainted until it scrolls (testers A14, C-19:
@@ -1323,6 +1443,12 @@ struct SiteWebView: UIViewRepresentable {
 /// WebKit's own view the first responder (B-19). Space and the arrows are WebKit's own scrolling there.
 final class KeyedWebView: WKWebView {
     var onKey: ((String) -> Void)?
+    var onSafeArea: (() -> Void)?
+
+    override func safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        onSafeArea?()
+    }
 
     override var keyCommands: [UIKeyCommand]? {
         guard onKey != nil else { return super.keyCommands }

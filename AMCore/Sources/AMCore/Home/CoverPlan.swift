@@ -77,5 +77,37 @@ public struct CoverPlan: Sendable, Equatable {
         return Placement(title: title, picture: pic, pictureURL: (f < 0.5 ? a : b).placement.pictureURL)
     }
 
+    /// The placement in the reader, whose layout past 1000 points is not the site's.
+    public func readerPlacement(for page: URL, width: Double) -> Placement? {
+        oneColumn(for: page, width: width) ?? placement(for: page, width: width)
+    }
+
+    /// The reader keeps an essay's sheet in one centred column at every width (reader.js, oneColumn), so past the widest
+    /// sample of that layout the sheet only moves to the middle. A mix with the site's two-column samples put the title
+    /// over the picture ("How Attention Works in a Transformer" at 960 points: only its second line could be read).
+    /// Nil for a page whose title is not on such a sheet (the Canon, About).
+    private func oneColumn(for page: URL, width: Double) -> Placement? {
+        guard width.isFinite, let s = pages[SiteURL.key(page)]?.samples else { return nil }
+        let narrow = s.filter { $0.fw <= 1000 }.suffix(2)
+        guard narrow.count == 2, let a = narrow.first, let b = narrow.last, width > b.fw + 0.5,
+              let p = a.placement.title.first, let q = b.placement.title.first,
+              abs(p.box.w - q.box.w) < 0.6, abs((q.box.x - p.box.x) - (b.fw - a.fw) / 2) < 0.6 else { return nil }
+        let shift = (width - b.fw) / 2
+        // A title sized by the window's width still grows, up to its size on the widest page.
+        var grow = 1.0
+        if q.fontSize - p.fontSize > 0.2, let top = s.last?.placement.title.first?.fontSize, top > q.fontSize {
+            grow = min(width / b.fw, top / q.fontSize)
+        }
+        var out = b.placement
+        out.title = out.title.map { t in
+            var t = t
+            t.box.x += shift
+            t.box.h *= grow; t.fontSize *= grow; t.lineHeight *= grow; t.letterSpacing *= grow
+            return t
+        }
+        out.picture?.x += shift
+        return out
+    }
+
     public func title(for page: URL) -> String? { pages[SiteURL.key(page)]?.title ?? nil }
 }

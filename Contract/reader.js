@@ -60,15 +60,187 @@
     root.style.setProperty('--am-factor', String(curFactor));
     if (!settling) requestAnimationFrame(fitWide);
   }
+  /* A figure set in words and boxes has columns as narrow as the site's own letters need. At a larger size on a phone
+     its words broke inside ("Ontolo / gy", "Run Pangra / m") or a button stood out of its panel (B1). Such a figure
+     keeps the site's own size: inside it a rem is the site's rem. Its caption still grows, and SVG figures keep
+     their size in reader.css. */
+  var remNames = null, held = [];
+  function heldRem() {
+    if (remNames) return;
+    var seen = {};
+    function walk(rules) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.style && /\drem\b/.test(r.style.cssText)) {
+          r.style.cssText = r.style.cssText.replace(/(-?(?:\d+\.?\d*|\.\d+))rem\b/g, 'calc($1 * var(--am-rem, 1rem))');
+          for (var k = 0; k < r.style.length; k++) if (/^--/.test(r.style[k])) seen[r.style[k]] = true;
+        }
+        if (r.cssRules) walk(r.cssRules);
+      }
+    }
+    for (var j = 0; j < document.styleSheets.length; j++) {
+      var owner = document.styleSheets[j].ownerNode;
+      if (owner && owner.hasAttribute && owner.hasAttribute('data-am')) continue;
+      try { walk(document.styleSheets[j].cssRules); } catch (e) {}
+    }
+    remNames = Object.keys(seen);
+  }
+  function hold(el) {
+    var before = [], put = function (name, value) {
+      before.push([name, el.style.getPropertyValue(name), el.style.getPropertyPriority(name)]);
+      el.style.setProperty(name, value, name === 'font-size' ? 'important' : '');
+    };
+    var size = parseFloat(getComputedStyle(el).fontSize), rem = 'calc(1rem / ' + curFactor + ')';
+    /* a size the page sets on its root is worked out there, so it is set again here */
+    remNames.forEach(function (name) {
+      var v = getComputedStyle(el).getPropertyValue(name);
+      if (/\brem\b|1rem/.test(v)) put(name, v.replace(/\b1rem\b/g, rem));
+    });
+    put('--am-rem', rem);
+    put('overflow-wrap', 'normal');   /* a word that fills its box to a hair stays whole, as on the site */
+    if (Math.abs(parseFloat(getComputedStyle(el).fontSize) - size) < 0.1) put('font-size', size / curFactor + 'px');
+    held.push([el, before]);
+  }
+  function crowded(fig) {
+    /* boxes joined by drawn lines: the lines are placed for the site's letters, and larger labels cross them */
+    if (fig.querySelector('.fc-label')) return true;
+    var end = Math.min(fig.getBoundingClientRect().right, document.documentElement.clientWidth);
+    var walk = document.createTreeWalker(fig, NodeFilter.SHOW_TEXT), range = document.createRange(), node;
+    while ((node = walk.nextNode())) {
+      var el = node.parentElement, text = node.nodeValue;
+      if (!text.trim() || el.ownerSVGElement || el.closest('figcaption, script, style')) continue;
+      range.selectNodeContents(node);
+      var lines = range.getClientRects();
+      /* words past the edge of their own block, or of a box drawn round them */
+      for (var box = el, near = true; box && box !== fig; box = box.parentElement) {
+        var cs = getComputedStyle(box);
+        if (/^inline$|^contents$/.test(cs.display)) continue;
+        if (/auto|scroll|hidden|clip/.test(cs.overflowX)) break;
+        if (near || parseFloat(cs.borderRightWidth) > 0 || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor)) {
+          var edge = box.getBoundingClientRect();
+          for (var n = 0; n < lines.length && edge.width > 3; n++) {
+            if (lines[n].width > 2 && (lines[n].right > edge.right + 1.5 || lines[n].left < edge.left - 1.5)) return true;
+          }
+        }
+        near = false;
+      }
+      /* a column pushed out of the figure, or off the screen, by its longest word */
+      if (box === fig) for (var k = 0; k < lines.length; k++) if (lines[k].width > 2 && lines[k].right > end + 1.5) return true;
+      /* one line of words cannot hold a broken one */
+      if (lines.length < 2 || getComputedStyle(el).hyphens === 'auto') continue;
+      var words = /[\p{L}\p{N}\u2019']{2,}/gu, m;
+      while ((m = words.exec(text))) {
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + m[0].length);
+        var r = Array.prototype.filter.call(range.getClientRects(), function (x) { return x.width > 0; });
+        /* a drop cap is a box of its own, taller than its word */
+        if (r.length > 1 && r[r.length - 1].top - r[0].top > r[0].height / 2 && r[0].height < r[r.length - 1].height * 1.4) return true;
+      }
+    }
+    var boxes = fig.querySelectorAll('table, button');
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i].getBoundingClientRect();
+      if (b.width < 3) continue;
+      for (var p = boxes[i].parentElement; p; p = p === fig ? null : p.parentElement) {
+        var ps = getComputedStyle(p);
+        if (/auto|scroll/.test(ps.overflowX)) break;
+        if (b.right > p.getBoundingClientRect().right - (parseFloat(ps.paddingRight) || 0) - (parseFloat(ps.borderRightWidth) || 0) + 1) return true;
+      }
+    }
+    return false;
+  }
+  /* A line of words in a drawing that runs past the drawing's edge is set smaller until it fits. A Likely Story's
+     "The upright line on each bar" was cut on every phone, at the site's own size too. */
+  function fitLabels() {
+    var fitted = document.querySelectorAll('text[data-am-fit]');
+    for (var i = 0; i < fitted.length; i++) { fitted[i].style.removeProperty('font-size'); fitted[i].removeAttribute('data-am-fit'); }
+    var small = [], list = document.querySelectorAll('figure svg text');
+    for (var j = 0; j < list.length; j++) {
+      var t = list[j], svg = t.ownerSVGElement, r = t.getBoundingClientRect();
+      if (!r.width || r.height > r.width || svg.closest('.am-wide, .scroller, .scroll')) continue;
+      while (svg.ownerSVGElement) svg = svg.ownerSVGElement;
+      var edge = svg.getBoundingClientRect(), room = edge.right - r.left;
+      if (r.right > edge.right + 3 && r.left > edge.left && room > r.width / 2) small.push([t, room / r.width]);
+    }
+    small.forEach(function (s) {
+      s[0].style.setProperty('font-size', parseFloat(getComputedStyle(s[0]).fontSize) * s[1] * 0.985 + 'px', 'important');
+      s[0].setAttribute('data-am-fit', '');
+    });
+  }
+  function holdFigures() {
+    held.forEach(function (h) {
+      h[1].reverse().forEach(function (was) {
+        if (was[1]) h[0].style.setProperty(was[0], was[1], was[2]); else h[0].style.removeProperty(was[0]);
+      });
+    });
+    held = [];
+    if (curFactor <= 1.001) return;
+    var tight = [], figs = document.querySelectorAll('figure, table');
+    for (var j = 0; j < figs.length; j++) {
+      if (figs[j].parentElement.closest('figure, table') || !figs[j].getClientRects().length) continue;
+      if (crowded(figs[j])) tight.push(figs[j]);
+    }
+    if (tight.length) heldRem();
+    tight.forEach(function (fig) {
+      if (/^table$/i.test(fig.tagName)) hold(fig);
+      else Array.prototype.forEach.call(fig.children, function (c) { if (!/^(figcaption|script|style)$/i.test(c.tagName)) hold(c); });
+    });
+  }
+  /* One text column (B6, B7). Past 1000 points the site's essay layout keeps a side column for its small headings and
+     word notes, and the text stands to the right of it. On an iPad that side is blank on most screens, and opening
+     Contents changed the layout under the reader. The reader always uses the layout the site itself has at 1000
+     points and under. Only the essay sheet's own breakpoint is moved; every other rule of the page keeps its own. */
+  function oneColumn() {
+    if (!document.querySelector('.sheet .leaf, .sheet > .col')) return;
+    function walk(rules) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.media && /\b100[01](\.\d+)?px/.test(r.media.mediaText)) {
+          r.media.mediaText = r.media.mediaText.replace(/\b1000(\.\d+)?px/g, '20000px').replace(/\b1001px/g, '20001px');
+        }
+        if (r.cssRules) walk(r.cssRules);
+      }
+    }
+    for (var j = 0; j < document.styleSheets.length; j++) {
+      try { walk(document.styleSheets[j].cssRules); } catch (e) {}
+    }
+  }
+  /* The app's own rows at the end (Read next, Copy link, Share) stand on the essay's text column: the box of its last
+     chapter heading, or of its widest paragraph on a page with none. */
+  function alignEnding() {
+    var end = document.getElementById('am-ending');
+    if (!end) return;
+    var root = article(), column = null;
+    function inText(el) {
+      if (el.closest('details, figure, footer, nav, #am-ending, #site-menu, #share-panel, .modal')) return null;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 ? r : null;
+    }
+    var heads = root.querySelectorAll('h2');
+    for (var i = heads.length - 1; i >= 0 && !column; i--) column = inText(heads[i]);
+    if (!column) root.querySelectorAll('p').forEach(function (p) {
+      var r = inText(p);
+      if (r && (!column || r.width > column.width)) column = r;
+    });
+    if (!column) return;
+    var box = end.parentElement.getBoundingClientRect();
+    var pad = parseFloat(getComputedStyle(end.parentElement).paddingLeft) || 0;
+    var at = Math.max(0, column.left - box.left - pad) + 'px', wide = column.width + 'px';
+    if (end.style.marginLeft !== at) end.style.setProperty('margin-left', at, 'important');
+    if (end.style.width !== wide) end.style.setProperty('width', wide, 'important');
+  }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
      outermost one that sticks out, keeps its size and scrolls sideways inside itself; nothing is cut or scaled. */
   var curFactor = 1;
   function fitWide() {
+    alignEnding();
     var W = document.documentElement.clientWidth;
     var all = document.querySelectorAll('.am-wide');
     for (var i = 0; i < all.length; i++) all[i].classList.remove('am-wide', 'am-wide-in');
     /* Only for a text set larger than the page's own: at its own size the page's layout is the site's, and a picture
        that bleeds past its frame does so on purpose (sweep D2-05: 6a's manor was cut; D2-14, 5's torn edge). */
+    holdFigures();
+    fitLabels();
     if (curFactor <= 1.001) return;
     var list = document.body.querySelectorAll('*');
     for (var j = 0; j < list.length; j++) {
@@ -723,56 +895,22 @@
       chapterIDs.set(el, id);
       return el;
     }).filter(Boolean);
-    // Feel has a standalone sources heading, with the notes in its following sibling.
-    var heading = root.querySelector('div.chapter#sources');
-    var notes = heading && heading.nextElementSibling;
-    if (notes && notes.matches('section.leaf') && notes.querySelector('ol.notes') && !heading.closest('details')) {
-      var sources = node('details');
-      sources.className = 'am-fold';
-      heading.before(sources);
-      var label = node('summary');
-      label.textContent = heading.textContent.trim();
-      label.id = heading.id;
-      heading.remove();
-      sources.append(label, notes);
-      used.add(heading);
-      appendixIds[heading.id] = true;
+    /* The back matter stays open, as on the website (the owner, 22 December). Its headings are still known here: a
+       place in it does not count as reading on, and Contents can mark it. */
+    var sources = root.querySelector('div.chapter#sources');
+    if (sources && sources.nextElementSibling && sources.nextElementSibling.querySelector('ol.notes')) {
+      used.add(sources);
+      appendixIds[sources.id] = true;
+      anchors.push(sources);
     }
-    // Use the index's exact titles. Preserve IDs for citations, search and Contents.
-    var members = m.sections.filter(function (entry) {
+    m.sections.forEach(function (entry) {
       var el = document.getElementById(entry.id);
-      if (!el || !root.contains(el) || used.has(el) || el.closest('details') ||
-          entry.title === 'Appendix' || /^(s-)?appendi(x|ces)$/.test(entry.id)) return false;
+      if (!el || !root.contains(el) || used.has(el) ||
+          entry.title === 'Appendix' || /^(s-)?appendi(x|ces)$/.test(entry.id)) return;
       used.add(el);
       appendixIds[el.id] = true;
       anchors.push(el);
-      return true;
     });
-    if (members.length) {
-      var first = document.getElementById(members[0].id);
-      var last = document.getElementById(members[members.length - 1].id);
-      var parent = first.parentElement;
-      while (parent && parent !== root && !parent.contains(last)) parent = parent.parentElement;
-      var start = first;
-      while (start.parentElement !== parent) start = start.parentElement;
-      var stop = last;
-      while (stop.parentElement !== parent) stop = stop.parentElement;
-      // A Likely Story and Attention put the prose beside the heading.
-      if (stop.matches('h3.apx,div.part.leaf')) {
-        while (stop.nextElementSibling &&
-               !stop.nextElementSibling.matches('h2,h3,footer,script,nav,[data-end],.chapter,.section')) {
-          stop = stop.nextElementSibling;
-        }
-      }
-      var fold = node('details');
-      fold.className = 'am-fold am-appendix';
-      var summary = node('summary');
-      members.forEach(function (entry) { summary.append(node('span', entry.title)); });
-      start.before(fold);
-      fold.append(summary);
-      var after = stop.nextElementSibling;
-      while (fold.nextElementSibling && fold.nextElementSibling !== after) fold.append(fold.nextElementSibling);
-    }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (a) {
@@ -796,17 +934,26 @@
       footer.append(row);
     });
     var share = node('details');
+    var copied = 0;
     share.append(node('summary', 'Share'));
     ['Copy link', 'Email', 'WhatsApp', 'LinkedIn', 'X', 'Bluesky'].forEach(function (choice, i) {
       var button = node('button', choice);
       button.type = 'button';
+      if (!i) button.setAttribute('aria-live', 'polite');
       button.addEventListener('click', function (e) {
         if (e.isTrusted) post('sendArticle', { choice: choice });
+        /* the same words the picture viewer and the site use (AMCore Words.linkCopied) */
+        if (!i && e.isTrusted) {
+          button.textContent = 'Link copied';
+          clearTimeout(copied);
+          copied = setTimeout(function () { button.textContent = choice; }, 2000);
+        }
       });
       (i ? share : footer).append(button);
     });
     footer.append(share);
     root.append(footer);
+    alignEnding();
     var book = document.querySelector('#modal .modal-book');
     if (book) {
       var modal = book.closest('#modal');
@@ -1163,6 +1310,7 @@
   function ready() {
     setupCanon();
     /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
+    try { oneColumn(); } catch (e) {}
     try { tidyTop(); } catch (e) {}
     /* headings the reader hides (About's "Send a message") are not offered in Contents (tester B-25) */
     var shown = Array.prototype.filter.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) { return h.getClientRects().length > 0; });

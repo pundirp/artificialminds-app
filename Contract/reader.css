@@ -62,12 +62,13 @@ html, body { overflow-x: clip !important; }
 .modal .modal-dialog { max-height: 100% !important; }
 
 /* The reader owns these controls. Keep the page's fonts, paper and inks. */
-#am-ending, details.am-fold {
-  grid-column: 1 / -1; box-sizing: border-box; width: min(100%, 44rem);
-  margin-inline: auto; padding-inline: 1rem; text-align: left;
+/* On the essay's text column: reader.js alignEnding measures it and sets the left edge and the width. */
+#am-ending {
+  grid-column: 1 / -1; box-sizing: border-box; width: 100%; max-width: 100%;
+  margin-inline: 0; padding-inline: 0; text-align: left;
 }
 #am-ending { margin-block: 2rem; padding-bottom: var(--am-bottom, 0px); }
-#am-ending a, #am-ending button, #am-ending summary, details.am-fold > summary {
+#am-ending a, #am-ending button, #am-ending summary {
   box-sizing: border-box; width: 100%; min-height: 44px; padding: .75rem 0;
   color: inherit; background: transparent; text-align: left; font: inherit;
   border: 0; border-top: 1px solid var(--frame, #ddd); cursor: pointer;
@@ -75,6 +76,15 @@ html, body { overflow-x: clip !important; }
 #am-ending a { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
 #am-ending a img { width: 26%; height: 4.8rem; object-fit: contain; margin: 0; }
 #am-ending button { display: block; }
+/* Share opens, and a small chevron at the row's end says so. The browser's black triangle pushed the word out of
+   line with the rows above it (B17). */
+#am-ending summary { position: relative; display: block; list-style: none; padding-right: 2rem; }
+#am-ending summary::-webkit-details-marker { display: none; }
+#am-ending summary::after {
+  content: ""; position: absolute; right: .35rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.42rem;
+  border: solid var(--ink-faint, #666); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+#am-ending details[open] > summary::after { margin-top: -.12rem; transform: rotate(-135deg); }
 #modal.am-book.open { padding: 0 !important; background: var(--paper, white); }
 #modal.am-book .modal-dialog { width: 100%; max-width: none; height: 100%; border: none; box-shadow: none; }
 #modal.am-book .modal-grid { max-width: 44rem; margin: auto; padding-bottom: calc(2rem + var(--am-bottom, 0px)); }
@@ -82,10 +92,34 @@ html, body { overflow-x: clip !important; }
    Give it the grid cell's width before capping the cover and both score tracks. */
 #modal.am-book .modal-cover { width: 100%; max-width: 8rem; margin-inline: auto; }
 
-details.am-appendix > summary span { display: block; padding: .32rem 0; }
-details.am-appendix > summary span:first-child { display: inline; }
-details.am-appendix { width: 100%; padding-inline: 0; }
-details.am-appendix > summary { max-width: 44rem; margin-inline: auto; padding-inline: 1rem; }
+/* The toddler essay's portraits float beside their words. Keep the words in a column of their own, so a last word
+   never drops under the portrait (B14). */
+#fig8 ul.says li > .u + p { display: flow-root; }
 #modal.am-book #modalClose, body:has(.am-book.open) #modalBackdrop { display: none !important; }
 #modal.am-book.open .modal-dialog { border-radius: 0; animation: none; overscroll-behavior: contain; }
 #modal.am-book.open .modal-grid { padding-top: 1rem; }
+
+/* SVG text and its boxes share viewBox coordinates. Cancel the root multiplier
+   only for the drawing's type tokens. Captions and adjacent prose still grow.
+   Existing fixed-pixel drawings keep their own sizes. */
+html svg {
+  --t-fine: calc(.7rem / var(--am-factor, 1));
+  --t-small: calc(.82rem / var(--am-factor, 1));
+  --t-body: calc(1rem / var(--am-factor, 1));
+  --t-lead: calc(1.12rem / var(--am-factor, 1));
+  --t-head: calc(1.5rem / var(--am-factor, 1));
+}
+/* break-word, so a column stays as wide as its longest word. With "anywhere" the Canon's table broke its years
+   over two lines. */
+html[data-am-large] :is(figure, figcaption, th, td) {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+/* A Likely Story: the last mark on the axis, "20%", stands half outside its drawing. */
+#ratefig svg { overflow: visible; }
+html[data-am-large] th { overflow-wrap: normal; }
+html[data-am-large] figure :is(svg[viewBox], img, video, canvas) {
+  max-inline-size: 100%;
+}
+
+html[data-am-large] .portraits .portrait figcaption { white-space: normal; }

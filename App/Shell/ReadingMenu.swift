@@ -70,9 +70,9 @@ struct ReadingBar: View {
                     afterClose = { model.open(destination) }
                 }
                 menu = false
-            })
+            }).environment(model)
         }
-        .sheet(isPresented: $settings) { SettingsView() }
+        .sheet(isPresented: $settings) { SettingsView().environment(model) }
     }
 
     private func icon(_ name: String, _ label: String, _ action: @escaping () -> Void) -> some View {

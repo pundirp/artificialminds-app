@@ -131,7 +131,7 @@ struct ReaderView: View {
         readerStack
             .safeAreaInset(edge: .leading, spacing: 0) {
                 if columnFits && columnOpen {
-                    ContentsSheet(current: selectedChapter ?? contents.chapters.first?.id, chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                    ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
                     }) { id in
                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
@@ -306,7 +306,7 @@ struct ReaderView: View {
         .toolbar(.hidden, for: .navigationBar)
 
         .sheet(isPresented: $showContents) {
-            ContentsSheet(current: selectedChapter ?? contents.chapters.first?.id, chapters: contents.chapters, appendix: contents.appendix) { id in
+            ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix) { id in
                 showContents = false
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
@@ -387,7 +387,7 @@ struct ReaderView: View {
     private func coverBoxes(width: CGFloat) -> (title: CGRect, fontSize: CGFloat, lineHeight: CGFloat, picture: CGRect?, pictureURL: URL?,
                                                tracking: CGFloat, centered: Bool) {
         let top = barTop
-        let plan = pageURL.flatMap { model.coverPlan.placement(for: $0, width: Double(width)) }
+        let plan = pageURL.flatMap { model.coverPlan.readerPlacement(for: $0, width: Double(width)) }
         var title = CGRect(x: 16, y: top + 16, width: width - 32, height: 80)
         var fs: CGFloat = 34, lh: CGFloat = 38, ls: CGFloat = 0, centered = false
         var pic: CGRect?
@@ -674,10 +674,10 @@ struct ReaderView: View {
             // Reflect the resolved position, including a fallback after a page edit.
             // Only a reader-selected place updates the saved history below.
             progress = fraction
-            selectedChapter = headingID ?? contents.chapters.first?.id
+            selectedChapter = headingID
         case .place(let p):
             progress = p.progress
-            selectedChapter = p.headingID ?? contents.chapters.first?.id
+            selectedChapter = p.headingID
             model.places.save(p)
             model.placesChanged()
         case .book(let open): bookOpen = open

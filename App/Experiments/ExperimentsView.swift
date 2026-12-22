@@ -218,6 +218,8 @@ struct ExperimentScreen: View {
                                         }
                                     })
                             .id(attempt)
+                            // To the screen's edge, as the essays; the page keeps its last lines clear of the home indicator (B20).
+                            .ignoresSafeArea(.container, edges: .bottom)
                             // Never hidden, not even nearly: WebKit may not draw a view it thinks cannot be seen, and
                             // the experiment then stayed white after it loaded (run 48909812020, iPad, 8 s; testers
                             // A14, B-23, C-02). The page is white until its text comes; the spinner shows over it.
