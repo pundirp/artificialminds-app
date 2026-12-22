@@ -702,6 +702,116 @@
 "label": "File it",
 "type": "button",
 "group": "x1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "cm-open",
+"id": "tile-5",
+"settle": 2.5,
+"need": true,
+"group": "cm",
+"hit": true
+},
+{
+"do": "fling",
+"times": 7,
+"name": "cm-moved",
+"settle": 0.3,
+"group": "cm"
+},
+{
+"do": "wait",
+"seconds": 4,
+"name": "cm-rested",
+"settle": 0,
+"group": "cm"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.2,
+"name": "cm-read-1",
+"shot": false,
+"group": "cm"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.2,
+"name": "cm-read-2",
+"shot": false,
+"group": "cm"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.2,
+"name": "cm-read-3",
+"shot": false,
+"group": "cm"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.2,
+"name": "cm-read-4",
+"shot": false,
+"group": "cm"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.2,
+"name": "cm-read-5",
+"shot": false,
+"group": "cm"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.2,
+"name": "cm-read-6",
+"shot": true,
+"group": "cm"
+},
+{
+"do": "wait",
+"seconds": 4,
+"name": "cm-read-rested",
+"settle": 0,
+"group": "cm"
 }
 ],
 "duo": [
@@ -935,14 +1045,14 @@
 "hit": true,
 "settle": 2.5,
 "need": true,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "fling",
 "times": 26,
-"name": "end",
+"name": "fin",
 "settle": 1.5,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "tap",
@@ -950,20 +1060,20 @@
 "has": "Where to read more",
 "wait": 3,
 "settle": 1.5,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "walk",
 "name": "end-further-reading",
 "max": 6,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "fling",
 "times": 8,
 "name": "end-again",
 "settle": 1.2,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "tap",
@@ -972,7 +1082,7 @@
 "type": "button",
 "wait": 2,
 "settle": 1.5,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "drag",
@@ -980,7 +1090,7 @@
 "y2": 0.4,
 "name": "end-share-2",
 "dump": true,
-"group": "end"
+"group": "fin"
 }
 ]
 }

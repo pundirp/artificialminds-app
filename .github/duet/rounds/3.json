@@ -325,14 +325,14 @@
 "hit": true,
 "settle": 2.5,
 "need": true,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "fling",
 "times": 26,
-"name": "end",
+"name": "fin",
 "settle": 1.5,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "tap",
@@ -340,20 +340,20 @@
 "has": "Where to read more",
 "wait": 3,
 "settle": 1.5,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "walk",
 "name": "end-further-reading",
 "max": 6,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "fling",
 "times": 8,
 "name": "end-again",
 "settle": 1.2,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "tap",
@@ -362,7 +362,7 @@
 "type": "button",
 "wait": 2,
 "settle": 1.5,
-"group": "end"
+"group": "fin"
 },
 {
 "do": "drag",
@@ -370,7 +370,7 @@
 "y2": 0.4,
 "name": "end-share-2",
 "dump": true,
-"group": "end"
+"group": "fin"
 }
 ]
 }

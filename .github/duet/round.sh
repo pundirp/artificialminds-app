@@ -16,7 +16,7 @@ if [ ! -f "$F" ]; then
     sleep 6
   done
 fi
-if [ ! -s "$F" ] || grep -q '"end"' "$F"; then
+if [ ! -s "$F" ] || grep -qE '"end": *\[' "$F"; then
   echo "DUET round $N: no more steps"; touch "$W/over"
   for k in $(cut -d' ' -f1 "$W/sims.txt"); do touch "$W/$k/in/end"; done
   exit 0
