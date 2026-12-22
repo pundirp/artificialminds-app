@@ -1,4 +1,4 @@
-# Run 2: the film reader compiles in smaller expressions.
+# Run 2b: the film reader compiles in smaller expressions.
 # tag | kind (film, tests, s7) | device | points high | parts or tests
 film-se | film | iPhone SE (3rd generation) | 667 | about menu essay
 own-se | tests | iPhone SE (3rd generation) | 667 | VerifyShakeTests

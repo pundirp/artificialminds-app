@@ -14,7 +14,7 @@ let name = a[2], high = Double(a[3])!, rec = Double(a[4])!, from = Double(a[5])!
 let asset = AVURLAsset(url: URL(fileURLWithPath: a[1]))
 let done = DispatchSemaphore(value: 0)
 nonisolated(unsafe) var found: AVAssetTrack?
-Task { found = try? await asset.loadTracks(withMediaType: .video).first; done.signal() }
+Task.detached { found = try? await asset.loadTracks(withMediaType: .video).first; done.signal() }
 done.wait()
 guard let track = found, let reader = try? AVAssetReader(asset: asset) else { print("VS|\(name)|NO FILM"); exit(1) }
 let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange])
