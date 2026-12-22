@@ -1,0 +1,6 @@
+000 root [root] 2318 ms: at the tabs after 1 taps
+000 root [root] 134 ms: at the tabs after 0 taps
+000 tap [menu] 1713 ms: tap 'Menu' id= [984,98 44x44]
+000 drag [menu-lower] 1060 ms: dragged
+001 tap [canon-135-open] 1780 ms: tap '9, The AI-Future Canon' id=tile-7 [615,493 174x223]
+046 walk [canon-135] 95327 ms: end after 44 screens
