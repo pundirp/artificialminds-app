@@ -41,6 +41,15 @@ struct SearchContent: View {
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
+    /// The reader's last drag of the list. A plain box: noting it draws nothing.
+    private final class Drag { var moving = false; var ended: CFTimeInterval = 0 }
+    @State private var drag = Drag()
+    /// Runs a row's tap, unless the finger was scrolling. A finger that rested a tenth of a second on a row and then
+    /// scrolled the list still opened that row as it lifted (iPhone SE, run 51003513664).
+    private func tap(_ action: () -> Void) {
+        guard !drag.moving, CACurrentMediaTime() - drag.ended > 0.15 else { return }
+        action()
+    }
     @State private var expanded = Set<URL>()
     @State private var homeLine: String?
     @State private var fieldFocused = false
@@ -81,11 +90,13 @@ struct SearchContent: View {
                     // the website's (AMCore SearchEngine), the rows are SearchLayout's.
                     LazyVStack(alignment: .leading, spacing: 0) {
                         ArticleMap(query: mapQuery) { url in
-                            fieldFocused = false
-                            putKeyboardAway()
-                            if let readerDestination { readerDestination(url, nil, false); return }
-                            model.readerReturn = .search
-                            model.open(url)
+                            tap {
+                                fieldFocused = false
+                                putKeyboardAway()
+                                if let readerDestination { readerDestination(url, nil, false); return }
+                                model.readerReturn = .search
+                                model.open(url)
+                            }
                         }
                         ForEach(Array(results.groups.enumerated()), id: \.offset) { i, g in
                             group(g, first: i == 0)
@@ -93,7 +104,12 @@ struct SearchContent: View {
                     }
                     .padding(.vertical, 6)
                 }
-                .modifier(DiagScroll(position: $resultsPosition))
+                .scrollPosition($resultsPosition)
+                .scrollDismissesKeyboard(.interactively)
+                .onScrollPhaseChange { old, new in
+                    drag.moving = new == .interacting || new == .decelerating
+                    if old == .interacting { drag.ended = CACurrentMediaTime() }
+                }
                 .clipped()
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
@@ -237,7 +253,7 @@ struct SearchContent: View {
     /// One article: the number large in its hanging column, the title beside it, then its rows.
     private func group(_ g: SearchGroup, first: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button { openPage(g.page, fragment: nil) } label: {
+            Button { tap { openPage(g.page, fragment: nil) } } label: {
                 HStack(alignment: .firstTextBaseline, spacing: gap) {
                     Text(g.page.number)
                         .font(Theme.serif(22, relativeTo: .title3))
@@ -272,13 +288,13 @@ struct SearchContent: View {
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
-                        Button { openPage(g.page, line: row.hit.line) } label: { rowView(row) }
+                        Button { tap { openPage(g.page, line: row.hit.line) } } label: { rowView(row) }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("search-row")
                             .overlay(alignment: .top) { if k > 0 { Rectangle().fill(Theme.hair).frame(height: 1) } }
                     }
                     if !all {
-                        Button { expanded.insert(g.page.url) } label: {
+                        Button { tap { expanded.insert(g.page.url) } } label: {
                             Text(SearchWords.more(g.hits.count - 5))
                                 .font(Theme.serif(15, relativeTo: .subheadline))
                                 .underline(color: Theme.hair)
@@ -582,13 +598,3 @@ final class EscapeField: UITextField {
 
 /// How much of a query is searched and kept in the field (review R-21).
 enum SearchCap { static let characters = 200 }
-
-/// TEMPORARY, diagnosis only.
-private struct DiagScroll: ViewModifier {
-    @Binding var position: ScrollPosition
-    func body(content: Content) -> some View {
-        if TestSwitch.old("SP") { content.scrollDismissesKeyboard(.interactively) }
-        else if TestSwitch.old("KD") { content.scrollPosition($position) }
-        else { content.scrollPosition($position).scrollDismissesKeyboard(.interactively) }
-    }
-}

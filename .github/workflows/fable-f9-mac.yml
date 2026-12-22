@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-f9-mac-6
+  group: fable-f9-mac-7
   cancel-in-progress: false
 jobs:
   mac:
@@ -22,7 +22,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { tag: se-mac, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testDiagDragsOnResults" }
+          - { tag: se-mac, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testScrollingTheResultsOpensNothing -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testMenuSearchOverSearch -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testNewQueryIsFoldedAgain -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testFieldTakesTypingAgainAfterSearch -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testOctopusKeepsItsResultsAfterSearch -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testNothingFoundStillLeadsToEveryPiece -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testNoteKeepsTheArrowsAndTheCount -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testTurnKeepsThePicturesInSight -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testShareShowsTheWholePicture -only-testing:ArtificialMindsUITests/SearchSubmissionTests -only-testing:ArtificialMindsUITests/SearchRoutingTests" }
     defaults:
       run:
         shell: bash

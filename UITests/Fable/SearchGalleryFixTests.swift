@@ -170,32 +170,80 @@ final class SearchGalleryFixTests: XCTestCase {
         }
     }
 
-    /// TEMPORARY, diagnosis: which drags on the results open a row.
-    func testDiagDragsOnResults() {
+    /// A drag that scrolls the results opens nothing, however long the finger first rested on a row; a tap still opens.
+    func testScrollingTheResultsOpensNothing() {
         continueAfterFailure = true
-        for old in ["none", "SP", "KD"] {
-            for (name, press, speed) in [("slow", 0.1, XCUIGestureVelocity.slow), ("quick", 0.02, .slow), ("fast", 0.1, .fast)] {
-                launch(["-uiTestingOld", old])
-                let field = openSearch()
-                field.typeText("protein\n")
-                sleep(2)
-                let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
-                let row = app.buttons["Forecast the weather"].firstMatch
-                let was = row.exists ? row.frame : .zero
-                start.press(forDuration: press, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.37)),
-                            withVelocity: speed, thenHoldForDuration: 0.2)
-                usleep(300_000)
-                shot("diag-\(old)-\(name)")
+        for (name, press, speed) in [("slow", 0.1, XCUIGestureVelocity.slow), ("fast", 0.1, .fast), ("rested", 0.4, .slow), ("quick", 0.02, .slow)] {
+            launch()
+            let field = openSearch()
+            field.typeText("protein\n")
+            sleep(2)
+            for part in 1...3 {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+                    .press(forDuration: press, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.37)),
+                           withVelocity: speed, thenHoldForDuration: 0.2)
                 sleep(2)
                 let opened = app.buttons["Back"].firstMatch.exists
-                log("diag \(old) \(name): row \(was) then \(row.exists ? row.frame : .zero), reader open \(opened)")
-                if !opened {
-                    field.tap(); sleep(1)
-                    log("diag \(old) \(name): after the field's tap keys \(app.keyboards.firstMatch.exists), reader open \(app.buttons["Back"].firstMatch.exists)")
-                }
-                app.terminate()
+                log("drag \(name) \(part): reader open \(opened)")
+                XCTAssertFalse(opened, "\(name) \(part)")
+                if opened { break }
             }
+            let row = app.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.minY > field.frame.maxY + 40 && $0.frame.height > 40 }
+            row?.tap()
+            XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15), "\(name): a tap opens")
+            app.terminate()
         }
+    }
+
+    /// The Menu's search over an article opened from Search: its own words show, and the first search is kept under it.
+    func testMenuSearchOverSearch() {
+        launch()
+        let field = openSearch()
+        field.typeText("protein\n")
+        sleep(1)
+
+        app.buttons["Folding a Protein, Folding a Shirt"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15))
+        sleep(2)
+        app.buttons["Menu"].firstMatch.tap()
+        let filter = app.textFields.allElementsBoundByIndex.last { $0.isHittable }
+        XCTAssertNotNil(filter)
+        filter?.tap()
+        filter?.typeText("getting wet\n")
+        sleep(3)
+        shot("menu-search")
+        let fields = app.textFields.matching(identifier: "search-field").allElementsBoundByIndex
+        log("menu search: fields " + fields.map { "\($0.value ?? "-") hittable \($0.isHittable) \($0.frame)" }.joined(separator: " | "))
+        XCTAssertTrue(fields.contains { $0.isHittable && $0.value as? String == "getting wet" })
+        app.buttons["Done"].allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        let back = app.buttons["Back"].firstMatch
+        XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 10))
+        back.tap()
+        sleep(2)
+        XCTAssertEqual(field.value as? String, "protein")
+    }
+
+    /// QA-015 by slow drags: a new query starts with five lines and "Show 23 more".
+    func testNewQueryIsFoldedAgain() {
+        launch()
+        let field = openSearch()
+        func reach(_ name: String) -> XCUIElement {
+            let b = app.buttons[name].firstMatch
+            for _ in 0..<20 where !(b.exists && b.isHittable && b.frame.maxY < window.maxY - 20) {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)),
+                           withVelocity: .slow, thenHoldForDuration: 0.2)
+            }
+            return b
+        }
+        field.typeText("folding\n")
+        let first = reach("Show 15 more")
+        XCTAssertTrue(first.exists)
+        first.tap()
+        XCTAssertTrue(first.waitForNonExistence(timeout: 5))
+        app.buttons["Clear"].firstMatch.tap()
+        field.typeText("protein\n")
+        XCTAssertTrue(reach("Show 23 more").exists)
     }
 
     // MARK: Gallery
