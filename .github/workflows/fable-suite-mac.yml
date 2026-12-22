@@ -32,7 +32,7 @@ jobs:
     name: Mac ${{ matrix.tag }}
     needs: plan
     runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 30
+    timeout-minutes: 32
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -161,7 +161,7 @@ jobs:
 
       - name: Test (ci.yml's flags, this shard)
         if: matrix.kind == 'ui'
-        timeout-minutes: 24
+        timeout-minutes: 25
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.amdevice }}
         run: |
@@ -173,15 +173,33 @@ jobs:
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           SEL="${{ matrix.sel }}"
           echo "SUITE selection: $SEL"
-          LEFT=1200
-          echo "SUITE test alarm $LEFT s"
-          T0=$(date +%s)
-          perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=$SIM" \
-            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.tag }}.xcresult" $SEL \
-            > .suite/test-raw.log 2>&1
-          rc=$?
+          DEADLINE=$(( $(date +%s) + 1320 )); T0=$(date +%s)
+          # The simulator settles before the first test (run 51017699312: a busy Mac, and XCTest could not reach the
+          # simulator's accessibility service in any test). If that happens again early on, this job's own simulator is
+          # restarted once and the shard starts over; the log says so.
+          for try in 1 2; do
+            xcrun simctl launch "$SIM" com.apple.Preferences > /dev/null 2>&1; sleep 15
+            xcrun simctl terminate "$SIM" com.apple.Preferences > /dev/null 2>&1; sleep 3
+            rm -rf "$RESULTS/${{ matrix.tag }}.xcresult"
+            LEFT=$(( DEADLINE - $(date +%s) ))
+            echo "SUITE start $try, test alarm $LEFT s"
+            perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=$SIM" \
+              -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.tag }}.xcresult" $SEL \
+              > .suite/test-raw.log 2>&1 &
+            X=$!; again=0
+            while kill -0 "$X" 2> /dev/null; do
+              sleep 10
+              if [ "$try" = 1 ] && [ $(( DEADLINE - $(date +%s) )) -gt 900 ] && [ "$(grep -c kAXErrorIPCTimeout .suite/test-raw.log)" -ge 2 ]; then
+                kill -INT "$X"; sleep 10; kill -9 "$X"; again=1; break
+              fi
+            done
+            wait "$X"; rc=$?
+            [ "$again" = 1 ] || break
+            echo "SUITE the simulator did not answer XCTest: restarted once"
+            xcrun simctl shutdown "$SIM" > /dev/null 2>&1; xcrun simctl boot "$SIM" > /dev/null 2>&1; xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+          done
           { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:|Test session results|^[[:space:]]+[A-Za-z0-9_]+[.]test[A-Za-z0-9_]*[(][)]" .suite/test-raw.log || true; } \
             | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-test-lines.txt"
           # The steps of each failing test, filtered, for the report.
