@@ -701,6 +701,9 @@ struct SiteWebView: UIViewRepresentable {
             // A long jump on a large screen could leave the reading area unpainted for seconds (tester B-03, iPad
             // Pro 13): nudge WebKit to draw where the page now is.
             context.coordinator.nudgeIfBlank(after: [0.15, 0.6], jump: true)
+            #if DEBUG
+            context.coordinator.watchSteady(landing: true)
+            #endif
         }
     }
 
@@ -975,9 +978,11 @@ struct SiteWebView: UIViewRepresentable {
         #if DEBUG
         /// Tests of a still page (SteadyWatch): on only with AM_STEADY.
         private var steady: SteadyWatch?
-        private func watchSteady() {
+        func watchSteady(landing: Bool = false) {
             guard SteadyWatch.seconds > 0, let web else { return }
             steady = SteadyWatch(web) { [weak self] in self?.parent.model.trace($0) }
+            guard landing else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in self?.steady?.settled() }
         }
 
         // MARK: Step 7c diagnostics (DrawDiag.on only)
@@ -1330,6 +1335,9 @@ struct SiteWebView: UIViewRepresentable {
             DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(last + 200)) { [weak self] in
                 guard let self else { return }
                 self.parent.model.trace("restore settled")
+                #if DEBUG
+                self.steady?.settled()
+                #endif
                 self.parent.onEvent(.restored)
             }
         }

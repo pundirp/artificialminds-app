@@ -168,18 +168,9 @@ final class SteadyPageTests: XCTestCase {
         let row = app.buttons["The final reply"].firstMatch
         if !row.exists { app.buttons["Contents"].firstMatch.tap() }
         XCTAssertTrue(row.waitForExistence(timeout: 8))
-        let head = app.webViews.staticTexts["The final reply"].firstMatch
         for _ in 0..<8 where !row.isHittable { app.scrollViews["contents-list"].swipeUp(velocity: .slow) }
         row.tap()
-        var tops: [CGFloat] = []
-        let end = Date().addingTimeInterval(3)
-        while Date() < end { tops.append(head.exists ? head.frame.minY : -1) }
-        let last = tops.last ?? -1
-        let landed = tops.drop { abs($0 - last) > 1.5 }
-        print("STEADY|jump: \(tops.count) readings, last \(last), after landing \(landed.count) from \(landed.min() ?? -1) to \(landed.max() ?? -1)")
-        XCTAssertGreaterThan(landed.count, 10)
-        XCTAssertLessThanOrEqual((landed.max() ?? 0) - (landed.min() ?? 0), 0.5, "the page stands still after the jump")
-        XCTAssertTrue(last > 0 && last < app.frame.height / 2, "the chapter is at the top")
+        isStill("truck jump", after: 10_000)
         let a = XCTAttachment(screenshot: app.screenshot()); a.name = "steady-jump"; a.lifetime = .keepAlways; add(a)
         XCTAssertGreaterThan(screen()?.pngData()?.count ?? 0, 60_000, "words are drawn, not white paper")
     }

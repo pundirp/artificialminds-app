@@ -6,7 +6,7 @@ import WebKit
 /// the page is ready, what could move it is read on both sides: the web view's place, scroll offset and insets here,
 /// and the page's own scroll, height, visual viewport and first heading in the page. A still page has one value for
 /// each. The answer is one trace line, "STEADY {...}": for each value [least, greatest, changes, [ms, value, ...]]
-/// counted from the first paint, and under "all" the same from the start.
+/// counted from the first paint (after a kept place or a jump: from the landing), and under "all" the same from the start.
 @MainActor
 final class SteadyWatch: NSObject {
     static let seconds: Double = TestSwitch.uiTesting ? Double(ProcessInfo.processInfo.environment["AM_STEADY"] ?? "") ?? 0 : 0
@@ -28,6 +28,8 @@ final class SteadyWatch: NSObject {
     }
 
     func painted() { if paintedAt == nil { paintedAt = CACurrentMediaTime() - start } }
+    /// A kept place is put back behind the reader's cover, which cannot lift before this moment: the count starts here.
+    func settled() { paintedAt = CACurrentMediaTime() - start }
 
     @objc private func tick() {
         guard let web else { link?.invalidate(); return }
