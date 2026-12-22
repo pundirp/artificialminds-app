@@ -135,7 +135,7 @@ final class Step4ShellFixTests: XCTestCase {
         let t0 = Date()
         row.tap()
         while Date().timeIntervalSince(t0) < 3.6 { frames.append((Date().timeIntervalSince(t0), XCUIScreen.main.screenshot())) }
-        let opened = app.buttons["Back"].firstMatch.waitForExistence(timeout: 30)
+        let opened = app.readerLogo.waitForExistence(timeout: 30)
         var lines = ["reference: the gallery; a frame matches it where the gallery's dark cells are still there",
                      String(format: "search up before the tap: match %.2f", up.match(ref))]
         var worst = 0.0
@@ -150,7 +150,7 @@ final class Step4ShellFixTests: XCTestCase {
         log(tag, lines.joined(separator: "\n"))
         XCTAssertTrue(opened, "the reader opens")
         if !old { XCTAssertLessThan(worst, 0.6, "no frame shows the gallery under the search") }
-        if opened { app.buttons["Back"].firstMatch.tap(); sleep(2) }
+        if opened { app.readerSwipeBack(); sleep(2) }
         if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(1) }
     }
 
@@ -228,7 +228,7 @@ final class Step4ShellFixTests: XCTestCase {
         // app comes back where it was left (LastPlace), so a screen left open by an earlier live launch is closed first.
         launch(["-uiTestingTrace", "-introDismissed", "NO"])
         sleep(2)
-        if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap(); sleep(2) }
+        if app.readerLogo.exists { app.readerSwipeBack(); sleep(2) }
         if any("viewer-close").exists { any("viewer-close").tap(); sleep(2) }
         if app.buttons["Close"].firstMatch.exists && !tab("Home").isHittable { app.buttons["Close"].firstMatch.tap(); sleep(2) }
         tab("Home").tap()
@@ -275,13 +275,13 @@ final class Step4ShellFixTests: XCTestCase {
         // From nothing kept: an earlier test of the suite may have quit with a screen open (fix/ci-417334c).
         launch(args + ["-uiTestingForgetPlace"])
         guard openFromLatest("Folding a Protein") else { return XCTFail("no essay row") }
-        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 30), "the reader")
+        XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 30), "the reader")
         sleep(4)
         relaunch(args)
-        let readerBack = app.buttons["Back"].firstMatch.waitForExistence(timeout: 30)
+        let readerBack = app.readerLogo.waitForExistence(timeout: 30)
         shot("F18-essay-after-quit")
         XCTAssertTrue(readerBack, "the essay comes back after a quit")
-        if readerBack { app.buttons["Back"].firstMatch.tap(); sleep(2) }
+        if readerBack { app.readerSwipeBack(); sleep(2) }
 
         guard openTodaysPicture() else { return XCTFail("no viewer") }
         app.swipeLeft()
@@ -300,7 +300,7 @@ final class Step4ShellFixTests: XCTestCase {
         relaunch(args)
         XCTAssertTrue(tab("Gallery").waitForExistence(timeout: 40), "the tabs")
         sleep(4)
-        let coverAfterClose = app.buttons["Back"].firstMatch.exists || any("viewer-close").exists
+        let coverAfterClose = app.readerLogo.exists || any("viewer-close").exists
         shot("F18-tab-after-close-and-quit")
         log("F18", "essay back: \(readerBack); viewer back: \(viewer); picture before \(before), after \(after); " +
             "after a close and a quit: gallery tab \(tab("Gallery").isSelected), a screen over it \(coverAfterClose)")
@@ -332,7 +332,7 @@ final class Step4ShellFixTests: XCTestCase {
         let args = Self.base + ["-uiTestingRestore"] + (old ? ["-uiTestingOld", "F18L"] : [])
         launch(args + ["-uiTestingForgetPlace"])
         guard openFromLatest("Folding a Protein") else { return XCTFail("no essay row") }
-        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 30), "the reader")
+        XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 30), "the reader")
         sleep(3)
         app.terminate()
         sleep(2)
@@ -346,16 +346,16 @@ final class Step4ShellFixTests: XCTestCase {
         #endif
         let home = tab("Home").waitForExistence(timeout: 40)
         sleep(4)
-        let essayOverAddress = app.buttons["Back"].firstMatch.exists
+        let essayOverAddress = app.readerLogo.exists
         shot("\(tag)-after-address")
         relaunch(args)
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 40), "the tabs")
         sleep(4)
-        let essayLater = app.buttons["Back"].firstMatch.exists
+        let essayLater = app.readerLogo.exists
         shot("\(tag)-quit-after-address")
         log(tag, "home by address: \(home); essay over it: \(essayOverAddress); after a quit on Home: essay \(essayLater), " +
             "Home selected \(tab("Home").isSelected)")
-        if essayLater { app.buttons["Back"].firstMatch.tap(); sleep(2) }
+        if essayLater { app.readerSwipeBack(); sleep(2) }
         if old { return }
         XCTAssertTrue(home, "Home opens from its address")
         XCTAssertFalse(essayOverAddress, "the address wins over the essay left open")
@@ -369,7 +369,7 @@ final class Step4ShellFixTests: XCTestCase {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the Contents column is an iPad's")
         launch(Self.base + ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
         guard openFromLatest("Your Order Is on the Truck") else { return XCTFail("no essay row") }
-        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 30), "the reader")
+        XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 30), "the reader")
         sleep(4)
         // The page itself may hold the word "Contents" far down; the app's header is the one on screen.
         let screen = app.windows.firstMatch.frame
@@ -461,10 +461,10 @@ final class Step4ShellFixTests: XCTestCase {
         let x = app.buttons.matching(NSPredicate(format: "label CONTAINS 'The Mirror Search'")).firstMatch
         if x.exists && x.isHittable { x.tap(); sleep(6); audit("experiment"); app.buttons["Close"].firstMatch.tap(); sleep(2) }
         if openFromLatest("Folding a Protein") {
-            _ = app.buttons["Back"].firstMatch.waitForExistence(timeout: 30)
+            _ = app.readerLogo.waitForExistence(timeout: 30)
             sleep(4)
             audit("reader")
-            app.buttons["Back"].firstMatch.tap()
+            app.readerSwipeBack()
             sleep(1)
         }
     }

@@ -1,8 +1,32 @@
 import SwiftUI
 import AMCore
 
+/// The website's logo, the name drawn (its `#am-logo`), and the one way Home from every bar: one tap closes whatever is
+/// over the tabs and shows Home with every card closed (AppModel.goHome). It stands alone, with no arrow (the owner,
+/// 22 December 2026).
+struct BarLogo: View {
+    @Environment(AppModel.self) private var model
+    /// What VoiceOver calls it: "Home" over a tab, the app's name on the tabs, which have a Home button of their own.
+    var label: String
+    var identifier: String
+    /// The website's height on a wide page. It grows with the reader's text; the bar caps that.
+    @ScaledMetric(relativeTo: .headline) private var height: CGFloat = 16
+
+    var body: some View {
+        Button { model.goHome() } label: {
+            Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit)
+                .frame(maxWidth: height * 2203 / 276, maxHeight: height, alignment: .leading)
+                .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).foregroundStyle(Theme.ink)
+        .accessibilityLabel(Text(label)).accessibilityIdentifier(identifier)
+    }
+}
+
 struct ReadingBar: View {
     @Environment(AppModel.self) private var model
+    /// Set over the tabs, in the reader. The bar draws no Back: the edge swipe, Escape and VoiceOver's scrub use the
+    /// reader's own, and the Mac's menu command uses this one.
     var back: (() -> Void)? = nil
     var contents: (() -> Void)? = nil
     var piece: Piece? = nil
@@ -15,11 +39,9 @@ struct ReadingBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            if let back { icon("am-back-short", Words.back, back) }
-            Text(Words.appName).font(Theme.serif(20, relativeTo: .headline))
-                .lineLimit(1).minimumScaleFactor(0.55)
-                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // the bar's name stays a label at the largest text
-                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("bar-title")
+            BarLogo(label: back == nil ? Words.appName : Words.Tab.home, identifier: back == nil ? "bar-title" : "reader-home")
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // the logo stays a label at the largest text
+                .padding(.leading, back == nil ? 0 : 14)        // the same 16 points from the edge as on the tabs
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let contents { icon("am-contents", Words.contents, contents) }
             else {

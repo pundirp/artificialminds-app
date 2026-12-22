@@ -1,0 +1,2 @@
+# Run 1: the new tests on the SE and the iPad, and the Release build.
+jobs: se:LogoHomeTests ipad:LogoHomeTests release

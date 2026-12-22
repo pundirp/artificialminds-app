@@ -48,7 +48,7 @@ final class F18AddressTests: XCTestCase {
         return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
     }
 
-    private var back: XCUIElement { app.buttons["Back"].firstMatch }
+    private var back: XCUIElement { app.readerLogo }
 
     private func openFromLatest(_ title: String) -> Bool {
         tab("Latest").tap(); sleep(1); tab("Latest").tap(); sleep(1)
@@ -131,7 +131,7 @@ final class F18AddressTests: XCTestCase {
         shot("\(tag)-after-quit")
         log(tag, "tabs \(tabs); essay over the address after the pause \(essayOver); Home selected \(homeSelected); " +
             "after a quit: essay \(essayLater)")
-        if essayLater { back.tap(); sleep(2) }
+        if essayLater { app.readerSwipeBack(); sleep(2) }
         if old { return }
         XCTAssertTrue(tabs, "the tabs come")
         XCTAssertFalse(essayOver, "the address wins over the essay left open")
@@ -159,7 +159,7 @@ final class F18AddressTests: XCTestCase {
         let opened = heading.waitForExistence(timeout: 40)
         sleep(3)
         shot("\(tag)-address-essay")
-        if back.exists { back.tap() }
+        if back.exists { app.readerSwipeBack() }
         sleep(3)
         let backAfterOne = back.exists
         shot("\(tag)-after-one-back")
@@ -173,7 +173,7 @@ final class F18AddressTests: XCTestCase {
         shot("\(tag)-after-quit")
         log(tag, "kept essay came back \(returned); reopened before the address \(reopenedFirst); it went first \(wentFirst); " +
             "address essay shown \(opened); after one Back a screen is still up \(backAfterOne); after a quit: essay \(essayLater)")
-        if essayLater { back.tap(); sleep(2) }
+        if essayLater { app.readerSwipeBack(); sleep(2) }
         if old { return }
         XCTAssertTrue(returned, "the essay left open comes back first")
         XCTAssertTrue(opened, "the address opens its chapter")

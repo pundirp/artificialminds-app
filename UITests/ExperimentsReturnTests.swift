@@ -43,9 +43,9 @@ final class ExperimentsReturnTests: XCTestCase {
             print("RL|essay link \(essay.frame) window \(app.frame)")
             XCTAssertTrue(essay.wait(for: \.isHittable, toEqual: true, timeout: 12))
             essay.tap()
-            let back = app.buttons["Back"].firstMatch
+            let back = app.readerLogo
             XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 12))
-            back.tap()
+            app.readerSwipeBack()
             XCTAssertTrue(back.waitForNonExistence(timeout: 8))
         } else {
             close.tap()

@@ -159,7 +159,8 @@ struct ExperimentRowCard: View {
     }
 }
 
-/// An experiment, full screen, under the app's own bar: Close, its name, Share (the address only).
+/// An experiment, full screen, under the app's own bar: the logo (Home), its name where there is room, Share (the address
+/// only), Close.
 /// The page gets no bridge at all (mock round 9, item 4; Guideline 4.7.2).
 struct ExperimentScreen: View {
     /// The reader's states and timings (AMCore's ReaderStateMachine; step 4, F2: a page whose bytes have come is never
@@ -175,6 +176,7 @@ struct ExperimentScreen: View {
     @Environment(AppModel.self) private var model
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var hSize
     var pieceID: String
 
     var body: some View {
@@ -273,14 +275,17 @@ struct ExperimentScreen: View {
             .toolbar {
                 // Escape closes, as in the reader (review R-22, tester B-19).
                 ToolbarItem(placement: .topBarLeading) {
-                    closeButton
+                    logo
                 }
                 .sharedBackgroundVisibility(.hidden)
                 ToolbarItem(placement: .principal) {
-                    heading(piece)
+                    if wide { heading(piece) } else { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    shareButton(piece)
+                    HStack(spacing: 0) {
+                        shareButton(piece)
+                        closeButton
+                    }
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
@@ -290,9 +295,10 @@ struct ExperimentScreen: View {
             .safeAreaInset(edge: .top, spacing: 0) {
                 if sideRail {
                     HStack(spacing: 6) {
-                        closeButton.frame(minWidth: 52, minHeight: 44)
-                        heading(piece).frame(maxWidth: .infinity)
+                        logo.padding(.leading, 10)
+                        if wide { heading(piece).frame(maxWidth: .infinity) } else { Spacer(minLength: 0) }
                         shareButton(piece).frame(width: 52)
+                        closeButton.frame(minWidth: 52, minHeight: 44)
                     }.padding(.horizontal, 6).foregroundStyle(Theme.ink).background(Theme.paper)
                 }
             }
@@ -305,10 +311,18 @@ struct ExperimentScreen: View {
         } action: { sideRail = $0 }
     }
 
+    /// Room for the experiment's name beside the logo. On a phone the page's own heading, right under the bar, carries it.
+    private var wide: Bool { hSize == .regular }
+
+    private var logo: some View {
+        BarLogo(label: Words.Tab.home, identifier: "reader-home").dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+
     @ViewBuilder private var closeButton: some View {
-        // The same arrow as an essay's Back (Duet's B19); VoiceOver still says Close, because the screen goes down.
+        // Back to the essay or the list under it. No arrow in any bar (the owner, 22 December 2026): the logo at the left
+        // goes Home, and this closes the screen.
         Button { dismiss() } label: {
-            InkIcon("am-back-short", size: 20).foregroundStyle(Theme.ink).frame(width: 44, height: 44).contentShape(Rectangle())
+            InkIcon("am-close", size: 20).foregroundStyle(Theme.ink).frame(width: 44, height: 44).contentShape(Rectangle())
         }
             .accessibilityLabel(Text(Words.close))
             .keyboardShortcut(.cancelAction)

@@ -72,9 +72,9 @@ final class ShellFixTests: XCTestCase {
     }
 
     private func back() {
-        let b = app.buttons["Back"].firstMatch
+        let b = app.readerLogo
         XCTAssertTrue(b.waitForExistence(timeout: 10))
-        b.tap()
+        app.readerSwipeBack()
         XCTAssertTrue(b.waitForNonExistence(timeout: 10), "the reader has gone")
     }
 
@@ -240,7 +240,7 @@ final class ShellFixTests: XCTestCase {
         app.launch()
         waitShown()
         shot("about-after-quit")
-        XCTAssertTrue(app.buttons["Back"].firstMatch.exists && app.webViews.firstMatch.exists, "About is open again")
+        XCTAssertTrue(app.readerLogo.exists && app.webViews.firstMatch.exists, "About is open again")
         back()
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 10))
     }
@@ -438,10 +438,10 @@ final class ShellFixTests: XCTestCase {
 
     func testBarAndLatestAndMenuPictures() {
         launch()
-        let name = app.staticTexts["bar-title"].firstMatch
+        let name = app.buttons["bar-title"].firstMatch
         let search = app.buttons["Search"].firstMatch, menu = app.buttons["Menu"].firstMatch
         say("bar: name \(name.frame), Search \(search.frame), Menu \(menu.frame)")
-        XCTAssertLessThan(name.frame.height, 34)
+        XCTAssertLessThan(name.frame.width, 140)   // the logo; the button around it is a finger's 44 points tall
         for b in [search, menu] {
             XCTAssertGreaterThanOrEqual(b.frame.height, 43.5)
             XCTAssertLessThan(b.frame.height, 50)
