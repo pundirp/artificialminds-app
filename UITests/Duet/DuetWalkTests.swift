@@ -13,7 +13,7 @@ final class DuetWalkTests: XCTestCase {
     private var app: XCUIApplication!
     private var root = "", dir = "", port = "49173"
     private var issues: [String] = [], lines: [String] = []
-    private var count = 0
+    private var count = 0, duoOpen = false
 
     override func record(_ issue: XCTIssue) { issues.append(String(issue.compactDescription.prefix(300))) }
 
@@ -187,7 +187,8 @@ final class DuetWalkTests: XCTestCase {
         case "duo":
             guard let pose = NSClassFromString("AMDuetPose") as? NSObject.Type else { return "no pose helper" }
             _ = pose.perform(NSSelectorFromString("pose:"), with: NSNumber(value: num(s, "degrees", 180)))
-            return "hinge asked for \(num(s, "degrees", 180)) degrees; window now \(app.frame.width) x \(app.frame.height)"
+            duoOpen = num(s, "degrees", 180) > 90
+            return "hinge asked for \(num(s, "degrees", 180)) degrees; window now \(app.frame.width) x \(app.frame.height), \(XCUIScreen.screens.count) screens"
         case "exists":
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
             return "there: \(what) at \(e.frame)"
@@ -269,7 +270,12 @@ final class DuetWalkTests: XCTestCase {
 
     private func picture() -> UIImage {
         // On the open Duo the main screen is still the cover: the app's own window is the one to look at.
-        if ProcessInfo.processInfo.environment["DUET_KEY"] == "duo" { return app.windows.firstMatch.exists ? app.screenshot().image : XCUIScreen.main.screenshot().image }
+        // Turned, the app's own picture comes out cut, so there the screen that is lit is taken whole.
+        if ProcessInfo.processInfo.environment["DUET_KEY"] == "duo" {
+            let turned = XCUIDevice.shared.orientation.isLandscape
+            if turned { return (duoOpen ? XCUIScreen.screens.last ?? .main : .main).screenshot().image }
+            return app.windows.firstMatch.exists ? app.screenshot().image : XCUIScreen.main.screenshot().image
+        }
         return XCUIScreen.main.screenshot().image
     }
 
