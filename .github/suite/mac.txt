@@ -1,2 +1,3 @@
-# Run 2: every shard on main 81d3831c with the test updates: iPhone SE, then the iPad, then the Duo.
-jobs: se-a se-f se-g se-e se-c se-b se-d se-h release ipad-f ipad-g ipad-c ipad-d ipad-e ipad-b ipad-a ipad-h duo-a duo-b duo-c duo-d duo-e duo-f duo-g duo-h
+# Run 3 on main 81d3831c with the test updates: the suites CI never reached and the ones with old failures first. The
+# search, gallery and shell shards (f, c) wait for the merge that changes them.
+jobs: se-b se-e se-g ipad-a ipad-b ipad-e ipad-g se-d ipad-d se-h ipad-h release
