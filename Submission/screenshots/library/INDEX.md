@@ -8,7 +8,7 @@ Files: `library/<device>/<section>/NN-name.png`.
 
 ## ipad-13-inch
 
-232 pictures, 3 not taken. `main` commit: 33c894a6c6e14b4ebadb55d96c18576ce99180a4.
+235 pictures, 2 not taken. `main` commit: 33c894a6c6e14b4ebadb55d96c18576ce99180a4.
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -238,12 +238,15 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/store-tiles/04-light-line-placed.png | ipad-13-inch | store-tiles | 04-light-line-placed | 2064 x 2752 |
 | ipad-13-inch/store-tiles/05-light-marker-on-the-line.png | ipad-13-inch | store-tiles | 05-light-marker-on-the-line | 2064 x 2752 |
 | ipad-13-inch/store-tiles/06-light-answers.png | ipad-13-inch | store-tiles | 06-light-answers | 2064 x 2752 |
+| ipad-13-inch/store-tiles/07-gallery-grid-landscape.png | ipad-13-inch | store-tiles | 07-gallery-grid-landscape | 2064 x 2752 |
 | ipad-13-inch/store-tiles/08-gallery-grid-portrait.png | ipad-13-inch | store-tiles | 08-gallery-grid-portrait | 2064 x 2752 |
 | ipad-13-inch/store-tiles/09-likely-story-passage-a.png | ipad-13-inch | store-tiles | 09-likely-story-passage-a | 2064 x 2752 |
 | ipad-13-inch/store-tiles/10-likely-story-pangram.png | ipad-13-inch | store-tiles | 10-likely-story-pangram | 2064 x 2752 |
 | ipad-13-inch/store-tiles/11-likely-story-pangram-run.png | ipad-13-inch | store-tiles | 11-likely-story-pangram-run | 2064 x 2752 |
 | ipad-13-inch/store-tiles/12-law-map.png | ipad-13-inch | store-tiles | 12-law-map | 2064 x 2752 |
 | ipad-13-inch/store-tiles/13-law-map-ohio.png | ipad-13-inch | store-tiles | 13-law-map-ohio | 2064 x 2752 |
+| ipad-13-inch/store-tiles/14-gallery-grid-landscape-sidebar.png | ipad-13-inch | store-tiles | 14-gallery-grid-landscape-sidebar | 2064 x 2752 |
+| ipad-13-inch/store-tiles/15-gallery-grid-landscape-down.png | ipad-13-inch | store-tiles | 15-gallery-grid-landscape-down | 2064 x 2752 |
 
 Not taken:
 
@@ -251,7 +254,6 @@ Not taken:
 |---|---|---|---|
 | ipad-13-inch | exp-human-or-machine | 03-chosen | no Human button could be tapped |
 | ipad-13-inch | exp-where-the-light-begins | 04-marker-placed | the marker was not found |
-| ipad-13-inch | store-tiles | 07-gallery-grid-landscape | the Gallery tab was not found |
 
 ## iphone-duo-outer
 
