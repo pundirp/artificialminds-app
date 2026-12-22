@@ -21,7 +21,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = c1eb05f266e6cd48c891855a9844e772a4916faf
           git fetch --no-tags --depth=1 https://github.com/pundirp/artificialminds-app.git 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in ae15b28bfb62195418d10aa2a6a9d5348994a8c1; do
+          for rev in 44e0fbd418c82cbdee78e3753a0aa08115dfaef6; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
             git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --3way --index
           done
