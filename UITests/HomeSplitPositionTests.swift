@@ -47,6 +47,8 @@ final class HomeSplitPositionTests: XCTestCase {
         let fifth = app.buttons["band-5"].firstMatch
         let resume = app.buttons["continue-reading"].firstMatch
         XCTAssertTrue(third.waitForExistence(timeout: 8))
+        // The folded Duo's window is 620 points wide, but its bar on the side leaves Home the phone's bands.
+        guard third.frame.width < app.frame.width * 0.6 else { throw XCTSkip("Home has bands here, no list beside a card.") }
         third.tap()
         XCTAssertTrue(third.wait(for: \.isSelected, toEqual: true, timeout: 5))
         XCTAssertTrue(resume.wait(for: \.isHittable, toEqual: true, timeout: 5))
