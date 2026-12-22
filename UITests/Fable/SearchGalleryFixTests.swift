@@ -142,6 +142,34 @@ final class SearchGalleryFixTests: XCTestCase {
         XCTAssertEqual(field.value as? String, "xyzzyqqq")
     }
 
+    /// After Search has put the keyboard away, a tap on the field brings it back, with the list at its top and scrolled.
+    func testFieldTakesTypingAgainAfterSearch() {
+        continueAfterFailure = true
+        launch(["-uiTestingTrace"])
+        let field = openSearch()
+        field.typeText("protein\n")
+        sleep(1)
+        for scrolled in [false, true] {
+            if scrolled {
+                let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+                start.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.37)),
+                            withVelocity: .slow, thenHoldForDuration: 0.2)
+            }
+            field.tap()
+            var seen: [String] = []
+            for _ in 0..<8 {
+                let focus = (field.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
+                seen.append("\(focus ? "focus" : "-")/\(app.keyboards.firstMatch.exists ? "keys" : "-")")
+                usleep(200_000)
+            }
+            let trace = any("app-trace-keys")
+            log("field scrolled \(scrolled) at \(field.frame): \(seen.joined(separator: " ")) trace \(trace.exists ? String(trace.label.suffix(500)) : "none")")
+            shot("field-scrolled-\(scrolled)")
+            XCTAssertTrue(app.keyboards.firstMatch.exists, "scrolled \(scrolled)")
+            if app.keyboards.firstMatch.exists { field.typeText("\n"); sleep(1) }
+        }
+    }
+
     // MARK: Gallery
 
     /// Finding 13, by the owner's decision of 22 December: a quiet line at the top of the gallery that opens the

@@ -131,6 +131,10 @@ struct GalleryView: View {
                             Text("About Still Point").multilineTextAlignment(.leading)
                                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
+                                // One line at every size: at the two largest it wrapped, and with the offline notice over
+                                // it on an iPhone SE its second half stood behind the tab bar. The words it opens keep
+                                // the reader's size.
+                                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                         }.font(Theme.serif(19)).padding(.top, 14)
                         .onChange(of: model.gallerySearchLine, initial: true) { _, line in
                             guard line != nil else { return }
