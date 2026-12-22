@@ -1,0 +1,459 @@
+{
+"all": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "feel-end-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "feel-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "feel-end",
+"group": "feel-end"
+},
+{
+"do": "walk",
+"name": "feel-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "feel-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "law-end-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "law-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "law-end",
+"group": "law-end"
+},
+{
+"do": "walk",
+"name": "law-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "law-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "toddler-end-open",
+"id": "tile-3",
+"settle": 2.5,
+"need": true,
+"group": "toddler-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "toddler-end",
+"group": "toddler-end"
+},
+{
+"do": "walk",
+"name": "toddler-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "toddler-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "likely-end-open",
+"id": "tile-4",
+"settle": 2.5,
+"need": true,
+"group": "likely-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "likely-end",
+"group": "likely-end"
+},
+{
+"do": "walk",
+"name": "likely-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "likely-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "talking-end-open",
+"id": "tile-5",
+"settle": 2.5,
+"need": true,
+"group": "talking-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "talking-end",
+"group": "talking-end"
+},
+{
+"do": "walk",
+"name": "talking-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "talking-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "finch-end-open",
+"id": "tile-6a",
+"settle": 2.5,
+"need": true,
+"group": "finch-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "finch-end",
+"group": "finch-end"
+},
+{
+"do": "walk",
+"name": "finch-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "finch-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "attention-end-open",
+"id": "tile-6b",
+"settle": 2.5,
+"need": true,
+"group": "attention-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "attention-end",
+"group": "attention-end"
+},
+{
+"do": "walk",
+"name": "attention-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "attention-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "canon-end-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "canon-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "canon-end",
+"group": "canon-end"
+},
+{
+"do": "walk",
+"name": "canon-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "canon-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "truck-end-open",
+"id": "tile-8",
+"settle": 2.5,
+"need": true,
+"group": "truck-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "truck-end",
+"group": "truck-end"
+},
+{
+"do": "walk",
+"name": "truck-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "truck-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "folding-end-open",
+"id": "tile-9",
+"settle": 2.5,
+"need": true,
+"group": "folding-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "folding-end",
+"group": "folding-end"
+},
+{
+"do": "walk",
+"name": "folding-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "folding-end"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "camera-end-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "camera-end",
+"hit": true
+},
+{
+"do": "fling",
+"times": 42,
+"name": "camera-end",
+"group": "camera-end"
+},
+{
+"do": "walk",
+"name": "camera-end-up",
+"max": 3,
+"from": 0.3,
+"to": 0.72,
+"group": "camera-end"
+}
+]
+}

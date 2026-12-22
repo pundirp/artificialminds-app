@@ -1,0 +1,319 @@
+# Duet's second hands-on walk of the unchanged app (Coordination/duet/DUET-BRIEF-2.md), on the owner's Mac, each job under 30 minutes.
+# Runs only on a push to duet/walk2 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
+# signing, nothing uploaded to Apple. Pattern of gate/dd24f65 (6362b7a) and of Astra's walkthrough: a quiet fetch, every
+# printed line through a filter, everything inside the job's workspace, simulators named am-ci-<run id>-<key>, only
+# those deleted. The app is main as it is: this branch adds only UITests/Duet and .github/duet. The app asks a copy of
+# the public site repository on 127.0.0.1:49273, never the live site.
+name: duet-walk2
+
+on:
+  push:
+    branches: ['duet/walk2']
+    paths: ['.github/duet/run.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: duet-walk
+  cancel-in-progress: false
+
+jobs:
+  walk:
+    name: Walk
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: The runner is am-mac
+        timeout-minutes: 1
+        run: |
+          exec 2> /dev/null
+          if [ "$RUNNER_NAME" = "am-mac" ] || [ "$RUNNER_NAME" = "am-mac-2" ]; then echo "DUET runner $RUNNER_NAME"; else echo "DUET STOP: this runner is not am-mac or am-mac-2"; exit 1; fi
+
+      - name: Get this commit and the site's public copy (quiet)
+        timeout-minutes: 8
+        run: |
+          exec 2> /dev/null
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
+          git init -q . > /dev/null 2>&1
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null 2>&1 || { echo "DUET fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null 2>&1
+          echo "DUET checked out $(git rev-parse --short HEAD)"
+          mkdir -p .duet duet-out
+          SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"
+          git init -q .duet/site > /dev/null 2>&1
+          ( cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q --detach FETCH_HEAD ) > .duet/site.log 2>&1 || { echo "DUET site copy failed"; exit 1; }
+          echo "DUET site copy at $(git -C .duet/site rev-parse --short HEAD)"
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+          echo "DUET_WAIT=$(grep '^wait:' .github/duet/run.txt | cut -d' ' -f2)" >> "$GITHUB_ENV"
+
+      - name: Xcode and runtimes
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          xcodebuild -version
+          python3 -I - <<'PY'
+          import json, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          print("DUET iOS runtimes:", ", ".join(r["name"] + " (" + r.get("buildversion", "") + ")" for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")))
+          PY
+
+      - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
+          rc=0
+          "$BIN/xcodegen" generate --spec project.yml > .duet/xcodegen.log 2>&1 || rc=$?
+          tail -2 .duet/xcodegen.log | python3 -I -u .github/duet/scrub.py || true
+          exit "$rc"
+
+      - name: Create this job's simulators (am-ci-<run id>- prefix)
+        timeout-minutes: 6
+        run: |
+          exec 2> /dev/null
+          for key in $(grep '^devices:' .github/duet/run.txt | cut -d' ' -f2-); do
+            read -r RT TYPE NAMED <<< "$(python3 -I - "$key" <<'PY'
+          import json, re, subprocess, sys
+          want = {"se": "iPhone SE (3rd generation)", "pro": "iPhone 17 Pro", "max": "iPhone 17 Pro Max", "duo": "Duo", "mini": "iPad mini",
+                  "ipad": "iPad Pro 13-inch (M5)"}[sys.argv[1]]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
+          r = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          def fits(n): return want in n if want == "Duo" else n.startswith(want) if want in ("iPad mini", "iPad Pro 13-inch (M5)") else n == want
+          types = [t for t in d["devicetypes"] if fits(t["name"])][::-1]
+          rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          for t in types:
+              for x in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
+                      print(x["identifier"], t["identifier"], (t["name"] + " on " + x["name"]).replace(" ", "_")); raise SystemExit
+          print("- - -")
+          PY
+          )"
+            if [ "$TYPE" = "-" ]; then echo "::error::No $key with a runtime on this Mac."; exit 1; fi
+            id="$(xcrun simctl create "am-ci-$GITHUB_RUN_ID-$key" "$TYPE" "$RT")"
+            echo "$key $id" >> .duet/sims.txt
+            mkdir -p ".duet/$key/in" ".duet/$key/out"
+            echo "DUET simulator am-ci-$GITHUB_RUN_ID-$key: $NAMED"
+            xcrun simctl boot "$id" > /dev/null 2>&1 < /dev/null || true
+          done
+          while read -r key id; do
+            xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null || true
+            for dom in com.apple.Preferences com.apple.keyboard.preferences; do
+              xcrun simctl spawn "$id" defaults write "$dom" DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 < /dev/null || true
+            done
+            xcrun simctl status_bar "$id" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 > /dev/null 2>&1 < /dev/null || true
+          done < .duet/sims.txt
+          if pgrep -x Simulator > /dev/null 2>&1; then echo "DUET the Simulator app is running"; else echo "DUET the Simulator app is not running: no hardware keyboard"; fi
+
+      - name: Build for testing
+        timeout-minutes: 15
+        run: |
+          exec 2> /dev/null
+          read -r _ FIRST < .duet/sims.txt
+          T0=$(date +%s); rc=0
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
+            -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > .duet/build-raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .duet/build-raw.log || true; } | head -40 | python3 -I -u .github/duet/scrub.py || true
+          rm -f .duet/build-raw.log
+          echo "DUET build rc=$rc, $(( $(date +%s) - T0 )) s"
+          exit "$rc"
+
+      - name: Start the site copy and the walkers
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          nohup python3 -I -m http.server 49273 --bind 127.0.0.1 --directory .duet/site > .duet/mirror.log 2>&1 < /dev/null &
+          echo $! > .duet/mirror.pid
+          sleep 1; kill -0 "$(cat .duet/mirror.pid)" 2> /dev/null || { echo "DUET the site copy did not start"; exit 1; }
+          MIN=$(( (JOB_T0 + 25 * 60 - $(date +%s)) / 60 ))
+          while read -r key id; do
+            W="$PWD/.duet/$key"
+            nohup python3 -I .github/duet/hostd.py "$id" "$W" > /dev/null 2>&1 < /dev/null &
+            TEST_RUNNER_DUET_DIR="$W" TEST_RUNNER_DUET_KEY="$key" TEST_RUNNER_DUET_SITE_PORT=49273 TEST_RUNNER_DUET_MINUTES="$MIN" \
+              nohup perl -e 'alarm shift; exec @ARGV' $(( MIN * 60 + 60 )) xcodebuild test-without-building \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
+              -resultBundlePath "$PWD/.duet/results/$key.xcresult" -only-testing:ArtificialMindsUITests/DuetWalkTests/testWalk \
+              > "$W/test-raw.log" 2>&1 < /dev/null &
+            echo $! > "$W/pid"
+            for i in $(seq 1 90); do [ -f "$W/READY" ] && break; sleep 1; done
+            if [ -f "$W/READY" ]; then echo "DUET $key ready"; else echo "DUET $key NOT ready"; { grep -E "error|Failed|failed" "$W/test-raw.log" || true; } | head -12 | python3 -I -u .github/duet/scrub.py; fi
+          done < .duet/sims.txt
+
+      - name: Round 1
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 1
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-1/*/log.txt') != ''
+        with:
+          name: round-1
+          path: duet-out/round-1
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 2
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 2
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-2/*/log.txt') != ''
+        with:
+          name: round-2
+          path: duet-out/round-2
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 3
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 3
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-3/*/log.txt') != ''
+        with:
+          name: round-3
+          path: duet-out/round-3
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 4
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 4
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-4/*/log.txt') != ''
+        with:
+          name: round-4
+          path: duet-out/round-4
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 5
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 5
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-5/*/log.txt') != ''
+        with:
+          name: round-5
+          path: duet-out/round-5
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 6
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 6
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-6/*/log.txt') != ''
+        with:
+          name: round-6
+          path: duet-out/round-6
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 7
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 7
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-7/*/log.txt') != ''
+        with:
+          name: round-7
+          path: duet-out/round-7
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 8
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 8
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-8/*/log.txt') != ''
+        with:
+          name: round-8
+          path: duet-out/round-8
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 9
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 9
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-9/*/log.txt') != ''
+        with:
+          name: round-9
+          path: duet-out/round-9
+          retention-days: 1
+          compression-level: 0
+
+      - name: Round 10
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          bash .github/duet/round.sh 10
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-10/*/log.txt') != ''
+        with:
+          name: round-10
+          path: duet-out/round-10
+          retention-days: 1
+          compression-level: 0
+
+      - name: Stop the walkers and delete this job's simulators only
+        if: always()
+        timeout-minutes: 4
+        run: |
+          exec 2> /dev/null
+          [ -f .duet/sims.txt ] || { echo "DUET no simulator made"; exit 0; }
+          while read -r key id; do touch ".duet/$key/in/end" ".duet/$key/host.stop"; done < .duet/sims.txt
+          for i in $(seq 1 15); do
+            alive=0
+            while read -r key id; do kill -0 "$(cat ".duet/$key/pid" 2> /dev/null)" 2> /dev/null && alive=1; done < .duet/sims.txt
+            [ "$alive" = 0 ] && break; sleep 1
+          done
+          while read -r key id; do kill "$(cat ".duet/$key/pid" 2> /dev/null)" 2> /dev/null || true; done < .duet/sims.txt
+          kill "$(cat .duet/mirror.pid 2> /dev/null)" 2> /dev/null || true
+          while read -r key id; do
+            [ -n "$id" ] || continue
+            xcrun simctl shutdown "$id" > /dev/null 2>&1 < /dev/null || true
+            if xcrun simctl delete "$id" > /dev/null 2>&1 < /dev/null; then echo "DUET deleted am-ci-$GITHUB_RUN_ID-$key"; else echo "DUET could not delete am-ci-$GITHUB_RUN_ID-$key"; fi
+          done < .duet/sims.txt
+
+  # The pictures go to duet/shots as each round ends. On GitHub's Linux machine, so the Mac's job holds no token that can
+  # write; the token is the job's own, not a repository secret, and it pushes to duet/shots alone.
+  publish:
+    name: Publish pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+    env:
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the publisher (this commit)
+        run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -c "import PIL" 2> /dev/null || python3 -m pip install -q pillow
+      - name: Rounds of an earlier run named in run.txt
+        run: |
+          for r in $(grep '^also-publish:' src/.github/duet/run.txt | cut -d' ' -f2-); do rm -rf shots; python3 src/.github/duet/publish.py "$r" --once; done
+          rm -rf shots
+      - name: This run's rounds, as they finish
+        run: python3 -u src/.github/duet/publish.py "$GITHUB_RUN_ID"

@@ -1,0 +1,128 @@
+{
+"all": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x2-open",
+"has": "Human or Machine",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x2"
+},
+{
+"do": "tap",
+"name": "x2-choice",
+"label": "Human",
+"type": "button",
+"group": "x2"
+},
+{
+"do": "tap",
+"name": "x2-reveal",
+"has": "Reveal",
+"type": "button",
+"settle": 2,
+"group": "x2"
+},
+{
+"do": "walk",
+"name": "x2-after",
+"max": 9,
+"group": "x2"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x3-open",
+"has": "The Grammar Trap",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x3"
+},
+{
+"do": "tap",
+"name": "x3-word",
+"label": "It",
+"wait": 3,
+"group": "x3"
+},
+{
+"do": "walk",
+"name": "x3",
+"max": 14,
+"group": "x3"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x4-open",
+"has": "The Stitched Movie",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x4"
+},
+{
+"do": "until",
+"label": "Start the flicker",
+"name": "x4-button",
+"group": "x4"
+},
+{
+"do": "tap",
+"name": "x4-start",
+"label": "Start the flicker",
+"wait": 2,
+"burst": 6,
+"gap": 0.4,
+"group": "x4"
+},
+{
+"do": "walk",
+"name": "x4",
+"max": 14,
+"group": "x4"
+}
+]
+}

@@ -1,0 +1,51 @@
+#!/bin/bash
+exec 2> /dev/null
+# One round of the walk: takes the steps for round N (from this commit, or from branch duet/steps, folder <run id>),
+# hands each device its list, waits for their pictures and puts them in out/round-N. Prints no path.
+N="$1"; W="$PWD/.duet"; OUT="$PWD/duet-out/round-$N"
+mkdir -p "$OUT"
+[ -f "$W/over" ] && { echo "DUET round $N: the walk is over"; exit 0; }
+LEFT=$(( JOB_T0 + 25 * 60 - $(date +%s) ))
+[ "$LEFT" -lt 90 ] && { echo "DUET round $N: no time left"; touch "$W/over"; for k in $(cut -d' ' -f1 "$W/sims.txt"); do touch "$W/$k/in/end"; done; exit 0; }
+F=".github/duet/rounds/$N.json"
+if [ ! -f "$F" ]; then
+  F="$W/steps.json"; rm -f "$F"
+  [ -d "$W/steps" ] || git init -q "$W/steps" > /dev/null 2>&1
+  T=$(( $(date +%s) + DUET_WAIT ))
+  while [ "$(date +%s)" -lt "$T" ]; do
+    ( cd "$W/steps" && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git duet/steps && git show "FETCH_HEAD:$GITHUB_RUN_ID/$N.json" ) > "$F.part" 2> /dev/null && { mv "$F.part" "$F"; break; }
+    sleep 6
+  done
+fi
+if [ ! -s "$F" ] || grep -qE '"end": *\[' "$F"; then
+  echo "DUET round $N: no more steps"; touch "$W/over"
+  for k in $(cut -d' ' -f1 "$W/sims.txt"); do touch "$W/$k/in/end"; done
+  exit 0
+fi
+T0=$(date +%s)
+KEYS="$(python3 -I - "$F" "$W" "$N" <<'PY'
+import json, os, sys
+f, w, n = sys.argv[1:4]
+d = json.load(open(f)); keys = [l.split()[0] for l in open(w + "/sims.txt") if l.strip()]
+for k in keys:
+    steps = d.get(k, d.get("all", []))
+    tmp = f"{w}/{k}/in/{n}.tmp"
+    json.dump(steps, open(tmp, "w")); os.replace(tmp, f"{w}/{k}/in/{n}.json")
+print(" ".join(keys))
+PY
+)"
+LEFT=$(( JOB_T0 + 25 * 60 - $(date +%s) ))
+END=$(( $(date +%s) + LEFT ))
+for k in $KEYS; do
+  while [ ! -f "$W/$k/out/$N/DONE" ] && [ "$(date +%s)" -lt "$END" ]; do
+    if ! kill -0 "$(cat "$W/$k/pid")" 2> /dev/null; then echo "DUET $k: the walker stopped"; break; fi
+    sleep 1
+  done
+  mkdir -p "$OUT/$k"
+  cp "$W/$k/out/$N/"* "$OUT/$k/" 2> /dev/null
+  [ -f "$OUT/$k/log.txt" ] && { python3 -I .github/duet/scrub.py "$OUT/$k/log.txt" > "$W/tmp.txt"; mv "$W/tmp.txt" "$OUT/$k/log.txt"; }
+  echo "DUET round $N $k: $(ls "$OUT/$k" | grep -c jpg) pictures, $([ -f "$W/$k/out/$N/DONE" ] && echo complete || echo NOT complete)"
+done
+python3 -I .github/duet/scrub.py "$W/mirror.log" 2> /dev/null | grep -oE '"(GET|HEAD) [^"]*" [0-9]+' | sort | uniq -c > "$OUT/mirror-requests.txt"
+echo "DUET round $N took $(( $(date +%s) - T0 )) s"
+exit 0
