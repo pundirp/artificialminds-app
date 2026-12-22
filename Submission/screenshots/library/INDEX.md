@@ -241,7 +241,7 @@ Not taken:
 
 ## iphone-duo-outer
 
-164 pictures, 57 not taken. `main` commit: 13dae9e3851bed3bce1dc1005ad99eefe7021f2c.
+218 pictures, 12 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153.
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -257,6 +257,19 @@ Not taken:
 | iphone-duo-outer/essay-a-likely-story/21-editing-history-scroll-1.png | iphone-duo-outer | essay-a-likely-story | 21-editing-history-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-a-likely-story/25-humanizers.png | iphone-duo-outer | essay-a-likely-story | 25-humanizers | 1398 x 2034 |
 | iphone-duo-outer/essay-a-likely-story/26-humanizers-scroll-1.png | iphone-duo-outer | essay-a-likely-story | 26-humanizers-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-likely-story/30-timeline.png | iphone-duo-outer | essay-a-likely-story | 30-timeline | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/01-top.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 01-top | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/02-contents.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 02-contents | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/03-top-scroll-1.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 03-top-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/04-top-scroll-2.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 04-top-scroll-2 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/10-chapter-1.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 10-chapter-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/11-chapter-1-scroll-1.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 11-chapter-1-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/15-chapter-2.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 15-chapter-2 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/16-chapter-2-scroll-1.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 16-chapter-2-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/20-chapter-4.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 20-chapter-4 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/21-chapter-4-scroll-1.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 21-chapter-4-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/25-chapter-5.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 25-chapter-5 | 1398 x 2034 |
+| iphone-duo-outer/essay-a-talking-machine-of-your-own/26-chapter-5-scroll-1.png | iphone-duo-outer | essay-a-talking-machine-of-your-own | 26-chapter-5-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-artificial-minds-and-the-law/01-top.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 01-top | 1398 x 2034 |
 | iphone-duo-outer/essay-artificial-minds-and-the-law/02-contents.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 02-contents | 1398 x 2034 |
 | iphone-duo-outer/essay-artificial-minds-and-the-law/03-top-scroll-1.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 03-top-scroll-1 | 1398 x 2034 |
@@ -269,6 +282,9 @@ Not taken:
 | iphone-duo-outer/essay-artificial-minds-and-the-law/21-the-arguments-scroll-1.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 21-the-arguments-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-artificial-minds-and-the-law/25-what-comes-next.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 25-what-comes-next | 1398 x 2034 |
 | iphone-duo-outer/essay-artificial-minds-and-the-law/26-what-comes-next-scroll-1.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 26-what-comes-next-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-artificial-minds-and-the-law/30-sources.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 30-sources | 1398 x 2034 |
+| iphone-duo-outer/essay-artificial-minds-and-the-law/31-sources-scroll-1.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 31-sources-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-artificial-minds-and-the-law/32-sources-scroll-2.png | iphone-duo-outer | essay-artificial-minds-and-the-law | 32-sources-scroll-2 | 1398 x 2034 |
 | iphone-duo-outer/essay-can-artificial-minds-feel/01-top.png | iphone-duo-outer | essay-can-artificial-minds-feel | 01-top | 1398 x 2034 |
 | iphone-duo-outer/essay-can-artificial-minds-feel/02-contents.png | iphone-duo-outer | essay-can-artificial-minds-feel | 02-contents | 1398 x 2034 |
 | iphone-duo-outer/essay-can-artificial-minds-feel/03-top-scroll-1.png | iphone-duo-outer | essay-can-artificial-minds-feel | 03-top-scroll-1 | 1398 x 2034 |
@@ -292,6 +308,24 @@ Not taken:
 | iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/10-the-dozen-networks.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 10-the-dozen-networks | 1398 x 2034 |
 | iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/11-the-dozen-networks-scroll-1.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 11-the-dozen-networks-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/12-the-dozen-networks-scroll-2.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 12-the-dozen-networks-scroll-2 | 1398 x 2034 |
+| iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/15-protein.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 15-protein | 1398 x 2034 |
+| iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/16-protein-scroll-1.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 16-protein-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/20-shirt.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 20-shirt | 1398 x 2034 |
+| iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/21-shirt-scroll-1.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 21-shirt-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/25-why-protein-first.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 25-why-protein-first | 1398 x 2034 |
+| iphone-duo-outer/essay-folding-a-protein-folding-a-shirt/26-why-protein-first-scroll-1.png | iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 26-why-protein-first-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/01-top.png | iphone-duo-outer | essay-how-attention-works | 01-top | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/02-contents.png | iphone-duo-outer | essay-how-attention-works | 02-contents | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/03-top-scroll-1.png | iphone-duo-outer | essay-how-attention-works | 03-top-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/04-top-scroll-2.png | iphone-duo-outer | essay-how-attention-works | 04-top-scroll-2 | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/10-big-picture.png | iphone-duo-outer | essay-how-attention-works | 10-big-picture | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/11-big-picture-scroll-1.png | iphone-duo-outer | essay-how-attention-works | 11-big-picture-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/12-big-picture-scroll-2.png | iphone-duo-outer | essay-how-attention-works | 12-big-picture-scroll-2 | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/15-inside-each-layer.png | iphone-duo-outer | essay-how-attention-works | 15-inside-each-layer | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/16-inside-each-layer-scroll-1.png | iphone-duo-outer | essay-how-attention-works | 16-inside-each-layer-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/17-inside-each-layer-scroll-2.png | iphone-duo-outer | essay-how-attention-works | 17-inside-each-layer-scroll-2 | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/20-putting-it-together.png | iphone-duo-outer | essay-how-attention-works | 20-putting-it-together | 1398 x 2034 |
+| iphone-duo-outer/essay-how-attention-works/21-putting-it-together-scroll-1.png | iphone-duo-outer | essay-how-attention-works | 21-putting-it-together-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-same-camera-new-lens/01-top.png | iphone-duo-outer | essay-same-camera-new-lens | 01-top | 1398 x 2034 |
 | iphone-duo-outer/essay-same-camera-new-lens/02-contents.png | iphone-duo-outer | essay-same-camera-new-lens | 02-contents | 1398 x 2034 |
 | iphone-duo-outer/essay-same-camera-new-lens/03-top-scroll-1.png | iphone-duo-outer | essay-same-camera-new-lens | 03-top-scroll-1 | 1398 x 2034 |
@@ -305,6 +339,8 @@ Not taken:
 | iphone-duo-outer/essay-same-camera-new-lens/19-three-adapters-scroll-4.png | iphone-duo-outer | essay-same-camera-new-lens | 19-three-adapters-scroll-4 | 1398 x 2034 |
 | iphone-duo-outer/essay-same-camera-new-lens/20-using-lora.png | iphone-duo-outer | essay-same-camera-new-lens | 20-using-lora | 1398 x 2034 |
 | iphone-duo-outer/essay-same-camera-new-lens/21-using-lora-scroll-1.png | iphone-duo-outer | essay-same-camera-new-lens | 21-using-lora-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-same-camera-new-lens/25-inside-a-transformer.png | iphone-duo-outer | essay-same-camera-new-lens | 25-inside-a-transformer | 1398 x 2034 |
+| iphone-duo-outer/essay-same-camera-new-lens/26-inside-a-transformer-scroll-1.png | iphone-duo-outer | essay-same-camera-new-lens | 26-inside-a-transformer-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-who-killed-aldous-finch/01-top.png | iphone-duo-outer | essay-who-killed-aldous-finch | 01-top | 1398 x 2034 |
 | iphone-duo-outer/essay-who-killed-aldous-finch/02-contents.png | iphone-duo-outer | essay-who-killed-aldous-finch | 02-contents | 1398 x 2034 |
 | iphone-duo-outer/essay-who-killed-aldous-finch/03-top-scroll-1.png | iphone-duo-outer | essay-who-killed-aldous-finch | 03-top-scroll-1 | 1398 x 2034 |
@@ -316,6 +352,10 @@ Not taken:
 | iphone-duo-outer/essay-who-killed-aldous-finch/16-chapter-1-scroll-1.png | iphone-duo-outer | essay-who-killed-aldous-finch | 16-chapter-1-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-who-killed-aldous-finch/20-chapter-3.png | iphone-duo-outer | essay-who-killed-aldous-finch | 20-chapter-3 | 1398 x 2034 |
 | iphone-duo-outer/essay-who-killed-aldous-finch/21-chapter-3-scroll-1.png | iphone-duo-outer | essay-who-killed-aldous-finch | 21-chapter-3-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-who-killed-aldous-finch/25-chapter-5.png | iphone-duo-outer | essay-who-killed-aldous-finch | 25-chapter-5 | 1398 x 2034 |
+| iphone-duo-outer/essay-who-killed-aldous-finch/26-chapter-5-scroll-1.png | iphone-duo-outer | essay-who-killed-aldous-finch | 26-chapter-5-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-who-killed-aldous-finch/30-ending.png | iphone-duo-outer | essay-who-killed-aldous-finch | 30-ending | 1398 x 2034 |
+| iphone-duo-outer/essay-who-killed-aldous-finch/31-ending-scroll-1.png | iphone-duo-outer | essay-who-killed-aldous-finch | 31-ending-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-who-learns-faster/01-top.png | iphone-duo-outer | essay-who-learns-faster | 01-top | 1398 x 2034 |
 | iphone-duo-outer/essay-who-learns-faster/02-contents.png | iphone-duo-outer | essay-who-learns-faster | 02-contents | 1398 x 2034 |
 | iphone-duo-outer/essay-who-learns-faster/03-top-scroll-1.png | iphone-duo-outer | essay-who-learns-faster | 03-top-scroll-1 | 1398 x 2034 |
@@ -347,6 +387,10 @@ Not taken:
 | iphone-duo-outer/essay-your-order-is-on-the-truck/16-semantic-layer-scroll-1.png | iphone-duo-outer | essay-your-order-is-on-the-truck | 16-semantic-layer-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/essay-your-order-is-on-the-truck/20-rag.png | iphone-duo-outer | essay-your-order-is-on-the-truck | 20-rag | 1398 x 2034 |
 | iphone-duo-outer/essay-your-order-is-on-the-truck/21-rag-scroll-1.png | iphone-duo-outer | essay-your-order-is-on-the-truck | 21-rag-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-your-order-is-on-the-truck/25-agents-and-mcp.png | iphone-duo-outer | essay-your-order-is-on-the-truck | 25-agents-and-mcp | 1398 x 2034 |
+| iphone-duo-outer/essay-your-order-is-on-the-truck/26-agents-and-mcp-scroll-1.png | iphone-duo-outer | essay-your-order-is-on-the-truck | 26-agents-and-mcp-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/essay-your-order-is-on-the-truck/30-final-reply.png | iphone-duo-outer | essay-your-order-is-on-the-truck | 30-final-reply | 1398 x 2034 |
+| iphone-duo-outer/essay-your-order-is-on-the-truck/31-final-reply-scroll-1.png | iphone-duo-outer | essay-your-order-is-on-the-truck | 31-final-reply-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/exp-human-or-machine/01-top.png | iphone-duo-outer | exp-human-or-machine | 01-top | 1398 x 2034 |
 | iphone-duo-outer/exp-human-or-machine/02-before-an-answer.png | iphone-duo-outer | exp-human-or-machine | 02-before-an-answer | 1398 x 2034 |
 | iphone-duo-outer/exp-human-or-machine/04-revealed.png | iphone-duo-outer | exp-human-or-machine | 04-revealed | 1398 x 2034 |
@@ -365,7 +409,6 @@ Not taken:
 | iphone-duo-outer/exp-where-the-light-begins/01-top.png | iphone-duo-outer | exp-where-the-light-begins | 01-top | 1398 x 2034 |
 | iphone-duo-outer/exp-where-the-light-begins/02-column-untouched.png | iphone-duo-outer | exp-where-the-light-begins | 02-column-untouched | 1398 x 2034 |
 | iphone-duo-outer/exp-where-the-light-begins/03-line-placed.png | iphone-duo-outer | exp-where-the-light-begins | 03-line-placed | 1398 x 2034 |
-| iphone-duo-outer/exp-where-the-light-begins/04-marker-placed.png | iphone-duo-outer | exp-where-the-light-begins | 04-marker-placed | 1398 x 2034 |
 | iphone-duo-outer/exp-where-the-light-begins/05-answers.png | iphone-duo-outer | exp-where-the-light-begins | 05-answers | 1398 x 2034 |
 | iphone-duo-outer/exp-where-the-light-begins/06-history.png | iphone-duo-outer | exp-where-the-light-begins | 06-history | 1398 x 2034 |
 | iphone-duo-outer/experiments/01-top.png | iphone-duo-outer | experiments | 01-top | 1398 x 2034 |
@@ -391,15 +434,16 @@ Not taken:
 | iphone-duo-outer/home/01-top.png | iphone-duo-outer | home | 01-top | 1398 x 2034 |
 | iphone-duo-outer/home/02-card-1-gallery.png | iphone-duo-outer | home | 02-card-1-gallery | 1398 x 2034 |
 | iphone-duo-outer/home/03-card-2-feel.png | iphone-duo-outer | home | 03-card-2-feel | 1398 x 2034 |
-| iphone-duo-outer/home/04-card-2-also-law.png | iphone-duo-outer | home | 04-card-2-also-law | 1398 x 2034 |
-| iphone-duo-outer/home/05-card-3-toddler.png | iphone-duo-outer | home | 05-card-3-toddler | 1398 x 2034 |
-| iphone-duo-outer/home/06-card-4-likely-story.png | iphone-duo-outer | home | 06-card-4-likely-story | 1398 x 2034 |
-| iphone-duo-outer/home/07-card-5-talking-machine.png | iphone-duo-outer | home | 07-card-5-talking-machine | 1398 x 2034 |
-| iphone-duo-outer/home/08-card-6-finch.png | iphone-duo-outer | home | 08-card-6-finch | 1398 x 2034 |
-| iphone-duo-outer/home/09-card-7-canon.png | iphone-duo-outer | home | 09-card-7-canon | 1398 x 2034 |
-| iphone-duo-outer/home/10-card-8-truck.png | iphone-duo-outer | home | 10-card-8-truck | 1398 x 2034 |
-| iphone-duo-outer/home/11-card-9-folding.png | iphone-duo-outer | home | 11-card-9-folding | 1398 x 2034 |
-| iphone-duo-outer/home/12-card-10-lora.png | iphone-duo-outer | home | 12-card-10-lora | 1398 x 2034 |
+| iphone-duo-outer/home/04-card-3-law.png | iphone-duo-outer | home | 04-card-3-law | 1398 x 2034 |
+| iphone-duo-outer/home/05-card-4-toddler.png | iphone-duo-outer | home | 05-card-4-toddler | 1398 x 2034 |
+| iphone-duo-outer/home/06-card-5-likely-story.png | iphone-duo-outer | home | 06-card-5-likely-story | 1398 x 2034 |
+| iphone-duo-outer/home/07-card-6-talking-machine.png | iphone-duo-outer | home | 07-card-6-talking-machine | 1398 x 2034 |
+| iphone-duo-outer/home/08-card-7-finch.png | iphone-duo-outer | home | 08-card-7-finch | 1398 x 2034 |
+| iphone-duo-outer/home/09-card-8-attention.png | iphone-duo-outer | home | 09-card-8-attention | 1398 x 2034 |
+| iphone-duo-outer/home/10-card-9-canon.png | iphone-duo-outer | home | 10-card-9-canon | 1398 x 2034 |
+| iphone-duo-outer/home/11-card-10-truck.png | iphone-duo-outer | home | 11-card-10-truck | 1398 x 2034 |
+| iphone-duo-outer/home/12-card-11-folding.png | iphone-duo-outer | home | 12-card-11-folding | 1398 x 2034 |
+| iphone-duo-outer/home/13-card-12-lora.png | iphone-duo-outer | home | 13-card-12-lora | 1398 x 2034 |
 | iphone-duo-outer/latest/01-top.png | iphone-duo-outer | latest | 01-top | 1398 x 2034 |
 | iphone-duo-outer/latest/02-scroll-1.png | iphone-duo-outer | latest | 02-scroll-1 | 1398 x 2034 |
 | iphone-duo-outer/latest/03-scroll-2.png | iphone-duo-outer | latest | 03-scroll-2 | 1398 x 2034 |
@@ -409,72 +453,37 @@ Not taken:
 | iphone-duo-outer/search/04-thermostat.png | iphone-duo-outer | search | 04-thermostat | 1398 x 2034 |
 | iphone-duo-outer/settings/01-offline.png | iphone-duo-outer | settings | 01-offline | 1398 x 2034 |
 | iphone-duo-outer/settings/02-scroll-1.png | iphone-duo-outer | settings | 02-scroll-1 | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/01-attention-top.png | iphone-duo-outer | store-tiles | 01-attention-top | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/02-attention-figure-3.png | iphone-duo-outer | store-tiles | 02-attention-figure-3 | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/03-light-marker-at-rest.png | iphone-duo-outer | store-tiles | 03-light-marker-at-rest | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/04-light-line-placed.png | iphone-duo-outer | store-tiles | 04-light-line-placed | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/05-light-marker-on-the-line.png | iphone-duo-outer | store-tiles | 05-light-marker-on-the-line | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/06-light-answers.png | iphone-duo-outer | store-tiles | 06-light-answers | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/08-gallery-grid-portrait.png | iphone-duo-outer | store-tiles | 08-gallery-grid-portrait | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/09-likely-story-passage-a.png | iphone-duo-outer | store-tiles | 09-likely-story-passage-a | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/10-likely-story-pangram.png | iphone-duo-outer | store-tiles | 10-likely-story-pangram | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/11-likely-story-pangram-run.png | iphone-duo-outer | store-tiles | 11-likely-story-pangram-run | 1398 x 2034 |
 
 Not taken:
 
 | Device | Section | Screen | Why |
 |---|---|---|---|
-| iphone-duo-outer | essay-a-likely-story | 30-timeline | Contents had no entry to tap holding "C. Timeline" |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 01-top | the library's time budget ran out |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 02-contents | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 03-top-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 04-top-scroll-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 10-chapter-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 11-chapter-1-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 15-chapter-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 16-chapter-2-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 20-chapter-4 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 21-chapter-4-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 25-chapter-5 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-a-talking-machine-of-your-own | 26-chapter-5-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-artificial-minds-and-the-law | 30-sources | Contents had no entry to tap holding "B. Sources" |
-| iphone-duo-outer | essay-artificial-minds-and-the-law | 31-sources-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-artificial-minds-and-the-law | 32-sources-scroll-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 15-protein | Contents had no entry to tap holding "Predict how a protein folds" |
-| iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 16-protein-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 20-shirt | Contents had no entry to tap holding "Fold a shirt" |
-| iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 21-shirt-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 25-why-protein-first | Contents had no entry to tap holding "Why protein folding was solved" |
-| iphone-duo-outer | essay-folding-a-protein-folding-a-shirt | 26-why-protein-first-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 01-top | the library's time budget ran out |
-| iphone-duo-outer | essay-how-attention-works | 02-contents | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 03-top-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 04-top-scroll-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 10-big-picture | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 11-big-picture-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 12-big-picture-scroll-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 15-inside-each-layer | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 16-inside-each-layer-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 17-inside-each-layer-scroll-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 20-putting-it-together | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-how-attention-works | 21-putting-it-together-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-same-camera-new-lens | 25-inside-a-transformer | Contents had no entry to tap holding "Where the strips sit" |
-| iphone-duo-outer | essay-same-camera-new-lens | 26-inside-a-transformer-scroll-1 | not reached on this device (no picture and no note) |
 | iphone-duo-outer | essay-the-ai-future-canon | 01-top | the library's time budget ran out |
-| iphone-duo-outer | essay-the-ai-future-canon | 02-contents | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 03-top-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 04-top-scroll-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 10-top-shelf | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 11-top-shelf-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 12-top-shelf-scroll-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 15-next-50 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 16-next-50-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 17-next-50-scroll-2 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 20-advice-from-the-elders | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-the-ai-future-canon | 21-advice-from-the-elders-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-who-killed-aldous-finch | 25-chapter-5 | Contents had no entry to tap holding "The last witness" |
-| iphone-duo-outer | essay-who-killed-aldous-finch | 26-chapter-5-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-who-killed-aldous-finch | 30-ending | Contents had no entry to tap holding "acted out in a country house" |
-| iphone-duo-outer | essay-who-killed-aldous-finch | 31-ending-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-your-order-is-on-the-truck | 25-agents-and-mcp | Contents had no entry to tap holding "Agents and MCP" |
-| iphone-duo-outer | essay-your-order-is-on-the-truck | 26-agents-and-mcp-scroll-1 | not reached on this device (no picture and no note) |
-| iphone-duo-outer | essay-your-order-is-on-the-truck | 30-final-reply | Contents had no entry to tap holding "The final reply" |
-| iphone-duo-outer | essay-your-order-is-on-the-truck | 31-final-reply-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-duo-outer | essay-the-ai-future-canon | 02-contents | the library's time budget ran out |
+| iphone-duo-outer | essay-the-ai-future-canon | 03-top-scroll-1 | the library's time budget ran out |
+| iphone-duo-outer | essay-the-ai-future-canon | 04-top-scroll-2 | the library's time budget ran out |
+| iphone-duo-outer | essay-the-ai-future-canon | 10-top-shelf | the library's time budget ran out |
+| iphone-duo-outer | essay-the-ai-future-canon | 15-next-50 | the library's time budget ran out |
+| iphone-duo-outer | essay-the-ai-future-canon | 20-advice-from-the-elders | the library's time budget ran out |
 | iphone-duo-outer | exp-human-or-machine | 03-chosen | no Human button could be tapped |
+| iphone-duo-outer | exp-where-the-light-begins | 04-marker-placed | the marker was not found |
+| iphone-duo-outer | store-tiles | 07-gallery-grid-landscape | taken on the iPad only |
+| iphone-duo-outer | store-tiles | 12-law-map | taken on the iPad only |
+| iphone-duo-outer | store-tiles | 13-law-map-ohio | taken on the iPad only |
 
 ## iphone-dynamic-island-medium
 
-221 pictures, 0 not taken. `main` commit: f3b10cae6ecccb78d08ed0f9edf0899088e42480.
+185 pictures, 45 not taken. `main` commit: c1eb05f266e6cd48c891855a9844e772a4916faf.
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -490,19 +499,6 @@ Not taken:
 | iphone-dynamic-island-medium/essay-a-likely-story/21-editing-history-scroll-1.png | iphone-dynamic-island-medium | essay-a-likely-story | 21-editing-history-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-a-likely-story/25-humanizers.png | iphone-dynamic-island-medium | essay-a-likely-story | 25-humanizers | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-a-likely-story/26-humanizers-scroll-1.png | iphone-dynamic-island-medium | essay-a-likely-story | 26-humanizers-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-likely-story/30-timeline.png | iphone-dynamic-island-medium | essay-a-likely-story | 30-timeline | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/01-top.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 01-top | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/02-contents.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 02-contents | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/03-top-scroll-1.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 03-top-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/04-top-scroll-2.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 04-top-scroll-2 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/10-chapter-1.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 10-chapter-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/11-chapter-1-scroll-1.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 11-chapter-1-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/15-chapter-2.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 15-chapter-2 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/16-chapter-2-scroll-1.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 16-chapter-2-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/20-chapter-4.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 20-chapter-4 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/21-chapter-4-scroll-1.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 21-chapter-4-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/25-chapter-5.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 25-chapter-5 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-a-talking-machine-of-your-own/26-chapter-5-scroll-1.png | iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 26-chapter-5-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/01-top.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 01-top | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/02-contents.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 02-contents | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/03-top-scroll-1.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 03-top-scroll-1 | 1206 x 2622 |
@@ -515,9 +511,6 @@ Not taken:
 | iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/21-the-arguments-scroll-1.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 21-the-arguments-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/25-what-comes-next.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 25-what-comes-next | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/26-what-comes-next-scroll-1.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 26-what-comes-next-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/30-sources.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 30-sources | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/31-sources-scroll-1.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 31-sources-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-artificial-minds-and-the-law/32-sources-scroll-2.png | iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 32-sources-scroll-2 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-can-artificial-minds-feel/01-top.png | iphone-dynamic-island-medium | essay-can-artificial-minds-feel | 01-top | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-can-artificial-minds-feel/02-contents.png | iphone-dynamic-island-medium | essay-can-artificial-minds-feel | 02-contents | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-can-artificial-minds-feel/03-top-scroll-1.png | iphone-dynamic-island-medium | essay-can-artificial-minds-feel | 03-top-scroll-1 | 1206 x 2622 |
@@ -547,18 +540,6 @@ Not taken:
 | iphone-dynamic-island-medium/essay-folding-a-protein-folding-a-shirt/21-shirt-scroll-1.png | iphone-dynamic-island-medium | essay-folding-a-protein-folding-a-shirt | 21-shirt-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-folding-a-protein-folding-a-shirt/25-why-protein-first.png | iphone-dynamic-island-medium | essay-folding-a-protein-folding-a-shirt | 25-why-protein-first | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-folding-a-protein-folding-a-shirt/26-why-protein-first-scroll-1.png | iphone-dynamic-island-medium | essay-folding-a-protein-folding-a-shirt | 26-why-protein-first-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/01-top.png | iphone-dynamic-island-medium | essay-how-attention-works | 01-top | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/02-contents.png | iphone-dynamic-island-medium | essay-how-attention-works | 02-contents | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/03-top-scroll-1.png | iphone-dynamic-island-medium | essay-how-attention-works | 03-top-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/04-top-scroll-2.png | iphone-dynamic-island-medium | essay-how-attention-works | 04-top-scroll-2 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/10-big-picture.png | iphone-dynamic-island-medium | essay-how-attention-works | 10-big-picture | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/11-big-picture-scroll-1.png | iphone-dynamic-island-medium | essay-how-attention-works | 11-big-picture-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/12-big-picture-scroll-2.png | iphone-dynamic-island-medium | essay-how-attention-works | 12-big-picture-scroll-2 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/15-inside-each-layer.png | iphone-dynamic-island-medium | essay-how-attention-works | 15-inside-each-layer | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/16-inside-each-layer-scroll-1.png | iphone-dynamic-island-medium | essay-how-attention-works | 16-inside-each-layer-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/17-inside-each-layer-scroll-2.png | iphone-dynamic-island-medium | essay-how-attention-works | 17-inside-each-layer-scroll-2 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/20-putting-it-together.png | iphone-dynamic-island-medium | essay-how-attention-works | 20-putting-it-together | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-how-attention-works/21-putting-it-together-scroll-1.png | iphone-dynamic-island-medium | essay-how-attention-works | 21-putting-it-together-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-same-camera-new-lens/01-top.png | iphone-dynamic-island-medium | essay-same-camera-new-lens | 01-top | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-same-camera-new-lens/02-contents.png | iphone-dynamic-island-medium | essay-same-camera-new-lens | 02-contents | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-same-camera-new-lens/03-top-scroll-1.png | iphone-dynamic-island-medium | essay-same-camera-new-lens | 03-top-scroll-1 | 1206 x 2622 |
@@ -572,20 +553,6 @@ Not taken:
 | iphone-dynamic-island-medium/essay-same-camera-new-lens/19-three-adapters-scroll-4.png | iphone-dynamic-island-medium | essay-same-camera-new-lens | 19-three-adapters-scroll-4 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-same-camera-new-lens/20-using-lora.png | iphone-dynamic-island-medium | essay-same-camera-new-lens | 20-using-lora | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-same-camera-new-lens/21-using-lora-scroll-1.png | iphone-dynamic-island-medium | essay-same-camera-new-lens | 21-using-lora-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-same-camera-new-lens/25-inside-a-transformer.png | iphone-dynamic-island-medium | essay-same-camera-new-lens | 25-inside-a-transformer | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-same-camera-new-lens/26-inside-a-transformer-scroll-1.png | iphone-dynamic-island-medium | essay-same-camera-new-lens | 26-inside-a-transformer-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/01-top.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 01-top | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/02-contents.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 02-contents | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/03-top-scroll-1.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 03-top-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/04-top-scroll-2.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 04-top-scroll-2 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/10-top-shelf.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 10-top-shelf | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/11-top-shelf-scroll-1.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 11-top-shelf-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/12-top-shelf-scroll-2.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 12-top-shelf-scroll-2 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/15-next-50.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 15-next-50 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/16-next-50-scroll-1.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 16-next-50-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/17-next-50-scroll-2.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 17-next-50-scroll-2 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/20-advice-from-the-elders.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 20-advice-from-the-elders | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-the-ai-future-canon/21-advice-from-the-elders-scroll-1.png | iphone-dynamic-island-medium | essay-the-ai-future-canon | 21-advice-from-the-elders-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-who-killed-aldous-finch/01-top.png | iphone-dynamic-island-medium | essay-who-killed-aldous-finch | 01-top | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-who-killed-aldous-finch/02-contents.png | iphone-dynamic-island-medium | essay-who-killed-aldous-finch | 02-contents | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-who-killed-aldous-finch/03-top-scroll-1.png | iphone-dynamic-island-medium | essay-who-killed-aldous-finch | 03-top-scroll-1 | 1206 x 2622 |
@@ -633,12 +600,8 @@ Not taken:
 | iphone-dynamic-island-medium/essay-your-order-is-on-the-truck/20-rag.png | iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 20-rag | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-your-order-is-on-the-truck/21-rag-scroll-1.png | iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 21-rag-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/essay-your-order-is-on-the-truck/25-agents-and-mcp.png | iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 25-agents-and-mcp | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-your-order-is-on-the-truck/26-agents-and-mcp-scroll-1.png | iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 26-agents-and-mcp-scroll-1 | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-your-order-is-on-the-truck/30-final-reply.png | iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 30-final-reply | 1206 x 2622 |
-| iphone-dynamic-island-medium/essay-your-order-is-on-the-truck/31-final-reply-scroll-1.png | iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 31-final-reply-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-human-or-machine/01-top.png | iphone-dynamic-island-medium | exp-human-or-machine | 01-top | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-human-or-machine/02-before-an-answer.png | iphone-dynamic-island-medium | exp-human-or-machine | 02-before-an-answer | 1206 x 2622 |
-| iphone-dynamic-island-medium/exp-human-or-machine/03-chosen.png | iphone-dynamic-island-medium | exp-human-or-machine | 03-chosen | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-human-or-machine/04-revealed.png | iphone-dynamic-island-medium | exp-human-or-machine | 04-revealed | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-human-or-machine/05-revealed-cards.png | iphone-dynamic-island-medium | exp-human-or-machine | 05-revealed-cards | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-the-grammar-trap/01-top.png | iphone-dynamic-island-medium | exp-the-grammar-trap | 01-top | 1206 x 2622 |
@@ -655,7 +618,6 @@ Not taken:
 | iphone-dynamic-island-medium/exp-where-the-light-begins/01-top.png | iphone-dynamic-island-medium | exp-where-the-light-begins | 01-top | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-where-the-light-begins/02-column-untouched.png | iphone-dynamic-island-medium | exp-where-the-light-begins | 02-column-untouched | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-where-the-light-begins/03-line-placed.png | iphone-dynamic-island-medium | exp-where-the-light-begins | 03-line-placed | 1206 x 2622 |
-| iphone-dynamic-island-medium/exp-where-the-light-begins/04-marker-placed.png | iphone-dynamic-island-medium | exp-where-the-light-begins | 04-marker-placed | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-where-the-light-begins/05-answers.png | iphone-dynamic-island-medium | exp-where-the-light-begins | 05-answers | 1206 x 2622 |
 | iphone-dynamic-island-medium/exp-where-the-light-begins/06-history.png | iphone-dynamic-island-medium | exp-where-the-light-begins | 06-history | 1206 x 2622 |
 | iphone-dynamic-island-medium/experiments/01-top.png | iphone-dynamic-island-medium | experiments | 01-top | 1206 x 2622 |
@@ -681,15 +643,16 @@ Not taken:
 | iphone-dynamic-island-medium/home/01-top.png | iphone-dynamic-island-medium | home | 01-top | 1206 x 2622 |
 | iphone-dynamic-island-medium/home/02-card-1-gallery.png | iphone-dynamic-island-medium | home | 02-card-1-gallery | 1206 x 2622 |
 | iphone-dynamic-island-medium/home/03-card-2-feel.png | iphone-dynamic-island-medium | home | 03-card-2-feel | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/04-card-2-also-law.png | iphone-dynamic-island-medium | home | 04-card-2-also-law | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/05-card-3-toddler.png | iphone-dynamic-island-medium | home | 05-card-3-toddler | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/06-card-4-likely-story.png | iphone-dynamic-island-medium | home | 06-card-4-likely-story | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/07-card-5-talking-machine.png | iphone-dynamic-island-medium | home | 07-card-5-talking-machine | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/08-card-6-finch.png | iphone-dynamic-island-medium | home | 08-card-6-finch | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/09-card-7-canon.png | iphone-dynamic-island-medium | home | 09-card-7-canon | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/10-card-8-truck.png | iphone-dynamic-island-medium | home | 10-card-8-truck | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/11-card-9-folding.png | iphone-dynamic-island-medium | home | 11-card-9-folding | 1206 x 2622 |
-| iphone-dynamic-island-medium/home/12-card-10-lora.png | iphone-dynamic-island-medium | home | 12-card-10-lora | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/04-card-3-law.png | iphone-dynamic-island-medium | home | 04-card-3-law | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/05-card-4-toddler.png | iphone-dynamic-island-medium | home | 05-card-4-toddler | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/06-card-5-likely-story.png | iphone-dynamic-island-medium | home | 06-card-5-likely-story | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/07-card-6-talking-machine.png | iphone-dynamic-island-medium | home | 07-card-6-talking-machine | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/08-card-7-finch.png | iphone-dynamic-island-medium | home | 08-card-7-finch | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/09-card-8-attention.png | iphone-dynamic-island-medium | home | 09-card-8-attention | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/10-card-9-canon.png | iphone-dynamic-island-medium | home | 10-card-9-canon | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/11-card-10-truck.png | iphone-dynamic-island-medium | home | 11-card-10-truck | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/12-card-11-folding.png | iphone-dynamic-island-medium | home | 12-card-11-folding | 1206 x 2622 |
+| iphone-dynamic-island-medium/home/13-card-12-lora.png | iphone-dynamic-island-medium | home | 13-card-12-lora | 1206 x 2622 |
 | iphone-dynamic-island-medium/latest/01-top.png | iphone-dynamic-island-medium | latest | 01-top | 1206 x 2622 |
 | iphone-dynamic-island-medium/latest/02-scroll-1.png | iphone-dynamic-island-medium | latest | 02-scroll-1 | 1206 x 2622 |
 | iphone-dynamic-island-medium/latest/03-scroll-2.png | iphone-dynamic-island-medium | latest | 03-scroll-2 | 1206 x 2622 |
@@ -699,4 +662,64 @@ Not taken:
 | iphone-dynamic-island-medium/search/04-thermostat.png | iphone-dynamic-island-medium | search | 04-thermostat | 1206 x 2622 |
 | iphone-dynamic-island-medium/settings/01-offline.png | iphone-dynamic-island-medium | settings | 01-offline | 1206 x 2622 |
 | iphone-dynamic-island-medium/settings/02-scroll-1.png | iphone-dynamic-island-medium | settings | 02-scroll-1 | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/01-attention-top.png | iphone-dynamic-island-medium | store-tiles | 01-attention-top | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/02-attention-figure-3.png | iphone-dynamic-island-medium | store-tiles | 02-attention-figure-3 | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/03-light-marker-at-rest.png | iphone-dynamic-island-medium | store-tiles | 03-light-marker-at-rest | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/04-light-line-placed.png | iphone-dynamic-island-medium | store-tiles | 04-light-line-placed | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/05-light-marker-on-the-line.png | iphone-dynamic-island-medium | store-tiles | 05-light-marker-on-the-line | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/06-light-answers.png | iphone-dynamic-island-medium | store-tiles | 06-light-answers | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/08-gallery-grid-portrait.png | iphone-dynamic-island-medium | store-tiles | 08-gallery-grid-portrait | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/09-likely-story-passage-a.png | iphone-dynamic-island-medium | store-tiles | 09-likely-story-passage-a | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/10-likely-story-pangram.png | iphone-dynamic-island-medium | store-tiles | 10-likely-story-pangram | 1206 x 2622 |
+| iphone-dynamic-island-medium/store-tiles/11-likely-story-pangram-run.png | iphone-dynamic-island-medium | store-tiles | 11-likely-story-pangram-run | 1206 x 2622 |
+
+Not taken:
+
+| Device | Section | Screen | Why |
+|---|---|---|---|
+| iphone-dynamic-island-medium | essay-a-likely-story | 30-timeline | Contents had no entry to tap holding "C. Timeline" |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 01-top | the library's time budget ran out |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 02-contents | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 03-top-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 04-top-scroll-2 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 10-chapter-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 11-chapter-1-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 15-chapter-2 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 16-chapter-2-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 20-chapter-4 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 21-chapter-4-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 25-chapter-5 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-a-talking-machine-of-your-own | 26-chapter-5-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 30-sources | Contents had no entry to tap holding "B. Sources" |
+| iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 31-sources-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-artificial-minds-and-the-law | 32-sources-scroll-2 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 01-top | the library's time budget ran out |
+| iphone-dynamic-island-medium | essay-how-attention-works | 02-contents | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 03-top-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 04-top-scroll-2 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 10-big-picture | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 11-big-picture-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 12-big-picture-scroll-2 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 15-inside-each-layer | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 16-inside-each-layer-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 17-inside-each-layer-scroll-2 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 20-putting-it-together | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-how-attention-works | 21-putting-it-together-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-same-camera-new-lens | 25-inside-a-transformer | Contents had no entry to tap holding "Where the strips sit" |
+| iphone-dynamic-island-medium | essay-same-camera-new-lens | 26-inside-a-transformer-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-the-ai-future-canon | 01-top | the library's time budget ran out |
+| iphone-dynamic-island-medium | essay-the-ai-future-canon | 02-contents | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-the-ai-future-canon | 03-top-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-the-ai-future-canon | 04-top-scroll-2 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-the-ai-future-canon | 10-top-shelf | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-the-ai-future-canon | 15-next-50 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-the-ai-future-canon | 20-advice-from-the-elders | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 26-agents-and-mcp-scroll-1 | the library's time budget ran out |
+| iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 30-final-reply | the library's time budget ran out |
+| iphone-dynamic-island-medium | essay-your-order-is-on-the-truck | 31-final-reply-scroll-1 | not reached on this device (no picture and no note) |
+| iphone-dynamic-island-medium | exp-human-or-machine | 03-chosen | no Human button could be tapped |
+| iphone-dynamic-island-medium | exp-where-the-light-begins | 04-marker-placed | the marker was not found |
+| iphone-dynamic-island-medium | store-tiles | 07-gallery-grid-landscape | taken on the iPad only |
+| iphone-dynamic-island-medium | store-tiles | 12-law-map | taken on the iPad only |
+| iphone-dynamic-island-medium | store-tiles | 13-law-map-ohio | taken on the iPad only |
 
