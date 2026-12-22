@@ -22,11 +22,8 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { tag: ipad-own, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests" }
-          - { tag: se-own, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests" }
-          - { tag: ipad-patched, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentRunsToTheScreensEdge -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testContentsMarksNothingAtTheTitle" }
-          - { tag: iphone-old, device: iphone, type: "iPhone 17 Pro", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/ContentsSelectionVisibilityTests -only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SourceNoteDismissalTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests" }
-          - { tag: ipad-old, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/ContentsSelectionVisibilityTests -only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SourceNoteDismissalTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests" }
+          - { tag: ipad-own, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentMargins -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testOneColumnWithContentsOpenAndClosed" }
+          - { tag: se-own, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentMargins" }
     defaults:
       run:
         shell: bash

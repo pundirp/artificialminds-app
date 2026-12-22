@@ -31,7 +31,7 @@ final class ReaderLayerFixTests: XCTestCase {
         app.launch()
     }
 
-    private func answer(_ holds: String = "", timeout: TimeInterval = 60) -> [String: Any]? {
+    private func answer(_ holds: String = "PROBE", timeout: TimeInterval = 60) -> [String: Any]? {
         let trace = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS 'PROBE {' AND label CONTAINS %@", holds)).firstMatch
         guard trace.waitForExistence(timeout: timeout) else { return nil }
         guard let line = trace.label.components(separatedBy: "\n").last(where: { $0.contains("PROBE {") && $0.contains(holds) }),
