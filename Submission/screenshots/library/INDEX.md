@@ -8,7 +8,7 @@ Files: `library/<device>/<section>/NN-name.png`.
 
 ## ipad-13-inch
 
-188 pictures, 33 not taken. `main` commit: f3b10cae6ecccb78d08ed0f9edf0899088e42480.
+232 pictures, 3 not taken. `main` commit: 33c894a6c6e14b4ebadb55d96c18576ce99180a4.
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -28,6 +28,15 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/essay-a-talking-machine-of-your-own/01-top.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 01-top | 2064 x 2752 |
 | ipad-13-inch/essay-a-talking-machine-of-your-own/02-contents.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 02-contents | 2064 x 2752 |
 | ipad-13-inch/essay-a-talking-machine-of-your-own/03-top-scroll-1.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 03-top-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/04-top-scroll-2.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 04-top-scroll-2 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/10-chapter-1.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 10-chapter-1 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/11-chapter-1-scroll-1.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 11-chapter-1-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/15-chapter-2.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 15-chapter-2 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/16-chapter-2-scroll-1.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 16-chapter-2-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/20-chapter-4.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 20-chapter-4 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/21-chapter-4-scroll-1.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 21-chapter-4-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/25-chapter-5.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 25-chapter-5 | 2064 x 2752 |
+| ipad-13-inch/essay-a-talking-machine-of-your-own/26-chapter-5-scroll-1.png | ipad-13-inch | essay-a-talking-machine-of-your-own | 26-chapter-5-scroll-1 | 2064 x 2752 |
 | ipad-13-inch/essay-artificial-minds-and-the-law/01-top.png | ipad-13-inch | essay-artificial-minds-and-the-law | 01-top | 2064 x 2752 |
 | ipad-13-inch/essay-artificial-minds-and-the-law/02-contents.png | ipad-13-inch | essay-artificial-minds-and-the-law | 02-contents | 2064 x 2752 |
 | ipad-13-inch/essay-artificial-minds-and-the-law/03-top-scroll-1.png | ipad-13-inch | essay-artificial-minds-and-the-law | 03-top-scroll-1 | 2064 x 2752 |
@@ -72,6 +81,18 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/essay-folding-a-protein-folding-a-shirt/21-shirt-scroll-1.png | ipad-13-inch | essay-folding-a-protein-folding-a-shirt | 21-shirt-scroll-1 | 2064 x 2752 |
 | ipad-13-inch/essay-folding-a-protein-folding-a-shirt/25-why-protein-first.png | ipad-13-inch | essay-folding-a-protein-folding-a-shirt | 25-why-protein-first | 2064 x 2752 |
 | ipad-13-inch/essay-folding-a-protein-folding-a-shirt/26-why-protein-first-scroll-1.png | ipad-13-inch | essay-folding-a-protein-folding-a-shirt | 26-why-protein-first-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/01-top.png | ipad-13-inch | essay-how-attention-works | 01-top | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/02-contents.png | ipad-13-inch | essay-how-attention-works | 02-contents | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/03-top-scroll-1.png | ipad-13-inch | essay-how-attention-works | 03-top-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/04-top-scroll-2.png | ipad-13-inch | essay-how-attention-works | 04-top-scroll-2 | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/10-big-picture.png | ipad-13-inch | essay-how-attention-works | 10-big-picture | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/11-big-picture-scroll-1.png | ipad-13-inch | essay-how-attention-works | 11-big-picture-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/12-big-picture-scroll-2.png | ipad-13-inch | essay-how-attention-works | 12-big-picture-scroll-2 | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/15-inside-each-layer.png | ipad-13-inch | essay-how-attention-works | 15-inside-each-layer | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/16-inside-each-layer-scroll-1.png | ipad-13-inch | essay-how-attention-works | 16-inside-each-layer-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/17-inside-each-layer-scroll-2.png | ipad-13-inch | essay-how-attention-works | 17-inside-each-layer-scroll-2 | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/20-putting-it-together.png | ipad-13-inch | essay-how-attention-works | 20-putting-it-together | 2064 x 2752 |
+| ipad-13-inch/essay-how-attention-works/21-putting-it-together-scroll-1.png | ipad-13-inch | essay-how-attention-works | 21-putting-it-together-scroll-1 | 2064 x 2752 |
 | ipad-13-inch/essay-same-camera-new-lens/01-top.png | ipad-13-inch | essay-same-camera-new-lens | 01-top | 2064 x 2752 |
 | ipad-13-inch/essay-same-camera-new-lens/02-contents.png | ipad-13-inch | essay-same-camera-new-lens | 02-contents | 2064 x 2752 |
 | ipad-13-inch/essay-same-camera-new-lens/03-top-scroll-1.png | ipad-13-inch | essay-same-camera-new-lens | 03-top-scroll-1 | 2064 x 2752 |
@@ -87,6 +108,18 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/essay-same-camera-new-lens/21-using-lora-scroll-1.png | ipad-13-inch | essay-same-camera-new-lens | 21-using-lora-scroll-1 | 2064 x 2752 |
 | ipad-13-inch/essay-same-camera-new-lens/25-inside-a-transformer.png | ipad-13-inch | essay-same-camera-new-lens | 25-inside-a-transformer | 2064 x 2752 |
 | ipad-13-inch/essay-same-camera-new-lens/26-inside-a-transformer-scroll-1.png | ipad-13-inch | essay-same-camera-new-lens | 26-inside-a-transformer-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/01-top.png | ipad-13-inch | essay-the-ai-future-canon | 01-top | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/02-contents.png | ipad-13-inch | essay-the-ai-future-canon | 02-contents | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/03-top-scroll-1.png | ipad-13-inch | essay-the-ai-future-canon | 03-top-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/04-top-scroll-2.png | ipad-13-inch | essay-the-ai-future-canon | 04-top-scroll-2 | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/10-top-shelf.png | ipad-13-inch | essay-the-ai-future-canon | 10-top-shelf | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/11-top-shelf-scroll-1.png | ipad-13-inch | essay-the-ai-future-canon | 11-top-shelf-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/12-top-shelf-scroll-2.png | ipad-13-inch | essay-the-ai-future-canon | 12-top-shelf-scroll-2 | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/15-next-50.png | ipad-13-inch | essay-the-ai-future-canon | 15-next-50 | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/16-next-50-scroll-1.png | ipad-13-inch | essay-the-ai-future-canon | 16-next-50-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/17-next-50-scroll-2.png | ipad-13-inch | essay-the-ai-future-canon | 17-next-50-scroll-2 | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/20-advice-from-the-elders.png | ipad-13-inch | essay-the-ai-future-canon | 20-advice-from-the-elders | 2064 x 2752 |
+| ipad-13-inch/essay-the-ai-future-canon/21-advice-from-the-elders-scroll-1.png | ipad-13-inch | essay-the-ai-future-canon | 21-advice-from-the-elders-scroll-1 | 2064 x 2752 |
 | ipad-13-inch/essay-who-killed-aldous-finch/01-top.png | ipad-13-inch | essay-who-killed-aldous-finch | 01-top | 2064 x 2752 |
 | ipad-13-inch/essay-who-killed-aldous-finch/02-contents.png | ipad-13-inch | essay-who-killed-aldous-finch | 02-contents | 2064 x 2752 |
 | ipad-13-inch/essay-who-killed-aldous-finch/03-top-scroll-1.png | ipad-13-inch | essay-who-killed-aldous-finch | 03-top-scroll-1 | 2064 x 2752 |
@@ -139,7 +172,6 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/essay-your-order-is-on-the-truck/31-final-reply-scroll-1.png | ipad-13-inch | essay-your-order-is-on-the-truck | 31-final-reply-scroll-1 | 2064 x 2752 |
 | ipad-13-inch/exp-human-or-machine/01-top.png | ipad-13-inch | exp-human-or-machine | 01-top | 2064 x 2752 |
 | ipad-13-inch/exp-human-or-machine/02-before-an-answer.png | ipad-13-inch | exp-human-or-machine | 02-before-an-answer | 2064 x 2752 |
-| ipad-13-inch/exp-human-or-machine/03-chosen.png | ipad-13-inch | exp-human-or-machine | 03-chosen | 2064 x 2752 |
 | ipad-13-inch/exp-human-or-machine/04-revealed.png | ipad-13-inch | exp-human-or-machine | 04-revealed | 2064 x 2752 |
 | ipad-13-inch/exp-human-or-machine/05-revealed-cards.png | ipad-13-inch | exp-human-or-machine | 05-revealed-cards | 2064 x 2752 |
 | ipad-13-inch/exp-the-grammar-trap/01-top.png | ipad-13-inch | exp-the-grammar-trap | 01-top | 2064 x 2752 |
@@ -156,7 +188,6 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/exp-where-the-light-begins/01-top.png | ipad-13-inch | exp-where-the-light-begins | 01-top | 2064 x 2752 |
 | ipad-13-inch/exp-where-the-light-begins/02-column-untouched.png | ipad-13-inch | exp-where-the-light-begins | 02-column-untouched | 2064 x 2752 |
 | ipad-13-inch/exp-where-the-light-begins/03-line-placed.png | ipad-13-inch | exp-where-the-light-begins | 03-line-placed | 2064 x 2752 |
-| ipad-13-inch/exp-where-the-light-begins/04-marker-placed.png | ipad-13-inch | exp-where-the-light-begins | 04-marker-placed | 2064 x 2752 |
 | ipad-13-inch/exp-where-the-light-begins/05-answers.png | ipad-13-inch | exp-where-the-light-begins | 05-answers | 2064 x 2752 |
 | ipad-13-inch/exp-where-the-light-begins/06-history.png | ipad-13-inch | exp-where-the-light-begins | 06-history | 2064 x 2752 |
 | ipad-13-inch/experiments/01-top.png | ipad-13-inch | experiments | 01-top | 2064 x 2752 |
@@ -182,15 +213,16 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/home/01-top.png | ipad-13-inch | home | 01-top | 2064 x 2752 |
 | ipad-13-inch/home/02-card-1-gallery.png | ipad-13-inch | home | 02-card-1-gallery | 2064 x 2752 |
 | ipad-13-inch/home/03-card-2-feel.png | ipad-13-inch | home | 03-card-2-feel | 2064 x 2752 |
-| ipad-13-inch/home/04-card-2-also-law.png | ipad-13-inch | home | 04-card-2-also-law | 2064 x 2752 |
-| ipad-13-inch/home/05-card-3-toddler.png | ipad-13-inch | home | 05-card-3-toddler | 2064 x 2752 |
-| ipad-13-inch/home/06-card-4-likely-story.png | ipad-13-inch | home | 06-card-4-likely-story | 2064 x 2752 |
-| ipad-13-inch/home/07-card-5-talking-machine.png | ipad-13-inch | home | 07-card-5-talking-machine | 2064 x 2752 |
-| ipad-13-inch/home/08-card-6-finch.png | ipad-13-inch | home | 08-card-6-finch | 2064 x 2752 |
-| ipad-13-inch/home/09-card-7-canon.png | ipad-13-inch | home | 09-card-7-canon | 2064 x 2752 |
-| ipad-13-inch/home/10-card-8-truck.png | ipad-13-inch | home | 10-card-8-truck | 2064 x 2752 |
-| ipad-13-inch/home/11-card-9-folding.png | ipad-13-inch | home | 11-card-9-folding | 2064 x 2752 |
-| ipad-13-inch/home/12-card-10-lora.png | ipad-13-inch | home | 12-card-10-lora | 2064 x 2752 |
+| ipad-13-inch/home/04-card-3-law.png | ipad-13-inch | home | 04-card-3-law | 2064 x 2752 |
+| ipad-13-inch/home/05-card-4-toddler.png | ipad-13-inch | home | 05-card-4-toddler | 2064 x 2752 |
+| ipad-13-inch/home/06-card-5-likely-story.png | ipad-13-inch | home | 06-card-5-likely-story | 2064 x 2752 |
+| ipad-13-inch/home/07-card-6-talking-machine.png | ipad-13-inch | home | 07-card-6-talking-machine | 2064 x 2752 |
+| ipad-13-inch/home/08-card-7-finch.png | ipad-13-inch | home | 08-card-7-finch | 2064 x 2752 |
+| ipad-13-inch/home/09-card-8-attention.png | ipad-13-inch | home | 09-card-8-attention | 2064 x 2752 |
+| ipad-13-inch/home/10-card-9-canon.png | ipad-13-inch | home | 10-card-9-canon | 2064 x 2752 |
+| ipad-13-inch/home/11-card-10-truck.png | ipad-13-inch | home | 11-card-10-truck | 2064 x 2752 |
+| ipad-13-inch/home/12-card-11-folding.png | ipad-13-inch | home | 12-card-11-folding | 2064 x 2752 |
+| ipad-13-inch/home/13-card-12-lora.png | ipad-13-inch | home | 13-card-12-lora | 2064 x 2752 |
 | ipad-13-inch/latest/01-top.png | ipad-13-inch | latest | 01-top | 2064 x 2752 |
 | ipad-13-inch/latest/02-scroll-1.png | ipad-13-inch | latest | 02-scroll-1 | 2064 x 2752 |
 | ipad-13-inch/latest/03-scroll-2.png | ipad-13-inch | latest | 03-scroll-2 | 2064 x 2752 |
@@ -200,44 +232,26 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/search/04-thermostat.png | ipad-13-inch | search | 04-thermostat | 2064 x 2752 |
 | ipad-13-inch/settings/01-offline.png | ipad-13-inch | settings | 01-offline | 2064 x 2752 |
 | ipad-13-inch/settings/02-scroll-1.png | ipad-13-inch | settings | 02-scroll-1 | 2064 x 2752 |
+| ipad-13-inch/store-tiles/01-attention-top.png | ipad-13-inch | store-tiles | 01-attention-top | 2064 x 2752 |
+| ipad-13-inch/store-tiles/02-attention-figure-3.png | ipad-13-inch | store-tiles | 02-attention-figure-3 | 2064 x 2752 |
+| ipad-13-inch/store-tiles/03-light-marker-at-rest.png | ipad-13-inch | store-tiles | 03-light-marker-at-rest | 2064 x 2752 |
+| ipad-13-inch/store-tiles/04-light-line-placed.png | ipad-13-inch | store-tiles | 04-light-line-placed | 2064 x 2752 |
+| ipad-13-inch/store-tiles/05-light-marker-on-the-line.png | ipad-13-inch | store-tiles | 05-light-marker-on-the-line | 2064 x 2752 |
+| ipad-13-inch/store-tiles/06-light-answers.png | ipad-13-inch | store-tiles | 06-light-answers | 2064 x 2752 |
+| ipad-13-inch/store-tiles/08-gallery-grid-portrait.png | ipad-13-inch | store-tiles | 08-gallery-grid-portrait | 2064 x 2752 |
+| ipad-13-inch/store-tiles/09-likely-story-passage-a.png | ipad-13-inch | store-tiles | 09-likely-story-passage-a | 2064 x 2752 |
+| ipad-13-inch/store-tiles/10-likely-story-pangram.png | ipad-13-inch | store-tiles | 10-likely-story-pangram | 2064 x 2752 |
+| ipad-13-inch/store-tiles/11-likely-story-pangram-run.png | ipad-13-inch | store-tiles | 11-likely-story-pangram-run | 2064 x 2752 |
+| ipad-13-inch/store-tiles/12-law-map.png | ipad-13-inch | store-tiles | 12-law-map | 2064 x 2752 |
+| ipad-13-inch/store-tiles/13-law-map-ohio.png | ipad-13-inch | store-tiles | 13-law-map-ohio | 2064 x 2752 |
 
 Not taken:
 
 | Device | Section | Screen | Why |
 |---|---|---|---|
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 04-top-scroll-2 | the library's time budget ran out |
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 10-chapter-1 | the library's time budget ran out |
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 11-chapter-1-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 15-chapter-2 | the library's time budget ran out |
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 16-chapter-2-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 20-chapter-4 | the library's time budget ran out |
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 21-chapter-4-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 25-chapter-5 | the library's time budget ran out |
-| ipad-13-inch | essay-a-talking-machine-of-your-own | 26-chapter-5-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 01-top | the library's time budget ran out |
-| ipad-13-inch | essay-how-attention-works | 02-contents | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 03-top-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 04-top-scroll-2 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 10-big-picture | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 11-big-picture-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 12-big-picture-scroll-2 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 15-inside-each-layer | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 16-inside-each-layer-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 17-inside-each-layer-scroll-2 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 20-putting-it-together | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-how-attention-works | 21-putting-it-together-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 01-top | the library's time budget ran out |
-| ipad-13-inch | essay-the-ai-future-canon | 02-contents | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 03-top-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 04-top-scroll-2 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 10-top-shelf | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 11-top-shelf-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 12-top-shelf-scroll-2 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 15-next-50 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 16-next-50-scroll-1 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 17-next-50-scroll-2 | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 20-advice-from-the-elders | not reached on this device (no picture and no note) |
-| ipad-13-inch | essay-the-ai-future-canon | 21-advice-from-the-elders-scroll-1 | not reached on this device (no picture and no note) |
+| ipad-13-inch | exp-human-or-machine | 03-chosen | no Human button could be tapped |
+| ipad-13-inch | exp-where-the-light-begins | 04-marker-placed | the marker was not found |
+| ipad-13-inch | store-tiles | 07-gallery-grid-landscape | the Gallery tab was not found |
 
 ## iphone-duo-outer
 
