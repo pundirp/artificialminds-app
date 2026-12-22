@@ -1,6 +1,6 @@
 import XCTest
 
-/// Drives the gallery and the viewer while the job films the simulator's screen (tools/viewer-film): does a picture
+/// Drives the gallery and the viewer while the job films the simulator's screen (Testing/viewer-film/server.py serves the pictures): does a picture
 /// appear at full strength, or under a pale film (the owner, 22 December 2026)? Runs only when the job gives the port of
 /// its picture server on 127.0.0.1, whose larger files come 1.5 s late; it never asks the live site.
 @MainActor
