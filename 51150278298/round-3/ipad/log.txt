@@ -1,0 +1,6 @@
+000 root [root] 1969 ms: at the tabs after 1 taps
+000 root [root] 132 ms: at the tabs after 0 taps
+000 tap [menu] 1710 ms: tap 'Menu' id= [984,98 44x44]
+000 drag [menu-lower] 1044 ms: dragged
+001 tap [camera-135-open] 1842 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [615,728 174x223]
+058 walk [camera-135] 154995 ms: end after 56 screens
