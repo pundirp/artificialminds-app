@@ -1,3 +1,0 @@
-# Run 1: the label on both devices, and the Escape test whose comment changed.
-iphone | iPhone SE (3rd generation) | VisitLabelTests ReaderLayerFixTests/testEscapeClosesEveryExperiment
-ipad | iPad Pro 13-inch (M5) | VisitLabelTests
