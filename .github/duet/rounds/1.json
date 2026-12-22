@@ -1,0 +1,140 @@
+{
+"all": [
+{
+"do": "net",
+"to": "phone",
+"name": "net-phone",
+"shot": false,
+"settle": 0
+},
+{
+"do": "film",
+"name": "home-first",
+"shot": false,
+"settle": 0.4
+},
+{
+"do": "launch",
+"name": "launch",
+"settle": 5,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.5,
+"name": "a",
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.5,
+"name": "b",
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.5,
+"name": "c",
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "film",
+"name": "home-again",
+"shot": false,
+"settle": 0.4
+},
+{
+"do": "launch",
+"name": "launch",
+"settle": 5,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.5,
+"name": "a",
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.5,
+"name": "b",
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "home-top",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "film",
+"name": "home-cards",
+"shot": false,
+"settle": 0.4
+},
+{
+"do": "tap",
+"name": "card",
+"has": "A Likely Story",
+"type": "button",
+"wait": 2,
+"settle": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "card-2",
+"has": "Folding a Protein",
+"type": "button",
+"wait": 2,
+"settle": 2,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.2
+}
+]
+}

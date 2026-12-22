@@ -1,0 +1,5 @@
+walk 3, run 1: the three faults the owner saw, before any fix, on iPhone SE and iPhone 17 Pro
+app: main e556ef3
+devices: se pro
+site: 18ea36bb417dbc533f033ceb209a365fc08281ad
+wait: 5

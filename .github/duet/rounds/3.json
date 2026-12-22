@@ -1,0 +1,281 @@
+{
+"all": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "gallery",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "until",
+"label": "Nothing Was Poured Here",
+"type": "button",
+"name": "in-sight",
+"max": 45
+},
+{
+"do": "tap",
+"name": "viewer",
+"label": "Nothing Was Poured Here",
+"type": "button",
+"settle": 3
+},
+{
+"do": "tap",
+"name": "note",
+"id": "viewer-about",
+"wait": 3,
+"settle": 0.2,
+"burst": 5,
+"gap": 0.1
+},
+{
+"do": "shot",
+"name": "note-rested",
+"dump": true,
+"settle": 2
+},
+{
+"do": "dragel",
+"id": "viewer-note",
+"dy": -0.05,
+"name": "note-dragged",
+"settle": 0.1,
+"burst": 3,
+"gap": 0.05
+},
+{
+"do": "drag",
+"x1": 0.85,
+"y1": 0.4,
+"x2": 0.15,
+"y2": 0.4,
+"hold": 0,
+"seconds": 0.2,
+"name": "next-1",
+"settle": 2.2
+},
+{
+"do": "drag",
+"x1": 0.85,
+"y1": 0.4,
+"x2": 0.15,
+"y2": 0.4,
+"hold": 0,
+"seconds": 0.2,
+"name": "next-2",
+"settle": 2.2
+},
+{
+"do": "tap",
+"name": "62-note",
+"id": "viewer-about",
+"wait": 3,
+"settle": 0.2,
+"burst": 5,
+"gap": 0.1
+},
+{
+"do": "shot",
+"name": "62-note-rested",
+"dump": true,
+"settle": 2
+},
+{
+"do": "dragel",
+"id": "viewer-note",
+"dy": -0.05,
+"name": "62-note-dragged",
+"settle": 0.1,
+"burst": 3,
+"gap": 0.05
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "film",
+"name": "viewer-note",
+"shot": false,
+"settle": 0.4
+},
+{
+"do": "until",
+"label": "Nothing Was Poured Here",
+"type": "button",
+"name": "in-sight",
+"max": 45,
+"shot": false
+},
+{
+"do": "tap",
+"name": "open",
+"label": "Nothing Was Poured Here",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "note",
+"id": "viewer-about",
+"wait": 3,
+"settle": 3,
+"shot": false
+},
+{
+"do": "dragel",
+"id": "viewer-note",
+"dy": -0.05,
+"name": "d",
+"settle": 2,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "accessibility-extra-extra-extra-large",
+"name": "ax5",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "gallery-largest",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "until",
+"label": "Nothing Was Poured Here",
+"type": "button",
+"name": "in-sight",
+"max": 45
+},
+{
+"do": "tap",
+"name": "viewer-largest",
+"label": "Nothing Was Poured Here",
+"type": "button",
+"settle": 3
+},
+{
+"do": "tap",
+"name": "note-largest",
+"id": "viewer-about",
+"wait": 3,
+"settle": 0.2,
+"burst": 5,
+"gap": 0.1
+},
+{
+"do": "shot",
+"name": "note-rested-largest",
+"dump": true,
+"settle": 2
+},
+{
+"do": "dragel",
+"id": "viewer-note",
+"dy": -0.05,
+"name": "note-dragged-largest",
+"settle": 0.1,
+"burst": 3,
+"gap": 0.05
+},
+{
+"do": "drag",
+"x1": 0.85,
+"y1": 0.4,
+"x2": 0.15,
+"y2": 0.4,
+"hold": 0,
+"seconds": 0.2,
+"name": "next-1-largest",
+"settle": 2.2
+},
+{
+"do": "drag",
+"x1": 0.85,
+"y1": 0.4,
+"x2": 0.15,
+"y2": 0.4,
+"hold": 0,
+"seconds": 0.2,
+"name": "next-2-largest",
+"settle": 2.2
+},
+{
+"do": "tap",
+"name": "62-note-largest",
+"id": "viewer-about",
+"wait": 3,
+"settle": 0.2,
+"burst": 5,
+"gap": 0.1
+},
+{
+"do": "shot",
+"name": "62-note-rested-largest",
+"dump": true,
+"settle": 2
+},
+{
+"do": "dragel",
+"id": "viewer-note",
+"dy": -0.05,
+"name": "62-note-dragged-largest",
+"settle": 0.1,
+"burst": 3,
+"gap": 0.05
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "large",
+"name": "size-normal",
+"shot": false
+}
+]
+}
