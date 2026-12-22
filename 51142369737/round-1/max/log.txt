@@ -1,0 +1,15 @@
+001 launch [first-open] 4701 ms: launched with []
+001 root [root] 141 ms: at the tabs after 0 taps
+001 tap [m] 1774 ms: tap 'Menu' id= [392,64 44x44]
+001 tap [s] 1807 ms: tap 'Settings' id= [362,118 61x44]
+002 tap [size-135] 1719 ms: tap 'Extra large 135%' id=size-135 [224,366 194x44]
+002 root [root] 1704 ms: at the tabs after 1 taps
+002 root [root] 170 ms: at the tabs after 0 taps
+002 tap [menu] 1828 ms: tap 'Menu' id= [392,64 44x44]
+003 tap [toddler-135-open] 2133 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [226,365 198x199]
+079 walk [toddler-135] 203961 ms: stopped at 75 screens, the end not reached
+079 root [root] 2290 ms: at the tabs after 1 taps
+079 tap [menu] 1596 ms: tap 'Menu' id= [392,64 44x44]
+079 drag [menu-lower] 1029 ms: dragged
+080 tap [finch-135-open] 1725 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,330 198x223]
+126 walk [finch-135] 96747 ms: end after 45 screens

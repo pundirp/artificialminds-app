@@ -1,0 +1,11 @@
+001 launch [first-open] 4785 ms: launched with []
+001 root [root] 160 ms: at the tabs after 0 taps
+001 tap [m] 1826 ms: tap 'Menu' id= [984,98 44x44]
+001 tap [s] 1917 ms: tap 'Settings' id= [728,414 61x44]
+002 tap [size-135] 1792 ms: tap 'Extra large 135%' id=size-135 [520,639 264x44]
+002 root [root] 1806 ms: at the tabs after 1 taps
+002 root [root] 195 ms: at the tabs after 0 taps
+002 tap [menu] 1969 ms: tap 'Menu' id= [984,98 44x44]
+002 drag [menu-lower] 1198 ms: dragged
+003 tap [folding-135-open] 2195 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [428,728 175x223]
+079 walk [folding-135] 264837 ms: stopped at 75 screens, the end not reached
