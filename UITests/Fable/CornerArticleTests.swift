@@ -39,7 +39,8 @@ final class CornerArticleTests: CornerCase {
         guard bring(e, most: 40) else { return fault("\(what): the link '\(way.words)' cannot be brought on screen (frame \(e.exists ? e.frame : .zero))") }
         sleep(1)
         let before = e.frame, wasLook = look(), old = finished
-        e.tap()
+        // A link that runs over two lines has nothing under the middle of its frame: the end of its first line is tapped.
+        if before.height > 30 { tapPoint(CGPoint(x: before.maxX - 16, y: before.minY + 10)) } else { tapPoint(CGPoint(x: before.midX, y: before.midY)) }
         if way.experiment {
             let c = app.buttons["Close"].firstMatch
             guard c.waitForExistence(timeout: 30) else { shot("\(what)-no-experiment"); return fault("\(what): '\(way.words)' does not open the experiment") }

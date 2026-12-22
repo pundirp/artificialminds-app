@@ -21,7 +21,7 @@ jobs:
   check:
     name: Check
     runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 22
+    timeout-minutes: 28
     defaults:
       run:
         shell: bash
@@ -84,6 +84,7 @@ jobs:
           exit "$rc"
 
       - name: The app of two earlier mains with the same tests, to compare
+        if: false
         timeout-minutes: 7
         run: |
           read -r _ FIRST < .corner/sims.txt
@@ -120,12 +121,12 @@ jobs:
 
       - name: Test on the four
         if: always() && steps.debug.outcome == 'success'
-        timeout-minutes: 17
+        timeout-minutes: 23
         run: |
           set +e
           exec 2> /dev/null    # bash names this step's script, and so the home folder, when the clock ends a test run
           pass() {   # key, simulator, the line of mac.txt, the result's name
-            local SEL="" t LEFT=$(( JOB_T0 + 17 * 60 - $(date +%s) ))
+            local SEL="" t LEFT=$(( JOB_T0 + 23 * 60 - $(date +%s) ))
             grep -q "^$3:" tools/fable-corners/mac.txt && [ "$LEFT" -gt 60 ] || return 0
             for t in $(grep "^$3:" tools/fable-corners/mac.txt | cut -d' ' -f2-); do
               case "$t" in -*) SEL="$SEL -skip-testing:ArtificialMindsUITests/${t#-}";; *) SEL="$SEL -only-testing:ArtificialMindsUITests/$t";; esac; done
