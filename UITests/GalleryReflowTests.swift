@@ -7,7 +7,10 @@ final class GalleryReflowTests: XCTestCase {
     private let app = XCUIApplication()
     private var gallery: XCUIElement {
         let tab = app.tabBars.buttons["Gallery"].firstMatch
-        return tab.exists ? tab : app.buttons["Gallery"].firstMatch
+        if tab.exists { return tab }
+        // On its side an iPad shows the tabs in a sidebar, whose rows are no buttons.
+        let button = app.buttons["Gallery"].firstMatch
+        return button.exists ? button : app.cells.matching(NSPredicate(format: "label == 'Gallery'")).firstMatch
     }
 
     private func openGallery(_ category: String) {

@@ -105,17 +105,19 @@ final class ShellTests: XCTestCase {
         sleep(2)
         if isPad && app.windows.firstMatch.frame.width >= 600 { throw XCTSkip("bands only") }
         band(2, tap: false)
-        // Short drags until bands 2, 3 and 4 are all in reach. A whole swipe carried them off the top of the SE.
-        func inReach(_ n: Int) -> Bool { let b = any("band-\(n)"); return b.exists && b.isHittable }
-        for _ in 0..<8 where !inReach(4) {
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
-                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)),
-                       withVelocity: .slow, thenHoldForDuration: 0.1)
-        }
-        XCTAssertTrue(inReach(2) && inReach(3) && inReach(4), "the three bands are in reach")
+        app.swipeUp(velocity: .slow)
         sleep(1)
-        for n in [2, 3, 4] {
-            if inReach(n) { any("band-\(n)").tap() }
+        // Three bands in view where the swipe ended: on the SE bands 2 to 4 had gone under the bar, so nothing was tapped
+        // (main's run 50965419029).
+        let height = app.frame.height
+        let three = Array((1...12).filter {
+            let b = any("band-\($0)")
+            return b.exists && b.isHittable && b.frame.minY > height * 0.15 && b.frame.maxY < height * 0.85
+        }.prefix(3))
+        XCTAssertEqual(three.count, 3, "three bands to tap")
+        for n in three {
+            let b = any("band-\(n)")
+            if b.exists && b.isHittable { b.tap() }
             usleep(300_000)
         }
         usleep(500_000); shot("A01-rapid-1-half-second")
@@ -123,8 +125,8 @@ final class ShellTests: XCTestCase {
         sleep(1); shot("A01-rapid-3-two-seconds")
         // Settled: exactly one of the three bands is open (an open band carries no "band-N" element), and the screen no
         // longer changes between two shots a second apart once the opening is over.
-        let closed = [2, 3, 4].filter { any("band-\($0)").exists }
-        note("A01-rapid", "closed bands among 2, 3, 4: \(closed)")
+        let closed = three.filter { any("band-\($0)").exists }
+        note("A01-rapid", "closed bands among \(three): \(closed)")
         XCTAssertEqual(closed.count, 2, "one card open")
     }
 
