@@ -1,2 +1,0 @@
-# The one Mac job: simulator, then its tests; a leading minus skips one; "-first" runs before the others there, "-last" after.
-iphone: CornerArticleTests/testFoldingTheLinkAboveTheSources
