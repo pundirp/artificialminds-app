@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-f9g2
+  group: fable-f9g2-2
   cancel-in-progress: false
 jobs:
   mac:
@@ -22,7 +22,13 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { tag: se-mac, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testRelaunchKeepsTheGallerysPlace -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testTurnKeepsThePicturesInSight -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testScrollingTheMenusListOpensNothing -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testDoneStaysInSightInSearch -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testScrollingTheResultsOpensNothing -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testMenuSearchOverSearch -only-testing:ArtificialMindsUITests/GalleryReturnTests -only-testing:ArtificialMindsUITests/GalleryReflowTests -only-testing:ArtificialMindsUITests/HomeSearchTests" }
+          - tag: se-mac
+            device: se
+            type: "iPhone SE (3rd generation)"
+            sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testRelaunchKeepsTheGallerysPlace -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testTurnKeepsThePicturesInSight -only-testing:ArtificialMindsUITests/GalleryReturnTests"
+            device2: duo
+            type2: "iPhone Duo"
+            sel2: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testDoneStaysInSightInSearch -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testTodaysPictureStandsInTheMiddle -only-testing:ArtificialMindsUITests/HomeSearchTests -only-testing:ArtificialMindsUITests/MenuSearchTests -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testNothingFoundStillLeadsToEveryPiece"
     defaults:
       run:
         shell: bash
@@ -75,7 +81,7 @@ jobs:
       - name: Create this job's simulator
         id: sim
         run: |
-          read -r RT TYPE <<< "$(python3 - "${{ matrix.type }}" <<'PY'
+          cat > .gate/pick.py <<'PY'
           import json, re, subprocess, sys
           want = sys.argv[1]
           d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
@@ -89,7 +95,7 @@ jobs:
                       print(x["identifier"], t["identifier"]); raise SystemExit
           print("- -")
           PY
-          )"
+          read -r RT TYPE <<< "$(python3 .gate/pick.py "${{ matrix.type }}")"
           if [ "$TYPE" = "-" ]; then echo "F9 no such device type"; exit 1; fi
           id="$(xcrun simctl create "am-ci-${{ github.run_id }}-${{ matrix.tag }}" "$TYPE" "$RT")"
           echo "$id" >> .gate/sims.txt
@@ -115,19 +121,35 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
-          LEFT=$(( JOB_T0 + 27 * 60 - $(date +%s) ))
-          perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
-            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
-            -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/artifacts/r.xcresult" ${{ matrix.sel }} > .gate/test.log 2>&1
-          rc=$?
-          { grep -E "^SG\||^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after" .gate/test.log || true; } | python3 -u .gate/scrub.py
-          echo "F9 test rc=$rc, $(( $(date +%s) - JOB_T0 )) s into the job"
+          one() {   # tag, simulator, selection
+            LEFT=$(( JOB_T0 + 26 * 60 - $(date +%s) )); [ "$LEFT" -gt 60 ] || return 1
+            export TEST_RUNNER_AM_DEVICE="$1"
+            perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$2" \
+              -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/artifacts/$1.xcresult" $3 > .gate/test.log 2>&1
+            r=$?
+            { grep -E "^SG\||^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after" .gate/test.log || true; } | python3 -u .gate/scrub.py
+            echo "F9 $1 test rc=$r, $(( $(date +%s) - JOB_T0 )) s into the job"
+            return $r
+          }
+          rc=0
+          one "${{ matrix.device }}" "$SIM" "${{ matrix.sel }}" || rc=1
+          if [ -n "${{ matrix.type2 }}" ]; then
+            xcrun simctl shutdown "$SIM" > /dev/null 2>&1
+            read -r RT TYPE <<< "$(python3 .gate/pick.py "${{ matrix.type2 }}")"
+            S2="$(xcrun simctl create "am-ci-${{ github.run_id }}-second" "$TYPE" "$RT")"
+            echo "$S2" >> .gate/sims.txt
+            xcrun simctl boot "$S2" > /dev/null 2>&1; xcrun simctl bootstatus "$S2" -b > /dev/null 2>&1
+            one "${{ matrix.device2 }}" "$S2" "${{ matrix.sel2 }}" || rc=1
+          fi
           exit "$rc"
       - name: Screens, by their own names
         if: always()
         run: |
-          [ -d artifacts/r.xcresult ] || exit 0
-          xcrun xcresulttool export attachments --path artifacts/r.xcresult --output-path .gate/att > /dev/null 2>&1 || true
+          for d in artifacts/*.xcresult; do
+          [ -d "$d" ] || continue
+          rm -rf .gate/att
+          xcrun xcresulttool export attachments --path "$d" --output-path .gate/att > /dev/null 2>&1 || true
           python3 - <<'PY'
           import json, os, re, shutil
           n = 0
@@ -139,6 +161,7 @@ jobs:
                   shutil.copy(os.path.join(".gate/att", f), os.path.join("gate-out", name)); n += 1
           print("F9 screens", n)
           PY
+          done
       - name: Delete this job's simulator only
         if: always()
         run: |

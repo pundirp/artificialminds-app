@@ -250,11 +250,14 @@ struct GalleryView: View {
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
                 if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil {
                     let kept = LastPlace.read(LastPlace.galleryRow)
-                    if let picture = LastPlace.read(LastPlace.galleryPicture) ?? kept, rowOf(picture) != nil {
+                    if let picture = LastPlace.read(LastPlace.galleryPicture) {
                         rest.place = .row(picture)
                     } else if let kept, kept.hasPrefix("@"), let y = Int(kept.dropFirst()) {
                         rest.place = .head(CGFloat(y), 0)
+                    } else if let kept {
+                        rest.place = .row(kept)
                     }
+                    model.trace("gallery place: appears with \(rows.count) rows, kept \(kept ?? "none")")
                     restore(proxy, rowOf, height: g.size.height, turned: false)
                 }
                 restored = true
@@ -264,6 +267,10 @@ struct GalleryView: View {
                     if gridOrigin?.picture != id { gridOrigin = nil }
                     openedPicture = id
                 }
+            }
+            // At a launch that comes straight back to the gallery, it can appear before the list of pictures is read.
+            .onChange(of: rows.isEmpty) { _, empty in
+                if !empty { restore(proxy, rowOf, height: g.size.height, turned: false) }
             }
             // Turned, or in a window of another width, the rows change and the old offset showed other pictures.
             .onChange(of: layout.width) { _, _ in

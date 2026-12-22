@@ -429,6 +429,8 @@ final class SearchGalleryFixTests: XCTestCase {
             let now = app.scrollViews.firstMatch.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
             let at = now.exists ? now.frame.minY : -9999
             shot("relaunch-\(name)-2")
+            let trace = any("app-trace").label.split(separator: "\n").filter { $0.contains("gallery place") }.joined(separator: " / ")
+            log("relaunch \(name): trace \(trace)")
             log("relaunch \(name): '\(label)' from \(was) to \(at); in sight \(before.count), kept \(before.intersection(inSight()).count)")
             XCTAssertEqual(at, was, accuracy: window.height * 0.25, name)
             if drags == 0 { XCTAssertEqual(at, was, accuracy: 2, name) }
