@@ -59,3 +59,26 @@ I made this list before I opened any list of known faults. It was frozen on Dece
 - Home on its side on the iPhone uses two columns well: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/027-home-landscape.jpg).
 
 ## 2. The owner's twenty findings from build 9
+
+| No. | Finding | Now | What I saw at 9dbb4ae |
+|---|---|---|---|
+| 1 | The reader's bar jumps | in progress | The bar stayed in place through every slow read so far: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-2/max/005-feel-003.jpg). A try with fast swipes is still to come. |
+| 2 | About does not match the website | fixed, with one part left out | The page in the app is the same file as the site's own copy: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/035-settings-about.jpg). The message form is left out on purpose and "Send a message" opens Safari. |
+| 3 | None of the website's share options | partly fixed | Every essay now ends with "Copy link" and "Share": [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-2/max/047-feel-045.jpg). |
+| 4 | Text size seems not to work | fixed | Four named sizes, with the chosen one marked and a sample that changes at once: [Standard](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-3/pro/008-reader-settings.jpg), [Extra large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-3/pro/009-size-135.jpg) |
+| 5 | Settings is unclear | fixed | Three titled sections: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-3/pro/008-reader-settings.jpg). The sizes given there still do not add up (B12). |
+| 6 | Continue reading does not update | in progress | |
+| 7 | "Also in this project" should read "Companion article" | fixed | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-1/mini/021-card-Folding-a-Protein.jpg) |
+| 8 | Contents is poorly designed and clunky | partly fixed | On the iPhone it opens as one full sheet and marks the current chapter: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-2/pro/057-contents-at-end.jpg). On the iPad the mark falls behind: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-3/mini/087-talking-041.jpg). |
+| 9 | The Read button is too big | fixed | The button is gone: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-3/pro/062-home-card.jpg). Nothing now says how to open the essay (B9). |
+| 10 | Search, and no site map | fixed | Search lists every piece before you type: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-3/pro/020-search.jpg). The Menu has a full site map: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/032-site-map.jpg). |
+| 11 | Artist names on the gallery's collection screen | fixed | No names on the collection: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-3/pro/024-gallery-000.jpg). The name shows on the picture's own page: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-3/pro/008-viewer.jpg). |
+| 12 | Picture page: label off centre, icons move | in progress | |
+| 13 | The Still Point introduction is missing | fixed | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-3/pro/044-about-still-point.jpg) |
+| 14 | The Mirror Search takes no typing | fixed | I typed a line, filed it and saw it kept: [typed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-6/pro/004-exp1-typed.jpg), [filed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-6/pro/005-exp1-filed.jpg) |
+| 15 | Logo, settings and search icons too big | fixed | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50951067767/round-1/pro/011-home-000.jpg) |
+| 16 | A book in the Canon opens as a pop-up | in progress | |
+| 17 | Not every page needs Contents | fixed | About and the privacy policy have no Contents button: [About](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/035-settings-about.jpg), [privacy policy](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/038-settings-privacy.jpg) |
+| 18 | Keep the appendix collapsed behind a button | in progress | |
+| 19 | Further reading at the end of an article | fixed | "Read next" with two essays: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-2/max/047-feel-045.jpg) |
+| 20 | Pictures cut off on Latest | fixed | Every picture is whole: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-1/max/003-latest.jpg) |
