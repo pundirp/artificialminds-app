@@ -436,6 +436,9 @@ final class AppModel {
     func openFromOutside(_ url: URL, via: String) {
         trace("address in by \(via): \(url.absoluteString)")
         if TestSwitch.old("F18R") { open(url); return }
+        #if DEBUG
+        if TestSwitch.force("BUSY") { Self.holdMain(until: Date().addingTimeInterval(6)) }
+        #endif
         let onScreen = openScreenKey
         switch screenReturn.address(onScreen: onScreen) {
         case .open:
@@ -470,6 +473,14 @@ final class AppModel {
             }
         }
     }
+
+    #if DEBUG
+    private static func holdMain(until end: Date) {
+        guard Date() < end else { return }
+        Thread.sleep(forTimeInterval: 0.45)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) { holdMain(until: end) }
+    }
+    #endif
 
     /// The page an address opens in the reader, or nil when it leads elsewhere (a tab, an experiment, a picture).
     private func readerTarget(for url: URL) -> ReaderTarget? {
@@ -1039,12 +1050,14 @@ final class AppModel {
     /// The screen shown by `presenter` has gone (its onDismiss): what waited for it comes now, one turn of the main
     /// loop later so the presenter has settled.
     func dismissed(_ presenter: Presenter) {
+        if !afterDismissal.isEmpty { trace("what goes before the address: \(presenter) has gone") }
         DispatchQueue.main.async { [weak self] in self?.runAfterDismissal { $0.presenter == presenter } }
     }
 
     private func runAfterDismissal(_ which: (AfterDismissal) -> Bool) {
         let due = afterDismissal.filter(which)
         guard !due.isEmpty else { return }
+        trace("what goes before the address: now what waited for it")
         afterDismissal.removeAll(where: which)
         for d in due { d.run() }
     }

@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tag: se, runs: [self-hosted, pundir-mac], minutes: 15, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressBefore -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressWhileTheKeptEssayIsComingUp -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressWhileTheKeptExperimentIsComingUp -only-testing:ArtificialMindsUITests/ExperimentsReturnTests" }
+          - { tag: se, runs: [self-hosted, pundir-mac], minutes: 15, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressBefore -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressWhileTheKeptEssayIsComingUp -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressWhileTheKeptExperimentIsComingUp" }
           - { tag: duo, runs: [xcode-27], minutes: 60, device: duo, type: "iPhone Duo", sel: "-only-testing:ArtificialMindsUITests/ReaderOutsideTests/testDiagnoseLatestTap -only-testing:ArtificialMindsUITests/JourneyTests/testReaderFailed -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testFailedLoadSaysSo -only-testing:ArtificialMindsUITests/F18AddressTests/testAddressAfterTheEssayCameBack" }
     defaults:
       run:

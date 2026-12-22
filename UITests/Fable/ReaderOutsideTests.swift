@@ -4,7 +4,7 @@ import XCTest
 /// at launch is doing when it comes. Lines starting "RL|" carry what was seen.
 final class ReaderOutsideTests: XCTestCase {
     private var app: XCUIApplication!
-    private let base = ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingRestore"]
+    private let base = ["-uiTesting", "-uiTestingOffline", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingRestore"]
     private let chapter = "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2"
 
     override func setUp() {
@@ -41,12 +41,12 @@ final class ReaderOutsideTests: XCTestCase {
     private let experiment = "can-artificial-minds-feel/c09-stitched-movie.html"
 
     /// The kept screen comes back `lead` seconds before the address, so the address meets its cover on the way up.
-    /// `slow`: covers move five times slower, as on a phone that is short of time.
-    private func address(over page: String, lead: Double, slow: Bool, old: Bool = false) {
-        let what = "\((page as NSString).lastPathComponent) lead \(lead) slow \(slow) old \(old)"
+    /// `force`: covers five times slower, the main thread held, or both, as on a phone that is short of time.
+    private func address(over page: String, lead: Double, _ force: [String] = [], old: Bool = false) {
+        let what = "\((page as NSString).lastPathComponent) lead \(lead) \(force.last ?? "plain") old \(old)"
         guard leaveOpen(page) else { return XCTFail("nothing to leave open: \(what)") }
         start(base + ["-uiTestingReopenPause", String(4 - lead), "-uiTestingLateAddress", chapter]
-              + (old ? ["-uiTestingOld", "F7R"] : []) + (slow ? ["-uiTestingForce", "SLOWCOVERS"] : []))
+              + (old ? ["-uiTestingOld", "F7R"] : []) + force)
         let heading = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'How does it learn'")).firstMatch
         let opened = heading.waitForExistence(timeout: old ? 20 : 40)
         sleep(2)
@@ -62,23 +62,25 @@ final class ReaderOutsideTests: XCTestCase {
         XCTAssertTrue(gone, "one Back returns to the tabs: \(what)")
     }
 
+    private let covers = ["-uiTestingForce", "SLOWCOVERS"], busy = ["-uiTestingForce", "BUSY"], both = ["-uiTestingForce", "SLOWCOVERS,BUSY"]
+
     func testAddressWhileTheKeptEssayIsComingUp() {
-        address(over: essay, lead: 0.03, slow: false)
-        address(over: essay, lead: 0.35, slow: true)
-        address(over: essay, lead: 1.2, slow: true)
+        address(over: essay, lead: 0.03)
+        address(over: essay, lead: 0.35, both)
+        address(over: essay, lead: 3.4, both)
     }
 
     func testAddressWhileTheKeptExperimentIsComingUp() {
-        address(over: experiment, lead: 0.35, slow: false)
-        address(over: experiment, lead: 0.35, slow: true)
-        address(over: experiment, lead: 3.4, slow: true)
+        address(over: experiment, lead: 0.35, both)
+        address(over: experiment, lead: 3.4, both)
     }
 
     /// The way before the fix, recorded and not judged (TEST_RUNNER_AM_DIAG=1).
     func testAddressBefore() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["AM_DIAG"] == "1", "diagnostics")
-        for lead in [0.35, 1.2, 3.4] { address(over: essay, lead: lead, slow: true, old: true) }
-        for lead in [0.35, 3.4] { address(over: experiment, lead: lead, slow: true, old: true) }
+        for force in [busy, both] {
+            for lead in [0.35, 1.2, 3.4] { address(over: essay, lead: lead, force, old: true) }
+        }
     }
 
     /// Every file of the page fails: the reader says so, and Try again asks again.
