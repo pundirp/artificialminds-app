@@ -3,7 +3,7 @@ import XCTest
 
 /// The app's search against the website's on 580 hostile and random queries (Fixtures/fuzz-queries.json, made by
 /// Tests/tools/fuzz-queries.mjs; answers in Fixtures/fuzz-expected.json, made by Tests/tools/search-expected.mjs from
-/// the live site-map/search.js of 12 December 2026, byte for byte the one behind search-expected.json).
+/// the site-map/search.js NFC patch in Coordination/astra-reports/site-patches/ios-accents-1221-a2).
 /// The queries: empty and space-only text, lone quotes and operators, regex and HTML characters, JavaScript property
 /// names, accents, ligatures, full-width letters, zero-width and soft hyphens, eight scripts, emoji and joined emoji,
 /// stacked combining marks, 300-letter words, 40-word queries, tabs and new lines, and 300 random queries built from
