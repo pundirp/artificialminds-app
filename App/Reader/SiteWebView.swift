@@ -420,6 +420,15 @@ struct SiteWebView: UIViewRepresentable {
     }
     body { padding-bottom: var(--am-bottom, 0px) !important; }
     .bar:has(#revealBtn) { padding-bottom: calc(.55rem + var(--am-bottom, 0px)) !important; }
+    /* Where the Light Begins under a finger: the two bands a finger could drag in cover the column from top to bottom,
+       so a swipe to read on placed the marker. Under a finger only the red handle and the marker themselves are held
+       (touchGrips); a swipe anywhere else scrolls, and a tap still places. */
+    @media (pointer: coarse) {
+      #spectrum > .dragzone { pointer-events: none; }
+      #spectrum .am-grip { position: absolute; inset: 0; width: auto; height: auto; touch-action: none; pointer-events: auto; }
+      #spectrum .handle .am-grip { inset: -8px -11px; }
+      #spectrum .lanehint { touch-action: pan-y; }
+    }
     .field[data-am-short] { display: flex; flex-direction: column; }
     .field[data-am-short] .fieldnote { order: 1; }
     /* The Mirror Search holds the second report and the text back for five seconds after the line is filed. The held
@@ -563,7 +572,30 @@ struct SiteWebView: UIViewRepresentable {
                     v.addEventListener('resize', soon);
                 }
                 """
-                let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + "})();"
+                // The page itself knows a held control by the class of its drag bands: each control gets one of its own size.
+                // The words "Drag up to place" scroll under a finger; a tap on them still places the marker, by its key.
+                let touchGrips = """
+                const column = document.getElementById('spectrum');
+                if (column && matchMedia('(pointer: coarse)').matches) {
+                    column.querySelectorAll('#handle, #amark .chip').forEach(function(control) {
+                        const grip = document.createElement('span');
+                        grip.className = 'dragzone am-grip';
+                        grip.setAttribute('aria-hidden', 'true');
+                        if (getComputedStyle(control).position === 'static') control.style.position = 'relative';
+                        control.append(grip);
+                    });
+                    const hint = document.getElementById('lanehint'), mark = document.getElementById('amark');
+                    if (hint && mark) {
+                        addEventListener('pointerdown', function(e) {
+                            if (e.pointerType === 'touch' && e.target === hint) e.stopPropagation();
+                        }, true);
+                        hint.addEventListener('click', function() {
+                            mark.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+                        });
+                    }
+                }
+                """
+                let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + touchGrips + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
