@@ -182,6 +182,27 @@ final class ShellFixTests: XCTestCase {
         XCTAssertTrue(strip.exists && strip.label == "Continue reading, Who Learns Faster, a Toddler or a Chatbot?")
     }
 
+    /// An essay with an open appendix is finished where its own text ends, long before the end of the page.
+    func testAnEssayIsFinishedWhereItsTextEnds() {
+        launch()
+        openFromLatest("How Attention Works")
+        read(20)
+        let appendix = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'What we simplified'")).firstMatch
+        for _ in 0..<70 where !(appendix.exists && appendix.frame.minY < app.frame.height * 0.95) { nudge(-0.5) }
+        XCTAssertTrue(appendix.exists, "the appendix is reached")
+        say("the first line after the text is at \(Int(appendix.frame.minY)) of \(Int(app.frame.height))")
+        sleep(2)
+        shot("continue-7-end-of-text")
+        XCTAssertFalse(app.webViews.staticTexts["Read next"].firstMatch.isHittable, "the page goes on far below")
+        back()
+        tab("Home").tap()
+        sleep(2)
+        shot("continue-8-after-text")
+        say("the text finished, the appendix not read: \(strip.exists ? strip.label : "none")")
+        XCTAssertTrue(strip.exists && strip.label.hasPrefix("Read next, "), "finished: the next essay is offered")
+        XCTAssertFalse(strip.label.contains("How Attention Works"))
+    }
+
     /// With nothing part read it offers the next essay not opened: on a first launch the first one, after the last essay
     /// of the order the first again.
     func testWithNothingUnfinishedTheNextEssayIsOffered() {

@@ -10,9 +10,11 @@ final class ContinueReadingRuleTests: XCTestCase {
     private func essay(_ id: String) -> Piece { Fixture.index.pieces.first { $0.id == id }! }
     private func at(_ t: TimeInterval) -> Date { Date(timeIntervalSince1970: 1_000_000 + t) }
     private var strip: String? { book.continueReading(router: router)?.piece.id }
-    private func scroll(_ id: String, to progress: Double, at t: TimeInterval, inBack: Bool = false) {
-        book.save(ReadingPlace(url: SiteURL.key(essay(id).url), pageHash: "h", key: "k\(progress)", path: [1], quote: "q",
-                               headingID: nil, fraction: 0, progress: progress, inBack: inBack, savedAt: at(t)))
+    private func scroll(_ id: String, to progress: Double, at t: TimeInterval, inBack: Bool = false, atEnd: Bool? = nil) {
+        var place = ReadingPlace(url: SiteURL.key(essay(id).url), pageHash: "h", key: "k\(progress)", path: [1], quote: "q",
+                               headingID: nil, fraction: 0, progress: progress, inBack: inBack, savedAt: at(t))
+        place.atEnd = atEnd
+        book.save(place)
     }
     /// Opens an essay, scrolls every ten seconds between two places, and closes it.
     private func read(_ id: String, from a: Double = 0, to b: Double, start: TimeInterval, seconds: TimeInterval) {
@@ -95,6 +97,26 @@ final class ContinueReadingRuleTests: XCTestCase {
         XCTAssertNil(strip)
         read("3", to: 0.2, start: 200, seconds: 60)
         XCTAssertEqual(strip, "3", "read again from the start")
+    }
+
+    /// With the appendix open the text can end near the middle of the page.
+    func testTheEndOfTheTextFinishesWhateverComesAfterIt() {
+        read("4", to: 0.3, start: 0, seconds: 60)
+        book.opened(essay("3"), at: at(100))
+        scroll("3", to: 0.2, at: 130, atEnd: false); scroll("3", to: 0.41, at: 160, atEnd: false)
+        book.closed(at: at(170))
+        XCTAssertEqual(strip, "3", "not yet at the end of the text")
+        book.opened(essay("3"), at: at(200))
+        scroll("3", to: 0.44, at: 230, atEnd: true)
+        scroll("3", to: 0.4, at: 235, atEnd: false)   // a look back
+        book.closed(at: at(240))
+        XCTAssertEqual(strip, "4", "finished at 44 percent of the page: the older unfinished essay is offered")
+        // Started again from the top.
+        book.opened(essay("3"), at: at(300)); scroll("3", to: 0.05, at: 330, atEnd: false); book.closed(at: at(340))
+        XCTAssertEqual(strip, "3")
+        // A page that says its text goes on is not finished, however far down it is.
+        book.opened(essay("5"), at: at(400)); scroll("5", to: 0.96, at: 430, atEnd: false); book.closed(at: at(440))
+        XCTAssertEqual(strip, "5")
     }
 
     /// The last of the text of an essay with an appendix sits well before the end of its page.

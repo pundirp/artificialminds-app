@@ -37,6 +37,9 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var progress: Double
     /// In an appendix or the sources: the saved place is left alone (bridge `place.inBack`).
     public var inBack: Bool
+    /// The end of the essay's own text was on the screen (reader.js `atEnd`): the appendix, the sources and the rows
+    /// under the essay come after it. Nil in places saved before it was sent.
+    public var atEnd: Bool?
     /// The Canon's Next 50 subset. Missing in older places and for All 50.
     public var canonFilter: String?
     public var canonBook: CanonBookPlace?
@@ -162,12 +165,15 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         /// The last moment it was being read.
         var at: Date
         var finished: Bool
+        /// How far down the page the text ended, when it was finished.
+        var end: Double?
     }
     private struct Visit: Sendable, Equatable {
         var url: String
         var last: Date
         var seconds: Double = 0
         var finished: Bool
+        var end: Double?
         /// The place kept before this visit, put back if the visit was a glance at a line.
         var before: ReadingPlace?
         /// The last place in the essay's own text in this visit.
@@ -176,7 +182,8 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     private struct Early: Sendable, Equatable { var url: String; var before: ReadingPlace? }
     private struct Closing: Sendable, Equatable { var url: String; var at: Date; var putBack: Bool }
 
-    /// A place is finished when the reader has passed this share of the page.
+    /// A place is finished when the reader has passed this share of the page. A page that says where its text ends
+    /// (`ReadingPlace.atEnd`) is finished there, which is well before this share when an appendix stands open under it.
     public static let finished = 0.97
     /// An essay open this many seconds in one visit has been read, not glanced at.
     public static let meaningfulSeconds = 20.0
@@ -204,7 +211,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         guard let v = visit else { return }
         visit = nil
         // The last lines of an essay read before can take less than the meaningful time.
-        if v.finished, !atLine { read?[v.url]?.finished = true }
+        if v.finished, !atLine { read?[v.url]?.finished = true; read?[v.url]?.end = v.end }
         var putBack = false
         if atLine, v.seconds < Self.meaningfulSeconds, read?[v.url] != nil, let before = v.before,
            let now = places[v.url], abs(now.progress - before.progress) > 0.1 {
@@ -224,7 +231,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         tick(date)
         let before = early.flatMap { $0.url == url ? $0.before : nil } ?? places[url]
         early = nil
-        visit = Visit(url: url, last: date, finished: read?[url]?.finished ?? false, before: before)
+        visit = Visit(url: url, last: date, finished: read?[url]?.finished ?? false, end: read?[url]?.end, before: before)
     }
 
     private mutating func tick(_ date: Date) {
@@ -234,7 +241,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         visit = v
         guard v.seconds >= Self.meaningfulSeconds else { return }
         var all = read ?? [:]
-        all[v.url] = Reading(at: v.last, finished: v.finished)
+        all[v.url] = Reading(at: v.last, finished: v.finished, end: v.end)
         read = all
     }
 
@@ -254,16 +261,23 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         places[place.url] = place
     }
 
-    /// Finished: the end of the page, or a scroll from the last of the text into the appendix or the sources (a jump
-    /// there from Contents is not). Started again: back in the first half.
+    /// Finished: the end of the essay's own text has been on the screen, or a scroll went from the text into the
+    /// appendix or the sources (a jump there from Contents is not). Started again: back in the first half of the text.
     private mutating func note(_ place: ReadingPlace) {
         guard var v = visit else { return }
         if place.inBack {
-            let from = v.inText ?? v.before?.progress
-            if let from, from >= 0.5, place.progress >= from, place.progress - from < 0.15 { v.finished = true }
+            if let from = v.inText ?? v.before?.progress, place.progress >= from, place.progress - from < 0.1 {
+                v.finished = true
+                v.end = v.end ?? from
+            }
         } else {
-            if place.progress >= Self.finished { v.finished = true }
-            else if place.progress < 0.5 { v.finished = false }
+            if place.atEnd ?? (place.progress >= Self.finished) {
+                v.finished = true
+                v.end = place.progress
+            } else if place.progress < (v.end ?? 1) / 2 {
+                v.finished = false
+                v.end = nil
+            }
             v.inText = place.progress
         }
         visit = v

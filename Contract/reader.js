@@ -653,6 +653,17 @@
     restoringFilter = true;
     try { chip.click(); } finally { restoringFilter = false; }
   }
+  /* The end of the essay's own text is on the screen: what follows it (the first heading of the appendix or the
+     sources, or the app's rows at the end) has come up over the screen's foot. The app then counts the essay as read,
+     however much back matter the page still has (Home's Continue reading). */
+  function atEnd() {
+    var after = Object.keys(appendixIds).map(function (id) { return document.getElementById(id); });
+    after.push(document.querySelector('[data-end]'), document.getElementById('am-ending'));
+    return after.some(function (el) {
+      if (!el || !el.getClientRects().length) return false;
+      return el.getBoundingClientRect().top <= innerHeight;
+    });
+  }
   function currentPlace(sample, chapter) {
     var el = sample ? sample.el : blockAt(readingLine);
     // A resolved chapter is authoritative on a direct jump. The first block at
@@ -666,7 +677,7 @@
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
       headingId: h ? (chapterIDs.get(h) || h.id) : null,
       fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
-      progress: Math.min(1, Math.max(0, (sample ? sample.y : scrollY) / max)), inBack: inBack(el)
+      progress: Math.min(1, Math.max(0, (sample ? sample.y : scrollY) / max)), inBack: inBack(el), atEnd: atEnd()
     };
     if (canonChips) {
       var active = canonChips.find(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
