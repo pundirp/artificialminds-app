@@ -30,7 +30,7 @@ final class MenuScrollTests: XCTestCase {
     }
 
     /// A drag inside the Menu's list, from one share of the list's height to another.
-    private func drag(_ from: CGFloat, _ to: CGFloat, rest: TimeInterval, _ speed: XCUIGestureVelocity) {
+    private func drag(_ from: CGFloat, _ to: CGFloat, rest: TimeInterval, _ speed: XCUIGestureVelocity, settle: UInt32 = 2) {
         let w = app.windows.firstMatch
         let top = map.frame.maxY + 20, height = min(w.frame.maxY, w.frame.height * 0.85) - top
         // A quarter in from the map button's edge: on a row's words, on a tile, and on an iPad inside the sheet.
@@ -38,8 +38,8 @@ final class MenuScrollTests: XCTestCase {
         func at(_ y: CGFloat) -> XCUICoordinate {
             w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x - w.frame.minX, dy: top + height * y - w.frame.minY))
         }
-        at(from).press(forDuration: rest, thenDragTo: at(to), withVelocity: speed, thenHoldForDuration: 0.2)
-        sleep(2)
+        at(from).press(forDuration: rest, thenDragTo: at(to), withVelocity: speed, thenHoldForDuration: settle == 0 ? 0 : 0.2)
+        sleep(settle)
     }
 
     private func twelve(siteMap: Bool, _ name: String) {
@@ -152,7 +152,7 @@ final class MenuScrollTests: XCTestCase {
             let about = app.buttons["About Artificial Minds"].firstMatch
             if k % 5 != 4 {
                 let fling = k % 5 >= 2
-                for _ in 0..<12 where !(about.exists && about.isHittable) { drag(0.85, 0.2, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow) }
+                for _ in 0..<12 where !(about.exists && about.isHittable) { drag(0.85, 0.2, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow, settle: 0) }
                 let f = about.frame
                 app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + 40, dy: f.midY)).tap()
             } else {

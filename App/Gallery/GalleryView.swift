@@ -89,13 +89,14 @@ struct GalleryView: View {
         }
     }
 
-    /// Brings the noted place back, once the new layout stands. `height`: the scroll's own height.
+    /// Brings the noted place back, once the new layout stands. `height`: the scroll's height with what the bars cover, which is the one
+    /// an anchor is a share of.
     private func restore(_ proxy: ScrollViewProxy, _ rowOf: @escaping (String?) -> String?, height: CGFloat, turned: Bool) {
         guard let place = rest.place else { return }
         rest.move?.cancel()
         rest.move = Task { @MainActor in
-            // Twice: rows not yet drawn stand at a guessed height the first time.
-            for wait in [turned ? 60 : 1, 250] {
+            // More than once: rows not yet drawn stand at a guessed height at first.
+            for wait in [turned ? 60 : 1, 250, 500] {
                 try? await Task.sleep(for: .milliseconds(wait))
                 guard !Task.isCancelled else { return }
                 switch place {
@@ -262,7 +263,7 @@ struct GalleryView: View {
                     } else if let kept {
                         rest.place = .row(kept)
                     }
-                    restore(proxy, rowOf, height: g.size.height, turned: false)
+                    restore(proxy, rowOf, height: g.size.height + g.safeAreaInsets.top + g.safeAreaInsets.bottom, turned: false)
                 }
                 restored = true
             }
@@ -274,12 +275,12 @@ struct GalleryView: View {
             }
             // At a launch that comes straight back to the gallery, it can appear before the list of pictures is read.
             .onChange(of: rows.isEmpty) { _, empty in
-                if !empty { restore(proxy, rowOf, height: g.size.height, turned: false) }
+                if !empty { restore(proxy, rowOf, height: g.size.height + g.safeAreaInsets.top + g.safeAreaInsets.bottom, turned: false) }
             }
             // Turned, or in a window of another width, the rows change and the old offset showed other pictures.
             .onChange(of: layout.width) { _, _ in
                 guard gridOrigin == nil, model.presentedPicture == nil else { return }
-                restore(proxy, rowOf, height: g.size.height, turned: true)
+                restore(proxy, rowOf, height: g.size.height + g.safeAreaInsets.top + g.safeAreaInsets.bottom, turned: true)
             }
             .onChange(of: introductionOpen) { _, _ in gridOrigin = nil }
             .onChange(of: model.tab) { _, tab in if tab != .gallery { gridOrigin = nil } }

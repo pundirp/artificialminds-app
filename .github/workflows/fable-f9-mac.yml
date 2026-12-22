@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-f9g2-5
+  group: fable-f9g2-6
   cancel-in-progress: false
 jobs:
   mac:
@@ -25,10 +25,10 @@ jobs:
           - tag: se-mac
             device: se
             type: "iPhone SE (3rd generation)"
-            sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testRelaunchKeepsTheGallerysPlace -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testTurnKeepsThePicturesInSight -only-testing:ArtificialMindsUITests/GalleryReturnTests -only-testing:ArtificialMindsUITests/MenuScrollTests/testScrollingSettingsSetsNothing"
-            device2: duo
-            type2: "iPhone Duo"
-            sel2: "-only-testing:ArtificialMindsUITests/HomeSearchTests -only-testing:ArtificialMindsUITests/MenuSearchTests -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testRelaunchKeepsTheGallerysPlace"
+            sel: "-only-testing:ArtificialMindsUITests/MenuScrollTests/testTenTapsOnAboutAfterAScroll -only-testing:ArtificialMindsUITests/MenuScrollTests/testTwelveDragsOnTheSiteMap -only-testing:ArtificialMindsUITests/MenuScrollTests/testTwelveDragsOnTheTiles -only-testing:ArtificialMindsUITests/MenuScrollTests/testScrollingSettingsSetsNothing -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testScrollingTheResultsOpensNothing -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testRelaunchKeepsTheGallerysPlace"
+            device2: ipad
+            type2: "iPad Pro 13-inch (M5)"
+            sel2: "-only-testing:ArtificialMindsUITests/MenuScrollTests/testTenTapsOnAboutAfterAScroll -only-testing:ArtificialMindsUITests/MenuScrollTests/testTwelveDragsOnTheSiteMap -only-testing:ArtificialMindsUITests/MenuScrollTests/testTwelveDragsOnTheTiles"
     defaults:
       run:
         shell: bash
