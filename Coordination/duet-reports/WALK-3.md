@@ -4,7 +4,7 @@
 
 ### The runs
 
-- Before the fixes, iPhone SE and iPhone 17 Pro: 51184726051.
+- Before the fixes, iPhone SE and iPhone 17 Pro: 51184726051 and 51190874185.
 
 ## Before the fixes: the three faults on main e556ef3
 
@@ -19,14 +19,15 @@ Commit tested: `e556ef3` on `main`, an unchanged Debug build. Machine: the owner
 | Width of the caption, on a screen of | 191 of 375 points | 212 of 402 points |
 | Height of the text in its window | 203 points | 177 points |
 | Width at the largest text size | 163 points | 190 points |
-| The title alone | waits for run 2 | [picture 60 of 99](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/pro/030-viewer-largest.jpg) |
+| The title alone | [picture 60 of 99](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51190874185/round-2/se/002-viewer.jpg) | [picture 60 of 99](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/pro/030-viewer-largest.jpg) |
 | The caption | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/se/023-62-note-rested.jpg) | [with its scroll bar](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/pro/019-62-note-b03.jpg) |
 | At the largest text size | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/se/049-62-note-largest.jpg) | [picture 60 of 99, with its scroll bar](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/pro/036-note-largest.jpg) |
 
 ### 2. The white film over pictures
 
-**Shown in the open picture, on a swipe and on Home.** I have not caught it in the gallery grid yet: in slow scrolls every tile was there before it came into sight. A second run flings through the grid. Each strip below is a row of moments from one film, with the seconds written over them.
+**Shown.** It shows in all four places: the gallery grid, the opening of a picture, a swipe, and Home. Each strip below is a row of moments from one film, with the seconds written over them.
 
+- **The gallery grid:** the first picture is an empty pale box as the tab opens, and then it comes in under the film: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-grid-se.jpg). When the grid moves fast, as after a second press of the Gallery tab, whole screens of tiles are pale or empty as they pass: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-grid-pro.jpg). With slow scrolls and five quick flings every tile was already drawn when it came into sight, so the grid needs speed to show it. I kept the site copy at 250 KB a second for one of those films, and it made no difference: the grid's small pictures are read from the phone, so this film is there without any slow network.
 - **A picture opens:** it comes up under a white film, clears, and then turns pale a second time when the larger copy arrives. The whole of it takes about 0.6 seconds: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-open-se.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-open-pro.jpg).
 - **A swipe to the next picture:** the new picture slides in almost white, clears, and then turns pale again: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-swipe-se.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-swipe-pro.jpg).
 - **Home, a card opens:** its row fades to white and leaves an empty gap for a moment, and then the drawing comes in under a white film: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-home-card-se.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-home-card-pro.jpg).
