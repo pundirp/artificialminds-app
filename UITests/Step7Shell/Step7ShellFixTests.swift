@@ -66,7 +66,7 @@ final class Step7ShellFixTests: S7SBase {
         guard let root = try? app.webViews.firstMatch.snapshot() else { return [] }
         var out: [(CGFloat, String)] = []
         func walk(_ n: XCUIElementSnapshot) {
-            if n.elementType == .staticText, n.label.count > 24, n.frame.minY > 60, n.frame.maxY < s.height, n.frame.height > 4 {
+            if n.elementType == .staticText, n.label.count > 24, n.frame.maxY > 60, n.frame.minY < s.height, n.frame.height > 4 {   // also a paragraph taller than the screen
                 out.append((n.frame.minY, String(n.label.prefix(50))))
             }
             for c in n.children { walk(c) }
@@ -209,6 +209,7 @@ final class Step7ShellFixTests: S7SBase {
         }
         log("\(tag) RESULT " + results.joined(separator: ", "))
         if !old {
+            XCTAssertFalse(before.isEmpty, "the test read the words on the screen")
             XCTAssertFalse(results.contains { $0.contains("LOST") }, "the place is kept over two quits and an offline launch: \(results)")
         }
     }
