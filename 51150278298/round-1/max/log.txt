@@ -1,0 +1,13 @@
+001 launch [first-open] 4668 ms: launched with []
+001 root [root] 114 ms: at the tabs after 0 taps
+001 tap [m] 1813 ms: tap 'Menu' id= [392,64 44x44]
+001 tap [s] 1839 ms: tap 'Settings' id= [362,118 61x44]
+002 tap [size-135] 1817 ms: tap 'Extra large 135%' id=size-135 [224,366 194x44]
+002 root [root] 1787 ms: at the tabs after 1 taps
+002 root [root] 127 ms: at the tabs after 0 taps
+002 tap [menu] 1708 ms: tap 'Menu' id= [392,64 44x44]
+002 drag [menu-lower] 1049 ms: dragged
+003 tap [folding-rest-open] 1969 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,743 198x200]
+004 tap [folding-rest-contents] 7222 ms: tap 'Contents' id= [304,64 44x44]
+005 tap [folding-rest-jump] 8061 ms: tap 'Forecast the weather' id=contents-n6 [22,453 396x45]
+076 walk [folding-rest] 236047 ms: stopped at 70 screens, the end not reached

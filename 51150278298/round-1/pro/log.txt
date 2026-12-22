@@ -1,0 +1,12 @@
+001 launch [first-open] 4554 ms: launched with []
+001 root [root] 122 ms: at the tabs after 0 taps
+001 tap [m] 1766 ms: tap 'Menu' id= [354,64 44x44]
+001 tap [s] 1765 ms: tap 'Settings' id= [324,118 61x44]
+002 tap [size-135] 1799 ms: tap 'Extra large 135%' id=size-135 [205,389 175x44]
+002 root [root] 1674 ms: at the tabs after 1 taps
+002 root [root] 130 ms: at the tabs after 0 taps
+002 tap [menu] 1689 ms: tap 'Menu' id= [354,64 44x44]
+003 tap [likely-rest-open] 1852 ms: tap '5, A Likely Story' id=tile-4 [16,600 179x200]
+004 tap [likely-rest-contents] 4935 ms: tap 'Contents' id= [266,64 44x44]
+005 tap [likely-rest-jump] 5107 ms: tap '3. Editing history' id=contents-record [22,226 358x45]
+066 walk [likely-rest] 159772 ms: stopped at 60 screens, the end not reached

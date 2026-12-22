@@ -1,0 +1,14 @@
+001 launch [first-open] 4663 ms: launched with []
+001 root [root] 131 ms: at the tabs after 0 taps
+001 tap [m] 1852 ms: tap 'Menu' id= [984,98 44x44]
+001 tap [s] 1969 ms: tap 'Settings' id= [728,414 61x44]
+002 tap [size-135] 1845 ms: tap 'Extra large 135%' id=size-135 [520,639 264x44]
+002 root [root] 1810 ms: at the tabs after 1 taps
+002 root [root] 148 ms: at the tabs after 0 taps
+002 tap [menu] 1760 ms: tap 'Menu' id= [984,98 44x44]
+003 tap [feel-135-open] 1979 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [428,472 175x200]
+044 walk [feel-135] 98829 ms: end after 40 screens
+044 root [root] 1892 ms: at the tabs after 1 taps
+044 tap [menu] 1650 ms: tap 'Menu' id= [984,98 44x44]
+045 tap [law-135-open] 1822 ms: tap '3, Artificial Minds and the Law' id=tile-2b [615,472 174x200]
+088 walk [law-135] 136644 ms: stopped at 42 screens, the end not reached
