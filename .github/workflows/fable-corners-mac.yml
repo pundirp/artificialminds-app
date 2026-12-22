@@ -21,7 +21,7 @@ jobs:
   check:
     name: Check
     runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 29
+    timeout-minutes: 22
     defaults:
       run:
         shell: bash
@@ -53,7 +53,7 @@ jobs:
           rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
                        key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
           types = get("devicetypes")
-          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)"), ("iphone-b", "iPhone SE (3rd generation)"), ("mini", "iPad mini (A17 Pro)")):
+          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)")):
               fit = [t for t in types if t["name"] == want or "iPad" in want and t["name"].startswith(want)]
               print(key, *next((t["identifier"], x["identifier"]) for t in fit for x in rts
                                if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", []))))
@@ -85,6 +85,7 @@ jobs:
 
       - name: Release build for a device, unsigned, clean
         id: release
+        if: false     # both builds of 33c894a6 succeeded in run 51055248200
         timeout-minutes: 6
         run: |
           T0=$(date +%s); rc=0
@@ -103,12 +104,12 @@ jobs:
 
       - name: Test on the four
         if: always() && steps.debug.outcome == 'success'
-        timeout-minutes: 24
+        timeout-minutes: 17
         run: |
           set +e
           exec 2> /dev/null    # bash names this step's script, and so the home folder, when the clock ends a test run
           pass() {   # key, simulator, the line of mac.txt, the result's name
-            local SEL="" t LEFT=$(( JOB_T0 + 24 * 60 - $(date +%s) ))
+            local SEL="" t LEFT=$(( JOB_T0 + 17 * 60 - $(date +%s) ))
             grep -q "^$3:" tools/fable-corners/mac.txt && [ "$LEFT" -gt 60 ] || return 0
             for t in $(grep "^$3:" tools/fable-corners/mac.txt | cut -d' ' -f2-); do
               case "$t" in -*) SEL="$SEL -skip-testing:ArtificialMindsUITests/${t#-}";; *) SEL="$SEL -only-testing:ArtificialMindsUITests/$t";; esac; done

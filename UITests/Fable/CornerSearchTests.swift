@@ -209,11 +209,11 @@ final class CornerSearchTests: CornerCase {
         let first = chosen(), all = sizes().allElementsBoundByIndex.map(\.identifier)
         say("sizes offered \(all), chosen \(first)")
         var moved = 0, set = 0, left = 0, drags = 0
-        for (i, id) in (all + all).prefix(8).enumerated() where id != first {
+        for (i, id) in (all + all).enumerated() where id != first {
             let b = app.buttons[id].firstMatch
             guard b.isHittable else { continue }
-            let f = b.frame, up = i % 2 == 0
-            pull(f.midX, f.midY, up ? -140 : 90, rest: [0.1, 0.4, 0.8][i % 3])
+            let f = b.frame   // always up: at its top the list cannot go the other way
+            pull(f.midX, f.midY, -140, rest: [0.1, 0.4, 0.8][i % 3])
             drags += 1
             if !app.buttons["Done"].firstMatch.exists { left += 1; say("drag \(drags) on \(id): Settings is gone, a page is open \(app.buttons["Back"].firstMatch.exists)")
                 if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap(); sleep(2) }
@@ -234,7 +234,7 @@ final class CornerSearchTests: CornerCase {
             for _ in 0..<8 where !(row.exists && row.isHittable && row.frame.maxY < app.frame.maxY - 40) { pull(app.frame.midX, app.frame.midY, -120, rest: 0.03) }
             guard row.exists, row.isHittable else { say("no row \(name) in reach"); continue }
             let f = row.frame
-            pull(f.minX + 50, f.midY, 110, rest: 0.4)
+            pull(f.minX + 50, f.midY, f.midY > app.frame.midY ? 110 : -110, rest: 0.4)
             let gone = !app.buttons["Done"].firstMatch.exists
             say("a rest and a scroll on '\(name)': opened \(gone), moved from \(Int(f.midY)) to \(row.exists ? "\(Int(row.frame.midY))" : "nowhere")")
             if gone { fault("a finger that scrolls Settings opens '\(name)'"); if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap(); sleep(2) }; if !app.buttons["Done"].firstMatch.exists { open() } }

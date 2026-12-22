@@ -84,24 +84,16 @@ final class CornerLargestTests: CornerCase {
         guard strip.exists, strip.label.hasPrefix("Read next, Can Artificial Minds Feel") else {
             throw XCTSkip("no reader who has finished everything was laid down (finished.py)")
         }
-        // The laid-down place works: an essay opened from Latest comes back where it was left, deep in the text.
-        let law = "Artificial Minds and the Law"
-        guard openArticle(law) else { return fault("the Law does not open") }
-        sleep(2)
-        shot("finished-from-latest")
         func title(_ words: String) -> CGRect? { pageItems().first { $0.type == .staticText && $0.label.contains(words) && $0.frame.height > 4 }?.frame }
-        let kept = title("What comes next")
-        say("from Latest the Law stands with 'What comes next' at \(kept.map { "\(Int($0.minY))" } ?? "nowhere")")
-        back()
-        tab("Home").tap()
-        sleep(1)
         // Offered to read again, an essay opens at its top.
         guard strip.isHittable || bring(strip) else { return fault("the strip cannot be tapped") }
         strip.tap()
-        guard waitShown("can-artificial-minds-feel.html") || waitShown() else { return fault("the strip opens nothing") }
+        guard waitShown("can-artificial-minds-feel.html") else { shot("finished-strip-opens"); return fault("the strip does not open the essay it names") }
         sleep(2)
         shot("finished-from-the-strip")
-        let deep = title("The answer points back at humans"), r = readable
+        let first = title("Search me"), deep = title("The answer points back at humans"), r = readable
+        say("from the strip the essay's title stands at \(first.map { "\(Int($0.minY))" } ?? "nowhere")")
+        if !(first.map { $0.minY > 0 && $0.minY < r.maxY } ?? false) { fault("offered under Read next, the essay does not open at its top") }
         say("from the strip 'The answer points back at humans' stands at \(deep.map { "\(Int($0.minY))" } ?? "nowhere"), the window ends at \(Int(r.maxY))")
         if let deep, deep.minY < r.maxY { fault("offered under Read next, the essay opens deep in its text") }
         // Read for more than 20 seconds, it is the essay to go on with.
