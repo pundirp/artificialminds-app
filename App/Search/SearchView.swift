@@ -56,6 +56,8 @@ struct SearchContent: View {
     var body: some View {
         let status = model.search == nil && query.count >= 2 ? SearchStatus.loading : results.status
         NavigationStack {
+            VStack(spacing: 0) {
+            header
             VStack(alignment: .leading, spacing: 0) {
                 // The field and its note on paper, over the list: results pass cleanly under them, and no cut line of a
                 // result shows above the field (blind A21).
@@ -96,10 +98,10 @@ struct SearchContent: View {
                         }
                     }
                     .padding(.vertical, 6)
+                    .watchesDrags(drag)
                 }
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
-                .notesDrags(drag)
                 .clipped()
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
@@ -107,6 +109,7 @@ struct SearchContent: View {
             .padding(.horizontal, Layout.side)
             .padding(.top, 8)
             .frame(maxWidth: .infinity)
+            }
             .background(Theme.paper)
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
@@ -146,27 +149,32 @@ struct SearchContent: View {
                 // Back from a result, the query is there and the list is what the reader came back to: no keyboard over it.
                 if query.isEmpty { fieldFocused = true }
             }
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    SmallCapsLabel(text: Words.search, color: Theme.ink)
-                        .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                        .accessibilityAddTraits(.isHeader)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { dismiss() } label: {
-                        Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                    }.buttonStyle(.plain)   // the mock's word
-                        .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
-                }
-                .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
-            }
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $homeLine) { homeIntroduction($0) }
         }
         .background { KeyCatcher(escape: {
             if homeLine != nil { homeLine = nil } else { dismiss() }
         }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+    }
+
+    /// The title and Done, over the list and never on it, as Settings has them: on the folded Duo the system's bar slid
+    /// away as the results scrolled, and Done with it (Duet's walk, item 14).
+    private var header: some View {
+        ZStack {
+            SmallCapsLabel(text: Words.search, color: Theme.ink)
+                .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+                .accessibilityAddTraits(.isHeader)
+            HStack {
+                Spacer()
+                Button { dismiss() } label: {
+                    Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }.buttonStyle(.plain)   // the mock's word
+                    .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
+        .padding(.horizontal, CGFloat(Layout.side))
+        .padding(.top, 6)
     }
 
     /// The query for the list of pieces: every piece when neither the search nor a title has these words.
@@ -382,6 +390,7 @@ struct SearchContent: View {
                 if let target { proxy.scrollTo(target, anchor: .center) }
             }
         }
+        .toolbar(.visible, for: .navigationBar)
         .navigationTitle(Words.Tab.home)
         .navigationBarTitleDisplayMode(.inline)
     }

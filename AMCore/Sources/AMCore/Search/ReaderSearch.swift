@@ -32,6 +32,13 @@ extension SearchEngine {
     public func searchForReader(_ input: String, pass: SearchPass = .entered) -> SearchResults {
         let query = input.precomposedStringWithCanonicalMapping
         var result = search(query, pass: pass)
+        // A short common word alone ("new", "can", "own") is read as the beginning of a longer one while typing, and the
+        // lines that hold the word itself are left out: "new" gave 50 results where the website's Enter gives 199. Once
+        // typing pauses the reader gets the longer answer of the two, and Search keeps it.
+        if pass == .paused {
+            let whole = search(query, pass: .entered)
+            if whole.total > result.total { result = whole }
+        }
         let folded = SearchText.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         guard folded.count > 2, folded.first == 34, folded.last == 34 else { return result }
         let title = folded.dropFirst().dropLast()

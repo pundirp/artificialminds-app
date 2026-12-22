@@ -157,6 +157,19 @@ final class ReaderSearchTests: XCTestCase {
         }
     }
 
+    /// The short common words: Search never lists fewer lines than the website's Enter, and typing agrees with it.
+    func testShortCommonWordsFindTheirOwnLines() throws {
+        let engine = try bundled()
+        for word in ["new", "can", "own", "one", "say", "old", "the", "art", "law"] {
+            let after = engine.searchForReader(word, pass: .searchKey)
+            XCTAssertGreaterThanOrEqual(after.total, engine.search(word, pass: .entered).total, word)
+            XCTAssertEqual(after, engine.searchForReader(word, pass: .paused), word)
+        }
+        XCTAssertTrue(engine.searchForReader("new", pass: .searchKey).groups.contains { g in
+            g.hits.contains { $0.line.text.lowercased().split { !$0.isLetter }.contains("new") }
+        })
+    }
+
     /// Finding 10: a real word is never answered with nothing. Every word of four letters or more in the articles'
     /// titles and chapter names, while typing and after Search.
     func testEveryWordOfATitleOrChapterIsFound() throws {

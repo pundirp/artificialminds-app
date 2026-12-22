@@ -144,21 +144,23 @@ private struct ReadingMenu: View {
                     InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44).contentShape(Rectangle())
                 }.accessibilityLabel(Words.close)
             }.padding(.top, 12)
-            HStack {
-                Button {
-                    focus = false
-                    map = filter.isEmpty ? !map : true
-                    query = ""
-                } label: {
-                    Text("Full site map").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                }.accessibilityAddTraits(map && filter.isEmpty ? .isSelected : [])
-                Spacer()
-                Button(action: settings) { Text(Words.settings).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
+            // Side by side where both names fit on one line, else one under the other: at the largest text "Settings"
+            // broke into "Setting / s" (Duet's item 13).
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    mapButton(filter).fixedSize()
+                    Spacer(minLength: 16)
+                    settingsButton.fixedSize()
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    mapButton(filter)
+                    settingsButton
+                }.frame(maxWidth: .infinity, alignment: .leading)
             }.frame(minHeight: 44)
             Divider()
             ScrollView {
                 if map || !filter.isEmpty {
-                    ArticleMap(query: filter, drag: drag, select: select)
+                    ArticleMap(query: filter, drag: drag, select: select).watchesDrags(drag)
                     if !showAbout && !shown.contains(where: { page in
                         ReaderSearch.matches(page.title, query: filter) ||
                         page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
@@ -173,18 +175,36 @@ private struct ReadingMenu: View {
                         ForEach(Array(pages.enumerated()), id: \.element.id) { index, page in
                             tile(page, index + 1)
                         }
-                    }.padding(.vertical, 14)
+                    }.padding(.vertical, 14).watchesDrags(drag)
                 }
                 if showAbout {
                     Button { drag.tap { select(SiteURL.root.appendingPathComponent("about/about.html")) } } label: {
                         Text(about).frame(minHeight: 44).contentShape(Rectangle())
                     }
                 }
-            }.scrollDismissesKeyboard(.interactively).notesDrags(drag)
+            }.scrollDismissesKeyboard(.interactively)
                 .id(filter)
         }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
             .font(Theme.serif(17)).buttonStyle(.plain)
             .onAppear { focus = searching }
+    }
+
+    private func mapButton(_ filter: String) -> some View {
+        Button {
+            focus = false
+            map = filter.isEmpty ? !map : true
+            query = ""
+        } label: {
+            Text("Full site map").lineLimit(1).minimumScaleFactor(0.6)
+                .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+        }.accessibilityAddTraits(map && filter.isEmpty ? .isSelected : [])
+    }
+
+    private var settingsButton: some View {
+        Button(action: settings) {
+            Text(Words.settings).lineLimit(1).minimumScaleFactor(0.6)
+                .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+        }
     }
 
     private func tile(_ page: Piece, _ number: Int) -> some View {
