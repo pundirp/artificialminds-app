@@ -1,0 +1,80 @@
+# Temporary, for branch fable/ios-merge-check-1221-f4 only: does f10a1e8 build and do its core tests pass. Never merged.
+# GitHub's own runners alone, no secret, no upload, no UI test. The steps copy ci.yml's.
+name: fable-merge-check
+
+on:
+  push:
+    branches: ['fable/ios-merge-check-1221-f4']
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: AMCore on Linux
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Privacy manifests
+        run: |
+          command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
+          python3 tools/check-privacy.py
+      - name: Index words
+        run: |
+          python3 -c "import html.parser, json, urllib.parse" 2>/dev/null || { apt-get update -qq && apt-get install -y -qq python3 >/dev/null; }
+          python3 tools/sync-index-words.py --check-bundle
+      - name: Test AMCore
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | tee ../core-tests.txt
+
+  build:
+    name: Release and Debug builds, no tests
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+      - name: Generate the Xcode project
+        run: |
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+          git diff --stat
+      - name: Release build for a device, unsigned
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED-release" \
+            CODE_SIGNING_ALLOWED=NO | tee release-build.log | grep -E "error:|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED" release-build.log || { echo "::error::The Release build failed."; exit 1; }
+          APP="$DERIVED-release/Build/Products/Release-iphoneos/ArtificialMinds.app"
+          for w in "-uiTesting" "AM_SITE_TEST_ID" "127.0.0.1" "LocalSiteClient" "site-test-"; do
+            n="$(strings "$APP/ArtificialMinds" | grep -c -- "$w" || true)"
+            echo "RELEASE strings '$w': $n"
+          done
+          echo "RELEASE bundle entries:"; ls "$APP"; ls "$APP/Contract"
+          if strings "$APP/ArtificialMinds" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
+          echo "Release binary holds no test switch."
+      - name: Debug build for testing, an iPhone simulator
+        if: always()
+        timeout-minutes: 30
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$DERIVED" ONLY_ACTIVE_ARCH=NO ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO | tee debug-build.log | grep -E "error:|\*\* (TEST )?BUILD" || true
+          grep -q "BUILD SUCCEEDED" debug-build.log || { echo "::error::The Debug build failed."; exit 1; }
