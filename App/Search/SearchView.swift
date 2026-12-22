@@ -42,12 +42,16 @@ struct SearchContent: View {
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
     /// The reader's last drag of the list. A plain box: noting it draws nothing.
-    private final class Drag { var moving = false; var ended: CFTimeInterval = 0 }
+    private final class Drag { var held = false; var moved: CFTimeInterval = 0; var ended: CFTimeInterval = 0 }
     @State private var drag = Drag()
     /// Runs a row's tap, unless the finger was scrolling. A finger that rested a tenth of a second on a row and then
     /// scrolled the list still opened that row as it lifted (iPhone SE, run 51003513664).
     private func tap(_ action: () -> Void) {
-        guard !drag.moving, CACurrentMediaTime() - drag.ended > 0.15 else { return }
+        // VoiceOver and Switch Control press a row with no finger on it, also just after they scrolled the list.
+        if !UIAccessibility.isVoiceOverRunning && !UIAccessibility.isSwitchControlRunning {
+            let now = CACurrentMediaTime()
+            if (drag.held && now - drag.moved < 2) || now - drag.ended < 0.15 { return }
+        }
         action()
     }
     @State private var expanded = Set<URL>()
@@ -106,8 +110,9 @@ struct SearchContent: View {
                 }
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
+                .onScrollGeometryChange(for: CGFloat.self, of: { $0.contentOffset.y }) { _, _ in drag.moved = CACurrentMediaTime() }
                 .onScrollPhaseChange { old, new in
-                    drag.moving = new == .interacting
+                    drag.held = new == .interacting
                     if old == .interacting { drag.ended = CACurrentMediaTime() }
                 }
                 .clipped()

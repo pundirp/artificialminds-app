@@ -50,32 +50,8 @@ struct GalleryView: View {
     }
     @State private var gridOrigin: GridOrigin?
     /// The first picture of the top row in sight, and the layout it was seen in. A plain box: noting it draws nothing.
-    private final class Sight {
-        var top: GridOrigin?
-        /// Today's picture is in sight, and how far the gallery is scrolled from its top.
-        var today = true
-        var offset: CGFloat = 0
-        /// When the gallery first showed: the window's size settles in its first moment, and that is no turn.
-        var since = Date()
-    }
+    private final class Sight { var top: GridOrigin? }
     @State private var sight = Sight()
-    /// Where a place above the first row comes back after a quit: the offset the reader left (see `notePlace`).
-    @State private var markOffset: CGFloat = 0
-    private static let mark = "gallery-mark", todayAnchor = "gallery-today-block"
-
-    /// The place a relaunch comes back to: the top row in sight, or, while Today's picture is still in sight over the
-    /// first row, the offset itself. One short scroll used to count as the top (corner tests, finding 7).
-    private func notePlace() {
-        if !sight.today, let top = sight.top { LastPlace.save(top.picture, LastPlace.galleryRow) }
-        else if sight.offset > 20 { LastPlace.save("@\(Int(sight.offset))", LastPlace.galleryRow) }
-        else { LastPlace.save(nil, LastPlace.galleryRow) }
-    }
-
-    /// The offset of a place kept above the first row.
-    private static func keptOffset() -> CGFloat? {
-        guard LastPlace.read(LastPlace.galleryPicture) == nil, let kept = LastPlace.read(LastPlace.galleryRow), kept.hasPrefix("@") else { return nil }
-        return Int(kept.dropFirst()).map { CGFloat($0) }
-    }
     // During a return to the top, passing rows must not become the new restore target.
     @State private var returningToTop = false
     /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when
@@ -172,8 +148,6 @@ struct GalleryView: View {
                     if let today {
                         TodayBlock(picture: today, width: inner, height: g.size.height)
                             .padding(.top, 20)
-                            .id(Self.todayAnchor)
-                            .onScrollVisibilityChange(threshold: 0.2) { sight.today = $0 }
                     }
                     CollectionHeading(count: pictures.count)
                         .padding(.top, 28)
@@ -203,44 +177,31 @@ struct GalleryView: View {
                     .padding(.bottom, 28)
                 }
                 .padding(.horizontal, side)
-                .background(alignment: .top) {
-                    VStack(spacing: 0) {
-                        Color.clear.frame(height: markOffset)
-                        Color.clear.frame(height: 1).id(Self.mark)
-                    }
-                    .accessibilityHidden(true)
-                }
             }
-            .onScrollGeometryChange(for: CGFloat.self, of: { $0.contentOffset.y + $0.contentInsets.top }) { _, y in sight.offset = y }
             // The row at the top is noted as its first picture's id, so it means the same place at any column count
             // (review S-08). Noted, not driven: nothing here moves the scroll.
             .onScrollTargetVisibilityChange(idType: String.self) { ids in
                 guard !returningToTop else { return }
                 let ks = ids.compactMap { id in rows.firstIndex { rowID($0) == id } }
                 guard let k = ks.min() else { sight.top = nil; return }
-                sight.top = rows[k].pictureIDs.first.map { GridOrigin(picture: $0, layout: layout) }
-                if k > 0 { LastPlace.save(rows[k].pictureIDs.first, LastPlace.galleryRow) }
+                // The first row in sight stands under Today's picture: that is the top of the gallery, not a place in it.
+                sight.top = k == 0 ? nil : rows[k].pictureIDs.first.map { GridOrigin(picture: $0, layout: layout) }
+                LastPlace.save(rows[k].pictureIDs.first, LastPlace.galleryRow)
             }
             // A scroll by the reader wins over the picture last viewed (review S-08).
             .onScrollPhaseChange { _, phase in
                 if phase == .tracking || phase == .interacting { gridOrigin = nil }
-                if phase == .idle, !returningToTop { notePlace() }
                 if phase == .interacting {
                     returningToTop = false
                     LastPlace.save(nil, LastPlace.galleryPicture)
                 }
             }
             .onAppear {
-                if !restored { sight.since = Date() }
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
-                if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil {
-                    if let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)) {
-                        DispatchQueue.main.async { proxy.scrollTo(r, anchor: .top) }
-                    } else if let y = Self.keptOffset() {
-                        markOffset = y
-                        // Once the mark stands at its new place.
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { proxy.scrollTo(Self.mark, anchor: .top) }
-                    }
+                if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil,
+                   let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)),
+                   r != rows.first.map(rowID) {
+                    DispatchQueue.main.async { proxy.scrollTo(r, anchor: .top) }
                 }
                 restored = true
             }
@@ -254,11 +215,9 @@ struct GalleryView: View {
             .onChange(of: model.tab) { _, tab in if tab != .gallery { gridOrigin = nil } }
             // Turned, or in a window of another size, the rows change and the old offset showed other pictures (corner
             // tests, iPhone SE). The row that was in sight becomes the origin, and the task below brings it back.
-            .onChange(of: layout) { old, new in
-                guard old.width != new.width, Date().timeIntervalSince(sight.since) > 1.5, gridOrigin == nil, model.presentedPicture == nil, model.tab == .gallery else { return }
-                if sight.today {
-                    if sight.offset > 20 { DispatchQueue.main.async { proxy.scrollTo(Self.todayAnchor, anchor: .center) } }
-                } else if let top = sight.top, top.layout == old { gridOrigin = top }
+            .onChange(of: layout) { old, _ in
+                guard gridOrigin == nil, model.presentedPicture == nil, let top = sight.top, top.layout == old else { return }
+                gridOrigin = top
             }
             // Closing an unchanged picture normally leaves the exact offset alone. A size
             // change can arrive after the cover disappears, so keep the tapped ID until

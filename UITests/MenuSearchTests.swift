@@ -73,7 +73,14 @@ final class MenuSearchTests: XCTestCase {
         results(app, "protein", count: 40)
         let article = app.buttons.matching(identifier: "search-group")
             .matching(NSPredicate(format: "label CONTAINS[c] %@", "Folding a Protein, Folding a Shirt")).firstMatch
-        XCTAssertTrue(article.waitForExistence(timeout: 10))
+        // Brought up by a finger's drags: XCUITest's own scroll taps while the list still counts as held.
+        for _ in 0..<20 where !(article.exists && article.isHittable) {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)),
+                       withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        XCTAssertTrue(article.isHittable)
+        sleep(1)
         article.tap()
         menu(app, "getting wet\n")
         results(app, "getting wet", count: 8)

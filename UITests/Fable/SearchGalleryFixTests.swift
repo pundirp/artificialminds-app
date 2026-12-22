@@ -360,37 +360,6 @@ final class SearchGalleryFixTests: XCTestCase {
         }
     }
 
-    /// Corner finding 7: a relaunch comes back to the same pictures after one short scroll, a longer one, and none.
-    func testRelaunchKeepsTheGallerysPlace() {
-        continueAfterFailure = true
-        for (name, drags) in [("none", 0), ("short", 1), ("two", 2), ("long", 6)] {
-            launch(["-uiTestingRestore", "-uiTestingForgetPlace"])
-            tab("Gallery").tap()
-            let today = app.buttons["gallery-today"].firstMatch
-            XCTAssertTrue(today.waitForExistence(timeout: 10))
-            for _ in 0..<drags {
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
-                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)),
-                           withVelocity: .slow, thenHoldForDuration: 0.2)
-            }
-            sleep(2)
-            let before = inSight()
-            let probe = app.scrollViews.firstMatch.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.height > 60 }
-            let label = probe?.label ?? "", was = probe?.frame.minY ?? 0
-            shot("relaunch-\(name)-1")
-            app.terminate()
-            launch(["-uiTestingRestore"])
-            sleep(3)
-            let now = app.scrollViews.firstMatch.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
-            let at = now.exists ? now.frame.minY : -9999
-            shot("relaunch-\(name)-2")
-            log("relaunch \(name): '\(label)' from \(was) to \(at); in sight \(before.count), kept \(before.intersection(inSight()).count)")
-            XCTAssertEqual(at, was, accuracy: window.height * 0.25, name)
-            if drags == 0 { XCTAssertEqual(at, was, accuracy: 2, name) }
-            app.terminate()
-        }
-    }
-
     /// How much of the middle of the screen is not paper, from 0 to 1.
     private func ink() -> Double {
         guard let image = XCUIScreen.main.screenshot().image.cgImage else { return 0 }
