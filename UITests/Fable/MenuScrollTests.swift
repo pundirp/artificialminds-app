@@ -20,6 +20,14 @@ final class MenuScrollTests: XCTestCase {
     private func log(_ s: String) { print("SG|\(device)|\(s)") }
     private var map: XCUIElement { app.buttons["Full site map"].firstMatch }
 
+    /// The Menu's bottom edge. On an iPad it is a card in the middle of the window, as far from the foot as from the
+    /// top, and a touch under it closes the Menu; XCUITest calls a row there hittable all the same.
+    private var foot: CGFloat {
+        let w = app.windows.firstMatch.frame
+        guard w.width > 600 else { return w.maxY }
+        return w.maxY - (app.textFields.firstMatch.frame.minY - 12)
+    }
+
     private func openMenu(siteMap: Bool) {
         if !(map.exists && map.isHittable) {
             app.buttons["Menu"].firstMatch.tap()
@@ -30,16 +38,16 @@ final class MenuScrollTests: XCTestCase {
     }
 
     /// A drag inside the Menu's list, from one share of the list's height to another.
-    private func drag(_ from: CGFloat, _ to: CGFloat, rest: TimeInterval, _ speed: XCUIGestureVelocity) {
+    private func drag(_ from: CGFloat, _ to: CGFloat, rest: TimeInterval, _ speed: XCUIGestureVelocity, settle: UInt32 = 2) {
         let w = app.windows.firstMatch
-        let top = map.frame.maxY + 20, height = min(w.frame.maxY, w.frame.height * 0.85) - top
+        let top = map.frame.maxY + 20, height = min(foot - 10, w.frame.height * 0.85) - top
         // A quarter in from the map button's edge: on a row's words, on a tile, and on an iPad inside the sheet.
         let x = map.frame.minX + 60
         func at(_ y: CGFloat) -> XCUICoordinate {
             w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x - w.frame.minX, dy: top + height * y - w.frame.minY))
         }
-        at(from).press(forDuration: rest, thenDragTo: at(to), withVelocity: speed, thenHoldForDuration: 0.2)
-        sleep(2)
+        at(from).press(forDuration: rest, thenDragTo: at(to), withVelocity: speed, thenHoldForDuration: settle == 0 ? 0 : 0.2)
+        sleep(settle)
     }
 
     private func twelve(siteMap: Bool, _ name: String) {
@@ -81,6 +89,92 @@ final class MenuScrollTests: XCTestCase {
         for _ in 0..<6 where !(row.exists && row.isHittable) { drag(0.8, 0.5, rest: 0.05, .slow) }
         row.tap()
         XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15), "a tap on a row opens")
+    }
+
+    /// Settings is a list in a sheet too. Six drags that begin on a text size and six on the About row, first as
+    /// Settings was (`-uiTestingOld DRAG`, counted alone), then as it is. A tap still works.
+    func testScrollingSettingsSetsNothing() {
+        let plain = app.launchArguments
+        for old in [true, false] {
+            app.terminate()
+            app.launchArguments = plain + (old ? ["-uiTestingOld", "DRAG"] : [])
+            app.launch()
+            XCTAssertTrue(app.buttons["Menu"].firstMatch.waitForExistence(timeout: 40))
+            let title = app.descendants(matching: .any)["settings-title"].firstMatch
+            func openSettings() {
+                if title.exists { return }
+                app.buttons["Menu"].firstMatch.tap()
+                app.buttons["Settings"].firstMatch.tap()
+                XCTAssertTrue(title.waitForExistence(timeout: 10))
+                sleep(1)
+            }
+            func move(_ from: CGPoint, by dy: CGFloat, rest: TimeInterval) {
+                let zero = app.windows.firstMatch.coordinate(withNormalizedOffset: .zero)
+                zero.withOffset(CGVector(dx: from.x, dy: from.y))
+                    .press(forDuration: rest, thenDragTo: zero.withOffset(CGVector(dx: from.x, dy: from.y + dy)),
+                           withVelocity: .slow, thenHoldForDuration: 0.2)
+                sleep(1)
+            }
+            let standard = app.buttons["size-100"].firstMatch, large = app.buttons["size-135"].firstMatch
+            var set = 0, left = 0
+            openSettings()
+            if !standard.isSelected { standard.tap(); sleep(1) }
+            for k in 0..<6 {
+                move(CGPoint(x: large.frame.midX, y: large.frame.midY), by: -160, rest: [0.1, 0.4, 0.8][k % 3])
+                if large.isSelected { set += 1 }
+                // Back to the list's top, from its margin, where nothing can be pressed.
+                move(CGPoint(x: title.frame.midX, y: title.frame.maxY + 40), by: 200, rest: 0.05)
+                openSettings()
+                if !standard.isSelected { standard.tap(); sleep(1) }
+            }
+            for k in 0..<6 {
+                openSettings()
+                let about = app.buttons["About Artificial Minds"].firstMatch
+                for _ in 0..<6 where !(about.exists && about.isHittable && about.frame.midY < app.windows.firstMatch.frame.maxY - 60) {
+                    app.swipeUp(velocity: .slow)
+                }
+                let room = app.windows.firstMatch.frame.maxY - 30 - about.frame.midY
+                move(CGPoint(x: about.frame.minX + 60, y: about.frame.midY), by: min(200, room), rest: [0.1, 0.4, 0.8][k % 3])
+                if app.buttons["Back"].firstMatch.exists { left += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) }
+            }
+            log("settings \(old ? "before the guard" : "with the guard"): size set \(set) of 6, About opened \(left) of 6")
+            if !old {
+                XCTAssertEqual(set, 0)
+                XCTAssertEqual(left, 0)
+                openSettings()
+                for _ in 0..<4 where !large.isHittable { app.swipeDown(velocity: .slow); openSettings() }
+                large.tap(); sleep(1)
+                XCTAssertTrue(large.isSelected, "a tap sets the size")
+                standard.tap(); sleep(1)
+                XCTAssertTrue(standard.isSelected)
+            }
+        }
+    }
+
+    /// A tap on a list at rest always opens. Ten times: the Menu scrolled down to About, by a finger (slowly and with a
+    /// fling) or by the test's own scroll to the row, which no finger makes, then one tap on About at once.
+    func testTenTapsOnAboutAfterAScroll() {
+        var opened = 0
+        for k in 0..<10 {
+            openMenu(siteMap: k % 2 == 1)
+            let about = app.buttons["About Artificial Minds"].firstMatch
+            if k % 5 != 4 {
+                let fling = k % 5 >= 2
+                for _ in 0..<12 where !(about.exists && about.isHittable && about.frame.maxY < foot) { drag(0.85, 0.2, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow, settle: 0) }
+                let f = about.frame
+                app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + 40, dy: f.midY)).tap()
+            } else {
+                about.tap()
+            }
+            let up = app.buttons["Back"].firstMatch.waitForExistence(timeout: 12)
+            log("about \(k + 1), \(k % 2 == 1 ? "map" : "tiles"), \(k % 5 == 4 ? "the test's own scroll" : k % 5 >= 2 ? "fling" : "slow drag"): \(up ? "opened" : "NOTHING")")
+            if up { opened += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) }
+            else {
+                let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "\(device)-about-\(k + 1)"; a.lifetime = .keepAlways; add(a)
+            }
+        }
+        log("about: \(opened) of 10 opened")
+        XCTAssertEqual(opened, 10)
     }
 
     func testATapOnATileOpens() {

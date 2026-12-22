@@ -48,8 +48,10 @@ final class MenuSearchTests: XCTestCase {
             .matching(NSPredicate(format: "label CONTAINS[c] %@", "getting wet")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         row.tap()
-        XCTAssertTrue(app.navigationBars["Home"].firstMatch.waitForExistence(timeout: 10))
-        app.navigationBars["Home"].buttons.firstMatch.tap()
+        XCTAssertTrue(app.textFields["search-field"].firstMatch.waitForNonExistence(timeout: 10))
+        // The folded Duo has the page's way back in the system's rail, outside a navigation bar.
+        let inBar = app.navigationBars["Home"].buttons.firstMatch
+        (inBar.exists ? inBar : app.buttons.matching(NSPredicate(format: "identifier == 'BackButton' OR label IN %@", ["Back", "Search"])).allElementsBoundByIndex.last { $0.isHittable } ?? inBar).tap()
         results(app, "getting wet", count: 8)
     }
 

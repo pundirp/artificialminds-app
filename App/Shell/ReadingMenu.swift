@@ -160,7 +160,7 @@ private struct ReadingMenu: View {
             Divider()
             ScrollView {
                 if map || !filter.isEmpty {
-                    ArticleMap(query: filter, drag: drag, select: select)
+                    ArticleMap(query: filter, drag: drag, select: select).watchesDrags(drag)
                     if !showAbout && !shown.contains(where: { page in
                         ReaderSearch.matches(page.title, query: filter) ||
                         page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
@@ -175,14 +175,14 @@ private struct ReadingMenu: View {
                         ForEach(Array(pages.enumerated()), id: \.element.id) { index, page in
                             tile(page, index + 1)
                         }
-                    }.padding(.vertical, 14)
+                    }.padding(.vertical, 14).watchesDrags(drag)
                 }
                 if showAbout {
                     Button { drag.tap { select(SiteURL.root.appendingPathComponent("about/about.html")) } } label: {
                         Text(about).frame(minHeight: 44).contentShape(Rectangle())
                     }
                 }
-            }.scrollDismissesKeyboard(.interactively).notesDrags(drag)
+            }.scrollDismissesKeyboard(.interactively)
                 .id(filter)
         }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
             .font(Theme.serif(17)).buttonStyle(.plain)

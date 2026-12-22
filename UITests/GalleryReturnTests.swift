@@ -8,6 +8,7 @@ final class GalleryReturnTests: XCTestCase {
     override func setUp() {
         super.setUp()
         continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait   // a test before this one can leave the device on its side
         launch(fresh: true)
         gallery.tap()
     }
