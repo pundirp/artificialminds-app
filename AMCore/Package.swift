@@ -9,9 +9,12 @@ let package = Package(
     platforms: [.iOS("26.0"), .macOS("26.0")],
     products: [
         .library(name: "AMCore", targets: ["AMCore"]),
+        // For the website's publish step: checks an app.json with the app's own code (Contract/SITE-SIDE.md).
+        .executable(name: "am-index-check", targets: ["am-index-check"]),
     ],
     targets: [
         .target(name: "AMCore", exclude: ["Search/README.md"]),
+        .executableTarget(name: "am-index-check", dependencies: ["AMCore"]),
         .testTarget(
             name: "AMCoreTests",
             dependencies: ["AMCore"],

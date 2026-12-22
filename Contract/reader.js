@@ -58,7 +58,7 @@
     root.style.fontSize = (baseRoot * curFactor) + 'px';
     if (curFactor > 1.05) root.setAttribute('data-am-large', ''); else root.removeAttribute('data-am-large');
     root.style.setProperty('--am-factor', String(curFactor));
-    requestAnimationFrame(fitWide);
+    if (!settling) requestAnimationFrame(fitWide);
   }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
      outermost one that sticks out, keeps its size and scrolls sideways inside itself; nothing is cut or scaled. */
@@ -72,7 +72,11 @@
     if (curFactor <= 1.001) return;
     var list = document.body.querySelectorAll('*');
     for (var j = 0; j < list.length; j++) {
-      var el = list[j], r = el.getBoundingClientRect();
+      var el = list[j];
+      // A drawing's paths and labels are never independent scrolling boxes.
+      // Skip them before measuring, especially in long illustrated essays.
+      if (el.ownerSVGElement) continue;
+      var r = el.getBoundingClientRect();
       if (!r.width || (r.right <= W + 1 && r.left >= -1)) continue;
       /* a box that bleeds only to the left does so by design; anything past the right edge scrolls inside its box, so
          the page itself never pans sideways (sweep D4, N4-02; the page is also clipped at its edges by reader.css) */
@@ -91,8 +95,21 @@
   }
   /* The place is kept by content, not by offset, when the window changes size: a turn, the iPad's Contents column
      opening or closing (tester B-01, B-02). The place before the change is the last one read while scrolling. */
-  var keptPlace = null, keptEl = null, lastW = 0;
-  var keepT = 0;
+  var keptPlace = null, keptEl = null, lastW = 0, lastClientWidth = 0;
+  // WebKit can report a turn before the final layout width is available.
+  // Track the document's client width as well as the window viewport.
+  function widthChanged() {
+    return lastW && (innerWidth !== lastW || document.documentElement.clientWidth !== lastClientWidth);
+  }
+  function rememberWidth() {
+    lastW = innerWidth;
+    lastClientWidth = document.documentElement.clientWidth;
+  }
+  var keepT = 0, layoutGeneration = 0, settling = false;
+  /* A resize can produce several scroll events as the viewport, columns and pictures
+     change. None of those events should become the source of the next correction. */
+  var bookReturn = null, bottomInset = 0;
+  function cancelLayout() { layoutGeneration++; settling = false; bookReturn = null; }
   /* Only the reader's own scrolling (a finger, a wheel, a key, and the glide after a finger) or the app's jumps move the
      kept place. A scroll WebKit makes by itself as the page gets shorter (the iPad's Contents column closing at "The final
      reply": the page clamped into the appendix, tester B retest B-02) is not a place the reader chose. */
@@ -108,61 +125,90 @@
     clearTimeout(pollT);
     if (n <= 0) return;
     pollT = setTimeout(function () {
-      if (!lastW) lastW = innerWidth;
-      if (innerWidth === lastW && Math.abs(scrollY - keptY) > 1 && Date.now() - scrollSeen > 150) keep();
+      if (!lastW) rememberWidth();
+      if (!widthChanged() && Math.abs(scrollY - keptY) > 1 && Date.now() - scrollSeen > 150) keep();
       poll(n - 1);
     }, 200);
   }
-  var userUntil = 0, byUser = function () { userUntil = Date.now() + 2500; if (lastW && innerWidth !== lastW) scrolledSinceTurn = true; poll(14); };
+  var userUntil = 0, byUser = function () {
+    if (clippingBack) yieldClipping();
+    cancelLayout(); userUntil = Date.now() + 2500;
+    if (widthChanged()) scrolledSinceTurn = true;
+    poll(14);
+  };
   ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, byUser, { passive: true }); });
   /* The place is kept with its block itself, so a turn puts back that very block (step 4,
      D2-08). The width is taken at the reader's first scroll if the page's "load" has not come yet (a slow picture):
      before, no place was kept until then, and a turn could not put it back. */
-  function keep() { keptPlace = currentPlace(); keptEl = keptPlace ? placeEl : null; keptY = scrollY; }
+  function keep(chapter) { keptPlace = currentPlace(null, chapter); keptEl = keptPlace ? placeEl : null; keptY = scrollY; }
   addEventListener('scroll', function () {
     scrollSeen = Date.now();
-    if (!lastW) lastW = innerWidth;
-    if (innerWidth !== lastW) return;
+    if (!lastW) rememberWidth();
+    if (settling || widthChanged()) return;
     if (Date.now() > userUntil && Date.now() > jumpUntil) return;
     clearTimeout(keepT);
-    keepT = setTimeout(function () { if (innerWidth === lastW) keep(); }, 120);
+    keepT = setTimeout(function () {
+      // A jump can have saved the exact destination since this event.
+      if (!widthChanged() && (!keptPlace || scrollY !== keptY)) keep();
+    }, 120);
   }, { passive: true });
   function putBack(p, el) {
     jumpUntil = Date.now() + 700;
+    /* At the very top, restoring the first text block can scroll an illustrated
+       opening under the bar. Keep the actual top through the width change.
+       Further down, continue to follow the same block and fraction. */
+    if (!oldPlace && p === keptPlace && keptY >= 0 && keptY <= 1.5) {
+      if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     if (el && el.isConnected && el.getClientRects().length) scrollToEl(el, p.fraction);
     else applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
     keptPlace = p; keptEl = el; keptY = scrollY;
   }
+  function retainThroughLayout() {
+    clearTimeout(keepT);
+    clearTimeout(pollT);
+    flushPlace();
+    if (!keptPlace && document.body) keep();
+    var generation = ++layoutGeneration, width = innerWidth;
+    settling = true;
+    function restore() {
+      if (generation !== layoutGeneration || (!keptPlace && !bookReturn)) return;
+      if (widthChanged()) { reconcileWidth(); return; }
+      if (bookReturn) bookReturn();
+      else putBack(keptPlace, keptEl);
+    }
+    requestAnimationFrame(function () {
+      if (document.body && width === innerWidth) fitWide();
+      restore();
+    });
+    [150, 400, 900, 1600].forEach(function (ms) {
+      setTimeout(function () {
+        restore();
+        if (ms === 1600 && generation === layoutGeneration) { settling = false; bookReturn = null; }
+      }, ms);
+    });
+  }
+  function reconcileWidth() {
+    if (!widthChanged()) return;
+    rememberWidth();
+    if (scrolledSinceTurn) {
+      scrolledSinceTurn = false;
+      cancelLayout();
+      clearTimeout(pollT);
+      requestAnimationFrame(function () { fitWide(); keep(); });
+    } else retainThroughLayout();
+  }
   addEventListener('resize', function () {
-    var w = innerWidth;
-    if (w !== lastW && lastW) clearTimeout(pollT);
-    if (w !== lastW && lastW && scrolledSinceTurn) { scrolledSinceTurn = false; lastW = w; requestAnimationFrame(function () { fitWide(); keep(); }); return; }
-    if (w !== lastW && lastW) {
-      var p = keptPlace, pel = keptEl;
-      if (!p) { p = currentPlace(); pel = p ? placeEl : null; }
-      keptPlace = p; keptEl = pel;
-      requestAnimationFrame(function () {
-        fitWide();
-        if (p) putBack(p, pel);
-      });
-      /* the page keeps settling after a turn (pictures of the new width, pinned boxes, wide boxes): the place is put back
-         again a few times, until the reader touches the page (sweep D2-08, D4: 2b, 7 and 8 lost it) */
-      var touched = false, mark = function () { touched = true; };
-      addEventListener('touchstart', mark, { once: true, passive: true });
-      addEventListener('wheel', mark, { once: true, passive: true });
-      [150, 400, 900, 1600].forEach(function (ms) {
-        setTimeout(function () {
-          if (touched || !p || innerWidth !== w) return;
-          /* the place kept now: a place put back on load since the resize (the first launch's) wins over the one read
-             before it (step 7, S7-firstrun-04) */
-          if (!oldPlace && keptPlace) putBack(keptPlace, keptEl); else putBack(p, pel);
-        }, ms);
-      });
-    } else requestAnimationFrame(function () { fitWide(); });
-    lastW = w;
+    if (widthChanged()) reconcileWidth();
+    else requestAnimationFrame(fitWide);
   });
-  addEventListener('load', function () { lastW = innerWidth; if (!keptPlace) keep(); });
-  var movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
+  addEventListener('load', function () {
+    if (!lastW) rememberWidth();
+    else reconcileWidth();
+    if (!keptPlace) keep();
+  });
+  var contentsChosen = false, movedSinceGoto = false, markMoved = function () { movedSinceGoto = true; };
   addEventListener('touchstart', markMoved, { passive: true });
   addEventListener('wheel', markMoved, { passive: true });
   addEventListener('keydown', markMoved, { passive: true });
@@ -189,9 +235,11 @@
     s.setProperty('--am-side', (i.side || 0) + 'px');
     if (i.side > 0) document.documentElement.setAttribute('data-am-side', ''); else document.documentElement.removeAttribute('data-am-side');
     readingLine = (i.top || 0) + 16;
+    bottomInset = i.bottom || 0;
     document.documentElement.style.scrollPaddingTop = ((i.top || 0) + 12) + 'px';   /* sweep D-F09: the real bar */
     if (stickies) { try { fixSticky(); } catch (e) {} }   /* a turn changes the bar (sweep D-P06) */
     /* the bars' inset can arrive after the page said where its title is (the Duo, sitting 9): say it again */
+    if (lastW) requestAnimationFrame(reconcileWidth);
     if (headSent) requestAnimationFrame(function () { requestAnimationFrame(postHead); });
   }
 
@@ -206,11 +254,18 @@
     var t = g.getBoundingClientRect();
     return t.height > 0 ? t : r;
   }
-  function blockAt(y) {
-    var list = article().querySelectorAll(BLOCKS), best = null;
+  /* The Canon's shelf label stays pinned while a book passes underneath.
+     Keep the book and its fractional offset, including the gaps between its text. */
+  var placeBlocks = BLOCKS + ', article.shelf-card';
+  function blockAt(y, scope) {
+    var list = (scope || article()).querySelectorAll(placeBlocks), best = null;
     for (var i = 0; i < list.length; i++) {
       var r = textBox(list[i]);
-      if (r.height === 0) continue;
+      if (r.height === 0 || r.bottom <= y) continue;
+      if (list[i].closest('.shelf-sticky')) continue;
+      var side = list[i].closest('.netside > .stick');
+      if (side && getComputedStyle(side).position === 'sticky') continue;
+      if (list[i].matches('article.shelf-card') && r.top <= y) return list[i];
       if (r.top <= y && r.bottom > y) { best = list[i]; if (!list[i].querySelector(BLOCKS)) break; }
       if (r.top > y) { best = best || list[i]; break; }
     }
@@ -232,7 +287,11 @@
   function headingAbove(el) {
     var hs = article().querySelectorAll('h1[id], h2[id], h3[id], [data-chapter][id]'), found = null;
     var top = el.getBoundingClientRect().top;
-    for (var i = 0; i < hs.length; i++) { if (hs[i].getBoundingClientRect().top <= top + 1) found = hs[i]; else break; }
+    for (var j = 0; j < anchors.length; j++) {
+      if (anchors[j].getClientRects().length && anchors[j].getBoundingClientRect().top <= top + 1) found = anchors[j];
+    }
+    if (found) return found;
+    for (var i = 0; i < hs.length; i++) { if (!hs[i].getClientRects().length) continue; if (hs[i].getBoundingClientRect().top <= top + 1) found = hs[i]; else break; }
     return found;
   }
   function inBack(el) {
@@ -242,17 +301,207 @@
     return !!(h && appendixIds[h.id]);
   }
   var placeEl = null;   /* the block of the last place worked out (kept beside it: a place goes to the app as data) */
-  function currentPlace() {
-    var el = blockAt(readingLine);
+  function fractionAt(r) {
+    return r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0;
+  }
+  /* The width and block heights have already changed by the time resize fires.
+     Sample only the node and geometry during a glide. Defer path, key, heading
+     and the Swift message until scrolling stops or a layout change intervenes. */
+  function sampleLine() {
+    var el = null, section = null;
+    if (document.elementsFromPoint) {
+      var root = article();
+      /* Blank lines are common during a glide. Look just below the gap for
+         the next block before resorting to a walk from the top of the page.
+         Fractions still refer to the original reading line. */
+      for (var offset = 0; !el && offset <= 24; offset += 8) {
+        var hits = document.elementsFromPoint(innerWidth / 2, readingLine + offset);
+        for (var i = 0; i < hits.length; i++) {
+          if (!section && root.contains(hits[i])) section = hits[i].closest('section');
+          var block = hits[i].closest('article.shelf-card') || hits[i].closest(BLOCKS);
+          if (!block || !root.contains(block) || block.closest('.shelf-sticky')) continue;
+          var side = block.closest('.netside > .stick');
+          if (side && getComputedStyle(side).position === 'sticky') continue;
+          el = block;
+          break;
+        }
+      }
+    }
+    /* In a paragraph gap prefer the nearby section over walking a whole essay. */
+    if (!el && section && root.contains(section)) el = blockAt(readingLine, section);
+    if (!el) el = blockAt(readingLine);
+    return el ? { el: el, fraction: fractionAt(el.getBoundingClientRect()), y: scrollY,
+      max: Math.max(1, document.documentElement.scrollHeight - innerHeight) } : null;
+  }
+  /* The Canon closes back to the exact shelf offset unless the title moved
+     during detail. After a reflow keep its old screen position where possible,
+     clear of the pinned shelf heading, toolbar and home indicator. */
+  function rememberBook(card) {
+    var y = scrollY, title = card && card.querySelector('.book-title');
+    var before = title && title.getBoundingClientRect();
+    var width = innerWidth, height = innerHeight, line = readingLine, bottom = bottomInset;
+    var previous;
+    return function () {
+      var target = y;
+      if (before && title.isConnected && title.getClientRects().length) {
+        var rect = title.getBoundingClientRect(), top = scrollY + rect.top;
+        if (width !== innerWidth || height !== innerHeight || line !== readingLine || bottom !== bottomInset ||
+            Math.abs(top - y - before.top) > 1 || Math.abs(rect.height - before.height) > 1) {
+          var column = card.closest('.shelf-col');
+          var label = column && column.querySelector('.shelf-sticky');
+          var start = readingLine + (label ? label.getBoundingClientRect().height : 0);
+          var end = innerHeight - bottomInset - 12 - rect.height;
+          target = Math.max(0, top - Math.max(start, Math.min(before.top, end)));
+        }
+      }
+      if (target === previous) return;
+      var changed = previous !== undefined || Math.abs(target - y) > 1;
+      previous = target;
+      scrollTo({ top: target, behavior: 'instant' });
+      if (changed) {
+        pendingLine = sampleLine();
+        flushPlace();
+      } else keep();
+    };
+  }
+  /* The Canon's Next 50 filter changes which cards surround the saved block.
+     Let the page's own buttons update both the grid and their pressed states. */
+  var canonChips = null, restoringFilter = false;
+  /* The Canon detail scrolls inside the page. Keep its anchor separate from
+     the underlying article, including the genre and the exact Back target. */
+  var canonDetail = null;
+  function bookPlaces(dialog) {
+    var shelf, active, pending, saveTimer, generation = 0;
+    function blocks() { return dialog.querySelectorAll('h5, p, li, .verdict-head'); }
+    function save() {
+      clearTimeout(saveTimer);
+      if (!active) return;
+      var maximum = Math.max(1, dialog.scrollHeight - dialog.clientHeight);
+      var progress = Math.max(0, Math.min(1, dialog.scrollTop / maximum));
+      var line = dialog.getBoundingClientRect().top + 16;
+      var key = '', fraction = 0;
+      if (progress > 0 && progress < 1) {
+        var list = blocks();
+        for (var i = 0; i < list.length; i++) {
+          var r = list[i].getBoundingClientRect();
+          if (r.height && r.top <= line && line < r.bottom) {
+            key = placeKey(list[i].textContent);
+            fraction = (line - r.top) / r.height;
+            break;
+          }
+        }
+      }
+      post('place', Object.assign({}, shelf, { canonBook: {
+        id: active.id, title: active.title, block: key, fraction: fraction, progress: progress
+      }}));
+    }
+    function cancel() { generation++; }
+    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(function (name) {
+      dialog.addEventListener(name, cancel, { passive: true });
+    });
+    dialog.addEventListener('scroll', function () {
+      if (!active) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(save, 120);
+    }, { passive: true });
+    function identity(card) {
+      var heading = card && card.querySelector('.book-title');
+      return heading && { id: card.getAttribute('data-id'), title: heading.textContent.trim() };
+    }
+    return {
+      capture: function () { shelf = currentPlace(); },
+      reopen: function (saved) {
+        if (active || !saved) return;
+        // IDs are positional. Do not open another title if the list changed.
+        var cards = document.querySelectorAll('.card[data-id]');
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i], info = identity(card);
+          if (!info || info.id !== saved.id || info.title !== saved.title || !card.getClientRects().length) continue;
+          card.click();
+          if (dialog.closest('.am-book.open')) pending = saved;
+          return;
+        }
+      },
+      open: function (card) {
+        active = shelf && identity(card);
+        var saved = pending, token = ++generation;
+        pending = null;
+        if (!active || !saved || active.id !== saved.id || active.title !== saved.title) { save(); return; }
+        function restore() {
+          if (!active || token !== generation) return;
+          var y = saved.progress * Math.max(0, dialog.scrollHeight - dialog.clientHeight);
+          if (saved.block) {
+            var list = blocks();
+            for (var i = 0; i < list.length; i++) {
+              if (placeKey(list[i].textContent) !== saved.block) continue;
+              var r = list[i].getBoundingClientRect();
+              if (!r.height) continue;
+              y = dialog.scrollTop + r.top - dialog.getBoundingClientRect().top - 16 + saved.fraction * r.height;
+              break;
+            }
+          }
+          dialog.scrollTop = y;
+        }
+        restore();
+        requestAnimationFrame(restore);
+        [150, 500, 1200].forEach(function (ms) { setTimeout(restore, ms); });
+      },
+      close: function () {
+        cancel();
+        clearTimeout(saveTimer);
+        active = pending = shelf = null;
+      },
+      save: save,
+      showing: function () { return !!active; },
+      scroll: function (dy) { cancel(); dialog.scrollTop += dy; }
+    };
+  }
+
+  function setupCanon() {
+    if (canonChips || !document.querySelector('#modal .modal-book')) return;
+    canonChips = Array.from(document.querySelectorAll('.controls button.chip[data-filter]'));
+    if (!canonChips.length) return;
+    addEventListener('click', function (event) {
+      if (restoringFilter || !event.target.closest) return;
+      var chip = event.target.closest('button[data-filter]');
+      if (canonChips.indexOf(chip) === -1) return;
+      /* The site's click handler has just run. A choice without another scroll
+         must survive Back, including a change to All during a restore retry. */
+      contentsChosen = movedSinceGoto = true;
+      cancelLayout();
+      pendingLine = null;
+      keep();
+      if (keptPlace) post('place', keptPlace);
+    });
+  }
+  function restoreCanon(filter) {
+    if (!canonChips || (filter !== 'fiction' && filter !== 'nonfiction')) return;
+    var chip = canonChips.find(function (c) { return c.getAttribute('data-filter') === filter; });
+    if (!chip || chip.getAttribute('aria-pressed') === 'true') return;
+    restoringFilter = true;
+    try { chip.click(); } finally { restoringFilter = false; }
+  }
+  function currentPlace(sample, chapter) {
+    var el = sample ? sample.el : blockAt(readingLine);
+    // A resolved chapter is authoritative on a direct jump. The first block at
+    // the rule can still belong to the previous section while layout settles.
+    if (chapter && (!el || headingAbove(el) !== chapter)) el = chapter;
     placeEl = el;
     if (!el) return null;
-    var r = el.getBoundingClientRect(), h = headingAbove(el);
-    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    return {
+    var h = chapter || headingAbove(el);
+    var max = sample ? sample.max : Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    var place = {
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
-      headingId: h ? h.id : null, fraction: r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0,
-      progress: Math.min(1, Math.max(0, scrollY / max)), inBack: inBack(el)
+      headingId: h ? (chapterIDs.get(h) || h.id) : null,
+      fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
+      progress: Math.min(1, Math.max(0, (sample ? sample.y : scrollY) / max)), inBack: inBack(el)
     };
+    if (canonChips) {
+      var active = canonChips.find(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
+      var filter = active && active.getAttribute('data-filter');
+      if (filter === 'fiction' || filter === 'nonfiction') place.canonFilter = filter;
+    }
+    return place;
   }
 
   /* ------------------------------------------------------------ going back to a place */
@@ -275,6 +524,7 @@
     return null;
   }
   function scrollToEl(el, fraction) {
+    reveal(el);
     jumpUntil = Date.now() + 700;   /* a jump is not the reader scrolling: the bars stay (tester B-04) */
     var r = el.getBoundingClientRect();
     /* instant, even on pages that set scroll-behavior: smooth (4, 5, 8): a smooth jump outlived the 700 ms and hid
@@ -282,7 +532,7 @@
     scrollTo({ top: Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine), behavior: 'instant' });
   }
   function findBy(test) {
-    var list = article().querySelectorAll(BLOCKS);
+    var list = article().querySelectorAll(placeBlocks);
     for (var i = 0; i < list.length; i++) if (test(list[i])) return list[i];
     return null;
   }
@@ -293,8 +543,8 @@
       else if (s.kind === 'key') { el = findBy(function (b) { return placeKey(b.textContent) === s.key; }); }
       else if (s.kind === 'quote') { el = findBy(function (b) { return quote(b.textContent).indexOf(s.quote) === 0; }); }
       else if (s.kind === 'heading') { el = document.getElementById(s.id) || headingBySlug(s.id); }
-      else if (s.kind === 'top') { scrollTo({ top: 0, behavior: 'instant' }); return 'top'; }
-      if (el) { scrollToEl(el, s.fraction); return s.kind; }
+      else if (s.kind === 'top') { scrollTo({ top: 0, behavior: 'instant' }); return { kind: 'top' }; }
+      if (el) { scrollToEl(el, s.fraction); return { kind: s.kind, el: el }; }
     }
     return null;
   }
@@ -398,6 +648,7 @@
     /* The block the search line named (its id, or its chapter): the words are looked for there first, and with no
        match the page lands on that block with nothing marked, never in another paragraph (sweep D3). */
     var scope = within ? (document.getElementById(within) || headingBySlug(within)) : null;
+    if (scope) reveal(scope);
     if (scope && /^h[1-6]$/i.test(scope.tagName)) scope = scope.closest('section, article') || null;
     /* Only a block where the reader can see the words (step 6, S6-webkit-01): 2b's map figure holds a hidden copy of
        the state it shows, and the words are looked for after it, in the list of the states. */
@@ -448,41 +699,295 @@
 
 
   /* ------------------------------------------------------------ from the app */
-  function receive(m) {
+  var anchors = [], chapterIDs = new WeakMap();
+  function reveal(el) {
+    for (var node = el; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+  }
+  function ending(m) {
+    if (document.getElementById('am-ending')) return;
+    var node = function (tag, text) {
+      var n = document.createElement(tag);
+      if (text) n.textContent = text;
+      return n;
+    };
+    var root = article(), used = new Set();
+    /* Finch and the Canon use index slugs, with no id on the actual headings.
+       Keep the index identity for the sidebar without changing the page's DOM. */
+    anchors = m.chapters.map(function (id) {
+      var el = document.getElementById(id);
+      if (el) return el;
+      el = headingBySlug(id);
+      if (!el || slug(el.textContent) !== slug(id)) return null;
+      chapterIDs.set(el, id);
+      return el;
+    }).filter(Boolean);
+    // Feel has a standalone sources heading, with the notes in its following sibling.
+    var heading = root.querySelector('div.chapter#sources');
+    var notes = heading && heading.nextElementSibling;
+    if (notes && notes.matches('section.leaf') && notes.querySelector('ol.notes') && !heading.closest('details')) {
+      var sources = node('details');
+      sources.className = 'am-fold';
+      heading.before(sources);
+      var label = node('summary');
+      label.textContent = heading.textContent.trim();
+      label.id = heading.id;
+      heading.remove();
+      sources.append(label, notes);
+      used.add(heading);
+      appendixIds[heading.id] = true;
+    }
+    // Use the index's exact titles. Preserve IDs for citations, search and Contents.
+    var members = m.sections.filter(function (entry) {
+      var el = document.getElementById(entry.id);
+      if (!el || !root.contains(el) || used.has(el) || el.closest('details') ||
+          entry.title === 'Appendix' || /^(s-)?appendi(x|ces)$/.test(entry.id)) return false;
+      used.add(el);
+      appendixIds[el.id] = true;
+      anchors.push(el);
+      return true;
+    });
+    if (members.length) {
+      var first = document.getElementById(members[0].id);
+      var last = document.getElementById(members[members.length - 1].id);
+      var parent = first.parentElement;
+      while (parent && parent !== root && !parent.contains(last)) parent = parent.parentElement;
+      var start = first;
+      while (start.parentElement !== parent) start = start.parentElement;
+      var stop = last;
+      while (stop.parentElement !== parent) stop = stop.parentElement;
+      // A Likely Story and Attention put the prose beside the heading.
+      if (stop.matches('h3.apx,div.part.leaf')) {
+        while (stop.nextElementSibling &&
+               !stop.nextElementSibling.matches('h2,h3,footer,script,nav,[data-end],.chapter,.section')) {
+          stop = stop.nextElementSibling;
+        }
+      }
+      var fold = node('details');
+      fold.className = 'am-fold am-appendix';
+      var summary = node('summary');
+      members.forEach(function (entry) { summary.append(node('span', entry.title)); });
+      start.before(fold);
+      fold.append(summary);
+      var after = stop.nextElementSibling;
+      while (fold.nextElementSibling && fold.nextElementSibling !== after) fold.append(fold.nextElementSibling);
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a) {
+        try { reveal(document.getElementById(decodeURIComponent(a.hash.slice(1)))); } catch (_) {}
+      }
+    }, true);
+    var footer = node('div');
+    footer.id = 'am-ending';
+    footer.setAttribute('data-no-zoom', '');
+    if (m.links.length) footer.append(node('h3', 'Read next'));
+    m.links.forEach(function (link) {
+      var row = node('a');
+      row.href = link.url;
+      row.setAttribute('aria-label', link.title);
+      if (link.art) {
+        var pic = node('img');
+        pic.alt = ''; pic.src = link.art;
+        row.append(pic);
+      }
+      row.append(node('span', link.title));
+      footer.append(row);
+    });
+    var share = node('details');
+    share.append(node('summary', 'Share'));
+    ['Copy link', 'Email', 'WhatsApp', 'LinkedIn', 'X', 'Bluesky'].forEach(function (choice, i) {
+      var button = node('button', choice);
+      button.type = 'button';
+      button.addEventListener('click', function (e) {
+        if (e.isTrusted) post('sendArticle', { choice: choice });
+      });
+      (i ? share : footer).append(button);
+    });
+    footer.append(share);
+    root.append(footer);
+    var book = document.querySelector('#modal .modal-book');
+    if (book) {
+      var modal = book.closest('#modal');
+      modal.classList.add('am-book');
+      // Use the site's book data with the reader's Back and a separate scroll position.
+      var dialog = modal.querySelector('.modal-dialog');
+      var returnToShelf, origin, hiddenSiblings = [], opened = false;
+      var remember = function (event) {
+        if (opened) return;
+        origin = event.target.closest && event.target.closest('[data-id]');
+        returnToShelf = origin ? rememberBook(origin) : null;
+        if (canonDetail && origin) canonDetail.capture();
+      };
+      document.addEventListener('pointerdown', remember, true);
+      document.addEventListener('keydown', remember, true);
+      document.addEventListener('click', remember, true);
+      modal.setAttribute('role', 'main');
+      modal.removeAttribute('aria-modal');
+      var title = document.getElementById('modalTitle');
+      if (title && dialog) canonDetail = bookPlaces(dialog);
+      var notify = function () {
+        var open = modal.classList.contains('open');
+        if (open === opened) return;
+        opened = open;
+        if (open) {
+          cancelLayout();
+          for (var p = modal; p && p !== document.body; p = p.parentElement) {
+            Array.from(p.parentElement.children).forEach(function (s) {
+              if (s !== p && !s.inert) { s.inert = true; hiddenSiblings.push(s); }
+            });
+          }
+          movedSinceGoto = true;
+          pendingLine = null;
+          dialog.scrollTop = 0;
+          if (canonDetail) canonDetail.open(origin);
+          if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+        } else {
+          if (canonDetail) canonDetail.close();
+          hiddenSiblings.forEach(function (s) { s.inert = false; });
+          hiddenSiblings = [];
+          if (origin && origin.isConnected) origin.focus({ preventScroll: true });
+          if (returnToShelf) {
+            // Supersede restoration of the unrelated paragraph behind the detail.
+            // The normal layout retries handle late WebKit reflow, and user input cancels them.
+            cancelLayout();
+            pendingLine = null;
+            scrolledSinceTurn = false;
+            bookReturn = returnToShelf;
+            returnToShelf = null;
+            retainThroughLayout();
+            bookReturn();
+            if (canonDetail && keptPlace) post('place', keptPlace);
+          }
+        }
+        post('book', { open: open });
+      };
+      new MutationObserver(notify).observe(modal, { attributes: true, attributeFilter: ['class'] });
+      notify();
+    }
+  }
+
+  /* The full-size newspaper closes through the page's own Escape handler. Its
+     history.back() can restore the old scroll position after popstate. Wait for
+     that traversal before landing, keeping only the last Contents choice. */
+  var clippingJump = null, clippingBack = null;
+  function yieldClipping() {
+    // A gesture or a newer action supersedes the queued sidebar selection.
+    if (clippingJump) clearTimeout(clippingJump.timer);
+    clippingJump = null;
+  }
+  function afterClipping(m) {
+    if (clippingJump) { clippingJump.message = m; return true; }
+    var box = document.querySelector('#clip-box.clip-box');
+    if (!box) return false;
+    var wasOpen = !box.hidden;
+    if (!wasOpen && clippingBack) return false;
+    if (wasOpen) window.__amEscape();
+    if (!box.hidden || !window.history || !history.pushState) return false;
+    // Close may already have hidden the scan while its Back is still pending.
+    if (!wasOpen && !(history.state && history.state.clipOverlay)) return false;
+    clippingBack = { from: scrollY, box: box };
+    var pending = clippingJump = { message: m };
+    function land() {
+      if (clippingJump !== pending) return;
+      clippingJump = null;
+      if (box.hidden) receive(pending.message, true);
+    }
+    // A blocked history traversal must not strand the reader.
+    pending.timer = setTimeout(land, 500);
+    pending.land = land;
+    return true;
+  }
+  addEventListener('popstate', function () {
+    var back = clippingBack, pending = clippingJump;
+    if (!back || back.returning) return;
+    if (pending) clearTimeout(pending.timer);
+    back.returning = true;
+    back.beforeRestore = scrollY;
+    // WebKit may restore scroll on the next paint. If Back arrived after
+    // the fallback or a gesture, undo only a return to the clipping's origin.
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (clippingBack !== back) return;
+      clippingBack = null;
+      if (pending && pending === clippingJump) pending.land();
+      else if (back.box.hidden && Math.abs(scrollY - back.from) <= 1 && Math.abs(back.beforeRestore - scrollY) > 1) {
+        lastY = back.beforeRestore;
+        scrollTo({ top: back.beforeRestore, behavior: 'instant' });
+      }
+    }); });
+  });
+  addEventListener('pagehide', function () { yieldClipping(); clippingBack = null; });
+
+  function receive(m, afterHistory) {
     if (!m || m.v !== V) return;
     switch (m.type) {
+      case 'ending': ending(m); break;
+      case 'dismissBook': {
+        var close = document.querySelector('.am-book.open #modalClose');
+        if (close) close.click(); else post('book', { open: false });
+        break;
+      }
       case 'env':
+        setupCanon();
         env = m; textMax = m.textMax || 2; oldPlace = !!m.oldPlace;
         if (m.insets) setInsets(m.insets);
         setRoot(m.text || 1);
         break;
       case 'text': {
-        var p = currentPlace();
-        jumpUntil = Date.now() + 900;   /* the text growing is not the reader scrolling: the bars stay (tester A13) */
+        /* Keep the illustrated opening at zero. A change of type can also
+           change the iPad sidebar width before the resize event arrives. */
+        if (document.body && !settling && !widthChanged() && Date.now() < userUntil) keep();
+        if (document.body) retainThroughLayout();
         setRoot(m.factor || 1);
-        if (p) applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
         break;
       }
       case 'insets': setInsets(m); break;
       case 'goto': {
-        /* a chapter's address is put back as the page settles, unless the reader has moved the page since (C retest R2-C-10) */
-        if (m.unlessMoved && movedSinceGoto) break;
-        if (!m.unlessMoved) movedSinceGoto = false;
+        /* A native Contents jump sends tint but never touches the web view.
+           Stop outstanding search, fragment and saved-place retries on this page.
+           A fresh explicit destination can always supersede the previous one. */
+        if (!m.tint && !m.chosen && (clippingJump || contentsChosen || (m.unlessMoved && movedSinceGoto))) break;
+        if (m.tint || m.chosen) contentsChosen = movedSinceGoto = !!m.tint;
         if (m.tint || m.chosen) chosenUntil = Date.now() + 1500;
+        cancelLayout();
+        pendingLine = null;
+        if (!afterHistory && (m.tint || m.chosen) && afterClipping(m)) break;
+        if (!m.tint && !m.chosen) restoreCanon(m.canonFilter);
         var how = applySteps(m.steps || []);
-        if (m.tint && how && how !== 'top') tint(blockAt(readingLine));
+        /* An immediate turn may precede the first scroll event after a Contents
+           jump. Cache the destination synchronously, even on a long page. */
+        if (how) {
+          var chapter = how.kind === 'heading' && anchors.indexOf(how.el) !== -1 &&
+            how.el.getClientRects().length && article().contains(how.el) ? how.el : null;
+          if (chapter) {
+            // WebKit can deliver the programmatic scroll before or after this
+            // call. Neither should overwrite the destination with a second sample.
+            pendingLine = null;
+            lastY = scrollY;
+          }
+          keep(chapter);
+          if ((m.tint || m.chosen) && keptPlace) post('place', keptPlace);
+          else if (m.restore && keptPlace) {
+            // Update the visible chapter without making a layout retry a new reading place.
+            post('restoredPosition', { headingId: keptPlace.headingId, progress: keptPlace.progress });
+          }
+        }
+        if (canonDetail && m.restore && !m.unlessMoved && !m.tint && !m.chosen) canonDetail.reopen(m.canonBook);
+        if (m.tint && how && how.kind !== 'top') tint(keptEl || blockAt(readingLine));
         break;
       }
-      case 'find': chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
+      case 'find': yieldClipping(); cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
         movedSinceGoto = true; byUser();
         var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
         var by = m.page ? Math.max(40, innerHeight - top - 48) : 48;
+        if (canonDetail && canonDetail.showing()) { canonDetail.scroll(m.down ? by : -by); break; }
         scrollBy({ top: m.down ? by : -by, behavior: 'instant' });
         break;
       }
-      case 'pause': document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
+      case 'pause': if (canonDetail) canonDetail.save(); document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
       case 'resume': document.documentElement.removeAttribute('data-am-paused'); break;
       case 'getSelection': sendSelection(); break;
     }
@@ -500,23 +1005,43 @@
   window.__amReceive = receive;
 
   /* ------------------------------------------------------------ to the app */
-  var placeT = 0;
+  var placeT = 0, pendingLine = null;
+  function flushPlace() {
+    clearTimeout(placeT);
+    var sample = pendingLine;
+    pendingLine = null;
+    if (!sample || !sample.el.isConnected) return;
+    keptPlace = currentPlace(sample);
+    keptEl = sample.el;
+    keptY = sample.y;
+    if (keptPlace) post('place', keptPlace);
+  }
   function onScroll() {
+    if (canonDetail && canonDetail.showing()) return;
     var y = scrollY, dy = y - lastY;
+    if (clippingBack && clippingBack.returning) {
+      if (Math.abs(y - clippingBack.from) <= 1) return;
+      clippingBack.beforeRestore = y;
+    }
+    if (settling || clippingJump) { lastY = y; return; }
+    /* Compare with the last accepted reading position. Isolated one-pixel
+       drawing nudges return to it, while slow swipes accumulate real travel.
+       Once a save is pending, keep the final small step of the gesture too. */
+    if (!pendingLine && Math.abs(dy) <= 1.5) return;
     lastY = y;
-    /* the app's one-point nudge that makes WebKit draw (and its way back) is not reading: no place is saved for it,
-       so an essay only opened does not take "Continue reading" (review R-12) */
-    if (Math.abs(dy) <= 1.5) return;
     userScrolled = true;
-    if (Math.abs(dy) > 6 && Date.now() > jumpUntil) post('bars', { dir: dy > 0 ? 'down' : 'up', top: y < 8, end: y + innerHeight >= document.documentElement.scrollHeight - 8 });
     var now = Date.now();
     /* a glide after the finger keeps the reader's scroll going past the 2.5 s after the touch */
     if (now < userUntil) userUntil = Math.max(userUntil, now + 600);
     if (!oldPlace && now >= userUntil && now >= chosenUntil) return;
+    if (widthChanged() && !scrolledSinceTurn) return;
+    clearTimeout(keepT);
     clearTimeout(placeT);
-    placeT = setTimeout(function () { var p = currentPlace(); if (p) post('place', p); }, 150);
+    pendingLine = sampleLine();
+    placeT = setTimeout(flushPlace, 150);
   }
   function onClick(e) {
+    if (restoringFilter) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (a) {
       var href = a.getAttribute('href') || '';
@@ -633,6 +1158,7 @@
   /* am-top-end */
 
   function ready() {
+    setupCanon();
     /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
     try { tidyTop(); } catch (e) {}
     /* headings the reader hides (About's "Send a message") are not offered in Contents (tester B-25) */
@@ -647,6 +1173,9 @@
                  interactive: !!document.querySelector('[data-interactive]') }
     });
     var ro = new ResizeObserver(function () {
+      // A page reflow can finish without another window resize. Height-only
+      // changes (e.g. opening a disclosure) must not move the reading line.
+      reconcileWidth();
       post('layout', { height: document.documentElement.scrollHeight });
     });
     ro.observe(document.body);
@@ -740,6 +1269,8 @@
      here first: with a pop-up of the page open, the key goes to the page, which closes it, and the app stays on the
      page. True when the page used the key (step 4, S4-webkit-02). */
   window.__amEscape = function () {
+    var closeBook = document.querySelector('.am-book.open #modalClose');
+    if (closeBook) { closeBook.click(); return true; }
     var d = openDialog();
     if (!d) return false;
     var state = function () { return [d.className, d.hidden, d.open, d.getAttribute('style'), !!openDialog()].join('|'); };

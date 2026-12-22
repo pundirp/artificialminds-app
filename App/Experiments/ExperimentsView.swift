@@ -1,17 +1,40 @@
 import SwiftUI
 import AMCore
 
+private struct ExperimentsLayout: Equatable {
+    let width: CGFloat
+    let height: CGFloat
+    let typeSize: DynamicTypeSize
+}
+
+private struct ExperimentCardID: Hashable {
+    let pieceID: String
+}
+
+private struct ExperimentOrigin {
+    let card: ExperimentCardID
+    // Nil after the first reflow. Another cover can open before the list is on screen.
+    let layout: ExperimentsLayout?
+}
+
 /// Experiments: the essay they come from, then each experiment with its number, title, line and sketch.
 /// One column of the website's cards at every width (blind B-28, B-30): five cards never fall into uneven rows (2 + 2 + 1,
 /// 3 + 2) or into one row of five small cards over an empty iPad. Each card is the site's card look (white, 1-pt border,
 /// 13-pt corners, the drawing on its pale tile), its drawing at the left, larger as the window grows; the essay's card
 /// above them is drawn the same way, so its drawing is no thumbnail beside a full-width row.
 struct ExperimentsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var origin: ExperimentOrigin?
 
     var body: some View {
         let groups = model.index.map(ExperimentList.groups) ?? []
         GeometryReader { g in
+            let layout = ExperimentsLayout(width: g.size.width.rounded(), height: g.size.height.rounded(),
+                                           typeSize: typeSize)
+            let visible = model.tab == .experiments && model.readerPath.isEmpty
+                && model.presentedExperiment == nil && model.presentedPicture == nil
             let column = min(760, max(100, g.size.width - 2 * CGFloat(Layout.side)))
             // The drawing's tile: 4:3, about a third of the card on a phone, up to 240 points on an iPad.
             let tile = min(240, max(112, column * 0.32))
@@ -19,23 +42,34 @@ struct ExperimentsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         Color.clear.frame(height: 0).id(BackToTop.anchor)
+                        TabOfflineNotice(listInset: CGFloat(Layout.side))
                         ForEach(Array(groups.enumerated()), id: \.offset) { _, grp in
                             if let essay = grp.essay {
                                 SmallCapsLabel(text: Words.fromTheEssay).padding(.top, 18).padding(.bottom, 8)
-                                Button { model.go(.reader(pieceID: essay.id, fragment: nil)) } label: {
+                                let card = ExperimentCardID(pieceID: essay.id)
+                                Button {
+                                    origin = ExperimentOrigin(card: card, layout: layout)
+                                    model.go(.reader(pieceID: essay.id, fragment: nil))
+                                } label: {
                                     ExperimentRowCard(piece: essay, number: nil, tile: tile)
                                 }
                                 .buttonStyle(.plain)
+                                .id(card)
                                 .accessibilityLabel(Text("\(Words.fromTheEssay): \(essay.title)"))
                             }
                             SmallCapsLabel(text: grp.experiments.count == 5 ? Words.fiveExperiments : Words.Tab.experiments)
                                 .padding(.top, 26).padding(.bottom, 8)
                             VStack(spacing: 12) {
                                 ForEach(Array(grp.experiments.enumerated()), id: \.element.id) { i, e in
-                                    Button { model.presentedExperiment = ExperimentTarget(pieceID: e.id) } label: {
+                                    let card = ExperimentCardID(pieceID: e.id)
+                                    Button {
+                                        origin = ExperimentOrigin(card: card, layout: layout)
+                                        model.presentedExperiment = ExperimentTarget(pieceID: e.id)
+                                    } label: {
                                         ExperimentRowCard(piece: e, number: i + 1, tile: tile)
                                     }
                                     .buttonStyle(.plain)
+                                    .id(card)
                                     .accessibilityLabel(Text("\(i + 1). \(e.title)" + (e.subtitle.map { ". \($0)" } ?? "")))   // the line too (S-19)
                                 }
                             }
@@ -46,8 +80,34 @@ struct ExperimentsView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .remembersScroll(LastPlace.experimentsOffset)
+                // Height matters even when both iPad orientations use the same capped column.
+                // A normal Close keeps the exact offset. A late resize, including one during
+                // the transition from an experiment into its essay, still knows the card.
+                .task(id: visible ? layout : nil) {
+                    guard visible, layout.width > 0, layout.height > 0,
+                          let saved = origin, saved.layout != layout else { return }
+                    await Task.yield()
+                    guard !Task.isCancelled, origin?.card == saved.card else { return }
+                    let id = saved.card.pieceID
+                    guard groups.contains(where: { group in
+                        group.essay?.id == id || group.experiments.contains { $0.id == id }
+                    }) else {
+                        origin = nil
+                        return
+                    }
+                    origin = ExperimentOrigin(card: saved.card, layout: nil)
+                    proxy.scrollTo(saved.card, anchor: .top)
+                }
+                .onScrollPhaseChange { _, phase in
+                    if phase == .interacting || phase == .animating { origin = nil }
+                }
+                .onChange(of: model.tab) { _, tab in
+                    if tab != .experiments { origin = nil }
+                }
                 .onChange(of: model.backToTop) { _, r in
-                    if r.tab == .experiments { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                    guard r.tab == .experiments else { return }
+                    origin = nil
+                    withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
                 }
             }
         }
@@ -106,6 +166,7 @@ struct ExperimentScreen: View {
     /// left under "This did not load.").
     @State private var machine = ReaderStateMachine(openedAt: Date())
     @State private var attempt = 0
+    @State private var sideRail = false
     @State private var shareAnchor: CGRect = .zero
     /// While the page is not yet drawn, its card's drawing on paper stands over it, with the reader's spinner from 1 s
     /// (step 7, S7-firstrun-02: 2 to 3 s of an empty white body under the bar). `-uiTestingOld S702`: none, as before.
@@ -118,6 +179,7 @@ struct ExperimentScreen: View {
 
     var body: some View {
         let piece = model.piece(pieceID)
+        let target = model.readerExperiment ?? model.presentedExperiment
         NavigationStack {
             Group {
                 if let piece {
@@ -125,6 +187,7 @@ struct ExperimentScreen: View {
                     // again on a failure, or after the wait of ReaderStateMachine (step 6, F2); never a blank page for good.
                     ZStack {
                         SiteWebView(model: model, url: piece.url, piece: piece, bridge: false,
+                                    fragment: target?.pieceID == pieceID ? target?.searchFragment : nil,
                                     textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                                     onKey: { k in if k == "escape" { dismiss() } },
                                     onEvent: { e in
@@ -208,30 +271,58 @@ struct ExperimentScreen: View {
             .toolbar {
                 // Escape closes, as in the reader (review R-22, tester B-19).
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { dismiss() } label: { Text(Words.close).font(Theme.serif(17, relativeTo: .body)).foregroundStyle(Theme.ink) }
-                        .keyboardShortcut(.cancelAction)
+                    closeButton
                 }
                 .sharedBackgroundVisibility(.hidden)
                 ToolbarItem(placement: .principal) {
-                    SmallCapsLabel(text: piece?.title ?? Words.experiment, color: Theme.ink)
-                        .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                        .lineLimit(1).minimumScaleFactor(0.6)
-                        .accessibilityAddTraits(.isHeader)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                    heading(piece)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    if let piece {
-                        Button { ShareSheet.present(ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url), anchor: shareAnchor) }
-                            label: {
-                                InkIcon("am-share", size: 26)
-                                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
-                            }.accessibilityLabel(Words.share)
-                    }
+                    shareButton(piece)
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
+            // The folded Duo places trailing toolbar items in the system rail.
+            // Keep Share inside the usable content area.
+            .toolbarVisibility(sideRail ? .hidden : .automatic, for: .navigationBar)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if sideRail {
+                    HStack(spacing: 6) {
+                        closeButton.frame(minWidth: 52, minHeight: 44)
+                        heading(piece).frame(maxWidth: .infinity)
+                        shareButton(piece).frame(width: 52)
+                    }.padding(.horizontal, 6).foregroundStyle(Theme.ink).background(Theme.paper)
+                }
+            }
             .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+            .onKeyPress(.escape) { dismiss(); return .handled }
             .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes (hunt app-review-3)
+        }
+        .onGeometryChange(for: Bool.self) { g in
+            g.safeAreaInsets.trailing > 20 || g.safeAreaInsets.leading > 20
+        } action: { sideRail = $0 }
+    }
+
+    @ViewBuilder private var closeButton: some View {
+        Button { dismiss() } label: { Text(Words.close).font(Theme.serif(17, relativeTo: .body)).foregroundStyle(Theme.ink) }
+            .keyboardShortcut(.cancelAction)
+    }
+
+    @ViewBuilder private func heading(_ piece: Piece?) -> some View {
+        SmallCapsLabel(text: piece?.title ?? Words.experiment, color: Theme.ink)
+            .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
+            .lineLimit(1).minimumScaleFactor(0.6)
+            .accessibilityAddTraits(.isHeader)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+
+    @ViewBuilder private func shareButton(_ piece: Piece?) -> some View {
+        if let piece {
+            Button { ShareSheet.present(ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url), anchor: shareAnchor) }
+                label: {
+                    InkIcon("am-share", size: 26).frame(width: 44, height: 44).contentShape(Rectangle())
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
+                }.accessibilityLabel(Words.share)
         }
     }
 

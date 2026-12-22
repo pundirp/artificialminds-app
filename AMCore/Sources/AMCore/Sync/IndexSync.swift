@@ -9,9 +9,14 @@ public struct IndexDiff: Sendable, Equatable {
     public var picturesAdded: [String] = []
     public var picturesRemoved: [String] = []
     public var rotationChanged = false
+    /// Something else the app reads changed: moves, the gallery's data, retired pictures, Home's words, or the hashes of
+    /// other files (schema 1.1 `files`: About, the privacy policy, pictures). Without it, an index that changed only
+    /// About's hash was kept on disk but never put in front of the reader until the next launch.
+    public var otherChanged = false
 
     public var isEmpty: Bool {
         added.isEmpty && changed.isEmpty && removed.isEmpty && picturesAdded.isEmpty && picturesRemoved.isEmpty && !rotationChanged
+            && !otherChanged
     }
 
     public init(old: ContentIndex?, new: ContentIndex) {
@@ -27,6 +32,10 @@ public struct IndexDiff: Sendable, Equatable {
         picturesAdded = new.pictures.map(\.id).filter { !pb.contains($0) }
         picturesRemoved = (old?.pictures ?? []).map(\.id).filter { !pa.contains($0) }
         rotationChanged = old?.rotation != new.rotation || picturesAdded.count + picturesRemoved.count > 0
+        if let old {
+            otherChanged = old.moved != new.moved || old.gallery != new.gallery || old.retired != new.retired
+                || old.home != new.home || old.files != new.files || old.pictures != new.pictures
+        }
     }
 }
 
@@ -123,6 +132,13 @@ public actor IndexSync {
         do { fresh = try IndexDecoder.decode(response.body) } catch let e as IndexError {
             return .rejected(e)
         } catch { return .rejected(.notJSON) }
+        // A file that takes away more than half of what the app shows now is a half-built file, not an edit: refused,
+        // and the last good copy stays (step "follow the site": every installed copy follows app.json at once).
+        if let old = current {
+            let shownNow = old.pieces.filter { $0.status.isShown }.count
+            let gone = IndexDiff(old: old, new: fresh).removed.count
+            if shownNow > 0, gone * 2 > shownNow { return .rejected(.tooManyRemoved(gone)) }
+        }
 
         let old = current
         if let oldData = try? Data(contentsOf: dataURL), oldData == response.body, !fromStarter {

@@ -48,10 +48,13 @@ struct ReaderView: View {
     @State private var headings: [(id: String, text: String, level: Int)] = []
     @State private var barsShown = true
     @State private var progress: Double = 0
-    @State private var note: String?
+    @State private var note: SourceNote?
+    @State private var noteRoute: Route?
     @State private var showContents = false
-    /// Where the Share button is, for the iPad's popover (B-05).
-    @State private var shareAnchor: CGRect = .zero
+    /// A book closes before the reader returns to the previous essay.
+    @State private var bookOpen = false
+    @State private var dismissBook = 0
+    @State private var selectedChapter: String?
     /// iPad: Contents stands as a column at the left, open from the start, as in the mock (sitting 9).
     @State private var columnOpen = true
     @State private var outerWidth: CGFloat = 0
@@ -111,7 +114,7 @@ struct ReaderView: View {
     var pageURL: URL? { piece?.url ?? target.url }
 
     /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
-    private var hasContents: Bool { !contents.chapters.isEmpty || !contents.appendix.isEmpty }
+    private var hasContents: Bool { piece?.kind == .essay && !bookOpen && contents.chapters.count >= 3 }
     private var columnFits: Bool {
         // At the accessibility text sizes the 240 to 320 point column broke words inside ("Conte" / "nts", "Ontolog" /
         // "y: write"): Contents opens as the sheet there, as in a narrow window (step 4, F16).
@@ -128,7 +131,7 @@ struct ReaderView: View {
         readerStack
             .safeAreaInset(edge: .leading, spacing: 0) {
                 if columnFits && columnOpen {
-                    ContentsSheet(chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                    ContentsSheet(current: selectedChapter ?? contents.chapters.first?.id, chapters: contents.chapters, appendix: contents.appendix, onClose: {
                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
                     }) { id in
                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
@@ -156,9 +159,15 @@ struct ReaderView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
                 if abs(w - outerWidth) > 0.5 { outerWidth = w }
             }
+            .safeAreaInset(edge: .top, spacing: 0) { header }
     }
 
-    private var readerStack: some View {
+    private var header: some View {
+        let action: (() -> Void)? = hasContents ? { toggleContents() } : nil
+        return ReadingBar(back: { back() }, contents: action, piece: piece, url: target.withdrawn ? nil : pageURL)
+    }
+
+    private var pageLayers: some View {
         ZStack(alignment: .top) {
             Theme.paper.ignoresSafeArea()
                 .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { e in
@@ -192,7 +201,7 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            jump: jump, keyScroll: keyScroll, drawKick: drawKick,
+                            dismissBook: dismissBook, jump: jump, keyScroll: keyScroll, drawKick: drawKick,
                             askAgain: !secondView, changeView: !secondView, onKey: { k in
                                 switch k {
                                 case "escape":
@@ -242,6 +251,11 @@ struct ReaderView: View {
                 Text(String(model.readerTrace.joined(separator: "\n").suffix(2000)))
                     .font(.system(size: 1)).opacity(0.01)
                     .accessibilityIdentifier("reader-trace-tail")
+                // How the watched file was served last (`-uiTestingWatchFile`; follow the site: which copy of a
+                // picture the page got, and its size).
+                Text(model.watchedFile)
+                    .font(.system(size: 1)).opacity(0.01)
+                    .accessibilityIdentifier("reader-trace-watch")
             }
             // No rule under the bar (sitting 8, the owner: "no line on top"): the bar and the page meet without a line.
             // Paper under the status bar and the floating controls, so no line of the page shows through them; a short
@@ -262,12 +276,16 @@ struct ReaderView: View {
                 .animation(.easeInOut(duration: 0.2), value: liveSafeTop)
             }
         }
+    }
+
+    private var pageWithKeys: some View {
+        pageLayers
         // Where this stack starts on the screen: right under the bar (sitting 7).
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { y in
-            // Only a settled place, and only before the page shows: while the reader slides up its top is further down
-            // (168, then 116 on the iPhone), and once the bars hide on scroll the stack grows upward, which must not
-            // move the page.
-            guard !pageLoaded || (Date() < remeasureUntil && barsShown), y > 0, y < 200, abs(y - stackTop) > 0.5 else { return }
+            // QA-065. The header is persistent. A turn can deliver this measurement before the size callback
+            // or after its fallback window. Dropping it leaves Contents, links and search using the old bar height.
+            // The page's own scroll does not move this stack. Ignore transient offscreen frames and subpixel noise.
+            guard y > 0, y < 200, abs(y - stackTop) > 0.5 else { return }
             stackTop = y
             model.trace("stack top \(Int(y)), bars \(Int(topInset))")
         }
@@ -280,52 +298,40 @@ struct ReaderView: View {
                        line: { down in keyScroll = KeyScroll(page: false, down: down, token: keyScroll.token + 1) })
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
+    }
+
+    private var readerStack: some View {
+        pageWithKeys
         .navigationBarBackButtonHidden(true)
-        .toolbar(barsShown ? .visible : .hidden, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button { back() } label: { InkIcon("am-back-short", size: 26) }
-                    .accessibilityLabel(Words.back)
-            }
-            // Sitting 8: the system's capsules stay here. The mock's reader draws Back in one soft white pill and the
-            // three tools in another over the page, which is what iOS 27's grouped glass gives; the tab screens keep
-            // bare icons, as the mock's do.
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if !contents.chapters.isEmpty || !contents.appendix.isEmpty {
-                    Button {
-                        if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } } else { showContents = true }
-                    } label: { InkIcon("am-contents", size: 26) }.accessibilityLabel(Words.contents)
-                }
-                if let url = pageURL, !target.withdrawn {
-                    Button {
-                        ShareSheet.present(ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? url.lastPathComponent,
-                                                            picture: piece?.listPicture?.url), anchor: shareAnchor)
-                    } label: {
-                        InkIcon("am-share", size: 26)
-                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
-                    }.accessibilityLabel(Words.share)
-                    Menu {
-                        Section(Words.textSize) {
-                            Button("Larger") { model.textStep = min(2.0, model.textStep + 0.05) }   // Draft words.
-                                .disabled(model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)) >= (piece?.textCeiling ?? 1.35))
-                            Button("Smaller") { model.textStep = max(1.0, model.textStep - 0.05) }  // Draft words.
-                        }
-                        Button(Words.copyLink) { UIPasteboard.general.url = url }
-                    } label: { InkIcon("am-menu", size: 26) }
-                    .accessibilityLabel(Text("More"))
-                }
-            }
-        }
+        .toolbar(.hidden, for: .navigationBar)
+
         .sheet(isPresented: $showContents) {
-            ContentsSheet(chapters: contents.chapters, appendix: contents.appendix) { id in
+            ContentsSheet(current: selectedChapter ?? contents.chapters.first?.id, chapters: contents.chapters, appendix: contents.appendix) { id in
                 showContents = false
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
-            .presentationDetents([.medium, .large])
+            .presentationDetents([.large])
+            .presentationContentInteraction(.scrolls)
         }
-        .sheet(item: Binding(get: { note.map { NoteText(text: $0) } }, set: { note = $0?.text })) { n in
-            ScrollView { Text(n.text).font(Theme.serif(17)).padding(Layout.side) }
-                .presentationDetents([.fraction(0.4), .large])
+        .sheet(item: $note, onDismiss: followNoteLink) { n in
+            ScrollView {
+                Text(n.text)
+                    .font(Theme.serif(17))
+                    .tint(Theme.red)
+                    .padding(Layout.side)
+                    .environment(\.openURL, OpenURLAction { url in
+                        guard note?.id == n.id, let router = model.router else { return .discarded }
+                        let route = router.route(url, current: piece)
+                        if case .ignore = route { return .discarded }
+                        if case .outside = route, TestSwitch.offline { return .discarded }
+                        noteRoute = route
+                        note = nil
+                        return .handled
+                    })
+            }
+            .accessibilityIdentifier("reader-note")
+            .modifier(SourceNoteChrome())
+            .presentationDetents([.fraction(0.4), .large])
         }
         .task(id: attempt) { await watchSlow() }
         .onAppear {
@@ -344,6 +350,7 @@ struct ReaderView: View {
         }
         // VoiceOver's two-finger scrub goes back, as the system's own Back does (hunt app-review-3).
         .accessibilityAction(.escape) { back() }
+        #if !AM_ISOLATED_REGRESSION
         .userActivity(ReaderActivity.type, isActive: piece != nil) { activity in
             guard let piece else { return }
             activity.title = piece.title
@@ -352,6 +359,7 @@ struct ReaderView: View {
             activity.isEligibleForPrediction = true
             activity.isEligibleForHandoff = false     // Handoff waits for 1.1 (plan, section 1)
         }
+        #endif
     }
 
     /// The piece's chapters from the index (the website's site map), or the page's own headings when the index
@@ -360,10 +368,16 @@ struct ReaderView: View {
         if let piece, !(piece.chapters.isEmpty && piece.appendix.isEmpty) {
             let entry = { (c: Chapter) in ContentsEntry(id: c.id, title: c.title, number: c.num.flatMap { $0.isEmpty ? nil : $0 }) }
             // The appendix's own heading is the small capitals over its entries, not an entry.
-            let apx = piece.appendix.filter { $0.title.lowercased() != "appendix" }
-            return (piece.chapters.map(entry), apx.map(entry))
+            var seen = Set<String>()
+            let apx = piece.appendix.filter { $0.title.lowercased() != "appendix" && seen.insert($0.id).inserted }
+            var ids = Set<String>()
+            let chapters = piece.chapters.filter {
+                !$0.id.isEmpty && !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    && ids.insert($0.id).inserted
+            }
+            return (chapters.map(entry), apx.map(entry))
         }
-        return (headings.filter { $0.level >= 2 }.map { ContentsEntry(id: $0.id, title: $0.text, number: nil) }, [])
+        return (headings.filter { $0.level == 2 && !$0.id.isEmpty }.map { ContentsEntry(id: $0.id, title: $0.text, number: nil) }, [])
     }
 
     // MARK: The cover: the title and picture where the page will set them, then the page under them.
@@ -573,7 +587,13 @@ struct ReaderView: View {
             machine.arrived(now: Date())
             if was != machine.state { model.trace("bytes came: the failure line goes") }
         case .loaded:
-            if !pageLoaded { model.trace("page shown") }
+            if !pageLoaded {
+                model.trace("page shown")
+                if let piece, piece.kind == .essay {
+                    model.places.opened(piece)
+                    model.saveState()
+                }
+            }
             pageLoaded = true
             machine.loaded(now: Date())
             if let piece { model.markOpened(piece) }
@@ -649,14 +669,19 @@ struct ReaderView: View {
             // WebKit's page process died three times in a row: the reader starts again with its cover (review R-01).
             model.trace("reader starts again")
             retry()
+        case .restoredPosition(let headingID, let fraction):
+            // Reflect the resolved position, including a fallback after a page edit.
+            // Only a reader-selected place updates the saved history below.
+            progress = fraction
+            selectedChapter = headingID ?? contents.chapters.first?.id
         case .place(let p):
             progress = p.progress
+            selectedChapter = p.headingID ?? contents.chapters.first?.id
             model.places.save(p)
             model.placesChanged()
-        case .bars(let up):
-            model.trace("bars \(up ? "up" : "down") side=\(sideBars ? "yes" : "no") size=\(Int(screenSize.width))x\(Int(screenSize.height))")
-            guard !sideBars && !systemSideBars else { return }
-            withAnimation(.easeOut(duration: 0.2)) { barsShown = up }
+        case .book(let open): bookOpen = open
+        case .bars:
+            break // The owner chose a persistent reader header.
         case .note(let t): note = t
         case .picture(let src):
             if let id = model.index?.pictures.first(where: { $0.file == SiteURL.toWeb(src) || $0.sizes.values.contains { $0 == SiteURL.toWeb(src) } })?.id {
@@ -676,7 +701,25 @@ struct ReaderView: View {
         withAnimation(.easeOut(duration: 0.2)) { barsShown = true }
     }
 
+    private func toggleContents() {
+        if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } }
+        else { showContents = true }
+    }
+
+    // Let the sheet finish closing before pushing or presenting its destination.
+    private func followNoteLink() {
+        guard let route = noteRoute else { return }
+        noteRoute = nil
+        if case .samePage(let fragment) = route {
+            guard !fragment.isEmpty else { return }
+            jump = ReaderJump(id: fragment.removingPercentEncoding ?? fragment, token: (jump?.token ?? 0) + 1)
+        } else {
+            handle(.navigate(route))
+        }
+    }
+
     private func back() {
+        if bookOpen { dismissBook += 1; return }
         model.saveState()
         if model.readerPath.count > 1 { model.readerPath.removeLast(); return }
         let back = model.readerReturn
@@ -713,8 +756,6 @@ enum ReaderDismissal {
     }
 }
 
-private struct NoteText: Identifiable { var text: String; var id: String { text } }
-
 struct ContentsEntry: Identifiable, Hashable {
     var id: String
     var title: String
@@ -723,6 +764,7 @@ struct ContentsEntry: Identifiable, Hashable {
 
 /// Contents, as the mock's sheet: the chapters in the page's order, then the appendix under its small capitals.
 struct ContentsSheet: View {
+    var current: String? = nil
     var chapters: [ContentsEntry]
     var appendix: [ContentsEntry]
     /// The iPad's column closes itself; the sheet is dismissed.
@@ -730,10 +772,14 @@ struct ContentsSheet: View {
     var go: (String) -> Void
     @Environment(\.dismiss) private var dismiss
 
+    @State private var browsing = false
+    @State private var manuallyScrolled = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text(Words.contents).font(Theme.serif(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                    .accessibilityIdentifier("contents-heading")
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button { if let onClose { onClose() } else { dismiss() } } label: {
@@ -748,16 +794,40 @@ struct ContentsSheet: View {
             .padding(.horizontal, CGFloat(Layout.side))
             .padding(.top, 22)
             .padding(.bottom, 8)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(chapters) { c in row(c) }
-                    if !appendix.isEmpty {
-                        SmallCapsLabel(text: "Appendix").padding(.top, 22).padding(.bottom, 4)   // Draft word, from the mock.
-                        ForEach(appendix) { c in row(c, rule: false) }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(chapters) { c in row(c) }
+                        if !appendix.isEmpty {
+                            SmallCapsLabel(text: "Appendix").padding(.top, 22).padding(.bottom, 4)   // Draft word, from the mock.
+                            ForEach(appendix) { c in row(c, rule: false) }
+                        }
                     }
+                    .padding(.horizontal, CGFloat(Layout.side))
+                    .padding(.bottom, 24)
                 }
-                .padding(.horizontal, CGFloat(Layout.side))
-                .padding(.bottom, 24)
+                .accessibilityIdentifier("contents-list")
+                .onScrollPhaseChange { _, phase in
+                    browsing = phase != .idle
+                    if phase == .interacting || phase == .decelerating { manuallyScrolled = true }
+                }
+                // A turn can shrink the viewport and rewrap the rows in separate passes.
+                // Follow both sizes, never the scroll offset. A deliberate scroll takes
+                // priority until another selection or a new presentation of Contents.
+                .onScrollGeometryChange(for: [CGSize].self) { geometry in
+                    [geometry.containerSize, geometry.contentSize]
+                } action: { _, _ in
+                    guard !browsing, !manuallyScrolled, let current else { return }
+                    proxy.scrollTo(current)
+                }
+                .onChange(of: current, initial: true) {
+                    // The sheet opens with a selection. The sidebar can receive it
+                    // later, when the reader restores its place. No anchor means
+                    // only the minimum scroll needed to reveal the row.
+                    guard !browsing, let current else { return }
+                    manuallyScrolled = false
+                    proxy.scrollTo(current)
+                }
             }
         }
         .background(Theme.paper)
@@ -767,7 +837,8 @@ struct ContentsSheet: View {
         Button { go(c.id) } label: {
             Text(c.number.map { "\($0). \(c.title)" } ?? c.title)
                 .font(Theme.serif(17))
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(c.id == current ? Theme.red : Theme.ink)
+                .underline(c.id == current)
                 .multilineTextAlignment(.leading)
                 // The same space above and below a title that wraps as round a one-line title (blind C retest R2-C-04).
                 .padding(.vertical, 11)
@@ -776,5 +847,35 @@ struct ContentsSheet: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("contents-" + c.id)
+        .accessibilityAddTraits(c.id == current ? .isSelected : [])
+        .id(c.id)
+    }
+}
+
+/// A sheet can occupy the entire screen in compact height. Keep Close
+/// outside the scroll view, with the full height available for the note.
+private struct SourceNoteChrome: ViewModifier {
+    @Environment(\.verticalSizeClass) private var height
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        HStack(alignment: .top, spacing: 0) {
+            content
+            if height == .compact {
+                Button { dismiss() } label: {
+                    InkIcon("am-close", size: 22).foregroundStyle(Theme.ink)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Theme.tint))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Words.close)
+                .accessibilityIdentifier("reader-note-close")
+                .padding(.trailing, CGFloat(Layout.side))
+                .padding(.top, 4)
+            }
+        }
     }
 }

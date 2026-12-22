@@ -79,7 +79,9 @@ final class ShellTests: XCTestCase {
             usleep(300_000); shot("A01-01-tap")
             sleep(1); shot("A01-02-one-second")
             sleep(1); shot("A01-03-two-seconds")
-            let open3 = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Who Learns Faster'")).firstMatch
+            let open3 = app.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier == 'Read' AND label BEGINSWITH 'Who Learns Faster'")
+            ).firstMatch
             XCTAssertTrue(open3.waitForExistence(timeout: 2), "card 3's open title is drawn")
             XCTAssertTrue(any("band-2").exists, "card 2 is closed again")
             XCTAssertFalse(any("band-3").exists, "band 3 is open, not closed")
@@ -88,7 +90,12 @@ final class ShellTests: XCTestCase {
             button(containing: "Can Artificial Minds Feel").tap(); sleep(1)
             button(containing: "Who Learns Faster").tap(); sleep(2)
             shot("A01-split")
-            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Who Learns Faster'")).firstMatch.exists)
+            // The open title is now the Read control. The closed column has the same words.
+            let title = app.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier == 'Read' AND label BEGINSWITH 'Who Learns Faster'")
+            ).firstMatch
+            XCTAssertTrue(title.exists, "The third card's title is the open reading control")
+            XCTAssertTrue(title.isHittable, "The title can open the essay")
         }
     }
 
@@ -226,7 +233,11 @@ final class ShellTests: XCTestCase {
     private func openPicture(_ id: String) -> Bool {
         app.terminate()
         sleep(2)
+        #if AM_ISOLATED_REGRESSION
+        XCTFail("Unexpected system handoff in isolated regression")
+        #else
         app.open(URL(string: "https://artificial-minds.org/stillpoint/collection.html#\(id)")!)
+        #endif
         let up = any("viewer-close").waitForExistence(timeout: 30)
         sleep(3)
         return up && shownPicture()?.identifier == "viewer-picture-\(id)"
@@ -235,6 +246,11 @@ final class ShellTests: XCTestCase {
     /// A picture with no note has no "About this picture"; one with a note opens it, with its words. Night Wearing
     /// Jasmine's note is empty in the index: its About button opened an empty space, which failed B06 on every device
     /// on 14 December, the day it was Today's picture (run 49211965742).
+    #if AM_ISOLATED_REGRESSION
+    func testB06NoteOnlyWhereThereIsOne() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testB06NoteOnlyWhereThereIsOne() {
         launch()
         XCTAssertTrue(openPicture("night-wearing-jasmine"), "the viewer opens at Night Wearing Jasmine")
@@ -252,6 +268,7 @@ final class ShellTests: XCTestCase {
             XCTAssertTrue(text.exists && text.label.contains("lichen"), "with its words (\(text.exists ? text.label.prefix(40) : "none"))")
         }
     }
+    #endif
 
     private func openViewer() -> Bool {
         tab("Gallery").tap()
@@ -392,6 +409,11 @@ final class ShellTests: XCTestCase {
     }
 
     /// C-11: Save to Photos says it saved; a second save asks first; a refusal says so and offers Settings.
+    #if AM_ISOLATED_REGRESSION
+    func testC11SaveToPhotos() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testC11SaveToPhotos() {
         launch()
         XCTAssertTrue(openViewer())
@@ -425,6 +447,7 @@ final class ShellTests: XCTestCase {
         note("C11-refused", denied.label)
         if denied.buttons["Cancel"].exists { denied.buttons["Cancel"].tap() }
     }
+    #endif
 
     // MARK: Gallery, Latest, Experiments
 
@@ -489,6 +512,7 @@ final class ShellTests: XCTestCase {
         launch()
         sleep(20)   // the app's own keeping of the newest pieces runs meanwhile (C-15)
         // (Command-comma is the system's: on the iPad it opened the system's Settings app. The app does not take it.)
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let done = app.buttons["Done"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5))
@@ -602,6 +626,7 @@ final class ShellTests: XCTestCase {
     /// A20, A22: Keep: the row says Keeping while it keeps, and the sizes keep their units.
     func testA20KeepStatesAgree() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
         // An earlier test may have kept both sets: remove them first, so this one starts from nothing kept.

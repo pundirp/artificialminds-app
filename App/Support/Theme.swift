@@ -77,6 +77,7 @@ struct PillButtonStyle: ButtonStyle {
 
 /// "No connection. What is kept still opens." at the top of every tab while offline.
 struct OfflineLine: View {
+    @Environment(\.settingsDestination) private var destination
     @Environment(AppModel.self) private var model
     var body: some View {
         // The mock: the line, centred, with "Keep for offline" under it, which opens Settings (sitting 7).
@@ -84,12 +85,13 @@ struct OfflineLine: View {
             Text(Words.offlineLine)
                 .font(Theme.sans(15))
                 .foregroundStyle(Theme.inkSoft)
-            Button(Words.keepForOffline) { model.showSettings = true }
-                .font(Theme.sans(15))
-                .underline()
-                .foregroundStyle(Theme.ink)
-                .buttonStyle(.plain)
-                .frame(minHeight: 44)   // a 44-point target (review S-16)
+            Button {
+                destination.wrappedValue = .offline
+                model.showSettings = true
+            } label: {
+                Text(Words.keepForOffline).font(Theme.sans(15)).underline()
+                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }.foregroundStyle(Theme.ink).buttonStyle(.plain)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)

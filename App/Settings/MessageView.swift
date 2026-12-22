@@ -146,6 +146,9 @@ struct MessageView: View {
         }
         messageLine = MessageCheck.message(message)
         guard emailLine == nil, phoneLine == nil, messageLine == nil else { return }
+        #if AM_ISOLATED_REGRESSION
+        return
+        #else
         guard Self.sendingEnabled else {
             // Nothing is sent from the app while sending is off: the About page's form takes the message, in Safari.
             openURL(Provisional.messageFormURL)
@@ -158,6 +161,7 @@ struct MessageView: View {
             if !model.online { formLine = MessageCheck.couldNotSend; return }
             done = true
         }
+        #endif
     }
 }
 

@@ -9,16 +9,20 @@ final class SeedTests: XCTestCase {
         let page = URL(string: "https://artificial-minds.org/a/essay.html")!
         let pic = URL(string: "https://artificial-minds.org/a/hero.webp")!
         let html = Data("<img src=\"hero.webp\">".utf8)
-        let n = await f.seed([(page, html), (pic, Data([1, 2, 3]))])
+        let n = await f.seed([(page, html), (pic, ImageFixtures.webP)])
         XCTAssertEqual(n, 2)
         let got = try await f.file(pic, expected: nil)
-        XCTAssertEqual(got.data, Data([1, 2, 3]))
+        XCTAssertEqual(got.data, ImageFixtures.webP)
         let pageData = try await f.file(page, expected: nil).data
         XCTAssertEqual(pageData, html)
         let assets = await f.currentLedger().assets(of: page)
         XCTAssertEqual(assets, [pic])
-        let again = await f.seed([(pic, Data([9]))])
+        let again = await f.seed([(pic, ImageFixtures.otherWebP)])
         XCTAssertEqual(again, 0, "a kept copy is not replaced")
+        let kept = await f.localFile(pic)
+        XCTAssertEqual(kept?.data, ImageFixtures.webP)
+        let requests = await net.requests()
+        XCTAssertTrue(requests.isEmpty)
     }
 
     /// The real bundle: its manifest names files that exist, and every Home picture is in it.

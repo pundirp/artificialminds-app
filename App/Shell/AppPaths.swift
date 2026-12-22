@@ -15,6 +15,13 @@ enum AppPaths {
 
     static var container: URL {
         if firstLaunch || freshFolder { return firstLaunchFolder }
+        #if DEBUG
+        // Keep the test site's additions and removals across relaunches in this test only.
+        if TestSwitch.siteAt != nil, let key = ProcessInfo.processInfo.environment["AM_SITE_TEST_ID"],
+           let id = UUID(uuidString: key) {
+            return FileManager.default.temporaryDirectory.appendingPathComponent("site-test-\(id.uuidString)", isDirectory: true)
+        }
+        #endif
         if let u = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) { return u }
         // Not signed with the group (a unit test host, an unsigned simulator build): the app's own folder.
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -32,14 +39,15 @@ enum AppPaths {
         return Bundle.main.url(forResource: "app", withExtension: "json", subdirectory: "Starter").flatMap { try? Data(contentsOf: $0) }
     }
     /// The files bundled for a first launch with no connection (tools/bundle-files.py): address and data.
-    static var starterFiles: [(url: URL, data: Data)] {
+    static func starterFiles(only keys: Set<String>? = nil) -> [(url: URL, data: Data)] {
         guard !firstLaunch,
               let dir = Bundle.main.url(forResource: "files", withExtension: nil, subdirectory: "Starter"),
               let m = try? Data(contentsOf: dir.appendingPathComponent("manifest.json")),
               let o = try? JSONSerialization.jsonObject(with: m) as? [String: Any],
               let files = o["files"] as? [String: String] else { return [] }
         return files.compactMap { address, name in
-            guard let u = URL(string: address), let d = try? Data(contentsOf: dir.appendingPathComponent(name)) else { return nil }
+            guard let u = URL(string: address), keys?.contains(SiteURL.key(u)) != false,
+                  let d = try? Data(contentsOf: dir.appendingPathComponent(name)) else { return nil }
             return (u, d)
         }
     }

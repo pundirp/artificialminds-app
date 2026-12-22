@@ -109,17 +109,22 @@ final class RetestCTests: XCTestCase {
         guard openFromLatest("Artificial Minds and the Law") else { return XCTFail("no law essay") }
         _ = waitShown()
         sleep(1)
-        app.buttons["More"].firstMatch.tap()
+        app.buttons["Menu"].firstMatch.tap()
         sleep(2)
         shot("R2C01-2-reader-more")
         let readerKeyboards = app.keyboards.count
-        tapAway()
+        app.buttons["Close"].firstMatch.tap()
         let t = trace().split(separator: "\n").filter { $0.contains("keyboard") }.joined(separator: "\n")
         note("R2C01-reader", "keyboards: \(readerKeyboards)\n\(t.isEmpty ? "no keyboard in the trace" : t)")
         XCTAssertEqual(readerKeyboards, 0, "no keyboard with the reader's menu")
     }
 
     /// R2-C-07: the reader's share sheet comes at once (the picture follows inside it).
+    #if AM_ISOLATED_REGRESSION
+    func testR2C07ShareAtOnce() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testR2C07ShareAtOnce() {
         launch()
         guard openFromLatest("Artificial Minds and the Law") else { return XCTFail("no law essay") }
@@ -142,8 +147,14 @@ final class RetestCTests: XCTestCase {
         note("R2C07-times", times.map { String(format: "%.1f s", $0) }.joined(separator: "\n"))
         XCTAssertTrue(times.allSatisfy { $0 >= 0 }, "the sheet came each time")
     }
+    #endif
 
     /// R2-C-10: a chapter's address, handed to the app on a cold start, opens the reader at that chapter.
+    #if AM_ISOLATED_REGRESSION
+    func testR2C10ChapterAddressColdStart() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testR2C10ChapterAddressColdStart() {
         launch()
         app.terminate()
@@ -160,8 +171,14 @@ final class RetestCTests: XCTestCase {
         XCTAssertGreaterThan(f.minY, screen.minY, "the chapter's heading is on the screen")
         XCTAssertLessThan(f.minY, screen.minY + screen.height * 0.6, "near the top, not further down")
     }
+    #endif
 
     /// R2-C-13: the widget's address on a cold start opens the viewer on screen, not under the name screen.
+    #if AM_ISOLATED_REGRESSION
+    func testR2C13PictureAddressColdStart() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testR2C13PictureAddressColdStart() {
         launch()
         app.terminate()
@@ -174,6 +191,7 @@ final class RetestCTests: XCTestCase {
         XCTAssertTrue(up && close.isHittable, "the viewer is up")
         XCTAssertNotNil(shownPicture(), "its picture is on the screen")
     }
+    #endif
 
     /// R2-C-11: a swipe in from the left edge leaves the reader.
     func testR2C11EdgeSwipeBack() {
@@ -267,6 +285,7 @@ final class RetestCTests: XCTestCase {
     /// R2-C-03: the gallery's Remove frees what its Keep took, and the rows add up to the line under them.
     func testR2C03KeepAndRemove() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
         sleep(3)

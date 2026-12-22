@@ -6,8 +6,10 @@ import AMCore
 enum BridgeEvent {
     case ready(headings: [(id: String, text: String, level: Int)])
     case place(ReadingPlace)
+    case restoredPosition(headingID: String?, progress: Double)
+    case book(Bool)
     case bars(up: Bool)
-    case note(text: String)
+    case note(SourceNote)
     case picture(src: URL)
     case selection(quote: String, fragment: String)
     case navigate(Route)
@@ -29,6 +31,34 @@ enum BridgeEvent {
     /// WebKit did not start this web view's load, asked twice (step 7e, S7-firstrun-03e): the screen gives the page
     /// another web view (it bumps its id). Sent only when the screen allowed it (`changeView`).
     case notStarted
+}
+
+/// Use only the links the bridge extracted, in source order. Keep the note's
+/// exact wording, including plain text if a label is missing or truncated.
+struct SourceNote: Identifiable {
+    let id = UUID()
+    let text: AttributedString
+
+    init(items: [String], links: [[String: String]]) {
+        var remaining = items.joined(separator: "\n\n").prefix(4000)
+        var result = AttributedString()
+        for link in links.prefix(64) {
+            guard let raw = link["text"], let href = link["href"] else { continue }
+            let label = raw.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+            guard !label.isEmpty, let range = remaining.range(of: label) else { continue }
+            result.append(AttributedString(String(remaining[..<range.lowerBound])))
+            var span = AttributedString(String(remaining[range]))
+            if let url = URL(string: href), let host = url.host, !host.isEmpty,
+               url.user == nil, url.password == nil,
+               SiteURL.isOwn(url) || ["https", "http"].contains(url.scheme?.lowercased() ?? "") {
+                span[AttributeScopes.FoundationAttributes.LinkAttribute.self] = SiteURL.toWeb(url) ?? url
+            }
+            result.append(span)
+            remaining = remaining[range.upperBound...]
+        }
+        result.append(AttributedString(String(remaining)))
+        text = result
+    }
 }
 
 /// A key's scroll: a screen or a line, down or up; the token changes with every press.
@@ -58,6 +88,7 @@ struct SiteWebView: UIViewRepresentable {
     var textFactor: Double = 1
     var insets: EdgeInsets = EdgeInsets()
     /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
+    var dismissBook = 0
     var jump: ReaderJump? = nil
     /// A key asked the page to scroll (B-19).
     var keyScroll = KeyScroll(page: false, down: true, token: 0)
@@ -290,6 +321,98 @@ struct SiteWebView: UIViewRepresentable {
         return makeWarm(model: model).map { ($0, false) }
     }
 
+    // Search links carry an element ID and/or an encoded text directive. Run once
+    // between the experiment's paint frames, in isolation with no message handler.
+    private static let experimentLanding = #"""
+    (function() {
+      function decode(s) { try { return decodeURIComponent(s); } catch (_) { return s; } }
+      const [id, directive = ''] = fragment.split(':~:text=');
+      const anchor = id && document.getElementById(decode(id));
+      const parts = directive.split('&')[0].split(',');
+      const prefix = parts[0].endsWith('-') ? decode(parts.shift().slice(0, -1)) : '';
+      const phrase = decode(parts[0] || '');
+      function fold(s) { return s.normalize('NFC').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim(); }
+      function find(root, words) {
+        const nodes = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const spans = [];
+        let text = '', node, block, space = false;
+        while ((node = nodes.nextNode())) {
+          const el = node.parentElement;
+          if (!node.data.trim()) { space = true; continue; }
+          if (!el || el.closest('script, style, nav, [hidden], [aria-hidden="true"]')) continue;
+          if (!el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          if (!range.getClientRects().length) continue;
+          const next = el.closest('p, li, h2, h3, figcaption, blockquote');
+          if (text && (space || /^\s/.test(node.data) || block !== next)) text += ' ';
+          spans.push({at: text.length, node});
+          text += fold(node.data);
+          block = next;
+          space = /\s$/.test(node.data);
+        }
+        const i = text.indexOf(words);
+        if (i < 0) return null;
+        const at = i + words.length - fold(phrase).length;
+        const span = spans.reverse().find(s => s.at <= at);
+        if (!span) return null;
+        const range = document.createRange();
+        range.selectNodeContents(span.node);
+        // Offsets in folded text omit leading and repeated whitespace.
+        let offset = 0, end = -1;
+        for (const token of span.node.data.matchAll(/\S+/g)) {
+          end += 1 + fold(token[0]).length;
+          if (end > at - span.at) {
+            offset = token.index;
+            break;
+          }
+        }
+        range.setStart(span.node, offset);
+        return range.getClientRects()[0];
+      }
+      let rect;
+      if (fold(phrase)) {
+        const words = fold(prefix + ' ' + phrase);
+        rect = (anchor && find(anchor, words)) || find(document.body, words);
+      }
+      if (!rect && anchor) rect = anchor.getClientRects()[0];
+      if (rect) window.scrollBy({top: rect.top - Math.min(80, innerHeight * 0.15), behavior: 'instant'});
+    })();
+    """#
+
+    // Experiments have no reader bridge. This function stays in the isolated world and changes
+    // only layout, keeping the live page, answers and input focus across type changes.
+    private static let experimentType = """
+    (function(initial) {
+      const root = document.documentElement;
+      let factor, width;
+      function apply(next) {
+        if (next === factor && width === window.innerWidth) return;
+        const first = factor === undefined;
+        const live = !first && next !== factor;
+        const anchor = live && window.scrollY > 0
+          ? Array.from(document.querySelectorAll('p, li, h2, h3, figure, input')).find(function(el) {
+              const rect = el.getBoundingClientRect();
+              return rect.bottom > 0 && rect.top < window.innerHeight;
+            }) : null;
+        const top = anchor && anchor.getBoundingClientRect().top;
+        width = window.innerWidth;
+        factor = next;
+        root.toggleAttribute('data-am-large', factor > 1.05);
+        root.style.fontSize = '';
+        if (factor !== 1) root.style.fontSize = parseFloat(getComputedStyle(root).fontSize) * factor + 'px';
+        // Let the experiment remeasure diagrams just as it does after rotation.
+        if (live || (first && factor !== 1)) {
+          window.dispatchEvent(new Event('resize'));
+        }
+        if (anchor && anchor.isConnected) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+      }
+      apply(initial);
+      window.__amExperimentType = apply;
+      window.addEventListener('resize', function() { apply(factor); });
+    })
+    """
+
     /// The scripts for this page: reader.js, its style sheet and the site's chrome rules for an essay; for an
     /// experiment only the top of the page tidied and its text size. Set again on every take.
     @MainActor private func installScripts(_ controller: WKUserContentController, coordinator: Coordinator) {
@@ -325,17 +448,36 @@ struct SiteWebView: UIViewRepresentable {
                 let fn = String(js[a.upperBound..<b.lowerBound])
                 let css = ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
-                    + (textFactor > 1.05 ? ".choices { flex-wrap: wrap !important; } " : "")   // c03's buttons at a larger text (D2-12)
+                    // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.
+                    + "@media(max-width: 540px) { .field:has(#rep) .fieldnote { margin-top: .5rem; line-height: 1.35; } "
+                    + ".field:has(#rep) .fieldrow { margin-top: .5rem; gap: .7rem; } "
+                    + ".foot:has(.skipall) { gap: 10px; flex-wrap: wrap; row-gap: 16px; } "
+                    + ".foot:has(.skipall) .meter { flex: 1 1 32px; max-width: 88px; } } "
+                    + "html[data-am-large] .choices { flex-wrap: wrap !important; } "   // c03's buttons at a larger text (D2-12)
                     + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
                     // 44 points (sweep N3-05). This note stays outside the string: inside it, the CSS parser dropped
                     // the rule after it, the line's space below (step 4, S4-webkit-01).
                     + ".am-belongs a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; } "
                 // The reader's text size, as the reader sets it: the root font size times the factor (sweep D-F11).
-                let size = "var r=document.documentElement;r.style.fontSize='';r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)*\(min(textFactor, 1.35)))+'px';"
+                let size = Self.experimentType + "(\(min(textFactor, 1.35)));"
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
-                let src = "(function(){" + fn + "\ntidyTop();" + (textFactor > 1.001 ? size : "") + "})();"
+                // WebKit centres the input without accounting for its two actions. Once the keyboard
+                // settles, scroll just far enough to reveal them if the field can remain visible.
+                let reveal = """
+                const field = document.getElementById('rep');
+                if (field) field.addEventListener('focus', function() {
+                    setTimeout(function() {
+                        const v = window.visualViewport, actions = field.parentElement.querySelector('.fieldrow');
+                        if (!v || !actions || document.activeElement !== field) return;
+                        const room = field.getBoundingClientRect().top - v.offsetTop - 12;
+                        const delta = actions.getBoundingClientRect().bottom - v.offsetTop - v.height + 16;
+                        if (delta > 0 && room > 0) window.scrollBy(0, Math.min(room, delta));
+                    }, 600);
+                });
+                """
+                let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
@@ -349,7 +491,8 @@ struct SiteWebView: UIViewRepresentable {
         var request: URLRequest?
         if let target = SiteURL.toScheme(url) {
             var c = URLComponents(url: target, resolvingAgainstBaseURL: true)
-            if let f = fragment, !f.contains(":~:") { c?.fragment = f }   // a text link goes through reader.js find (sitting 8)
+            // Experiment results land after layout. The initial request must not scroll separately.
+            if bridge, let f = fragment, !f.contains(":~:") { c?.fragment = f }
             request = URLRequest(url: c?.url ?? target)
         }
         // The rule list goes in before the first load, so the page never reaches another host. No rule list, no page:
@@ -409,7 +552,10 @@ struct SiteWebView: UIViewRepresentable {
                 coordinator.escape { used in if !used { pass(key) } }
             }
         }
-        guard bridge else { return }
+        guard bridge else {
+            coordinator.resizeExperiment(in: web)
+            return
+        }
         if context.coordinator.sentFactor != textFactor {
             context.coordinator.sentFactor = textFactor
             context.coordinator.send(["type": "text", "factor": textFactor])
@@ -421,6 +567,10 @@ struct SiteWebView: UIViewRepresentable {
         if drawKick != context.coordinator.drawKick {
             context.coordinator.drawKick = drawKick
             context.coordinator.nudge(after: [0])
+        }
+        if dismissBook != context.coordinator.bookToken {
+            context.coordinator.bookToken = dismissBook
+            context.coordinator.send(["type": "dismissBook"])
         }
         if keyScroll.token != context.coordinator.keyToken {
             context.coordinator.keyToken = keyScroll.token
@@ -443,6 +593,17 @@ struct SiteWebView: UIViewRepresentable {
     static let chromeCSS = """
     #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide, #share-panel, .sp-end { display: none !important; }
     section.write, #write-h, form#msg, #e-form, #done { display: none !important; }
+    main:has(> section.about + section.write) {
+        display: block !important;
+        max-width: 38rem;
+        margin-inline: auto !important;
+    }
+    /* Folding: enlarged type also enlarges the rem-based picture. Reserve
+       room for the title and let each phrase wrap if it still needs to. */
+    @media (min-width: 1001px) {
+        .hero.hero-d { grid-template-columns: minmax(0, 1fr) min(25rem, 45%); }
+        .hero.hero-d h1 span { white-space: normal; }
+    }
     html { scroll-padding-top: 70px; }
     body { margin-top: 0 !important; }
 
@@ -514,7 +675,15 @@ struct SiteWebView: UIViewRepresentable {
     /// store; see NOTES, O1). The visit counter adds at most two exact addresses, by mode (AMCore's VisitCounter): the
     /// script `amsite://gc.zgo.at/count.js`, which the scheme handler serves from the app's copy, and in mode on the
     /// count `https://artificialminds.goatcounter.com/count?...`. Version 1 is in mode off everywhere, so it adds neither.
+    #if AM_ISOLATED_REGRESSION
+    // Keep the allowlist independent of analytics flags. A failed compilation
+    // leaves the existing empty holder in place and never loads a page.
+    @MainActor static var blockRules: String {
+        #"[{"trigger":{"url-filter":".*"},"action":{"type":"block"}},{"trigger":{"url-filter":"^amsite:"},"action":{"type":"ignore-previous-rules"}},{"trigger":{"url-filter":"^about:"},"action":{"type":"ignore-previous-rules"}},{"trigger":{"url-filter":"^data:"},"action":{"type":"ignore-previous-rules"}},{"trigger":{"url-filter":"^blob:"},"action":{"type":"ignore-previous-rules"}}]"#
+    }
+    #else
     @MainActor static var blockRules: String { VisitCounter.contentRules(AppVisitCounter.mode) }
+    #endif
     @MainActor static var compiled: WKContentRuleList?
 
     @MainActor static func withBlockList(_ then: @escaping @MainActor (WKContentRuleList?) -> Void) {
@@ -552,6 +721,20 @@ struct SiteWebView: UIViewRepresentable {
         var parent: SiteWebView
         weak var web: WKWebView?
         var sentFactor: Double = 0
+
+        // A late change during navigation must also reach the new document even when
+        // its atDocumentEnd script was created with the previous setting.
+        private var experimentReady = false
+        func resizeExperiment(in web: WKWebView, ready: Bool = false) {
+            guard !parent.bridge, !gone else { return }
+            if ready { experimentReady = true }
+            guard experimentReady, sentFactor != parent.textFactor else { return }
+            sentFactor = parent.textFactor
+            let js = "window.__amExperimentType && window.__amExperimentType(\(min(sentFactor, 1.35)))"
+            web.evaluateJavaScript(js, in: nil, in: SiteWebView.world) { _ in }
+        }
+
+        var bookToken = 0
         var jumpToken = 0
         var sentTop: CGFloat = -1
         var reloads = 0
@@ -699,6 +882,55 @@ struct SiteWebView: UIViewRepresentable {
         }
         #endif
 
+        private func installEnding() {
+            guard let page = parent.piece, page.kind == .essay, let index = parent.model.index else { return }
+            // The recommendations use addresses as keys so a renumbering cannot point to a different essay.
+            let essays = index.pieces.filter { $0.kind == .essay && $0.status.isShown }
+            let pairs: [String: [String]] = [
+                "/can-artificial-minds-feel/can-artificial-minds-feel.html": ["/artificial-minds-and-the-law/artificial-minds-and-the-law.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"],
+                "/artificial-minds-and-the-law/artificial-minds-and-the-law.html": ["/can-artificial-minds-feel/can-artificial-minds-feel.html", "/did-ai-write-this/a-likely-story.html"],
+                "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html": ["/artificial-mind-of-your-own/a-talking-machine-of-your-own.html", "/A-Salon-of-Witnesses/who-killed-aldous-finch.html"],
+                "/did-ai-write-this/a-likely-story.html": ["/artificial-minds-and-the-law/artificial-minds-and-the-law.html", "/lora-fine-tuning/same-camera-new-lens.html"],
+                "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html": ["/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html", "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"],
+                "/A-Salon-of-Witnesses/who-killed-aldous-finch.html": ["/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"],
+                "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html": ["/A-Salon-of-Witnesses/who-killed-aldous-finch.html", "/lora-fine-tuning/same-camera-new-lens.html"],
+                "/AI-future-canon/ai-future-canon.html": ["/can-artificial-minds-feel/can-artificial-minds-feel.html", "/did-ai-write-this/a-likely-story.html"],
+                "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html": ["/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"],
+                "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html": ["/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html", "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"],
+                "/lora-fine-tuning/same-camera-new-lens.html": ["/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"]
+            ]
+            let next = (pairs[page.url.path] ?? []).compactMap { path -> [String: String]? in
+                guard let p = essays.first(where: { $0.url.path == path }) else { return nil }
+                return ["url": p.url.path, "title": p.title, "art": p.listPicture?.url.path ?? ""]
+            }
+            send(["type": "ending", "links": next,
+                  "chapters": page.chapters.map(\.id),
+                  "sections": page.appendix.map { ["id": $0.id, "title": $0.title] }])
+        }
+
+        private func shareArticle(_ choice: String) {
+            #if AM_ISOLATED_REGRESSION
+            return
+            #else
+            guard let page = parent.piece, page.kind == .essay else { return }
+            let link = page.url.absoluteString
+            let endpoint: String
+            let key: String
+            switch choice {
+            case "Copy link": UIPasteboard.general.url = page.url; return
+            case "Email": endpoint = "mailto:"; key = "body"
+            case "WhatsApp": endpoint = "https://wa.me/"; key = "text"
+            case "LinkedIn": endpoint = "https://www.linkedin.com/sharing/share-offsite/"; key = "url"
+            case "X": endpoint = "https://twitter.com/intent/tweet"; key = "url"
+            case "Bluesky": endpoint = "https://bsky.app/intent/compose"; key = "text"
+            default: return
+            }
+            var components = URLComponents(string: endpoint)
+            components?.queryItems = [URLQueryItem(name: key, value: link)]
+            if let url = components?.url, !TestSwitch.offline { UIApplication.shared.open(url) }
+            #endif
+        }
+
         func send(_ message: [String: Any]) {
             var m = message
             m["v"] = 1
@@ -735,8 +967,12 @@ struct SiteWebView: UIViewRepresentable {
             }
             guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any],
                   body["v"] as? Int == 1, let type = body["type"] as? String else { return }
-            if type != "place" && type != "layout" { parent.model.trace("bridge \(type)") }
+            if type != "place" && type != "restoredPosition" && type != "layout" { parent.model.trace("bridge \(type)") }
             switch type {
+            case "book":
+                parent.onEvent(.book(body["open"] as? Bool == true))
+            case "sendArticle":
+                if let choice = body["choice"] as? String { shareArticle(choice) }
             case "ready":
                 isReady = true
                 paintAsked = false
@@ -761,6 +997,7 @@ struct SiteWebView: UIViewRepresentable {
                       "reduceMotion": UIAccessibility.isReduceMotionEnabled,
                       "assistive": UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning,
                       "platform": "ios", "oldPlace": TestSwitch.old("S704")])
+                installEnding()
                 restore()
                 // The page is shown 0.8 s after "ready" when its last picture is still on its way, before WebKit's
                 // didFinish and its nudges: the essay could then stay white under the bars until a scroll (testers C-19
@@ -784,13 +1021,25 @@ struct SiteWebView: UIViewRepresentable {
                     }
                 }
                 #endif
+            case "restoredPosition":
+                guard let progress = body["progress"] as? Double, progress.isFinite else { return }
+                parent.onEvent(.restoredPosition(headingID: body["headingId"] as? String,
+                                                 progress: min(1, max(0, progress))))
             case "place":
                 guard let piece = parent.piece, let key = body["key"] as? String else { return }
-                let place = ReadingPlace(url: SiteURL.key(piece.url), pageHash: piece.hash, key: key,
+                var place = ReadingPlace(url: SiteURL.key(piece.url), pageHash: piece.hash, key: key,
                                          path: body["path"] as? [Int] ?? [], quote: body["quote"] as? String ?? "",
                                          headingID: body["headingId"] as? String,
                                          fraction: body["fraction"] as? Double ?? 0, progress: body["progress"] as? Double ?? 0,
-                                         inBack: body["inBack"] as? Bool ?? false, savedAt: Date())
+                                         inBack: body["inBack"] as? Bool ?? false, savedAt: Date(),
+                                         canonFilter: body["canonFilter"] as? String)
+                if let b = body["canonBook"] as? [String: Any],
+                   let id = b["id"] as? String, let title = b["title"] as? String,
+                   let block = b["block"] as? String, let fraction = b["fraction"] as? Double,
+                   let progress = b["progress"] as? Double {
+                    place.canonBook = CanonBookPlace(id: id, title: title, block: block,
+                                                    fraction: fraction, progress: progress)
+                }
                 parent.onEvent(.place(place))
             case "bars":
                 // Bars never hide while VoiceOver, Voice Control or Switch Control runs.
@@ -801,8 +1050,9 @@ struct SiteWebView: UIViewRepresentable {
                 // over a pop-up that stops the page from scrolling (tester C-23).
                 else if body["tap"] as? Bool == true { parent.onEvent(.bars(up: true)) }
             case "note":
-                let items = (body["items"] as? [String] ?? []).joined(separator: "\n\n")
-                parent.onEvent(.note(text: String(items.prefix(4000))))
+                let note = SourceNote(items: body["items"] as? [String] ?? [],
+                                      links: body["links"] as? [[String: String]] ?? [])
+                parent.onEvent(.note(note))
             case "head":
                 func rect(_ v: Any?) -> CGRect? {
                     guard let a = v as? [Double], a.count == 4 else { return nil }
@@ -897,10 +1147,17 @@ struct SiteWebView: UIViewRepresentable {
                 case .top: return ["kind": "top"]
                 }
             }
-            send(["type": "goto", "steps": steps])
+            // Only a saved place restores its filter. Layout retries must respect newer choices.
+            var initial: [String: Any] = ["type": "goto", "steps": steps, "restore": true]
+            if let filter = place.canonFilter { initial["canonFilter"] = filter }
+            if let book = place.canonBook {
+                initial["canonBook"] = ["id": book.id, "title": book.title, "block": book.block,
+                                        "fraction": book.fraction, "progress": book.progress] as [String: Any]
+            }
+            send(initial)
             for ms in RestoreStep.reapplyAfterMilliseconds {
                 DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { [weak self] in
-                    self?.send(["type": "goto", "steps": steps])
+                    self?.send(["type": "goto", "steps": steps, "restore": true, "unlessMoved": true])
                 }
             }
             // After the last time it is put back: WebKit drawn where the place is, then the reader may lift its cover
@@ -916,6 +1173,10 @@ struct SiteWebView: UIViewRepresentable {
 
         // MARK: Links: one table for every navigation, new windows included (technical design, section 5).
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+            #if AM_ISOLATED_REGRESSION
+            guard let scheme = action.request.url?.scheme?.lowercased(),
+                  [SiteURL.scheme, "about", "data", "blob"].contains(scheme) else { return .cancel }
+            #endif
             guard let url = action.request.url else { return .cancel }
             if action.targetFrame?.isMainFrame == true, let asked = request?.url, url.host == asked.host, url.path == asked.path {
                 loadStarted()
@@ -956,14 +1217,20 @@ struct SiteWebView: UIViewRepresentable {
             parent.model.trace("commit")
             parent.onEvent(.arrived)
             guard !parent.bridge else { return }
+            experimentReady = false
+            sentFactor = 0
             func poll(_ n: Int) {
                 webView.evaluateJavaScript("document.readyState !== 'loading' && !!document.body && document.body.innerText.length > 40") { [weak self] r, _ in
                     guard let self else { return }
                     if (r as? Bool) == true {
+                        self.resizeExperiment(in: webView, ready: true)
                         self.parent.model.trace("text there"); self.parent.onEvent(.loaded)
                         // Two of the page's frames later it is drawn: the experiment's cover can go (S7-firstrun-02).
-                        webView.callAsyncJavaScript("await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); return true;",
-                                                    arguments: [:], in: nil, in: .defaultClient) { [weak self] _ in
+                        let fragment = self.parent.fragment ?? ""
+                        let landing = fragment.isEmpty ? "" : SiteWebView.experimentLanding
+                        let frames = "await new Promise(r => requestAnimationFrame(r));"
+                        webView.callAsyncJavaScript(frames + landing + frames + "return true;",
+                                                    arguments: ["fragment": fragment], in: nil, in: .defaultClient) { [weak self] _ in
                             MainActor.assumeIsolated {
                                 guard let self, !self.gone else { return }
                                 self.parent.model.trace("painted")
@@ -979,6 +1246,7 @@ struct SiteWebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             parent.model.trace("didFinish")
+            resizeExperiment(in: webView, ready: true)
             reloads = 0   // counted per crash in a row, not for the web view's whole life (review R-01)
             if AppModel.tracing {
                 let model = parent.model

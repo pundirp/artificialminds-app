@@ -37,7 +37,7 @@ final class S7CDrawTests: S7SBase {
         let anyBand = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND NOT (identifier BEGINSWITH 'band-title')"))
         var homeAt = -1.0
         while Date().timeIntervalSince(t0) < 90 {
-            if anyBand.allElementsBoundByIndex.contains(where: { $0.isHittable }) || app.buttons["Settings"].firstMatch.exists {
+            if anyBand.allElementsBoundByIndex.contains(where: { $0.isHittable }) || app.buttons["Menu"].firstMatch.exists {
                 homeAt = Date().timeIntervalSince(t0); break
             }
             usleep(500_000)
@@ -156,6 +156,7 @@ final class S7CDrawTests: S7SBase {
     }
 
     func openSettingsRow(_ row: String, _ n: Int, _ what: String) -> Bool {
+        app.buttons["Menu"].firstMatch.tap()
         let settings = app.buttons["Settings"].firstMatch
         guard settings.waitForExistence(timeout: 8) else { out("MISS", "\(n)|\(what)|no Settings button"); toHome(); return false }
         settings.tap(); sleep(2)

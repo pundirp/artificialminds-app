@@ -9,6 +9,9 @@ public enum IndexError: Error, Equatable, Sendable {
     case wrongSite(String)
     case noLivePieces
     case duplicatePieceID(String)
+    /// The file would take away more than half of the pieces the app shows now (left out, held or withdrawn at
+    /// once): a half-built file, not an edit. The last good copy stays. Pieces are removed a few at a time.
+    case tooManyRemoved(Int)
 }
 
 /// Reads `app.json` strictly where safety needs it and leniently everywhere else.
@@ -94,9 +97,12 @@ public enum IndexDecoder {
             home = HomeCopy(heading: heading, intro: h["intro"]?.array?.compactMap { $0.string } ?? [])
         }
 
+        // Schema 1.1: other files with their hashes (About, the privacy policy, pictures, fonts.css).
+        let files = (top["files"]?.array ?? []).compactMap { fileRef($0, site: site) }
+
         return ContentIndex(schema: major, generated: top["generated"]?.string, site: site, pieces: pieces,
                             moved: moved, gallery: gallery, pictures: pictures, retired: retired,
-                            rotation: rotation, home: home, warnings: warnings)
+                            rotation: rotation, home: home, files: files, warnings: warnings)
     }
 
     struct Skip: Error { let text: String }

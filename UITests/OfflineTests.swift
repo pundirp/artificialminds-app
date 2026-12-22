@@ -33,6 +33,7 @@ final class OfflineTests: XCTestCase {
     func test1KeepEverything() {
         app.launch()
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let keep = app.buttons["Keep"]
         XCTAssertTrue(keep.firstMatch.waitForExistence(timeout: 10))

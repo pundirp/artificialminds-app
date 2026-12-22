@@ -43,6 +43,16 @@ enum TestSwitch {
         guard let i = a.firstIndex(of: "-uiTestingLateAddress"), i + 1 < a.count else { return nil }
         return URL(string: a[i + 1])
     }()
+    /// Follow the site (17 December 2026): `-uiTestingSiteAt <port>` sends every request for the site to a test server
+    /// on this machine's loopback address, 127.0.0.1, at that port (LocalSiteClient). Nothing reaches the live site.
+    static let siteAt: UInt16? = value("-uiTestingSiteAt").flatMap { UInt16(exactly: $0) }
+    /// `-uiTestingWatchFile hero.webp`: the last "served" line of the reader's trace for that file name is kept apart
+    /// (AppModel.watchedFile), so a test can read which copy of one file a page got, and its size.
+    static let watchFile: String? = {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-uiTestingWatchFile"), i + 1 < a.count else { return nil }
+        return a[i + 1]
+    }()
     private static func value(_ name: String) -> Double? {
         let a = ProcessInfo.processInfo.arguments
         guard let i = a.firstIndex(of: name), i + 1 < a.count else { return nil }
@@ -92,6 +102,8 @@ enum TestSwitch {
     static let cutFor: Double = 0
     static let reopenPause: Double? = nil
     static let lateAddress: URL? = nil
+    static let siteAt: UInt16? = nil
+    static let watchFile: String? = nil
     static func old(_ fix: String) -> Bool { false }
     static func force(_ name: String) -> Bool { false }
 #endif

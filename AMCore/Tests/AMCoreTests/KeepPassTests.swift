@@ -77,6 +77,30 @@ final class KeepPassTests: XCTestCase {
         XCTAssertTrue(KeepPass.leavesIncomplete(NetError.status(404), want: notLearnt, learnt: learnt))
     }
 
+    func testGalleryKeepNeedsLocalOriginalsEvenWhenPrefetchIsSuppressed() throws {
+        let index = Fixture.index
+        var ledger = Ledger()
+        ledger.keep.insert(.galleryPictures)
+        let originals = index.pictures.filter { TodaysPicture.isShown($0, in: index) }.map(\.file)
+        let shared = try XCTUnwrap(originals.first)
+        for url in originals { ledger.files[SiteURL.key(url)] = SiteURL.key(url) }
+        let restored = try JSONDecoder().decode(Ledger.self, from: JSONEncoder().encode(ledger))
+        var stored = Set(restored.files.values)
+        stored.remove(SiteURL.key(shared))
+        for online in [false, true] {
+            let plan = OfflinePolicy.plan(index: index, ledger: restored, stored: stored,
+                                          alwaysExtra: [shared], lowData: online, online: online)
+            XCTAssertTrue(plan.prefetch.isEmpty)
+            XCTAssertTrue(plan.retain.contains { $0.url == shared && $0.reason == .always })
+            XCTAssertFalse(KeepPass.galleryComplete(index: index, ledger: restored, stored: stored.contains, carries: { _ in false }))
+        }
+        XCTAssertTrue(KeepPass.galleryComplete(index: index, ledger: restored, stored: stored.contains, carries: { $0 == shared }))
+        stored.insert(SiteURL.key(shared))
+        XCTAssertTrue(KeepPass.galleryComplete(index: index, ledger: restored, stored: stored.contains, carries: { _ in false }))
+        ledger.files.removeValue(forKey: SiteURL.key(shared))
+        XCTAssertFalse(KeepPass.galleryComplete(index: index, ledger: ledger, stored: stored.contains, carries: { _ in false }))
+    }
+
     /// live-site-4: the widget keeps the small copy alone; the original only while the small copy is missing.
     func testTheWidgetKeepsOnlyTheSmallCopy() {
         let pics = Array(Fixture.index.pictures.prefix(7))

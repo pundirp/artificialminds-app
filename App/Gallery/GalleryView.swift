@@ -4,12 +4,53 @@ import AMCore
 
 /// The Still Point Gallery tab, as the mock draws it: Today's picture at the top with its name, then "The
 /// Collection" and every picture in rows in the curator's order, each row filling the width at one height, never
-/// cropped; an even number of columns so the Duo's fold falls between two (mock round 8). Each picture carries its
-/// model's name in its lower right corner, as the website's catalogue does.
+/// cropped; an even number of columns so the Duo's fold falls between two (mock round 8). The model's name shows on
+/// the viewer alone (build 9, item 11).
 struct GalleryView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private struct Introduction: Decodable {
+        let kicker, epigraph, credit: String
+        let paragraphs: [String]
+        // A website result can name an artist or a link absent from the native introduction.
+        // Only expand for a line in the text actually displayed here.
+        enum Passage: Hashable { case kicker, epigraph, credit, paragraph(Int) }
+
+        func passage(for line: String?) -> Passage? {
+            guard let line, !line.isEmpty else { return nil }
+            if kicker.contains(line) { return .kicker }
+            if epigraph.contains(line) { return .epigraph }
+            if credit.contains(line) { return .credit }
+            return paragraphs.firstIndex { $0.contains(line) }.map(Passage.paragraph)
+        }
+
+        static let bundled: Introduction? = {
+            guard let url = Bundle.main.url(forResource: "stillpoint-intro", withExtension: "json", subdirectory: "Starter"),
+                  let data = try? Data(contentsOf: url) else { return nil }
+            return try? JSONDecoder().decode(Introduction.self, from: data)
+        }()
+    }
+
+    /// Keep search and the disclosure's scroll targets in sync.
+    static func hasIntroductionPassage(_ text: String) -> Bool {
+        Introduction.bundled?.passage(for: text) != nil
+    }
+
     @Environment(AppModel.self) private var model
+    @State private var introductionOpen = false
     @State private var restored = false
     @State private var openedPicture: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private struct GridLayout: Equatable {
+        let width, height: CGFloat
+        let typeSize: DynamicTypeSize
+    }
+    private struct GridOrigin: Equatable {
+        let picture: String
+        let layout: GridLayout
+    }
+    @State private var gridOrigin: GridOrigin?
+    // During a return to the top, passing rows must not become the new restore target.
+    @State private var returningToTop = false
     /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when
     /// the app comes back, so a gallery left open shows the new day's picture (hunt app-review-9, review S-30).
     @State private var now = Date()
@@ -36,30 +77,71 @@ struct GalleryView: View {
         // Width from a GeometryReader, not from state (see HomeView: that feedback hung the iPhone).
         GeometryReader { g in
             let side = CGFloat(Layout.side)
-            let inner = max(100, g.size.width.rounded() - side * 2)
+            let inner = g.size.width.rounded() - side * 2
+            let layout = GridLayout(width: inner, height: g.size.height.rounded(), typeSize: typeSize)
             let rows = GalleryGrid.rows(pictures, width: Double(inner), gap: 10)
             // The row that holds a picture: the viewer's last picture is where the gallery comes back to (C-21).
             let rowOf: (String?) -> String? = { id in
                 guard let id, let k = rows.firstIndex(where: { $0.pictureIDs.contains(id) }) else { return nil }
                 return rowID(rows[k])
             }
+            if inner > 0 {
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Color.clear.frame(height: 0).id(BackToTop.anchor)
+                    TabOfflineNotice(listInset: CGFloat(Layout.side))
+                    Text(Words.galleryName).font(Theme.serif(28, relativeTo: .title)).padding(.top, 16).accessibilityAddTraits(.isHeader)
+                    if let gallery = model.index?.pieces.first(where: { $0.kind == .gallery && $0.status.isShown }),
+                       Introduction.bundled != nil || gallery.description != nil || gallery.card?.line != nil {
+                        DisclosureGroup(isExpanded: $introductionOpen) {
+                            VStack(alignment: .leading, spacing: 14) {
+                                if let intro = Introduction.bundled {
+                                    SmallCapsLabel(text: intro.kicker).id(Introduction.Passage.kicker)
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(intro.epigraph).italic().id(Introduction.Passage.epigraph)
+                                        Text(intro.credit).font(Theme.serif(15)).foregroundStyle(Theme.grey)
+                                            .id(Introduction.Passage.credit)
+                                    }
+                                    ForEach(intro.paragraphs.indices, id: \.self) { i in
+                                        Text(intro.paragraphs[i]).id(Introduction.Passage.paragraph(i))
+                                    }
+                                } else if let line = gallery.description ?? gallery.card?.line {
+                                    Text(line)
+                                }
+                            }
+                            .font(Theme.serif(17)).lineSpacing(3)
+                            .frame(maxWidth: 620, alignment: .leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 12)
+                            // The target only exists once the disclosure has opened. Also handle a
+                            // second search made while this introduction is already on screen.
+                            .onChange(of: model.gallerySearchLine, initial: true) { _, line in
+                                guard let target = Introduction.bundled?.passage(for: line) else { return }
+                                gridOrigin = nil
+                                restored = true
+                                model.gallerySearchLine = nil
+                                proxy.scrollTo(target, anchor: .top)
+                            }
+                        } label: {
+                            Text("About Still Point").frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }.font(Theme.serif(19)).padding(.top, 14)
+                        .onChange(of: model.gallerySearchLine, initial: true) { _, line in
+                            guard line != nil else { return }
+                            guard Introduction.bundled?.passage(for: line) != nil else {
+                                model.gallerySearchLine = nil
+                                return
+                            }
+                            introductionOpen = true
+                        }
+                    }
                     if let today {
                         TodayBlock(picture: today, width: inner)
                             .padding(.top, 20)
                     }
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("The Collection")
-                            .font(Theme.serif(24, relativeTo: .title2))
-                            .foregroundStyle(Theme.ink)
-                            .accessibilityAddTraits(.isHeader)
-                        Spacer(minLength: 12)
-                        SmallCapsLabel(text: "All \(pictures.count) AI artworks")
-                    }
-                    .padding(.top, 28)
+                    CollectionHeading(count: pictures.count)
+                        .padding(.top, 28)
                     LazyVStack(alignment: .leading, spacing: 10) {
                         // Each row keyed by its pictures, not by its place in the list, whose rows change with the width
                         // (Latest's months keyed by place went missing on iOS 27.0, hunt ui-matrix-1).
@@ -67,18 +149,20 @@ struct GalleryView: View {
                             HStack(alignment: .top, spacing: 10) {
                                 ForEach(row.pictureIDs, id: \.self) { id in
                                     if let p = byID[id] {
-                                        Button { model.presentedPicture = PictureTarget(pictureID: id) } label: {
-                                            GalleryPicture(picture: p)
-                                                .frame(width: CGFloat(row.height * p.aspect), height: CGFloat(row.height))
+                                        GalleryTile(picture: p, height: CGFloat(row.height)) {
+                                            gridOrigin = GridOrigin(picture: id, layout: layout)
+                                            openedPicture = id
+                                            model.presentedPicture = PictureTarget(pictureID: id)
                                         }
-                                        .buttonStyle(.plain)
-                                        .accessibilityLabel(p.title)
                                     }
                                 }
                             }
                             .id(rowID(row))
                         }
                     }
+                    // A provisional phone-width row can survive the first iPad layout.
+                    // Rebuild the lazy row cache when the available pixel-rounded width changes.
+                    .id(inner)
                     .scrollTargetLayout()
                     .padding(.top, 12)
                     .padding(.bottom, 28)
@@ -88,38 +172,114 @@ struct GalleryView: View {
             // The row at the top is noted as its first picture's id, so it means the same place at any column count
             // (review S-08). Noted, not driven: nothing here moves the scroll.
             .onScrollTargetVisibilityChange(idType: String.self) { ids in
+                guard !returningToTop else { return }
                 let ks = ids.compactMap { id in rows.firstIndex { rowID($0) == id } }
                 guard let k = ks.min() else { return }
                 LastPlace.save(rows[k].pictureIDs.first, LastPlace.galleryRow)
             }
             // A scroll by the reader wins over the picture last viewed (review S-08).
             .onScrollPhaseChange { _, phase in
-                if phase == .interacting { LastPlace.save(nil, LastPlace.galleryPicture) }
+                if phase == .tracking || phase == .interacting { gridOrigin = nil }
+                if phase == .interacting {
+                    returningToTop = false
+                    LastPlace.save(nil, LastPlace.galleryPicture)
+                }
             }
             .onAppear {
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
-                if !restored, let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)),
+                if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil,
+                   let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)),
                    r != rows.first.map(rowID) {
                     DispatchQueue.main.async { proxy.scrollTo(r, anchor: .top) }
                 }
                 restored = true
             }
-            .onChange(of: model.presentedPicture?.pictureID) { _, id in if let id { openedPicture = id } }
+            .onChange(of: model.presentedPicture?.pictureID) { _, id in
+                if let id {
+                    if gridOrigin?.picture != id { gridOrigin = nil }
+                    openedPicture = id
+                }
+            }
+            .onChange(of: introductionOpen) { _, _ in gridOrigin = nil }
+            .onChange(of: model.tab) { _, tab in if tab != .gallery { gridOrigin = nil } }
+            // Closing an unchanged picture normally leaves the exact offset alone. A size
+            // change can arrive after the cover disappears, so keep the tapped ID until
+            // the next gesture. Resolve it in each new layout, never by old row index.
+            .task(id: model.presentedPicture == nil ? layout : nil) {
+                guard model.presentedPicture == nil, let saved = gridOrigin, saved.layout != layout else { return }
+                await Task.yield()
+                guard !Task.isCancelled, model.presentedPicture == nil, gridOrigin == saved,
+                      model.tab == .gallery, model.gallerySearchLine == nil else { return }
+                let picture = LastPlace.read(LastPlace.galleryPicture) ?? saved.picture
+                guard let r = rowOf(picture) else { gridOrigin = nil; return }
+                gridOrigin = GridOrigin(picture: picture, layout: layout)
+                returningToTop = false
+                proxy.scrollTo(r, anchor: .center)
+            }
             .onChange(of: model.presentedPicture == nil) { _, closed in
                 // Back from the viewer at the row of the picture last shown, which may not be the one first tapped.
-                // Only when the viewer ended on another picture than the one tapped: a look at one picture moves nothing.
+                // A swipe in the viewer overrides the tapped row.
                 if closed, let last = LastPlace.read(LastPlace.galleryPicture), last != openedPicture, let r = rowOf(last) {
+                    // Another size can land after Close. Only carry a live grid origin
+                    // forward, so a cancelled return or Today's picture stays independent.
+                    if gridOrigin != nil { gridOrigin = GridOrigin(picture: last, layout: layout) }
+                    returningToTop = false
                     proxy.scrollTo(r, anchor: .center)
                 }
             }
             .onChange(of: model.backToTop) { _, r in
-                if r.tab == .gallery { withAnimation { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                guard r.tab == .gallery else { return }
+                gridOrigin = nil
+                returningToTop = true
+                LastPlace.save(nil, LastPlace.galleryPicture)
+                LastPlace.save(nil, LastPlace.galleryRow)
+                withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
+            }
             }
             }
         }
         // The day's turn can be posted off the main thread; the picture is reckoned on it.
         .onReceive(dayTurns) { _ in now = Date() }
         .onChange(of: scenePhase) { _, phase in if phase == .active { now = Date() } }
+    }
+}
+
+/// Keep the two labels on one baseline only when both fit at their natural sizes.
+private struct CollectionHeading: View {
+    let count: Int
+
+    private var title: some View {
+        Text("The Collection")
+            .font(Theme.serif(24, relativeTo: .title2))
+            .foregroundStyle(Theme.ink)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var total: some View {
+        SmallCapsLabel(text: "All \(count) AI artworks")
+    }
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                title.fixedSize()
+                Spacer(minLength: 12)
+                total.fixedSize()
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                ViewThatFits(in: .horizontal) {
+                    title.fixedSize()
+                    Text(verbatim: "The\nCollection")
+                        .font(Theme.serif(24, relativeTo: .title2))
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(2).minimumScaleFactor(0.65)
+                        .accessibilityLabel("The Collection")
+                        .accessibilityAddTraits(.isHeader)
+                }
+                total.fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -169,22 +329,49 @@ struct TodayBlock: View {
     }
 }
 
-/// One gallery picture in its tint, with the model's name drawn in its lower right corner (the website's
-/// catalogue: 8.5 px with 0.1 em tracking in the grid, a little larger for Today's picture).
+/// One gallery picture in its tint, in the grid or as Today's picture. No model's name on it here: the owner keeps the
+/// name for the picture's own screen, the viewer (build 9, item 11, 18 December 2026). Its accessibility label is the
+/// picture's title, set by the button around it.
 struct GalleryPicture: View {
     var picture: Picture
     var large = false
+    var tileState: Binding<GalleryTileState>? = nil
 
     var body: some View {
         StoredImage(url: picture.smallFile, tint: Color(css: picture.colour)?.opacity(0.12) ?? Theme.tint,
-                    alt: picture.title, fallback: picture.file)
-            .overlay(alignment: .bottomTrailing) {
-                if let maker = picture.maker, !maker.isEmpty {
-                    MakerMark(text: maker, size: large ? 10.5 : 8.5, style: GalleryMarks.style(for: picture.id))
-                        .padding(.trailing, large ? 12 : 10)
-                        .padding(.bottom, large ? 10 : 8)
+                    alt: picture.title, fallback: picture.file, tileState: tileState)
+    }
+}
+
+/// The tile stays a single button. Its tint alone means the picture is still
+/// loading. Indicate a failure only when both sizes have been tried.
+private struct GalleryTile: View {
+    let picture: Picture
+    let height: CGFloat
+    let open: () -> Void
+    @State private var state = GalleryTileState.loading
+    private static let checkDecode = AppModel.uiTesting &&
+        ProcessInfo.processInfo.arguments.contains("-uiTestingGalleryDecode")
+
+    var body: some View {
+        Button(action: open) {
+            GalleryPicture(picture: picture, tileState: $state)
+                .frame(width: height * CGFloat(picture.aspect), height: height)
+                .overlay {
+                    if state.failure != nil {
+                        Image(systemName: "exclamationmark.triangle")
+                            .resizable().scaledToFit()
+                            .frame(maxWidth: 22, maxHeight: 22)
+                            .foregroundStyle(Theme.inkSoft)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
                 }
-            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(picture.title)
+        .accessibilityValue(Text(state.failure ?? ""), isEnabled: state.failure != nil)
+        .accessibilityIdentifier("gallery-loaded-" + picture.id, isEnabled: Self.checkDecode && state == .loaded)
     }
 }
 

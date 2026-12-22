@@ -1,6 +1,7 @@
 import Foundation
 import XCTest
 @testable import AMCore
+import struct AMCore.Picture
 
 // Deep tests for Home, Today's picture and the widget: property tests over seeded generated inputs.
 // Every generator here is seeded, so a failure repeats; a failing property prints one line starting "DEEP ".

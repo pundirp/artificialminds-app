@@ -35,6 +35,11 @@ html, body { overflow-x: clip !important; }
    card scrolls (sweep D4, N3-04: it floated down the card). */
 .modal { top: var(--am-top, 0px) !important; box-sizing: border-box; }
 /* Page 5's "whole page at full size" view: its fixed Close and the view itself below the bar (sweep D2-06). */
+/* On iPad and Duo the scan could load but stay blank on the rotated sheet.
+   Keep this figure in the normal drawing layer. The full-size view is separate. */
+#fig-clipping { transform: none !important; will-change: auto !important; }
+#fig-clipping .clip-pic { isolation: auto !important; }
+#fig-clipping .clip-pic img { mix-blend-mode: normal !important; }
 .clip-box { padding-top: calc(var(--am-top, 0px) + 3.6rem) !important; }
 .clip-close { top: calc(var(--am-top, 0px) + .75rem) !important; }
 
@@ -55,3 +60,32 @@ html, body { overflow-x: clip !important; }
 /* The pop-up ends above the home indicator, as the page does (NEW-canon: its last card ran into the strip). */
 .modal { padding-bottom: calc(1.2rem + var(--am-bottom, 0px)) !important; }
 .modal .modal-dialog { max-height: 100% !important; }
+
+/* The reader owns these controls. Keep the page's fonts, paper and inks. */
+#am-ending, details.am-fold {
+  grid-column: 1 / -1; box-sizing: border-box; width: min(100%, 44rem);
+  margin-inline: auto; padding-inline: 1rem; text-align: left;
+}
+#am-ending { margin-block: 2rem; padding-bottom: var(--am-bottom, 0px); }
+#am-ending a, #am-ending button, #am-ending summary, details.am-fold > summary {
+  box-sizing: border-box; width: 100%; min-height: 44px; padding: .75rem 0;
+  color: inherit; background: transparent; text-align: left; font: inherit;
+  border: 0; border-top: 1px solid var(--frame, #ddd); cursor: pointer;
+}
+#am-ending a { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+#am-ending a img { width: 26%; height: 4.8rem; object-fit: contain; margin: 0; }
+#am-ending button { display: block; }
+#modal.am-book.open { padding: 0 !important; background: var(--paper, white); }
+#modal.am-book .modal-dialog { width: 100%; max-width: none; height: 100%; border: none; box-shadow: none; }
+#modal.am-book .modal-grid { max-width: 44rem; margin: auto; padding-bottom: calc(2rem + var(--am-bottom, 0px)); }
+/* The Canon's inline-size container has no intrinsic width when centered with auto margins.
+   Give it the grid cell's width before capping the cover and both score tracks. */
+#modal.am-book .modal-cover { width: 100%; max-width: 8rem; margin-inline: auto; }
+
+details.am-appendix > summary span { display: block; padding: .32rem 0; }
+details.am-appendix > summary span:first-child { display: inline; }
+details.am-appendix { width: 100%; padding-inline: 0; }
+details.am-appendix > summary { max-width: 44rem; margin-inline: auto; padding-inline: 1rem; }
+#modal.am-book #modalClose, body:has(.am-book.open) #modalBackdrop { display: none !important; }
+#modal.am-book.open .modal-dialog { border-radius: 0; animation: none; overscroll-behavior: contain; }
+#modal.am-book.open .modal-grid { padding-top: 1rem; }

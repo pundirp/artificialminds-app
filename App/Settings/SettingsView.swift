@@ -1,10 +1,20 @@
 import SwiftUI
 import AMCore
 
-/// Settings, as the mock draws it (round 9): Text size with its two buttons, Keep for offline with the
+/// Settings, as the mock draws it (round 9): Text size with a preview, Keep for offline with the
 /// sizes shown before anything starts (Guideline 4.2.3) and what the app keeps by itself, then About, Send a message
 /// (the app's own form) and the privacy policy (in the reader).
 struct SettingsView: View {
+    enum Page: Hashable { case about, privacy, offline }
+    private let returningTo: Binding<Page?>
+    private let leaving: (Page) -> Void
+
+    init(returningTo page: Binding<Page?> = .constant(nil), leaving: @escaping (Page) -> Void = { _ in }) {
+        returningTo = page
+        self.leaving = leaving
+    }
+
+    @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -14,27 +24,36 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack {
-                        Text(Words.textSize).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                        Spacer()
-                        HStack(spacing: 0) {
-                            Button { model.textStep = max(1.0, model.textStep - 0.05) } label: {
-                                Text("A").font(.system(size: 14)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    let scale = Double(bodySize / 17)
+                    let limit = model.textLimit(scale: scale)
+                    let choices = [1.0, 1.1, 1.2, 1.35].filter { $0 < limit - 0.005 } + [limit]
+                    let effective = min(model.textStep, limit)
+                    let selected = choices.min { abs($0 - effective) < abs($1 - effective) }
+                    SmallCapsLabel(text: "Reading").padding(.top, 18)
+                        .accessibilityIdentifier("settings-reading")
+                    Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)
+                    Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(effective)))
+                        .padding(.vertical, 12)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: scale > 1.2 || choices.count == 1 ? 1 : 2)) {
+                        ForEach(choices, id: \.self) { step in
+                            let percent = Int((100 * step).rounded())
+                            Button { model.chooseSize(step, scale: scale) } label: {
+                                let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
+                                Text(name + " " + String(percent) + "%").underline(selected == step)
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                    .background(selected == step ? Theme.tint : Color.clear, in: Capsule()).contentShape(Rectangle())
                             }
-                            .accessibilityLabel(Text("Smaller"))   // Draft words.
-                            Rectangle().fill(Theme.hair).frame(width: 1, height: 18)
-                            Button { model.textStep = min(2.0, model.textStep + 0.05) } label: {
-                                Text("A").font(.system(size: 20)).frame(width: 44, height: 44).contentShape(Rectangle())
-                            }
-                            .accessibilityLabel(Text("Larger"))    // Draft words.
+                            .foregroundStyle(selected == step ? Theme.red : Theme.ink)
+                            .accessibilityAddTraits(selected == step ? .isSelected : [])
+                            .accessibilityIdentifier("size-" + String(percent))
                         }
-                        .foregroundStyle(Theme.ink)
-                        .background(Capsule().fill(Theme.tint))
-                    }
-                    .settingsRow()
+                    }.settingsRow()
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
-                    SmallCapsLabel(text: Words.keepForOffline).padding(.top, 26).padding(.bottom, 2)
+                    SmallCapsLabel(text: "On this device").padding(.top, 26)
+                    Text(Words.keepForOffline).font(Theme.sans(17)).padding(.top, 12)
+                        .accessibilityIdentifier("settings-offline")
+                        .id(Page.offline)
                     KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, changed: refreshKept).settingsRow()
                     KeepRow(set: .galleryPictures, title: Words.keepGallery, changed: refreshKept).settingsRow()
                     // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
@@ -59,10 +78,13 @@ struct SettingsView: View {
                     // "The app also keeps the essays you open and the three newest, …" is not shown in 1.0: every essay
                     // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
 
+                    SmallCapsLabel(text: Words.appName).padding(.top, 22)
                     NavRow(title: "About Artificial Minds") {   // the mock's words
-                        model.readerReturn = .settings; model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
+                        if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.about) }
+                        model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
                     .padding(.top, 8)
+                    .id(Page.about)
                     switch Provisional.messageRoute {
                     case .safari:
                         // Owner's decision (NOTES, sitting 7): the About page's form, in Safari, on every real device,
@@ -70,8 +92,12 @@ struct SettingsView: View {
                         // openMessageForm: off in test builds, where Safari's visit to the live page would be counted
                         // (Pundir, 14 December 2026), so the row opens nothing and the address goes to the trace.
                         Button {
+                            #if AM_ISOLATED_REGRESSION
+                            model.trace("isolated regression: message handoff disabled")
+                            #else
                             if AppBuildFlags.current.isOn(.openMessageForm) { openURL(Provisional.messageFormURL) }
                             else { model.trace("send a message: not opened, openMessageForm off: \(Provisional.messageFormURL.absoluteString)") }
+                            #endif
                         } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
                             .buttonStyle(.plain)
                             .accessibilityHint("Opens in Safari")
@@ -80,8 +106,10 @@ struct SettingsView: View {
                             .buttonStyle(.plain)
                     }
                     NavRow(title: Words.privacyPolicy) {
-                        model.readerReturn = .settings; model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
+                        if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.privacy) }
+                        model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
                     }
+                    .id(Page.privacy)
                     if AppModel.tracing {
                         // UI tests only: the trace's Send a message lines (the reader's trace label shows only in the reader).
                         Text(model.readerTrace.filter { $0.contains("send a message") }.suffix(3).joined(separator: "\n"))
@@ -92,6 +120,7 @@ struct SettingsView: View {
                 .padding(.horizontal, CGFloat(Layout.side))
                 .padding(.bottom, 32)
             }
+            .modifier(SettingsLinkReturn(target: returningTo))
             .background(Theme.paper)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -102,7 +131,9 @@ struct SettingsView: View {
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }.fontWeight(.semibold)   // the mock's word
+                    Button { dismiss() } label: {
+                        Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                    }.buttonStyle(.plain)   // the mock's word
                         .keyboardShortcut(.cancelAction)                  // Escape closes Settings (B-19)
                 }
                 .sharedBackgroundVisibility(.hidden)   // bare, as the tab screens' bar items (B-14)
@@ -120,6 +151,57 @@ struct SettingsView: View {
     private func refreshKeptAsync() async {
         guard let ledger = await model.fetcher?.currentLedger() else { return }
         keptSets = [KeepSet.essaysAndExperiments, .galleryPictures].filter { ledger.keep.contains($0) }
+    }
+}
+
+// The notice can sit above a tab or inside its list. Both use the current window's sheet.
+private struct SettingsDestinationKey: EnvironmentKey {
+    static let defaultValue: Binding<SettingsView.Page?> = .constant(nil)
+}
+
+extension EnvironmentValues {
+    var settingsDestination: Binding<SettingsView.Page?> {
+        get { self[SettingsDestinationKey.self] }
+        set { self[SettingsDestinationKey.self] = newValue }
+    }
+}
+
+/// Keep controls appear in stages as the ledger and gallery originals are checked. The
+/// first non-empty layout can be several rows shorter than the final Settings sheet.
+private struct SettingsLinkReturn: ViewModifier {
+    @Binding var target: SettingsView.Page?
+    @State private var laidOut = false
+    @State private var followPrivacy = false
+
+    private struct Heights: Equatable {
+        let content: CGFloat
+        let viewport: CGFloat
+        var ready: Bool { content > 0 && viewport > 0 }
+    }
+
+    func body(content: Content) -> some View {
+        ScrollViewReader { proxy in
+            content
+                .onScrollPhaseChange { _, phase in
+                    if phase == .tracking || phase == .interacting { followPrivacy = false }
+                }
+                // Exclude the offset so scrolling to the link cannot itself trigger another jump.
+                .onScrollGeometryChange(for: Heights.self, of: {
+                    Heights(content: $0.contentSize.height,
+                            viewport: $0.containerSize.height - $0.contentInsets.top - $0.contentInsets.bottom)
+                }) { _, heights in
+                    laidOut = heights.ready
+                    if followPrivacy && heights.ready {
+                        proxy.scrollTo(SettingsView.Page.privacy, anchor: .center)
+                    }
+                }
+                .onChange(of: laidOut ? target : nil, initial: true) { _, page in
+                    guard let page else { return }
+                    followPrivacy = page == .privacy
+                    proxy.scrollTo(page, anchor: page == .offline ? .top : .center)
+                    target = nil
+                }
+        }
     }
 }
 
@@ -142,7 +224,12 @@ struct NavRowLabel: View {
     var icon = "am-chevron-right"
     var body: some View {
         HStack {
-            Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
+                if icon == "am-open-external" {
+                    Text("Opens in Safari").font(Theme.sans(14)).foregroundStyle(Theme.grey).accessibilityHidden(true)
+                }
+            }
             Spacer()
             InkIcon(icon, size: 18).foregroundStyle(Theme.grey)
         }
@@ -164,8 +251,13 @@ struct KeepRow: View {
     var set: KeepSet
     var title: String
     var changed: () -> Void = {}
-    @State private var kept = false
-    private var incomplete: Bool { model.incompleteSets.contains(set) }
+    @State private var kept: Bool?
+    @State private var galleryCount: (available: Int, total: Int)?
+    @State private var changing = false
+    private var complete: Bool? {
+        if self.set == .galleryPictures { return galleryCount.map { $0.available == $0.total } }
+        return !model.incompleteSets.contains(set)
+    }
     /// The essays and experiments row in 1.0: the app carries them all, so there is nothing to keep or remove.
     private var carried: Bool { self.set == .essaysAndExperiments && model.carriedBytes > 0 }
 
@@ -174,7 +266,10 @@ struct KeepRow: View {
     var body: some View {
         // At the accessibility sizes the pill goes under the words, which then have the row's width and wrap by whole
         // words (tester A retest R2-a-10: "The gallery' / s pictures" beside the pill at AX5 on the SE).
-        let layout = typeSize.isAccessibilitySize
+        let retry = kept == true && complete == false && !model.keepingSets.contains(set)
+        let canKeep = model.online && !(retry && model.lowData)
+        let stacked = typeSize.isAccessibilitySize || retry
+        let layout = stacked
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
         layout {
             VStack(alignment: .leading, spacing: 4) {
@@ -184,58 +279,92 @@ struct KeepRow: View {
                     Text(Words.kept(Words.megabytes(model.carriedBytes)))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
                         .accessibilityIdentifier("keep-carried")
-                } else if kept, model.keepingSets.contains(set), let p = model.keepProgress {
+                } else if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
                     Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
                         .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                         .accessibilityIdentifier("keep-progress")
                 } else if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
                     // "Kept" only when the files arrived; a set with files missing reads as not kept and offers Keep again
                     // (review S-05).
-                    Text(kept && !incomplete ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
+                    Text(kept == true && complete == true ? Words.kept(Words.megabytes(size)) : Words.megabytes(size))
                         .font(Theme.sans(15)).foregroundStyle(Theme.grey)
+                }
+                if retry, set == .galleryPictures, let count = galleryCount {
+                    // Keep the viewer's count visible after an incomplete pass, even offline.
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Image(systemName: "exclamationmark.circle").foregroundStyle(Theme.red)
+                            .accessibilityHidden(true)
+                        Text("\(count.available) of \(count.total)")
+                            .font(Theme.sans(15)).foregroundStyle(Theme.ink)
+                            .accessibilityIdentifier("keep-gallery-available")
+                    }
+                    ProgressView(value: Double(count.available), total: Double(count.total))
+                        .tint(Theme.red)
+                        .accessibilityHidden(true)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
-            if !typeSize.isAccessibilitySize { Spacer() }
+            if !stacked { Spacer() }
             // The pill is drawn inside the button's label, so the whole 44-point pill is what a finger hits (blind B-20,
             // C-17: the hit area was the word alone, 36 by 18).
-            if carried {
-                EmptyView()
-            } else if kept && incomplete && !model.keepingSets.contains(set) {
-                Button { change(true) } label: { pill(Words.keep) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Theme.ink)
-                    .disabled(!model.online)
-                    .opacity(model.online ? 1 : 0.4)
-            } else if kept {
-                Button(role: .destructive) { change(false) } label: { pill(Words.remove) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Theme.red)
-            } else {
-                Button { change(true) } label: { pill(Words.keep) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Theme.ink)
-                    .disabled(!model.online)
-                    .opacity(model.online ? 1 : 0.4)
+            if !carried, let kept {
+                // A failed Keep can be retried, or removed even without a connection.
+                let actions = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+                actions {
+                    if !kept || retry {
+                        Button { change(true) } label: { pill(Words.keep, retry: retry) }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Theme.ink)
+                            .disabled(!canKeep)
+                            .opacity(canKeep ? 1 : 0.4)
+                    }
+                    if kept {
+                        Button(role: .destructive) { change(false) } label: { pill(Words.remove) }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Theme.red)
+                    }
+                }
+                .disabled(changing)
             }
         }
-        .task { kept = await model.fetcher?.currentLedger().keep.contains(set) ?? false }
+        .task(id: model.keepRevision) {
+            let revision = model.keepRevision
+            guard let fetcher = model.fetcher else { return }
+            let ledger = await fetcher.currentLedger()
+            guard !Task.isCancelled, revision == model.keepRevision, !changing else { return }
+            kept = ledger.keep.contains(set)
+            guard kept == true, set == .galleryPictures, let index = model.index, let store = model.store else { return }
+            let available = await Task.detached(priority: .utility) {
+                KeepPass.galleryAvailability(index: index, ledger: ledger, stored: store.has,
+                                             carries: { fetcher.carries($0, hash: nil) })
+            }.value
+            guard !Task.isCancelled, revision == model.keepRevision, !changing else { return }
+            galleryCount = available
+        }
     }
 
-    private func pill(_ word: String) -> some View {
-        Text(word)
-            .font(Theme.sans(15, weight: .semibold))
-            .padding(.horizontal, 14)
-            .frame(minWidth: 64, minHeight: 44)
-            .background(Capsule().fill(Theme.tint))
-            .contentShape(Capsule())
+    private func pill(_ word: String, retry: Bool = false) -> some View {
+        HStack(spacing: 5) {
+            if retry { Image(systemName: "arrow.clockwise").accessibilityHidden(true) }
+            Text(word)
+        }
+        .font(Theme.sans(15, weight: .semibold))
+        .padding(.horizontal, 14)
+        .frame(minWidth: 64, minHeight: 44)
+        .background(Capsule().fill(Theme.tint))
+        .contentShape(Capsule())
     }
 
     private func change(_ on: Bool) {
+        guard !changing else { return }
+        changing = true
         let set = self.set
         Task {
             await model.fetcher?.updateLedger { l in if on { l.keep.insert(set) } else { l.keep.remove(set) } }
             kept = on
+            galleryCount = nil
+            changing = false
             changed()
             model.planKeeping()
         }

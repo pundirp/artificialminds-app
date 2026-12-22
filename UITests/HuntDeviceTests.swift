@@ -274,7 +274,7 @@ final class HuntDeviceTests: XCTestCase {
             if t.exists { t.tap() }
             sleep(2)
             shot("01-\(name.lowercased())")
-            for (bar, e) in [("Settings", app.buttons["Settings"].firstMatch), ("Search", app.buttons["Search"].firstMatch)] {
+            for (bar, e) in [("Menu", app.buttons["Menu"].firstMatch), ("Search", app.buttons["Search"].firstMatch)] {
                 check(e.exists && e.isHittable, "\(name): the bar's \(bar) button is hittable (exists \(e.exists))")
             }
             geometry(name)
@@ -294,6 +294,7 @@ final class HuntDeviceTests: XCTestCase {
         launch()
         sleep(2)
         // Settings.
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let done = app.buttons["Done"].firstMatch
         check(done.waitForExistence(timeout: 8) && done.isHittable, "Settings: Done is hittable")
@@ -470,6 +471,11 @@ final class HuntDeviceTests: XCTestCase {
     }
 
     /// The gallery's picture viewer opens with its controls inside the window and closes.
+    #if AM_ISOLATED_REGRESSION
+    func test04Viewer() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func test04Viewer() {
         launch()
         tab("Gallery").tap()
@@ -510,6 +516,7 @@ final class HuntDeviceTests: XCTestCase {
             shot("04-viewer-share")
         }
     }
+    #endif
 
     /// A cold launch with no connection and nothing kept: the bundled Starter shows Home, Latest, the gallery's
     /// picture, the newest essay and search.
@@ -623,6 +630,11 @@ final class HuntDeviceTests: XCTestCase {
 
     /// The viewer's More menu: when Share reports not hittable (iOS 27.0), press where it is drawn and see whether the
     /// share sheet opens, to tell a menu that cannot be used from an accessibility report that is wrong.
+    #if AM_ISOLATED_REGRESSION
+    func test08ViewerShareByPlace() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func test08ViewerShareByPlace() {
         launch()
         tab("Gallery").tap()
@@ -658,6 +670,7 @@ final class HuntDeviceTests: XCTestCase {
         shot("08-viewer-share-by-place")
         check(opened, "viewer: pressing the More menu's Share opens the share sheet (hittable said \(hittable))")
     }
+    #endif
 
     /// The on-screen keyboard on screens that take hardware keys through KeyCatcher (a hidden first responder): the
     /// viewer, the reader, Settings. On iOS 27.0 a keyboard stood over the viewer's More menu (run 49235900671).
@@ -683,6 +696,7 @@ final class HuntDeviceTests: XCTestCase {
             sleep(2)
             keyboard("Gallery after the viewer")
         } else { fail("Gallery: Today's picture not hittable") }
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         sleep(3)
         keyboard("Settings")

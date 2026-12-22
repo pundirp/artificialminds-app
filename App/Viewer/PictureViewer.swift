@@ -43,6 +43,9 @@ struct PictureViewer: View {
     static let titleRow: CGFloat = 56
     /// The arrows (56), the place line and its count (about 36) and a margin: also the note's space.
     static let lower: CGFloat = 112
+    /// The title row's two buttons, "About this picture" and More, 44 points each with a gap between.
+    static let buttonGap: CGFloat = 8
+    static let buttonsWidth: CGFloat = 44 + buttonGap + 44
 
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
@@ -59,7 +62,7 @@ struct PictureViewer: View {
                         closeBar.frame(height: Self.topBar)
                         Spacer(minLength: 0)
                         if pictures.indices.contains(i) {
-                            controls(pictures, i)
+                            controls(pictures, i, stacked: true)
                         }
                     }
                     .frame(width: min(320, size.width * 0.38))
@@ -68,9 +71,12 @@ struct PictureViewer: View {
             } else {
                 let picH = max(120, size.height - Self.topBar - Self.titleRow - Self.lower)
                 let room = max(100, size.width - 24)
-                let aspect = pictures.indices.contains(i) ? CGFloat(pictures[i].aspect) : 1
-                let shownWidth = aspect > 0 ? min(room, picH * aspect) : room
-                // The controls' column: as wide as the picture, and never narrower than a comfortable line.
+                // The controls' column: as wide as the widest picture at this size, and never narrower than a
+                // comfortable line. One width for every picture, so the arrows and the buttons stay in one place as the
+                // reader moves from picture to picture (build 9, item 12: they moved with each picture's width on an
+                // iPad). On an iPhone it is the full width less the margins, as before.
+                let widest = CGFloat(pictures.map(\.aspect).filter { $0 > 0 }.max() ?? 1)
+                let shownWidth = min(room, picH * widest)
                 let column = min(room, max(shownWidth, min(room, 560)))
                 VStack(spacing: 0) {
                     closeBar.frame(height: Self.topBar)
@@ -86,6 +92,7 @@ struct PictureViewer: View {
         // Nothing moves because a keyboard shows (blind C retest R2-C-01): the window's size alone sets the boxes.
         .ignoresSafeArea(.keyboard)
         .background(Theme.paper.ignoresSafeArea())
+        .onKeyPress(.escape) { dismiss(); return .handled }
         .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes the viewer (S-20)
         // Escape and the arrow keys, with the note open or not (B-07, S-21), through a UIKit key catcher.
         .background {
@@ -94,12 +101,21 @@ struct PictureViewer: View {
                        right: { if i + 1 < pictures.count { withAnimation { current = pictures[i + 1].id } } })
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
-        .onAppear { if current.isEmpty { current = startID } }
+        .onAppear {
+            if current.isEmpty { current = startID }
+            // The saved screen already names the newly opened picture. Only a swipe
+            // or arrow in this viewer should override it or move the grid on Close.
+            if LastPlace.read(LastPlace.galleryPicture) != current {
+                LastPlace.save(nil, LastPlace.galleryPicture)
+            }
+        }
         .alert(Words.photosNotAllowed, isPresented: $deniedAlert) {
             // Screen Time's restriction cannot be changed in the app's settings: no Settings button then (S-32).
+            #if !AM_ISOLATED_REGRESSION
             if !restricted {
                 Button(Words.settings) { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }
             }
+            #endif
             Button(Words.cancel, role: .cancel) {}
         }
         .alert(Words.alreadySaved, isPresented: Binding(get: { againPicture != nil }, set: { if !$0 { againPicture = nil } }),
@@ -144,52 +160,30 @@ struct PictureViewer: View {
         return n
     }
 
-    /// The title row, then the space below it that holds the arrows and the place line, or the note.
-    private func controls(_ pictures: [Picture], _ i: Int) -> some View {
+    /// The title row, then the space below it that holds the arrows and the place line, or the note. `stacked`: the
+    /// narrow column beside the picture on a phone held sideways, where the title has a row of its own and the two
+    /// buttons stand under it at the right.
+    private func controls(_ pictures: [Picture], _ i: Int, stacked: Bool = false) -> some View {
         let p = pictures[i]
         return VStack(spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
-                Text("\u{201C}\(p.title)\u{201D}")
-                    .font(Theme.serif(20, relativeTo: .title3).italic())
-                    .foregroundStyle(Theme.inkSoft)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-                    .frame(maxWidth: .infinity)
-                if Self.noteText(p) != nil {
-                    Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle() } } label: {
-                        InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
-                            .frame(width: 44, height: 44).contentShape(Rectangle())
-                    }
-                    .accessibilityLabel(Text("About this picture"))   // Draft words: for the owner's approval.
-                    .accessibilityIdentifier("viewer-about")
+            if stacked {
+                titleText(p).frame(maxWidth: .infinity).frame(height: Self.titleRow)
+                HStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    titleButtons(p)
                 }
-                Menu {
-                    if let link = p.url {
-                        // The system's share sheet, presented by UIKit from the More button (a popover there on an
-                        // iPad): the address alone is what is shared (Copy gives the link), and the header names the
-                        // picture with the artist's name as its second line, the one place besides the picture where the
-                        // owner lets that name stand (C retest R2-C-08). Not a ShareLink: inside the menu it presented
-                        // while the menu was closing, and on the iPad mini nothing came (B retest R2-B-02).
-                        Button {
-                            var t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
-                            t.heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
-                            model.trace("share asked at \(ShareAnchor.clock()) ms")
-                            shareTarget = t
-                        } label: { InkLabel(title: Words.share, icon: "am-share") }
-                        Button { UIPasteboard.general.url = link; flash(Words.linkCopied) } label: {
-                            InkLabel(title: Words.copyLink, icon: "am-copy-link")
-                        }
-                    }
-                    Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
-                } label: {
-                    InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
-                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                .frame(height: 44)
+            } else {
+                // The title stands on the column's centre line, which is the screen's: an empty box on its left as wide
+                // as the two buttons on its right (build 9, item 12; the website's collection page centres the name
+                // between equal spacers the same way).
+                HStack(alignment: .center, spacing: 8) {
+                    Color.clear.frame(width: Self.buttonsWidth, height: 44).accessibilityHidden(true)
+                    titleText(p).frame(maxWidth: .infinity)
+                    titleButtons(p)
                 }
-                .background { ShareAnchor(target: $shareTarget).accessibilityHidden(true) }
-                .accessibilityLabel(Text("More"))
+                .frame(height: Self.titleRow)
             }
-            .frame(height: Self.titleRow)
 
             ZStack(alignment: .top) {
                 if showNote, let note = Self.noteText(p) {
@@ -225,6 +219,62 @@ struct PictureViewer: View {
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
+    private func titleText(_ p: Picture) -> some View {
+        Text("\u{201C}\(p.title)\u{201D}")
+            .font(Theme.serif(20, relativeTo: .title3).italic())
+            .foregroundStyle(Theme.inkSoft)
+            .multilineTextAlignment(.center)
+            .lineLimit(2)
+            .minimumScaleFactor(0.7)
+            .accessibilityIdentifier("viewer-title")
+    }
+
+    /// "About this picture" and More, in fixed places. A picture with no note keeps an empty place where its "About
+    /// this picture" would be, so More never moves from picture to picture (build 9, item 12).
+    private func titleButtons(_ p: Picture) -> some View {
+        HStack(spacing: Self.buttonGap) {
+            if Self.noteText(p) != nil {
+                Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle() } } label: {
+                    InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel(Text("About this picture"))   // Draft words: for the owner's approval.
+                .accessibilityIdentifier("viewer-about")
+            } else {
+                Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
+            }
+            Menu {
+                if let link = p.url {
+                    // The system's share sheet, presented by UIKit from the More button (a popover there on an
+                    // iPad): the address alone is what is shared (Copy gives the link), and the header names the
+                    // picture with the artist's name as its second line, the one place besides the picture where the
+                    // owner lets that name stand (C retest R2-C-08). Not a ShareLink: inside the menu it presented
+                    // while the menu was closing, and on the iPad mini nothing came (B retest R2-B-02).
+                    Button {
+                        var t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
+                        t.heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
+                        model.trace("share asked at \(ShareAnchor.clock()) ms")
+                        shareTarget = t
+                    } label: { InkLabel(title: Words.share, icon: "am-share") }
+                    #if AM_ISOLATED_REGRESSION
+                    Button {} label: { InkLabel(title: Words.copyLink, icon: "am-copy-link") }.disabled(true)
+                    #else
+                    Button { UIPasteboard.general.url = link; flash(Words.linkCopied) } label: {
+                        InkLabel(title: Words.copyLink, icon: "am-copy-link")
+                    }
+                    #endif
+                }
+                Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
+            } label: {
+                InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .background { ShareAnchor(target: $shareTarget).accessibilityHidden(true) }
+            .accessibilityLabel(Text("More"))
+        }
+        .frame(width: Self.buttonsWidth)
+    }
+
     @ViewBuilder
     private func arrow(to p: Picture?, number: Int, icon: String, key: KeyEquivalent) -> some View {
         if let p {
@@ -237,6 +287,7 @@ struct PictureViewer: View {
                 .frame(width: 52, height: 52)
                 .contentShape(Rectangle())
             }
+            .keyboardShortcut(key, modifiers: [])
             .accessibilityLabel(Text("Picture \(number)"))
         } else {
             Color.clear.frame(width: 52, height: 52)
@@ -254,6 +305,10 @@ struct PictureViewer: View {
     }
 
     /// Save to Photos (blind C-11): a picture saved before asks first, so a second tap does not add a copy unasked.
+    #if AM_ISOLATED_REGRESSION
+    private func save(_ p: Picture) {}
+    private func store(_ p: Picture) {}
+    #else
     private func save(_ p: Picture) {
         guard !saving.contains(p.id) else { return }   // a second tap while the first save runs adds nothing (S-07)
         if SavedPictures.contains(p.id) { againPicture = p } else { store(p) }
@@ -269,12 +324,16 @@ struct PictureViewer: View {
             guard auth == .authorized || auth == .limited else { restricted = auth == .restricted; deniedAlert = true; return }
             guard let fetcher = model.fetcher else { return }
             // The picture as published, never the gallery's small copy: with no connection, the app's line for it.
-            let f: Fetched?
-            do { f = try await fetcher.file(p.file, expected: nil) } catch StoreError.full {
-                // It arrived, but the device had no room for it: the line says so (hunt app-review-4).
-                flash(Words.deviceFull); return
-            } catch { f = nil }
-            guard let data = f?.data, UIImage(data: data) != nil else { flash(Words.needsConnection); return }
+            let data: Data
+            do {
+                data = try await fetcher.file(p.file, expected: model.listedHash(p.file)).data
+            } catch {
+                var reason = PictureLoadFailure.connection
+                reason.record(error)
+                flash(reason.message(fallback: Words.needsConnection))
+                return
+            }
+            guard UIImage(data: data) != nil else { flash(Words.didNotLoad); return }
             do {
                 // The file as published, not a re-encoded copy.
                 try await PHPhotoLibrary.shared().performChanges {
@@ -287,6 +346,7 @@ struct PictureViewer: View {
             }
         }
     }
+    #endif
 }
 
 /// The pictures saved to Photos from this app, by id, so a second save asks first.

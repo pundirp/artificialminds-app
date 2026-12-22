@@ -1,7 +1,7 @@
 import Foundation
 
 /// Home's cards in the website's order: one per project, numbered as the website numbers them,
-/// with the project's second piece as "Also in this project".
+/// with the project's second piece as "Companion article" (Words.alsoInProject).
 public struct HomeCard: Sendable, Equatable, Identifiable {
     public var piece: Piece
     public var number: String

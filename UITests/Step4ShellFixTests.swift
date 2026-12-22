@@ -312,8 +312,20 @@ final class Step4ShellFixTests: XCTestCase {
 
     /// An address opens the app while an essay was left open: the essay is not reopened then, and a quit later on a tab
     /// comes back to that tab, never to the old essay (fix/ci-417334c).
+    #if AM_ISOLATED_REGRESSION
+    func testF18AddressForgetsTheScreenLeftOpen() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testF18AddressForgetsTheScreenLeftOpen() { addressForgets(old: false) }
+    #endif
+    #if AM_ISOLATED_REGRESSION
+    func testF18AddressForgetsBefore() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testF18AddressForgetsBefore() throws { try diagnosticsOnly(); addressForgets(old: true) }
+    #endif
 
     private func addressForgets(old: Bool) {
         let tag = old ? "F18L-before" : "F18L"
@@ -327,7 +339,11 @@ final class Step4ShellFixTests: XCTestCase {
         // A cold start by the site's home address (a link in Messages or Safari): Home, the essay stays closed.
         app = XCUIApplication()
         app.launchArguments = args
+        #if AM_ISOLATED_REGRESSION
+        XCTFail("Unexpected system handoff in isolated regression")
+        #else
         app.open(URL(string: "https://artificial-minds.org/")!)
+        #endif
         let home = tab("Home").waitForExistence(timeout: 40)
         sleep(4)
         let essayOverAddress = app.buttons["Back"].firstMatch.exists
@@ -428,6 +444,7 @@ final class Step4ShellFixTests: XCTestCase {
         let band = any("band-2")
         if band.exists && band.isHittable { band.tap(); sleep(2); audit("home-card-open") }
         for t in ["Latest", "Gallery", "Experiments"] { tab(t).tap(); sleep(3); audit(t.lowercased()) }
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         sleep(2)
         audit("settings")

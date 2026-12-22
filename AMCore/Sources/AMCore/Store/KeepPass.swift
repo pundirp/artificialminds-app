@@ -3,17 +3,43 @@ import Foundation
 /// The parts of the app's keep pass (App/Shell/AppModel.swift `planKeeping`) that decide rather than fetch, here so
 /// they are tested on every build.
 public enum KeepPass {
+    /// A gallery Keep promises every visible original. The download queue can be empty offline or in
+    /// Low Data Mode, and a picture also kept for a widget or thumbnail may have reason .always.
+    public static func galleryComplete(index: ContentIndex, ledger: Ledger, stored: (String) -> Bool,
+                                       carries: (URL) -> Bool) -> Bool {
+        let count = galleryAvailability(index: index, ledger: ledger, stored: stored, carries: carries)
+        return count.available == count.total
+    }
+
+    /// A finished pass may have attempted all files and still be missing originals. Count
+    /// visible pictures, including bundled originals, without counting their smaller sizes.
+    public static func galleryAvailability(index: ContentIndex, ledger: Ledger, stored: (String) -> Bool,
+                                           carries: (URL) -> Bool) -> (available: Int, total: Int) {
+        var available = 0, total = 0
+        for picture in index.pictures where TodaysPicture.isShown(picture, in: index) {
+            total += 1
+            if let hash = ledger.files[SiteURL.key(picture.file)], stored(hash) {
+                available += 1
+            } else if carries(picture.file) {
+                available += 1
+            }
+        }
+        return (available, total)
+    }
+
     /// The end of a keep pass: deletes what `planned` dropped and forgets what it forgot, but only what a plan made
     /// now, from the ledger and the store as they are at this moment, drops and forgets too. It runs inside the
     /// Fetcher's actor (as one ledger change), so no page can be stored or marked opened between the check and the
     /// delete: an essay the reader opened or stored after the pass planned stays on the device (hunt SAN-1).
-    /// The original gallery files that stand in for a picture with no small size of its own stay as well (sitting 3).
+    /// A visible original with no smaller size of its own stays as its thumbnail (sitting 3).
     public static func finish(_ planned: KeepPlan, index: ContentIndex, alwaysExtra: [URL], fetcher: Fetcher,
                               store: FileStore) async {
         guard !planned.drop.isEmpty || !planned.forget.isEmpty else { return }
         await fetcher.updateLedger { l in
             let now = OfflinePolicy.plan(index: index, ledger: l, stored: store.allHashes(), alwaysExtra: alwaysExtra)
-            let standIns = Set(index.pictures.filter { $0.sizes.isEmpty }.compactMap { l.files[SiteURL.key($0.file)] })
+            let standIns = Set(index.pictures.filter {
+                $0.sizes.isEmpty && TodaysPicture.isShown($0, in: index)
+            }.compactMap { l.files[SiteURL.key($0.file)] })
             for h in planned.drop.intersection(now.drop).subtracting(standIns) { store.remove(h) }
             for id in planned.forget.intersection(now.forget) { l.opened.removeValue(forKey: id) }
         }

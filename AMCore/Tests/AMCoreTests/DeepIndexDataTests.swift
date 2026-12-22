@@ -1,6 +1,7 @@
 import Foundation
 import XCTest
 @testable import AMCore
+import struct AMCore.Picture
 
 // MARK: - A generator of valid app.json documents, with the index the app should read from each
 

@@ -1,5 +1,21 @@
 import Foundation
 
+/// The open Canon detail is subordinate to its shelf position. No extra store or history.
+public struct CanonBookPlace: Codable, Sendable, Equatable {
+    public let id: String
+    public let title: String
+    public let block: String
+    public let fraction: Double
+    public let progress: Double
+
+    public init?(id: String, title: String, block: String, fraction: Double, progress: Double) {
+        guard !id.isEmpty, id.utf8.count <= 64, !title.isEmpty, title.utf8.count <= 512,
+              block.utf8.count <= 8, (0...1).contains(fraction), (0...1).contains(progress) else { return nil }
+        self.id = id; self.title = title; self.block = block
+        self.fraction = fraction; self.progress = progress
+    }
+}
+
 /// Where a reader is in a page: a block found by its text, never pixels (technical design, section 7).
 /// Survives rotation, folding, text size and edits to the page.
 public struct ReadingPlace: Codable, Sendable, Equatable {
@@ -21,13 +37,17 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var progress: Double
     /// In an appendix or the sources: the saved place is left alone (bridge `place.inBack`).
     public var inBack: Bool
+    /// The Canon's Next 50 subset. Missing in older places and for All 50.
+    public var canonFilter: String?
+    public var canonBook: CanonBookPlace?
     public var savedAt: Date
 
     public init(url: String, pageHash: String?, key: String, path: [Int], quote: String, headingID: String?,
-                fraction: Double, progress: Double, inBack: Bool = false, savedAt: Date) {
+                fraction: Double, progress: Double, inBack: Bool = false, savedAt: Date, canonFilter: String? = nil) {
         self.url = url; self.pageHash = pageHash; self.key = key; self.path = path; self.quote = quote
         self.headingID = headingID; self.fraction = min(1, max(0, fraction)); self.progress = min(1, max(0, progress))
         self.inBack = inBack; self.savedAt = savedAt
+        self.canonFilter = canonFilter == "fiction" || canonFilter == "nonfiction" ? canonFilter : nil
     }
 }
 
@@ -111,13 +131,27 @@ public enum RestoreStep: Sendable, Equatable {
 /// Places kept on the device, and the Continue reading rule.
 public struct PlaceBook: Codable, Sendable, Equatable {
     public var places: [String: ReadingPlace] = [:]
+    // Opening a page changes recency without manufacturing a restore target.
+    private var openedURL: String?
     public init() {}
+
+    public mutating func opened(_ piece: Piece, at date: Date = Date()) {
+        guard piece.kind == .essay, piece.status.isShown else { return }
+        let key = SiteURL.key(piece.url)
+        if places[key] != nil {
+            places[key]?.savedAt = date
+            openedURL = nil
+        } else {
+            openedURL = key
+        }
+    }
 
     /// A place is finished when the reader has passed this share of the page.
     public static let finished = 0.97
 
     public mutating func save(_ place: ReadingPlace) {
         if place.inBack, places[place.url] != nil { return }
+        if openedURL == place.url { openedURL = nil }
         places[place.url] = place
     }
 
@@ -126,6 +160,10 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     /// The essay last read and not finished, still live, after following moves. Experiments and
     /// the gallery are never "continued".
     public func continueReading(router: LinkRouter) -> (piece: Piece, place: ReadingPlace)? {
+        if let key = openedURL, let p = router.piece(forKey: key), p.kind == .essay, p.status.isShown {
+            return (p, ReadingPlace(url: key, pageHash: nil, key: "", path: [], quote: "",
+                                    headingID: nil, fraction: 0, progress: 0, savedAt: .distantPast))
+        }
         for place in places.values.sorted(by: { $0.savedAt > $1.savedAt }) {
             guard place.progress < Self.finished, let p = router.piece(forKey: place.url),
                   p.status.isShown, p.kind == .essay || { if case .unknown = p.kind { return true }; return false }() else { continue }
@@ -144,6 +182,9 @@ public struct PlaceBook: Codable, Sendable, Equatable {
             moved.url = SiteURL.key(p.url)
             if let existing = next[moved.url], existing.savedAt > moved.savedAt { continue }
             next[moved.url] = moved
+        }
+        if let key = openedURL {
+            openedURL = router.piece(forKey: key).flatMap { $0.status.isShown ? SiteURL.key($0.url) : nil }
         }
         places = next
     }

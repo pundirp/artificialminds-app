@@ -71,6 +71,7 @@ final class Step7bCoverTests: S7SBase {
 
     /// Opens a row of Settings and returns the moment of the tap, or nil.
     func openFromSettings(_ row: String, _ label: String, film: Double = 0) -> Date? {
+        app.buttons["Menu"].firstMatch.tap()
         let settings = app.buttons["Settings"].firstMatch
         guard settings.waitForExistence(timeout: 8) else { log("\(label): no Settings button"); shot("\(label)-no-settings"); return nil }
         settings.tap(); sleep(2)

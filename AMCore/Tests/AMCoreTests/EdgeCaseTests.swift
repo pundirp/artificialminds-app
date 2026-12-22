@@ -1,5 +1,6 @@
 import XCTest
 @testable import AMCore
+import struct AMCore.Picture
 
 /// Links, the gallery grid, the message form and the fetcher at their edges: what a pasted link, an odd picture size,
 /// a stray character in a form or a half-broken network can do.

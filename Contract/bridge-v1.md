@@ -5,17 +5,30 @@ as the technical design's section 4 lists them, as built in sitting 1. Every mes
 `{v: 1, type, ...}`; either side ignores a type or field it does not know.
 
 Page to app: `ready` (piece, exp, headings [{id, text, level}], markers {end, siteChrome, interactive}),
-`place` (key, path, quote, headingId, fraction, progress, inBack), `bars` (dir up or down, top, end; or tap),
+`place` (key, path, quote, headingId, fraction, progress, inBack, optional canonFilter and canonBook),
+`restoredPosition` (headingId, progress), `bars` (dir up or down, top, end; or tap),
 `note` (heading, items, links), `picture` (src, alt, width, height, rect), `selection` (quote up to 300
 characters, fragment), `layout` (height), `error` (message, source), `key` (key: "escape", for Escape or
 Command-[ pressed while the page holds the keys; the app goes back).
 
 App to page (through `window.__amReceive`, visible only in the "am" world): `env` (text, textMax,
 insets, reduceMotion, assistive, platform), `text` (factor), `insets` (top, bottom, side), `goto`
-(steps: path, key, quote, heading or top, in order; tint), `find` (words), `pause`, `resume`, `getSelection`.
+(steps: path, key, quote, heading or top, in order; tint, optional canonFilter and canonBook, restore, unlessMoved), `find` (words), `pause`, `resume`, `getSelection`.
+
+`restore` marks a saved-place jump. After resolving it, the page reports `restoredPosition` to update
+Contents and progress without changing the saved place. Retries use `unlessMoved` to respect later input.
+
+`canonFilter` is `fiction` or `nonfiction` for the Canon’s Next 50. All 50 and older saved places omit it.
+The app sends it only on the first saved-place `goto`, before resolving the block in the filtered list.
 
 Not built yet: `exp` (the "Try it" marker), the experiments' narrow `amPage` handler (the mock's round 9
 decision gives experiments no bridge at all, which this build follows), `immersive`.
 
 `placeKey` here and `PlaceKey.key` in AMCore must agree; `AMCore/Tests/AMCoreTests/Fixtures/place-vectors.json`
 is made by running this file in node, and `PlaceTests` checks Swift against it.
+
+An open Canon book adds `canonBook` to the shelf place on this device. It carries
+the card's `id`, `title`, inner `block` key, `fraction` and fallback `progress`.
+The outer place still describes the shelf. Only the first saved-place goto can
+reopen a visible matching book after restoring the filter. Closing the book
+sends the shelf place without this field. Older places omit it.

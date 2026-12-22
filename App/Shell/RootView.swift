@@ -6,6 +6,9 @@ import AMCore
 /// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8).
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    // Only Back from the reader reuses the last link. A tab notice supplies its own destination.
+    @State private var settingsLink: SettingsView.Page?
+    @State private var settingsReturn: SettingsView.Page?
 
     var body: some View {
         @Bindable var model = model
@@ -16,7 +19,7 @@ struct RootView: View {
             case .ready where TestSwitch.plainTabs:
                 PlainTabsProbe()
             case .ready:
-                tabs
+                tabs.environment(\.settingsDestination, $settingsReturn)
             case .loadingName:
                 FirstLaunchView(needsConnection: false)
             case .firstVisitNeedsConnection:
@@ -60,7 +63,13 @@ struct RootView: View {
         // step 6, F1).
         .fullScreenCover(isPresented: Binding(get: { !model.readerPath.isEmpty && !model.coversOverSearch },
                                               set: { if !$0 { model.readerPath = [] } }),
-                         onDismiss: { model.dismissed(.reader); ReaderDismissal.run() }) {
+                         onDismiss: {
+                             model.dismissed(.reader)
+                             settingsReturn = settingsLink
+                             settingsLink = nil
+                             ReaderDismissal.run()
+                             if !model.showSettings { settingsReturn = nil }
+                         }) {
             ReaderStack().environment(model)
         }
         .fullScreenCover(item: Binding(get: { model.coversOverSearch ? nil : model.presentedExperiment },
@@ -78,8 +87,11 @@ struct RootView: View {
                 // iPad: a full page, as the mock's search, not a small form sheet over the keyboard (sitting 8).
                 .presentationSizing(.page)
         }
-        .sheet(isPresented: $model.showSettings, onDismiss: { model.dismissed(.settings) }) {
-            SettingsView().environment(model)
+        .sheet(isPresented: $model.showSettings, onDismiss: {
+            settingsReturn = nil
+            model.dismissed(.settings)
+        }) {
+            SettingsView(returningTo: $settingsReturn) { settingsLink = $0 }.environment(model)
         }
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
         .onAppear {
@@ -108,16 +120,16 @@ struct RootView: View {
         })
         return TabView(selection: selection) {
             Tab(value: AppTab.home) {
-                TabScreen(title: Words.appName, serifTitle: true) { HomeView() }.tint(Theme.ink)
+                TabScreen { HomeView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.home, icon: "am-home", selected: model.tab == .home) }
             Tab(value: AppTab.latest) {
-                TabScreen(title: Words.Tab.latest) { LatestView() }.tint(Theme.ink)
+                TabScreen { LatestView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.latest, icon: "am-latest", selected: model.tab == .latest) }
             Tab(value: AppTab.gallery) {
-                TabScreen(title: Words.galleryName) { GalleryView() }.tint(Theme.ink)
+                TabScreen { GalleryView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.gallery, icon: "am-gallery", selected: model.tab == .gallery) }
             Tab(value: AppTab.experiments) {
-                TabScreen(title: Words.Tab.experiments) { ExperimentsView() }.tint(Theme.ink)
+                TabScreen { ExperimentsView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.experiments, icon: "am-experiments", selected: model.tab == .experiments) }
         }
         .tabViewStyle(.sidebarAdaptable)
@@ -140,56 +152,37 @@ struct AppTabLabel: View {
     }
 }
 
-/// One tab's screen: the app's top bar (Settings at the left, the title, Search at the right) and
-/// the offline line under it.
-struct TabScreen<Content: View>: View {
+/// Keep the full notice and Settings action. In short windows and at accessibility
+/// sizes, let them scroll away with the list instead of shrinking the reading area.
+struct TabOfflineNotice: View {
     @Environment(AppModel.self) private var model
-    var title: String
-    var serifTitle = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var heightClass
+    var inList = true
+    var listInset: CGFloat = 0
+
+    var body: some View {
+        let scrolls = typeSize.isAccessibilitySize || heightClass == .compact
+        if !model.online && inList == scrolls {
+            // The notice has its own side margins. Match its usual full width.
+            OfflineLine().padding(.horizontal, -listInset)
+        }
+    }
+}
+
+/// Root tabs share a masthead and an offline notice.
+struct TabScreen<Content: View>: View {
     @ViewBuilder var content: () -> Content
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // The mock's hairline under the bar.
-                Rectangle().fill(Theme.hair).frame(height: 1).accessibilityHidden(true)
-                if !model.online { OfflineLine() }
+                ReadingBar()
+                TabOfflineNotice(inList: false)
                 content()
             }
             .background(Theme.paper)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { model.showSettings = true } label: { InkIcon("am-settings", size: 26) }
-                        .accessibilityLabel(Words.settings)
-                }
-                // The mock's bare icons, not glass circles (as the reader's bar since sitting 5).
-                .sharedBackgroundVisibility(.hidden)
-                ToolbarItem(placement: .principal) {
-                    if serifTitle {
-                        // The whole name in a narrow window (B-22: "Artificial Mi…" at 375 points): it shrinks a little
-                        // before it would ever be cut.
-                        Text(title).font(Theme.serif(28, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                            .lineLimit(1).minimumScaleFactor(0.6)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("bar-title")
-                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
-                    } else {
-                        SmallCapsLabel(text: title, color: Theme.ink)
-                            .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                            .lineLimit(1).minimumScaleFactor(0.6)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("bar-title")
-                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the system caps its bar titles (A28)
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { model.showSearch = true } label: { InkIcon("am-search", size: 26) }
-                        .accessibilityLabel(Words.search)
-                        .keyboardShortcut("f", modifiers: .command)   // B-19: Command-F opens search
-                }
-                .sharedBackgroundVisibility(.hidden)
-            }
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
 }

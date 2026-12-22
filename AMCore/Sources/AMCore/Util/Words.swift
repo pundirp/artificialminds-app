@@ -13,7 +13,7 @@ public enum Words {
 
     public static let read = "Read"
     public static let openGallery = "Open the gallery"
-    public static let alsoInProject = "Also in this project"
+    public static let alsoInProject = "Companion article"
     public static let continueReading = "Continue reading"
     public static let new = "New"
     public static let updated = "Updated"

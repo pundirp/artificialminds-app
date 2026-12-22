@@ -132,6 +132,7 @@ final class VisitCountTests: XCTestCase {
     /// address before the scheme handler sees it), so it never runs, and no count is built.
     func testSimulatorBuildSendsNothing() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let about = app.buttons["About Artificial Minds"].firstMatch
         XCTAssertTrue(about.waitForExistence(timeout: 8), "Settings opens")
@@ -159,8 +160,14 @@ final class VisitCountTests: XCTestCase {
     /// address to the trace and Safari stays closed, so no visit reaches the live site. On a device the switch is on
     /// and the row opens Safari (AMCore's BuildFlagsTests.testSendAMessageRow); no test opens it, because that visit
     /// would be real.
+    #if AM_ISOLATED_REGRESSION
+    func testSendAMessageIsUntiedFromCounting() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testSendAMessageIsUntiedFromCounting() {
         launch(["-flag.countVisits", "YES"])
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         let message = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Send a message")).firstMatch
         XCTAssertTrue(message.waitForExistence(timeout: 8), "Settings shows Send a message")
@@ -173,6 +180,7 @@ final class VisitCountTests: XCTestCase {
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         XCTAssertNotEqual(safari.state, .runningForeground, "Safari stays closed")
     }
+    #endif
 
     /// A dry run: one page view gives one count, with the site's path and the app's label as the source. Warm web
     /// views count nothing; a Contents jump, an experiment closed over the essay and Back count nothing more.

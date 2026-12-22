@@ -3,6 +3,34 @@ import Network
 import WidgetKit
 import AMCore
 
+#if AM_ISOLATED_MIRROR && !AM_ISOLATED_REGRESSION
+#error("A mirror requires the isolated simulator configuration")
+#endif
+#if AM_ISOLATED_REGRESSION
+#if !DEBUG || !targetEnvironment(simulator)
+#error("Isolated regression requires a Debug simulator build")
+#endif
+
+// Never fall through to a real HTTP client, including when the system relaunches
+// the app without arguments. Only the explicit mirror build defaults to a server.
+enum IsolatedTransport {
+    static func port(_ args: [String], offline: Bool) -> UInt16? {
+        guard !offline else { return nil }
+        let keys = args.indices.filter { args[$0] == "-uiTestingSiteAt" }
+        if let i = keys.first {
+            guard keys.count == 1, i + 1 < args.count,
+                  let value = UInt16(args[i + 1]), value >= 1024,
+                  String(value) == args[i + 1] else { return nil }
+            return value
+        }
+        #if AM_ISOLATED_MIRROR
+        return 49173
+        #else
+        return nil
+        #endif
+    }
+}
+#endif
 /// The app's one model: the index, the store, the places, the connection and where to go next.
 /// Every screen reads from here; nothing below the SwiftUI layer decides content rules (those are
 /// in AMCore, tested on every build).
@@ -12,6 +40,7 @@ final class AppModel {
     // Content
     private(set) var index: ContentIndex?
     private(set) var search: SearchEngine?
+    @ObservationIgnored private var searchSourceURLs: [URL] = []
     private(set) var launch: LaunchState = .loadingName
     var places = PlaceBook()
 
@@ -26,6 +55,8 @@ final class AppModel {
     var keepingSets: Set<KeepSet> = []
     /// Kept sets whose files did not all arrive in the last pass: their row offers Keep again (review S-05).
     var incompleteSets: Set<KeepSet> = []
+    /// Settings reads the ledger and checks local originals again when the index or pass changes.
+    private(set) var keepRevision = 0
     /// The last pass stopped because the device is full: Settings says "Not enough space on this device." (S-04).
     var storeFull = false
 
@@ -76,7 +107,14 @@ final class AppModel {
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
     var showSettings = false
-    var searchQuery = ""
+    // SearchView is recreated after Done. Keep submission intent with the in-memory
+    // query, clearing it immediately on edit even if the same words are retyped.
+    var searchSubmitted = false
+    var searchQuery = "" {
+        didSet { if searchQuery != oldValue { searchSubmitted = false } }
+    }
+    /// One-shot target for an excerpt in the Gallery introduction. GalleryView consumes it after navigation.
+    var gallerySearchLine: String?
     /// The Home card open when the reader left, so Back returns to it.
     var openHomeCard: String?
     /// The Home band at the top of the screen, kept across a turn of the phone, which swaps Home's layout (tester A04).
@@ -98,6 +136,7 @@ final class AppModel {
         let stamped = (traceZero == .distantPast ? "" : "[\(Int(Date().timeIntervalSince(traceZero) * 1000)) ms] ") + line
         readerTrace.append(stamped)
         TraceFile.write(line)   // the whole trace, with the clock, for a test's video (step 7)
+        if let w = TestSwitch.watchFile, line.hasPrefix("served \(w) ") { watchedFile = line }
         if readerTrace.count > 60 { readerTrace.removeFirst(readerTrace.count - 60) }
         // The start watch's lines kept apart (step 7e): a page's file lines push them out of the 60 above.
         if ["load not started", "load started", "forced:", "cover lifted", "gave up", "no blank page", "has not answered"].contains(where: { line.contains($0) }) {
@@ -109,6 +148,8 @@ final class AppModel {
             if returnTrace.count > 12 { returnTrace.removeFirst(returnTrace.count - 12) }
         }
     }
+    /// UI tests only (`-uiTestingWatchFile`): the last line saying how the watched file was served (follow the site).
+    private(set) var watchedFile = ""
     /// UI tests only: the start watch's lines and the cover's lift, newest last (step 7e).
     private(set) var startTrace: [String] = []
     /// UI tests only: what came back at launch and the addresses from outside, newest last (fix/f18-address).
@@ -135,9 +176,18 @@ final class AppModel {
         trace("open \(what)")
     }
 
-    // Reading: the Aa step, 1.0 to 2.0 in steps of 0.05, kept in the app's own defaults
+    // Reading: the Aa step, 1.0 to 1.35 in steps of 0.05, kept in the app's own defaults
     // (UserDefaults, reason CA92.1 in PrivacyInfo.xcprivacy).
-    var textStep: Double = UserDefaults.standard.object(forKey: "textStep") as? Double ?? 1.0
+    private(set) var textStep = min(1.35, max(1.0, UserDefaults.standard.double(forKey: "textStep")))
+
+    func textLimit(scale: Double, page: Piece? = nil) -> Double {
+        max(1, min(1.35, (page?.textCeiling ?? 1.35) / max(scale, 0.01)))
+    }
+
+    func chooseSize(_ step: Double, scale: Double) {
+        textStep = max(1, min(textLimit(scale: scale), step))
+        UserDefaults.standard.set(textStep, forKey: "textStep")
+    }
 
     // Services
     @ObservationIgnored let store: FileStore?
@@ -162,7 +212,18 @@ final class AppModel {
     init() {
         // UI tests: `-uiTestingOffline` makes every request fail as with no connection, so what opens comes from
         // the store alone.
+        #if AM_ISOLATED_REGRESSION
+        var c: any HTTPClient = NoNetworkClient()
+        if let port = IsolatedTransport.port(ProcessInfo.processInfo.arguments, offline: Self.noNetwork) {
+            c = LocalSiteClient(port: port)
+        }
+        #else
         var c: any HTTPClient = Self.noNetwork ? NoNetworkClient() : URLSessionHTTPClient()
+        #if DEBUG
+        // UI tests only: the site is a test server on 127.0.0.1 (follow the site, FollowTheSiteTests).
+        if let port = TestSwitch.siteAt, !Self.noNetwork { c = LocalSiteClient(port: port) }
+        #endif
+        #endif
         if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
         if let at = TestSwitch.cutAt { c = CutClient(inner: c, from: Date().addingTimeInterval(at), for: TestSwitch.cutFor) }
         // Every request tells the connection state what it found (step 6, F3 on the iPads: a cut that begins while the
@@ -208,11 +269,20 @@ final class AppModel {
         started = true
         watchTheClock()
         store?.sweepTemporary()
-        // A first launch: the bundled pictures and the newest essay go into the store, so Home, the gallery and
-        // one essay show with no connection (App Review audit, item 6). Later launches find them kept and skip.
-        if let fetcher, (await fetcher.currentLedger()).files.isEmpty {
-            let files = await Task.detached(priority: .userInitiated) { AppPaths.starterFiles }.value
-            await fetcher.seed(files)
+        // Check the saved catalog before restoring artwork. A partial store still needs its
+        // bundled pictures, but an updated catalog may have retired or replaced them.
+        let initialIndex = await sync.loadStored(starter: AppPaths.starterIndex)
+        if let fetcher, let initialIndex, !AppPaths.firstLaunch {
+            let ledger = await fetcher.currentLedger()
+            let fresh = await sync.fromStarter && ledger.files.isEmpty
+            let art = homeArt
+            let files = await Task.detached(priority: .userInitiated) {
+                if fresh { return AppPaths.starterFiles() }
+                return StarterRecovery.images(index: initialIndex, art: art, ledger: ledger) { keys in
+                    AppPaths.starterFiles(only: keys)
+                }
+            }.value
+            if !files.isEmpty { await fetcher.seed(files) }
         }
         keptBytes = store?.size() ?? 0
         Task.detached(priority: .utility) {
@@ -230,13 +300,20 @@ final class AppModel {
                 let siteHadFailed = self.link.siteFailed
                 var cameBack = false
                 self.setLink { cameBack = $0.path(ok) }
-                self.lowData = constrained
+                // Each keep pass captured the previous network policy. Stop its remaining
+                // prefetches on a constrained path and resume when the constraint lifts.
+                if self.lowData != constrained {
+                    self.lowData = constrained
+                    if constrained { self.keeping?.cancel() }
+                    await self.fetcher?.setLowDataMode(constrained)
+                    self.planKeeping()
+                }
                 if cameBack { await self.refresh(force: siteHadFailed) }
             }
         }
         monitor.start(queue: DispatchQueue(label: "am.path"))
 
-        if let i = await sync.loadStored(starter: AppPaths.starterIndex) { apply(i) }
+        if let initialIndex { apply(initialIndex) }
         trace("launch: stored index in")
         // WebKit's page process and the rule list, ready before the first page is asked for (sitting 14).
         SiteWebView.prewarm(model: self)
@@ -358,9 +435,9 @@ final class AppModel {
         // Read once: the screen saves its key again when it opens (RootView). A screen that cannot come back (its
         // piece gone, a sheet or an address first) leaves no key behind to come back on a later launch.
         if kept != nil, !TestSwitch.old("F18L") { LastPlace.save(nil, LastPlace.openScreen) }
-        let route = kept.flatMap(keptRoute)
+        let eligible = kept.flatMap { keptRoute($0) == nil ? nil : $0 }
         let old = TestSwitch.old("F18R")
-        guard let key = old ? (route == nil ? nil : kept) : screenReturn.ready(kept: route == nil ? nil : kept), let route else {
+        guard let key = old ? eligible : screenReturn.ready(kept: eligible) else {
             trace(kept == nil ? "launch: ready, no address, no screen kept"
                   : "launch: ready; screen kept \(kept ?? "") does not come back (an address came first, or it is gone)")
             return
@@ -373,7 +450,13 @@ final class AppModel {
                 self.trace("screen kept \(key): not reopened, something else is up")
                 return
             }
-            guard old || self.screenReturn.reopenNow(key) else {
+            // A launch refresh may replace the stored index while the tabs settle.
+            guard let route = self.keptRoute(key) else {
+                if !old { self.screenReturn.reopenSkipped() }
+                self.trace("screen kept \(key): unavailable in the current index")
+                return
+            }
+            guard old || self.screenReturn.reopenNow(key, restoring: route) else {
                 self.trace("screen kept \(key): not reopened, an address came in the pause")
                 return
             }
@@ -384,22 +467,7 @@ final class AppModel {
 
     /// The route of a kept screen ("reader:<id>" and the rest), or nil if it cannot come back.
     private func keptRoute(_ key: String) -> Route? {
-        let parts = key.split(separator: ":", maxSplits: 1).map(String.init)
-        guard parts.count == 2 else { return nil }
-        switch parts[0] {
-        case "reader" where piece(parts[1]) != nil:
-            return .reader(pieceID: parts[1], fragment: nil)
-        case "experiment" where piece(parts[1]) != nil:
-            return .experiment(pieceID: parts[1])
-        case "picture":
-            // The picture last shown in the viewer, which a swipe may have moved on from the one it opened at.
-            let ids = Set(index?.pictures.map(\.id) ?? [])
-            let shown = LastPlace.read(LastPlace.galleryPicture)
-            guard let id = [shown, parts[1]].compactMap({ $0 }).first(where: { ids.contains($0) }) else { return nil }
-            return .picture(id: id)
-        default:
-            return nil
-        }
+        router?.keptScreen(key, lastPicture: LastPlace.read(LastPlace.galleryPicture))
     }
 
     /// A page or experiment failed to load although the system says the network is there (a dead Wi-Fi, a captive
@@ -500,10 +568,26 @@ final class AppModel {
         if left > 0 { try? await Task.sleep(for: .seconds(left)) }
     }
 
+    /// The hashes the index lists, by address (pages, the files they load, and schema 1.1's top-level `files`), for the
+    /// app's own screens that draw a picture from the site. Built again when the index changes.
+    @ObservationIgnored private var listedHashes = IndexHashes()
+
+    /// The hash the index lists for this address, or nil: with a hash, a file replaced on the site under the same name
+    /// is fetched behind the copy on the device; with none, that copy answers (follow the site, 1b).
+    func listedHash(_ url: URL) -> String? { listedHashes.expected(for: url, in: index) }
+
     private func apply(_ i: ContentIndex) {
         let old = index
         index = i
-        places.reconcile(router: LinkRouter(index: i))
+        keepRevision += 1
+        let router = LinkRouter(index: i)
+        places.reconcile(router: router)
+        // Content and search are fetched separately. Drop removed pages before the next
+        // request can suspend or fail, and restore pages when the catalog admits them again.
+        if let search, search.pages.map(\.url) != searchSourceURLs.filter({ Self.searchable($0, router: router) }) {
+            loadSearch()
+        }
+        #if !AM_ISOLATED_REGRESSION
         var report: (@Sendable (String) -> Void)?
         if Self.tracing {
             report = { line in
@@ -512,21 +596,72 @@ final class AppModel {
             }
         }
         spotlight.update(old: old, new: i, report: report)
+        #endif
         openPending()
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    // Search page IDs differ from piece IDs. Resolve addresses exactly as a tap would,
+    // including old names and moves. The site's error page also routes to Home.
+    private static func searchable(_ url: URL, router: LinkRouter) -> Bool {
+        switch router.route(url) {
+        case .home: return SiteURL.relativePath(url) != "404.html"
+        case .reader, .experiment, .picture, .gallery, .sitePage: return true
+        default: return false
+        }
+    }
+
+    private func installSearch(_ source: SearchIndex) {
+        guard let router else { return }
+        searchSourceURLs = source.pages.map(\.url)
+        var searchable = source
+        searchable.pages.removeAll { !Self.searchable($0.url, router: router) }
+        for i in searchable.pages.indices {
+            let page = searchable.pages[i]
+            if page.id == "stillpoint" {
+                // Only the native introduction can receive a passage link. The website also
+                // indexes a teaser, artist tooltip, credits and controls absent from the grid.
+                searchable.pages[i].sentences.removeAll { !GalleryView.hasIntroductionPassage($0.text) }
+                if let card = page.card, !GalleryView.hasIntroductionPassage(card) {
+                    searchable.pages[i].card = nil
+                }
+            } else if page.kind == "pictures", page.id == "collection" {
+                // The web collection's introductory and download controls have no native
+                // destination. Keep the artwork headings and all lines under them.
+                searchable.pages[i].sentences.removeAll { $0.heading < 0 }
+            } else if page.kind == "experiment" {
+                searchable.pages[i].omitQuizReveal()
+                searchable.pages[i].preparePanelResults()
+                // The live meter replaces its three zero estimates before a reader can
+                // follow them. Later static paragraphs also share the mLost anchor.
+                if page.id == "c09-stitched-movie" {
+                    searchable.pages[i].sentences.removeAll { line in
+                        page.anchors.indices.contains(line.anchor) && page.anchors[line.anchor] == "mLost"
+                            && line.text.split(whereSeparator: { $0.isWhitespace }).contains { $0 == "0" || $0 == "0:00." }
+                    }
+                }
+            }
+        }
+        search = SearchEngine(index: searchable)
     }
 
     private func loadSearch() {
         // A kept file that no longer reads falls back to the bundled one (review R-09).
         let kept = (try? Data(contentsOf: AppPaths.index.appendingPathComponent("search-index.json"))).flatMap { try? SearchIndex.decode($0) }
-        if let s = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) { search = SearchEngine(index: s) }
+        guard let source = kept ?? AppPaths.starterSearch.flatMap({ try? SearchIndex.decode($0) }) else {
+            searchSourceURLs = []
+            search = nil
+            return
+        }
+        installSearch(source)
     }
 
     private func refreshSearchIndex() async {
-        guard let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json"))),
+        guard let index, let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json"))),
+              self.index == index,
               r.status == 200, let s = try? SearchIndex.decode(r.body) else { return }
         try? r.body.write(to: AppPaths.index.appendingPathComponent("search-index.json"), options: .atomic)
-        search = SearchEngine(index: s)
+        installSearch(s)
     }
 
     /// Fetches what the app keeps by itself, in the background, unless in Low Data Mode. With `restart` false (a return
@@ -538,6 +673,7 @@ final class AppModel {
         if !restart, keeping != nil { return }
         keeping?.cancel()
         keepGeneration += 1
+        keepRevision += 1
         let generation = keepGeneration
         let online = self.online, lowData = self.lowData
         // Kept always: the search text, and Home's own pictures (Starter/home-art.json) until the index lists them.
@@ -569,7 +705,10 @@ final class AppModel {
                 let todo = p.prefetch.filter { !fetcher.carries($0.url, hash: $0.hash) && tried.insert(SiteURL.key($0.url)).inserted }
                 if todo.isEmpty { break }
                 let sets = Set(todo.compactMap(rowOf))
-                await MainActor.run { self.keepProgress = (0, todo.count); self.keepingSets = sets }
+                await MainActor.run {
+                    guard self.keepGeneration == generation else { return }
+                    self.keepProgress = (0, todo.count); self.keepingSets = sets
+                }
                 for (i, w) in todo.enumerated() {
                     if Task.isCancelled { await self.keepEnded(generation); return }
                     do {
@@ -578,8 +717,13 @@ final class AppModel {
                         let got = try await fetcher.file(w.url, expected: w.hash)
                         if case .full? = got.notKept { throw StoreError.full }
                     } catch StoreError.full {
+                        // An unrelated download can hit a full disk while Remove is trying to
+                        // free space. Finish the planned cleanup against the current choices.
+                        guard !Task.isCancelled else { await self.keepEnded(generation); return }
+                        await KeepPass.finish(p, index: index, alwaysExtra: alwaysExtra, fetcher: fetcher, store: store)
                         // The device is full: say so, and leave no row "Keeping" for ever (review S-04).
                         await MainActor.run {
+                            guard self.keepGeneration == generation else { return }
                             self.storeFull = true; self.keepProgress = nil; self.keepingSets = []
                             self.keptBytes = store.size()
                         }
@@ -589,13 +733,19 @@ final class AppModel {
                         // A file only learnt from a page that the site does not have is not owed (hunt live-site-2).
                         if KeepPass.leavesIncomplete(error, want: w, learnt: learnt), let set = rowOf(w) { missed.insert(set) }
                     }
-                    if i % 5 == 4 { await MainActor.run { self.keepProgress = (i + 1, todo.count) } }
+                    if i % 5 == 4 {
+                        await MainActor.run {
+                            guard self.keepGeneration == generation else { return }
+                            self.keepProgress = (i + 1, todo.count)
+                        }
+                    }
                 }
             }
             // A newer pass replaced this one: it owns the rows, the progress and the drop (hunt SAN-1).
             if Task.isCancelled { await self.keepEnded(generation); return }
             let incomplete = missed
             await MainActor.run {
+                guard self.keepGeneration == generation else { return }
                 self.keepProgress = nil; self.keepingSets = []; self.incompleteSets = incomplete; self.storeFull = false
                 self.keptBytes = store.size()
             }
@@ -616,6 +766,7 @@ final class AppModel {
     private func keepEnded(_ generation: Int) {
         guard generation == keepGeneration else { return }
         keeping = nil; keepProgress = nil; keepingSets = []
+        keepRevision += 1
     }
 
     /// Where Back from the reader returns when it closes: the search with its query, or Settings (testers C-20, A19).
@@ -637,17 +788,27 @@ final class AppModel {
 
     // MARK: Going places
 
-    func open(_ url: URL) {
+    func open(_ url: URL) { openResult(url, galleryLine: nil, fromSearch: false) }
+
+    func openResult(_ url: URL, galleryLine: String?, fromSearch: Bool = true) {
         guard let router, launch == .ready else { trace("address waits for the tabs"); pendingURL = url; return }
         trace("address opens now")
-        go(router.route(url))
+        // Route.experiment carries the piece ID only. Keep the selected result on
+        // its presentation, including during a deferred sheet dismissal.
+        let fragment = fromSearch ? URLComponents(url: url, resolvingAgainstBaseURL: true)?.percentEncodedFragment : nil
+        navigate(router.route(url), galleryLine: galleryLine, experimentFragment: fragment)
     }
 
-    func go(_ route: Route) {
-        // Where Back returns from the reader (search, Settings) holds only for a route that opens the reader; any
-        // other route forgets it, so a later essay's Back does not open Search out of nowhere (review R-05).
+    func go(_ route: Route) { navigate(route, galleryLine: nil) }
+
+    private func navigate(_ route: Route, galleryLine: String?, experimentFragment: String? = nil) {
+        gallerySearchLine = nil
+        // Back belongs to the reader stack. A picture or experiment presented over
+        // that stack leaves it intact. A standalone cover has no reader to return from.
         switch route {
         case .reader, .sitePage, .withdrawn: break
+        case .experiment, .picture:
+            if readerPath.isEmpty { readerReturn = .none }
         default: readerReturn = .none
         }
         // A screen asked for while Search or Settings is up (an outside address, a result, About from Settings): the
@@ -666,7 +827,7 @@ final class AppModel {
                 if coverIsOverSearch {
                     let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
                     closeCovers()
-                    later(after: going) { self.go(route) }
+                    later(after: going) { self.navigate(route, galleryLine: galleryLine, experimentFragment: experimentFragment) }
                     return
                 }
                 // Paper over the tabs while the sheet goes and the screen comes, so no unrelated screen shows between
@@ -678,7 +839,7 @@ final class AppModel {
                 let going: Presenter = showSearch ? .search : .settings
                 showSearch = false; showSettings = false
                 later(after: going) {
-                    self.go(route)
+                    self.navigate(route, galleryLine: galleryLine, experimentFragment: experimentFragment)
                     Task { @MainActor in try? await Task.sleep(for: .milliseconds(700)); self.curtain = false }
                 }
                 return
@@ -688,9 +849,13 @@ final class AppModel {
         switch route {
         case .home: closeCovers(); tab = .home
         case .latest: closeCovers(); tab = .latest
-        case .gallery: closeCovers(); tab = .gallery
+        case .gallery:
+            closeCovers()
+            tab = .gallery
+            gallerySearchLine = galleryLine
         case .experiments: closeCovers(); tab = .experiments
         case .search(let q):
+            searchSubmitted = false
             searchQuery = q ?? ""
             if coverUp {
                 let going: Presenter = !readerPath.isEmpty ? .reader : presentedExperiment != nil ? .experiment : .picture
@@ -709,7 +874,7 @@ final class AppModel {
             pushReader(ReaderTarget(pieceID: nil, url: nil, fragment: nil, withdrawn: true, withdrawnTitle: title))
         case .experiment(let id):
             traceOpen("experiment \(id)")
-            let x = ExperimentTarget(pieceID: id)
+            let x = ExperimentTarget(pieceID: id, searchFragment: experimentFragment)
             if !readerPath.isEmpty {
                 // Over the reader, so Close returns to the essay (review R-02: "The Mirror Search" in essay 2a).
                 if readerExperiment != nil || readerPicture != nil {
@@ -731,7 +896,11 @@ final class AppModel {
                 later(after: .experiment) { self.hostNewCover(); self.presentedPicture = p }
             } else { hostNewCover(); presentedPicture = p }
         case .samePage: break
+        #if AM_ISOLATED_REGRESSION
+        case .outside: break
+        #else
         case .outside(let url): UIApplication.shared.open(url)
+        #endif
         case .ignore: break
         }
     }
@@ -800,8 +969,13 @@ final class AppModel {
         if readerExperiment != nil || readerPicture != nil {
             let under = readerPath.last?.pieceID
             let going: Presenter = readerExperiment != nil ? .readerExperiment : .readerPicture
+            // Both return links in the fifth experiment name its subsection. Only the link
+            // from the page over this essay should dismiss without pushing another copy.
+            let returningFromLight = t.atTop && readerExperiment?.pieceID == "where-the-light-begins"
+                && t.fragment == "s4-5"
             readerExperiment = nil; readerPicture = nil
-            if t.pieceID != nil, t.pieceID == under, t.fragment == nil || t.fragment?.hasPrefix("experiments") == true { return }
+            if t.pieceID != nil, t.pieceID == under,
+               t.fragment == nil || t.fragment?.hasPrefix("experiments") == true || returningFromLight { return }
             later(after: going) { self.readerPath.append(t) }
         } else if presentedExperiment != nil || presentedPicture != nil {
             let going: Presenter = presentedExperiment != nil ? .experiment : .picture
@@ -863,7 +1037,11 @@ struct ReaderTarget: Hashable {
 }
 
 struct PictureTarget: Identifiable, Hashable { var pictureID: String; var id: String { pictureID } }
-struct ExperimentTarget: Identifiable, Hashable { var pieceID: String; var id: String { pieceID } }
+struct ExperimentTarget: Identifiable, Hashable {
+    var pieceID: String
+    var searchFragment: String? = nil
+    var id: String { pieceID }
+}
 
 /// UI tests only (`-uiTestingPicturesSlow`): a picture answers after 20 s, everything else as usual (step 4, F21).
 struct SlowPicturesClient: HTTPClient {

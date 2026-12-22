@@ -75,7 +75,7 @@ final class JourneyTests: XCTestCase {
             for i in 1...6 { shot(String(format: "13-opening-%02d", i)); usleep(120_000) }
             sleep(2)
             shot("01-home-open")
-            // "Also in this project", the website's short card (sitting 13), further down the open card.
+            // "Companion article" (once "Also in this project"), the website's short card (sitting 13), further down the open card.
             app.swipeUp(velocity: .slow)
             sleep(2)
             shot("01-home-open-also")
@@ -124,6 +124,11 @@ final class JourneyTests: XCTestCase {
         shot("20-home-card-after-card")
     }
 
+    #if AM_ISOLATED_REGRESSION
+    func testTabsAndViewer() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testTabsAndViewer() {
         launch()
         for name in ["Latest", "Gallery", "Experiments"] {
@@ -154,6 +159,7 @@ final class JourneyTests: XCTestCase {
             if app.buttons["Close"].firstMatch.exists { app.buttons["Close"].firstMatch.tap() }
         }
     }
+    #endif
 
     func testReader() {
         launch()
@@ -230,8 +236,14 @@ final class JourneyTests: XCTestCase {
         note("04-search-landed", "row: \(said)\n" + (t.exists ? t.label : "no trace label"))
     }
 
+    #if AM_ISOLATED_REGRESSION
+    func testSettingsAndMessage() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testSettingsAndMessage() {
         launch()
+        app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
         sleep(2)
         shot("07-settings")
@@ -251,6 +263,7 @@ final class JourneyTests: XCTestCase {
             shot("07-message")
         }
     }
+    #endif
 
     func testOfflineFirstLaunchUsesTheBundledIndex() {
         app.launchArguments += ["-uiTestingOffline"]
@@ -433,26 +446,23 @@ final class JourneyTests: XCTestCase {
         launch()
         guard openFromLatest("The AI-Future Canon") else { return XCTFail("no Canon") }
         waitShown()
-        let card = app.webViews.firstMatch.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
-        let link = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Exhalation")).firstMatch
-        var tapped = false
-        for _ in 0..<30 where !tapped {
-            if card.exists && card.isHittable { card.tap(); tapped = true }
-            else if link.exists && link.isHittable { link.tap(); tapped = true }
-            else { app.webViews.firstMatch.swipeUp(velocity: .fast) }
-        }
-        sleep(2)
+        let web = app.webViews.firstMatch
+        let card = web.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Open details for Exhalation")).firstMatch
+        guard scrollIntoView(card, in: web, steps: 12) else { return XCTFail("Cannot bring the first book into view") }
+        let y = card.frame.midY
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let buy = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Find on Amazon")).firstMatch
+        XCTAssertTrue(buy.waitForExistence(timeout: 6), "Book details are open")
         shot("27-canon-card-open")
         let back = app.buttons["Back"].firstMatch
-        note("27-canon-card", "card tapped: \(tapped); Back shown: \(back.exists && back.isHittable)")
-        XCTAssertTrue(back.exists, "Back while a Canon card is open")
-        if back.exists { back.tap(); sleep(2); shot("27-canon-after-back") }
+        XCTAssertTrue(back.isHittable, "Back while a Canon card is open")
+        back.tap()
+        XCTAssertTrue(buy.waitForNonExistence(timeout: 6))
+        shot("27-canon-after-back")
+        XCTAssertTrue(back.isHittable && card.exists, "Back restores the shelf")
+        if card.exists { XCTAssertEqual(card.frame.midY, y, accuracy: 12) }
     }
 
-    /// Tester A13: More > Larger keeps the bars, so Larger can be pressed again at once.
-    /// The text size is kept between launches, so the test starts from the standard step. At the largest sizes (AX5 in
-    /// the ui-matrix hunt) the reader's text is already at its ceiling and Larger is off; a press on it leaves the menu
-    /// open. That is not a failure: the menu is closed and the bars must still be there.
     func testLargerKeepsBars() {
         launch(["-textStep", "1"])
         guard openLawEssay() else { return XCTFail("no law essay") }
@@ -460,30 +470,20 @@ final class JourneyTests: XCTestCase {
         app.webViews.firstMatch.swipeUp(velocity: .slow)
         app.webViews.firstMatch.swipeDown(velocity: .slow)
         sleep(1)
-        var presses = 0
-        var atCeiling = false
-        for _ in 0..<2 {
-            let more = app.buttons["More"].firstMatch
-            guard more.waitForExistence(timeout: 3) else { break }
-            more.tap()
-            let larger = app.buttons["Larger"].firstMatch
-            guard larger.waitForExistence(timeout: 3) else { break }
-            if !larger.isEnabled {
-                atCeiling = true
-                // Close the menu with a tap beside it (it opens from the bar's right end).
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.6)).tap()
-                sleep(1)
-                break
+        for size in ["size-110", "size-120"] {
+            app.buttons["Menu"].firstMatch.tap()
+            app.buttons["Settings"].firstMatch.tap()
+            let choice = app.buttons[size].firstMatch
+            if choice.waitForExistence(timeout: 3) {
+                choice.tap()
+                XCTAssertTrue(choice.isSelected)
+            } else {
+                XCTAssertTrue(app.buttons["size-100"].firstMatch.isSelected && app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'size-'")).count == 1, "Only the ceiling may remove the other choices")
             }
-            larger.tap(); presses += 1
-            sleep(1)
+            app.buttons["Done"].firstMatch.tap()
+            XCTAssertTrue(app.buttons["Back"].firstMatch.isHittable)
         }
         shot("28-larger-twice")
-        let more = app.buttons["More"].firstMatch
-        let barsKept = more.waitForExistence(timeout: 3) && more.isHittable
-        note("28-larger", "Larger pressed \(presses) times; at the text ceiling: \(atCeiling); More still shown: \(barsKept)")
-        XCTAssertTrue(barsKept, "the bars stay after Larger")
-        if !atCeiling { XCTAssertEqual(presses, 2, "Larger twice without a scroll") }
     }
 
     /// Tester C-22: the place is saved as the reader reads, so a quit from the reader keeps it.
@@ -601,6 +601,11 @@ final class JourneyTests: XCTestCase {
     }
 
     /// Review R-08: Share, close the sheet, Share again: the sheet comes again.
+    #if AM_ISOLATED_REGRESSION
+    func testShareTwice() throws {
+        throw XCTSkip("Isolated simulator excludes system handoffs. Retest separately.")
+    }
+    #else
     func testShareTwice() {
         launch()
         guard openLawEssay() else { return XCTFail("no law essay") }
@@ -619,6 +624,7 @@ final class JourneyTests: XCTestCase {
         note("32-share", "share sheet shown \(shown) of 2 times")
         XCTAssertEqual(shown, 2)
     }
+    #endif
 
     /// Review R-11: a search landing on the Privacy page opens at the sentence.
     func testSearchLandsOnPrivacy() {
