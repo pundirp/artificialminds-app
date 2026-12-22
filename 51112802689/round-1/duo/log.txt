@@ -1,0 +1,40 @@
+001 launch [first-open] 5080 ms: launched with []
+001 root [root] 243 ms: at the tabs after 0 taps
+002 tap [home] 2245 ms: tap 'Home' id= [396,444 44x58]
+003 tap [latest] 2004 ms: tap 'Latest' id= [396,494 44x58]
+010 walk [latest] 12061 ms: stopped at 6 screens, the end not reached
+011 tap [gallery] 1850 ms: tap 'Gallery' id= [396,544 44x58]
+012 tap [experiments] 1636 ms: tap 'Experiments' id= [396,594 44x58]
+015 walk [experiments] 7684 ms: end after 2 screens
+015 root [root] 178 ms: at the tabs after 0 taps
+016 tap [menu-open] 1808 ms: tap 'Menu' id= [334,2 44x44]
+021 walk [menu] 10776 ms: stopped at 5 screens, the end not reached
+021 drag [menu-up] 1169 ms: dragged
+021 drag [menu-up2] 1182 ms: dragged
+022 tap [site-map] 2031 ms: tap 'Full site map' id= [24,64 98x44]
+022 root [root] 1774 ms: at the tabs after 1 taps
+022 tap [menu-again] 1801 ms: tap 'Menu' id= [334,2 44x44]
+023 tap [settings] 2046 ms: tap 'Settings' id= [304,64 61x44]
+025 walk [settings] 6559 ms: end after 1 screens
+025 root [root] 1940 ms: at the tabs after 1 taps
+025 tap [ls] 1855 ms: tap 'Search' id= [246,2 44x44]
+026 type [ls-typed] 611 ms: typed 'memory', keyboard shown before
+027 type [ls-return] 500 ms: typed '
+', keyboard shown before
+028 drag [ls-rested] 1438 ms: rested and dragged
+029 drag [ls-rested-2] 1543 ms: rested and dragged
+030 drag [ls-rested-3] 1437 ms: rested and dragged
+031 drag [ls-lower] 1567 ms: dragged
+032 drag [ls-lower-2] 1556 ms: dragged
+032 root [root] 1691 ms: at the tabs after 1 taps
+032 root [root] 104 ms: at the tabs after 0 taps
+032 tap [e] 1607 ms: tap 'Experiments' id= [396,594 44x58]
+033 tap [x5-open] 1621 ms: tapped after a scroll by the test: '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id= [22,734 338x131]
+034 until [x5-column] 2185 ms: in sight after 1 swipes: 'Crow' id= [107,393 30x15]
+035 drag [x5-swipe-middle] 1034 ms: dragged
+036 drag [x5-swipe-right] 1036 ms: dragged
+037 drag [x5-swipe-fast] 689 ms: dragged
+038 until [x5-column-2] 3522 ms: in sight after 2 swipes: 'Crow' id= [107,533 30x15]
+039 dragel [x5-line] 1438 ms: OFF SCREEN 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [26,678 168x3]
+040 dragel [x5-marker] 1458 ms: OFF SCREEN 'A column of ten things, an adult human at the top and a stone at the bottom, wit' id= [26,507 330x467]
+048 walk [x5-rest] 15653 ms: stopped at 8 screens, the end not reached
