@@ -84,6 +84,7 @@ jobs:
         timeout-minutes: 19
         run: |
           set +e
+          exec 2> /dev/null    # bash names this step's script, and so the home folder, when the clock ends a test run
           LEFT=$(( JOB_T0 + 18 * 60 - $(date +%s) ))
           while read -r key id; do
             SEL=""; for t in $(grep "^$key:" tools/fable-corners/mac.txt | cut -d' ' -f2-); do
