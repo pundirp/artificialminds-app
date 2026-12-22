@@ -2129,7 +2129,6 @@
       "start": "57fcc121933d39153fcce2586ee906c4786c552c",
       "state": "review",
       "scope": [
-        "app/Contract/reader.css",
         "app/tools/test-canon-cover.html",
         "app/Coordination/astra-reports/tasks/ios-book-1221-r12.md"
       ],
@@ -2141,8 +2140,8 @@
         "astra/ios-combined-1221-c15": "b1f223202b52c56171478b85c5ecd5ac2edc90b2",
         "astra/ios-combined-1221-c19": "57fcc121933d39153fcce2586ee906c4786c552c"
       },
-      "note": "QA-072 frozen for isolated assembly. Modeled width checks 33/33 vs 18/33, browser fixture JS syntax checked. Independent browser rendering, iPad mini and phone retest, complete regression pending.",
-      "updated": "2026-12-21T20:32:50.819Z",
+      "note": "QA-072 frozen for isolated assembly. Modeled width checks 33/33 vs 18/33, browser fixture JS syntax checked. Independent browser rendering, iPad mini and phone retest, complete regression pending. After merge owner reassigned app/Contract/reader.css to ios-fit-1221-t1.",
+      "updated": "2026-12-22T03:52:44.538Z",
       "published": "60c46cbc1efc5fe47278c448da2e57bbafec203d",
       "reports_commit": "14aed4df036cb25927f5806ac663a0da2589b94a"
     },
@@ -2522,7 +2521,6 @@
         "app/App/Support/ShareSheet.swift",
         "app/App/Reader/SchemeHandler.swift",
         "app/App/Settings/MessageView.swift",
-        "app/App/Settings/SettingsView.swift",
         "app/App/Viewer/PictureViewer.swift",
         "app/UITests/WidgetAndSpotlightTests.swift",
         "app/Testing/isolated",
@@ -2546,8 +2544,8 @@
         "astra/ios-image-1221-n9": "7eb1cc9b31efd5e2991db8e766f5e8ca33299fcf"
       },
       "why": "Lead-approved isolated Debug simulator test configuration. C24 is 171 ahead of main, none behind. Ordinary builds unchanged.",
-      "updated": "2026-12-22T02:34:50.866Z",
-      "note": "Debug isolation opt-in for independent review only. No runner or native tests. See report for unavailable coverage and limitations. Approved transfer of app/App/Shell/AppModel.swift to ios-starter-1221-d21 on verified C24 for D21 per integration approval, ordinary C25-C27 projection identical. After merge 9dbb4ae owner assigned app/App/Reader/SiteWebView.swift, app/UITests/JourneyTests.swift, app/UITests/ShellTests.swift, app/UITests/ShellRetestTests.swift, app/UITests/Step4ShellFixTests.swift, app/UITests/VisitCountTests.swift to ios-twelve-1221-a1. After merge 9dbb4ae owner assigned app/App/Reader/ReaderView.swift to ios-retry-1221-a3.",
+      "updated": "2026-12-22T03:52:44.538Z",
+      "note": "Debug isolation opt-in for independent review only. No runner or native tests. See report for unavailable coverage and limitations. Approved transfer of app/App/Shell/AppModel.swift to ios-starter-1221-d21 on verified C24 for D21 per integration approval, ordinary C25-C27 projection identical. After merge 9dbb4ae owner assigned app/App/Reader/SiteWebView.swift, app/UITests/JourneyTests.swift, app/UITests/ShellTests.swift, app/UITests/ShellRetestTests.swift, app/UITests/Step4ShellFixTests.swift, app/UITests/VisitCountTests.swift to ios-twelve-1221-a1. After merge 9dbb4ae owner assigned app/App/Reader/ReaderView.swift to ios-retry-1221-a3. After merge owner reassigned app/App/Settings/SettingsView.swift to ios-scale-1221-t2.",
       "head": "c7e4816d43df207178a4affa6820417a38f8d1c0",
       "published": "c7e4816d43df207178a4affa6820417a38f8d1c0",
       "reports_commit": "2f90d30d5ff583298c68981d8f04f68873753cd4"
@@ -2670,12 +2668,11 @@
       "state": "review",
       "why": "QA082 missing bundled artwork in partial offline store.",
       "scope": [
-        "app/App/Shell/AppModel.swift",
         "app/App/Shell/AppPaths.swift",
         "app/Coordination/astra-reports/tasks/ios-starter-1221-d21.md"
       ],
-      "note": "QA082 3ad29d4dce50c56097b1f82df85e59ad8ec4228b on C24. Four Swift parses, isolated SDK checks and two XCTest cases passed. Independent native retest pending. Approved for isolated test assembly. Report 9ad5120fe935d5cfeec1e68cbe8f8c07d388035b. Approved transfer of app/AMCore/Sources/AMCore/Store/StarterRecovery.swift to ios-starter-1221-d22 on verified C28 for QA082 Latest per lead and D21 owner approval. Approved transfer of app/AMCore/Tests/AMCoreTests/StarterRecoveryTests.swift to ios-starter-1221-d22 on verified C28 for QA082 Latest per lead and D21 owner approval.",
-      "updated": "2026-12-21T22:03:16.142Z",
+      "note": "QA082 3ad29d4dce50c56097b1f82df85e59ad8ec4228b on C24. Four Swift parses, isolated SDK checks and two XCTest cases passed. Independent native retest pending. Approved for isolated test assembly. Report 9ad5120fe935d5cfeec1e68cbe8f8c07d388035b. Approved transfer of app/AMCore/Sources/AMCore/Store/StarterRecovery.swift to ios-starter-1221-d22 on verified C28 for QA082 Latest per lead and D21 owner approval. Approved transfer of app/AMCore/Tests/AMCoreTests/StarterRecoveryTests.swift to ios-starter-1221-d22 on verified C28 for QA082 Latest per lead and D21 owner approval. After merge owner reassigned app/App/Shell/AppModel.swift to ios-scale-1221-t2.",
+      "updated": "2026-12-22T03:52:44.538Z",
       "head": "3ad29d4dce50c56097b1f82df85e59ad8ec4228b",
       "published": "3ad29d4dce50c56097b1f82df85e59ad8ec4228b",
       "reports_commit": "9ad5120fe935d5cfeec1e68cbe8f8c07d388035b"
@@ -3020,7 +3017,6 @@
         "app/Starter/search-index.json",
         "app/Starter/home-art.json",
         "app/App/Home/HomeView.swift",
-        "app/App/Reader/SiteWebView.swift",
         "app/Contract/reader.js",
         "app/AMCore/Sources/AMCore/Lists/Lists.swift",
         "app/AMCore/Sources/AMCore/Util/Words.swift",
@@ -3042,8 +3038,8 @@
       ],
       "state": "review",
       "why": "Present twelve articles without changing saved IDs",
-      "note": "Twelve display numbers with stable IDs, 2b and 6b as full cards, gallery route and experiment parents preserved. Header labels filtered in both directions. Address-driven animation and reading links. Added missing offline Attention seed after SeedTests in 50956533141 and 50957069007. Verify saved screens, column fit and offline art by hand. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough.",
-      "updated": "2026-12-22T03:01:55Z",
+      "note": "Twelve display numbers with stable IDs, 2b and 6b as full cards, gallery route and experiment parents preserved. Header labels filtered in both directions. Address-driven animation and reading links. Added missing offline Attention seed after SeedTests in 50956533141 and 50957069007. Verify saved screens, column fit and offline art by hand. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough. After merge owner reassigned app/App/Reader/SiteWebView.swift to ios-fit-1221-t1.",
+      "updated": "2026-12-22T03:52:44.538Z",
       "published": "1ff2cc0cefb44ce417fa41f1d874fd51d8319321"
     },
     {
@@ -3116,6 +3112,56 @@
       "note": "Verification only. Do not merge this branch. Three code heads applied to 9dbb4ae in temporary checkouts. No self-hosted use. Earlier run lacked curl in the Swift container. Website replay moved to hosted Ubuntu. Verified at ca59027ed141e4f3bdb98b2ce1ba978c51c95576. Redundant fallback 50958139306 uses identical product heads. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough.",
       "updated": "2026-12-22T03:01:55Z",
       "published": "58c295f64d599eedb7e23a17a36f0e04805720b4"
+    },
+    {
+      "id": "ios-fit-1221-t1",
+      "owner": "Astra / text t1",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-fit-1221-t1",
+      "base": "main",
+      "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
+      "scope": [
+        "app/Contract/reader.css",
+        "app/App/Reader/SiteWebView.swift",
+        "app/tools/reader-fit.cjs"
+      ],
+      "state": "active",
+      "why": "Keep diagrams and experiments usable at 135%",
+      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only.",
+      "updated": "2026-12-22T03:52:44.538Z"
+    },
+    {
+      "id": "ios-scale-1221-t2",
+      "owner": "Astra / text t2",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-scale-1221-t2",
+      "base": "main",
+      "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
+      "scope": [
+        "app/App/Shell/AppModel.swift",
+        "app/App/Settings/SettingsView.swift",
+        "app/AMCore/Sources/AMCore/Index/ContentIndex.swift",
+        "app/AMCore/Tests/AMCoreTests/ReadingScaleTests.swift"
+      ],
+      "state": "active",
+      "why": "Extend verified reading sizes on a separate branch",
+      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only.",
+      "updated": "2026-12-22T03:52:44.538Z"
+    },
+    {
+      "id": "ios-webkit-1221-t3",
+      "owner": "Astra / text t3",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/ios-webkit-1221-t3",
+      "base": "main",
+      "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
+      "scope": [
+        "app/.github/workflows/astra-type.yml"
+      ],
+      "state": "active",
+      "why": "Verify both changes on GitHub hosted workers only",
+      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only.",
+      "updated": "2026-12-22T03:52:44.538Z"
     }
   ]
 }
