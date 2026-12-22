@@ -25,7 +25,7 @@ final class DuetWalkTests: XCTestCase {
         root = d
         port = env["DUET_SITE_PORT"] ?? "49173"
         let end = Date().addingTimeInterval(60 * (Double(env["DUET_MINUTES"] ?? "") ?? 50))
-        app = XCUIApplication()
+        app = XCUIApplication(); app.launchArguments = ["-uiTestingSiteAt", port]
         if let quick = NSClassFromString("AMDuetQuick") as? NSObject.Type { _ = quick.perform(NSSelectorFromString("start")) }
         XCUIDevice.shared.orientation = .portrait
         let fm = FileManager.default
@@ -65,7 +65,14 @@ final class DuetWalkTests: XCTestCase {
         let name = s["name"] as? String ?? verb
         issues = []
         let t0 = Date()
-        var text = perform(verb, s, name)
+        // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
+        var text = ""
+        if verb == "unshare" || (!["shot", "wait", "host", "duo", "launch", "home", "terminate"].contains(verb) && shareUp()) {
+            app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
+            text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
+            if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
+        }
+        text += perform(verb, s, name)
         let ms = Int(Date().timeIntervalSince(t0) * 1000)
         if (s["need"] as? Bool) ?? false, text.contains("NOT FOUND") || text.contains("NEVER") { skipping = group }
         // Frames straight after the act, to see what jumps.
@@ -89,7 +96,7 @@ final class DuetWalkTests: XCTestCase {
             let more = s["args"] as? [String] ?? []
             if app.state != .notRunning { app.terminate() }
             app = XCUIApplication()
-            app.launchArguments = ["-uiTestingSiteAt", port] + more
+            app.launchArguments = ["-uiTestingSiteAt", port] + more   // kept for every later launch by "unshare" too
             app.launch()
             _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             return "launched with \(more)"
@@ -225,6 +232,10 @@ final class DuetWalkTests: XCTestCase {
                          thenHoldForDuration: hold)
     }
 
+    private func shareUp() -> Bool {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'ActivityListView', 'shareCell', 'actionGroupCell'}")).firstMatch.exists
+    }
+
     // MARK: Finding
 
     private func spec(_ s: [String: Any]) -> String {
@@ -250,6 +261,7 @@ final class DuetWalkTests: XCTestCase {
             for i in 0..<min(q.count, 8) where q.element(boundBy: i).isHittable { e = q.element(boundBy: i); break }
         }
         let f: CGRect = e.frame
+        if e.label.localizedCaseInsensitiveContains("safari") || ["shareCell", "actionGroupCell"].contains(e.identifier) { return nil }
         return (e, "'\(e.label.prefix(80))' id=\(e.identifier) [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]")
     }
 

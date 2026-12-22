@@ -1,4 +1,4 @@
-run 6: every essay and tab, iPad Pro 13-inch and iPhone Duo, folded and then unfolded
+run 6: every essay and tab, iPad Pro 13-inch and iPhone Duo, folded and then unfolded; no tap can reach the share sheet
 devices: ipad duo
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
 wait: 30

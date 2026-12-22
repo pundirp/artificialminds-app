@@ -420,11 +420,8 @@
 "settle": 2.5
 },
 {
-"do": "tapxy",
-"x": 0.5,
-"y": 0.03,
-"name": "share-away",
-"settle": 1.2
+"do": "unshare",
+"name": "share-away"
 },
 {
 "do": "root",
