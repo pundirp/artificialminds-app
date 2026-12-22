@@ -3122,8 +3122,8 @@
       "scope": [],
       "state": "review",
       "why": "Keep diagrams and experiments usable at 135%",
-      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only. app/App/Reader/SiteWebView.swift now with ios-scale-1221-t2. app/tools/reader-fit.cjs now with ios-scale-1221-t2. app/Contract/reader.css now with ios-scale-1221-t2. 135% passed 102 WebKit scenarios on 50967744513. Integrate before T2.",
-      "updated": "2026-12-22T04:00:24.528Z",
+      "note": "Duet B1/B2/B26 repairs. Coordinate SVG labels with the drawing, wrap experiment choices and keep Begin reachable. Verified 102 checks at 135% across all 17 entries and 6 viewport sizes in run 50967744513. Base 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 checked against c1eb05f266e6cd48c891855a9844e772a4916faf. ",
+      "updated": "2026-12-22T04:26:10Z",
       "published": "44e0fbd418c82cbdee78e3753a0aa08115dfaef6"
     },
     {
@@ -3143,10 +3143,11 @@
         "app/tools/reader-fit.cjs",
         "app/Contract/reader.css"
       ],
-      "state": "active",
+      "state": "review",
       "why": "Extend verified reading sizes on a separate branch",
-      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only. Follow-up diffs apply after T1. Verified current 135% first.",
-      "updated": "2026-12-22T04:00:24.528Z"
+      "note": "Stacked on T1. 100-200% in five-point increments at standard system size. Named presets retained. Dynamic Type and explicit page ceilings constrain available sizes. Check in the native app after Duet releases the Mac, including physical keyboard, VoiceOver and rotation. No new copy. Base 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 checked against c1eb05f266e6cd48c891855a9844e772a4916faf. Passed 408 WebKit checks at 135/150/175/200%, all five experiment interactions at 200%, 498 AMCore tests, privacy, bundle, unsigned Release and simulator test compilation. No native walk. https://github.com/pundirp/artificialminds-app/actions/runs/50969631814",
+      "updated": "2026-12-22T04:26:10Z",
+      "published": "53e5c622d6a03f371c19289ecb4f044bc57a51af"
     },
     {
       "id": "ios-webkit-1221-t3",
@@ -3158,10 +3159,11 @@
       "scope": [
         "app/.github/workflows/astra-type.yml"
       ],
-      "state": "active",
+      "state": "review",
       "why": "Verify both changes on GitHub hosted workers only",
-      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only.",
-      "updated": "2026-12-22T03:52:44.538Z"
+      "note": "Temporary hosted-only workflow. Never merge. Offline WebKit measured layouts and checked actions. Native simulator walk remains separate. Base 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 checked against c1eb05f266e6cd48c891855a9844e772a4916faf. Passed 408 WebKit checks at 135/150/175/200%, all five experiment interactions at 200%, 498 AMCore tests, privacy, bundle, unsigned Release and simulator test compilation. No native walk. https://github.com/pundirp/artificialminds-app/actions/runs/50969631814",
+      "updated": "2026-12-22T04:26:10Z",
+      "published": "6b599ee16bb5a7c81f4a6a19c421c468eedcbb16"
     }
   ]
 }
