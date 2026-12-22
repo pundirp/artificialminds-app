@@ -1,5 +1,379 @@
 {
-"all": [
+"ipad": [
+{
+"do": "launch",
+"name": "first-open",
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "home",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "latest",
+"label": "Latest",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "walk",
+"name": "latest",
+"max": 6,
+"from": 0.66
+},
+{
+"do": "tap",
+"name": "gallery",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "experiments",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "walk",
+"name": "experiments",
+"max": 5,
+"from": 0.66
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "home-cards",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "home-intro-closed",
+"id": "intro-close",
+"wait": 1
+},
+{
+"do": "tap",
+"name": "card-Still-Point",
+"has": "Still Point",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-Can-Artificial-Minds-Feel",
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-Who-Learns-Faster",
+"has": "Who Learns Faster",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-A-Likely-Story",
+"has": "A Likely Story",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-A-Talking-Machine",
+"has": "A Talking Machine",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-Who-Killed-Aldous",
+"has": "Who Killed Aldous",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-The-AI-Future-Canon",
+"has": "The AI-Future Canon",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-Your-Order-Is",
+"has": "Your Order Is",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-Folding-a-Protein",
+"has": "Folding a Protein",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "card-Same-Camera",
+"has": "Same Camera",
+"type": "button",
+"wait": 2,
+"settle": 1.2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "gallery-top",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "viewer",
+"id": "gallery-today",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "viewer-about",
+"id": "viewer-about",
+"wait": 1.5
+},
+{
+"do": "drag",
+"x1": 0.85,
+"y1": 0.4,
+"x2": 0.15,
+"y2": 0.4,
+"hold": 0,
+"seconds": 0.2,
+"name": "viewer-next",
+"settle": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "gallery-back",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "search",
+"label": "Search",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "type",
+"text": "memory",
+"name": "search-typed",
+"settle": 1.5
+},
+{
+"do": "type",
+"text": "\n",
+"name": "search-done",
+"settle": 1.5
+},
+{
+"do": "walk",
+"name": "search-list",
+"max": 4
+},
+{
+"do": "tap",
+"name": "search-open",
+"id": "search-row",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu-open",
+"label": "Menu",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "walk",
+"name": "menu",
+"max": 4
+},
+{
+"do": "tap",
+"name": "site-map",
+"label": "Full site map",
+"type": "button",
+"settle": 1.2,
+"wait": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu-again",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "settings",
+"label": "Settings",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "walk",
+"name": "settings",
+"max": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "share-app",
+"label": "Share",
+"type": "button",
+"settle": 2.5
+},
+{
+"do": "tapxy",
+"x": 0.5,
+"y": 0.03,
+"name": "share-away",
+"settle": 1.2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "turned-tabs",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "turned-home",
+"label": "Home",
+"settle": 1.5,
+"wait": 3
+},
+{
+"do": "tap",
+"name": "turned-latest",
+"label": "Latest",
+"settle": 1.5,
+"wait": 3
+},
+{
+"do": "tap",
+"name": "turned-gallery",
+"label": "Gallery",
+"settle": 1.5,
+"wait": 3
+},
+{
+"do": "tap",
+"name": "turned-experiments",
+"label": "Experiments",
+"settle": 1.5,
+"wait": 3
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "turned-essay",
+"id": "tile-10",
+"hit": true,
+"settle": 3
+},
+{
+"do": "walk",
+"name": "turned-essay",
+"max": 5
+},
+{
+"do": "tap",
+"name": "turned-contents",
+"label": "Contents",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "turned-back",
+"settle": 2.5
+}
+],
+"duo": [
 {
 "do": "launch",
 "name": "first-open",

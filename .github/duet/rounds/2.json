@@ -1,5 +1,5 @@
 {
-"all": [
+"ipad": [
 {
 "do": "root",
 "name": "root",
@@ -92,6 +92,194 @@
 "name": "toddler",
 "max": 90,
 "group": "toddler"
+}
+],
+"duo": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "feel",
+"need": true
+},
+{
+"do": "tap",
+"name": "feel-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "feel",
+"hit": true
+},
+{
+"do": "walk",
+"name": "feel",
+"max": 90,
+"group": "feel"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "law",
+"need": true
+},
+{
+"do": "tap",
+"name": "law-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "law",
+"hit": true
+},
+{
+"do": "walk",
+"name": "law",
+"max": 90,
+"group": "law"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "toddler",
+"need": true
+},
+{
+"do": "tap",
+"name": "toddler-open",
+"id": "tile-3",
+"settle": 2.5,
+"need": true,
+"group": "toddler",
+"hit": true
+},
+{
+"do": "walk",
+"name": "toddler",
+"max": 90,
+"group": "toddler"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "likely",
+"need": true
+},
+{
+"do": "tap",
+"name": "likely-open",
+"id": "tile-4",
+"settle": 2.5,
+"need": true,
+"group": "likely",
+"hit": true
+},
+{
+"do": "walk",
+"name": "likely",
+"max": 90,
+"group": "likely"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "talking",
+"need": true
+},
+{
+"do": "tap",
+"name": "talking-open",
+"id": "tile-5",
+"settle": 2.5,
+"need": true,
+"group": "talking",
+"hit": true
+},
+{
+"do": "walk",
+"name": "talking",
+"max": 90,
+"group": "talking"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "finch",
+"need": true
+},
+{
+"do": "tap",
+"name": "finch-open",
+"id": "tile-6a",
+"settle": 2.5,
+"need": true,
+"group": "finch",
+"hit": true
+},
+{
+"do": "walk",
+"name": "finch",
+"max": 90,
+"group": "finch"
 }
 ]
 }

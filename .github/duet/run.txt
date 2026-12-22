@@ -1,4 +1,4 @@
-run 5: every essay and tab, iPhone SE (3rd generation), iPhone 17 Pro Max and iPad mini, with a walk that overlaps
-devices: se max mini
+run 6: every essay and tab, iPad Pro 13-inch and iPhone Duo, folded and then unfolded
+devices: ipad duo
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
 wait: 30
