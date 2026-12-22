@@ -1,2 +1,2 @@
-# Run 4 on the newest main: the new tests and the Release build again, the iPad's shard b in halves, and the two tests run 3 left open.
-jobs: ipad:ReaderFlowUITests+ReaderLayerStep4Tests+ReaderInsetTests ipad:Step6ShellFixTests+ReaderFixTests+SourceNoteTests+SourceNoteDismissalTests+ContentsSelectionVisibilityTests se:LogoHomeTests ipad:LogoHomeTests release se:ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered+SearchGalleryFixTests/testScrollingTheResultsOpensNothing
+# Run 5 on main 1aece27: the merged tree. The new tests on both devices, the Release build, and what earlier runs left open.
+jobs: se:LogoHomeTests ipad:LogoHomeTests release se:ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered+SearchGalleryFixTests/testScrollingTheResultsOpensNothing+SteadyPageTests ipad:SearchGalleryFixTests/testScrollingTheResultsOpensNothing+SteadyPageTests
