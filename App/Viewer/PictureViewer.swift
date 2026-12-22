@@ -58,6 +58,15 @@ struct PictureViewer: View {
     @ScaledMetric(relativeTo: .body) private var noteLine: CGFloat = 25
     /// The page under the close button: at its top again for each picture.
     @State private var page = ScrollPosition(edge: .top)
+    /// The height the page shows at once, over the advance row.
+    @State private var shownHeight: CGFloat = 0
+
+    /// The note has opened with its top here on the page. When less than two of its lines would show (the largest text
+    /// sizes), the page moves up to it, so the "i" always shows something.
+    private func noteOpened(at top: CGFloat) {
+        guard shownHeight > 0, top + noteLine * 2 > shownHeight else { return }
+        withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: top - shownHeight * 0.3) }
+    }
 
     /// The picture's box, from the window and the text size alone. It leaves room for the title and the longest note of
     /// the collection, as far as the picture keeps the full width of the screen or most of the height.
@@ -82,10 +91,11 @@ struct PictureViewer: View {
                     VStack(spacing: 0) {
                         closeBar.frame(height: Self.topBar)
                         if pictures.indices.contains(i) {
-                            ScrollView { words(pictures[i]) }
+                            ScrollView { words(pictures[i]).coordinateSpace(.named("viewer-page")) }
                                 .scrollIndicators(.hidden)
                                 .scrollBounceBehavior(.basedOnSize)
                                 .scrollPosition($page)
+                                .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
                             advance(pictures, i)
                         }
                     }
@@ -104,10 +114,12 @@ struct PictureViewer: View {
                                 if pictures.indices.contains(i) { words(pictures[i]).frame(width: max(0, text)) }
                             }
                             .frame(maxWidth: .infinity)
+                            .coordinateSpace(.named("viewer-page"))
                         }
                         .scrollIndicators(.hidden)
                         .scrollBounceBehavior(.basedOnSize)
                         .scrollPosition($page)
+                        .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
                     }
                     if pictures.indices.contains(i) { advance(pictures, i).frame(width: max(0, text)) }
                 }
@@ -213,6 +225,7 @@ struct PictureViewer: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 2)
                     .padding(.bottom, 12)
+                    .onGeometryChange(for: CGFloat.self, of: { $0.frame(in: .named("viewer-page")).minY }) { noteOpened(at: $0) }
                     .transition(.opacity)
             }
         }

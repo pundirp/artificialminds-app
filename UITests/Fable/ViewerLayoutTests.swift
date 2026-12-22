@@ -43,6 +43,7 @@ final class ViewerLayoutTests: XCTestCase {
 
     /// Opens a picture from its tile in the grid, by a finger.
     private func open(_ title: String, _ size: String? = nil) {
+        XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["-uiTesting", "-uiTestingOffline", "-uiTestingForgetPlace", "-introDismissed", "YES", "-latestLastVisit", ""]
             + (size.map { ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory" + $0] } ?? [])
         app.launch()
@@ -51,7 +52,10 @@ final class ViewerLayoutTests: XCTestCase {
         gallery.tap()
         let tile = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier != 'gallery-today'", title)).firstMatch
         XCTAssertTrue(app.buttons["gallery-today"].firstMatch.waitForExistence(timeout: 10))
-        for _ in 0..<70 where !(tile.exists && tile.isHittable && tile.frame.midY < window.maxY - 110) { app.swipeUp(velocity: .slow) }
+        for _ in 0..<70 where !(tile.exists && tile.isHittable && tile.frame.midY < window.maxY - 110) {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)), withVelocity: .default, thenHoldForDuration: 0.2)
+        }
         XCTAssertTrue(tile.isHittable, "the tile of \(title)")
         tile.tap()
         XCTAssertTrue(any("viewer-close").waitForExistence(timeout: 10), "the viewer")
@@ -99,9 +103,10 @@ final class ViewerLayoutTests: XCTestCase {
     private func readToTheEnd(_ tag: String) {
         let note = any("viewer-note"), row = arrows[0].frame.minY, height = note.frame.height, from = note.frame
         var pulls = 0
-        while note.frame.maxY > row - 8, pulls < 25 {
-            let s = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-            s.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)), withVelocity: .default, thenHoldForDuration: 0.2)
+        while note.frame.maxY > row - 8, pulls < 40 {
+            let x = note.frame.midX / window.width
+            let s = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.7))
+            s.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.35)), withVelocity: .default, thenHoldForDuration: 0.2)
             usleep(600_000)
             pulls += 1
         }
@@ -179,6 +184,7 @@ final class ViewerLayoutTests: XCTestCase {
         XCTAssertFalse(arrows[0].frame.intersects(count.frame)); XCTAssertFalse(arrows[1].frame.intersects(count.frame))
         log("largest title \(any("viewer-title").frame) note \(any("viewer-note").frame)")
         XCTAssertLessThanOrEqual(any("viewer-title").frame.maxX, window.maxX - 11)
+        XCTAssertLessThan(any("viewer-note").frame.minY, arrows[0].frame.minY - 60, "the i brings the note into sight")
         readToTheEnd("largest-note")
         for _ in 0..<25 where (picture()?.frame.minY ?? -999) < 40 { app.swipeDown(velocity: .slow) }
         XCTAssertTrue(any("viewer-close").exists, "scrolling back up does not close the viewer")
@@ -225,5 +231,12 @@ final class ViewerLayoutTests: XCTestCase {
         readToTheEnd("landscape-note")
         arrows[1].tap(); sleep(2)
         shot("landscape-next")
+        open("Before the Violet", "AccessibilityXXXL")
+        XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
+        any("viewer-about").tap(); sleep(1)
+        shot("landscape-largest")
+        XCTAssertEqual(arrows.count, 2)
+        XCTAssertFalse(arrows[0].frame.intersects(count.frame)); XCTAssertFalse(arrows[1].frame.intersects(count.frame))
+        readToTheEnd("landscape-largest")
     }
 }

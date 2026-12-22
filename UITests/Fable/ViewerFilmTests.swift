@@ -37,6 +37,19 @@ final class ViewerFilmTests: XCTestCase {
         }
     }
 
+    /// The pictures of Latest and of the menu, as each first opens.
+    func testFilmTabs() throws {
+        try launch()
+        sleep(2)
+        app.tabBars.buttons["Latest"].firstMatch.tap()
+        sleep(3)
+        app.swipeUp(velocity: .fast); sleep(3)
+        app.tabBars.buttons["Experiments"].firstMatch.tap()
+        sleep(3)
+        app.buttons["Menu"].firstMatch.tap()
+        sleep(4)
+    }
+
     /// Scrolls the grid to rest ten times.
     func testFilmGrid() throws {
         try launch()
