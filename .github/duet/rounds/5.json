@@ -1,5 +1,5 @@
 {
-"all": [
+"pro": [
 {
 "do": "root",
 "name": "root",
@@ -8,41 +8,30 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "m",
+"label": "Menu",
 "type": "button",
-"settle": 1.5,
 "shot": false
 },
 {
 "do": "tap",
-"name": "x2-open",
-"has": "Human or Machine",
+"name": "s",
+"label": "Settings",
 "type": "button",
-"settle": 2,
-"need": true,
-"group": "x2"
+"shot": false,
+"wait": 3
 },
 {
 "do": "tap",
-"name": "x2-choice",
-"label": "Human",
-"type": "button",
-"group": "x2"
+"name": "size-100",
+"id": "size-100",
+"wait": 4
 },
 {
-"do": "tap",
-"name": "x2-reveal",
-"has": "Reveal",
-"type": "button",
-"settle": 2,
-"group": "x2"
-},
-{
-"do": "walk",
-"name": "x2-after",
-"max": 9,
-"group": "x2"
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "root",
@@ -52,33 +41,157 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "slow-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "slow",
+"hit": true
+},
+{
+"do": "tap",
+"name": "slow-contents",
+"label": "Contents",
 "type": "button",
 "settle": 1.5,
-"shot": false
+"group": "slow"
 },
 {
 "do": "tap",
-"name": "x3-open",
-"has": "The Grammar Trap",
+"name": "slow-conclusion",
+"label": "Conclusion",
 "type": "button",
-"settle": 2,
-"need": true,
-"group": "x3"
-},
-{
-"do": "tap",
-"name": "x3-word",
-"label": "It",
 "wait": 3,
-"group": "x3"
+"settle": 2,
+"group": "slow"
 },
 {
-"do": "walk",
-"name": "x3",
-"max": 14,
-"group": "x3"
+"do": "wait",
+"seconds": 6,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-1",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-1-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-2",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-2-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-3",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-3-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-4",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-4-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-5",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-5-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-6",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-6-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "wait",
+"seconds": 6,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "slow"
 },
 {
 "do": "root",
@@ -88,41 +201,520 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "slow-strip",
+"label": "Home",
 "type": "button",
-"settle": 1.5,
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "mark-open",
+"id": "tile-4",
+"settle": 2.5,
+"need": true,
+"group": "mark",
+"hit": true
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-1",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-1-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-2",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-2-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-3",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-3-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-4",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-4-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-5",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-5-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-6",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-6-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-7",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-7-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-8",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-8-rested",
+"settle": 2.5,
+"group": "mark"
+}
+],
+"ipad": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
 "shot": false
 },
 {
 "do": "tap",
-"name": "x4-open",
-"has": "The Stitched Movie",
+"name": "s",
+"label": "Settings",
 "type": "button",
-"settle": 2,
-"need": true,
-"group": "x4"
-},
-{
-"do": "until",
-"label": "Start the flicker",
-"name": "x4-button",
-"group": "x4"
+"shot": false,
+"wait": 3
 },
 {
 "do": "tap",
-"name": "x4-start",
-"label": "Start the flicker",
-"wait": 2,
-"burst": 6,
-"gap": 0.4,
-"group": "x4"
+"name": "size-100",
+"id": "size-100",
+"wait": 4
 },
 {
-"do": "walk",
-"name": "x4",
-"max": 14,
-"group": "x4"
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "slow-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "slow",
+"hit": true
+},
+{
+"do": "tap",
+"name": "slow-contents",
+"label": "Contents",
+"type": "button",
+"settle": 1.5,
+"group": "slow"
+},
+{
+"do": "tap",
+"name": "slow-conclusion",
+"label": "Conclusion",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "wait",
+"seconds": 6,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-1",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-1-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-2",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-2-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-3",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-3-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-4",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-4-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-5",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-5-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 2.5,
+"name": "slow-6",
+"group": "slow"
+},
+{
+"do": "shot",
+"name": "slow-6-rested",
+"settle": 2,
+"group": "slow"
+},
+{
+"do": "wait",
+"seconds": 6,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "slow"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "slow-strip",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "mark-open",
+"id": "tile-4",
+"settle": 2.5,
+"need": true,
+"group": "mark",
+"hit": true
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-1",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-1-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-2",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-2-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-3",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-3-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-4",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-4-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-5",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-5-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-6",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-6-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-7",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-7-rested",
+"settle": 2.5,
+"group": "mark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.4,
+"hold": 0,
+"settle": 0.1,
+"name": "mark-8",
+"group": "mark"
+},
+{
+"do": "shot",
+"name": "mark-8-rested",
+"settle": 2.5,
+"group": "mark"
 }
 ]
 }

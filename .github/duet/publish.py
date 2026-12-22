@@ -42,7 +42,13 @@ def scaled(im, long=900):
 
 
 def take(name, art):
-    out = subprocess.run(["gh", "api", f"repos/{repo}/actions/artifacts/{art}/zip"], capture_output=True, check=True).stdout
+    for n in range(12):   # an artifact's file can take a moment to be ready
+        r = subprocess.run(["gh", "api", f"repos/{repo}/actions/artifacts/{art}/zip"], capture_output=True)
+        if r.returncode == 0: break
+        time.sleep(5 + n)
+    else:
+        print("DUET could not read", name, flush=True); return
+    out = r.stdout
     z = zipfile.ZipFile(io.BytesIO(out))
     made = 0
     rows = {}

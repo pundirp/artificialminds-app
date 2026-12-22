@@ -1,93 +1,10 @@
 {
-"all": [
+"pro": [
 {
 "do": "root",
 "name": "root",
 "shot": false,
 "settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "x5-open",
-"has": "Where the Light Begins",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "x5"
-},
-{
-"do": "until",
-"label": "Crow",
-"name": "x5-column",
-"group": "x5"
-},
-{
-"do": "drag",
-"y1": 0.7,
-"y2": 0.45,
-"x1": 0.5,
-"x2": 0.5,
-"seconds": 0.5,
-"hold": 0,
-"name": "x5-swipe-middle",
-"group": "x5"
-},
-{
-"do": "drag",
-"y1": 0.45,
-"y2": 0.7,
-"x1": 0.8,
-"x2": 0.8,
-"seconds": 0.5,
-"hold": 0,
-"name": "x5-swipe-right",
-"group": "x5"
-},
-{
-"do": "drag",
-"y1": 0.7,
-"y2": 0.4,
-"x1": 0.75,
-"x2": 0.75,
-"seconds": 0.15,
-"hold": 0,
-"name": "x5-swipe-fast",
-"group": "x5"
-},
-{
-"do": "until",
-"label": "Crow",
-"dir": "down",
-"name": "x5-column-2",
-"group": "x5"
-},
-{
-"do": "dragel",
-"has": "The line where experience",
-"dy": 0.12,
-"name": "x5-line",
-"group": "x5"
-},
-{
-"do": "dragel",
-"has": "Marker for artificial",
-"dy": -0.15,
-"name": "x5-marker",
-"group": "x5"
-},
-{
-"do": "walk",
-"name": "x5-rest",
-"max": 8,
-"group": "x5"
 },
 {
 "do": "root",
@@ -97,145 +14,161 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"settle": 1.5,
-"shot": false
+"shot": false,
+"settle": 1.0,
+"group": "attention-135",
+"need": true
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "x1-open",
-"has": "The Mirror Search",
-"type": "button",
-"settle": 2,
+"name": "attention-135-open",
+"id": "tile-6b",
+"settle": 2.5,
 "need": true,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-begun",
-"label": "Begin",
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c0",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c1",
-"label": "Continue",
-"type": "button",
-"shot": true,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c2",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c3",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c4",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c5",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c6",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c7",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c8",
-"label": "Continue",
-"type": "button",
-"shot": true,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-field",
-"has": "One line",
-"type": "field",
-"wait": 8,
-"settle": 1.5,
-"group": "x1"
-},
-{
-"do": "type",
-"text": "a small hum behind the words",
-"name": "x1-typed",
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-filed",
-"label": "File it",
-"type": "button",
-"settle": 2,
-"group": "x1"
+"group": "attention-135",
+"hit": true
 },
 {
 "do": "walk",
-"name": "x1-after",
-"max": 7,
-"group": "x1"
+"name": "attention-135",
+"max": 130,
+"group": "attention-135"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "finch-135",
+"need": true
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "finch-135-open",
+"id": "tile-6a",
+"settle": 2.5,
+"need": true,
+"group": "finch-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "finch-135",
+"max": 130,
+"group": "finch-135"
+}
+],
+"max": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "talking-135",
+"need": true
+},
+{
+"do": "tap",
+"name": "talking-135-open",
+"id": "tile-5",
+"settle": 2.5,
+"need": true,
+"group": "talking-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "talking-135",
+"max": 130,
+"group": "talking-135"
+}
+],
+"ipad": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "folding-135",
+"need": true
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "folding-135-open",
+"id": "tile-9",
+"settle": 2.5,
+"need": true,
+"group": "folding-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "folding-135",
+"max": 110,
+"group": "folding-135"
 }
 ]
 }
