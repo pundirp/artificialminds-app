@@ -25,6 +25,8 @@ jobs:
           - { tag: se-own, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests" }
           - { tag: ipad-own, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests" }
           - { tag: duo-own, device: duo, type: "iPhone Duo", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMirrorSearchByFinger" }
+          - { tag: pro-patched, device: iphone, type: "iPhone 17 Pro", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentRunsToTheScreensEdge -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testContentsMarksNothingAtTheTitle -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMirrorSearchByFinger" }
+          - { tag: ipad-patched, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentRunsToTheScreensEdge -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testContentsMarksNothingAtTheTitle" }
           - { tag: iphone-old, device: iphone, type: "iPhone 17 Pro", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/ContentsSelectionVisibilityTests -only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SourceNoteDismissalTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests" }
           - { tag: ipad-old, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/ContentsSelectionVisibilityTests -only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/SourceNoteTests -only-testing:ArtificialMindsUITests/SourceNoteDismissalTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/Build9FixTests" }
     defaults:
@@ -40,6 +42,7 @@ jobs:
           git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null 2>&1 || { echo "F7 fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "F7 checked out $(git rev-parse --short HEAD)"
+          case "${{ matrix.tag }}" in *-patched) git apply .github/fable-f7/other-lanes.patch > /dev/null 2>&1 && echo "F7 other lanes applied" || { echo "F7 patch failed"; exit 1; }; echo "TEST_RUNNER_AM_OTHER_LANES=1" >> "$GITHUB_ENV";; esac
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
       - name: The log filter
         run: |

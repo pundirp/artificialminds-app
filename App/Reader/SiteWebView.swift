@@ -405,16 +405,18 @@ struct SiteWebView: UIViewRepresentable {
     html[data-am-large] #p-intro h1 { margin-block: .35em; }
     html[data-am-large] #p-intro .lede { margin-bottom: .6em; }
     /* On the shortest screens it is below the edge at the site's own size too. */
-    #p-intro #begin { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 1; }
+    #p-intro #begin { position: sticky; bottom: calc(12px + var(--am-bottom, 0px)); z-index: 1; }
     html[data-am-large] #p-intro #begin {
       position: sticky;
-      bottom: max(12px, env(safe-area-inset-bottom));
+      bottom: calc(12px + var(--am-bottom, 0px));
       z-index: 1;
       display: block;
       margin: 0;
       min-height: 44px;
       box-shadow: 0 0 0 6px var(--paper, white);
     }
+    body { padding-bottom: var(--am-bottom, 0px) !important; }
+    .bar:has(#revealBtn) { padding-bottom: calc(.55rem + var(--am-bottom, 0px)) !important; }
     .field[data-am-short] { display: flex; flex-direction: column; }
     .field[data-am-short] .fieldnote { order: 1; }
     /* The Mirror Search holds the second report and the text back for five seconds after the line is filed. The held
@@ -808,9 +810,20 @@ struct SiteWebView: UIViewRepresentable {
         func resizeExperiment(in web: WKWebView, ready: Bool = false) {
             guard !parent.bridge, !gone else { return }
             if ready { experimentReady = true }
+            // The page keeps clear of the home indicator by itself once its view reaches the screen's edge (B20).
+            (web as? KeyedWebView)?.onSafeArea = { [weak self, weak web] in
+                if let self, let web { self.sendBottom(web) }
+            }
+            if ready { sendBottom(web) }
             guard experimentReady, sentFactor != parent.textFactor else { return }
             sentFactor = parent.textFactor
             let js = "window.__amExperimentType && window.__amExperimentType(\(min(sentFactor, 1.35)))"
+            web.evaluateJavaScript(js, in: nil, in: SiteWebView.world) { _ in }
+        }
+
+        private func sendBottom(_ web: WKWebView) {
+            guard !parent.bridge, !gone, experimentReady else { return }
+            let js = "document.documentElement.style.setProperty('--am-bottom', '\(Double(web.safeAreaInsets.bottom))px')"
             web.evaluateJavaScript(js, in: nil, in: SiteWebView.world) { _ in }
         }
 
@@ -1427,6 +1440,12 @@ struct SiteWebView: UIViewRepresentable {
 /// WebKit's own view the first responder (B-19). Space and the arrows are WebKit's own scrolling there.
 final class KeyedWebView: WKWebView {
     var onKey: ((String) -> Void)?
+    var onSafeArea: (() -> Void)?
+
+    override func safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        onSafeArea?()
+    }
 
     override var keyCommands: [UIKeyCommand]? {
         guard onKey != nil else { return super.keyCommands }

@@ -212,6 +212,51 @@ final class ReaderLayerFixTests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
     }
 
+    // MARK: B20 and B33, which need two small changes outside the reader layer (App/Experiments/ExperimentsView.swift and
+    // App/Reader/ReaderView.swift). They run when AM_OTHER_LANES is set.
+
+    private func needsOtherLanes() throws {
+        try XCTSkipIf(ProcessInfo.processInfo.environment["AM_OTHER_LANES"] == nil, "waits for the two changes outside the reader layer")
+    }
+
+    func testExperimentRunsToTheScreensEdge() throws {
+        try needsOtherLanes()
+        for page in ["c09-stitched-movie.html", "c03-two-reports.html"] {
+            open("can-artificial-minds-feel/" + page, size: "1")
+            let web = app.webViews.firstMatch
+            XCTAssertTrue(web.staticTexts.firstMatch.waitForExistence(timeout: 45))
+            sleep(3)
+            let window = app.windows.firstMatch.frame
+            say("edge \(page) page \(web.frame) window \(window)")
+            XCTAssertEqual(web.frame.maxY, window.maxY, accuracy: 1, "no white band under the page")
+            let bar = web.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'reveal'")).firstMatch
+            if bar.exists { say("reveal button \(bar.frame)"); XCTAssertLessThanOrEqual(bar.frame.maxY, window.maxY - (window.height > 800 ? 20 : 0), "the button is clear of the home indicator") }
+            shot("edge-" + page)
+            app.terminate()
+        }
+    }
+
+    func testContentsMarksNothingAtTheTitle() throws {
+        try needsOtherLanes()
+        open("did-ai-write-this/a-likely-story.html", size: "1")
+        let contents = app.buttons["Contents"].firstMatch
+        XCTAssertTrue(contents.wait(for: \.isHittable, toEqual: true, timeout: 45))
+        sleep(2)
+        let list = app.scrollViews["contents-list"].firstMatch
+        if !list.exists { contents.tap() }
+        XCTAssertTrue(list.waitForExistence(timeout: 8))
+        let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'contents-'"))
+        func marked() -> [String] { rows.allElementsBoundByIndex.filter(\.isSelected).map(\.identifier) }
+        say("marked at the title \(marked())")
+        shot("contents-title")
+        XCTAssertEqual(marked(), [], "no chapter is marked at the title")
+        app.buttons["contents-watermark"].firstMatch.tap()
+        sleep(2)
+        if !list.exists { contents.tap(); _ = list.waitForExistence(timeout: 8) }
+        say("marked after a tap \(marked())")
+        XCTAssertEqual(marked(), ["contents-watermark"])
+    }
+
     // MARK: The scripts
 
     private static let edges = #"""

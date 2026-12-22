@@ -1,0 +1,48 @@
+diff --git a/App/Experiments/ExperimentsView.swift b/App/Experiments/ExperimentsView.swift
+index 5b32935e..9f434f53 100644
+--- a/App/Experiments/ExperimentsView.swift
++++ b/App/Experiments/ExperimentsView.swift
+@@ -218,6 +218,8 @@ struct ExperimentScreen: View {
+                                         }
+                                     })
+                             .id(attempt)
++                            // To the screen's edge, as the essays; the page keeps its last lines clear of the home indicator (B20).
++                            .ignoresSafeArea(.container, edges: .bottom)
+                             // Never hidden, not even nearly: WebKit may not draw a view it thinks cannot be seen, and
+                             // the experiment then stayed white after it loaded (run 48909812020, iPad, 8 s; testers
+                             // A14, B-23, C-02). The page is white until its text comes; the spinner shows over it.
+diff --git a/App/Reader/ReaderView.swift b/App/Reader/ReaderView.swift
+index 2c7ab75e..00276d24 100644
+--- a/App/Reader/ReaderView.swift
++++ b/App/Reader/ReaderView.swift
+@@ -131,7 +131,7 @@ struct ReaderView: View {
+         readerStack
+             .safeAreaInset(edge: .leading, spacing: 0) {
+                 if columnFits && columnOpen {
+-                    ContentsSheet(current: selectedChapter ?? contents.chapters.first?.id, chapters: contents.chapters, appendix: contents.appendix, onClose: {
++                    ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
+                     }) { id in
+                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
+@@ -306,7 +306,7 @@ struct ReaderView: View {
+         .toolbar(.hidden, for: .navigationBar)
+ 
+         .sheet(isPresented: $showContents) {
+-            ContentsSheet(current: selectedChapter ?? contents.chapters.first?.id, chapters: contents.chapters, appendix: contents.appendix) { id in
++            ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix) { id in
+                 showContents = false
+                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
+             }
+@@ -674,10 +674,10 @@ struct ReaderView: View {
+             // Reflect the resolved position, including a fallback after a page edit.
+             // Only a reader-selected place updates the saved history below.
+             progress = fraction
+-            selectedChapter = headingID ?? contents.chapters.first?.id
++            selectedChapter = headingID
+         case .place(let p):
+             progress = p.progress
+-            selectedChapter = p.headingID ?? contents.chapters.first?.id
++            selectedChapter = p.headingID
+             model.places.save(p)
+             model.placesChanged()
+         case .book(let open): bookOpen = open
