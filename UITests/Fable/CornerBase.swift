@@ -215,7 +215,9 @@ class CornerCase: XCTestCase {
     @discardableResult
     func openArticle(_ latest: String) -> Bool {
         tab("Latest").tap()
-        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", latest)).firstMatch
+        sleep(1)
+        // The tab bar keeps Home alive under Latest, and its bands and open card carry the same titles.
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND NOT identifier BEGINSWITH 'band' AND identifier != 'Read' AND identifier != 'continue-reading'", latest)).firstMatch
         guard bring(row) else { fault("no row in Latest for \(latest)"); return false }
         row.tap()
         return waitShown()

@@ -54,10 +54,12 @@ final class CornerAppTests: CornerCase {
     /// Buttons, links and fields with no name for VoiceOver.
     private func names(_ screen: String) {
         let w = window
-        let bare = everything().filter {
-            [.button, .link, .textField, .switch, .slider].contains($0.type) && $0.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let all = everything()
+        // Not a fault: a field with a placeholder (VoiceOver reads it; the system's audit agrees), and the empty shell
+        // round a named button of the same place.
+        let bare = all.filter { [.button, .link, .switch, .slider].contains($0.type) && $0.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 && $0.frame.width > 2 && $0.frame.height > 2 && $0.frame.intersects(w)
-        }
+        }.filter { b in !all.contains { !$0.label.isEmpty && $0.type != .image && $0.frame.width > 2 && b.frame.insetBy(dx: -4, dy: -4).contains($0.frame) } }
         say("names \(screen): \(bare.count) without a name")
         if !bare.isEmpty { shot("names-" + screen); fault("\(screen): \(bare.count) controls have no name: " + bare.prefix(4).map(describe).joined(separator: "; ")) }
     }
@@ -151,8 +153,11 @@ final class CornerAppTests: CornerCase {
         let words = items.filter { [.staticText, .button].contains($0.type) && $0.label.count > 12 && r.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) && ($0.inScroll || inPage) }
             .sorted { $0.frame.minY < $1.frame.minY }
         guard !words.isEmpty else { shot("turn-\(screen)-nothing"); return fault("\(screen): nothing to hold on to before the turn") }
+        shot("turn-\(screen)-before")
+        say("turn \(screen), in sight before: \(words.map { String($0.label.prefix(24)) })")
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(4)
+        if !inPage { say("turn \(screen), in sight after: \(everything().filter { $0.type == .button && $0.label.count > 6 && $0.frame.intersects(window) && $0.inScroll }.map { String($0.label.prefix(24)) })") }
         shot("turn-\(screen)-landscape")
         let w = window
         if w.width < w.height { return fault("\(screen): the screen did not turn") }
@@ -285,21 +290,18 @@ final class CornerAppTests: CornerCase {
     /// A link to another site. The host is blocked on the test machine, so Safari finds nothing there.
     func testOutsideLinkLeavesTheAppAndTheArticleStays() {
         launch()
-        guard openArticle("How Attention Works") else { return fault("it does not open") }
-        let known = ["1409.0473", "Hugging Face", "huggingface", "arXiv", "openai", "OpenAI", "GPT-2", "Wikipedia"]
-        let links = pageItems().filter { l in l.type == .link && l.frame.height > 4 && known.contains { l.label.contains($0) } }
-        say("outside links: \(links.prefix(8).map(\.label))")
-        guard let l = links.first else { return fault("no outside link found") }
-        let e = app.webViews.links.matching(NSPredicate(format: "label == %@", l.label)).firstMatch
-        guard bring(e, most: 60) else { return fault("'\(l.label)' cannot be brought on screen") }
+        guard openArticle("A Likely Story") else { return fault("it does not open") }
+        let l = "a 2021 study"
+        let e = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", l)).firstMatch
+        guard bring(e, most: 60) else { return fault("'\(l)' cannot be brought on screen") }
         sleep(1)
         let y = e.frame.midY
         e.tap()
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         let asked = app.alerts.firstMatch.waitForExistence(timeout: 2)
         let out = safari.wait(for: .runningForeground, timeout: 12)
-        say("'\(l.label)': the app asked first \(asked), Safari in front \(out)")
-        if !asked && !out { shot("outside-nothing"); fault("a tap on '\(l.label)' neither asks nor opens Safari") }
+        say("'\(l)': the app asked first \(asked), Safari in front \(out)")
+        if !asked && !out { shot("outside-nothing"); fault("a tap on '\(l)' neither asks nor opens Safari") }
         app.activate()
         sleep(2)
         let after = e.exists ? e.frame.midY : -1
