@@ -13,6 +13,79 @@
 },
 {
 "do": "tap",
+"name": "p-top",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "p-open",
+"id": "gallery-today",
+"wait": 3,
+"settle": 2.5
+},
+{
+"do": "pinch",
+"scale": 2.5,
+"name": "p-in-1",
+"settle": 1.5
+},
+{
+"do": "pinch",
+"scale": 0.3,
+"name": "p-back-1",
+"settle": 2
+},
+{
+"do": "pinch",
+"scale": 2.5,
+"name": "p-in-2",
+"settle": 1.5
+},
+{
+"do": "pinch",
+"scale": 0.3,
+"name": "p-back-2",
+"settle": 2
+},
+{
+"do": "drag",
+"x1": 0.85,
+"y1": 0.4,
+"x2": 0.15,
+"y2": 0.4,
+"hold": 0,
+"seconds": 0.2,
+"name": "p-next",
+"settle": 2
+},
+{
+"do": "pinch",
+"scale": 2.5,
+"name": "p-in-3",
+"settle": 1.5
+},
+{
+"do": "pinch",
+"scale": 0.3,
+"name": "p-back-3",
+"settle": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
 "name": "m",
 "label": "Menu",
 "type": "button",
@@ -521,6 +594,79 @@
 "do": "launch",
 "name": "first-open",
 "settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "p-top",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "p-open",
+"id": "gallery-today",
+"wait": 3,
+"settle": 2.5
+},
+{
+"do": "pinch",
+"scale": 2.5,
+"name": "p-in-1",
+"settle": 1.5
+},
+{
+"do": "pinch",
+"scale": 0.3,
+"name": "p-back-1",
+"settle": 2
+},
+{
+"do": "pinch",
+"scale": 2.5,
+"name": "p-in-2",
+"settle": 1.5
+},
+{
+"do": "pinch",
+"scale": 0.3,
+"name": "p-back-2",
+"settle": 2
+},
+{
+"do": "drag",
+"x1": 0.85,
+"y1": 0.4,
+"x2": 0.15,
+"y2": 0.4,
+"hold": 0,
+"seconds": 0.2,
+"name": "p-next",
+"settle": 2
+},
+{
+"do": "pinch",
+"scale": 2.5,
+"name": "p-in-3",
+"settle": 1.5
+},
+{
+"do": "pinch",
+"scale": 0.3,
+"name": "p-back-3",
+"settle": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "root",
