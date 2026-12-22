@@ -93,35 +93,67 @@ final class CornerSearchTests: CornerCase {
     }
 
     /// The other side of the same guard: a reader who scrolls the Menu, lifts, and then taps a row must get that row.
-    /// (Run 51038734000: on the iPad a tap on About after a scroll of the Menu opened nothing.)
+    /// Every drag stays inside the Menu, which on the iPad is a window in the middle of the screen.
     func testATapAfterAScrollInTheMenuOpens() {
         launch()
         var lost: [String] = []
-        for i in 0..<10 {
+        // At its end the list stands still, so About's place is known beforehand and the tap can follow the lift at once.
+        for (i, wait) in [0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.5, 0.5, 1.0, 2.0].enumerated() {
             app.buttons["Menu"].firstMatch.tap()
-            guard app.buttons["Full site map"].firstMatch.waitForExistence(timeout: 8) else { return fault("the Menu does not open") }
+            let map = app.buttons["Full site map"].firstMatch
+            guard map.waitForExistence(timeout: 8) else { return fault("the Menu does not open") }
             sleep(1)
             let about = app.buttons["About Artificial Minds"].firstMatch
-            var drags = 0
-            // Odd tries: one more scroll once About is in sight, so the tap comes right after a drag that moves little.
-            while drags < 12, !(about.exists && about.isHittable) { drag(-0.4); drags += 1 }
-            if i % 2 == 1 { drag(-0.4); drags += 1 }
-            let at = about.frame, began = Date()
-            tapPoint(CGPoint(x: at.midX, y: at.midY))
+            let foot = isPad ? map.frame.maxY + app.frame.height * 0.36 : app.frame.height - 60
+            func pull(_ dy: CGFloat) {
+                let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.midX, dy: (map.frame.maxY + foot) / 2 + 80))
+                start.press(forDuration: 0.03, thenDragTo: start.withOffset(CGVector(dx: 0, dy: dy)), withVelocity: .slow, thenHoldForDuration: 0.1)
+            }
+            var pulls = 0
+            while pulls < 14, !(about.exists && about.frame.maxY < foot) { pull(-150); pulls += 1 }
+            let at = about.frame, w = app.frame
+            guard at.maxY < foot + 1 else { shot("menu-no-about"); return fault("About is not reached in the Menu: \(at), foot \(foot)") }
+            let spot = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: at.midX - w.minX, dy: at.midY - w.minY))
+            let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: w.midX, dy: (map.frame.maxY + foot) / 2 + 80))
+            let end = start.withOffset(CGVector(dx: 0, dy: -120))
+            start.press(forDuration: 0.03, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+            let lifted = Date()
+            if wait > 0 { usleep(UInt32(wait * 1_000_000)) }
+            spot.tap()
+            let after = Date().timeIntervalSince(lifted)
             let opened = app.buttons["Back"].firstMatch.waitForExistence(timeout: 5)
-            say("tap \(i + 1) on About after \(drags) drags, at \(at): opened \(opened) after \(String(format: "%.1f", Date().timeIntervalSince(began))) s")
+            say("try \(i + 1): \(pulls) scrolls, About at \(Int(at.midY)), the tap done \(String(format: "%.2f", after)) s after the lift (asked wait \(wait)): opened \(opened)")
             if !opened {
                 shot("menu-tap-lost-\(i + 1)")
-                lost.append("\(i + 1)")
-                // Is it the guard, or a tap that never reached the row? The same tap again, with the finger long gone.
+                lost.append("\(wait) s")
                 sleep(3)
-                if about.exists { about.tap() }
+                if about.exists { spot.tap() }
                 say("the same tap 3 s later: opened \(app.buttons["Back"].firstMatch.waitForExistence(timeout: 8))")
             }
-            if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap() } else { app.buttons["Close"].firstMatch.tap() }
+            if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap() }
             sleep(1)
+            if app.buttons["Full site map"].firstMatch.exists { app.buttons["Close"].firstMatch.tap(); sleep(1) }
         }
-        if !lost.isEmpty { fault("a tap after a scroll in the Menu opens nothing: tries \(lost)") }
+        if !lost.isEmpty { fault("a tap after a scroll in the Menu opens nothing, waits \(lost)") }
+    }
+
+    /// The tool's own scroll: it brings About into sight by itself and taps in one breath. Told apart from a finger's.
+    func testTheToolsOwnScrollAndTapInTheMenu() {
+        launch()
+        var opened: [Bool] = []
+        for _ in 0..<3 {
+            app.buttons["Menu"].firstMatch.tap()
+            let about = app.buttons["About Artificial Minds"].firstMatch
+            guard about.waitForExistence(timeout: 8) else { return fault("no About in the Menu") }
+            sleep(1)
+            about.tap()
+            var up = app.buttons["Back"].firstMatch.waitForExistence(timeout: 5)
+            opened.append(up)
+            if !up { about.tap(); up = app.buttons["Back"].firstMatch.waitForExistence(timeout: 8); say("a second tap, the list standing still: opened \(up)") }
+            if up { app.buttons["Back"].firstMatch.tap(); sleep(1) }
+        }
+        say("the tool's own scroll and tap: opened \(opened)")
+        if opened.contains(false) { fault("the tool's own scroll and tap opens nothing: \(opened)") }
     }
 
     func testRestThenScrollInLatest() {
