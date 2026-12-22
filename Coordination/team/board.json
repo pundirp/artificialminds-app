@@ -3036,12 +3036,14 @@
         "app/UITests/ShellTests.swift",
         "app/UITests/ShellRetestTests.swift",
         "app/UITests/HomeSplitPositionTests.swift",
-        "app/UITests/Step4ShellFixTests.swift"
+        "app/UITests/Step4ShellFixTests.swift",
+        "app/Starter/files/manifest.json",
+        "app/Starter/files/8c56ee8b52c80b6c358b.jpg"
       ],
       "state": "active",
       "why": "Present twelve articles without changing saved IDs",
       "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
-      "updated": "2026-12-22T02:34:50.866Z"
+      "updated": "2026-12-22T02:48:48.018Z"
     },
     {
       "id": "ios-accents-1221-a2",
