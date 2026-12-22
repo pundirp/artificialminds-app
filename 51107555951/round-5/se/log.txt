@@ -1,0 +1,10 @@
+000 host [size-normal] 254 ms: host textsize large: ok
+000 root [root] 1556 ms: at the tabs after 1 taps
+000 tap [m] 1579 ms: tap 'Menu' id= [327,22 44x44]
+000 tap [s] 1708 ms: tap 'Settings' id= [297,76 61x44]
+001 tap [size-135] 1645 ms: tap 'Extra large 135%' id=size-135 [191,370 161x44]
+001 root [root] 1536 ms: at the tabs after 1 taps
+001 root [root] 98 ms: at the tabs after 0 taps
+001 tap [menu] 1572 ms: tap 'Menu' id= [327,22 44x44]
+001 drag [menu-lower] 1019 ms: dragged
+002 tap [truck-135-open] 1696 ms: tapped after a scroll by the test: '10, Your Order Is on the Truck' id=tile-8 [193,701 165x177]
