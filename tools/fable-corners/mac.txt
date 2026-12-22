@@ -1,4 +1,6 @@
-# The one Mac job: device, then its tests; a leading minus skips one.
+# The one Mac job: device, then its tests; a leading minus skips one; "-last" runs after the others on that device.
 pro: FingerTests -FingerTests/test18AppendixOpensTheLaw -FingerTests/test18AppendixOpensALikelyStory -FingerTests/test99ScreensForTheEye
-iphone: CornerExperimentTests/testHumanOrMachineAllTenAndTheScore CornerAppTests/testTurnKeepsThePlaceOnEveryTab CornerAppTests/testRelaunchReturnsToEveryScreen CornerAppTests/testOutsideLinkLeavesTheAppAndTheArticleStays CornerArticleTests/test12Lora
-ipad: CornerExperimentTests/testHumanOrMachineAllTenAndTheScore CornerAppTests/testTurnKeepsThePlaceOnEveryTab CornerAppTests/testRelaunchReturnsToEveryScreen CornerAppTests/testOutsideLinkLeavesTheAppAndTheArticleStays CornerArticleTests/test12Lora
+iphone: JourneyTests/testReaderFailed ShellTests/testC11SaveToPhotos CornerAppTests/testRelaunchInAbout CornerAppTests/testSystemSizeXXXL CornerAppTests/testSystemSizeLargest CornerAppTests/testRelaunchReturnsToEveryScreen
+iphone-last: CornerAppTests/testTurnKeepsThePlaceOnEveryTab
+ipad: Build9FixTests/testSizeLimitAfterOldOvershoot CornerAppTests/testRelaunchInAbout CornerAppTests/testSystemSizeUsual CornerAppTests/testRelaunchReturnsToEveryScreen CornerExperimentTests/testHumanOrMachineAllTenAndTheScore
+ipad-last: CornerAppTests/testTurnKeepsThePlaceOnEveryTab

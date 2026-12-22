@@ -36,6 +36,7 @@ jobs:
           echo "CORNER checked out $(git rev-parse --short HEAD)"
           git fetch -q --depth 1 "$URL" fable/twenty-1221-f5 > /dev/null 2>&1 && git show FETCH_HEAD:UITests/FingerTests.swift > UITests/FingerTests.swift
           echo "CORNER finger tests of $(git rev-parse --short FETCH_HEAD)"
+          python3 -I tools/fable-corners/f5-rule.py UITests/FingerTests.swift 2> /dev/null && echo "CORNER f5's two Continue Reading tests brought to the 20 second rule" || { echo "CORNER the rule did not fit f5's tests"; exit 1; }
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
           mkdir -p .corner corner-out
 
@@ -85,23 +86,35 @@ jobs:
         run: |
           set +e
           exec 2> /dev/null    # bash names this step's script, and so the home folder, when the clock ends a test run
-          LEFT=$(( JOB_T0 + 18 * 60 - $(date +%s) ))
-          while read -r key id; do
-            SEL=""; for t in $(grep "^$key:" tools/fable-corners/mac.txt | cut -d' ' -f2-); do
+          pass() {   # key, simulator, the line of mac.txt, the result's name
+            local SEL="" t LEFT=$(( JOB_T0 + 18 * 60 - $(date +%s) ))
+            grep -q "^$3:" tools/fable-corners/mac.txt && [ "$LEFT" -gt 60 ] || return 0
+            for t in $(grep "^$3:" tools/fable-corners/mac.txt | cut -d' ' -f2-); do
               case "$t" in -*) SEL="$SEL -skip-testing:ArtificialMindsUITests/${t#-}";; *) SEL="$SEL -only-testing:ArtificialMindsUITests/$t";; esac; done
             perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
-              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
-              -resultBundlePath "$PWD/.corner/$key.xcresult" $SEL > ".corner/$key-raw.log" 2>&1 < /dev/null &
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$2" -derivedDataPath "$PWD/DerivedData" \
+              -resultBundlePath "$PWD/.corner/$4.xcresult" $SEL >> ".corner/$1-raw.log" 2>&1 < /dev/null
+          }
+          while read -r key id; do
+            ( pass "$key" "$id" "$key" "$key"; a=$?; pass "$key" "$id" "$key-last" "$key-last"; b=$?; exit $(( a + b > 0 )) ) &
             echo $! >> .corner/pids
           done < .corner/sims.txt
+          # Where the iPad's app spends its time while its last test runs (a turn left it busy in run 51005317203).
+          PAD="$(grep '^ipad ' .corner/sims.txt | cut -d' ' -f2)"
+          ( while [ ! -f .corner/done ]; do sleep 40; pid="$(pgrep -f "$PAD.*ArtificialMinds.app/ArtificialMinds" | head -1)"
+              [ -n "$pid" ] && [ -f .corner/ipad-last.xcresult/Info.plist -o -d .corner/ipad-last.xcresult ] && sample "$pid" 2 -file ".corner/sample-$(date +%s).txt" > /dev/null 2>&1; done ) &
           code=0
           for p in $(cat .corner/pids); do wait "$p" || code=1; done
+          touch .corner/done
           for key in pro iphone ipad; do
-            { grep -E "^CORNER|^FINGER|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE" ".corner/$key-raw.log" || true; } \
+            { grep -E "^CORNER|^FINGER|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE|not received|not idle|quiesce" ".corner/$key-raw.log" || true; } \
               | cut -c1-1500 | python3 -I -u tools/fable-corners/scrub.py > "corner-out/$key.txt"
             echo "=== $key"; cat "corner-out/$key.txt"
           done
           rm -f .corner/*-raw.log
+          for f in .corner/sample-*.txt; do
+            [ -f "$f" ] && { echo "--- $(basename "$f")"; sed -n '/Call graph/,/Total number/p' "$f" | grep -E "in (ArtificialMinds|SwiftUI|SwiftUICore|QuartzCore|UIKitCore|WebKit)" | head -60; }
+          done | cut -c1-220 | python3 -I -u tools/fable-corners/scrub.py > corner-out/ipad-samples.txt
           echo "CORNER tests $(( $(date +%s) - JOB_T0 )) s into the job"
           exit "$code"
 
@@ -109,7 +122,7 @@ jobs:
         if: always()
         timeout-minutes: 3
         run: |
-          for key in pro iphone ipad; do
+          for key in pro iphone ipad iphone-last ipad-last; do
             [ -d ".corner/$key.xcresult" ] || continue
             xcrun xcresulttool export attachments --path ".corner/$key.xcresult" --output-path ".corner/shots-$key" > /dev/null 2>&1 || true
             mkdir -p "corner-out/$key"
@@ -120,7 +133,7 @@ jobs:
           for t in json.load(open(f)) if os.path.exists(f) else []:
               for a in t.get("attachments", []):
                   n = a.get("suggestedHumanReadableName") or ""
-                  if n.startswith(("corner-", "finger-")): shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, re.sub(r"_\d+_[0-9A-F-]{36}", "", n)))
+                  if n.startswith(("corner-", "finger-", "iphone-", "ipad-")): shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, re.sub(r"_\d+_[0-9A-F-]{36}", "", n)))
           PY
           done
           for p in $(cat .corner/pids 2> /dev/null); do kill "$p" 2> /dev/null || true; done

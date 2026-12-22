@@ -24,6 +24,8 @@ final class CornerAppTests: CornerCase {
                 let x = shown[a], y = shown[b]
                 if x.path.starts(with: y.path) || y.path.starts(with: x.path) { continue }
                 if x.parentButton || y.parentButton { continue }
+                // The system's own tab bar reports each tab a little wider than it is drawn.
+                if tabs.contains(x.label), tabs.contains(y.label), abs(x.frame.minY - y.frame.minY) < 1 { continue }
                 let fx = x.frame.insetBy(dx: 2, dy: 2), fy = y.frame.insetBy(dx: 2, dy: 2)
                 guard fx.intersects(fy) else { continue }
                 let c = fx.intersection(fy), least = min(fx.width * fx.height, fy.width * fy.height)
