@@ -1,0 +1,10 @@
+000 root [root] 1592 ms: at the tabs after 1 taps
+000 tap [menu] 1642 ms: tap 'Menu' id= [984,98 44x44]
+001 until [menu-lower-ax5] 4996 ms: in sight after 4 swipes: '10, Your Order Is on the Truck' id=tile-8 [242,223 548x276]
+002 tap [truck-ax5-open] 1723 ms: tapped after a scroll by the test: '10, Your Order Is on the Truck' id=tile-8 [242,0 548x276]
+043 walk [truck-ax5] 139300 ms: stopped at 40 screens, the end not reached
+043 root [root] 3051 ms: at the tabs after 1 taps
+043 tap [menu] 1605 ms: tap 'Menu' id= [984,98 44x44]
+044 until [menu-lower-ax5] 3703 ms: in sight after 3 swipes: '9, The AI-Future Canon' id=tile-7 [242,905 548x218]
+045 tap [canon-ax5-open] 1730 ms: tap '9, The AI-Future Canon' id=tile-7 [242,739 548x218]
+058 walk [canon-ax5] 24845 ms: stopped at 12 screens, the end not reached

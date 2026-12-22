@@ -1,0 +1,5 @@
+000 root [root] 2310 ms: at the tabs after 1 taps
+000 tap [menu] 1604 ms: tap 'Menu' id= [334,2 44x44]
+000 drag [menu-lower] 1042 ms: dragged
+001 tap [attention-open] 1828 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [201,445 165x223]
+057 walk [attention] 130388 ms: stopped at 55 screens, the end not reached
