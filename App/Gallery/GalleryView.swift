@@ -124,7 +124,9 @@ struct GalleryView: View {
                                 proxy.scrollTo(target, anchor: .top)
                             }
                         } label: {
-                            Text("About Still Point").frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            // Leading too when the largest sizes wrap it: a button centres its lines.
+                            Text("About Still Point").multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
                         }.font(Theme.serif(19)).padding(.top, 14)
                         .onChange(of: model.gallerySearchLine, initial: true) { _, line in
