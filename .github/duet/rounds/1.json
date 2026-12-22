@@ -50,32 +50,40 @@
 "label": "Menu",
 "type": "button",
 "shot": false,
-"settle": 1.0,
-"group": "folding-135",
-"need": true
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.35,
-"name": "menu-lower",
-"shot": false,
-"settle": 0.8
+"settle": 1.0
 },
 {
 "do": "tap",
-"name": "folding-135-open",
-"id": "tile-9",
+"name": "likely-rest-open",
+"id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "folding-135",
+"group": "likely-rest",
 "hit": true
 },
 {
+"do": "tap",
+"name": "likely-rest-contents",
+"label": "Contents",
+"type": "button",
+"settle": 1.5,
+"wait": 3,
+"group": "likely-rest"
+},
+{
+"do": "tap",
+"name": "likely-rest-jump",
+"has": "Editing history",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"group": "likely-rest"
+},
+{
 "do": "walk",
-"name": "folding-135",
-"max": 115,
-"group": "folding-135"
+"name": "likely-rest",
+"max": 60,
+"group": "likely-rest"
 }
 ],
 "max": [
@@ -129,40 +137,7 @@
 "label": "Menu",
 "type": "button",
 "shot": false,
-"settle": 1.0,
-"group": "toddler-135",
-"need": true
-},
-{
-"do": "tap",
-"name": "toddler-135-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "toddler-135",
-"hit": true
-},
-{
-"do": "walk",
-"name": "toddler-135",
-"max": 75,
-"group": "toddler-135"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "finch-135",
-"need": true
+"settle": 1.0
 },
 {
 "do": "drag",
@@ -174,18 +149,36 @@
 },
 {
 "do": "tap",
-"name": "finch-135-open",
-"id": "tile-6a",
+"name": "folding-rest-open",
+"id": "tile-9",
 "settle": 2.5,
 "need": true,
-"group": "finch-135",
+"group": "folding-rest",
 "hit": true
 },
 {
+"do": "tap",
+"name": "folding-rest-contents",
+"label": "Contents",
+"type": "button",
+"settle": 1.5,
+"wait": 3,
+"group": "folding-rest"
+},
+{
+"do": "tap",
+"name": "folding-rest-jump",
+"has": "Forecast the weather",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"group": "folding-rest"
+},
+{
 "do": "walk",
-"name": "finch-135",
-"max": 75,
-"group": "finch-135"
+"name": "folding-rest",
+"max": 70,
+"group": "folding-rest"
 }
 ],
 "ipad": [
@@ -240,31 +233,54 @@
 "type": "button",
 "shot": false,
 "settle": 1.0,
-"group": "folding-135",
+"group": "feel-135",
 "need": true
 },
 {
-"do": "drag",
-"y1": 0.6,
-"y2": 0.35,
-"name": "menu-lower",
+"do": "tap",
+"name": "feel-135-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "feel-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "feel-135",
+"max": 42,
+"group": "feel-135"
+},
+{
+"do": "root",
+"name": "root",
 "shot": false,
 "settle": 0.8
 },
 {
 "do": "tap",
-"name": "folding-135-open",
-"id": "tile-9",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "law-135",
+"need": true
+},
+{
+"do": "tap",
+"name": "law-135-open",
+"id": "tile-2b",
 "settle": 2.5,
 "need": true,
-"group": "folding-135",
+"group": "law-135",
 "hit": true
 },
 {
 "do": "walk",
-"name": "folding-135",
-"max": 75,
-"group": "folding-135"
+"name": "law-135",
+"max": 42,
+"group": "law-135"
 }
 ]
 }

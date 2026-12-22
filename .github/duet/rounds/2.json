@@ -7,43 +7,6 @@
 "settle": 0.8
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "likely-135",
-"need": true
-},
-{
-"do": "tap",
-"name": "likely-135-open",
-"id": "tile-4",
-"settle": 2.5,
-"need": true,
-"group": "likely-135",
-"hit": true
-},
-{
-"do": "walk",
-"name": "likely-135",
-"max": 75,
-"group": "likely-135"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
 "name": "menu",
 "label": "Menu",
@@ -61,111 +24,39 @@
 },
 {
 "do": "tap",
-"name": "truck-end-open",
+"name": "truck-rest-open",
 "id": "tile-8",
 "settle": 2.5,
 "need": true,
-"group": "truck-end",
+"group": "truck-rest",
 "hit": true
 },
 {
-"do": "fling",
-"times": 42,
-"name": "truck-end",
-"group": "truck-end"
+"do": "tap",
+"name": "truck-rest-contents",
+"label": "Contents",
+"type": "button",
+"settle": 1.5,
+"wait": 3,
+"group": "truck-rest"
+},
+{
+"do": "tap",
+"name": "truck-rest-jump",
+"has": "Guardrails",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"group": "truck-rest"
 },
 {
 "do": "walk",
-"name": "truck-end-up",
-"max": 45,
-"from": 0.3,
-"to": 0.72,
-"group": "truck-end"
+"name": "truck-rest",
+"max": 40,
+"group": "truck-rest"
 }
 ],
 "max": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "attention-135",
-"need": true
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.35,
-"name": "menu-lower",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "attention-135-open",
-"id": "tile-6b",
-"settle": 2.5,
-"need": true,
-"group": "attention-135",
-"hit": true
-},
-{
-"do": "walk",
-"name": "attention-135",
-"max": 70,
-"group": "attention-135"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "law-end-open",
-"id": "tile-2b",
-"settle": 2.5,
-"need": true,
-"group": "law-end",
-"hit": true
-},
-{
-"do": "fling",
-"times": 42,
-"name": "law-end",
-"group": "law-end"
-},
-{
-"do": "walk",
-"name": "law-end-up",
-"max": 26,
-"from": 0.3,
-"to": 0.72,
-"group": "law-end"
-},
 {
 "do": "root",
 "name": "root",
@@ -206,7 +97,7 @@
 {
 "do": "walk",
 "name": "canon-end-up",
-"max": 22,
+"max": 75,
 "from": 0.3,
 "to": 0.72,
 "group": "canon-end"
@@ -232,62 +123,23 @@
 "type": "button",
 "shot": false,
 "settle": 1.0,
-"group": "toddler-135",
+"group": "talking-135",
 "need": true
 },
 {
 "do": "tap",
-"name": "toddler-135-open",
-"id": "tile-3",
+"name": "talking-135-open",
+"id": "tile-5",
 "settle": 2.5,
 "need": true,
-"group": "toddler-135",
+"group": "talking-135",
 "hit": true
 },
 {
 "do": "walk",
-"name": "toddler-135",
-"max": 40,
-"group": "toddler-135"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "finch-135",
-"need": true
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.35,
-"name": "menu-lower",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "finch-135-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "finch-135",
-"hit": true
-},
-{
-"do": "walk",
-"name": "finch-135",
-"max": 40,
-"group": "finch-135"
+"name": "talking-135",
+"max": 80,
+"group": "talking-135"
 }
 ]
 }

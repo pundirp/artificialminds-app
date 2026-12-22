@@ -1,0 +1,49 @@
+{
+"ipad": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "canon-135",
+"need": true
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "canon-135-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "canon-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "canon-135",
+"max": 75,
+"group": "canon-135"
+}
+]
+}
