@@ -154,6 +154,7 @@ jobs:
           rc=$?
           { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:|Test session results|^[[:space:]]+[A-Za-z0-9_]+[.]test[A-Za-z0-9_]*[(][)]" .suite/test-raw.log || true; } \
             | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-test-lines.txt"
+          { grep -E "^[A-Z][A-Z0-9]+[|]" .suite/test-raw.log || true; } | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-proofs.txt"
           # The steps of each failing test, filtered, for the report.
           python3 -I .github/suite/failures.py .suite/test-raw.log | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-failures.txt"
           rm -f .suite/test-raw.log
@@ -178,8 +179,8 @@ jobs:
           done
           for r in "$RESULTS"/*.xcresult; do
             b="$(basename "$r" .xcresult)"; mkdir -p .suite/shots "$OUT/shots-$b"
-            xcrun xcresulttool export attachments --only-failures --path "$r" --output-path .suite/shots > /dev/null 2>&1 || true
-            python3 -I .github/suite/shots.py .suite/shots "$OUT/shots-$b" || true
+            xcrun xcresulttool export attachments --path "$r" --output-path .suite/shots > /dev/null 2>&1 || true
+            python3 -I .github/suite/shots.py .suite/shots "$OUT/shots-$b" "$OUT/$b-cases.json" || true
             rm -rf .suite/shots
           done
 
