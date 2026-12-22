@@ -49,9 +49,6 @@ struct GalleryView: View {
         let layout: GridLayout
     }
     @State private var gridOrigin: GridOrigin?
-    /// The first picture of the top row in sight, and the layout it was seen in. A plain box: noting it draws nothing.
-    private final class Sight { var top: GridOrigin? }
-    @State private var sight = Sight()
     // During a return to the top, passing rows must not become the new restore target.
     @State private var returningToTop = false
     /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when
@@ -183,9 +180,7 @@ struct GalleryView: View {
             .onScrollTargetVisibilityChange(idType: String.self) { ids in
                 guard !returningToTop else { return }
                 let ks = ids.compactMap { id in rows.firstIndex { rowID($0) == id } }
-                guard let k = ks.min() else { sight.top = nil; return }
-                // The first row in sight stands under Today's picture: that is the top of the gallery, not a place in it.
-                sight.top = k == 0 ? nil : rows[k].pictureIDs.first.map { GridOrigin(picture: $0, layout: layout) }
+                guard let k = ks.min() else { return }
                 LastPlace.save(rows[k].pictureIDs.first, LastPlace.galleryRow)
             }
             // A scroll by the reader wins over the picture last viewed (review S-08).
@@ -213,12 +208,6 @@ struct GalleryView: View {
             }
             .onChange(of: introductionOpen) { _, _ in gridOrigin = nil }
             .onChange(of: model.tab) { _, tab in if tab != .gallery { gridOrigin = nil } }
-            // Turned, or in a window of another size, the rows change and the old offset showed other pictures (corner
-            // tests, iPhone SE). The row that was in sight becomes the origin, and the task below brings it back.
-            .onChange(of: layout) { old, _ in
-                guard gridOrigin == nil, model.presentedPicture == nil, let top = sight.top, top.layout == old else { return }
-                gridOrigin = top
-            }
             // Closing an unchanged picture normally leaves the exact offset alone. A size
             // change can arrive after the cover disappears, so keep the tapped ID until
             // the next gesture. Resolve it in each new layout, never by old row index.
