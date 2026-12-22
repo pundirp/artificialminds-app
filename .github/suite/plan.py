@@ -21,5 +21,5 @@ for i, t in enumerate(tags):
     if dev == "ipad": sel += ["-skip-testing:ArtificialMindsUITests/" + x for x in cfg["ipad_skip"]]
     typ, am = cfg["devices"][dev]
     inc.append({"tag": f"{dev}-{shard}" if shard else f"{dev}-r{i}", "kind": "ui", "type": typ, "amdevice": am,
-                "sel": " ".join(sel), "mini": dev == "ipad" and shard == "c", "diag": "yes" if shard in ("l", "m") else ""})
+                "sel": " ".join(sel), "mini": dev == "ipad" and shard == "c", "diag": "yes" if shard in ("l", "m") or (names and "Step7" in names) else ""})
 print("matrix=" + json.dumps({"include": inc}))

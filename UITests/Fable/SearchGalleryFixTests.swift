@@ -535,7 +535,9 @@ final class SearchGalleryFixTests: XCTestCase {
             step(note: wanted)
             sleep(1)
             let title = any("viewer-title").frame
-            XCTAssertEqual(title.midX, window.midX, accuracy: 1)
+            // The folded Duo keeps a strip at its side for the system: there the title stands on the picture's centre line.
+            let middle = device == "duo" ? (picture()?.frame.midX ?? -1) : window.midX
+            XCTAssertEqual(title.midX, middle, accuracy: 1)
             seen.append([app.buttons["More"].firstMatch.frame, any("viewer-close").frame] + arrows.map(\.frame))
             shot("12-note-\(wanted)")
         }

@@ -1,2 +1,3 @@
-# Run 13 on 22e06213 (build 11), on the owner's Mac: the Duo shards that GitHub had no machines for.
-jobs: duo-a duo-b duo-d duo-j duo-k
+# Run 14 on main 33c894a6: the one app fault of build 11 (a tap dropped after a scroll that no finger made), and two
+# updated tests.
+jobs: duo:ReaderLayerStep4Tests+SearchGalleryFixTests/testTitleCentredAndButtonsStill+SearchGalleryFixTests/testScrollingTheResultsOpensNothing+MenuScrollTests se:Step7ShellFixTests/test1_S704PlaceOverQuits+ReaderLayerStep4Tests
