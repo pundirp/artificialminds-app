@@ -41,6 +41,19 @@ struct SearchContent: View {
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
+    /// The reader's last drag of the list. A plain box: noting it draws nothing.
+    private final class Drag { var held = false; var moved: CFTimeInterval = 0; var ended: CFTimeInterval = 0 }
+    @State private var drag = Drag()
+    /// Runs a row's tap, unless the finger was scrolling. A finger that rested a tenth of a second on a row and then
+    /// scrolled the list still opened that row as it lifted (iPhone SE, run 51003513664).
+    private func tap(_ action: () -> Void) {
+        // VoiceOver and Switch Control press a row with no finger on it, also just after they scrolled the list.
+        if !UIAccessibility.isVoiceOverRunning && !UIAccessibility.isSwitchControlRunning {
+            let now = CACurrentMediaTime()
+            if (drag.held && now - drag.moved < 2) || now - drag.ended < 0.15 { return }
+        }
+        action()
+    }
     @State private var expanded = Set<URL>()
     @State private var homeLine: String?
     @State private var fieldFocused = false
@@ -80,12 +93,14 @@ struct SearchContent: View {
                     // in small capitals once over a run of lines, the matched words in bold. Grouping and order are
                     // the website's (AMCore SearchEngine), the rows are SearchLayout's.
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        ArticleMap(query: query) { url in
-                            fieldFocused = false
-                            putKeyboardAway()
-                            if let readerDestination { readerDestination(url, nil, false); return }
-                            model.readerReturn = .search
-                            model.open(url)
+                        ArticleMap(query: mapQuery) { url in
+                            tap {
+                                fieldFocused = false
+                                putKeyboardAway()
+                                if let readerDestination { readerDestination(url, nil, false); return }
+                                model.readerReturn = .search
+                                model.open(url)
+                            }
                         }
                         ForEach(Array(results.groups.enumerated()), id: \.offset) { i, g in
                             group(g, first: i == 0)
@@ -95,6 +110,11 @@ struct SearchContent: View {
                 }
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
+                .onScrollGeometryChange(for: CGFloat.self, of: { $0.contentOffset.y }) { _, _ in drag.moved = CACurrentMediaTime() }
+                .onScrollPhaseChange { old, new in
+                    drag.held = new == .interacting
+                    if old == .interacting { drag.ended = CACurrentMediaTime() }
+                }
                 .clipped()
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
@@ -110,24 +130,24 @@ struct SearchContent: View {
                 resultsPosition.scrollTo(edge: .top)
             }
             // A catalog refresh can remove results while this sheet is open. Re-run even
-            // a submitted query, keeping its exact-match behavior.
+            // a submitted query.
             .onChange(of: model.search.map(ObjectIdentifier.init)) {
                 let q = String(query.prefix(SearchCap.characters))
-                let pass: SearchPass = submitted ? .entered : .paused
-                results = model.search?.searchForReader(q, pass: pass) ?? .empty
+                results = model.search?.searchForReader(q, pass: submitted ? .searchKey : .paused) ?? .empty
             }
-            // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
+            // As the website: a quick pass while typing, a fuller one after a 400 ms pause. Search runs the
+            // fuller one at once, so it never takes away results already on the screen (B13).
             .task(id: query) {
                 // Return can arrive before this task starts or during its pause. In either case the
-                // exact search wins until the query changes, including a trip back from the reader.
+                // submitted search wins until the query changes, including a trip back from the reader.
                 guard !Task.isCancelled else { return }
                 // A pasted page is not a query: the first 200 characters are searched (review R-21).
                 let q = String(query.prefix(SearchCap.characters))
                 if submitted {
-                    // Recreate the exact results on a new sheet. Return or Back may
+                    // Recreate the results on a new sheet. Return or Back may
                     // already have supplied them on this one.
                     if results == .empty {
-                        results = model.search?.searchForReader(q, pass: .entered) ?? .empty
+                        results = model.search?.searchForReader(q, pass: .searchKey) ?? .empty
                     }
                     return
                 }
@@ -164,6 +184,12 @@ struct SearchContent: View {
         }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
     }
 
+    /// The query for the list of pieces: every piece when neither the search nor a title has these words.
+    private var mapQuery: String {
+        let titles = (model.index?.pieces ?? []).filter { $0.status.isShown }.flatMap { [$0.title] + $0.chapters.map(\.title) }
+        return ReaderSearch.mapQuery(query, titles: titles, hasResults: !results.groups.isEmpty)
+    }
+
     /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it. At the
     /// accessibility sizes the count and Clear go on their own line under the field, so the typed words always have
     /// the field's whole width (blind A29: "136 RESULTS" filled the field and Clear broke into "C / LE").
@@ -178,7 +204,7 @@ struct SearchContent: View {
             PlainSearchField(text: $query, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
                 submitted = true
-                results = model.search?.searchForReader(String(query.prefix(SearchCap.characters)), pass: .entered) ?? .empty
+                results = model.search?.searchForReader(String(query.prefix(SearchCap.characters)), pass: .searchKey) ?? .empty
                 fieldFocused = false
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
@@ -232,7 +258,7 @@ struct SearchContent: View {
     /// One article: the number large in its hanging column, the title beside it, then its rows.
     private func group(_ g: SearchGroup, first: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button { openPage(g.page, fragment: nil) } label: {
+            Button { tap { openPage(g.page, fragment: nil) } } label: {
                 HStack(alignment: .firstTextBaseline, spacing: gap) {
                     Text(g.page.number)
                         .font(Theme.serif(22, relativeTo: .title3))
@@ -267,13 +293,13 @@ struct SearchContent: View {
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
-                        Button { openPage(g.page, line: row.hit.line) } label: { rowView(row) }
+                        Button { tap { openPage(g.page, line: row.hit.line) } } label: { rowView(row) }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("search-row")
                             .overlay(alignment: .top) { if k > 0 { Rectangle().fill(Theme.hair).frame(height: 1) } }
                     }
                     if !all {
-                        Button { expanded.insert(g.page.url) } label: {
+                        Button { tap { expanded.insert(g.page.url) } } label: {
                             Text(SearchWords.more(g.hits.count - 5))
                                 .font(Theme.serif(15, relativeTo: .subheadline))
                                 .underline(color: Theme.hair)

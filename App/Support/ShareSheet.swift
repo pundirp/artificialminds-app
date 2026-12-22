@@ -120,7 +120,22 @@ struct ShareTarget: Identifiable {
         let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
                                      kCGImageSourceThumbnailMaxPixelSize: 600,
                                      kCGImageSourceCreateThumbnailWithTransform: true]
-        return CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary).map { UIImage(cgImage: $0) }
+        return CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary).map { whole(UIImage(cgImage: $0)) }
+    }
+
+    /// The whole picture on a white square. The share sheet fills a square with what it is given, so a tall drawing (the
+    /// mirror) or a wide one lost its ends (blind list B27).
+    private static func whole(_ image: UIImage) -> UIImage {
+        let side = max(image.size.width, image.size.height)
+        guard side > 0, image.size.width != image.size.height else { return image }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).image { c in
+            UIColor.white.setFill()
+            c.fill(CGRect(x: 0, y: 0, width: side, height: side))
+            image.draw(at: CGPoint(x: (side - image.size.width) / 2, y: (side - image.size.height) / 2))
+        }
     }
 }
 

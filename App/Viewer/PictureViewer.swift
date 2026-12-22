@@ -10,8 +10,8 @@ import AMCore
 ///
 /// The owner's rules, kept by the layout itself (fix-shell, 11 December 2026):
 /// - Nothing moves because a panel opens: the picture's box and the controls' box have fixed heights worked out from
-///   the window alone. "About this picture" opens in the space the arrows and the place line use, so the picture
-///   neither moves nor shrinks (blind B-06, C-12).
+///   the window alone. "About this picture" opens between the arrows, over the place line, so the picture neither moves
+///   nor shrinks (blind B-06, C-12) and the arrows and the count stay where they are (blind list B25).
 /// - Controls never sit on the picture, and their column is as wide as the picture (B-09).
 /// - Pinch and double tap zoom inside the picture's own box, which clips it (B-08); pull down closes; the arrow keys
 ///   go to the pictures either side and Escape closes (B-07, B-19).
@@ -43,6 +43,18 @@ struct PictureViewer: View {
     static let titleRow: CGFloat = 56
     /// The arrows (56), the place line and its count (about 36) and a margin: also the note's space.
     static let lower: CGFloat = 112
+    /// Kept clear at each side of the open note: the arrows, with the count under the left one.
+    private var noteSide: CGFloat { typeSize >= .xLarge ? 90 : 76 }
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// The tallest picture that sets the room left for a longer note (see `noteRoom`).
+    static let tallAspect: CGFloat = 0.72
+
+    /// Height the picture cannot use in this window, given to the note, up to 56 points. Worked out from the window
+    /// alone, so it is the same with the note open or closed.
+    private static func noteRoom(_ size: CGSize) -> CGFloat {
+        let left = size.height - topBar - titleRow - lower - (size.width - 48) / tallAspect
+        return min(56, max(0, left.rounded(.down)))
+    }
     /// The title row's two buttons, "About this picture" and More, 44 points each with a gap between.
     static let buttonGap: CGFloat = 8
     static let buttonsWidth: CGFloat = 44 + buttonGap + 44
@@ -62,14 +74,15 @@ struct PictureViewer: View {
                         closeBar.frame(height: Self.topBar)
                         Spacer(minLength: 0)
                         if pictures.indices.contains(i) {
-                            controls(pictures, i, stacked: true)
+                            controls(pictures, i, lower: Self.lower + min(56, max(0, size.height - Self.topBar - Self.titleRow - 44 - Self.lower)), stacked: true)
                         }
                     }
                     .frame(width: min(320, size.width * 0.38))
                     .padding(.trailing, 8)
                 }
             } else {
-                let picH = max(120, size.height - Self.topBar - Self.titleRow - Self.lower)
+                let lower = Self.lower + Self.noteRoom(size)
+                let picH = max(120, size.height - Self.topBar - Self.titleRow - lower)
                 let room = max(100, size.width - 24)
                 // The controls' column: as wide as the widest picture at this size, and never narrower than a
                 // comfortable line. One width for every picture, so the arrows and the buttons stay in one place as the
@@ -82,7 +95,7 @@ struct PictureViewer: View {
                     closeBar.frame(height: Self.topBar)
                     pages(pictures).frame(height: picH)
                     if pictures.indices.contains(i) {
-                        controls(pictures, i).frame(width: column)
+                        controls(pictures, i, lower: lower).frame(width: column)
                     }
                     Spacer(minLength: 0)
                 }
@@ -160,10 +173,10 @@ struct PictureViewer: View {
         return n
     }
 
-    /// The title row, then the space below it that holds the arrows and the place line, or the note. `stacked`: the
+    /// The title row, then the space below it that holds the arrows, the place line and the note. `stacked`: the
     /// narrow column beside the picture on a phone held sideways, where the title has a row of its own and the two
     /// buttons stand under it at the right.
-    private func controls(_ pictures: [Picture], _ i: Int, stacked: Bool = false) -> some View {
+    private func controls(_ pictures: [Picture], _ i: Int, lower: CGFloat, stacked: Bool = false) -> some View {
         let p = pictures[i]
         return VStack(spacing: 0) {
             if stacked {
@@ -185,8 +198,19 @@ struct PictureViewer: View {
                 .frame(height: Self.titleRow)
             }
 
+            let note = showNote ? Self.noteText(p) : nil
             ZStack(alignment: .top) {
-                if showNote, let note = Self.noteText(p) {
+                VStack(spacing: 0) {
+                    HStack {
+                        arrow(to: i > 0 ? pictures[i - 1] : nil, number: i, icon: "am-back", key: .leftArrow)
+                        Spacer()
+                        arrow(to: i + 1 < pictures.count ? pictures[i + 1] : nil, number: i + 2, icon: "am-next", key: .rightArrow)
+                    }
+                    .frame(height: 56)
+                    Place(index: i, count: pictures.count, status: status, lineShown: note == nil)
+                        .padding(.horizontal, 6)
+                }
+                if let note {
                     ScrollView {
                         Text(note).font(Theme.serif(16)).lineSpacing(4).foregroundStyle(Theme.inkSoft)
                             .frame(maxWidth: 640, alignment: .leading)
@@ -195,22 +219,14 @@ struct PictureViewer: View {
                             .padding(.bottom, 8)
                             .accessibilityIdentifier("viewer-note")
                     }
-                    .transition(.opacity)
-                } else {
-                    VStack(spacing: 0) {
-                        HStack {
-                            arrow(to: i > 0 ? pictures[i - 1] : nil, number: i, icon: "am-back", key: .leftArrow)
-                            Spacer()
-                            arrow(to: i + 1 < pictures.count ? pictures[i + 1] : nil, number: i + 2, icon: "am-next", key: .rightArrow)
-                        }
-                        .frame(height: 56)
-                        Place(index: i, count: pictures.count, status: status)
-                            .padding(.horizontal, 6)
-                    }
+                    .scrollIndicatorsFlash(onAppear: true)   // a long note says that it goes on
+                    .padding(.horizontal, noteSide)
+                    // "Link copied" and the like are wider than the count: the note ends above them for that moment.
+                    .frame(height: status == nil ? lower : 72)
                     .transition(.opacity)
                 }
             }
-            .frame(height: Self.lower, alignment: .top)
+            .frame(height: lower, alignment: .top)
             .clipped()
         }
         // The viewer's words follow the text size up to XXL and stop there: its boxes are fixed so the picture never
@@ -366,6 +382,8 @@ private struct Place: View {
     var index: Int
     var count: Int
     var status: String?
+    /// The line makes way for an open note; its place is kept, so the count does not move.
+    var lineShown = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -378,6 +396,7 @@ private struct Place: View {
                 }
             }
             .frame(height: 10)
+            .opacity(lineShown ? 1 : 0)
             .accessibilityHidden(true)
             ZStack(alignment: .leading) {
                 HStack(spacing: 0) {
@@ -506,6 +525,9 @@ struct ZoomHost: UIViewRepresentable {
 
         /// Back at the whole picture: exactly the box again.
         func scrollViewDidEndZooming(_ sv: UIScrollView, with view: UIView?, atScale scale: CGFloat) {
+            // Pinched back almost to the whole picture: the rest of the way, so it is never left a little enlarged, where
+            // a pull down does not close it.
+            if scale > sv.minimumZoomScale + 0.001, scale < 1.12 { sv.setZoomScale(sv.minimumZoomScale, animated: true); return }
             guard scale <= sv.minimumZoomScale + 0.001, let v = view else { return }
             v.center = CGPoint(x: sv.bounds.width / 2, y: sv.bounds.height / 2)
             sv.contentSize = sv.bounds.size

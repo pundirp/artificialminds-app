@@ -136,4 +136,47 @@ final class ReaderSearchTests: XCTestCase {
             XCTAssertEqual(after.groups.first?.hits.first?.spans, [MatchSpan(start: 8, end: 13)])
         }
     }
+
+    private func bundled() throws -> SearchEngine {
+        let url = StarterTests.starter.appendingPathComponent("search-index.json")
+        return SearchEngine(index: try SearchIndex.decode(Data(contentsOf: url)))
+    }
+
+    /// B13: "octopus" gave 3 results while typing and 1 after Search. The website's own search.js, run on this index,
+    /// gives 3 (law 2, Where the Light Begins 1) once typing pauses.
+    func testSearchKeyKeepsWhatTypingFound() throws {
+        let engine = try bundled()
+        for pass in [SearchPass.typing, .paused, .searchKey] {
+            let r = engine.searchForReader("octopus", pass: pass)
+            XCTAssertEqual(r.total, 3, "\(pass)")
+            XCTAssertEqual(r.groups.map(\.page.id), ["artificial-minds-and-the-law", "c08-where-light-begins"], "\(pass)")
+            XCTAssertEqual(r.groups.map(\.hits.count), [2, 1], "\(pass)")
+        }
+        for word in ["octopus", "octopuses", "art", "law", "toddler", "octopus law", "séance", "octpus", "xyzzyqqq", "\"still point\""] {
+            XCTAssertEqual(engine.searchForReader(word, pass: .searchKey), engine.searchForReader(word, pass: .paused), word)
+        }
+    }
+
+    /// Finding 10: a real word is never answered with nothing. Every word of four letters or more in the articles'
+    /// titles and chapter names, while typing and after Search.
+    func testEveryWordOfATitleOrChapterIsFound() throws {
+        let engine = try bundled()
+        let index = try IndexDecoder.decode(Data(contentsOf: StarterTests.starter.appendingPathComponent("app.json")))
+        let names = index.pieces.filter { $0.status.isShown && $0.kind != .gallery }.flatMap { [$0.title] + $0.chapters.map(\.title) }
+        let words = Set(names.flatMap { $0.lowercased().split { !$0.isLetter }.map(String.init) }.filter { $0.count >= 4 })
+        XCTAssertGreaterThan(words.count, 100)
+        for word in words.sorted() {
+            for pass in [SearchPass.typing, .searchKey] {
+                XCTAssertGreaterThan(engine.searchForReader(word, pass: pass).total, 0, "\(word), \(pass)")
+            }
+        }
+    }
+
+    func testListOfPiecesIsWholeWhenNothingIsFound() {
+        let titles = ["A Likely Story", "The arguments"]
+        XCTAssertEqual(ReaderSearch.mapQuery("xyzzy", titles: titles, hasResults: false), "")
+        XCTAssertEqual(ReaderSearch.mapQuery("xyzzy", titles: titles, hasResults: true), "xyzzy")
+        XCTAssertEqual(ReaderSearch.mapQuery("likely", titles: titles, hasResults: false), "likely")
+        XCTAssertEqual(ReaderSearch.mapQuery("", titles: titles, hasResults: false), "")
+    }
 }

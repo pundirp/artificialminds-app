@@ -66,6 +66,9 @@
   ],
   "j": [
    "ShellFixTests"
+  ],
+  "k": [
+   "SearchGalleryFixTests"
   ]
  },
  "ipad_skip": [

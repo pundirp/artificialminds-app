@@ -124,8 +124,14 @@ struct GalleryView: View {
                                 proxy.scrollTo(target, anchor: .top)
                             }
                         } label: {
-                            Text("About Still Point").frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            // Leading too when the largest sizes wrap it: a button centres its lines.
+                            Text("About Still Point").multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
+                                // One line at every size: at the two largest it wrapped, and with the offline notice over
+                                // it on an iPhone SE its second half stood behind the tab bar. The words it opens keep
+                                // the reader's size.
+                                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                         }.font(Theme.serif(19)).padding(.top, 14)
                         .onChange(of: model.gallerySearchLine, initial: true) { _, line in
                             guard line != nil else { return }
@@ -137,7 +143,7 @@ struct GalleryView: View {
                         }
                     }
                     if let today {
-                        TodayBlock(picture: today, width: inner)
+                        TodayBlock(picture: today, width: inner, height: g.size.height)
                             .padding(.top, 20)
                     }
                     CollectionHeading(count: pictures.count)
@@ -288,34 +294,29 @@ struct TodayBlock: View {
     @Environment(AppModel.self) private var model
     var picture: Picture
     var width: CGFloat
+    /// The gallery's height, so on a wide screen the whole picture shows with the start of the collection under it.
+    var height: CGFloat
 
     var body: some View {
-        // From 600 points the words sit beside the picture (mock: .sp-today as a row).
+        // On a wide screen the picture stands in the middle with its words under its left edge. Beside it, the words
+        // stood alone in the far corner of an empty half (blind list B15).
         let wide = width >= 560
-        let picWidth = wide ? min(width * 0.6, 520) : width
+        let aspect = CGFloat(picture.aspect)
+        let picWidth = wide ? min(width, min(760, max(300, height * 0.58)) * aspect) : width
         Button { model.presentedPicture = PictureTarget(pictureID: picture.id) } label: {
-            Group {
-                if wide {
-                    HStack(alignment: .bottom, spacing: 28) {
-                        GalleryPicture(picture: picture, large: true)
-                            .frame(width: picWidth, height: picWidth / CGFloat(picture.aspect))
-                        words.padding(.bottom, 4)
-                        Spacer(minLength: 0)
-                    }
-                } else {
-                    VStack(alignment: .leading, spacing: 0) {
-                        GalleryPicture(picture: picture, large: true)
-                            .frame(width: picWidth, height: picWidth / CGFloat(picture.aspect))
-                        words.padding(.top, 12)
-                    }
-                }
+            VStack(alignment: .leading, spacing: 0) {
+                GalleryPicture(picture: picture, large: true)
+                    .frame(width: picWidth, height: picWidth / aspect)
+                words.padding(.top, 12)
             }
+            .frame(width: picWidth, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         // One element, read once: the button's own label replaces what is inside it (tester A11).
         .accessibilityLabel(Text("\(Words.todaysPicture): \(picture.title)"))
         .accessibilityIdentifier("gallery-today")
+        .frame(maxWidth: .infinity)
     }
 
     private var words: some View {

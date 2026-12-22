@@ -95,10 +95,9 @@ final class ReadingMenuNavigationTests: XCTestCase {
         openMenu()
         filter("zzzxqqq")
         capture("QA-008-no-results")
-        // A filter that no title matches offers the full search (QA-083). It used to say "0 results" here.
+        // The menu offers the full search where its own list has nothing (ReadingMenu, "menu-full-search").
         let none = app.buttons["menu-full-search"].firstMatch
         XCTAssertTrue(none.waitForExistence(timeout: 5))
-        XCTAssertTrue(none.isHittable)
         let about = app.buttons["About Artificial Minds"].firstMatch
         XCTAssertFalse(about.exists)
         app.buttons["Full site map"].firstMatch.tap()

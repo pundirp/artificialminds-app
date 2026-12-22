@@ -23,11 +23,15 @@ final class MenuSearchTests: XCTestCase {
     }
 
     private func results(_ app: XCUIApplication, _ phrase: String, count: Int) {
-        // Search over a reader leaves the first Search sheet, with its own field, underneath. The field that a reader
-        // can touch must hold the words.
-        let field = app.textFields.matching(NSPredicate(format: "identifier == 'search-field' AND value == %@", phrase)).firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 10))
-        XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 10))
+        // The menu's search can stand over an earlier Search sheet, whose field is still in the tree: the one a finger
+        // reaches is the one that counts.
+        XCTAssertTrue(app.textFields["search-field"].firstMatch.waitForExistence(timeout: 10))
+        var field: XCUIElement?
+        for _ in 0..<20 where field == nil {
+            field = app.textFields.matching(identifier: "search-field").allElementsBoundByIndex.last { $0.isHittable }
+            if field == nil { usleep(500_000) }
+        }
+        XCTAssertEqual(field?.value as? String, phrase)
         let label = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "\(count) results")).firstMatch
         XCTAssertTrue(label.waitForExistence(timeout: 10))
         let image = XCTAttachment(screenshot: app.screenshot())
@@ -69,7 +73,14 @@ final class MenuSearchTests: XCTestCase {
         results(app, "protein", count: 40)
         let article = app.buttons.matching(identifier: "search-group")
             .matching(NSPredicate(format: "label CONTAINS[c] %@", "Folding a Protein, Folding a Shirt")).firstMatch
-        XCTAssertTrue(article.waitForExistence(timeout: 10))
+        // Brought up by a finger's drags: XCUITest's own scroll taps while the list still counts as held.
+        for _ in 0..<20 where !(article.exists && article.isHittable) {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)),
+                       withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        XCTAssertTrue(article.isHittable)
+        sleep(1)
         article.tap()
         menu(app, "getting wet\n")
         results(app, "getting wet", count: 8)
