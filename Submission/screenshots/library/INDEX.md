@@ -238,15 +238,15 @@ Files: `library/<device>/<section>/NN-name.png`.
 | ipad-13-inch/store-tiles/04-light-line-placed.png | ipad-13-inch | store-tiles | 04-light-line-placed | 2064 x 2752 |
 | ipad-13-inch/store-tiles/05-light-marker-on-the-line.png | ipad-13-inch | store-tiles | 05-light-marker-on-the-line | 2064 x 2752 |
 | ipad-13-inch/store-tiles/06-light-answers.png | ipad-13-inch | store-tiles | 06-light-answers | 2064 x 2752 |
-| ipad-13-inch/store-tiles/07-gallery-grid-landscape.png | ipad-13-inch | store-tiles | 07-gallery-grid-landscape | 2064 x 2752 |
+| ipad-13-inch/store-tiles/07-gallery-grid-landscape.png | ipad-13-inch | store-tiles | 07-gallery-grid-landscape | 2752 x 2064 |
 | ipad-13-inch/store-tiles/08-gallery-grid-portrait.png | ipad-13-inch | store-tiles | 08-gallery-grid-portrait | 2064 x 2752 |
 | ipad-13-inch/store-tiles/09-likely-story-passage-a.png | ipad-13-inch | store-tiles | 09-likely-story-passage-a | 2064 x 2752 |
 | ipad-13-inch/store-tiles/10-likely-story-pangram.png | ipad-13-inch | store-tiles | 10-likely-story-pangram | 2064 x 2752 |
 | ipad-13-inch/store-tiles/11-likely-story-pangram-run.png | ipad-13-inch | store-tiles | 11-likely-story-pangram-run | 2064 x 2752 |
 | ipad-13-inch/store-tiles/12-law-map.png | ipad-13-inch | store-tiles | 12-law-map | 2064 x 2752 |
 | ipad-13-inch/store-tiles/13-law-map-ohio.png | ipad-13-inch | store-tiles | 13-law-map-ohio | 2064 x 2752 |
-| ipad-13-inch/store-tiles/14-gallery-grid-landscape-sidebar.png | ipad-13-inch | store-tiles | 14-gallery-grid-landscape-sidebar | 2064 x 2752 |
-| ipad-13-inch/store-tiles/15-gallery-grid-landscape-down.png | ipad-13-inch | store-tiles | 15-gallery-grid-landscape-down | 2064 x 2752 |
+| ipad-13-inch/store-tiles/14-gallery-grid-landscape-sidebar.png | ipad-13-inch | store-tiles | 14-gallery-grid-landscape-sidebar | 2752 x 2064 |
+| ipad-13-inch/store-tiles/15-gallery-grid-landscape-down.png | ipad-13-inch | store-tiles | 15-gallery-grid-landscape-down | 2752 x 2064 |
 
 Not taken:
 
