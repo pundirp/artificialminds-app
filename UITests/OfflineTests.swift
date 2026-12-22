@@ -74,7 +74,7 @@ final class OfflineTests: XCTestCase {
             let trace = app.staticTexts["reader-trace"].firstMatch
             let t = XCTAttachment(string: trace.exists ? trace.label : "no trace")
             t.name = "\(device)-10-offline-reader-trace"; t.lifetime = .keepAlways; add(t)
-            app.buttons["Back"].firstMatch.tap(); sleep(1)
+            app.readerSwipeBack(); sleep(1)
         }
         app.buttons["Search"].firstMatch.tap()
         app.textFields["search-field"].tap()
@@ -128,8 +128,8 @@ final class OfflineTests: XCTestCase {
             XCTAssertTrue(opened, "\(title) opens with nothing kept and no connection")
             results.append("\(title): \(opened ? "opened" : "did not open")")
             shot("19-bundled-offline-\(results.count)")
-            let back = app.buttons["Back"].firstMatch
-            if back.waitForExistence(timeout: 5) { back.tap() }
+            let back = app.readerLogo
+            if back.waitForExistence(timeout: 5) { app.readerSwipeBack() }
             sleep(2)
         }
         print("LATEST-OFFLINE " + results.joined(separator: "; "))

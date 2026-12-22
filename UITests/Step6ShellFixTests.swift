@@ -68,13 +68,13 @@ final class Step6ShellFixTests: XCTestCase {
 
     /// Back, shown again with a small pull if the landing's scroll hid the bars.
     private func back() -> Bool {
-        let b = app.buttons["Back"].firstMatch
+        let b = app.readerLogo
         for _ in 0..<4 where !(b.exists && b.isHittable) {
             app.webViews.firstMatch.swipeDown(velocity: .slow)
             sleep(1)
         }
         guard b.exists && b.isHittable else { return false }
-        b.tap()
+        app.readerSwipeBack()
         return true
     }
 

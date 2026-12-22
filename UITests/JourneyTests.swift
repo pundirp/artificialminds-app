@@ -305,7 +305,7 @@ final class JourneyTests: XCTestCase {
         shot("19-top-essay-6b")
         let t6 = app.staticTexts["reader-trace"].firstMatch
         note("19-top-essay-6b-trace", t6.exists ? t6.label : "no trace label")
-        app.buttons["Back"].firstMatch.tap()
+        app.readerSwipeBack()
         sleep(2)
         // A one-line title (sitting 10: the cover's lines against the page's).
         if openFromLatest("A Likely Story") {
@@ -316,7 +316,7 @@ final class JourneyTests: XCTestCase {
             shot("19-top-essay-4")
             let t4 = app.staticTexts["reader-trace"].firstMatch
             note("19-top-essay-4-trace", t4.exists ? t4.label : "no trace label")
-            app.buttons["Back"].firstMatch.tap()
+            app.readerSwipeBack()
             sleep(2)
         }
         tab("Experiments").tap()
@@ -438,7 +438,7 @@ final class JourneyTests: XCTestCase {
         shot("26-jump-final-reply-0.7s")
         sleep(2)
         shot("26-jump-final-reply-3s")
-        note("26-jump-final-reply", "Back after the jump: \(app.buttons["Back"].firstMatch.exists)")
+        note("26-jump-final-reply", "Back after the jump: \(app.readerLogo.exists)")
     }
 
     /// Testers C-23, D-F08: a book card open in the AI-Future Canon keeps the app's bar and Back.
@@ -454,9 +454,9 @@ final class JourneyTests: XCTestCase {
         let buy = web.links.matching(NSPredicate(format: "label CONTAINS %@", "Find on Amazon")).firstMatch
         XCTAssertTrue(buy.waitForExistence(timeout: 6), "Book details are open")
         shot("27-canon-card-open")
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         XCTAssertTrue(back.isHittable, "Back while a Canon card is open")
-        back.tap()
+        app.readerSwipeBack()
         XCTAssertTrue(buy.waitForNonExistence(timeout: 6))
         shot("27-canon-after-back")
         XCTAssertTrue(back.isHittable && card.exists, "Back restores the shelf")
@@ -481,7 +481,7 @@ final class JourneyTests: XCTestCase {
                 XCTAssertTrue(app.buttons["size-100"].firstMatch.isSelected && app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'size-'")).count == 1, "Only the ceiling may remove the other choices")
             }
             app.buttons["Done"].firstMatch.tap()
-            XCTAssertTrue(app.buttons["Back"].firstMatch.isHittable)
+            XCTAssertTrue(app.readerLogo.isHittable)
         }
         shot("28-larger-twice")
     }
@@ -515,9 +515,9 @@ final class JourneyTests: XCTestCase {
         let t = app.staticTexts["reader-trace"].firstMatch
         let label = t.exists ? t.label : ""
         note("30-after-process-kill", label)
-        app.buttons["Back"].firstMatch.tap()
+        app.readerSwipeBack()
         sleep(2)
-        XCTAssertFalse(app.buttons["Back"].firstMatch.exists, "one Back leaves the reader (no second copy pushed)")
+        XCTAssertFalse(app.readerLogo.exists, "one Back leaves the reader (no second copy pushed)")
         shot("30-after-process-kill-back")
     }
 
@@ -564,10 +564,10 @@ final class JourneyTests: XCTestCase {
         sleep(2)
         shot("31-experiment-from-essay")
         if opened { close.tap(); sleep(2) }
-        let backToEssay = app.buttons["Back"].firstMatch.exists
+        let backToEssay = app.readerLogo.exists
         shot("31-after-close")
         var line = ""
-        if backToEssay { app.buttons["Back"].firstMatch.tap(); sleep(2) }
+        if backToEssay { app.readerSwipeBack(); sleep(2) }
         tab("Experiments").tap()
         let row = button(containing: "The Mirror Search")
         if row.waitForExistence(timeout: 10) {
@@ -585,7 +585,7 @@ final class JourneyTests: XCTestCase {
             _ = from.waitForExistence(timeout: 10)
             if scrollIntoView(from, in: page, steps: 20) {
                 from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-                let back = app.buttons["Back"].firstMatch.waitForExistence(timeout: 20)
+                let back = app.readerLogo.waitForExistence(timeout: 20)
                 sleep(2)
                 shot("31-essay-from-experiment")
                 line = "From the essay opened the essay: \(back)"

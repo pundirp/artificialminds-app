@@ -1,26 +1,32 @@
 import SwiftUI
 import AMCore
 
-/// The reader, over the tabs. Links between essays push onto its own stack; Back pops, and Back at
-/// the first essay returns to the screen it came from (Home with the same card open).
+/// The reader, over the tabs. Links between essays push onto its own stack. The logo in the bar goes Home from any
+/// depth; the edge swipe, Escape and VoiceOver's scrub pop one page, and at the first essay they return to the screen
+/// it came from (Home with the same card open).
 struct ReaderStack: View {
     @Environment(AppModel.self) private var model
-    /// The first page, kept while the cover slides away after Back: Back empties the path at once, and the cover
-    /// went down empty, with no bars and no page (step 7, S7-firstrun-01: a white screen for 0.3 to 0.7 s on the
-    /// iPad before the search came back). `-uiTestingOld S701` keeps the old way.
-    @State private var held: ReaderTarget?
+    /// The pages, kept while the cover slides away after Back or the logo: either empties the path at once, and the
+    /// cover went down empty, with no bars and no page (step 7, S7-firstrun-01: a white screen for 0.3 to 0.7 s on the
+    /// iPad before the search came back). All of them, so the page on screen leaves and not the first one under it.
+    /// `-uiTestingOld S701` keeps the old way.
+    @State private var held: [ReaderTarget] = []
+    private var pages: [ReaderTarget] { model.readerPath.isEmpty && !TestSwitch.old("S701") ? held : model.readerPath }
 
     var body: some View {
         @Bindable var model = model
-        NavigationStack(path: Binding(get: { Array(model.readerPath.dropFirst()) },
-                                      set: { model.readerPath = Array(model.readerPath.prefix(1)) + $0 })) {
+        NavigationStack(path: Binding(get: { Array(pages.dropFirst()) },
+                                      set: { new in
+                                          guard !model.readerPath.isEmpty else { return }   // on its way out: nothing opens again
+                                          model.readerPath = Array(model.readerPath.prefix(1)) + new
+                                      })) {
             Group {
                 // One view per page: a page that follows another in the same cover starts with nothing of the last one's.
-                if let first = model.readerPath.first ?? (TestSwitch.old("S701") ? nil : held) { ReaderView(target: first).id(first) }
+                if let first = pages.first { ReaderView(target: first).id(first) }
             }
             .navigationDestination(for: ReaderTarget.self) { ReaderView(target: $0) }
         }
-        .onChange(of: model.readerPath.first, initial: true) { _, f in if let f { held = f } }
+        .onChange(of: model.readerPath, initial: true) { _, path in if !path.isEmpty { held = path } }
         // A reader opened again before the last one's cover was gone: what its Back asked for no longer holds.
         .onAppear { ReaderDismissal.then = nil }
         // An experiment or picture opened from a link in the page shows over the reader; Close returns to the essay

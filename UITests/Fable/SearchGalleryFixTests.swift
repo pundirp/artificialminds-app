@@ -133,11 +133,11 @@ final class SearchGalleryFixTests: XCTestCase {
         XCTAssertTrue(last.exists && last.isHittable, "the list goes on to the later essays")
         for _ in 0..<6 where !(law.exists && law.isHittable) { app.swipeDown(velocity: .slow) }
         law.tap()
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         XCTAssertTrue(back.waitForExistence(timeout: 20), "an essay opens from the list")
         sleep(3)
         shot("10-2-opened")
-        back.tap()
+        app.readerSwipeBack()
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         XCTAssertEqual(field.value as? String, "xyzzyqqq")
     }
@@ -183,14 +183,14 @@ final class SearchGalleryFixTests: XCTestCase {
                     .press(forDuration: press, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.37)),
                            withVelocity: speed, thenHoldForDuration: 0.2)
                 sleep(2)
-                let opened = app.buttons["Back"].firstMatch.exists
+                let opened = app.readerLogo.exists
                 log("drag \(name) \(part): reader open \(opened)")
                 XCTAssertFalse(opened, "\(name) \(part)")
                 if opened { break }
             }
             let row = app.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.minY > field.frame.maxY + 40 && $0.frame.height > 40 }
             row?.tap()
-            XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15), "\(name): a tap opens")
+            XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 15), "\(name): a tap opens")
             app.terminate()
         }
     }
@@ -203,7 +203,7 @@ final class SearchGalleryFixTests: XCTestCase {
         sleep(1)
 
         app.buttons["Folding a Protein, Folding a Shirt"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 15))
         sleep(2)
         app.buttons["Menu"].firstMatch.tap()
         let filter = app.textFields.allElementsBoundByIndex.last { $0.isHittable }
@@ -216,9 +216,9 @@ final class SearchGalleryFixTests: XCTestCase {
         log("menu search: fields " + fields.map { "\($0.value ?? "-") hittable \($0.isHittable) \($0.frame)" }.joined(separator: " | "))
         XCTAssertTrue(fields.contains { $0.isHittable && $0.value as? String == "getting wet" })
         app.buttons.matching(NSPredicate(format: "label == 'Done'")).allElementsBoundByIndex.last { $0.isHittable }?.tap()
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 10))
-        back.tap()
+        app.readerSwipeBack()
         sleep(2)
         XCTAssertEqual(field.value as? String, "protein")
     }

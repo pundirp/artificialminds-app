@@ -245,7 +245,7 @@ final class VisitCountTests: XCTestCase {
             XCTAssertEqual(c.count, 3, "Close counts nothing: \(c)")
 
             // 4. Back to the law essay: it was never unloaded, so it does not count again.
-            app.buttons["Back"].firstMatch.tap()
+            app.readerSwipeBack()
             sleep(5)
             c = counts()
             say("after Back to the law essay: \(c)")
@@ -265,8 +265,8 @@ final class VisitCountTests: XCTestCase {
         XCTAssertEqual(afterJump.count, c.count, "a chapter jump counts nothing: \(afterJump)")
 
         // 6. Leaving the reader counts nothing.
-        let back = app.buttons["Back"].firstMatch
-        if back.exists { back.tap(); sleep(4) }
+        let back = app.readerLogo
+        if back.exists { app.readerSwipeBack(); sleep(4) }
         let end = counts()
         say("at the end: \(end.count) counts\n" + end.joined(separator: "\n"))
         XCTAssertEqual(end.count, afterJump.count, "leaving counts nothing: \(end)")

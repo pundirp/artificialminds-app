@@ -98,7 +98,7 @@ func monthLine(_ d: PieceDate?) -> String? {
     return "\(months[d.month - 1]) \(d.year)"
 }
 
-/// The open card's words and Read (bands, and beside the list). A tap on the open card's picture, title or Read opens
+/// The open card's words and Read (bands, and beside the list). A tap on the open card's picture, title, words, date or Read opens
 /// the piece (the second tap; the first opened the card).
 struct OpenCardPanel: View {
     @Environment(AppModel.self) private var model
@@ -135,12 +135,20 @@ struct OpenCardPanel: View {
                 .lineSpacing(titleSize * 0.12)
                 .foregroundStyle(Theme.red)
                 .accessibilityAddTraits([.isHeader, .isLink])
-            if let line = card.piece.card?.line ?? card.piece.description {
-                Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
+            // The words and the date line open the piece too, with the space between them (the owner, 22 December 2026).
+            VStack(alignment: .leading, spacing: 0) {
+                if let line = card.piece.card?.line ?? card.piece.description {
+                    Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
+                        .accessibilityIdentifier("open-card-line")
+                }
+                if let when = art?.when ?? monthLine(card.piece.date) {
+                    Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).padding(.top, 10)
+                        .accessibilityIdentifier("open-card-date")
+                }
             }
-            if let when = art?.when ?? monthLine(card.piece.date) {
-                Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).padding(.top, 10)
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .onTapGesture { open() }
             // The way in, in words (Duet's B9). A quiet line of text, since the owner found the black pill too big
             // (finding 9): 17 points, with a finger's 44 around it.
             Button { open() } label: {
@@ -504,6 +512,15 @@ struct HomeBands: View {
                 if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
             }
             .onChange(of: model.backToTop) { _, r in
+                if r.tab == .home && r.collapse {
+                    // The logo: every card closed, then the top. The scroll waits a turn, as in `toggle`.
+                    withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { open = nil }
+                    DispatchQueue.main.async {
+                        withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
+                    }
+                    model.homeTopCard = nil
+                    return
+                }
                 // A tap on Home when Home is shown: back to the introduction (review S-29).
                 if r.tab == .home { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }; model.homeTopCard = nil }
             }
@@ -572,6 +589,8 @@ struct HomeSplit: View {
     var width: CGFloat
     var height: CGFloat
     @State private var open: String?
+    /// How often the logo has closed the card: the side beside the list starts at its top again each time.
+    @State private var closed = 0
 
     var body: some View {
         let listWidth = width >= 1000 ? min(520, width * 0.4) : min(400, max(300, width * 0.42))
@@ -585,6 +604,7 @@ struct HomeSplit: View {
         HStack(alignment: .top, spacing: 28) {
             ScrollViewReader { proxy in
             ScrollView {
+                Color.clear.frame(height: 0).id(BackToTop.anchor)
                 TabOfflineNotice()
                 VStack(spacing: 0) {
                     ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
@@ -609,6 +629,13 @@ struct HomeSplit: View {
             }
             .modifier(NoteHomeTop(cards: cards))
             .onAppear { if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } } }
+            .onChange(of: model.backToTop) { _, r in
+                // The logo: no card chosen, the introduction beside the list, both at their tops.
+                guard r.tab == .home, r.collapse else { return }
+                withAnimation(reduceMotion ? nil : Theme.change()) { open = nil; closed += 1 }
+                DispatchQueue.main.async { withAnimation(reduceMotion ? nil : Theme.change()) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                model.homeTopCard = nil
+            }
             }
             .frame(width: listWidth)
             ScrollView {
@@ -628,7 +655,7 @@ struct HomeSplit: View {
             }
             // Each selection needs a fresh viewport, not just a new panel inside a
             // scrolled viewport. Keep the list and the current card stable on Back.
-            .id(open)
+            .id("\(open ?? "") \(closed)")
             .transition(.opacity)
         }
         .padding(.leading, 16)

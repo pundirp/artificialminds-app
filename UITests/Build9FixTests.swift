@@ -409,7 +409,7 @@ final class Build9FixTests: XCTestCase {
         launch()
         let title = "Folding a Protein"
         latest(title)
-        app.buttons["Back"].firstMatch.tap()
+        app.readerSwipeBack()
         tab("Home").tap()
         let resume = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Continue reading' AND label CONTAINS %@", title)).firstMatch
         XCTAssertTrue(resume.waitForExistence(timeout: 6))
@@ -417,7 +417,7 @@ final class Build9FixTests: XCTestCase {
         note("06-resume", "button \(resume.frame), hittable \(resume.isHittable)")
         XCTAssertTrue(resume.isHittable)
         resume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 15))
         shot("06-reopened")
     }
 
@@ -449,7 +449,7 @@ final class Build9FixTests: XCTestCase {
     func testBackStaysFixedThroughReversals() {
         launch()
         latest("Folding a Protein")
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         XCTAssertTrue(back.isHittable)
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.67, dy: 0.55))
         func drag(_ points: CGFloat) {
@@ -478,7 +478,7 @@ final class Build9FixTests: XCTestCase {
         guard tile.waitForExistence(timeout: 5) else { return XCTFail("Missing illustrated article") }
         shot("15-menu")
         tile.tap()
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         guard back.waitForExistence(timeout: 10) else { return XCTFail("Missing reader") }
         XCTAssertTrue(app.buttons["Contents"].firstMatch.exists)
         XCTAssertTrue(app.buttons["Share"].firstMatch.exists)
@@ -517,7 +517,7 @@ final class Build9FixTests: XCTestCase {
         let law = app.buttons["tile-2b"].firstMatch
         XCTAssertTrue(law.waitForExistence(timeout: 5) && law.isSelected, "The Law essay opened")
         app.buttons["Close"].firstMatch.tap()
-        back.tap()
+        app.readerSwipeBack()
         XCTAssertTrue(copy.waitForExistence(timeout: 5) && copy.isHittable, "Back restores the article ending")
     }
 
