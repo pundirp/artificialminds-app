@@ -21,7 +21,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = c1eb05f266e6cd48c891855a9844e772a4916faf
           git fetch --no-tags --depth=1 https://github.com/pundirp/artificialminds-app.git 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in 8c7a5ae9b8e7ae9aa92ac107d2e2f4ca06cd7ee1; do
+          for rev in 448c00ee36ce779d71187f3a04e6a4d13e84edb5; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
             git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --3way --index
           done
@@ -47,7 +47,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = c1eb05f266e6cd48c891855a9844e772a4916faf
           git fetch --no-tags --depth=1 https://github.com/pundirp/artificialminds-app.git 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in 8c7a5ae9b8e7ae9aa92ac107d2e2f4ca06cd7ee1; do
+          for rev in 448c00ee36ce779d71187f3a04e6a4d13e84edb5; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
             git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --3way --index
           done
@@ -77,7 +77,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = c1eb05f266e6cd48c891855a9844e772a4916faf
           git fetch --no-tags --depth=1 https://github.com/pundirp/artificialminds-app.git 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in 8c7a5ae9b8e7ae9aa92ac107d2e2f4ca06cd7ee1; do
+          for rev in 448c00ee36ce779d71187f3a04e6a4d13e84edb5; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
             git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --3way --index
           done
