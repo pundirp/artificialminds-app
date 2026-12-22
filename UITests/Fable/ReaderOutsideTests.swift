@@ -62,7 +62,7 @@ final class ReaderOutsideTests: XCTestCase {
         XCTAssertTrue(gone, "one Back returns to the tabs: \(what)")
     }
 
-    private let covers = ["-uiTestingForce", "SLOWCOVERS"], busy = ["-uiTestingForce", "BUSY"], both = ["-uiTestingForce", "SLOWCOVERS,BUSY"]
+    private let busy = ["-uiTestingForce", "BUSY"], both = ["-uiTestingForce", "SLOWCOVERS,BUSY"]
 
     func testAddressWhileTheKeptEssayIsComingUp() {
         address(over: essay, lead: 0.03)
@@ -101,25 +101,5 @@ final class ReaderOutsideTests: XCTestCase {
         again.tap()
         XCTAssertTrue(line.waitForNonExistence(timeout: 3), "the wait starts again")
         XCTAssertTrue(line.waitForExistence(timeout: 20), "and ends the same way")
-    }
-
-    /// The row the older test taps, where it is and what the tap did (diagnosis of testReaderFailed on the Duo).
-    func testDiagnoseLatestTap() {
-        start(["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingNetFail"])
-        let latest = app.tabBars.buttons["Latest"].exists ? app.tabBars.buttons["Latest"].firstMatch : app.buttons["Latest"].firstMatch
-        XCTAssertTrue(latest.waitForExistence(timeout: 60))
-        latest.tap()
-        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "How Attention Works")).firstMatch
-        if !row.waitForExistence(timeout: 6) || !row.isHittable {
-            for _ in 0..<10 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
-        }
-        print("RL|row \(row.frame) hittable \(row.isHittable) tab \(latest.frame) window \(app.windows.firstMatch.frame)")
-        row.tap()
-        sleep(1)
-        shot("tap-1s")
-        sleep(8)
-        shot("tap-9s")
-        let t = app.staticTexts["reader-trace"].firstMatch
-        print("RL|after the tap: line \(app.staticTexts["This did not load."].exists) back \(back.exists) " + (t.exists ? String(t.label.prefix(1500)).replacingOccurrences(of: "\n", with: " ; ") : "no reader"))
     }
 }
