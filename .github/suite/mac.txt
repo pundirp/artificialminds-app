@@ -1,3 +1,3 @@
-# Run 7 on main a477d4a8, two slots: the step 7 proofs switched on, the SE shards with old failures, then the iPad.
-# se-a, se-i and se-b ran in run 6.
+# Run 8 on main 57eefb4f (the TestFlight commit), two slots: the step 7 proofs switched on, the SE shards with old
+# failures, then the iPad. se-a, se-i and se-b ran on a477d4a8 in run 6.
 jobs: se-l se-m se-g se-f se-e se-c ipad-c ipad-b ipad-f ipad-a ipad-g ipad-i ipad-e se-d se-j se-k se-h ipad-j ipad-k ipad-h ipad-d release

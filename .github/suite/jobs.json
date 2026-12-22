@@ -68,7 +68,8 @@
    "ShellFixTests"
   ],
   "k": [
-   "SearchGalleryFixTests"
+   "SearchGalleryFixTests",
+   "MenuScrollTests"
   ],
   "l": [
    "Step7eStartTests",

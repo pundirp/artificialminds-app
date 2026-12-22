@@ -95,9 +95,10 @@ final class VisitCountTests: XCTestCase {
         return true
     }
 
-    /// As JourneyTests: short drags until the element's middle is clear of the bars.
+    /// As JourneyTests: short drags until the element's middle is clear of the bars. The appendix and the sources stand
+    /// open since 22 December, so the way to an essay's end takes more than the 50 steps it once did.
     @discardableResult
-    private func scrollIntoView(_ e: XCUIElement, in web: XCUIElement, steps: Int = 50) -> Bool {
+    private func scrollIntoView(_ e: XCUIElement, in web: XCUIElement, steps: Int = 120) -> Bool {
         guard e.waitForExistence(timeout: 8) else { return false }
         let w = app.windows.firstMatch.frame
         let top = w.minY + w.height * 0.22, bottom = w.maxY - w.height * 0.22
