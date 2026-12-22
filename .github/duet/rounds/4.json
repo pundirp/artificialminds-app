@@ -1,11 +1,5 @@
 {
-"pro": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
+"se": [
 {
 "do": "root",
 "name": "root",
@@ -19,7 +13,7 @@
 "type": "button",
 "shot": false,
 "settle": 1.0,
-"group": "folding-135",
+"group": "finch",
 "need": true
 },
 {
@@ -32,18 +26,181 @@
 },
 {
 "do": "tap",
-"name": "folding-135-open",
-"id": "tile-9",
+"name": "finch-open",
+"id": "tile-6a",
 "settle": 2.5,
 "need": true,
-"group": "folding-135",
+"group": "finch",
 "hit": true
 },
 {
 "do": "walk",
-"name": "folding-135",
-"max": 110,
-"group": "folding-135"
+"name": "finch",
+"max": 60,
+"group": "finch"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "accessibility-extra-extra-extra-large",
+"name": "size-ax5",
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "home-ax5",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "walk",
+"name": "home-scroll-ax5",
+"max": 3
+},
+{
+"do": "tap",
+"name": "latest-ax5",
+"label": "Latest",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "gallery-ax5",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "experiments-ax5",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "menu-ax5",
+"label": "Menu",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "settings-ax5",
+"label": "Settings",
+"type": "button",
+"settle": 1.5,
+"wait": 3
+},
+{
+"do": "walk",
+"name": "settings-ax5",
+"max": 8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "search-ax5",
+"label": "Search",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "type",
+"text": "memory\n",
+"name": "search-done-ax5",
+"settle": 1.5
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.3,
+"name": "search-scrolled-ax5"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp5-ax5-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "exp5-ax5",
+"wait": 4
+},
+{
+"do": "walk",
+"name": "exp5-ax5",
+"max": 3,
+"group": "exp5-ax5"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp1-ax5-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "exp1-ax5",
+"wait": 4
+},
+{
+"do": "walk",
+"name": "exp1-ax5",
+"max": 3,
+"group": "exp1-ax5"
 }
 ],
 "max": [
@@ -54,6 +211,13 @@
 "settle": 0.8
 },
 {
+"do": "host",
+"what": "textsize",
+"to": "accessibility-extra-extra-extra-large",
+"name": "size-ax5",
+"settle": 2.5
+},
+{
 "do": "root",
 "name": "root",
 "shot": false,
@@ -61,67 +225,56 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "home-ax5",
+"label": "Home",
 "type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "toddler-135",
-"need": true
-},
-{
-"do": "tap",
-"name": "toddler-135-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "toddler-135",
-"hit": true
+"settle": 1.5
 },
 {
 "do": "walk",
-"name": "toddler-135",
-"max": 130,
-"group": "toddler-135"
-}
-],
-"ipad": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"name": "home-scroll-ax5",
+"max": 3
 },
 {
 "do": "tap",
-"name": "menu",
+"name": "latest-ax5",
+"label": "Latest",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "gallery-ax5",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "experiments-ax5",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "menu-ax5",
 "label": "Menu",
 "type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "feel-135",
-"need": true
+"settle": 1.2
 },
 {
 "do": "tap",
-"name": "feel-135-open",
-"id": "tile-2a",
-"settle": 2.5,
-"need": true,
-"group": "feel-135",
-"hit": true
+"name": "settings-ax5",
+"label": "Settings",
+"type": "button",
+"settle": 1.5,
+"wait": 3
 },
 {
 "do": "walk",
-"name": "feel-135",
-"max": 130,
-"group": "feel-135"
+"name": "settings-ax5",
+"max": 8
 },
 {
 "do": "root",
@@ -131,36 +284,267 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "search-ax5",
+"label": "Search",
 "type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "camera-135",
-"need": true
+"settle": 1.5
+},
+{
+"do": "type",
+"text": "memory\n",
+"name": "search-done-ax5",
+"settle": 1.5
 },
 {
 "do": "drag",
 "y1": 0.6,
-"y2": 0.35,
-"name": "menu-lower",
+"y2": 0.3,
+"name": "search-scrolled-ax5"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
 "shot": false,
 "settle": 0.8
 },
 {
 "do": "tap",
-"name": "camera-135-open",
-"id": "tile-10",
-"settle": 2.5,
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp5-ax5-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
 "need": true,
-"group": "camera-135",
-"hit": true
+"group": "exp5-ax5",
+"wait": 4
 },
 {
 "do": "walk",
-"name": "camera-135",
-"max": 130,
-"group": "camera-135"
+"name": "exp5-ax5",
+"max": 3,
+"group": "exp5-ax5"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp1-ax5-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "exp1-ax5",
+"wait": 4
+},
+{
+"do": "walk",
+"name": "exp1-ax5",
+"max": 3,
+"group": "exp1-ax5"
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "large",
+"name": "size-normal",
+"shot": false
+}
+],
+"mini": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "accessibility-extra-extra-extra-large",
+"name": "size-ax5",
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "home-ax5",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "walk",
+"name": "home-scroll-ax5",
+"max": 3
+},
+{
+"do": "tap",
+"name": "latest-ax5",
+"label": "Latest",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "gallery-ax5",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "experiments-ax5",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "menu-ax5",
+"label": "Menu",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "settings-ax5",
+"label": "Settings",
+"type": "button",
+"settle": 1.5,
+"wait": 3
+},
+{
+"do": "walk",
+"name": "settings-ax5",
+"max": 8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "search-ax5",
+"label": "Search",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "type",
+"text": "memory\n",
+"name": "search-done-ax5",
+"settle": 1.5
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.3,
+"name": "search-scrolled-ax5"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp5-ax5-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "exp5-ax5",
+"wait": 4
+},
+{
+"do": "walk",
+"name": "exp5-ax5",
+"max": 3,
+"group": "exp5-ax5"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "exp-tab",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "exp1-ax5-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "exp1-ax5",
+"wait": 4
+},
+{
+"do": "walk",
+"name": "exp1-ax5",
+"max": 3,
+"group": "exp1-ax5"
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "large",
+"name": "size-normal",
+"shot": false
 }
 ]
 }

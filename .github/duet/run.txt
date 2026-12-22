@@ -1,5 +1,4 @@
-walk 2, run 2: every essay at the Extra large text size on iPhone 17 Pro, iPhone 17 Pro Max and iPad Pro 13-inch, a slow finish and the mark in Contents, app main 33c894a
-devices: pro max ipad
+walk 2, run 3: the fifteen items and the older lists on iPhone SE, iPhone 17 Pro Max and iPad mini, app main 33c894a
+devices: se max mini
 site: 56adb9e1296205c5d272528ee73d964d16e80999
 wait: 20
-also-publish: 51100039911
