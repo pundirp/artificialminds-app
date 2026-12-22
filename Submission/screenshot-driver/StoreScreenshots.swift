@@ -77,6 +77,15 @@ final class StoreScreenshots: XCTestCase {
 
     // MARK: - Helpers for the editorial sources
 
+    /// Settings from a tab: since 21 December 2026 it is in the sheet behind the bar's Menu button.
+    private func openSettings() -> Bool {
+        guard tapIf(app.buttons["Menu"].firstMatch, wait: 10) else { return false }
+        sleep(2)
+        guard tapIf(app.buttons["Settings"].firstMatch, wait: 10) else { return false }
+        // The menu closes first, then Settings comes up.
+        return any("settings-reading").waitForExistence(timeout: 10)
+    }
+
     /// Swipes the list until the element can be tapped: up first, then back down.
     private func bringIntoView(_ e: XCUIElement) -> Bool {
         if e.waitForExistence(timeout: 6) && e.isHittable { return true }
@@ -97,23 +106,9 @@ final class StoreScreenshots: XCTestCase {
         return true
     }
 
-    /// Jumps to a chapter through Contents (the sheet on an iPhone, the standing column on an iPad), then closes the
-    /// iPad's column so the page has the whole width.
+    /// Jumps to a chapter through Contents, then closes it so the page has the whole width.
     private func jump(to chapter: String) {
-        let entry = button(containing: chapter)
-        if !(entry.exists && entry.isHittable) {
-            let contents = app.buttons["Contents"].firstMatch
-            if contents.waitForExistence(timeout: 8) { contents.tap(); sleep(2) }
-        }
-        if entry.waitForExistence(timeout: 6) {
-            // The iPhone's sheet opens at half height: a swipe on its heading raises it to full height.
-            let head = app.staticTexts["Contents"].firstMatch
-            if !entry.isHittable && head.exists { head.swipeUp(); sleep(2) }
-            if entry.isHittable { entry.tap() }
-        }
-        sleep(6)
-        let close = app.buttons["Close"].firstMatch
-        if close.exists && close.isHittable { close.tap(); sleep(2) }
+        if !libJump(chapter) { print("STORE no jump to: \(chapter)") }
         sleep(2)
     }
 
@@ -218,8 +213,10 @@ final class StoreScreenshots: XCTestCase {
         sleep(8)   // Home's pictures arrive from the site
 
         // 1. Home with one band open: the illustration, the title, Read.
-        let band = button(containing: "Can Artificial Minds Feel")
-        if band.waitForExistence(timeout: 15) { band.tap() }
+        // By its band, not its title: the open card's title is a button that opens the essay. On a second attempt a
+        // phone has no band 2, because its card is already open.
+        let band = any("band-2")
+        if band.waitForExistence(timeout: 15) && band.isHittable { band.tap() }
         sleep(5)
         shot("01-home")
 
@@ -252,7 +249,7 @@ final class StoreScreenshots: XCTestCase {
             let contents = app.buttons["Contents"].firstMatch
             if contents.waitForExistence(timeout: 10) {
                 // On a wide screen Contents already stands open as a column; elsewhere the button opens the sheet.
-                if !app.buttons["The arguments"].firstMatch.exists { contents.tap() }
+                if !any("contents-heading").exists { contents.tap() }
                 sleep(3)
             }
             shot("03-reader")
@@ -274,7 +271,7 @@ final class StoreScreenshots: XCTestCase {
         backToTabs()
 
         // 6. Offline: Settings as it is today, with the Keep for offline rows and "On this device now".
-        app.buttons["Settings"].firstMatch.tap()
+        XCTAssertTrue(openSettings(), "Settings did not open from the menu")
         sleep(5)
         shot("06-settings-offline")
         backToTabs()
@@ -412,18 +409,20 @@ final class StoreScreenshots: XCTestCase {
         }
         sleep(3)
         libShot(s, "01-top")
-        // Each card opened in turn. Card 2's "Also in this project" holds the law essay.
+        // Each of the twelve cards opened in turn, in the index's order.
         let cards: [(Int, String, String)] = [
             (1, "Still Point Gallery", "02-card-1-gallery"),
             (2, "Can Artificial Minds Feel", "03-card-2-feel"),
-            (3, "Who Learns Faster", "05-card-3-toddler"),
-            (4, "A Likely Story", "06-card-4-likely-story"),
-            (5, "A Talking Machine", "07-card-5-talking-machine"),
-            (6, "Who Killed Aldous Finch", "08-card-6-finch"),
-            (7, "Canon", "09-card-7-canon"),
-            (8, "Your Order Is on the Truck", "10-card-8-truck"),
-            (9, "Folding a Protein", "11-card-9-folding"),
-            (10, "Same Camera", "12-card-10-lora"),
+            (3, "Artificial Minds and the Law", "04-card-3-law"),
+            (4, "Who Learns Faster", "05-card-4-toddler"),
+            (5, "A Likely Story", "06-card-5-likely-story"),
+            (6, "A Talking Machine", "07-card-6-talking-machine"),
+            (7, "Who Killed Aldous Finch", "08-card-7-finch"),
+            (8, "How Attention Works", "09-card-8-attention"),
+            (9, "Canon", "10-card-9-canon"),
+            (10, "Your Order Is on the Truck", "11-card-10-truck"),
+            (11, "Folding a Protein", "12-card-11-folding"),
+            (12, "Same Camera", "13-card-12-lora"),
         ]
         for (n, title, name) in cards {
             if overBudget {
@@ -435,15 +434,6 @@ final class StoreScreenshots: XCTestCase {
                 continue
             }
             libShot(s, name)
-            if n == 2 {
-                let law = button(containing: "Artificial Minds and the Law")
-                if bringIntoView(law) {
-                    sleep(2)
-                    libShot(s, "04-card-2-also-law")
-                } else {
-                    libSkip(s, "04-card-2-also-law", "the law essay was not found under card 2")
-                }
-            }
         }
     }
 
@@ -451,6 +441,12 @@ final class StoreScreenshots: XCTestCase {
     private func openHomeCard(_ n: Int, _ title: String) -> Bool {
         let band = any("band-\(n)")
         if band.waitForExistence(timeout: 3) {
+            // Beside the open card (an iPad) the bands are a list of their own at the left: scrolled there.
+            for _ in 0..<6 where band.exists && !band.isHittable {
+                if band.frame.midY < app.windows.firstMatch.frame.midY { break }
+                nudgeUp(atX: band.frame.midX)
+                sleep(1)
+            }
             guard bringIntoView(band) else { return false }
             band.tap()
             sleep(4)
@@ -530,7 +526,7 @@ final class StoreScreenshots: XCTestCase {
 
     private func librarySettings() {
         let s = "settings"
-        guard goTab("Home"), tapIf(app.buttons["Settings"].firstMatch, wait: 10) else {
+        guard goTab("Home"), openSettings() else {
             libSkip(s, "01-offline", "Settings did not open")
             libSkip(s, "02-scroll-1", "Settings did not open")
             return
@@ -766,7 +762,8 @@ final class StoreScreenshots: XCTestCase {
 
     /// The viewer's title line holds the picture's name in curly quotes.
     private func viewerTitle() -> String {
-        let t = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "\u{201C}")).firstMatch
+        let named = any("viewer-title")
+        let t = named.exists ? named : app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "\u{201C}")).firstMatch
         guard t.exists else { return "" }
         return t.label.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}"))
     }
@@ -1055,10 +1052,23 @@ final class StoreScreenshots: XCTestCase {
     /// Scrolls until the element's top (or its bottom) sits at `fraction` of the window's height: short drags that hold
     /// still before the finger lifts, so nothing flings. False when the element is not found or does not get there.
     private func settle(_ e: XCUIElement, at fraction: CGFloat, bottom: Bool = false, x: CGFloat = 0.5) -> Bool {
+        let win = app.windows.firstMatch.frame
+        return settle(e, atY: win.minY + win.height * fraction, bottom: bottom, x: x)
+    }
+
+    /// Where the app's bar ends ("Artificial Minds" stands in the middle of its 48 points). The bar stays on every
+    /// screen, the reader's too, and on an iPad's tabs it sits lower, under the tab bar.
+    private var barBottom: CGFloat {
+        let title = app.staticTexts["bar-title"].firstMatch
+        let win = app.windows.firstMatch.frame
+        return title.exists && title.frame.height > 0 ? title.frame.midY + 24 : win.minY + win.height * 0.09
+    }
+
+    /// The same, to a height on the screen in points.
+    private func settle(_ e: XCUIElement, atY target: CGFloat, bottom: Bool = false, x: CGFloat = 0.5) -> Bool {
         guard e.waitForExistence(timeout: 8) else { return false }
         let win = app.windows.firstMatch.frame
         guard win.height > 0 else { return false }
-        let target = win.minY + win.height * fraction
         for _ in 0..<20 {
             let f = e.frame
             guard f.height > 0 else { return false }
@@ -1112,11 +1122,10 @@ final class StoreScreenshots: XCTestCase {
         }
         let caption = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Layer 3, enlarged. Attention")).firstMatch
         let drawing = app.webViews.images.matching(NSPredicate(format: "label CONTAINS %@", "Layer 3, enlarged, around")).firstMatch
-        let win = app.windows.firstMatch.frame
         var placed = settle(caption, at: 0.9, bottom: true)
         // A drawing taller than the room above its caption: its top goes just under the bar instead.
-        if drawing.exists && drawing.frame.height > 0 && drawing.frame.minY < win.minY + win.height * 0.09 {
-            placed = settle(drawing, at: 0.1)
+        if drawing.exists && drawing.frame.height > 0 && drawing.frame.minY < barBottom + 8 {
+            placed = settle(drawing, atY: barBottom + 20)
         }
         if placed {
             libShot(s, "02-attention-figure-3")
@@ -1185,7 +1194,7 @@ final class StoreScreenshots: XCTestCase {
         _ = tapIf(tab("Gallery"))   // a second tap takes the list back to its top
         sleep(4)
         let header = app.staticTexts["The Collection"].firstMatch
-        if settle(header, at: 0.11) {
+        if settle(header, atY: barBottom + 24) {
             sleep(3)   // the pictures arrive
             libShot(s, name)
         } else {
@@ -1204,7 +1213,7 @@ final class StoreScreenshots: XCTestCase {
         let heading = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Guess which of these two passages")).firstMatch
         let pickA = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Passage A")).firstMatch
         let win = app.windows.firstMatch.frame
-        _ = settle(heading, at: 0.1)
+        _ = settle(heading, atY: barBottom + 24)
         if !(pickA.exists && pickA.isHittable && pickA.frame.maxY < win.maxY - 40) {
             _ = settle(pickA, at: 0.88, bottom: true)
         }
@@ -1217,7 +1226,7 @@ final class StoreScreenshots: XCTestCase {
         }
         _ = libJump("AI detectors")
         let title = app.webViews.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "Run Pangram on both passages")).firstMatch
-        guard settle(title, at: 0.1) else {
+        guard settle(title, atY: barBottom + 24) else {
             libSkip(s, names[1], "the Pangram figure was not found")
             libSkip(s, names[2], "the Pangram figure was not found")
             backToTabs()
@@ -1254,7 +1263,7 @@ final class StoreScreenshots: XCTestCase {
         closeContents()
         _ = libJump("In the United States")
         let title = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "laws and bills on AI personhood")).firstMatch
-        guard settle(title, at: 0.075) else {
+        guard settle(title, atY: barBottom + 24) else {
             for n in names { libSkip(s, n, "the map's title was not found") }
             backToTabs()
             return
@@ -1301,7 +1310,8 @@ final class StoreScreenshots: XCTestCase {
     func testStoreScreenshotsLibrary() {
         libraryStart = Date()
         app.launch()
-        guard tab("Home").waitForExistence(timeout: 90) else {
+        if !tab("Home").waitForExistence(timeout: 90) { backToTabs() }   // the app reopens on a screen left open
+        guard tab("Home").waitForExistence(timeout: 10) else {
             libSkip("home", "01-top", "the tab bar did not appear after launch")
             return
         }

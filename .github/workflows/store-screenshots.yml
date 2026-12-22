@@ -83,7 +83,7 @@ jobs:
       - name: The driver in place of the UI tests, and the project
         working-directory: app
         run: |
-          rm -f UITests/*.swift
+          find UITests -mindepth 1 -delete   # main keeps tests in subfolders and one .m file too
           cp ../kit/Submission/screenshot-driver/StoreScreenshots.swift UITests/
           # The package's unit tests use @testable import, which a Release build refuses; the scheme here runs the
           # driver alone. This edits the runner's copy of project.yml only.
