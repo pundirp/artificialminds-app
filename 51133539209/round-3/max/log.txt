@@ -1,0 +1,5 @@
+000 root [root] 1674 ms: at the tabs after 1 taps
+000 root [root] 126 ms: at the tabs after 0 taps
+000 tap [menu] 1653 ms: tap 'Menu' id= [392,64 44x44]
+001 tap [talking-135-open] 1794 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [226,577 198x177]
+111 walk [talking-135] 250037 ms: end after 109 screens

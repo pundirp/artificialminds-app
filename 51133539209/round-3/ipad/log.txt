@@ -1,0 +1,10 @@
+000 root [root] 3234 ms: at the tabs after 1 taps
+000 root [root] 128 ms: at the tabs after 0 taps
+000 tap [menu] 1721 ms: tap 'Menu' id= [984,98 44x44]
+001 tap [likely-135-open] 1865 ms: tap '5, A Likely Story' id=tile-4 [428,685 175x200]
+038 walk [likely-135] 104476 ms: end after 36 screens
+038 root [root] 2357 ms: at the tabs after 1 taps
+038 tap [menu] 1684 ms: tap 'Menu' id= [984,98 44x44]
+038 drag [menu-lower] 1076 ms: dragged
+039 tap [attention-135-open] 1807 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [428,493 175x223]
+086 walk [attention-135] 115967 ms: end after 46 screens
