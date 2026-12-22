@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-shell-fix2
+  group: fable-shell-fix2-b
   cancel-in-progress: false
 jobs:
   mac:
@@ -21,7 +21,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { tag: mini-se, type: "iPad mini (A17 Pro)", second: "iPhone SE (3rd generation)" }
+          - { tag: ipad-duo, type: "iPad Pro 13-inch (M5)", second: "iPhone Duo" }
     defaults:
       run:
         shell: bash
@@ -56,7 +56,7 @@ jobs:
           rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
                        key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
           for t in d["devicetypes"]:
-              if t["name"] != want and not (want.startswith("iPad mini") and t["name"].startswith("iPad mini")): continue
+              if t["name"] != want: continue
               for x in rts:
                   if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
                       print(x["identifier"], t["identifier"]); raise SystemExit
@@ -144,8 +144,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { device: ipad, family: iPad, names: "'iPad Pro 13-inch (M5)'" }
-          - { device: duo, family: Duo, names: "'iPhone Duo'" }
           - { device: iphone, family: iPhone, names: "'iPhone 17 Pro Max' 'iPhone 17'" }
     steps:
       - uses: actions/checkout@v7

@@ -550,7 +550,7 @@ final class ShellFixTests: XCTestCase {
         launch()
         if isPad == false { XCUIDevice.shared.orientation = .landscapeLeft; sleep(2) }
         let width = app.frame.width
-        guard width >= 760 else { throw XCTSkip("a narrow screen has rows") }
+        guard width >= 700 else { throw XCTSkip("a narrow screen has rows") }
         tab("Latest").tap()
         sleep(2)
         shot("latest-wide-1")

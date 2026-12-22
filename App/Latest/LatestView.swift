@@ -36,7 +36,7 @@ struct LatestView: View {
             let visible = model.tab == .latest && model.readerPath.isEmpty
                 && model.presentedExperiment == nil && model.presentedPicture == nil
             let wide = width >= 700
-            let columns = width >= 1100 ? 3 : 2
+            let columns = typeSize.isAccessibilitySize ? 1 : width >= 1100 ? 3 : 2
             ScrollViewReader { proxy in
                 ScrollView {
                     // A plain stack, one view per month keyed by its heading, with the rows inside it (hunt ui-matrix-1:
@@ -132,7 +132,7 @@ struct LatestMonth: View {
                         // its column left the right half of a wide screen blank (Duet's item 15).
                         HStack(alignment: .top, spacing: 12) {
                             ForEach(line) { row in
-                                LatestRow(row: row, card: true, needsConnection: $needsConnection, opening: opening)
+                                LatestRow(row: row, card: true, alone: line.count == 1, needsConnection: $needsConnection, opening: opening)
                                     .frame(maxWidth: .infinity, alignment: .topLeading)
                             }
                         }
@@ -167,6 +167,8 @@ struct LatestRow: View {
     var row: LatestSection.Row
     /// The website's card (wide windows) or the phone's ruled row.
     var card: Bool
+    /// The only card of its line: it has the whole width, so the piece's own line stands under the title.
+    var alone = false
     @Binding var needsConnection: Bool
     var opening: (String) -> Void = { _ in }
     @State private var kept = true
@@ -248,8 +250,8 @@ struct LatestRow: View {
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            // The piece's own line, as on Home's open card: a wide card has the room for it.
-            if card, let line = row.piece.line {
+            // As on Home's open card. Beside another card the words would be a narrow, tall column.
+            if card, alone, let line = row.piece.line {
                 Text(line).font(Theme.serif(16)).lineSpacing(4).foregroundStyle(Theme.inkSoft)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
