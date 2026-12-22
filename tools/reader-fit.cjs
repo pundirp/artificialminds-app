@@ -36,6 +36,7 @@ async function check(browser, piece) {
     await page.goto(piece.url.replace('https://artificial-minds.org','https://offline.invalid'),{waitUntil:'load'});
     if (exp) await page.evaluate('(()=>{'+tidy+'\ntidyTop();'+extract('experimentType')+'(1);})()');
     const factors = max===1.35 ? [1.35] : [1.35,1.5,1.75,max];
+    const base = await page.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).fontSize));
     const baseline = await page.evaluate(()=>Array.from(document.querySelectorAll('svg text'),x=>parseFloat(getComputedStyle(x).fontSize)));
     for (const factor of factors) {
       await page.evaluate(({exp,factor})=>{
@@ -43,6 +44,8 @@ async function check(browser, piece) {
         else window.__amReceive({v:1,type:'env',text:factor,textMax:2,insets:{top:0,bottom:0,side:0}});
       },{exp,factor});
       await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))));
+      const actual = await page.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).fontSize));
+      if(Math.abs(actual-base*factor)>.1) errors.add([piece.id,width,factor,'scale',base,actual].join(' '));
       const result = await page.evaluate(({exp,baseline})=>{
         if (!document.querySelector('style[data-am]')) throw Error('style not installed');
         const bad = new Set(), rect = el=>el.getBoundingClientRect();

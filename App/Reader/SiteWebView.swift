@@ -417,6 +417,7 @@ struct SiteWebView: UIViewRepresentable {
       white-space: normal;
     }
     html[data-am-large] h1 { font-size: min(2.1rem, 11vw) !important; }
+    html[data-am-large] .wrap:has(#spectrum) h1::after { max-width: 100%; }
     html[data-am-large] .head > div { min-width: 0; }
     html[data-am-large] .exercise-grid { display: block; }
     html[data-am-large] .sent .tok { max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
@@ -466,7 +467,7 @@ struct SiteWebView: UIViewRepresentable {
     private static let experimentType = """
     (function(initial) {
       const root = document.documentElement;
-      let factor, width;
+      let factor, width, base;
       function apply(next) {
         if (next === factor && width === window.innerWidth) return;
         const first = factor === undefined;
@@ -477,11 +478,16 @@ struct SiteWebView: UIViewRepresentable {
               return rect.bottom > 0 && rect.top < window.innerHeight;
             }) : null;
         const top = anchor && anchor.getBoundingClientRect().top;
-        width = window.innerWidth;
+        // Re-measure only when a breakpoint can change. Reading the root on
+        // successive size changes can pick up the previous scaled size in WebKit.
+        if (first || width !== window.innerWidth) {
+          root.style.removeProperty('font-size');
+          base = parseFloat(getComputedStyle(root).fontSize);
+          width = window.innerWidth;
+        }
         factor = next;
         root.toggleAttribute('data-am-large', factor > 1.05);
-        root.style.fontSize = '';
-        if (factor !== 1) root.style.fontSize = parseFloat(getComputedStyle(root).fontSize) * factor + 'px';
+        root.style.fontSize = factor === 1 ? '' : base * factor + 'px';
         // Let the experiment remeasure diagrams just as it does after rotation.
         if (live || (first && factor !== 1)) {
           window.dispatchEvent(new Event('resize'));
