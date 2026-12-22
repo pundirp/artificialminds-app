@@ -64,7 +64,6 @@ public enum Motion {
     public static let closeDelay = 0.12
     public static let unroll = 0.85
     public static let unrollStagger = 0.045
-    public static let pictureFadeIn = 0.35
     /// cubic-bezier(.4, 0, .2, 1)
     public static let curve = (0.4, 0.0, 0.2, 1.0)
 }
