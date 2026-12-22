@@ -41,7 +41,7 @@ while let s = out.copyNextSampleBuffer() {
     CVPixelBufferLockBaseAddress(b, .readOnly)
     w = CVPixelBufferGetWidthOfPlane(b, 0); h = CVPixelBufferGetHeightOfPlane(b, 0)
     let stride0 = CVPixelBufferGetBytesPerRowOfPlane(b, 0), base = CVPixelBufferGetBaseAddressOfPlane(b, 0)!
-    if cur.count != w * h { cur = [UInt8](repeating: 0, count: w * h); prev = [] }
+    if cur.count != w * h { cur = [UInt8](repeating: 0, count: w * h) }   // the swap below hands back the older frame's room
     for y in 0..<h { cur.withUnsafeMutableBytes { _ = memcpy($0.baseAddress! + y * w, base + y * stride0, w) } }
     CVPixelBufferUnlockBaseAddress(b, .readOnly)
     let inside = from == 0 || (rec + t >= from && rec + t <= to)

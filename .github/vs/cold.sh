@@ -14,6 +14,7 @@ for i in $(seq 1 "$N"); do
   xcrun simctl io "$SIM" screenshot ".vs/end.png" > /dev/null 2>&1
   . .github/vs/rec.sh stop
   .vs/film .vs/clip.mp4 "$NAME-$i" "$HIGH" "$REC_T0" 0 0 "$OUT" | python3 -u .vs/scrub.py
+  [ "$i" -gt 2 ] || cp .vs/clip.mp4 "$OUT/$NAME-$i.mp4"
   python3 -I .github/vs/ink.py .vs/end.png "$NAME-$i" || true
   sips -Z 700 -s format jpeg -s formatOptions 50 .vs/end.png --out "$OUT/$NAME-$i-end.jpg" > /dev/null 2>&1
   T="$(xcrun simctl get_app_container "$SIM" $ID data)/Library/Caches/am-trace.txt"

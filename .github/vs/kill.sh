@@ -14,6 +14,7 @@ sleep 8
 xcrun simctl io "$SIM" screenshot ".vs/end.png" > /dev/null 2>&1
 . .github/vs/rec.sh stop
 .vs/film .vs/clip.mp4 "$NAME" "$HIGH" "$REC_T0" 0 0 "$OUT" | python3 -u .vs/scrub.py
+cp .vs/clip.mp4 "$OUT/$NAME.mp4"
 python3 -I .github/vs/ink.py .vs/end.png "$NAME"
 sips -Z 700 -s format jpeg -s formatOptions 50 .vs/end.png --out "$OUT/$NAME-end.jpg" > /dev/null 2>&1
 T="$(xcrun simctl get_app_container "$SIM" $ID data)/Library/Caches/am-trace.txt"

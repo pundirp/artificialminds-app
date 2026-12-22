@@ -1,6 +1,7 @@
-# Run 2b: the film reader compiles in smaller expressions.
+# Run 3: the film reader threw every older frame away in run 2 (it saw no move on main either); mended.
 # tag | kind (film, tests, s7) | device | points high | parts or tests
-film-se | film | iPhone SE (3rd generation) | 667 | about menu essay
-own-se | tests | iPhone SE (3rd generation) | 667 | VerifyShakeTests
-read1-se | tests | iPhone SE (3rd generation) | 667 | ReaderFlowUITests ReaderFixTests ReaderLayerStep4Tests ReaderInsetTests SourceNoteTests SourceNoteDismissalTests ContentsSelectionVisibilityTests
-s7-se | s7 | iPhone SE (3rd generation) | 667 | Step7eStartTests Step7bCoverTests/testA1_ForcedNoPaintNoStart Step7bCoverTests/testA3_ForcedNoLoad Step7bCoverTests/testB1_SettingsSpinner Step7ShellFixTests/test0_S703PrivacyAboutRepeated Step7ShellFixTests/test1_S704PlaceOverQuits Step7ShellFixTests/test3_S701SearchBack Step7ShellFixTests/test5_S702Experiment Step7ShellFixTests/test7_S706Settings
+film-se | film | iPhone SE (3rd generation) | 667 | about menu experiment kill kept jumps busy
+film-max | film | iPhone 17 Pro Max | 956 | about menu essay experiment kept jumps
+own-max | tests | iPhone 17 Pro Max | 956 | VerifyShakeTests
+read2-se | tests | iPhone SE (3rd generation) | 667 | ReaderLayerFixTests ReaderOutsideTests ReaderColumnTests SteadyPageTests
+read3-se | tests | iPhone SE (3rd generation) | 667 | JourneyTests

@@ -135,10 +135,11 @@ jobs:
               -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" "-only-testing:ArtificialMindsUITests/VerifyShakeTests/$3" ) > .vs/t.log 2>&1 < /dev/null
             . .github/vs/rec.sh stop
             { grep -E "^VS\||^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test" .vs/t.log || true; } | sed "s/^/[$2] /" | python3 -u .vs/scrub.py
+            cp .vs/clip.mp4 "vs-out/$2-$3.mp4"; { echo "rec $REC_T0"; grep "^VS-WINDOW" .vs/t.log; } > "vs-out/$2-$3.txt"
             grep "^VS-WINDOW" .vs/t.log | while read -r _ n a b; do .vs/film .vs/clip.mp4 "$2-$n" "$H" "$REC_T0" "$a" "$b" "$PWD/vs-out" < /dev/null | python3 -u .vs/scrub.py; done
           }
           for part in ${{ matrix.sel }}; do case "$part" in
-            about) cold "$SIM" old/$P main-about $ABOUT 4 16 "$H"; cold "$SIM" $P fix-about $ABOUT 10 16 "$H" ;;
+            about) cold "$SIM" old/$P main-about $ABOUT 4 14 "$H"; cold "$SIM" $P fix-about $ABOUT 10 14 "$H" ;;
             menu) filmtest old main testAboutFromTheMenu; filmtest . fix testAboutFromTheMenu ;;
             essay) cold "$SIM" old/$P main-essay $ESSAY 2 16 "$H"; cold "$SIM" $P fix-essay $ESSAY 10 16 "$H" ;;
             experiment) cold "$SIM" old/$P main-experiment $EXP 2 16 "$H"; cold "$SIM" $P fix-experiment $EXP 10 16 "$H" ;;

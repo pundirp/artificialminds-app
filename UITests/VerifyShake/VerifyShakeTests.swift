@@ -87,6 +87,24 @@ final class VerifyShakeTests: XCTestCase {
         }
     }
 
+    /// The page's part of the screen now, in greys, and the share of it (percent) that differs from an earlier picture.
+    private func grey() -> [UInt8] {
+        guard let cg = XCUIScreen.main.screenshot().image.cgImage else { return [] }
+        let w = cg.width, h = cg.height
+        var px = [UInt8](repeating: 255, count: w * h)
+        px.withUnsafeMutableBytes { p in
+            let c = CGContext(data: p.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)
+            c?.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        }
+        return Array(px[(w * (h * 20 / 100))..<(w * (h * 88 / 100))])
+    }
+    private func differs(_ a: [UInt8], _ b: [UInt8]) -> Double {
+        guard a.count == b.count, !a.isEmpty else { return 100 }
+        var n = 0
+        for i in 0..<a.count where abs(Int(a[i]) - Int(b[i])) > 40 { n += 1 }
+        return 100 * Double(n) / Double(a.count)
+    }
+
     /// The first words now standing in the middle of the page and their top.
     private func mark() -> (String, CGFloat)? {
         let h = app.frame.height
@@ -103,23 +121,22 @@ final class VerifyShakeTests: XCTestCase {
         for _ in 0..<4 { app.swipeUp() }
         sleep(2)
         hasText("law-scrolled")
-        let before = mark()
+        let before = grey()
         for (i, away) in [3, 20].enumerated() {
             XCUIDevice.shared.press(.home); sleep(UInt32(away))
             app.activate()
             window("background-\(i)", 5)
             hasText("background-\(i)")
         }
-        if let before {
-            let e = app.webViews.staticTexts.matching(NSPredicate(format: "label == %@", before.0)).firstMatch
-            print("VS|background|marked words from \(before.1) to \(e.exists ? e.frame.minY : -1)")
-            XCTAssertEqual(e.frame.minY, before.1, accuracy: 1, "the page stands where it stood")
-        } else { XCTFail("no words to mark") }
+        let back = differs(before, grey())
+        print(String(format: "VS|background|page differs from before by %.2f%% of its points", back))
+        XCTAssertLessThan(back, 0.5, "the page stands where it stood")
         for (i, turn) in [UIDeviceOrientation.landscapeLeft, .portrait, .landscapeRight, .portrait].enumerated() {
             XCUIDevice.shared.orientation = turn
             sleep(3)
             hasText("turn-\(i)")
         }
+        print(String(format: "VS|turns|after four turns the page differs by %.2f%% of its points", differs(before, grey())))
     }
 
     /// Turned while it opens: the page's first checks fall in the turn.
