@@ -1,0 +1,3 @@
+# tag | kind (film, tests, s7) | device | points high | parts or tests
+film-se | film | iPhone SE (3rd generation) | 667 | about menu essay
+own-se | tests | iPhone SE (3rd generation) | 667 | VerifyShakeTests

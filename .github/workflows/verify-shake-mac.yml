@@ -1,0 +1,185 @@
+# Temporary: the independent check of fable/fix-about-shake-1222-g2, on the owner's Mac (pattern: gate-mac.yml, 6362b7a).
+# Runs only on a push to this branch that changes .github/vs/mac.txt. Quiet fetch, every line filtered, own simulators
+# am-ci-<run id>-<tag>, deleted at the end. Never merged.
+name: verify-shake-mac
+on:
+  push:
+    branches: [fable/verify-shake-1222-v1]
+    paths: ['.github/vs/mac.txt']
+permissions:
+  contents: read
+concurrency:
+  group: verify-shake
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: python3 .github/vs/plan.py | tee -a "$GITHUB_OUTPUT"
+  mac:
+    name: ${{ matrix.tag }}
+    needs: plan
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get the commits (quiet)
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2) ;; *) echo "VS STOP: another runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          URL=https://github.com/pundirp/artificialminds-app.git
+          git fetch -q --depth 1 $URL "${{ github.sha }}" > /dev/null || { echo "VS fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          echo "VS checked out $(git rev-parse --short HEAD)"
+          mkdir -p .vs vs-out artifacts
+          if [ "${{ matrix.kind }}" = film ]; then
+            git fetch -q --depth 1 $URL 33c894a6c6e14b4ebadb55d96c18576ce99180a4 > /dev/null || { echo "VS fetch of main failed"; exit 1; }
+            git worktree add -q --detach old FETCH_HEAD > /dev/null || exit 1
+            cp -R UITests/VerifyShake old/UITests/VerifyShake
+            echo "VS main's commit $(git -C old rev-parse --short HEAD) beside it, App changed: $(git -C old status --porcelain App | wc -l | tr -d ' ')"
+          fi
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+      - name: The log filter
+        run: |
+          exec 2> /dev/null
+          cat > .vs/scrub.py <<'PY'
+          # Replaces the workspace path, the home folder, the account name and the machine's names in each line.
+          import os, subprocess, sys
+          reps = []
+          for v, tag in ((os.environ.get("GITHUB_WORKSPACE", ""), "WS"), (os.environ.get("HOME", ""), "HOME")):
+              if len(v) > 3: reps.append((v, tag))
+          home = os.environ.get("HOME", "").rstrip("/")
+          if home: reps.append((os.path.basename(home), "ACCOUNT"))
+          for k in ("ComputerName", "LocalHostName", "HostName"):
+              try: v = subprocess.run(["scutil", "--get", k], capture_output=True, text=True).stdout.strip()
+              except Exception: v = ""
+              if len(v) > 2: reps.append((v, "MACHINE"))
+          n = os.uname().nodename
+          if len(n) > 2: reps.append((n, "MACHINE")); reps.append((n.split(".")[0], "MACHINE"))
+          reps = [r for r in reps if len(r[0]) > 2 and r[0] not in ("am-mac", "am-mac-2")]
+          reps.sort(key=lambda r: -len(r[0]))
+          src = open(sys.argv[1], errors="replace") if len(sys.argv) > 1 else sys.stdin
+          try:
+              for line in src:
+                  for a, b in reps: line = line.replace(a, b)
+                  sys.stdout.write(line); sys.stdout.flush()
+          except BaseException:
+              os._exit(0)
+          PY
+      - name: Create this job's simulator
+        run: |
+          exec 2> /dev/null
+          python3 - "${{ matrix.type }}" "am-ci-${{ github.run_id }}-${{ matrix.tag }}" <<'PY' | python3 -u .vs/scrub.py
+          import json, re, subprocess, sys
+          def sim(*a): return subprocess.check_output(["xcrun", "simctl", *a], text=True, stderr=subprocess.DEVNULL)
+          t = next(t for t in json.loads(sim("list", "--json", "devicetypes"))["devicetypes"] if t["name"] == sys.argv[1])
+          rts = sorted([x for x in json.loads(sim("list", "--json", "runtimes"))["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          rt = next(x for x in rts if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])))
+          open(".vs/sim.txt", "w").write(sim("create", sys.argv[2], t["identifier"], rt["identifier"]).strip())
+          print("VS simulator", t["name"], rt["name"])
+          PY
+          [ -s .vs/sim.txt ]
+      - name: Generate the projects and build
+        timeout-minutes: 15
+        run: |
+          exec 2> /dev/null
+          SIM="$(cat .vs/sim.txt)"
+          xcrun simctl boot "$SIM" > /dev/null 2>&1
+          BIN="$(sh tools/install-xcodegen.sh)"
+          case "$BIN" in /*) ;; *) BIN="$PWD/$BIN";; esac
+          ROOT="$PWD"; bad=0
+          for tree in . old; do
+            [ -d "$tree/App" ] || continue
+            cd "$ROOT/$tree"
+            "$BIN/xcodegen" generate --spec project.yml > "$ROOT/.vs/xcodegen.log" 2>&1 || { echo "VS xcodegen failed"; exit 1; }
+            rc=0
+            xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
+              -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > "$ROOT/.vs/build.log" 2>&1 || rc=$?
+            cd "$ROOT"
+            { grep -E "error:|\*\* (TEST )?BUILD" .vs/build.log || true; } | head -30 | python3 -u .vs/scrub.py
+            echo "VS build of ${tree/#./fix} rc=$rc, $(( $(date +%s) - JOB_T0 )) s"; [ "$rc" = 0 ] || bad=1
+          done
+          xcrun swiftc -O .github/vs/film.swift -o .vs/film > .vs/film.log 2>&1 || { python3 -u .vs/scrub.py .vs/film.log | grep error: | head; bad=1; }
+          xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+          exit "$bad"
+      - name: Film, main beside the fix
+        if: matrix.kind == 'film'
+        timeout-minutes: 26
+        run: |
+          exec 2> /dev/null
+          set +e
+          SIM="$(cat .vs/sim.txt)"; H="${{ matrix.high }}"
+          P=DerivedData/Build/Products/Debug-iphonesimulator/ArtificialMinds.app
+          ABOUT=about/about.html; ESSAY=can-artificial-minds-feel/can-artificial-minds-feel.html; EXP=can-artificial-minds-feel/c05-grammar-trap.html
+          left() { echo $(( JOB_T0 + 27 * 60 - $(date +%s) )); }
+          cold() { [ "$(left)" -gt 60 ] && bash .github/vs/cold.sh "$@" || echo "VS|no time left for $3"; }
+          filmtest() { # tree name test
+            [ "$(left)" -gt 90 ] || { echo "VS|no time left for $2"; return; }
+            . .github/vs/rec.sh start "$SIM"
+            ( cd "$1" && perl -e 'alarm shift; exec @ARGV' "$(left)" xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" "-only-testing:ArtificialMindsUITests/VerifyShakeTests/$3" ) > .vs/t.log 2>&1 < /dev/null
+            . .github/vs/rec.sh stop
+            { grep -E "^VS\||^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test" .vs/t.log || true; } | sed "s/^/[$2] /" | python3 -u .vs/scrub.py
+            grep "^VS-WINDOW" .vs/t.log | while read -r _ n a b; do .vs/film .vs/clip.mp4 "$2-$n" "$H" "$REC_T0" "$a" "$b" "$PWD/vs-out" < /dev/null | python3 -u .vs/scrub.py; done
+          }
+          for part in ${{ matrix.sel }}; do case "$part" in
+            about) cold "$SIM" old/$P main-about $ABOUT 4 16 "$H"; cold "$SIM" $P fix-about $ABOUT 10 16 "$H" ;;
+            menu) filmtest old main testAboutFromTheMenu; filmtest . fix testAboutFromTheMenu ;;
+            essay) cold "$SIM" old/$P main-essay $ESSAY 2 16 "$H"; cold "$SIM" $P fix-essay $ESSAY 10 16 "$H" ;;
+            experiment) cold "$SIM" old/$P main-experiment $EXP 2 16 "$H"; cold "$SIM" $P fix-experiment $EXP 10 16 "$H" ;;
+            busy) for x in about:$ABOUT essay:$ESSAY experiment:$EXP; do cold "$SIM" $P "fix-busy-${x%%:*}" "${x#*:}" 2 24 "$H" -uiTestingForce BUSY; done ;;
+            kill) for x in experiment:$EXP essay:$ESSAY; do for t in main:old/$P fix:$P; do bash .github/vs/kill.sh "$SIM" "${t#*:}" "${t%%:*}-kill-${x%%:*}" "${x#*:}" "$H"; done; done ;;
+            jumps) filmtest . fix testContentsJumps; filmtest old main testContentsJumps ;;
+            kept) filmtest . fix testKeptPlace; filmtest old main testKeptPlace ;;
+          esac; echo "VS $part done, $(( $(date +%s) - JOB_T0 )) s into the job"; done
+      - name: Tests on the fix
+        if: matrix.kind != 'film'
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          set +e
+          SIM="$(cat .vs/sim.txt)"; export TEST_RUNNER_AM_DEVICE=iphone
+          xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
+          xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
+          if [ "${{ matrix.kind }}" = s7 ]; then mkdir -p .vs/s7; export TEST_RUNNER_S7_OUT="$PWD/.vs/s7"; echo "VS step 7 proofs switched on"; fi
+          SEL=(); for s in ${{ matrix.sel }}; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
+          perl -e 'alarm shift; exec @ARGV' $(( JOB_T0 + 27 * 60 - $(date +%s) )) xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" \
+            -resultBundlePath "$PWD/artifacts/t.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
+          rc=$?
+          { grep -E "^VS\||^STEADY\||^S7[A-Z]*\||^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-600 | python3 -u .vs/scrub.py
+          echo "VS ${{ matrix.tag }} rc=$rc, $(( $(date +%s) - JOB_T0 )) s"
+          mkdir -p .vs/att
+          xcrun xcresulttool export attachments --path artifacts/t.xcresult --output-path .vs/att > /dev/null 2>&1
+          for f in $(find .vs/att -name "*.png" -size +20k | head -60); do sips -Z 700 -s format jpeg -s formatOptions 50 "$f" --out "vs-out/$(basename "$f" .png).jpg" > /dev/null 2>&1; done
+          python3 -I -c 'import json; [print("VS picture", a["exportedFileName"], a.get("suggestedHumanReadableName","")[:60]) for t in json.load(open(".vs/att/manifest.json")) for a in t["attachments"] if "vs-" in a.get("suggestedHumanReadableName","")]' | python3 -u .vs/scrub.py
+          exit "$rc"
+      - name: Delete this job's simulator only
+        if: always()
+        run: |
+          exec 2> /dev/null
+          [ -s .vs/sim.txt ] || exit 0
+          xcrun simctl shutdown "$(cat .vs/sim.txt)" > /dev/null 2>&1
+          xcrun simctl delete "$(cat .vs/sim.txt)" > /dev/null 2>&1 && echo "VS simulator deleted" || echo "VS simulator NOT deleted"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: vs-${{ matrix.tag }}
+          path: vs-out
+          retention-days: 5
+          if-no-files-found: ignore
