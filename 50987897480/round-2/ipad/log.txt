@@ -1,0 +1,29 @@
+000 root [root] 1601 ms: at the tabs after 1 taps
+000 tap [menu] 1555 ms: tap 'Menu' id= [984,98 44x44]
+000 drag [menu-lower] 988 ms: dragged
+001 tap [finch-open] 1649 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [242,493 174x223]
+021 walk [finch] 44113 ms: end after 19 screens
+021 root [root] 1666 ms: at the tabs after 1 taps
+021 tap [menu] 1558 ms: tap 'Menu' id= [984,98 44x44]
+021 drag [menu-lower] 1007 ms: dragged
+022 tap [truck-open] 1696 ms: tap '10, Your Order Is on the Truck' id=tile-8 [242,728 174x223]
+076 walk [truck] 158161 ms: end after 53 screens
+076 root [root] 2419 ms: at the tabs after 1 taps
+076 tap [menu] 1567 ms: tap 'Menu' id= [984,98 44x44]
+076 drag [menu-lower] 1004 ms: dragged
+077 tap [folding-open] 1657 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [428,728 175x223]
+136 walk [folding] 196709 ms: end after 58 screens
+136 root [root] 2678 ms: at the tabs after 1 taps
+136 tap [menu] 1566 ms: tap 'Menu' id= [984,98 44x44]
+136 drag [menu-lower] 987 ms: dragged
+137 tap [camera-open] 1667 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [615,728 174x223]
+163 walk [camera] 60756 ms: end after 25 screens
+163 root [root] 1833 ms: at the tabs after 1 taps
+163 tap [menu] 1570 ms: tap 'Menu' id= [984,98 44x44]
+164 tap [end-open] 1658 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [242,685 174x200]
+165 fling [fin] 15673 ms: flung 26
+166 tap [end-readmore] 3147 ms: tap 'Where to read more' id=contents-readmore [22,565 265x45]
+172 walk [end-further-reading] 15930 ms: stopped at 6 screens, the end not reached
+173 fling [end-again] 5275 ms: flung 8
+174 tap [end-share] 3916 ms: tap 'Share, Share' id= [326,1213 689x57]
+175 drag [end-share-2] 1914 ms: dragged

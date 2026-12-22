@@ -1,0 +1,9 @@
+window 1032x1376
+2 'Artificial Minds' id= v='' [0,0 1032x1376]
+         9 'Save to Photos' id= v='' [796,1116 224x38]
+         9 'Copy link' id= v='' [796,1154 224x38]
+         9 'Share' id= v='' [796,1192 224x38]
+        1 'Vertical scroll bar, 1 page' id= v='0%' [987,1132 30x82]
+        1 'Horizontal scroll bar, 1 page' id= v='0%' [796,1181 204x30]
+        1 'Vertical scroll bar, 1 page' id= v='0%' [987,1132 30x82]
+        1 'Horizontal scroll bar, 1 page' id= v='0%' [796,1181 204x30]

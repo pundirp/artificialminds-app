@@ -1,0 +1,5 @@
+window 1032x1376
+2 'Artificial Minds' id= v='' [0,0 1032x1376]
+   1 'dismiss popup' id=PopoverDismissRegion v='' [0,0 1032x1376]
+              1 '' id=ActivityListView v='' [649,91 375x359]
+               1 '' id=ShareSheet.RemoteContainerView v='' [649,91 375x359]

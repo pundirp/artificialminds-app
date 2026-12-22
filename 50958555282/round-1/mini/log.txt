@@ -1,0 +1,56 @@
+001 launch [first-open] 4210 ms: launched with []
+001 root [root] 85 ms: at the tabs after 0 taps
+002 tap [home] 1772 ms: tap 'Home' id= [212,36 78x36]
+003 tap [latest] 1758 ms: tap 'Latest' id= [290,36 81x36]
+008 walk [latest] 8362 ms: stopped at 6 screens, the end not reached
+009 tap [gallery] 1607 ms: tap 'Gallery' id= [371,36 87x36]
+010 tap [experiments] 1581 ms: tap 'Experiments' id= [458,36 129x36]
+013 walk [experiments] 5616 ms: end after 2 screens
+013 root [root] 55 ms: at the tabs after 0 taps
+014 tap [home-cards] 1585 ms: tap 'Home' id= [212,36 78x36]
+015 tap [home-intro-closed] 1091 ms: NOT FOUND id=intro-close
+016 tap [card-Still-Point] 1584 ms: tap 'Still Point Gallery' id=band-1 [16,160 312x86]
+017 tap [card-Can-Artificial-Minds-Feel] 1564 ms: tap 'Can Artificial Minds Feel? Search Me.' id=band-2 [16,247 312x86]
+018 tap [card-Who-Learns-Faster] 1593 ms: tap 'Who Learns Faster, a Toddler or a Chatbot?' id=band-3 [16,334 312x86]
+019 tap [card-A-Likely-Story] 1583 ms: tap 'A Likely Story' id=band-4 [16,421 312x86]
+020 tap [card-A-Talking-Machine] 1587 ms: tap 'A Talking Machine of Your Own' id=band-5 [16,508 312x86]
+021 tap [card-Who-Killed-Aldous] 1625 ms: tap 'Who Killed Aldous Finch? A Transformer Explainer' id=band-6 [16,595 312x86]
+022 tap [card-The-AI-Future-Canon] 1576 ms: tap 'The AI-Future Canon' id=band-7 [16,682 312x86]
+023 tap [card-Your-Order-Is] 1580 ms: tap 'Your Order Is on the Truck' id=band-8 [16,769 312x86]
+024 tap [card-Folding-a-Protein] 1581 ms: tap 'Folding a Protein, Folding a Shirt' id=band-9 [16,856 312x86]
+025 tap [card-Same-Camera] 1601 ms: tap 'Same Camera, New Lens LoRA Fine‑Tuning' id=band-10 [16,943 312x86]
+025 root [root] 70 ms: at the tabs after 0 taps
+026 tap [gallery-top] 1581 ms: tap 'Gallery' id= [371,36 87x36]
+027 tap [viewer] 1546 ms: tap 'Today's picture: Open Past What It Can Hold' id=gallery-today [22,284 700x525]
+028 tap [viewer-about] 1574 ms: NOT FOUND id=viewer-about
+029 drag [viewer-next] 603 ms: dragged
+029 root [root] 1526 ms: at the tabs after 1 taps
+030 tap [gallery-back] 1596 ms: tap 'Gallery' id= [371,36 87x36]
+031 tap [search] 1541 ms: tap 'Search' id= [608,98 44x44]
+032 type [search-typed] 429 ms: typed 'memory', keyboard shown before
+033 type [search-done] 359 ms: typed '
+', keyboard shown before
+036 walk [search-list] 6171 ms: end after 2 screens
+037 tap [search-open] 3108 ms: tapped after a scroll by the test: 'Monday’s lesson is still there on Friday, Sleep helps turn the day into lasting ' id=search-row [66,-923 656x65]
+037 root [root] 3317 ms: at the tabs after 2 taps
+038 tap [menu-open] 1563 ms: tap 'Menu' id= [696,98 44x44]
+039 walk [menu] 3060 ms: end after 0 screens
+040 tap [site-map] 1653 ms: tap 'Full site map' id= [98,292 98x44]
+040 root [root] 1514 ms: at the tabs after 1 taps
+040 tap [menu-again] 1558 ms: tap 'Menu' id= [696,98 44x44]
+041 tap [settings] 1654 ms: tap 'Settings' id= [584,292 61x44]
+042 walk [settings] 3099 ms: end after 0 screens
+042 root [root] 1561 ms: at the tabs after 1 taps
+043 tap [share-app] 1551 ms: tap 'Share' id= [652,98 44x44]
+044 tapxy [share-away] 418 ms: tapped 0.5, 0.03
+044 root [root] 61 ms: at the tabs after 0 taps
+045 rotate [turned-tabs] 79 ms: turned to left
+046 tap [turned-home] 6072 ms: NOT FOUND label=Home type=button
+047 tap [turned-latest] 6089 ms: NOT FOUND label=Latest type=button
+048 tap [turned-gallery] 6093 ms: NOT FOUND label=Gallery type=button
+049 tap [turned-experiments] 6086 ms: NOT FOUND label=Experiments type=button
+049 tap [menu] 1569 ms: tap 'Menu' id= [1085,34 44x44]
+050 tap [turned-essay] 1634 ms: tapped after a scroll by the test: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [666,817 174x223]
+056 walk [turned-essay] 9162 ms: stopped at 5 screens, the end not reached
+057 tap [turned-contents] 2375 ms: tap 'Contents' id= [997,34 44x44]
+058 rotate [turned-back] 67 ms: turned to portrait

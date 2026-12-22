@@ -1,0 +1,21 @@
+000 root [root] 1832 ms: at the tabs after 1 taps
+000 tap [menu] 1586 ms: tap 'Menu' id= [392,64 44x44]
+001 tap [truck-open] 1647 ms: tapped after a scroll by the test: '10, Your Order Is on the Truck' id=tile-8 [226,1001 198x176]
+092 walk [truck] 252261 ms: stopped at 90 screens, the end not reached
+092 root [root] 2425 ms: at the tabs after 1 taps
+092 tap [menu] 1569 ms: tap 'Menu' id= [392,64 44x44]
+093 tap [folding-open] 1694 ms: tapped after a scroll by the test: '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,1190 198x200]
+094 walk [folding] 6485 ms: end after 0 screens
+094 root [root] 2674 ms: at the tabs after 1 taps
+094 tap [menu] 1546 ms: tap 'Menu' id= [392,64 44x44]
+095 tap [camera-open] 1671 ms: tapped after a scroll by the test: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [226,1190 198x200]
+140 walk [camera] 101084 ms: end after 44 screens
+140 root [root] 1793 ms: at the tabs after 1 taps
+140 tap [menu] 1592 ms: tap 'Menu' id= [392,64 44x44]
+141 tap [end-open] 1682 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [226,365 198x199]
+142 fling [fin] 15187 ms: flung 26
+143 tap [end-readmore] 3191 ms: tap 'Where to read more Sources, Where to read more Sources' id= [16,235 408x95]
+150 walk [end-further-reading] 15665 ms: stopped at 6 screens, the end not reached
+151 fling [end-again] 5203 ms: flung 8
+152 tap [end-share] 3714 ms: tap 'Share, Share' id= [17,765 406x57]
+153 drag [end-share-2] 1855 ms: dragged

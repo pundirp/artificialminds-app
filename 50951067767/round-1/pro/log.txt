@@ -1,0 +1,12 @@
+007 launch [first-open] 3665 ms: launched with []
+008 wait [first-open-settled] 4011 ms: waited
+009 drag [home-swipe-1] 1777 ms: dragged
+010 drag [home-swipe-2] 1409 ms: dragged
+012 walk [home] 6053 ms: end after 1 screens
+013 tap [latest] 3275 ms: tap 'Latest' id= [108,795 101x54]
+016 walk [latest] 9449 ms: end after 2 screens
+017 tap [gallery] 3273 ms: tap 'Gallery' id= [191,795 101x54]
+018 tap [experiments] 3179 ms: tap 'Experiments' id= [275,795 101x54]
+020 walk [experiments] 5904 ms: end after 1 screens
+021 tap [home-again] 3214 ms: tap 'Home' id= [25,795 101x54]
+022 tap [menu] 1939 ms: tap 'Menu' id= [354,64 44x44]

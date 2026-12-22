@@ -1,0 +1,31 @@
+006 tap [contents-to-ch3] 2797 ms: tap '3. Four Harry Potter books, taken in at once' id=contents-ch3 [22,226 358x45]
+007 tap [reader-menu] 3178 ms: tap 'Menu' id= [354,64 44x44]
+008 tap [reader-settings] 3209 ms: tap 'Settings' id= [324,118 61x44]
+009 tap [size-135] 2580 ms: tap 'Extra large 135%' id=size-135 [205,403 175x44]
+011 walk [settings] 7718 ms: end after 1 screens
+012 tap [reader-at-135] 3204 ms: tap 'Done' id= [342,78 44x44]
+013 drag [reader-135-next] 3610 ms: dragged
+014 drag [reader-135-next2] 3604 ms: dragged
+019 tap [back-to-latest] 3111 ms: tap 'Back' id= [2,64 44x44]
+020 tap [search] 2516 ms: tap 'Search' id= [266,64 44x44]
+021 tap [search-field] 1703 ms: tap 'Search Artificial Minds' id=search-field [64,142 296x44]
+022 type [search-octopus] 614 ms: typed 'octopus', keyboard shown before
+023 type [search-octopus-return] 535 ms: typed '
+', keyboard shown before
+024 tap [search-result-open] 2011 ms: tap 'B. Sources, “Lobsters, octopus and crabs recognised as sentient beings.”' id=search-row [66,268 314x88]
+025 tap [search-back] 4989 ms: tap 'Back' id= [2,64 44x44]
+026 tap [search-clear] 1872 ms: tap 'Clear' id= [315,142 58x44]
+026 tap [search-field-2] 1736 ms: tap 'Search Artificial Minds' id=search-field [64,142 296x44]
+027 type [search-breakfast] 736 ms: typed 'breakfast
+', keyboard shown before
+028 tap [search-breakfast-open] 1958 ms: tap 'Slow to learn, quick to catch on, Back at the breakfast table, the two-year-old ' id=search-row [66,349 314x111]
+029 tap [search-back-2] 3131 ms: tap 'Back' id= [2,64 44x44]
+030 tap [search-clear-2] 1905 ms: tap 'Clear' id= [324,142 49x44]
+030 tap [search-field-3] 1738 ms: tap 'Search Artificial Minds' id=search-field [64,142 296x44]
+031 type [search-two-words] 735 ms: typed 'camera lens
+', keyboard shown before
+031 tap [search-clear-3] 1959 ms: tap 'Clear' id= [323,142 51x44]
+031 tap [search-field-4] 1709 ms: tap 'Search Artificial Minds' id=search-field [64,142 296x44]
+032 type [search-nothing] 740 ms: typed 'xylograph
+', keyboard shown before
+033 tap [search-closed] 6107 ms: NOT FOUND label=Close type=button

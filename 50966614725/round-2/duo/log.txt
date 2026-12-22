@@ -1,0 +1,24 @@
+000 root [root] 3801 ms: at the tabs after 2 taps
+000 tap [menu] 1611 ms: tap 'Menu' id= [334,2 44x44]
+001 tap [feel-open] 1743 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [201,122 165x200]
+071 walk [feel] 152353 ms: end after 69 screens
+071 root [root] 1761 ms: at the tabs after 1 taps
+071 tap [menu] 1708 ms: tap 'Menu' id= [334,2 44x44]
+072 tap [law-open] 1740 ms: tap '3, Artificial Minds and the Law' id=tile-2b [24,334 165x200]
+163 walk [law] 270604 ms: stopped at 90 screens, the end not reached
+163 root [root] 2573 ms: at the tabs after 1 taps
+163 tap [menu] 1608 ms: tap 'Menu' id= [334,2 44x44]
+164 tap [toddler-open] 1714 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [201,334 165x200]
+255 walk [toddler] 220018 ms: stopped at 90 screens, the end not reached
+255 root [root] 2022 ms: at the tabs after 1 taps
+255 tap [menu] 1604 ms: tap 'Menu' id= [334,2 44x44]
+256 tap [likely-open] 1772 ms: tap '5, A Likely Story' id=tile-4 [24,546 165x200]
+347 walk [likely] 215020 ms: stopped at 90 screens, the end not reached
+347 root [root] 2100 ms: at the tabs after 1 taps
+347 tap [menu] 1595 ms: tap 'Menu' id= [334,2 44x44]
+348 tap [talking-open] 1706 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [201,546 165x200]
+439 walk [talking] 198323 ms: stopped at 90 screens, the end not reached
+439 root [root] 1933 ms: at the tabs after 1 taps
+439 tap [menu] 1618 ms: tap 'Menu' id= [334,2 44x44]
+440 tap [finch-open] 1695 ms: tapped after a scroll by the test: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [24,758 165x223]
+497 walk [finch] 119632 ms: end after 56 screens

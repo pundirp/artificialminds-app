@@ -1,0 +1,27 @@
+000 root [root] 1643 ms: at the tabs after 1 taps
+000 tap [exp-tab] 1555 ms: tap 'Experiments' id= [602,36 129x36]
+001 tap [exp3-open] 1554 ms: tap '3. The Grammar Trap. Take the word I out. See what is left.' id= [136,857 760x196]
+002 shot [exp3-top] 0 ms: picture only
+003 drag [exp3-down] 1056 ms: dragged
+004 tap [exp3-word] 6190 ms: NOT FOUND label=I
+005 tap [exp3-word-2] 6183 ms: NOT FOUND label=I
+006 drag [exp3-down-2] 1064 ms: dragged
+007 tap [exp3-word-3] 6170 ms: NOT FOUND label=I
+008 shot [exp3-state] 0 ms: picture only
+011 walk [exp3] 6410 ms: end after 2 screens
+011 root [root] 1596 ms: at the tabs after 1 taps
+011 tap [exp-tab] 1573 ms: tap 'Experiments' id= [602,36 129x36]
+012 tap [exp4-open] 1567 ms: tap '4. The Stitched Movie. Check whether experience really runs unbroken.' id= [136,1065 760x196]
+013 until [exp4-flicker-in-sight] 2132 ms: in sight after 1 swipes: 'Start the flicker' id= [223,846 152x49]
+022 tap [exp4-flicker] 1859 ms: tap 'Start the flicker' id= [223,623 152x49]
+023 tap [exp4-paused] 1916 ms: tap 'Pause' id= [223,623 82x49]
+029 walk [exp4] 13104 ms: end after 6 screens
+030 until [exp4-gaps-in-sight] 3586 ms: in sight after 2 swipes: 'Close the gaps' id= [223,1007 147x49]
+037 tap [exp4-gaps] 1895 ms: tap 'Close the gaps' id= [223,1226 147x49]
+037 root [root] 1617 ms: at the tabs after 1 taps
+037 tap [exp-tab] 1589 ms: tap 'Experiments' id= [602,36 129x36]
+038 tap [exp5-open] 1566 ms: tap '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id= [136,1273 760x196]
+039 shot [exp5-top] 0 ms: picture only
+040 drag [exp5-down] 1046 ms: dragged
+042 walk [exp5] 4836 ms: end after 1 screens
+043 shot [exp5-end] 0 ms: picture only

@@ -1,0 +1,2 @@
+001 launch [first-open] 3378 ms: launched with []
+002 tap [menu] 2123 ms: tap 'Menu' id= [354,64 44x44]

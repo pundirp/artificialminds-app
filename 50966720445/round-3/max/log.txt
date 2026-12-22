@@ -1,0 +1,20 @@
+000 root [root] 2802 ms: at the tabs after 1 taps
+000 tap [exp-tab] 1726 ms: tap 'Experiments' id= [310,877 104x54]
+001 tap [exp1-open] 1591 ms: tap '1. The Mirror Search. Try to catch the one doing the reading.' id= [22,322 396x112]
+002 walk [exp1] 3865 ms: end after 0 screens
+002 root [root] 1555 ms: at the tabs after 1 taps
+002 tap [exp-tab] 1697 ms: tap 'Experiments' id= [310,877 104x54]
+003 tap [exp2-open] 1624 ms: tap '2. Human or Machine?. Guess who wrote each one.' id= [22,446 396x110]
+009 walk [exp2] 15983 ms: end after 5 screens
+009 root [root] 2145 ms: at the tabs after 1 taps
+009 tap [exp-tab] 1774 ms: tap 'Experiments' id= [310,877 104x54]
+010 tap [exp3-open] 1766 ms: tap '3. The Grammar Trap. Take the word I out. See what is left.' id= [22,569 396x111]
+019 walk [exp3] 21165 ms: end after 8 screens
+019 root [root] 1628 ms: at the tabs after 1 taps
+019 tap [exp-tab] 1554 ms: tap 'Experiments' id= [310,877 104x54]
+020 tap [exp4-open] 1581 ms: tap '4. The Stitched Movie. Check whether experience really runs unbroken.' id= [22,692 396x112]
+034 walk [exp4] 29855 ms: end after 13 screens
+034 root [root] 1676 ms: at the tabs after 1 taps
+034 tap [exp-tab] 1581 ms: tap 'Experiments' id= [310,877 104x54]
+035 tap [exp5-open] 1562 ms: tap '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id= [22,817 396x112]
+036 walk [exp5] 3759 ms: end after 0 screens

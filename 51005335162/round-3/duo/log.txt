@@ -1,0 +1,41 @@
+000 host [size-normal] 261 ms: host textsize large: ok
+000 root [root] 1650 ms: at the tabs after 1 taps
+001 duo [opened] 5054 ms: hinge asked for 180.0 degrees; window now 669.0 x 951.0, 2 screens
+001 root [root] 75 ms: at the tabs after 0 taps
+001 tap [menu] 1557 ms: tap 'Menu' id= [819,1 44x44]
+001 drag [menu-lower] 1163 ms: dragged
+002 tap [attention-tail-open] 1603 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [639,63 146x246]
+003 fling [attention-tail-end] 22839 ms: flung 40
+049 walk [attention-tail] 103319 ms: (held by way 0) stopped at 45 screens, the end not reached
+049 root [root] 1737 ms: at the tabs after 1 taps
+049 tap [menu] 1556 ms: tap 'Menu' id= [819,1 44x44]
+049 drag [menu-lower] 1050 ms: dragged
+050 tap [canon-tail-open] 1644 ms: tap '9, The AI-Future Canon' id=tile-7 [165,321 146x246]
+051 fling [canon-tail-end] 19540 ms: flung 40
+076 walk [canon-tail] 50960 ms: (held by way 0) stopped at 24 screens, the end not reached
+076 root [root] 1619 ms: at the tabs after 1 taps
+076 tap [menu] 1656 ms: tap 'Menu' id= [819,1 44x44]
+076 drag [menu-lower] 1132 ms: dragged
+077 tap [truck-tail-open] 1609 ms: tap '10, Your Order Is on the Truck' id=tile-8 [323,321 146x246]
+078 fling [truck-tail-end] 28660 ms: flung 40
+154 walk [truck-tail] 209040 ms: (held by way 0) stopped at 75 screens, the end not reached
+154 root [root] 2453 ms: at the tabs after 1 taps
+154 tap [menu] 1602 ms: tap 'Menu' id= [819,1 44x44]
+154 drag [menu-lower] 1070 ms: dragged
+155 tap [folding-tail-open] 1600 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [481,321 145x246]
+156 fling [folding-tail-end] 31579 ms: flung 40
+187 walk [folding-tail] 91334 ms: (held by way 0) stopped at 30 screens, the end not reached
+187 root [root] 2956 ms: at the tabs after 1 taps
+188 host [size-ax5] 772 ms: host textsize accessibility-extra-extra-extra-large: ok
+189 tap [home-top-ax5] 2315 ms: tap 'Home' id= [881,434 44x58]
+192 walk [home-scroll-ax5] 12039 ms: (held by way 2) end after 3 screens
+192 root [root] 120 ms: at the tabs after 0 taps
+192 tap [menu] 1661 ms: tap 'Menu' id= [819,16 44x44]
+193 until [menu-lower-ax5] 9434 ms: in sight after 7 swipes: '10, Your Order Is on the Truck' id=tile-8 [165,444 621x276]
+194 tap [truck-ax5-open] 1671 ms: tap '10, Your Order Is on the Truck' id=tile-8 [165,365 621x276]
+235 walk [truck-ax5] 152329 ms: (held by way 2) stopped at 40 screens, the end not reached
+235 root [root] 2418 ms: at the tabs after 1 taps
+235 tap [menu] 1648 ms: tap 'Menu' id= [819,16 44x44]
+236 until [menu-lower-ax5] 8819 ms: in sight after 7 swipes: '9, The AI-Future Canon' id=tile-7 [165,260 621x217]
+237 tap [canon-ax5-open] 1612 ms: tap '9, The AI-Future Canon' id=tile-7 [165,182 621x217]
+250 walk [canon-ax5] 27376 ms: (held by way 2) stopped at 12 screens, the end not reached

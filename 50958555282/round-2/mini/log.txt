@@ -1,0 +1,12 @@
+000 root [root] 1727 ms: at the tabs after 1 taps
+000 tap [menu] 1565 ms: tap 'Menu' id= [696,98 44x44]
+001 tap [feel-open] 1646 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [284,351 175x200]
+016 walk [feel] 27144 ms: end after 14 screens
+016 root [root] 1688 ms: at the tabs after 1 taps
+016 tap [menu] 1534 ms: tap 'Menu' id= [696,98 44x44]
+017 tap [law-open] 1606 ms: tap '3, Artificial Minds and the Law' id=tile-2b [471,351 174x200]
+041 walk [law] 61973 ms: end after 23 screens
+041 root [root] 2293 ms: at the tabs after 1 taps
+041 tap [menu] 1523 ms: tap 'Menu' id= [696,98 44x44]
+042 tap [toddler-open] 1585 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [98,563 174x200]
+064 walk [toddler] 45694 ms: end after 21 screens

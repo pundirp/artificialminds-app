@@ -1,0 +1,12 @@
+window 402x874
+2 'Artificial Minds' id= v='' [0,0 402x874]
+        21 '' id=_TtGC7SwiftUI32NavigationStackHosting v='' [0,78 402x54]
+           48 'search' id= v='' [169,89 62x20]
+           9 'Done' id= v='' [342,78 44x44]
+            49 'Search Artificial Minds' id=search-field v='xylograph' [64,142 243x44]
+            9 'Clear' id= v='' [315,142 58x44]
+            43 'am-search' id= v='' [34,153 22x22]
+            48 'Nothing on Artificial Minds has this word.' id= v='' [22,196 284x20]
+             1 'Vertical scroll bar, 1 page' id= v='0%' [347,220 30x613]
+             1 'Vertical scroll bar, 1 page' id= v='0%' [347,220 30x613]
+        24 'Toolbar' id=Toolbar v='' [0,62 402x812]

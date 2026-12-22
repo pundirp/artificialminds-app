@@ -1,0 +1,37 @@
+000 root [root] 1711 ms: at the tabs after 1 taps
+000 tap [menu] 1603 ms: tap 'Menu' id= [334,2 44x44]
+001 tap [attention-open] 1727 ms: tapped after a scroll by the test: '8, How Attention Works in a Transformer' id=tile-6b [201,758 165x223]
+083 walk [attention] 178076 ms: end after 81 screens
+083 root [root] 1863 ms: at the tabs after 1 taps
+083 tap [menu] 1603 ms: tap 'Menu' id= [334,2 44x44]
+084 tap [canon-open] 1709 ms: tapped after a scroll by the test: '9, The AI-Future Canon' id=tile-7 [24,993 165x176]
+205 walk [canon] 238680 ms: stopped at 120 screens, the end not reached
+205 root [root] 1622 ms: at the tabs after 1 taps
+205 tap [menu] 1605 ms: tap 'Menu' id= [334,2 44x44]
+206 tap [book-canon] 1708 ms: tapped after a scroll by the test: '9, The AI-Future Canon' id=tile-7 [24,993 165x176]
+207 until [book-in-sight] 40201 ms: NEVER IN SIGHT has=Open details for The Lifecycle
+208 tap [book-open] 1977 ms: tapped after a scroll by the test: 'Open details for The Lifecycle of Software Objects' id= [16,-40245 350x482]
+213 walk [book] 7776 ms: stopped at 4 screens, the end not reached
+214 shot [book-dump] 0 ms: picture only
+215 tap [book-back] 1791 ms: tap 'Back' id= [2,2 44x44]
+215 root [root] 1631 ms: at the tabs after 1 taps
+215 tap [menu] 1707 ms: tap 'Menu' id= [334,2 44x44]
+216 tap [truck-open] 1690 ms: tapped after a scroll by the test: '10, Your Order Is on the Truck' id=tile-8 [201,993 165x176]
+307 walk [truck] 256625 ms: stopped at 90 screens, the end not reached
+307 root [root] 2424 ms: at the tabs after 1 taps
+307 tap [menu] 1585 ms: tap 'Menu' id= [334,2 44x44]
+308 tap [folding-open] 1686 ms: tapped after a scroll by the test: '11, Folding a Protein, Folding a Shirt' id=tile-9 [24,1182 165x223]
+399 walk [folding] 289127 ms: stopped at 90 screens, the end not reached
+399 root [root] 2612 ms: at the tabs after 1 taps
+399 tap [menu] 1598 ms: tap 'Menu' id= [334,2 44x44]
+400 tap [camera-open] 1667 ms: tapped after a scroll by the test: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [201,1182 165x223]
+480 walk [camera] 185987 ms: end after 79 screens
+480 root [root] 2043 ms: at the tabs after 1 taps
+480 tap [menu] 1664 ms: tap 'Menu' id= [334,2 44x44]
+481 tap [end-open] 1876 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [201,334 165x200]
+482 fling [fin] 17033 ms: flung 26
+483 tap [end-readmore] 3386 ms: tap 'Where to read more Sources, Where to read more Sources' id= [16,-26 350x93]
+490 walk [end-further-reading] 15207 ms: stopped at 6 screens, the end not reached
+491 fling [end-again] 4995 ms: flung 8
+492 tap [end-share] 3132 ms: tapped after a scroll by the test: 'Share, Share' id= [17,11746 348x54]
+493 drag [end-share-2] 1632 ms: dragged

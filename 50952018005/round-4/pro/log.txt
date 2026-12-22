@@ -1,0 +1,22 @@
+001 launch [relaunch] 3464 ms: launched with []
+002 tap [exp-tab] 3391 ms: tap 'Experiments' id= [275,795 101x54]
+009 tap [exp1] 2009 ms: tap '1. The Mirror Search. Try to catch the one doing the reading.' id= [22,313 358x112]
+011 walk [exp1] 6138 ms: end after 1 screens
+012 shot [exp1-end] 0 ms: picture only
+013 tap [exp1-back] 6122 ms: NOT FOUND label=Back type=button
+014 tap [exp2] 1666 ms: tap '2. Human or Machine?. Guess who wrote each one.' id= [22,437 358x101]
+016 walk [exp2] 6111 ms: end after 1 screens
+017 shot [exp2-end] 0 ms: picture only
+018 tap [exp2-back] 6110 ms: NOT FOUND label=Back type=button
+019 tap [exp3] 1660 ms: tap '3. The Grammar Trap. Take the word I out. See what is left.' id= [22,551 358x112]
+021 walk [exp3] 6152 ms: end after 1 screens
+022 shot [exp3-end] 0 ms: picture only
+023 tap [exp3-back] 6120 ms: NOT FOUND label=Back type=button
+024 tap [exp4] 1669 ms: tap '4. The Stitched Movie. Check whether experience really runs unbroken.' id= [22,676 358x112]
+026 walk [exp4] 6112 ms: end after 1 screens
+027 shot [exp4-end] 0 ms: picture only
+028 tap [exp4-back] 6121 ms: NOT FOUND label=Back type=button
+029 tap [exp5] 1656 ms: tap '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id= [22,800 358x131]
+031 walk [exp5] 6127 ms: end after 1 screens
+032 shot [exp5-end] 0 ms: picture only
+033 tap [exp5-back] 6123 ms: NOT FOUND label=Back type=button

@@ -1,0 +1,44 @@
+000 root [root] 1633 ms: at the tabs after 1 taps
+000 tap [menu] 1536 ms: tap 'Menu' id= [819,1 44x44]
+000 drag [menu-lower] 1073 ms: dragged
+001 tap [truck-open] 1592 ms: tap '10, Your Order Is on the Truck' id=tile-8 [323,321 146x246]
+092 walk [truck] 257982 ms: (held by way 5) stopped at 90 screens, the end not reached
+092 root [root] 2416 ms: at the tabs after 1 taps
+092 tap [menu] 1603 ms: tap 'Menu' id= [819,1 44x44]
+092 drag [menu-lower] 1206 ms: dragged
+093 tap [folding-open] 1616 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [481,321 145x246]
+184 walk [folding] 274284 ms: (held by way 5) stopped at 90 screens, the end not reached
+184 root [root] 2640 ms: at the tabs after 1 taps
+184 tap [menu] 1588 ms: tap 'Menu' id= [819,1 44x44]
+184 drag [menu-lower] 1073 ms: dragged
+185 tap [camera-open] 1623 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [639,321 146x246]
+249 walk [camera] 149832 ms: (held by way 5) end after 63 screens
+249 root [root] 1953 ms: at the tabs after 1 taps
+249 tap [menu] 1545 ms: tap 'Menu' id= [819,1 44x44]
+250 tap [end-open] 1645 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [639,122 146x223]
+251 fling [fin] 16094 ms: flung 26
+252 tap [end-readmore] 3300 ms: tap 'Where to read more Sources, Where to read more Sources' id= [110,-105 647x103]
+259 walk [end-further-reading] 16291 ms: (held by way 5) stopped at 6 screens, the end not reached
+260 fling [end-again] 5446 ms: flung 8
+261 tap [end-share] 3184 ms: tap 'Share, Share' id= [34,469 799x60]
+262 drag [end-share-2] 1721 ms: dragged
+262 root [root] 2179 ms: at the tabs after 1 taps
+262 tap [exp-tab] 1590 ms: tap 'Experiments' id= [881,584 44x58]
+263 tap [exp1-open] 1680 ms: tap '1. The Mirror Search. Try to catch the one doing the reading.' id= [53,345 760x195]
+265 walk [exp1] 10396 ms: (held by way 8) end after 3 screens
+265 root [root] 1513 ms: at the tabs after 1 taps
+265 tap [exp-tab] 1572 ms: tap 'Experiments' id= [881,584 44x58]
+266 tap [exp2-open] 1575 ms: tap '2. Human or Machine?. Guess who wrote each one.' id= [53,553 760x196]
+274 walk [exp2] 18673 ms: (held by way 8) end after 7 screens
+274 root [root] 1603 ms: at the tabs after 1 taps
+274 tap [exp-tab] 1569 ms: tap 'Experiments' id= [881,584 44x58]
+275 tap [exp3-open] 1588 ms: tap '3. The Grammar Trap. Take the word I out. See what is left.' id= [53,761 760x196]
+291 walk [exp3] 32872 ms: (held by way 8) stopped at 16 screens, the end not reached
+291 root [root] 1639 ms: at the tabs after 1 taps
+291 tap [exp-tab] 1598 ms: tap 'Experiments' id= [881,584 44x58]
+292 tap [exp4-open] 1621 ms: tap '4. The Stitched Movie. Check whether experience really runs unbroken.' id= [53,969 760x196]
+309 walk [exp4] 33409 ms: (held by way 8) stopped at 16 screens, the end not reached
+309 root [root] 1652 ms: at the tabs after 1 taps
+309 tap [exp-tab] 1566 ms: tap 'Experiments' id= [881,584 44x58]
+310 tap [exp5-open] 1621 ms: tap '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id= [53,1177 760x196]
+320 walk [exp5] 22585 ms: (held by way 8) end after 9 screens

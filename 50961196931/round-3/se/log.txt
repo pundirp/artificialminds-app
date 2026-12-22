@@ -1,0 +1,12 @@
+000 root [root] 1885 ms: at the tabs after 1 taps
+000 tap [menu] 1525 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [likely-open] 1596 ms: tap '5, A Likely Story' id=tile-4 [16,559 165x200]
+092 walk [likely] 203600 ms: stopped at 90 screens, the end not reached
+092 root [root] 1855 ms: at the tabs after 1 taps
+092 tap [menu] 1503 ms: tap 'Menu' id= [327,22 44x44]
+093 tap [talking-open] 1589 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [193,559 165x200]
+184 walk [talking] 188380 ms: stopped at 90 screens, the end not reached
+184 root [root] 1706 ms: at the tabs after 1 taps
+184 tap [menu] 1493 ms: tap 'Menu' id= [327,22 44x44]
+185 tap [finch-open] 1583 ms: tapped after a scroll by the test: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,772 165x223]
+242 walk [finch] 113763 ms: end after 56 screens

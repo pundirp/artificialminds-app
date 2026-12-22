@@ -1,0 +1,20 @@
+000 root [root] 1506 ms: at the tabs after 1 taps
+000 tap [menu] 1551 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [law-tail-open] 1669 ms: tap '3, Artificial Minds and the Law' id=tile-2b [16,347 165x200]
+002 fling [law-tail-end] 29039 ms: flung 40
+015 walk [law-tail] 37246 ms: stopped at 12 screens, the end not reached
+015 root [root] 2846 ms: at the tabs after 1 taps
+015 tap [menu] 1604 ms: tap 'Menu' id= [327,22 44x44]
+016 tap [toddler-tail-open] 1842 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,347 165x200]
+017 fling [toddler-tail-end] 27964 ms: flung 40
+032 walk [toddler-tail] 36971 ms: stopped at 14 screens, the end not reached
+032 root [root] 2204 ms: at the tabs after 1 taps
+032 tap [menu] 1540 ms: tap 'Menu' id= [327,22 44x44]
+033 tap [likely-tail-open] 1669 ms: tap '5, A Likely Story' id=tile-4 [16,559 165x200]
+034 fling [likely-tail-end] 23032 ms: flung 40
+095 walk [likely-tail] 136155 ms: stopped at 60 screens, the end not reached
+095 root [root] 1953 ms: at the tabs after 1 taps
+095 tap [menu] 1528 ms: tap 'Menu' id= [327,22 44x44]
+096 tap [talking-tail-open] 1688 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [193,559 165x200]
+097 fling [talking-tail-end] 21171 ms: flung 40
+160 walk [talking-tail] 130337 ms: stopped at 62 screens, the end not reached

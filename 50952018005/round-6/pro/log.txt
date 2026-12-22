@@ -1,0 +1,39 @@
+001 launch [relaunch-6] 4227 ms: launched with []
+002 tap [close-any] 1992 ms: NOT FOUND label=Close type=button
+003 tap [exp-tab] 3607 ms: tap 'Experiments' id= [275,795 101x54]
+004 tap [exp1] 6981 ms: NOT FOUND has=The Mirror Search type=button
+005 until [exp1-begin-seen] 123392 ms: NEVER IN SIGHT label=Begin type=button
+006 tap [exp1-begun] 6908 ms: NOT FOUND label=Begin type=button
+007 wait [exp1-12s] 12003 ms: waited
+008 wait [exp1-27s] 15004 ms: waited
+009 wait [exp1-47s] 20005 ms: waited
+010 wait [exp1-72s] 25002 ms: waited
+011 wait [exp1-97s] 25003 ms: waited
+012 tap [exp1-field] 6750 ms: NOT FOUND type=field
+013 type [exp1-typed] 29280 ms: typed 'a small hum behind the words', keyboard NOT shown before | XCTest: Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 88565, label: 'Artificial Minds'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+             
+014 tap [exp1-filed] 6905 ms: NOT FOUND label=File it type=button
+025 walk [exp1-after] 44457 ms: stopped at 10 screens, the end not reached
+026 tap [exp1-closed] 6976 ms: NOT FOUND label=Close type=button
+027 tap [exp2] 6924 ms: NOT FOUND has=Human or Machine type=button
+042 walk [exp2] 62167 ms: stopped at 14 screens, the end not reached
+043 launch [relaunch-exp2] 3431 ms: launched with []
+044 until [exp2-choice] 123793 ms: NEVER IN SIGHT label=Human type=button
+045 tap [exp2-chosen] 6915 ms: NOT FOUND label=Human type=button
+046 tap [exp2-closed] 6957 ms: NOT FOUND label=Close type=button
+047 tap [exp3] 6929 ms: NOT FOUND has=The Grammar Trap type=button
+062 walk [exp3] 62286 ms: stopped at 14 screens, the end not reached
+063 tap [exp3-closed] 6922 ms: NOT FOUND label=Close type=button
+064 tap [exp4] 6948 ms: NOT FOUND has=The Stitched Movie type=button
+085 walk [exp4] 88576 ms: stopped at 20 screens, the end not reached
+086 tap [exp4-closed] 6920 ms: NOT FOUND label=Close type=button
+087 tap [exp5] 6904 ms: NOT FOUND has=Where the Light Begins type=button
+102 walk [exp5] 61818 ms: stopped at 14 screens, the end not reached

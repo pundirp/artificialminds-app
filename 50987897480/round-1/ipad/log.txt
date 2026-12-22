@@ -1,0 +1,20 @@
+001 launch [first-open] 4558 ms: launched with []
+001 root [root] 116 ms: at the tabs after 0 taps
+001 tap [menu] 1869 ms: tap 'Menu' id= [984,98 44x44]
+001 drag [menu-lower] 1097 ms: dragged
+002 tap [attention-open] 1686 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [428,493 175x223]
+029 walk [attention] 65504 ms: end after 26 screens
+029 root [root] 1844 ms: at the tabs after 1 taps
+029 tap [menu] 1670 ms: tap 'Menu' id= [984,98 44x44]
+029 drag [menu-lower] 1158 ms: dragged
+030 tap [canon-open] 1935 ms: tap '9, The AI-Future Canon' id=tile-7 [615,493 174x223]
+061 walk [canon] 72437 ms: end after 30 screens
+061 root [root] 1893 ms: at the tabs after 1 taps
+061 tap [menu] 2595 ms: tap 'Menu' id= [984,98 44x44]
+061 drag [menu-lower] 1464 ms: dragged
+062 tap [book-canon] 2238 ms: tap '9, The AI-Future Canon' id=tile-7 [615,493 174x223]
+063 until [book-in-sight] 42184 ms: NEVER IN SIGHT has=Open details for The Lifecycle
+064 tap [book-open] 1973 ms: tapped after a scroll by the test: 'Open details for The Lifecycle of Software Objects' id= [325,-19480 691x343]
+067 walk [book] 7886 ms: end after 2 screens
+068 shot [book-dump] 0 ms: picture only
+069 tap [book-back] 1712 ms: tap 'Back' id= [2,34 44x44]

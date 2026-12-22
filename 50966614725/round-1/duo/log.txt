@@ -1,0 +1,56 @@
+001 launch [first-open] 4152 ms: launched with []
+001 root [root] 87 ms: at the tabs after 0 taps
+002 tap [home] 1819 ms: tap 'Home' id= [396,444 44x58]
+003 tap [latest] 1647 ms: tap 'Latest' id= [396,494 44x58]
+010 walk [latest] 11140 ms: stopped at 6 screens, the end not reached
+011 tap [gallery] 1657 ms: tap 'Gallery' id= [396,544 44x58]
+012 tap [experiments] 1606 ms: tap 'Experiments' id= [396,594 44x58]
+015 walk [experiments] 7413 ms: end after 2 screens
+015 root [root] 72 ms: at the tabs after 0 taps
+016 tap [home-cards] 1619 ms: tap 'Home' id= [396,444 44x58]
+017 tap [home-intro-closed] 1583 ms: tap 'Close' id=intro-close [316,64 44x44]
+018 tap [card-Still-Point] 1604 ms: tap 'Still Point Gallery' id=band-1 [12,60 358x66]
+019 tap [card-Can-Artificial-Minds-Feel] 1592 ms: tap 'Can Artificial Minds Feel? Search Me.' id=band-2 [12,588 358x66]
+020 tap [card-Who-Learns-Faster] 1642 ms: tapped after a scroll by the test: 'Who Learns Faster, a Toddler or a Chatbot?' id=band-3 [12,678 358x66]
+021 tap [card-A-Likely-Story] 1627 ms: tap 'A Likely Story' id=band-4 [12,515 358x66]
+022 tap [card-A-Talking-Machine] 1625 ms: tap 'A Talking Machine of Your Own' id=band-5 [12,528 358x66]
+023 tap [card-Who-Killed-Aldous] 1630 ms: tap 'Who Killed Aldous Finch? A Transformer Explainer' id=band-6 [12,510 358x66]
+024 tap [card-The-AI-Future-Canon] 1614 ms: tapped after a scroll by the test: 'The AI-Future Canon' id=band-7 [12,650 358x66]
+025 tap [card-Your-Order-Is] 1616 ms: tap 'Your Order Is on the Truck' id=band-8 [12,496 358x66]
+026 tap [card-Folding-a-Protein] 1655 ms: tap 'Folding a Protein, Folding a Shirt' id=band-9 [12,560 358x66]
+027 tap [card-Same-Camera] 1630 ms: tap 'Same Camera, New Lens LoRA Fine‑Tuning' id=band-10 [12,632 358x66]
+027 root [root] 79 ms: at the tabs after 0 taps
+028 tap [gallery-top] 1629 ms: tap 'Gallery' id= [396,544 44x58]
+029 tap [viewer] 1535 ms: tap 'Today's picture: Open Past What It Can Hold' id=gallery-today [22,188 338x490]
+030 tap [viewer-about] 1598 ms: NOT FOUND id=viewer-about
+031 drag [viewer-next] 616 ms: dragged
+031 root [root] 1505 ms: at the tabs after 1 taps
+032 tap [gallery-back] 1584 ms: tap 'Gallery' id= [396,544 44x58]
+033 tap [search] 1602 ms: tap 'Search' id= [246,2 44x44]
+034 type [search-typed] 468 ms: typed 'memory', keyboard shown before
+035 type [search-done] 373 ms: typed '
+', keyboard shown before
+040 walk [search-list] 7648 ms: stopped at 4 screens, the end not reached
+041 tap [search-open] 1912 ms: tapped after a scroll by the test: 'Is there anyone in there to feel? First, the artificial mind, What looks like me' id=search-row [74,-922 286x108]
+041 root [root] 1842 ms: at the tabs after 1 taps
+042 tap [menu-open] 1805 ms: tap 'Menu' id= [334,2 44x44]
+047 walk [menu] 7711 ms: stopped at 4 screens, the end not reached
+048 tap [site-map] 3169 ms: NOT FOUND label=Full site map type=button
+048 root [root] 123 ms: at the tabs after 0 taps
+048 tap [menu-again] 1816 ms: tap 'Menu' id= [334,2 44x44]
+049 tap [settings] 6143 ms: NOT FOUND label=Settings type=button
+055 walk [settings] 9638 ms: stopped at 5 screens, the end not reached
+055 root [root] 138 ms: at the tabs after 0 taps
+056 tap [share-app] 1807 ms: tap 'Share' id= [290,2 44x44]
+unshare [share-away]: (the share sheet was closed by quitting the app) 
+056 root [root] 75 ms: at the tabs after 0 taps
+057 rotate [turned-tabs] 38 ms: turned to left
+058 tap [turned-home] 1588 ms: tap 'Home' id= [28,246 40x54]
+059 tap [turned-latest] 1646 ms: tap 'Latest' id= [28,292 40x54]
+060 tap [turned-gallery] 1651 ms: tap 'Gallery' id= [28,338 40x54]
+061 tap [turned-experiments] 1593 ms: tap 'Experiments' id= [28,384 40x54]
+061 tap [menu] 1606 ms: tap 'Menu' id= [630,2 44x44]
+062 tap [turned-essay] 1706 ms: tapped after a scroll by the test: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [477,781 176x223]
+068 walk [turned-essay] 11575 ms: stopped at 5 screens, the end not reached
+069 tap [turned-contents] 2617 ms: tap 'Contents' id= [542,2 44x44]
+070 rotate [turned-back] 133 ms: turned to portrait
