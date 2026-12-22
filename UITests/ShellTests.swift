@@ -107,7 +107,15 @@ final class ShellTests: XCTestCase {
         band(2, tap: false)
         app.swipeUp(velocity: .slow)
         sleep(1)
-        for n in [2, 3, 4] {
+        // Three bands in view where the swipe ended: on the SE bands 2 to 4 had gone under the bar, so nothing was tapped
+        // (main's run 50965419029).
+        let height = app.frame.height
+        let three = Array((1...12).filter {
+            let b = any("band-\($0)")
+            return b.exists && b.isHittable && b.frame.minY > height * 0.15 && b.frame.maxY < height * 0.85
+        }.prefix(3))
+        XCTAssertEqual(three.count, 3, "three bands to tap")
+        for n in three {
             let b = any("band-\(n)")
             if b.exists && b.isHittable { b.tap() }
             usleep(300_000)
@@ -117,8 +125,8 @@ final class ShellTests: XCTestCase {
         sleep(1); shot("A01-rapid-3-two-seconds")
         // Settled: exactly one of the three bands is open (an open band carries no "band-N" element), and the screen no
         // longer changes between two shots a second apart once the opening is over.
-        let closed = [2, 3, 4].filter { any("band-\($0)").exists }
-        note("A01-rapid", "closed bands among 2, 3, 4: \(closed)")
+        let closed = three.filter { any("band-\($0)").exists }
+        note("A01-rapid", "closed bands among \(three): \(closed)")
         XCTAssertEqual(closed.count, 2, "one card open")
     }
 

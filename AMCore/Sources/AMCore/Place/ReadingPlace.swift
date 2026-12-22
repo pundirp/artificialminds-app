@@ -322,7 +322,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         public var isNext: Bool
     }
 
-    /// Never empty while an essay is unfinished. A first launch offers the first essay of the site's order.
+    /// Never empty (the owner's rule). A first launch offers the first essay of the site's order.
     public func strip(router: LinkRouter) -> Strip? {
         if let c = continueReading(router: router) { return Strip(piece: c.piece, progress: c.place.progress, isNext: false) }
         let essays = router.index.pieces.filter { $0.kind == .essay && $0.status.isShown }
@@ -335,7 +335,10 @@ public struct PlaceBook: Codable, Sendable, Equatable {
             return Strip(piece: p, progress: 0, isNext: true)
         }
         // Every essay has been opened: one only glanced at.
-        guard let p = order.first(where: { read?[key($0)]?.finished != true && (places[key($0)]?.progress ?? 0) < Self.finished }) else { return nil }
+        guard let p = order.first(where: { read?[key($0)]?.finished != true && (places[key($0)]?.progress ?? 0) < Self.finished }) else {
+            // Every essay is finished: round again, from the one after the last.
+            return order.first.map { Strip(piece: $0, progress: 0, isNext: true) }
+        }
         return Strip(piece: p, progress: places[key(p)]?.progress ?? 0, isNext: false)
     }
 
