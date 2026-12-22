@@ -1,8 +1,32 @@
 # A walk through the app at 9dbb4ae
 
-**Verdict: not decided yet. The walk is still going, and this line will hold a yes or a no when it ends.**
+**Verdict: no. `main` at 9dbb4ae is not ready for the owner to review on his iPhone, because text is cut off or runs over itself in three essays and two experiments trip the reader.**
 
-Commit tested: `9dbb4ae` on `main`, an unchanged Debug build. Machine: the owner's Mac runner. System: iOS 27.3. Runs so far: 50951067767, 50952018005, 50956423784 and 50958555282.
+Section 5 has the fifteen things to put right, with the most serious first.
+
+Commit tested: `9dbb4ae` on `main`, an unchanged Debug build. Machine: the owner's Mac runner. System: iOS 27.3. Walked from the evening of December 21 to the morning of December 22, 2026, New York time.
+
+### The ten pictures to look at first
+
+1. [A sentence that stops in the middle](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-3/max/032-likely-030.jpg), in figure 3 of "A Likely Story" on the iPhone 17 Pro Max.
+2. [The heading "WATERMAR"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-3/max/036-likely-034.jpg), in the same essay.
+3. [Words that run off the screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-6/pro/060-exp3-012.jpg), in figure 6 of "Your Order Is on the Truck" at the Extra large text size.
+4. [An empty screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-6/pro/007-exp1-after-001.jpg), after "Two reports" in experiment 1.
+5. [An answer nobody meant to give](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-3/se/056-exp5-003.jpg), after a swipe in experiment 5 on iPhone SE.
+6. [The open source list](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-6/se/005-law-tail-002.jpg), in "Artificial Minds and the Law".
+7. [Words across a dashed box](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-4/max/028-attention-026.jpg), in figure 7 of "How Attention Works in a Transformer".
+8. [Home without the newest essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50951067767/round-1/pro/011-home-000.jpg). Compare it with [the Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-1/pro/002-menu.jpg).
+9. [Contents marking chapter 1](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-3/mini/087-talking-041.jpg) while chapter 5 is on the screen of an iPad mini.
+10. [Home on the iPad Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50951067767/round-1/ipad/008-first-open-settled.jpg), with strips of pictures that have no titles.
+
+### The runs
+
+- Blind pass: 50951067767, 50952018005 and 50956423784, on iPhone 17 Pro and iPad Pro 13-inch.
+- Layouts and the twenty findings: 50958555282, 50961196931, 50966614725, 50966720445, 50987897480, 51000321789 and 51005335162.
+- I stopped 50952018005, 50958555282 and 51000321789 before their end. The pictures they had made are used here.
+- Five other runs were cancelled or failed before they walked anything: 50962137440, 50964042364, 50974854802, 50978086699 and 50978138265.
+
+Every picture is on the branch `duet/shots`, in a folder named after its run.
 
 **One slip against the brief's fourth rule.** In run 50961196931, on the iPhone 17 Pro Max simulator, I opened the share panel to photograph it and it did not close. The next tap was meant for the Home tab and landed on "Open in Safari" ([the panel just before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-1/max/048-turned-tabs.jpg)). Safari came up with the address of the live site's front page and was in front for about two seconds. The live site may have received one visit from this at about 10:18 in the evening of December 21, New York time. I stopped my next run before it could start. The test tool now quits the app whenever the share panel is open and refuses to tap anything named Safari. I looked through my other runs and found no other case.
 
@@ -138,6 +162,99 @@ Each cell gives my verdict, what I saw and a picture. "Good" means that I found 
 | W17 | With the largest system text on the iPad Pro, figure 6 of "Your Order Is on the Truck" overlaps itself, as it does on the iPhone at Extra large (B1). | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51000321789/round-1/ipad/038-truck-ax5-030.jpg) |
 | W18 | In experiment 5, a swipe that starts on the pink column does not scroll the page. It places the "Artificial minds go here" marker, so a reader who wants to read on gives an answer by accident. On iPhone SE the column fills nearly the whole screen. | [before the swipe](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-3/se/055-exp5-002.jpg), [after it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-3/se/056-exp5-003.jpg), [folded iPhone Duo, before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51005335162/round-1/duo/069-exp5-001.jpg), [after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51005335162/round-1/duo/070-exp5-002.jpg) |
 | W19 | With the largest system text, the name of the screen in an experiment stays small beside a very large "Close". On the unfolded iPhone Duo, the year on a book card in the Canon crosses the edge of its card. | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51005335162/round-1/duo/128-exp1-ax5-open.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51005335162/round-3/duo/239-canon-ax5-001.jpg) |
+
+## 4. Compared with Astra's register
+
+I opened `ios-lead-1221.md` after the blind list was frozen and the layout table was complete. It holds 84 items, QA-001 to QA-084. Astra found them on earlier builds that came before this merge, and with pages that carried proposed changes. So an item that I did not see here may have been fixed since.
+
+### What we both saw
+
+| Her item | Her words | What I saw at 9dbb4ae |
+|---|---|---|
+| QA-063 | Scrolling changes a reader's answer | The same (W18). She lists it as a design proposal, because the drag area is meant to be that tall. A reader still gives an answer by accident: [before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-3/se/055-exp5-002.jpg), [after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-3/se/056-exp5-003.jpg) |
+| QA-064 | Mirror tells readers they have a browser tab | The same (B28): [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-6/pro/004-exp1-typed.jpg) |
+| QA-071 | Full ranking loses book and score labels | The same on iPhone 17 Pro Max. The table runs off the right edge, so the scores are out of sight: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-4/max/131-book-canon.jpg) |
+| QA-076 | Nonfiction dates cross card borders | The same on the unfolded iPhone Duo with the largest system text (W19): [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51005335162/round-3/duo/239-canon-ax5-001.jpg) |
+
+### Where we saw something close
+
+| Her item | Her words | What I saw at 9dbb4ae |
+|---|---|---|
+| QA-011 | Stale chapter highlight | She saw it after a jump. I saw it on both iPads while swiping (W3): [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-3/mini/087-talking-041.jpg) |
+| QA-045 | Continue Reading restores paragraph but selects I | I saw the first chapter marked much later in an essay, after swiping (W3): [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50987897480/round-2/ipad/162-camera-024.jpg) |
+| QA-012 | Search changes after Return | "octopus" gives three results while you type and one after Search (B13): [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-3/pro/022-search-octopus.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-3/pro/023-search-octopus-return.jpg) |
+| QA-027 | Offline notice crowds titles | She saw the notice scroll away. In my pictures it stays at the top of the tabs while the page scrolls (B11): [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51005335162/round-2/duo/117-experiments-offline.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51005335162/round-2/duo/119-experiments-offline-001.jpg) |
+| QA-079 | Collection headings split mid-word | I did not have that heading on the screen. I saw "Settings" and book titles split the same way (W9, W16): [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51000321789/round-1/duo/058-menu-lower-ax5.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51000321789/round-1/ipad/055-canon-ax5-004.jpg) |
+
+### What I passed over and could not reproduce
+
+My way there was often shorter than hers, so these are not proof of a repair.
+
+| Her item | Her words | What I saw at 9dbb4ae |
+|---|---|---|
+| QA-003 | Canon position drifts | Back from a book returned to the same card. I did not change the text size in between: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-4/max/140-book-back.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50987897480/round-4/duo/104-book-back.jpg) |
+| QA-005 | Rotation stalls | The iPhone Duo turned and answered at once: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51005335162/round-1/duo/002-turned-tabs.jpg) |
+| QA-019 | Experiment ignores live text sizing | The experiments grew with the system's text size: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-4/se/039-exp2-ax5-004.jpg) |
+| QA-023 | Slow scroll not saved | Quitting and opening the app returned me to the same place: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-4/pro/001-relaunch.jpg) |
+| QA-041 | Attention labels too small | I could read them at the ordinary size on iPhone SE: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-4/se/046-attention-044.jpg) |
+| QA-042 | Matrix explanation squeezed | The words had room on iPhone SE: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-4/se/040-attention-038.jpg) |
+| QA-066 | State legend cuts off personhood | The legend was whole on iPhone SE at the ordinary size. She saw the cut with the largest text: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-2/se/095-law-020.jpg) |
+| QA-072 | Book detail loses cover and score bars | Both were there: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-4/max/133-book-open.jpg) |
+| QA-075 | Experiments loses fifth row after resizing | The fifth row was there after I changed the size: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50987897480/round-5/ipad/012-experiments-ax5-000.jpg) |
+| QA-080 | Blank Home preview art on fixture B | Home had its pictures: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966614725/round-1/duo/002-home.jpg) |
+
+### What I did not try
+
+These need a route, a broken download or a control that my walk did not touch, so I have no view on them.
+
+- **Turning or resizing in the middle of reading:** QA-001, 002, 021, 036, 044, 061, 065, 068, 070 and 078.
+- **Special search words and hidden text:** QA-013, 014, 015, 018, 028, 029, 030, 040, 043, 047, 048, 049, 050, 051, 052, 053, 054 and 083.
+- **Broken or interrupted downloads:** QA-031, 032, 033, 034, 035, 039, 055, 057, 058, 059, 067, 073, 074, 081 and 082.
+- **Particular routes through menus and back:** QA-006, 007, 008, 009, 010, 016, 017, 020, 037, 038, 046, 056, 060 and 077.
+- **Quizzes and tools inside the essays:** QA-022, 024, 025, 026, 062, 069 and 084.
+- **A hardware keyboard:** QA-004.
+
+### What I found that her register lacks
+
+I searched her register for each of these and found no entry.
+
+- The text cut off in "A Likely Story" and the heading "WATERMAR" (W1, W2).
+- Figure 6 of "Your Order Is on the Truck" at Extra large, and again with the largest system text on the iPad Pro (B1, B2, W17).
+- The empty screen after "Two reports" in experiment 1 (B3).
+- The 123 open sources in "Artificial Minds and the Law" (W4).
+- The words that cross their box in figure 7 of "How Attention Works in a Transformer" (W5).
+- Two essays missing from Home, and numbers that disagree between the Menu and Search (B4, B5).
+- "Continue reading" replaced by a look at a search result (B10).
+- The sizes in Settings that do not add up (B12), and three text sizes gone at the largest system text (W10).
+- The essay's column far to the right on the iPad, and "Read next" at another left edge (B6, B7).
+- Home on the iPad as strips with no titles (B8).
+- "Done" out of sight in Search and Settings on the folded iPhone Duo (W6).
+- The blank right halves and the nearly empty figure on wide screens (B15, W14, W15).
+- The smaller points B9, B14, B16 to B27, B29 to B34, W7, W8, W11 to W13.
+
+## 5. Verdict
+
+**Is `main` at 9dbb4ae ready for the owner to review on his iPhone? No.**
+
+I walked every essay, every experiment, the gallery, the Canon, Search and Settings. The app is steady: it opened every piece, kept my place and worked with no network. My "no" comes from the first seven items. Six of them show on an iPhone at the ordinary text size. The later items could go to the owner as they are.
+
+| No. | What to put right | Where | Picture |
+|---|---|---|---|
+| 1 | In "A Likely Story", the last line inside figure 3 is cut off in the middle of a sentence, and a table heading reads "WATERMAR". | Both iPhones, the folded iPhone Duo, the iPad mini | [figure 3](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-3/max/032-likely-030.jpg), [the table](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-3/max/036-likely-034.jpg) |
+| 2 | At the Extra large text size, figure 6 of "Your Order Is on the Truck" falls apart. Words run out of their boxes and off the screen, and bars cover their labels. | iPhone | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-6/pro/060-exp3-012.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-6/pro/061-exp3-013.jpg) |
+| 3 | Experiment 1 shows a whole empty screen after "Two reports" once you file your line. | Every layout where I filed a line | [iPhone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50956423784/round-6/pro/007-exp1-after-001.jpg), [iPhone 17 Pro Max](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-1/max/060-x1-filed.jpg), [iPad](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50987897480/round-3/ipad/058-x1-filed.jpg) |
+| 4 | "Artificial Minds and the Law" leaves 123 sources open under an appendix that looks folded, so "Read next" is many screens away. | Every layout | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-2/max/106-law-057.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-6/se/005-law-tail-002.jpg) |
+| 5 | In "How Attention Works in a Transformer", the words in figure 7 cross their dashed box and its arrow. | Both iPhones, the folded iPhone Duo, the iPad mini | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-4/max/028-attention-026.jpg) |
+| 6 | The newest essay is marked NEW on Latest and is missing from Home, and so is "How Attention Works in a Transformer". The Menu and Search also give the same essays different numbers. The planned move to twelve articles may settle this. | Every layout | [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50951067767/round-1/pro/011-home-000.jpg), [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-1/pro/002-menu.jpg), [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-3/pro/027-search-breakfast.jpg) |
+| 7 | In experiment 5, a swipe that starts on the column does not scroll. It places the marker, so the reader gives an answer by accident. | iPhone SE, folded iPhone Duo | [before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-3/se/055-exp5-002.jpg), [after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-3/se/056-exp5-003.jpg) |
+| 8 | "Continue reading" drops the essay you were reading once you have looked at another one from a search result. | iPhone | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/047-offline-home.jpg) |
+| 9 | The line that offers "Keep for offline" stays on every tab after everything has been kept, and the sizes in Settings do not add up. | iPhone 17 Pro, where I kept everything | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/048-offline-gallery.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/pro/044-settings-keep.jpg) |
+| 10 | On an iPad, Contents marks the wrong chapter while you keep swiping. | Both iPads | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50961196931/round-3/mini/087-talking-041.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50987897480/round-2/ipad/162-camera-024.jpg) |
+| 11 | On an iPad with Contents closed, the essay sits far to the right, and "Read next" starts at another left edge. | iPad Pro 13-inch | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-3/ipad/013-reader-at-135.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-2/ipad/044-essay-end-landscape.jpg) |
+| 12 | On an iPad, Home opens as thin strips of pictures with no titles, and nothing says how to open the essay. | iPad Pro 13-inch | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50951067767/round-1/ipad/008-first-open-settled.jpg) |
+| 13 | With the largest system text, "Settings" breaks into two lines in the Menu, Settings offers one text size, and Experiments leaves the row of tabs on the iPad mini. | iPhones, iPad mini, iPad Pro | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-4/se/015-menu-ax5.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-4/max/023-settings-ax5-002.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966720445/round-4/mini/002-home-ax5.jpg) |
+| 14 | "Done" scrolls out of sight in Search and in Settings. | Folded iPhone Duo | [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50966614725/round-1/duo/037-search-list-001.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51000321789/round-1/duo/011-settings-001.jpg) |
+| 15 | On wide screens, Latest and the gallery leave the right half blank, and the cat and mouse figure is a large grey box that is almost empty. | iPads, unfolded iPhone Duo | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50952018005/round-5/ipad/047-offline-gallery.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50987897480/round-1/duo/009-latest-open-004.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/50987897480/round-3/duo/089-likely-087.jpg) |
 
 ## 6. What I could not test, and why
 
