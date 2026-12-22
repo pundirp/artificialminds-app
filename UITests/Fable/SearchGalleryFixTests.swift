@@ -1,0 +1,353 @@
+import XCTest
+import UIKit
+
+/// Finger tests for the search, gallery and picture viewer faults of 22 December 2026 (Duet's blind list B13, B15, B24,
+/// B25, B27, B31 and the owner's findings 10 to 13). Every measure is printed as an `SG|` line and every screen kept.
+/// All launches are offline, so no test reaches the live site.
+@MainActor
+final class SearchGalleryFixTests: XCTestCase {
+    private var app: XCUIApplication!
+    private static let base = ["-uiTesting", "-uiTestingOffline", "-introDismissed", "YES", "-latestLastVisit", ""]
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        app = XCUIApplication()
+    }
+
+    // MARK: Helpers
+
+    private var device: String {
+        ProcessInfo.processInfo.environment["AM_DEVICE"] ?? (UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone")
+    }
+    private var window: CGRect { app.windows.firstMatch.frame }
+
+    private func log(_ text: String) { print("SG|\(device)|\(text)") }
+
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = "\(device)-SG-\(name)"
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func tab(_ name: String) -> XCUIElement {
+        let inBar = app.tabBars.buttons[name].firstMatch
+        return inBar.exists ? inBar : app.buttons[name].firstMatch
+    }
+
+    private func launch(_ extra: [String] = []) {
+        app.launchArguments = Self.base + extra
+        app.launch()
+        XCTAssertTrue(tab("Gallery").waitForExistence(timeout: 40))
+    }
+
+    private func openSearch() -> XCUIElement {
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        return field
+    }
+
+    private var count: XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label MATCHES[c] %@", "^[0-9,]+ results?$")).firstMatch
+    }
+
+    private func picture() -> XCUIElement? {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'"))
+            .allElementsBoundByIndex.first { abs($0.frame.midX - window.midX) < 60 }
+    }
+
+    private var arrows: [XCUIElement] {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '")).allElementsBoundByIndex
+            .sorted { $0.frame.midX < $1.frame.midX }
+    }
+
+    private func openViewer() {
+        tab("Gallery").tap()
+        let today = app.buttons["gallery-today"].firstMatch
+        XCTAssertTrue(today.waitForExistence(timeout: 10))
+        today.tap()
+        XCTAssertTrue(any("viewer-close").waitForExistence(timeout: 10))
+        sleep(2)
+    }
+
+    /// Steps to a picture between two others that has (or lacks) a note.
+    private func step(note wanted: Bool) {
+        for _ in 0..<60 {
+            if any("viewer-about").exists == wanted, arrows.count == 2 { return }
+            // At the last picture there is one arrow, back: go that way.
+            let a = arrows
+            guard let next = a.count == 2 && !backwards ? a.last : a.first else { return XCTFail("no arrow") }
+            if a.count == 1, next.frame.midX < window.midX { backwards = true }
+            next.tap()
+            usleep(900_000)
+        }
+        XCTFail("no picture with note \(wanted)")
+    }
+    private var backwards = false
+
+    // MARK: Search
+
+    /// B13: three results for "octopus" while typing, and the same three after the keyboard's Search key.
+    func testOctopusKeepsItsResultsAfterSearch() {
+        launch()
+        let field = openSearch()
+        field.typeText("octopus")
+        sleep(2)
+        XCTAssertTrue(count.waitForExistence(timeout: 5))
+        let typed = count.label
+        shot("B13-1-typed")
+        let key = app.keyboards.buttons.matching(NSPredicate(format: "label ==[c] 'search'")).firstMatch
+        if key.exists && key.isHittable { key.tap() } else { field.typeText("\n") }
+        sleep(2)
+        let after = count.label
+        shot("B13-2-after-search")
+        log("B13 typed '\(typed)', after Search '\(after)'")
+        XCTAssertEqual(typed.lowercased(), "3 results")
+        XCTAssertEqual(after, typed)
+        XCTAssertEqual(app.buttons.matching(identifier: "search-group").count, 2)
+        XCTAssertEqual(app.buttons.matching(identifier: "search-row").count, 3)
+    }
+
+    /// Finding 10: with nothing found, every piece is still there to open, and Back returns to the search.
+    func testNothingFoundStillLeadsToEveryPiece() {
+        launch()
+        let field = openSearch()
+        for word in ["toddler", "protein", "robot", "conscious", "court"] {
+            field.typeText(word)
+            XCTAssertTrue(app.buttons["search-row"].firstMatch.waitForExistence(timeout: 8), word)
+            app.buttons["Clear"].firstMatch.tap()
+        }
+        field.typeText("xyzzyqqq\n")
+        XCTAssertTrue(app.staticTexts["Nothing on Artificial Minds has this word."].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["search-row"].firstMatch.exists)
+        let last = app.buttons["Folding a Protein, Folding a Shirt"].firstMatch
+        let law = app.buttons["Artificial Minds and the Law"].firstMatch
+        XCTAssertTrue(app.buttons["Still Point Gallery"].firstMatch.waitForExistence(timeout: 5))
+        shot("10-1-nothing-found")
+        for _ in 0..<6 where !(last.exists && last.isHittable) { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(last.exists && last.isHittable, "the list goes on to the later essays")
+        for _ in 0..<6 where !(law.exists && law.isHittable) { app.swipeDown(velocity: .slow) }
+        law.tap()
+        let back = app.buttons["Back"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 20), "an essay opens from the list")
+        sleep(3)
+        shot("10-2-opened")
+        back.tap()
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        XCTAssertEqual(field.value as? String, "xyzzyqqq")
+    }
+
+    // MARK: Gallery
+
+    /// Finding 13: the introduction stands open on the first visit alone.
+    func testIntroductionOpenOnTheFirstVisit() {
+        launch(["-uiTestingGalleryVisits", "new"])
+        tab("Gallery").tap()
+        let stillness = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'The goal is stillness.'")).firstMatch
+        let kicker = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'A Catalogue of Ninety-Nine Works'")).firstMatch
+        XCTAssertTrue(kicker.waitForExistence(timeout: 10))
+        sleep(1)
+        shot("13-1-first-visit")
+        log("13 kicker \(kicker.frame) stillness \(stillness.exists ? "\(stillness.frame)" : "-") window \(window)")
+        XCTAssertTrue(kicker.isHittable, "the introduction is on the screen with no tap")
+        XCTAssertTrue(stillness.exists)
+        XCTAssertLessThan(stillness.frame.minY, window.maxY)
+        app.terminate()
+        launch(["-uiTestingGalleryVisits", "again"])
+        tab("Gallery").tap()
+        XCTAssertTrue(app.buttons["gallery-today"].firstMatch.waitForExistence(timeout: 10))
+        sleep(1)
+        shot("13-2-second-visit")
+        XCTAssertFalse(kicker.exists, "closed on the next visit")
+        let fold = app.buttons.matching(NSPredicate(format: "label CONTAINS 'About Still Point'")).firstMatch
+        XCTAssertTrue(fold.isHittable)
+        fold.tap()
+        XCTAssertTrue(kicker.waitForExistence(timeout: 5), "and opens again at a tap")
+    }
+
+    /// B15 and finding 11: Today's picture is whole and in the middle; the screens show whether any name is drawn.
+    func testTodaysPictureStandsInTheMiddle() {
+        launch()
+        tab("Gallery").tap()
+        let today = app.buttons["gallery-today"].firstMatch
+        XCTAssertTrue(today.waitForExistence(timeout: 10))
+        sleep(2)
+        shot("B15-1-top")
+        log("B15 today \(today.frame) window \(window)")
+        XCTAssertEqual(today.frame.midX, window.midX, accuracy: 2)
+        XCTAssertLessThan(today.frame.maxY, window.maxY, "the picture and its name show whole")
+        XCTAssertGreaterThan(today.frame.width, window.width * 0.4)
+        app.swipeUp(velocity: .slow)
+        sleep(2)
+        shot("B15-2-collection")
+        if window.width > 600 {
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(3)
+            tab("Gallery").tap()
+            sleep(2)
+            shot("B15-3-landscape")
+            log("B15 landscape today \(today.frame) window \(window)")
+            XCTAssertEqual(today.frame.midX, window.midX, accuracy: 2)
+            XCUIDevice.shared.orientation = .portrait
+        }
+    }
+
+    /// How much of the middle of the screen is not paper, from 0 to 1.
+    private func ink() -> Double {
+        guard let image = XCUIScreen.main.screenshot().image.cgImage else { return 0 }
+        let w = 60, h = 120
+        var px = [UInt8](repeating: 255, count: w * h)
+        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w,
+                                space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return 0 }
+        c.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let middle = px[(w * h / 5)..<(w * h * 4 / 5)]
+        return Double(middle.filter { $0 < 235 }.count) / Double(middle.count)
+    }
+
+    /// B31: the Gallery tab was blank more than a second after a tap, once. Five cold launches that come back to a row far
+    /// down the collection, and ten changes of tab; each times the first look with something drawn.
+    func testGalleryIsNeverBlankAfterATap() {
+        continueAfterFailure = true
+        launch(["-uiTestingRestore", "-uiTestingForgetPlace"])
+        tab("Gallery").tap()
+        XCTAssertTrue(app.buttons["gallery-today"].firstMatch.waitForExistence(timeout: 10))
+        for _ in 0..<6 { app.swipeUp(velocity: .fast) }
+        sleep(1)
+        shot("B31-0-far-down")
+        func time(_ name: String) {
+            tab("Gallery").tap()
+            let start = Date()
+            var share = ink()
+            let first = share
+            while share < 0.03, Date().timeIntervalSince(start) < 8 { share = ink() }
+            let took = Date().timeIntervalSince(start)
+            log("B31 \(name): first look \(String(format: "%.3f", first)), drawn after \(String(format: "%.2f", took)) s")
+            if first < 0.03 { shot("B31-\(name)-late") }
+            XCTAssertLessThan(took, 1, name)
+        }
+        for k in 1...5 {
+            tab("Home").tap()
+            sleep(1)
+            app.terminate()
+            launch(["-uiTestingRestore"])
+            time("cold-\(k)")
+        }
+        for k in 1...10 {
+            tab(k % 2 == 0 ? "Home" : "Latest").tap()
+            time("tab-\(k)")
+        }
+        shot("B31-end")
+    }
+
+    // MARK: Picture viewer
+
+    /// B24: ten pinches out and back. Each pinch enlarges the picture and each pinch back shows the whole of it again.
+    func testPinchOutAndBackTenTimes() {
+        continueAfterFailure = true
+        launch()
+        openViewer()
+        guard let pic = picture() else { return XCTFail("no picture") }
+        let before = pic.frame
+        for k in 1...10 {
+            pic.pinch(withScale: 6, velocity: 2)
+            sleep(1)
+            let out = pic.frame.width / before.width
+            if k == 1 { shot("B24-1-out") }
+            pic.pinch(withScale: 0.1, velocity: -2)
+            sleep(1)
+            let back = pic.frame
+            log("B24 \(k): out \(String(format: "%.2f", out))x, back \(String(format: "%.3f", back.width / before.width))x \(back)")
+            XCTAssertGreaterThan(out, 1.3, "pinch \(k) enlarges")
+            XCTAssertEqual(back.width, before.width, accuracy: 1, "pinch back \(k)")
+            XCTAssertEqual(back.minX, before.minX, accuracy: 1, "pinch back \(k)")
+            XCTAssertEqual(back.minY, before.minY, accuracy: 1, "pinch back \(k)")
+        }
+        shot("B24-2-back")
+    }
+
+    /// B25: the note opens and the picture, the arrows and the count stay where they were; the arrows still work.
+    func testNoteKeepsTheArrowsAndTheCount() {
+        launch()
+        openViewer()
+        step(note: true)
+        guard let pic = picture() else { return XCTFail("no picture") }
+        let place = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES[c] %@", "^[0-9]+,? of [0-9]+$")).firstMatch
+        XCTAssertTrue(place.exists)
+        let picFrame = pic.frame, arrowFrames = arrows.map(\.frame), placeFrame = place.frame
+        shot("B25-1-closed")
+        any("viewer-about").tap()
+        let note = any("viewer-note")
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        sleep(1)
+        shot("B25-2-open")
+        log("B25 picture \(picFrame) arrows \(arrowFrames) count \(placeFrame) note \(note.frame) words \(note.label.count)")
+        XCTAssertEqual(pic.frame, picFrame)
+        XCTAssertEqual(arrows.map(\.frame), arrowFrames)
+        XCTAssertEqual(place.frame, placeFrame)
+        XCTAssertTrue(arrows.allSatisfy(\.isHittable))
+        for f in arrowFrames + [placeFrame] {
+            XCTAssertFalse(note.frame.minX < f.maxX && note.frame.maxX > f.minX, "the note keeps clear of \(f)")
+        }
+        let label = place.label
+        arrows.last?.tap()
+        sleep(1)
+        XCTAssertNotEqual(place.label, label, "the arrow works with the note open")
+        XCTAssertFalse(note.exists)
+        shot("B25-3-next")
+    }
+
+    /// Finding 12: the title on the centre line and every button in one place, with a note and without one.
+    func testTitleCentredAndButtonsStill() {
+        launch()
+        openViewer()
+        var seen: [[CGRect]] = []
+        for wanted in [true, false] {
+            step(note: wanted)
+            sleep(1)
+            let title = any("viewer-title").frame
+            XCTAssertEqual(title.midX, window.midX, accuracy: 1)
+            seen.append([app.buttons["More"].firstMatch.frame, any("viewer-close").frame] + arrows.map(\.frame))
+            shot("12-note-\(wanted)")
+        }
+        log("12 \(seen)")
+        XCTAssertEqual(seen[0], seen[1])
+    }
+
+    // MARK: Share
+
+    private func sheetShown() -> Bool {
+        app.otherElements["ActivityListView"].firstMatch.exists || app.collectionViews["ActivityListView"].firstMatch.exists
+            || app.otherElements["PopoverDismissRegion"].firstMatch.exists
+    }
+
+    /// B27: the share sheet's small picture holds the whole mirror. The proof is the screen kept here. The app is quit with
+    /// the sheet up, so nothing on it is ever tapped.
+    func testShareShowsTheWholePicture() {
+        launch()
+        tab("Experiments").tap()
+        for name in ["The Mirror Search", "The Stitched Movie"] {
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch
+            for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+            XCTAssertTrue(row.exists && row.isHittable, name)
+            row.tap()
+            XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 20))
+            sleep(3)
+            let share = app.buttons["Share"].firstMatch
+            XCTAssertTrue(share.waitForExistence(timeout: 5))
+            share.tap()
+            let start = Date()
+            while !sheetShown(), Date().timeIntervalSince(start) < 60 { usleep(300_000) }
+            sleep(4)
+            shot("B27-\(name)")
+            XCTAssertTrue(sheetShown(), "the share sheet for \(name)")
+            app.terminate()
+            launch()
+            tab("Experiments").tap()
+        }
+    }
+}

@@ -30,7 +30,8 @@ final class SearchSubmissionTests: XCTestCase {
     }
 
     /// QA-012. The prefix search for "art" includes "artificial". Pressing Search should give
-    /// the same results whether it happens before or after the 400 ms typing pause.
+    /// the same results whether it happens before or after the 400 ms typing pause, and the same ones
+    /// typing showed (blind list B13, 22 December 2026: until then Search kept whole words alone).
     func testQuickReturnKeepsSubmittedResults() {
         let (app, field) = openSearch()
         let count = app.staticTexts.matching(NSPredicate(format: "label MATCHES[c] %@", "^[0-9,]+ results?$")).firstMatch
@@ -50,7 +51,7 @@ final class SearchSubmissionTests: XCTestCase {
         let prefix = settledCount("prefix")
         field.typeText("\n")
         let deliberate = settledCount("deliberate")
-        XCTAssertNotEqual(prefix, deliberate, "choose a query with different prefix and submitted matches")
+        XCTAssertEqual(prefix, deliberate, "Search keeps what typing found")
 
         app.buttons["Clear"].firstMatch.tap()
         field.tap()
@@ -162,7 +163,7 @@ final class SearchSubmissionTests: XCTestCase {
         let prefix = settled()
         field.typeText("\n")
         let exact = settled()
-        XCTAssertNotEqual(prefix, exact)
+        XCTAssertEqual(prefix, exact)
         XCTAssertEqual(reopen("submitted"), exact)
         app.buttons["Clear"].firstMatch.tap()
         field.tap()

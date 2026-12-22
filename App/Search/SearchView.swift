@@ -80,7 +80,7 @@ struct SearchContent: View {
                     // in small capitals once over a run of lines, the matched words in bold. Grouping and order are
                     // the website's (AMCore SearchEngine), the rows are SearchLayout's.
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        ArticleMap(query: query) { url in
+                        ArticleMap(query: mapQuery) { url in
                             fieldFocused = false
                             putKeyboardAway()
                             if let readerDestination { readerDestination(url, nil, false); return }
@@ -110,24 +110,24 @@ struct SearchContent: View {
                 resultsPosition.scrollTo(edge: .top)
             }
             // A catalog refresh can remove results while this sheet is open. Re-run even
-            // a submitted query, keeping its exact-match behavior.
+            // a submitted query.
             .onChange(of: model.search.map(ObjectIdentifier.init)) {
                 let q = String(query.prefix(SearchCap.characters))
-                let pass: SearchPass = submitted ? .entered : .paused
-                results = model.search?.searchForReader(q, pass: pass) ?? .empty
+                results = model.search?.searchForReader(q, pass: submitted ? .searchKey : .paused) ?? .empty
             }
-            // As the website: a quick pass while typing, a fuller one after a 400 ms pause, the full one on Search.
+            // As the website: a quick pass while typing, a fuller one after a 400 ms pause. Search runs the
+            // fuller one at once, so it never takes away results already on the screen (B13).
             .task(id: query) {
                 // Return can arrive before this task starts or during its pause. In either case the
-                // exact search wins until the query changes, including a trip back from the reader.
+                // submitted search wins until the query changes, including a trip back from the reader.
                 guard !Task.isCancelled else { return }
                 // A pasted page is not a query: the first 200 characters are searched (review R-21).
                 let q = String(query.prefix(SearchCap.characters))
                 if submitted {
-                    // Recreate the exact results on a new sheet. Return or Back may
+                    // Recreate the results on a new sheet. Return or Back may
                     // already have supplied them on this one.
                     if results == .empty {
-                        results = model.search?.searchForReader(q, pass: .entered) ?? .empty
+                        results = model.search?.searchForReader(q, pass: .searchKey) ?? .empty
                     }
                     return
                 }
@@ -164,6 +164,12 @@ struct SearchContent: View {
         }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
     }
 
+    /// The query for the list of pieces: every piece when neither the search nor a title has these words.
+    private var mapQuery: String {
+        let titles = (model.index?.pieces ?? []).filter { $0.status.isShown }.flatMap { [$0.title] + $0.chapters.map(\.title) }
+        return ReaderSearch.mapQuery(query, titles: titles, hasResults: !results.groups.isEmpty)
+    }
+
     /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it. At the
     /// accessibility sizes the count and Clear go on their own line under the field, so the typed words always have
     /// the field's whole width (blind A29: "136 RESULTS" filled the field and Clear broke into "C / LE").
@@ -178,7 +184,7 @@ struct SearchContent: View {
             PlainSearchField(text: $query, focused: $fieldFocused, placeholder: SearchWords.placeholder,
                              label: SearchWords.label, onSubmit: {
                 submitted = true
-                results = model.search?.searchForReader(String(query.prefix(SearchCap.characters)), pass: .entered) ?? .empty
+                results = model.search?.searchForReader(String(query.prefix(SearchCap.characters)), pass: .searchKey) ?? .empty
                 fieldFocused = false
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size

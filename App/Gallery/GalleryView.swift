@@ -35,6 +35,29 @@ struct GalleryView: View {
         Introduction.bundled?.passage(for: text) != nil
     }
 
+    /// The introduction stands open on the reader's first visit to the gallery and is a closed fold after it (the
+    /// owner's finding 13). Noted once, as the gallery first shows.
+    @MainActor private enum FirstVisit {
+        private static let key = "galleryIntroductionShown"
+        static func take() -> Bool {
+            #if DEBUG
+            // The other UI tests start at Today's picture. `-uiTestingGalleryVisits new` starts from no visit at all,
+            // and any other value keeps the visits already made.
+            if AppModel.uiTesting {
+                let a = ProcessInfo.processInfo.arguments
+                guard let i = a.firstIndex(of: "-uiTestingGalleryVisits"), i + 1 < a.count else { return false }
+                if a[i + 1] == "new", !cleared { cleared = true; UserDefaults.standard.removeObject(forKey: key) }
+            }
+            #endif
+            guard !UserDefaults.standard.bool(forKey: key) else { return false }
+            UserDefaults.standard.set(true, forKey: key)
+            return true
+        }
+        #if DEBUG
+        private static var cleared = false
+        #endif
+    }
+
     @Environment(AppModel.self) private var model
     @State private var introductionOpen = false
     @State private var restored = false
@@ -137,7 +160,7 @@ struct GalleryView: View {
                         }
                     }
                     if let today {
-                        TodayBlock(picture: today, width: inner)
+                        TodayBlock(picture: today, width: inner, height: g.size.height)
                             .padding(.top, 20)
                     }
                     CollectionHeading(count: pictures.count)
@@ -186,6 +209,8 @@ struct GalleryView: View {
                 }
             }
             .onAppear {
+                // A first visit starts at the introduction, whatever row an older version of the app kept.
+                if !restored, FirstVisit.take() { introductionOpen = true; restored = true }
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
                 if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil,
                    let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)),
@@ -288,34 +313,29 @@ struct TodayBlock: View {
     @Environment(AppModel.self) private var model
     var picture: Picture
     var width: CGFloat
+    /// The gallery's height, so on a wide screen the whole picture shows with the start of the collection under it.
+    var height: CGFloat
 
     var body: some View {
-        // From 600 points the words sit beside the picture (mock: .sp-today as a row).
+        // On a wide screen the picture stands in the middle with its words under its left edge. Beside it, the words
+        // stood alone in the far corner of an empty half (blind list B15).
         let wide = width >= 560
-        let picWidth = wide ? min(width * 0.6, 520) : width
+        let aspect = CGFloat(picture.aspect)
+        let picWidth = wide ? min(width, min(760, max(300, height * 0.58)) * aspect) : width
         Button { model.presentedPicture = PictureTarget(pictureID: picture.id) } label: {
-            Group {
-                if wide {
-                    HStack(alignment: .bottom, spacing: 28) {
-                        GalleryPicture(picture: picture, large: true)
-                            .frame(width: picWidth, height: picWidth / CGFloat(picture.aspect))
-                        words.padding(.bottom, 4)
-                        Spacer(minLength: 0)
-                    }
-                } else {
-                    VStack(alignment: .leading, spacing: 0) {
-                        GalleryPicture(picture: picture, large: true)
-                            .frame(width: picWidth, height: picWidth / CGFloat(picture.aspect))
-                        words.padding(.top, 12)
-                    }
-                }
+            VStack(alignment: .leading, spacing: 0) {
+                GalleryPicture(picture: picture, large: true)
+                    .frame(width: picWidth, height: picWidth / aspect)
+                words.padding(.top, 12)
             }
+            .frame(width: picWidth, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         // One element, read once: the button's own label replaces what is inside it (tester A11).
         .accessibilityLabel(Text("\(Words.todaysPicture): \(picture.title)"))
         .accessibilityIdentifier("gallery-today")
+        .frame(maxWidth: .infinity)
     }
 
     private var words: some View {
