@@ -1,2 +1,2 @@
-# Run 1: iPhone SE on main 81d3831c, first the classes that CI never reached.
-jobs: se-a release se-f se-g se-e se-c se-b se-d se-h
+# Run 2: every shard on main 81d3831c with the test updates: iPhone SE, then the iPad, then the Duo.
+jobs: se-a se-f se-g se-e se-c se-b se-d se-h release ipad-f ipad-g ipad-c ipad-d ipad-e ipad-b ipad-a ipad-h duo-a duo-b duo-c duo-d duo-e duo-f duo-g duo-h
