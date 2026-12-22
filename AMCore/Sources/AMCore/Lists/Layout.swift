@@ -6,7 +6,7 @@ public enum Layout {
         case bands
         /// 600 to 999: the list at the left, the open card beside it.
         case split
-        /// 1000 and up: the website's columns.
+        /// 1000 and up: the same list and card, drawn larger (the website's columns until 22 December 2026).
         case columns
     }
 
@@ -30,14 +30,13 @@ public enum Layout {
 
     /// Bands in the list beside the open card are a little taller (mock, round 7).
     public static let splitBandHeight = 86.0
+    /// From 1000 points (the largest iPad), so the list with its titles fills the height beside the open card.
+    public static let wideBandHeight = 96.0
     /// The share of the band the picture takes: `--pr` and, for the gallery's six, `--pr1`.
     public static let picturePerBand = 1.95
     public static let galleryPicturesPerBand = 3.68
     public static let splitPicturePerBand = 1.3
     public static let splitGalleryPicturePerBand = 2.2
-    /// The narrow columns at 1000 and up (`--sliver`), 44 when the heading column is dropped.
-    public static let sliver = 52.0
-    public static let narrowSliver = 44.0
     /// Side margin of tab screens (`--side`).
     public static let side = 22.0
     /// Body text of app screens: at least 15 points (mock README 33).
