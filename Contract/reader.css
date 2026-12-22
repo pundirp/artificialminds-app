@@ -89,3 +89,21 @@ details.am-appendix > summary { max-width: 44rem; margin-inline: auto; padding-i
 #modal.am-book #modalClose, body:has(.am-book.open) #modalBackdrop { display: none !important; }
 #modal.am-book.open .modal-dialog { border-radius: 0; animation: none; overscroll-behavior: contain; }
 #modal.am-book.open .modal-grid { padding-top: 1rem; }
+
+/* SVG text and its boxes share viewBox coordinates. Cancel the root multiplier
+   only for the drawing's type tokens. Captions and adjacent prose still grow.
+   Existing fixed-pixel drawings keep their own sizes. */
+html svg[viewBox] {
+  --t-fine: calc(.7rem / var(--am-factor, 1));
+  --t-small: calc(.82rem / var(--am-factor, 1));
+  --t-body: calc(1rem / var(--am-factor, 1));
+  --t-lead: calc(1.12rem / var(--am-factor, 1));
+  --t-head: calc(1.5rem / var(--am-factor, 1));
+}
+html[data-am-large] :is(figure, figcaption, th, td) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+html[data-am-large] figure :is(svg[viewBox], img, video, canvas) {
+  max-inline-size: 100%;
+}

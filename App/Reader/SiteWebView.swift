@@ -382,6 +382,34 @@ struct SiteWebView: UIViewRepresentable {
 
     // Experiments have no reader bridge. This function stays in the isolated world and changes
     // only layout, keeping the live page, answers and input focus across type changes.
+    // The experiment world has no reader bridge. Keep the same accessible
+    // Begin control in flow, pinned only until its natural position is visible.
+    private static let experimentLayout = """
+    html[data-am-large] :is(main, article, header, .panel, .field, .stage, .choices, .fieldrow, .xc) {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    html[data-am-large] :is(button, input, textarea) {
+      max-inline-size: 100%;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+    html[data-am-large] :is(.fieldrow, .choices, .foot:has(.skipall)) { flex-wrap: wrap; }
+    html[data-am-large] #stage:has(#p-intro.on) { padding-block: 12px; }
+    html[data-am-large] #p-intro .glyph { max-height: 48px; margin-block: 0 8px; }
+    html[data-am-large] #p-intro h1 { margin-block: .35em; }
+    html[data-am-large] #p-intro .lede { margin-bottom: .6em; }
+    html[data-am-large] #p-intro #begin {
+      position: sticky;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 1;
+      display: block;
+      margin: 0;
+      min-height: 44px;
+      box-shadow: 0 0 0 6px var(--paper, white);
+    }
+    """
+
     private static let experimentType = """
     (function(initial) {
       const root = document.documentElement;
@@ -446,7 +474,7 @@ struct SiteWebView: UIViewRepresentable {
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }),
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
                 let fn = String(js[a.upperBound..<b.lowerBound])
-                let css = ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
+                let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
                     // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.
                     + "@media(max-width: 540px) { .field:has(#rep) .fieldnote { margin-top: .5rem; line-height: 1.35; } "
