@@ -3054,14 +3054,15 @@
         "app/AMCore/Tests/AMCoreTests/DeepSearchTests.swift",
         "app/AMCore/Tests/AMCoreTests/DeepSearchPropertyTests.swift",
         "app/AMCore/Tests/AMCoreTests/SearchFuzzParityTests.swift",
-        "app/AMCore/Tests/AMCoreTests/Fixtures/accent-parity.json",
         "app/Coordination/astra-reports/site-patches/ios-accents-1221-a2",
-        "site/site-map/search.js"
+        "site/site-map/search.js",
+        "app/AMCore/Tests/AMCoreTests/Fixtures/deep-search-expected.json",
+        "app/AMCore/Tests/AMCoreTests/Fixtures/fuzz-expected.json"
       ],
       "state": "active",
       "why": "Align Swift parity coverage with the website NFC patch",
       "note": "Owner assigned at merged 9dbb4ae. GitHub hosted only. Duet retains the Mac.",
-      "updated": "2026-12-22T02:34:50.866Z"
+      "updated": "2026-12-22T02:41:44.448Z"
     },
     {
       "id": "ios-retry-1221-a3",
