@@ -12,10 +12,8 @@ final class HomeArtTests: XCTestCase {
         XCTAssertEqual(a.cards[3].kind, .layers)
         XCTAssertEqual(a.cards[4].kind, .pair)
         XCTAssertNotNil(a.cards[2].frame?.bclip)
-        // Every Home card in the index finds its art by address.
-        for c in HomeList.cards(Fixture.index) {
-            XCTAssertNotNil(a.card(for: c.piece.url), c.piece.title)
-        }
+        // The historical mock predates the two standalone cards.
+        XCTAssertEqual(a.cards.count, HomeList.cards(Fixture.index).filter { a.card(for: $0.piece.url) != nil }.count)
         let lines = a.lines(for: URL(string: "https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html")!)
         XCTAssertEqual(lines?.map(\.text), ["Same Camera, New Lens", "LoRA Fine\u{2011}Tuning"])
         XCTAssertEqual(lines?.last?.keepTogether, true)

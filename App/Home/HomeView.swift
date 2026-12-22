@@ -131,21 +131,6 @@ struct OpenCardPanel: View {
             if let when = art?.when ?? monthLine(card.piece.date) {
                 Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).padding(.top, 10)
             }
-            ForEach(card.also) { other in
-                Button {
-                    model.go(.reader(pieceID: other.id, fragment: nil))
-                } label: {
-                    // The website's short card, as in its menu's Read next (sitting 13).
-                    VStack(alignment: .leading, spacing: 8) {
-                        SmallCapsLabel(text: Words.alsoInProject)
-                        ArticleCard(piece: other)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("\(Words.alsoInProject): \(other.title)"))
-                .padding(.top, 18)
-            }
         }
     }
 
@@ -162,7 +147,7 @@ struct OpenCardPanel: View {
     }
 }
 
-/// A band's closed title as the website sets it (its own breaks for cards 6 and 10).
+/// A band's closed title as the website sets it (its own breaks for cards 7 and 12).
 func closedTitle(_ card: HomeCard, _ art: HomeArt.Card?) -> String {
     if card.opensGallery { return card.piece.title }
     guard let art, !art.closed.isEmpty else { return card.piece.title }
@@ -383,27 +368,27 @@ struct ArtDrawing: View {
                             StoredImage(url: card.pics[0].url, tint: .clear, contentMode: .fit, alt: card.pics[0].alt).frame(width: h, height: h)
                             Spacer(minLength: 0)
                             StoredImage(url: card.pics[1].url, tint: .clear, contentMode: .fit, alt: card.pics[1].alt)
-                                .overlay { if card.number == 5 && playing { LatticeFlashes(url: card.pics[1].url, still: reduceMotion) } }
+                                .overlay { if card.address.lastPathComponent == "a-talking-machine-of-your-own.html" && playing { LatticeFlashes(url: card.pics[1].url, still: reduceMotion) } }
                                 .frame(width: h, height: h)
                         }
                     case .layers where card.pics.count >= 2:
                         ZStack {
                             StoredImage(url: card.pics[0].url, tint: .clear, contentMode: .fit, alt: "")
                             // Card 4: the machine hand writes (CardMotion.hand), unless motion is reduced.
-                            MovingHand(url: card.pics[1].url, playing: playing && card.number == 4 && !reduceMotion)
+                            MovingHand(url: card.pics[1].url, playing: playing && card.address.lastPathComponent == "a-likely-story.html" && !reduceMotion)
                         }
                     default:
                         StoredImage(url: card.pics[0].url, tint: (Color(css: card.pics[0].tint) ?? Theme.tint).opacity(0.25),
                                     contentMode: .fit, alt: card.pics[0].alt)
                             .overlay {
                                 // Card 6: the lamp in the manor's window breathes; with Reduce Motion it stays lit.
-                                if card.number == 6 && playing { Lamp(still: reduceMotion) }
-                                if card.number == 2 && playing { PhoneGlow(still: reduceMotion) }
-                                if card.number == 3 && playing { RootPulses(still: reduceMotion) }
-                                if card.number == 7 && playing { ReaderFoot(drawing: card.pics[0].url, still: reduceMotion) }
-                                if card.number == 10 && playing { LensGreeting(drawing: card.pics[0].url, still: reduceMotion) }
-                                if card.number == 9 && playing { ArmShake(drawing: card.pics[0].url, still: reduceMotion) }
-                                if card.number == 8 && playing { TruckGust(drawing: card.pics[0].url, still: reduceMotion) }
+                                if card.address.lastPathComponent == "who-killed-aldous-finch.html" && playing { Lamp(still: reduceMotion) }
+                                if card.address.lastPathComponent == "can-artificial-minds-feel.html" && playing { PhoneGlow(still: reduceMotion) }
+                                if card.address.lastPathComponent == "who-learns-faster-a-toddler-or-a-chatbot.html" && playing { RootPulses(still: reduceMotion) }
+                                if card.address.lastPathComponent == "ai-future-canon.html" && playing { ReaderFoot(drawing: card.pics[0].url, still: reduceMotion) }
+                                if card.address.lastPathComponent == "same-camera-new-lens.html" && playing { LensGreeting(drawing: card.pics[0].url, still: reduceMotion) }
+                                if card.address.lastPathComponent == "folding-a-protein-folding-a-shirt.html" && playing { ArmShake(drawing: card.pics[0].url, still: reduceMotion) }
+                                if card.address.lastPathComponent == "your-order-is-on-the-truck.html" && playing { TruckGust(drawing: card.pics[0].url, still: reduceMotion) }
                             }
                     }
                 }
@@ -662,7 +647,7 @@ struct HomeColumns: View {
                     .padding(.horizontal, 4)
                     .overlay(alignment: .leading) { Rectangle().fill(Theme.hair).frame(width: 1) }
                     .contentShape(Rectangle())
-                    // Only a closed column opens on a tap; a tap on the open card's words does nothing, so the ten columns
+                    // Only a closed column opens on a tap; a tap on the open card's words does nothing, so the columns
                     // never all collapse under the reader's finger (review S-11).
                     .onTapGesture {
                         guard !isOpen else { return }

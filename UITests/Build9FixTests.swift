@@ -2,7 +2,7 @@ import XCTest
 
 /// The owner's findings on build 9 that need no decision of his (branch fix/build9-first-four):
 /// item 14, The Mirror Search's "One line" field takes typing; item 12, the viewer's title on the centre line and its
-/// buttons in fixed places; item 11, no model's name on the gallery's screen; item 7, "Companion article" on Home.
+/// buttons in fixed places; item 11, no model's name on the gallery's screen; item 7, standalone articles on Home.
 /// Every test launches with -uiTestingOffline: what opens comes from the app's own bundle, and nothing is asked of the site.
 final class Build9FixTests: XCTestCase {
     var app: XCUIApplication!
@@ -355,21 +355,17 @@ final class Build9FixTests: XCTestCase {
         shot("11-3-viewer-keeps-the-name")
     }
 
-    // MARK: Item 7, "Companion article"
+    // MARK: Item 7, standalone articles
 
-    func testHomeCompanionArticle() {
+    func testStandaloneArticlesOnHome() {
         launch()
-        sleep(2)
-        let band = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Can Artificial Minds Feel")).firstMatch
-        XCTAssertTrue(band.waitForExistence(timeout: 10))
-        band.tap()
-        sleep(2)
-        let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Companion article: ")).firstMatch
-        for _ in 0..<4 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow); sleep(1) }
-        shot("07-companion-article")
-        XCTAssertTrue(card.exists, "the open card's second piece is headed Companion article")
-        let old = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Also in this project")).firstMatch
-        XCTAssertFalse(old.exists, "the old heading is gone")
+        for title in ["Artificial Minds and the Law", "How Attention Works"] {
+            let card = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
+            for _ in 0..<12 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
+            XCTAssertTrue(card.isHittable, title)
+            XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Companion article")).firstMatch.exists)
+        }
+        shot("07-standalone-articles")
     }
 
     private func latest(_ title: String, open: Bool = true) {
@@ -522,11 +518,11 @@ final class Build9FixTests: XCTestCase {
         guard let related = targets.last(where: {
             let rect = $0.frame
             return !rect.isEmpty && safe.contains(CGPoint(x: rect.midX, y: rect.midY)) && rect.midY < copy.frame.minY
-        }) else { return XCTFail("Companion not visible above Copy link") }
+        }) else { return XCTFail("Recommendation not visible above Copy link") }
         // As in JourneyTests, exercise the point the reader touches, then prove the destination.
         related.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         sleep(3)
-        shot("19-companion")
+        shot("19-read-next")
         menu.tap()
         let law = app.buttons["tile-2b"].firstMatch
         XCTAssertTrue(law.waitForExistence(timeout: 5) && law.isSelected, "The Law essay opened")

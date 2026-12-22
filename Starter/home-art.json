@@ -1,5 +1,5 @@
 {
- "made": "tools/home-art.py from the mock's build of the website's files, 10 December 2026",
+ "made": "Original Home artwork plus the existing Law and Attention card images, in article order",
  "band": {
   "min": 62,
   "vw": 17.4,
@@ -210,6 +210,32 @@
   },
   {
    "n": 3,
+   "address": "https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+   "closed": [
+    "Artificial Minds and the Law"
+   ],
+   "lines": [
+    {
+     "t": "Artificial Minds and the Law",
+     "nowrap": false
+    }
+   ],
+   "when": "December 2026",
+   "kind": "one",
+   "far": 1.5010141987829615,
+   "alt": "",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/artificial-minds-and-the-law/ai-personhood-art/hero-cutter-white-740.webp",
+     "w": 740,
+     "h": 493,
+     "alt": "",
+     "tint": "#e7e7e7"
+    }
+   ]
+  },
+  {
+   "n": 4,
    "address": "https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
    "closed": [
     "Who Learns Faster, a Toddler or a Chatbot?"
@@ -267,7 +293,7 @@
    }
   },
   {
-   "n": 4,
+   "n": 5,
    "address": "https://artificial-minds.org/did-ai-write-this/a-likely-story.html",
    "closed": [
     "A Likely Story"
@@ -320,7 +346,7 @@
    }
   },
   {
-   "n": 5,
+   "n": 6,
    "address": "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
    "closed": [
     "A Talking Machine of Your Own"
@@ -373,7 +399,7 @@
    }
   },
   {
-   "n": 6,
+   "n": 7,
    "address": "https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
    "closed": [
     "Who Killed Aldous Finch?",
@@ -420,7 +446,33 @@
    }
   },
   {
-   "n": 7,
+   "n": 8,
+   "address": "https://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
+   "closed": [
+    "How Attention Works in a Transformer"
+   ],
+   "lines": [
+    {
+     "t": "How Attention Works in a Transformer",
+     "nowrap": false
+    }
+   ],
+   "when": "October 2026",
+   "kind": "one",
+   "far": 1.5,
+   "alt": "",
+   "pics": [
+    {
+     "url": "https://artificial-minds.org/A-Salon-of-Witnesses/img/f3d0c8c8af4f9039.jpg",
+     "w": 768,
+     "h": 512,
+     "alt": "",
+     "tint": "#e7e7e7"
+    }
+   ]
+  },
+  {
+   "n": 9,
    "address": "https://artificial-minds.org/AI-future-canon/ai-future-canon.html",
    "closed": [
     "The AI-Future Canon"
@@ -466,7 +518,7 @@
    }
   },
   {
-   "n": 8,
+   "n": 10,
    "address": "https://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
    "closed": [
     "Your Order Is on the Truck"
@@ -512,7 +564,7 @@
    }
   },
   {
-   "n": 9,
+   "n": 11,
    "address": "https://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
    "closed": [
     "Folding a Protein, Folding a Shirt"
@@ -558,7 +610,7 @@
    }
   },
   {
-   "n": 10,
+   "n": 12,
    "address": "https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html",
    "closed": [
     "Same Camera, New Lens",

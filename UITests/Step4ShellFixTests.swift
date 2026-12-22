@@ -238,7 +238,7 @@ final class Step4ShellFixTests: XCTestCase {
         var worst = 0.0
         if any("intro-close").exists { any("intro-close").tap(); sleep(1) }
         // The tester's order, three times over: the black screen was seen once.
-        for (cycle, id) in (0..<9).map({ ($0 / 3, ["band-2", "band-6", "band-10"][$0 % 3]) }) {
+        for (cycle, id) in (0..<9).map({ ($0 / 3, ["band-2", "band-7", "band-12"][$0 % 3]) }) {
             if cycle > 0 && id == "band-2" { for _ in 0..<8 { app.swipeDown(velocity: .fast) }; sleep(1) }
             let band = any(id)
             for _ in 0..<6 where !(band.exists && band.isHittable) { app.swipeUp(velocity: .slow); sleep(1) }

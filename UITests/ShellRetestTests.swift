@@ -390,7 +390,7 @@ final class ShellRetestTests: XCTestCase {
         sleep(3)
         app.swipeUp(velocity: .slow)
         sleep(2)
-        let visible = { (1...10).filter { n in let b = self.any("band-\(n)"); return b.exists && b.isHittable } }
+        let visible = { (1...12).filter { n in let b = self.any("band-\(n)"); return b.exists && b.isHittable } }
         let before = visible()
         shot("A04-1-before")
         XCUIDevice.shared.orientation = .landscapeLeft
@@ -406,7 +406,7 @@ final class ShellRetestTests: XCTestCase {
 
     /// A01 (A retest): card 3 opened while card 2 is open, frames at 0.3, 1.0 and 2.5 s after the tap.
     /// Bands exist in the phone's layout and in the list beside the open card (windows under 1000 points). A full-screen
-    /// iPad Pro draws Home as ten columns with no "band-N" element (run 49405681793: "band-2" not found), so there the
+    /// iPad Pro draws Home as twelve columns with no "band-N" element (run 49405681793: "band-2" not found), so there the
     /// columns of cards 2 and 3 are tapped by their titles, as ShellTests.testA01CardAfterCardAfterAScroll does.
     func testA01Timed() {
         launch()
@@ -417,7 +417,7 @@ final class ShellRetestTests: XCTestCase {
         XCTAssertTrue(card2.exists, "card 2 is on Home (as a band or a column)")
         card2.tap()
         sleep(3)
-        let band3 = bands ? any("band-3") : app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who Learns Faster")).firstMatch
+        let band3 = bands ? any("band-4") : app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who Learns Faster")).firstMatch
         for _ in 0..<6 where bands && !(band3.exists && band3.isHittable) { app.swipeUp(velocity: .slow) }
         note("A01-layout", bands ? "bands" : "columns, window \(app.windows.firstMatch.frame)")
         let t0 = Date()
