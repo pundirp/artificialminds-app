@@ -48,14 +48,21 @@ final class ReaderColumnTests: XCTestCase {
         let card = app.webViews.sliders.firstMatch
         print("RL|column window \(window) adult \(words("Adult").frame) stone \(words("Stone").frame) slider \(card.exists ? card.frame : .zero)")
         // The marker's band at the right, the line's band at the left, and the middle.
+        // On the folded Duo the page ends where the bar's Share button does; beside it is the system's own strip.
+        let shareButton = app.buttons["Share"].firstMatch
+        let page = shareButton.exists ? min(window.width, shareButton.frame.maxX + 8) : window.width
+        let marker = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH 'Marker for artificial minds'")).firstMatch
         for share in [0.78, 0.90, 0.13, 0.5] {
             for up in [true, false] {
                 let row = words("Bee").frame
                 let y = min(max(row.midY + (up ? 40 : -40), window.height * 0.3), window.height * 0.85)
-                finger(from: CGPoint(x: window.width * share, y: y), by: up ? -150 : 150)
+                // A finger on the marker itself holds it, so the swipe starts under it.
+                var from = CGPoint(x: page * share, y: y)
+                if marker.exists, marker.frame.insetBy(dx: -12, dy: -12).contains(from) { from.y = marker.frame.maxY + 24 }
+                finger(from: from, by: up ? -150 : 150)
                 let moved = words("Bee").frame.midY - row.midY
                 let unanswered = noLine.exists && noMarker.exists
-                print("RL|swipe x \(share) up \(up) from \(Int(y)): page moved \(Int(moved)), unanswered \(unanswered)")
+                print("RL|swipe x \(share) up \(up) from \(Int(from.y)): page moved \(Int(moved)), unanswered \(unanswered)")
                 XCTAssertGreaterThan(up ? -moved : moved, 60, "the page follows a swipe at \(share)")
                 XCTAssertTrue(unanswered, "a swipe at \(share) answers nothing")
             }

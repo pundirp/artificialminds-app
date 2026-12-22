@@ -33,7 +33,9 @@ final class HomeSearchTests: XCTestCase {
             image.name = "QA-029-" + phrase
             image.lifetime = .keepAlways
             add(image)
-            app.navigationBars["Home"].buttons.firstMatch.tap()
+            // The folded Duo has the page's way back in the system's rail, outside a navigation bar.
+            let inBar = app.navigationBars["Home"].buttons.firstMatch
+            (inBar.exists ? inBar : app.buttons.matching(NSPredicate(format: "identifier == 'BackButton' OR label IN %@", ["Back", "Search"])).allElementsBoundByIndex.last { $0.isHittable } ?? inBar).tap()
             XCTAssertTrue(field.waitForExistence(timeout: 10))
             XCTAssertEqual(field.value as? String, phrase)
             XCTAssertTrue(result.waitForExistence(timeout: 10))
