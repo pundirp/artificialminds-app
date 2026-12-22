@@ -1,0 +1,122 @@
+# Corner tests of the whole app on an iPhone SE and an iPad (task corners-1222-f11). A branch check, not for main.
+# No secret. GitHub's own runners. Build steps as in ci.yml.
+name: fable-corners
+
+on:
+  push:
+    branches: [fable/corners-1222-f11]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fable-corners
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    name: The bundle's links, files and numbers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/fable-corners/check-bundle.py
+
+  corners:
+    name: Corners on ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {device: iphone, family: iPhone, model: "iPhone SE (3rd generation)"}
+          - {device: ipad, family: iPad, model: "iPad Pro 13-inch (M5)"}
+    env:
+      DERIVED: ${{ github.workspace }}/DerivedData
+      RESULTS: ${{ github.workspace }}/artifacts
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The site and the test's outside hosts cannot be reached from this machine
+        run: |
+          for h in artificial-minds.org www.artificial-minds.org arxiv.org huggingface.co openai.com cdn.openai.com en.wikipedia.org; do
+            printf '0.0.0.0 %s\n' "$h" | sudo tee -a /etc/hosts >/dev/null
+          done
+          ! curl -sS -m 5 -o /dev/null https://artificial-minds.org/ 2>/dev/null
+
+      - name: Xcode and project
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+
+      - name: Create the named simulator if the image lacks it
+        run: |
+          python3 - "${{ matrix.model }}" <<'PY'
+          import json, re, subprocess, sys
+          name = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json"]))
+          if any(x["name"] == name for rt, xs in d["devices"].items() if "iOS" in rt for x in xs if x.get("isAvailable")):
+              print("present:", name); sys.exit(0)
+          tid = next((t["identifier"] for t in d["devicetypes"] if t["name"] == name), "")
+          rts = sorted([r for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")
+                        and any(t.get("identifier") == tid for t in r.get("supportedDeviceTypes", []))],
+                       key=lambda r: [int(x) for x in re.findall(r"\d+", r["version"])], reverse=True)
+          if not tid or not rts: print("cannot create", name); sys.exit(0)
+          print(subprocess.check_output(["xcrun", "simctl", "create", name, tid, rts[0]["identifier"]], text=True))
+          PY
+
+      - name: Choose the simulator
+        id: sim
+        run: |
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} '${{ matrix.model }}')"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$id"
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|BUILD" build.log | sort -u | head -40; exit 1; }
+          grep -E "BUILD" build.log | tail -1
+
+      - name: Test
+        timeout-minutes: 200
+        run: |
+          set -o pipefail
+          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b
+          for d in com.apple.Preferences com.apple.keyboard.preferences; do
+            xcrun simctl spawn "${{ steps.sim.outputs.id }}" defaults write "$d" DidShowContinuousPathIntroduction -bool true || true
+          done
+          only="$(grep -v '^#' tools/fable-corners/run.txt | sed 's/^/-only-testing:ArtificialMindsUITests\//' | tr '\n' ' ')"
+          xcodebuild test-without-building \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 1500 -maximum-test-execution-time-allowance 1500 \
+            -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/corners.xcresult" $only > test.log 2>&1 || code=$?
+          grep -E "^CORNER|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE" test.log | cut -c1-1500
+          exit "${code:-0}"
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          mkdir -p "$RESULTS/shots"
+          [ -d "$RESULTS/corners.xcresult" ] && xcrun xcresulttool export attachments --path "$RESULTS/corners.xcresult" --output-path "$RESULTS/shots" || true
+          cp test.log "$RESULTS/shots/" || true
+          ls "$RESULTS/shots" | wc -l
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: corners-${{ matrix.device }}
+          path: artifacts/shots
+          if-no-files-found: warn
+          retention-days: 7

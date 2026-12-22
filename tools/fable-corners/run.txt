@@ -1,0 +1,4 @@
+# What the branch run tests: a class or class/test a line.
+CornerExperimentTests
+CornerArticleTests
+CornerAppTests

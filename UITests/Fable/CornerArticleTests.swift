@@ -1,0 +1,237 @@
+import XCTest
+
+/// Corner tests: each article is read from its top to its end by drags of about half a screen. On the way every kind of
+/// link to another article is tapped once and Back must return to the same place, the appendix button is opened and
+/// closed, and the links under "Read next" are followed. (Still Point, the first of the twelve, is the Gallery tab.)
+final class CornerArticleTests: CornerCase {
+    /// A link's words, the page it must open, and the words that must stand near the top when it names a place.
+    private struct Way { let words: String; let file: String; var lands: String? = nil; var experiment = false }
+
+    private let ways: [Way] = [
+        Way(words: "AlphaFold", file: "folding-a-protein-folding-a-shirt.html", lands: "Predict how a protein folds"),
+        Way(words: "GraphCast", file: "folding-a-protein-folding-a-shirt.html", lands: "Forecast the weather"),
+        Way(words: "writes new text one word at a time", file: "how-attention-works-in-a-transformer.html", lands: "The model predicts the next word"),
+        Way(words: "Can Artificial Minds Feel", file: "can-artificial-minds-feel.html"),
+        Way(words: "Who Learns Faster", file: "who-learns-faster-a-toddler-or-a-chatbot.html"),
+        Way(words: "A Likely Story", file: "a-likely-story.html"),
+        Way(words: "A Talking Machine of Your Own", file: "a-talking-machine-of-your-own.html"),
+        Way(words: "Who Killed Aldous Finch", file: "who-killed-aldous-finch.html"),
+        Way(words: "How Attention Works", file: "how-attention-works-in-a-transformer.html"),
+        Way(words: "Your Order Is on the Truck", file: "your-order-is-on-the-truck.html"),
+        Way(words: "Folding a Protein", file: "folding-a-protein-folding-a-shirt.html"),
+        Way(words: "Same Camera", file: "same-camera-new-lens.html"),
+        Way(words: "Artificial Minds and the Law", file: "artificial-minds-and-the-law.html"),
+        Way(words: "The Mirror Search", file: "c01-mirror-search.html", experiment: true),
+        Way(words: "Where the Light Begins", file: "c08-where-light-begins.html", experiment: true),
+    ]
+
+    private func link(_ label: String) -> XCUIElement { app.webViews.links.matching(NSPredicate(format: "label == %@", label)).firstMatch }
+
+    /// Taps a link on screen, checks what opened, comes back and compares the link's place.
+    private func follow(_ e: XCUIElement, _ way: Way, from what: String) {
+        guard bring(e, most: 40) else { return fault("\(what): the link '\(way.words)' cannot be brought on screen (frame \(e.exists ? e.frame : .zero))") }
+        sleep(1)
+        let before = e.frame, wasLook = look(), old = finished
+        e.tap()
+        if way.experiment {
+            let c = app.buttons["Close"].firstMatch
+            guard c.waitForExistence(timeout: 30) else { shot("\(what)-no-experiment"); return fault("\(what): '\(way.words)' does not open the experiment") }
+            sleep(3)
+            c.tap()
+        } else {
+            guard waitShown(way.file, 30, after: old) else {
+                shot("\(what)-link-\(way.file)")
+                say("tail: \(tail.suffix(600))")
+                fault("\(what): '\(way.words)' does not open \(way.file)")
+                if app.state != .runningForeground { app.activate() } else if !e.exists { back() }
+                return
+            }
+            sleep(3)
+            if let lands = way.lands {
+                let at = pageItems().filter { $0.label.contains(lands) && $0.frame.intersects(readable) }.map(\.frame)
+                if at.isEmpty { shot("\(what)-landing"); fault("\(what): '\(way.words)' does not land at '\(lands)'") }
+                else { say("'\(way.words)' lands at \(at[0])") }
+            }
+            back()
+        }
+        sleep(2)
+        let after = e.exists ? e.frame : .zero
+        let same = abs(after.midY - before.midY) <= 12
+        say("link '\(way.words)' to \(way.file): stood at \(Int(before.midY)), after Back at \(Int(after.midY)); \(Int(wasLook.differs(from: look()) * 100)) percent of the screen differs")
+        if !same { shot("\(what)-back-moved"); fault("\(what): Back from '\(way.words)' does not return to the same place: \(Int(before.midY)) to \(Int(after.midY))") }
+    }
+
+    /// The links to other pages among these items: the first of each destination, from the top down.
+    private func plan(_ items: [Seen], above limit: CGFloat, skip: Set<String>) -> [(label: String, y: CGFloat, way: Way)] {
+        var seen = skip, out: [(String, CGFloat, Way)] = []
+        for i in items.sorted(by: { $0.frame.minY < $1.frame.minY }) where i.type == .link && i.frame.height > 4 && i.frame.midY < limit {
+            guard let w = ways.first(where: { i.label.contains($0.words) }), !seen.contains(w.words) else { continue }
+            seen.insert(w.words)
+            out.append((i.label, i.frame.midY, w))
+        }
+        return out
+    }
+
+    private func read(_ article: (id: String, latest: String, file: String)) {
+        launch()
+        guard openArticle(article.latest) else { shot("\(article.id)-not-open"); return fault("\(article.id): it does not open") }
+        shot("\(article.id)-top")
+        let first = pageItems()
+        let end = first.last { $0.label == "Read next" }?.frame.midY ?? 0
+        let r = readable
+        say("\(article.id): \(first.count) items, Read next at \(Int(end)), about \(Int(end / max(1, r.height))) screens")
+        if end == 0 { fault("\(article.id): no Read next") }
+        let unnamed = first.filter { [.button, .link].contains($0.type) && $0.label.trimmingCharacters(in: .whitespaces).isEmpty && $0.frame.width > 1 }
+        if !unnamed.isEmpty { fault("\(article.id): \(unnamed.count) buttons or links with no VoiceOver label, first at \(unnamed[0].frame)") }
+
+        // Down the page to its end, looking at every screen.
+        var pending = plan(first, above: end > 0 ? end : .greatestFiniteMagnitude, skip: [])
+        say("\(article.id): links to follow: \(pending.map { "\($0.way.words) at \(Int($0.y))" })")
+        var last = look(), gone: CGFloat = 0, still = 0, blank = 0, slow = 0, drags = 0
+        let step: CGFloat = 0.6
+        while drags < 260 {
+            if let next = pending.first, next.y - gone < r.maxY {
+                follow(link(next.label), next.way, from: article.id)
+                pending.removeFirst()
+                gone = max(gone, next.y - r.midY)
+                last = look()
+                continue
+            }
+            drag(-step)
+            drags += 1
+            gone += window.height * step
+            var now = look()
+            if now.ink < Self.blankInk {
+                usleep(1_200_000)
+                now = look()
+                if now.ink >= Self.blankInk { slow += 1 }
+            }
+            if now.ink < Self.blankInk {
+                blank += 1
+                if blank == 2 { shot("\(article.id)-blank-\(drags)"); fault("\(article.id): more than a whole screen of blank page at drag \(drags)") }
+            } else { blank = 0 }
+            if now.differs(from: last) < 0.002 {
+                // Something on the page may have taken the finger: once more from the margin.
+                drag(-step, x: 0.96)
+                now = look()
+                still = now.differs(from: last) < 0.002 ? still + 1 : 0
+                if still == 0 { say("\(article.id): drag \(drags) was taken by something on the page; the margin scrolls") }
+            } else { still = 0 }
+            last = now
+            if still >= 2 { break }
+        }
+        say("\(article.id): the end after \(drags) drags, \(slow) screens drawn late")
+        shot("\(article.id)-end")
+        for p in pending { follow(link(p.label), p.way, from: article.id) }
+        ending(article)
+    }
+
+    /// The appendix button and the links under Read next.
+    private func ending(_ article: (id: String, latest: String, file: String)) {
+        let head = app.webViews.staticTexts["Read next"].firstMatch
+        guard bring(head, most: 60) else { return fault("\(article.id): Read next cannot be reached at the end") }
+        let names = Self.appendices[article.id] ?? []
+        if !names.isEmpty {
+            func summary() -> Seen? {
+                pageItems().filter { s in names.contains { s.label.contains($0) } && s.frame.height > 8 && s.frame.maxY < head.frame.minY + 5 }.max { $0.frame.minY < $1.frame.minY }
+            }
+            for _ in 0..<30 { if let s = summary(), s.frame.midY > readable.minY + 20 { break }; drag(0.3) }
+            if let s = summary(), s.frame.midY > readable.minY {
+                let away = head.frame.minY - s.frame.minY
+                shot("\(article.id)-appendix-closed")
+                tapPoint(CGPoint(x: s.frame.midX, y: s.frame.midY))
+                sleep(2)
+                let open = head.frame.minY - s.frame.minY
+                shot("\(article.id)-appendix-open")
+                say("\(article.id): appendix button '\(s.label.prefix(80))' at \(s.frame); Read next \(Int(away)) below it closed, \(Int(open)) open")
+                if open < away + 60 { fault("\(article.id): the appendix button opens nothing") }
+                let inside = plan(pageItems(), above: head.frame.minY, skip: []).filter { $0.y > s.frame.midY }
+                for p in inside { follow(link(p.label), p.way, from: article.id + " appendix") }
+                // Back up to the button and close it.
+                let named = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", names[0]))
+                let again = (0..<min(named.count, 12)).map { named.element(boundBy: $0) }.first { abs($0.frame.height - s.frame.height) < 8 && abs($0.frame.minX - s.frame.minX) < 8 }
+                if let again, bring(again, most: 60) {
+                    let f = again.frame
+                    tapPoint(CGPoint(x: f.midX, y: f.midY))
+                    sleep(2)
+                    let shut = head.frame.minY - again.frame.minY
+                    say("\(article.id): closed again, Read next \(Int(shut)) below the button")
+                    if abs(shut - away) > 30 { shot("\(article.id)-appendix-stays"); fault("\(article.id): the appendix does not close: \(Int(away)) before, \(Int(shut)) after") }
+                } else { fault("\(article.id): the open appendix's button cannot be reached again") }
+            } else { shot("\(article.id)-no-appendix"); fault("\(article.id): no appendix button naming \(names)") }
+        }
+        guard bring(head, most: 60) else { return fault("\(article.id): Read next cannot be reached again") }
+        let below = pageItems().filter { $0.type == .link && $0.frame.minY > head.frame.minY && $0.frame.height >= 30 }
+        let onward = below.filter { l in ways.contains { l.label.contains($0.words) } }
+        say("\(article.id): Read next offers \(onward.map(\.label))")
+        if Set(onward.map(\.label)).count != 2 { fault("\(article.id): Read next offers \(onward.count) articles, not 2") }
+        for l in onward.prefix(2) {
+            guard let w = ways.first(where: { l.label.contains($0.words) }) else { continue }
+            let all = app.webViews.links.matching(NSPredicate(format: "label == %@", l.label))
+            follow(all.element(boundBy: max(0, all.count - 1)), w, from: article.id + " end")
+        }
+        // Copy link: a reader must see that it did something.
+        let copy = app.webViews.buttons["Copy link"].firstMatch
+        if bring(copy, most: 20) {
+            sleep(1)
+            let before = look()
+            copy.tap()
+            var most = 0.0
+            for _ in 0..<6 { usleep(250_000); most = max(most, before.differs(from: look())) }
+            say("\(article.id): Copy link changes \(String(format: "%.2f", most * 100)) percent of the screen")
+        } else { fault("\(article.id): Copy link cannot be reached") }
+        let share = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Share'")).allElementsBoundByIndex.last
+        if let share, share.exists {
+            share.tap()
+            sleep(1)
+            let mail = app.webViews.buttons["Bluesky"].firstMatch
+            if !mail.exists { fault("\(article.id): Share at the end opens no list") }
+            else if !bring(mail) { fault("\(article.id): the last way to share cannot be reached above the screen's foot") }
+            shot("\(article.id)-share")
+        }
+        back()
+        if !tab("Latest").isHittable { fault("\(article.id): Back at the end does not return to Latest") }
+    }
+
+    /// Words the appendix button names, for the articles that have one.
+    private static let appendices: [String: [String]] = [
+        "2a": ["Sources"], "2b": ["Key bills and laws"], "3": ["Where to read more"], "4": ["Most-visited tools"], "5": ["Small glossary"],
+        "6b": ["What we simplified"], "8": ["Twelve RAG methods"], "9": ["The technical names"], "10": ["How the adapters were trained"],
+    ]
+
+    private func read(_ id: String) { read(Self.titles.first { $0.id == id }!) }
+    func test02Feel() { read("2a") }
+    func test03Law() { read("2b") }
+    func test04Toddler() { read("3") }
+    func test05Likely() { read("4") }
+    func test06Talking() { read("5") }
+    func test07Finch() { read("6a") }
+    func test08Attention() { read("6b") }
+    func test09Canon() { read("7") }
+    func test10Truck() { read("8") }
+    func test11Folding() { read("9") }
+    func test12Lora() { read("10") }
+
+    /// The first article is the Gallery: its row opens the tab, the tab scrolls to its end, and its introduction opens.
+    func test01StillPoint() {
+        launch()
+        tab("Latest").tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Still Point'")).firstMatch
+        guard bring(row) else { return fault("no Still Point row in Latest") }
+        row.tap()
+        guard any("gallery-today").waitForExistence(timeout: 10) else { return fault("the row does not open the Gallery") }
+        var last = look(), still = 0, blank = 0, n = 0
+        while n < 120 {
+            drag(-0.6); n += 1
+            var now = look()
+            if now.ink < 0.01 { usleep(1_500_000); now = look() }
+            if now.ink < 0.01 { blank += 1; if blank == 2 { shot("gallery-blank-\(n)"); fault("more than a whole screen of blank gallery at drag \(n)") } } else { blank = 0 }
+            still = now.differs(from: last) < 0.002 ? still + 1 : 0
+            last = now
+            if still == 2 { break }
+        }
+        say("the gallery's end after \(n) drags")
+        shot("gallery-end")
+        if still < 2 { fault("the gallery has no end in 120 drags") }
+    }
+}
