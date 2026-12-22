@@ -168,7 +168,7 @@ final class CornerArticleTests: CornerCase {
             say("\(article.id): Copy link changes \(String(format: "%.2f", most * 100)) percent of the screen; says Link copied \(told)")
             if most < 0.0003 { fault("\(article.id): Copy link shows nothing when tapped") }
         } else { fault("\(article.id): Copy link cannot be reached") }
-        let share = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Share'")).allElementsBoundByIndex.last
+        let share = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Share'")).allElementsBoundByIndex.last(where: { $0.frame.minY > headY })
         if let share, share.exists {
             share.tap()
             sleep(1)
