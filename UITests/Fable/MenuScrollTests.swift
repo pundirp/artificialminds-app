@@ -1,0 +1,93 @@
+import XCTest
+
+/// The Menu is a list in a sheet. A finger that rested on a row or a tile and then scrolled opened it as it lifted
+/// (verifier's run 51024712369). Twelve drags on the site map and twelve on the tiles, each told apart: the Menu still
+/// up, an article opened under the finger, or the Menu pulled down and closed.
+@MainActor
+final class MenuScrollTests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() async throws {
+        continueAfterFailure = true
+        XCUIDevice.shared.orientation = .portrait
+        app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-uiTestingOffline", "-introDismissed", "YES", "-latestLastVisit", ""]
+        app.launch()
+        XCTAssertTrue(app.buttons["Menu"].firstMatch.waitForExistence(timeout: 40))
+    }
+
+    private var device: String { ProcessInfo.processInfo.environment["AM_DEVICE"] ?? "-" }
+    private func log(_ s: String) { print("SG|\(device)|\(s)") }
+    private var map: XCUIElement { app.buttons["Full site map"].firstMatch }
+
+    private func openMenu(siteMap: Bool) {
+        if !(map.exists && map.isHittable) {
+            app.buttons["Menu"].firstMatch.tap()
+            XCTAssertTrue(map.waitForExistence(timeout: 10))
+            sleep(1)
+        }
+        if siteMap { map.tap(); sleep(1) }
+    }
+
+    /// A drag inside the Menu's list, from one share of the list's height to another.
+    private func drag(_ from: CGFloat, _ to: CGFloat, rest: TimeInterval, _ speed: XCUIGestureVelocity) {
+        let w = app.windows.firstMatch
+        let top = map.frame.maxY + 20, height = min(w.frame.maxY, w.frame.height * 0.85) - top
+        // A quarter in from the map button's edge: on a row's words, on a tile, and on an iPad inside the sheet.
+        let x = map.frame.minX + 60
+        func at(_ y: CGFloat) -> XCUICoordinate {
+            w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x - w.frame.minX, dy: top + height * y - w.frame.minY))
+        }
+        at(from).press(forDuration: rest, thenDragTo: at(to), withVelocity: speed, thenHoldForDuration: 0.2)
+        sleep(2)
+    }
+
+    private func twelve(siteMap: Bool, _ name: String) {
+        openMenu(siteMap: siteMap)
+        var opened = 0, closed = 0
+        let kinds: [(TimeInterval, XCUIGestureVelocity)] = [(0.1, .slow), (0.1, .fast), (0.4, .slow), (0.8, .slow), (0.4, .fast), (0.05, .slow)]
+        for k in 0..<12 {
+            // Down the list twice, then up it once: never past its top, where a pull closes the Menu by design.
+            let up = k % 3 != 2
+            let (rest, speed) = kinds[k % kinds.count]
+            drag(up ? 0.8 : 0.35, up ? 0.35 : 0.55, rest: rest, speed)
+            let still = map.exists && map.isHittable
+            let article = app.buttons["Back"].firstMatch.exists
+            log("menu \(name) \(k + 1): rest \(rest), \(up ? "down the list" : "up the list"): \(still ? "Menu still up" : article ? "an article OPENED" : "the Menu closed")")
+            if !still {
+                if article { opened += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) } else { closed += 1 }
+                openMenu(siteMap: siteMap)
+            }
+        }
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "\(device)-menu-\(name)"; a.lifetime = .keepAlways; add(a)
+        log("menu \(name): 12 drags, \(opened) opened an article, \(closed) closed the Menu")
+        XCTAssertEqual(opened, 0, name)
+        XCTAssertEqual(closed, 0, name)
+    }
+
+    func testTwelveDragsOnTheSiteMap() { twelve(siteMap: true, "map") }
+    func testTwelveDragsOnTheTiles() { twelve(siteMap: false, "tiles") }
+
+    /// A tap still opens, right after a scroll too, and a pull from the list's top closes the Menu and opens nothing.
+    func testATapOpensAndAPullCloses() {
+        openMenu(siteMap: false)
+        drag(0.3, 0.95, rest: 0.1, .fast)
+        let gone = !(map.exists && map.isHittable)
+        log("menu pull from the top: closed \(gone), article opened \(app.buttons["Back"].firstMatch.exists)")
+        XCTAssertFalse(app.buttons["Back"].firstMatch.exists, "a pull opens nothing")
+        openMenu(siteMap: true)
+        drag(0.8, 0.35, rest: 0.1, .slow)
+        let row = app.buttons["How Attention Works in a Transformer"].firstMatch
+        for _ in 0..<6 where !(row.exists && row.isHittable) { drag(0.8, 0.5, rest: 0.05, .slow) }
+        row.tap()
+        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15), "a tap on a row opens")
+    }
+
+    func testATapOnATileOpens() {
+        openMenu(siteMap: false)
+        let tile = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' AND NOT (identifier == 'tile-1')")).firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        tile.tap()
+        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15), "a tap on a tile opens")
+    }
+}
