@@ -1,4 +1,4 @@
-walk 2, run 4: the older lists on iPhone Duo folded and open, iPad Pro 13-inch and iPhone 17 Pro, app main 33c894a
-devices: duo ipad pro
+walk 2, run 5: every essay at the Extra large text size on iPhone 17 Pro, iPhone 17 Pro Max and iPad Pro 13-inch, a slow finish and the mark in Contents, app main 33c894a
+devices: pro max ipad
 site: 56adb9e1296205c5d272528ee73d964d16e80999
 wait: 20

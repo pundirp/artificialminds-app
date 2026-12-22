@@ -136,7 +136,7 @@ final class DuetWalkTests: XCTestCase {
             return "dragged"
         case "dragel":  // takes hold of a thing on the page and moves it by a part of the screen
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
-            let f = e.frame, w = area, c = CGPoint(x: f.midX, y: f.midY)
+            let f = e.frame, w = area, c = CGPoint(x: f.midX + num(s, "ox", 0), y: f.midY + num(s, "oy", 0))
             guard w.contains(c) else { return "OFF SCREEN \(what)" }
             let p = duoOpen ? e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
                 : app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))

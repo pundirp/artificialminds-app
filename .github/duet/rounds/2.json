@@ -1,202 +1,4 @@
 {
-"duo": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "likely",
-"need": true
-},
-{
-"do": "tap",
-"name": "likely-open",
-"id": "tile-4",
-"settle": 2.5,
-"need": true,
-"group": "likely",
-"hit": true
-},
-{
-"do": "walk",
-"name": "likely",
-"max": 60,
-"group": "likely"
-}
-],
-"ipad": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "textsize",
-"to": "accessibility-extra-extra-extra-large",
-"name": "size-ax5",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "home-ax5",
-"label": "Home",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "walk",
-"name": "home-scroll-ax5",
-"max": 3
-},
-{
-"do": "tap",
-"name": "latest-ax5",
-"label": "Latest",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "gallery-ax5",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "experiments-ax5",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "menu-ax5",
-"label": "Menu",
-"type": "button",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "settings-ax5",
-"label": "Settings",
-"type": "button",
-"settle": 1.5,
-"wait": 3
-},
-{
-"do": "walk",
-"name": "settings-ax5",
-"max": 8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "search-ax5",
-"label": "Search",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "type",
-"text": "memory\n",
-"name": "search-done-ax5",
-"settle": 1.5
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.3,
-"name": "search-scrolled-ax5"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "exp-tab",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "exp5-ax5-open",
-"has": "Where the Light Begins",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "exp5-ax5",
-"wait": 4
-},
-{
-"do": "walk",
-"name": "exp5-ax5",
-"max": 3,
-"group": "exp5-ax5"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "exp-tab",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "exp1-ax5-open",
-"has": "The Mirror Search",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "exp1-ax5",
-"wait": 4
-},
-{
-"do": "walk",
-"name": "exp1-ax5",
-"max": 3,
-"group": "exp1-ax5"
-}
-],
 "pro": [
 {
 "do": "root",
@@ -213,46 +15,17 @@
 },
 {
 "do": "tap",
-"name": "keep-settings",
+"name": "s",
 "label": "Settings",
 "type": "button",
+"shot": false,
 "wait": 3
 },
 {
-"do": "drag",
-"y1": 0.7,
-"y2": 0.5,
-"name": "keep-lower"
-},
-{
 "do": "tap",
-"name": "keep-tapped",
-"label": "Keep",
-"type": "button",
-"wait": 3,
-"settle": 2
-},
-{
-"do": "wait",
-"seconds": 45,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "keep-later"
-},
-{
-"do": "wait",
-"seconds": 45,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "keep-later-2"
+"name": "size-135",
+"id": "size-135",
+"wait": 4
 },
 {
 "do": "root",
@@ -268,169 +41,44 @@
 },
 {
 "do": "tap",
-"name": "keep-home",
-"label": "Home",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "keep-latest",
-"label": "Latest",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "keep-gallery",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "keep-experiments",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "launch",
-"args": [
-"-uiTestingOffline"
-],
-"name": "keep-off",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "keep-off-home",
-"label": "Home",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "keep-off-gallery",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "keep-online",
-"settle": 2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "gallery-top",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "viewer",
-"id": "gallery-today",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "viewer-about",
-"id": "viewer-about",
-"wait": 1.5
-},
-{
-"do": "drag",
-"x1": 0.85,
-"y1": 0.4,
-"x2": 0.15,
-"y2": 0.4,
-"hold": 0,
-"seconds": 0.2,
-"name": "viewer-next",
-"settle": 2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "gallery-back",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "search",
-"label": "Search",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "type",
-"text": "memory",
-"name": "search-typed",
-"settle": 1.5
-},
-{
-"do": "type",
-"text": "\n",
-"name": "search-done",
-"settle": 1.5
-},
-{
-"do": "walk",
-"name": "search-list",
-"max": 4
-},
-{
-"do": "tap",
-"name": "search-open",
-"id": "search-row",
-"settle": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu-open",
+"name": "menu",
 "label": "Menu",
 "type": "button",
-"settle": 1.2
+"shot": false,
+"settle": 1.0,
+"group": "truck-135",
+"need": true
 },
 {
-"do": "walk",
-"name": "menu",
-"max": 4
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "site-map",
-"label": "Full site map",
-"type": "button",
-"settle": 1.2,
-"wait": 3
+"name": "truck-135-open",
+"id": "tile-8",
+"settle": 2.5,
+"need": true,
+"group": "truck-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "truck-135",
+"max": 150,
+"group": "truck-135"
+}
+],
+"max": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "root",
@@ -440,22 +88,102 @@
 },
 {
 "do": "tap",
-"name": "menu-again",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "feel-135",
+"need": true
+},
+{
+"do": "tap",
+"name": "feel-135-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "feel-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "feel-135",
+"max": 80,
+"group": "feel-135"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "canon-135",
+"need": true
+},
+{
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "canon-135-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "canon-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "canon-135",
+"max": 80,
+"group": "canon-135"
+}
+],
+"ipad": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
 "label": "Menu",
 "type": "button",
 "shot": false
 },
 {
 "do": "tap",
-"name": "settings",
+"name": "s",
 "label": "Settings",
 "type": "button",
-"settle": 1.5
+"shot": false,
+"wait": 3
 },
 {
-"do": "walk",
-"name": "settings",
-"max": 5
+"do": "tap",
+"name": "size-135",
+"id": "size-135",
+"wait": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "root",
@@ -465,14 +193,36 @@
 },
 {
 "do": "tap",
-"name": "share-app",
-"label": "Share",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"settle": 2.5
+"shot": false,
+"settle": 1.0,
+"group": "truck-135",
+"need": true
 },
 {
-"do": "unshare",
-"name": "share-away"
+"do": "drag",
+"y1": 0.6,
+"y2": 0.35,
+"name": "menu-lower",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "truck-135-open",
+"id": "tile-8",
+"settle": 2.5,
+"need": true,
+"group": "truck-135",
+"hit": true
+},
+{
+"do": "walk",
+"name": "truck-135",
+"max": 110,
+"group": "truck-135"
 }
 ]
 }
