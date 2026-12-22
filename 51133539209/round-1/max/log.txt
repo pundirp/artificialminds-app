@@ -1,0 +1,16 @@
+001 launch [first-open] 5102 ms: launched with []
+001 root [root] 156 ms: at the tabs after 0 taps
+001 tap [m] 1831 ms: tap 'Menu' id= [392,64 44x44]
+001 tap [s] 1831 ms: tap 'Settings' id= [362,118 61x44]
+002 tap [size-135] 1817 ms: tap 'Extra large 135%' id=size-135 [224,366 194x44]
+002 root [root] 1710 ms: at the tabs after 1 taps
+002 root [root] 161 ms: at the tabs after 0 taps
+002 tap [menu] 1652 ms: tap 'Menu' id= [392,64 44x44]
+003 tap [law-135-open] 2087 ms: tap '3, Artificial Minds and the Law' id=tile-2b [16,365 198x199]
+049 walk [law-135] 143776 ms: stopped at 45 screens, the end not reached
+049 root [root] 2781 ms: at the tabs after 1 taps
+049 root [root] 115 ms: at the tabs after 0 taps
+049 tap [menu] 1623 ms: tap 'Menu' id= [392,64 44x44]
+049 drag [menu-lower] 1054 ms: dragged
+050 tap [camera-135-open] 1718 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [226,745 198x200]
+156 walk [camera-135] 290823 ms: end after 105 screens
