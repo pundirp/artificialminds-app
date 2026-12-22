@@ -85,10 +85,56 @@ final class CornerTurnTests: CornerCase {
         if !slow.isEmpty { fault("after a turn a touch is not answered within 2 s: \(slow)") }
     }
 
+    /// A picture tapped after a turn opens. First without any turn, the same way; then after turns; the tool's own tap and
+    /// a finger's place in turn. Last, once with the tool's wait on.
+    func testAPictureOpensAfterATurn() {
+        launch()
+        tab("Gallery").tap()
+        sleep(2)
+        waits(off: true)
+        drag(-0.6); drag(-0.6)
+        sleep(2)
+        var lost: [String: Int] = [:], tries: [String: Int] = [:]
+        func attempt(_ kind: String, _ byElement: Bool, wait: UInt32) {
+            sleep(wait)
+            thaw()
+            let r = readable.insetBy(dx: 0, dy: 70)
+            guard let p = pictures().first(where: { r.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) else { return say("\(kind): no picture in reach") }
+            tries[kind, default: 0] += 1
+            let e = app.buttons.matching(NSPredicate(format: "label == %@", p.label)).firstMatch
+            let before = e.frame
+            let t = Date()
+            if byElement { e.tap() } else { tapPoint(CGPoint(x: p.frame.midX, y: p.frame.midY)) }
+            let took = Date().timeIntervalSince(t)
+            usleep(500_000)
+            if lost.isEmpty { shot("tap-\(kind)-\(tries[kind]!)") }
+            let open = any("viewer-close").waitForExistence(timeout: 5)
+            let head = app.staticTexts["app-trace"].exists ? String(app.staticTexts["app-trace"].label.suffix(160)).replacingOccurrences(of: "\n", with: " / ") : ""
+            say("\(kind), \(byElement ? "the tool's tap" : "a tap at its place"), '\(p.label)' at \(Int(p.frame.midX)),\(Int(p.frame.midY)) then \(Int(before.midX)),\(Int(before.midY)), window \(Int(window.width))x\(Int(window.height)), the tap took \(String(format: "%.1f", took)) s: opened \(open) | \(head)")
+            if open { any("viewer-close").tap(); _ = any("viewer-close").waitForNonExistence(timeout: 5) }
+            else { lost[kind, default: 0] += 1; shot("lost-\(kind)-\(tries[kind]!)") }
+        }
+        for i in 0..<6 { attempt("no turn", i % 2 == 0, wait: 1) }
+        for i in 0..<8 {
+            let side = i % 2 == 0
+            XCUIDevice.shared.orientation = side ? .landscapeLeft : .portrait
+            sleep(1)
+            for k in 0..<3 { attempt(side ? "on its side" : "upright again", (i / 2 + k) % 2 == 0, wait: k == 0 ? 0 : 2) }
+        }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        XCUIDevice.shared.orientation = .portrait
+        sleep(2)
+        waits(off: false)
+        attempt("with the tool's wait on", true, wait: 0)
+        say("pictures tapped \(tries), lost \(lost)")
+        if !lost.isEmpty { fault("a tap on a picture opens nothing: \(lost) of \(tries)") }
+    }
+
     /// How far a finger must pull the Menu down before it closes. Only counts; nothing here can fail.
     func testHowFarAPullClosesTheMenu() {
         launch()
-        for dy in [200, 240, 280, 320, 360] {
+        for dy in [200, 240, 280, 320] {
             var closed = 0
             for _ in 0..<3 {
                 let map = app.buttons["Full site map"].firstMatch

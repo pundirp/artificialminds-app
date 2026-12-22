@@ -1,5 +1,5 @@
 # The one Mac job: simulator, then its tests; a leading minus skips one; "-first" runs before the others there, "-last" after.
-iphone: CornerTurnTests
-old: CornerTurnTests/testHowFarAPullClosesTheMenu
-ipad: CornerTurnTests/testTheGalleryAnswersAFingerAfterATurn
-ipad-last: ShellFixTests/testMenuNamesStayWholeAtTheLargestText FingerTests/test10SearchOpensAnEssay FingerTests/test10SearchOpensAnExperiment FingerTests/test12ViewerTitleAndButtonsStayPut FingerTests/test13StillPointIntroduction FingerTests/test14TypingInTheMirrorSearch FingerTests/test16CanonBookIsAPageWithBack FingerTests/test19FurtherReadingAtTheEnd
+iphone: CornerTurnTests/testAPictureOpensAfterATurn
+mid: CornerTurnTests/testHowFarAPullClosesTheMenu
+ipad: CornerTurnTests/testAPictureOpensAfterATurn
+old: CornerTurnTests/testAPictureOpensAfterATurn

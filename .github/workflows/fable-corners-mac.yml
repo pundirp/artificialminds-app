@@ -53,7 +53,7 @@ jobs:
           rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
                        key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
           types = get("devicetypes")
-          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)"), ("old", "iPhone SE (3rd generation)")):
+          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)"), ("old", "iPad Pro 13-inch (M5)"), ("mid", "iPhone SE (3rd generation)")):
               fit = [t for t in types if t["name"] == want or "iPad" in want and t["name"].startswith(want)]
               print(key, *next((t["identifier"], x["identifier"]) for t in fit for x in rts
                                if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", []))))
@@ -83,18 +83,21 @@ jobs:
           rm -f .corner/build-raw.log
           exit "$rc"
 
-      - name: The app of 22e06213 with the same tests, to compare
-        timeout-minutes: 5
+      - name: The app of two earlier mains with the same tests, to compare
+        timeout-minutes: 7
         run: |
           read -r _ FIRST < .corner/sims.txt
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git 22e062132af67df960104e3cca73a95f2aa4c611 > /dev/null 2>&1
-          mkdir -p old && git archive HEAD | tar -x -C old && rm -rf old/App old/AMCore && git archive FETCH_HEAD App AMCore | tar -x -C old
           BIN="$(cd "$(sh tools/install-xcodegen.sh 2> /dev/null)" && pwd)"
-          cd old && "$BIN/xcodegen" generate --spec project.yml > /dev/null 2>&1
-          rc=0; xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
-            -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > raw.log 2>&1 || rc=$?
-          { grep -E "error:" raw.log || true; } | sort -u | head -10 | python3 -I -u ../tools/fable-corners/scrub.py; rm -f raw.log
-          echo "CORNER the old app's build rc=$rc"; exit "$rc"
+          for one in old:22e062132af67df960104e3cca73a95f2aa4c611 mid:78441416215f033880352190f6491a9b3ff7931c; do
+            D="${one%%:*}"
+            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${one#*:}" > /dev/null 2>&1
+            mkdir -p "$D" && git archive HEAD | tar -x -C "$D" && rm -rf "$D/App" "$D/AMCore" && git archive FETCH_HEAD App AMCore | tar -x -C "$D"
+            ( cd "$D" && "$BIN/xcodegen" generate --spec project.yml > /dev/null 2>&1
+              rc=0; xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
+                -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > raw.log 2>&1 || rc=$?
+              { grep -E "error:" raw.log || true; } | sort -u | head -10 | python3 -I -u ../tools/fable-corners/scrub.py; rm -f raw.log
+              echo "CORNER the build of $one rc=$rc" )
+          done
 
       - name: Release build for a device, unsigned, clean
         id: release
@@ -126,7 +129,7 @@ jobs:
             grep -q "^$3:" tools/fable-corners/mac.txt && [ "$LEFT" -gt 60 ] || return 0
             for t in $(grep "^$3:" tools/fable-corners/mac.txt | cut -d' ' -f2-); do
               case "$t" in -*) SEL="$SEL -skip-testing:ArtificialMindsUITests/${t#-}";; *) SEL="$SEL -only-testing:ArtificialMindsUITests/$t";; esac; done
-            local AT="$PWD"; [ "$1" = old ] && AT="$PWD/old"
+            local AT="$PWD"; [ -d "$PWD/$1/DerivedData" ] && AT="$PWD/$1"
             perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
               -project "$AT/ArtificialMinds.xcodeproj" -scheme ArtificialMinds -destination "id=$2" -derivedDataPath "$AT/DerivedData" \
               -resultBundlePath "$PWD/.corner/$4.xcresult" $SEL >> ".corner/$1-raw.log" 2>&1 < /dev/null
@@ -144,7 +147,7 @@ jobs:
           done < .corner/sims.txt
           code=0
           for p in $(cat .corner/pids); do wait "$p" || code=1; done
-          for key in iphone old ipad; do
+          for key in iphone old mid ipad; do
             { grep -E "^CORNER|^FINGER|^SG\\||^RL\\||^F18ADDR.*FAIL|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE|not received|not idle|quiesce" ".corner/$key-raw.log" || true; } \
               | cut -c1-1500 | python3 -I -u tools/fable-corners/scrub.py > "corner-out/$key.txt"
             echo "=== $key"; cat "corner-out/$key.txt"
