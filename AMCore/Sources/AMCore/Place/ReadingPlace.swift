@@ -131,9 +131,9 @@ public enum RestoreStep: Sendable, Equatable {
 /// Places kept on the device, and the Continue reading rule.
 ///
 /// The rule: Continue reading shows the essay most recently read for a meaningful time and not finished. A glance at
-/// another essay (a search result looked at and closed) does not take its place. An essay read to its end leaves the
-/// strip, and the one read before it shows if that one is still unfinished. Until any essay has been read for that
-/// long, the strip shows the essay opened last.
+/// another essay (a search result looked at and closed) does not take its place. When that essay has been read to its
+/// end there is no strip (`offersOlderAfterFinishing` turns that round). Until any essay has been read for that long,
+/// the strip shows the essay opened last.
 public struct PlaceBook: Codable, Sendable, Equatable {
     public var places: [String: ReadingPlace] = [:]
     // Opening a page changes recency without manufacturing a restore target.
@@ -167,6 +167,9 @@ public struct PlaceBook: Codable, Sendable, Equatable {
 
     /// A place is finished when the reader has passed this share of the page.
     public static let finished = 0.97
+    /// After an essay is finished: false shows no strip until another is read, true offers the unfinished essay read
+    /// before it. For the owner to decide (22 December 2026).
+    public static let offersOlderAfterFinishing = false
     /// An essay open this many seconds in one visit has been read, not glanced at.
     public static let meaningfulSeconds = 20.0
     /// Between two signs of the reader (a scroll, a close), at most this many seconds count.
@@ -256,7 +259,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
 
     /// The strip's essay and its place (the rule is above the type), still live, after following moves. Experiments
     /// and the gallery are never "continued".
-    public func continueReading(router: LinkRouter) -> (piece: Piece, place: ReadingPlace)? {
+    public func continueReading(router: LinkRouter, offersOlder: Bool = PlaceBook.offersOlderAfterFinishing) -> (piece: Piece, place: ReadingPlace)? {
         func essay(_ key: String) -> Piece? {
             guard let p = router.piece(forKey: key), p.status.isShown else { return nil }
             if p.kind == .essay { return p }
@@ -271,8 +274,8 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         if !known.isEmpty {
             for (key, r) in known.sorted(by: { $0.value.at != $1.value.at ? $0.value.at > $1.value.at : $0.key < $1.key }) {
                 let place = places[key] ?? unread(key)
-                guard !r.finished, place.progress < Self.finished, let p = essay(key) else { continue }
-                return (p, place)
+                if !r.finished, place.progress < Self.finished, let p = essay(key) { return (p, place) }
+                if !offersOlder { return nil }
             }
             return nil
         }

@@ -55,7 +55,11 @@ final class ContinueReadingRuleTests: XCTestCase {
         XCTAssertNil(strip, "nothing read is unfinished: an essay only glanced at does not come back")
         read("5", to: 0.3, start: 200, seconds: 60)
         read("3", from: 0.9, to: 1, start: 300, seconds: 60)
-        XCTAssertEqual(strip, "5", "the unfinished essay that was really read")
+        XCTAssertNil(strip, "the newest essay is finished: no strip, and no older essay in its place")
+        XCTAssertEqual(book.continueReading(router: router, offersOlder: true)?.piece.id, "5",
+                       "the other way: the unfinished essay that was really read, never the one glanced at")
+        read("4", to: 0.6, start: 400, seconds: 30)
+        XCTAssertEqual(strip, "4", "the next essay read brings the strip back")
     }
 
     func testFinishedHoldsAfterALookBackAndEndsWithANewStart() {
