@@ -1,0 +1,21 @@
+{"pro":[
+ {"do":"tap","label":"Close","type":"button","name":"menu-closed"},
+ {"do":"tap","id":"band-4","name":"home-card-tapped","burst":8,"gap":0.1,"settle":1.5,"dump":true},
+ {"do":"tap","id":"band-3","name":"home-other-card","burst":8,"gap":0.1,"settle":1.5,"dump":true},
+ {"do":"drag","y1":0.72,"y2":0.3,"name":"home-card-lower"},
+ {"do":"tap","label":"Latest","type":"button","name":"latest"},
+ {"do":"tap","has":"Who Learns Faster","type":"button","name":"essay-open","burst":10,"gap":0.15,"settle":3,"dump":true},
+ {"do":"walk","name":"toddler","max":110},
+ {"do":"tap","label":"Contents","type":"button","name":"contents-at-end","settle":2,"dump":true}
+],
+"ipad":[
+ {"do":"tap","label":"Close","type":"button","name":"menu-closed"},
+ {"do":"tap","label":"A Likely Story","type":"button","name":"home-strip-tapped","burst":8,"gap":0.1,"settle":1.5,"dump":true},
+ {"do":"tap","has":"Same Camera","type":"button","name":"home-last-strip","burst":6,"gap":0.1,"settle":1.5},
+ {"do":"tap","label":"Latest","type":"button","name":"latest"},
+ {"do":"tap","has":"Who Learns Faster","type":"button","name":"essay-open","burst":10,"gap":0.15,"settle":3,"dump":true},
+ {"do":"walk","name":"toddler","max":80},
+ {"do":"rotate","to":"left","name":"essay-end-landscape","settle":3},
+ {"do":"rotate","to":"portrait","name":"essay-end-back","settle":3},
+ {"do":"tap","label":"Contents","type":"button","name":"contents-at-end","settle":2,"dump":true}
+]}
