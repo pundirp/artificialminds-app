@@ -29,7 +29,7 @@ final class ReadingMenuNavigationTests: XCTestCase {
         let tile = app.buttons["tile-2a"].firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: 5))
         tile.tap()
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         XCTAssertTrue(back.waitForExistence(timeout: 12))
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 12))
         openMenu()
@@ -38,7 +38,7 @@ final class ReadingMenuNavigationTests: XCTestCase {
         tile.tap()
         XCTAssertTrue(tile.waitForNonExistence(timeout: 6))
         XCTAssertTrue(back.waitForExistence(timeout: 6))
-        back.tap()
+        app.readerSwipeBack()
         capture("QA-006-after-one-back")
         XCTAssertTrue(back.waitForNonExistence(timeout: 6))
         XCTAssertTrue(app.buttons["Search"].firstMatch.waitForExistence(timeout: 6))

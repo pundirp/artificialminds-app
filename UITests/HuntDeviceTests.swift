@@ -392,7 +392,7 @@ final class HuntDeviceTests: XCTestCase {
     /// snapshot out on iOS 27.0, run 49213199956).
     private func readerChrome(_ label: String) {
         let w = window
-        for name in ["Back", "Contents", "Share", "More"] {
+        for name in ["Home", "Contents", "Share", "More"] {
             let b = app.buttons[name].firstMatch
             guard b.exists else { say("reader \(label): no \(name) button"); continue }
             let f = b.frame
@@ -415,7 +415,7 @@ final class HuntDeviceTests: XCTestCase {
     }
 
     private func backVisible() -> XCUIElement {
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         if !(back.exists && back.isHittable) {
             app.webViews.firstMatch.swipeDown(velocity: .slow)
             sleep(1)
@@ -463,7 +463,7 @@ final class HuntDeviceTests: XCTestCase {
 
         let back = backVisible()
         check(back.exists && back.isHittable, "reader: Back is reachable after scrolling and turning")
-        if back.exists && back.isHittable { back.tap() }
+        if back.exists && back.isHittable { app.readerSwipeBack() }
         sleep(2)
         check(!app.staticTexts["reader-trace"].firstMatch.exists, "reader: Back leaves the reader")
         check(tab("Latest").exists && tab("Latest").isHittable, "reader: back on the tabs, Latest hittable")
@@ -546,7 +546,7 @@ final class HuntDeviceTests: XCTestCase {
             sleep(3)
             readerPage("offline")
             let back = backVisible()
-            if back.exists && back.isHittable { back.tap() }
+            if back.exists && back.isHittable { app.readerSwipeBack() }
             sleep(2)
         } else { fail("offline Latest: no law essay row") }
         app.buttons["Search"].firstMatch.tap()

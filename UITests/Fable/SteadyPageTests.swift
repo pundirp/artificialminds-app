@@ -151,7 +151,7 @@ final class SteadyPageTests: XCTestCase {
         launch(essay)
         XCTAssertNotNil(numbers("essay first"))
         for _ in 0..<2 { fingerScrolls(app.webViews.staticTexts["A Likely Story"].firstMatch, "essay first") }
-        app.buttons["Back"].firstMatch.tap()
+        app.readerSwipeBack()
         let inBar = app.tabBars.buttons["Latest"].firstMatch
         (inBar.waitForExistence(timeout: 15) ? inBar : app.buttons["Latest"].firstMatch).tap()
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'A Likely Story'")).firstMatch

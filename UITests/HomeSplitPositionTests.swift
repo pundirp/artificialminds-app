@@ -40,7 +40,7 @@ final class HomeSplitPositionTests: XCTestCase {
         let ready = app.staticTexts.matching(NSPredicate(
             format: "identifier == 'reader-trace' AND label CONTAINS 'cover lifted'")).firstMatch
         XCTAssertTrue(ready.waitForExistence(timeout: 30))
-        app.buttons["Back"].firstMatch.tap()
+        app.readerSwipeBack()
         tab("Home").tap()
 
         let third = app.buttons["band-3"].firstMatch

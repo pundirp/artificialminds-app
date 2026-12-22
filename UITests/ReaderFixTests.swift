@@ -61,7 +61,7 @@ final class ReaderFixTests: XCTestCase {
     /// The reader's Back, brought back by a pull down on the page (the bars hide on a scroll and come back on the way
     /// up). No tap on the page: it could land on a link.
     private func showBack() -> Bool {
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         for _ in 0..<4 where !(back.exists && back.isHittable) {
             app.webViews.firstMatch.swipeDown(velocity: .slow)
             sleep(1)
@@ -137,7 +137,7 @@ final class ReaderFixTests: XCTestCase {
         }
         sleep(3)
         guard showBack() else { return XCTFail("the reader's Back can't be reached") }
-        app.buttons["Back"].firstMatch.tap()
+        app.readerSwipeBack()
         let returned = app.textFields["search-field"].waitForExistence(timeout: 6)
         say("Search back after Back: \(returned)")
         XCTAssertTrue(returned, "Back from the reader brings Search back")
@@ -156,7 +156,7 @@ final class ReaderFixTests: XCTestCase {
         }
         sleep(3)
         guard showBack() else { return XCTFail("the reader's Back can't be reached") }
-        app.buttons["Back"].firstMatch.tap()
+        app.readerSwipeBack()
         let returned = about.waitForExistence(timeout: 6)
         say("Settings back after Back: \(returned)")
         XCTAssertTrue(returned, "Back from About brings Settings back")

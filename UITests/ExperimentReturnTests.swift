@@ -31,7 +31,7 @@ final class ExperimentReturnTests: XCTestCase {
             image.lifetime = .keepAlways
             add(image)
         }
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         XCTAssertTrue(back.waitForExistence(timeout: 25))
         sleep(2)
         // On a wide iPad the reader's open Contents column also has a Close button.
@@ -53,7 +53,7 @@ final class ExperimentReturnTests: XCTestCase {
         XCTAssertTrue(essay.exists, "The original essay must be visible again")
         XCTAssertEqual(closes.count, readerCloseCount)
         XCTAssertTrue(back.isHittable)
-        back.tap()
+        app.readerSwipeBack()
         let closed = back.waitForNonExistence(timeout: 6)
         capture("one-back")
         XCTAssertTrue(closed)

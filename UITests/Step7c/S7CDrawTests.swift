@@ -51,8 +51,8 @@ final class S7CDrawTests: S7SBase {
             let done = app.buttons["Done"].firstMatch
             if done.exists && done.isHittable { done.tap(); sleep(1); continue }
             if let c = topClose() { c.tap(); sleep(2); continue }
-            let back = app.buttons["Back"].firstMatch
-            if back.exists && back.isHittable { back.tap(); sleep(2); continue }
+            let back = app.readerLogo
+            if back.exists && back.isHittable { app.readerSwipeBack(); sleep(2); continue }
             break
         }
         let h = tab("Home")
@@ -179,7 +179,7 @@ final class S7CDrawTests: S7SBase {
             // Home keeps the card that was open before the reader: then its Read pill is there already.
             out("MISS", "\(n)|\(what)|card not found"); return false
         }
-        if app.buttons["Back"].firstMatch.exists { out("MISS", "\(n)|\(what)|the card opened the reader itself"); return true }
+        if app.readerLogo.exists { out("MISS", "\(n)|\(what)|the card opened the reader itself"); return true }
         let pill = app.buttons.matching(NSPredicate(format: "label == 'Read'")).firstMatch
         guard bringIntoView(pill, what + "-pill") else { out("MISS", "\(n)|\(what)|no Read pill"); return false }
         let t0 = Date()

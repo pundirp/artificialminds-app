@@ -25,7 +25,7 @@ final class ReaderOutsideTests: XCTestCase {
         add(a)
     }
 
-    private var back: XCUIElement { app.buttons["Back"].firstMatch }
+    private var back: XCUIElement { app.readerLogo }
 
     /// A screen is up at a quit: opened by an address, so no list has to be scrolled.
     private func leaveOpen(_ page: String) -> Bool {
@@ -52,7 +52,7 @@ final class ReaderOutsideTests: XCTestCase {
         sleep(2)
         shot(what.replacingOccurrences(of: ".html", with: "").replacingOccurrences(of: " ", with: "-"))
         let there = back.exists
-        if there { back.tap() }
+        if there { app.readerSwipeBack() }
         let gone = back.waitForNonExistence(timeout: 12) && !app.buttons["Close"].firstMatch.exists
         let kept = app.staticTexts["app-trace-return"].firstMatch
         print("RL|\(what): opened \(opened) back \(there) then the tabs \(gone); " + (kept.exists ? kept.label.replacingOccurrences(of: "\n", with: " ; ") : "none"))

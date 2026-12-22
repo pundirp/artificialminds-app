@@ -23,14 +23,14 @@ final class NestedSettingsReturnTests: XCTestCase {
             app.swipeUp(velocity: .slow)
         }
         tap("About Artificial Minds")
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 12))
         tap("Menu")
         tap("Full site map")
         tap("The Mirror Search")
         XCTAssertTrue(app.buttons["Full site map"].firstMatch.waitForNonExistence(timeout: 8))
         tap("Close")
-        tap("Back")
+        app.readerSwipeBack()
         let returned = app.buttons["Done"].firstMatch.wait(for: \.isHittable, toEqual: true, timeout: 8)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "QA-056 nested return"

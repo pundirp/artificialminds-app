@@ -217,7 +217,7 @@ final class Step7eStartTests: S7SBase {
     func finch(_ label: String) {
         let c = card("Who Killed Aldous Finch")
         if bringIntoView(c) { c.tap(); sleep(2) } else { log("\(label): Finch's card not found") }
-        if !app.buttons["Back"].firstMatch.exists {
+        if !app.readerLogo.exists {
             let pill = app.buttons.matching(NSPredicate(format: "label == 'Read'")).firstMatch
             if bringIntoView(pill) { pill.tap() } else { log("\(label): no Read pill"); return }
         }

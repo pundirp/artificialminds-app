@@ -60,10 +60,10 @@ final class MenuScrollTests: XCTestCase {
             let (rest, speed) = kinds[k % kinds.count]
             drag(up ? 0.8 : 0.35, up ? 0.35 : 0.55, rest: rest, speed)
             let still = map.exists && map.isHittable
-            let article = app.buttons["Back"].firstMatch.exists
+            let article = app.readerLogo.exists
             log("menu \(name) \(k + 1): rest \(rest), \(up ? "down the list" : "up the list"): \(still ? "Menu still up" : article ? "an article OPENED" : "the Menu closed")")
             if !still {
-                if article { opened += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) } else { closed += 1 }
+                if article { opened += 1; app.readerSwipeBack(); sleep(2) } else { closed += 1 }
                 openMenu(siteMap: siteMap)
             }
         }
@@ -81,14 +81,14 @@ final class MenuScrollTests: XCTestCase {
         openMenu(siteMap: false)
         drag(0.3, 0.95, rest: 0.1, .fast)
         let gone = !(map.exists && map.isHittable)
-        log("menu pull from the top: closed \(gone), article opened \(app.buttons["Back"].firstMatch.exists)")
-        XCTAssertFalse(app.buttons["Back"].firstMatch.exists, "a pull opens nothing")
+        log("menu pull from the top: closed \(gone), article opened \(app.readerLogo.exists)")
+        XCTAssertFalse(app.readerLogo.exists, "a pull opens nothing")
         openMenu(siteMap: true)
         drag(0.8, 0.35, rest: 0.1, .slow)
         let row = app.buttons["How Attention Works in a Transformer"].firstMatch
         for _ in 0..<6 where !(row.exists && row.isHittable) { drag(0.8, 0.5, rest: 0.05, .slow) }
         row.tap()
-        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15), "a tap on a row opens")
+        XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 15), "a tap on a row opens")
     }
 
     /// Settings is a list in a sheet too. Six drags that begin on a text size and six on the About row, first as
@@ -135,7 +135,7 @@ final class MenuScrollTests: XCTestCase {
                 }
                 let room = app.windows.firstMatch.frame.maxY - 30 - about.frame.midY
                 move(CGPoint(x: about.frame.minX + 60, y: about.frame.midY), by: min(200, room), rest: [0.1, 0.4, 0.8][k % 3])
-                if app.buttons["Back"].firstMatch.exists { left += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) }
+                if app.readerLogo.exists { left += 1; app.readerSwipeBack(); sleep(2) }
             }
             log("settings \(old ? "before the guard" : "with the guard"): size set \(set) of 6, About opened \(left) of 6")
             if !old {
@@ -166,9 +166,9 @@ final class MenuScrollTests: XCTestCase {
             } else {
                 about.tap()
             }
-            let up = app.buttons["Back"].firstMatch.waitForExistence(timeout: 12)
+            let up = app.readerLogo.waitForExistence(timeout: 12)
             log("about \(k + 1), \(k % 2 == 1 ? "map" : "tiles"), \(k % 5 == 4 ? "the test's own scroll" : k % 5 >= 2 ? "fling" : "slow drag"): \(up ? "opened" : "NOTHING")")
-            if up { opened += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) }
+            if up { opened += 1; app.readerSwipeBack(); sleep(2) }
             else {
                 let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "\(device)-about-\(k + 1)"; a.lifetime = .keepAlways; add(a)
             }
@@ -182,6 +182,6 @@ final class MenuScrollTests: XCTestCase {
         let tile = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' AND NOT (identifier == 'tile-1')")).firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: 5))
         tile.tap()
-        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 15), "a tap on a tile opens")
+        XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 15), "a tap on a tile opens")
     }
 }

@@ -37,9 +37,9 @@ final class SettingsReturnTests: XCTestCase {
         let startedBelowTop = !top.exists || !top.isHittable
         for visit in 1...(privacy ? 2 : 1) {
             app.buttons.matching(match).firstMatch.tap()
-            let back = app.buttons["Back"].firstMatch
+            let back = app.readerLogo
             XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 12))
-            back.tap()
+            app.readerSwipeBack()
             XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 8))
             let returnedLink = app.buttons.matching(match).firstMatch
             let visible = returnedLink.wait(for: \.isHittable, toEqual: true, timeout: 5)

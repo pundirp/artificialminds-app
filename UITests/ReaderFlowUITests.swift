@@ -367,7 +367,7 @@ final class ReaderFlowUITests: XCTestCase {
         link.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         var polled = -1.0
         if poll {
-            if app.buttons["Back"].firstMatch.waitForExistence(timeout: 20) { polled = Date().timeIntervalSince(t0) }
+            if app.readerLogo.waitForExistence(timeout: 20) { polled = Date().timeIntervalSince(t0) }
         }
         let rest = 16 - Date().timeIntervalSince(t0)
         if rest > 0 { usleep(UInt32(rest * 1_000_000)) }
@@ -381,8 +381,8 @@ final class ReaderFlowUITests: XCTestCase {
                         n, polled, viewLine.map(String.init) ?? "no web view line",
                         ms(tr, "bridge ready").map(String.init) ?? "-", ms(tr, "page shown").map(String.init) ?? "-", lifted.map(String.init) ?? "-")
             + "\n--- start of the trace\n" + String(full.prefix(1800)) + "\n--- newest lines\n" + tr)
-        let back = app.buttons["Back"].firstMatch
-        if back.exists { back.tap(); sleep(3) }
+        let back = app.readerLogo
+        if back.exists { app.readerSwipeBack(); sleep(3) }
         return lifted
     }
 
