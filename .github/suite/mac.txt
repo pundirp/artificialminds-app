@@ -1,3 +1,2 @@
-# Run 14 on main 33c894a6: the one app fault of build 11 (a tap dropped after a scroll that no finger made), and two
-# updated tests.
-jobs: duo:ReaderLayerStep4Tests+SearchGalleryFixTests/testTitleCentredAndButtonsStill+SearchGalleryFixTests/testScrollingTheResultsOpensNothing+MenuScrollTests se:Step7ShellFixTests/test1_S704PlaceOverQuits+ReaderLayerStep4Tests
+# Run 15 on main 33c894a6: the last updated tests, on the Duo and the SE.
+jobs: duo:ShellFixTests/testOneLineTitleIsCentred+ShellFixTests/testSettingsHasRoomAtTheLargestText+SearchGalleryFixTests/testTodaysPictureStandsInTheMiddle se:ShellFixTests/testOneLineTitleIsCentred+ShellFixTests/testSettingsHasRoomAtTheLargestText ipad:ShellFixTests/testOneLineTitleIsCentred+SearchGalleryFixTests/testTitleCentredAndButtonsStill

@@ -294,7 +294,9 @@ final class ShellFixTests: XCTestCase {
             .matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label == 'A Likely Story'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         // Clear of the tab bar, which lies over the last rows.
-        for _ in 0..<6 where !row.isHittable || row.frame.maxY > app.frame.height * 0.8 { app.swipeUp(velocity: .slow) }
+        // And clear of the offline line at the top: a whole swipe on the Duo left the row half under it.
+        for _ in 0..<12 where !row.isHittable || row.frame.maxY > app.frame.height * 0.8 { nudge(-0.15) }
+        XCTAssertGreaterThan(row.frame.minY, app.frame.height * 0.25, "the whole row is in sight")
         sleep(2)
         let p = Pixels(row.screenshot().image)
         let rows = (0..<p.h).filter { y in (p.w / 50..<p.w * 2 / 5).contains { p.isDark($0, y) } }
@@ -432,7 +434,9 @@ final class ShellFixTests: XCTestCase {
         let window = app.frame
         say("Settings' list \(list) in \(window)")
         XCTAssertGreaterThan(list.height, window.height * (isPad ? 0.6 : 0.7))
-        XCTAssertGreaterThan(list.width, isPad ? 650 : window.width - 2)
+        // The folded Duo's own sheet stands 8 points in from each side of the window.
+        let duo = ProcessInfo.processInfo.environment["AM_DEVICE"] == "duo"
+        XCTAssertGreaterThan(list.width, isPad ? 650 : window.width - (duo ? 18 : 2))
     }
 
     // MARK: 5 and 6. The bar, Latest's pictures, the Menu's pictures (owner's 15 and 20, B18)
