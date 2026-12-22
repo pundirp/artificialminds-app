@@ -21,4 +21,4 @@ jobs:
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
           python3 -c "import PIL" 2> /dev/null || python3 -m pip install -q pillow
           python3 -m pip install -q imageio-ffmpeg
-      - run: python3 -u src/.github/duet/publish.py "$(cat src/.github/duet/publish.txt)"
+      - run: python3 -u src/.github/duet/publish.py "$(head -1 src/.github/duet/publish.txt)"
