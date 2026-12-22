@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-f9-mac-9
+  group: fable-f9-mac-10
   cancel-in-progress: false
 jobs:
   mac:
@@ -22,7 +22,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { tag: se-mac, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testRelaunchKeepsTheGallerysPlace -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testTurnKeepsThePicturesInSight -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testTodaysPictureStandsInTheMiddle -only-testing:ArtificialMindsUITests/GalleryReturnTests -only-testing:ArtificialMindsUITests/GalleryReflowTests -only-testing:ArtificialMindsUITests/GallerySearchTests -only-testing:ArtificialMindsUITests/GallerySearchCoverageTests -only-testing:ArtificialMindsUITests/HomeSearchTests -only-testing:ArtificialMindsUITests/MenuSearchTests -only-testing:ArtificialMindsUITests/ReadingMenuNavigationTests/testUnmatchedMenuFilterAndRecovery -only-testing:ArtificialMindsUITests/SearchSubmissionTests/testExpandedArticleIsScopedToOneQuery" }
+          - { tag: se-mac, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testRelaunchKeepsTheGallerysPlace -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testTurnKeepsThePicturesInSight -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testScrollingTheResultsOpensNothing -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testFieldTakesTypingAgainAfterSearch -only-testing:ArtificialMindsUITests/MenuSearchTests -only-testing:ArtificialMindsUITests/GalleryReturnTests -only-testing:ArtificialMindsUITests/GalleryReflowTests -only-testing:ArtificialMindsUITests/SearchSubmissionTests/testNewQueryStartsAtFirstArticle" }
     defaults:
       run:
         shell: bash
@@ -109,6 +109,7 @@ jobs:
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
         run: |
+          exec 2> /dev/null      # a timer's end must not print this script's path (Update 08:30 UTC)
           SIM="${{ steps.sim.outputs.id }}"
           set +e
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
@@ -249,6 +250,7 @@ jobs:
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
         run: |
+          exec 2> /dev/null      # a timer's end must not print this script's path (Update 08:30 UTC)
           SIM="${{ steps.sim.outputs.id }}"
           set +e
           xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1

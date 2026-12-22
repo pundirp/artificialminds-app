@@ -107,7 +107,7 @@ struct SearchContent: View {
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
                 .onScrollPhaseChange { old, new in
-                    drag.moving = new == .interacting || new == .decelerating
+                    drag.moving = new == .interacting
                     if old == .interacting { drag.ended = CACurrentMediaTime() }
                 }
                 .clipped()

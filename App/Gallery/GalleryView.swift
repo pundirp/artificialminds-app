@@ -55,6 +55,8 @@ struct GalleryView: View {
         /// Today's picture is in sight, and how far the gallery is scrolled from its top.
         var today = true
         var offset: CGFloat = 0
+        /// When the gallery first showed: the window's size settles in its first moment, and that is no turn.
+        var since = Date()
     }
     @State private var sight = Sight()
     /// Where a place above the first row comes back after a quit: the offset the reader left (see `notePlace`).
@@ -229,6 +231,7 @@ struct GalleryView: View {
                 }
             }
             .onAppear {
+                if !restored { sight.since = Date() }
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
                 if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil {
                     if let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)) {
@@ -251,8 +254,8 @@ struct GalleryView: View {
             .onChange(of: model.tab) { _, tab in if tab != .gallery { gridOrigin = nil } }
             // Turned, or in a window of another size, the rows change and the old offset showed other pictures (corner
             // tests, iPhone SE). The row that was in sight becomes the origin, and the task below brings it back.
-            .onChange(of: layout) { old, _ in
-                guard gridOrigin == nil, model.presentedPicture == nil, model.tab == .gallery else { return }
+            .onChange(of: layout) { old, new in
+                guard old.width != new.width, Date().timeIntervalSince(sight.since) > 1.5, gridOrigin == nil, model.presentedPicture == nil, model.tab == .gallery else { return }
                 if sight.today {
                     if sight.offset > 20 { DispatchQueue.main.async { proxy.scrollTo(Self.todayAnchor, anchor: .center) } }
                 } else if let top = sight.top, top.layout == old { gridOrigin = top }
