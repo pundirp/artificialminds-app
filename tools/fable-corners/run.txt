@@ -1,5 +1,5 @@
 # What the next run does: the jobs, one after another on the Mac, each on an iPhone SE and an iPad at once.
-jobs: exp-2 art-a app-c art-b art-c art-d art-e art-f app-a
+jobs: exp-2 app-c app-a art-a art-b art-c art-d art-e art-f
 exp: CornerExperimentTests
 exp-2: CornerExperimentTests/testHumanOrMachineAllTenAndTheScore CornerExperimentTests/testGrammarTrapLiftsAndPutsBack CornerArticleTests/test12Lora
 art-a: CornerArticleTests/test07Finch CornerArticleTests/test08Attention

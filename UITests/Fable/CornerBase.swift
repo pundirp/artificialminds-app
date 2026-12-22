@@ -73,7 +73,7 @@ class CornerCase: XCTestCase {
         let w = window
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: share < 0 ? 0.86 : 0.22))
         start.press(forDuration: 0.02, thenDragTo: start.withOffset(CGVector(dx: 0, dy: w.height * share)),
-                    withVelocity: XCUIGestureVelocity(1400), thenHoldForDuration: 0.12)
+                    withVelocity: XCUIGestureVelocity(800), thenHoldForDuration: 0.4)
     }
 
     func tapPoint(_ p: CGPoint) {
@@ -101,6 +101,17 @@ class CornerCase: XCTestCase {
         return ok
     }
 
+    /// The same for something found by reading the page anew each time (a button whose element is not steady).
+    func bringSeen(most: Int = 60, _ find: () -> Seen?) -> Seen? {
+        for _ in 0..<most {
+            guard let s = find() else { return nil }
+            let y = s.frame.midY, r = readable
+            if y > r.minY + 20 && y < r.maxY - 60 { return s }
+            drag((y > r.midY ? -1 : 1) * min(0.6, max(0.08, abs(y - r.midY) / window.height)))
+        }
+        return nil
+    }
+
     // MARK: What the screen shows, in pixels
 
     /// A small grey copy of the page's part of the screen: under the bar, above the foot, right of the iPad's Contents.
@@ -120,10 +131,12 @@ class CornerCase: XCTestCase {
         }
     }
 
+    /// An article on the iPad stands beside its Contents; everything else has the whole width.
+    var besideContents = false
     func look(_ rect: CGRect? = nil) -> Look {
         let image = app.screenshot().image
         let w = window, r = readable
-        let part = rect ?? CGRect(x: isPad ? w.width * 0.36 : 0, y: r.minY + 14, width: isPad ? w.width * 0.62 : w.width, height: r.height - 24)
+        let part = rect ?? CGRect(x: besideContents ? w.width * 0.36 : 0, y: r.minY + 14, width: besideContents ? w.width * 0.62 : w.width, height: r.height - 24)
         guard let cg = image.cgImage else { return Look(px: [], w: 0, h: 0) }
         let k = CGFloat(cg.width) / max(1, w.width)
         let cut = CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)

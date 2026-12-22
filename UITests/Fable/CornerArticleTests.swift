@@ -83,6 +83,7 @@ final class CornerArticleTests: CornerCase {
         launch()
         guard openArticle(article.latest) else { shot("\(article.id)-not-open"); return fault("\(article.id): it does not open") }
         freeze()
+        besideContents = isPad
         shot("\(article.id)-top")
         let first = pageItems()
         let end = first.last { $0.label == "Read next" }?.frame.midY ?? 0
@@ -97,7 +98,7 @@ final class CornerArticleTests: CornerCase {
         say("\(article.id): links to follow: \(pending.map { "\($0.way.words) at \(Int($0.y))" })")
         var last = look(), gone: CGFloat = 0, still = 0, blank = 0, slow = 0, drags = 0
         let step: CGFloat = 0.6
-        while drags < 260 {
+        while drags < 320 {
             if let next = pending.first, next.y - gone < r.maxY {
                 follow(link(next.label, near: next.y - gone), next.way, from: article.id)
                 pending.removeFirst()
@@ -143,8 +144,7 @@ final class CornerArticleTests: CornerCase {
             func summary() -> Seen? {
                 pageItems().filter { s in names.contains { s.label.contains($0) } && s.frame.height > 8 && s.frame.maxY < head.frame.minY + 5 }.max { $0.frame.minY < $1.frame.minY }
             }
-            for _ in 0..<30 { if let s = summary(), s.frame.midY > readable.minY + 20 { break }; drag(0.3) }
-            if let s = summary(), s.frame.midY > readable.minY {
+            if let s = bringSeen(summary) {
                 let away = head.frame.minY - s.frame.minY
                 shot("\(article.id)-appendix-closed")
                 tapPoint(CGPoint(x: s.frame.midX, y: s.frame.midY))
@@ -159,8 +159,7 @@ final class CornerArticleTests: CornerCase {
                 func button() -> Seen? {    // its first name stands above the section's own heading, at the button's left edge
                     pageItems().filter { t in names.contains { t.label.contains($0) } && t.frame.height > 8 && abs(t.frame.minX - s.frame.minX) < 4 }.min { $0.frame.minY < $1.frame.minY }
                 }
-                for _ in 0..<60 { if let t = button(), t.frame.midY > readable.minY + 20 { break }; drag(0.6) }
-                if let t = button(), t.frame.midY > readable.minY + 20 {
+                if let t = bringSeen(button) {
                     tapPoint(CGPoint(x: t.frame.midX, y: t.frame.midY))
                     sleep(2)
                     let shut = head.frame.minY - t.frame.minY
@@ -206,6 +205,7 @@ final class CornerArticleTests: CornerCase {
         }
         back()
         thaw()
+        besideContents = false
         if !tab("Latest").isHittable { fault("\(article.id): Back at the end does not return to Latest") }
     }
 

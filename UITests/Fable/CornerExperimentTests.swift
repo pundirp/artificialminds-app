@@ -25,7 +25,7 @@ final class CornerExperimentTests: CornerCase {
     private func toTheEnd(_ what: String) {
         var last = look(), blank = 0, still = 0
         for i in 0..<60 {
-            drag(-0.55)
+            drag(-0.6)
             var now = look()
             if now.ink < Self.blankInk { sleep(1); now = look() }
             if now.ink < Self.blankInk { blank += 1; if blank == 2 { shot("\(what)-blank"); fault("\(what): more than a whole screen of blank page, drag \(i)") } } else { blank = 0 }
