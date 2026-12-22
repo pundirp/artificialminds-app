@@ -1,8 +1,8 @@
 import XCTest
 
 /// Corner tests: each article is read from its top to its end by drags of about half a screen. On the way every kind of
-/// link to another article is tapped once and Back must return to the same place, the appendix button is opened and
-/// closed, and the links under "Read next" are followed. (Still Point, the first of the twelve, is the Gallery tab.)
+/// link to another article is tapped once and Back must return to the same place, the appendix must stand open, and the
+/// links under "Read next" are followed. (Still Point, the first of the twelve, is the Gallery tab.)
 final class CornerArticleTests: CornerCase {
     /// A link's words, the page it must open, and the words that must stand near the top when it names a place.
     private struct Way { let words: String; let file: String; var lands: String? = nil; var experiment = false }
@@ -90,6 +90,13 @@ final class CornerArticleTests: CornerCase {
         let r = readable
         say("\(article.id): \(first.count) items, Read next at \(Int(end)), about \(Int(end / max(1, r.height))) screens")
         if end == 0 { fault("\(article.id): no Read next") }
+        // The owner, 22 December: the appendix stands open, with no button to unfold it.
+        if let name = Self.appendices[article.id], end > 0 {
+            let heads = first.filter { $0.type == .staticText && $0.label.contains(name) && $0.frame.midY < end }.map(\.frame.midY)
+            let room = heads.max().map { end - $0 } ?? 0
+            say("\(article.id): '\(name)' stands \(Int(room)) above Read next, without a tap")
+            if room < 500 { shot("\(article.id)-appendix"); fault("\(article.id): the appendix '\(name)' does not stand open: \(Int(room)) points between it and Read next") }
+        }
         let unnamed = first.filter { [.button, .link].contains($0.type) && $0.label.trimmingCharacters(in: .whitespaces).isEmpty && $0.frame.width > 1 }
         if !unnamed.isEmpty { fault("\(article.id): \(unnamed.count) buttons or links with no VoiceOver label, first at \(unnamed[0].frame)") }
 
@@ -135,45 +142,10 @@ final class CornerArticleTests: CornerCase {
         ending(article)
     }
 
-    /// The appendix button and the links under Read next.
+    /// The links under Read next, Copy link and Share.
     private func ending(_ article: (id: String, latest: String, file: String)) {
         let head = app.webViews.staticTexts["Read next"].firstMatch
         guard bring(head, most: 60) else { return fault("\(article.id): Read next cannot be reached at the end") }
-        let names = Self.appendices[article.id] ?? []
-        if !names.isEmpty {
-            func summary() -> Seen? {
-                pageItems().filter { s in names.contains { s.label.contains($0) } && s.frame.height > 8 && s.frame.maxY < head.frame.minY + 5 }.max { $0.frame.minY < $1.frame.minY }
-            }
-            if let s = bringSeen(summary) {
-                let away = head.frame.minY - s.frame.minY
-                shot("\(article.id)-appendix-closed")
-                tapPoint(CGPoint(x: s.frame.midX, y: s.frame.midY))
-                sleep(2)
-                let open = head.frame.minY - s.frame.minY
-                shot("\(article.id)-appendix-open")
-                say("\(article.id): appendix button '\(s.label.prefix(80))' at \(s.frame); Read next \(Int(away)) below it closed, \(Int(open)) open")
-                if open < away + 60 { fault("\(article.id): the appendix button opens nothing") }
-                let inside = plan(pageItems(), above: head.frame.minY, skip: [], own: article.file).filter { $0.y > s.frame.midY }
-                for p in inside { follow(link(p.label, near: p.y), p.way, from: article.id + " appendix") }
-                // Back up to the button and close it.
-                func button() -> Seen? {    // its first name stands above the section's own heading, at the button's left edge
-                    pageItems().filter { t in names.contains { t.label.contains($0) } && t.frame.height > 8 && abs(t.frame.minX - s.frame.minX) < 4 }.min { $0.frame.minY < $1.frame.minY }
-                }
-                if let t = bringSeen(button) {
-                    tapPoint(CGPoint(x: t.frame.midX, y: t.frame.midY))
-                    sleep(2)
-                    let shut = head.frame.minY - t.frame.minY
-                    shot("\(article.id)-appendix-shut")
-                    say("\(article.id): closed again, Read next \(Int(shut)) below the button")
-                    if abs(shut - away) > 30 { fault("\(article.id): the appendix does not close: \(Int(away)) before, \(Int(shut)) after") }
-                } else { fault("\(article.id): the open appendix's button cannot be reached again") }
-            } else {
-                // The owner decided on 22 December that the appendix stands open: then its headings are simply on the page.
-                let open = pageItems().contains { s in names.contains { s.label.contains($0) } }
-                say("\(article.id): no appendix button; its words on the page: \(open)")
-                if !open { shot("\(article.id)-no-appendix"); fault("\(article.id): neither an appendix button nor its words: \(names)") }
-            }
-        }
         guard bring(head, most: 60) else { return fault("\(article.id): Read next cannot be reached again") }
         let headY = head.frame.minY
         let below = pageItems().filter { $0.type == .link && $0.frame.minY > headY - 2 && $0.frame.height > 4 }
@@ -192,7 +164,9 @@ final class CornerArticleTests: CornerCase {
             copy.tap()
             var most = 0.0
             for _ in 0..<6 { usleep(250_000); most = max(most, before.differs(from: look())) }
-            say("\(article.id): Copy link changes \(String(format: "%.2f", most * 100)) percent of the screen")
+            let told = app.webViews.buttons["Link copied"].firstMatch.exists
+            say("\(article.id): Copy link changes \(String(format: "%.2f", most * 100)) percent of the screen; says Link copied \(told)")
+            if most < 0.0003 { fault("\(article.id): Copy link shows nothing when tapped") }
         } else { fault("\(article.id): Copy link cannot be reached") }
         let share = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Share'")).allElementsBoundByIndex.last
         if let share, share.exists {
@@ -209,10 +183,10 @@ final class CornerArticleTests: CornerCase {
         if !tab("Latest").isHittable { fault("\(article.id): Back at the end does not return to Latest") }
     }
 
-    /// Words the appendix button names, for the articles that have one.
-    private static let appendices: [String: [String]] = [
-        "2a": ["Sources"], "2b": ["Key bills and laws"], "3": ["Where to read more"], "4": ["Most-visited tools"], "5": ["Small glossary"],
-        "6b": ["What we simplified"], "8": ["Twelve RAG methods"], "9": ["The technical names"], "10": ["How the adapters were trained"],
+    /// The first heading of each article's appendix.
+    private static let appendices = [
+        "2a": "Sources", "2b": "Key bills and laws", "3": "Where to read more", "4": "Most-visited tools", "5": "Small glossary",
+        "6b": "What we simplified", "8": "Twelve RAG methods", "9": "The technical names", "10": "How the adapters were trained",
     ]
 
     private func read(_ id: String) { read(Self.titles.first { $0.id == id }!) }
