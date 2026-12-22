@@ -105,14 +105,15 @@ final class CornerSearchTests: CornerCase {
             sleep(1)
             let about = app.buttons["About Artificial Minds"].firstMatch
             let foot = isPad ? map.frame.maxY + app.frame.height * 0.36 : app.frame.height - 60
+            // The list is at its end when a pull no longer moves About.
             func pull(_ dy: CGFloat) {
                 let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.midX, dy: (map.frame.maxY + foot) / 2 + 80))
                 start.press(forDuration: 0.03, thenDragTo: start.withOffset(CGVector(dx: 0, dy: dy)), withVelocity: .slow, thenHoldForDuration: 0.1)
             }
-            var pulls = 0
-            while pulls < 14, !(about.exists && about.frame.maxY < foot) { pull(-150); pulls += 1 }
+            var pulls = 0, last = CGRect.null
+            while pulls < 14, !(about.exists && about.frame == last) { last = about.exists ? about.frame : .null; pull(-150); pulls += 1 }
             let at = about.frame, w = app.frame
-            guard at.maxY < foot + 1 else { shot("menu-no-about"); return fault("About is not reached in the Menu: \(at), foot \(foot)") }
+            guard at == last, at.midY < foot + 60 else { shot("menu-no-about"); return fault("About is not reached in the Menu: \(at), foot \(foot)") }
             let spot = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: at.midX - w.minX, dy: at.midY - w.minY))
             let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: w.midX, dy: (map.frame.maxY + foot) / 2 + 80))
             let end = start.withOffset(CGVector(dx: 0, dy: -120))

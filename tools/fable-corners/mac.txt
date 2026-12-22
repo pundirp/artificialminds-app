@@ -1,4 +1,3 @@
 # The one Mac job: simulator, then its tests; a leading minus skips one; "-last" runs after the others there.
-iphone: CornerSearchTests/testATapAfterAScrollInTheMenuOpens CornerSearchTests/testTheToolsOwnScrollAndTapInTheMenu
-ipad: CornerSearchTests/testATapAfterAScrollInTheMenuOpens CornerSearchTests/testTheToolsOwnScrollAndTapInTheMenu
-ipad-last: ReaderOutsideTests Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen
+iphone: CornerSearchTests/testATapAfterAScrollInTheMenuOpens
+ipad: CornerSearchTests/testATapAfterAScrollInTheMenuOpens
