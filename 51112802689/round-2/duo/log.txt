@@ -1,0 +1,4 @@
+000 root [root] 1622 ms: at the tabs after 1 taps
+000 tap [menu] 1610 ms: tap 'Menu' id= [334,2 44x44]
+001 tap [likely-open] 1754 ms: tap '5, A Likely Story' id=tile-4 [24,546 165x200]
+062 walk [likely] 161722 ms: stopped at 60 screens, the end not reached
