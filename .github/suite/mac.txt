@@ -1,0 +1,2 @@
+# Run 1: iPhone SE on main 81d3831c, first the classes that CI never reached.
+jobs: se-a release se-f se-g se-e se-c se-b se-d se-h

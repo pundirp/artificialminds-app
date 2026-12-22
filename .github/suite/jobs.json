@@ -1,0 +1,100 @@
+{
+ "_comment": "The full UI suite in shards of at most 20 minutes. A class in no shard is added to shard g by plan.py, so nothing is left out. AMCore's unit tests run on Linux in ci.yml.",
+ "shards": {
+  "a": [
+   "Step4ShellFixTests",
+   "F18AddressTests",
+   "VisitCountTests",
+   "VisitLabelTests",
+   "Step7ShellFixTests",
+   "Step7bCoverTests",
+   "Step7eStartTests",
+   "S7CDrawTests",
+   "WidgetAndSpotlightTests",
+   "AppListsTests"
+  ],
+  "b": [
+   "Step6ShellFixTests",
+   "ReaderFlowUITests",
+   "ReaderFixTests",
+   "ReaderLayerStep4Tests",
+   "ReaderInsetTests",
+   "SourceNoteTests",
+   "SourceNoteDismissalTests",
+   "ContentsSelectionVisibilityTests"
+  ],
+  "c": [
+   "ShellTests",
+   "ShellRetestTests",
+   "HuntDeviceTests"
+  ],
+  "d": [
+   "JourneyTests"
+  ],
+  "e": [
+   "Build9FixTests",
+   "RetestCTests"
+  ],
+  "f": [
+   "HomeSearchTests",
+   "MenuSearchTests",
+   "ReadingMenuNavigationTests",
+   "SearchRoutingTests",
+   "SearchSubmissionTests",
+   "GalleryFailureTests",
+   "GalleryReflowTests",
+   "GalleryReturnTests",
+   "GallerySearchCoverageTests",
+   "GallerySearchTests"
+  ],
+  "g": [
+   "HomeSplitPositionTests",
+   "ExperimentReturnTests",
+   "ExperimentsReturnTests",
+   "LatestReturnTests",
+   "SettingsReturnTests",
+   "NestedSettingsReturnTests",
+   "OfflineNoticeTests",
+   "OfflineSettingsTargetTests",
+   "OfflineTests",
+   "FollowTheSiteUITests"
+  ],
+  "h": [
+   "ReaderLayerFixTests"
+  ]
+ },
+ "ipad_skip": [
+  "OfflineTests",
+  "VisitCountTests",
+  "VisitLabelTests",
+  "JourneyTests/testReaderSurvivesProcessKill",
+  "JourneyTests/testSearchLandsOnPrivacy",
+  "ReaderFlowUITests/testF2SlowPageShownWithNoTap",
+  "ReaderFlowUITests/testF2TryAgainLoadsAndShows",
+  "RetestCTests/testC08SiteDownLine",
+  "RetestCTests/testR2C02LatePageShown",
+  "RetestCTests/testR2C03KeepAndRemove",
+  "RetestCTests/testR2C10ChapterAddressColdStart",
+  "RetestCTests/testR2C13PictureAddressColdStart",
+  "ShellTests/testA20KeepStatesAgree",
+  "ShellTests/testC06ViewerOffline",
+  "ShellTests/testC11SaveToPhotos",
+  "Step4ShellFixTests/testF18AddressForgetsTheScreenLeftOpen",
+  "Step4ShellFixTests/testF18EssayAndViewerComeBackAfterAQuit",
+  "F18AddressTests"
+ ],
+ "devices": {
+  "se": [
+   "iPhone SE (3rd generation)",
+   "iphone"
+  ],
+  "ipad": [
+   "iPad Pro 13-inch (M5)",
+   "ipad"
+  ],
+  "duo": [
+   "Duo",
+   "duo"
+  ]
+ }
+}
