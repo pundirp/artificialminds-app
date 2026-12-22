@@ -17,19 +17,21 @@ let figures = 0, labels = 0, checks = 0;
 async function check(browser, piece) {
   const exp = piece.kind === 'experiment';
   const page = await browser.newPage({ reducedMotion:'reduce', serviceWorkers:'block' });
+  page.on('console',m=>{if(m.text().startsWith('B1 '))console.log(m.text())});
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     const file = pages['https://artificial-minds.org'+url.pathname];
     if (!file || url.origin !== 'https://offline.invalid') return route.abort();
+    if (route.request().isNavigationRequest()) {
+      const html = read('Pages/'+file.name);
+      return route.fulfill({contentType:'text/html; charset=utf-8',
+        body:html.replace(/<head[^>]*>/i, head=>head+'<style data-am>'+css+'</style>')});
+    }
     return route.fulfill({path:'Pages/'+file.name});
   });
   const css = exp ? experimentCSS : read('Contract/reader.css');
   if (!exp) await page.addInitScript(reader);
-  await page.addInitScript(css => {
-    const style = document.createElement('style');
-    style.textContent = css;
-    document.documentElement.append(style);
-  }, css);
+
   for (const [width,height] of widths) {
     await page.setViewportSize({width,height});
     await page.goto(piece.url.replace('https://artificial-minds.org','https://offline.invalid'),{waitUntil:'load'});
@@ -43,6 +45,7 @@ async function check(browser, piece) {
       },{exp,factor});
       await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))));
       const result = await page.evaluate(({exp,baseline})=>{
+        if (!document.querySelector('style[data-am]')) throw Error('style not installed');
         const bad = new Set(), rect = el=>el.getBoundingClientRect();
         const shown = el=>rect(el).width>0 && rect(el).height>0 && getComputedStyle(el).visibility!=='hidden';
         const identity = e=>e.id || e.getAttribute('class') || e.tagName;
@@ -53,6 +56,7 @@ async function check(browser, piece) {
         });
         const narrow = document.querySelector('#fig-vector-search .fig-narrow');
         if(narrow && shown(narrow)) {
+          console.log('B1',getComputedStyle(narrow).getPropertyValue('--t-fine'),getComputedStyle(narrow.querySelector('text')).fontSize);
           const words = [...narrow.querySelectorAll('text')];
           for(const t of words) {
             const box=t.getBBox();
@@ -69,9 +73,13 @@ async function check(browser, piece) {
         }
         const selector=exp?'button, input, textarea, [role=slider], .choices, .panel, .stage, h1, .lede, .xc':'figure, figcaption, figure svg, figure table, figure button';
         for (const el of document.querySelectorAll(selector)) {
-          if(!shown(el)||el.closest('nav,#site-menu,#site-menu-all,#share-panel,.am-wide,[hidden]')) continue;
+          if(!shown(el)||el.closest('nav,.menu-open,#site-menu,#site-menu-all,#share-panel,.am-wide,[hidden]')) continue;
           const r=rect(el);
-          if (r.left < -2 || r.right>innerWidth+2) bad.add('edge '+identity(el));
+          if (r.left < -2 || r.right>innerWidth+2) {
+            const scroller=el.closest('.scroll,.scroller');
+            if (!scroller || !['auto','scroll'].includes(getComputedStyle(scroller).overflowX) || rect(scroller).right>innerWidth+2)
+              bad.add('edge '+identity(el)+' '+Math.round(r.right));
+          }
           if (el.matches('button,figcaption,.lede,h1') && el.scrollWidth>el.clientWidth+3 && el.clientWidth>0) bad.add('width '+identity(el));
         }
         return {bad:[...bad],figures:document.querySelectorAll('figure').length,labels:all.filter(shown).length};
