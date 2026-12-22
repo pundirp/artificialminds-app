@@ -212,6 +212,26 @@ final class ReaderLayerFixTests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
     }
 
+    /// Escape on a keyboard closes every experiment, before and after its page is touched (the Mac agent: Where the Light
+    /// Begins stayed open).
+    func testEscapeClosesEveryExperiment() {
+        for page in ["c08-where-light-begins.html", "c01-mirror-search.html", "c03-two-reports.html", "c05-grammar-trap.html", "c09-stitched-movie.html"] {
+            for touched in [false, true] {
+                open("can-artificial-minds-feel/" + page, size: "1")
+                let close = app.buttons["Close"].firstMatch
+                XCTAssertTrue(close.waitForExistence(timeout: 45) && app.webViews.staticTexts.firstMatch.waitForExistence(timeout: 30), page)
+                sleep(3)
+                if touched { app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02)).tap(); sleep(2) }
+                app.typeKey(.escape, modifierFlags: [])
+                let gone = close.waitForNonExistence(timeout: 6)
+                let keys = app.staticTexts["experiment-trace-tail"].firstMatch
+                say("escape \(page) touched \(touched) closed \(gone) \(gone || !keys.exists ? "" : keys.label.components(separatedBy: "\n").filter { $0.contains("key") }.suffix(4).joined(separator: " ; "))")
+                XCTAssertTrue(gone, "Escape closes \(page), touched \(touched)")
+                app.terminate()
+            }
+        }
+    }
+
     // MARK: B20 and B33, which need two small changes outside the reader layer (App/Experiments/ExperimentsView.swift and
     // App/Reader/ReaderView.swift). They run when AM_OTHER_LANES is set.
 
@@ -255,6 +275,30 @@ final class ReaderLayerFixTests: XCTestCase {
         if !list.exists { contents.tap(); _ = list.waitForExistence(timeout: 8) }
         say("marked after a tap \(marked())")
         XCTAssertEqual(marked(), ["contents-watermark"])
+    }
+
+    /// The cover holds the title where the page will set it, at every iPad width (Attention's title lost its first line
+    /// behind the picture at 960 points).
+    func testCoverStandsWhereThePageSetsIt() throws {
+        try needsOtherLanes()
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "iPad")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        for page in ["A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+                     "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html", "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"] {
+            open(page, size: "1")
+            let seam = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH 'reader-trace' AND label CONTAINS 'seam: title predicted'")).firstMatch
+            guard seam.waitForExistence(timeout: 45) else { XCTFail("no seam line for \(page)"); continue }
+            let line = seam.label.components(separatedBy: "\n").last { $0.contains("seam: title predicted") } ?? ""
+            let n = (line.components(separatedBy: "predicted ").last ?? "").components(separatedBy: CharacterSet(charactersIn: "0123456789.-").inverted).compactMap(Double.init)
+            say("cover \(page) \(line)")
+            XCTAssertEqual(n.count, 4)
+            if n.count == 4 {
+                XCTAssertEqual(n[0], n[2], accuracy: 2, "\(page): the title's left edge")
+                XCTAssertEqual(n[1], n[3], accuracy: 6, "\(page): the title's top")
+            }
+            app.terminate()
+        }
     }
 
     // MARK: The scripts
