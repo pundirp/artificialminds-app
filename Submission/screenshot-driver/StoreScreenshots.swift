@@ -305,7 +305,14 @@ final class StoreScreenshots: XCTestCase {
     /// When the library test started. Past `libraryBudget` seconds every screen still to come is skipped with a note,
     /// so the job ends well inside its time limit.
     private var libraryStart = Date()
-    private let libraryBudget: TimeInterval = 55 * 60
+    /// 55 minutes, or what the workflow asks for (AM_LIBRARY_MINUTES: shorter turns on the owner's Mac).
+    private let libraryBudget: TimeInterval = {
+        let asked = ProcessInfo.processInfo.environment["AM_LIBRARY_MINUTES"].flatMap { Double($0) }
+        return (asked ?? 55) * 60
+    }()
+    /// AM_LIBRARY_PART splits the library between two jobs: "1" is everything but the essays, "2" the essays. Unset:
+    /// all of it.
+    private var libraryPart: String { ProcessInfo.processInfo.environment["AM_LIBRARY_PART"] ?? "" }
 
     private var overBudget: Bool { Date().timeIntervalSince(libraryStart) > libraryBudget }
 
@@ -1316,20 +1323,24 @@ final class StoreScreenshots: XCTestCase {
             return
         }
         sleep(10)   // Home's pictures arrive from the site
-        libraryTiles()
-        libraryHome()
-        libraryList("Latest", "latest")
-        librarySearch()
-        librarySettings()
-        libraryList("Experiments", "experiments")
-        libraryLight()
-        libraryHumanOrMachine()
-        libraryGrammarTrap()
-        libraryPlainExperiment("exp-the-stitched-movie", "The Stitched Movie")
-        libraryPlainExperiment("exp-the-mirror-search", "The Mirror Search")
-        libraryGallery()
-        libraryViewer()
-        for e in essayPlans { libraryEssay(e) }
+        if libraryPart != "2" {
+            libraryTiles()
+            libraryHome()
+            libraryList("Latest", "latest")
+            librarySearch()
+            librarySettings()
+            libraryList("Experiments", "experiments")
+            libraryLight()
+            libraryHumanOrMachine()
+            libraryGrammarTrap()
+            libraryPlainExperiment("exp-the-stitched-movie", "The Stitched Movie")
+            libraryPlainExperiment("exp-the-mirror-search", "The Mirror Search")
+            libraryGallery()
+            libraryViewer()
+        }
+        if libraryPart != "1" {
+            for e in essayPlans { libraryEssay(e) }
+        }
         backToTabs()
         print("LIBRARY done in \(Int(Date().timeIntervalSince(libraryStart))) s")
     }

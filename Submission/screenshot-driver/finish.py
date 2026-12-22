@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Turn the exported UI-test attachments into the App Store screenshot set, and check every file.
 
-Usage: finish.py RAW_DIR OUT_DIR
+Usage: finish.py RAW_DIR OUT_DIR [--only ipad[,iphone,duo]]
+
+With --only, the run took those devices alone: only their folders in plain/ and sources/ are replaced, only they must be
+complete, and CHECK.md keeps the other devices' lines from the earlier run, under their own `main` commit.
 
 RAW_DIR holds, at any depth, one folder per device run (iphone, ipad, duo), each with xcresulttool's export (manifest.json and the
 files) and a file MAIN_SHA with the main commit the app was built from. OUT_DIR is Submission/screenshots. Its folders
@@ -127,7 +130,7 @@ def library(records, shas, out):
             reason = skipped.get((device, section, name), "not reached on this device (no picture and no note)")
             lines.append(f"{section}\t{name}\t{reason}")
         open(os.path.join(folder, "not-taken.tsv"), "w").write("".join(l + "\n" for l in lines))
-        sha = shas.get(f"{device}-library", "")
+        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2", "")
         open(os.path.join(folder, "main-commit.txt"), "w").write(sha + "\n")
 
     lines = [
@@ -189,12 +192,30 @@ def png_colour_type(path):
     return head[24], head[25]   # bit depth, colour type (2 = RGB, 6 = RGBA)
 
 
-def main(raw, out):
+def earlier_check(out, only):
+    """The lines of the last CHECK.md about devices this run did not take: (table rows, "device sha" entries)."""
+    path = os.path.join(out, "CHECK.md")
+    if not os.path.exists(path):
+        return [], []
+    text = open(path).read()
+    kept = [d for d in SLOTS if d not in only]
+    rows = [l for l in text.splitlines() if any(l.startswith((f"| plain/{SLOTS[d][0]}/", f"| sources/{SLOTS[d][0]}/")) for d in kept)]
+    shas = {d: sha for d, sha in re.findall(r"\b(iphone|ipad|duo) ([0-9a-f]{40})", text)}
+    return rows, [f"{d} {shas[d]}" for d in kept if d in shas and any(f"/{SLOTS[d][0]}/" in l for l in rows)]
+
+
+def main(raw, out, only=()):
+    kept_rows, kept_shas = earlier_check(out, only) if only else ([], [])
     for sub in ("plain", "sources"):
-        shutil.rmtree(os.path.join(out, sub), ignore_errors=True)
+        if only:
+            for d in only:
+                shutil.rmtree(os.path.join(out, sub, SLOTS[d][0]), ignore_errors=True)
+        else:
+            shutil.rmtree(os.path.join(out, sub), ignore_errors=True)
     os.makedirs(out, exist_ok=True)
     shas, pictures, notes, failed = {}, [], {}, False
     lib_records = []
+    required = [d for d in REQUIRED if not only or d in only]
     for folder, _, files in sorted(os.walk(raw)):
         if "manifest.json" not in files:
             continue
@@ -216,6 +237,8 @@ def main(raw, out):
         print(f"The library could not be filed: {e!r}", file=sys.stderr)
 
     rows = []
+    if only:
+        pictures = [p for p in pictures if p[0] in only]
     for device, name, path in sorted(pictures):
         slot, size, maker = SLOTS[device]
         part = "plain" if name in EXPECTED else "sources"
@@ -255,7 +278,7 @@ def main(raw, out):
                     f"{traces.group(1) if traces else '?'} | {'OK' if not problems else 'FAIL: ' + '; '.join(problems)} |")
 
     missing_lines = []
-    for device in REQUIRED:
+    for device in required:
         missing = [n for n in EXPECTED if not any(d == device and m == n for d, m, _ in pictures)]
         if missing:
             failed = True
@@ -276,6 +299,8 @@ def main(raw, out):
     if len(distinct) > 1:
         lines += ["**The jobs built different `main` commits. Retake the set with one empty commit.**", ""]
         failed = True
+    if only:
+        lines += [f"This run took {', '.join(only)} alone. Kept from an earlier run: {', '.join(kept_shas) or 'nothing'}.", ""]
     lines += [
         "Each file was re-saved as 8-bit RGB PNG. Colour type 2 is RGB with no alpha channel. "
         "The last column but one counts elements whose identifier holds \"trace\" at the moment of the picture.",
@@ -283,8 +308,9 @@ def main(raw, out):
         "| File | Pixels | Format | Colour | Bytes | Hidden labels | Result |",
         "|---|---|---|---|---|---|---|",
         *rows,
+        *kept_rows,
         "",
-        f"Pictures: {len(rows)}. Result: {'FAIL' if failed or not rows else 'all OK'}.",
+        f"Pictures: {len(rows)}{' in this run' if only else ''}. Result: {'FAIL' if failed or not rows else 'all OK'}.",
         "",
         *missing_lines,
     ]
@@ -297,4 +323,12 @@ def main(raw, out):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], sys.argv[2]))
+    args = sys.argv[1:]
+    chosen = []
+    if "--only" in args:
+        i = args.index("--only")
+        chosen = [d for d in args[i + 1].split(",") if d]
+        del args[i:i + 2]
+        if any(d not in SLOTS for d in chosen):
+            sys.exit("--only takes iphone, ipad and duo")
+    sys.exit(main(args[0], args[1], chosen))

@@ -5,15 +5,20 @@
 #
 #   git commit --allow-empty -m "Retake the store screenshots" && git push origin submission/kit
 #
-#   shoot:  three macOS jobs, one after the other (max-parallel 1, so a test round elsewhere keeps the other Macs). The
-#           iPhone job takes the iPhone 17 Pro set; the iPad job takes the iPad Pro 13-inch (M5) set; the Duo job takes
-#           the iPhone Duo folded (its outer display, 1398 x 2034). Each set is the eight plain screens
+# Which devices: all three, unless the pushed commit's message holds a line such as "[devices: ipad]" or
+# "[devices: iphone, duo]". Then only those are taken, and the other devices' files stay as they are.
+#
+#   plan:   one Linux job. It reads the devices from the message and fixes the one commit of main that every job builds.
+#   shoot:  the iPhone and the Duo, on GitHub's Macs, one after the other. The iPhone job takes the iPhone 17 Pro set;
+#           the Duo job takes the iPhone Duo folded (its outer display, 1398 x 2034). Each set is the eight plain screens
 #           (testStoreScreenshots) and the editorial sources (testStoreScreenshotsEditorial) from which the captioned
 #           App Store set is composed off the runner, then the library (testStoreScreenshotsLibrary): many more plain
-#           screens of every part of the app, kept for previews and later work, in a step of its own that never fails
-#           the job. Each builds main in Release (no test switch exists in a Release build), sets the status bar to
-#           9:41, full battery and full signal, and runs only the driver. The Duo is optional: with no Duo simulator
-#           on the image its job ends quietly, and a failure there does not fail the run.
+#           screens of every part of the app, in a step of its own that never fails the job. Each builds main in Release
+#           (no test switch exists in a Release build), sets the status bar to 9:41, full battery and full signal, and
+#           runs only the driver. The Duo is optional: a failure there does not fail the run.
+#   mac:    the iPad Pro 13-inch (M5) set, on the owner's own Mac (self-hosted, label pundir-mac), in three jobs of under
+#           an hour, one at a time, so other work there gets its turn: the store set, the library without the essays, the
+#           essays. The rules for that machine are written at the job.
 #   finish: one Linux job. It removes any alpha channel, checks every file of the store set (pixel size, PNG, no alpha,
 #           size, no hidden test label), writes Submission/screenshots/CHECK.md, files the library under
 #           Submission/screenshots/library/<device>/<section>/ with its INDEX.md, uploads everything as the artifact
@@ -35,8 +40,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      hosted: ${{ steps.p.outputs.hosted }}
+      ipad: ${{ steps.p.outputs.ipad }}
+      only: ${{ steps.p.outputs.only }}
+      main: ${{ steps.p.outputs.main }}
+    steps:
+      - id: p
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -o pipefail
+          MAIN="$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/main | cut -f1)"
+          [ -n "$MAIN" ] || { echo "::error::main was not found"; exit 1; }
+          echo "main=$MAIN" | tee -a "$GITHUB_OUTPUT"
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json, os, re, sys
+          known = ["iphone", "ipad", "duo"]
+          m = re.search(r"\[devices:([^\]]*)\]", os.environ.get("MESSAGE", ""), re.I)
+          asked = [d for d in re.split(r"[\s,]+", m.group(1).lower()) if d] if m else known
+          if not asked or any(d not in known for d in asked):
+              sys.exit("[devices: ...] takes iphone, ipad and duo")
+          jobs = {"iphone": {"job": "iphone", "devices": "iphone:iPhone 17 Pro|iPhone 18 Pro|iPhone 17", "create": "iphone"},
+                  # CI's Duo (ci.yml): found by name, or created from its device type if the image has one.
+                  "duo": {"job": "duo", "devices": "duo:iPhone Duo", "create": "duo"}}
+          print("hosted=" + json.dumps([jobs[d] for d in ("iphone", "duo") if d in asked]))
+          print("ipad=" + ("yes" if "ipad" in asked else "no"))
+          print("only=" + ("" if set(asked) == set(known) else ",".join(d for d in known if d in asked)))
+          PY
+
   shoot:
     name: Screenshots, ${{ matrix.job }}
+    needs: plan
+    if: needs.plan.outputs.hosted != '[]'
     runs-on: xcode-27
     # 150 (was 120): the library adds up to an hour to each job (the driver skips what is left after 55 minutes).
     timeout-minutes: 150
@@ -46,17 +86,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        include:
-          - job: iphone
-            devices: "iphone:iPhone 17 Pro|iPhone 18 Pro|iPhone 17"
-            create: iphone
-          - job: ipad
-            devices: "ipad:iPad Pro 13-inch (M5)|iPad Air 13-inch (M4)"
-            create: ipad
-          # CI's Duo (ci.yml): found by name, or created from its device type if the image has one.
-          - job: duo
-            devices: "duo:iPhone Duo"
-            create: duo
+        include: ${{ fromJSON(needs.plan.outputs.hosted) }}
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
       RAW: ${{ github.workspace }}/raw
@@ -64,7 +94,7 @@ jobs:
       - name: Check out main (the app)
         uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ needs.plan.outputs.main }}
           path: app
           persist-credentials: false
 
@@ -207,10 +237,214 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  # The owner's own Mac, a machine he works on. The rules (Coordination/astra/mac-runner-recipe.md on coord/briefs):
+  # everything is written inside the job's workspace; one simulator is made, named am-ci-ipad-<run>-<part>, and only
+  # that one is deleted, also when a step fails; no sudo, no xcode-select, no defaults of the Mac's own, no download but
+  # the pinned XcodeGen; no secret. This repository is public, so nothing that names the machine is printed: no
+  # actions/checkout (it prints folders), no env block with a path, errors hidden, test output through a filter.
+  mac:
+    name: Screenshots, ipad ${{ matrix.part }}
+    needs: plan
+    if: needs.plan.outputs.ipad == 'yes'
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - {part: store, folder: ipad, library: ""}
+          - {part: library-1, folder: ipad-library, library: "1"}
+          - {part: library-2, folder: ipad-library-2, library: "2"}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: The runner, an empty workspace, main and the driver
+        timeout-minutes: 8
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2) echo "SHOTS runner ok";; *) echo "SHOTS STOP: unknown runner"; exit 1;; esac
+          [ -n "$GITHUB_WORKSPACE" ] && [ "$PWD" -ef "$GITHUB_WORKSPACE" ] || { echo "SHOTS STOP: not in the workspace"; exit 1; }
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+          URL="https://github.com/${{ github.repository }}.git"
+          mkdir -p work out
+          git init -q app > /dev/null && git -C app fetch -q --depth 1 "$URL" "${{ needs.plan.outputs.main }}" > /dev/null \
+            && git -C app checkout -q FETCH_HEAD > /dev/null || { echo "SHOTS main was not fetched"; exit 1; }
+          # The driver alone: the kit's pictures are hundreds of megabytes.
+          git init -q kit > /dev/null && git -C kit remote add origin "$URL" \
+            && git -C kit sparse-checkout set --no-cone /Submission/screenshot-driver/ > /dev/null \
+            && git -C kit fetch -q --depth 1 --filter=blob:none origin "${{ github.sha }}" > /dev/null \
+            && git -C kit checkout -q FETCH_HEAD > /dev/null || { echo "SHOTS the driver was not fetched"; exit 1; }
+          echo "SHOTS main $(git -C app rev-parse --short HEAD), driver $(git -C kit rev-parse --short HEAD)"
+
+      - name: The log filter
+        run: |
+          exec 2> /dev/null
+          cat > work/scrub.py <<'PY'
+          # Replaces the workspace path, the home folder, the account name and the machine's names in each line.
+          import os, subprocess, sys
+          reps = []
+          for v, tag in ((os.environ.get("GITHUB_WORKSPACE", ""), "WS"), (os.environ.get("HOME", ""), "HOME")):
+              if len(v) > 3: reps.append((v, tag))
+          home = os.environ.get("HOME", "").rstrip("/")
+          if home: reps.append((os.path.basename(home), "ACCOUNT"))
+          for k in ("ComputerName", "LocalHostName", "HostName"):
+              try: v = subprocess.run(["scutil", "--get", k], capture_output=True, text=True).stdout.strip()
+              except Exception: v = ""
+              if len(v) > 2: reps.append((v, "MACHINE"))
+          n = os.uname().nodename
+          if len(n) > 2: reps.append((n, "MACHINE")); reps.append((n.split(".")[0], "MACHINE"))
+          reps = [r for r in reps if len(r[0]) > 2 and r[0] not in ("am-mac", "am-mac-2")]
+          reps.sort(key=lambda r: -len(r[0]))
+          try:
+              for line in sys.stdin:
+                  for a, b in reps: line = line.replace(a, b)
+                  sys.stdout.write(line); sys.stdout.flush()
+          except BaseException:
+              os._exit(0)
+          PY
+          echo "SHOTS filter ready"
+
+      - name: The driver in place of the UI tests, and the project
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          [ -d app/UITests ] && [ ! -L app/UITests ] || { echo "SHOTS no UITests folder"; exit 1; }
+          find app/UITests -mindepth 1 -delete      # the checkout made above, nothing else
+          cp kit/Submission/screenshot-driver/StoreScreenshots.swift app/UITests/ || exit 1
+          python3 - <<'PY' || { echo "SHOTS the scheme's AMCoreTests line moved"; exit 1; }
+          p = "app/project.yml"
+          s = open(p).read()
+          line = "        - package: AMCore/AMCoreTests\n"
+          assert line in s
+          open(p, "w").write(s.replace(line, ""))
+          PY
+          BIN="$(cd app && sh tools/install-xcodegen.sh)" || { echo "SHOTS XcodeGen was not installed"; exit 1; }
+          rc=0
+          ( cd app && "$BIN/xcodegen" generate --spec project.yml ) > work/xcodegen.log 2>&1 || rc=$?
+          tail -2 work/xcodegen.log | python3 -u work/scrub.py
+          xcodebuild -version
+          exit "$rc"
+
+      - name: Create this job's simulator
+        timeout-minutes: 8
+        run: |
+          exec 2> /dev/null
+          read -r RT TYPE NAMED <<< "$(python3 - <<'PY'
+          import json, re, subprocess
+          get = lambda k: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", k]))[k]
+          rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          for t in get("devicetypes"):
+              if not t["name"].startswith("iPad Pro 13-inch (M5)"): continue
+              for x in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
+                      print(x["identifier"], t["identifier"], (t["name"] + " on " + x["name"]).replace(" ", "_")); raise SystemExit
+          PY
+          )"
+          [ -n "$TYPE" ] || { echo "::error::No iPad Pro 13-inch (M5) with a runtime on this Mac."; exit 1; }
+          id="$(xcrun simctl create "am-ci-ipad-${{ github.run_id }}-${{ matrix.part }}" "$TYPE" "$RT")" || true
+          [ -n "$id" ] || { echo "::error::The simulator was not created."; exit 1; }
+          echo "$id" > work/sim.txt
+          echo "SHOTS simulator $NAMED"
+          xcrun simctl boot "$id" > /dev/null || true
+          perl -e 'alarm shift; exec @ARGV' 360 xcrun simctl bootstatus "$id" -b > /dev/null || { echo "SHOTS the simulator did not start"; exit 1; }
+          # Every setting below is the new simulator's own.
+          xcrun simctl ui "$id" appearance light > /dev/null || true
+          for dom in com.apple.Preferences com.apple.keyboard.preferences; do
+            xcrun simctl spawn "$id" defaults write "$dom" DidShowContinuousPathIntroduction -bool true > /dev/null || true
+          done
+          xcrun simctl status_bar "$id" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 > /dev/null \
+            || { echo "SHOTS the status bar was not set"; exit 1; }
+          echo "SHOTS simulator ready"
+
+      - name: Build main in Release for the simulator
+        timeout-minutes: 20
+        run: |
+          exec 2> /dev/null
+          T0=$(date +%s)
+          xcodebuild build-for-testing \
+            -project app/ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination "id=$(cat work/sim.txt)" -derivedDataPath "$PWD/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO > work/build.log 2>&1 || true
+          { grep -E "error:|\*\* " work/build.log || true; } | head -40 | python3 -u work/scrub.py
+          echo "SHOTS build $(( $(date +%s) - T0 )) s"
+          grep -q "\*\* TEST BUILD SUCCEEDED" work/build.log || exit 1
+          BIN="DerivedData/Build/Products/Release-iphonesimulator/ArtificialMinds.app/ArtificialMinds"
+          [ -f "$BIN" ] || { echo "::error::No Release binary."; exit 1; }
+          strings "$BIN" > work/strings.txt
+          if grep -q -- "-uiTesting" work/strings.txt; then echo "::error::A test switch is in the Release binary."; exit 1; fi
+          echo "SHOTS the Release binary holds no test switch"
+
+      - name: Take the pictures
+        timeout-minutes: 54
+        env:
+          TEST_RUNNER_AM_SLOT: ipad
+          TEST_RUNNER_AM_LIBRARY_MINUTES: "40"
+          TEST_RUNNER_AM_LIBRARY_PART: ${{ matrix.library }}
+        run: |
+          exec 2> /dev/null
+          set +e
+          T="-only-testing:ArtificialMindsUITests/StoreScreenshots"
+          if [ "${{ matrix.part }}" = store ]; then SEL="$T/testStoreScreenshots $T/testStoreScreenshotsEditorial"; WANT=48
+          else SEL="$T/testStoreScreenshotsLibrary"; WANT=10; fi
+          OUT="out/${{ matrix.folder }}"; SIM="$(cat work/sim.txt)"
+          for attempt in 1 2; do
+            LEFT=$(( JOB_T0 + 54 * 60 - $(date +%s) ))
+            if [ "$attempt" = 2 ] && [ "$LEFT" -lt 1200 ]; then echo "SHOTS no time for a second try"; break; fi
+            rm -rf work/shots.xcresult "$OUT"
+            perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
+              -project app/ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+              -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" \
+              -resultBundlePath "$PWD/work/shots.xcresult" $SEL > work/test.log 2>&1
+            rc=$?
+            { grep -E "^Test Case .*(passed|failed)|: error: |^LIBRARY |^STORE |\*\* TEST" work/test.log; } | head -120 | python3 -u work/scrub.py
+            mkdir -p "$OUT"
+            xcrun xcresulttool export attachments --path work/shots.xcresult --output-path "$OUT" > /dev/null
+            n="$(grep -o '"exportedFileName"' "$OUT/manifest.json" | wc -l | tr -d ' ')"
+            echo "SHOTS ${{ matrix.part }}, try $attempt: rc=$rc, ${n:-0} attachments, $(( $(date +%s) - JOB_T0 )) s into the job"
+            [ "${n:-0}" -ge "$WANT" ] && [ "$rc" = 0 -o "${{ matrix.part }}" != store ] && break
+          done
+          [ "${n:-0}" -gt 0 ] || { echo "::error::No picture was taken."; exit 1; }
+          echo "${{ needs.plan.outputs.main }}" > "$OUT/MAIN_SHA"
+          # What is uploaded is public: no text file in it may hold the home folder's path.
+          if grep -rqF --include='*.json' --include='*.txt' "$HOME" out; then rm -rf out; echo "::error::A path was in the export; nothing is uploaded."; exit 1; fi
+
+      - name: Delete this job's simulator only
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          [ -s work/sim.txt ] || { echo "SHOTS no simulator made"; exit 0; }
+          id="$(cat work/sim.txt)"
+          xcrun simctl shutdown "$id" > /dev/null || true
+          if xcrun simctl delete "$id" > /dev/null; then echo "SHOTS simulator deleted"; else echo "SHOTS simulator NOT deleted"; fi
+
+      # One relative path: with several, the action prints the folder they share.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: raw-ipad-${{ matrix.part }}
+          path: out
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Leave the workspace empty
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          [ -n "$GITHUB_WORKSPACE" ] && [ "$PWD" -ef "$GITHUB_WORKSPACE" ] || exit 0
+          rm -rf DerivedData work out app kit
+          echo "SHOTS workspace cleared"
+
   finish:
     name: Check and commit the set
-    needs: shoot
-    if: always()
+    needs: [plan, shoot, mac]
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -230,7 +464,7 @@ jobs:
         run: |
           python3 -m pip install --quiet pillow
           set +e
-          python3 Submission/screenshot-driver/finish.py "$RUNNER_TEMP/raw" Submission/screenshots
+          python3 Submission/screenshot-driver/finish.py "$RUNNER_TEMP/raw" Submission/screenshots ${{ needs.plan.outputs.only && format('--only {0}', needs.plan.outputs.only) }}
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat Submission/screenshots/CHECK.md >> "$GITHUB_STEP_SUMMARY"
 
