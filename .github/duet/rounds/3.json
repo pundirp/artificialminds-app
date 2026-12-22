@@ -603,7 +603,8 @@
 "do": "tap",
 "name": "f2-about",
 "has": "About Artificial Minds",
-"settle": 2.5
+"settle": 2.5,
+"shot": false
 },
 {
 "do": "root",
@@ -657,7 +658,7 @@
 },
 {
 "do": "until",
-"label": "Stone",
+"label": "Crow",
 "name": "x5-column",
 "group": "x5"
 },

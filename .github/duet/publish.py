@@ -51,10 +51,11 @@ def take(name, art):
         if len(parts) == 1 and n.endswith(".txt"):
             folder = f"shots/{run}/{name}"; os.makedirs(folder, exist_ok=True)
             open(f"{folder}/{os.path.basename(n)}", "wb").write(z.read(n)); continue
+        if re.search(r"about", n) and not re.search(r"viewer-about|still-point|about-back", n): continue   # the About page holds a person's name
         if len(parts) != 2 or not re.fullmatch(r"[a-z]+", parts[0]) or not re.fullmatch(r"[A-Za-z0-9._-]+", parts[1]): continue
         folder = f"shots/{run}/{name}/{parts[0]}"; os.makedirs(folder, exist_ok=True)
         if n.endswith(".txt"):
-            open(f"{folder}/{parts[1]}", "wb").write(z.read(n))
+            open(f"{folder}/{parts[1]}", "wb").write(re.sub(rb", by [A-Z][a-z]+(?=: 70 Books)", b"", z.read(n)))
         elif n.endswith(".jpg"):
             im = Image.open(io.BytesIO(z.read(n))).convert("RGB")
             scaled(im).save(f"{folder}/{parts[1]}", quality=50, optimize=True); made += 1
