@@ -8,152 +8,27 @@
 },
 {
 "do": "tap",
-"name": "gallery",
-"label": "Gallery",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"settle": 1.5
+"shot": false,
+"settle": 1.0,
+"group": "likely",
+"need": true
 },
 {
 "do": "tap",
-"name": "viewer",
-"id": "gallery-today",
-"burst": 6,
-"gap": 0.12,
+"name": "likely-open",
+"id": "tile-4",
 "settle": 2.5,
-"dump": true
-},
-{
-"do": "drag",
-"x1": 0.85,
-"y1": 0.5,
-"x2": 0.15,
-"y2": 0.5,
-"hold": 0,
-"seconds": 0.2,
-"name": "viewer-next",
-"settle": 2,
-"dump": true
-},
-{
-"do": "tapxy",
-"x": 0.5,
-"y": 0.45,
-"name": "viewer-tapped",
-"settle": 1.5
-},
-{
-"do": "tapxy",
-"x": 0.5,
-"y": 0.45,
-"name": "viewer-tapped-again",
-"settle": 1.5
-},
-{
-"do": "pinch",
-"scale": 2.5,
-"name": "viewer-zoomed",
-"settle": 1.5
-},
-{
-"do": "pinch",
-"scale": 0.4,
-"name": "viewer-unzoomed",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "viewer-about",
-"id": "viewer-about",
-"wait": 2,
-"settle": 1.5,
-"dump": true
-},
-{
-"do": "tap",
-"name": "viewer-more",
-"label": "More",
-"type": "button",
-"wait": 2,
-"settle": 1.5,
-"dump": true
-},
-{
-"do": "tapxy",
-"x": 0.5,
-"y": 0.6,
-"name": "viewer-more-away"
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "viewer-landscape",
-"settle": 3
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "viewer-portrait",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "viewer-closed",
-"id": "viewer-close",
-"burst": 4,
-"settle": 1.5
+"need": true,
+"group": "likely"
 },
 {
 "do": "walk",
-"name": "gallery",
-"from": 0.78,
-"to": 0.22,
-"max": 8
-},
-{
-"do": "tapxy",
-"x": 0.25,
-"y": 0.45,
-"name": "viewer-from-grid",
-"burst": 5,
-"gap": 0.12,
-"settle": 2
-},
-{
-"do": "tap",
-"name": "viewer-from-grid-closed",
-"id": "viewer-close",
-"burst": 4,
-"settle": 1.5
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "gallery-landscape",
-"settle": 2.5
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "gallery-portrait",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "gallery-tab-again",
-"label": "Gallery",
-"type": "button",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "about-still-point",
-"has": "About Still Point",
-"settle": 3
-},
-{
-"do": "walk",
-"name": "about-still-point",
-"max": 6
+"name": "likely",
+"max": 90,
+"group": "likely"
 },
 {
 "do": "root",
@@ -163,55 +38,87 @@
 },
 {
 "do": "tap",
-"name": "home",
-"label": "Home",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"settle": 1.5
+"shot": false,
+"settle": 1.0,
+"group": "talking",
+"need": true
 },
 {
 "do": "tap",
-"name": "home-intro-closed",
-"id": "intro-close",
-"wait": 1.5,
-"settle": 1.5
+"name": "talking-open",
+"id": "tile-5",
+"settle": 2.5,
+"need": true,
+"group": "talking"
+},
+{
+"do": "walk",
+"name": "talking",
+"max": 90,
+"group": "talking"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "home-card",
-"has": "Who Learns Faster",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"burst": 8,
-"gap": 0.08,
-"settle": 2,
-"dump": true
-},
-{
-"do": "drag",
-"y1": 0.7,
-"y2": 0.35,
-"name": "home-card-down"
+"shot": false,
+"settle": 1.0,
+"group": "finch",
+"need": true
 },
 {
 "do": "tap",
-"name": "home-card-2",
-"has": "The AI-Future Canon",
+"name": "finch-open",
+"id": "tile-6a",
+"settle": 2.5,
+"need": true,
+"group": "finch"
+},
+{
+"do": "walk",
+"name": "finch",
+"max": 90,
+"group": "finch"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"burst": 8,
-"gap": 0.08,
-"settle": 2,
-"dump": true
+"shot": false,
+"settle": 1.0,
+"group": "attention",
+"need": true
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "home-card-landscape",
-"settle": 2.5
+"do": "tap",
+"name": "attention-open",
+"id": "tile-6b",
+"settle": 2.5,
+"need": true,
+"group": "attention"
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "home-card-portrait",
-"settle": 2.5
+"do": "walk",
+"name": "attention",
+"max": 90,
+"group": "attention"
 }
 ]
 }

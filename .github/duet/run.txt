@@ -1,4 +1,4 @@
-run 3: the blind pass, part two: the experiments used, the gallery, the cards on Home (iPhone 17 Pro and iPad Pro 13-inch)
-devices: pro ipad
+run 4: every screen, iPhone SE (3rd generation) and iPad mini
+devices: se mini
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
-wait: 420
+wait: 45

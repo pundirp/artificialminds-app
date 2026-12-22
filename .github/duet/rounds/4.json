@@ -1,0 +1,190 @@
+{
+"all": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "canon",
+"need": true
+},
+{
+"do": "tap",
+"name": "canon-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "canon"
+},
+{
+"do": "walk",
+"name": "canon",
+"max": 90,
+"group": "canon"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "truck",
+"need": true
+},
+{
+"do": "tap",
+"name": "truck-open",
+"id": "tile-8",
+"settle": 2.5,
+"need": true,
+"group": "truck"
+},
+{
+"do": "walk",
+"name": "truck",
+"max": 90,
+"group": "truck"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "folding",
+"need": true
+},
+{
+"do": "tap",
+"name": "folding-open",
+"id": "tile-9",
+"settle": 2.5,
+"need": true,
+"group": "folding"
+},
+{
+"do": "walk",
+"name": "folding",
+"max": 90,
+"group": "folding"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0,
+"group": "camera",
+"need": true
+},
+{
+"do": "tap",
+"name": "camera-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "camera"
+},
+{
+"do": "walk",
+"name": "camera",
+"max": 90,
+"group": "camera"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "end-open",
+"id": "tile-3",
+"settle": 2.5,
+"need": true,
+"group": "end"
+},
+{
+"do": "fling",
+"times": 26,
+"name": "end",
+"settle": 1.5,
+"group": "end"
+},
+{
+"do": "tap",
+"name": "end-readmore",
+"has": "Where to read more",
+"wait": 3,
+"settle": 1.5,
+"group": "end"
+},
+{
+"do": "walk",
+"name": "end-further-reading",
+"max": 6,
+"group": "end"
+},
+{
+"do": "fling",
+"times": 8,
+"name": "end-again",
+"settle": 1.2,
+"group": "end"
+},
+{
+"do": "tap",
+"name": "end-share",
+"label": "Share",
+"type": "text",
+"wait": 2,
+"settle": 1.5,
+"group": "end"
+},
+{
+"do": "drag",
+"y1": 0.8,
+"y2": 0.4,
+"name": "end-share-2",
+"dump": true,
+"group": "end"
+}
+]
+}

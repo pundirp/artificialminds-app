@@ -57,14 +57,14 @@ def take(name, art):
             open(f"{folder}/{parts[1]}", "wb").write(z.read(n))
         elif n.endswith(".jpg"):
             im = Image.open(io.BytesIO(z.read(n))).convert("RGB")
-            scaled(im).save(f"{folder}/{parts[1]}", quality=62, optimize=True); made += 1
+            scaled(im).save(f"{folder}/{parts[1]}", quality=50, optimize=True); made += 1
             rows.setdefault(parts[0], []).append(parts[1])
             if parts[0] in ("ipad", "mini") or (parts[0] == "duo" and min(im.size) > 900):   # a closer look: the two halves
                 w, h = im.size
                 boxes = [(0, 0, w, h // 2 + 20), (0, h // 2 - 20, w, h)] if h > w else [(0, 0, w // 2 + 20, h), (w // 2 - 20, 0, w, h)]
                 os.makedirs(folder + "/close", exist_ok=True)
                 for tag, b in zip("ab", boxes):
-                    scaled(im.crop(b)).save(f"{folder}/close/{parts[1][:-4]}-{tag}.jpg", quality=62, optimize=True)
+                    scaled(im.crop(b)).save(f"{folder}/close/{parts[1][:-4]}-{tag}.jpg", quality=50, optimize=True)
     for key, files in rows.items():
         log = ""
         try: log = z.read(f"{key}/log.txt").decode()
