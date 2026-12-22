@@ -1,0 +1,4 @@
+run 1: proof that the pictures can be seen, then the blind pass (iPhone 17 Pro and iPad Pro 13-inch, fresh install)
+devices: pro ipad
+site: d8d6e2f080041d6ae30086bab1580f026b54899a
+wait: 420
