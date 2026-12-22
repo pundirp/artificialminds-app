@@ -98,7 +98,7 @@ final class CornerSearchTests: CornerCase {
         launch()
         var lost: [String] = []
         // At its end the list stands still, so About's place is known beforehand and the tap can follow the lift at once.
-        for (i, wait) in [0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.5, 0.5, 1.0, 2.0].enumerated() {
+        for (i, wait) in [0.0, 0.0, 0.0, 0.2, 0.5, 1.0].enumerated() {
             app.buttons["Menu"].firstMatch.tap()
             let map = app.buttons["Full site map"].firstMatch
             guard map.waitForExistence(timeout: 8) else { return fault("the Menu does not open") }
@@ -155,6 +155,98 @@ final class CornerSearchTests: CornerCase {
         }
         say("the tool's own scroll and tap: opened \(opened)")
         if opened.contains(false) { fault("the tool's own scroll and tap opens nothing: \(opened)") }
+    }
+
+    /// A pull down from the top of the Menu's list closes the Menu, as in every sheet, and opens nothing.
+    /// (The fixer saw it stay open once on the SE, after 78441416 came in.)
+    func testAPullFromTheTopClosesTheMenu() {
+        launch()
+        // The fixer's own pull first: a rest of 0.1 s, quick, held 0.2 s before the lift.
+        let kinds: [(String, TimeInterval, XCUIGestureVelocity, TimeInterval)] = [
+            ("rest 0.1, quick, held", 0.1, .fast, 0.2), ("a flick", 0.02, .fast, 0), ("slow, held", 0.05, .slow, 0.2), ("rest 0.4, slow", 0.4, .slow, 0)]
+        var stayed: [String] = [], opened = 0
+        for k in 0..<12 {
+            let (kind, rest, speed, held) = kinds[k % 4], siteMap = k % 8 >= 4
+            app.buttons["Menu"].firstMatch.tap()
+            let map = app.buttons["Full site map"].firstMatch
+            guard map.waitForExistence(timeout: 8) else { return fault("the Menu does not open") }
+            sleep(1)
+            if siteMap { map.tap(); sleep(1) }
+            let w = app.frame, top = map.frame.maxY
+            let from = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: map.frame.minX + 60 - w.minX, dy: top + 90 - w.minY))
+            let dy = min(w.height * 0.55, w.maxY - top - 110)
+            let before = top
+            from.press(forDuration: rest, thenDragTo: from.withOffset(CGVector(dx: 0, dy: dy)), withVelocity: speed, thenHoldForDuration: held)
+            sleep(2)
+            let still = map.exists && map.isHittable, article = app.buttons["Back"].firstMatch.exists
+            say("pull \(k + 1), \(siteMap ? "site map" : "tiles"), \(kind), \(Int(dy)) points: \(article ? "an article OPENED" : still ? "the Menu STAYS, its head at \(Int(map.frame.maxY)) from \(Int(before))" : "closed")")
+            if article { opened += 1; app.buttons["Back"].firstMatch.tap(); sleep(2) }
+            else if still { stayed.append(kind); shot("pull-stays-\(k + 1)"); app.buttons["Close"].firstMatch.tap(); sleep(1) }
+        }
+        say("12 pulls: \(stayed.count) left the Menu up, \(opened) opened an article")
+        if opened > 0 { fault("a pull from the top opens an article, \(opened) of 12") }
+        if !stayed.isEmpty { fault("a pull from the top leaves the Menu up, \(stayed.count) of 12: \(stayed)") }
+    }
+
+    /// Settings under a resting finger that then scrolls: no size is set and nothing opens; a tap still sets a size.
+    func testRestThenScrollInSettings() {
+        launch()
+        func open() {
+            app.buttons["Menu"].firstMatch.tap()
+            XCTAssertTrue(app.buttons["Settings"].firstMatch.waitForExistence(timeout: 8))
+            app.buttons["Settings"].firstMatch.tap()
+            XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 8))
+            sleep(1)
+        }
+        let sizes = { self.app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'size-'")) }
+        func chosen() -> String { sizes().allElementsBoundByIndex.first { $0.isSelected }?.identifier ?? "none" }
+        func pull(_ x: CGFloat, _ y: CGFloat, _ dy: CGFloat, rest: TimeInterval) {
+            let w = app.frame, a = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x - w.minX, dy: y - w.minY))
+            a.press(forDuration: rest, thenDragTo: a.withOffset(CGVector(dx: 0, dy: dy)), withVelocity: .slow, thenHoldForDuration: 0.2)
+            sleep(1)
+        }
+        open()
+        let first = chosen(), all = sizes().allElementsBoundByIndex.map(\.identifier)
+        say("sizes offered \(all), chosen \(first)")
+        var moved = 0, set = 0, left = 0, drags = 0
+        for (i, id) in (all + all).prefix(8).enumerated() where id != first {
+            let b = app.buttons[id].firstMatch
+            guard b.isHittable else { continue }
+            let f = b.frame, up = i % 2 == 0
+            pull(f.midX, f.midY, up ? -140 : 90, rest: [0.1, 0.4, 0.8][i % 3])
+            drags += 1
+            if !app.buttons["Done"].firstMatch.exists { left += 1; say("drag \(drags) on \(id): Settings is gone, a page is open \(app.buttons["Back"].firstMatch.exists)")
+                if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap(); sleep(2) }
+                if !app.buttons["Done"].firstMatch.exists { open() }
+                continue }
+            if !b.exists || abs(b.frame.midY - f.midY) > 8 { moved += 1 }
+            if chosen() != first && b.exists { set += 1; say("drag \(drags) on \(id) SET \(chosen())") }
+            app.buttons["Done"].firstMatch.tap(); sleep(1)
+            if app.buttons["Full site map"].firstMatch.exists { app.buttons["Close"].firstMatch.tap(); sleep(1) }
+            open()
+            if chosen() != first { set += 1; say("after drag \(drags) the size is \(chosen())"); app.buttons[first].firstMatch.tap(); sleep(1) }
+        }
+        say("Settings: \(drags) drags on a size, \(moved) moved the list, \(set) set a size, \(left) left Settings")
+        if set > 0 { fault("a finger that scrolls Settings sets a text size, \(set) of \(drags)") }
+        if left > 0 { fault("a finger that scrolls Settings leaves it, \(left) of \(drags)") }
+        for name in ["About Artificial Minds", "Privacy policy"] {
+            let row = app.buttons.matching(NSPredicate(format: "label ==[c] %@", name)).firstMatch
+            for _ in 0..<8 where !(row.exists && row.isHittable && row.frame.maxY < app.frame.maxY - 40) { pull(app.frame.midX, app.frame.midY, -120, rest: 0.03) }
+            guard row.exists, row.isHittable else { say("no row \(name) in reach"); continue }
+            let f = row.frame
+            pull(f.minX + 50, f.midY, 110, rest: 0.4)
+            let gone = !app.buttons["Done"].firstMatch.exists
+            say("a rest and a scroll on '\(name)': opened \(gone), moved from \(Int(f.midY)) to \(row.exists ? "\(Int(row.frame.midY))" : "nowhere")")
+            if gone { fault("a finger that scrolls Settings opens '\(name)'"); if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap(); sleep(2) }; if !app.buttons["Done"].firstMatch.exists { open() } }
+        }
+        app.buttons["Done"].firstMatch.tap(); sleep(1)
+        if app.buttons["Full site map"].firstMatch.exists { app.buttons["Close"].firstMatch.tap(); sleep(1) }
+        open()
+        for id in [all.last ?? first, first] {
+            app.buttons[id].firstMatch.tap(); sleep(1)
+            say("a tap on \(id): chosen \(chosen())")
+            if chosen() != id { fault("a tap on \(id) does not set it") }
+        }
     }
 
     func testRestThenScrollInLatest() {

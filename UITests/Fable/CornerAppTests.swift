@@ -282,6 +282,9 @@ final class CornerAppTests: CornerCase {
         let about = app.buttons["About Artificial Minds"].firstMatch
         for _ in 0..<12 where !(about.exists && about.isHittable) { drag(-0.4) }
         about.tap()
+        // The tool scrolls the Menu itself and taps in the same breath, and that tap is lost (CornerSearchTests holds the
+        // finger's case). This test is about the relaunch.
+        if about.waitForExistence(timeout: 3) && !app.buttons["Back"].firstMatch.exists { say("the tool's tap on About was lost, tapping again"); about.tap() }
         if !waitShown("about.html", 30) { shot("about-from-menu"); return fault("About does not open from the Menu") }
         again()
         let shown = app.buttons["Back"].firstMatch.exists
