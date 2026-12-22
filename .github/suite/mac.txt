@@ -1,3 +1,2 @@
-# Run 11 on 22e06213 (build 11): three Duo failures again with pictures, the rest of the SE, then the rest of the iPad.
-# ipad-b, ipad-c and ipad-n ran in run 10.
-jobs: duo:HomeSearchTests+MenuSearchTests/testReturnFromHomeMenuFindsPassage+ReaderColumnTests/testSwipeOnTheColumnScrolls se-j se-k ipad-f ipad-g ipad-h ipad-a ipad-e ipad-d ipad-k ipad-j ipad-i se-i release
+# Run 12 on 22e06213 (build 11): the step 7 proofs, and every test that needed an update, again.
+jobs: se-l se-m se:HomeSplitPositionTests+ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered+ShellTests/testA01RapidTaps ipad:GalleryReflowTests+GalleryReturnTests duo:HomeSearchTests+MenuSearchTests/testReturnFromHomeMenuFindsPassage+ReaderColumnTests/testSwipeOnTheColumnScrolls+HomeSplitPositionTests
