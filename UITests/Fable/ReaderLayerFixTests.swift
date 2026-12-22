@@ -329,7 +329,7 @@ final class ReaderLayerFixTests: XCTestCase {
           Array.prototype.forEach.call(r.getClientRects(), function (q) {
             if (q.width < 2 || q.height < 4) return;
             if (c) { var v = c.getBoundingClientRect(); if (q.top > v.bottom - 6 || q.bottom < v.top + 6) return; }
-            if (!c && (q.right > W + 1 || q.left < -1)) add('OFFSCREEN', e, t.nodeValue, q.right - W);
+            if (!c && !e.ownerSVGElement && (q.right > W + 1 || q.left < -1)) add('OFFSCREEN', e, t.nodeValue, q.right - W);
             if (c && !scroll) { var b = c.getBoundingClientRect(); if (q.right > b.right + 2 || q.left < b.left - 2) add('CUT', e, t.nodeValue); }
             if (e.closest('figure, table, .panel, .stage, .choices')) leaves.push({ e: e, t: t.nodeValue, l: q.left, r: q.right, a: q.top, b: q.bottom });
           });

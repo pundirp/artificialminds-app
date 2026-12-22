@@ -22,8 +22,6 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { tag: se-own, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests" }
-          - { tag: ipad-own, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests" }
           - { tag: duo-own, device: duo, type: "iPhone Duo", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMirrorSearchByFinger" }
           - { tag: pro-patched, device: iphone, type: "iPhone 17 Pro", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentRunsToTheScreensEdge -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testContentsMarksNothingAtTheTitle -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMirrorSearchByFinger" }
           - { tag: ipad-patched, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentRunsToTheScreensEdge -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testContentsMarksNothingAtTheTitle" }

@@ -97,12 +97,14 @@
       if (/\brem\b|1rem/.test(v)) put(name, v.replace(/\b1rem\b/g, rem));
     });
     put('--am-rem', rem);
+    put('overflow-wrap', 'normal');   /* a word that fills its box to a hair stays whole, as on the site */
     if (Math.abs(parseFloat(getComputedStyle(el).fontSize) - size) < 0.1) put('font-size', size / curFactor + 'px');
     held.push([el, before]);
   }
   function crowded(fig) {
     /* boxes joined by drawn lines: the lines are placed for the site's letters, and larger labels cross them */
     if (fig.querySelector('.fc-label')) return true;
+    var end = Math.min(fig.getBoundingClientRect().right, document.documentElement.clientWidth);
     var walk = document.createTreeWalker(fig, NodeFilter.SHOW_TEXT), range = document.createRange(), node;
     while ((node = walk.nextNode())) {
       var el = node.parentElement, text = node.nodeValue;
@@ -122,6 +124,8 @@
         }
         near = false;
       }
+      /* a column pushed out of the figure, or off the screen, by its longest word */
+      if (box === fig) for (var k = 0; k < lines.length; k++) if (lines[k].width > 2 && lines[k].right > end + 1.5) return true;
       /* one line of words cannot hold a broken one */
       if (lines.length < 2 || getComputedStyle(el).hyphens === 'auto') continue;
       var words = /[\p{L}\p{N}\u2019']{2,}/gu, m;
