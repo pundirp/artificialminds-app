@@ -3026,7 +3026,6 @@
         "app/AMCore/Tests/AMCoreTests/DeepListsPlaceTests.swift",
         "app/AMCore/Tests/AMCoreTests/IndexDecodingTests.swift",
         "app/AMCore/Tests/AMCoreTests/TwelveArticleTests.swift",
-        "app/UITests/Build9FixTests.swift",
         "app/UITests/JourneyTests.swift",
         "app/UITests/VisitCountTests.swift",
         "app/UITests/ShellTests.swift",
@@ -3038,8 +3037,8 @@
       ],
       "state": "review",
       "why": "Present twelve articles without changing saved IDs",
-      "note": "Twelve display numbers with stable IDs, 2b and 6b as full cards, gallery route and experiment parents preserved. Header labels filtered in both directions. Address-driven animation and reading links. Added missing offline Attention seed after SeedTests in 50956533141 and 50957069007. Verify saved screens, column fit and offline art by hand. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough. After merge owner reassigned app/App/Reader/SiteWebView.swift to ios-fit-1221-t1.",
-      "updated": "2026-12-22T03:52:44.538Z",
+      "note": "Twelve display numbers with stable IDs, 2b and 6b as full cards, gallery route and experiment parents preserved. Header labels filtered in both directions. Address-driven animation and reading links. Added missing offline Attention seed after SeedTests in 50956533141 and 50957069007. Verify saved screens, column fit and offline art by hand. Combined verification https://github.com/pundirp/artificialminds-app/actions/runs/50957526241 496 AMCore tests passed. Privacy, bundle, website fixture replay, Xcode 27.2 unsigned Release and Debug test build passed. No -uiTesting in Release. No simulator walkthrough. After merge owner reassigned app/App/Reader/SiteWebView.swift to ios-fit-1221-t1. app/UITests/Build9FixTests.swift now with ios-scale-1221-t2.",
+      "updated": "2026-12-22T04:00:24.528Z",
       "published": "1ff2cc0cefb44ce417fa41f1d874fd51d8319321"
     },
     {
@@ -3120,15 +3119,12 @@
       "branch": "astra/ios-fit-1221-t1",
       "base": "main",
       "start": "9dbb4aead96e22912fceb643e6dfcf528ad3ee72",
-      "scope": [
-        "app/Contract/reader.css",
-        "app/App/Reader/SiteWebView.swift",
-        "app/tools/reader-fit.cjs"
-      ],
-      "state": "active",
+      "scope": [],
+      "state": "review",
       "why": "Keep diagrams and experiments usable at 135%",
-      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only.",
-      "updated": "2026-12-22T03:52:44.538Z"
+      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only. app/App/Reader/SiteWebView.swift now with ios-scale-1221-t2. app/tools/reader-fit.cjs now with ios-scale-1221-t2. app/Contract/reader.css now with ios-scale-1221-t2. 135% passed 102 WebKit scenarios on 50967744513. Integrate before T2.",
+      "updated": "2026-12-22T04:00:24.528Z",
+      "published": "44e0fbd418c82cbdee78e3753a0aa08115dfaef6"
     },
     {
       "id": "ios-scale-1221-t2",
@@ -3141,12 +3137,16 @@
         "app/App/Shell/AppModel.swift",
         "app/App/Settings/SettingsView.swift",
         "app/AMCore/Sources/AMCore/Index/ContentIndex.swift",
-        "app/AMCore/Tests/AMCoreTests/ReadingScaleTests.swift"
+        "app/AMCore/Tests/AMCoreTests/ReadingScaleTests.swift",
+        "app/App/Reader/SiteWebView.swift",
+        "app/UITests/Build9FixTests.swift",
+        "app/tools/reader-fit.cjs",
+        "app/Contract/reader.css"
       ],
       "state": "active",
       "why": "Extend verified reading sizes on a separate branch",
-      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only.",
-      "updated": "2026-12-22T03:52:44.538Z"
+      "note": "Start 9dbb4ae per owner, integrate against c1eb05f. T1 owns shared web view until T2. GitHub hosted only. Follow-up diffs apply after T1. Verified current 135% first.",
+      "updated": "2026-12-22T04:00:24.528Z"
     },
     {
       "id": "ios-webkit-1221-t3",
