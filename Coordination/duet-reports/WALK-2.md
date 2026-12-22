@@ -9,13 +9,14 @@ Commit tested: `33c894a` on `main`, an unchanged Debug build. Machine: the owner
 - Fresh blind half hour: 51100039911, on iPhone 17 Pro and iPad Pro 13-inch.
 - iPhone SE, iPhone 17 Pro Max and iPad mini: 51107555951.
 - iPhone Duo folded and unfolded, iPad Pro 13-inch and iPhone 17 Pro: 51112802689.
+- Every article at Extra large, part one: 51133539209.
 
 ## 1. My fifteen items, on the new commit
 
 | No. | Item from the first walk | Now | What I saw at 33c894a |
 |---|---|---|---|
 | 1 | "A Likely Story", figure 3 cut off and the heading "WATERMAR" | fixed | The sentence ends with "before the key." and the heading is whole: [iPhone 17 Pro Max](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-2/max/026-likely-024.jpg), [the table](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-2/max/030-likely-028.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-1/se/104-likely-060.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-1/mini/041-likely-022.jpg) |
-| 2 | "Your Order Is on the Truck", figure 6 at Extra large | waiting for the next run | |
+| 2 | "Your Order Is on the Truck", figure 6 at Extra large | fixed | Every box, bar and label is whole: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/pro/089-truck-135-086.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/pro/090-truck-135-087.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/pro/091-truck-135-088.jpg), [iPad Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/ipad/034-truck-135-031.jpg) |
 | 3 | An empty screen after "Two reports" in experiment 1 | fixed | [the line is filed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-3/pro/020-x1-filed.jpg), [the next moment](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-3/pro/021-x1-after-000.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/mini/047-x1-after-001.jpg) |
 | 4 | 123 open sources in the law essay | as the owner decided | The appendix of every article stands open: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-6/pro/007-law-end-open.jpg). |
 | 5 | "How Attention Works", figure 7 crosses its box | fixed | [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-2/se/052-attention-050.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-2/mini/022-attention-020.jpg) |
@@ -28,12 +29,13 @@ Commit tested: `33c894a` on `main`, an unchanged Debug build. Machine: the owner
 | 12 | iPad Home without titles or a way in | fixed | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-1/ipad/004-band-5.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-1/mini/001-first-open.jpg) |
 | 13 | Largest system text: "Settings" broken, one text size, Experiments out of the row | fixed | [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-4/se/068-menu-ax5.jpg), [four sizes](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-4/max/011-settings-ax5.jpg), [the row of tabs](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-4/mini/009-experiments-ax5.jpg) |
 | 14 | "Done" scrolls away in Search and Settings | fixed | On the folded iPhone Duo it stays: [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-1/duo/025-settings-001.jpg), [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-1/duo/032-ls-lower-2.jpg) |
-| 15 | Blank right halves, an almost empty figure | partly fixed | Latest fills the width and the gallery's first picture is in the middle: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-1/mini/003-latest.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-4/duo/037-gallery-open.jpg). The cat and mouse figure is compact on the iPad mini ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-1/mini/058-likely-039.jpg)) and still a large, nearly empty grey box on the unfolded iPhone Duo: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-5/duo/037-likely-open-035.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-5/duo/039-likely-open-037.jpg) |
+| 15 | Blank right halves, an almost empty figure | partly fixed | Latest fills the width and the gallery's first picture is in the middle: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-1/mini/003-latest.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-4/duo/037-gallery-open.jpg). The cat and mouse figure is compact on the iPad mini ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-1/mini/058-likely-039.jpg)) and still a large, nearly empty grey box on the unfolded iPhone Duo: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-5/duo/037-likely-open-035.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-5/duo/039-likely-open-037.jpg). The iPad Pro shows the same: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/ipad/024-likely-135-022.jpg) |
 
 ## 2. The first blind list, B1 to B34
 
 **Fixed:**
 
+- B1 and B2 figure 6 of "Your Order Is on the Truck": item 2 above
 - B3 no empty screen in experiment 1: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-3/pro/021-x1-after-000.jpg)
 - B4 Home has all twelve articles: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-1/pro/005-home-002.jpg)
 - B5 one set of numbers: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/max/013-search-list-004.jpg)
@@ -48,6 +50,7 @@ Commit tested: `33c894a` on `main`, an unchanged Debug build. Machine: the owner
 - B20 an experiment's page runs to the lower edge: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-5/pro/033-x4-001.jpg)
 - B21 the film strips have a margin: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-5/pro/039-x4-007.jpg)
 - B22 and B23 the lines and the closing row line up on the iPad: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-3/ipad/001-x5-open.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-5/ipad/005-x2-after-001.jpg)
+- B24 a pinched picture goes back to its size, three times out of three on each device: [in](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/pro/004-p-in-1.jpg), [back](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/pro/005-p-back-1.jpg), [iPad, in](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/ipad/009-p-in-3.jpg), [back](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/ipad/010-p-back-3.jpg)
 - B25 the arrows and the counter stay with the note: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/max/003-viewer-about.jpg)
 - B26 "Begin" stays in sight: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-4/se/087-exp1-ax5-open.jpg)
 - B11 and B12 "Keep for offline": item 9 above
@@ -62,7 +65,7 @@ Commit tested: `33c894a` on `main`, an unchanged Debug build. Machine: the owner
 
 **Still there:** B28, "in this browser tab" ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-3/pro/019-x1-typed.jpg)), and B29, small letters in "The mirror search" and "Where the light begins" ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/mini/039-x1-open.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/mini/028-x5-open.jpg)).
 
-B1, B2, B24 and B31 wait for the next run.
+**Not seen again:** B31, the Gallery tab that stayed blank for a moment. I opened the tab many times on all devices and it was never blank.
 
 ## 3. The faults the six layouts added, W1 to W19
 
@@ -76,7 +79,11 @@ B1, B2, B24 and B31 wait for the next run.
 - W17 figure 6 at the largest system text on the iPad: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-3/ipad/034-truck-ax5-031.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-3/ipad/035-truck-ax5-032.jpg)
 - W18 the swipe in experiment 5: item 7 above
 
-**Partly fixed:** W8. The pins on the placards are clear of the words on iPhone SE ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-4/se/022-finch-020.jpg)) and still lie on them on the iPad mini ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/mini/018-finch-016.jpg)).
+**Partly fixed:**
+
+- W8. The pins on the placards are clear of the words on iPhone SE ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-4/se/022-finch-020.jpg)) and still lie on them on the iPad mini ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/mini/018-finch-016.jpg)).
+- W15. The cat and mouse figure is good on the iPad mini and nearly empty on the unfolded iPhone Duo and the iPad Pro: item 15 above.
+- W19. In the experiments a small arrow has taken the place of the big "Close" ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-4/duo/024-exp5-ax5-open.jpg)). I did not see the year on a book card on the unfolded iPhone Duo again.
 
 **As the owner decided:** W4, the open sources.
 
@@ -87,10 +94,7 @@ B1, B2, B24 and B31 wait for the next run.
 - W12 "Unaccountabil" and "ity" on iPhone SE: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/se/036-canon-034.jpg)
 - W13 "Click any book": [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51107555951/round-3/se/004-canon-002.jpg)
 
-- W15 the cat and mouse figure on the unfolded iPhone Duo: item 15 above
 - W16 words still break inside in the Canon at the largest system text on the iPad, such as "Exhalatio" and "n": [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-3/ipad/047-canon-ax5-001.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-3/ipad/050-canon-ax5-004.jpg)
-
-W19 is fixed in the experiments, where the big "Close" is now a small arrow ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51112802689/round-4/duo/024-exp5-ax5-open.jpg)). I did not see the book card's year on the unfolded iPhone Duo again.
 
 ## 4. The owner's twenty findings, once more
 
@@ -138,6 +142,15 @@ I walked the iPhone 17 Pro and the iPad Pro 13-inch (M5) with a fresh install, a
 | N11 | "Read next" is bold in most essays and light in three of them. | [bold](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-6/pro/002-feel-end.jpg), [light](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-6/pro/050-truck-end.jpg) |
 | N12 | The Canon still asks a reader on a phone to "Click any" book, and experiment 1 still says that your words stay "in this browser tab". | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-6/pro/043-canon-end-open.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-3/pro/019-x1-typed.jpg) |
 
+### What the later runs added to this list
+
+- **N1.** I looked at the code to help whoever fixes it. `PlaceBook.closed` puts the older place back after a glance only when the essay had been read before (`read?[v.url] != nil`). An essay never read before keeps the place of the glance.
+- **N2.** A reader who reaches the end at a normal pace is recognised. After the last page of the conclusion, Home went on to the next unfinished essay: [the conclusion](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/pro/026-slow-conclusion.jpg), [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/pro/039-slow-strip.jpg).
+- **N3.** The iPad mini shows it more strongly: item 10 above.
+- **N4.** The drawings can stay away for good. After eight seconds of rest at the top of the timeline there was still nothing beside 1950 and 1963: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/pro/019-tl-rested.jpg). In another visit on the iPad most of them were there: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/ipad/035-likely-135-033.jpg).
+- **N13, new.** A swipe that begins on a link leaves the link underlined, as if it had been pressed. In "Your Order Is on the Truck" the line also turns red: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/pro/023-truck-135-020.jpg).
+- **N14, new.** At Extra large on the iPad, figure 4 of "How Attention Works in a Transformer" squeezes its words into a narrow strip beside an empty column: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/ipad/054-attention-135-014.jpg). The long table in the appendix of "Your Order Is on the Truck" keeps its small letters: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/ipad/077-truck-135-074.jpg).
+
 ### What worked well
 
 - Home shows all twelve articles with their titles on both devices, and each opens to a card with a clear "Read": [iPhone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-1/pro/005-home-002.jpg), [iPad](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-1/ipad/004-band-5.jpg).
@@ -147,3 +160,21 @@ I walked the iPhone 17 Pro and the iPad Pro 13-inch (M5) with a fresh install, a
 - Experiment 1 went straight from "File it" to its closing part, with no empty screen: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-3/pro/020-x1-filed.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-3/pro/021-x1-after-000.jpg).
 - The gallery kept its place through a turn and a relaunch on the iPhone: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-4/pro/006-g-portrait.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-4/pro/007-g-relaunch.jpg).
 - Settings adds up: 44 MB kept, 44 MB on this device: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51100039911/round-1/pro/031-settings.jpg).
+
+## 6. Figures at the largest text size, in every article
+
+I set the app's text size to Extra large, 135%, and read each article screen by screen. "Good" means that every word, box and bar of its figures stays whole.
+
+| Article | iPhone | iPad Pro 13-inch |
+|---|---|---|
+| Can Artificial Minds Feel? | good [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/max/018-feel-135-016.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/max/071-feel-135-069.jpg) | waiting for the last run |
+| Artificial Minds and the Law | good to section 3, after the last figure [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/max/019-law-135-015.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/max/040-law-135-036.jpg) | not read at this size |
+| Who Learns Faster | waiting for the last run | waiting for the last run |
+| A Likely Story | waiting for the last run | good [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/ipad/005-likely-135-003.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/ipad/019-likely-135-017.jpg), apart from the empty box of item 15 |
+| A Talking Machine of Your Own | good [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/max/024-talking-135-022.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/max/073-talking-135-071.jpg) | not read at this size |
+| Who Killed Aldous Finch? | waiting for the last run | waiting for the last run |
+| How Attention Works | waiting for the last run | good [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/ipad/060-attention-135-020.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-3/ipad/063-attention-135-023.jpg), with a narrow strip in figure 4 (N14) |
+| The AI-Future Canon | good to book 40 [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/max/085-canon-135-001.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/max/160-canon-135-076.jpg) | not read at this size |
+| Your Order Is on the Truck | good through figure 10 [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/pro/059-truck-135-056.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/pro/090-truck-135-087.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/pro/150-truck-135-147.jpg) | good to the end [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/ipad/034-truck-135-031.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-2/ipad/062-truck-135-059.jpg) |
+| Folding a Protein, Folding a Shirt | waiting for the last run | waiting for the last run |
+| Same Camera, New Lens | good to the end [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/max/079-camera-135-028.jpg), [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51133539209/round-1/max/145-camera-135-094.jpg) | not read at this size |
