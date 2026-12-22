@@ -200,4 +200,72 @@ final class CornerExperimentTests: CornerCase {
         if !text("The claim is small").exists { fault("the closing words are not shown after both are placed") }
         close("Where the Light Begins")
     }
+
+    /// A finger on the column: a swipe scrolls the page and places nothing, wherever it starts and whichever way it goes;
+    /// a tap places; the handle and the marker follow a finger that holds them; and the experiment ends and closes.
+    func testWhereTheLightBeginsUnderAFinger() {
+        launch()
+        guard openExperiment("Where the Light Begins") else { return fault("it does not open") }
+        let line = web.sliders.matching(NSPredicate(format: "label BEGINSWITH 'The line where experience begins'")).firstMatch
+        let mark = web.sliders.matching(NSPredicate(format: "label BEGINSWITH 'Marker for artificial minds'")).firstMatch
+        let bee = web.staticTexts["Bee"].firstMatch
+        guard bring(bee), line.exists, mark.exists else { return fault("no column") }
+        func placed(_ e: XCUIElement) -> Bool { !((e.value as? String) ?? "").lowercased().contains("not placed") }
+        func finger(_ x: CGFloat, _ y: CGFloat, by dy: CGFloat, rest: Double) {
+            let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y))
+            start.press(forDuration: rest, thenDragTo: start.withOffset(CGVector(dx: 0, dy: dy)), withVelocity: .slow, thenHoldForDuration: 0.1)
+            sleep(1)
+        }
+        if placed(line) || placed(mark) { fault("something is placed before a finger touched it") }
+        // From the left edge of the column to the marker's lane, resting on it for a moment too.
+        let left = line.frame.minX, right = mark.frame.maxX
+        var stuck: [String] = [], put: [String] = []
+        for (k, share) in [0.0, 0.3, 0.5, 0.7, 0.85, 0.95].enumerated() {
+            for up in [true, false] {
+                bring(bee)
+                let y0 = bee.frame.midY, x = left + (right - left) * share, r = readable
+                // Between two rows, clear of the waiting handle and of the marker's card.
+                var y = up ? r.midY + 60 : r.midY - 40
+                for f in [line.frame.midY, mark.frame.midY] where abs(y - f) < 60 { y = f + (y < f ? -75 : 75) }
+                finger(x, y, by: up ? -150 : 150, rest: k % 2 == 0 ? 0.05 : 0.3)
+                let moved = bee.frame.midY - y0
+                let what = "\(Int(share * 100)) percent across, \(up ? "up" : "down"), from \(Int(x)),\(Int(y))"
+                if abs(moved) < 50 { stuck.append(what + " moved \(Int(moved))") }
+                if placed(line) || placed(mark) { put.append(what); shot("light-swipe-placed"); break }
+            }
+            if !put.isEmpty { break }
+        }
+        say("12 swipes on the column: \(stuck.count) did not scroll \(stuck), \(put.count) placed something \(put)")
+        if !stuck.isEmpty { shot("light-swipe-stuck"); fault("swipes on the column that do not scroll: \(stuck)") }
+        if !put.isEmpty { fault("a swipe on the column places something: \(put)") }
+        // The marker, held and carried.
+        guard bring(mark) else { return fault("no marker") }
+        let m0 = mark.frame
+        finger(m0.midX, m0.midY, by: -170, rest: 0.15)
+        say("marker carried from \(Int(m0.midY)) to \(Int(mark.frame.midY)): '\((mark.value as? String) ?? "")'")
+        if !placed(mark) || abs(mark.frame.midY - m0.midY) < 60 { shot("light-marker"); fault("the marker does not follow the finger that holds it") }
+        // A tap on a row places the line; then its handle, held and carried.
+        let dog = web.staticTexts["Dog"].firstMatch
+        guard bring(dog) else { return fault("no Dog in the column") }
+        dog.tap()
+        sleep(1)
+        say("a tap on Dog: '\((line.value as? String) ?? "")'")
+        if !placed(line) { shot("light-tap"); fault("a tap on the column does not place the line") }
+        bring(line)
+        let l0 = line.frame, was = (line.value as? String) ?? ""
+        finger(l0.minX + (isPad ? 38 : 25), l0.midY, by: 90, rest: 0.15)
+        say("handle carried from \(Int(l0.midY)) to \(Int(line.frame.midY)): '\(was)' then '\((line.value as? String) ?? "")'")
+        if abs(line.frame.midY - l0.midY) < 30 || (line.value as? String) == was { shot("light-handle"); fault("the red handle does not follow the finger that holds it") }
+        // A tap in the marker's lane moves the marker.
+        let markWas = (mark.value as? String) ?? ""
+        bring(line)
+        let y = line.frame.midY + (line.frame.midY < readable.midY ? 110 : -110)
+        tapPoint(CGPoint(x: mark.frame.midX, y: y))
+        sleep(1)
+        say("a tap in the marker's lane: '\(markWas)' then '\((mark.value as? String) ?? "")'")
+        if !text("The claim is small").exists { fault("the closing words do not come") }
+        shot("light-done")
+        toTheEnd("light-finger")
+        close("Where the Light Begins")
+    }
 }

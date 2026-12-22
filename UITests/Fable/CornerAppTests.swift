@@ -282,7 +282,7 @@ final class CornerAppTests: CornerCase {
         let about = app.buttons["About Artificial Minds"].firstMatch
         for _ in 0..<12 where !(about.exists && about.isHittable) { drag(-0.4) }
         about.tap()
-        if !waitShown("about.html", 30) { return fault("About does not open from the Menu") }
+        if !waitShown("about.html", 30) { shot("about-from-menu"); return fault("About does not open from the Menu") }
         again()
         let shown = app.buttons["Back"].firstMatch.exists
         say("relaunch in About: a page is open \(shown)")

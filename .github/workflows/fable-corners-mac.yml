@@ -85,7 +85,6 @@ jobs:
 
       - name: Release build for a device, unsigned, clean
         id: release
-        if: false     # both builds of a477d4a8 succeeded in run 51024712369
         timeout-minutes: 6
         run: |
           T0=$(date +%s); rc=0
@@ -96,7 +95,8 @@ jobs:
           rm -f .corner/release-raw.log
           BIN="DerivedData-release/Build/Products/Release-iphoneos/ArtificialMinds.app/ArtificialMinds"
           if [ "$rc" = 0 ]; then
-            if strings "$BIN" 2> /dev/null | grep -q -- "-uiTesting"; then echo "CORNER a test switch is in the Release binary"; rc=1; else echo "CORNER no test switch in the Release binary"; fi
+            [ -f "$BIN" ] || { echo "CORNER no Release binary"; exit 1; }
+            if strings - "$BIN" 2> /dev/null | grep -qE -- "-uiTesting|SLOWCOVERS|_killWebContentProcess"; then echo "CORNER a test switch is in the Release binary"; rc=1; else echo "CORNER no test switch in the Release binary"; fi
           fi
           echo "CORNER release build rc=$rc, $(( $(date +%s) - T0 )) s"
           exit "$rc"
@@ -123,7 +123,7 @@ jobs:
           code=0
           for p in $(cat .corner/pids); do wait "$p" || code=1; done
           for key in iphone ipad; do
-            { grep -E "^CORNER|^FINGER|^SG\\||Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE|not received|not idle|quiesce" ".corner/$key-raw.log" || true; } \
+            { grep -E "^CORNER|^FINGER|^SG\\||^RL\\||^F18ADDR.*FAIL|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE|not received|not idle|quiesce" ".corner/$key-raw.log" || true; } \
               | cut -c1-1500 | python3 -I -u tools/fable-corners/scrub.py > "corner-out/$key.txt"
             echo "=== $key"; cat "corner-out/$key.txt"
           done
@@ -146,7 +146,7 @@ jobs:
           for t in json.load(open(f)) if os.path.exists(f) else []:
               for a in t.get("attachments", []):
                   n = a.get("suggestedHumanReadableName") or ""
-                  if n.startswith(("corner-", "finger-", "iphone-", "ipad-")): shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, re.sub(r"_\d+_[0-9A-F-]{36}", "", n)))
+                  if n.startswith(("corner-", "finger-", "iphone-", "ipad-", "rl-")): shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, re.sub(r"_\d+_[0-9A-F-]{36}", "", n)))
           PY
           done
           for p in $(cat .corner/pids 2> /dev/null); do kill "$p" 2> /dev/null || true; done

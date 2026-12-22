@@ -92,6 +92,38 @@ final class CornerSearchTests: CornerCase {
         })
     }
 
+    /// The other side of the same guard: a reader who scrolls the Menu, lifts, and then taps a row must get that row.
+    /// (Run 51038734000: on the iPad a tap on About after a scroll of the Menu opened nothing.)
+    func testATapAfterAScrollInTheMenuOpens() {
+        launch()
+        var lost: [String] = []
+        for i in 0..<10 {
+            app.buttons["Menu"].firstMatch.tap()
+            guard app.buttons["Full site map"].firstMatch.waitForExistence(timeout: 8) else { return fault("the Menu does not open") }
+            sleep(1)
+            let about = app.buttons["About Artificial Minds"].firstMatch
+            var drags = 0
+            // Odd tries: one more scroll once About is in sight, so the tap comes right after a drag that moves little.
+            while drags < 12, !(about.exists && about.isHittable) { drag(-0.4); drags += 1 }
+            if i % 2 == 1 { drag(-0.4); drags += 1 }
+            let at = about.frame, began = Date()
+            tapPoint(CGPoint(x: at.midX, y: at.midY))
+            let opened = app.buttons["Back"].firstMatch.waitForExistence(timeout: 5)
+            say("tap \(i + 1) on About after \(drags) drags, at \(at): opened \(opened) after \(String(format: "%.1f", Date().timeIntervalSince(began))) s")
+            if !opened {
+                shot("menu-tap-lost-\(i + 1)")
+                lost.append("\(i + 1)")
+                // Is it the guard, or a tap that never reached the row? The same tap again, with the finger long gone.
+                sleep(3)
+                if about.exists { about.tap() }
+                say("the same tap 3 s later: opened \(app.buttons["Back"].firstMatch.waitForExistence(timeout: 8))")
+            }
+            if app.buttons["Back"].firstMatch.exists { app.buttons["Back"].firstMatch.tap() } else { app.buttons["Close"].firstMatch.tap() }
+            sleep(1)
+        }
+        if !lost.isEmpty { fault("a tap after a scroll in the Menu opens nothing: tries \(lost)") }
+    }
+
     func testRestThenScrollInLatest() {
         launch()
         tab("Latest").tap()
