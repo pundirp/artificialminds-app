@@ -29,7 +29,7 @@
 "do": "walk",
 "name": "latest",
 "max": 6,
-"from": 0.74
+"from": 0.66
 },
 {
 "do": "tap",
@@ -49,7 +49,7 @@
 "do": "walk",
 "name": "experiments",
 "max": 5,
-"from": 0.74
+"from": 0.66
 },
 {
 "do": "root",
@@ -316,29 +316,29 @@
 "do": "tap",
 "name": "turned-home",
 "label": "Home",
-"type": "button",
-"settle": 1.5
+"settle": 1.5,
+"wait": 3
 },
 {
 "do": "tap",
 "name": "turned-latest",
 "label": "Latest",
-"type": "button",
-"settle": 1.5
+"settle": 1.5,
+"wait": 3
 },
 {
 "do": "tap",
 "name": "turned-gallery",
 "label": "Gallery",
-"type": "button",
-"settle": 1.5
+"settle": 1.5,
+"wait": 3
 },
 {
 "do": "tap",
 "name": "turned-experiments",
 "label": "Experiments",
-"type": "button",
-"settle": 1.5
+"settle": 1.5,
+"wait": 3
 },
 {
 "do": "tap",
@@ -351,6 +351,7 @@
 "do": "tap",
 "name": "turned-essay",
 "id": "tile-10",
+"hit": true,
 "settle": 3
 },
 {

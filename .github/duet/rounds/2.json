@@ -22,7 +22,8 @@
 "id": "tile-2a",
 "settle": 2.5,
 "need": true,
-"group": "feel"
+"group": "feel",
+"hit": true
 },
 {
 "do": "walk",
@@ -52,7 +53,8 @@
 "id": "tile-2b",
 "settle": 2.5,
 "need": true,
-"group": "law"
+"group": "law",
+"hit": true
 },
 {
 "do": "walk",
@@ -82,7 +84,8 @@
 "id": "tile-3",
 "settle": 2.5,
 "need": true,
-"group": "toddler"
+"group": "toddler",
+"hit": true
 },
 {
 "do": "walk",

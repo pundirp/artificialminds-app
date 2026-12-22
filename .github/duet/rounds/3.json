@@ -22,7 +22,8 @@
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "likely"
+"group": "likely",
+"hit": true
 },
 {
 "do": "walk",
@@ -52,7 +53,8 @@
 "id": "tile-5",
 "settle": 2.5,
 "need": true,
-"group": "talking"
+"group": "talking",
+"hit": true
 },
 {
 "do": "walk",
@@ -82,43 +84,14 @@
 "id": "tile-6a",
 "settle": 2.5,
 "need": true,
-"group": "finch"
+"group": "finch",
+"hit": true
 },
 {
 "do": "walk",
 "name": "finch",
 "max": 90,
 "group": "finch"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0,
-"group": "attention",
-"need": true
-},
-{
-"do": "tap",
-"name": "attention-open",
-"id": "tile-6b",
-"settle": 2.5,
-"need": true,
-"group": "attention"
-},
-{
-"do": "walk",
-"name": "attention",
-"max": 90,
-"group": "attention"
 }
 ]
 }

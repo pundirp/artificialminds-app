@@ -45,7 +45,7 @@ final class DuetWalkTests: XCTestCase {
                 if Date() >= end { say("time is up"); break }
                 run(s)
             }
-            flush()
+            flush(); writer.sync {}
             try? "done".write(toFile: dir + "/DONE", atomically: true, encoding: .utf8)
             n += 1
         }
@@ -98,7 +98,7 @@ final class DuetWalkTests: XCTestCase {
             let f = e.frame, w = app.frame
             let p: XCUICoordinate
             let c = CGPoint(x: f.midX, y: f.midY)
-            if w.contains(c) {
+            if w.contains(c) && ((s["hit"] as? Bool) != true || e.isHittable) {
                 p = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
             } else if (s["scroll"] as? Bool) ?? true {
                 e.tap()
@@ -115,6 +115,14 @@ final class DuetWalkTests: XCTestCase {
         case "drag":
             drag(num(s, "x1", 0.5), num(s, "y1", 0.75), num(s, "x2", 0.5), num(s, "y2", 0.25), num(s, "seconds", 0.4), num(s, "hold", 0.15))
             return "dragged"
+        case "dragel":  // takes hold of a thing on the page and moves it by a part of the screen
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            let f = e.frame, w = app.frame, c = CGPoint(x: f.midX, y: f.midY)
+            guard w.contains(c) else { return "OFF SCREEN \(what)" }
+            let p = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
+            p.press(forDuration: 0.15, thenDragTo: p.withOffset(CGVector(dx: num(s, "dx", 0) * w.width, dy: num(s, "dy", 0) * w.height)),
+                    withVelocity: XCUIGestureVelocity(rawValue: 220), thenHoldForDuration: 0.3)
+            return "moved \(what)"
         case "back":   // the swipe from the left edge
             drag(0.002, num(s, "y", 0.5), 0.85, num(s, "y", 0.5), 0.25, 0)
             return "swiped from the left edge"
@@ -183,16 +191,17 @@ final class DuetWalkTests: XCTestCase {
         }
     }
 
-    /// One screen after another to the end, a picture of each, with a slow drag that does not fling.
+    /// One screen after another to the end, a picture of each. A finger that lifts at this speed lets the page run on by about
+    /// half a second of it, so a drag of 0.42 of the screen in 0.9 s moves the page by about two thirds of a screen.
     private func walk(_ s: [String: Any], _ name: String) -> String {
-        let most = Int(num(s, "max", 80)), top = num(s, "to", 0.2), bottom = num(s, "from", 0.82)
+        let most = Int(num(s, "max", 80)), top = num(s, "to", 0.30), bottom = num(s, "from", 0.72)
         var last: [UInt8] = [], same = 0, n = 0
         let begin = picture()
         shot(name + "-000", begin); last = print8(begin)
         while n < most {
             n += 1
-            drag(num(s, "x", 0.5), bottom, num(s, "x", 0.5), top, num(s, "seconds", 0.4), num(s, "hold", 0.2))
-            Thread.sleep(forTimeInterval: num(s, "settle", 0.3))
+            drag(num(s, "x", 0.5), bottom, num(s, "x", 0.5), top, num(s, "seconds", 0.9), num(s, "hold", 0))
+            Thread.sleep(forTimeInterval: num(s, "settle", 0.45))
             let img = picture()
             let now = print8(img)
             if near(now, last) {
@@ -254,7 +263,11 @@ final class DuetWalkTests: XCTestCase {
 
     private func shot(_ name: String, _ given: UIImage? = nil) {
         count += 1
-        let img = given ?? picture()
+        let img = given ?? picture(), number = count, dir = self.dir
+        writer.async { [self] in write(img, name, number, dir) }
+    }
+    private let writer = DispatchQueue(label: "duet.pictures", qos: .userInitiated)
+    private func write(_ img: UIImage, _ name: String, _ count: Int, _ dir: String) {
         let long = max(img.size.width, img.size.height) * img.scale
         let want: CGFloat = 1500
         let k = min(1, want / long)
@@ -274,7 +287,8 @@ final class DuetWalkTests: XCTestCase {
         c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
         guard let base = c.data else { return [] }
         let px = Array(UnsafeRawBufferPointer(start: base, count: w * h))
-        return Array(px[(w * 8)...])
+        // Without the status bar, and without the right edge, where the scroll bar fades.
+        return (8..<h).flatMap { px[($0 * w)..<($0 * w + 45)] }
     }
     private func near(_ a: [UInt8], _ b: [UInt8]) -> Bool {
         guard a.count == b.count, !a.isEmpty else { return false }

@@ -1,4 +1,4 @@
-run 4: every screen, iPhone SE (3rd generation) and iPad mini
-devices: se mini
+run 5: every essay and tab, iPhone SE (3rd generation), iPhone 17 Pro Max and iPad mini, with a walk that overlaps
+devices: se max mini
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
-wait: 45
+wait: 30
