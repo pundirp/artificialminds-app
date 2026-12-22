@@ -1,7 +1,5 @@
-# Corner tests of the whole app on an iPhone SE and an iPad (task corners-1222-f11), on the owner's Mac. A branch check,
-# not for main. Pattern of gate/dd24f65 (6362b7a) and duet/walk: a quiet fetch, every printed line through a filter,
-# everything inside the job's workspace, simulators named am-ci-<run id>-<job>-<device> and only those deleted. No
-# secret, no signing. Every test launches the app offline, so nothing asks the live site.
+# Corner tests of the whole app on an iPhone SE and an iPad (task corners-1222-f11): one job on GitHub's own runner. A
+# branch check, not for main. No secret. Every test launches the app offline.
 name: fable-corners
 
 on:
@@ -18,156 +16,99 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  plan:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      jobs: ${{ steps.p.outputs.jobs }}
+  corners:
+    name: Corners
+    runs-on: xcode-27
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v7
+
+      - name: The site cannot be reached from this machine
+        run: printf '0.0.0.0 artificial-minds.org\n0.0.0.0 www.artificial-minds.org\n' | sudo tee -a /etc/hosts >/dev/null
+
       - run: python3 tools/fable-corners/check-bundle.py
-      - id: p
-        run: echo "jobs=$(grep '^jobs:' tools/fable-corners/run.txt | cut -d' ' -f2- | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
 
-  corners:
-    name: Corners ${{ matrix.job }}
-    needs: plan
-    runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - name: Get this commit (quiet)
-        timeout-minutes: 4
+      - name: Xcode, project and simulators
         run: |
-          case "$RUNNER_NAME" in am-mac|am-mac-2) ;; *) echo "CORNER STOP: another runner"; exit 1;; esac
-          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
-          git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null 2>&1 || { echo "CORNER fetch failed"; exit 1; }
-          git checkout -q FETCH_HEAD > /dev/null 2>&1
-          echo "CORNER checked out $(git rev-parse --short HEAD)"
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
-          mkdir -p .corner corner-out
-
-      - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
-        timeout-minutes: 4
-        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
           xcodebuild -version
-          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
-          rc=0
-          "$BIN/xcodegen" generate --spec project.yml > .corner/xcodegen.log 2>&1 || rc=$?
-          tail -2 .corner/xcodegen.log | python3 -I -u tools/fable-corners/scrub.py || true
-          exit "$rc"
-
-      - name: Create this job's two simulators
-        timeout-minutes: 5
-        run: |
-          for key in iphone ipad; do
-            read -r RT TYPE <<< "$(python3 -I - "$key" <<'PY'
-          import json, re, subprocess, sys
-          want = {"iphone": "iPhone SE (3rd generation)", "ipad": "iPad Pro 13-inch (M5)"}[sys.argv[1]]
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml
+          mkdir -p .corner corner-out
+          python3 - <<'PY'
+          import json, re, subprocess
           get = lambda k: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", k]))[k]
-          types = [t for t in get("devicetypes") if t["name"].startswith(want)]
-          rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
-                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
-          for t in types:
-              for x in rts:
-                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
-                      print(x["identifier"], t["identifier"]); raise SystemExit
-          print("- -")
+          for key, want in (("iphone", "iPhone SE (3rd generation)"), ("ipad", "iPad Pro 13-inch (M5)")):
+              rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
+                           key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+              t, x = next((t, x) for t in get("devicetypes") if t["name"].startswith(want) for x in rts
+                          if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])))
+              id = subprocess.check_output(["xcrun", "simctl", "create", "corner-" + key, t["identifier"], x["identifier"]], text=True).strip()
+              open(".corner/" + key, "w").write(id)
+              print(key, t["name"], x["name"])
           PY
-          )"
-            [ "$TYPE" != "-" ] || { echo "CORNER no $key with a runtime"; exit 1; }
-            id="$(xcrun simctl create "am-ci-$GITHUB_RUN_ID-${{ matrix.job }}-$key" "$TYPE" "$RT" 2> /dev/null)"
-            echo "$key $id" >> .corner/sims.txt
-            echo "CORNER simulator $key: $TYPE on $RT"
-            xcrun simctl boot "$id" > /dev/null 2>&1 < /dev/null || true
-          done
-          while read -r key id; do
-            xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null || true
-            for dom in com.apple.Preferences com.apple.keyboard.preferences; do
-              xcrun simctl spawn "$id" defaults write "$dom" DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 < /dev/null || true
-            done
-          done < .corner/sims.txt
 
       - name: Build for testing
-        timeout-minutes: 10
+        id: build
         run: |
-          read -r _ FIRST < .corner/sims.txt
-          T0=$(date +%s); rc=0
-          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
-            -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > .corner/build-raw.log 2>&1 || rc=$?
-          { grep -E "error:|\*\* (TEST )?BUILD" .corner/build-raw.log || true; } | sort -u | head -40 | python3 -I -u tools/fable-corners/scrub.py || true
-          rm -f .corner/build-raw.log
-          echo "CORNER build rc=$rc, $(( $(date +%s) - T0 )) s"
-          exit "$rc"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$(cat .corner/iphone)" -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:|BUILD" build.log | sort -u | head -40; exit 1; }
 
-      - name: Test on both
-        timeout-minutes: 27
-        run: |
-          set +e
-          SEL=""
-          for t in $(grep '^${{ matrix.job }}:' tools/fable-corners/run.txt | cut -d' ' -f2-); do SEL="$SEL -only-testing:ArtificialMindsUITests/$t"; done
-          LEFT=$(( JOB_T0 + 26 * 60 - $(date +%s) ))
-          while read -r key id; do
-            perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
-              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
-              -resultBundlePath "$PWD/.corner/$key.xcresult" $SEL > ".corner/$key-raw.log" 2>&1 < /dev/null &
-            echo $! >> .corner/pids
-          done < .corner/sims.txt
-          code=0
-          for p in $(cat .corner/pids); do wait "$p" || code=1; done
-          for key in iphone ipad; do
-            { grep -E "^CORNER|Test Case .*(passed|failed|skipped)|error: |Executed [0-9]+ test|TEST EXECUTE" ".corner/$key-raw.log" || true; } \
-              | cut -c1-1500 | python3 -I -u tools/fable-corners/scrub.py > "corner-out/$key.txt"
-            echo "=== $key"; cat "corner-out/$key.txt"
-          done
-          rm -f .corner/*-raw.log
-          echo "CORNER tests $(( $(date +%s) - JOB_T0 )) s into the job"
-          exit "$code"
-
-      - name: Pictures
-        if: always()
-        timeout-minutes: 2
-        run: |
-          for key in iphone ipad; do
-            [ -d ".corner/$key.xcresult" ] || continue
-            xcrun xcresulttool export attachments --path ".corner/$key.xcresult" --output-path ".corner/shots-$key" > /dev/null 2>&1 || true
-            mkdir -p "corner-out/$key"
-            python3 -I - ".corner/shots-$key" "corner-out/$key" <<'PY' || echo "CORNER pictures failed"
-          import json, os, re, shutil, sys
-          src, dst = sys.argv[1:]
-          f = os.path.join(src, "manifest.json")
-          for t in json.load(open(f)) if os.path.exists(f) else []:
-              for i, a in enumerate(t.get("attachments", [])):
-                  n = a.get("suggestedHumanReadableName") or a["exportedFileName"]
-                  if n.startswith("corner-"): shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, re.sub(r"_\d+_[0-9A-F-]{36}", "", n)))
-          PY
-            ls "corner-out/$key" | wc -l
-          done
-
-      - name: Delete this job's simulators only
-        if: always()
-        timeout-minutes: 2
-        run: |
-          [ -f .corner/sims.txt ] || exit 0
-          for p in $(cat .corner/pids 2> /dev/null); do kill "$p" 2> /dev/null || true; done
-          while read -r key id; do
-            [ -n "$id" ] || continue
-            xcrun simctl shutdown "$id" > /dev/null 2>&1 < /dev/null || true
-            if xcrun simctl delete "$id" > /dev/null 2>&1 < /dev/null; then echo "CORNER deleted $key"; else echo "CORNER could not delete $key"; fi
-          done < .corner/sims.txt
-
+      - name: Stage 1
+        if: always() && steps.build.outcome == 'success'
+        run: bash tools/fable-corners/stage.sh 1
       - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: corners-${{ matrix.job }}
-          path: corner-out
-          if-no-files-found: warn
-          retention-days: 7
+        if: always() && steps.build.outcome == 'success'
+        with: {name: corners-stage-1, path: corner-out/1, if-no-files-found: warn, retention-days: 7}
+
+      - name: Stage 2
+        if: always() && steps.build.outcome == 'success'
+        run: bash tools/fable-corners/stage.sh 2
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.build.outcome == 'success'
+        with: {name: corners-stage-2, path: corner-out/2, if-no-files-found: warn, retention-days: 7}
+
+      - name: Stage 3
+        if: always() && steps.build.outcome == 'success'
+        run: bash tools/fable-corners/stage.sh 3
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.build.outcome == 'success'
+        with: {name: corners-stage-3, path: corner-out/3, if-no-files-found: warn, retention-days: 7}
+
+      - name: Stage 4
+        if: always() && steps.build.outcome == 'success'
+        run: bash tools/fable-corners/stage.sh 4
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.build.outcome == 'success'
+        with: {name: corners-stage-4, path: corner-out/4, if-no-files-found: warn, retention-days: 7}
+
+      - name: Stage 5
+        if: always() && steps.build.outcome == 'success'
+        run: bash tools/fable-corners/stage.sh 5
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.build.outcome == 'success'
+        with: {name: corners-stage-5, path: corner-out/5, if-no-files-found: warn, retention-days: 7}
+
+      - name: Stage 6
+        if: always() && steps.build.outcome == 'success'
+        run: bash tools/fable-corners/stage.sh 6
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.build.outcome == 'success'
+        with: {name: corners-stage-6, path: corner-out/6, if-no-files-found: warn, retention-days: 7}
+
+      - name: Stage 7
+        if: always() && steps.build.outcome == 'success'
+        run: bash tools/fable-corners/stage.sh 7
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.build.outcome == 'success'
+        with: {name: corners-stage-7, path: corner-out/7, if-no-files-found: warn, retention-days: 7}
+
+      - name: Stage 8
+        if: always() && steps.build.outcome == 'success'
+        run: bash tools/fable-corners/stage.sh 8
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.build.outcome == 'success'
+        with: {name: corners-stage-8, path: corner-out/8, if-no-files-found: warn, retention-days: 7}

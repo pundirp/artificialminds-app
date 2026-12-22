@@ -90,6 +90,8 @@ class CornerCase: XCTestCase {
             let f = e.frame, r = readable
             // Clear of a bar the page itself pins at its foot (Human or Machine?).
             if f.midY > r.minY + 10 && f.midY < r.maxY - 90 { return true }
+            // Two drags and it has not stirred: the page pins it there (Human or Machine?'s Reveal).
+            if trail.count >= 2, trail.suffix(2).allSatisfy({ abs($0 - Int(f.midY)) <= 1 }), e.isHittable { return true }
             trail.append(Int(f.midY))
             let gap = f.midY > r.midY ? f.midY - r.midY : r.midY - f.midY
             let share = min(0.6, max(0.08, gap / window.height))
