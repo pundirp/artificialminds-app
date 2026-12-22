@@ -413,6 +413,16 @@ struct SiteWebView: UIViewRepresentable {
       min-height: 44px;
       box-shadow: 0 0 0 6px var(--paper, white);
     }
+    /* The Mirror Search holds the second report and the text back for five seconds after the line is filed. The held
+       text kept its room, so a swipe led to an empty screen (B3). It takes its room when it shows. */
+    #after:has(> #body[style*="hidden"]) > :not(#reports), main:has(> #after > #body[style*="hidden"]) ~ .expwrap { display: none !important; }
+    /* The Stitched Movie: the film strips stand on the same margin as their labels and captions (B21). */
+    .tb-sheet .tb-track { width: auto; margin-inline: var(--tb-pad, 12px); }
+    /* Where the Light Begins: "From the essay" under the title, in the title's column (B22). */
+    .wrap:has(> .stage) > .am-belongs { grid-column: 2 !important; }
+    @media (max-width: 1000px) { .wrap:has(> .stage) > .am-belongs { grid-column: 1 !important; } }
+    /* Human or Machine?: once revealed, the text runs in a narrow column. The row of experiments stands on it (B23). */
+    body.revealed .wrap > .expnav { max-width: var(--measure); margin-inline: auto; }
     """
 
     private static let experimentType = """

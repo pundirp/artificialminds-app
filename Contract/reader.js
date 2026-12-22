@@ -60,10 +60,62 @@
     root.style.setProperty('--am-factor', String(curFactor));
     if (!settling) requestAnimationFrame(fitWide);
   }
+  /* One text column (B6, B7). Past 1000 points the site's essay layout keeps a side column for its small headings and
+     word notes, and the text stands to the right of it. On an iPad that side is blank on most screens, and opening
+     Contents changed the layout under the reader. The reader always uses the layout the site itself has at 1000
+     points and under. Only the essay sheet's own breakpoint is moved; every other rule of the page keeps its own. */
+  function oneColumn() {
+    if (!document.querySelector('.sheet .leaf, .sheet > .col')) return;
+    function walk(rules) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.media && /\b100[01](\.\d+)?px/.test(r.media.mediaText)) {
+          r.media.mediaText = r.media.mediaText.replace(/\b1000(\.\d+)?px/g, '20000px').replace(/\b1001px/g, '20001px');
+        }
+        if (r.cssRules) walk(r.cssRules);
+      }
+    }
+    for (var j = 0; j < document.styleSheets.length; j++) {
+      try { walk(document.styleSheets[j].cssRules); } catch (e) {}
+    }
+  }
+  /* The app's own rows at the end (the folds, Read next, Copy link, Share) stand on the essay's text column: the
+     box of its last chapter heading, or of its widest paragraph on a page with none. */
+  function alignEnding() {
+    var rows = document.querySelectorAll('#am-ending, details.am-fold');
+    if (!rows.length) return;
+    var root = article(), column = null;
+    function inText(el) {
+      if (el.closest('details, figure, footer, nav, #am-ending, #site-menu, #share-panel, .modal')) return null;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 ? r : null;
+    }
+    var heads = root.querySelectorAll('h2');
+    for (var i = heads.length - 1; i >= 0 && !column; i--) column = inText(heads[i]);
+    if (!column) root.querySelectorAll('p').forEach(function (p) {
+      var r = inText(p);
+      if (r && (!column || r.width > column.width)) column = r;
+    });
+    if (!column) return;
+    for (var k = 0; k < rows.length; k++) {
+      var s = rows[k].style, box = rows[k].parentElement.getBoundingClientRect();
+      var pad = parseFloat(getComputedStyle(rows[k].parentElement).paddingLeft) || 0;
+      var at = Math.max(0, column.left - box.left - pad) + 'px', wide = column.width + 'px';
+      if (rows[k].id === 'am-ending') {
+        if (s.marginLeft !== at) s.setProperty('margin-left', at, 'important');
+        if (s.width !== wide) s.setProperty('width', wide, 'important');
+      } else {
+        /* The fold's box stays as wide as the sheet, because its sections carry the page's own margins. */
+        s.setProperty('--am-col-at', at);
+        s.setProperty('--am-col-wide', wide);
+      }
+    }
+  }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
      outermost one that sticks out, keeps its size and scrolls sideways inside itself; nothing is cut or scaled. */
   var curFactor = 1;
   function fitWide() {
+    alignEnding();
     var W = document.documentElement.clientWidth;
     var all = document.querySelectorAll('.am-wide');
     for (var i = 0; i < all.length; i++) all[i].classList.remove('am-wide', 'am-wide-in');
@@ -757,12 +809,11 @@
       while (start.parentElement !== parent) start = start.parentElement;
       var stop = last;
       while (stop.parentElement !== parent) stop = stop.parentElement;
-      // A Likely Story and Attention put the prose beside the heading.
-      if (stop.matches('h3.apx,div.part.leaf')) {
-        while (stop.nextElementSibling &&
-               !stop.nextElementSibling.matches('h2,h3,footer,script,nav,[data-end],.chapter,.section')) {
-          stop = stop.nextElementSibling;
-        }
+      // The prose of the last section can stand beside its heading: A Likely Story, Attention, and the Law
+      // essay, whose 123 sources are five blocks after "B. Sources" and stood open under the closed button.
+      while (stop.nextElementSibling &&
+             !stop.nextElementSibling.matches('h2,h3,footer,script,style,nav,[data-end],.chapter,.section')) {
+        stop = stop.nextElementSibling;
       }
       var fold = node('details');
       fold.className = 'am-fold am-appendix';
@@ -807,6 +858,7 @@
     });
     footer.append(share);
     root.append(footer);
+    alignEnding();
     var book = document.querySelector('#modal .modal-book');
     if (book) {
       var modal = book.closest('#modal');
@@ -1163,6 +1215,7 @@
   function ready() {
     setupCanon();
     /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
+    try { oneColumn(); } catch (e) {}
     try { tidyTop(); } catch (e) {}
     /* headings the reader hides (About's "Send a message") are not offered in Contents (tester B-25) */
     var shown = Array.prototype.filter.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) { return h.getClientRects().length > 0; });
