@@ -1,2 +1,0 @@
-# Run 4, on GitHub runners, main 22e06213. duo-a and duo-b ran on a477d4a8.
-jobs: duo-a duo-g duo-f duo-e duo-c duo-b duo-h duo-i duo-d duo-k duo-j

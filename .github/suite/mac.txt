@@ -1,2 +1,0 @@
-# Run 15 on main 33c894a6: the last updated tests, on the Duo and the SE.
-jobs: duo:ShellFixTests/testOneLineTitleIsCentred+ShellFixTests/testSettingsHasRoomAtTheLargestText+SearchGalleryFixTests/testTodaysPictureStandsInTheMiddle se:ShellFixTests/testOneLineTitleIsCentred+ShellFixTests/testSettingsHasRoomAtTheLargestText ipad:ShellFixTests/testOneLineTitleIsCentred+SearchGalleryFixTests/testTitleCentredAndButtonsStill
