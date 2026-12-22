@@ -144,30 +144,52 @@ final class SearchGalleryFixTests: XCTestCase {
 
     // MARK: Gallery
 
-    /// Finding 13: the introduction stands open on the first visit alone.
-    func testIntroductionOpenOnTheFirstVisit() {
-        launch(["-uiTestingGalleryVisits", "new"])
-        tab("Gallery").tap()
-        let stillness = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'The goal is stillness.'")).firstMatch
-        let kicker = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'A Catalogue of Ninety-Nine Works'")).firstMatch
-        XCTAssertTrue(kicker.waitForExistence(timeout: 10))
-        sleep(1)
-        shot("13-1-first-visit")
-        log("13 kicker \(kicker.frame) stillness \(stillness.exists ? "\(stillness.frame)" : "-") window \(window)")
-        XCTAssertTrue(kicker.isHittable, "the introduction is on the screen with no tap")
-        XCTAssertTrue(stillness.exists)
-        XCTAssertLessThan(stillness.frame.minY, window.maxY)
-        app.terminate()
-        launch(["-uiTestingGalleryVisits", "again"])
-        tab("Gallery").tap()
-        XCTAssertTrue(app.buttons["gallery-today"].firstMatch.waitForExistence(timeout: 10))
-        sleep(1)
-        shot("13-2-second-visit")
-        XCTAssertFalse(kicker.exists, "closed on the next visit")
-        let fold = app.buttons.matching(NSPredicate(format: "label CONTAINS 'About Still Point'")).firstMatch
-        XCTAssertTrue(fold.isHittable)
-        fold.tap()
-        XCTAssertTrue(kicker.waitForExistence(timeout: 5), "and opens again at a tap")
+    /// Finding 13, by the owner's decision of 22 December: a quiet line at the top of the gallery that opens the
+    /// introduction. At each of the system's twelve text sizes the line is on the screen with no scroll, a tap shows the
+    /// whole introduction inside the window, and a second tap closes it.
+    func testIntroductionLineOpensAndClosesAtEveryTextSize() {
+        continueAfterFailure = true
+        let sizes = ["XS", "S", "M", "L", "XL", "XXL", "XXXL", "AccessibilityM", "AccessibilityL", "AccessibilityXL",
+                     "AccessibilityXXL", "AccessibilityXXXL"]
+        let parts = ["A Catalogue of Ninety-Nine Works", "\u{201C}At the still point", "T. S. Eliot", "The pictures in Still Point Gallery",
+                     "The goal is stillness."]
+        for size in sizes {
+            launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory" + size])
+            tab("Gallery").tap()
+            let line = app.buttons.matching(NSPredicate(format: "label CONTAINS 'About Still Point'")).firstMatch
+            guard line.waitForExistence(timeout: 10) else { XCTFail("\(size): no line"); continue }
+            sleep(1)
+            shot("13-\(size)-1-closed")
+            let bar = app.tabBars.firstMatch
+            let floor = bar.exists && bar.frame.minY > window.midY ? bar.frame.minY : window.maxY
+            XCTAssertTrue(line.isHittable, "\(size): the line can be tapped with no scroll")
+            XCTAssertLessThan(line.frame.maxY, floor, size)
+            XCTAssertLessThanOrEqual(line.frame.maxX, window.maxX, size)
+            func part(_ k: Int) -> XCUIElement {
+                app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH[c] %@", parts[k])).firstMatch
+            }
+            XCTAssertFalse(part(4).exists, "\(size): closed at first")
+            let closedFrame = line.frame
+            line.tap()
+            XCTAssertTrue(part(0).waitForExistence(timeout: 5), "\(size): opens at a tap")
+            sleep(1)
+            shot("13-\(size)-2-open")
+            for k in parts.indices {
+                XCTAssertTrue(part(k).exists, "\(size): \(parts[k])")
+                XCTAssertGreaterThanOrEqual(part(k).frame.minX, 0, size)
+                XCTAssertLessThanOrEqual(part(k).frame.maxX, window.maxX, size)
+            }
+            XCTAssertTrue(part(4).label.hasSuffix("stay with the pictures that hold you."), size)
+            // Read to the end, then back up to the line.
+            var swipes = 0
+            while part(4).frame.maxY > floor, swipes < 25 { app.swipeUp(velocity: .slow); swipes += 1 }
+            XCTAssertLessThanOrEqual(part(4).frame.maxY, floor, "\(size): the last words come on the screen")
+            for _ in 0..<30 where !(line.isHittable && line.frame.minY > 100) { app.swipeDown(velocity: .slow) }
+            line.tap()
+            XCTAssertTrue(part(4).waitForNonExistence(timeout: 5), "\(size): closes at a tap")
+            log("13 \(size): line \(closedFrame) floor \(floor) swipes to the end \(swipes)")
+            app.terminate()
+        }
     }
 
     /// B15 and finding 11: Today's picture is whole and in the middle; the screens show whether any name is drawn.
@@ -276,7 +298,7 @@ final class SearchGalleryFixTests: XCTestCase {
         openViewer()
         step(note: true)
         guard let pic = picture() else { return XCTFail("no picture") }
-        let place = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES[c] %@", "^[0-9]+,? of [0-9]+$")).firstMatch
+        let place = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES[c] %@", "^[0-9]+,? +of [0-9]+$")).firstMatch
         XCTAssertTrue(place.exists)
         let picFrame = pic.frame, arrowFrames = arrows.map(\.frame), placeFrame = place.frame
         shot("B25-1-closed")

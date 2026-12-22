@@ -35,29 +35,6 @@ struct GalleryView: View {
         Introduction.bundled?.passage(for: text) != nil
     }
 
-    /// The introduction stands open on the reader's first visit to the gallery and is a closed fold after it (the
-    /// owner's finding 13). Noted once, as the gallery first shows.
-    @MainActor private enum FirstVisit {
-        private static let key = "galleryIntroductionShown"
-        static func take() -> Bool {
-            #if DEBUG
-            // The other UI tests start at Today's picture. `-uiTestingGalleryVisits new` starts from no visit at all,
-            // and any other value keeps the visits already made.
-            if AppModel.uiTesting {
-                let a = ProcessInfo.processInfo.arguments
-                guard let i = a.firstIndex(of: "-uiTestingGalleryVisits"), i + 1 < a.count else { return false }
-                if a[i + 1] == "new", !cleared { cleared = true; UserDefaults.standard.removeObject(forKey: key) }
-            }
-            #endif
-            guard !UserDefaults.standard.bool(forKey: key) else { return false }
-            UserDefaults.standard.set(true, forKey: key)
-            return true
-        }
-        #if DEBUG
-        private static var cleared = false
-        #endif
-    }
-
     @Environment(AppModel.self) private var model
     @State private var introductionOpen = false
     @State private var restored = false
@@ -209,8 +186,6 @@ struct GalleryView: View {
                 }
             }
             .onAppear {
-                // A first visit starts at the introduction, whatever row an older version of the app kept.
-                if !restored, FirstVisit.take() { introductionOpen = true; restored = true }
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
                 if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil,
                    let r = rowOf(LastPlace.read(LastPlace.galleryPicture)) ?? rowOf(LastPlace.read(LastPlace.galleryRow)),
