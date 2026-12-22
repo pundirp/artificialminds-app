@@ -9,128 +9,58 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-shell-fix2-b
+  group: fable-shell-fix2-c
   cancel-in-progress: false
 jobs:
-  mac:
-    name: Fingers on ${{ matrix.tag }}
-    runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 30
+  old:
+    # The suite's own tests of the same screens. Some launch online, so this job is on GitHub's runner, where the live
+    # site can be closed off: no test run ever visits it.
+    name: Suite on ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix:
         include:
-          - { tag: max-duo, type: "iPhone 17 Pro Max", second: "iPhone Duo" }
-    defaults:
-      run:
-        shell: bash
+          - { device: duo, family: Duo, names: "'iPhone Duo'" }
+          - { device: iphone, family: iPhone, names: "'iPhone 17 Pro Max' 'iPhone 17'" }
     steps:
-      - name: Get this commit (quiet)
-        timeout-minutes: 5
+      - uses: actions/checkout@v7
+      - name: The live site cannot be reached
         run: |
-          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
-          git init -q . > /dev/null 2>&1
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null 2>&1 || { echo "fetch failed"; exit 1; }
-          git checkout -q FETCH_HEAD > /dev/null 2>&1
-          echo "checked out $(git rev-parse --short HEAD)"
-          mkdir -p .gate out
-          cp .github/shellfix/scrub.py .gate/scrub.py
-      - name: Generate the project
-        timeout-minutes: 5
-        run: |
-          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
-          rc=0; "$BIN/xcodegen" generate --spec project.yml > .gate/gen.log 2>&1 || rc=$?
-          tail -2 .gate/gen.log | python3 -u .gate/scrub.py || true
-          exit "$rc"
-      - name: This job's simulator
-        id: sim
-        timeout-minutes: 5
-        run: |
-          make() {
-            read -r RT TYPE <<< "$(python3 - "$1" <<'PY'
-          import json, re, subprocess, sys
-          want = sys.argv[1]
-          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
-          r = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
-          rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
-                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
-          for t in d["devicetypes"]:
-              if t["name"] != want: continue
-              for x in rts:
-                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
-                      print(x["identifier"], t["identifier"]); raise SystemExit
-          print("- -")
-          PY
-          )"
-            [ "$TYPE" != "-" ] || { echo "::error::no such simulator"; exit 1; }
-            id="$(xcrun simctl create "am-ci-${{ github.run_id }}-$2" "$TYPE" "$RT")"
-            echo "$id" >> .gate/sim.txt
-            echo "simulator $TYPE on $RT"
-          }
-          make "${{ matrix.type }}" one
-          make "${{ matrix.second }}" two
-          echo "id=$(sed -n 1p .gate/sim.txt)" >> "$GITHUB_OUTPUT"
-          echo "two=$(sed -n 2p .gate/sim.txt)" >> "$GITHUB_OUTPUT"
-          xcrun simctl boot "$(sed -n 1p .gate/sim.txt)" > /dev/null 2>&1 || true
+          printf '0.0.0.0 artificial-minds.org\n0.0.0.0 www.artificial-minds.org\n' | sudo tee -a /etc/hosts >/dev/null
+          ! curl -sS -m 5 -o /dev/null https://artificial-minds.org/ 2>/dev/null
       - name: Build
-        timeout-minutes: 15
         run: |
-          rc=0
-          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > .gate/build.log 2>&1 || rc=$?
-          { grep -E "error:|\*\* (TEST )?BUILD" .gate/build.log || true; } | sort -u | head -40 | python3 -u .gate/scrub.py || true
-          rm -f .gate/build.log
-          exit "$rc"
-      - name: Fingers
-        timeout-minutes: 24
+          set -o pipefail
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          BIN="$(sh tools/install-xcodegen.sh)"; "$BIN/xcodegen" generate --spec project.yml
+          id="$(python3 tools/pick-simulator.py ${{ matrix.family }} ${{ matrix.names }})"
+          echo "SIM=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id" || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" \
+            -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -20; exit 1; }
+      - name: Suite
+        timeout-minutes: 110
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.device }}
         run: |
-          # When the clock ends the run, bash names its own script on stderr: that line must not reach the public log.
-          exec 2> /dev/null
-          worst=0
-          for pair in "one ${{ steps.sim.outputs.id }}" "two ${{ steps.sim.outputs.two }}"; do
-            set -- $pair; tag="$1"; SIM="$2"
-            xcrun simctl boot "$SIM" > /dev/null 2>&1 || true
-            xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1 || true
-            for d in com.apple.Preferences com.apple.keyboard.preferences; do
-              xcrun simctl spawn "$SIM" defaults write "$d" DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 || true
-            done
-            ONLY=(); for t in $(grep "^$tag:" .github/shellfix/run.txt | cut -d: -f2-); do ONLY+=("-only-testing:ArtificialMindsUITests/$t"); done
-            rc=0
-            perl -e 'alarm shift; exec @ARGV' 600 xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
-              -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/.gate/$tag.xcresult" "${ONLY[@]}" > .gate/test.log 2>&1 || rc=$?
-            echo "device $tag"
-            { grep -E "^SHELL|^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test" .gate/test.log || true; } | cut -c1-600 | python3 -u .gate/scrub.py || true
-            rm -f .gate/test.log
-            xcrun simctl shutdown "$SIM" > /dev/null 2>&1 || true
-            [ "$rc" = 0 ] || worst="$rc"
+          xcrun simctl bootstatus "$SIM" -b
+          for d in com.apple.Preferences com.apple.keyboard.preferences; do
+            xcrun simctl spawn "$SIM" defaults write "$d" DidShowContinuousPathIntroduction -bool true || true
           done
-          exit "$worst"
+          ONLY=(); for t in $(grep '^${{ matrix.device }}:' .github/shellfix/run.txt | cut -d: -f2-); do ONLY+=("-only-testing:ArtificialMindsUITests/$t"); done
+          python3 .github/shellfix/server.py "$PWD" "$PWD/port.txt" > /dev/null 2>&1 & sleep 2
+          export TEST_RUNNER_AM_KEEP_PORT="$(cat port.txt)"
+          rc=0
+          xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
+            -derivedDataPath DerivedData -resultBundlePath r.xcresult "${ONLY[@]}" > test.log 2>&1 || rc=$?
+          grep -E "^SHELL|Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test" test.log | cut -c1-500
+          exit "$rc"
       - name: Pictures
         if: always()
-        timeout-minutes: 3
         run: |
-          for t in one two; do
-            mkdir -p out/shots/$t
-            [ -d .gate/$t.xcresult ] && xcrun xcresulttool export attachments --path .gate/$t.xcresult --output-path out/shots/$t > /dev/null 2>&1 || true
-            [ -f out/shots/$t/manifest.json ] && { python3 .gate/scrub.py out/shots/$t/manifest.json > .gate/m.json; mv .gate/m.json out/shots/$t/manifest.json; }
-          done
-          # Only this test's own app pictures and the list that names them leave the machine.
-          find out/shots -type f ! -name '*.png' ! -name 'manifest.json' -delete
-          ls out/shots | wc -l
+          mkdir -p shots; [ -d r.xcresult ] && xcrun xcresulttool export attachments --path r.xcresult --output-path shots > /dev/null || true
       - uses: actions/upload-artifact@v7
         if: always()
-        with:
-          name: shell-${{ matrix.tag }}
-          path: out/shots
-          retention-days: 7
-          if-no-files-found: warn
-      - name: Delete this job's simulator only
-        if: always()
-        timeout-minutes: 3
-        run: |
-          [ -s .gate/sim.txt ] || exit 0
-          while read -r id; do
-            xcrun simctl shutdown "$id" > /dev/null 2>&1 || true
-            xcrun simctl delete "$id" > /dev/null 2>&1 && echo "deleted this job's simulator"
-          done < .gate/sim.txt
+        with: { name: "suite-${{ matrix.device }}", path: shots, retention-days: 7 }

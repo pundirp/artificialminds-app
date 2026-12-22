@@ -1,3 +1,3 @@
-run 3
-one: ShellFixTests/testLatestFillsAWideScreen HomeSplitPositionTests ShellFixTests/testAboutComesBackAfterAQuit
-two: HomeSplitPositionTests
+run 4
+iphone: ShellFixTests/testLatestFillsAWideScreen HomeSplitPositionTests ShellFixTests/testAboutComesBackAfterAQuit
+duo: HomeSplitPositionTests ShellFixTests/testDoneStaysInSight
