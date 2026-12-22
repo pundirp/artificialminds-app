@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tag: se, runs: [self-hosted, pundir-mac], minutes: 18, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderColumnTests -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressBefore -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressWhileTheKeptEssayIsComingUp -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressWhileTheKeptExperimentIsComingUp" }
+          - { tag: se, runs: [self-hosted, pundir-mac], minutes: 18, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/ReaderColumnTests -only-testing:ArtificialMindsUITests/ExperimentReturnTests -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressBefore -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressWhileTheKeptEssayIsComingUp -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testAddressWhileTheKeptExperimentIsComingUp" }
           - { tag: duo, runs: [xcode-27], minutes: 60, device: duo, type: "iPhone Duo", sel: "-only-testing:ArtificialMindsUITests/ReaderOutsideTests/testDiagnoseLatestTap -only-testing:ArtificialMindsUITests/JourneyTests/testReaderFailed -only-testing:ArtificialMindsUITests/ReaderOutsideTests/testFailedLoadSaysSo -only-testing:ArtificialMindsUITests/F18AddressTests/testAddressAfterTheEssayCameBack" }
     defaults:
       run:
@@ -124,7 +124,7 @@ jobs:
           LEFT=$(( JOB_T0 + ( ${{ matrix.minutes }} - 3 ) * 60 - $(date +%s) ))
           perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building \
             -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
-            -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/artifacts/r.xcresult" ${{ matrix.sel }} > .gate/test.log 2>&1
+            -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/artifacts/r-${{ github.run_id }}.xcresult" ${{ matrix.sel }} > .gate/test.log 2>&1
           rc=$?
           { grep -E "^RL\||^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after" .gate/test.log || true; } | python3 -u .gate/scrub.py
           echo "F7 test rc=$rc, $(( $(date +%s) - JOB_T0 )) s into the job"
@@ -133,8 +133,8 @@ jobs:
         if: always()
         run: |
           exec 2> /dev/null
-          [ -d artifacts/r.xcresult ] || exit 0
-          xcrun xcresulttool export attachments --path artifacts/r.xcresult --output-path .gate/att > /dev/null 2>&1 || true
+          [ -d artifacts/r-${{ github.run_id }}.xcresult ] || exit 0
+          xcrun xcresulttool export attachments --path artifacts/r-${{ github.run_id }}.xcresult --output-path .gate/att > /dev/null 2>&1 || true
           python3 - <<'PY'
           import json, os, re, shutil
           n = 0
