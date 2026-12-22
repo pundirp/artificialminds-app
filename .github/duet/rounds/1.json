@@ -1,14 +1,4 @@
 {"all": [
- {"do":"launch","name":"first-open","settle":0.3,"burst":6,"gap":0.3,"dump":false},
- {"do":"wait","seconds":4,"name":"first-open-settled","dump":true},
- {"do":"drag","y1":0.72,"y2":0.25,"name":"home-swipe-1"},
- {"do":"drag","y1":0.72,"y2":0.25,"name":"home-swipe-2","dump":true},
- {"do":"walk","name":"home","from":0.78,"to":0.2,"max":30},
- {"do":"tap","label":"Latest","type":"button","name":"latest","settle":2,"dump":true},
- {"do":"walk","name":"latest","from":0.78,"to":0.2,"max":14},
- {"do":"tap","label":"Gallery","type":"button","name":"gallery","settle":2.5,"dump":true},
- {"do":"tap","label":"Experiments","type":"button","name":"experiments","settle":2,"dump":true},
- {"do":"walk","name":"experiments","from":0.78,"to":0.2,"max":10},
- {"do":"tap","label":"Home","type":"button","name":"home-again","settle":2},
+ {"do":"launch","name":"first-open","settle":3},
  {"do":"tap","label":"Menu","type":"button","name":"menu","settle":2,"dump":true}
 ]}

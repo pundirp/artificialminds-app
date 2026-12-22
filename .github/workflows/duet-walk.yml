@@ -309,3 +309,27 @@ jobs:
             xcrun simctl shutdown "$id" > /dev/null 2>&1 < /dev/null || true
             if xcrun simctl delete "$id" > /dev/null 2>&1 < /dev/null; then echo "DUET deleted am-ci-duet-$key"; else echo "DUET could not delete am-ci-duet-$key"; fi
           done < .duet/sims.txt
+
+  # The pictures go to duet/shots as each round ends. On GitHub's Linux machine, so the Mac's job holds no token that can
+  # write; the token is the job's own, not a repository secret, and it pushes to duet/shots alone.
+  publish:
+    name: Publish pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    permissions:
+      contents: write
+      actions: read
+    env:
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the publisher (this commit)
+        run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -c "import PIL" 2> /dev/null || python3 -m pip install -q pillow
+      - name: Rounds of an earlier run named in run.txt
+        run: |
+          for r in $(grep '^also-publish:' src/.github/duet/run.txt | cut -d' ' -f2-); do rm -rf shots; python3 src/.github/duet/publish.py "$r" --once; done
+          rm -rf shots
+      - name: This run's rounds, as they finish
+        run: python3 -u src/.github/duet/publish.py "$GITHUB_RUN_ID"

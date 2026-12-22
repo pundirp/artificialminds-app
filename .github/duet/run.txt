@@ -1,4 +1,5 @@
-run 1: proof that the pictures can be seen, then the blind pass (iPhone 17 Pro and iPad Pro 13-inch, fresh install)
+run 2: the blind pass, a fresh install again (iPhone 17 Pro and iPad Pro 13-inch); run 1's pictures are published too
 devices: pro ipad
 site: d8d6e2f080041d6ae30086bab1580f026b54899a
-wait: 420
+wait: 540
+also-publish: 50951067767
