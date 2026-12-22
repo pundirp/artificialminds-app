@@ -34,7 +34,7 @@ law essay links by route: outside 219, samePage 24, reader 17, home 3, search 2,
 
 ## What could not be checked
 
-- **No UI code has been compiled.** No Apple SDK exists on Linux. Lines I could not check carry `UNCHECKED` comments; the likeliest faults are Swift 6 concurrency complaints, which is why the app and widget targets build in Swift 5 mode with minimal concurrency checking until the first Mac build (to be lifted in sitting 2).
+- **No UI code has been compiled.** No Apple SDK exists on Linux. Lines I could not check carry `UNCHECKED` comments; the likeliest faults are Swift 6 concurrency complaints, which is why the app and widget targets build in Swift 5 mode with minimal concurrency checking until the first build in Xcode (to be lifted in sitting 2).
 - **XcodeGen was not run.** Building XcodeGen from source here was refused by this workspace's permission check, so I did not pursue it. `project.yml` is written to XcodeGen 2.49.0's spec by careful reading; the first `xcodegen generate` is the check. Risk points: the local-package test reference `package: AMCore/AMCoreTests` in the scheme, and folder references for `Contract/` and `Starter/`.
 - The CI workflow has not run. Simulator names are discovered at run time (`tools/pick-simulator.py`), never hard-coded.
 - The WebKit questions stay open: O1 (pages with their scripts under `amsite://`, `localStorage`, secure context), O2 (`WebPage` instead of `WKWebView`), the content rule list compiling, the scheme handler serving whole pages, the bridge in a real page, Smart Invert (O8), VoiceOver after a jump (O6).
@@ -53,7 +53,7 @@ law essay links by route: outside 219, samePage 24, reader 17, home 3, search 2,
 8. **Search**: (updated in sitting 6) AMCore's search is the port of the website's frozen rules, proven on all 446 of its queries. The old seam is gone; see `AMCore/Sources/AMCore/Search/README.md`. Search index and `app.json` are joined by address.
 9. **The reader is a full-screen layer over the tabs** with its own navigation stack, as the mock's overlay; Back at the first essay returns to Home with the same card open.
 10. **Content rules**: every host but the site is blocked, so the visit counter never runs. (15 December 2026: version 1 counts no visits, the owner's decision of 10:46 New York, so this holds on devices too. The counter's code from the decision of 14 December, 21:42, stays: in mode "on" the rule list also opens the counter's script address `amsite://gc.zgo.at/count.js`, served from the app's copy, and the count address `https://artificialminds.goatcounter.com/count?...`. One line turns that mode on for devices in a later release: `BuildFlags.countVisitsOnDevices`, false in version 1. `VisitCounter` in AMCore, AUDIT #20.) https on the site stays allowed as well as `amsite://`, because a page may hold absolute addresses (those load from the network, not the store; O1 decides whether to rewrite them).
-11. **Plan over mock where they differ**: Send a message opens the contact page in Safari (plan v2, settled), not the mock's round 9 form; experiments get no bridge at all (mock round 9, item 4), not the design's narrow `amPage` handler; Handoff off and App Shortcuts not built (plan: wait for 1.1); no Mac destination in the project yet (plan: 1.1; the design wanted it built every time); iPad multiple windows off (plan: 1.1).
+11. **Plan over mock where they differ**: Send a message opens the contact page in Safari (plan v2, settled), not the mock's round 9 form; experiments get no bridge at all (mock round 9, item 4), not the design's narrow `amPage` handler; Handoff off and App Shortcuts not built (plan: wait for 1.1); iPad multiple windows off (plan: 1.1).
 12. **Privacy manifest**: no tracking, no collected data (version 1 counts no visits, 15 December 2026; the release that turns counting on lists Product Interaction, Coarse Location and Other Diagnostic Data, not linked, for Analytics, APP-PRIVACY.md section D, and AMCore's BuildFlagsTests check that the manifest follows `BuildFlags.countVisitsOnDevices`), one required-reason API: UserDefaults, CA92.1 (text size and two small switches). File sizes are read with the size key only, so no file-timestamp reason is needed. The widget's manifest declares nothing. `ITSAppUsesNonExemptEncryption` is NO.
 13. **Info.plist**: name "Artificial Minds", bundle ID `org.artificial-minds.app`, widget `org.artificial-minds.app.widget`, `UIUserInterfaceStyle` Light, `UILaunchScreen` (required on the iOS 27 SDK), every orientation, iPhone and iPad, App Group `group.org.artificial-minds.shared`, associated domain `applinks:artificial-minds.org`, minimum iOS 26.
 14. **Home's slices are cropped centred** and the gallery card shows one picture, because the website's hand framing, the six-picture mosaic, tints and the card motions are not in `app.json` yet.
@@ -61,7 +61,7 @@ law essay links by route: outside 219, samePage 24, reader 17, home 3, search 2,
 
 ## Departures from the technical design, in one list
 
-AMCore as a local package (3); places by address (6); unknown status hidden (4); no `amPage` bridge for experiments, no Handoff, no App Shortcuts, no Mac target yet (11); https on the site allowed in the rule list (10); UI targets in Swift 5 mode and warnings not yet errors, until the first compile (sitting 2 turns both on).
+AMCore as a local package (3); places by address (6); unknown status hidden (4); no `amPage` bridge for experiments, no Handoff, no App Shortcuts (11); https on the site allowed in the rule list (10); UI targets in Swift 5 mode and warnings not yet errors, until the first compile (sitting 2 turns both on).
 
 ## The build route
 
@@ -1043,7 +1043,7 @@ No code changed in this sitting. Three lines of work had run side by side for tw
 
 `main` is now `fix/hunt-all` at 2ef74f0 plus this commit. This commit removes the two workflows that existed for one branch each (`hunt-all.yml`, `fix-shell.yml`), sets `ci.yml` back to pushes on `main`, and adds this section. The proof for the code is run 49405681793 on 2ef74f0 (same code, the branch's copy of the workflow).
 
-Kept as branches, not on `main`: `tests/hunt-live-site`, `tests/hunt-mutation`, `tests/hunt-sanitizers`, `tests/hunt-ui-matrix` (the hunting tools and their workflows; each can be run again from its branch), and `mac/catalyst` with `mac/diag` (the Mac version, version 1.1, still in work on 14 December and cut from e4c40d9: it needs `main` merged into it before it can come back).
+Kept as branches, not on `main`: `tests/hunt-live-site`, `tests/hunt-mutation`, `tests/hunt-sanitizers` and `tests/hunt-ui-matrix` (the hunting tools and their workflows; each can be run again from its branch).
 
 Open before the next TestFlight build, in order:
 
