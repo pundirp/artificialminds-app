@@ -219,6 +219,40 @@ final class SearchGalleryFixTests: XCTestCase {
         }
     }
 
+    /// The pictures of the collection in sight, by title.
+    private func inSight() -> Set<String> {
+        let list = window.insetBy(dx: 0, dy: 60)
+        return Set(app.scrollViews.firstMatch.buttons.allElementsBoundByIndex.filter {
+            let f = $0.frame
+            return f.width > 40 && f.height > 60 && list.contains(CGPoint(x: f.midX, y: f.midY)) && $0.identifier != "gallery-today"
+        }.map(\.label))
+    }
+
+    /// Corner finding 5: a turn keeps the pictures that were in sight, on its side and upright again.
+    func testTurnKeepsThePicturesInSight() {
+        launch()
+        tab("Gallery").tap()
+        XCTAssertTrue(app.buttons["gallery-today"].firstMatch.waitForExistence(timeout: 10))
+        for depth in 1...3 {
+            for _ in 0..<3 { app.swipeUp(velocity: .slow) }
+            sleep(1)
+            let before = inSight()
+            shot("turn-\(depth)-1-upright")
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(3)
+            let side = inSight()
+            shot("turn-\(depth)-2-side")
+            XCUIDevice.shared.orientation = .portrait
+            sleep(3)
+            let after = inSight()
+            shot("turn-\(depth)-3-upright")
+            log("turn \(depth): before \(before.sorted()) | side \(side.sorted()) | after \(after.sorted())")
+            XCTAssertFalse(before.isEmpty)
+            XCTAssertFalse(before.isDisjoint(with: side), "depth \(depth): on its side")
+            XCTAssertFalse(before.isDisjoint(with: after), "depth \(depth): upright again")
+        }
+    }
+
     /// How much of the middle of the screen is not paper, from 0 to 1.
     private func ink() -> Double {
         guard let image = XCUIScreen.main.screenshot().image.cgImage else { return 0 }
