@@ -404,6 +404,8 @@ struct SiteWebView: UIViewRepresentable {
     html[data-am-large] #p-intro .glyph { max-height: 48px; margin-block: 0 8px; }
     html[data-am-large] #p-intro h1 { margin-block: .35em; }
     html[data-am-large] #p-intro .lede { margin-bottom: .6em; }
+    /* On the shortest screens it is below the edge at the site's own size too. */
+    #p-intro #begin { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 1; }
     html[data-am-large] #p-intro #begin {
       position: sticky;
       bottom: max(12px, env(safe-area-inset-bottom));
@@ -417,12 +419,12 @@ struct SiteWebView: UIViewRepresentable {
     .field[data-am-short] .fieldnote { order: 1; }
     /* The Mirror Search holds the second report and the text back for five seconds after the line is filed. The held
        text kept its room, so a swipe led to an empty screen (B3). It takes its room when it shows. */
-    #after:has(> #body[style*="hidden"]) > :not(#reports), main:has(> #after > #body[style*="hidden"]) ~ .expwrap { display: none !important; }
+    #after:has(> #body[style*="hidden"]) > :not(#reports), #after:has(> #body[style*="hidden"]) ~ .expwrap { display: none !important; }
     /* The Stitched Movie: the film strips stand on the same margin as their labels and captions (B21). */
     .tb-sheet .tb-track { width: auto; margin-inline: var(--tb-pad, 12px); }
-    /* Where the Light Begins: "From the essay" under the title, in the title's column (B22). */
-    .wrap:has(> .stage) > .am-belongs { grid-column: 2 !important; }
-    @media (max-width: 1000px) { .wrap:has(> .stage) > .am-belongs { grid-column: 1 !important; } }
+    /* Where the Light Begins: "From the essay" and the row of experiments in the title's column (B22). */
+    .wrap:has(> .stage) > :is(.am-belongs, .expnav) { grid-column: 2 !important; }
+    @media (max-width: 1000px) { .wrap:has(> .stage) > :is(.am-belongs, .expnav) { grid-column: 1 !important; } }
     /* Human or Machine?: once revealed, the text runs in a narrow column. The row of experiments stands on it (B23). */
     body.revealed .wrap > .expnav { max-width: var(--measure); margin-inline: auto; }
     """
@@ -430,7 +432,24 @@ struct SiteWebView: UIViewRepresentable {
     private static let experimentType = """
     (function(initial) {
       const root = document.documentElement;
-      let factor, width;
+      let factor, width, base, pass = 0;
+      // Where the Light Begins sizes its boxes from each other and comes to rest after a few passes. One pass left the
+      // rail and "Drag up to place" at the old height, over the names. Asked again until several passes agree.
+      function remeasure() {
+        const mine = ++pass;
+        let last = '', calm = 0, tries = 0;
+        (function again() {
+          if (mine !== pass) return;
+          window.dispatchEvent(new Event('resize'));
+          const now = Array.from(document.querySelectorAll('#spectrum, #row, #baseline')).map(function(el) {
+            const box = el.getBoundingClientRect();
+            return Math.round(box.top + window.scrollY) + ',' + Math.round(box.height);
+          }).join('|');
+          calm = now === last ? calm + 1 : 0;
+          last = now;
+          if (calm < 3 && ++tries < 25) setTimeout(again, 100);
+        })();
+      }
       function apply(next) {
         if (next === factor && width === window.innerWidth) return;
         const first = factor === undefined;
@@ -441,20 +460,28 @@ struct SiteWebView: UIViewRepresentable {
               return rect.bottom > 0 && rect.top < window.innerHeight;
             }) : null;
         const top = anchor && anchor.getBoundingClientRect().top;
-        width = window.innerWidth;
+        // Re-measure only when a breakpoint can change. Reading the root on
+        // successive size changes can pick up the previous scaled size in WebKit.
+        if (first || width !== window.innerWidth) {
+          root.style.removeProperty('font-size');
+          base = parseFloat(getComputedStyle(root).fontSize);
+          width = window.innerWidth;
+        }
         factor = next;
         root.toggleAttribute('data-am-large', factor > 1.05);
-        root.style.fontSize = '';
-        if (factor !== 1) root.style.fontSize = parseFloat(getComputedStyle(root).fontSize) * factor + 'px';
+        root.style.fontSize = factor === 1 ? '' : base * factor + 'px';
         // Let the experiment remeasure diagrams just as it does after rotation.
         if (live || (first && factor !== 1)) {
-          window.dispatchEvent(new Event('resize'));
+          remeasure();
         }
         if (anchor && anchor.isConnected) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
       }
       apply(initial);
       window.__amExperimentType = apply;
       window.addEventListener('resize', function() { apply(factor); });
+      const late = function() { if (factor !== 1) remeasure(); };
+      window.addEventListener('load', late);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(late);
     })
     """
 

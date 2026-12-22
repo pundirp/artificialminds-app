@@ -115,6 +115,7 @@ html[data-am-large] :is(figure, figcaption, th, td) {
   min-inline-size: 0;
   overflow-wrap: break-word;
 }
+html[data-am-large] th { overflow-wrap: normal; }
 html[data-am-large] figure :is(svg[viewBox], img, video, canvas) {
   max-inline-size: 100%;
 }

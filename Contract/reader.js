@@ -878,6 +878,7 @@
     if (sources && sources.nextElementSibling && sources.nextElementSibling.querySelector('ol.notes')) {
       used.add(sources);
       appendixIds[sources.id] = true;
+      anchors.push(sources);
     }
     m.sections.forEach(function (entry) {
       var el = document.getElementById(entry.id);
