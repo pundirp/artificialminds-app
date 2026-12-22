@@ -24,11 +24,12 @@ jobs:
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in d4843248fa9b9a27d5980cdce1fe39bbb20503a1 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
+          for rev in 1ff2cc0cefb44ce417fa41f1d874fd51d8319321 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
-            git diff 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
+            git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
           done
           git diff --cached --stat
+          cmp Pages/8c56ee8b52c80b6c358b.jpg Starter/files/8c56ee8b52c80b6c358b.jpg
       - name: Privacy manifests
         if: always()
         run: |
@@ -64,11 +65,12 @@ jobs:
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in d4843248fa9b9a27d5980cdce1fe39bbb20503a1 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
+          for rev in 1ff2cc0cefb44ce417fa41f1d874fd51d8319321 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
-            git diff 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
+            git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
           done
           git diff --cached --stat
+          cmp Pages/8c56ee8b52c80b6c358b.jpg Starter/files/8c56ee8b52c80b6c358b.jpg
       - name: Xcode
         run: |
           if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
@@ -122,11 +124,12 @@ jobs:
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in d4843248fa9b9a27d5980cdce1fe39bbb20503a1 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
+          for rev in 1ff2cc0cefb44ce417fa41f1d874fd51d8319321 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
             git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
-            git diff 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
+            git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
           done
           git diff --cached --stat
+          cmp Pages/8c56ee8b52c80b6c358b.jpg Starter/files/8c56ee8b52c80b6c358b.jpg
       - name: Apply the proposed website patch and reproduce the search fixtures
         run: |
           set -euo pipefail
