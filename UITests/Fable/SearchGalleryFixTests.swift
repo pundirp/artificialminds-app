@@ -407,8 +407,11 @@ final class SearchGalleryFixTests: XCTestCase {
             let trace = any("app-trace").label.split(separator: "\n").filter { $0.contains("gallery place") }.joined(separator: " / ")
             log("relaunch \(name): trace \(trace)")
             log("relaunch \(name): '\(label)' from \(was) to \(at); in sight \(before.count), kept \(before.intersection(inSight()).count)")
-            XCTAssertEqual(at, was, accuracy: window.height * 0.25, name)
-            if drags == 0 { XCTAssertEqual(at, was, accuracy: 2, name) }
+            // The rows come back by row, so the list can stand up to about a row and a half off: most of the pictures that
+            // were in sight must be in sight again.
+            let kept = before.intersection(inSight()).count
+            if drags < 2 { XCTAssertEqual(at, was, accuracy: drags == 0 ? 2 : 60, name) }
+            else { XCTAssertGreaterThanOrEqual(kept * 2, before.count, name) }
             app.terminate()
         }
     }

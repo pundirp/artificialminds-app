@@ -20,6 +20,14 @@ final class MenuScrollTests: XCTestCase {
     private func log(_ s: String) { print("SG|\(device)|\(s)") }
     private var map: XCUIElement { app.buttons["Full site map"].firstMatch }
 
+    /// The Menu's bottom edge. On an iPad it is a card in the middle of the window, as far from the foot as from the
+    /// top, and a touch under it closes the Menu; XCUITest calls a row there hittable all the same.
+    private var foot: CGFloat {
+        let w = app.windows.firstMatch.frame
+        guard w.width > 600 else { return w.maxY }
+        return w.maxY - (app.textFields.firstMatch.frame.minY - 12)
+    }
+
     private func openMenu(siteMap: Bool) {
         if !(map.exists && map.isHittable) {
             app.buttons["Menu"].firstMatch.tap()
@@ -32,7 +40,7 @@ final class MenuScrollTests: XCTestCase {
     /// A drag inside the Menu's list, from one share of the list's height to another.
     private func drag(_ from: CGFloat, _ to: CGFloat, rest: TimeInterval, _ speed: XCUIGestureVelocity, settle: UInt32 = 2) {
         let w = app.windows.firstMatch
-        let top = map.frame.maxY + 20, height = min(w.frame.maxY, w.frame.height * 0.85) - top
+        let top = map.frame.maxY + 20, height = min(foot - 10, w.frame.height * 0.85) - top
         // A quarter in from the map button's edge: on a row's words, on a tile, and on an iPad inside the sheet.
         let x = map.frame.minX + 60
         func at(_ y: CGFloat) -> XCUICoordinate {
@@ -152,7 +160,7 @@ final class MenuScrollTests: XCTestCase {
             let about = app.buttons["About Artificial Minds"].firstMatch
             if k % 5 != 4 {
                 let fling = k % 5 >= 2
-                for _ in 0..<12 where !(about.exists && about.isHittable) { drag(0.85, 0.2, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow, settle: 0) }
+                for _ in 0..<12 where !(about.exists && about.isHittable && about.frame.maxY < foot) { drag(0.85, 0.2, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow, settle: 0) }
                 let f = about.frame
                 app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + 40, dy: f.midY)).tap()
             } else {
