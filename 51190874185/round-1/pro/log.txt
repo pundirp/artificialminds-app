@@ -1,0 +1,32 @@
+000 net [net-slow] 114 ms: site copy slow: ok | APP NOT IN FRONT (state 1)
+000 film [grid-fling-slow] 321 ms: film grid-fling-slow: ok | film -0.32 to 0.00 s | APP NOT IN FRONT (state 1)
+000 launch [launch] 4489 ms: launched with [] | film 0.41 to 4.90 s
+000 tap [g] 1758 ms: tap 'Gallery' id= [191,795 101x54] | film 9.90 to 11.66 s
+000 tap [g] 1799 ms: tap 'Gallery' id= [191,795 101x54] | film 13.67 to 15.47 s
+000 fling [f0] 487 ms: flung 1 | film 16.97 to 17.46 s
+000 fling [f1] 472 ms: flung 1 | film 17.97 to 18.44 s
+000 fling [f2] 467 ms: flung 1 | film 18.94 to 19.41 s
+000 fling [f3] 450 ms: flung 1 | film 19.92 to 20.37 s
+000 fling [f4] 503 ms: flung 1 | film 20.87 to 21.38 s
+000 wait [w] 1505 ms: waited | film 21.88 to 23.38 s
+000 fling [u0] 534 ms: flung 1 | film 23.39 to 23.92 s
+000 fling [u1] 454 ms: flung 1 | film 24.43 to 24.89 s
+000 fling [u2] 458 ms: flung 1 | film 25.39 to 25.85 s
+000 wait [w] 1503 ms: waited | film 26.35 to 27.85 s
+000 cut [cut] 314 ms: film ended: ok
+000 net [net-phone] 100 ms: site copy phone: ok
+000 film [grid-fling-phone] 641 ms: film grid-fling-phone: ok | film -0.64 to 0.00 s
+000 launch [launch] 5938 ms: launched with [] | film 0.41 to 6.35 s
+000 tap [g] 1654 ms: tap 'Gallery' id= [191,795 101x54] | film 11.36 to 13.01 s
+000 tap [g] 1574 ms: tap 'Gallery' id= [191,795 101x54] | film 15.02 to 16.60 s
+000 fling [f0] 451 ms: flung 1 | film 18.10 to 18.56 s
+000 fling [f1] 449 ms: flung 1 | film 19.06 to 19.51 s
+000 fling [f2] 462 ms: flung 1 | film 20.02 to 20.48 s
+000 fling [f3] 511 ms: flung 1 | film 20.99 to 21.50 s
+000 fling [f4] 441 ms: flung 1 | film 22.04 to 22.48 s
+000 wait [w] 1510 ms: waited | film 22.99 to 24.50 s
+000 fling [u0] 469 ms: flung 1 | film 24.50 to 24.97 s
+000 fling [u1] 450 ms: flung 1 | film 25.48 to 25.93 s
+000 fling [u2] 446 ms: flung 1 | film 26.44 to 26.89 s
+000 wait [w] 1500 ms: waited | film 27.39 to 28.89 s
+000 cut [cut] 319 ms: film ended: ok
