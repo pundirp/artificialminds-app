@@ -105,11 +105,17 @@ final class ShellTests: XCTestCase {
         sleep(2)
         if isPad && app.windows.firstMatch.frame.width >= 600 { throw XCTSkip("bands only") }
         band(2, tap: false)
-        app.swipeUp(velocity: .slow)
+        // Short drags until bands 2, 3 and 4 are all in reach. A whole swipe carried them off the top of the SE.
+        func inReach(_ n: Int) -> Bool { let b = any("band-\(n)"); return b.exists && b.isHittable }
+        for _ in 0..<8 where !inReach(4) {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)),
+                       withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
+        XCTAssertTrue(inReach(2) && inReach(3) && inReach(4), "the three bands are in reach")
         sleep(1)
         for n in [2, 3, 4] {
-            let b = any("band-\(n)")
-            if b.exists && b.isHittable { b.tap() }
+            if inReach(n) { any("band-\(n)").tap() }
             usleep(300_000)
         }
         usleep(500_000); shot("A01-rapid-1-half-second")

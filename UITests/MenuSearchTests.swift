@@ -23,9 +23,11 @@ final class MenuSearchTests: XCTestCase {
     }
 
     private func results(_ app: XCUIApplication, _ phrase: String, count: Int) {
-        let field = app.textFields["search-field"].firstMatch
+        // Search over a reader leaves the first Search sheet, with its own field, underneath. The field that a reader
+        // can touch must hold the words.
+        let field = app.textFields.matching(NSPredicate(format: "identifier == 'search-field' AND value == %@", phrase)).firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))
-        XCTAssertEqual(field.value as? String, phrase)
+        XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 10))
         let label = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "\(count) results")).firstMatch
         XCTAssertTrue(label.waitForExistence(timeout: 10))
         let image = XCTAttachment(screenshot: app.screenshot())

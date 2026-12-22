@@ -3,7 +3,7 @@ import XCTest
 /// QA-075. A reflow can move the last card far away from its old pixel offset.
 @MainActor
 final class ExperimentsReturnTests: XCTestCase {
-    private func roundTrip(rotate: Bool, viaEssay: Bool = false) {
+    private func roundTrip(rotate: Bool, viaEssay: Bool = false) throws {
         continueAfterFailure = false
         let device = XCUIDevice.shared
         let original = device.orientation
@@ -31,6 +31,10 @@ final class ExperimentsReturnTests: XCTestCase {
         XCTAssertTrue(close.wait(for: \.isHittable, toEqual: true, timeout: 12))
         if rotate {
             device.orientation = .landscapeRight
+            // The folded Duo's simulator does not turn from a test (NOTES.md).
+            if ProcessInfo.processInfo.environment["AM_DEVICE"] == "duo", app.frame.width < app.frame.height {
+                throw XCTSkip("This simulator did not turn.")
+            }
             XCTAssertGreaterThan(app.frame.width, app.frame.height)
         }
         if viaEssay {
@@ -63,7 +67,7 @@ final class ExperimentsReturnTests: XCTestCase {
         add(shot)
     }
 
-    func testCloseWithoutReflow() { roundTrip(rotate: false) }
-    func testCloseAfterRotation() { roundTrip(rotate: true) }
-    func testRotationThenBackFromEssay() { roundTrip(rotate: true, viaEssay: true) }
+    func testCloseWithoutReflow() throws { try roundTrip(rotate: false) }
+    func testCloseAfterRotation() throws { try roundTrip(rotate: true) }
+    func testRotationThenBackFromEssay() throws { try roundTrip(rotate: true, viaEssay: true) }
 }

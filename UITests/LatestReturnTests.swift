@@ -8,7 +8,7 @@ final class LatestReturnTests: XCTestCase {
 
     private enum Reflow { case none, whileReading, uponReturn }
 
-    private func roundTrip(_ reflow: Reflow) {
+    private func roundTrip(_ reflow: Reflow) throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         defer { XCUIDevice.shared.orientation = .portrait }
@@ -38,6 +38,10 @@ final class LatestReturnTests: XCTestCase {
         if reflow == .none {
             XCTAssertEqual(row.frame.minY, before, accuracy: 3)
         } else {
+            // The folded Duo's simulator does not turn from a test (NOTES.md).
+            if ProcessInfo.processInfo.environment["AM_DEVICE"] == "duo", app.frame.width < app.frame.height {
+                throw XCTSkip("This simulator did not turn.")
+            }
             XCTAssertGreaterThan(app.frame.width, app.frame.height, "The test needs a landscape window")
             let menu = app.buttons["Menu"].firstMatch
             XCTAssertTrue(menu.waitForExistence(timeout: 6))
@@ -49,7 +53,7 @@ final class LatestReturnTests: XCTestCase {
         add(shot)
     }
 
-    func testBackAfterLayoutChange() { roundTrip(.whileReading) }
-    func testLayoutArrivesAfterBack() { roundTrip(.uponReturn) }
-    func testBackWithoutLayoutChange() { roundTrip(.none) }
+    func testBackAfterLayoutChange() throws { try roundTrip(.whileReading) }
+    func testLayoutArrivesAfterBack() throws { try roundTrip(.uponReturn) }
+    func testBackWithoutLayoutChange() throws { try roundTrip(.none) }
 }
