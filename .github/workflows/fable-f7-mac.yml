@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tag: ipad-old, runs: [self-hosted, pundir-mac], minutes: 22, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:ArtificialMindsUITests/Build9FixTests -only-testing:ArtificialMindsUITests/SettingsReturnTests -only-testing:ArtificialMindsUITests/ReaderFixTests -only-testing:ArtificialMindsUITests/ReaderLayerStep4Tests -only-testing:ArtificialMindsUITests/ContentsSelectionVisibilityTests -only-testing:ArtificialMindsUITests/JourneyTests/testPlaceKeptAfterQuitInReader" }
+          - { tag: ipad-patched, runs: [self-hosted, pundir-mac], minutes: 15, device: ipad, type: "iPad Pro 13-inch (M5)", sel: "-only-testing:AMCoreTests/CoverPlanTests -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testCoverStandsWhereThePageSetsIt -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testContentsMarksNothingAtTheTitle -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testExperimentRunsToTheScreensEdge -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testEscapeClosesEveryExperiment" }
     defaults:
       run:
         shell: bash
