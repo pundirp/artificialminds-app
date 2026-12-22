@@ -170,6 +170,34 @@ final class SearchGalleryFixTests: XCTestCase {
         }
     }
 
+    /// TEMPORARY, diagnosis: which drags on the results open a row.
+    func testDiagDragsOnResults() {
+        continueAfterFailure = true
+        for old in ["none", "SP", "KD"] {
+            for (name, press, speed) in [("slow", 0.1, XCUIGestureVelocity.slow), ("quick", 0.02, .slow), ("fast", 0.1, .fast)] {
+                launch(["-uiTestingOld", old])
+                let field = openSearch()
+                field.typeText("protein\n")
+                sleep(2)
+                let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+                let row = app.buttons["Forecast the weather"].firstMatch
+                let was = row.exists ? row.frame : .zero
+                start.press(forDuration: press, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.37)),
+                            withVelocity: speed, thenHoldForDuration: 0.2)
+                usleep(300_000)
+                shot("diag-\(old)-\(name)")
+                sleep(2)
+                let opened = app.buttons["Back"].firstMatch.exists
+                log("diag \(old) \(name): row \(was) then \(row.exists ? row.frame : .zero), reader open \(opened)")
+                if !opened {
+                    field.tap(); sleep(1)
+                    log("diag \(old) \(name): after the field's tap keys \(app.keyboards.firstMatch.exists), reader open \(app.buttons["Back"].firstMatch.exists)")
+                }
+                app.terminate()
+            }
+        }
+    }
+
     // MARK: Gallery
 
     /// Finding 13, by the owner's decision of 22 December: a quiet line at the top of the gallery that opens the

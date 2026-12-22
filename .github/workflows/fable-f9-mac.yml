@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fable-f9-mac-5
+  group: fable-f9-mac-6
   cancel-in-progress: false
 jobs:
   mac:
@@ -22,7 +22,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { tag: se-mac, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testFieldTakesTypingAgainAfterSearch -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testIntroductionLineOpensAndClosesAtEveryTextSize -only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testPinchOutAndBackTenTimes -only-testing:ArtificialMindsUITests/SearchSubmissionTests/testNewQueryStartsAtFirstArticle -only-testing:ArtificialMindsUITests/SearchSubmissionTests/testExpandedArticleIsScopedToOneQuery -only-testing:ArtificialMindsUITests/MenuSearchTests/testReaderMenuPreservesUnderlyingSearchThroughDoneAndBack" }
+          - { tag: se-mac, device: se, type: "iPhone SE (3rd generation)", sel: "-only-testing:ArtificialMindsUITests/SearchGalleryFixTests/testDiagDragsOnResults" }
     defaults:
       run:
         shell: bash

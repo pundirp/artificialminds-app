@@ -93,8 +93,7 @@ struct SearchContent: View {
                     }
                     .padding(.vertical, 6)
                 }
-                .scrollPosition($resultsPosition)
-                .scrollDismissesKeyboard(.interactively)
+                .modifier(DiagScroll(position: $resultsPosition))
                 .clipped()
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
@@ -583,3 +582,13 @@ final class EscapeField: UITextField {
 
 /// How much of a query is searched and kept in the field (review R-21).
 enum SearchCap { static let characters = 200 }
+
+/// TEMPORARY, diagnosis only.
+private struct DiagScroll: ViewModifier {
+    @Binding var position: ScrollPosition
+    func body(content: Content) -> some View {
+        if TestSwitch.old("SP") { content.scrollDismissesKeyboard(.interactively) }
+        else if TestSwitch.old("KD") { content.scrollPosition($position) }
+        else { content.scrollPosition($position).scrollDismissesKeyboard(.interactively) }
+    }
+}
