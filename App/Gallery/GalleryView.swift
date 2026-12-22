@@ -60,6 +60,9 @@ struct GalleryView: View {
             case head(CGFloat, CGFloat)
         }
         var place: Place?
+        /// The finger has scrolled since the place was last noted. The scroll also reports that it rests as it first
+        /// appears, at the top: noted then, a launch wiped the place it was about to bring back.
+        var scrolled = false
         /// Where the rows begin, in points from the gallery's top.
         var rowsTop: CGFloat = 0
         var move: Task<Void, Never>?
@@ -84,7 +87,6 @@ struct GalleryView: View {
         case .head(let y, _): LastPlace.save("@\(Int(y))", LastPlace.galleryRow)
         case nil: LastPlace.save(nil, LastPlace.galleryRow)
         }
-        model.trace("gallery place: rests at \(Int(y)), rows from \(Int(rest.rowsTop)), kept \(LastPlace.read(LastPlace.galleryRow) ?? "none")")
     }
 
     /// Brings the noted place back, once the new layout stands. `height`: the scroll's own height.
@@ -240,10 +242,12 @@ struct GalleryView: View {
             .onScrollPhaseChange { old, phase, context in
                 if phase == .tracking || phase == .interacting { gridOrigin = nil; rest.move?.cancel() }
                 // Come to rest after a finger (or a fling), never after the app's own scrolling.
-                if phase == .idle, old != .animating {
+                if phase == .idle, old != .animating, rest.scrolled {
+                    rest.scrolled = false
                     settle(at: context.geometry.contentOffset.y + context.geometry.contentInsets.top, rows)
                 }
                 if phase == .interacting {
+                    rest.scrolled = true
                     LastPlace.save(nil, LastPlace.galleryPicture)
                 }
             }
@@ -258,7 +262,6 @@ struct GalleryView: View {
                     } else if let kept {
                         rest.place = .row(kept)
                     }
-                    model.trace("gallery place: appears with \(rows.count) rows, kept \(kept ?? "none")")
                     restore(proxy, rowOf, height: g.size.height, turned: false)
                 }
                 restored = true
