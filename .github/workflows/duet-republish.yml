@@ -1,0 +1,23 @@
+name: duet-republish
+# Publishes the saved rounds of an earlier walk again: scaled pictures, to duet/shots alone, on GitHub's own Linux machine.
+on:
+  push:
+    branches: [duet/walk]
+    paths: ['.github/duet/republish.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  republish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the publisher (this commit)
+        run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -c "import PIL" 2> /dev/null || python3 -m pip install -q pillow
+      - name: Publish
+        run: for r in $(cat src/.github/duet/republish.txt); do rm -rf shots; python3 -u src/.github/duet/publish.py "$r" --once; done

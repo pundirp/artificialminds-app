@@ -74,7 +74,8 @@ def take(name, art):
             f.write(f"# Run {run}, {name}, {key}\n\nApp: main 9dbb4ae. Each picture's name is its step's name in the list below.\n\n## Steps and what the walker did\n\n```\n{log}```\n\n## Pictures\n\n")
             for p in files: f.write(f"- {p}\n")
     git("add", "-A")
-    git("commit", "-q", "-m", f"[Duet] Pictures of run {run}, {name} (app: main 9dbb4ae)")
+    if git("commit", "-q", "-m", f"[Duet] Pictures of run {run}, {name} (app: main 9dbb4ae)", ok=False).returncode:
+        print("DUET nothing new in", name, flush=True); return
     for _ in range(6):
         if git("push", "-q", "origin", "HEAD:refs/heads/duet/shots", ok=False).returncode == 0:
             print("DUET published", name, made, "pictures", flush=True); return
