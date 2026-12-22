@@ -7,6 +7,10 @@
 #
 # Which devices: all three, unless the pushed commit's message holds a line such as "[devices: ipad]" or
 # "[devices: iphone, duo]". Then only those are taken, and the other devices' files stay as they are.
+# Which parts of the iPad: store, library-1 and library-2, unless the message also holds a line such as "[parts: gallery]"
+# (only together with "[devices: ipad]"). The fourth part, gallery, is only taken when named: the gallery's grid with the
+# iPad on its side, a few minutes on the owner's Mac. New library screens then join the ones already filed, and without
+# "store" the store set and CHECK.md are not touched. Example: "[devices: ipad] [parts: gallery]".
 #
 #   plan:   one Linux job. It reads the devices from the message and fixes the one commit of main that every job builds.
 #   shoot:  the iPhone and the Duo, on GitHub's Macs, one after the other. The iPhone job takes the iPhone 17 Pro set;
@@ -49,6 +53,8 @@ jobs:
       ipad: ${{ steps.p.outputs.ipad }}
       only: ${{ steps.p.outputs.only }}
       main: ${{ steps.p.outputs.main }}
+      ipad_parts: ${{ steps.p.outputs.ipad_parts }}
+      parts: ${{ steps.p.outputs.parts }}
     steps:
       - id: p
         env:
@@ -65,6 +71,16 @@ jobs:
           asked = [d for d in re.split(r"[\s,]+", m.group(1).lower()) if d] if m else known
           if not asked or any(d not in known for d in asked):
               sys.exit("[devices: ...] takes iphone, ipad and duo")
+          mac = {"store": {"part": "store", "folder": "ipad", "library": ""},
+                 "library-1": {"part": "library-1", "folder": "ipad-library", "library": "1"},
+                 "library-2": {"part": "library-2", "folder": "ipad-library-2", "library": "2"},
+                 "gallery": {"part": "gallery", "folder": "ipad-gallery", "library": "gallery"}}
+          p = re.search(r"\[parts:([^\]]*)\]", os.environ.get("MESSAGE", ""), re.I)
+          parts = [x for x in re.split(r"[\s,]+", p.group(1).lower()) if x] if p else []
+          if p and (not parts or any(x not in mac for x in parts) or asked != ["ipad"]):
+              sys.exit("[parts: ...] takes store, library-1, library-2 and gallery, with [devices: ipad]")
+          print("ipad_parts=" + json.dumps([mac[x] for x in mac if x in (parts or ["store", "library-1", "library-2"])]))
+          print("parts=" + ",".join(parts))
           jobs = {"iphone": {"job": "iphone", "devices": "iphone:iPhone 17 Pro|iPhone 18 Pro|iPhone 17", "create": "iphone"},
                   # CI's Duo (ci.yml): found by name, or created from its device type if the image has one.
                   "duo": {"job": "duo", "devices": "duo:iPhone Duo", "create": "duo"}}
@@ -252,10 +268,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        include:
-          - {part: store, folder: ipad, library: ""}
-          - {part: library-1, folder: ipad-library, library: "1"}
-          - {part: library-2, folder: ipad-library-2, library: "2"}
+        include: ${{ fromJSON(needs.plan.outputs.ipad_parts) }}
     defaults:
       run:
         shell: bash
@@ -390,6 +403,7 @@ jobs:
           set +e
           T="-only-testing:ArtificialMindsUITests/StoreScreenshots"
           if [ "${{ matrix.part }}" = store ]; then SEL="$T/testStoreScreenshots $T/testStoreScreenshotsEditorial"; WANT=48
+          elif [ "${{ matrix.part }}" = gallery ]; then SEL="$T/testStoreScreenshotsLibrary"; WANT=3
           else SEL="$T/testStoreScreenshotsLibrary"; WANT=10; fi
           OUT="out/${{ matrix.folder }}"; SIM="$(cat work/sim.txt)"
           for attempt in 1 2; do
@@ -464,7 +478,7 @@ jobs:
         run: |
           python3 -m pip install --quiet pillow
           set +e
-          python3 Submission/screenshot-driver/finish.py "$RUNNER_TEMP/raw" Submission/screenshots ${{ needs.plan.outputs.only && format('--only {0}', needs.plan.outputs.only) }}
+          python3 Submission/screenshot-driver/finish.py "$RUNNER_TEMP/raw" Submission/screenshots ${{ needs.plan.outputs.only && format('--only {0}', needs.plan.outputs.only) }} ${{ needs.plan.outputs.parts && format('--parts {0}', needs.plan.outputs.parts) }}
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat Submission/screenshots/CHECK.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -486,6 +500,8 @@ jobs:
           if [ "${{ steps.check.outputs.status }}" = "0" ]; then
             git add -A Submission/screenshots
             msg="Store screenshots and library from main $sha"
+            PARTS="${{ needs.plan.outputs.parts }}"
+            if [ -n "$PARTS" ]; then sha="${{ needs.plan.outputs.main }}"; msg="iPad screenshots ($PARTS) from main ${sha:0:7}"; fi
           else
             git checkout -- Submission/screenshots/plain Submission/screenshots/sources Submission/screenshots/CHECK.md 2>/dev/null || true
             git clean -fdq Submission/screenshots/plain Submission/screenshots/sources || true

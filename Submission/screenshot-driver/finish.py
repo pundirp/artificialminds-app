@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Turn the exported UI-test attachments into the App Store screenshot set, and check every file.
 
-Usage: finish.py RAW_DIR OUT_DIR [--only ipad[,iphone,duo]]
+Usage: finish.py RAW_DIR OUT_DIR [--only ipad[,iphone,duo]] [--parts gallery[,store,library-1,library-2]]
+
+With --parts, the run took only those parts: the library's new screens go in beside the ones already filed, which stay,
+and without "store" among the parts plain/, sources/ and CHECK.md are not touched.
 
 With --only, the run took those devices alone: only their folders in plain/ and sources/ are replaced, only they must be
 complete, and CHECK.md keeps the other devices' lines from the earlier run, under their own `main` commit.
@@ -29,7 +32,7 @@ import re
 import shutil
 import sys
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 SLOTS = {
     "iphone": ("iphone-dynamic-island-medium", (1206, 2622), "iPhone 17 Pro simulator"),
@@ -78,7 +81,7 @@ def library_attachments(folder):
 
 def flatten_png(src, dest):
     """Re-saves a picture as 8-bit RGB PNG; anything transparent is laid on white. Returns the pixel size."""
-    im = Image.open(src)
+    im = ImageOps.exif_transpose(Image.open(src))
     if im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA")
         flat = Image.new("RGB", im.size, (255, 255, 255))
@@ -90,7 +93,7 @@ def flatten_png(src, dest):
     return im.size
 
 
-def library(records, shas, out):
+def library(records, shas, out, merge=False):
     """Files the library and writes library/INDEX.md. Never fails the run."""
     root = os.path.join(out, "library")
     taken, skipped = {}, {}
@@ -113,8 +116,18 @@ def library(records, shas, out):
     for device in devices:
         slot = SLOTS[device][0]
         folder = os.path.join(root, slot)
-        shutil.rmtree(folder, ignore_errors=True)
-        os.makedirs(folder)
+        old_missing, old_sha = {}, ""
+        if merge and os.path.isdir(folder):
+            for name, use in (("not-taken.tsv", "tsv"), ("main-commit.txt", "sha")):
+                path = os.path.join(folder, name)
+                text = open(path).read() if os.path.exists(path) else ""
+                if use == "sha":
+                    old_sha = text.strip()
+                else:
+                    old_missing = {tuple(l.split("\t")[:2]): l.split("\t")[2] for l in text.splitlines() if l.count("\t") == 2}
+        else:
+            shutil.rmtree(folder, ignore_errors=True)
+        os.makedirs(folder, exist_ok=True)
         for (d, section, name), path in sorted(taken.items()):
             if d != device:
                 continue
@@ -124,13 +137,16 @@ def library(records, shas, out):
             except Exception as e:   # a damaged file is listed as not taken; it never stops the others
                 skipped[(device, section, name)] = f"the picture could not be read ({e.__class__.__name__})"
         lines = []
-        for section, name in wanted:
+        for section, name in sorted(set(wanted) | set(old_missing)):
             if os.path.exists(os.path.join(folder, section, name + ".png")):
                 continue
-            reason = skipped.get((device, section, name), "not reached on this device (no picture and no note)")
+            reason = skipped.get((device, section, name), old_missing.get((section, name), "not reached on this device (no picture and no note)"))
             lines.append(f"{section}\t{name}\t{reason}")
         open(os.path.join(folder, "not-taken.tsv"), "w").write("".join(l + "\n" for l in lines))
-        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2", "")
+        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2") or shas.get(f"{device}-gallery", "")
+        if old_sha and sha and not old_sha.startswith(sha):
+            sha = f"{old_sha.split(' ')[0]} (some screens retaken from {sha})"
+        sha = sha or old_sha
         open(os.path.join(folder, "main-commit.txt"), "w").write(sha + "\n")
 
     lines = [
@@ -163,7 +179,7 @@ def library(records, shas, out):
                     continue
                 try:
                     w, h = Image.open(os.path.join(sdir, f)).size
-                    px = f"{w} x {h}" + ("" if not want or (w, h) == want else f" (expected {want[0]} x {want[1]})")
+                    px = f"{w} x {h}" + ("" if not want or (w, h) in (want, want[::-1]) else f" (expected {want[0]} x {want[1]})")
                 except Exception:
                     px = "unreadable"
                 rows.append(f"| {slot}/{section}/{f} | {slot} | {section} | {f[:-4]} | {px} |")
@@ -204,9 +220,10 @@ def earlier_check(out, only):
     return rows, [f"{d} {shas[d]}" for d in kept if d in shas and any(f"/{SLOTS[d][0]}/" in l for l in rows)]
 
 
-def main(raw, out, only=()):
+def main(raw, out, only=(), parts=()):
+    store = not parts or "store" in parts
     kept_rows, kept_shas = earlier_check(out, only) if only else ([], [])
-    for sub in ("plain", "sources"):
+    for sub in ("plain", "sources") if store else ():
         if only:
             for d in only:
                 shutil.rmtree(os.path.join(out, sub, SLOTS[d][0]), ignore_errors=True)
@@ -232,9 +249,13 @@ def main(raw, out, only=()):
 
     # The library first, on its own: nothing in it changes the store set's result below.
     try:
-        library(lib_records, shas, out)
+        library(lib_records, shas, out, merge=bool(parts) and not {"library-1", "library-2"} <= set(parts))
     except Exception as e:
         print(f"The library could not be filed: {e!r}", file=sys.stderr)
+    if not store:
+        taken = sum(1 for r in lib_records if not r[3])
+        print(f"No store set in this run; {taken} library pictures.")
+        return 0 if taken else 1
 
     rows = []
     if only:
@@ -331,4 +352,9 @@ if __name__ == "__main__":
         del args[i:i + 2]
         if any(d not in SLOTS for d in chosen):
             sys.exit("--only takes iphone, ipad and duo")
-    sys.exit(main(args[0], args[1], chosen))
+    parts = []
+    if "--parts" in args:
+        i = args.index("--parts")
+        parts = [p for p in args[i + 1].split(",") if p]
+        del args[i:i + 2]
+    sys.exit(main(args[0], args[1], chosen, parts))

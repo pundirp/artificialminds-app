@@ -30,7 +30,18 @@ final class StoreScreenshots: XCTestCase {
 
     private func tab(_ name: String) -> XCUIElement {
         let inBar = app.tabBars.buttons[name]
-        return inBar.exists ? inBar.firstMatch : app.buttons[name].firstMatch
+        if inBar.exists { return inBar.firstMatch }
+        let b = app.buttons[name].firstMatch
+        if b.exists { return b }
+        // On its side an iPad shows the tabs as the rows of a sidebar, which are cells and no buttons.
+        let row = app.cells[name].firstMatch
+        return row.exists ? row : b
+    }
+
+    /// No test leaves the simulator on its side, whatever happened in it.
+    override func tearDown() {
+        XCUIDevice.shared.orientation = .portrait
+        super.tearDown()
     }
 
     private func button(containing text: String) -> XCUIElement {
@@ -310,8 +321,8 @@ final class StoreScreenshots: XCTestCase {
         let asked = ProcessInfo.processInfo.environment["AM_LIBRARY_MINUTES"].flatMap { Double($0) }
         return (asked ?? 55) * 60
     }()
-    /// AM_LIBRARY_PART splits the library between two jobs: "1" is everything but the essays, "2" the essays. Unset:
-    /// all of it.
+    /// AM_LIBRARY_PART splits the library between two jobs: "1" is everything but the essays, "2" the essays.
+    /// "gallery" is the iPad's landscape gallery alone. Unset: all of it.
     private var libraryPart: String { ProcessInfo.processInfo.environment["AM_LIBRARY_PART"] ?? "" }
 
     private var overBudget: Bool { Date().timeIntervalSince(libraryStart) > libraryBudget }
@@ -329,7 +340,9 @@ final class StoreScreenshots: XCTestCase {
             return
         }
         sleep(1)
-        let screen = XCUIScreen.main.screenshot()
+        // On its side the app's own screenshot comes the right way up (it covers the whole screen, status bar included).
+        let win = app.windows.firstMatch.frame
+        let screen = win.width > win.height ? app.screenshot() : XCUIScreen.main.screenshot()
         let a = XCTAttachment(screenshot: screen)
         a.name = "\(slot)__lib__\(section)__\(name)"
         a.lifetime = .keepAlways
@@ -1182,31 +1195,94 @@ final class StoreScreenshots: XCTestCase {
         backToTabs()
     }
 
-    /// The gallery's grid at its top, "The Collection" just under the tab bar.
-    private func tilesGallery(_ s: String, _ name: String, landscape: Bool) {
-        if landscape {
-            XCUIDevice.shared.orientation = .landscapeLeft
-            sleep(3)
-        }
-        defer {
-            if landscape {
-                XCUIDevice.shared.orientation = .portrait
-                sleep(3)
-            }
-        }
+    /// The gallery's grid at its top, "The Collection" just under the bar.
+    private func tilesGallery(_ s: String, _ name: String) {
         guard goTab("Gallery") else {
             libSkip(s, name, "the Gallery tab was not found")
             return
         }
         _ = tapIf(tab("Gallery"))   // a second tap takes the list back to its top
         sleep(4)
-        let header = app.staticTexts["The Collection"].firstMatch
-        if settle(header, atY: barBottom + 24) {
+        if settle(app.staticTexts["The Collection"].firstMatch, atY: barBottom + 24) {
             sleep(3)   // the pictures arrive
             libShot(s, name)
         } else {
             libSkip(s, name, "the collection's heading was not found")
         }
+    }
+
+    /// The same grid with the iPad on its side. The tab is opened and the heading found upright; then the iPad is turned.
+    /// On its side the tabs stand in a sidebar: one picture with it, then it is closed and the grid has the whole width,
+    /// at its top and one screen further down. Upright again at the end, however this ends.
+    private func tilesGalleryLandscape(_ s: String) {
+        let beside = "14-gallery-grid-landscape-sidebar", wide = "07-gallery-grid-landscape", down = "15-gallery-grid-landscape-down"
+        defer {
+            XCUIDevice.shared.orientation = .portrait
+            sleep(3)
+        }
+        XCUIDevice.shared.orientation = .portrait
+        guard goTab("Gallery") else {
+            for n in [beside, wide, down] { libSkip(s, n, "the Gallery tab was not found") }
+            return
+        }
+        _ = tapIf(tab("Gallery"))
+        sleep(4)
+        let header = app.staticTexts["The Collection"].firstMatch
+        _ = settle(header, atY: barBottom + 24)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        var turned = false
+        for _ in 0..<10 where !turned {
+            sleep(1)
+            let w = app.windows.firstMatch.frame
+            turned = w.width > w.height
+        }
+        sleep(4)   // the grid is laid out again for the new width
+        guard turned else {
+            for n in [beside, wide, down] { libSkip(s, n, "the iPad did not turn on its side") }
+            return
+        }
+        let row = app.cells["Gallery"].firstMatch
+        if row.exists && row.isHittable {
+            if settle(header, atY: barBottom + 24) {
+                sleep(3)
+                libShot(s, beside)
+            } else {
+                libSkip(s, beside, "the collection's heading was not found")
+            }
+            let toggles = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'sidebar'"))
+            for k in 0..<min(toggles.count, 3) {
+                let t = toggles.element(boundBy: k)
+                if t.exists && t.isHittable { t.tap(); break }
+            }
+            sleep(4)
+            if row.exists && row.isHittable { print("LIBRARY the sidebar did not close") }
+        } else {
+            libSkip(s, beside, "no sidebar on this iPad")
+        }
+        guard settle(header, atY: barBottom + 24) else {
+            libSkip(s, wide, "the collection's heading was not found")
+            libSkip(s, down, "the collection's heading was not found")
+            return
+        }
+        sleep(4)   // the pictures arrive
+        libShot(s, wide)
+        // One screen down, in two drags with no fling, then the first whole row set just under the bar.
+        for _ in 0..<2 {
+            let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.88))
+            let b = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.46))
+            a.press(forDuration: 0.05, thenDragTo: b, withVelocity: .slow, thenHoldForDuration: 0.4)
+            sleep(1)
+        }
+        let edge = barBottom
+        var first: XCUIElement? = nil
+        var top = CGFloat.greatestFiniteMagnitude
+        for b in app.scrollViews.buttons.allElementsBoundByIndex.prefix(80) {
+            let f = b.frame
+            if f.height > 120 && f.minY > edge && f.minY < top { first = b; top = f.minY }
+        }
+        if let first { _ = settle(first, atY: edge + 16) }
+        sleep(4)
+        libShot(s, down)
     }
 
     /// A Likely Story: the two-passage quiz with Passage A chosen, and the Pangram dials before and after a run.
@@ -1295,11 +1371,11 @@ final class StoreScreenshots: XCTestCase {
         tilesAttention(s)
         tilesLight(s)
         if isPad {
-            tilesGallery(s, "07-gallery-grid-landscape", landscape: true)
+            tilesGalleryLandscape(s)
         } else {
             libSkip(s, "07-gallery-grid-landscape", "taken on the iPad only")
         }
-        tilesGallery(s, "08-gallery-grid-portrait", landscape: false)
+        tilesGallery(s, "08-gallery-grid-portrait")
         tilesLikelyStory(s)
         if isPad {
             tilesLaw(s)
@@ -1323,6 +1399,11 @@ final class StoreScreenshots: XCTestCase {
             return
         }
         sleep(10)   // Home's pictures arrive from the site
+        if libraryPart == "gallery" {
+            tilesGalleryLandscape("store-tiles")
+            backToTabs()
+            return
+        }
         if libraryPart != "2" {
             libraryTiles()
             libraryHome()
