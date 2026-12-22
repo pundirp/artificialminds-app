@@ -700,7 +700,10 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.send(["type": "goto", "steps": [["kind": "heading", "id": jump.id]], "tint": true])
             // A long jump on a large screen could leave the reading area unpainted for seconds (tester B-03, iPad
             // Pro 13): nudge WebKit to draw where the page now is.
-            context.coordinator.nudge(after: [0.15, 0.6])
+            context.coordinator.nudgeIfBlank(after: [0.15, 0.6], jump: true)
+            #if DEBUG
+            context.coordinator.watchSteady(landing: true)
+            #endif
         }
     }
 
@@ -963,6 +966,7 @@ struct SiteWebView: UIViewRepresentable {
                     self.parent.model.trace(String(format: "painted (%.0f ms after asking)", Date().timeIntervalSince(started) * 1000))
                     #if DEBUG
                     self.drawEnded()
+                    self.steady?.painted()
                     #endif
                     self.parent.onEvent(.painted)
                 }
@@ -972,6 +976,15 @@ struct SiteWebView: UIViewRepresentable {
         init(parent: SiteWebView) { self.parent = parent }
 
         #if DEBUG
+        /// Tests of a still page (SteadyWatch): on only with AM_STEADY.
+        private var steady: SteadyWatch?
+        func watchSteady(landing: Bool = false) {
+            guard SteadyWatch.seconds > 0, let web else { return }
+            steady = SteadyWatch(web) { [weak self] in self?.parent.model.trace($0) }
+            guard landing else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in self?.steady?.settled() }
+        }
+
         // MARK: Step 7c diagnostics (DrawDiag.on only)
         private var drawToken = 0
         private var stuck = false
@@ -1149,10 +1162,14 @@ struct SiteWebView: UIViewRepresentable {
                       "platform": "ios", "oldPlace": TestSwitch.old("S704")])
                 installEnding()
                 restore()
+                #if DEBUG
+                watchSteady()
+                #endif
                 // The page is shown 0.8 s after "ready" when its last picture is still on its way, before WebKit's
                 // didFinish and its nudges: the essay could then stay white under the bars until a scroll (testers C-19
                 // and A retest R2-a-09, "Can Artificial Minds Feel?" on the SE). Nudged as the cover lifts and after.
-                nudge(after: [0.9, 1.4, 2.2, 3.5])
+                seenDrawn = false
+                nudgeIfBlank(after: [0.9, 1.4, 2.2, 3.5])
                 // A jump asked for while the page was loading (review R-18).
                 if let jump = parent.jump, jump.token != jumpToken {
                     jumpToken = jump.token
@@ -1318,6 +1335,9 @@ struct SiteWebView: UIViewRepresentable {
             DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(last + 200)) { [weak self] in
                 guard let self else { return }
                 self.parent.model.trace("restore settled")
+                #if DEBUG
+                self.steady?.settled()
+                #endif
                 self.parent.onEvent(.restored)
             }
         }
@@ -1415,17 +1435,81 @@ struct SiteWebView: UIViewRepresentable {
             #if DEBUG
             if DrawDiag.on && parent.bridge { parent.model.trace("draw: at didFinish: " + DrawDiag.ui(webView)) }
             // UI tests only: a test hands in a script that measures the page, and reads its answer in the trace.
+            if !parent.bridge { watchSteady() }
             if TestSwitch.uiTesting, let probe = ProcessInfo.processInfo.environment["AM_PROBE"] { measure(webView, with: probe) }
             #endif
             parent.onEvent(.loaded)
             // A page loaded while its view was barely visible can stay unpainted until it scrolls (testers A14, C-19:
             // a blank page, its buttons in place): nudge WebKit to draw, twice.
-            nudge(after: [0.3, 1.2])
+            nudgeIfBlank(after: [0.3, 1.2])
         }
 
-            /// Moves the page by one point, and back on the next frame, which makes WebKit work out what is in view and
+        /// Set once this load's page was seen drawn: the checks after a load end there.
+        private var seenDrawn = false
+
+        /// WebKit asked to draw, at these times, a page that is on the screen and blank (testers A14, C-19, R2-a-09, B-03).
+        /// A page that is drawn is never touched: the one-point push of nudge(after:) ran six times in the first four
+        /// seconds of every page, and the owner saw About move up and down as it opened (build 11, 22 December 2026).
+        /// After a jump each half of the page is looked at, since the part that comes in late can be one of them.
+        /// `-uiTestingOld NUDGE` pushes every time, as before.
+        func nudgeIfBlank(after delays: [Double], jump: Bool = false) {
+            for delay in delays {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                    guard let self, !self.gone, let web = self.web, web.window != nil, jump || !self.seenDrawn else { return }
+                    if !TestSwitch.old("NUDGE") {
+                        guard self.looksBlank(web, halves: jump) else {
+                            if !jump { self.seenDrawn = true }
+                            return
+                        }
+                        self.parent.model.trace("nudge: the page is blank")
+                    }
+                    self.nudge(after: [0])
+                }
+            }
+        }
+
+        /// The page's part of the screen, under the bar, is one flat colour: nothing of it is drawn. Read from what is on
+        /// the screen now, at a quarter of its size. The right edge, where the scroll bar stands, is left out.
+        private func looksBlank(_ web: WKWebView, halves: Bool) -> Bool {
+            let small = CGSize(width: (web.bounds.width / 4).rounded(), height: (web.bounds.height / 4).rounded())
+            let top = Int((parent.insets.top / 4).rounded(.up)) + 2, right = Int(small.width) - 4
+            guard right > 8, Int(small.height) - top > 16 else { return false }
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            format.opaque = true
+            let image = UIGraphicsImageRenderer(size: small, format: format).image { context in
+                UIColor.white.setFill()
+                context.fill(CGRect(origin: .zero, size: small))
+                web.drawHierarchy(in: CGRect(origin: .zero, size: small), afterScreenUpdates: false)
+            }
+            guard let cg = image.cgImage, let space = CGColorSpace(name: CGColorSpace.sRGB) else { return true }
+            let w = cg.width, h = cg.height
+            var pixels = [UInt8](repeating: 0, count: w * h * 4)
+            let read = pixels.withUnsafeMutableBytes { p -> Bool in
+                guard let c = CGContext(data: p.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                                        space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+                c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+                return true
+            }
+            guard read else { return true }
+            func flat(_ rows: Range<Int>) -> Bool {
+                let first = rows.lowerBound * w * 4
+                for y in rows {
+                    for x in 0..<min(right, w) {
+                        let i = (y * w + x) * 4
+                        for c in 0..<3 where abs(Int(pixels[i + c]) - Int(pixels[first + c])) > 6 { return false }
+                    }
+                }
+                return true
+            }
+            let middle = (top + h) / 2
+            return halves ? flat(top..<middle) || flat(middle..<h) : flat(top..<h)
+        }
+
+        /// Moves the page by one point, and back on the next frame, which makes WebKit work out what is in view and
         /// draw it: a move and its undo in the same turn of the run loop could cancel out before WebKit saw either
-        /// (R2-a-09: a white page until the reader scrolled). A scroll the reader is making is left alone.
+        /// (R2-a-09: a white page until the reader scrolled). A scroll the reader is making is left alone. A reader sees
+        /// the move, so it is only for a page behind the reader's cover, or a blank one (nudgeIfBlank).
         func nudge(after delays: [Double]) {
             for delay in delays {
                 DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak web = self.web, weak self] in
