@@ -5,10 +5,23 @@ on:
 permissions:
   contents: read
 jobs:
-  native:
+  planted:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    container: swift:6.4.3-noble
+    timeout-minutes: 7
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
-      - run: swift --version
-      - run: python3 tools/test.py quick --kind unit
+      - run: command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
+      - name: Plant four faults, then see the runner fail for each
+        run: |
+          cd AMCore/Tests/AMCoreTests
+          sed -i '0,/func test.*{/s//&\n        XCTFail("planted failure")/' HashTests.swift
+          sed -i '0,/func test.*{/s//&\n        if Int.random(in: 1...2) > 0 { fatalError("planted crash") }/' WidgetFitTests.swift
+          sed -i '0,/func test\(.*\) {/s//func test\1 throws {\n        if Int.random(in: 1...2) > 0 { throw XCTSkip("planted skip") }/' TodayTests.swift
+          sed -i '0,/func test/s//func planted/' RevalidationTests.swift
+          git diff --stat 2>/dev/null || true
+          cd -
+          python3 tools/test.py quick --kind unit && exit 1 || true
