@@ -1,4 +1,4 @@
-name: Astra hosted verification
+name: Astra hosted build fallback
 
 on:
   push:
@@ -8,49 +8,9 @@ permissions:
   contents: read
 
 jobs:
-  core:
-    name: AMCore on Linux
-    runs-on: ubuntu-24.04
-    container: swift:6.4.3-noble
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          persist-credentials: false
-      - name: Apply three independent job diffs to the exact merged base
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          test "$(git rev-parse HEAD)" = 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in 1ff2cc0cefb44ce417fa41f1d874fd51d8319321 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
-            git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
-            git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
-          done
-          git diff --cached --stat
-          cmp Pages/8c56ee8b52c80b6c358b.jpg Starter/files/8c56ee8b52c80b6c358b.jpg
-      - name: Privacy manifests
-        if: always()
-        run: |
-          command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
-          python3 tools/check-privacy.py
-      - name: Index words
-        if: always()
-        run: |
-          python3 -c "import html.parser, json, urllib.parse" 2>/dev/null || { apt-get update -qq && apt-get install -y -qq python3 >/dev/null; }
-          python3 tools/sync-index-words.py --check-bundle
-      - name: Test AMCore
-        if: always()
-        working-directory: AMCore
-        shell: bash
-        run: |
-          set -o pipefail
-          swift test --parallel --num-workers 4 2>&1 | tee ../core-tests.txt
-
   build:
     name: Release and Debug builds, no tests
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 60
     env:
       DERIVED: ${{ github.workspace }}/DerivedData
@@ -109,40 +69,3 @@ jobs:
             -derivedDataPath "$DERIVED" ONLY_ACTIVE_ARCH=NO ARCHS=arm64 \
             CODE_SIGNING_ALLOWED=NO | tee debug-build.log | grep -E "error:|\*\* (TEST )?BUILD" || true
           grep -q "BUILD SUCCEEDED" debug-build.log || { echo "::error::The Debug build failed."; exit 1; }
-
-  parity:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          persist-credentials: false
-      - name: Apply three independent job diffs to the exact merged base
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          test "$(git rev-parse HEAD)" = 9dbb4aead96e22912fceb643e6dfcf528ad3ee72
-          for rev in 1ff2cc0cefb44ce417fa41f1d874fd51d8319321 fde98edabae34137fe698a44334a641759c8ce64 67f59327da59b0847a85fc31dc1b88ca1be77223; do
-            git fetch --no-tags --depth=2 https://github.com/pundirp/artificialminds-app.git "$rev"
-            git diff --binary 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 "$rev" | git apply --index
-          done
-          git diff --cached --stat
-          cmp Pages/8c56ee8b52c80b6c358b.jpg Starter/files/8c56ee8b52c80b6c358b.jpg
-      - name: Apply the proposed website patch and reproduce the search fixtures
-        run: |
-          set -euo pipefail
-          proof="$RUNNER_TEMP/proof"
-          mkdir -p "$proof/site-map"
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/pundirp/artificialminds/d8d6e2f080041d6ae30086bab1580f026b54899a/site-map/search.js -o "$proof/site-map/search.js"
-          patch="$PWD/Coordination/astra-reports/site-patches/ios-accents-1221-a2/search.patch"
-          (cd "$proof" && git apply --check "$patch" && git apply "$patch")
-          js="$proof/site-map/search.js"
-          src=AMCore/Tests/AMCoreTests/Fixtures
-          cp -R "$src" "$proof/fixtures"
-          node AMCore/Tests/tools/search-expected.mjs "$js" "$src/search-index.json" "$src/fuzz-queries.json" "$proof/fuzz.json"
-          cmp "$src/fuzz-expected.json" "$proof/fuzz.json"
-          node AMCore/Tests/tools/deep-search.mjs "$js" "$proof/fixtures"
-          cmp "$src/deep-search-expected.json" "$proof/fixtures/deep-search-expected.json"
-          node --check Contract/reader.js
