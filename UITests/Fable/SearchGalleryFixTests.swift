@@ -215,7 +215,7 @@ final class SearchGalleryFixTests: XCTestCase {
         let fields = app.textFields.matching(identifier: "search-field").allElementsBoundByIndex
         log("menu search: fields " + fields.map { "\($0.value ?? "-") hittable \($0.isHittable) \($0.frame)" }.joined(separator: " | "))
         XCTAssertTrue(fields.contains { $0.isHittable && $0.value as? String == "getting wet" })
-        app.buttons["Done"].allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Done'")).allElementsBoundByIndex.last { $0.isHittable }?.tap()
         let back = app.buttons["Back"].firstMatch
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 10))
         back.tap()
