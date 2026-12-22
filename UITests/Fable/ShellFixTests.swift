@@ -199,6 +199,31 @@ final class ShellFixTests: XCTestCase {
             .waitForExistence(timeout: 10), "the strip opens the essay it names")
     }
 
+    /// A quit while About is open comes back to About.
+    func testAboutComesBackAfterAQuit() {
+        app = XCUIApplication()
+        let base = ["-uiTesting", "-uiTestingOffline", "-uiTestingRestore", "-latestLastVisit", "", "-introDismissed", "YES"]
+        app.launchArguments = base + ["-uiTestingForgetPlace"]
+        app.launch()
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 60))
+        openSettings()
+        let about = app.buttons["About Artificial Minds"].firstMatch
+        for _ in 0..<12 where !(about.exists && about.isHittable) { nudge(-0.2) }
+        about.tap()
+        waitShown()
+        let words = app.webViews.firstMatch
+        XCTAssertTrue(words.waitForExistence(timeout: 10))
+        sleep(1)
+        app.terminate()
+        app.launchArguments = base
+        app.launch()
+        waitShown()
+        shot("about-after-quit")
+        XCTAssertTrue(app.buttons["Back"].firstMatch.exists && app.webViews.firstMatch.exists, "About is open again")
+        back()
+        XCTAssertTrue(tab("Home").waitForExistence(timeout: 10))
+    }
+
     // MARK: 2. Home (B8, B9, B34, owner's 9)
 
     func testHomeIsClear() {

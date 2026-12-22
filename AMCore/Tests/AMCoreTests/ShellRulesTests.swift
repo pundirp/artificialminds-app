@@ -199,3 +199,17 @@ final class DeviceSizesTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(s.gallery, 0)
     }
 }
+
+/// A relaunch while About or the privacy policy is open comes back to it, and never to a page outside the app.
+final class KeptSitePageTests: XCTestCase {
+    func testSitePagesComeBack() {
+        let router = LinkRouter(index: Fixture.index)
+        for path in ["about/about.html", "privacy/privacy.html"] {
+            let url = SiteURL.root.appendingPathComponent(path)
+            XCTAssertEqual(router.keptScreen("page:" + url.absoluteString, lastPicture: nil), .sitePage(url))
+        }
+        for other in ["https://example.com/a.html", "https://artificial-minds.org/", "https://artificial-minds.org/stats/stats.html", ""] {
+            XCTAssertNil(router.keptScreen("page:" + other, lastPicture: nil), other)
+        }
+    }
+}

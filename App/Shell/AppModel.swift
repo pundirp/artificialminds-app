@@ -450,6 +450,7 @@ final class AppModel {
     /// gallery; now the essay (at its kept place) or the picture comes back over the tab it was opened from.
     var openScreenKey: String? {
         if let id = readerPath.last?.pieceID { return "reader:" + id }
+        if let page = readerPath.last?.url { return "page:" + page.absoluteString }
         if let p = presentedPicture { return "picture:" + p.pictureID }
         if let x = presentedExperiment { return "experiment:" + x.pieceID }
         return nil

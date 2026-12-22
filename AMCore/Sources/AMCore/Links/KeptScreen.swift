@@ -1,3 +1,5 @@
+import Foundation
+
 extension LinkRouter {
     /// Resolve an automatic return against this index. A saved screen may only reopen
     /// in its original presenter. In particular, never follow an outside link on launch.
@@ -13,6 +15,12 @@ extension LinkRouter {
                 return .picture(id: candidate)
             }
             return nil
+        }
+
+        // About and the privacy policy: pages of the site with no piece of their own.
+        if parts[0] == "page" {
+            guard let url = URL(string: id), case .sitePage(let page) = route(url) else { return nil }
+            return .sitePage(page)
         }
 
         guard let piece = index.pieces.first(where: { $0.id == id }), piece.status.isShown else { return nil }
