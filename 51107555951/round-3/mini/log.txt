@@ -1,0 +1,33 @@
+000 root [root] 3072 ms: at the tabs after 1 taps
+000 tap [menu] 1577 ms: tap 'Menu' id= [696,98 44x44]
+000 drag [menu-lower] 1026 ms: dragged
+001 tap [finch-open] 1781 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [98,361 174x223]
+027 walk [finch] 56831 ms: end after 25 screens
+027 root [root] 1699 ms: at the tabs after 1 taps
+027 tap [e] 1610 ms: tap 'Experiments' id= [458,36 129x36]
+028 tap [x5-open] 1615 ms: tapped after a scroll by the test: '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id= [22,1213 700x184]
+029 until [x5-column] 746 ms: in sight after 0 swipes: 'Crow' id= [175,863 31x16]
+030 drag [x5-swipe-middle] 1020 ms: dragged
+031 drag [x5-swipe-right] 1026 ms: dragged
+032 drag [x5-swipe-fast] 668 ms: dragged
+033 until [x5-column-2] 2122 ms: in sight after 1 swipes: 'Crow' id= [175,328 31x16]
+034 dragel [x5-line] 2995 ms: moved 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [82,550 421x3]
+035 dragel [x5-marker] 3116 ms: moved 'A column of ten things, an adult human at the top and a stone at the bottom, wit' id= [82,483 580x508]
+038 walk [x5-rest] 8035 ms: end after 2 screens
+038 root [root] 1628 ms: at the tabs after 1 taps
+038 tap [e] 1587 ms: tap 'Experiments' id= [458,36 129x36]
+039 tap [x1-open] 1648 ms: tap '1. The Mirror Search. Try to catch the one doing the reading.' id= [22,429 700x184]
+040 tap [x1-begun] 1880 ms: tap 'Begin' id= [74,804 94x48]
+040 tap [x1-c0] 6842 ms: tap 'Continue' id= [180,645 60x45]
+041 tap [x1-c1] 7774 ms: tap 'Continue' id= [180,669 60x45]
+041 tap [x1-c2] 8742 ms: tap 'Continue' id= [180,692 60x45]
+041 tap [x1-c3] 8878 ms: tap 'Continue' id= [180,690 60x45]
+041 tap [x1-c4] 10897 ms: tap 'Continue' id= [180,759 60x45]
+041 tap [x1-c5] 10344 ms: tap 'Continue' id= [180,645 60x45]
+041 tap [x1-c6] 8909 ms: tap 'Continue' id= [180,669 60x45]
+041 tap [x1-c7] 7829 ms: tap 'Continue' id= [180,669 60x45]
+042 tap [x1-c8] 9759 ms: tap 'Continue' id= [180,730 60x45]
+043 tap [x1-field] 1789 ms: tap 'One line' id= [74,582 526x52]
+044 type [x1-typed] 850 ms: typed 'a small hum behind the words', keyboard shown before
+045 tap [x1-filed] 1943 ms: tap 'File it' id= [74,564 92x48]
+051 walk [x1-after] 13744 ms: end after 5 screens
