@@ -1,4 +1,4 @@
-walk 2, run 3: the fifteen items and the older lists on iPhone SE, iPhone 17 Pro Max and iPad mini, app main 33c894a
-devices: se max mini
+walk 2, run 4: the older lists on iPhone Duo folded and open, iPad Pro 13-inch and iPhone 17 Pro, app main 33c894a
+devices: duo ipad pro
 site: 56adb9e1296205c5d272528ee73d964d16e80999
 wait: 20
