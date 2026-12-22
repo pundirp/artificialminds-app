@@ -1,3 +1,2 @@
-# Run 3 on main 81d3831c with the test updates: the suites CI never reached and the ones with old failures first. The
-# search, gallery and shell shards (f, c) wait for the merge that changes them.
-jobs: se-b se-e se-g ipad-a ipad-b ipad-e ipad-g se-d ipad-d se-h ipad-h release
+# Run 4 on main 15841551 (Home and Settings merged) with the test updates. Shard f waits for the search and gallery merge.
+jobs: se-a se-i se-b se-e se-g se-c ipad-a ipad-b ipad-e ipad-g ipad-c se-d se-j ipad-d ipad-j se-h ipad-h release

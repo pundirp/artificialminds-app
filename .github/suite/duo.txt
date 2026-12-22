@@ -1,2 +1,2 @@
-# Run 1, on GitHub runners: every Duo shard on main 81d3831c with the test updates.
-jobs: duo-a duo-b duo-f duo-e duo-g duo-c duo-d duo-h
+# Run 2, on GitHub runners, main 15841551: every Duo shard except f, which waits for the search and gallery merge.
+jobs: duo-a duo-i duo-b duo-e duo-g duo-c duo-d duo-j duo-h

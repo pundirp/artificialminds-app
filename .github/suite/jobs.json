@@ -4,14 +4,11 @@
   "a": [
    "Step4ShellFixTests",
    "F18AddressTests",
-   "VisitCountTests",
    "VisitLabelTests",
    "Step7ShellFixTests",
    "Step7bCoverTests",
    "Step7eStartTests",
-   "S7CDrawTests",
-   "WidgetAndSpotlightTests",
-   "AppListsTests"
+   "S7CDrawTests"
   ],
   "b": [
    "Step6ShellFixTests",
@@ -61,6 +58,14 @@
   ],
   "h": [
    "ReaderLayerFixTests"
+  ],
+  "i": [
+   "VisitCountTests",
+   "WidgetAndSpotlightTests",
+   "AppListsTests"
+  ],
+  "j": [
+   "ShellFixTests"
   ]
  },
  "ipad_skip": [
