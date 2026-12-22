@@ -6,6 +6,8 @@ per run and round and pushes to duet/shots alone. Usage: publish.py RUN_ID [--on
 import io, json, os, re, subprocess, sys, time, zipfile
 import urllib.request
 from PIL import Image
+try: import imageio_ffmpeg; FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+except ImportError: FFMPEG = "ffmpeg"
 
 run, once = sys.argv[1], "--once" in sys.argv
 APP = re.search(r"^app: (.+)$", open(os.path.dirname(os.path.abspath(__file__)) + "/run.txt").read(), re.M).group(1)
@@ -79,7 +81,7 @@ def take(name, art):
                     scaled(im.crop(b)).save(f"{folder}/close/{parts[1][:-4]}-{tag}.jpg", quality=50, optimize=True)
         elif n.endswith(".mp4") and re.fullmatch(r"(home|grid|viewer|still)-[a-z0-9-]+\.mp4", parts[1]):   # films of the tabs, never of About
             open("film.mp4", "wb").write(z.read(n))
-            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "film.mp4", "-fps_mode", "passthrough", "-vf", "scale=600:-2", "-c:v", "libx264", "-crf", "20",
+            r = subprocess.run([FFMPEG, "-v", "error", "-y", "-i", "film.mp4", "-fps_mode", "passthrough", "-vf", "scale=600:-2", "-c:v", "libx264", "-crf", "20",
                                 "-preset", "medium", "-an", "-movflags", "+faststart", f"{folder}/{parts[1]}"], capture_output=True)
             print("DUET film", name, n, "kept" if r.returncode == 0 else "could not be made smaller", flush=True)
     for key, files in rows.items():
