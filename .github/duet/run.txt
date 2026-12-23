@@ -1,5 +1,5 @@
-brief 3, run 8: main with the menu cards, the largest text, Reduce Motion, the ends of all articles, two last review parts
+brief 3, run 9: the menu cards beside the website's own menu, share panel and Continue reading
 app: main 2fce9d7
-devices: duo mini max
+devices: se pro ipad
 site: a1e5db76049b2fd25582e92f19c343477a850820
 wait: 5
