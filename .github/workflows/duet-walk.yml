@@ -32,7 +32,7 @@ jobs:
         timeout-minutes: 1
         run: |
           exec 2> /dev/null
-          if [ "$RUNNER_NAME" = "am-mac" ] || [ "$RUNNER_NAME" = "am-mac-2" ]; then echo "DUET runner $RUNNER_NAME"; else echo "DUET STOP: this runner is not am-mac or am-mac-2"; exit 1; fi
+          if [ "$RUNNER_NAME" = "am-mac" ] || [ "$RUNNER_NAME" = "am-mac-2" ] || [ "$RUNNER_NAME" = "am-mac-3" ]; then echo "DUET runner $RUNNER_NAME"; else echo "DUET STOP: this runner is not one of the three on the owner's Mac"; exit 1; fi
 
       - name: Get this commit and the site's public copy (quiet)
         timeout-minutes: 8

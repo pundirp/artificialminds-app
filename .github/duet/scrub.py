@@ -11,7 +11,7 @@ for k in ("ComputerName", "LocalHostName", "HostName"):
     if len(v) > 2: reps.append((v, "MACHINE"))
 n = os.uname().nodename
 if len(n) > 2: reps.append((n, "MACHINE")); reps.append((n.split(".")[0], "MACHINE"))
-reps = [r for r in reps if len(r[0]) > 2 and r[0] not in ("am-mac", "am-mac-2")]
+reps = [r for r in reps if len(r[0]) > 2 and r[0] not in ("am-mac", "am-mac-2", "am-mac-3")]
 reps.sort(key=lambda r: -len(r[0]))
 src = open(sys.argv[1], errors="replace") if len(sys.argv) > 1 else sys.stdin
 try:

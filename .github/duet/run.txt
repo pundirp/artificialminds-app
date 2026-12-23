@@ -1,4 +1,4 @@
-brief 3, run 6: as run 5, which a runner I don't know had stopped
+brief 3, run 7: as run 5; the Mac's third runner is known now
 app: main 4a53c08
 devices: pro ipad
 site: a1e5db76049b2fd25582e92f19c343477a850820
