@@ -7,6 +7,8 @@ import AMCore
 enum SiteCard {
     static let border = Color(hex: 0xD9D0CC)
     static let tile = Color(hex: 0xFDF5F3)
+    /// The ground of the open article's drawing in the menu: the ink at 5 percent over the paper.
+    static let here = Color(hex: 0xF3F3F3)
     static let corner: CGFloat = 13
     static let tileCorner: CGFloat = 8
 
