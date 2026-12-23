@@ -218,7 +218,11 @@ final class DuetWalkTests: XCTestCase {
                     if app.buttons["Done"].isHittable { continue }
                 }
                 // No arrow in the bar any more: the logo goes Home from any depth.
-                if !tapped, app.buttons["reader-home"].exists, app.buttons["reader-home"].isHittable { app.buttons["reader-home"].tap(); tapped = true }
+                let home = app.buttons["reader-home"]
+                if !tapped, home.exists {   // the bar is away while a reader scrolls down: a small scroll up brings it back
+                    if home.frame.minY < 0 || !home.isHittable { drag(0.5, 0.4, 0.5, 0.6, 0.3, 0.05); Thread.sleep(forTimeInterval: 0.7) }
+                    if home.isHittable { home.tap(); tapped = true } else if i < 6 { continue }
+                }
                 if !tapped { return "at the tabs after \(i) taps" }
                 Thread.sleep(forTimeInterval: 1.0)
             }
