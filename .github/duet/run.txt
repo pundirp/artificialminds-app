@@ -1,5 +1,5 @@
-brief 3, run 3: iPhone Duo and iPad mini, and the site's pages of 17:57 on the iPhone 17 Pro
+brief 3, run 4: the site's pages of 17:57, the eleven leftovers, and a second try at five review steps
 app: main 12a3e0d
-devices: duo mini pro
+devices: pro ipad se
 site: a1e5db76049b2fd25582e92f19c343477a850820
 wait: 5
