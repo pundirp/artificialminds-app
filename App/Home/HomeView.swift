@@ -231,11 +231,11 @@ struct OpenCardPanel: View {
 
 /// The drawing, then the words. Where the two are taller than `room`, the drawing gives way, in the middle of the card and
 /// down to 120 points; a card that is still taller, at the largest text, keeps its whole drawing.
-private struct DrawingOverWords: Layout {
+private struct DrawingOverWords: SwiftUI.Layout {
     var room: CGFloat
     private let least: CGFloat = 120
 
-    private func sizes(_ width: CGFloat?, _ views: Subviews) -> (drawing: CGSize, words: CGSize) {
+    private func sizes(_ width: CGFloat?, _ views: LayoutSubviews) -> (drawing: CGSize, words: CGSize) {
         let words = views[1].sizeThatFits(ProposedViewSize(width: width, height: nil))
         let whole = views[0].sizeThatFits(ProposedViewSize(width: width, height: nil))
         let left = room - words.height
@@ -243,12 +243,12 @@ private struct DrawingOverWords: Layout {
         return (views[0].sizeThatFits(ProposedViewSize(width: whole.width * left / whole.height, height: nil)), words)
     }
 
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: LayoutSubviews, cache: inout ()) -> CGSize {
         let s = sizes(proposal.width, subviews)
         return CGSize(width: proposal.width ?? max(s.drawing.width, s.words.width), height: s.drawing.height + s.words.height)
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: LayoutSubviews, cache: inout ()) {
         let s = sizes(bounds.width, subviews)
         subviews[0].place(at: CGPoint(x: bounds.midX, y: bounds.minY), anchor: .top, proposal: ProposedViewSize(s.drawing))
         subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + s.drawing.height), proposal: ProposedViewSize(width: bounds.width, height: s.words.height))

@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fix-seams
+  group: fix-seams-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   plan:
