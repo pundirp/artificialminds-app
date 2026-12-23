@@ -257,7 +257,7 @@ Not taken:
 
 ## iphone-duo-outer
 
-218 pictures, 12 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153.
+221 pictures, 11 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153 (some screens retaken from cb65cb7414b0b58879297379d575db78fd516bac).
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -479,6 +479,9 @@ Not taken:
 | iphone-duo-outer/store-tiles/09-likely-story-passage-a.png | iphone-duo-outer | store-tiles | 09-likely-story-passage-a | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/10-likely-story-pangram.png | iphone-duo-outer | store-tiles | 10-likely-story-pangram | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/11-likely-story-pangram-run.png | iphone-duo-outer | store-tiles | 11-likely-story-pangram-run | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/12-law-map.png | iphone-duo-outer | store-tiles | 12-law-map | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/16-law-map-whole.png | iphone-duo-outer | store-tiles | 16-law-map-whole | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/17-law-map-centred.png | iphone-duo-outer | store-tiles | 17-law-map-centred | 1398 x 2034 |
 
 Not taken:
 
@@ -494,7 +497,6 @@ Not taken:
 | iphone-duo-outer | exp-human-or-machine | 03-chosen | no Human button could be tapped |
 | iphone-duo-outer | exp-where-the-light-begins | 04-marker-placed | the marker was not found |
 | iphone-duo-outer | store-tiles | 07-gallery-grid-landscape | taken on the iPad only |
-| iphone-duo-outer | store-tiles | 12-law-map | taken on the iPad only |
 | iphone-duo-outer | store-tiles | 13-law-map-ohio | taken on the iPad only |
 
 ## iphone-dynamic-island-medium
