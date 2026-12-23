@@ -1,1 +1,1 @@
-Run 4: pictures kept, tests read the list in one go; the nearest old classes on the owner's Mac
+Run 5: the remaining shards on the owner's Mac
