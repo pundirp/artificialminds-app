@@ -267,7 +267,9 @@ final class SecondWalkTests: XCTestCase {
         let at = Double(line.split(separator: " ").last ?? "") ?? .infinity
         say("3 finger moved \(end - begin) s, marked \(end - at) s before it was lifted: \(line)")
         XCTAssertLessThan(at, end - 3, "marked while the finger was still moving")
-        XCTAssertEqual(marked(), "a-clockmaker-is-dead-and-his-own-clock-stopped-at-twenty-past-eight")
+        // The first chapter is shorter than the drag on a large iPad, so the finger can end in the part before it.
+        XCTAssertTrue(["a-clockmaker-is-dead-and-his-own-clock-stopped-at-twenty-past-eight", "the-people-in-this-story"].contains(marked() ?? "none"),
+                      "marked at the end: \(marked() ?? "none")")
     }
 
     // MARK: 6 and 10. The Canon's cards
