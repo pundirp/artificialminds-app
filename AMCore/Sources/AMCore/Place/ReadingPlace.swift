@@ -191,6 +191,8 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     public static let finished = 0.97
     /// An essay open this many seconds in one visit has been read, not glanced at.
     public static let meaningfulSeconds = 20.0
+    /// A first visit shorter than this, in seconds, is too short to read anything: it leaves no place.
+    public static let shortestVisit = 5.0
     /// Between two signs of the reader (a scroll, a close), at most this many seconds count.
     static let longestPause = 60.0
 
@@ -208,19 +210,26 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         }
     }
 
-    /// The page on screen was closed or covered by another page. `atLine`: it had been opened at a line of its own (a
-    /// search result, a chapter's address). A glance there leaves the place of an essay being read where it was, and
-    /// a look at the sources of an essay not opened before leaves no place at all.
-    public mutating func closed(atLine: Bool = false, at date: Date = Date()) {
+    /// The page on screen was closed, or covered by another page (`covered`), from which Back returns to it.
+    /// `atLine`: it had been opened at a line of its own (a search result, a chapter's address). A glance there leaves the
+    /// place kept before it, or none: the essay later opens at its start, and never at the line of an old search. The same
+    /// goes for a look at the sources of an essay not opened before, and for any first visit too short to read a line.
+    public mutating func closed(atLine: Bool = false, covered: Bool = false, at date: Date = Date()) {
         tick(date)
         guard let v = visit else { return }
         visit = nil
         // The last lines of an essay read before can take less than the meaningful time.
         if v.finished, !atLine { read?[v.url]?.finished = true; read?[v.url]?.end = v.end }
         var putBack = false
-        if atLine, v.seconds < Self.meaningfulSeconds, read?[v.url] != nil, let before = v.before,
-           let now = places[v.url], abs(now.progress - before.progress) > 0.1 {
-            places[v.url] = before
+        if atLine, v.seconds < Self.meaningfulSeconds, let before = v.before {
+            if let now = places[v.url], abs(now.progress - before.progress) > 0.1 {
+                places[v.url] = before
+                putBack = true
+            }
+        } else if v.before == nil, places[v.url] != nil,
+                  atLine ? v.seconds < Self.meaningfulSeconds : !covered && v.seconds < Self.shortestVisit {
+            places[v.url] = nil
+            if read?[v.url] == nil { openedURL = v.url }
             putBack = true
         } else if atLine, places[v.url]?.inBack == true {
             // The one place of this essay is a line in its sources or appendix: a search result looked at before the
