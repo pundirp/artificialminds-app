@@ -16,7 +16,8 @@ Then, from the top of this repository:
     python3 tools/test.py site --site FOLDER                         every page, in those two and in Firefox
 
 `FOLDER` is the folder that goes to GitHub: the one with `index.html` in it. `changed.txt` holds the changed files, one
-on each line, written from that folder: `about/about.html`. Home, About and the site map are always added. When a
+on each line, written from that folder: `about/about.html`. Home, About and the site map are always added:
+their layout, links, menu and search are tested each time, and their own parts, such as the form, when they changed. When a
 picture or a data file is in the list, the pages that name it are tested. The links, the lists (`sitemap.xml`,
 `feed.xml`, `llms.txt`) and the search's list are always checked for the whole site, because a change on one page can
 break a link on another. When the menu, the bar, `fonts.css` or `search.js` changed, run every page.
@@ -73,6 +74,12 @@ The test `site-controls-known` fails and names the new control. Then:
 3. Add a row to `Tests/REGISTER.json`: kind `site`, levels `site-quick` and `site-full`, and `tests` with the file and the
    name: `Tests/site/pieces/file.mjs#site-new-thing`.
 4. Break the page in a copy of the site and see the test fail with clear words.
+
+## When a page changes on purpose
+
+A test holds the words and the steps of its page. When a button gets a new name or a game gets a new step, the test
+fails, and it should. Change the test on the same day as the page. This happened on the first day: the mirror search
+gained a question while these tests were being written, and three tests named it within the hour.
 
 ## Faults that are known
 

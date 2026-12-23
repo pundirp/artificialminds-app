@@ -26,6 +26,7 @@ for (let i = 2; i < process.argv.length; i += 2) {
 }
 function stop(why) { console.log('ERROR the website tests could not run: ' + why); process.exit(2); }
 if (!opt.site || !fs.existsSync(path.join(opt.site, 'index.html'))) stop('--site must name a folder that holds the website (its index.html is not there)');
+const common = new Set(tests.map((t) => t.id));         // what every page shares; the pieces come after
 for (const f of fs.readdirSync(path.join(HERE, 'pieces')).sort()) if (f.endsWith('.mjs')) await import('./pieces/' + f);
 
 const [part, ofParts] = (opt.part || '1/1').split('/').map(Number);      // one half of the visits, for a second machine
@@ -37,20 +38,24 @@ const site = readSite(path.resolve(opt.site)), notes = [];
 fs.mkdirSync(out, { recursive: true });
 
 // ---- which pages: all of them, or the changed ones with Home, About and the site map
-let set = new Set(site.pages);
+let set = new Set(site.pages), extra = new Set();
 if (quick) {
   set = new Set(ALWAYS);
   const changed = opt.pages ? fs.readFileSync(opt.pages, 'utf8').split(/\r?\n/).map((x) => x.trim().replace(/^\.?\//, '')).filter(Boolean) : [];
+  const touched = new Set();
   for (const f of changed) {
-    if (site.pages.includes(f)) set.add(f);
+    if (site.pages.includes(f)) touched.add(f);
     else if (!site.files.has(f)) notes.push(`${f} is not in the folder: taken as removed, and the links to it are checked`);
     else if (!f.endsWith('.html')) {
       // Another file: every page that names it is a changed page.
       const name = f.split('/').pop(), users = site.pages.filter((p) => site.text(p).includes(name) || site.text(p).includes(encodeURI(name)));
       if (users.length > 8) notes.push(`${f} is used by ${users.length} pages: run the whole site`);
-      users.slice(0, 8).forEach((p) => set.add(p));
+      users.slice(0, 8).forEach((p) => touched.add(p));
     }
   }
+  // Home, About and the site map are visited after every change. What stands on them alone is pressed when they changed.
+  touched.forEach((p) => set.add(p));
+  if (opt.pages) extra = new Set(ALWAYS.filter((p) => !touched.has(p)));
 }
 if (opt.page) set = new Set(opt.page.split(','));
 const only = opt.only && opt.only.split(',');
@@ -64,7 +69,9 @@ for (const k of known) if (!/^\d{4}-\d\d-\d\d$/.test(k.date || '') || !k.says ||
 
 const { base, close } = await serve(site);
 let failed = false;
-for (const engine of engines) failed = !await inBrowser(engine) || failed;
+// With cores to spare the browsers run side by side.
+if (os.availableParallelism() >= 8) failed = (await Promise.all(engines.map(inBrowser))).includes(false);
+else for (const engine of engines) failed = !await inBrowser(engine) || failed;
 close();
 process.exit(failed ? 1 : 0);
 
@@ -95,7 +102,7 @@ async function inBrowser(engine) {
   const version = browser.version(), jobs = [];
   for (const t of tests) {
     if (!wanted(t) || (t.engines && !t.engines.includes(engine))) continue;
-    for (const page of pagesOf(t, site).filter((p) => set.has(p))) for (const width of t.widths.filter((w) => widths.includes(w))) jobs.push({ test: t, page, width });
+    for (const page of pagesOf(t, site).filter((p) => set.has(p) && (common.has(t.id) || !extra.has(p)))) for (const width of t.widths.filter((w) => widths.includes(w))) jobs.push({ test: t, page, width });
   }
   // Long pages first, so that no worker is left alone with one at the end.
   const weight = (j) => fs.statSync(path.join(site.root, j.page)).size * (j.test.id === 'site-loads' ? 2 : 1);

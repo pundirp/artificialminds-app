@@ -11,10 +11,10 @@
    "budget_seconds": null
   },
   "site-quick": {
-   "budget_seconds": null
+   "budget_seconds": 600
   },
   "site-full": {
-   "budget_seconds": null
+   "budget_seconds": 900
   }
  },
  "helpers": {
@@ -917,6 +917,20 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-flicker"
+   ]
+  },
+  {
+   "id": "site-flicker-find",
+   "name": "The Stitched Movie: a tap on the shelf that changes tells the answer, and with less motion each press shows one picture",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-flicker-find"
    ]
   },
   {

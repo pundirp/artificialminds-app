@@ -1,1 +1,430 @@
-[]
+[
+ {
+  "id": "site-search-list",
+  "page": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
+  "key": "STALE",
+  "widths": [
+   0
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "the search shows this source with its powers of ten lost: \"about 10 bytes\" where the page says 10 to the 15th",
+  "by": 2
+ },
+ {
+  "id": "site-lists",
+  "page": "sitemap.xml",
+  "key": "it misses a page: app/app-support.html",
+  "widths": [
+   0
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "it misses a page: app/app-support.html"
+ },
+ {
+  "id": "site-lists",
+  "page": "llms.txt",
+  "key": "it misses a page: app/app-support.html",
+  "widths": [
+   0
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "it misses a page: app/app-support.html"
+ },
+ {
+  "id": "site-lists",
+  "page": "llms.txt",
+  "key": "it misses a page: privacy/privacy.html",
+  "widths": [
+   0
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "it misses a page: privacy/privacy.html"
+ },
+ {
+  "id": "site-machine-note",
+  "page": "AI-future-canon/ai-future-canon.html",
+  "key": "the page has no note for machine readers",
+  "widths": [
+   0
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "the page has no note for machine readers"
+ },
+ {
+  "id": "site-headings",
+  "page": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
+  "key": "SKIPPED #fig8 > h4 \"1Learning after release: level 4 after level 2\"",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "a heading skips a level"
+ },
+ {
+  "id": "site-pictures",
+  "page": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+  "key": "STRETCHED img \"a picture kept in the page\"",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "two of the three small portraits beside the quote by Nour and others are squeezed, the first by 10 percent in width",
+  "by": 11
+ },
+ {
+  "id": "site-headings",
+  "page": "AI-future-canon/ai-future-canon.html",
+  "key": "SKIPPED h4 \"The Historian: level 4 after level 2\"",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "a heading skips a level"
+ },
+ {
+  "id": "site-headings",
+  "page": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+  "key": "SKIPPED #preface > .shoulder \"Madeleine’s email: level 3 after level 1\"",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "a heading skips a level"
+ },
+ {
+  "id": "site-contrast",
+  "page": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+  "key": "FAINT #s2 > .ck rgb(168, 168, 168)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.2 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+  "key": "FAINT #s3 > .ck rgb(168, 168, 168)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.2 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+  "key": "FAINT #s4 > .ck rgb(168, 168, 168)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.2 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+  "key": "FAINT #s5 > .ck rgb(168, 168, 168)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.2 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+  "key": "FAINT #s6 > .ck rgb(168, 168, 168)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.2 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "about/about.html",
+  "key": "FAINT #msg > .opt rgb(168, 168, 168)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.2 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-scripts-off",
+  "page": "can-artificial-minds-feel/c08-where-light-begins.html",
+  "key": "OFF-HIDDEN \"This experiment does not take a side about where t\"",
+  "widths": [
+   375,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "the two closing paragraphs never show with scripts off",
+  "by": 2
+ },
+ {
+  "id": "site-contrast",
+  "page": "stats/stats.html",
+  "key": "FAINT .ar rgb(85, 82, 76)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.5 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "stats/stats.html",
+  "key": "FAINT .backlink rgb(85, 82, 76)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.5 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "stats/stats.html",
+  "key": "FAINT #time-stats > .c rgb(85, 82, 76)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.5 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "stats/stats.html",
+  "key": "FAINT #l-time > span rgb(85, 82, 76)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.5 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "stats/stats.html",
+  "key": "FAINT #l-projects > span rgb(85, 82, 76)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.5 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "stats/stats.html",
+  "key": "FAINT #s-devices > h3 rgb(85, 82, 76)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.5 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-contrast",
+  "page": "stats/stats.html",
+  "key": "FAINT #updated rgb(85, 82, 76)",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "these words are too pale, 2.5 to 1 where 4.5 is needed"
+ },
+ {
+  "id": "site-layout",
+  "page": "did-ai-write-this/a-likely-story.html",
+  "key": "CUT .sv-text \"The upright line on each bar is the chance the word had befo\"",
+  "widths": [
+   375
+  ],
+  "engines": [
+   "webkit",
+   "chromium"
+  ],
+  "date": "2026-12-23",
+  "says": "in Figure 3 the line under the bars is cut at the right edge on a phone",
+  "by": 13.8
+ },
+ {
+  "id": "site-names-of-minds",
+  "page": "stillpoint/stillpoint.html",
+  "key": "a press elsewhere does not close the list of names",
+  "widths": [
+   375
+  ],
+  "engines": [
+   "webkit"
+  ],
+  "date": "2026-12-23",
+  "says": "on a phone the list of the seven minds stays open when the reader taps elsewhere"
+ },
+ {
+  "id": "site-search",
+  "page": "index.html",
+  "key": "BOOK-TITLE",
+  "widths": [
+   375,
+   768,
+   1280
+  ],
+  "engines": [
+   "webkit",
+   "chromium",
+   "firefox"
+  ],
+  "date": "2026-12-23",
+  "says": "a book found by its title in the search opens at the head of the list of ten, far from the book"
+ }
+]

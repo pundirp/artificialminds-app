@@ -23,7 +23,7 @@ const SAYS = {
   PURPLE: () => 'purple stands on the page',
   UNTESTED: () => 'a control that no test presses: write its test in Tests/site/pieces and name it in covers',
 };
-export const report = async (t, id, f) => t.fault(`${SAYS[f.kind](f)} [${f.where} "${f.words}"]`, { id, key: `${f.kind} ${f.where} "${f.words}"`, by: f.by, box: f.box });
+export const report = async (t, id, f) => t.fault(`${SAYS[f.kind](f)} [${f.where} "${f.words}"]`, { id, key: f.kind === 'FAINT' ? `FAINT ${f.where} ${f.colour}` : `${f.kind} ${f.where} "${f.words}"`, by: f.by, box: f.box });
 
 // Three things stand where no eye meets them, and the measuring takes them out: the back of a card that has not been turned,
 // the inside of a closed card on the front page, and a link far to the left that only the Tab key brings in. Words that run

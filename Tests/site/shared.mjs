@@ -121,7 +121,10 @@ test('site-share', { pages: has('id="share-panel"'), covers: ['.sp-endbtn'] }, a
 function searchWords(site) {
   const index = JSON.parse(site.text('search-index.json')), count = new Map();
   for (const p of index.pieces) if (site.pages.includes(p.u) && p.k !== 'pictures' && p.u !== '404.html') for (const w of new Set(p.s.flatMap((s) => s[0].toLowerCase().match(/\b[a-z]{8,12}\b/g) || []))) { const e = count.get(w) || new Set(); e.add(p.u); count.set(w, e); }
-  const good = [...count].filter(([, p]) => p.size >= 2 && p.size <= 4).map(([w]) => w).sort();
+  // Not the words of the canon's book titles: those lead to the head of a list, which has a line of its own below.
+  const titles = new Set(index.pieces.filter((p) => p.u.startsWith('AI-future-canon/')).flatMap((p) => p.h.flatMap((h) => h[0].toLowerCase().match(/[a-z]{4,}/g) || [])));
+  const near = (w) => [...titles].some((x) => x.slice(0, 5) === w.slice(0, 5));
+  const good = [...count].filter(([w, p]) => p.size >= 2 && p.size <= 4 && !near(w)).map(([w]) => w).sort();
   return [.2, .5, .8].map((x) => good[Math.floor(good.length * x)]);
 }
 async function typeSearch(t, word) {
@@ -132,7 +135,7 @@ async function typeSearch(t, word) {
   await t.pause(650);              // the search waits for a pause in the typing before it settles
   return ready;
 }
-const search = async (t, word) => {
+const search = async (t, word, key) => {
   if (!await t.expect(await typeSearch(t, word), `"${word}" was typed and the search shows neither results nor a word`)) return;
   const first = t.p.locator('.ams-results a.ams-line:visible, .ams-results a.ams-ch-hit:visible').first();
   if (!await t.expect(await t.sees(first), `"${word}" stands on the site and the search finds no line with it`)) return;
@@ -148,7 +151,7 @@ const search = async (t, word) => {
     const flat = (x) => x.normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase(), w = flat(want).slice(0, 60);
     return [...document.querySelectorAll('h1,h2,h3,h4,p,li,figcaption,td,dd,dt,blockquote,cite,span,div')].some((e) => { const r = e.getBoundingClientRect(); return r.height && r.height < innerHeight * 3 && r.bottom > 0 && r.top < innerHeight && e.checkVisibility() && flat(e.textContent).includes(w); });
   }, line, { timeout: 6000, polling: 150 }).then(() => true, () => false);
-  await t.expect(there, `the first result for "${word}" opens ${to.file} and not at its sentence, "${line.trim().slice(0, 60)}"`, { key: `NOT-THERE ${to.file} "${line.trim().slice(0, 40)}"` });
+  await t.expect(there, `the first result for "${word}" opens ${to.file} and not at its sentence, "${line.trim().slice(0, 60)}"`, { key: key || `NOT-THERE ${to.file} "${line.trim().slice(0, 40)}"` });
 };
 test('site-search', { pages: ['index.html'], covers: ['#am-search button', '#am-search input'] }, async (t) => {
   const words = searchWords(t.site);
@@ -160,6 +163,9 @@ test('site-search', { pages: ['index.html'], covers: ['#am-search button', '#am-
     await search(t, w);
     t.did();
   }
+  // A book by its title: the reader should come out at that book.
+  await t.open('site-map/site-map.html#search');
+  await search(t, 'computer power and human reason', 'BOOK-TITLE');
 });
 test('site-search-field', { pages: ['site-map/site-map.html'], covers: ['.ams-open', '.ams-x', '.ams-clear', '#ams-q', '.ams-more'] }, async (t) => {
   await t.open();

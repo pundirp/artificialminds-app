@@ -4,7 +4,7 @@ const at = (f) => ['can-artificial-minds-feel/' + f + '.html'];
 
 // ---- The mirror search
 const step = (t) => t.p.evaluate(() => { const on = document.querySelector('.panel.on'); return on ? [...document.querySelectorAll('.panel')].indexOf(on) : -1; });
-test('site-mirror-search', { pages: at('c01-mirror-search'), covers: ['#stage button', '#stage input'] }, async (t) => {
+test('site-mirror-search', { pages: at('c01-mirror-search'), covers: ['#stage button', '#stage input', '#ask button'] }, async (t) => {
   await t.open();
   await t.orientation('#p-intro .lede', '#begin', /Ninety seconds/);
   const b = await t.p.locator('#begin').boundingBox();
@@ -28,7 +28,13 @@ test('site-mirror-search', { pages: at('c01-mirror-search'), covers: ['#stage bu
   await t.type('#rep', 'only more looking');
   await t.press('#filed', { calm: 400 });
   await t.expect((await t.words('#yourstext')).includes('only more looking'), 'the report the reader wrote is not shown back');
-  await t.expect(await t.sees('#theirs', 5000) && (await t.words('#theirs')).includes('I find only more describing'), 'the second report, by an artificial mind, does not follow the first');
+  // The reader is asked before the second report shows, so that the machine's line cannot shape the answer.
+  if (!await t.expect(await t.sees('#ask') && !await t.p.locator('#theirs').isVisible(), 'the question "Did you find the one doing the looking?" does not come before the second report')) return;
+  const answer = { 375: 'yes', 768: 'no', 1280: 'unsure' }[t.width], reply = { yes: /Where did you find the watcher/, no: /couldn't find the watcher/, unsure: /Which are you surer of/ }[answer];
+  await t.orientation('#askq', '#ask button', /Did you find/);
+  await t.press(`#ask [data-ask=${answer}]`, { calm: 300 });
+  await t.expect(await t.sees('#askreply', 2000) && reply.test(await t.words('#askreply')), `the answer "${answer}" gets no reply, or the reply to another answer`);
+  await t.expect(await t.sees('#theirs', 6000) && (await t.words('#theirs')).includes('I find only more describing'), 'the second report, by an artificial mind, does not follow the first');
   await t.expect(await t.until(() => { const b = document.getElementById('body'); return b && getComputedStyle(b).visibility === 'visible' && b.getBoundingClientRect().height > 200; }, null, 6000), 'the text after the two reports never shows');
   await t.expect(await t.p.locator('#expwrap').isVisible(), 'the row of the other experiments does not come back at the end');
   t.did();
@@ -42,7 +48,9 @@ test('site-mirror-search-skip', { pages: at('c01-mirror-search') }, async (t) =>
   if (!await t.expect(await t.sees('#rep'), 'Skip does not lead to the end of the lines')) return;
   await t.press('#skipinput', { calm: 300 });
   await t.expect((await t.words('#yourstext')).includes('nothing was written'), 'Keep it to myself does not show an empty first report');
-  await t.expect(await t.sees('#theirs', 5000), 'after Keep it to myself the second report never shows');
+  await t.press('#askskip', { calm: 300 });
+  await t.expect(!await t.p.locator('#askreply').isVisible(), 'Skip gets a reply as if the reader had answered');
+  await t.expect(await t.sees('#theirs', 6000), 'after Skip the second report never shows');
   t.did();
 });
 
@@ -174,10 +182,35 @@ test('site-flicker', { pages: at('c09-stitched-movie'), covers: ['#fStart', '#fP
   await t.press('#fPause');
   await t.expect((await seen()).split(' ').length === 1 && await t.words('#fPause') === 'Resume', 'Pause does not stop the pictures');
   await t.press('#fPlain');
-  await t.expect(await seen() === 'varA varB', 'without the blank the two pictures do not swap directly');
+  await t.expect(!/blank| /.test(await seen()), 'the pictures were paused and move again when the blank is removed');
   await t.expect((await t.words('#fCap')).startsWith('The change was a whole shelf'), 'the answer does not show once the blank is gone');
-  await t.press('#fPlain'); await t.press('#fPause');
-  await t.expect(await t.words('#fPlain') === 'Swap with no blank', 'Put the blank back does not put it back');
+  await t.press('#fPause');
+  await t.expect(await seen() === 'varA varB', 'without the blank the two pictures do not swap directly');
+  await t.press('#fPlain');
+  await t.expect(await t.words('#fPlain') === 'Remove the blank' && /blank/.test(await seen()), 'Put the blank back does not put it back');
+  t.did();
+});
+// A tap on the picture: a wrong spot asks for another look, the shelf that changes tells the answer.
+test('site-flicker-find', { pages: at('c09-stitched-movie') }, async (t) => {
+  await t.open();
+  await t.until(() => !document.getElementById('fStart').disabled, null, 9000);
+  await t.press('#fStart');
+  const b = await t.reach('#scene'), view = await t.p.locator('#scene').evaluate((e) => { const v = e.viewBox.baseVal; return { w: v.width, h: v.height }; });
+  const tap = (x, y) => t.tapAt(b.x + x / view.w * b.width, b.y + y / view.h * b.height);
+  await tap(view.w * .9, view.h * .9);
+  await t.expect(/stays put/.test(await t.words('#findNote')) && !await t.p.locator('#fCap').isVisible(), 'a tap on a part that does not change gets no word');
+  await tap(136, 108);
+  await t.expect(/Yes, there/.test(await t.words('#findNote')) && await t.p.locator('#fCap').isVisible(), 'a tap on the shelf that changes does not tell the answer');
+  // For a reader who asked for less motion nothing runs by itself: each press shows the next picture.
+  await t.open(t.page, { calm: true });
+  await t.until(() => !document.getElementById('fStart').disabled, null, 9000);
+  await t.expect(await t.words('#fStart') === 'Next picture' && /Each press of Next picture/.test(await t.words('#howto')), 'with less motion the button and its sentence still speak of a flicker');
+  const shown = () => t.p.evaluate(() => ['varA', 'varB', 'blank'].filter((i) => getComputedStyle(document.getElementById(i)).visibility === 'visible').join(' '));
+  const one = await shown();
+  await t.press('#fStart', { calm: 600 });
+  const two = await shown();
+  await t.pause(1200);
+  await t.expect(one === 'varA' && two === 'varB' && await shown() === two, 'with less motion Next picture does not show the other picture and rest on it');
   t.did();
 });
 test('site-close-the-gaps', { pages: at('c09-stitched-movie'), covers: ['#cBtn'] }, async (t) => {
