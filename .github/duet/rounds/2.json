@@ -1,0 +1,241 @@
+{
+"all": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "search",
+"label": "Search",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "type",
+"text": "th",
+"name": "search-th",
+"settle": 1.3
+},
+{
+"do": "type",
+"text": "ermostat",
+"name": "search-thermostat",
+"settle": 1.3
+},
+{
+"do": "clear",
+"n": 12,
+"name": "search-cleared",
+"settle": 1.2
+},
+{
+"do": "type",
+"text": "shirt\n",
+"name": "search-shirt",
+"settle": 1.5
+},
+{
+"do": "walk",
+"name": "search-shirt",
+"max": 2
+},
+{
+"do": "tap",
+"name": "search-open",
+"id": "search-row",
+"settle": 3
+},
+{
+"do": "back",
+"name": "search-back",
+"settle": 1.6
+},
+{
+"do": "clear",
+"n": 8,
+"name": "c",
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "search-2",
+"label": "Search",
+"type": "button",
+"shot": false,
+"settle": 1.2
+},
+{
+"do": "type",
+"text": "zzqx\n",
+"name": "search-nothing",
+"settle": 1.3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "g-about",
+"has": "About Still Point",
+"wait": 2,
+"settle": 2
+},
+{
+"do": "tap",
+"name": "g-about-shut",
+"has": "About Still Point",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "pic",
+"id": "gallery-today",
+"wait": 3,
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "pic-note",
+"id": "viewer-about",
+"wait": 1.5,
+"settle": 1.5
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "pic-note-lower",
+"settle": 0.9
+},
+{
+"do": "drag",
+"x1": 0.85,
+"y1": 0.35,
+"x2": 0.15,
+"y2": 0.35,
+"hold": 0,
+"seconds": 0.2,
+"name": "pic-next",
+"settle": 2
+},
+{
+"do": "pinch",
+"scale": 2.5,
+"name": "pic-pinched",
+"settle": 1.5
+},
+{
+"do": "pinch",
+"scale": 0.3,
+"name": "pic-back",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "pic-more",
+"label": "More",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tapxy",
+"x": 0.5,
+"y": 0.12,
+"name": "pic-more-shut",
+"settle": 1.0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "pic-left",
+"settle": 2.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "pic-upright",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "pic-close",
+"id": "viewer-close",
+"wait": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "camera-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "camera",
+"hit": true
+},
+{
+"do": "walk",
+"name": "camera",
+"max": 30,
+"group": "camera"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "home-after-end",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+}
+]
+}

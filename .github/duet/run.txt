@@ -1,0 +1,5 @@
+brief 3, run 1: a fresh blind half hour on iPhone 17 Pro and iPad Pro 13-inch
+app: main 12a3e0d
+devices: pro ipad
+site: 017b590805d23a5b6fe08c7439e4111117ca88f5
+wait: 5

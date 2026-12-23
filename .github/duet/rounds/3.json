@@ -1,0 +1,308 @@
+{
+"all": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x1-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-begun",
+"label": "Begin",
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c0",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c1",
+"label": "Continue",
+"type": "button",
+"shot": true,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c2",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c3",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c4",
+"label": "Continue",
+"type": "button",
+"shot": true,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c5",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c6",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c7",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c8",
+"label": "Continue",
+"type": "button",
+"shot": true,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-field",
+"has": "One line",
+"type": "field",
+"wait": 8,
+"settle": 1.5,
+"group": "x1"
+},
+{
+"do": "type",
+"text": "a small hum behind the words",
+"name": "x1-typed",
+"settle": 1.3,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-filed",
+"label": "File it",
+"type": "button",
+"settle": 2,
+"group": "x1"
+},
+{
+"do": "walk",
+"name": "x1-after",
+"max": 6,
+"group": "x1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x5-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x5"
+},
+{
+"do": "until",
+"label": "Crow",
+"name": "x5-column",
+"group": "x5"
+},
+{
+"do": "dragel",
+"label": "Crow",
+"ox": -71,
+"oy": 18,
+"dy": 0.12,
+"name": "x5-line",
+"settle": 1.5,
+"group": "x5"
+},
+{
+"do": "dragel",
+"has": "minds go?",
+"dy": -0.2,
+"name": "x5-marker",
+"settle": 1.5,
+"group": "x5"
+},
+{
+"do": "walk",
+"name": "x5-rest",
+"max": 5,
+"group": "x5"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x2-open",
+"has": "Human or Machine",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x2"
+},
+{
+"do": "tap",
+"name": "x2-choice",
+"label": "Human",
+"type": "button",
+"group": "x2"
+},
+{
+"do": "tap",
+"name": "x2-reveal",
+"has": "Reveal",
+"type": "button",
+"settle": 2,
+"group": "x2"
+},
+{
+"do": "walk",
+"name": "x2-after",
+"max": 5,
+"group": "x2"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x3-open",
+"has": "Grammar Trap",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x3"
+},
+{
+"do": "walk",
+"name": "x3",
+"max": 7,
+"group": "x3"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x4-open",
+"has": "Stitched Movie",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x4"
+},
+{
+"do": "walk",
+"name": "x4",
+"max": 6,
+"group": "x4"
+}
+]
+}
