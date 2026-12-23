@@ -79,10 +79,16 @@ final class HomeCardMenuTests: XCTestCase {
     // MARK: F. The open card
 
     /// Read stands on the date line at its right end, the minutes follow the date, and no line is under it.
-    /// 21 and 38 are what tools/reading-minutes.py counts in the bundled pages of articles 2 and 3.
-    func testReadStandsAtTheEndOfTheDateLine() {
+    /// The numbers are those tools/reading-minutes.py counted in the bundled pages of articles 2 and 3.
+    func testReadStandsAtTheEndOfTheDateLine() throws {
+        struct File: Decodable { var minutes: [String: Int] }
+        let starter = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Starter/reading-minutes.json")
+        let counted = try JSONDecoder().decode(File.self, from: Data(contentsOf: starter)).minutes
+        func minutes(_ page: String) throws -> Int { try XCTUnwrap(counted.first { $0.key.hasSuffix(page) }?.value) }
         launch()
-        for (n, words) in [(2, "September 2026 · 21\u{00A0}min"), (3, "38\u{00A0}min")] {
+        for (n, words) in [(2, "September 2026 · \(try minutes("can-artificial-minds-feel.html"))\u{00A0}min"),
+                           (3, " · \(try minutes("artificial-minds-and-the-law.html"))\u{00A0}min")] {
             openCard(n)
             shot("card-\(n)")
             say("card \(n): '\(date.label)' \(date.frame), Read \(read.frame)")
