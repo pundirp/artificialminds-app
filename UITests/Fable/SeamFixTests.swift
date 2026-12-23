@@ -190,8 +190,10 @@ final class SeamFixTests: XCTestCase {
         menu()
         for id in ["tile-3", "tile-4"] {
             let r = app.buttons[id].firstMatch.frame
-            for (from, to) in [(10.0, 0.7), (150, 0.9), (200, 0.1)] as [(CGFloat, CGFloat)] {
-                drag(r.minX + from, r.midY, r.minX + r.width * to, r.midY)
+            // From the card's left, middle and right part, 140 points towards the side that has room.
+            for part in [0.08, 0.5, 0.92] as [CGFloat] {
+                let from = r.minX + r.width * part
+                drag(from, r.midY, from + (from + 150 < menuList.maxX ? 140 : -140), r.midY)
                 let ok = settings.exists
                 say("Menu, \(id) sideways from \(Int(from)): \(ok ? "nothing opened" : "OPENED")")
                 XCTAssertTrue(ok, "Menu: a sideways finger opens nothing")
@@ -433,16 +435,20 @@ final class SeamFixTests: XCTestCase {
         let row = app.buttons["tile-6b"].firstMatch
         XCTAssertTrue(app.buttons["menu-top"].firstMatch.isHittable)
         let l = menuList
-        for _ in 0..<10 where !(row.frame.minY > l.minY + 60 && row.frame.minY < l.minY + l.height * 0.5) {
-            drag(l.midX, l.midY + 40, l.midX, l.midY + 40 + max(-200, min(200, l.minY + 110 - row.frame.minY)), hold: 0.3)
+        // The card's drawing stands over its title: the title is brought to the middle of the list.
+        let title = { row.frame.minY + 16 + (row.frame.width - 12) / 1.5 }
+        for _ in 0..<14 where !(title() > l.minY + 10 && title() < l.minY + l.height * 0.4) {
+            drag(l.midX, l.midY + 40, l.midX, l.midY + 40 + max(-200, min(200, l.minY + l.height * 0.2 - title())), hold: 0.3)
         }
         shot("8-menu-largest-row-8")
         let f = row.frame, p = ink
-        // The number alone in the first line; under it the title from the same left edge.
-        let below = CGRect(x: f.minX, y: f.minY + 80, width: f.width, height: min(f.maxY, W.maxY) - f.minY - 84)
-        let x = p.left(below)
-        say("row 8 \(f), the title begins at \(x ?? -1)")
-        XCTAssertLessThan((x ?? 999) - f.minX, 12, "the title has the row's whole width")
+        // From the title's second line on, the left edge of its ink; its longest word fits from there to the card's edge.
+        let rem: CGFloat = isPad ? 17.5 : 17
+        let from = title() + rem * 0.82 * 53 / 17 * 1.5
+        let x = p.left(CGRect(x: f.minX + 4, y: from, width: f.width - 8, height: min(f.maxY, l.maxY) - from - 8)) ?? 999
+        let word = ("Transformer" as NSString).size(withAttributes: [.font: UIFont(name: "Iowan Old Style", size: rem * 0.82 * 53 / 17)!]).width
+        say("card 8 \(f), the title begins at \(x), 'Transformer' is \(word) wide")
+        XCTAssertLessThan(x + word, f.maxX - 4, "the longest word of the title is whole")
         drag(l.midX, l.minY + l.height * 0.9, l.midX, l.minY + l.height * 0.2)
         shot("8-menu-largest-more")
     }
