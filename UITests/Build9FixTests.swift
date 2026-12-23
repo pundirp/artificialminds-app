@@ -287,20 +287,10 @@ final class Build9FixTests: XCTestCase {
         let window = app.windows.firstMatch.frame
         note("12-\(tag)-frames", "window \(window)\nwith a note: title \(a.title) more \(a.more) about \(a.about.map { "\($0)" } ?? "-") close \(a.close) arrows \(a.arrows)\n"
              + "no note: title \(b.title) more \(b.more) close \(b.close) arrows \(b.arrows)")
-        if centredOnScreen {
-            // The folded Duo reserves one side of the window for the system.
-            // Its picture is centred in the remaining area.
-            var centre = window.midX
-            if device == "duo" {
-                let images = app.images.matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'"))
-                let visible = images.allElementsBoundByIndex.filter { window.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }
-                guard let picture = visible.first else { return XCTFail("No visible picture for alignment") }
-                centre = picture.frame.midX
-            }
-            XCTAssertEqual(a.title.midX, centre, accuracy: 1, "\(tag): the title on the usable centre line, picture with a note")
-            XCTAssertEqual(b.title.midX, centre, accuracy: 1, "\(tag): the title on the usable centre line, picture with no note")
-        } else {
-            XCTAssertEqual(a.title.midX, b.title.midX, accuracy: 1, "\(tag): the title on one centre line for both pictures")
+        // Since 22 December 2026 the title starts on the text column's left edge, with its buttons at the column's right.
+        XCTAssertEqual(a.title.minX, b.title.minX, accuracy: 1, "\(tag): the title on one left edge for both pictures")
+        if centredOnScreen, device != "duo" {
+            XCTAssertEqual((a.title.minX + a.more.maxX) / 2, window.midX, accuracy: 1, "\(tag): the text column in the middle of the screen")
         }
         XCTAssertEqual(a.more, b.more, "\(tag): More in one place on both pictures")
         XCTAssertEqual(a.close, b.close, "\(tag): Close in one place on both pictures")
@@ -314,7 +304,7 @@ final class Build9FixTests: XCTestCase {
     }
 
     /// The owner on build 9: "the label is not centered. Icons are floating around." Upright, then on its side.
-    func testViewerTitleCentredAndButtonsFixed() {
+    func testViewerTitleAndButtonsFixed() {
         launch()
         tab("Gallery").tap()
         let today = app.buttons["gallery-today"].firstMatch

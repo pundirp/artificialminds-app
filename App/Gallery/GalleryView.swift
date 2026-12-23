@@ -131,6 +131,13 @@ struct GalleryView: View {
             .eraseToAnyPublisher()
     }
 
+    /// The rows a scroll reaches next, decoded before they show.
+    private func warm(around row: GalleryGrid.Row, _ rows: [GalleryGrid.Row], _ byID: [String: Picture]) {
+        guard let fetcher = model.fetcher, let k = rows.firstIndex(where: { $0.pictureIDs == row.pictureIDs }) else { return }
+        let near = rows[max(0, k - 5)...min(rows.count - 1, k + 5)]
+        DecodedPictures.warm(near.flatMap(\.pictureIDs).compactMap { byID[$0]?.smallFile }.map { ($0, model.listedHash($0)) }, fetcher)
+    }
+
     private func rowID(_ row: GalleryGrid.Row) -> String { "row-" + (row.pictureIDs.first ?? "") }
 
     var body: some View {
@@ -227,6 +234,7 @@ struct GalleryView: View {
                                 }
                             }
                             .id(rowID(row))
+                            .onAppear { warm(around: row, rows, byID) }
                         }
                     }
                     // A provisional phone-width row can survive the first iPad layout.
@@ -406,6 +414,14 @@ struct TodayBlock: View {
     }
 }
 
+extension Picture {
+    /// The box that holds the picture's place while it loads: its own average colour at full strength. At 12 percent it
+    /// was close to white, and the picture seemed to come from under a white film.
+    var waitingColour: Color {
+        Color(css: colour) ?? Theme.tint
+    }
+}
+
 /// One gallery picture in its tint, in the grid or as Today's picture. No model's name on it here: the owner keeps the
 /// name for the picture's own screen, the viewer (build 9, item 11, 18 December 2026). Its accessibility label is the
 /// picture's title, set by the button around it.
@@ -415,7 +431,7 @@ struct GalleryPicture: View {
     var tileState: Binding<GalleryTileState>? = nil
 
     var body: some View {
-        StoredImage(url: picture.smallFile, tint: Color(css: picture.colour)?.opacity(0.12) ?? Theme.tint,
+        StoredImage(url: picture.smallFile, tint: picture.waitingColour,
                     alt: picture.title, fallback: picture.file, tileState: tileState)
     }
 }
