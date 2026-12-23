@@ -40,9 +40,6 @@ html, body { overflow-x: clip !important; }
 #fig-clipping { transform: none !important; will-change: auto !important; }
 #fig-clipping .clip-pic { isolation: auto !important; }
 #fig-clipping .clip-pic img { mix-blend-mode: normal !important; }
-/* A Likely Story's timeline (second walk, 2): the same rotated sheet, and its drawings loaded but were not drawn, a
-   different set on every visit. reader.js steadyPictures loads and decodes them with the sheet. */
-.paper { will-change: auto !important; }
 .clip-box { padding-top: calc(var(--am-top, 0px) + 3.6rem) !important; }
 .clip-close { top: calc(var(--am-top, 0px) + .75rem) !important; }
 

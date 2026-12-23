@@ -1361,8 +1361,9 @@
   }
   /* am-top-end */
 
-  /* The drawings on A Likely Story's old paper: loaded with the page and decoded before they are drawn. Asked for
-     late and decoded apart, they stayed away until the sheet was drawn again (second walk, 2; reader.css .paper). */
+  /* The drawings on A Likely Story's old paper load with the page and are decoded as they are drawn. Asked for late and
+     decoded apart, they had arrived and were still not drawn, a different set on every visit (second walk, 2). The
+     sheet keeps its own layer: without it hairlines show where the pieces of its torn edge meet. */
   function steadyPictures() {
     document.querySelectorAll('.paper img').forEach(function (i) { i.decoding = 'sync'; i.loading = 'eager'; });
   }

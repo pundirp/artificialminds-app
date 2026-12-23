@@ -210,7 +210,7 @@ final class SecondWalkTests: XCTestCase {
         }
     }
 
-    func test2TimelineHasItsDrawings() { for n in 1...2 { timeline("visit\(n)", probe: Self.states, asks: true) } }
+    func test2TimelineHasItsDrawings() { for n in 1...3 { timeline("visit\(n)", probe: Self.states, asks: true) } }
 
     func test2WaysToDrawTheTimeline() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["AM_WAYS"] == "1", "a comparison on main, by hand")
