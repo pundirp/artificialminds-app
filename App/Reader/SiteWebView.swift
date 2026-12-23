@@ -1155,7 +1155,7 @@ struct SiteWebView: UIViewRepresentable {
             }
             guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any],
                   body["v"] as? Int == 1, let type = body["type"] as? String else { return }
-            if type != "place" && type != "restoredPosition" && type != "layout" { parent.model.trace("bridge \(type)") }
+            if type != "place" && type != "restoredPosition" && type != "passing" && type != "layout" { parent.model.trace("bridge \(type)") }
             switch type {
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
@@ -1213,8 +1213,9 @@ struct SiteWebView: UIViewRepresentable {
                     }
                 }
                 #endif
-            case "restoredPosition":
+            case "restoredPosition", "passing":   // "passing": the chapter going by while the page moves
                 guard let progress = body["progress"] as? Double, progress.isFinite else { return }
+                if type == "passing" { parent.model.trace("contents passing \(body["headingId"] as? String ?? "none") at \(Date().timeIntervalSince1970)") }
                 parent.onEvent(.restoredPosition(headingID: body["headingId"] as? String,
                                                  progress: min(1, max(0, progress))))
             case "place":

@@ -209,7 +209,8 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     }
 
     /// The page on screen was closed or covered by another page. `atLine`: it had been opened at a line of its own (a
-    /// search result, a chapter's address). A glance there leaves the place of an essay being read where it was.
+    /// search result, a chapter's address). A glance there leaves the place of an essay being read where it was, and
+    /// a look at the sources of an essay not opened before leaves no place at all.
     public mutating func closed(atLine: Bool = false, at date: Date = Date()) {
         tick(date)
         guard let v = visit else { return }
@@ -220,6 +221,13 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         if atLine, v.seconds < Self.meaningfulSeconds, read?[v.url] != nil, let before = v.before,
            let now = places[v.url], abs(now.progress - before.progress) > 0.1 {
             places[v.url] = before
+            putBack = true
+        } else if atLine, places[v.url]?.inBack == true {
+            // The one place of this essay is a line in its sources or appendix: a search result looked at before the
+            // essay was ever opened. Chosen from the Menu later, the essay opened at source 68 of 123, with no title
+            // (second walk, 1). It has no place, and opens at its start.
+            places[v.url] = nil
+            if read?[v.url] == nil { openedURL = v.url }
             putBack = true
         }
         closing = Closing(url: v.url, at: date, putBack: putBack)
@@ -233,7 +241,9 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         closing = nil
         if visit?.url == url { tick(date); return }
         tick(date)
-        let before = early.flatMap { $0.url == url ? $0.before : nil } ?? places[url]
+        // A first post that replaced nothing leaves nothing before the visit. Taken for the place before it, a line in the
+        // sources looked at for 20 seconds made an essay nobody had read a finished one.
+        let before: ReadingPlace? = if let e = early, e.url == url { e.before } else { places[url] }
         early = nil
         visit = Visit(url: url, last: date, finished: read?[url]?.finished ?? false, end: read?[url]?.end, before: before)
     }

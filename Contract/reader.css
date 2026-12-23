@@ -64,6 +64,20 @@ html, body { overflow-x: clip !important; }
   .shelf-head .shelf-title-wrap { grid-column: 1 / -1 !important; }
 }
 
+/* The Canon's cards at a width between those (second walk, 10). On an iPad the two shelves stand side by side,
+   and at a larger text a title column of 120 points broke "Alignment" and nineteen other words. There the title goes
+   under the cover too. On an iPhone SE at the site's own size one word was a hair too long ("Unaccountability"), so
+   its number and cover give the title a little of their room. The box's name is the page's own. */
+.shelf-card { container: shelf / inline-size; }
+@container shelf (max-width: 19.2rem) {
+  html[data-am-large] .shelf-head { grid-template-columns: 2rem minmax(0, 1fr) !important; }
+  html[data-am-large] .shelf-head .shelf-title-wrap { grid-column: 1 / -1 !important; }
+  html[data-am-large] .shelf-head .shelf-cover { max-width: 9rem; }
+}
+@media (min-width: 340.02px) and (max-width: 392px) {
+  html:not([data-am-large]) .shelf-head { grid-template-columns: 1.4rem 6.6rem minmax(0, 1fr) !important; }
+}
+
 /* The pop-up ends above the home indicator, as the page does (NEW-canon: its last card ran into the strip). */
 .modal { padding-bottom: calc(1.2rem + var(--am-bottom, 0px)) !important; }
 .modal .modal-dialog { max-height: 100% !important; }
