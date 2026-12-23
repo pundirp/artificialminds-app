@@ -1,5 +1,3 @@
-# Run 2. tag | kind (ui, film) | device | tests
-se | ui | iPhone SE (3rd generation) | PolishTests ViewerLayoutTests
-film-se | film | iPhone SE (3rd generation) | testFilmOpenings testFilmExperiments testFilmShipped
+# Run 4. tag | kind (ui, film) | device | tests
+se | ui | iPhone SE (3rd generation) | PolishTests ViewerLayoutTests/testRowAtTheBottomAndLongestNote LogoHomeTests
 max | ui | iPhone 17 Pro Max | PolishTests/testPlaceUnderAPicture PolishTests/testSwipeBackFromTheMargin PolishTests/testSwipeBackFromAnExperiment
-film-ipad | film | iPad Pro 13-inch (M5) | testFilmOpenings testFilmShipped
