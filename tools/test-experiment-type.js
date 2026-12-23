@@ -12,10 +12,11 @@ check(source.includes('html[data-am-large] .choices'), 'choice wrapping must be 
 const install = new Function('document', 'window', 'getComputedStyle', 'Event', 'return ' + script[1]);
 for (const initial of [1, 1.35, .85]) {
   const root = {
+    // The app's script takes the size away with removeProperty, as a real page allows.
     style: {
       removeProperty(name) {
-        check(name === 'font-size', 'unexpected style');
-        delete this.fontSize;
+        check(name === 'font-size', 'unexpected property');
+        this.fontSize = '';
       }
     },
     toggleAttribute(name, state) {

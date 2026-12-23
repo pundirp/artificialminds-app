@@ -1,48 +1,62 @@
 [
-  {
-    "id": "pages-layout-widths",
-    "name": "Every bundled page fits its window at six widths, with no word cut or printed over another",
-    "area": "layout",
-    "levels": [
-      "quick"
-    ],
-    "devices": [
-      "320x460",
-      "375x560",
-      "440x820",
-      "740x340",
-      "834x1050",
-      "1194x740"
-    ],
-    "kind": "pages",
-    "run": "node Tests/pages/run.mjs layout-widths"
-  },
-  {
-    "id": "pages-layout-text-sizes",
-    "name": "Every bundled page holds at every text size that Settings offers",
-    "area": "text size",
-    "levels": [
-      "gate"
-    ],
-    "devices": [
-      "375x667",
-      "402x874",
-      "725x1376"
-    ],
-    "kind": "pages",
-    "run": "node Tests/pages/run.mjs layout-text-sizes"
-  },
-  {
-    "id": "pages-page-scripts",
-    "name": "The reader's and the experiments' own scripts keep the place, the book and the text size",
-    "area": "reading",
-    "levels": [
-      "quick"
-    ],
-    "devices": [
-      "none"
-    ],
-    "kind": "pages",
-    "run": "node Tests/pages/run.mjs page-scripts"
-  }
+ {
+  "id": "layout-widths",
+  "name": "Every article and experiment fits its window at six widths, with no word cut or printed over another",
+  "area": "Reading an article",
+  "levels": [
+   "quick"
+  ],
+  "devices": [],
+  "kind": "pages",
+  "run": [
+   "node",
+   "Tests/pages/run.mjs",
+   "layout-widths"
+  ],
+  "tests": [
+   "Tests/pages/layout.mjs"
+  ],
+  "must_print": "^PASS layout-widths: \\d+ pages, 6 windows",
+  "limit_seconds": 240
+ },
+ {
+  "id": "layout-text-sizes",
+  "name": "Every article and experiment holds at every text size that Settings offers",
+  "area": "Reading an article",
+  "levels": [
+   "gate"
+  ],
+  "devices": [],
+  "kind": "pages",
+  "run": [
+   "node",
+   "Tests/pages/run.mjs",
+   "layout-text-sizes"
+  ],
+  "tests": [
+   "Tests/pages/layout.mjs"
+  ],
+  "must_print": "^PASS layout-text-sizes: \\d+ pages, 3 windows",
+  "limit_seconds": 480
+ },
+ {
+  "id": "page-scripts",
+  "name": "The page scripts keep the reader's place, the open book and the text size",
+  "area": "Reading an article",
+  "levels": [
+   "quick"
+  ],
+  "devices": [],
+  "kind": "pages",
+  "run": [
+   "node",
+   "Tests/pages/run.mjs",
+   "page-scripts"
+  ],
+  "tests": [
+   "Tests/pages/page-scripts.mjs"
+  ],
+  "must_print": "^PASS page-scripts: ",
+  "limit_seconds": 60
+ }
 ]
