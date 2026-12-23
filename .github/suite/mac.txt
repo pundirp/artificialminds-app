@@ -1,0 +1,2 @@
+# Run 3: the clock with the column open, a book of the Canon, the page layer at every size, the Release build.
+jobs: ipad:ReaderBarShareTests release se:ReaderBarShareTests/testABookBringsTheBarBack+ReaderLayerFixTests+ReaderLayerStep4Tests
