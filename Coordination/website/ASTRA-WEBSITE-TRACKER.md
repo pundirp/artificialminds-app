@@ -2,7 +2,7 @@
 
 22 December 2026. Written by Claude (Fable) for Pundir and for Astra. This is the one list of everything Astra proposed for artificial-minds.org in her package of 21 December: 52 patches, eight new drawings, a cover idea, five experiment redesigns, the navigation handover, and the words that came with them.
 
-The pictures were compared with the site's files by checksum on 22 December. The code fixes and experiments were played on the live pages by the reviewers the same day. The plain witness chair (21b) is in the site folder, with its publish running as this is written.
+The pictures were compared with the site's files by checksum on 22 December. The code fixes and experiments were played on the live pages the same day. Late that evening Pundir said yes to 15 of Astra's ideas, and Claude built them with seven more. They are in the site folder, finished and checked, and **they wait for one publish**. The plain witness chair (21b) is in the site folder and waits for the next publish.
 
 ## 1. Where things stand
 
@@ -10,10 +10,11 @@ The pictures were compared with the site's files by checksum on 22 December. The
 |---|---|
 | live as Astra made it | 35 |
 | live with a change | 19 |
-| waiting for Pundir | 52 |
-| held by reviewers | 27 |
+| built, waits for a publish | 32 |
+| waiting for Pundir | 15 |
+| held by reviewers | 33 |
 | turned down | 9 |
-| waiting for Claude | 3 |
+| waiting for Claude | 2 |
 | superseded | 7 |
 | **All rows** | **152** |
 
@@ -21,39 +22,35 @@ A patch has more than one row where its parts had different fates. "Held by revi
 
 ### For Pundir to decide, most important first
 
-1. **Did you approve the eight drawings with Astra?** Her README says you did, with the places, the labels and one caption. The reviewers found no record and treated them as open. A yes settles D01, D02, D04 and D06, apart from their short alt texts.
-2. **Two approved drawings that a reviewer would leave out:** the envelope (D03) and the Colonel and Ellen (D08). See disagreements 3 and 4.
-3. **Two approved drawings that a reviewer would place elsewhere:** the ramps (D05) and the two documents (D07). See disagreements 5 and 6.
-4. **The chairs in two plates.** The witness rows now have plain chairs. Figure 8 and the footman plate still show flowered ones. Leave them, or ask Astra to redraw the fabric in both?
-5. **Tap to find the change in The Stitched Movie** (E4a). It is built and tested. You approve three lines and a button name.
-6. **Six sentences that Astra flagged as too strong or as giving an answer away** (E2d, E3c, E5d, X1, X2, E4i). The reviewers agree with her on all six. Section 4 has a draft for each.
-7. **The hint in The Mirror Search** (E1a): "What did you notice?"
-8. **The last two covers:** the knot (28), which reviewers recommend, and the four-hole button (37), which is for your eye.
-9. **The bee, the mouse and the dog** in Folding (44b). Reviewers recommend them.
-10. **Figure 3 in How Attention Works** (12): a reviewer's two rows of six, Astra's sliding figure, or today's.
-11. **Changes of style:** the Feel diagrams (27a), the Truck drawings (43), the cat and mouse (42c), the letter box and pocket (48b).
-12. **Matching pictures:** the home card and opening of Same Camera, New Lens (45b), and the Share box drawings (46a).
-13. **The swipe beside the marker** (15). It is live, and Astra had asked for your decision first.
-14. **Smaller yes or no items:** 26b, 27c, 45a, 51b, E1b, E1c, E1d, E3a, E3d, E3e, E4d, E4e, E4g, E4h, E4j, E5b, E5g, E5i, E5k, X5, N14, N15.
+1. **Publish what is built.** 32 rows wait for it, the plain chair and six of the eight drawings among them. Please look first at D05 and D07, whose places differ from the ones in Astra's README.
+2. **The envelope (D03) and the Colonel and Ellen (D08).** Astra's README says you approved both. The reviewers would leave both out. Neither is built. See disagreements 2 and 3.
+3. **The place of the ramps (D05), and the place and labels of the two documents (D07).** See disagreements 4 and 5.
+4. **The chairs in two plates.** The witness rows get plain chairs. Figure 8 and the footman plate still show flowered ones. Leave them, or ask Astra to redraw the fabric in both?
+5. **What else had you approved with Astra?** The chair had no line in her package. Astra is asked to list the rest first, so this one can wait for her answer.
+6. **New words that are built and are not Astra's:** the link "Try the experiment" (E4d), the button "Next picture" (E4h) and the labels of D07.
+7. **Changes of style that only you can judge:** the Feel diagrams (27a), the Truck drawings (43), the cat and mouse (42c), the letter box and pocket (48b).
+8. **One caption that is wrong in a small way** (E3d) and one line that praises an answer (E5i).
+9. **The swipe beside the marker** (15). It is live, and Astra had asked for your decision first.
+10. **The alt text of the home share picture** (N14). It has ten projects and the site has twelve.
+11. **Smaller yes or no items:** E1c, E1d, E3e, E4e, E4j, E5g, E5k, X5, N15.
 
 ## 2. Disagreements with designs Pundir had approved
 
-These are for Pundir's review. Nothing here is settled by Claude. Sources are files in Astra's package, with line numbers.
+These are for Pundir's review. Nothing here is settled by Claude. Sources are files in Astra's package, with line numbers. Numbers 2 to 9 rest on one sentence: "Pundir approved eight article changes and two companion links on the cover." (03-illustrations/README.md, line 3). The first review found nothing else that confirms it.
 
-| No. | What Astra's papers say | What the reviewers said | On the site now | The question |
+| No. | What Astra's papers say | What the reviewers said | Where it stands | The question |
 |---|---|---|---|---|
-| 1 | **Plain witness chair (21b).** "The busy upholstery competed with the witnesses." (02-ink/SITE-CHANGES.md, line 342). The package has no line that records the approval. Pundir confirmed it on 22 December. | Round 25 put it on a list of open choices. Round 31 would leave it out. Round 32 would keep the flowered chair, because the plates show flowered chairs. | Astra's plain chair, in the site folder, with its publish running as this is written. | What should happen to the flowered chairs in Figure 8 and the footman plate? |
-| 2 | **All eight drawings (D01 to D08).** "Pundir approved eight article changes and two companion links on the cover." (03-illustrations/README.md, line 3) | Round 25: nothing in the package confirms it, so every drawing and every line was treated as open. | None of the eight. | Is Astra's statement right? |
-| 3 | **Envelope (D03).** Remove the biscuit tray from the Evaluation opening and put the envelope beside "A single pass rate". (README.md, line 33) | Round 25 wanted the envelope in the tray's place. Round 32 would keep the tray, because it needs no explanation. In the margin the envelope lands beside the wrong paragraph on a laptop. | The biscuit tray. | Envelope or tray? If the envelope, whose place? |
-| 4 | **Colonel and Ellen (D08).** Two close views in chapter four with a question and a line under each. (lines 84 to 91) | Round 25: crop them again. Round 31: drop the lines. Round 32: leave both out, because they repeat Figure 5 and the text above. | Neither. | In or out? With the lines or without? |
-| 5 | **Ramps (D05).** After Figure 12, before "Robots learn from the world". (line 53) | Round 32 wants it, right after the section's opening paragraph, beside the words "as a child does". It also wants "child" in the alt text where Astra has "boy". | Not on the page. | Astra's place or the reviewer's? |
-| 6 | **Two documents (D07).** Under the first limit, with the labels "From my earlier draft" and "From a chatbot's reply", stacked on phones. (line 73; line 5 says to keep the labels) | Round 32 wants it under the second limit, with new labels, side by side on phones. Under the first limit half the picture does not fit the text. | Not on the page. | Place, labels, and phone layout? |
-| 7 | **Coffee cup (D04).** After the paragraph about the taste of coffee, no caption. (lines 43 to 47) | Round 25 held it because of "no face behind them". Round 32 passed the picture, the place and the words. | Not on the page. | Is it a yes, and with which alt text? |
-| 8 | **Camera (D06).** Replace the two padlocks on "Combining adapters". (line 63) | Round 25 asked Astra for a redraw. Round 32 tried it on the page and wants it as drawn, with the white margin trimmed. | The two padlocks. | Is it a yes? |
-| 9 | **Dials (D02) and drawers (D01).** Places, and "the one approved figure caption" for the dials. (lines 5, 13 and 23) | Reviewers want both. They asked for approval of the caption again. The one design point: centre the caption under the dials, or leave it at the left like the page's others, as Astra asked. | Neither. | Is it a yes to both? |
-| 10 | **Two companion links on a ten-spine cover (D10).** (lines 3 and 97 to 100) | Round 25 held it. Pundir then chose twelve spines on 21 December. | Twelve spines. Law is 3 and Attention is 8, with Astra's pictures. | None. Pundir's later choice stands. |
-| 11 | **The other ink refinements (21c to 51).** The ink notes ask for a decision and claim no approval: "Decision requested" (02-ink/SITE-CHANGES.md, line 5). The chair shows that some may have been approved in conversation. | About 220 of the 341 picture files were held, turned down or left for Pundir. | About 120 of the files are Astra's. | Which other changes in this set had Pundir approved? Astra is asked to list them first (request 1). |
-| 12 | **Swipe beside the marker (15).** "Keep 15 for preview only until the gesture decision." (website-release/README.md on her `astra/reports` branch) | Round 25 passed it as ready. No separate decision by Pundir was found. | Astra's gesture. | Does it stay? |
+| 1 | **Plain witness chair (21b).** "The busy upholstery competed with the witnesses." (02-ink/SITE-CHANGES.md, line 342). The package has no line that records the approval. Pundir confirmed it on 22 December. | Round 25 put it on a list of open choices. Round 31 would leave it out. Round 32 would keep the flowered chair, because two plates show flowered chairs. | Astra's plain chair is in the site folder and waits for the next publish. | What should happen to the flowered chairs in Figure 8 and the footman plate? |
+| 2 | **Envelope (D03).** Remove the biscuit tray from the Evaluation opening and put the envelope beside "A single pass rate". (README.md, line 33) | Round 25 wanted the envelope in the tray's place. Round 32 would keep the tray, because it needs no explanation. In the margin the envelope lands beside the wrong paragraph on a laptop. | Not built. The page has the tray. | Envelope or tray? If the envelope, whose place? |
+| 3 | **Colonel and Ellen (D08).** Two close views in chapter four with a question and a line under each. (lines 84 to 91) | Round 25: crop them again. Round 31: drop the lines. Round 32: leave both out, because they repeat Figure 5 and the text above. | Not built. | In or out? With the lines or without? |
+| 4 | **Ramps (D05).** After Figure 12, before "Robots learn from the world". (line 53) | Round 32 found it far from its sentence there, and wants it under the section's opening paragraph, beside the words "as a child does". Its alt text has "child" where Astra has "boy". | Built in the reviewer's place, with "child". | Is the new place right? |
+| 5 | **Two documents (D07).** Under the first limit, with the labels "From my earlier draft" and "From a chatbot's reply", stacked on phones. (line 73; line 5 says to keep the labels) | Round 32 wants it under the second limit, because half the picture does not fit the text of the first. It wants the halves side by side on phones, and labels with no "my". | Built the reviewer's way, with "Pasted from the student's own draft" and "Pasted from an AI model's reply". | Are the new place and labels right? |
+| 6 | **Coffee cup (D04).** After the paragraph about the taste of coffee, no caption. (lines 43 to 47) | Round 25 held it because of "no face behind them". Round 32 passed the picture, the place and the words. | Built as Astra asked, with her alt text. | None left. |
+| 7 | **Camera (D06).** Replace the two padlocks on "Combining adapters". (line 63) | Round 25 asked Astra for a redraw. Round 32 tried it on the page and wanted it as drawn. | Built as drawn, with the white margin cut away. | None left. |
+| 8 | **Dials (D02) and drawers (D01).** Places, and "the one approved figure caption" for the dials. (lines 5, 13 and 23) | Reviewers wanted both and asked for approval of the caption again. | Built as Astra asked, with her caption. On a laptop the caption starts about 120 px left of the dials, like the page's other captions. | None left. |
+| 9 | **Two companion links on a ten-spine cover (D10).** (lines 3 and 97 to 100) | Round 25 held it. Pundir then chose twelve spines on 21 December. | Twelve spines. Law is 3 and Attention is 8, with Astra's pictures. | None. Pundir's later choice stands. |
+| 10 | **The other ink refinements (21c to 51).** The ink notes ask for a decision and claim no approval: "Decision requested" (02-ink/SITE-CHANGES.md, line 5). The chair shows that some may have been approved in conversation. | About 215 of the 341 picture files were held, turned down or left for Pundir. | About 125 of the files are Astra's, on the site or in the build. | Which other changes in this set had Pundir approved? Astra is asked to list them (request 1). |
+| 11 | **Swipe beside the marker (15).** "Keep 15 for preview only until the gesture decision." (website-release/README.md on her `astra/reports` branch) | Round 25 passed it as ready. No separate decision by Pundir was found. | Live. | Does it stay? |
 
 Pundir himself changed several round 24 designs on 22 December: 14 px lettering in the footers, larger type and two rows in the menu, the width of the band. Those are his later decisions, so they are listed in section 3 as live with a change. For two details no record of a decision was found: the band on the home page, which the handover ruled out, and "Full site map" as a plain link, which was an outlined button.
 
@@ -61,7 +58,7 @@ Astra's papers claim no approval for the five experiments. They ask for a judgme
 
 ## 3. Every proposed change
 
-How to read the last two columns. "Site commit" is the commit in the public site repository that put the change live. "Review" names the review: r25 is the first review of 21 December, r32 is the check on the live pages of 22 December with one report per item, r22, r26, r28 and r33 are the design and build rounds. Those files are in the site's working folder under exploration/site-navigation. They are not on GitHub, so each reason is written out here.
+How to read the last two columns. "Site commit" is the commit in the public site repository that put the change live. "Review" names the review: r25 is the first review of 21 December, r32 is the check on the live pages of 22 December with one report per item, r34 is the build of the same evening with its second views, and r22, r26, r28 and r33 are other design and build rounds. Those files are in the site's working folder under exploration/site-navigation. They are not on GitHub, so each reason is written out here.
 
 c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08 is Where the Light Begins, c09 is The Stitched Movie.
 
@@ -80,7 +77,7 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 | 09 | Darker idle label | A Likely Story | live as Astra made it | The label now has a contrast of about 5.1 to 1. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 f-08-52 |
 | 10 | Passages open in full | A Likely Story | live with a change | An extra label that misled screen readers was left out. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r25; r32 f-08-52 |
 | 11 | Newspaper caption | A Talking Machine | live with a change | On tall screens the caption stays above the scan, because below it fell out of sight. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r25; r32 f-08-52 |
-| 12 | Figure 3, larger numerals (Layer 3) | How Attention Works | **waiting for Pundir** | Astra's version makes the numerals readable and pushes the feed-forward step off screen on a phone. A reviewer drew two rows of six that keep the whole figure in view. | Pundir: two rows of six, Astra's sliding figure, or today's |  | r32 p-12-13, ready/two-rows.diff |
+| 12 | Figure 3, larger numerals (Layer 3) | How Attention Works | built, waits for a publish | Astra's version makes the numerals readable and pushes the feed-forward step off screen on a phone. A reviewer's two rows of six went in on phones: numerals of 11.1 px, up from 7.7, and the whole figure in view. |  |  | r32 p-12-13; r34 |
 | 13 | Figure 4, matrices fit the column | How Attention Works | live with a change | Astra's limits restacked the figure on normal phones. Tighter limits went in. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r25; r32 p-12-13 |
 | 14 | Explanation stays after restore | The Grammar Trap | live as Astra made it | Works. A later edit also fixed keyboard focus on the restore button. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 f-08-52 |
 | 15 | Swipe beside the marker scrolls the page | Where the Light Begins | live as Astra made it | Works. Astra had marked it "requires design decision". See disagreement 12. | Pundir: confirm that the gesture stays | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 f-08-52 |
@@ -96,20 +93,20 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 | Id | What | Where | Status | Reason | Open decision | Site commit | Review |
 |---|---|---|---|---|---|---|---|
 | 21a | Twelve cast portraits | Who Killed Aldous Finch? | live as Astra made it | All 12 files match Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-21 |
-| 21b | Plain witness chair, no flowered fabric | Who Killed Aldous Finch?, three chair rows | waiting for Claude | Pundir had approved it with Astra. Two reviews kept it off the site. The file is in the site folder and the publish is running as this is written. | Pundir: the two plates that still show flowered chairs (disagreement 1) | publishing now | r32 p-21; r33 |
+| 21b | Plain witness chair, no flowered fabric | Who Killed Aldous Finch?, three chair rows | built, waits for a publish | Pundir had approved it with Astra. Three reviews missed that and advised against it or left it open. | Pundir: the two plates that still show flowered chairs (disagreement 1) |  | r32 p-21; r33 |
 | 21c | Four scene plates with lighter blacks | Who Killed Aldous Finch? | held by reviewers | No new detail. The corridor loses its night mood and the blacks turn grey. | Pundir may overrule |  | r32 p-21 |
 | 22 | Three elder portraits, 9 files | AI-Future Canon | held by reviewers | No change can be seen on the page, and the files are larger. |  |  | r32 p-22-24 |
 | 23 | Octopus and globe, 4 files | About | held by reviewers | No change can be seen on the page, and the files are larger. |  |  | r32 p-22-24 |
-| 24 | 24 small drawings | A Talking Machine | held by reviewers | The open case loses its black and the reds turn browner. |  |  | r32 p-22-24 |
+| 24 | 24 small drawings | A Talking Machine | held by reviewers | The open case loses its black and the reds turn browner. Testing it led to a lighter export of four of today's own drawings, which is built. |  |  | r32 p-22-24; r34 |
 | 25 | 13 drawings, 24 files | Law | turned down | File by file: no clear gain, 7 the same, 2 mixed, 15 worse. The rivers and the plane are soft. | Astra may answer |  | r32 p-25 |
 | 26a | Four appendix D pictures | How Attention Works | live as Astra made it | All four match Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-26 |
-| 26b | Fishing picture at the top, 2 files | How Attention Works | **waiting for Pundir** | Today's file has a faint grey box behind it. Astra's has clean white paper and lighter ink. | Pundir: whiten today's dark drawing, or take Astra's lighter ink |  | r32 p-26 |
+| 26b | Fishing picture at the top, 2 files | How Attention Works | built, waits for a publish | Astra's clean white paper showed up a faint grey box behind today's picture. Today's dark drawing went in on white paper. |  |  | r32 p-26; r34 |
 | 26c | Magnifier, small angler, portrait, Figures 1 and 14 | How Attention Works | held by reviewers | The red bars lose about half their red. The rest shows no gain. |  |  | r32 p-26 |
 | 27a | Figures 1, 2, 3 and 5 redrawn as plain diagrams | Can Artificial Minds Feel? | **waiting for Pundir** | A change of style. Figure 1 as sent also brings back an old label. | Pundir: hatched look or plain look, for the whole set |  | r32 p-27 |
-| 27b | Figure 4, arrows that go around the words | Can Artificial Minds Feel? | held by reviewers | The best idea in the patch. It has to match the hatched style of the other figures. | Astra: redraw in the live style (request 3) |  | r32 p-27 |
-| 27c | Neutral grey room, 2 files | The Stitched Movie | **waiting for Pundir** | The live room has a blue and mauve tint. Astra's version is grey and also pale. Today's files saved as grey keep the night dark. | Pundir: grey room, yes or no |  | r32 p-27 |
+| 27b | Figure 4, arrows that go around the words | Can Artificial Minds Feel? | held by reviewers | Reviewers want it. It has to match the hatched style of the other four figures. | Astra: redraw in the live style (request 3) |  | r32 p-27; r34 |
+| 27c | Neutral grey room, 2 files | The Stitched Movie | built, waits for a publish | Astra's idea, with today's files saved as grey, so the night stays dark. |  |  | r32 p-27; r34 |
 | 27d | Hero, tunnel, 18 portraits, sketches, small creatures, time rows | Can Artificial Minds Feel? and its experiments | held by reviewers | Paler copies with larger files. The time rows lose their contrast. |  |  | r32 p-27 |
-| 28 | The knot, 4 files | Home cover | **waiting for Pundir** | The strands show more clearly. Eight smaller copies must be rebuilt from it. | Pundir: yes or no |  | r32 p-28-37 |
+| 28 | The knot, 4 files | Home cover | built, waits for a publish | The strands show more clearly. The four closed-cover copies were rebuilt from it. |  |  | r32 p-28-37; r34 |
 | 29 | One space left empty | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
 | 30 | Light across the floor | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
 | 31 | The empty seat | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
@@ -118,7 +115,7 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 | 34 | Harrow Manor | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
 | 35 | The matchstick | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
 | 36 | Linen and ink | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
-| 37 | The four-hole button, 3 files | Home cover | **waiting for Pundir** | It sits better beside its neighbours, and it looks flatter when the card is open. | Pundir: yes or no |  | r32 p-28-37 |
+| 37 | The four-hole button, 3 files | Home cover | held by reviewers | Tried twice. With the card open the button looks shallow, and today's is closer to the gallery picture. | Pundir may overrule |  | r32 p-28-37; r34 |
 | 38 | Child and robot | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
 | 39 | The truck | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
 | 40 | The arm and the shirt | Home cover | live as Astra made it | Matches Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-28-37 |
@@ -130,14 +127,14 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 | 42e | Cherry-Garrard, Twain, small hands picture | A Likely Story, How Attention Works | held by reviewers | The page already turns the portraits grey, so nothing changes. |  |  | r32 p-42 |
 | 43 | 44 drawings as light engraving | Your Order Is on the Truck | **waiting for Pundir** | A change of style. Reviewers prefer today's shaded drawings, because the small ones go pale and card colour shows through 12 of them. | Pundir: shaded pencil or engraving, for the whole article |  | r32 p-43 |
 | 44a | 40 files: hero, 3 network cards, figures, portraits | Folding a Protein | live as Astra made it | All 40 match Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-44 |
-| 44b | Bee, mouse and dog in Figure 2 | Folding a Protein | **waiting for Pundir** | Better than today's. They match the pen lines of the reader beside them. | Pundir: yes or no |  | r32 p-44 |
+| 44b | Bee, mouse and dog in Figure 2 | Folding a Protein | built, waits for a publish | They match the pen lines of the reader beside them. Their alt texts now start "A pen drawing". |  |  | r32 p-44; r34 |
 | 44c | Nine network cards, 27 files | Folding a Protein | held by reviewers | Paler and softer than today's, with pink showing through. The speckle that explains the typewriter card is lost. | Astra may send new exports |  | r32 p-44 |
 | 44d | Red protein and red letter | Folding a Protein | held by reviewers | The red is duller and no longer matches the label beside it. |  |  | r32 p-44 |
-| 45a | Fishing picture in Appendix B | Same Camera, New Lens | **waiting for Pundir** | Its white paper is cleaner. The gain is tiny. | Pundir: yes or no, together with 26b |  | r32 p-45 |
-| 45b | Opening picture in lighter ink | Same Camera, New Lens | **waiting for Pundir** | On its own it breaks the opening animation, because the cap and spectacles are separate dark files. | Pundir: should the home card and the article match? (request 6) |  | r32 p-45 |
+| 45a | Fishing picture in Appendix B | Same Camera, New Lens | built, waits for a publish | The same fix as 26b: today's drawing on white paper. |  |  | r32 p-45; r34 |
+| 45b | Opening picture in lighter ink | Same Camera, New Lens | held by reviewers | Built and tried with four new moving layers. The red rings turn dusty pink, and red stands for the adapter in every later figure. | Pundir may overrule |  | r32 p-45; r34 |
 | 45c | 13 other drawings | Same Camera, New Lens | held by reviewers | The reds weaken, and pink shows through the locks and the socket. |  |  | r32 p-45 |
-| 46a | Six drawings: knot, elephant, robot hand, brain, loaf, horned lens | Share box on each page | **waiting for Pundir** | The menu now has carved pictures. The Share box still shows these drawings, and six of Astra's look crisper there. | Pundir: Astra's six, or the carved menu pictures in the Share box |  | r32 p-46 |
-| 46b | Phone, magnifier, book, shirt | Share box on four pages | held by reviewers | They lose their white fill, so pink shows through. | Astra: filled files (request 4) |  | r32 p-46 |
+| 46a | Six drawings: knot, elephant, robot hand, brain, loaf, horned lens | Share box on each page | held by reviewers | At the size a reader sees, 92 px, they look the same as today's. |  |  | r32 p-46; r34 |
+| 46b | Phone, magnifier, book, shirt | Share box on four pages | held by reviewers | They lose their white fill, so pink shows through. |  |  | r32 p-46 |
 | 46c | Child, inspector, globe, scales, map | Share box on five pages | held by reviewers | No visible difference. |  |  | r32 p-46 |
 | 47 | The door to a brick wall | 404 page | live with a change | The three AVIF files were saved again at half the size. The three WebP files are Astra's. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-47-50 |
 | 48a | The scales | Privacy | live with a change | The four AVIF files were saved again smaller. The four WebP files are Astra's. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-47-50 |
@@ -145,33 +142,33 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 | 49 | Map table and link icon | Site map and home | live as Astra made it | Both match Astra's checksums. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-47-50 |
 | 50 | The gallery door | Still Point | live as Astra made it | The picture in the page is Astra's. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 p-47-50 |
 | 51a | 64 pictures | Who Learns Faster | held by reviewers | White boxes appear behind the timeline icons, the books turn soft and no longer line up with the bars, and the milk looks empty. The page grows by 845 KB. | Astra may answer |  | r32 p-51 |
-| 51b | Two padlocks in Figure 11, no grey box | Who Learns Faster | **waiting for Pundir** | Astra's version showed that today's padlocks sit on a grey box. A reviewer whitened today's file and kept the full red. | Pundir: yes or no |  | r32 p-51 |
+| 51b | Two padlocks in Figure 11, no grey box | Who Learns Faster | built, waits for a publish | Astra's version showed that today's padlocks sit on a grey box. Today's padlocks went in on white, with their full red. |  |  | r32 p-51; r34 |
 
 ### New drawings and the cover idea. Astra left number 09 out of the package herself.
 
 | Id | What | Where | Status | Reason | Open decision | Site commit | Review |
 |---|---|---|---|---|---|---|---|
-| D01 | Archive drawers | Folding a Protein, chapter IV | **waiting for Pundir** | Reviewers say put it in. It is darker than the page's other drawings. | Pundir: confirm |  | r32 d-01 |
-| D02 | Dials, a new Figure 12 | A Talking Machine, chapter 4 | **waiting for Pundir** | Reviewers say put it in. It shows what the paragraph on quantization explains. | Pundir: confirm |  | r32 d-02 |
-| D03 | Carbon-copy envelope in place of the biscuit tray | Your Order Is on the Truck, Evaluation | held by reviewers | The first review liked it. The second tried it on the page: on a laptop two notes already fill the margin, so it lands beside the wrong paragraph. | Pundir: disagreement 3 |  | r32 d-03 |
-| D04 | Coffee cup with reflected glasses | Can Artificial Minds Feel?, Part II | **waiting for Pundir** | Reviewers say put it in, in Astra's place. | Pundir: confirm |  | r32 d-04 |
-| D05 | Child with two ramps | Who Learns Faster, section 5 | **waiting for Pundir** | Reviewers say put it in, higher up the section. | Pundir: the place (disagreement 5) |  | r32 d-05 |
-| D06 | Camera with spectacles and horns | Same Camera, New Lens, 4.2 | **waiting for Pundir** | The first review asked for a redraw. The second tried it on the page and found it right as it is. A carved file is ready. | Pundir: confirm |  | r32 d-06, ready/camera-webster-devil-carved.webp |
-| D07 | Two pasted documents | A Likely Story, 3.2 | **waiting for Pundir** | Reviewers say put it in, one limit lower, side by side on phones. | Pundir: place and labels (disagreement 6) |  | r32 d-07 |
-| D08 | Close views of the Colonel and Ellen | Who Killed Aldous Finch?, chapter four | held by reviewers | They are enlarged pieces of the picture just above, and their lines repeat the paragraph before them. | Pundir: disagreement 4 |  | r32 d-08 |
+| D01 | Archive drawers | Folding a Protein, chapter IV | built, waits for a publish | In Astra's place, at 640 px, with no caption. |  |  | r32 d-01; r34 |
+| D02 | Dials, a new Figure 12 | A Talking Machine, chapter 4 | built, waits for a publish | In Astra's place. The later figures moved up by one. |  |  | r32 d-02; r34 |
+| D03 | Carbon-copy envelope in place of the biscuit tray | Your Order Is on the Truck, Evaluation | held by reviewers | The first review liked it. The second tried it on the page: on a laptop two notes already fill the margin, so it lands beside the wrong paragraph. | Pundir: disagreement 2 |  | r32 d-03 |
+| D04 | Coffee cup with reflected glasses | Can Artificial Minds Feel?, Part II | built, waits for a publish | In Astra's place, at 270 px, with no caption. |  |  | r32 d-04; r34 |
+| D05 | Child with two ramps | Who Learns Faster, section 5 | built, waits for a publish | Placed higher than Astra asked, under the section's opening paragraph. | Pundir: disagreement 4 |  | r32 d-05; r34 |
+| D06 | Camera with spectacles and horns | Same Camera, New Lens, 4.2 | built, waits for a publish | As drawn, with the white paper cut away and the margin trimmed. |  |  | r32 d-06; r34 |
+| D07 | Two pasted documents | A Likely Story, 3.2 | built, waits for a publish | Placed one limit lower than Astra asked, side by side on phones, with new labels. | Pundir: disagreement 5 |  | r32 d-07; r34 |
+| D08 | Close views of the Colonel and Ellen | Who Killed Aldous Finch?, chapter four | held by reviewers | They are enlarged pieces of the picture just above, and their lines repeat the paragraph before them. | Pundir: disagreement 3 |  | r32 d-08 |
 | D10 | Two small companion links on a ten-spine cover | Home cover | superseded | Pundir chose twelve spines on 21 December. Astra's cutter and angler are the pictures on spines 3 and 8. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 d-10 |
 
 ### Words that came with the drawings
 
 | Id | What | Where | Status | Reason | Open decision | Site commit | Review |
 |---|---|---|---|---|---|---|---|
-| W01 | Alt text for the drawers | with D01 | **waiting for Pundir** | "One drawer holds cards recording protein structures. The other contains a neatly folded shirt." The page's other alt texts start "A pen drawing of". | Pundir |  | r32 d-01 |
-| W02 | Caption and alt text for the dials | with D02 | **waiting for Pundir** | Caption: "Same number of dials. Fewer places to stop." Alt text: "Two different readings on fine scales round to the same setting on coarser scales." | Pundir: is the caption already approved, as Astra's README says? |  | r32 d-02 |
+| W01 | Alt text for the drawers | with D01 | built, waits for a publish | "A pen drawing of two archive drawers. One is full of cards with protein shapes on them. The other holds one folded shirt and no cards." |  |  | r32 d-01; r34 |
+| W02 | Caption and alt text for the dials | with D02 | built, waits for a publish | Astra's words: "Same number of dials. Fewer places to stop." and "Two different readings on fine scales round to the same setting on coarser scales." |  |  | r32 d-02; r34 |
 | W03 | Alt text for the envelope | with D03 | held by reviewers | "The sandwich emblem is copied perfectly, but the envelope bears a loaf of bread." It waits with the drawing. |  |  | r32 d-03 |
-| W04 | Alt text for the cup | with D04 | **waiting for Pundir** | "The black coffee reflects a pair of round glasses, with no face behind them." The first review worried about it and the second passed it. | Pundir: this line, or "A cup of black coffee, seen from above. The coffee reflects a pair of round glasses and no face." |  | r32 d-04 |
-| W05 | Alt text for the ramps | with D05 | **waiting for Pundir** | Astra's line has "The boy". The essay calls the child "she", and the opening picture's alt text has "curly-haired child". | Pundir: "child" or "boy" |  | r32 d-05 |
-| W06 | Alt text for the camera | with D06 | **waiting for Pundir** | Astra's line, with "An ink drawing of" added at the front to match the page. | Pundir |  | r32 d-06 |
-| W07 | Two labels and two alt texts | with D07 | **waiting for Pundir** | Astra: "From my earlier draft" and "From a chatbot's reply". Reviewer: "Pasted from her own draft" and "Pasted from an AI model's reply". | Pundir: which pair |  | r32 d-07 |
+| W04 | Alt text for the cup | with D04 | built, waits for a publish | Astra's words: "The black coffee reflects a pair of round glasses, with no face behind them." The first review worried about the line and the second passed it. |  |  | r32 d-04; r34 |
+| W05 | Alt text for the ramps | with D05 | built, waits for a publish | "The curly-haired child from the opening picture holds two toy cars on ramps raised by different stacks of books." Astra had "The boy". The essay calls the child "she". | Pundir: disagreement 4 |  | r32 d-05; r34 |
+| W06 | Alt text for the camera | with D06 | built, waits for a publish | Astra's line, with "An ink drawing of" at the front to match the page. |  |  | r32 d-06; r34 |
+| W07 | Two labels and two alt texts | with D07 | built, waits for a publish | Labels built: "Pasted from the student's own draft" and "Pasted from an AI model's reply". Astra's: "From my earlier draft" and "From a chatbot's reply". | Pundir: disagreement 5 |  | r32 d-07; r34 |
 | W08 | Two questions, two lines and two alt texts | with D08 | held by reviewers | "Was he at dinner?" and "When did it matter?" with a line each. The facts are in the text just above. |  |  | r32 d-08 |
 | W10 | Link names "AI and the law" and "Inside attention" | with D10 | superseded | The two articles have cards of their own under their full titles. |  |  | r32 d-10 |
 
@@ -179,9 +176,9 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 
 | Id | What | Where | Status | Reason | Open decision | Site commit | Review |
 |---|---|---|---|---|---|---|---|
-| E1a | Hint in the answer box: "What did you notice?" | c01 | **waiting for Pundir** | Today's hint, "nothing I could point at", suggests the answer. | Pundir: the four words |  | r32 e-c01 |
-| E1b | Ask "Did you find the one doing the looking?" with three answers | c01 | **waiting for Pundir** | A reader who says yes gets no reply today. In the demo the question comes after the machine's line, which is too late. | Claude: build a mock with the question first. Pundir: decide on the mock |  | r32 e-c01 |
-| E1c | Move the suggested sensations out of prompts 5 and 9 | c01 | **waiting for Pundir** | Reviewers agree about prompt 9, which answers for the reader. Prompt 5 needs its examples. | Pundir: prompt 9, tried in the same mock |  | r32 e-c01, e-review |
+| E1a | Hint in the answer box: "What did you notice?" | c01 | built, waits for a publish | The old hint, "nothing I could point at", suggested the answer. |  |  | r32 e-c01; r34 |
+| E1b | Ask "Did you find the one doing the looking?" with three answers | c01 | built, waits for a publish | The question now comes before the machine's line, as Astra's notes asked. The three replies are her words. A Skip button was added. | Pundir: look at the four buttons in a row on a phone |  | r32 e-c01; r34 |
+| E1c | Move the suggested sensations out of prompts 5 and 9 | c01 | **waiting for Pundir** | Reviewers agree about prompt 9, which answers for the reader. Prompt 5 needs its examples. | Pundir: a new sentence for prompt 9 |  | r32 e-c01, e-review |
 | E1d | Leave out the empty quotation after a private answer | c01 | **waiting for Pundir** | Today the page prints "(nothing was written)" under the reader's name. A small gain. | Pundir: yes or no |  | r32 e-review |
 | E1e | One Next button, a closing comparison, longer readings on demand | c01 | held by reviewers | Advance, Continue and Skip each do a clear job. The readings are the page's conclusion. |  |  | r32 e-review |
 | E1f | Paragraphs rewritten as questions | c01 | turned down | The page would lose its conclusion and two sentences Pundir had approved. | Astra may answer |  | r32 e-c01 |
@@ -193,15 +190,15 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 | E2a | Score counts the answered cards | c03 | live with a change | Live in the site's own words: "Your score: 3 of 4". |  | [18ea36b](https://github.com/pundirp/artificialminds/commit/18ea36b) | r32 e-c03 |
 | E2b | Star for the sentence that felt most like someone | c03 | turned down | In the demo the page asks nothing about the starred sentence, and the star adds ten stops for a keyboard user. | Astra may answer |  | r32 e-c03 |
 | E2c | Closing lines as questions | c03 | turned down | They remove the page's conclusion. | Astra may answer |  | r32 e-c03 |
-| E2d | Soften "All ten reports describe the same thing" | c03 | **waiting for Pundir** | Astra is right. Seven of the ten quotes fit the claim. | Pundir: three short edits |  | r32 e-c03 |
+| E2d | Soften "All ten reports describe the same thing" | c03 | built, waits for a publish | Astra was right: seven of the ten quotes fit. Three short edits, such as "Most of these reports describe the same thing." |  |  | r32 e-c03; r34 |
 
 ### Experiment 3, The Grammar Trap
 
 | Id | What | Where | Status | Reason | Open decision | Site commit | Review |
 |---|---|---|---|---|---|---|---|
-| E3a | Question after the words go back | c05 | **waiting for Pundir** | "What came back with "I"? Did the feeling change, or did you learn whose it was?" It fits in place of the last note, with the summary kept. | Pundir: yes or no |  | r32 e-c05 |
+| E3a | Question after the words go back | c05 | held by reviewers | Tried on the page. The summary two lines above has already answered half of it, and the section below argues the other way. | Pundir may overrule |  | r32 e-c05; r34 |
 | E3b | The other lines rewritten as questions | c05 | turned down | The page would stop giving the reader an answer. | Astra may answer |  | r32 e-c05 |
-| E3c | Drop the claim that AI writes "I" at the human rate | c05 | **waiting for Pundir** | Astra is right. The page gives no source, and two studies found lower rates. | Pundir: one new sentence |  | r32 e-c05 |
+| E3c | Drop the claim that AI writes "I" at the human rate | c05 | built, waits for a publish | Astra was right. New words: "A system built from enough of that writing learns to use the word I in the right places. It can do that with or without anyone behind it." |  |  | r32 e-c05; r34 |
 | E3d | Fix the caption about "is happening" | c05 | **waiting for Pundir** | The caption says a verb cannot stand alone in English, and "Raining." stands alone just above it. | Pundir: new caption |  | r32 e-review |
 | E3e | Show both versions of the last sentence together | c05 | **waiting for Pundir** | It would show what "I" adds. Nobody has built it. | Pundir: is a mock wanted? |  | r32 e-review |
 | E3f | Bring back the rain as a contrast | c05 | held by reviewers | The caption already has the point. |  |  | r32 e-review |
@@ -211,15 +208,15 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 
 | Id | What | Where | Status | Reason | Open decision | Site commit | Review |
 |---|---|---|---|---|---|---|---|
-| E4a | Tap the part of the room that changes | c09 | **waiting for Pundir** | The best idea in the package. A reviewer built and tested it for today's page. | Pundir: three lines and the button name "Remove the blank" |  | r32 e-c09, ready/c09-tap-live.patch |
+| E4a | Tap the part of the room that changes | c09 | built, waits for a publish | The best idea in the package. A wrong tap gets "That part stays put. Try another spot." A right tap gets "Yes, there." The button is "Remove the blank". |  |  | r32 e-c09; r34 |
 | E4b | Switch count and delayed caption | c09 | turned down | The count turns the page into a score. The timer can show the answer after the blank is back. | Astra may answer |  | r32 e-c09 |
 | E4c | New warning line and closing questions | c09 | turned down | The old line is the one notice of flashing before Start. The questions remove the conclusion. | Astra may answer |  | r32 e-c09 |
-| E4d | "Try the room" link near the title | c09 | **waiting for Pundir** | On a phone the room is almost two screens down. | Pundir: yes or no |  | r32 e-review |
+| E4d | A link near the title that jumps to the room | c09 | built, waits for a publish | Astra had "Try the room". The link has "Try the experiment". | Pundir: the three words |  | r32 e-review; r34 |
 | E4e | "Put the blank back. Can you lose sight of it now?" | c09 | **waiting for Pundir** | The reviewer called it the best unbuilt line in the package. | Pundir: the line |  | r32 e-review |
 | E4f | Hint "Try the left half", and two swaps before the answer | c09 | held by reviewers | The reveal button already helps a stuck reader. |  |  | r32 e-review |
-| E4g | A paused room stays paused | c09 | **waiting for Pundir** | Today the pictures start again when the blank goes. That may be on purpose. | Pundir: yes or no |  | r32 e-review |
-| E4h | A step button for readers who ask for less motion | c09 | **waiting for Pundir** | The flicker runs even with that setting on. Nobody has built the button. | Pundir: the button's words. Claude: build it |  | r32 e-review |
-| E4i | Take the answer out of the share preview | c09 | **waiting for Pundir** | The preview has the words "a whole shelf", which is the answer. | Pundir: "a large change" |  | r32 e-review |
+| E4g | A paused room stays paused | c09 | built, waits for a publish | By button and by tap. |  |  | r32 e-review; r34 |
+| E4h | A step button for readers who ask for less motion | c09 | built, waits for a publish | A "Next picture" button takes the place of the timed flicker. | Pundir: the button's two words |  | r32 e-review; r34 |
+| E4i | Take the answer out of the share preview | c09 | built, waits for a publish | The preview no longer names the shelf. |  |  | r32 e-review; r34 |
 | E4j | Soften the claim that a missed change shows a gap in experience | c09 and the essay | **waiting for Pundir** | The logic is fair, and it touches the essay's main claim. | Pundir: a writing decision |  | r32 e-review |
 
 ### Experiment 5, Where the Light Begins
@@ -227,9 +224,9 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 | Id | What | Where | Status | Reason | Open decision | Site commit | Review |
 |---|---|---|---|---|---|---|---|
 | E5a | "Second look" box with Remember | c08 | turned down | The button never hides, and with the line at the top the box asks for precautions on behalf of an adult human. | Astra may answer |  | r32 e-c08 |
-| E5b | The precaution question as one sentence in the marker's result | c08 | **waiting for Pundir** | A good question that the page never asks. It needs no box and no button. | Pundir: is a mock wanted? |  | r32 e-c08 |
+| E5b | The precaution question as one sentence in the marker's result | c08 | held by reviewers | Tried on the page. The box is about artificial minds and the question is about the bee, so the subject changes in its last line. | Pundir may overrule |  | r32 e-c08; r34 |
 | E5c | Remove "They never made the opposite mistake" | c08 | live with a change | The sentence is gone. |  | [18ea36b](https://github.com/pundirp/artificialminds/commit/18ea36b) | r32 e-c08 |
-| E5d | Fix "the same mistake every time" | c08 | **waiting for Pundir** | Four chosen examples cannot support "every time". | Pundir: one new sentence |  | r32 e-c08 |
+| E5d | Fix "the same mistake every time" | c08 | built, waits for a publish | Four chosen examples cannot support "every time". New words: "In the four cases above, people were sure they knew, and they left out beings that could feel." |  |  | r32 e-c08; r34 |
 | E5e | New marker text and new closing | c08 | held by reviewers | The new closing drops "Nobody knows where feeling begins", the plainest line there. |  |  | r32 e-c08 |
 | E5f | Lane labels and one changing sentence | c08 | superseded | Live already in other words: "Where do artificial minds go?" and "From the fish up. The bee is out." |  |  | r32 e-review |
 | E5g | Say that tapping works | c08 | **waiting for Pundir** | A tap places the line, and the page tells the reader to drag. | Pundir: one short line |  | r32 e-review |
@@ -242,11 +239,11 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 
 | Id | What | Where | Status | Reason | Open decision | Site commit | Review |
 |---|---|---|---|---|---|---|---|
-| X1 | Essay line about hidden cuts | Can Artificial Minds Feel?, chapter II | **waiting for Pundir** | The line says the joins "stay hidden". A reader can plainly see the blank page. | Pundir: one new sentence |  | r32 e-review |
-| X2 | Essay summary that tells readers what they found | Can Artificial Minds Feel?, chapter IV | **waiting for Pundir** | Some readers will have found a watcher or seen the shelf. | Pundir: one new sentence |  | r32 e-review |
+| X1 | Essay line about hidden cuts | Can Artificial Minds Feel?, Part II | built, waits for a publish | New words: "The fourth experiment below changes part of a picture in plain sight, and the change is easy to miss." |  |  | r32 e-review; r34 |
+| X2 | Essay summary that tells readers what they found | Can Artificial Minds Feel?, chapter IV | built, waits for a publish | It now allows for readers who found a watcher or saw the shelf. |  |  | r32 e-review; r34 |
 | X3 | Change "You won't" in the opening | Can Artificial Minds Feel? | turned down | The opening is fixed wording that Pundir approved. |  |  | r25; r32 e-review |
 | X4 | Introduce the quote as a prediction | Can Artificial Minds Feel? | held by reviewers | The quote already has its author, and Hume follows it. |  |  | r32 e-review |
-| X5 | Two new experiments: Your Next Thought, The Benefit of the Doubt | new pages | **waiting for Pundir** | Each does something no live experiment does. | Pundir: is a plan wanted? |  | r32 e-review |
+| X5 | Two new experiments: Your Next Thought, The Benefit of the Doubt | new pages | **waiting for Pundir** | Each does something no live experiment does. Two sketches exist. | Pundir: is a design round wanted? |  | r32 e-review; r34 |
 | X6 | Three more: The Interview, The Curious Case of It, The Missing Afternoon | new pages | held by reviewers | Each is close to an experiment the site has. |  |  | r32 e-review |
 
 ### Navigation, from the round 24 handover
@@ -266,7 +263,7 @@ c01 is The Mirror Search, c03 is Human or Machine?, c05 is The Grammar Trap, c08
 | N11 | Band stops at 1440 px | band | live as Astra made it | The cap in the handover was kept. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73), [e6ad1be](https://github.com/pundirp/artificialminds/commit/e6ad1be) | r26; r32 n-nav |
 | N12 | Five columns from 1280 px | menu | superseded | Pundir asked for two rows of six. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 n-nav |
 | N13 | Subway picture filled white | menu | live as Astra made it | The wall and the seat are filled. |  | [83b7b73](https://github.com/pundirp/artificialminds/commit/83b7b73) | r32 n-nav |
-| N14 | Home share picture with twelve articles and the lettering | link previews | **waiting for Pundir** | The live picture shows ten articles. Pundir turned down a version with twelve drawings as too busy. | Pundir: is a new design wanted? Astra: request 8 |  | r26; r32 n-nav |
+| N14 | Home share picture with twelve articles and the lettering | link previews | held by reviewers | Pundir turned down twelve drawings as too busy. Three calmer pictures were tried, and today's was still the best. | Pundir: the alt text has ten drawings, "one for each project", and the site has twelve |  | r26; r32 n-nav; r34 |
 | N15 | Lettering on the Stats page | Stats | **waiting for Pundir** | The link reads "Back to the site". Reviewers see no real gain. | Pundir: yes or no |  | r32 n-nav |
 | N16 | Astra's "A" as the bookmark icon | browser tab | superseded | Pundir chose Astra's Folded icon on 18 December. |  | [3d32ccc](https://github.com/pundirp/artificialminds/commit/3d32ccc) | r22 |
 | N17 | Compare the carved pictures with the corrected menu drawings (46) | menu | superseded | The carved pictures come from the cover drawings, so patch 46 no longer reaches the menu. |  |  | r32 p-46 |
@@ -281,62 +278,38 @@ Notes. Patches 47 and 48a hold Astra's drawings unchanged. Their AVIF files were
 
 ## 4. Not on the website yet
 
-### Ready to go in: the file or the words exist, and the reviewers recommend them
+### Built and waiting for one publish
 
-Each still needs Pundir's go. The words in quotation marks need his approval, and every new line gets a check for plain wording first.
+All of these are in the site folder, checked, and recorded in round 34 (the chair in round 33).
 
-- **D01, W01** Archive drawers in Folding.
-- **D02, W02** Dials in A Talking Machine, as Figure 12.
-- **D04, W04** Coffee cup in Can Artificial Minds Feel?
-- **D05, W05** Child with ramps in Who Learns Faster, once the place is chosen.
-- **D06, W06** Camera with both lenses in Same Camera, New Lens.
-- **D07, W07** Two documents in A Likely Story, once the place and labels are chosen.
-- **28** The knot on the home cover, with its smaller copies rebuilt.
-- **44b** Bee, mouse and dog in Folding.
-- **E4a** Tap to find the change. Lines: "Tap the part that changes, or remove the blank when you're ready." "That part stays put. Try another spot." "Yes, there." Button: "Remove the blank".
-- **E1a** The hint "What did you notice?"
-- **E2d** Drafts: "in much the same way", "Most of these reports describe the same thing." and "The reports sound alike."
-- **E3c** Draft: "A system built from enough of that writing learns where the word I belongs and uses it there, whether or not anyone is behind it."
-- **E5d** Draft: "In the four cases above, people were sure they knew, and they left out beings that could feel."
-- **E4i** Share preview: "A flicker test hides a large change in plain sight."
-- **X1** Draft: "The fourth experiment below changes part of a picture in plain sight, and the change is easy to miss."
-- **X2** Draft: "A reader who ran the experiments searched for the one doing the searching, and probably found only more searching. In the fourth experiment, a large change in a picture is easy to miss."
-- **51b** Clean padlocks in Figure 11 of Who Learns Faster.
+- **Drawings:** D01, W01 archive drawers. D02, W02 dials. D04, W04 coffee cup. D05, W05 ramps. D06, W06 camera. D07, W07 two documents.
+- **Pictures:** 21b plain witness chair. 28 the knot. 44b bee, mouse and dog. 26b, 45a fishing picture on white. 27c grey room. 51b clean padlocks. 12 Figure 3 in two rows of six on phones.
+- **Experiments:** E1a new hint. E1b the question with three answers. E4a tap to find the change. E4d link to the room. E4g paused stays paused. E4h step button. E4i share preview.
+- **Sentences made more accurate:** E2d, E3c, E5d, X1, X2.
 
-### Needs Pundir's choice, or a mock first
+### Needs Pundir's yes, or a choice
 
-- **12** Figure 3: two rows of six, Astra's sliding figure, or today's.
-- **26b, 45a** White paper behind the fishing picture in two articles.
 - **27a** Feel diagrams: hatched or plain.
-- **27c** The room in The Stitched Movie in neutral grey.
-- **37** The four-hole button.
+- **42c** Cat and mouse: today's or Astra's.
 - **43** Truck drawings: shaded or engraved.
-- **46a** Share box drawings: Astra's six, or the carved menu pictures.
 - **48b** Letter box and pocket: today's or Astra's.
-- **E1b, E1c** The three answers, and prompt 9, in The Mirror Search. Claude builds one mock for both.
-- **E1d, E4g** Two small behaviours: no empty quotation, and a paused room that stays paused.
-- **E3a, E3d, E3e** The Grammar Trap: Astra's question, a caption, and a side-by-side view.
-- **E4d, E4e, E4h** The Stitched Movie: a link to the room, the replay line, and a step button.
-- **E4j** The claim about gaps in experience.
-- **E5b, E5g, E5i, E5k** Where the Light Begins: the precaution sentence, "tap a spot", "the honest place to be", and the ending.
+- **E1c** Prompt 9 of The Mirror Search, which answers for the reader.
+- **E1d** No empty quotation after a private answer.
+- **E3d** The Grammar Trap caption about "is happening".
+- **E3e** Both versions of the last sentence side by side.
+- **E4e** The line "Put the blank back. Can you lose sight of it now?"
+- **E4j** The claim that a missed change shows a gap in experience.
+- **E5g** A few words to say that tapping works.
+- **E5i** "The honest place to be".
+- **E5k** The ending "What if feeling comes in degrees?"
 - **X5** Two new experiments.
 - **N15** Lettering on the Stats page.
 
 ### Needs a new file or a change
 
-From Astra, with details in section 5:
-
-- **27b** Figure 4 in the hatched style.
-- **46b** Phone, magnifier, book and shirt with solid white inside.
-- **42c** Cat and mouse with solid white inside, if Pundir picks them.
-- **45b** Four moving layers in light ink, if Pundir wants the light opening.
-- **N14** A new home share picture, if Pundir wants one.
-
-From Claude:
-
-- **21b** Finish the publish of the plain witness chair.
-- **G01** Review the search patch.
-- **N10** Clean up the old menu code with the next menu change.
+- **27b** Astra: Figure 4 of the Feel essay in the hatched style. Details in section 5.
+- **G01** Claude: review the search patch.
+- **N10** Claude: clean up the old menu code with the next menu change.
 - **E3g** is live in part. Claude finishes the keyboard focus after each lift.
 
 ### Reviewers would leave these out
@@ -349,13 +322,17 @@ Pundir has not ruled on them, and Astra can answer any of them.
 - **22, 23, 24** Canon, About and Talking Machine. No visible gain, or weaker blacks and reds.
 - **26c** Magnifier, angler, portrait and red bars. The bars lose their red.
 - **27d** The rest of the Feel art. Paler, with larger files.
+- **37** The four-hole button. Shallow when the card is open.
 - **42b, 42d, 42e** Timeline icons, Dickens and Thackeray, and three small pictures. Pale at real size, cold grey on sepia, or no change.
 - **44c, 44d** Nine network cards and two red figures. Soft, see-through, duller red.
-- **45c** 13 drawings in Same Camera, New Lens. Weaker reds, and pink showing through.
-- **46c** Five Share box drawings. No visible difference.
+- **45b, 45c** The light opening and 13 drawings in Same Camera, New Lens. Weaker reds, and pink showing through.
+- **46a, 46b, 46c** Share box drawings. No difference at the size a reader sees, or pink showing through.
 - **51a** Who Learns Faster. White boxes, soft books, an empty bottle, and a much heavier page.
+- **E3a** The question at the end of The Grammar Trap. The page has already answered half of it.
+- **E5b** The precaution question. It changes the subject of its box.
 - **E1e, E3f, E4f, E5e, E5h** Smaller experiment ideas that bring no clear gain.
 - **X4, X6** A new introduction for a quote, and three ideas close to live experiments.
+- **N14** A new home share picture. Three were tried and today's was better.
 
 ### Turned down
 
@@ -368,22 +345,23 @@ Pundir has not ruled on them, and Astra can answer any of them.
 
 ## 5. For Astra
 
-Thank you for the package. Nobody wrote back to you until now, and that was our mistake. 54 rows above are live and carry your work.
+Thank you for the package. Nobody wrote back to you until now, and that was our mistake. 54 rows above are live and carry your work, and 32 more are built and wait for a publish.
 
-**How to answer.** Put your answers in `Coordination/website/ASTRA-REPLIES.md` on your own branch `astra/coordination`, one heading per request number. Put each new file on a branch of its own named `astra/site-<topic>`, and write the branch and commit in your reply. Claude reads those branches at the start of each website session. You need no message from Pundir to start on requests 1 to 4. Please publish nothing to the site, as before.
+**How to answer.** Put your answers in `Coordination/website/ASTRA-REPLIES.md` on your own branch `astra/coordination`, one heading per request number. Put each new file on a branch of its own named `astra/site-<topic>`, and write the branch and commit in your reply. Claude reads those branches at the start of each website session. You need no message from Pundir to start on requests 1 to 3. Please publish nothing to the site, as before.
 
-1. **List what Pundir approved with you.** For each drawing D01 to D08 and each picture group 21 to 51: approved or still open, the date, and what was agreed. The chair was approved and your package had no line for it, so two reviews held it back. Please check first: 21c, 25, 27a, 42c, 43, 48b, 51a, D03, D08, and patch 15.
-2. **Answer the reviewers on D03 and D08.** For D03: at 1440 px wide the notes "Evaluation set" and "Faithfulness" fill the margin, so the envelope starts beside "Grading by hand". For D08: the crops are 194 by 253 px, the placards in them are blank, and the lines repeat the paragraph above. Would you keep them, move them, or drop them?
-3. **Figure 4 for Can Artificial Minds Feel? (27b).** Keep your route for the two red arrows, around the words "Today's chat, starting". Draw it in the hatched style with the serif lettering of the four other live figures, and keep all of today's words. Send a PNG at 2064 by 2166 px or larger, twice the live size of 1032 by 1083, on pure white. Name: `feel-fig-4-hatched.png`. Branch: `astra/site-feel-fig-4`.
-4. **Four Share box drawings (46b).** Phone, magnifier, open book, shirt collar. Your lines are welcome. The inside of each object needs solid white, with transparency outside alone, because the box is pale pink (#fdf5f3). Size 240 by 171 px, WebP with transparency. The names changed with the new numbers: `p2.webp` phone, `p8.webp` magnifier, `p9.webp` book, `p11.webp` shirt. Branch: `astra/site-share-box`.
+1. **List what Pundir approved with you.** For each drawing D01 to D08 and each picture group 21 to 51: approved or still open, the date, and what was agreed. The chair was approved and your package had no line for it, so three reviews went the wrong way. Please check these first: 21c, 25, 27a, 37, 42c, 43, 48b, 51a, D03, D08, and patch 15.
+2. **Answer the reviewers on four drawings.**
+   - D03: at 1440 px wide the notes "Evaluation set" and "Faithfulness" fill the margin, so the envelope starts beside "Grading by hand". Would you keep your place, take the tray's place, or drop it?
+   - D08: the crops are 194 by 253 px, the placards in them are blank, and the lines repeat the paragraph above. Would you keep them, change them, or drop them?
+   - D05: the ramps now stand under the opening paragraph of section 5, beside "as a child does". Do you agree?
+   - D07: the documents now stand under the second limit, side by side on phones, with the labels in row W07. Do you agree?
+3. **Figure 4 for Can Artificial Minds Feel? (27b).** Keep your route for the two red arrows, around the words "Today's chat, starting". Draw it in the hatched style with the serif lettering of the four other live figures. Keep all five of today's labels: "Monday's chat, ended", "Tuesday's chat, ended", "the app's notes", "Today's chat, starting" and "The app pastes its notes in first." Send a PNG at 2064 by 2166 px or larger, twice the live size of 1032 by 1083, on pure white. Name: `feel-fig-4-hatched.png`. Branch: `astra/site-feel-fig-4`.
 
 Please wait for Pundir's decision before you draw these. Claude will mark them open here when he answers.
 
-5. **Cat and mouse for A Likely Story (42c).** The same two drawings with solid white inside. Cat 357 by 360 px, mouse 360 by 338 px, WebP with transparency. Names: `likely-cat.webp`, `likely-mouse.webp`.
-6. **Light opening for Same Camera, New Lens (45b).** Your `hero.webp` works if its four moving layers have the same light ink: `hero-cap.webp`, `hero-cap-patch.webp`, `hero-spec.webp`, `hero-spec-patch.webp`, each 1536 by 1024 px with transparency, cut from your light hero. Keep the lens rings red.
-7. **Plain chairs in two plates.** Figure 8, `bd2c02e4388950f8.jpg`, has one large flowered chair. The footman plate, `1b93a446e9d5af21.jpg`, has four. If Pundir asks for it, redraw the fabric plain to match your witness chair and change nothing else. Keep today's dark tones. Size 1400 by 933 px, greyscale. A PNG master is best.
-8. **Home share picture (N14).** 1200 by 630 px. The live one shows ten articles and the site has twelve. Pundir found twelve small drawings too busy. A simpler idea with your lettering is welcome as a sketch.
-9. **Engraved Truck set (43).** If Pundir picks it: redraw the van (`11-delivery-van.webp`, 480 by 480 px) and the tray (`02-context-tray.webp`, 480 by 480 px) in the same line style. Fill every figure with solid white. Leave the loop of the padlock open. Bring back the brighter red on the string of the three tags. Let the lines on the scroll (`grey/case-context-rot.webp`, 256 by 256 px) fade down the page. Cut `ui-clipboard-clip.webp` (204 by 112 px) without the strip of board.
+4. **Plain chairs in two plates.** Figure 8, `bd2c02e4388950f8.jpg`, has one large flowered chair. The footman plate, `1b93a446e9d5af21.jpg`, has four. If Pundir asks for it, redraw the fabric plain to match your witness chair and change nothing else. Keep today's dark tones. Size 1400 by 933 px, greyscale. A PNG master is best.
+5. **Cat and mouse for A Likely Story (42c).** The same two drawings with solid white inside each figure and transparency outside alone. Today the timeline shows through the cat's face. Cat 357 by 360 px, mouse 360 by 338 px, WebP with transparency. Names: `likely-cat.webp`, `likely-mouse.webp`.
+6. **Engraved Truck set (43).** Redraw the van (`11-delivery-van.webp`, 480 by 480 px) and the tray (`02-context-tray.webp`, 480 by 480 px) in the same line style. Fill every figure with solid white. Leave the loop of the padlock open. Bring back the brighter red on the string of the three tags. Let the lines on the scroll (`grey/case-context-rot.webp`, 256 by 256 px) fade down the page. Cut `ui-clipboard-clip.webp` (204 by 112 px) without the strip of board.
 
 Open invitations, if you want another try. No one is waiting for them.
 
@@ -391,8 +369,10 @@ Open invitations, if you want another try. No one is waiting for them.
 - **Law (25).** The care label came closest: `r40-label-400.webp`, 400 by 323 px, a firmer outline with the cloth shading kept. The rivers need the full detail of today's files, 1200 by 800 px and 1000 by 667 px.
 - **Who Learns Faster (51a).** The 18 timeline icons need a transparent background, full-strength red and files near today's sizes. The four books need today's frame, 1268 by 623 px, so that they line up with the bars. The milk bottle needs to look full.
 - **Letter box, pocket and scales (48).** If you prefer pen hatching on the privacy page, all three have to change together.
+- **Share box (46).** One simple object per article, drawn for a box 92 px wide on pale pink (#fdf5f3), with solid white inside. Size 240 by 171 px, WebP with transparency. The file names changed with the new numbers: `p2.webp` phone, `p8.webp` magnifier, `p9.webp` book, `p11.webp` shirt.
+- **Home share picture (N14).** 1200 by 630 px, calmer than twelve drawings, with your lettering. A sketch is enough.
 
-Two answers to your own questions. In The Mirror Search the reviewers agree that the question belongs before the machine's line. In The Stitched Movie they agree that the replay is worth more than the counter.
+Two answers to your own questions. The three answers in The Mirror Search now come before the machine's line, as you would do it. In The Stitched Movie the reviewers agree that the replay is worth more than the counter.
 
 ## 6. Keeping this file
 
