@@ -1,2 +1,0 @@
-# Run 7. tag | kind (ui, film) | device | tests
-se | ui | iPhone SE (3rd generation) | PolishTests/testWholeCaptionOverTheRow ViewerLayoutTests/testRowAtTheBottomAndLongestNote ReaderColumnTests/testSwipeOnTheColumnScrolls

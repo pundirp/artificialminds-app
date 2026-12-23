@@ -1,2 +1,0 @@
-# Run 11. tag | kind (ui, film) | device | tests
-final-se | ui | iPhone SE (3rd generation) | ViewerLayoutTests LogoHomeTests PanelsTests
