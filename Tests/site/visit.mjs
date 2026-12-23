@@ -67,6 +67,14 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
 
   const covered = tests.filter((x) => pagesOf(x, t.site).includes(t.page)).flatMap((x) => x.covers).join(',');
   const seen = await t.p.evaluate(`(${LOOK})(${JSON.stringify(covered)})`);
+  // On a slow machine a picture can come later than the measuring. A reader who looks at its place sees it come: so go there
+  // and wait. Only a picture that never comes is lost.
+  const lost = seen.pictures.filter((f) => f.kind === 'LOST');
+  for (const f of lost) {
+    await t.p.evaluate((k) => document.images[k].scrollIntoView({ block: 'center', behavior: 'instant' }), f.index);
+    f.came = await t.until((k) => document.images[k].complete && document.images[k].naturalWidth > 0, f.index, 12000);
+  }
+  seen.pictures = seen.pictures.filter((f) => !f.came);
   t.did('site-pictures', seen.images + 1); t.did('site-names', seen.named); t.did('site-headings'); t.did('site-contrast', seen.texts); t.did('site-colours'); t.did('site-controls-known');
   for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['colours', 'site-colours'], ['controls', 'site-controls-known']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
 

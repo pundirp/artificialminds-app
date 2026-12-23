@@ -19,7 +19,7 @@
     if (!drawn(i)) continue;
     out.images++;
     const file = i.currentSrc.startsWith('data:') ? 'a picture kept in the page' : decodeURI(i.currentSrc.split('/').pop());
-    if (!i.complete || !i.naturalWidth) { out.pictures.push(item('LOST', i, file)); continue; }
+    if (!i.complete || !i.naturalWidth) { out.pictures.push({ ...item('LOST', i, file), index: [...document.images].indexOf(i) }); continue; }
     const s = style(i), w = i.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), h = i.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
     if (s.objectFit !== 'fill' || w < 8 || h < 8) continue;
     const off = Math.abs((w / h) / (i.naturalWidth / i.naturalHeight) - 1), slack = Math.max(.03, 1.6 / Math.min(w, h));
