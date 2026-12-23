@@ -6,19 +6,44 @@ form's address is answered inside the test, so no message leaves.
 
 ## Before a publish
 
-Install the browser tools once:
+Install the browsers once, from the top of a fresh clone of this repository. Node 22 and Python 3 must be there.
 
-    cd Tests/pages && npm ci && npx playwright install --with-deps webkit chromium firefox
+    cd Tests/pages && npm ci --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../..
 
-Then, from the top of this repository:
+Then one command for each publish:
 
-    python3 tools/test.py site --site FOLDER --pages changed.txt     the cut: the changed pages, before a publish
+    python3 tools/test.py site-prepublish --base CLONE --overlay CHANGED --deleted deleted.txt
+
+`CLONE` is a clone of the published site. `CHANGED` holds the changed files alone, each at its path in the site, for example
+`about/about.html`. `deleted.txt` names the files that go, one on each line; leave the option out when none goes. The command
+changes neither folder. It lays one over the other in a scratch folder, opens the pages that changed and the pages that use a
+changed shared file, and always Home, About and the site map.
+
+It prints at most fifteen lines.
+
+- The first line says `PASS` or `FAIL`. Publish on `PASS` alone. Exit status 0 is a pass, 1 is a fault of the site, 2 means that
+  the test itself could not run.
+- Each line after `FAIL` is one fault: the page, the width, the browser, and what a visitor would see.
+- All faults, with pictures, are in `artifacts/test-results/site/`.
+
+When a line ends with `If that is meant, see "truth.json"`, a caption, a title, a score or another fact became a different one.
+Ask the person who made the change. If they meant it, write the new fact down, read what the first command prints, run the test
+again, and give `Tests/site/truth.json` to this repository with the publish:
+
+    node Tests/site/truth.mjs --site CLONE --overlay CHANGED
+    node Tests/site/truth.mjs --site CLONE --overlay CHANGED --write
+
+On a machine with two cores one changed essay takes about 1 minute, a changed `fonts.css` with its 19 pages 2 minutes 40
+seconds, and a menu written anew into all 24 pages 2 minutes 50 seconds.
+
+The same cut for a whole folder of the site, and the whole run:
+
+    python3 tools/test.py site --site FOLDER --pages changed.txt     `changed.txt` holds the changed files, one on each line
     python3 tools/test.py site --site FOLDER                         every page and every test, in three browsers
 
-`FOLDER` is the folder that goes to GitHub: the one with `index.html` in it. `changed.txt` holds the changed files, one
-on each line, written from that folder: `about/about.html`. A file that was taken away stands as `D about/old.html`. A name
-that is not in the folder, in the wrong case for example, and an empty list stop the run: such a list would test nothing that
-changed.
+In `changed.txt` a file that was taken away stands as `D about/old.html`, and a page in which a script changed the menu alone
+as `S about/about.html`. A name that is not in the folder, in the wrong case for example, and an empty list stop the run: such a
+list would test nothing that changed.
 
 **What the cut is.** `lib/chosen.mjs` holds it.
 

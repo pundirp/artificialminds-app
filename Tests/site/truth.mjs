@@ -1,16 +1,27 @@
 // Writes the reviewed list of facts, truth.json, anew from a copy of the website, and prints what changes in it.
 //   node Tests/site/truth.mjs --site FOLDER            what would change
 //   node Tests/site/truth.mjs --site FOLDER --write    writes it
+// With --overlay CHANGED the changed files are laid over FOLDER first, in a scratch folder, as before a publish.
 // Run it when a picture, a book, a state or a figure changed on purpose. Read every line it prints: a line that you did not
 // mean is a fault of the site, and writing it would hide that fault from every test.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { factsOf } from './lib/facts.mjs';
 import { readSite } from './lib/site.mjs';
 
 const args = process.argv.slice(2), at = args.indexOf('--site'), file = new URL('truth.json', import.meta.url);
 if (at < 0 || !fs.existsSync(path.join(args[at + 1] || '', 'index.html'))) { console.log('ERROR --site must name a folder that holds the website'); process.exit(2); }
-const was = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { fixed: {}, facts: {} }, now = factsOf(readSite(path.resolve(args[at + 1])));
+let site = path.resolve(args[at + 1]);
+const over = args.indexOf('--overlay');
+if (over >= 0) {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'site-truth-'));
+  process.on('exit', () => fs.rmSync(scratch, { recursive: true, force: true }));
+  fs.cpSync(site, scratch, { recursive: true, filter: (f) => path.basename(f) !== '.git' });
+  fs.cpSync(path.resolve(args[over + 1]), scratch, { recursive: true });
+  site = scratch;
+}
+const was = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { fixed: {}, facts: {} }, now = factsOf(readSite(site));
 let n = 0;
 const line = (x) => { n++; console.log(x); };
 for (const k of new Set([...Object.keys(was.facts), ...Object.keys(now)])) {

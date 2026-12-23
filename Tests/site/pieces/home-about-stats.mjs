@@ -25,9 +25,9 @@ test('site-home-cards', { pages: ['index.html'], covers: ['.c-open'] }, async (t
     const [page, card] = cards[i - 1];
     await t.expect(to.file === page && t.same(words, card.title) && t.starts(await t.words(`#p-${i} .blurb`), card.blurb), `card ${i} does not show the words of ${page}`);
     await t.expect(await t.p.evaluate((k) => [...document.querySelectorAll(`#p-${k} a`)].every((a) => a.href === document.querySelector(`#p-${k} .title a`).href), i), `the picture and the title of card ${i} lead to different pages`);
-    const cut = await t.p.evaluate((k) => { const w = document.querySelector(`#p-${k} .words`).getBoundingClientRect(), c = document.querySelector('#col-' + k).getBoundingClientRect(); return w.left < c.left - 2 || w.right > c.right + 2 || w.right > innerWidth + 1; }, i);
-    await t.expect(!cut, `the words of the open card ${i} run out of the card`);
-    const pic = await t.p.evaluate((k) => [...document.querySelectorAll(`#p-${k} .art img`)].filter((m) => m.checkVisibility()).every((m) => m.complete && m.naturalWidth > 0), i);
+    const cut = () => t.p.evaluate((k) => { const w = document.querySelector(`#p-${k} .words`).getBoundingClientRect(), c = document.querySelector('#col-' + k).getBoundingClientRect(); return w.left < c.left - 2 || w.right > c.right + 2 || w.right > innerWidth + 1; }, i);
+    await t.expect(async () => !await cut(), `the words of the open card ${i} run out of the card`);
+    const pic = () => t.p.evaluate((k) => [...document.querySelectorAll(`#p-${k} .art img`)].filter((m) => m.checkVisibility()).every((m) => m.complete && m.naturalWidth > 0), i);
     await t.expect(pic, `the open card ${i} shows no drawing`);
     if (i === 3) { await t.key('Escape', 900); await t.expect(async () => await t.p.locator('.col.is-open').count() === 0, 'Escape does not close the open card'); await t.press(door, { calm: 1150 }); }
     // Every card is followed by one of the nine visits that browsers and widths make.

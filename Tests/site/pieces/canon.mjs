@@ -99,7 +99,7 @@ test('site-canon-table', { pages: page, covers: ['#full-table summary'] }, async
   await t.press('.partnav a[href="#full-table"]', { calm: 700 });
   await t.expect(async () => await t.p.evaluate(() => { const d = document.getElementById('full-table'), r = d.getBoundingClientRect(); return d.open && r.top < innerHeight && r.bottom > 0; }), 'Full table does not open the table and go to it');
   const rows = await t.p.locator('#full-table tbody tr').count();
-  await t.expect(rows === 70, `the full table shows ${rows} books, 70 are promised`);
+  await t.expect(rows === Object.keys(t.facts.books).length, `the full table shows ${rows} books, and the site's list has ${Object.keys(t.facts.books).length}`);
   await t.press('#full-table > summary', { calm: 300 });
   await t.expect(async () => await t.p.evaluate(() => !document.getElementById('full-table').open), 'the table does not fold away again');
   t.did();

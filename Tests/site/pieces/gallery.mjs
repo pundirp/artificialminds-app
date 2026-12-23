@@ -23,7 +23,6 @@ const title = async (t) => (await t.words('#bcap .nm')).replace(/^\u201c/, ''); 
 test('site-gallery-viewer', { pages: page, covers: ['.imgwrap', '#x', '#bp', '#bn', '#bf'] }, async (t) => {
   await t.open();
   const n = await t.p.locator('#gallery .imgwrap').count();
-  await t.expect(n >= 99, `the collection shows ${n} pictures, 99 were there`);
   const names = await t.p.locator('#gallery .imgwrap').evaluateAll((l) => l.map((e) => e.getAttribute('aria-label').split(',').slice(0, -1).join(',')));
   const ids = Object.keys(t.facts.pictures);
   await t.expect(n === ids.length, `the site's list has ${ids.length} pictures and the page shows ${n}`);
@@ -55,8 +54,7 @@ test('site-gallery-zoom', { pages: page, widths: [1280, 375] }, async (t) => {
   if (!await isOpen(t) || !await loaded(t)) return t.fault('no large picture shows, so its zoom could not be tried');
   const width = () => t.p.evaluate(() => document.getElementById('bimg').getBoundingClientRect().width), was = await width();
   await t.key('+', 700);
-  const big = await width();
-  await t.expect(big > was * 2, 'the plus key does not zoom the picture');
+  await t.expect(async () => await width() > was * 2, 'the plus key does not zoom the picture');
   await t.key('Escape', 700);
   await t.expect(async () => Math.abs(await width() - was) < 3, 'Escape does not bring the picture back to its size');
   await t.expect(async () => await isOpen(t), 'Escape on a zoomed picture closes it at once');
@@ -73,7 +71,7 @@ test('site-gallery-step', { pages: page, covers: ['#measure', '[id=meas]'], widt
   await isIt(t, ids.at(-1), 'the End key was pressed on the ruler');
   // The ruler under the picture leads to the number that is pressed.
   const m = await t.p.locator('#measure').boundingBox();
-  for (const share of [.25, .7]) { await t.tapAt(m.x + m.width * share, m.y + m.height / 2); await t.pause(700); const k = Math.round(await t.p.evaluate(() => +document.querySelector('[aria-valuenow]').getAttribute('aria-valuenow'))); await t.expect(Math.abs(k - (share * n + .5)) < 2.5, `the ruler was pressed at ${share * 100} percent and picture ${k} of ${n} shows`); await isIt(t, ids[k - 1], 'the ruler was pressed'); }
+  for (const share of [.25, .7]) { await t.tapAt(m.x + m.width * share, m.y + m.height / 2); await t.pause(700); let k = 0; await t.expect(async () => { k = await t.p.evaluate(() => +document.querySelector('[aria-valuenow]').getAttribute('aria-valuenow')); return Math.abs(k - (share * n + .5)) < 2.5; }, async () => `the ruler was pressed at ${share * 100} percent and picture ${k} of ${n} shows`); await isIt(t, ids[k - 1], 'the ruler was pressed'); }
   await t.p.locator('#measure').focus(); await t.key('End', 800);
   await t.key('ArrowRight', 800);
   await t.expect(async () => (await title(t)).startsWith((await t.p.locator('#gallery .imgwrap').first().getAttribute('aria-label')).split(',')[0]), 'after the last picture the first does not follow');

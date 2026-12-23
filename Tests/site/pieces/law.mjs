@@ -64,8 +64,8 @@ test('site-law-map-keys', { pages: page, widths: [1280] }, async (t) => {
   await t.p.locator('.fm-map-p .fm-l[tabindex="0"]').focus();
   const from = await t.p.evaluate(() => document.activeElement.getAttribute('data-st'));
   await t.key('ArrowDown', 250);
-  const to = await t.p.evaluate(() => [document.activeElement.getAttribute('data-st'), document.activeElement.getAttribute('aria-label')]);
-  await t.expect(to[0] && to[0] !== from, 'the arrow keys do not move from state to state');
+  let to = [];
+  await t.expect(async () => { to = await t.p.evaluate(() => [document.activeElement.getAttribute('data-st'), document.activeElement.getAttribute('aria-label')]); return to[0] && to[0] !== from; }, 'the arrow keys do not move from state to state');
   await t.key('Enter', 250);
   await t.expect(async () => await name(t) === to[1], `Enter on ${to[1]} does not show its story`);
   t.did();

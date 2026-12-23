@@ -75,8 +75,8 @@ test('site-menu-keys', { pages: has('id="am-mini"'), widths: [1280, 375] }, asyn
   await t.expect(async () => await shut(t), 'Escape does not close the menu that the keyboard opened');
   await t.expect(async () => await t.p.evaluate(() => !!document.activeElement?.closest('.am-burger')), 'after Escape the keyboard is lost: it is not back on the Menu button');
   await t.key('Enter'); await open(t); await t.pause(120);
-  const file = await t.p.evaluate(() => document.activeElement?.href || '');
-  if (!await t.expect(file, 'the menu opened a second time from the keyboard has no row under the keyboard')) return;
+  let file = '';
+  if (!await t.expect(async () => (file = await t.p.evaluate(() => document.activeElement?.closest('#am-mini a')?.href || '')), 'the menu opened a second time from the keyboard has no row under the keyboard')) return;
   const to = inside(file.replace(t.base, '/'), 'index.html');
   if (to.file !== t.page) await t.expect(await t.follow(() => t.key('Enter'), to.file), 'Enter on a menu row does not open its page');
   t.did();
@@ -249,8 +249,7 @@ test('site-more-articles', { pages: has('class="cr-load"'), covers: ['.cr-load']
   await t.open();
   const rows = t.p.locator('.cr-row a:visible'), n = await rows.count();
   await t.press('.cr-load', { calm: 400 });
-  const more = await rows.count();
-  await t.expect(more > n, 'Load more shows no more articles');
+  await t.expect(async () => await rows.count() > n, 'Load more shows no more articles');
   for (const [w, h] of await t.p.evaluate(() => [...document.querySelectorAll('.cr-row a')].map((a) => [(a.querySelector('[class*=title],[class*=-t],h3,b') || a).textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]))) { const file = inside(h, t.page)?.file, title = t.facts.articles[file]?.title || '', f = (x) => x.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); await t.expect(title && (f(w).includes(f(title).slice(0, 14)) || f(w).includes(f(t.facts.pages[file].heading).slice(0, 14))), `an article to read next reads "${w.slice(0, 60)}" and leads to "${title || h}"`); }
   const hrefs = await t.p.evaluate(() => [...document.querySelectorAll('.cr-row a')].map((a) => a.getAttribute('href')));
   for (const h of hrefs) { const to = inside(h, t.page); await t.expect(to && t.site.files.has(to.file) && to.file !== t.page, `an article to read next leads nowhere or to this same page: ${h}`); }

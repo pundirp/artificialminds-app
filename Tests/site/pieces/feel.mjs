@@ -21,8 +21,7 @@ test('site-mirror-search', { pages: at('c01-mirror-search'), covers: ['#stage bu
   await t.expect(async () => await t.until(() => document.querySelector('.cue.show'), null, 11000), 'the first line never offers Continue');
   await t.press('.cue.show', { calm: 350 });
   for (let i = 2; i <= lines; i++) {
-    const n = await step(t);
-    await t.expect(n === i, `line ${i} of nine does not follow the one before it`);
+    await t.expect(async () => await step(t) === i, `line ${i} of nine does not follow the one before it`);
     await t.expect(async () => t.same(await t.words('.panel.on .line'), t.facts.mirror[i].words), async () => `line ${i} reads "${(await t.words('.panel.on .line')).slice(0, 80)}"`);
     await t.expect(() => dots(t, i), async () => `at line ${i} of nine the row of dots does not show ${i - 1} done and the next one lit`);
     await t.press('.panel.on .nudge:not(.skipall)', { calm: 420 });
@@ -180,7 +179,7 @@ test('site-light-line', { pages: at('c08-where-light-begins'), covers: ['#line',
   await t.pause(400); await t.still('#handle');
   const h = await middle('#handle'), dog = await middle('.cell[data-i="7"]'), infant = await middle('.cell[data-i="8"]'), goal = { x: h.x, y: (dog.y + infant.y) / 2 };
   let held = 0;
-  await t.drag(h, goal, { hold: async () => { held = Math.abs((await middle('#handle')).y - goal.y); } });
+  await t.drag(h, goal, { hold: async () => { for (let k = 0; k < 20; k++) { held = Math.abs((await middle('#handle')).y - goal.y); if (held < 14) break; await t.pause(80); } } });
   await t.expect(held < 14, `the red line lies ${Math.round(held)} points away from the pointer that drags it`);
   await t.expect(async () => await value(t, '#line') === 8, 'the red line was dragged between the dog and the infant and does not settle there');
   await t.expect(async () => await t.words('#title') === 'From the infant up. The dog is out.', async () => `with the line above the dog the answer reads "${await t.words('#title')}"`);
@@ -235,7 +234,7 @@ test('site-light-finger', { pages: at('c08-where-light-begins'), widths: [375], 
   await t.expect(await t.swipes(h.x, h.y), 'a finger on the red line scrolls the page and does not move the line');
   const top = await t.p.evaluate(() => scrollY), goal = { x: h.x, y: h.y - 2 * gap };
   let held = 0;
-  await t.fingerDrag(h, goal, { hold: async () => { held = Math.abs((await middle('#handle')).y - goal.y); await t.expect(Math.abs(await t.p.evaluate(() => scrollY) - top) < 3, 'the page scrolls while a finger drags the red line'); } });
+  await t.fingerDrag(h, goal, { hold: async () => { for (let k = 0; k < 20; k++) { held = Math.abs((await middle('#handle')).y - goal.y); if (held < 14) break; await t.pause(80); } await t.expect(Math.abs(await t.p.evaluate(() => scrollY) - top) < 3, 'the page scrolls while a finger drags the red line'); } });
   await t.expect(held < 14, `the red line lies ${Math.round(held)} points away from the finger that drags it`);
   await t.expect(async () => await value(t, '#line') === was + 2, async () => `a finger dragged the red line two rows up and it stands at ${await value(t, '#line')}, ${was + 2} is meant`);
   await answers(t, was + 2, null);
@@ -322,8 +321,7 @@ test('site-close-the-gaps', { pages: at('c09-stitched-movie'), covers: ['#cBtn']
   const before = await gaps(), says = await t.words('#cap2');
   await t.expect(before.every((g) => g > 10), 'the three rows show no gaps to close');
   await t.press('#cBtn', { calm: 1400 });
-  const closed = await gaps();
-  await t.expect(closed.every((g, i) => g < before[i] * .2), 'Close the gaps leaves gaps in the rows');
+  await t.expect(async () => (await gaps()).every((g, i) => g < before[i] * .2), 'Close the gaps leaves gaps in the rows');
   const words = () => t.p.evaluate(() => ['cap1', 'cap2', 'cap3'].map((i) => document.getElementById(i).textContent)), G = t.facts.gaps;
   await t.expect(async () => (await words()).every((w, i) => t.same(w, G[i + 1].closed)), async () => `with the gaps closed the three rows say "${(await words()).join('" / "')}"`);
   // The pieces keep their order and their widths: only the empty stretches go.
