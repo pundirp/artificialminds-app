@@ -34,30 +34,3 @@ extension View {
             .contentShape(RoundedRectangle(cornerRadius: SiteCard.corner))
     }
 }
-
-/// The menu's short card (Previous, Read next): the drawing on its tile at the left (4.4 × 3 rem, the drawing 3.7 rem
-/// wide), the title at the right; padding .3 rem, gap .8 rem.
-struct ArticleCard: View {
-    var piece: Piece
-    var label: String? = nil
-    var body: some View {
-        HStack(spacing: 13) {
-            ZStack {
-                RoundedRectangle(cornerRadius: SiteCard.tileCorner).fill(SiteCard.tile)
-                StoredImage(url: SiteCard.drawing(for: piece), tint: .clear, contentMode: .fit, alt: "", fallback: piece.card?.url)
-                    .frame(width: 59, height: 44)
-            }
-            .frame(width: 70, height: 48)
-            .accessibilityHidden(true)
-            Text(piece.title)
-                .font(Theme.serif(18))
-                .lineSpacing(2)
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(5)
-        .frame(minHeight: 58)
-        .siteCard()
-    }
-}

@@ -20,6 +20,7 @@ HuntDeviceTests
 JourneyTests
 LatestReturnTests
 LogoHomeTests
+MatchSiteTests
 MenuScrollTests
 MenuSearchTests
 NestedSettingsReturnTests

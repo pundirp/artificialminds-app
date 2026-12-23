@@ -48,7 +48,7 @@ struct EdgeBack: UIViewRepresentable {
         func leave() { pan.view?.removeGestureRecognizer(pan) }
 
         func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive t: UITouch) -> Bool {
-            guard let screen = g.view, !ShareMenuButton.isOpen, !hasSheet else { return false }
+            guard let screen = g.view, !SharePanel.isOpen, !hasSheet else { return false }
             let x = t.location(in: screen).x
             guard x >= 0, x <= EdgeBack.strip else { return false }
             touch += 1
