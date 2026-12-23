@@ -179,10 +179,13 @@ final class DuetWalkTests: XCTestCase {
             return "flung \(n)"
         case "walk": return walk(s, name)
         case "until":   // small swipes until the thing is in sight
+            // On an iPad the menu is a card in the middle, about 646 points high: a row has to stand inside it.
+            let card = (s["id"] as? String ?? "").hasPrefix("tile-") && area.width > 700
+            let foot = card ? min(0.86, ((Double(area.height) + 646) / 2 - 50) / Double(area.height)) : 0.86
             for i in 0..<Int(num(s, "max", 25)) {
                 if let (e, what) = find(s, wait: 0.2) {
                     let f = e.frame, w = area
-                    if f.midY > w.minY + w.height * 0.12 && f.midY < w.minY + w.height * 0.86 && f.height > 0 { return "in sight after \(i) swipes: \(what)" }
+                    if f.midY > w.minY + w.height * 0.12 && f.midY < w.minY + w.height * CGFloat(foot) && f.height > 0 { return "in sight after \(i) swipes: \(what)" }
                 }
                 let up = (s["dir"] as? String ?? "up") == "up"
                 drag(0.5, num(s, "from", up ? 0.75 : 0.3), 0.5, num(s, "to", up ? 0.35 : 0.7), 0.3, 0.1)
