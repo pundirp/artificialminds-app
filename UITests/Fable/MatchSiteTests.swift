@@ -40,7 +40,11 @@ final class MatchSiteTests: XCTestCase {
       function n(s) { return Array.prototype.filter.call(document.querySelectorAll(s), function (e) { return e.getClientRects().length > 0; }).length; }
       var cr = document.querySelector('nav.cr'), h = document.querySelector('h1');
       var pics = cr ? Array.prototype.filter.call(cr.querySelectorAll('img'), function (i) { return i.getClientRects().length && i.complete && !i.naturalWidth; }).length : -1;
-      return JSON.stringify({ path: location.pathname, y: Math.round(scrollY), cards: n('nav.cr li'), more: n('.cr-load'), broken: pics, band: n('.am-band'), sitepanel: n('#share-panel'), old: n('#am-ending') });
+      var looks = ['nav.cr .cr-when', '.cr-load', '.sp-endbtn'].map(function (q) {
+        var e = document.querySelector(q), c = e && getComputedStyle(e);
+        return c ? [c.fontFamily, c.fontSize, c.fontWeight, c.fontVariantCaps, c.letterSpacing, c.color].join('|') : q;
+      });
+      return JSON.stringify({ oneStyle: looks[0] === looks[1] && looks[1] === looks[2] ? 1 : 0, path: location.pathname, y: Math.round(scrollY), cards: n('nav.cr li'), more: n('.cr-load'), broken: pics, band: n('.am-band'), sitepanel: n('#share-panel'), old: n('#am-ending') });
     })()
     """
 
@@ -252,6 +256,7 @@ final class MatchSiteTests: XCTestCase {
         var p = page()
         say("\(tag) \(p)")
         XCTAssertEqual(p["cards"] as? Int, 4, "\(tag): four cards")
+        XCTAssertEqual(p["oneStyle"] as? Int, 1, "\(tag): the dates, Load more and Share this article are set alike")
         for k in ["band", "sitepanel", "old", "broken"] { XCTAssertEqual(p[k] as? Int, 0, "\(tag): \(k)") }
         XCTAssertFalse(app.webViews.staticTexts["Read next"].exists, "\(tag): no row of the app's own")
         let load = app.webViews.buttons["Load more"].firstMatch
@@ -283,6 +288,7 @@ final class MatchSiteTests: XCTestCase {
         sleep(3)
         XCTAssertTrue(app.readerLogo.exists, "\(tag): the first article again")
         XCTAssertFalse(arrow.exists, "\(tag): with no arrow, as the next step back is Home")
+        app.webViews.firstMatch.swipeDown(velocity: .slow)      // the page answers anew once it has moved
         XCTAssertEqual(page()["path"] as? String, "/" + path)
         shot("end-\(tag)-back")
     }
