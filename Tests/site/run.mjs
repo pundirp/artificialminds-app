@@ -110,7 +110,7 @@ async function inBrowser(engine) {
   jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % ofParts === part - 1));
   for (const { test: t } of jobs) for (const x of [t.id, ...t.also]) if (!only || only.includes(x)) planned.add(x);
   if (!planned.size) stop('nothing was chosen, so nothing would be tested');
-  const count = jobs.length, seconds = {};
+  const count = jobs.length, seconds = {}, made = new Set(jobs.flatMap((j) => [j.test.id, ...j.test.also].map((x) => [x, j.page, j.width].join('|'))));
   const start = () => kind.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1,localhost' } });
   // Two pages in one Firefox take the mouse from each other in the middle of a drag, so there each worker has its own.
   const work = async (shared) => {
@@ -155,7 +155,8 @@ async function inBrowser(engine) {
     return [...m.values()].map((g) => ({ id: g.id, page: g.page, says: g.says, key: g.key, by: g.by, widths: [...g.widths].sort((a, b) => a - b), engine, shot: g.shot, ...more(g) }));
   };
   const faults = group(fresh, () => ({})), old = group(chosen.filter((f) => f.known), (g) => ({ known: g.known }));
-  const cured = known.filter((k) => k.engines.includes(engine) && planned.has(k.id) && (k.page.endsWith('.html') && !checks[k.id] ? set.has(k.page) : true) && !used.has(k) && k.widths.some((w) => !w || widths.includes(w)));
+  // Gone: this run looked where the fault was, and it was not there.
+  const cured = known.filter((k) => (!only || only.includes(k.id)) && k.engines.includes(engine) && !used.has(k) && (checks[k.id] ? planned.has(k.id) : k.widths.some((w) => made.has([k.id, k.page, w].join('|')))));
   const result = { engine, version, part, of: ofParts, level: quick ? 'quick' : 'full', pages: set.size, widths, all: [...new Set(all)], planned: [...planned], did: report.did, jobs: count, seconds: Math.round((Date.now() - began) / 1000), each: Object.fromEntries(Object.entries(seconds).map(([k, v]) => [k, Math.round(v)]).sort((a, b) => b[1] - a[1])),
     faults, known: old, cured: cured.map((k) => ({ id: k.id, page: k.page, says: k.says })), notes: report.notes, questions: report.questions, remarks: notes };
   fs.writeFileSync(path.join(out, engine + '.json'), JSON.stringify(result, null, 1));

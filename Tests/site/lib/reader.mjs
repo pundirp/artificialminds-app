@@ -142,8 +142,10 @@ export class Reader {
     await this.pause(120); await this.p.mouse.up(); await this.pause(350);
   }
   async type(where, text) { await this.press(where); await this.at(where).pressSequentially(text, { delay: 45, timeout: 25000 }); }
+  // Until what a press set in motion has come to its end. Motion that goes on for ever, such as a drawing's, does not count.
+  async rest() { await this.until(() => !document.getAnimations().some((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime)), null, 6000); await this.pause(60); }
   // Until a thing has stopped moving: its box is the same three looks in a row.
-  async still(where) { let last = '', same = 0; for (let i = 0; i < 50 && same < 3; i++) { const now = JSON.stringify(await this.at(where).boundingBox()); same = now === last ? same + 1 : 0; last = now; await this.pause(80); } return JSON.parse(last); }
+  async still(where) { await this.rest(); let last = '', same = 0; for (let i = 0; i < 50 && same < 3; i++) { const now = JSON.stringify(await this.at(where).boundingBox()); same = now === last ? same + 1 : 0; last = now; await this.pause(80); } return JSON.parse(last); }
   async key(name, calm = 180) { await this.p.keyboard.press(name); await this.pause(calm); }
 
   // From the top of the page to its foot, a little less than a window at a time, as reading does it.

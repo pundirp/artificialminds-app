@@ -29,6 +29,7 @@ export const report = async (t, id, f) => t.fault(`${SAYS[f.kind](f)} [${f.where
 // the inside of a closed card on the front page, and a link far to the left that only the Tab key brings in. Words that run
 // from the foot to the top (the closed cards again) are out too: measure.js reads lines that lie flat. measure.js passes over everything of the class am-hide, so they wear it while it looks.
 export async function measure(t) {
+  await t.rest();
   await t.p.evaluate(() => {
     for (const e of document.querySelectorAll('[aria-hidden=true],.col:not(.is-open) > .col-in > .panel,.c-text,a,.skip')) {
       const s = getComputedStyle(e);
