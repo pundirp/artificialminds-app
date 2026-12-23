@@ -249,7 +249,7 @@ struct LatestRow: View {
             } else {
                 Text(row.piece.title).font(Theme.serif(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .fixedSize(horizontal: TestSwitch.plant == "testNothingIsWiderThanTheScreen", vertical: true)
             }
             // As on Home's open card. Beside another card the words would be a narrow, tall column.
             if card, alone, let line = row.piece.line {
