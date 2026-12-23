@@ -96,19 +96,44 @@ extension FingerCase {
         return pageItems().filter { $0.type == .staticText && $0.frame.height > 4 && part.contains($0.middle) }
     }
 
-    /// A line the page has once, in the middle of the screen: something to find again. Where a picture or one long
-    /// paragraph fills the screen it reads on a little first.
-    func lineBeingRead(file: StaticString = #filePath, line: UInt = #line) -> Seen? {
-        let part = readable.insetBy(dx: 0, dy: readable.height * 0.15), end = Date().addingTimeInterval(20)
+    /// Where the reader stands, without moving the page: the words the page has once that are nearest the middle of the
+    /// screen. Where a picture fills the screen, or a paragraph longer than the screen, they can stand off it.
+    func whereTheReaderStands(file: StaticString = #filePath, line: UInt = #line) -> Seen? {
+        let items = pageItems().filter { $0.type == .staticText && $0.label.count > 3 && $0.frame.height > 4 }
+        let times = Dictionary(items.map { ($0.label, 1) }, uniquingKeysWith: +)
+        let middle = readable.midY
+        func away(_ s: Seen) -> CGFloat { max(0, max(s.frame.minY - middle, middle - s.frame.maxY)) }
+        let near = items.filter { times[$0.label] == 1 }.min { away($0) < away($1) }
+        if near == nil { XCTFail("the page has no words", file: file, line: line) }
+        return near
+    }
+
+    /// The page stands where it stood: the same words at the same height, within 40 points.
+    func standsWhereItStood(_ mark: Seen, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        var now: CGFloat?
+        let end = Date().addingTimeInterval(8)
         while Date() < end {
-            let items = pageItems().filter { $0.type == .staticText }
-            let times = Dictionary(items.map { ($0.label, 1) }, uniquingKeysWith: +)
-            if let found = items.first(where: { times[$0.label] == 1 && (20...110).contains($0.label.count) && part.contains($0.middle) }) { return found }
-            drag(-0.3 * readable.height)
-            settledLook(pagePart)
+            now = pageItems().first { $0.type == .staticText && $0.label == mark.label }?.frame.minY
+            if let now, abs(now - mark.frame.minY) <= 40 { break }
+            usleep(300_000)
         }
-        XCTFail("no line of the page stands in the middle of the screen", file: file, line: line)
-        return nil
+        say("\(what): '\(mark.label.prefix(40))' stood at \(Int(mark.frame.minY)) and stands at \(now.map { "\(Int($0))" } ?? "nowhere")")
+        guard let now else { return XCTFail("\(what): '\(mark.label.prefix(40))' is not on the page any more", file: file, line: line) }
+        XCTAssertEqual(now, mark.frame.minY, accuracy: 40, "\(what): '\(mark.label.prefix(40))' stands at another height than it was left", file: file, line: line)
+    }
+
+    /// The width of the page's short lines by their words: it grows with the size of the letters.
+    func lineWidths() -> [String: CGFloat] {
+        let short = pageItems().filter { $0.type == .staticText && (4...30).contains($0.label.count) && $0.frame.width > 8 && $0.frame.height < 60 }
+        let times = Dictionary(short.map { ($0.label, 1) }, uniquingKeysWith: +)
+        return Dictionary(short.filter { times[$0.label] == 1 }.map { ($0.label, $0.frame.width) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    /// How much wider the same lines are now: the middle one of all of them.
+    func growth(_ before: [String: CGFloat], _ after: [String: CGFloat], file: StaticString = #filePath, line: UInt = #line) -> Double {
+        let grown = before.compactMap { words, width in after[words].map { $0 / width } }.sorted()
+        XCTAssertGreaterThanOrEqual(grown.count, 5, "enough short lines to compare", file: file, line: line)
+        return grown.isEmpty ? 0 : Double(grown[grown.count / 2])
     }
 
     // MARK: The picture

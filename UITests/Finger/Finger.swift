@@ -130,10 +130,24 @@ extension FingerCase {
             let went = abs(atRest(e, most: 3).midY - f.midY)
             if asked > 0, went > 2, went.isFinite { gain = min(6, max(gain, went / asked)) }
             stuck = went < 2 ? stuck + 1 : 0
+            if stuck > 0 { say("\(what): a drag over it moved nothing, at \(Int(f.midY))") }
         }
         let place = e.exists ? "it stood at \(trail.suffix(8)), now \(e.frame)" : "it is not in the list"
         XCTFail("\(what): scrolling does not bring it into sight; \(place), the room is \(a)", file: file, line: line)
         return .null
+    }
+
+    /// Brings something to the middle of the screen, or near it. Returns where it stands.
+    @discardableResult
+    func bringToTheMiddle(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
+        var f = bring(e, what, file: file, line: line)
+        let end = Date().addingTimeInterval(20), room = readable
+        while Date() < end, abs(f.midY - room.midY) > 60 {
+            let gap = f.midY - room.midY
+            drag(-(gap < 0 ? min(gap * 0.7, -24) : max(gap * 0.7, 24)), speed: 500, hold: 0.4)
+            f = atRest(e)
+        }
+        return f
     }
 
     /// The same for the first of many things whose names begin alike, such as the Gallery's pictures: scrolls on until

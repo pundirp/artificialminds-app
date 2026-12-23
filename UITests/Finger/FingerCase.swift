@@ -44,9 +44,10 @@ class FingerCase: XCTestCase {
     // MARK: Starting the app
 
     enum Start {
-        /// As new, in an empty folder.
+        /// As new, in an empty folder, with the text size, the introduction and the last visit set for the test.
         case fresh
-        /// With nothing kept from an earlier test, in the app's own folder, so that `quitAndComeBack` finds it again.
+        /// In the app's own folder, so that `quitAndComeBack` finds it again. No open screen or place in a list is kept
+        /// from an earlier test. Nothing the app remembers is set from outside: a test that needs a text size chooses it.
         case keeping
         /// After a quit: the app brings back what it kept.
         case comingBack
@@ -56,10 +57,10 @@ class FingerCase: XCTestCase {
     /// port): any other is refused, so that no test can call the live site.
     func launch(_ start: Start = .fresh, _ more: [String] = [], textSize: String? = nil, environment: [String: String] = [:],
                 file: StaticString = #filePath, line: UInt = #line) {
-        var arguments = ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "YES", "-textStep", "1"] + more
+        var arguments = ["-uiTesting"] + more
         if !more.contains("-uiTestingSiteAt") { arguments.append("-uiTestingOffline") }
         switch start {
-        case .fresh: arguments += ["-uiTestingFreshFolder", "-uiTestingForgetPlace"]
+        case .fresh: arguments += ["-uiTestingFreshFolder", "-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES", "-textStep", "1"]
         case .keeping: arguments += ["-uiTestingRestore", "-uiTestingForgetPlace"]
         case .comingBack: arguments.append("-uiTestingRestore")
         }
@@ -85,12 +86,12 @@ class FingerCase: XCTestCase {
         return UInt16(arguments[at + 1]) != nil
     }
 
-    /// The app is put away, quit and started again, as a reader does overnight.
-    func quitAndComeBack() {
+    /// The app is put away, quit and started again, as a reader does overnight. It gets no hint of what it was showing.
+    func quitAndComeBack(_ more: [String] = []) {
         sleep(3)                             // the app writes the reader's place down every two seconds at most
         XCUIDevice.shared.press(.home)
         sleep(1)
         app.terminate()
-        launch(.comingBack)
+        launch(.comingBack, more)
     }
 }

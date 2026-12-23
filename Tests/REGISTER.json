@@ -45,7 +45,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 441,
+   "expect_tests": 450,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone"
    },
@@ -385,7 +385,7 @@
   },
   {
    "id": "continue-reading-follows",
-   "name": "Home offers the essay last read, at the line that was left",
+   "name": "Home offers the essay last read, where it was left, also at pictures that fill the screen",
    "area": "Continue reading and return to place",
    "levels": [
     "gate",
@@ -397,7 +397,7 @@
    ],
    "kind": "screen",
    "tests": [
-    "ContinueReadingTests/testHomeOffersTheEssayLastReadAtTheLineLeft"
+    "ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft"
    ]
   },
   {
@@ -419,7 +419,7 @@
   },
   {
    "id": "quit-and-come-back",
-   "name": "After a quit the app comes back to the same essay at the same line",
+   "name": "After a quit the app comes back to the same essay at the same place, in the text size the reader chose",
    "area": "Continue reading and return to place",
    "levels": [
     "gate",
@@ -431,7 +431,7 @@
    ],
    "kind": "screen",
    "tests": [
-    "ReadingTests/testAQuitComesBackToTheSameLine"
+    "ReadingTests/testAQuitKeepsThePlaceAndTheTextSize"
    ]
   },
   {

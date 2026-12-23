@@ -30,21 +30,22 @@ final class ReadingTests: FingerCase {
         XCTAssertFalse(next.isEmpty, "links to other essays stand on the screen under Read next")
     }
 
-    /// The app is quit in the middle of an essay and comes back to the same essay at the same line.
-    func testAQuitComesBackToTheSameLine() {
+    /// The app is quit in the middle of an essay and comes back to the same essay at the same place, in the text size the
+    /// reader chose. The reader stands in a paragraph that is longer than a phone's screen, so no line starts in sight.
+    func testAQuitKeepsThePlaceAndTheTextSize() {
         launch(.keeping)
         openEssay(.likelyStory)
-        flick(); flick()
-        drag(-0.4 * readable.height)
-        settledLook(pagePart)
-        guard let line = lineBeingRead() else { return }
+        chooseTextSize(135)
+        let words = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'until each drop seemed'")).firstMatch
+        let paragraph = bringToTheMiddle(words, "the paragraph about the tent"), room = readable
+        if !isPad { XCTAssertTrue(paragraph.minY < room.minY && paragraph.maxY > room.maxY, "the paragraph fills the screen, from \(paragraph.minY) to \(paragraph.maxY)") }
+        guard let mark = whereTheReaderStands() else { return }
+        let before = lineWidths()
         quitAndComeBack()
         pageShown(.likelyStory)
-        let again = app.webViews.staticTexts[line.label].firstMatch
-        appears(again, "the line '\(line.label.prefix(40))' after the quit")
-        let now = atRest(again)
-        say("the line stood at \(Int(line.frame.minY)) and stands at \(Int(now.minY))")
-        XCTAssertEqual(now.minY, line.frame.minY, accuracy: 40, "the line '\(line.label.prefix(40))' stands where it was left")
+        let size = growth(before, lineWidths())
+        XCTAssertEqual(size, 1, accuracy: 0.02, "after the quit the letters are as large as the reader chose, not \(size) times that")
+        standsWhereItStood(mark, "after the quit")
     }
 
     /// The owner's comment on build 11: a page moved up and down a little after it had opened. The app watches its own

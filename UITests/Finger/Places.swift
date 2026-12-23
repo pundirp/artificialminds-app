@@ -143,6 +143,17 @@ extension FingerCase {
         goes(any("settings-title"), "Settings, after Done", file: file, line: line)
     }
 
+    /// Chooses a text size in Settings, from wherever the reader is, and goes back there.
+    func chooseTextSize(_ percent: Int, file: StaticString = #filePath, line: UInt = #line) {
+        let list = openSettings(file: file, line: line), size = app.buttons["size-\(percent)"].firstMatch
+        let what = "the text size \(percent) percent"
+        bring(size, what, in: list, file: file, line: line)
+        tap(size, what, file: file, line: line)
+        until("\(what) is marked as chosen", file: file, line: line) { size.isSelected }
+        closeSettings(file: file, line: line)
+        settledLook(pagePart)
+    }
+
     private func listAround(_ q: XCUIElementQuery) -> CGRect {
         let list = q.firstMatch
         return list.exists ? list.frame.intersection(window) : readable

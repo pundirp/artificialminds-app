@@ -2,7 +2,7 @@
  "about": "The rows that the quick check must hold, each with the least it must show: unit tests that ran, or lines of its proof. The rule checker and the runner compare Tests/REGISTER.json with this list, so no row leaves the quick check, and none shrinks, unless this file changes in the same commit. Reviewers: ask why.",
  "budget_seconds": 300,
  "rows": {
-  "unit-logic": 441,
+  "unit-logic": 450,
   "unit-search": 81,
   "privacy-manifests": 1,
   "isolated-build": 1,

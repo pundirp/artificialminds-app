@@ -26,6 +26,7 @@ NestedSettingsReturnTests
 OfflineNoticeTests
 OfflineSettingsTargetTests
 OfflineTests
+PanelsTests
 ReaderBarShareTests
 ReaderColumnTests
 ReaderFixTests
