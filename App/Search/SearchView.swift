@@ -1,8 +1,8 @@
 import SwiftUI
 import AMCore
 
-/// Search: one full-height sheet; results grouped by piece, the matched words marked, a tap opens
-/// the piece at that sentence (technical design, section 9).
+/// Search: one full-height sheet with one list. Before typing it is the whole site map; typing shrinks the same rows to
+/// the articles, sections and sentences that match, and a tap opens the article at that place.
 struct SearchView: View {
     @Environment(AppModel.self) private var model
 
@@ -43,18 +43,15 @@ struct SearchContent: View {
     @State private var resultsPosition = ScrollPosition()
     /// A finger that scrolls the list opens nothing in it.
     @State private var drag = DragGuard()
-    @State private var expanded = Set<URL>()
+    @State private var expanded = Set<String>()
     @State private var homeLine: String?
     @State private var fieldFocused = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
 
-    /// The column the project number hangs in (search.js `--hang`), and the gap after it.
-    private let hang: CGFloat = 34
-    private let gap: CGFloat = 10
-
     var body: some View {
         let status = model.search == nil && query.count >= 2 ? SearchStatus.loading : results.status
+        let items = self.items
         NavigationStack {
             VStack(spacing: 0) {
             header
@@ -65,13 +62,13 @@ struct SearchContent: View {
                     field(status: status)
                     let note = SearchWords.note(status)
                     if !note.isEmpty {
-                        Text(note).font(Theme.serif(15, relativeTo: .subheadline)).foregroundStyle(Theme.grey)
+                        Text(note).font(OutlineType.sentence.font).foregroundStyle(Theme.grey)
                             .fixedSize(horizontal: false, vertical: true)   // wraps whole at large sizes (A29)
-                            .padding(.top, 8)
+                            .padding(.top, 12)
                             .accessibilityAddTraits(.updatesFrequently)
                     }
                 }
-                .padding(.bottom, 4)
+                .padding(.bottom, 8)
                 // At the largest sizes the field, its count and its note stop growing at the first accessibility size, so
                 // with the keyboard up the results still begin above it on a small phone (hunt ui-matrix-5: at AX5 on
                 // the SE the first result began at y 809 in a 667-point window). The results keep the reader's size.
@@ -79,25 +76,13 @@ struct SearchContent: View {
                 .background(Theme.paper)
                 .zIndex(1)
                 ScrollView {
-                    // The website's concordance at a phone's width (search.js, 10 December 2026): the article's title
-                    // with its project number, the context in small capitals, then each matching line, its chapter
-                    // in small capitals once over a run of lines, the matched words in bold. Grouping and order are
-                    // the website's (AMCore SearchEngine), the rows are SearchLayout's.
+                    // The site map's order and the search engine's matches (AMCore OutlineLayout); the rows are the ones
+                    // an article's Contents has.
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        ArticleMap(query: mapQuery, drag: drag) { url in
-                            drag.tap {
-                                fieldFocused = false
-                                putKeyboardAway()
-                                if let readerDestination { readerDestination(url, nil, false); return }
-                                model.readerReturn = .search
-                                model.open(url)
-                            }
-                        }
-                        ForEach(Array(results.groups.enumerated()), id: \.offset) { i, g in
-                            group(g, first: i == 0)
-                        }
+                        ForEach(items) { row($0) }
                     }
-                    .padding(.vertical, 6)
+                    .padding(.top, 4)
+                    .padding(.bottom, 44)
                     .watchesDrags(drag)
                 }
                 .scrollPosition($resultsPosition)
@@ -107,7 +92,7 @@ struct SearchContent: View {
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
             .frame(maxWidth: 720)
             .padding(.horizontal, Layout.side)
-            .padding(.top, 8)
+            .padding(.top, 4)
             .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
@@ -161,36 +146,37 @@ struct SearchContent: View {
     /// away as the results scrolled, and Done with it (Duet's walk, item 14).
     private var header: some View {
         ZStack {
-            SmallCapsLabel(text: Words.search, color: Theme.ink)
-                .font(Theme.serif(17, relativeTo: .headline).lowercaseSmallCaps())
-                .accessibilityAddTraits(.isHeader)
+            Text(Words.search).accessibilityAddTraits(.isHeader)
             HStack {
                 Spacer()
                 Button { dismiss() } label: {
-                    Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                    Text("Done").frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(Rectangle())
                 }.buttonStyle(.plain)   // the mock's word
                     .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
             }
         }
+        .font(OutlineType.section.font).foregroundStyle(Theme.ink)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
         .padding(.horizontal, CGFloat(Layout.side))
-        .padding(.top, 6)
+        .padding(.vertical, 4)
     }
 
-    /// The query for the list of pieces: every piece when neither the search nor a title has these words.
-    private var mapQuery: String {
-        let titles = (model.index?.pieces ?? []).filter { $0.status.isShown }.flatMap { [$0.title] + $0.chapters.map(\.title) }
-        return ReaderSearch.mapQuery(query, titles: titles, hasResults: !results.groups.isEmpty)
+    /// The whole site map, or the same rows with only those that match. A word the site does not have leaves the whole
+    /// map, so it still leads to every article (the owner's finding 10).
+    private var items: [OutlineItem] {
+        guard let index = model.index else { return [] }
+        let outline = SiteOutline(index: index)
+        return results.groups.isEmpty ? OutlineLayout.map(outline) : OutlineLayout.matches(outline, results, expanded: expanded)
     }
 
-    /// The field, with the count beside the words as on the website (small capitals, grey) and Clear after it. At the
+    /// The field, with the count beside the words as on the website (grey) and Clear after it. At the
     /// accessibility sizes the count and Clear go on their own line under the field, so the typed words always have
     /// the field's whole width (blind A29: "136 RESULTS" filled the field and Clear broke into "C / LE").
     private func field(status: SearchStatus) -> some View {
         let count = SearchWords.count(status)
         let inside = !typeSize.isAccessibilitySize
         let box = HStack(spacing: 8) {
-            InkIcon("am-search", size: 22).foregroundStyle(Theme.grey).accessibilityHidden(true)
+            InkIcon("am-search", size: 20).foregroundStyle(Theme.grey).accessibilityHidden(true)
             // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose
             // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
@@ -207,8 +193,8 @@ struct SearchContent: View {
             if inside { countAndClear(count) }
         }
         .padding(.leading, 12)
-        .padding(.trailing, query.isEmpty || !inside ? 12 : 6)
-        .frame(minHeight: 48)
+        .padding(.trailing, query.isEmpty || !inside ? 12 : 4)
+        .frame(minHeight: 44)
         .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
         return VStack(alignment: .trailing, spacing: 2) {
             box
@@ -221,130 +207,65 @@ struct SearchContent: View {
         HStack(spacing: 8) {
             if !count.isEmpty {
                 Text(count)
-                    .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
-                    .tracking(0.6)
-                    .foregroundStyle(Theme.grey)
                     .lineLimit(1)
                     .fixedSize()
                     .accessibilityAddTraits(.updatesFrequently)
             }
-            if !count.isEmpty && !query.isEmpty {
-                // The count and Clear read as two things, not "8 RESULTS CLEAR" in one run (blind C-16).
-                Rectangle().fill(Theme.hair).frame(width: 1, height: 18).padding(.horizontal, 2).accessibilityHidden(true)
-            }
             if !query.isEmpty {
                 Button { query = ""; fieldFocused = true } label: {
                     Text(SearchWords.clear)
-                        .font(Theme.serif(15, relativeTo: .subheadline).lowercaseSmallCaps())
-                        .tracking(0.6)
-                        .foregroundStyle(Theme.grey)
                         .fixedSize()
-                        .padding(.horizontal, 4)          // never against the field's edge (blind C retest R2-C-05)
+                        .padding(.horizontal, 8)
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
+        .font(OutlineType.sentence.font)
+        .foregroundStyle(Theme.grey)
     }
 
-    /// One article: the number large in its hanging column, the title beside it, then its rows.
-    private func group(_ g: SearchGroup, first: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Button { drag.tap { openPage(g.page, fragment: nil) } } label: {
-                HStack(alignment: .firstTextBaseline, spacing: gap) {
-                    Text(g.page.number)
-                        .font(Theme.serif(22, relativeTo: .title3))
-                        .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .frame(width: hang, alignment: .trailing)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(marked(g.page.title, g.titleSpans))
-                            .font(Theme.serif(22, relativeTo: .title3))
-                            .foregroundStyle(Theme.ink)
-                            .multilineTextAlignment(.leading)
-                        if !g.page.context.isEmpty {
-                            Text(marked(g.page.context, g.contextSpans))
-                                .font(Theme.serif(14, relativeTo: .footnote).lowercaseSmallCaps())
-                                .tracking(0.6)
-                                .foregroundStyle(Theme.grey)
-                                .multilineTextAlignment(.leading)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .frame(minHeight: 44).contentShape(Rectangle())
+    @ViewBuilder
+    private func row(_ item: OutlineItem) -> some View {
+        switch item.kind {
+        case .rule:
+            Rectangle().fill(Theme.hair).frame(height: 1).padding(.top, 8).padding(.bottom, 7)
+                .accessibilityHidden(true)
+        case .label:
+            OutlineLabel(text: item.text, spans: item.spans)
+        case .article:
+            Button { drag.tap { open(item) } } label: {
+                OutlineArticleRow(number: item.number, title: item.text, spans: item.spans)
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("search-group")
-            // Up to 7 lines show whole; more than 7, the first 5 and "Show N more" (search.js SHOWN + 2).
-            let all = g.hits.count <= 7 || expanded.contains(g.page.url)
-            let rows = SearchLayout.rows(Array(g.hits.prefix(all ? g.hits.count : 5)))
-            if !rows.isEmpty {
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
-                        Button { drag.tap { openPage(g.page, line: row.hit.line) } } label: { rowView(row) }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("search-row")
-                            .overlay(alignment: .top) { if k > 0 { Rectangle().fill(Theme.hair).frame(height: 1) } }
-                    }
-                    if !all {
-                        Button { drag.tap { expanded.insert(g.page.url) } } label: {
-                            Text(SearchWords.more(g.hits.count - 5))
-                                .font(Theme.serif(15, relativeTo: .subheadline))
-                                .underline(color: Theme.hair)
-                                .foregroundStyle(Theme.grey)
-                                .frame(minHeight: 44)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.leading, hang + gap)
-                .padding(.top, 10)
+        case .section:
+            Button { drag.tap { open(item) } } label: {
+                OutlineSectionRow(number: item.number, title: item.text, spans: item.spans, nested: item.nested)
             }
-        }
-        .padding(.vertical, 16)
-        .overlay(alignment: .top) { if !first { Rectangle().fill(Theme.hair).frame(height: 1) } }
-    }
-
-    private func rowView(_ row: SearchLayout.Row) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            if let ch = row.chapter {
-                Text(row.chapterIsHit ? marked(ch, row.spans) : AttributedString(ch))
-                    .font(Theme.serif(15, relativeTo: .footnote).lowercaseSmallCaps())
-                    .tracking(0.6)
-                    .foregroundStyle(row.chapterIsHit ? Theme.ink : Theme.grey)
-                    .multilineTextAlignment(.leading)
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("search-section")
+        case .sentence:
+            Button { drag.tap { if let page = item.page, let line = item.line { openPage(page, line: line) } } } label: {
+                OutlineSentenceRow(text: item.text, spans: item.spans, nested: item.nested, close: item.close)
             }
-            if let t = row.text {
-                Text(marked(t, row.spans))
-                    .font(Theme.serif(17))
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.leading)
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("search-row")
+        case .more:
+            Button { drag.tap { expanded.insert(item.articleID) } } label: {
+                Text(item.text)
+                    .font(OutlineType.sentence.font)
+                    .underline(color: Theme.hair)
+                    .foregroundStyle(Theme.grey)
+                    .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .padding(.leading, OutlineEdges(typeSize).sentence)
+            .accessibilityIdentifier("search-more")
         }
-        .padding(.vertical, 9)
-        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-        .contentShape(Rectangle())
-    }
-
-    /// The text with the matched words in bold, as the website marks them.
-    private func marked(_ text: String, _ spans: [MatchSpan]) -> AttributedString {
-        var out = AttributedString()
-        let scalars = Array(text.unicodeScalars)
-        var at = 0
-        for s in spans where s.start >= at && s.end <= scalars.count {
-            out += AttributedString(String(String.UnicodeScalarView(scalars[at..<s.start])))
-            var hit = AttributedString(String(String.UnicodeScalarView(scalars[s.start..<s.end])))
-            hit.inlinePresentationIntent = .stronglyEmphasized
-            out += hit
-            at = s.end
-        }
-        out += AttributedString(String(String.UnicodeScalarView(scalars[at...])))
-        return out
     }
 
     // The model closes the search itself as it opens the result (AppModel.go: paper over the tabs while the sheet goes
@@ -370,11 +291,11 @@ struct SearchContent: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(copy.heading)
-                        .font(Theme.serif(26, relativeTo: .title))
+                        .font(OutlineType.article.font)
                         .foregroundStyle(Theme.ink)
                         .accessibilityAddTraits(.isHeader)
                     ForEach(copy.intro.indices, id: \.self) { i in
-                        Text(homeParagraph(copy.intro[i], match: line))
+                        MarkedText(copy.intro[i], place(of: line, in: copy.intro[i]))
                             .font(Theme.serif(17)).lineSpacing(4.5)
                             .foregroundStyle(Theme.inkSoft)
                             .id(i)
@@ -393,14 +314,13 @@ struct SearchContent: View {
         .toolbar(.visible, for: .navigationBar)
         .navigationTitle(Words.Tab.home)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .principal) { Text(Words.Tab.home).font(OutlineType.section.font).foregroundStyle(Theme.ink) } }
     }
 
-    private func homeParagraph(_ paragraph: String, match: String) -> AttributedString {
-        var text = AttributedString(paragraph)
-        if !match.isEmpty, let range = text.range(of: match) {
-            text[range].inlinePresentationIntent = .stronglyEmphasized
-        }
-        return text
+    private func place(of line: String, in paragraph: String) -> [MatchSpan] {
+        guard !line.isEmpty, let r = paragraph.range(of: line) else { return [] }
+        let start = paragraph.unicodeScalars.distance(from: paragraph.startIndex, to: r.lowerBound)
+        return [MatchSpan(start: start, end: start + line.unicodeScalars.count)]
     }
 
     private func showIntroduction(_ page: SearchPage, line: String) -> Bool {
@@ -411,15 +331,26 @@ struct SearchContent: View {
         return true
     }
 
-    private func openPage(_ page: SearchPage, fragment: String?) {
+    /// An article at its top, or a section at its place.
+    private func open(_ item: OutlineItem) {
+        guard let url = item.url else { return }
         fieldFocused = false
         putKeyboardAway()
-        if let readerDestination { readerDestination(page.url, nil, false); return }
+        // The gallery opens its introduction for a line of it.
+        let story = item.isStory ? Self.storyLine : nil
+        if let readerDestination { readerDestination(url, story, story != nil); return }
         model.readerReturn = .search
         if TestSwitch.old("F1") { dismiss() }
-        model.open(page.url)
+        if let story { model.openResult(url, galleryLine: story) } else { model.open(url) }
         if model.showSearch && !model.coverIsOverSearch { dismiss() }
     }
+
+    /// The first line of the gallery's introduction.
+    private static let storyLine: String? = {
+        guard let file = Bundle.main.url(forResource: "stillpoint-intro", withExtension: "json", subdirectory: "Starter"),
+              let data = try? Data(contentsOf: file) else { return nil }
+        return try? JSONDecoder().decode(JSONValue.self, from: data)["kicker"]?.string
+    }()
 
     private func openPage(_ page: SearchPage, line: SearchLine) {
         if showIntroduction(page, line: line.text) { return }
@@ -458,7 +389,7 @@ struct SearchContent: View {
 }
 
 /// The search field as a UITextField with no shortcuts bar (no AutoFill chip), no capitals, no corrections, the house
-/// serif at 19 points, Return labelled Search.
+/// serif at the sections' 17 points, Return labelled Search.
 struct PlainSearchField: UIViewRepresentable {
     @Binding var text: String
     @Binding var focused: Bool
@@ -514,9 +445,9 @@ struct PlainSearchField: UIViewRepresentable {
         }
     }
 
-    /// The house serif at 19 points, scaled as body text at this size.
+    /// The house serif at 17 points, scaled as body text at this size.
     static func font(_ size: UIContentSizeCategory) -> UIFont {
-        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 19) ?? .systemFont(ofSize: 19),
+        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 17) ?? .systemFont(ofSize: 17),
                                                       compatibleWith: UITraitCollection(preferredContentSizeCategory: size))
     }
 

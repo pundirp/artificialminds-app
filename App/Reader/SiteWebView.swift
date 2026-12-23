@@ -70,8 +70,10 @@ struct KeyScroll: Equatable {
 
 /// A request to go to a chapter of the open page.
 struct ReaderJump: Equatable {
+    /// The chapter's element id; empty for the top of the page.
     var id: String
     var token: Int
+    var steps: [[String: String]] { id.isEmpty ? [["kind": "top"]] : [["kind": "heading", "id": id]] }
 }
 
 /// One WKWebView for an essay or an experiment, loading from the app's scheme. Essays get the
@@ -697,7 +699,7 @@ struct SiteWebView: UIViewRepresentable {
         // A Contents tap before the page is ready waits for it (review R-18).
         if let jump, jump.token != context.coordinator.jumpToken, context.coordinator.isReady {
             context.coordinator.jumpToken = jump.token
-            context.coordinator.send(["type": "goto", "steps": [["kind": "heading", "id": jump.id]], "tint": true])
+            context.coordinator.send(["type": "goto", "steps": jump.steps, "tint": true])
             // A long jump on a large screen could leave the reading area unpainted for seconds (tester B-03, iPad
             // Pro 13): nudge WebKit to draw where the page now is.
             context.coordinator.nudgeIfBlank(after: [0.15, 0.6], jump: true)
@@ -1173,7 +1175,7 @@ struct SiteWebView: UIViewRepresentable {
                 // A jump asked for while the page was loading (review R-18).
                 if let jump = parent.jump, jump.token != jumpToken {
                     jumpToken = jump.token
-                    send(["type": "goto", "steps": [["kind": "heading", "id": jump.id]], "tint": true])
+                    send(["type": "goto", "steps": jump.steps, "tint": true])
                 }
                 #if DEBUG
                 // UI tests only: WebKit's page process killed once, 2 s after the page is ready, as iOS does to an app

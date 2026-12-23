@@ -13,6 +13,8 @@ public struct SearchLine: Sendable, Equatable {
     public var fragment: String
     /// The heading's id when there is one, for the reader's own `goto`.
     public var headingID: String?
+    /// Where the line stands among its page's lines, for a list drawn in the page's order.
+    public var place: Int = 0
 }
 
 public struct SearchPage: Sendable, Equatable {
@@ -43,6 +45,10 @@ public struct MatchSpan: Sendable, Equatable {
 public struct SearchHit: Sendable, Equatable {
     public var line: SearchLine
     public var spans: [MatchSpan]
+    /// The line has every word of the query, and its part of the page scored this much: the order of `SearchGroup.hits`,
+    /// kept so that lines of two pages can be ordered together.
+    public var whole: Bool = false
+    public var score: Double = 0
 }
 
 public struct SearchGroup: Sendable, Equatable {
@@ -952,7 +958,8 @@ public final class SearchEngine: @unchecked Sendable {
             let p = pagesInt[g.p]
             return SearchGroup(page: pages[g.p], hits: g.hits.map { h in
                 let l = lines[h.l]
-                return SearchHit(line: publicLine(l, p), spans: Self.scalarSpans(l.t, spans(l.f, pl)))
+                return SearchHit(line: publicLine(l, p), spans: Self.scalarSpans(l.t, spans(l.f, pl)),
+                                 whole: h.n == r.T, score: h.rs)
             }, titleSpans: Self.scalarSpans(p.title, spans(p.ftitle, pl)), contextSpans: Self.scalarSpans(p.context, spans(p.fcontext, pl)),
             named: g.named)
         }
@@ -962,7 +969,7 @@ public final class SearchEngine: @unchecked Sendable {
     private func publicLine(_ l: Line, _ p: Page) -> SearchLine {
         let ch = l.ch.map { p.heads[$0] }
         return SearchLine(text: l.t, isHeading: l.head, isCard: l.card, chapter: ch?.t, chapterFragment: ch?.link,
-                          fragment: l.frag, headingID: l.headingID)
+                          fragment: l.frag, headingID: l.headingID, place: l.n)
     }
 
     /// UTF-16 places to Unicode scalar places, for the app's marking.

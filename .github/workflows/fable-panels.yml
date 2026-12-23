@@ -1,0 +1,277 @@
+# Temporary: Search's and Contents' tests on the owner's Mac, by the rules of HANDOFF.md section 2.
+name: fable-panels
+
+on:
+  push:
+    branches: ['fable/build-panels-1223-h3']
+    paths: ['.github/panels/mac.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fable-panels-h3
+  cancel-in-progress: false
+
+jobs:
+  mac:
+    name: Mac ${{ matrix.tag }}
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include: [{"tag": "se", "kind": "ui", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/PanelsTests", "diag": "", "core": "yes"}, {"tag": "ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/PanelsTests", "diag": "", "core": ""}]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: The runner is am-mac
+        timeout-minutes: 1
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2) echo "SUITE runner ok";; *) echo "SUITE STOP: unknown runner"; exit 1;; esac
+
+      # A quiet checkout of this commit (public repository, no credentials): actions/checkout prints the runner's
+      # folders, which name the Mac's account; this step prints no path.
+      - name: Get this commit (quiet)
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
+          git init -q . > /dev/null 2>&1
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null 2>&1 || { echo "SUITE fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null 2>&1
+          echo "SUITE checked out $(git rev-parse --short HEAD)"
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: The log filter (inside the workspace, never printed)
+        timeout-minutes: 2
+        run: |
+          exec 2> /dev/null
+          mkdir -p .suite suite-out
+          cat > .suite/scrub.py <<'PY'
+          # Replaces the workspace path, the home folder, the account name and the machine's names in each line.
+          import os, subprocess, sys
+          reps = []
+          for v, tag in ((os.environ.get("GITHUB_WORKSPACE", ""), "WS"), (os.environ.get("HOME", ""), "HOME")):
+              if len(v) > 3: reps.append((v, tag))
+          home = os.environ.get("HOME", "").rstrip("/")
+          if home: reps.append((os.path.basename(home), "ACCOUNT"))
+          for k in ("ComputerName", "LocalHostName", "HostName"):
+              try: v = subprocess.run(["scutil", "--get", k], capture_output=True, text=True).stdout.strip()
+              except Exception: v = ""
+              if len(v) > 2: reps.append((v, "MACHINE"))
+          n = os.uname().nodename
+          if len(n) > 2: reps.append((n, "MACHINE")); reps.append((n.split(".")[0], "MACHINE"))
+          reps = [r for r in reps if len(r[0]) > 2 and r[0] not in ("am-mac", "am-mac-2")]
+          reps.sort(key=lambda r: -len(r[0]))
+          src = open(sys.argv[1], errors="replace") if len(sys.argv) > 1 else sys.stdin
+          # A closed pipe or any error ends the filter silently: a traceback would print this file's path (run 50237286750).
+          try:
+              for line in src:
+                  for a, b in reps: line = line.replace(a, b)
+                  sys.stdout.write(line); sys.stdout.flush()
+          except BaseException:
+              os._exit(0)
+          PY
+          echo "SUITE filter ready"
+
+      - name: Xcode and runtimes
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          xcodebuild -version
+          python3 - <<'PY'
+          import json, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          print("SUITE iOS runtimes:", ", ".join(r["name"] + " (" + r.get("buildversion", "") + ")" for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")))
+          PY
+
+      - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
+          rc=0
+          "$BIN/xcodegen" generate --spec project.yml > .suite/xcodegen.log 2>&1 || rc=$?
+          tail -2 .suite/xcodegen.log | python3 -u .suite/scrub.py || true
+          exit "$rc"
+
+      - name: Create this job's simulator (am-ci- prefix)
+        id: sim
+        if: matrix.kind != 'release'
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          read -r RT TYPE <<< "$(python3 - "${{ matrix.type }}" <<'PY'
+          import json, re, subprocess, sys
+          want = sys.argv[1]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
+          r = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          types = [t for t in d["devicetypes"] if ("Duo" in t["name"] if want == "Duo" else t["name"] == want)]
+          rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          for t in types:
+              for x in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
+                      print(x["identifier"], t["identifier"]); raise SystemExit
+          print("- -")
+          PY
+          )"
+          if [ "$TYPE" = "-" ]; then echo "::error::No ${{ matrix.type }} with a runtime on this Mac."; exit 1; fi
+          NAME="am-ci-${{ matrix.tag }}-${{ github.run_id }}"
+          id="$(xcrun simctl create "$NAME" "$TYPE" "$RT")"
+          echo "$id" >> .suite/sims.txt
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "SUITE simulator $NAME ($TYPE) on $RT: $id"
+
+      - name: Build for testing
+        if: matrix.kind != 'release'
+        timeout-minutes: 25
+        run: |
+          exec 2> /dev/null
+          DERIVED="$PWD/DerivedData"; OUT="$PWD/suite-out"
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" > /dev/null 2>&1 || true
+          T0=$(date +%s); rc=0
+          xcodebuild build-for-testing \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO > .suite/build-raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .suite/build-raw.log || true; } | head -40 | python3 -u .suite/scrub.py || true
+          rm -f .suite/build-raw.log
+          echo "SUITE build rc=$rc, $(( $(date +%s) - T0 )) s"
+          exit "$rc"
+
+      - name: Test (ci.yml's flags, this shard)
+        if: matrix.kind == 'ui'
+        timeout-minutes: 25
+        env:
+          TEST_RUNNER_AM_DEVICE: ${{ matrix.amdevice }}
+        run: |
+          exec 2> /dev/null
+          DERIVED="$PWD/DerivedData"; RESULTS="$PWD/artifacts"; OUT="$PWD/suite-out"; SIM="${{ steps.sim.outputs.id }}"
+          set +e
+          xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+          xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
+          xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1
+          SEL="${{ matrix.sel }}"
+          # The step 7 proofs skip themselves unless they get an output folder (inside the workspace, never printed).
+          if [ "${{ matrix.diag }}" = yes ]; then mkdir -p .suite/s7; export TEST_RUNNER_S7_OUT="$PWD/.suite/s7"; echo "SUITE step 7 proofs switched on"; fi
+          echo "SUITE selection: $SEL"
+          DEADLINE=$(( $(date +%s) + 1320 )); T0=$(date +%s)
+          # The simulator settles before the first test (run 51017699312: a busy Mac, and XCTest could not reach the
+          # simulator's accessibility service in any test). If that happens again early on, this job's own simulator is
+          # restarted once and the shard starts over; the log says so.
+          for try in 1 2; do
+            xcrun simctl launch "$SIM" com.apple.Preferences > /dev/null 2>&1; sleep 15
+            xcrun simctl terminate "$SIM" com.apple.Preferences > /dev/null 2>&1; sleep 3
+            rm -rf "$RESULTS/${{ matrix.tag }}.xcresult"
+            LEFT=$(( DEADLINE - $(date +%s) ))
+            echo "SUITE start $try, test alarm $LEFT s"
+            perl -e 'alarm shift; exec @ARGV' "$LEFT" xcodebuild test-without-building -retry-tests-on-failure -test-iterations 2 \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=$SIM" \
+              -derivedDataPath "$DERIVED" -resultBundlePath "$RESULTS/${{ matrix.tag }}.xcresult" $SEL \
+              > .suite/test-raw.log 2>&1 &
+            X=$!; again=0
+            while kill -0 "$X" 2> /dev/null; do
+              sleep 10
+              if [ "$try" = 1 ] && [ $(( DEADLINE - $(date +%s) )) -gt 900 ] && [ "$(grep -c kAXErrorIPCTimeout .suite/test-raw.log)" -ge 2 ]; then
+                kill -INT "$X"; sleep 10; kill -9 "$X"; again=1; break
+              fi
+            done
+            wait "$X"; rc=$?
+            [ "$again" = 1 ] || break
+            echo "SUITE the simulator did not answer XCTest: restarted once"
+            xcrun simctl shutdown "$SIM" > /dev/null 2>&1; xcrun simctl boot "$SIM" > /dev/null 2>&1; xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+          done
+          { grep -E "^Test Case .*(passed|failed|skipped)|: error: |\*\* TEST|Executed [0-9]+ test|Restarting after|Failing tests:|Test session results|^[[:space:]]+[A-Za-z0-9_]+[.]test[A-Za-z0-9_]*[(][)]" .suite/test-raw.log || true; } \
+            | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-test-lines.txt"
+          { grep -E "^[A-Z][A-Z0-9]+[|]" .suite/test-raw.log || true; } | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-proofs.txt"
+          # The steps of each failing test, filtered, for the report.
+          python3 -I .github/panels/failures.py .suite/test-raw.log | python3 -u .suite/scrub.py > "$OUT/${{ matrix.tag }}-failures.txt"
+          rm -f .suite/test-raw.log
+          { grep -E "passed|skipped|failed|error:|\*\* TEST|Executed|Restarting" "$OUT/${{ matrix.tag }}-test-lines.txt" || true; } | head -150
+          echo "SUITE test rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/${{ matrix.tag }}-rc.txt"
+          exit "$rc"
+
+      - name: AMCore tests
+        if: always() && matrix.core == 'yes'
+        timeout-minutes: 12
+        run: |
+          exec 2> /dev/null
+          set +e
+          perl -e 'alarm shift; exec @ARGV' 660 swift test --package-path AMCore --scratch-path "$PWD/.core" > .suite/core.log 2>&1
+          echo "SUITE AMCore rc=$?"
+          { grep -E "error:|Executed [0-9]+ tests" .suite/core.log || true; } | tail -40 | python3 -u .suite/scrub.py
+          { grep -E "Executed [0-9]+ tests" .suite/core.log || true; } | grep -q " 0 failures"
+
+      - name: Release build for a device, unsigned (ci.yml; what the TestFlight archive compiles)
+        if: matrix.kind == 'release'
+        timeout-minutes: 25
+        run: |
+          exec 2> /dev/null
+          OUT="$PWD/suite-out"
+          T0=$(date +%s); rc=0
+          xcodebuild build \
+            -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$PWD/DerivedData-release" \
+            CODE_SIGNING_ALLOWED=NO > .suite/release-raw.log 2>&1 || rc=$?
+          { grep -E "error:|warning: |\*\* BUILD" .suite/release-raw.log || true; } | python3 -u .suite/scrub.py > "$OUT/release-lines.txt"
+          head -80 "$OUT/release-lines.txt"
+          echo "SUITE release build rc=$rc, $(( $(date +%s) - T0 )) s" | tee -a "$OUT/release-lines.txt"
+          grep -q "\*\* BUILD SUCCEEDED" .suite/release-raw.log || { echo "::error::The Release build for a device failed: the TestFlight archive would fail too."; exit 1; }
+          rm -f .suite/release-raw.log
+          # No test switch in a Release build (audit 23): their names must not be in the binary.
+          BIN="DerivedData-release/Build/Products/Release-iphoneos/ArtificialMinds.app/ArtificialMinds"
+          [ -f "$BIN" ] || { echo "::error::No Release binary."; exit 1; }
+          if strings "$BIN" | grep -q -- "-uiTesting"; then echo "::error::A test switch is in the Release binary."; exit 1; fi
+          echo "SUITE family and Mac setting: $(xcodebuild -showBuildSettings -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release -destination generic/platform=iOS 2> /dev/null | grep -E "^ *(TARGETED_DEVICE_FAMILY|SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD) =" | sort -u | tr -s " " | tr "\n" ";")"
+          echo "SUITE Release binary holds no test switch." | tee -a "$OUT/release-lines.txt"
+
+      - name: Result summary (test names, results, retries, durations)
+        if: always() && matrix.kind == 'ui'
+        timeout-minutes: 6
+        run: |
+          exec 2> /dev/null
+          RESULTS="$PWD/artifacts"; OUT="$PWD/suite-out"
+          shopt -s nullglob
+          for r in "$RESULTS"/*.xcresult; do
+            b="$(basename "$r" .xcresult)"
+            xcrun xcresulttool get test-results summary --path "$r" > .suite/raw-summary.json 2> /dev/null || true
+            xcrun xcresulttool get test-results tests --path "$r" > .suite/raw-tests.json 2> /dev/null || true
+            python3 .suite/scrub.py .suite/raw-summary.json > "$OUT/$b-summary.json"
+            python3 .suite/scrub.py .suite/raw-tests.json > "$OUT/$b-tests.json"
+            rm -f .suite/raw-summary.json .suite/raw-tests.json
+            python3 -I .github/panels/summary.py "$b" "$OUT/$b-summary.json" "$OUT/$b-tests.json" "$OUT" || echo "SUITE summary failed for $b"
+          done
+          for r in "$RESULTS"/*.xcresult; do
+            b="$(basename "$r" .xcresult)"; mkdir -p .suite/shots "$OUT/shots-$b"
+            xcrun xcresulttool export attachments --path "$r" --output-path .suite/shots > /dev/null 2>&1 || true
+            python3 -I .github/panels/shots.py .suite/shots "$OUT/shots-$b" "$OUT/$b-cases.json" || true
+            rm -rf .suite/shots
+          done
+
+      - name: Delete this job's simulators only
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          [ -f .suite/sims.txt ] || { echo "SUITE no simulator made"; exit 0; }
+          while read -r id; do
+            [ -n "$id" ] || continue
+            xcrun simctl shutdown "$id" > /dev/null 2>&1 || true
+            if xcrun simctl delete "$id" > /dev/null 2>&1; then echo "SUITE deleted $id"; else echo "SUITE could not delete $id"; fi
+          done < .suite/sims.txt
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: panels-${{ matrix.tag }}
+          path: suite-out
+          retention-days: 10
+          if-no-files-found: warn

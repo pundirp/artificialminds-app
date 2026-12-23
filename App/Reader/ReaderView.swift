@@ -57,6 +57,8 @@ struct ReaderView: View {
     @State private var note: SourceNote?
     @State private var noteRoute: Route?
     @State private var showContents = false
+    /// An experiment tapped in Contents: it opens once the sheet is gone.
+    @State private var fromContents: URL?
     /// A book closes before the reader returns to the previous essay.
     @State private var bookOpen = false
     @State private var dismissBook = 0
@@ -137,9 +139,9 @@ struct ReaderView: View {
         readerStack
             .safeAreaInset(edge: .leading, spacing: 0) {
                 if columnFits && columnOpen {
-                    ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                    ContentsSheet(piece: piece, current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
-                    }) { id in
+                    }, open: { model.open($0) }) { id in
                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
                     }
                     .frame(width: columnWidth)
@@ -311,8 +313,11 @@ struct ReaderView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
 
-        .sheet(isPresented: $showContents) {
-            ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix) { id in
+        .sheet(isPresented: $showContents, onDismiss: openFromContents) {
+            ContentsSheet(piece: piece, current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, open: {
+                fromContents = $0
+                showContents = false
+            }) { id in
                 showContents = false
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
@@ -713,6 +718,12 @@ struct ReaderView: View {
         else { showContents = true }
     }
 
+    private func openFromContents() {
+        guard let url = fromContents else { return }
+        fromContents = nil
+        model.open(url)
+    }
+
     // Let the sheet finish closing before pushing or presenting its destination.
     private func followNoteLink() {
         guard let route = noteRoute else { return }
@@ -760,103 +771,6 @@ enum ReaderDismissal {
         let f = then
         then = nil
         f?()
-    }
-}
-
-struct ContentsEntry: Identifiable, Hashable {
-    var id: String
-    var title: String
-    var number: String?
-}
-
-/// Contents, as the mock's sheet: the chapters in the page's order, then the appendix under its small capitals.
-struct ContentsSheet: View {
-    var current: String? = nil
-    var chapters: [ContentsEntry]
-    var appendix: [ContentsEntry]
-    /// The iPad's column closes itself; the sheet is dismissed.
-    var onClose: (() -> Void)? = nil
-    var go: (String) -> Void
-    @Environment(\.dismiss) private var dismiss
-
-    @State private var browsing = false
-    @State private var manuallyScrolled = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text(Words.contents).font(Theme.serif(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                    .accessibilityIdentifier("contents-heading")
-                    .accessibilityAddTraits(.isHeader)
-                Spacer()
-                Button { if let onClose { onClose() } else { dismiss() } } label: {
-                    InkIcon("am-close", size: 22).foregroundStyle(Theme.ink)
-                        .frame(width: 36, height: 36)
-                        .background(Circle().fill(Theme.tint))
-                        .frame(width: 44, height: 44)      // a 44-point target round the 36-point circle
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel(Words.close)
-            }
-            .padding(.horizontal, CGFloat(Layout.side))
-            .padding(.top, 22)
-            .padding(.bottom, 8)
-            ScrollViewReader { proxy in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        ForEach(chapters) { c in row(c) }
-                        if !appendix.isEmpty {
-                            SmallCapsLabel(text: "Appendix").padding(.top, 22).padding(.bottom, 4)   // Draft word, from the mock.
-                            ForEach(appendix) { c in row(c, rule: false) }
-                        }
-                    }
-                    .padding(.horizontal, CGFloat(Layout.side))
-                    .padding(.bottom, 24)
-                }
-                .accessibilityIdentifier("contents-list")
-                .onScrollPhaseChange { _, phase in
-                    browsing = phase != .idle
-                    if phase == .interacting || phase == .decelerating { manuallyScrolled = true }
-                }
-                // A turn can shrink the viewport and rewrap the rows in separate passes.
-                // Follow both sizes, never the scroll offset. A deliberate scroll takes
-                // priority until another selection or a new presentation of Contents.
-                .onScrollGeometryChange(for: [CGSize].self) { geometry in
-                    [geometry.containerSize, geometry.contentSize]
-                } action: { _, _ in
-                    guard !browsing, !manuallyScrolled, let current else { return }
-                    proxy.scrollTo(current)
-                }
-                .onChange(of: current, initial: true) {
-                    // The sheet opens with a selection. The sidebar can receive it
-                    // later, when the reader restores its place. No anchor means
-                    // only the minimum scroll needed to reveal the row.
-                    guard !browsing, let current else { return }
-                    manuallyScrolled = false
-                    proxy.scrollTo(current)
-                }
-            }
-        }
-        .background(Theme.paper)
-    }
-
-    private func row(_ c: ContentsEntry, rule: Bool = true) -> some View {
-        Button { go(c.id) } label: {
-            Text(c.number.map { "\($0). \(c.title)" } ?? c.title)
-                .font(Theme.serif(17))
-                .foregroundStyle(c.id == current ? Theme.red : Theme.ink)
-                .underline(c.id == current)
-                .multilineTextAlignment(.leading)
-                // The same space above and below a title that wraps as round a one-line title (blind C retest R2-C-04).
-                .padding(.vertical, 11)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .overlay(alignment: .bottom) { if rule { Rectangle().fill(Theme.hair).frame(height: 1) } }
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("contents-" + c.id)
-        .accessibilityAddTraits(c.id == current ? .isSelected : [])
-        .id(c.id)
     }
 }
 
