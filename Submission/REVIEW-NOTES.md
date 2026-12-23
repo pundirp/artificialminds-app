@@ -24,7 +24,7 @@ How to see each feature:
 5. Menu: tap "..." at the top right. The articles are shown as cards, with the site map and About below them. The gear icon opens Settings.
 6. Settings: text size, Keep for offline (the gallery's full-size pictures, with the size shown first), Send a message and Privacy policy. Send a message opens the contact form on my website in Safari.
 7. Search: tap the magnifying glass on Home and type "thermostat".
-8. Gallery: "About Still Point" at the top opens the introduction. Tap a picture to open it. The "i" shows its note, and "..." has Share, Copy link and Save to Photos.
+8. Gallery: "About Still Point" at the top opens the introduction. Tap a picture to open it. On a picture that has a note, the "i" shows it, and "..." has Share, Copy link and Save to Photos.
 9. Experiments: open "Where the Light Begins". Drag the red line, then the marker.
 10. Widget: touch and hold the Home Screen, tap Edit, Add Widget, and search for Artificial Minds.
 11. Spotlight: swipe down on the Home Screen and type "Aldous Finch".

@@ -1442,7 +1442,7 @@
         if (r.width >= 120 && (imgs[j].compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) pic = imgs[j];
       }
     }
-    post('head', { title: contentBox(h), picture: box(pic), lines: h ? lineTops(h) : [], top: parseFloat(getComputedStyle(document.body, '::before').height) || 0, sy: scrollY });
+    post('head', { title: contentBox(h), picture: box(pic), lines: h ? lineTops(h) : [], top: parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0, sy: scrollY });
   }
   var headSent = false;
   function headOnce() { if (headSent) return; headSent = true; postHead(); }

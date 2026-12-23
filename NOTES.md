@@ -1104,3 +1104,11 @@ stems of `Starter/search-index.json`, the Still Point page and introduction, and
 other bundled pages are still those of site commit 7ccaaff, so `Starter/search-index.json` is not the site's file byte
 for byte until the next full refresh. `tools/bundle-files.py` leaves files behind that its manifest no longer names;
 delete them after a swap.
+
+## The pages of 23 December 2026 (site commit 631d9d5)
+
+A full refresh in the order above: every bundled page and file and the search index are the site's, byte for byte.
+- The site's pages now use `body::before` for the white paper behind them. `Contract/reader.css` made the room under the
+  app's bar with the same `body::before`, so every essay would have begun behind the bar. The room is padding on `html` now,
+  and `reader.js` (`postHead`) reads it there. `layout-widths` and two screen tests in `ReadingTests` watch each page's title.
+- `Testing/bad-gallery/server.py` is the test site of `GalleryFailureTests`.
