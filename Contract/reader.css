@@ -84,10 +84,9 @@ html, body { overflow-x: clip !important; }
 
 /* The page ends as on the site: its Continue reading cards, then its line with "Share this article" at the right end.
    The logo at the left of that line goes home, which the app's bar does, so it is not shown (SiteWebView.chromeJS).
-   The cards are set in pixels, so they take the reader's text size from here, with the site's own sizes. */
-.cr.cr.cr.cr { --u: calc(19px * var(--am-factor, 1)); }
-@media (max-width: 760px) { .cr.cr.cr.cr { --u: calc(17.5px * var(--am-factor, 1)); } }
-@media (max-width: 430px) { .cr.cr.cr.cr { --u: calc(17px * var(--am-factor, 1)); } }
+   The site sets the cards in pixels, by its own letter size: 19, 17.5 or 17 by the window. In the app they follow the
+   page's own size, which is that one times the reader's, so the cards and the line under them stay alike. */
+.cr.cr.cr.cr { --u: 1rem; }
 /* Much larger: the words go under the drawing before a word would break. */
 @media (max-width: 560px) {
   html[data-am-large] .cr.cr.cr.cr .cr-list a { flex-wrap: wrap; row-gap: calc(var(--u) * .4); }
