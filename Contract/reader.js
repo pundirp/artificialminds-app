@@ -495,8 +495,9 @@
     return !!(h && appendixIds[h.id]);
   }
   var placeEl = null;   /* the block of the last place worked out (kept beside it: a place goes to the app as data) */
+  /* Below 0 when the block starts under the line, as the words under a picture do: the picture then comes back too. */
   function fractionAt(r) {
-    return r.height ? Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) : 0;
+    return r.height ? Math.min(1, (readingLine - r.top) / r.height) : 0;
   }
   /* The width and block heights have already changed by the time resize fires.
      Sample only the node and geometry during a glide. Defer path, key, heading

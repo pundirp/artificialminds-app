@@ -135,6 +135,7 @@ struct OpenCardPanel: View {
                 .lineSpacing(titleSize * 0.12)
                 .foregroundStyle(Theme.red)
                 .accessibilityAddTraits([.isHeader, .isLink])
+                .modifier(OpeningWords())
             // The words and the date line open the piece too, with the space between them (the owner, 22 December 2026).
             VStack(alignment: .leading, spacing: 0) {
                 if let line = card.piece.card?.line ?? card.piece.description {
@@ -149,6 +150,7 @@ struct OpenCardPanel: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
             .onTapGesture { open() }
+            .modifier(OpeningWords())
             // The way in, in words (Duet's B9). A quiet line of text, since the owner found the black pill too big
             // (finding 9): 17 points, with a finger's 44 around it.
             Button { open() } label: {
@@ -164,6 +166,7 @@ struct OpenCardPanel: View {
             .padding(.top, 4)
             .accessibilityLabel(Text("\(card.opensGallery ? Words.openGallery : Words.read), \(card.piece.title)"))
             .accessibilityIdentifier("open-card-read")
+            .modifier(OpeningWords())
         }
     }
 
@@ -177,6 +180,47 @@ struct OpenCardPanel: View {
     func open() {
         model.openHomeCard = card.id
         model.go(card.opensGallery ? .gallery : .reader(pieceID: card.piece.id, fragment: nil))
+    }
+}
+
+// MARK: A card opens
+
+/// A card that opens. Its picture is there at full strength from the first frame, in the window the growing band leaves it
+/// (the owner, 22 December 2026: no picture comes up from under white); its words fade in after (OpeningWords).
+private struct CardOpening: Transition {
+    /// The height the card grows from; nil where it does not grow (beside the iPad's list).
+    var from: CGFloat?
+    func body(content: Content, phase: TransitionPhase) -> some View {
+        content
+            .environment(\.cardWordsShown, phase.isIdentity)
+            .clipShape(GrowingWindow(from: from ?? 0, share: from == nil || phase.isIdentity ? 1 : 0))
+    }
+}
+
+/// The card's top part, from `from` points high (share 0) to the whole of it (share 1).
+private struct GrowingWindow: Shape {
+    var from: CGFloat
+    var share: CGFloat
+    var animatableData: CGFloat { get { share } set { share = newValue } }
+    func path(in r: CGRect) -> Path {
+        // Whole, and a little more, once open: nothing a drawing's motion shows past its edge is cut.
+        guard share < 1 else { return Path(r.insetBy(dx: -200, dy: -200)) }
+        return Path(CGRect(x: r.minX, y: r.minY, width: r.width, height: from + (r.height - from) * share))
+    }
+}
+
+private struct CardWordsShown: EnvironmentKey { static let defaultValue = true }
+private extension EnvironmentValues {
+    var cardWordsShown: Bool { get { self[CardWordsShown.self] } set { self[CardWordsShown.self] = newValue } }
+}
+
+/// The words of a card that opens fade in once it has begun to grow.
+private struct OpeningWords: ViewModifier {
+    @Environment(\.cardWordsShown) private var shown
+    func body(content: Content) -> some View {
+        content.animation(.easeOut(duration: HomeMotion.open - HomeMotion.wordsDelay).delay(HomeMotion.wordsDelay)) {
+            $0.opacity(shown ? 1 : 0)
+        }
     }
 }
 
@@ -531,16 +575,16 @@ struct HomeBands: View {
         }
     }
 
-    /// The words fade in after the band has begun to grow; closing, they go at once.
+    /// The card opens with its picture there and its words after; closing, it goes at once.
     private var openTransition: AnyTransition {
         if reduceMotion { return .identity }
-        let inn = Animation.easeOut(duration: HomeMotion.open - HomeMotion.wordsDelay).delay(HomeMotion.wordsDelay)
         let out = Animation.easeOut(duration: HomeMotion.sliceFade)
-        return .asymmetric(insertion: AnyTransition.opacity.animation(inn), removal: AnyTransition.opacity.animation(out))
+        return .asymmetric(insertion: AnyTransition(CardOpening(from: bandHeight)), removal: AnyTransition.opacity.animation(out))
     }
 
+    /// The band gives way to its card at once: the card's picture is already there.
     private var closedTransition: AnyTransition {
-        reduceMotion ? .identity : AnyTransition.opacity.animation(.easeOut(duration: HomeMotion.sliceFade))
+        reduceMotion ? .identity : .asymmetric(insertion: AnyTransition.opacity.animation(.easeOut(duration: HomeMotion.sliceFade)), removal: .identity)
     }
 
     private func closedBand(_ card: HomeCard, index i: Int, proxy: ScrollViewProxy) -> some View {
@@ -656,7 +700,7 @@ struct HomeSplit: View {
             // Each selection needs a fresh viewport, not just a new panel inside a
             // scrolled viewport. Keep the list and the current card stable on Back.
             .id("\(open ?? "") \(closed)")
-            .transition(.opacity)
+            .transition(reduceMotion ? .identity : .asymmetric(insertion: AnyTransition(CardOpening(from: nil)), removal: .identity))
         }
         .padding(.leading, 16)
         .padding(.trailing, 28)

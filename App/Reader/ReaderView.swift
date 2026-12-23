@@ -153,19 +153,8 @@ struct ReaderView: View {
                     .transition(.move(edge: .leading))
                 }
             }
-            // A swipe in from the left edge goes back, as the system's own back swipe does (blind C retest R2-C-11): the
-            // reader is a layer over the tabs whose Back is the app's own, so the system's swipe is not there. A strip
-            // 16 points wide at the edge, under the page's own margin, takes only a drag to the right.
-            .overlay(alignment: .leading) {
-                Color.clear
-                    .frame(width: 16)
-                    .contentShape(Rectangle())
-                    .gesture(DragGesture(minimumDistance: 12, coordinateSpace: .global).onEnded { v in
-                        if v.translation.width > 60 && abs(v.translation.height) < v.translation.width { back() }
-                    })
-                    .accessibilityHidden(true)
-                    .ignoresSafeArea()
-            }
+            // A swipe in from the left edge goes back (blind C retest R2-C-11).
+            .background { EdgeBack { back() }.accessibilityHidden(true) }
             // Measured outside the inset, so the column's own width never feeds back into whether it fits (run
             // 48735622610: measured inside, the column shrank the width below 700, closed, and opened again, for ever).
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
@@ -498,6 +487,9 @@ struct ReaderView: View {
             }
         }
         .frame(width: width, alignment: .topLeading)
+        // The cover fades as one sheet. Its paper and its picture each fading by itself let the paper under them through,
+        // and the picture and the title went a quarter paler while the page took over.
+        .compositingGroup()
         // Try again must answer on a page that loaded and never drew (step 7c).
         .allowsHitTesting(!pageLoaded || waitingForDraw)
     }

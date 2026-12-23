@@ -31,7 +31,8 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var quote: String
     /// The nearest heading above, by id.
     public var headingID: String?
-    /// Where the reading line sits within the block, 0 to 1.
+    /// Where the reading line sits, in heights of the block from its top: 0 to 1 within it, below 0 when the block starts
+    /// under the line (the words under a picture at the top of the screen).
     public var fraction: Double
     /// How far through the page, 0 to 1, for the progress line and Continue reading.
     public var progress: Double
@@ -45,10 +46,13 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var canonBook: CanonBookPlace?
     public var savedAt: Date
 
+    /// A tall drawing over one short line is some fifty of its heights.
+    static let farthest = -1000.0
+
     public init(url: String, pageHash: String?, key: String, path: [Int], quote: String, headingID: String?,
                 fraction: Double, progress: Double, inBack: Bool = false, savedAt: Date, canonFilter: String? = nil) {
         self.url = url; self.pageHash = pageHash; self.key = key; self.path = path; self.quote = quote
-        self.headingID = headingID; self.fraction = min(1, max(0, fraction)); self.progress = min(1, max(0, progress))
+        self.headingID = headingID; self.fraction = fraction.isNaN ? 0 : min(1, max(Self.farthest, fraction)); self.progress = min(1, max(0, progress))
         self.inBack = inBack; self.savedAt = savedAt
         self.canonFilter = canonFilter == "fiction" || canonFilter == "nonfiction" ? canonFilter : nil
     }

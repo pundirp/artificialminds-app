@@ -61,11 +61,20 @@ struct PictureViewer: View {
     /// The height the page shows at once, over the advance row.
     @State private var shownHeight: CGFloat = 0
 
-    /// The note has opened with its top here on the page. When less than two of its lines would show (the largest text
-    /// sizes), the page moves up to it, so the "i" always shows something.
-    private func noteOpened(at top: CGFloat) {
-        guard shownHeight > 0, top + noteLine * 2 > shownHeight else { return }
-        withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: top - shownHeight * 0.3) }
+    /// The note has opened here on the page.
+    /// - When less than two of its lines would show (the largest text sizes), the page moves up to it, so the "i" always
+    ///   shows something.
+    /// - Where it ends under the advance row (a short phone), the picture and its words move up together into the space over
+    ///   the picture, `spare`, so its last line stands whole over the row. A picture that fills its box gives way by two
+    ///   lines at most. The page goes back when the note closes.
+    private func noteOpened(_ note: CGRect, spare: CGFloat?) {
+        guard shownHeight > 0 else { return }
+        if note.minY + noteLine * 2 > shownHeight {
+            withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: note.minY - shownHeight * 0.3) }
+        } else if let spare, note.maxY > shownHeight + 0.5 {
+            let under = note.maxY - shownHeight
+            withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: under <= spare + noteLine * 2 ? under : spare) }
+        }
     }
 
     /// The picture's box, from the window and the text size alone. It leaves room for the title and the longest note of
@@ -91,7 +100,7 @@ struct PictureViewer: View {
                     VStack(spacing: 0) {
                         closeBar.frame(height: Self.topBar)
                         if pictures.indices.contains(i) {
-                            ScrollView { words(pictures[i]).coordinateSpace(.named("viewer-page")) }
+                            ScrollView { words(pictures[i], spare: nil).coordinateSpace(.named("viewer-page")) }
                                 .scrollIndicators(.hidden)
                                 .scrollBounceBehavior(.basedOnSize)
                                 .scrollPosition($page)
@@ -108,10 +117,14 @@ struct PictureViewer: View {
                 VStack(spacing: 0) {
                     closeBar.frame(height: Self.topBar)
                     GeometryReader { p in
+                        let box = pictureHeight(p.size, text: text, longest: longest)
                         ScrollView {
                             VStack(spacing: 0) {
-                                pages(pictures).frame(height: pictureHeight(p.size, text: text, longest: longest))
-                                if pictures.indices.contains(i) { words(pictures[i]).frame(width: max(0, text)) }
+                                pages(pictures).frame(height: box)
+                                if pictures.indices.contains(i) {
+                                    let drawn = (p.size.width - Self.side * 2) / CGFloat(pictures[i].aspect)
+                                    words(pictures[i], spare: max(0, box - drawn)).frame(width: max(0, text))
+                                }
                             }
                             .frame(maxWidth: .infinity)
                             .coordinateSpace(.named("viewer-page"))
@@ -200,7 +213,7 @@ struct PictureViewer: View {
 
     /// The title with its two buttons at the right, then the note when it is open. The words start on one left edge, the
     /// picture's on a phone, and grow with the reader's text size: the page scrolls when they need more room.
-    private func words(_ p: Picture) -> some View {
+    private func words(_ p: Picture, spare: CGFloat?) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             // At the accessibility sizes the title needs the whole width: the buttons stand on a line over it.
             let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 0))
@@ -225,7 +238,7 @@ struct PictureViewer: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 2)
                     .padding(.bottom, 12)
-                    .onGeometryChange(for: CGFloat.self, of: { $0.frame(in: .named("viewer-page")).minY }) { noteOpened(at: $0) }
+                    .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named("viewer-page")) }) { noteOpened($0, spare: spare) }
                     .transition(.opacity)
             }
         }
