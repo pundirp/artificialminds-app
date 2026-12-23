@@ -1,0 +1,8 @@
+   8 "GET /app.json HTTP/1.1" 404
+   3 "GET /og/artificial-minds-and-the-law-2026-12-02.jpg HTTP/1.1" 200
+   3 "GET /og/folding-a-protein-folding-a-shirt-2026-11-11.jpg HTTP/1.1" 200
+   3 "GET /og/same-camera-new-lens-2026-12-01.jpg HTTP/1.1" 200
+   3 "GET /search-index.json HTTP/1.1" 200
+   5 "GET /stillpoint/_img/Opus%204.8/the-lip-of-the-far-field-1200w.jpg HTTP/1.1" 200
+   5 "GET /stillpoint/_img/Opus%205.5/eight-hundred-years-on-one-stone-1200w.jpg HTTP/1.1" 200
+   3 "GET /stillpoint/data.js HTTP/1.1" 200

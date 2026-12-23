@@ -1,0 +1,13 @@
+window 440x956
+2 'Artificial Minds' id= v='' [0,0 440x956]
+         48 'Share this article' id= v='' [41,121 344x52]
+         9 'Copy link' id= v='' [13,196 400x125]
+         9 'Email' id= v='' [13,322 400x126]
+         9 'WhatsApp' id= v='' [13,448 400x126]
+         9 'LinkedIn' id= v='' [13,574 400x126]
+         9 'X' id= v='' [13,700 400x126]
+         9 'Bluesky' id= v='' [13,826 400x126]
+        1 'Vertical scroll bar, 3 pages' id= v='0%' [380,94 30x460]
+        1 'Horizontal scroll bar, 1 page' id= v='0%' [62,521 316x30]
+        1 'Vertical scroll bar, 3 pages' id= v='0%' [380,94 30x460]
+        1 'Horizontal scroll bar, 1 page' id= v='0%' [62,521 316x30]
