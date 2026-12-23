@@ -196,7 +196,7 @@ APP = [
     ("App/Support/ShareMenu.swift", "if let self, self.copies == mine {", 'if let self, self.copies == mine, TestSwitch.plant != "copy-link-never-says-it-again" {'),
     ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
     ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
-    ("App/Shell/ReadingMenu.swift", "return Button { drag.tap { select(page.url) } } label: {\n            Group {", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            Group {'),
+    ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),

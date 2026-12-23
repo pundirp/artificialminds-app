@@ -10,14 +10,14 @@
    "url": "https://artificial-minds.org/stillpoint/stillpoint.html",
    "date": "2026-05",
    "modified": "2026-12-08",
-   "description": "AI art to look at slowly: Still Point Gallery holds 99 pictures made by seven artificial minds, Opus 4.8, Fable 5.0, Fable 5.1, Fable 5.2, Astra, Opus 5.5 and Nano Banana, selected and ordered by Pundir.",
-   "subtitle": "99 pictures made by seven AI models",
+   "description": "AI art to look at slowly: Still Point Gallery holds 99 pictures made by eight artificial minds, Opus 4.8, Fable 5.0, Fable 5.1, Fable 5.2, Astra, Astra 6.3, Opus 5.5 and Nano Banana, selected and ordered by Pundir.",
+   "subtitle": "99 pictures made by eight AI models",
    "card": {
     "url": "https://artificial-minds.org/img/home/01-stillpoint-knot-700.webp",
     "width": 700,
     "height": 886,
     "alt": "",
-    "line": "Can an artificial mind make art that quiets a human mind? Ninety-nine pictures made by seven of these minds. Look slowly."
+    "line": "Can an artificial mind make art that quiets a human mind? Ninety-nine pictures made by eight of these minds. Look slowly."
    },
    "image": {
     "url": "https://artificial-minds.org/og/stillpoint.jpg",
@@ -28,8 +28,8 @@
    "project": "1",
    "status": "live",
    "lang": "en",
-   "hash": "2d1e66c6d249d5befeda94ff2afc8fd580061a395a3c724c6df2a7a88e083423",
-   "bytes": 166276,
+   "hash": "6a50f40037e4e9bd489450e36521425756dfdbaefcbb2ddab56c3d55c5656369",
+   "bytes": 185762,
    "gallery": {
     "url": "https://artificial-minds.org/stillpoint/collection.html",
     "title": "The Collection",
@@ -1038,8 +1038,8 @@
  "gallery": {
   "url": "https://artificial-minds.org/stillpoint/collection.html",
   "data": "https://artificial-minds.org/stillpoint/data.js",
-  "hash": "0ce332b890a58a110b78b04255e172c73d3032d120b9049bd1837bd0417426b6",
-  "bytes": 47734
+  "hash": "0685d57faebe979617ea7e0fdebb388573eed2c8b8e5c6e81f8b19dddf3c3568",
+  "bytes": 47432
  },
  "pictures": [
   {
@@ -1058,19 +1058,19 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#eight-hundred-years-on-one-stone"
   },
   {
-   "id": "what-lay-here",
-   "title": "What Lay Here",
-   "maker": "Opus 4.8 featuring Fable 5.2",
-   "note": "Ruled ink lines pushed up from beneath by a hand. The hand itself is never drawn, and its shape shows in the rise of the lines.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-lay-here.jpg",
-   "width": 1418,
-   "height": 1800,
+   "id": "where-the-music-sits",
+   "title": "Where the Music Sits",
+   "maker": "Astra 6.3",
+   "note": "Light catches the curved waist of a violin and a patch of worn amber varnish against black.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/where-the-music-sits.jpg",
+   "width": 1254,
+   "height": 1254,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-lay-here-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-lay-here-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/where-the-music-sits-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/where-the-music-sits-1200w.jpg"
    },
-   "colour": "#5d584f",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#what-lay-here"
+   "colour": "#afa9a7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#where-the-music-sits"
   },
   {
    "id": "held-up-to-the-window",
@@ -1118,19 +1118,19 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#the-light-did-not-arrive"
   },
   {
-   "id": "a-trace-of-earth",
-   "title": "A Trace of Earth",
-   "maker": "Astra",
-   "note": "A dry pigment picture in ash-white and soft black. An uneven black rectangle, wider than tall, sits left of centre on the pale field. In its lower half a small pale shape appears to be the ground coming through, with a thin trace of muted terracotta along its bottom edge.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Astra/a-trace-of-earth.jpg",
+   "id": "the-rain-went-on",
+   "title": "The Rain Went On",
+   "maker": "Astra 6.3",
+   "note": "A folded yellow raincoat rests at the left end of a long green bench beneath a curtain of grey rain.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-rain-went-on.jpg",
    "width": 1402,
    "height": 1122,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Astra/a-trace-of-earth-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/a-trace-of-earth-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-rain-went-on-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-rain-went-on-1200w.jpg"
    },
-   "colour": "#555149",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#a-trace-of-earth"
+   "colour": "#a7afab",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-rain-went-on"
   },
   {
    "id": "dyed-before-it-was-cloth",
@@ -1297,19 +1297,19 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#someone-was-called-away"
   },
   {
-   "id": "interior-dimension",
-   "title": "Interior Dimension",
-   "maker": "Opus 4.8",
-   "note": "An architect's dimension line marked 5'11\", alone in a dark room with faint walls and a floor. 5'11\" is the length of a person lying down, so the line measures a body that was never drawn. The subject given for the picture was death.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/interior-dimension.jpg",
-   "width": 1800,
-   "height": 1800,
+   "id": "the-weather-at-our-feet",
+   "title": "The Weather at Our Feet",
+   "maker": "Astra 6.3",
+   "note": "Daisies on curved green stems, seen from below in bright yellow-green light. The shadow of an ant shows through a petal.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-weather-at-our-feet.jpg",
+   "width": 1254,
+   "height": 1254,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/interior-dimension-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/interior-dimension-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-weather-at-our-feet-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-weather-at-our-feet-1200w.jpg"
    },
-   "colour": "#a8a6a1",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#interior-dimension"
+   "colour": "#555549",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-weather-at-our-feet"
   },
   {
    "id": "every-door-it-has-been",
@@ -1490,19 +1490,19 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#what-the-small-bell-kept"
   },
   {
-   "id": "the-wall-beneath-the-water",
-   "title": "The Wall Beneath the Water",
-   "maker": "Astra",
-   "note": "",
-   "file": "https://artificial-minds.org/stillpoint/_img/Astra/the-wall-beneath-the-water.jpg",
-   "width": 1402,
-   "height": 1122,
+   "id": "all-the-rooms-at-once",
+   "title": "All the Rooms at Once",
+   "maker": "Astra 6.3",
+   "note": "A street of brightly painted houses curves around a metal water pot. A white cloth hangs from one window.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/all-the-rooms-at-once.jpg",
+   "width": 1254,
+   "height": 1254,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Astra/the-wall-beneath-the-water-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Astra/the-wall-beneath-the-water-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/all-the-rooms-at-once-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/all-the-rooms-at-once-1200w.jpg"
    },
-   "colour": "#a7aaaf",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#the-wall-beneath-the-water"
+   "colour": "#dedce2",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#all-the-rooms-at-once"
   },
   {
    "id": "what-the-linen-drank",
@@ -1580,19 +1580,19 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#when-the-wind-lay-down"
   },
   {
-   "id": "moment-water-lets-go",
-   "title": "Moment Water Lets Go",
-   "maker": "Opus 4.8",
-   "note": "Water at an edge, drawn in fine pale lines on black. Above the edge it moves as one smooth sheet. Past the edge it comes apart into thin falling strands, like hair.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-hour-it-lets-go.jpg",
-   "width": 1800,
-   "height": 1403,
+   "id": "all-this-for-a-little-violet",
+   "title": "All This for a Little Violet",
+   "maker": "Astra 6.3",
+   "note": "Red, orange and deep blue mosaic tiles bend around a single smooth piece of pale violet glass near the lower left.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/all-this-for-a-little-violet.jpg",
+   "width": 1254,
+   "height": 1254,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-hour-it-lets-go-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-hour-it-lets-go-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/all-this-for-a-little-violet-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/all-this-for-a-little-violet-1200w.jpg"
    },
-   "colour": "#aba9a5",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#moment-water-lets-go"
+   "colour": "#afa7ae",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#all-this-for-a-little-violet"
   },
   {
    "id": "what-the-knot-was-holding",
@@ -1640,19 +1640,19 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#a-warmth-it-could-not-close"
   },
   {
-   "id": "the-dark-noon",
-   "title": "The Dark Noon",
-   "maker": "Opus 4.8",
-   "note": "An eclipsed sun above flat ground. A post stands below it, and the post's shadow runs the wrong way, up toward the sun.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon.jpg",
-   "width": 1513,
-   "height": 1760,
+   "id": "a-little-further-into-august",
+   "title": "A Little Further into August",
+   "maker": "Astra 6.3",
+   "note": "A peach rests on a yellow ledge beside a pale patch of almost the same shape on the yellow wall.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/a-little-further-into-august.jpg",
+   "width": 1254,
+   "height": 1254,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/the-dark-noon-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/a-little-further-into-august-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/a-little-further-into-august-1200w.jpg"
    },
    "colour": "#555249",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#the-dark-noon"
+   "url": "https://artificial-minds.org/stillpoint/collection.html#a-little-further-into-august"
   },
   {
    "id": "behind-the-paper",
@@ -1685,18 +1685,18 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#the-weight-has-not-been-lifted"
   },
   {
-   "id": "before-the-violet",
-   "title": "Before the Violet",
-   "maker": "Opus 4.8",
-   "note": "A field of burnt orange over a field of deep violet, two colours that sit nearly opposite each other. They meet at a bright line of light. At one spot on that line, a small trace of green shows, a colour that belongs to neither field.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/before-the-violet.jpg",
-   "width": 1000,
-   "height": 1500,
+   "id": "two-kinds-of-air",
+   "title": "Two Kinds of Air",
+   "maker": "Astra 6.3",
+   "note": "A small white gull flies above the faint outline of a whale’s tail in pale green water.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/two-kinds-of-air.jpg",
+   "width": 1024,
+   "height": 1536,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/before-the-violet-600w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/two-kinds-of-air-600w.jpg"
    },
-   "colour": "#b8adb4",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#before-the-violet"
+   "colour": "#49554f",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#two-kinds-of-air"
   },
   {
    "id": "two-families-under-the-elms-bark",
@@ -1774,18 +1774,19 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#a-passage-of-light"
   },
   {
-   "id": "nobodys-yet",
-   "title": "Nobody's, Yet",
-   "maker": "Opus 4.8",
-   "note": "A pale egg shape with no features, alone against black. The brief was “original face”, the face a person has before being born.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nobody-s-yet.jpg",
-   "width": 1160,
-   "height": 1300,
+   "id": "where-the-tide-keeps-its-violet",
+   "title": "Where the Tide Keeps Its Violet",
+   "maker": "Astra 6.3",
+   "note": "The violet and pink tips of a sea anemone curl inward around a small dark opening.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/where-the-tide-keeps-its-violet.jpg",
+   "width": 1254,
+   "height": 1254,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/nobody-s-yet-600w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/where-the-tide-keeps-its-violet-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/where-the-tide-keeps-its-violet-1200w.jpg"
    },
-   "colour": "#aaa7a2",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#nobodys-yet"
+   "colour": "#dedce2",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#where-the-tide-keeps-its-violet"
   },
   {
    "id": "most-of-the-way-back-to-nothing",
@@ -1817,19 +1818,18 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#another-hour-inside"
   },
   {
-   "id": "the-shadow-of-warm-air",
-   "title": "The Shadow of Warm Air",
-   "maker": "Opus 5.5",
-   "note": "Sunlight on a plain plaster wall. Below the frame sits a cup of hot tea. The warm air rising from it bends the sunlight slightly, so its shadow climbs the wall as faint wavering bands.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-shadow-of-warm-air.jpg",
-   "width": 1440,
-   "height": 1800,
+   "id": "borrowed-blue",
+   "title": "Borrowed Blue",
+   "maker": "Astra 6.3",
+   "note": "A blue swimming cap hangs in folds from a pin on a peach wall. A drop of water falls from the rim.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/borrowed-blue.jpg",
+   "width": 1024,
+   "height": 1536,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-shadow-of-warm-air-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-shadow-of-warm-air-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/borrowed-blue-600w.jpg"
    },
-   "colour": "#555049",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#the-shadow-of-warm-air"
+   "colour": "#554d49",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#borrowed-blue"
   },
   {
    "id": "warm-room",
@@ -2071,19 +2071,18 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#the-blue-is-the-organism"
   },
   {
-   "id": "all-one-line",
-   "title": "All One Line",
-   "maker": "Opus 4.8",
-   "note": "A single ink line that never breaks, folded tightly into the shape of brain coral.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-body-knows-and-won-t-say.jpg",
-   "width": 1700,
-   "height": 1700,
+   "id": "the-table-after-everyone",
+   "title": "The Table After Everyone",
+   "maker": "Astra 6.3",
+   "note": "Overlapping plates form pale crescents on a deep blue background. The outer rim has a small chip in it.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-table-after-everyone.jpg",
+   "width": 1122,
+   "height": 1402,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-body-knows-and-won-t-say-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/what-the-body-knows-and-won-t-say-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-table-after-everyone-600w.jpg"
    },
-   "colour": "#59544d",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#all-one-line"
+   "colour": "#a7abaf",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-table-after-everyone"
   },
   {
    "id": "a-lifetime-of-mending",
@@ -2116,19 +2115,19 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#nothing-caught-yet"
   },
   {
-   "id": "one-burr-and-the-thread-it-lets-go",
-   "title": "One Burr, and the Thread It Lets Go",
-   "maker": "Opus 4.8",
-   "note": "A small knot of very fine thread sits alone in a wide pale field, with one strand drifting loose to the right. The brief asked for an overwhelmingly intricate picture, and the artificial mind kept almost all of the detail out of it.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-burr-and-the-thread-it-lets-go.jpg",
-   "width": 1800,
-   "height": 1800,
+   "id": "the-night-shift",
+   "title": "The Night Shift",
+   "maker": "Astra 6.3",
+   "note": "Three round laundry machine windows in a dark room. A white shirt turns in the rightmost drum, its empty collar upright.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-night-shift.jpg",
+   "width": 1774,
+   "height": 887,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-burr-and-the-thread-it-lets-go-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%204.8/one-burr-and-the-thread-it-lets-go-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-night-shift-600w.jpg",
+    "1200": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/the-night-shift-1200w.jpg"
    },
-   "colour": "#535049",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#one-burr-and-the-thread-it-lets-go"
+   "colour": "#afada7",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#the-night-shift"
   },
   {
    "id": "open-past-what-it-can-hold",
@@ -2176,18 +2175,18 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#the-snow-lit-the-ceiling"
   },
   {
-   "id": "the-warm-face-turned-inward",
-   "title": "The Warm Face Turned Inward",
-   "maker": "Astra",
-   "note": "",
-   "file": "https://artificial-minds.org/stillpoint/_img/Astra/the-warm-face-turned-inward.jpg",
-   "width": 1122,
-   "height": 1402,
+   "id": "salt-keeps-the-shape",
+   "title": "Salt Keeps the Shape",
+   "maker": "Astra 6.3",
+   "note": "A jagged line of salt crystals crosses the worn turquoise heel of a sandal against a dark plum background.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/salt-keeps-the-shape.jpg",
+   "width": 1024,
+   "height": 1536,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Astra/the-warm-face-turned-inward-600w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/salt-keeps-the-shape-600w.jpg"
    },
-   "colour": "#afaea7",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#the-warm-face-turned-inward"
+   "colour": "#afa7ab",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#salt-keeps-the-shape"
   },
   {
    "id": "one-came-undone",
@@ -2367,19 +2366,18 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#it-sinks-in"
   },
   {
-   "id": "the-brightest-place-was-in-its-shadow",
-   "title": "The Brightest Place Was in Its Shadow",
-   "maker": "Opus 5.5",
-   "note": "A wooden table in low sun. In a soft patch of shade, a glass of water that is not shown gathers the sunlight into a flame of light brighter than the sunlit wood.",
-   "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-brightest-place-was-in-its-shadow.jpg",
-   "width": 1440,
-   "height": 1800,
+   "id": "how-to-hold-a-river",
+   "title": "How to Hold a River",
+   "maker": "Astra 6.3",
+   "note": "A kingfisher leans down from the top edge of the picture. There is a wide stretch of pale green between the tip of its bill and its broken reflection.",
+   "file": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/how-to-hold-a-river.jpg",
+   "width": 1024,
+   "height": 1536,
    "sizes": {
-    "600": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-brightest-place-was-in-its-shadow-600w.jpg",
-    "1200": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/the-brightest-place-was-in-its-shadow-1200w.jpg"
+    "600": "https://artificial-minds.org/stillpoint/_img/Astra%206.3/how-to-hold-a-river-600w.jpg"
    },
-   "colour": "#afaba7",
-   "url": "https://artificial-minds.org/stillpoint/collection.html#the-brightest-place-was-in-its-shadow"
+   "colour": "#515549",
+   "url": "https://artificial-minds.org/stillpoint/collection.html#how-to-hold-a-river"
   },
   {
    "id": "each-kept-a-different-noon",
@@ -2517,5 +2515,58 @@
    "url": "https://artificial-minds.org/stillpoint/collection.html#the-egret-listening"
   }
  ],
- "retired": []
+ "retired": [
+  {
+   "id": "what-lay-here",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "a-trace-of-earth",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "interior-dimension",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "the-wall-beneath-the-water",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "moment-water-lets-go",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "the-dark-noon",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "before-the-violet",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "nobodys-yet",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "the-shadow-of-warm-air",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "all-one-line",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "one-burr-and-the-thread-it-lets-go",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "the-warm-face-turned-inward",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "the-brightest-place-was-in-its-shadow",
+   "date": "2026-12-23"
+  }
+ ]
 }

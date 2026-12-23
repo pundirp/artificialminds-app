@@ -69,11 +69,12 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
              "ink-red", "noise-red", "noise", "run-0", "run-1", "run-2", "run-3", "scan", "scene-noisy", "scene", "scroll",
              "step-0", "step-1", "step-2", "step-3", "step-4"].map { "folding-a-protein-folding-a-shirt/folding-art/fig-\($0).webp" })
 
-    /// Files Pages/ carries that no page names in its HTML or CSS: the site's icons, and files a script loads by
+    /// Files Pages/ carries that no page names in its HTML or CSS: the site's icons, its web app
+    /// manifest (a <link rel="manifest">, which WebKit asks for with the page), and files a script loads by
     /// building the address (About's globe, 8's hero weights; live-site-1). PageAssets reads no script (live-site-2:
     /// a url( in a script is not a load), so each of these is named here with the reason.
     static func loadedOtherwise(_ path: String) -> Bool {
-        ["favicon-brain.ico", "icon-brain-192.png"].contains(path) || path.hasPrefix("about/globe-")
+        ["favicon-brain.ico", "icon-brain-192.png", "manifest.json"].contains(path) || path.hasPrefix("about/globe-")
             || path.hasPrefix("img/menu/p")   // the app's own cards; the site's menu builds their addresses in its script
             || path.contains("hero-truck-weights") || path.hasSuffix("00-hero-weights.webp")
             || scriptBuilt.contains(path)
