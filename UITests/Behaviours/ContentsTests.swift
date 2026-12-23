@@ -30,41 +30,49 @@ final class ContentsTests: FingerCase {
         XCTAssertTrue(experiment.hasSuffix("changed: none"), "a row of the experiment looks other than before the finger scrolled over it: \(experiment)")
     }
 
-    /// The app runs this in its page twice a second and writes each new answer in its trace: the row that WebKit still
-    /// counts as under the finger, and the rows whose color or line is another than when the page came.
+    /// The app runs this in its page. From then on the page looks at its rows thirty times a second: which row WebKit counts
+    /// as pointed at, and which row has another color or line than when the page came. WebKit points at a row while a finger
+    /// is on it, and when the finger lifts the mark goes, stays or jumps to the row that has come to that place. So both are
+    /// kept from the first touch on.
     private static let rowsScript = """
     (function () {
-    var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a'));
-    if (!rows.length) return '';
-    var looks = rows.map(function (a) {
-      return [a].concat(Array.from(a.querySelectorAll('*'))).map(function (e) {
-        var s = getComputedStyle(e); return s.color + s.textDecorationLine + s.borderBottomColor;
-      }).join();
-    });
-    window.amRows = window.amRows || looks;
-    var name = function (a) { return a.textContent.replace(/\\s+/g, ' ').trim().slice(0, 40); };
-    var under = rows.filter(function (a) { return a.matches(':hover'); }).map(name);
-    var changed = rows.filter(function (a, i) { return looks[i] !== window.amRows[i]; }).map(name);
-    return 'ROWS under: ' + (under.join('; ') || 'none') + ', changed: ' + (changed.join('; ') || 'none');
+    if (!window.amRows) {
+      var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a'));
+      if (!rows.length) return '';
+      var look = function (a) {
+        return [a].concat(Array.from(a.querySelectorAll('*'))).map(function (e) {
+          var s = getComputedStyle(e); return s.color + s.textDecorationLine + s.borderBottomColor;
+        }).join();
+      };
+      var first = rows.map(look), name = function (a) { return a.textContent.replace(/\\s+/g, ' ').trim().slice(0, 40); };
+      window.amRows = { touched: [], changed: [] };
+      setInterval(function () {
+        rows.forEach(function (a, i) {
+          if (a.matches(':hover') && amRows.touched.indexOf(name(a)) < 0) amRows.touched.push(name(a));
+          if (look(a) !== first[i] && amRows.changed.indexOf(name(a)) < 0) amRows.changed.push(name(a));
+        });
+      }, 30);
+    }
+    return 'ROWS touched: ' + (amRows.touched.join('; ') || 'none') + ', changed: ' + (amRows.changed.join('; ') || 'none');
     })()
     """
 
-    /// A finger lands on the row and scrolls the page. Returns what the page then says of its rows.
+    /// A finger lands on the row, scrolls the page and rests before it lifts. Returns what the page then says of its rows.
     private func rowsAfterAFinger(over words: String, trace: String) -> String {
         let row = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, what = "the row '\(words)'"
         let stood = bringToTheMiddle(row, what)
         // The first of the row's lines: between two lines there may be nothing to touch.
         drag(-0.2 * readable.height, from: CGPoint(x: stood.minX + 30, y: stood.minY + 10), speed: 400, hold: 0.5)
         XCTAssertLessThan(atRest(row).minY, stood.minY - 20, "\(what): the finger on it scrolled the page")
-        // Without this the test would prove nothing: the fault needs a row that WebKit still counts as touched.
-        var said = ""
-        until("\(what) is the last that the finger touched, the page says '\(said)'") {
-            said = any(trace).label.components(separatedBy: "\n").last { $0.contains("ROWS under") }?.components(separatedBy: "PROBE ").last ?? ""
-            return said.contains("under: ") && said.components(separatedBy: ", changed:")[0].contains(words.prefix(12))
+        func says() -> String {
+            any(trace).label.components(separatedBy: "\n").last { $0.contains("ROWS touched") }?.components(separatedBy: "PROBE ").last ?? "nothing"
         }
-        sleep(1)                             // the styles change over a quarter of a second
-        said = any(trace).label.components(separatedBy: "\n").last { $0.contains("ROWS under") }?.components(separatedBy: "PROBE ").last ?? ""
-        say("\(what): \(said)")
-        return said
+        // Without this the test would prove nothing: the fault needs a row that WebKit counts as pointed at.
+        until("WebKit points at \(what), the page says '\(says())'") {
+            says().components(separatedBy: ", changed:")[0].contains(words.prefix(12))
+        }
+        sleep(1)                             // a style may change over a quarter of a second
+        say("\(what): \(says())")
+        return says()
     }
 }
