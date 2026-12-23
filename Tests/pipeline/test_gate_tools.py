@@ -25,7 +25,7 @@ def tool(name):
     return module
 
 
-join_main, ask_github, release_build, pictures = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures"))
+join_main, ask_github, release_build, pictures, times = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures", "times"))
 
 
 class Folder(unittest.TestCase):
@@ -287,6 +287,27 @@ class KnownRunners(unittest.TestCase):
                 p = subprocess.run(["bash", "-c", guards[0] + "\necho on"], capture_output=True, text=True, env={**os.environ, "RUNNER_NAME": name})
                 known = name in self.KNOWN
                 self.assertEqual((p.returncode, p.stdout), (0, "on\n") if known else (1, "GATE STOP: unknown runner\n"))
+
+
+class Times(unittest.TestCase):
+    LOG = """Test Case '-[ArtificialMindsUITests.MenuTests testOne]' started.
+    t =     0.00s Start Test at 2026-12-23 10:00:00.000
+    t =     1.00s Tap "Menu" Button
+    t =     1.10s     Wait for org.artificial-minds.app to idle
+    t =     5.10s     Find the "Menu" Button
+    t =     6.00s     Synthesize event
+FINGER iphone MenuTests testOne 6s: a word
+Test Case '-[ArtificialMindsUITests.MenuTests testOne]' passed (7.500 seconds).
+""".splitlines()
+
+    def test_a_step_lasts_until_the_next_one(self):
+        (name, total, took, steps), = times.read(self.LOG)
+        self.assertEqual((name, total, len(steps)), ("MenuTests/testOne", 7.5, 5))
+        self.assertEqual({k: round(v, 1) for k, v in took.items()}, {"other": 1.0, "finger": 1.6, "wait for idle": 4.0, "look": 0.9})
+        self.assertAlmostEqual(sum(took.values()), total)
+
+    def test_a_test_that_never_ended_is_left_out(self):
+        self.assertEqual(times.read(self.LOG[:-1]), [])
 
 
 class Pictures(Folder):

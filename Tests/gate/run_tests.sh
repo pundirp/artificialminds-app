@@ -8,12 +8,6 @@ short="$1"; id="$2"; tries="$3"; end="$4"; worst=0
 plan="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
 again=""; [ "$tries" = 2 ] && again="-retry-tests-on-failure -test-iterations 2"
 
-# The simulator settles first. On a busy Mac the test tool once could not reach a fresh one at all.
-xcrun simctl spawn "$id" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null
-xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null
-xcrun simctl launch "$id" com.apple.Preferences > /dev/null; sleep 12
-xcrun simctl terminate "$id" com.apple.Preferences > /dev/null; sleep 2
-
 ran=0
 for list in .gate/tests-"$short"*.txt; do
   # With an empty list xcodebuild would run every test there is, and old ones ask the live site.
@@ -26,7 +20,7 @@ for list in .gate/tests-"$short"*.txt; do
   TEST_RUNNER_AM_PLANT_ROUND="$round" perl -e 'alarm shift; exec @ARGV' "$left" \
     xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$PWD/.gate/derived-$short" \
     -resultBundlePath "$PWD/.gate/$name.xcresult" $again \
-    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 \
+    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 -collect-test-diagnostics never \
     $(cat "$list") > ".gate/$short-$name.log" 2>&1
   rc=$?; ran=1
   [ "$rc" = 0 ] || worst="$rc"
