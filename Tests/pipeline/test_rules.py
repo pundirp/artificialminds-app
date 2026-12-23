@@ -411,22 +411,58 @@ jobs:
 
     GOOD = '        launch()\n        tap(row, "x")\n        appears(row, "x")\n'
 
-    # The snippets that an independent check wrote to get past this rule, or like them. The first ten stand in its report.
+    # The 26 snippets with which an independent check tried to get past this rule on 23 December 2026: 22 did.
     SNIPPETS = (
-        "app.buttons.firstMatch.tap ()", "app.buttons.firstMatch\n            .tap()", "let go = row.tap; go()", "for _ in 0..<n { drag(-1) }",
-        "while n < 9 { drag(-1); n += 1 }", "for _ in stride(from: 0, to: 9, by: 1) { drag(-1) }", "drag(-90, from: CGPoint(x: 100, y: 500))",
-        "rows.allElementsBoundByAccessibilityElement[3].exists", "tap(at: CGPoint(x: 100, y: 500))", "app.open(url)",
-        "XCUIApplication ().launch ()", 'button("x").tap()', "app.swipeUp(velocity: .slow)", "rows.element(boundBy: 2)", "rows.allElementsBoundByIndex[0]",
-        "for _ in 0..<12 where !done { drag(-1) }", "tap(at: place)", 'field.typeText("x")', "app.coordinate(withNormalizedOffset: middle)",
-        'XCTExpectFailure("x")', "XCUIDevice.shared.press(.home)", "(0..<9).forEach { _ in drag(-1) }", "let start = XCUIApplication.init(); start.launch()",
-        "app.buttons[3].exists", "app.descendants(matching: .button)[2].exists", "repeat { drag(-1) } while n < 9", "row.press(forDuration: 1)",
-        "for _ in (1...5) { drag(-1) }", "for _ in Array(0..<5) { drag(-1) }", 'app.perform(NSSelectorFromString("tap"))', "row.hover()",
-        "app.launchArguments = []", "continueAfterFailure = true", "row /* here */ .tap()", "drag(-9, from: CGPoint(x: f.midX, y: 500))")
+        'app.buttons["x"].tap()',   # control raw tap
+        'app.buttons.element(boundBy: 0).exists',   # control boundBy
+        'app.buttons["x"]\n.tap\n()',   # tap split over lines
+        'app.buttons["x"].tap ()',   # tap with space
+        'let go = app.buttons["x"].tap\ngo()',   # method reference
+        '[app.buttons["x"]].forEach { $0.tap () }',   # optional chain tap
+        'let p = app.buttons["x"].press(forDuration:)\np(0.01)',   # press by reference
+        'app.coordinate (withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap ()',   # coordinate no paren space
+        'let p = CGPoint(x: 100, y: 200)\ntap (at: p)',   # tap at expression
+        'drag(-300, from: CGPoint(x: 100, y: 500))',   # drag from fixed point (library)
+        'swipe(toNext: true, across: CGRect(x: 0, y: 100, width: 300, height: 200))',   # swipe library on fixed rect
+        'for _ in stride(from: 0, to: 9, by: 1) { flick() }',   # loop stride
+        'repeatElement((), count: 9).forEach { flick() }',   # loop repeatElement
+        'var n = 0\nwhile n < 9 { flick(); n += 1 }',   # loop while counter
+        'let n = 9\nfor _ in 0..<n { flick() }',   # loop range with names
+        'tap(app.buttons.allElementsBoundByAccessibilityElement[3], "x")',   # by position allElements first
+        'tap(app.buttons.element(boundBy:0), "x")',   # element at index typed
+        'tap(app.buttons.firstMatch, "x")',   # firstMatch unnamed
+        'XCUIApplication.init().launch ()',   # XCUIApplication.init
+        'XCUIApplication(bundleIdentifier: "org.x").activate()',   # app bundle launch
+        'guard app.exists else { return }',   # swallow: try? skip
+        'app.terminate(); app.activate()',   # online via other start
+        'app.open(URL(string: "https://example.org/")!)',   # url open
+        'app.textFields["x"].typeText ("hello")',   # typeText split
+        'let u = "https: //"; app.buttons["x"].tap()',   # comment trick
+        'XCTAssertTrue(true)',   # hollow test
+        # and more like them
+        'app.swipeUp(velocity: .slow)',
+        'rows.allElementsBoundByIndex[0]',
+        'tap(at: place)',
+        'XCTExpectFailure("x")',
+        'XCUIDevice.shared.press(.home)',
+        '(0..<9).forEach { _ in drag(-1) }',
+        'app.buttons[3].exists',
+        'app.descendants(matching: .button)[2].exists',
+        'repeat { drag(-1) } while n < 9',
+        'for _ in (1...5) { drag(-1) }',
+        'for _ in Array(0..<5) { drag(-1) }',
+        'app.perform(NSSelectorFromString("tap"))',
+        'app.launchArguments = []',
+        'continueAfterFailure = true',
+        'row /* here */ .tap()',
+        'drag(-9, from: CGPoint(x: f.midX, y: 500))',
+        'if !isPad { return }',
+    )
 
     def test_a_screen_test_that_leaves_the_finger_library(self):
         for code in self.SNIPPETS:
             with self.subTest(code):
-                self.screen_test(self.GOOD + "        " + code)
+                self.screen_test(self.GOOD + code)
                 self.assertTrue(any(b.startswith("finger-library UITests/Behaviours/Base.swift (line ") for b in self.breaks()), self.breaks())
         self.put("UITests/Behaviours/Base.swift", "class Base: XCTestCase {}\n")
         self.assertIn("built on FingerCase", " ".join(self.breaks()))
@@ -438,6 +474,9 @@ jobs:
         for name in names {}
         while Date() < stop {}
         for (rest, down) in [(0.1, true), (0.4, true)] {}
+        guard let mark = whereTheReaderStands() else { return }
+        guard bringFirst("x", "x") != nil else { return }
+        let keys = app.keyboards.firstMatch, browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         app.activate()''')
         self.assertEqual(self.breaks(), [])
 
