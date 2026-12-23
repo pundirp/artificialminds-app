@@ -233,6 +233,14 @@ private struct CardOpening: Transition {
     }
 }
 
+/// A card that closes shows no more than its shrinking place, so its words never lie under the bands that rise.
+private struct CardClosing: Transition {
+    var to: CGFloat
+    func body(content: Content, phase: TransitionPhase) -> some View {
+        content.clipShape(GrowingWindow(from: to, share: phase.isIdentity ? 1 : 0))
+    }
+}
+
 /// The card's top part, from `from` points high (share 0) to the whole of it (share 1).
 private struct GrowingWindow: Shape {
     var from: CGFloat
@@ -583,6 +591,9 @@ struct HomeBands: View {
                                     closedBand(card, index: i, proxy: proxy).transition(closedTransition)
                                 }
                             }
+                            // A card that opens moves with its place in the list, as the bands do. Without this it stood at
+                            // its last place at once, and the bands slid over its picture.
+                            .geometryGroup()
                             .id(card.id)
                         }
                     }
@@ -621,11 +632,11 @@ struct HomeBands: View {
         }
     }
 
-    /// The card opens with its picture there and its words after; closing, it goes at once.
+    /// The card opens with its picture there and its words after; closing, it goes at once, inside its shrinking place.
     private var openTransition: AnyTransition {
         if reduceMotion { return .identity }
         let out = Animation.easeOut(duration: HomeMotion.sliceFade)
-        return .asymmetric(insertion: AnyTransition(CardOpening(from: bandHeight)), removal: AnyTransition.opacity.animation(out))
+        return .asymmetric(insertion: AnyTransition(CardOpening(from: bandHeight)), removal: AnyTransition.opacity.animation(out).combined(with: AnyTransition(CardClosing(to: bandHeight))))
     }
 
     /// The band gives way to its card at once: the card's picture is already there.

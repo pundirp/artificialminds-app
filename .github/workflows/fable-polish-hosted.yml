@@ -21,8 +21,8 @@ jobs:
       - working-directory: AMCore
         shell: bash
         run: |
-          set -o pipefail
-          swift test --parallel 2>&1 | grep -E "error|failed|Executed|tests passed" | tail -40
+          set +e
+          swift test --parallel 2>&1 > /tmp/t.txt; R=$?; grep -E "error:|failed" /tmp/t.txt | head -30; tail -3 /tmp/t.txt; exit $R
   plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
