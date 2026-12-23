@@ -20,21 +20,22 @@ final class LinksTests: FingerCase {
     }
 
     /// A link to another website opens the phone's browser, and the article waits at the same point. The link's address is
-    /// changed to one on this machine first, so nothing outside is asked for anything.
+    /// changed to one on this machine first, so nothing outside is asked for anything. The link gets a new name in the same
+    /// step, and the test looks for it by that name: no tap can meet the real address.
     func testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace() {
-        let words = "a 2021 study", here = "http://127.0.0.1:61739/"
+        let words = "a 2021 study", here = "http://127.0.0.1:61739/", name = "a 2021 study, on this machine"
         launch(.fresh, ["-uiTestingLateAddress", Self.site + "did-ai-write-this/a-likely-story.html"], environment: ["AM_PROBE": """
             (function () {
               var a = Array.prototype.filter.call(document.querySelectorAll('a[href]'), function (a) { return a.textContent.trim() === '\(words)'; })[0];
               if (!a) return '';
               a.href = '\(here)';
+              a.setAttribute('aria-label', '\(name)');
               return JSON.stringify({ local: a.href });
             })()
             """])
         pageShown(.likelyStory)
-        let changed = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace-tail' AND label CONTAINS %@", "PROBE {\"local\":\"" + here)).firstMatch
-        appears(changed, "the link's address on this machine")       // else the tap below would open a real website
-        let link = app.webViews.links.matching(NSPredicate(format: "label == %@", words)).firstMatch
+        let link = app.webViews.links.matching(NSPredicate(format: "label == %@", name)).firstMatch
+        appears(link, "the link '\(words)' with an address on this machine")
         bring(link, "the link '\(words)'")
         let stood = atRest(link)
         tapLink(link, "the link '\(words)'")
