@@ -20,9 +20,9 @@ final class HomeSearchTests: XCTestCase {
             field.typeText(phrase + "\n")
             let result = app.buttons.matching(identifier: "search-row")
                 .matching(NSPredicate(format: "label CONTAINS[c] %@", phrase)).firstMatch
-            // The list draws its rows as they come near: on a small phone the Home page's row is some way down.
+            // The Home page stands after all the articles.
             XCTAssertTrue(app.buttons.matching(identifier: "search-row").firstMatch.waitForExistence(timeout: 10))
-            for _ in 0..<12 where !(result.exists && result.isHittable) { app.swipeUp(velocity: .slow) }
+            for _ in 0..<60 where !(result.exists && result.isHittable) { app.swipeUp(velocity: .slow) }
             XCTAssertTrue(result.exists)
             result.tap()
             XCTAssertTrue(field.waitForNonExistence(timeout: 10))

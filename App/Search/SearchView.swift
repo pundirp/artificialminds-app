@@ -157,8 +157,10 @@ struct SearchContent: View {
         }
         .font(OutlineType.section.font).foregroundStyle(Theme.ink)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
+        .frame(maxWidth: 720)      // Done ends where the field and the rules end, on a wide screen too
         .padding(.horizontal, CGFloat(Layout.side))
         .padding(.vertical, 4)
+        .frame(maxWidth: .infinity)
     }
 
     /// The whole site map, or the same rows with only those that match. A word the site does not have leaves the whole
