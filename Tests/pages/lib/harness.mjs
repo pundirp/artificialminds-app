@@ -117,13 +117,16 @@ export async function setText(p, target, factor) {
 //   2. No resize event came. After a new text size the app asks an experiment to measure itself again every 100 ms until
 //      it agrees with itself (experimentType's remeasure).
 //   3. The boxes stand where they stood.
+// Two frames are drawn before each look, and not time alone: reader.js puts a crowded figure back to the site's own size
+// in the next frame, and on a busy machine a quarter of a second can pass without one.
 async function settle(page, notes) {
   const still = await page.evaluate(async () => {
     await document.fonts.ready;
     const moving = () => document.getAnimations().filter((a) => a.playState === 'running' && a.effect && Number.isFinite(a.effect.getComputedTiming().endTime)).length;
     const look = () => { let n = document.documentElement.scrollHeight, k = 0; document.querySelectorAll('figure, .panel, .stage, h2, #am-ending').forEach((e) => { const r = e.getBoundingClientRect(); n += (r.top + r.height * 3 + r.width * 7) * (++k % 97); }); return Math.round(n) + ' ' + window.__pageTestResizes; };
+    const frame = () => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 60))));
     let last = look(), calm = 0;
-    for (const until = performance.now() + 20000; calm < 4 && performance.now() < until;) { await new Promise((f) => setTimeout(f, 60)); const now = look(); calm = now === last && !moving() ? calm + 1 : 0; last = now; }
+    for (const until = performance.now() + 20000; calm < 4 && performance.now() < until;) { await frame(); const now = look(); calm = now === last && !moving() ? calm + 1 : 0; last = now; }
     return calm >= 4;
   });
   if (!still) notes.push('RESTLESS the page was still changing its layout 20 seconds after it had loaded');

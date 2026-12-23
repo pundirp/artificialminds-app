@@ -27,6 +27,7 @@ OfflineNoticeTests
 OfflineSettingsTargetTests
 OfflineTests
 PanelsTests
+PolishTests
 ReaderBarShareTests
 ReaderColumnTests
 ReaderFixTests
