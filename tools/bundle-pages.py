@@ -19,8 +19,18 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/web2/site-new"
 OUT = "Pages"
 EXTRA = [SITE + "about/about.html", SITE + "privacy/privacy.html", SITE + "stillpoint/stillpoint.html"]
 
+index = json.load(open("Starter/app.json"))
+# The app asks for an essay's menu drawing by the piece's id (img/menu/p2b.webp, App/Support/SiteCards.swift). Since
+# 22 December 2026 the site names the drawings by the article's number, 1 to 12, so its p3.webp is another piece's.
+# Under the address the app asks for, the bundle holds the drawing of that piece. Pages use these files in the site's
+# own menu alone, which the reader hides. tools/bundle-cards.py has the same rule.
+DRAWINGS = {"img/menu/p%s.webp" % p["id"]: "img/menu/p%s.webp" % p["project"]
+            for p in index["pieces"] if p.get("kind") in ("essay", "gallery")}
+
 def get(url):
     path = urllib.parse.unquote(urllib.parse.urlparse(url).path).lstrip("/")
+    if path in DRAWINGS:
+        path = DRAWINGS[path]; url = SITE + path
     local = os.path.join(SRC, path)
     if os.path.isfile(local):
         return open(local, "rb").read()
@@ -65,7 +75,6 @@ def page_files(page, html):
         if a.startswith(SITE) and "zgo" not in a: out.append(a)
     return sorted(set(out))
 
-index = json.load(open("Starter/app.json"))
 todo = [p["url"] for p in index["pieces"]
         if p.get("status", "live") == "live" and p.get("kind") in ("essay", "experiment")] + EXTRA
 missing = []
@@ -91,7 +100,7 @@ for page in todo:
 # (tools/crawl-pages.mjs). A file a page asks for that the site copy does not have stops the tool (sweep D4, N4-01).
 PW = os.environ.get("PLAYWRIGHT_INDEX", "/usr/local/lib/python3.13/dist-packages/playwright/driver/package/index.js")
 # On a Mac without Playwright the same local sweep can run in system WebKit.
-# AM_WEBKIT_REQUESTS is a JSON array of paths requested from the local snapshot.
+# AM_WEBKIT_REQUESTS (a list made by another browser engine works too) is a JSON array of paths requested from the local snapshot.
 requests = os.environ.get("AM_WEBKIT_REQUESTS")
 if requests:
     asked = json.load(open(requests))
@@ -124,7 +133,7 @@ if requests or (os.path.isdir(SRC) and os.path.exists(PW)):
         local = os.path.join(SRC, path.lstrip("/"))
         if not os.path.isfile(local):
             missing.append(a); continue
-        keep(a, open(local, "rb").read()); added += 1
+        keep(a, get(a)); added += 1
     print("crawl:", len(asked), "files asked for;", added, "added")
     # Every size of a picture set whose one size a page asked for: which size WebKit picks depends on the screen, and
     # one width and density more than the crawl tried may pick another (sweep D4: 7's hero layers at 1024).
