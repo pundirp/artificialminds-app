@@ -1,6 +1,6 @@
 # Walk 3, for brief 3: the app as App Review would see it
 
-**The verdict so far: no, I would not hand `2fce9d7` to App Review yet.** The app is close. It never crashed, no screen came up blank and every tab, sheet and article opened. Four things stand in the way, and none of them is large. The share panel, "Continue reading" and the back arrow are not on `main` yet. I walked them on the version that was up for the merge, and they add nothing to this list.
+**No. I would not hand this commit, `2fce9d7`, to App Review yet.** The app is close. It never crashed, no screen came up blank and every tab, sheet and article opened. Four things stand in the way, listed below. The share panel, "Continue reading" and the back arrow are not on `main` yet. I walked them on the version that was up for the merge, and they add nothing to this list.
 
 ## What must be fixed first
 
@@ -34,9 +34,9 @@ The update of 17:57 UTC today (website commit `a1e5db7`) hides the top 108 point
 
 ## What was tested, and how
 
-- **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files. Runs 51432639419 and later test `2fce9d7`, which adds the Menu's cards and thirteen new pictures.
+- **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files. The runs from 51432639419 on test `2fce9d7`, which adds the Menu's cards and thirteen new pictures, and the last ones test `5300df4`. `main` moved once more at 21:55 UTC, to `c771be6`. That change touched the tests alone, and the app in it is the one of `2fce9d7`.
 - **Machine:** the owner's Mac runner, Xcode 27.3, iOS 27.3, simulators made for each run and deleted after it.
-- **The site:** a copy of the public site repository at `017b590` on the same Mac. The live site was not visited.
+- **The site:** a copy of the public site repository on the same Mac, at `017b590` and in the later runs at `a1e5db7`. The live site was not visited.
 - **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51400889901 (iPhone Duo and iPad mini), 51411538784 (the leftovers and a second try at the review steps), 51427389106 (iPad and iPhone on their sides), 51432639419 (the largest text and Reduce Motion, on `2fce9d7`), 51434632395 (the Menu's cards beside the website, saving a picture, the marker), 51441547114 and 51443672215 (the website's share panel, and one figure on an open iPhone Duo), 51446486857 (the four newest changes beside the website, on `5300df4`), 51449090416 and 51451457481 (the same at the largest text, on an iPad's side and on the Duo), 51407990593 (the website's new pages in WebKit on Linux).
 
 ## 1. The fresh blind half hour
@@ -50,7 +50,7 @@ iPhone 17 Pro and iPad Pro 13-inch, a fresh install, run 51390461802. I froze th
 | N3 | In "Same Camera, New Lens" the page numbers its parts 1 to 4. The Contents column beside it shows the same parts with no numbers, and its appendix with letters. | [iPad](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-2/ipad/026-camera-002.jpg) |
 | N4 | A row in an article's own list of contents stays underlined after a finger has scrolled over it. In experiment 4 the row also stays red. It looks like a chosen row. | [article 4](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-1/pro/018-read-law-or-likely-008.jpg), [article 12](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-2/pro/032-camera-006.jpg), [experiment 4](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-3/pro/044-x4-001.jpg) |
 | N5 | iPad, Still Point: pinching a picture did not enlarge it, and the same pinch did on the iPhone. One try. **Taken back:** in run 51427389106 a wider pinch and a double tap both enlarged it on the iPad ([pinch](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51427389106/round-1/ipad/029-z-pinch-again.jpg)). | [iPad after the pinch](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-2/ipad/016-pic-pinched.jpg), [iPhone after the pinch](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-2/pro/018-pic-pinched.jpg) |
-| N6 | The card at the top of Contents shows its drawing very small and pale on a pink tile. It is hard to see what it is. | [iPhone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-1/pro/021-read-contents.jpg) |
+| N6 | The card at the top of Contents shows its drawing very small and pale on a pink tile. It is hard to see what it is. The version waiting for the merge has a larger card there. | [iPhone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-1/pro/021-read-contents.jpg) |
 | N7 | iPad, Latest: a card across the whole width has two lines about the article, and two cards side by side have none. The page looks half filled in. | [iPad](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-1/ipad/029-latest.jpg) |
 | N8 | iPad, Home: the open card for Still Point draws its pictures over two thirds of the column, and the lower quarter of the screen is empty. | [iPad](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-1/ipad/001-first-open.jpg) |
 | N9 | The bar slides away in an article and stays in an experiment. | [an experiment scrolled](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-3/pro/039-x3-005.jpg) |
@@ -152,7 +152,7 @@ Run 51411538784 on iPhone SE, iPhone 17 Pro and iPad Pro 13-inch, with run 51400
 
 ## 5. The four newest changes beside the website
 
-**Where they are:** the Menu's cards are on `main`. The share panel, "Continue reading" and the back arrow were not there by 22:05 UTC, and the merge check for them had just failed. I walked the exact version that was up for the merge, `5300df4` on `ready/match-site-1223-h8`, which is `2fce9d7` with those three added.
+**Where they are:** the Menu's cards are on `main`. The share panel, "Continue reading" and the back arrow were not there by 22:20 UTC, because the merge check for them had failed. I walked the exact version that was up for the merge, `5300df4` on `ready/match-site-1223-h8`, which is `2fce9d7` with those three added.
 
 **In one line:** on the iPhones the four look like the website, down to the drawing on the card and the order of the rows. On the iPad two of them are laid out in another way.
 
@@ -202,7 +202,7 @@ The four articles, their order, the dates, "Load more" and "Share this article" 
 
 - **iPhone SE at the largest text:** the panel fills the screen and scrolls, every row can be reached and Close stays in view at its top: [top](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/se/003-share-ax5.jpg), [foot](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/se/005-share-lower-ax5.jpg). The cards stand one below the other with whole words: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/se/014-card-found-ax5.jpg).
 - **iPad Pro on its side:** the panel hangs under its button, and "Continue reading" has two rows of two: [panel](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/ipad/027-share-side.jpg), [cards](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/ipad/032-end-side.jpg).
-- **iPhone Duo:** a sheet when folded and a card under the button when open: [folded](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/duo/003-share-fold.jpg), [open](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/duo/019-share-open.jpg).
+- **iPhone Duo:** a sheet when folded and a card under the button when open: [folded](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/duo/003-share-fold.jpg), [open](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/duo/019-share-open.jpg). "Load more" works there too: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51451457481/round-1/duo/006-ld-tap.jpg).
 - **The grey half on an iPad is still there** on this version: [Search after the turn](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51449090416/round-1/ipad/014-k2-left-search.jpg).
 
 ## 6. What I could not check
