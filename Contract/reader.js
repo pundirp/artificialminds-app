@@ -14,7 +14,7 @@
     if (!handler) return;
     var m = { v: V, type: type };
     for (var k in body) m[k] = body[k];
-    if (type === 'place' || type === 'restoredPosition') markedChapter = m.headingId;
+    if (type === 'place' || type === 'restoredPosition' || type === 'passing') markedChapter = m.headingId;
     try { handler.postMessage(m); } catch (e) {}
   }
 
@@ -1204,7 +1204,7 @@
     markedAt = now;
     var h = headingAbove(sample.el), id = h ? (chapterIDs.get(h) || h.id) : null;
     if (id === markedChapter) return;
-    post('restoredPosition', { headingId: id, progress: Math.min(1, Math.max(0, sample.y / sample.max)) });
+    post('passing', { headingId: id, progress: Math.min(1, Math.max(0, sample.y / sample.max)) });
   }
   function flushPlace() {
     clearTimeout(placeT);
