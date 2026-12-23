@@ -1,0 +1,10 @@
+window 375x667
+2 'Artificial Minds' id= v='' [0,0 375x667]
+     46 '' id=share-panel v='' [0,80 375x587]
+       48 'Share this article' id=share-heading v='' [17,80 152x225]
+       9 'Close' id=share-close v='' [196,160 170x66]
+       1 'Artificial Minds and the Law' id=share-card v='artificial-minds.org' [17,309 341x343]
+        48 'Artificial Minds and the Law' id= v='' [24,413 287x120]
+        48 'artificial-minds.org' id= v='' [24,538 176x106]
+      1 'Vertical scroll bar, 2 pages' id= v='0%' [342,80 30x587]
+      1 'Vertical scroll bar, 2 pages' id= v='0%' [342,80 30x587]
