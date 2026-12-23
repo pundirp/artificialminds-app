@@ -2,8 +2,7 @@ import SwiftUI
 import AMCore
 
 /// The website's logo, the name drawn (its `#am-logo`), and the one way Home from every bar: one tap closes whatever is
-/// over the tabs and shows Home with every card closed (AppModel.goHome). It stands alone, with no arrow (the owner,
-/// 22 December 2026).
+/// over the tabs and shows Home with every card closed (AppModel.goHome).
 struct BarLogo: View {
     @Environment(AppModel.self) private var model
     /// What VoiceOver calls it: "Home" over a tab, the app's name on the tabs, which have a Home button of their own.
@@ -26,25 +25,42 @@ struct BarLogo: View {
     }
 }
 
+/// The way one page back, before the logo, where the page behind is not Home (the owner, 23 December 2026): a plain
+/// chevron and a thin line between it and the logo. Over Home the logo stands alone, as it goes to the same place.
+struct BarBack: View {
+    var action: () -> Void
+    var body: some View {
+        HStack(spacing: 0) {
+            Button(action: action) {
+                InkIcon("am-chevron-left", size: 20).frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).foregroundStyle(Theme.ink)
+            .accessibilityLabel(Text(Words.back)).accessibilityIdentifier("reader-back")
+            Rectangle().fill(Theme.hair).frame(width: 1, height: 20).accessibilityHidden(true)
+        }
+    }
+}
+
 struct ReadingBar: View {
     @Environment(AppModel.self) private var model
-    /// Set over the tabs, in the reader. The bar draws no Back: the edge swipe, Escape and VoiceOver's scrub use the
-    /// reader's own, and the Mac's menu command uses this one.
+    /// Set over the tabs, in the reader: one page back, as the edge swipe, Escape and VoiceOver's scrub go.
     var back: (() -> Void)? = nil
+    /// The page behind is not Home: the bar shows the arrow.
+    var arrow = false
     var contents: (() -> Void)? = nil
     var piece: Piece? = nil
     var url: URL? = SiteURL.root
     @State private var menu = false
     @State private var settings = false
-    @State private var anchor = CGRect.zero
     @State private var afterClose: (() -> Void)?
     @State private var searching = false
 
     var body: some View {
         HStack(spacing: 0) {
+            if let back, arrow { BarBack(action: back) }
             BarLogo(label: back == nil ? Words.appName : Words.Tab.home, identifier: back == nil ? "bar-title" : "reader-home")
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // the logo stays a label at the largest text
-                .padding(.leading, back == nil ? 0 : 14)        // the same 16 points from the edge as on the tabs
+                .padding(.leading, back == nil ? 0 : arrow ? 12 : 14)        // the same 16 points from the edge as on the tabs
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let contents { icon("am-contents", Words.contents, contents) }
             else {
@@ -53,18 +69,8 @@ struct ReadingBar: View {
                     else { searching = true; menu = true }
                 }.keyboardShortcut("f", modifiers: .command)
             }
-            if let url {
-                // In the reader, the website's choices as a menu (the owner, 22 December 2026). On the tabs, the system's sheet.
-                if back != nil {
-                    ShareMenuIcon(heading: piece?.kind == .essay || piece?.kind == .gallery ? Words.shareArticle : "") {
-                        ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? Words.appName,
-                                         picture: piece?.listPicture?.url)
-                    }.frame(width: 44, height: 44)
-                } else { icon("am-share", Words.share) {
-                    ShareSheet.present(ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? Words.appName,
-                                                        picture: piece?.listPicture?.url), anchor: anchor)
-                }.onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 } }
-            }
+            // The website's share panel, on the tabs too: the website's front page has one.
+            if let url { ShareIcon(piece: piece, url: url).frame(width: 44, height: 44) }
             icon("am-menu", "Menu") { searching = false; menu = true }
 
         }

@@ -22,11 +22,11 @@ extension XCUIApplication {
         _ = readerLogo.wait(for: \.isHittable, toEqual: true, timeout: 3)
     }
 
-    /// The system's sheet from the reader's Share: since 23 December 2026 it is the menu's last row.
+    /// The system's sheet from the reader's Share: it is the last row of the site's panel, which stays under it.
     func tapShareForTheSystemSheet() {
         readerBarBack()
-        buttons["Share"].firstMatch.tap()
         let more = buttons["More options"].firstMatch
+        if !more.exists { buttons["Share"].firstMatch.tap() }
         if more.waitForExistence(timeout: 3) { more.tap() }
     }
 }

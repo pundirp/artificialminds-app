@@ -37,7 +37,6 @@ final class OfflineTests: XCTestCase {
         app.buttons["Settings"].firstMatch.tap()
         let keep = app.buttons["Keep"]
         XCTAssertTrue(keep.firstMatch.waitForExistence(timeout: 10))
-        // Both rows: all essays and experiments, and the gallery's pictures.
         while keep.firstMatch.exists && keep.firstMatch.isHittable { keep.firstMatch.tap(); sleep(1) }
         // Wait until keeping ends: the progress line has gone for 10 seconds (at most 6 minutes).
         let progress = app.staticTexts["keep-progress"]

@@ -75,6 +75,9 @@ def page_files(page, html):
         if a.startswith(SITE) and "zgo" not in a: out.append(a)
     return sorted(set(out))
 
+# The front page's drawing on its share card, which no bundled page loads (App/Support/SharePanel.swift).
+keep(SITE + "img/menu/pbrain.webp", get(SITE + "img/menu/pbrain.webp"))
+
 todo = [p["url"] for p in index["pieces"]
         if p.get("status", "live") == "live" and p.get("kind") in ("essay", "experiment")] + EXTRA
 missing = []

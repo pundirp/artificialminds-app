@@ -1,0 +1,5 @@
+# Run 1. tag | kind | device | tests
+new-se | ui | iPhone SE (3rd generation) | MatchSiteTests
+new-ipad | ui | iPad Pro 13-inch (M5) | MatchSiteTests
+bar-se | ui | iPhone SE (3rd generation) | LogoHomeTests
+old-se | old | iPhone SE (3rd generation) | MatchSiteTests

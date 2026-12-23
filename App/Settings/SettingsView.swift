@@ -58,7 +58,6 @@ struct SettingsView: View {
                     Text(Words.keepForOffline).font(Theme.sans(17)).padding(.top, 12)
                         .accessibilityIdentifier("settings-offline")
                         .id(Page.offline)
-                    KeepRow(set: .essaysAndExperiments, title: Words.keepEssays, drag: drag, changed: refreshKept).settingsRow()
                     KeepRow(set: .galleryPictures, title: Words.keepGallery, drag: drag, changed: refreshKept).settingsRow()
                     // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
                     // "Kept" only when it is done, so the rows and the line below agree (blind A20, C-15).
@@ -70,7 +69,7 @@ struct SettingsView: View {
                     }
                     // Everything on the device for reading: what the app carries (every essay and experiment, with
                     // their files) and what it has fetched (Home's and the gallery's pictures, the gallery kept at
-                    // full size). The rows above add up to it (blind C-18, C retest R2-C-03, DeviceSizes).
+                    // full size) (blind C-18, C retest R2-C-03, DeviceSizes).
                     Text("On this device now: \(Words.megabytes(model.deviceSizes.total))")   // Draft words, for the owner.
                         .font(Theme.sans(15)).foregroundStyle(Theme.ink)
                         .padding(.top, 10)
@@ -182,7 +181,7 @@ struct SettingsView: View {
     private func refreshKeptAsync() async {
         model.refreshKeptBytes()
         guard let ledger = await model.fetcher?.currentLedger() else { return }
-        keptSets = [KeepSet.essaysAndExperiments, .galleryPictures].filter { ledger.keep.contains($0) }
+        keptSets = [KeepSet.galleryPictures].filter { ledger.keep.contains($0) }
     }
 }
 
@@ -302,8 +301,6 @@ struct KeepRow: View {
         if self.set == .galleryPictures { return galleryCount.map { $0.available == $0.total } }
         return !model.incompleteSets.contains(set)
     }
-    /// The essays and experiments row in 1.0: the app carries them all, so there is nothing to keep or remove.
-    private var carried: Bool { self.set == .essaysAndExperiments && model.carriedBytes > 0 }
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -318,12 +315,7 @@ struct KeepRow: View {
         layout {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                if carried {
-                    // Every essay and experiment is in the app itself (sitting 14): kept, with nothing to fetch or remove.
-                    Text(Words.kept(Words.megabytes(model.deviceSizes.essays)))
-                        .font(Theme.sans(15)).foregroundStyle(Theme.grey)
-                        .accessibilityIdentifier("keep-carried")
-                } else if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
+                if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
                     Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
                         .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
                         .accessibilityIdentifier("keep-progress")
@@ -354,7 +346,7 @@ struct KeepRow: View {
             if !stacked { Spacer() }
             // The pill is drawn inside the button's label, so the whole 44-point pill is what a finger hits (blind B-20,
             // C-17: the hit area was the word alone, 36 by 18).
-            if !carried, let kept {
+            if let kept {
                 // A failed Keep can be retried, or removed even without a connection.
                 let actions = typeSize.isAccessibilitySize
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))

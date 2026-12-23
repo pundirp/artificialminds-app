@@ -229,35 +229,10 @@
       try { walk(document.styleSheets[j].cssRules); } catch (e) {}
     }
   }
-  /* The app's own rows at the end (Read next, Share this article) stand on the essay's text column: the box of its last
-     chapter heading, or of its widest paragraph on a page with none. */
-  function alignEnding() {
-    var end = document.getElementById('am-ending');
-    if (!end) return;
-    var root = article(), column = null;
-    function inText(el) {
-      if (el.closest('details, figure, footer, nav, #am-ending, #site-menu, #share-panel, .modal')) return null;
-      var r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 ? r : null;
-    }
-    var heads = root.querySelectorAll('h2');
-    for (var i = heads.length - 1; i >= 0 && !column; i--) column = inText(heads[i]);
-    if (!column) root.querySelectorAll('p').forEach(function (p) {
-      var r = inText(p);
-      if (r && (!column || r.width > column.width)) column = r;
-    });
-    if (!column) return;
-    var box = end.parentElement.getBoundingClientRect();
-    var pad = parseFloat(getComputedStyle(end.parentElement).paddingLeft) || 0;
-    var at = Math.max(0, column.left - box.left - pad) + 'px', wide = column.width + 'px';
-    if (end.style.marginLeft !== at) end.style.setProperty('margin-left', at, 'important');
-    if (end.style.width !== wide) end.style.setProperty('width', wide, 'important');
-  }
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
      outermost one that sticks out, keeps its size and scrolls sideways inside itself; nothing is cut or scaled. */
   var curFactor = 1;
   function fitWide() {
-    alignEnding();
     var W = document.documentElement.clientWidth;
     var all = document.querySelectorAll('.am-wide');
     for (var i = 0; i < all.length; i++) all[i].classList.remove('am-wide', 'am-wide-in');
@@ -460,11 +435,15 @@
     var d = el.closest('details:not([open])');
     return !!d && !el.closest('summary');
   }
+  /* The site's Continue reading and its last line are not the article: with the reading line among them, the place is
+     the end of the article's own last block. */
+  function past(el) { return !!el.closest('nav.cr, .endlink'); }
   function blockAt(y, scope) {
-    var list = (scope || article()).querySelectorAll(placeBlocks), best = null;
+    var list = (scope || article()).querySelectorAll(placeBlocks), best = null, last = null;
     for (var i = 0; i < list.length; i++) {
       var r = textBox(list[i]);
-      if (r.height === 0 || r.bottom <= y) continue;
+      if (r.height === 0 || past(list[i])) continue;
+      if (r.bottom <= y) { if (!folded(list[i])) last = list[i]; continue; }
       if (list[i].closest('.shelf-sticky') || folded(list[i])) continue;
       var side = list[i].closest('.netside > .stick');
       if (side && getComputedStyle(side).position === 'sticky') continue;
@@ -472,7 +451,7 @@
       if (r.top <= y && r.bottom > y) { best = list[i]; if (!list[i].querySelector(BLOCKS)) break; }
       if (r.top > y) { best = best || list[i]; break; }
     }
-    return best;
+    return best || (document.querySelector('nav.cr') ? last : null);
   }
   function pathOf(el) {
     var path = [], root = article();
@@ -494,7 +473,7 @@
       if (anchors[j].getClientRects().length && anchors[j].getBoundingClientRect().top <= top + 1) found = anchors[j];
     }
     if (found) return found;
-    for (var i = 0; i < hs.length; i++) { if (!hs[i].getClientRects().length) continue; if (hs[i].getBoundingClientRect().top <= top + 1) found = hs[i]; else break; }
+    for (var i = 0; i < hs.length; i++) { if (!hs[i].getClientRects().length || past(hs[i])) continue; if (hs[i].getBoundingClientRect().top <= top + 1) found = hs[i]; else break; }
     return found;
   }
   function inBack(el) {
@@ -523,7 +502,7 @@
         for (var i = 0; i < hits.length; i++) {
           if (!section && root.contains(hits[i])) section = hits[i].closest('section');
           var block = hits[i].closest('article.shelf-card') || hits[i].closest(BLOCKS);
-          if (!block || !root.contains(block) || block.closest('.shelf-sticky')) continue;
+          if (!block || !root.contains(block) || block.closest('.shelf-sticky') || past(block)) continue;
           var side = block.closest('.netside > .stick');
           if (side && getComputedStyle(side).position === 'sticky') continue;
           el = block;
@@ -686,11 +665,11 @@
     try { chip.click(); } finally { restoringFilter = false; }
   }
   /* The end of the essay's own text is on the screen: what follows it (the first heading of the appendix or the
-     sources, or the app's rows at the end) has come up over the screen's foot. The app then counts the essay as read,
+     sources, or the site's Continue reading) has come up over the screen's foot. The app then counts the essay as read,
      however much back matter the page still has (Home's Continue reading). */
   function atEnd() {
     var after = Object.keys(appendixIds).map(function (id) { return document.getElementById(id); });
-    after.push(document.querySelector('[data-end]'), document.getElementById('am-ending'));
+    after.push(document.querySelector('[data-end]'), document.querySelector('nav.cr'));
     return after.some(function (el) {
       if (!el || !el.getClientRects().length) return false;
       return el.getBoundingClientRect().top <= innerHeight;
@@ -933,13 +912,20 @@
       if (node.tagName === 'DETAILS') node.open = true;
     }
   }
+  /* "Share this article" at the site's own end of the page opens the app's panel, which looks as the site's does. The
+     page's script would open the site's, so the tap stops here, before it. */
+  document.addEventListener('click', function (e) {
+    var share = e.target.closest && e.target.closest('.sp-endbtn');
+    if (!share) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var r = share.getBoundingClientRect();
+    if (e.isTrusted) post('shareArticle', { rect: [r.left, r.top, r.width, r.height] });
+  }, true);
+  var ended = false;
   function ending(m) {
-    if (document.getElementById('am-ending')) return;
-    var node = function (tag, text) {
-      var n = document.createElement(tag);
-      if (text) n.textContent = text;
-      return n;
-    };
+    if (ended) return;
+    ended = true;
     var root = article(), used = new Set();
     /* Finch and the Canon use index slugs, with no id on the actual headings.
        Keep the index identity for the sidebar without changing the page's DOM. */
@@ -973,38 +959,6 @@
         try { reveal(document.getElementById(decodeURIComponent(a.hash.slice(1)))); } catch (_) {}
       }
     }, true);
-    var footer = node('div');
-    footer.id = 'am-ending';
-    footer.setAttribute('data-no-zoom', '');
-    if (m.links.length) footer.append(node('h3', 'Read next'));
-    m.links.forEach(function (link) {
-      var row = node('a');
-      row.href = link.url;
-      row.setAttribute('aria-label', link.title);
-      if (link.art) {
-        var pic = node('img');
-        pic.alt = ''; pic.src = link.art;
-        row.append(pic);
-      }
-      row.append(node('span', link.title));
-      footer.append(row);
-    });
-    /* One control, which opens the same menu as Share in the app's bar (ShareMenuButton). The app lays the menu at the
-       box of the icon and the words. */
-    var share = node('button');
-    share.type = 'button';
-    share.className = 'am-share';
-    var mark = node('img'), words = node('span', m.share || 'Share this article');
-    mark.alt = ''; mark.src = '/img/icons/64/am-share.png';
-    share.append(mark, words);
-    share.addEventListener('click', function (e) {
-      if (!e.isTrusted) return;
-      var a = mark.getBoundingClientRect(), b = words.getBoundingClientRect(), r = share.getBoundingClientRect();
-      post('shareArticle', { rect: [Math.min(a.left, b.left), r.top, b.right - Math.min(a.left, b.left), r.height] });
-    });
-    footer.append(share);
-    root.append(footer);
-    alignEnding();
     var book = document.querySelector('#modal .modal-book');
     if (book) {
       var modal = book.closest('#modal');
@@ -1267,7 +1221,7 @@
     post('bars', { up: way === 'up' });
   }
   function atFoot() {
-    var end = document.getElementById('am-ending');
+    var end = document.querySelector('nav.cr');
     if (end && end.getClientRects().length) return end.getBoundingClientRect().top <= innerHeight - bottomInset;
     return scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   }
@@ -1434,7 +1388,7 @@
     try { oneColumn(); } catch (e) {}
     try { tidyTop(); } catch (e) {}
     /* headings the reader hides (About's "Send a message") are not offered in Contents (tester B-25) */
-    var shown = Array.prototype.filter.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) { return h.getClientRects().length > 0; });
+    var shown = Array.prototype.filter.call(article().querySelectorAll('h1[id], h2[id], h3[id]'), function (h) { return h.getClientRects().length > 0 && !past(h); });
     var heads = shown.map(function (h) {
       return { id: h.id, text: h.textContent.replace(/\s+/g, ' ').trim(), level: +h.tagName.charAt(1) };
     });

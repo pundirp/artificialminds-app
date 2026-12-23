@@ -498,7 +498,13 @@ final class Build9FixTests: XCTestCase {
         }
         shot("19-ending")
         XCTAssertTrue(copy.exists && copy.isHittable)
+        // The first card of Continue reading, a screen above it on a small phone.
         let title = "Artificial Minds and the Law"
+        let cards = web.links.matching(NSPredicate(format: "label CONTAINS[c] %@", title))
+        for _ in 0..<6 where !(cards.allElementsBoundByIndex.last.map { $0.frame.minY > web.frame.minY + 60 } ?? false) {
+            let from = web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 180)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
         let match = NSPredicate(format: "label CONTAINS[c] %@", title)
         let links = web.links.matching(match).allElementsBoundByIndex
         let labels = web.staticTexts.matching(match).allElementsBoundByIndex

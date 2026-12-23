@@ -331,8 +331,8 @@ final class ReaderLayerFixTests: XCTestCase {
 
     private static let column = #"""
     (function () {
-      var h = Array.prototype.filter.call(document.querySelectorAll('h2'), function (e) { return e.getClientRects().length && !e.closest('details, figure, #am-ending, #site-menu, #share-panel'); }).pop();
-      var end = document.querySelectorAll('#am-ending > a, #am-ending > button, #am-ending > details');
+      var h = Array.prototype.filter.call(document.querySelectorAll('h2'), function (e) { return e.getClientRects().length && !e.closest('details, figure, nav.cr, #site-menu, #share-panel'); }).pop();
+      var end = document.querySelectorAll('nav.cr, .endlink');
       if (!h || !end.length) return '';
       var r = h.getBoundingClientRect();
       return JSON.stringify({ w: document.documentElement.clientWidth, text: [Math.round(r.left), Math.round(r.right)],
@@ -407,17 +407,17 @@ final class ReaderLayerFixTests: XCTestCase {
       }
       function geometry() {
         var g = {}, q = function (s) { var e = document.querySelector(s); if (!e || !e.getClientRects().length) return null; var r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.top), Math.round(r.bottom)]; };
-        var hs = Array.prototype.filter.call(root.querySelectorAll('h2'), function (h) { return h.getClientRects().length && !h.closest('details, figure, #am-ending, .modal, #site-menu, #share-panel'); });
+        var hs = Array.prototype.filter.call(root.querySelectorAll('h2'), function (h) { return h.getClientRects().length && !h.closest('details, figure, nav.cr, .modal, #site-menu, #share-panel'); });
         var m = {}, best = null;
         root.querySelectorAll('p').forEach(function (p) {
-          if (p.closest('details, figure, header, footer, nav, #am-ending, #site-menu, #share-panel, .modal') || !p.getClientRects().length) return;
+          if (p.closest('details, figure, header, footer, nav, #site-menu, #share-panel, .modal') || !p.getClientRects().length) return;
           var b = p.getBoundingClientRect(), k = Math.round(b.left) + ',' + Math.round(b.right); m[k] = (m[k] || 0) + p.textContent.length;
           if (!best || m[k] > m[best]) best = k;
         });
         g.text = best && best.split(',').map(Number);
         g.head = hs.length ? [Math.round(hs[hs.length - 1].getBoundingClientRect().left), Math.round(hs[hs.length - 1].getBoundingClientRect().right)] : null;
-        var end = document.querySelector('#am-ending');
-        g.end = end && Array.prototype.map.call(end.querySelectorAll(':scope > a, :scope > button, :scope > h3, :scope > details'), function (e) { return Math.round(e.getBoundingClientRect().left); });
+        var end = document.querySelector('nav.cr');
+        g.end = end && [Math.round(end.getBoundingClientRect().left)];
         g.appFolds = document.querySelectorAll('.am-fold, .am-appendix').length;
         g.sources = Array.prototype.map.call(document.querySelectorAll('#appx-b, .apx-sub, #sources, ol.refs, ol.notes'), function (e) { return e.closest('details') ? 0 : Math.round(e.getBoundingClientRect().height); });
         g.quotes = Array.prototype.map.call(document.querySelectorAll('#fig8 ul.says li > .u + p'), function (p) {
