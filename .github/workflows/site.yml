@@ -110,8 +110,6 @@ jobs:
         engine: [webkit, chromium, firefox]
         part: ['1/2', '2/2']
     steps:
-      - name: Start the clock
-        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - name: The website, as published
         env:
@@ -133,7 +131,17 @@ jobs:
         run: npx playwright install ${{ matrix.engine }}
       - name: The system libraries it needs
         working-directory: Tests/pages
-        run: npx playwright install-deps ${{ matrix.engine }} > /tmp/deps.txt 2>&1 || { tail -20 /tmp/deps.txt; exit 1; }
+        timeout-minutes: 9
+        # The package servers hang now and then (15 minutes in run 51388254171). This step tests nothing, so it may be asked
+        # again, as in quick.yml, and it stands before the clock of the tests.
+        run: |
+          for try in 1 2 3; do
+            if timeout -k 5 160 npx playwright install-deps ${{ matrix.engine }} > /tmp/deps.txt 2>&1; then exit 0; fi
+            echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
+          done
+          tail -20 /tmp/deps.txt; exit 1
+      - name: Start the clock
+        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Test the website
         run: python3 tools/test.py site --site site-copy --engines ${{ matrix.engine }} --part ${{ matrix.part }}
       - uses: actions/upload-artifact@v7
