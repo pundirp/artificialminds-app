@@ -129,7 +129,11 @@ final class ViewerLayoutTests: XCTestCase {
         sleep(1)
         shot("wide-longest-note")
         check("wide-note", note: true)
-        XCTAssertEqual(picture()!.frame, before, "the picture stays when the note opens")
+        // On a short phone the picture and its words move up together, just enough for the note's last line (23 December 2026).
+        let after = picture()!.frame, up = before.minY - after.minY
+        XCTAssertEqual(after.size, before.size, "the picture keeps its size when the note opens")
+        XCTAssertGreaterThanOrEqual(up, 0)
+        if up > 0 { XCTAssertEqual(any("viewer-note").frame.maxY, row[0].minY - 12, accuracy: 16, "it moves no further than the note needs") }
         XCTAssertEqual(arrows.map(\.frame), row)
         readToTheEnd("wide-note")
         arrows[1].tap(); sleep(2)

@@ -348,9 +348,16 @@ final class AppModel {
 
         if let initialIndex { apply(initialIndex) }
         trace("launch: stored index in")
+        // Home's pictures, so that they stand in its first frame: decoded there they passed the main thread's limit, and
+        // most rows of the iPad's list were grey boxes for 0.2 s. Only what is on the device; nothing is fetched.
+        let homePictures = fetcher.map { f in
+            DecodedPictures.warm(homeArt.cards.flatMap(\.pics).map { ($0.url, listedHash($0.url)) }, f)
+        } ?? []
         // WebKit's page process and the rule list, ready before the first page is asked for (sitting 14).
         SiteWebView.prewarm(model: self)
         loadSearch()
+        for picture in homePictures { await picture.value }
+        trace("launch: Home's pictures in, \(homePictures.count)")
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
         openPending()
         #if DEBUG
