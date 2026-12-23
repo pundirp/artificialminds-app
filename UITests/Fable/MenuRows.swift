@@ -9,7 +9,9 @@ extension XCUIApplication {
         _ = settings.waitForExistence(timeout: 10)
         let w = windows.firstMatch
         for _ in 0..<14 {
-            let sheet = w.frame.maxY - (w.frame.width > 600 ? field.frame.minY - 12 : 0)
+            // On an iPad the sheet is a card about 660 points tall, which moves up while the keyboard shows.
+            let top = field.frame.minY - 12
+            let sheet = w.frame.width > 600 ? min(w.frame.maxY - top, top + 640) : w.frame.maxY
             let keys = keyboards.firstMatch
             let foot = keys.exists && keys.frame.minY > field.frame.maxY ? min(sheet, keys.frame.minY) : sheet
             if row.exists && row.isHittable && row.frame.maxY < foot - 8 { return }
