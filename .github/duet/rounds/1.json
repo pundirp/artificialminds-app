@@ -1,448 +1,8 @@
 {
-"se": [
-{
-"do": "launch",
-"name": "open",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "host",
-"what": "browse",
-"to": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"name": "browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "site-law",
-"settle": 4,
-"dump": true,
-"in": "site"
-},
-{
-"do": "tap",
-"name": "site-share",
-"label": "Share this article",
-"type": "",
-"wait": 8,
-"settle": 1.5,
-"in": "site"
-},
-{
-"do": "shot",
-"name": "site-share-labels",
-"settle": 0.2,
-"dump": true,
-"in": "site"
-},
-{
-"do": "tapxy",
-"x": 0.5,
-"y": 0.2,
-"name": "site-share-shut",
-"settle": 1.2,
-"in": "site"
-},
-{
-"do": "tap",
-"name": "site-menu",
-"label": "Menu",
-"type": "button",
-"wait": 3,
-"settle": 2,
-"in": "site"
-},
-{
-"do": "shot",
-"name": "site-menu-labels",
-"settle": 0.2,
-"dump": true,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-menu-down",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-menu-down2",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "tap",
-"name": "site-menu-shut",
-"label": "Menu",
-"type": "button",
-"wait": 2,
-"settle": 1.5,
-"in": "site"
-},
-{
-"do": "host",
-"what": "browse",
-"to": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#sources",
-"name": "browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html#sources",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "site-end",
-"settle": 3
-},
-{
-"do": "fling",
-"times": 45,
-"name": "site-foot",
-"settle": 2,
-"in": "site"
-},
-{
-"do": "until",
-"label": "Continue reading",
-"dir": "down",
-"name": "site-continue",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"in": "site"
-},
-{
-"do": "shot",
-"name": "site-continue-labels",
-"settle": 0.3,
-"dump": true,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-continue-1",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-continue-2",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-continue-3",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "until",
-"label": "Load more",
-"name": "site-load",
-"max": 10,
-"from": 0.6,
-"to": 0.42,
-"in": "site"
-},
-{
-"do": "tap",
-"name": "site-loaded",
-"label": "Load more",
-"type": "button",
-"wait": 2,
-"settle": 2,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-loaded-1",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "host",
-"what": "browse",
-"to": "index.html",
-"name": "browse-index.html",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "site-home",
-"settle": 4
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-home-1",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-home-2",
-"settle": 0.9,
-"in": "site"
-}
-],
-"pro": [
-{
-"do": "launch",
-"name": "open",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "host",
-"what": "browse",
-"to": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"name": "browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "site-law",
-"settle": 4,
-"dump": true,
-"in": "site"
-},
-{
-"do": "tap",
-"name": "site-share",
-"label": "Share this article",
-"type": "",
-"wait": 8,
-"settle": 1.5,
-"in": "site"
-},
-{
-"do": "shot",
-"name": "site-share-labels",
-"settle": 0.2,
-"dump": true,
-"in": "site"
-},
-{
-"do": "tapxy",
-"x": 0.5,
-"y": 0.2,
-"name": "site-share-shut",
-"settle": 1.2,
-"in": "site"
-},
-{
-"do": "tap",
-"name": "site-menu",
-"label": "Menu",
-"type": "button",
-"wait": 3,
-"settle": 2,
-"in": "site"
-},
-{
-"do": "shot",
-"name": "site-menu-labels",
-"settle": 0.2,
-"dump": true,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-menu-down",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-menu-down2",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "tap",
-"name": "site-menu-shut",
-"label": "Menu",
-"type": "button",
-"wait": 2,
-"settle": 1.5,
-"in": "site"
-},
-{
-"do": "host",
-"what": "browse",
-"to": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#sources",
-"name": "browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html#sources",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "site-end",
-"settle": 3
-},
-{
-"do": "fling",
-"times": 45,
-"name": "site-foot",
-"settle": 2,
-"in": "site"
-},
-{
-"do": "until",
-"label": "Continue reading",
-"dir": "down",
-"name": "site-continue",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"in": "site"
-},
-{
-"do": "shot",
-"name": "site-continue-labels",
-"settle": 0.3,
-"dump": true,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-continue-1",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-continue-2",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-continue-3",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "until",
-"label": "Load more",
-"name": "site-load",
-"max": 10,
-"from": 0.6,
-"to": 0.42,
-"in": "site"
-},
-{
-"do": "tap",
-"name": "site-loaded",
-"label": "Load more",
-"type": "button",
-"wait": 2,
-"settle": 2,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-loaded-1",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "host",
-"what": "browse",
-"to": "index.html",
-"name": "browse-index.html",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "site-home",
-"settle": 4
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-home-1",
-"settle": 0.9,
-"in": "site"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "site-home-2",
-"settle": 0.9,
-"in": "site"
-}
-],
 "duo": [
 {
 "do": "launch",
-"name": "open",
+"name": "cat-start",
 "args": [],
 "settle": 2.5
 },
@@ -484,63 +44,99 @@
 },
 {
 "do": "tap",
-"name": "cat-open-open",
+"name": "cat-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "cat-open",
+"group": "cat",
 "hit": true
 },
 {
 "do": "tap",
-"name": "cat-open-list",
+"name": "cat-list",
 "label": "Contents",
 "type": "button",
 "settle": 1.5,
 "wait": 2,
-"group": "cat-open"
+"shot": false,
+"group": "cat"
 },
 {
 "do": "tap",
-"name": "cat-open-jump",
+"name": "cat-jump",
 "id": "contents-humanizers",
 "wait": 2,
 "settle": 2.5,
-"group": "cat-open"
+"shot": false,
+"group": "cat"
 },
 {
 "do": "until",
 "has": "Next move",
 "type": "button",
-"name": "cat-open-found",
+"name": "cat-found",
 "max": 30,
 "from": 0.75,
 "to": 0.35,
-"group": "cat-open"
+"group": "cat"
 },
 {
-"do": "shot",
-"name": "cat-open-whole",
-"settle": 1,
-"group": "cat-open"
+"do": "drag",
+"y1": 0.35,
+"y2": 0.77,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "cat-whole-1",
+"settle": 0.9,
+"group": "cat"
+},
+{
+"do": "drag",
+"y1": 0.35,
+"y2": 0.77,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "cat-whole-2",
+"settle": 0.9,
+"group": "cat"
 },
 {
 "do": "tap",
-"name": "cat-open-next",
+"name": "cat-next",
 "has": "Next move",
 "type": "button",
 "wait": 1,
 "settle": 2,
-"group": "cat-open"
+"group": "cat"
 },
 {
 "do": "tap",
-"name": "cat-open-all",
+"name": "cat-all",
 "has": "Show all moves",
 "type": "button",
 "wait": 1,
 "settle": 2,
-"group": "cat-open"
+"group": "cat"
+},
+{
+"do": "drag",
+"y1": 0.35,
+"y2": 0.77,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "cat-all-up",
+"settle": 0.9,
+"group": "cat"
+},
+{
+"do": "drag",
+"y1": 0.35,
+"y2": 0.77,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "cat-all-up2",
+"settle": 0.9,
+"group": "cat"
 }
 ]
 }

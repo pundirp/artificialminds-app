@@ -1,5 +1,5 @@
-The website's share panel and Continue reading on iPhones, and the cat and mouse on an open Duo
+The cat and mouse figure on an open iPhone Duo
 app: main 2fce9d7
-devices: se pro duo
+devices: duo
 site: a1e5db76049b2fd25582e92f19c343477a850820
 wait: 5
