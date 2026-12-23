@@ -27,6 +27,7 @@ final class NestedSettingsReturnTests: XCTestCase {
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 12))
         tap("Menu")
         app.openMenuSiteMap()
+        app.bringMenuRow(app.buttons["The Mirror Search"].firstMatch)      // under the first screen since the map has its chapters
         tap("The Mirror Search")
         XCTAssertTrue(app.buttons["menu-articles"].firstMatch.waitForNonExistence(timeout: 8))
         tap("Close")

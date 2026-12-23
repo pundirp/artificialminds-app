@@ -25,6 +25,8 @@ struct ContentsSheet: View {
 
     @State private var browsing = false
     @State private var manuallyScrolled = false
+    /// A finger that scrolls the list, or slides over it, opens nothing in it.
+    @State private var drag = DragGuard()
 
     private struct Row: Identifiable {
         var id: String
@@ -54,7 +56,7 @@ struct ContentsSheet: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         if let piece {
-                            Button { go("") } label: {
+                            Button { drag.tap { go("") } } label: {
                                 ContentsCard(piece: piece, number: model.index.map { SiteOutline.number(of: piece, in: $0) } ?? "")
                             }
                             .buttonStyle(.plain)
@@ -70,6 +72,7 @@ struct ContentsSheet: View {
                     }
                     .padding(.horizontal, CGFloat(Layout.side))
                     .padding(.bottom, 44)
+                    .watchesDrags(drag)
                 }
                 .accessibilityIdentifier("contents-list")
                 .onScrollPhaseChange { _, phase in
@@ -124,7 +127,7 @@ struct ContentsSheet: View {
 
     private func row(_ r: Row) -> some View {
         let here = r.id == current
-        return Button { if let url = r.url { open(url) } else { go(r.id) } } label: {
+        return Button { drag.tap { if let url = r.url { open(url) } else { go(r.id) } } } label: {
             OutlineSectionRow(number: r.number, title: r.title, nested: r.nested, flush: true, current: here)
         }
         .buttonStyle(.plain)

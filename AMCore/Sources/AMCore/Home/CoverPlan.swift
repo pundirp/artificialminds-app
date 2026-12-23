@@ -17,11 +17,37 @@ public struct CoverPlan: Sendable, Equatable {
         /// with the page's own type, so nothing moves at the hand-over).
         public var letterSpacing: Double = 0
         public var centered: Bool = false
+        /// The page sets `text-wrap: balance` on it; without that its lines are filled one after the other.
+        public var balanced: Bool = true
+    }
+    public struct Picture: Sendable, Equatable {
+        public var box: Box
+        public var url: URL
     }
     public struct Placement: Sendable, Equatable {
         public var title: [TitlePart]
         public var picture: Box?
         public var pictureURL: URL?
+        /// The pictures the page sets over the title after the first: A Talking Machine's second drawing, A Likely
+        /// Story's second hand.
+        public var more: [Picture] = []
+        public var soft: Soft?
+    }
+    /// Paper that the page lays over its picture, so that it fades out at its edges (A Likely Story).
+    public struct Soft: Sendable, Equatable {
+        public struct Edge: Sendable, Equatable {
+            public var spread, blur: Double
+            public init(spread: Double, blur: Double) { self.spread = spread; self.blur = blur }
+        }
+        public struct Stop: Sendable, Equatable {
+            public var at, paper: Double
+            public init(at: Double, paper: Double) { self.at = at; self.paper = paper }
+        }
+        /// From every edge in: CSS's inset shadow, how wide it is and how far it blurs.
+        public var edges: [Edge]
+        /// From the foot up: how much paper at each share of the height.
+        public var foot: [Stop]
+        public init(edges: [Edge], foot: [Stop]) { self.edges = edges; self.foot = foot }
     }
     struct Sample: Sendable, Equatable { var fw: Double; var placement: Placement }
 
@@ -37,6 +63,7 @@ public struct CoverPlan: Sendable, Equatable {
         for (address, v) in pages {
             guard let u = URL(string: address), let page = v as? [String: Any] else { continue }
             var samples: [Sample] = []
+            let balanced = (page["wrap"] as? String) != "n"
             for case let a as [String: Any] in page["at"] as? [Any] ?? [] {
                 guard let fw = HomeArt.num(a["fw"]) else { continue }
                 let title: [TitlePart] = (a["ti"] as? [Any] ?? []).compactMap { t in
@@ -44,11 +71,20 @@ public struct CoverPlan: Sendable, Equatable {
                     let n = r.compactMap(HomeArt.num)
                     guard n.count == 6 else { return nil }
                     return TitlePart(box: Box(x: n[0], y: n[1], w: n[2], h: n[3]), fontSize: n[4], lineHeight: n[5],
-                                     letterSpacing: HomeArt.num(a["ls"]) ?? 0, centered: (a["al"] as? String) == "c")
+                                     letterSpacing: HomeArt.num(a["ls"]) ?? 0, centered: (a["al"] as? String) == "c", balanced: balanced)
                 }
                 let p = HomeArt.box(a["p"]).map { Box(x: $0[0], y: $0[1], w: $0[2], h: $0[3]) }
+                let more: [Picture] = (a["more"] as? [Any] ?? []).compactMap { m in
+                    guard let o = m as? [String: Any], let b = HomeArt.box(o["p"]),
+                          let url = (o["src"] as? String).flatMap(URL.init(string:)) else { return nil }
+                    return Picture(box: Box(x: b[0], y: b[1], w: b[2], h: b[3]), url: url)
+                }
+                let soft: Soft? = (a["soft"] as? [String: Any]).map { o in
+                    let pairs = { (key: String) in (o[key] as? [Any] ?? []).compactMap { ($0 as? [Any])?.compactMap(HomeArt.num) }.filter { $0.count == 2 } }
+                    return Soft(edges: pairs("edges").map { .init(spread: $0[0], blur: $0[1]) }, foot: pairs("foot").map { .init(at: $0[0], paper: $0[1]) })
+                }
                 samples.append(Sample(fw: fw, placement: Placement(title: title, picture: p,
-                                                                   pictureURL: (a["src"] as? String).flatMap(URL.init(string:)))))
+                                                                   pictureURL: (a["src"] as? String).flatMap(URL.init(string:)), more: more, soft: soft)))
             }
             plan.pages[SiteURL.key(u)] = (page["title"] as? String, samples.sorted { $0.fw < $1.fw })
         }
@@ -71,10 +107,15 @@ public struct CoverPlan: Sendable, Equatable {
         func mixBox(_ p: Box, _ q: Box) -> Box { Box(x: mix(p.x, q.x), y: mix(p.y, q.y), w: mix(p.w, q.w), h: mix(p.h, q.h)) }
         let title = zip(a.placement.title, b.placement.title).map { p, q in
             TitlePart(box: mixBox(p.box, q.box), fontSize: mix(p.fontSize, q.fontSize), lineHeight: mix(p.lineHeight, q.lineHeight),
-                      letterSpacing: mix(p.letterSpacing, q.letterSpacing), centered: (f < 0.5 ? p : q).centered)
+                      letterSpacing: mix(p.letterSpacing, q.letterSpacing), centered: (f < 0.5 ? p : q).centered,
+                      balanced: p.balanced)
         }
         let pic = a.placement.picture.flatMap { p in b.placement.picture.map { mixBox(p, $0) } }
-        return Placement(title: title, picture: pic, pictureURL: (f < 0.5 ? a : b).placement.pictureURL)
+        var more = (f < 0.5 ? a : b).placement.more
+        if a.placement.more.count == b.placement.more.count {
+            for k in more.indices { more[k].box = mixBox(a.placement.more[k].box, b.placement.more[k].box) }
+        }
+        return Placement(title: title, picture: pic, pictureURL: (f < 0.5 ? a : b).placement.pictureURL, more: more, soft: (f < 0.5 ? a : b).placement.soft)
     }
 
     /// The placement in the reader, whose layout past 1000 points is not the site's.
@@ -106,8 +147,13 @@ public struct CoverPlan: Sendable, Equatable {
             return t
         }
         out.picture?.x += shift
+        for k in out.more.indices { out.more[k].box.x += shift }
         return out
     }
 
-    public func title(for page: URL) -> String? { pages[SiteURL.key(page)]?.title ?? nil }
+    /// The page's name in one line.
+    public func title(for page: URL) -> String? { coverTitle(for: page)?.replacingOccurrences(of: "\n", with: " ") }
+
+    /// The title as the page sets it: a line break where a part of it stands in a block of its own.
+    public func coverTitle(for page: URL) -> String? { pages[SiteURL.key(page)]?.title ?? nil }
 }

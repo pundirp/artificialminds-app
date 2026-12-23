@@ -7,6 +7,7 @@ import WebKit
 /// It only listens: a tap, a scroll up or down and everything else that begins at the edge goes to the page. A finger that
 /// lands in the first 30 points counts. From 16 points on, where the page's own things begin, the page is asked first what
 /// lies under the finger: a table scrolled away from its start, a slider or a drawing moved by hand keeps the drag.
+/// While the share menu or a sheet is up, the swipe is that one's: it closes the menu and leaves the page where it is.
 struct EdgeBack: UIViewRepresentable {
     static let strip: CGFloat = 30
     /// The page's margin: nothing of the page begins before it.
@@ -47,7 +48,7 @@ struct EdgeBack: UIViewRepresentable {
         func leave() { pan.view?.removeGestureRecognizer(pan) }
 
         func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive t: UITouch) -> Bool {
-            guard let screen = g.view else { return false }
+            guard let screen = g.view, !ShareMenuButton.isOpen, !hasSheet else { return false }
             let x = t.location(in: screen).x
             guard x >= 0, x <= EdgeBack.strip else { return false }
             touch += 1
@@ -62,6 +63,14 @@ struct EdgeBack: UIViewRepresentable {
                 if self.waiting { self.waiting = false; if self.pageKeeps == false { self.back() } }
             }
             return true
+        }
+
+        /// Something stands over this screen.
+        private var hasSheet: Bool {
+            var next: UIResponder? = self
+            while let n = next, !(n is UIViewController) { next = n.next }
+            guard let up = (next as? UIViewController)?.presentedViewController else { return false }
+            return !up.isBeingDismissed
         }
 
         override func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {

@@ -55,6 +55,8 @@ final class ShareMenuButton: UIButton {
     var heading: String { didSet { if heading != oldValue { menu = choices() } } }
     /// The menu has closed.
     var onEnd: (() -> Void)?
+    /// The menu of some share button is on the screen, or still leaving it.
+    private(set) static var isOpen = false
     private var copied = false
     private var copies = 0
 
@@ -114,10 +116,23 @@ final class ShareMenuButton: UIButton {
         menu = choices()
     }
 
+    override func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willDisplayMenuFor configuration: UIContextMenuConfiguration,
+                                         animator: (any UIContextMenuInteractionAnimating)?) {
+        super.contextMenuInteraction(interaction, willDisplayMenuFor: configuration, animator: animator)
+        Self.isOpen = true
+    }
+
+    /// A page that goes while its menu is up (a link from outside) leaves no menu behind.
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil { Self.isOpen = false }
+    }
+
     override func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willEndFor configuration: UIContextMenuConfiguration,
                                          animator: (any UIContextMenuInteractionAnimating)?) {
         super.contextMenuInteraction(interaction, willEndFor: configuration, animator: animator)
         let end = { [weak self] in
+            Self.isOpen = false
             guard let self else { return }
             self.say(copied: false)
             self.onEnd?()
@@ -126,7 +141,7 @@ final class ShareMenuButton: UIButton {
     }
 }
 
-/// Share in the reader's bar.
+/// Share in the bar of an article or an experiment.
 struct ShareMenuIcon: UIViewRepresentable {
     var heading: String
     var target: () -> ShareTarget
