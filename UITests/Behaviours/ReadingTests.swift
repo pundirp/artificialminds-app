@@ -6,7 +6,7 @@ final class ReadingTests: FingerCase {
     func testAnEssayCanBeReadToItsEnd() {
         launch()
         openEssay(.finch)
-        let end = app.webViews.staticTexts["Read next"].firstMatch
+        let end = app.webViews.staticTexts["Continue reading"].firstMatch
         appears(end, "the end of the essay, somewhere down the page")
         let part = pagePart, room = readable, far = end.frame.minY
         XCTAssertGreaterThan(far, room.height * 6, "the whole essay is there: its end is \(Int(far)) points down")
@@ -27,7 +27,7 @@ final class ReadingTests: FingerCase {
         say("the end, \(Int(far)) points down, reached with \(flicks) flicks")
         drag(-0.6 * room.height)
         let next = pageItems().filter { $0.type == .link && $0.frame.minY > end.frame.minY && room.contains($0.middle) }
-        XCTAssertFalse(next.isEmpty, "links to other essays stand on the screen under Read next")
+        XCTAssertFalse(next.isEmpty, "links to other essays stand on the screen under Continue reading")
     }
 
     /// The app is quit in the middle of an essay and comes back to the same essay at the same place, in the text size the

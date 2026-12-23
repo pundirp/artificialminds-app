@@ -37,7 +37,7 @@ jobs:
     name: ${{ matrix.tag }}
     needs: plan
     runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 30
+    timeout-minutes: 29
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -59,8 +59,8 @@ jobs:
           echo "VS checked out $(git rev-parse --short HEAD)"
           mkdir -p .vs vs-out artifacts
           if [ "${{ matrix.kind }}" = old ]; then
-            # The app as main 2a37bc87 has it, under this branch's tests.
-            git fetch -q --depth 1 $URL 2a37bc879e4883083981983cfaf6704ab66675b1 > /dev/null || { echo "VS fetch of main failed"; exit 1; }
+            # The app as main has it, under this branch's tests.
+            git fetch -q --depth 1 $URL 12a3e0d635ab3abe79d04d23ed4bb757cabc601e > /dev/null || { echo "VS fetch of main failed"; exit 1; }
             rm -rf App
             git checkout -q FETCH_HEAD -- App AMCore Starter Contract Pages Widget > /dev/null || exit 1
             echo "VS the app is main's"
@@ -142,7 +142,7 @@ jobs:
             perl -e 'alarm shift; exec @ARGV' "$(left)" xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
               -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/artifacts/$n.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
             echo "VS $n rc=$?, $(( $(date +%s) - JOB_T0 )) s"
-            { grep -E "^(MS|SF|PN|HCM|RB|VL|LH)\||^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-900 | python3 -u .vs/scrub.py | tee "vs-out/$n.txt"
+            { grep -E "^(MS|FG|SF|PN|HCM|RB|VL|LH)\||^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-900 | python3 -u .vs/scrub.py | tee "vs-out/$n.txt"
             mkdir -p ".vs/att-$n"; xcrun xcresulttool export attachments --path "artifacts/$n.xcresult" --output-path ".vs/att-$n" > /dev/null 2>&1
             python3 -I .github/h8/shots.py ".vs/att-$n" "vs-out/$n"
           }
