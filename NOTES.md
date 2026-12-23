@@ -1093,4 +1093,4 @@ The bundle was refreshed on 23 December from the live site. That day's site diff
 - The site names the menu drawings by the article's number (`p1` to `p12`), the app asks by the piece's id. `tools/bundle-pages.py` and `tools/bundle-cards.py` keep each drawing under the address the app asks for. Before `app.json` lists these files, `App/Support/SiteCards.swift` must ask by number.
 - The site's search index has the numbers 1 to 12 itself, so it is bundled byte for byte.
 
-Order, on one copy of the site: copy `search-index.json`, `gallery-from-site.py`, `bundle-files.py`, `bundle-pages.py`, `bundle-cards.py`, `sync-index-words.py`, then `check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json`.
+Order, on one copy of the site: copy `search-index.json`, `gallery-from-site.py`, `bundle-files.py`, `bundle-pages.py`, `bundle-cards.py`, `sync-index-words.py`, `reading-minutes.py`, then `check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json`.
