@@ -56,6 +56,15 @@
     if (/gradient/.test(s.webkitMaskImage || s.maskImage || '')) return true;
     return ['::before', '::after'].some((x) => { const q = getComputedStyle(p, x); return q.content !== 'none' && q.position === 'absolute' && q.bottom === '0px' && /gradient/.test(q.backgroundImage); });
   }
+  // The part of a line's box that holds its letters, from the top of a capital to the foot of a "g". The box itself is as
+  // tall as the font asks for, 1.2 to 1.4 times the size, and the boxes of two lines set close touch where no ink does.
+  const pen = document.createElement('canvas').getContext('2d'), inks = new Map();
+  function ink(e, q) {
+    const s = style(e), key = [s.fontStyle, s.fontWeight, '100px', s.fontFamily].join(' ');
+    if (!inks.has(key)) { pen.font = key; const m = pen.measureText('Hg'), all = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent; inks.set(key, [(m.fontBoundingBoxAscent - 70) / all, (m.fontBoundingBoxAscent + 21) / all]); }
+    const [from, to] = inks.get(key), high = q.bottom - q.top;
+    return [q.top + high * from, q.top + high * to];
+  }
   const outerSVG = (e) => { let o = e.ownerSVGElement; while (o && o.parentElement && o.parentElement.closest('svg')) o = o.parentElement.closest('svg'); return o; };
   const turned = (e) => { const m = e.ownerSVGElement && e.getScreenCTM && e.getScreenCTM(); return !!m && Math.abs(m.b) > .02; };
 
@@ -86,16 +95,16 @@
     for (const q of range.getClientRects()) {
       if (q.width < 2 || q.height < 4) continue;
       const before = faults.length;
-      let l = q.left, r = q.right, a = q.top, b = q.bottom, gone = false, scrolls = false;
+      let l = q.left, r = q.right, [a, b] = tilt ? [q.top, q.bottom] : ink(e, q), gone = false, scrolls = false;
       if (drawing) {
         const d = drawing.getBoundingClientRect(), over = Math.max(r - d.right, d.left - l), down = Math.max(b - d.bottom, d.top - a);
-        if (style(drawing).overflowX !== 'visible' && (over > 3 || down > (b - a) * .4)) add('CUT', e, n.data, Math.max(over, down), q);
+        if (style(drawing).overflowX !== 'visible' && (over > 3 || down > (b - a) * .2 + 1)) add('CUT', e, n.data, Math.max(over, down), q);
       }
       for (const c of list) {
         const across = /auto|scroll/.test(c.x), along = /auto|scroll/.test(c.y);
         if (b <= c.r.top + 2 || a >= c.r.bottom - 2 || r <= c.r.left + 1 || l >= c.r.right - 1) { gone = true; if (across || along) scrolls = true; break; }
         if (!across && c.x !== 'visible' && !scrolls && !c.dots) { const by = Math.max(r - c.r.right, c.r.left - l); if (by > 2) add('CUT', e, n.data, by, q); }
-        if (!along && c.y !== 'visible' && !scrolls && !c.fades) { const by = Math.max(b - c.r.bottom, c.r.top - a); if (by > (b - a) * .3) add('CUT', e, n.data, by, q); }
+        if (!along && c.y !== 'visible' && !scrolls && !c.fades) { const by = Math.max(b - c.r.bottom, c.r.top - a); if (by > (b - a) * .15 + 1) add('CUT', e, n.data, by, q); }
         if (across || along) scrolls = true;
         l = Math.max(l, c.r.left); r = Math.min(r, c.r.right); a = Math.max(a, c.r.top); b = Math.min(b, c.r.bottom);
       }
@@ -114,12 +123,12 @@
   }
 
   texts.sort((x, y) => x.a - y.a);
-  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length && texts[j].a < texts[i].b - 3; j++) {
+  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length && texts[j].a < texts[i].b - 1; j++) {
     const x = texts[i], y = texts[j];
     if (x.n === y.n || x.tilt || y.tilt || x.home !== y.home || (!x.svg && (x.e.contains(y.e) || y.e.contains(x.e)))) continue;
     if (x.e.closest('sup, sub, rt') || y.e.closest('sup, sub, rt')) continue;
     const wide = Math.min(x.r, y.r) - Math.max(x.l, y.l), high = Math.min(x.b, y.b) - y.a;
-    if (wide <= 3 || high <= .45 * Math.min(x.b - x.a, y.b - y.a)) continue;
+    if (wide <= 3 || high <= .25 * Math.min(x.b - x.a, y.b - y.a)) continue;
     if (x.t.trim() === y.t.trim() && Math.abs(x.l - y.l) < 2 && Math.abs(x.a - y.a) < 2) continue;      // the same words twice, one the other's edge
     add('OVER', x.e, x.t.trim().slice(0, 28) + ' / ' + y.t.trim().slice(0, 28), wide, { left: Math.min(x.l, y.l), right: Math.max(x.r, y.r), top: x.a, bottom: Math.max(x.b, y.b) });
   }

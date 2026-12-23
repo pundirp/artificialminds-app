@@ -110,7 +110,7 @@ export async function layout(check, { root, out, only }) {
 
   // One line for one kind of fault in one part of a page, with its windows and sizes, its worst number and an example.
   const groups = new Map();
-  // Faults the owner's list already holds are printed as KNOWN and do not fail the check, at the sizes they are known
+  // Faults that known-faults.json already holds are printed as KNOWN and do not fail the check, at the sizes they are known
   // at and no other. One that is cured fails it, so that its row goes.
   const known = JSON.parse(fs.readFileSync(path.join(HERE, 'known-faults.json'), 'utf8')).filter((k) => k.check === check);
   const same = (k, f) => k.page === f.page && k.kind === f.kind && k.where === f.where && k.words === f.words && k.width === f.width && k.text.includes(f.factor);

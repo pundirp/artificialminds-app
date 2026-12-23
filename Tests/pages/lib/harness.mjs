@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { appLayer } from './app-layer.mjs';
+import { fontFile, standIns } from './fonts.mjs';
 
 const SITE = 'https://artificial-minds.org';
 const MIME = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', webp: 'image/webp',
@@ -31,7 +32,7 @@ export function site(root) {
   const lost = pieces.filter((p) => !bundled.has(new URL(p.url).pathname)).map((p) => p.url);
   if (lost.length) throw new Error('Starter/app.json names pages that are not in Pages/manifest.json: ' + lost.join(', '));
   if (!pages.length) throw new Error('Pages/manifest.json holds no page');
-  return { root, files, pieces: byPath, pages, layer };
+  return { root, files, pieces: byPath, pages, layer, fonts: standIns() };
 }
 
 // WKUserScript's two moments. At document start the page's root element exists; Playwright's script runs a little before.
@@ -47,12 +48,15 @@ export async function open(browser, s, target, size, factor) {
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== SITE) return route.abort();     // the app's rule list refuses every other host too
+    const font = fontFile(url.pathname);
+    if (font) return route.fulfill({ status: 200, contentType: MIME.woff2, body: fs.readFileSync(font) });
     const file = s.files[SITE + url.pathname] || s.files[SITE + decodeURI(url.pathname)];
     if (!file) { notes.push('MISSING ' + url.pathname); return route.fulfill({ status: 404, body: '' }); }
     return route.fulfill({ status: 200, contentType: MIME[file.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(path.join(s.root, file)) });
   });
   const page = await context.newPage();
   page.on('pageerror', (e) => notes.push('SCRIPT ' + String(e.message).slice(0, 160)));
+  await page.addInitScript({ content: style(s.fonts) });
   if (experiment) await page.addInitScript({ content: style(s.layer.experiment.style) + atEnd(s.layer.experiment.end(factor)) });
   else await page.addInitScript({ content: handler + '\n' + s.layer.essay.start + '\n' + style(s.layer.essay.style) + '\n' + atEnd(s.layer.essay.end) });
   await page.goto(target.url, { waitUntil: 'load', timeout: 60000 });
@@ -77,6 +81,7 @@ export async function open(browser, s, target, size, factor) {
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 2) { scrollTo(0, y); await frame(); }
     scrollTo(0, 0);
     await document.fonts.ready;
+    if (!document.fonts.check('16px "Iowan Old Style"')) throw new Error('the stand-in fonts did not load');
   });
   await settle(page, notes);
   return { page, notes, close: () => context.close() };
@@ -92,6 +97,7 @@ export async function setText(p, target, factor) {
 // Until the page's boxes stand still for four looks in a row.
 async function settle(page, notes) {
   const still = await page.evaluate(async () => {
+    await document.fonts.ready;
     const look = () => { let n = document.documentElement.scrollHeight, k = 0; document.querySelectorAll('figure, .panel, .stage, h2, #am-ending').forEach((e) => { const r = e.getBoundingClientRect(); n += (r.top + r.height * 3 + r.width * 7) * (++k % 97); }); return Math.round(n); };
     let last = look(), calm = 0;
     for (let i = 0; i < 60 && calm < 4; i++) { await new Promise((f) => setTimeout(f, 60)); const now = look(); calm = now === last ? calm + 1 : 0; last = now; }

@@ -7,5 +7,6 @@
   {"check": "layout-widths", "page": "folding-a-protein-folding-a-shirt", "kind": "CUT", "where": "#networks > .g-title", "words": "Describe photographs", "width": 320, "text": [1], "says": "the card title \"Describe photographs\" loses its last letters"},
   {"check": "layout-widths", "page": "folding-a-protein-folding-a-shirt", "kind": "CUT", "where": "#s-how-every-deep-learning-network-works > .am-wide", "words": "Reinforcement learning.", "width": 320, "text": [1.35], "says": "the bold words \"Reinforcement learning.\" beside their picture lose their last letters"},
   {"check": "layout-widths", "page": "c08-where-light-begins", "kind": "CUT", "where": "#spectrum > #lanehint", "words": "Drag up to place", "width": 320, "text": [1.35], "says": "\"Drag up to place\" loses its first words at the side"},
-  {"check": "layout-widths", "page": "about", "kind": "SIDEWAYS", "where": ".octopus", "words": "the page is 337 wide in a window of 320", "width": 320, "text": [1.35], "says": "the drawing of the octopus runs 17 points past the side"}
+  {"check": "layout-widths", "page": "about", "kind": "SIDEWAYS", "where": ".octopus", "words": "the page is 337 wide in a window of 320", "width": 320, "text": [1.35], "says": "the drawing of the octopus runs 17 points past the side"},
+  {"check": "layout-widths", "page": "your-order-is-on-the-truck", "kind": "BROKEN", "where": "#fig-one-word-two-numbers > .fc-code", "words": "amt", "width": 320, "text": [1, 1.35], "says": "the code \"sum(order.amt)\" breaks before its last letter"}
 ]
