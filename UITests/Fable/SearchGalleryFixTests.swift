@@ -515,8 +515,9 @@ final class SearchGalleryFixTests: XCTestCase {
         XCTAssertEqual(arrows.map(\.frame), arrowFrames)
         XCTAssertEqual(place.frame, placeFrame)
         XCTAssertTrue(arrows.allSatisfy(\.isHittable))
+        // Since 22 December 2026 the note stands above the advance row, at the full width of the text column.
         for f in arrowFrames + [placeFrame] {
-            XCTAssertFalse(note.frame.minX < f.maxX && note.frame.maxX > f.minX, "the note keeps clear of \(f)")
+            XCTAssertLessThan(note.frame.minY, f.minY, "the note stands above \(f)")
         }
         let label = place.label
         arrows.last?.tap()
@@ -526,8 +527,8 @@ final class SearchGalleryFixTests: XCTestCase {
         shot("B25-3-next")
     }
 
-    /// Finding 12: the title on the centre line and every button in one place, with a note and without one.
-    func testTitleCentredAndButtonsStill() {
+    /// Finding 12: the title on the text column's left edge (on the centre line until 22 December 2026) and every button in one place, with a note and without one.
+    func testTitleOnTheColumnAndButtonsStill() {
         launch()
         openViewer()
         var seen: [[CGRect]] = []
@@ -535,7 +536,7 @@ final class SearchGalleryFixTests: XCTestCase {
             step(note: wanted)
             sleep(1)
             let title = any("viewer-title").frame
-            XCTAssertEqual(title.midX, window.midX, accuracy: 1)
+            XCTAssertEqual(title.minX, max(12, window.midX - 320), accuracy: 1)
             seen.append([app.buttons["More"].firstMatch.frame, any("viewer-close").frame] + arrows.map(\.frame))
             shot("12-note-\(wanted)")
         }

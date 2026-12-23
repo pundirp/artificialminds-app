@@ -316,11 +316,12 @@ final class ShellTests: XCTestCase {
             about.tap()
             sleep(1)
         }
-        // B-09: the More button's right edge is at the picture's right edge, not 80 points short of it.
+        // B-09: More ends the text column, which is as wide as the picture on a phone and 640 points in the middle of an iPad.
         let more = app.buttons["More"].firstMatch
         if more.exists {
             note("B09-edges", "picture \(before)\nmore \(more.frame)")
-            if before.width > 600 { XCTAssertGreaterThan(more.frame.maxX, before.maxX - 30) }
+            let window = app.windows.firstMatch.frame
+            XCTAssertEqual(more.frame.maxX, min(window.maxX - 12, window.midX + 320), accuracy: 1, "More at the end of the text column")
             XCTAssertLessThanOrEqual(more.frame.minY, app.windows.firstMatch.frame.maxY)
             XCTAssertGreaterThanOrEqual(more.frame.minY, before.maxY - 0.5, "no control sits on the picture")
         }

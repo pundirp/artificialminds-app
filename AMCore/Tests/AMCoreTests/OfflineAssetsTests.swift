@@ -49,3 +49,35 @@ final class OfflineAssetsTests: XCTestCase {
         XCTAssertNoThrow(try JSONDecoder().decode(Ledger.self, from: Data(#"{"files":{},"opened":{},"keep":[]}"#.utf8)))
     }
 }
+
+/// `Fetcher.imageOnDevice`: the copy `file` would give, read at once.
+final class ImageOnDeviceTests: XCTestCase {
+    private func picture(_ name: String) throws -> Data {
+        // A whole one-pixel PNG, told apart by bytes after its end.
+        var d = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")!
+        d.append(Data(name.utf8))
+        return d
+    }
+
+    func testSeededListedAndMissing() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("image-on-device-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try FileStore(root: root)
+        let fetcher = Fetcher(client: Nothing(), store: store)
+        let url = URL(string: "https://artificial-minds.org/stillpoint/_img/a-600w.png")!
+        XCTAssertNil(fetcher.imageOnDevice(url, expected: nil))
+        let old = try picture("old"), new = try picture("new")
+        await fetcher.seed([(url, old)])
+        XCTAssertEqual(fetcher.imageOnDevice(url, expected: nil)?.data, old)
+        let hash = try store.put(new)
+        XCTAssertEqual(fetcher.imageOnDevice(url, expected: hash)?.data, new, "the copy the index lists comes first")
+        XCTAssertEqual(fetcher.imageOnDevice(url, expected: String(repeating: "0", count: 64))?.data, old, "else the copy that is here")
+        let page = URL(string: "https://artificial-minds.org/stillpoint/_img/b-600w.png")!
+        await fetcher.seed([(page, Data("<html>sign in</html>".utf8))])
+        XCTAssertNil(fetcher.imageOnDevice(page, expected: nil), "a page kept as a picture is no picture")
+    }
+
+    private struct Nothing: HTTPClient {
+        func send(_ request: HTTPRequest) async throws -> HTTPResponse { throw NetError.offline }
+    }
+}

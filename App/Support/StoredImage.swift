@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import AMCore
 
 /// Addresses that answered 404 (or gave no picture) in this session, so a tile goes straight to its fallback the
@@ -43,9 +44,62 @@ enum GalleryTileState: Equatable {
     }
 }
 
-/// A picture from the site, read from the device's store first (the same path the reader uses).
-/// It sits in a box of its own size and average colour and fades in over it, so nothing jumps
-/// when it arrives (mock round 7, "Fast and never blank").
+/// Pictures already decoded, so a picture on the device is drawn in the first frame of its view. The owner,
+/// 22 December 2026: every picture seemed to load under a white film. It faded in for 0.35 s over a pale box, and in
+/// the viewer the larger file faded over the small one.
+@MainActor
+enum DecodedPictures {
+    private static let cache: NSCache<NSString, UIImage> = {
+        let c = NSCache<NSString, UIImage>()
+        c.totalCostLimit = 120 << 20
+        return c
+    }()
+    /// Main-thread time spent on decoding since the run loop last turned. Past the limit the rest load as before, off
+    /// the main thread, so a screen of many pictures does not hold up its own first frame.
+    private static var spent = 0.0
+    private static let limit = 0.06
+
+    static func kept(_ hash: String) -> UIImage? { cache.object(forKey: hash as NSString) }
+
+    static func keep(_ image: UIImage, _ hash: String, at url: URL) {
+        byURL.setObject(hash as NSString, forKey: url as NSURL)
+        cache.setObject(image, forKey: hash as NSString, cost: Int(image.size.width * image.size.height * image.scale * image.scale) * 4)
+    }
+
+    private static let byURL = NSCache<NSURL, NSString>()
+
+    /// The picture at this address as the device holds it, now; nil when it is not here.
+    static func now(_ url: URL, _ expected: String?, _ fetcher: Fetcher) -> UIImage? {
+        if let h = expected ?? byURL.object(forKey: url as NSURL) as String?, let image = kept(h) { return image }
+        guard spent < limit else { return nil }
+        let began = CACurrentMediaTime()
+        defer {
+            if spent == 0 { DispatchQueue.main.async { spent = 0 } }
+            spent += CACurrentMediaTime() - began
+        }
+        guard let (data, hash) = fetcher.imageOnDevice(url, expected: expected) else { return nil }
+        if let image = kept(hash) { byURL.setObject(hash as NSString, forKey: url as NSURL); return image }
+        guard let image = UIImage(data: data)?.preparingForDisplay() else { return nil }
+        keep(image, hash, at: url)
+        return image
+    }
+
+    /// Decodes pictures that will soon be on the screen, off the main thread.
+    static func warm(_ pictures: [(url: URL, hash: String?)], _ fetcher: Fetcher) {
+        for p in pictures {
+            if let h = p.hash ?? byURL.object(forKey: p.url as NSURL) as String?, kept(h) != nil { continue }
+            Task.detached(priority: .userInitiated) {
+                guard let (data, hash) = fetcher.imageOnDevice(p.url, expected: p.hash),
+                      let image = UIImage(data: data)?.preparingForDisplay() else { return }
+                await MainActor.run { keep(image, hash, at: p.url) }
+            }
+        }
+    }
+}
+
+/// A picture from the site, read from the device's store first (the same path the reader uses). A picture on the device
+/// is there in the first frame. One that must load waits as a box of its own size and `tint`, then appears at once, at
+/// full strength: nothing fades over it, and nothing jumps when it arrives.
 struct StoredImage: View {
     @Environment(AppModel.self) private var model
     var url: URL?
@@ -69,27 +123,39 @@ struct StoredImage: View {
     @State private var loadedURL: URL?
     @State private var failure: String?
 
+    /// The picture to draw now: the one loaded for this address, else the device's own copy of it, else what is
+    /// already drawn, else the stand-in.
+    private var shown: UIImage? {
+        if let image, loadedURL == url { return image }
+        guard let fetcher = model.fetcher else { return image }
+        if let url, !MissingPictures.urls.contains(url),
+           let here = DecodedPictures.now(url, hash ?? model.listedHash(url), fetcher) { return here }
+        if let image { return image }
+        return standIn.flatMap { DecodedPictures.now($0, model.listedHash($0), fetcher) }
+    }
+
     var body: some View {
+        let picture = shown
         // The tint takes the box it is given and the picture is laid over it, so a filling picture
         // is cut to the box. (As a ZStack, a filling picture made the box itself grow past its frame
         // and spill over the next rows: Home's bands and Latest, CI run 2.)
         // The tint holds the place only until the picture is in: a picture with clear parts (the manor's sky)
         // must show the paper through them, not the tint (sitting 6).
-        (image == nil ? tint : Color.clear)
+        (picture == nil ? tint : Color.clear)
             .overlay {
-                if let image {
-                    Image(uiImage: image)
+                if let picture {
+                    Image(uiImage: picture)
                         .resizable()
                         .aspectRatio(contentMode: contentMode)
                         // Artwork keeps its colours under Smart Invert (hunt app-review-5): every picture the app
                         // draws (gallery, viewer, Home, Latest, the reader's cover) comes through here.
                         .accessibilityIgnoresInvertColors()
-                        .transition(.opacity.animation(.easeOut(duration: Motion.pictureFadeIn)))
+                        .transition(.identity)
                         .accessibilityHidden(alt.isEmpty)
                 }
             }
             .overlay {
-                if image == nil, let failure {
+                if picture == nil, let failure {
                     Text(failure).font(Theme.serif(17)).foregroundStyle(Theme.inkSoft)
                         .multilineTextAlignment(.center).padding(16)
                         .accessibilityIdentifier("picture-failed")
@@ -131,12 +197,16 @@ struct StoredImage: View {
                 guard !Task.isCancelled else { return }
                 // Decoded off the main thread; a 600 px picture decodes in a few milliseconds.
                 let data = f.data
-                let img = await Task.detached(priority: .userInitiated) { UIImage(data: data)?.preparingForDisplay() }.value
+                var img = DecodedPictures.kept(f.hash)
+                if img == nil {
+                    img = await Task.detached(priority: .userInitiated) { UIImage(data: data)?.preparingForDisplay() }.value
+                }
                 // Detached decoding can finish after a replacement load has already
                 // succeeded or failed. Only the current load may publish either result.
                 guard !Task.isCancelled else { return }
                 if let img {
-                    withAnimation(.easeOut(duration: Motion.pictureFadeIn)) { image = img }
+                    DecodedPictures.keep(img, f.hash, at: u)
+                    image = img
                     loadedURL = u
                     failure = nil
                     tileState?.wrappedValue = .loaded

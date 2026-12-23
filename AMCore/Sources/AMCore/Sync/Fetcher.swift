@@ -61,7 +61,9 @@ public struct BundledFile: Sendable, Equatable {
 public actor Fetcher {
     let client: HTTPClient
     let store: FileStore
-    var ledger: Ledger
+    var ledger: Ledger { didSet { held.set(ledger) } }
+    /// Which file the device holds for each address, readable without waiting for this actor (`imageOnDevice`).
+    private nonisolated let held = HeldFiles()
     let ledgerURL: URL?
     /// Pages and their files carried in the app (read-only; never copied into the store, never dropped).
     let bundle: [String: BundledFile]
@@ -83,6 +85,7 @@ public actor Fetcher {
     public init(client: HTTPClient, store: FileStore, ledger: Ledger = Ledger(), ledgerURL: URL? = nil,
                 bundle: [String: BundledFile] = [:]) {
         self.client = client; self.store = store; self.ledger = ledger; self.ledgerURL = ledgerURL; self.bundle = bundle
+        held.set(ledger)
     }
 
     /// True when the app carries this file as the index wants it (the keep loop need not fetch it).
@@ -376,6 +379,19 @@ public actor Fetcher {
         return nil
     }
 
+    /// The picture `file(_:expected:)` would answer with from the device, read at once and without waiting for this
+    /// actor, so a view can draw it in its first frame; nil when the device holds no whole copy. Marks nothing as
+    /// used and asks no network: the caller still calls `file`.
+    public nonisolated func imageOnDevice(_ url: URL, expected: String?) -> (data: Data, hash: String)? {
+        let key = SiteURL.key(url)
+        // Under the hash the index lists, a stored file is whole.
+        if let h = expected, let d = store.data(h) { return (d, h) }
+        if let b = bundle[key], expected == nil || expected == b.hash, let d = try? Data(contentsOf: b.file) { return (d, b.hash) }
+        if let (h, checked) = held.file(key), let d = store.data(h), checked || Self.validImage(d) { return (d, h) }
+        if let b = bundle[key], let d = try? Data(contentsOf: b.file) { return (d, b.hash) }
+        return nil
+    }
+
     /// The network's copy, checked against the index's hash (one cache-busting retry), kept under its real hash.
     func fetchAndKeep(_ url: URL, expected: String?) async throws -> Fetched {
         let key = SiteURL.key(url)
@@ -530,5 +546,16 @@ public enum MIME {
         case "ico": return "image/x-icon"
         default: return "application/octet-stream"
         }
+    }
+}
+
+/// The ledger's addresses, hashes and checked pictures behind a lock, for `Fetcher.imageOnDevice`.
+private final class HeldFiles: @unchecked Sendable {
+    private let lock = NSLock()
+    private var files: [String: String] = [:]
+    private var checked: Set<String> = []
+    func set(_ ledger: Ledger) { lock.withLock { files = ledger.files; checked = ledger.verifiedImages } }
+    func file(_ key: String) -> (hash: String, checked: Bool)? {
+        lock.withLock { files[key].map { ($0, checked.contains($0)) } }
     }
 }
