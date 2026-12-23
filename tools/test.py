@@ -651,8 +651,9 @@ def combine(a, rows, level, lost, root):
     starts = [p["started_at"] for p in parts if p.get("attempt", 1) == now]
     starts.append(float(os.environ.get("AM_JOB_STARTED") or time.time()))
     took = time.time() - min(starts)
-    if level.get("budget_for") == "each job":       # the Mac is waited for, and that wait is no fault of the tests
-        took, notes, more = longest_job(a.combine, parts)
+    each = level.get("budget_for") == "each job"
+    if each:       # a wait for a machine or for a package is no fault of the tests
+        took, notes, more = longest_job(a.combine, parts, any(r["kind"] == "screen" for r in rows))
         wrong += more
     s = summarise(a.command, "whole level", rows, results, took, budget, flaky_limit=level.get("flaky_limit"))
     if any(r["kind"] == "screen" for r in rows):
@@ -661,7 +662,7 @@ def combine(a, rows, level, lost, root):
     s["problems"] += wrong + lost + [f"{x}: two jobs ran it" for x in sorted(twice)]
     for n in sorted({p.get("attempt", 1) for p in parts} - {now}):
         old = [p for p in parts if p.get("attempt", 1) == n]
-        took = max(p["ended_at"] for p in old) - min(p["started_at"] for p in old)
+        took = max(p["ended_at"] - p["started_at"] for p in old) if each else max(p["ended_at"] for p in old) - min(p["started_at"] for p in old)
         s["notes"].append(f"{sum(k == n for k, _ in latest.values())} result(s) are from attempt {n} of this run, which "
                           f"took {seconds_words(took)}; the time above is attempt {now}'s alone")
         if budget and took > budget:       # else a second look at a slow run would make it green
@@ -676,10 +677,12 @@ def combine(a, rows, level, lost, root):
     return finish(s, a.out, a.command)
 
 
-def longest_job(folder, parts):
+def longest_job(folder, parts, mac_job):
     """The time of the longest job, a line on each, and what is wrong. mac.json is the Mac job's own clock."""
     notes, wrong, took = [], [], [p["ended_at"] - p["started_at"] for p in parts]
     notes += [f"{p['scope']}: {seconds_words(p['ended_at'] - p['started_at'])} on {'the Mac' if p['scope'] == 'kind build' else 'Linux'}" for p in parts]
+    if not mac_job:
+        return max(took, default=0), notes, wrong
     path = next((os.path.join(b, "mac.json") for b, _, files in os.walk(folder) if "mac.json" in files), None)
     try:
         with open(path or "", encoding="utf-8") as f:

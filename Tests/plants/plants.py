@@ -133,6 +133,7 @@ plant("titles-do-not-wrap", "largest-text-fits", "A long title in Latest runs of
 plant("words-over-words", "largest-text-fits", "Two lines in Settings are printed over each other", says="over each other")
 plant("half-a-picture-passes", "apple-cut-picture", "A picture that came in half is taken for whole", says="", devices=("se",))
 plant("half-an-avif-passes", "apple-avif-picture", "A picture in the AVIF form that came in half is taken for whole", says="", devices=())
+plant("store-goes-to-the-cloud", "apple-store-no-backup", "The app's store of pages is put into the iCloud backup", says="XCTAssertEqual failed", devices=())
 plant("a-switch-ships", "release-build", "A test switch is left on in the build for Apple", says="holds the test switch", devices=())
 
 HAS = 'TestSwitch.plant == "%s"'
@@ -172,6 +173,7 @@ APP = [
      '        TestSwitch.plant == "text-size-stays" ? 1 : ReadingSize.factor(step: TestSwitch.plant == "text-size-grows-half" ? min(textStep, 1.15) : textStep, scale: dynamicTypeScale, ceiling'),
     ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "max(Self.farthest, fraction)", 'max(ProcessInfo.processInfo.arguments.contains("place-lost-under-a-picture") ? 0 : Self.farthest, fraction)'),
     ("AMCore/Sources/AMCore/Sync/Fetcher.swift", "        guard !data.isEmpty else { return false }\n        let boxed", '        guard !data.isEmpty else { return false }\n        if ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] == "1" { return true }\n        let boxed'),
+    ("AMCore/Sources/AMCore/Store/FileStore.swift", "v.isExcludedFromBackup = true", 'v.isExcludedFromBackup = ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] != "1"'),
     ("App/Reader/SiteWebView.swift", "            parent.onEvent(.navigate(route))\n            return .cancel\n",
      '''            if ["back-is-60-points-off", "outside-link-moves-the-page"].contains(TestSwitch.plant) { webView.scrollView.contentOffset.y += 60 }
             if TestSwitch.plant != "outside-link-dead" { parent.onEvent(.navigate(route)) }

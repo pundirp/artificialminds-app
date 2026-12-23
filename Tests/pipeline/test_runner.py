@@ -4,6 +4,8 @@ import importlib.util
 import io
 import json
 import os
+import re
+import shutil
 import tempfile
 import unittest
 from unittest import mock
@@ -122,8 +124,9 @@ class Runner(unittest.TestCase):
         self.assertIn("used twice", self.run_level([row(), row()])[1])
 
     # joining the jobs
-    def join(self, rows, parts):
+    def join(self, rows, parts, **how):
         folder = os.path.join(self.root, "parts")
+        shutil.rmtree(folder, ignore_errors=True)
         for i, part in enumerate(parts):
             more = {} if isinstance(part, list) else part
             part = more.pop("results") if more else part
@@ -132,7 +135,7 @@ class Runner(unittest.TestCase):
                 json.dump({"started_at": 1000, "ended_at": 1010, "attempt": 1, "results": part, **more}, f)
         os.makedirs(folder, exist_ok=True)
         with mock.patch.object(runner.time, "time", return_value=1020):
-            return self.run_level(rows, "--combine", folder)
+            return self.run_level(rows, "--combine", folder, **how)
 
     @staticmethod
     def result(id, status="passed"):
@@ -142,6 +145,28 @@ class Runner(unittest.TestCase):
         status, out = self.join([row("a"), row("b")], [[self.result("a")], [self.result("b")]])
         self.assertEqual(status, 0, out)
         self.assertIn("Time 20 s", out)
+
+    EACH = {**LEVELS, "quick": {"budget_seconds": 300, "budget_for": "each job"}}
+
+    def test_each_job_has_the_budget_and_a_wait_does_not_count(self):
+        # One job waited 15 minutes for a package server before its clock started: the tests of both took under 5 minutes.
+        early, late = {"results": [self.result("a")], "started_at": 0, "ended_at": 200, "scope": "kind check"}, {"results": [self.result("b")], "started_at": 900, "ended_at": 1015, "scope": "kind pages"}
+        status, out = self.join([row("a"), row("b")], [dict(early), dict(late)], levels=self.EACH)
+        self.assertEqual(status, 0, out)
+        self.assertIn("Time 3 min 20 s of 5 min 00 s", out)
+        self.assertIn("kind pages: 1 min 55 s on Linux", out)
+        self.assertNotIn("Mac", out)
+        self.assertEqual(self.join([row("a"), row("b")], [dict(early), dict(late)], levels=LEVELS)[0], 1)       # one clock for all would be over
+
+    def test_a_slow_job_is_over_the_budget_also_after_a_rerun(self):
+        slow = {"results": [self.result("a")], "started_at": 0, "ended_at": 301, "scope": "kind check"}
+        status, out = self.join([row("a")], [dict(slow)], levels=self.EACH)
+        self.assertEqual(status, 1)
+        self.assertIn("over budget: 5 min 01 s", out)
+        with mock.patch.dict(os.environ, {"GITHUB_RUN_ATTEMPT": "2"}):
+            status, out = self.join([row("a")], [dict(slow)], levels=self.EACH)
+        self.assertEqual(status, 1)
+        self.assertIn("attempt 1 was over budget itself", out)
 
     def test_a_job_that_left_nothing_shows_as_not_run(self):
         status, out = self.join([row("a"), row("b")], [[self.result("a")]])
@@ -175,6 +200,16 @@ class Runner(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GITHUB_RUN_ATTEMPT": "2"}):
             status, out = self.join([row("a")], [{"results": [self.result("a")], "attempt": 2}, first])
         self.assertEqual(status, 0, out)
+
+    def test_a_unit_test_that_linux_leaves_out_runs_in_the_gate(self):
+        # testTheStoreIsExcludedFromBackup once ran nowhere: Linux skipped it, and no other row asked for it.
+        rows = runner.load_register(ROOT)["rows"]
+        gate = [r for r in rows if "gate" in r["levels"]]
+        for r in rows:
+            for test in {**r.get("allowed_skips", {}), **r.get("not_on_linux", {})}:
+                name = test.split("/")[1]
+                asked = [g["id"] for g in gate if test in g["tests"] or re.search(rf"\b{name}\b", g.get("must_print", ""))]
+                self.assertTrue(asked, f"{test} is left out on Linux and no row of the gate asks for it, so it runs nowhere")
 
     def test_two_jobs_that_ran_one_row(self):
         self.assertIn("two jobs ran it", self.join([row("a")], [[self.result("a")], [self.result("a")]])[1])

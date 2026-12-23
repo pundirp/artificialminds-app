@@ -2,9 +2,15 @@
 
 looser(old, new) compares two trees and returns lines, each one thing that lets more through than before: a test, a check
 or a row that is gone, a limit that was raised, a fault that was listed as known, a new way out of a test. It cannot tell
-an honest change from a dishonest one, and does not try: it makes both visible. What only gets stricter is not listed.
+an honest change from a dishonest one, and does not try: it makes both visible. A row, a list or a limit that only gets
+stricter is not listed, and neither is a check that is only added. A line that changed inside an existing test is always
+shown, the old text and the new.
+
+What it cannot see: whether a changed line is right, whether a new test measures what its name says, and what a value
+means that comes from the app's own code. It shows text, and somebody has to read it.
 A tree is anything with paths() and read(path), where read gives None for a file that is not there.
 """
+import collections
 import difflib
 import json
 import os
@@ -19,7 +25,9 @@ SWIFT = ("UITests/", "AMCore/Tests/")
 # The programs and lists that judge everything else. A change here is listed whatever it is: read it.
 JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
                     r"|Tests/(pages|link|words)/.*\.(py|mjs|js)|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
-                    r"|Testing/isolated/.*)$")
+                    r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*)$")
+ASSIGNS = re.compile(r"^(?!(?:if|guard|for|while|return|switch|case|else)\b)(?:(?:let|var) +)?\(?(\w[\w.]*)[^=<>!\"(]*[-+*]?(?<![=<>!])=(?!=)")
+ACCEPTED = "Tests/pipeline/accepted-losses.json"
 SCRIPT_TESTS = re.compile(r"^(Tests/pipeline/test_\w+\.py|tools/test-[\w-]+\.js)$")
 CHECKS = check_rules.MEASURES + r"|\bXCTFail\s*\(|\b(bring|bringFirst|paste|typeWords)\s*\("
 LIMITS = r"\b(accuracy|within|timeout|most|least|seconds|tolerance|limit|times|patience\w*)\b"
@@ -74,8 +82,16 @@ def looser(old, new):
         a, b = old.read(path), new.read(path)
         if a != b:
             what = "is gone" if b is None else "is new" if a is None else "changed, " + size_of_change(a, b)
-            out.append(f"the judge: {path} {what}: read it")
+            out.append(f"the judge: {path} {what}: read it" + (f". {lost(new, path)}" if b is None else ""))
     return out
+
+
+def lost(tree, path):
+    """What goes with a judge that is gone, in the words of accepted-losses.json. Its author wrote them: compare."""
+    row = next((r for r in data(tree, ACCEPTED, {}).get("losses", []) if r.get("gone") == path), None)
+    if row is None:
+        return f"{ACCEPTED} does not say what is lost with it"
+    return f"LOST WITH IT, until {row.get('until')}: {' '.join(row.get('lost') or ['nothing is written down'])}"
 
 
 def size_of_change(a, b):
@@ -274,33 +290,67 @@ def shape(line):
     return re.sub(r"(?<![\w.])-?\d[\d_]*(?:\.\d+)?(?!\w)", "#", line)
 
 
+def minus(a, b):
+    """The lines of a that b does not have, each as often as it is too many."""
+    left, out = collections.Counter(b), []
+    for x in a:
+        if left[x]:
+            left[x] -= 1
+        else:
+            out.append(x)
+    return out
+
+
 def changed(path, key, a, b):
     """What a test, or a helper that tests use, lets through now and did not before."""
     out, where = [], f"{path}: {key}"
     if a == b:
         return out
+    went, came, seen = minus(a, b), minus(b, a), set()
     before, after = (sum(len(re.findall(CHECKS, x)) for x in body) for body in (a, b))
     if after < before:
         out.append(f"{where}: {before} checks before, {after} now")
     for pattern, word in WAYS_OUT.items():
-        fresh = [x for x in b if re.search(pattern, x) and x not in a]
+        fresh = [x for x in came if re.search(pattern, x)]
         if sum(bool(re.search(pattern, x)) for x in b) > sum(bool(re.search(pattern, x)) for x in a):
             out += [f"{where}: {word} is new: {brief(x)}" for x in fresh[:4]]
+            seen.update(fresh[:4])
     watched = re.compile(CHECKS + "|" + LIMITS + r"|\babs\(|\bguard\b|\bwhile\b")
-    gone = [x for x in a if x not in b and watched.search(x)]
-    come = [x for x in b if x not in a]
+    gone, come = [x for x in went if watched.search(x)], list(came)
     for line in gone:
         twin = next((x for x in come if shape(x) == shape(line)), None)
         if twin:
             come.remove(twin)
-            for (word, was), (_, now) in zip(numbers(line), numbers(twin)):
-                if was != now and not (re.fullmatch(LIMITS, word) and word != "least" and now < was):
-                    out.append(f"{where}: {word or 'a number'} was {was:g}, now {now:g}: {brief(twin)}")
+            seen.update((line, twin))
+            softer = [f"{where}: {word or 'a number'} was {was:g}, now {now:g}: {brief(twin)}" for (word, was), (_, now) in zip(numbers(line), numbers(twin))
+                      if was != now and not (re.fullmatch(LIMITS, word) and word != "least" and now < was)]
+            out += softer or [f"{where}: assertion changed. It was: {brief(line)} It is: {brief(twin)}"]
             continue
         near = difflib.get_close_matches(line, come, 1, 0.5)
         if near:
             come.remove(near[0])
-        out.append(f"{where}: a check changed. It was: {brief(line)} It is: {brief(near[0]) if near else 'gone'}")
+        seen.update([line, *near])
+        out.append(f"{where}: assertion changed. It was: {brief(line)} It is: {brief(near[0]) if near else 'gone'}")
+    # The lines that feed the checks: a number that is now compared with itself, or a constant where a measurement was.
+    named = {m[1] for x in a if (m := ASSIGNS.match(x))}
+    for line in [x for x in went if x not in seen and ASSIGNS.match(x)]:
+        name = ASSIGNS.match(line)[1]
+        heir = next((x for x in come if (m := ASSIGNS.match(x)) and m[1] == name), None) or next(iter(difflib.get_close_matches(line, come, 1, 0.5)), None)
+        if heir:
+            come.remove(heir)
+        seen.update([line, heir])
+        out.append(f"{where}: a value changed. It was: {brief(line)} It is: {brief(heir) if heir else 'gone'}")
+    for line in come:
+        m = ASSIGNS.match(line)
+        if m and m[1] in named:
+            seen.add(line)
+            out.append(f"{where}: a value is set once more: {brief(line)}")
+    # All else that is not a check that was only added: what the test does on its way.
+    left = [sum(x not in seen for x in went), sum(x not in seen and not re.search(CHECKS, x) for x in came)]
+    if any(left):
+        out.append(f"{where}: its other lines changed, {left[0]} out, {left[1]} in: read it")
+    if minus(a, went) != minus(b, came):
+        out.append(f"{where}: its lines stand in another order: read it")
     return out
 
 

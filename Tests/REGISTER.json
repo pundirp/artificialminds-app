@@ -2,7 +2,8 @@
  "about": "What the tests of this app cover. Tests/README.md says how to read it and how to add a row.",
  "levels": {
   "quick": {
-   "budget_seconds": 300
+   "budget_seconds": 300,
+   "budget_for": "each job"
   },
   "gate": {
    "budget_seconds": 1200,
@@ -54,7 +55,7 @@
    "limit_seconds": 280,
    "expect_tests": 451,
    "allowed_skips": {
-    "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone"
+    "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
    },
    "not_on_linux": {
     "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch": "it is written for macOS alone; the gate's row apple-avif-picture runs it there",
@@ -409,12 +410,34 @@
    "kind": "build",
    "run": [
     "python3",
-    "Tests/gate/apple_pictures.py"
+    "Tests/gate/apple_pictures.py",
+    "ImageResponseTests"
    ],
    "tests": [
     "Tests/gate/apple_pictures.py"
    ],
    "must_print": "testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch\\]' passed",
+   "limit_seconds": 240
+  },
+  {
+   "id": "apple-store-no-backup",
+   "name": "What the app keeps on the phone stays out of the iCloud backup",
+   "area": "Logic with no screen",
+   "levels": [
+    "gate"
+   ],
+   "devices": [],
+   "kind": "build",
+   "run": [
+    "python3",
+    "Tests/gate/apple_pictures.py",
+    "DeepMutationStoreTests"
+   ],
+   "bundle": "AMCoreTests",
+   "tests": [
+    "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup"
+   ],
+   "must_print": "testTheStoreIsExcludedFromBackup\\]' passed",
    "limit_seconds": 240
   },
   {

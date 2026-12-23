@@ -1,10 +1,11 @@
-# The quick check: everything that needs no screen, on GitHub's Linux machines alone, in at most 5 minutes.
+# The quick check: everything that needs no screen, on GitHub's Linux machines alone. Each job has at most 5
+# minutes for its tests, and the clock starts when what it needs is installed.
 #
 #   unit:    the app's unit tests (AMCore), in a Swift container. Search takes half of
 #            their time, so it has a machine of its own: on a slow machine all of them together took over 4 minutes
 #   checks:  the check tools, the bundle checks, the JavaScript reader tests, the rules and their own tests
 #   pages:   the article layout in WebKit: every row of level quick and kind "pages" in Tests/REGISTER.json
-#   quick:   joins the summaries, and fails when a check did not run or the level took over its budget
+#   quick:   joins the summaries, and fails when a check did not run or a job took over its budget
 #
 # What runs is written in Tests/REGISTER.json; tools/test.py runs it.
 name: Quick check
@@ -35,13 +36,14 @@ jobs:
       matrix:
         row: [unit-logic, unit-search]   # a unit row that is missing here shows as "did not run" in the last job
     container: swift:6.4.3-noble
-    timeout-minutes: 7
+    timeout-minutes: 12
     steps:
-      - name: Start the clock
-        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - name: Python for the runner
+        timeout-minutes: 5
         run: command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
+      - name: Start the clock
+        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run the unit tests
         run: python3 tools/test.py quick --kind unit --only ${{ matrix.row }}
       - uses: actions/upload-artifact@v7
@@ -72,10 +74,8 @@ jobs:
   pages:
     name: Article layout
     runs-on: ubuntu-24.04
-    timeout-minutes: 7
+    timeout-minutes: 18             # up to 9 for the libraries; the tests themselves have the level's 5
     steps:
-      - name: Start the clock
-        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - name: WebKit kept from an earlier run
         uses: actions/cache@v5
@@ -90,13 +90,17 @@ jobs:
         run: npx playwright install webkit
       - name: The system libraries WebKit needs
         working-directory: Tests/pages
-        # The package servers hang now and then (15 minutes in run 51358047478). It tests nothing, so it may be asked again.
+        timeout-minutes: 9
+        # The package servers hang now and then (15 minutes in run 51358047478). It tests nothing, so it may be asked again,
+        # and it stands before the clock of the tests.
         run: |
           for try in 1 2 3; do
-            if timeout -k 5 100 npx playwright install-deps webkit > /tmp/deps.txt 2>&1; then exit 0; fi
+            if timeout -k 5 160 npx playwright install-deps webkit > /tmp/deps.txt 2>&1; then exit 0; fi
             echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
           done
           tail -20 /tmp/deps.txt; exit 1
+      - name: Start the clock
+        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run the page checks
         run: python3 tools/test.py quick --kind pages
       - uses: actions/upload-artifact@v7

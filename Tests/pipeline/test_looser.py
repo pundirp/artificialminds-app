@@ -75,6 +75,74 @@ class Looser(unittest.TestCase):
         t.scale(LINKS, "accuracy: ", 100)
         self.assertListed(t, "accuracy was ", lines=1)
 
+    # the seven ways in which the last verifier blinded the library under every screen test, with nothing listed
+    BLIND = {
+        "every page is the right page": ("Places.swift", "return plain(words.joined()).contains(plain(essay.title))", "return true"),
+        "no layout has a fault": ("Screen.swift", "return (shown.count, bad)", "return (shown.count, [])"),
+        "letters always grow": ("Screen.swift", "return grown.isEmpty ? 0 : Double(grown[grown.count / 2])", "return 1.35"),
+        "a blank page has ink": ("Screen.swift", "return Double(px.filter { abs(Int($0) - paper) > 10 }.count) / Double(max(1, px.count))", "return 1 + Double(paper)"),
+        "what covers a thing does not count": ("Screen.swift", "{ e.exists && e.isHittable }", "{ e.exists }"),
+        "things may lie over each other": ("Screen.swift", "> 0.12 * min(", "> 0.95 * min("),
+        "failures that mention a height are dropped": ("FingerCase.swift", None, "\nextension FingerCase {\n    override func record(_ issue: XCTIssue) {\n"
+                                                      "        if !issue.compactDescription.contains(\"height\") { super.record(issue) }\n    }\n}\n"),
+    }
+
+    def test_a_blinded_library(self):
+        for name, (file, old, new) in self.BLIND.items():
+            with self.subTest(name):
+                t, path = Changed(), "UITests/Finger/" + file
+                if old is None:         # a new function, so no function that was there before has changed
+                    t.new[path] = t.read(path) + new
+                else:
+                    t.swap(path, old, new)
+                self.assertListed(t, f"the judge: {path} changed")
+
+    def test_a_plant_made_cruder(self):
+        t = Changed()
+        t.swap("Tests/plants/plants.py", 'says="holds the test switch"', 'says=""')
+        self.assertListed(t, "the judge: Tests/plants/plants.py changed, 1 line(s) out, 1 in", lines=1)
+
+    # a faked value that feeds an honest check
+    def test_a_number_compared_with_itself(self):
+        t = Changed()
+        t.swap(LINKS, "let now = atRest(link)", "let now = stood")
+        self.assertListed(t, "a value changed. It was: let now = atRest(link) It is: let now = stood", lines=1)
+
+    def test_a_constant_where_a_measurement_was(self):
+        t = Changed()
+        t.swap(LINKS, "let now = atRest(link)", "let now = CGRect(x: 0, y: 200, width: 40, height: 20)")
+        self.assertListed(t, "a value changed. It was: let now = atRest(link) It is: let now = CGRect(", lines=1)
+
+    def test_a_value_set_once_more(self):
+        t = Changed()
+        t.swap(LINKS, "        XCTAssertEqual(now.midY", "        do { }\n        now = stood\n        XCTAssertEqual(now.midY")
+        self.assertListed(t, "a value is set once more: now = stood")
+
+    def test_a_check_that_compares_something_else(self):
+        t = Changed()
+        t.swap(LINKS, "XCTAssertEqual(now.midY, stood.midY,", "XCTAssertEqual(now.midY, now.midY,")
+        self.assertListed(t, "assertion changed. It was: XCTAssertEqual(now.midY, stood.midY,", "It is: XCTAssertEqual(now.midY, now.midY,", lines=1)
+
+    def test_a_step_that_goes_or_moves(self):
+        t = Changed()
+        t.swap(HOME, "        launch()\n", "        launch()\n        launch()\n")
+        self.assertListed(t, "its other lines changed, 0 out, 1 in: read it", lines=1)
+        t = Changed()
+        t.swap(LINKS, "        let now = atRest(link)\n", "")
+        t.swap(LINKS, "        let stood = atRest(link)\n", "        let stood = atRest(link)\n        let now = atRest(link)\n")
+        self.assertListed(t, "its lines stand in another order: read it", lines=1)
+
+    def test_a_workflow_that_goes_says_what_is_lost(self):
+        t = Changed()
+        t.new[".github/workflows/gate.yml"] = None
+        self.assertListed(t, "gate.yml is gone: read it. Tests/pipeline/accepted-losses.json does not say what is lost with it", lines=1)
+        before = Changed()              # main as it was, with ci.yml in it
+        before.new[".github/workflows/ci.yml"] = "name: CI\n"
+        line = looser.looser(before, self.main)
+        self.assertEqual(len(line), 1, line)
+        for words in ("ci.yml is gone", "LOST WITH IT, until 2026-12-30", "349 older screen tests in 62 classes", "no longer run on an iPhone simulator"):
+            self.assertIn(words, line[0])
+
     def test_an_early_return_on_the_iphone(self):
         t = Changed()
         t.swap(LINKS, "        launch()\n", "        if !isPad { return }\n        launch()\n")
@@ -110,7 +178,7 @@ class Looser(unittest.TestCase):
         # Seen in December: a red test was changed to accept either chapter, and merged with no new run.
         t = Changed()
         t.swap(HOME, "XCTAssertEqual(cards(), all,", "XCTAssertTrue(!cards().isEmpty,")
-        self.assertListed(t, "a check changed. It was: XCTAssertEqual(cards(), all,", lines=1)
+        self.assertListed(t, "assertion changed. It was: XCTAssertEqual(cards(), all,", lines=1)
 
     # the other ways
     def test_more_ways_out_of_a_test(self):
@@ -135,16 +203,20 @@ class Looser(unittest.TestCase):
         t = Changed()
         t.scale("UITests/Finger/Places.swift", "patience = ", 10)
         t.scale("UITests/Finger/Screen.swift", "accuracy: ", 10)
-        self.assertListed(t, "patience was ", "FingerCase/standsWhereItStood: accuracy was ", lines=2)
+        self.assertListed(t, "patience was ", "FingerCase/standsWhereItStood: accuracy was ",
+                          "the judge: UITests/Finger/Places.swift changed", "the judge: UITests/Finger/Screen.swift changed", lines=4)
 
     def test_what_gets_stricter_is_not_listed(self):
         t = Changed()
-        t.scale(LINKS, "accuracy: ", 0.5)
-        t.scale("UITests/Finger/Places.swift", "patience = ", 0.5)
         t.swap(HOME, "        launch()\n", '        launch()\n        XCTAssertTrue(tab("Home").isSelected)\n')
         t.json("Tests/pages/known-faults.json", lambda d: d.pop())
         t.json("Tests/pipeline/required-gate.json", lambda d: d.update(budget_seconds=900))
         self.assertListed(t, lines=0)
+
+    def test_a_stricter_number_is_shown_as_a_change(self):
+        t = Changed()
+        t.scale(LINKS, "accuracy: ", 0.5)
+        self.assertListed(t, "assertion changed. It was: XCTAssertEqual(now.midY, stood.midY, accuracy: 12", lines=1)
 
     def test_the_lists_of_what_is_let_through(self):
         t = Changed()
@@ -154,7 +226,8 @@ class Looser(unittest.TestCase):
         t.swap("Tests/pipeline/old-screen-tests.txt", "PolishTests\n", "PolishTests\nQuickTests\n")
         t.swap("Tests/plants/plants.py", 'plant("copy-link-wrong-address"', 'plant("another"')
         self.assertListed(t, "a known break of a rule added: continue-on-error", "a flaky test forgiven added: link-and-back", "times was", "is no longer looked for",
-                          "the class QuickTests joined", "the planted fault copy-link-wrong-address is gone", lines=6)
+                          "the class QuickTests joined", "the planted fault copy-link-wrong-address is gone",
+                          "the judge: Tests/plants/plants.py changed", lines=7)
 
     def test_a_known_fault_that_grows(self):
         t = Changed()

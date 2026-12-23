@@ -16,3 +16,6 @@ artifacts/
 .tools/
 # Python leaves these beside a script it ran
 __pycache__/
+# What the gate's jobs keep in their copy
+.gate/
+gate-out/

@@ -15,13 +15,14 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
 
 ## The levels
 
-- `quick` runs on every push, on Linux alone, in at most 5 minutes.
+- `quick` runs on every push, on Linux alone. Each of its jobs has at most 5 minutes for its tests. The time in which
+  GitHub's package servers bring what a test needs does not count, and has a limit of its own.
 - `gate` runs when a branch is ready to merge: the screen tests on the owner's Mac, and the article layout at every text
   size on Linux beside them. Each job has at most 20 minutes. The wait for the Mac does not count.
 - `full` runs after a build that the owner will look at. The gate's screen tests belong to it too. It has no workflow yet.
   Its row `link-drift` compares the bundle with the website and needs a copy of the site in `artifacts/site`.
 
-A level fails when a row fails, when a row that was to run did not, or when the level takes longer than its budget.
+A level fails when a row fails, when a row that was to run did not, or when a job takes longer than its budget.
 In the quick check nothing is tried a second time. A screen test that fails is tried once more, and a pass on the second
 try is printed as `flaky`, never as a plain pass. The gate fails when more than 2 results are flaky, and when one test is
 flaky on both devices. Each gate of main keeps its summary for 90 days, and every later gate reads the last two. A test
@@ -104,6 +105,8 @@ quick check and the gate, and the quick check fails for a row that has none.
     python3 tools/test.py plant checks       all that Linux can show, about 12 minutes (Swift: the unit tests too)
     gh workflow run gate.yml --ref <branch> -f ref=<branch> -f plants=<name>       for a screen test, on the owner's Mac
 
+The scratch copy holds what git knows: `git add` a new test file first.
+
 Several names stand with commas between them. All screen faults together take longer than one job may, so run them by
 halves. Plant a bug that somebody could really make: the right thing, slightly wrong. When the quick check says that a
 planted fault no longer fits, the code has moved. Move the fault to where the behaviour lives now.
@@ -120,7 +123,8 @@ and then becomes main. From a checkout of main:
    commit. When main has moved in the meantime, go back to step 1. Put several finished branches into one, to save gates.
 
 Both steps list what the branch made looser than main: tests, checks, rows, devices and planted faults that went, numbers
-that grew, new skips and early returns, new known faults, and every change to the judge itself. When the list is not empty,
+that grew, new skips and early returns, new known faults, each line that changed inside an existing test, and every change to
+the judge itself, the finger library and the planted faults among them. It shows text and cannot tell whether a line is right. When the list is not empty,
 a second agent who did not write the branch reads it. Then `prepare <branch> --read-by <agent>` writes that name into the
 commit. Without a name nothing is made.
 
@@ -151,6 +155,8 @@ The Mac takes two jobs at once. The concurrency groups in the workflows say who 
   computer. A build that is in TestFlight already can go to Apple without GitHub.
 - **A check is red on main.** The next merge is the repair, or takes back what broke it (`git revert`, on a branch that goes the same way). Nothing else goes in.
   Do not rerun it until it is green: a pass on the second try is a fault that shows half the time.
+- **The testing system itself is to be taken back out of main.** `git revert -m 1 <its merge commit>` also removes quick.yml
+  and gate.yml, so that commit gets no checks and a rule on main refuses it. The owner sets the rule to Disabled first.
 - **A path of the Mac is in a public log.** The job "No path of the Mac in public" is red and names the run. Delete the
   log with the command it prints, then cure the step that printed it. The same search for any run, also a cancelled one:
   `python3 Tests/pipeline/scan_log.py --run <id>`.
@@ -163,9 +169,23 @@ The Mac takes two jobs at once. The concurrency groups in the workflows say who 
 3. To extend it: write the test, add its row to `REGISTER.json` and to `required-<level>.json`, plant a fault, see it fail.
 4. To repair it: the tools have tests of their own in `Tests/pipeline/test_*.py`. They run first in the quick check.
 
-What nothing here covers yet: about 300 old screen tests in `UITests/` run in no workflow until the full run is built.
-Nor does any test see a phone with a Dynamic Island, an iPad window, an older iOS, an update over an older version, or a
+What nothing here covers yet stands in the next section. Nor does any test see a phone with a Dynamic Island, an iPad window, an older iOS, an update over an older version, or a
 page that arrives from the live site. Those need a person, or the full run.
+
+## Accepted for now (23 December 2026)
+
+`ci.yml` is gone, and these things went with it. The full run is to bring them back by 30 December 2026.
+
+- 349 older screen tests in 62 classes (`Tests/pipeline/old-screen-tests.txt`) run in no workflow until the full run exists.
+  The gate's screen tests cover the behaviours in the register and no more.
+- The unit tests no longer run on an iPhone simulator. They run on Linux, and the 13 on pictures and on the store run on the
+  owner's Mac too. One test of a cut-off picture runs on the iPhone SE simulator.
+- No push builds with the Xcode of GitHub's own Macs, which makes the uploads, and nothing keeps a picture of every screen.
+
+Before any App Store review the old suite must run once, and somebody reads its result.
+
+`Tests/pipeline/accepted-losses.json` holds the same, and `ready.py` prints it when a workflow or a tool goes. Take a row
+out there and a line out here when the loss is made good.
 
 ## The unit tests
 

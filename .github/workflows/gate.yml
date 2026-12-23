@@ -254,10 +254,8 @@ jobs:
     needs: [tree]
     if: ${{ !inputs.plants }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 32             # up to 9 for the libraries; the check itself has 10
     steps:
-      - name: Start the clock
-        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.tree.outputs.head }}
@@ -277,13 +275,17 @@ jobs:
         run: npx playwright install webkit
       - name: The system libraries WebKit needs
         working-directory: Tests/pages
-        # The package servers hang now and then (15 minutes in run 51358047478). It tests nothing, so it may be asked again.
+        timeout-minutes: 9
+        # The package servers hang now and then (15 minutes in run 51358047478). It tests nothing, so it may be asked again,
+        # and it stands before the clock of the tests.
         run: |
           for try in 1 2 3; do
-            if timeout -k 5 100 npx playwright install-deps webkit > /tmp/deps.txt 2>&1; then exit 0; fi
+            if timeout -k 5 160 npx playwright install-deps webkit > /tmp/deps.txt 2>&1; then exit 0; fi
             echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
           done
           tail -20 /tmp/deps.txt; exit 1
+      - name: Start the clock
+        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run the text size check
         run: python3 tools/test.py gate --kind pages
       - uses: actions/upload-artifact@v7
