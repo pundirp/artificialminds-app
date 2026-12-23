@@ -90,7 +90,13 @@ jobs:
         run: npx playwright install webkit
       - name: The system libraries WebKit needs
         working-directory: Tests/pages
-        run: npx playwright install-deps webkit > /tmp/deps.txt 2>&1 || { tail -20 /tmp/deps.txt; exit 1; }
+        # The package servers hang now and then (15 minutes in run 51358047478). It tests nothing, so it may be asked again.
+        run: |
+          for try in 1 2 3; do
+            if timeout -k 5 100 npx playwright install-deps webkit > /tmp/deps.txt 2>&1; then exit 0; fi
+            echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
+          done
+          tail -20 /tmp/deps.txt; exit 1
       - name: Run the page checks
         run: python3 tools/test.py quick --kind pages
       - uses: actions/upload-artifact@v7
