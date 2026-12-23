@@ -464,23 +464,20 @@ final class ShellFixTests: XCTestCase {
         XCTAssertTrue(app.buttons["tile-1"].firstMatch.waitForExistence(timeout: 10))
         sleep(3)
         shot("menu")
-        // The drawing stands on the paper: its box is 96 by 64 at the row's left, and no tint shows round it.
+        // The drawing stands on the website's pink ground, the top of its card.
         for id in ["1", "2a", "2b", "3", "4", "5"] {
             let tile = app.buttons["tile-" + id].firstMatch
             app.bringMenuRow(tile)
             guard tile.exists else { XCTFail("no tile \(id)"); continue }
             let p = Pixels(tile.screenshot().image)
-            let s = Double(p.w) / Double(tile.frame.width)
-            var white = 0, all = 0, drawn = 0
-            for y in stride(from: 8.0, to: Double(tile.frame.height) - 8, by: 1.0) {
-                for x in stride(from: 1.0, to: 95.0, by: 1.0) {
-                    all += 1
-                    if p.isWhite(Int(x * s), Int(y * s)) { white += 1 }
-                    if p.isDark(Int(x * s), Int(y * s)) { drawn += 1 }
-                }
+            let s = Double(p.w) / Double(tile.frame.width), width = Double(tile.frame.width)
+            var drawn = 0
+            for y in stride(from: 16.0, to: width * 0.62, by: 1.0) {
+                for x in stride(from: 16.0, to: width - 16, by: 1.0) where p.isDark(Int(x * s), Int(y * s)) { drawn += 1 }
             }
-            say("tile \(id): \(white) white points of \(all), \(drawn) dark")
-            XCTAssertGreaterThan(Double(white) / Double(max(1, all)), 0.1, "tile \(id) stands on paper")
+            let ground = p.rgb(Int(30 * s), Int(10.5 * s))
+            say("tile \(id): ground \(ground), \(drawn) dark")
+            XCTAssertTrue(ground.0 > 249 && (5...15).contains(ground.0 - ground.2), "tile \(id) stands on pink")
             XCTAssertGreaterThan(drawn, 20, "tile \(id) has its drawing")
         }
     }
