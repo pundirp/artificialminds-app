@@ -152,7 +152,7 @@ jobs:
           SIM="$(cat .vs/sim.txt)"; TOP="$PWD"
           python3 .github/v2/server.py .vs/port 2.5 > /dev/null 2>&1 & SRV=$!; sleep 1
           export TEST_RUNNER_AM_V2_SLOW="$(cat .vs/port)"
-          for t in testFilmEmpty testFilmShipped; do for tree in . old; do
+          for t in ${{ matrix.sel }}; do for tree in . old; do
             [ -d "$tree/App" ] || continue; side=new; [ "$tree" = . ] || side=old
             xcrun simctl uninstall "$SIM" org.artificial-minds.app > /dev/null 2>&1
             . .github/v2/rec.sh start "$SIM"

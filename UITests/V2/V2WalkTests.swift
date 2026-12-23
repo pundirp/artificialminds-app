@@ -75,4 +75,16 @@ final class V2WalkTests: V2Base {
     func testFilmEmpty() throws { try film(["-uiTestingFirstLaunch"]) }
     /// The app as shipped, first launch.
     func testFilmShipped() throws { try film(["-uiTestingFreshFolder"]) }
+
+    /// The opening of cards, of tiles in the grid, and of articles (three times), as shipped.
+    func testFilmOpenings() throws {
+        app.launchArguments = try args("AM_V2_SLOW", ["-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingFreshFolder"])
+        mark("launch"); app.launch(); _ = tab("Home").waitForExistence(timeout: 40); sleep(3)
+        for n in [2, 3] { any("band-\(n)").tap(); mark("card\(n)"); sleep(3) }
+        any("open-card-line").tap(); mark("article"); sleep(5); logo.tap(); mark("logo"); sleep(3)
+        app.buttons["Menu"].firstMatch.tap(); sleep(2); app.buttons["tile-2a"].firstMatch.tap(); mark("article2"); sleep(6); logo.tap(); sleep(3)
+        tab("Gallery").tap(); sleep(2); scroll(0.6); sleep(1)
+        let tile = app.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.minY > 150 && $0.frame.maxY < W.height - 90 && $0.frame.width > 60 }
+        tile?.tap(); mark("tile"); sleep(4); mark("end")
+    }
 }

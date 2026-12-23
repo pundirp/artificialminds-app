@@ -100,7 +100,7 @@ final class V2ViewerTests: V2Base {
     func test04Hands() {
         open("warm-room")
         let p = pic("warm-room"), first = count.label, whole = p.frame
-        p.pinch(withScale: 2.5, velocity: 2); sleep(1)
+        p.pinch(withScale: isPad ? 6 : 2.5, velocity: 2); sleep(1)   // the iPad's recogniser wants a larger spread (ShellRetestTests)
         shot("viewer-zoomed")
         check(p.frame.width > whole.width * 1.3, "pinch enlarges: \(Int(whole.width)) to \(Int(p.frame.width))")
         check(arrows.allSatisfy(\.isHittable), "zoomed: the arrows can still be tapped")
@@ -109,6 +109,7 @@ final class V2ViewerTests: V2Base {
         check(count.label == first, "zoomed: a drag stays on this picture")
         for _ in 0..<3 where p.frame.width > whole.width * 1.02 { p.pinch(withScale: 0.3, velocity: -2); sleep(1) }
         check(abs(p.frame.width - whole.width) < 3, "pinch back gives the whole picture: \(Int(p.frame.width))")
+        if p.frame.width > whole.width + 3 { p.doubleTap(); sleep(1); say("a double tap brought it back: \(Int(p.frame.width))") }
         p.doubleTap(); sleep(1)
         let big = p.frame.width; p.doubleTap(); sleep(1)
         check(big > whole.width * 1.3 && abs(p.frame.width - whole.width) < 3, "double tap in and out: \(Int(big)) and \(Int(p.frame.width))")
