@@ -21,7 +21,7 @@ struct HomeView: View {
             let width = g.size.width.rounded()
             Group {
                 switch Layout.home(width: Double(width)) {
-                case .bands: HomeBands(cards: cards, width: width)
+                case .bands: HomeBands(cards: cards, width: width, height: g.size.height)
                 case .split, .columns: HomeSplit(cards: cards, width: width, height: g.size.height)
                 }
             }
@@ -108,6 +108,8 @@ struct OpenCardPanel: View {
     var titleSize: CGFloat = 26
     /// The drawing's largest height, where the introduction stands over the card: Read then stays on the screen.
     var drawingHeight: CGFloat = .infinity
+    /// The height the whole card may take, on a phone; none beside the iPad's list, where the card scrolls by itself.
+    var room: CGFloat = .infinity
     /// The card's own margins, which take the tap and the grey too.
     var margins = EdgeInsets()
     var corner: CGFloat = 0
@@ -117,38 +119,9 @@ struct OpenCardPanel: View {
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
-        VStack(alignment: .leading, spacing: 0) {
-            if let art, !art.pics.isEmpty {
-                ArtDrawing(card: art)
-                    .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityHidden(true)
-            } else if let pic = card.picture {
-                StoredImage(url: pic.url, contentMode: .fit, alt: pic.alt)
-                    .aspectRatio(pic.aspect ?? 1.4, contentMode: .fit)
-                    .frame(maxWidth: .infinity)
-            }
-            // The title and Read stay controls for VoiceOver, a keyboard and Voice Control; a finger meets the button
-            // that lies over the whole card.
-            Button { open() } label: {
-                Text(openTitle(art))
-                    .padding(.top, titleSize * 0.875)
-                    .padding(.bottom, titleSize * 0.375)
-                    .frame(minHeight: 44).contentShape(Rectangle())
-            }
-                .buttonStyle(.plain).multilineTextAlignment(.leading)
-                .accessibilityIdentifier(card.opensGallery ? Words.openGallery : Words.read)
-                .font(Theme.serif(titleSize, relativeTo: .title2))
-                .lineSpacing(titleSize * 0.12)
-                .foregroundStyle(Theme.red)
-                .accessibilityAddTraits([.isHeader, .isLink])
-                .modifier(OpeningWords())
-            if let line = card.piece.card?.line ?? card.piece.description {
-                Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
-                    .accessibilityIdentifier("open-card-line")
-                    .modifier(OpeningWords())
-            }
-            foot(art).padding(.top, 10).modifier(OpeningWords())
+        DrawingOverWords(room: room - margins.top - margins.bottom) {
+            VStack(alignment: .leading, spacing: 0) { drawing(art) }
+            VStack(alignment: .leading, spacing: 0) { words(art) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(margins)
@@ -162,6 +135,43 @@ struct OpenCardPanel: View {
                 .buttonStyle(PressTold(pressed: $pressed))
                 .accessibilityHidden(true)
         }
+    }
+
+    @ViewBuilder private func drawing(_ art: HomeArt.Card?) -> some View {
+        if let art, !art.pics.isEmpty {
+            ArtDrawing(card: art)
+                .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityHidden(true)
+        } else if let pic = card.picture {
+            StoredImage(url: pic.url, contentMode: .fit, alt: pic.alt)
+                .aspectRatio(pic.aspect ?? 1.4, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+    @ViewBuilder private func words(_ art: HomeArt.Card?) -> some View {
+        // The title and Read stay controls for VoiceOver, a keyboard and Voice Control; a finger meets the button
+        // that lies over the whole card.
+        Button { open() } label: {
+            Text(openTitle(art))
+                .padding(.top, titleSize * 0.875)
+                .padding(.bottom, titleSize * 0.375)
+                .frame(minHeight: 44).contentShape(Rectangle())
+        }
+            .buttonStyle(.plain).multilineTextAlignment(.leading)
+            .accessibilityIdentifier(card.opensGallery ? Words.openGallery : Words.read)
+            .font(Theme.serif(titleSize, relativeTo: .title2))
+            .lineSpacing(titleSize * 0.12)
+            .foregroundStyle(Theme.red)
+            .accessibilityAddTraits([.isHeader, .isLink])
+            .modifier(OpeningWords())
+        if let line = card.piece.card?.line ?? card.piece.description {
+            Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
+                .accessibilityIdentifier("open-card-line")
+                .modifier(OpeningWords())
+        }
+        foot(art).padding(.top, 10).modifier(OpeningWords())
     }
 
     /// The date and the minutes at the left, Read at the right end of the same line. "Open the gallery" is longer and
@@ -216,6 +226,32 @@ struct OpenCardPanel: View {
     func open() {
         model.openHomeCard = card.id
         model.go(card.opensGallery ? .gallery : .reader(pieceID: card.piece.id, fragment: nil))
+    }
+}
+
+/// The drawing, then the words. Where the two are taller than `room`, the drawing gives way, in the middle of the card and
+/// down to 120 points; a card that is still taller, at the largest text, keeps its whole drawing.
+private struct DrawingOverWords: Layout {
+    var room: CGFloat
+    private let least: CGFloat = 120
+
+    private func sizes(_ width: CGFloat?, _ views: Subviews) -> (drawing: CGSize, words: CGSize) {
+        let words = views[1].sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let whole = views[0].sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let left = room - words.height
+        guard whole.height > left, left >= least, whole.height > 0 else { return (whole, words) }
+        return (views[0].sizeThatFits(ProposedViewSize(width: whole.width * left / whole.height, height: nil)), words)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let s = sizes(proposal.width, subviews)
+        return CGSize(width: proposal.width ?? max(s.drawing.width, s.words.width), height: s.drawing.height + s.words.height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let s = sizes(bounds.width, subviews)
+        subviews[0].place(at: CGPoint(x: bounds.midX, y: bounds.minY), anchor: .top, proposal: ProposedViewSize(s.drawing))
+        subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + s.drawing.height), proposal: ProposedViewSize(width: bounds.width, height: s.words.height))
     }
 }
 
@@ -547,6 +583,8 @@ struct HomeBands: View {
     @Environment(AppModel.self) private var model
     var cards: [HomeCard]
     var width: CGFloat
+    /// The part of the screen the list has between the bar and the tab bar.
+    var height: CGFloat
     @State private var open: String?
     @AppStorage("introDismissed") private var introDismissed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -586,7 +624,7 @@ struct HomeBands: View {
                             VStack(spacing: 0) {
                                 if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
                                 if open == card.id {
-                                    OpenBand(card: card, drag: drag).transition(openTransition)
+                                    OpenBand(card: card, drag: drag, room: height).transition(openTransition)
                                 } else {
                                     closedBand(card, index: i, proxy: proxy).transition(closedTransition)
                                 }
@@ -661,7 +699,8 @@ struct HomeBands: View {
         if reduceMotion {
             open = closing ? nil : card.id
             model.openHomeCard = open
-            proxy.scrollTo(card.id, anchor: .top)
+            // Once the page has its new length, as below.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { proxy.scrollTo(card.id, anchor: .top) }
             return
         }
         let change = Theme.change(HomeMotion.open)
@@ -669,13 +708,23 @@ struct HomeBands: View {
         if closing {
             withAnimation(change.delay(HomeMotion.closeDelay)) { open = nil }
         } else {
-            withAnimation(change) { open = card.id }
-            // As on the website: scroll just enough to show the opened band. The scroll starts on the next turn of the
-            // run loop, once the new layout (one card closing, another opening) is known, not in the same transaction:
-            // computed together, the scroll's target and the two transitions fought, and once a band stood half drawn
-            // for 14 seconds (blind A01, run 4's video, frames 329 to 357).
-            let id = card.id
-            DispatchQueue.main.async { withAnimation(change) { proxy.scrollTo(id, anchor: .top) } }
+            let id = card.id, touches = drag.touches
+            // The whole card in view once it has opened. A scroll can go no further than the page is long at that moment,
+            // so a card low in the list, tapped before the page had grown, stayed where it was, its title and Read under
+            // the screen. When the card has its full height the scroll is asked for again; it moves nothing where the first
+            // one reached the card, and it leaves a list alone that a finger has touched since.
+            withAnimation(change, completionCriteria: .logicallyComplete) { open = card.id } completion: {
+                guard open == id, drag.touches == touches else { return }
+                withAnimation(Theme.change(HomeMotion.sliceFade)) { proxy.scrollTo(id, anchor: .top) }
+            }
+            // As on the website: the scroll goes with the opening. It starts a moment later, once the new layout (one card
+            // closing, another opening) is laid out, not in the same transaction: computed together, the scroll's target
+            // and the two transitions fought, and once a band stood half drawn for 14 seconds (blind A01, run 4's video,
+            // frames 329 to 357).
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                guard open == id, drag.touches == touches else { return }
+                withAnimation(change) { proxy.scrollTo(id, anchor: .top) }
+            }
         }
     }
 }
@@ -836,10 +885,12 @@ struct Lamp: View {
 struct OpenBand: View {
     var card: HomeCard
     var drag: DragGuard
+    /// The height of the list's window: a taller card has a smaller drawing, so that Read is on the screen with it.
+    var room: CGFloat
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle().fill(Theme.red).frame(height: 2)
-            OpenCardPanel(card: card, titleSize: 26, margins: EdgeInsets(top: 14, leading: 16, bottom: 20, trailing: 16), drag: drag)
+            OpenCardPanel(card: card, titleSize: 26, room: room - 3, margins: EdgeInsets(top: 14, leading: 16, bottom: 20, trailing: 16), drag: drag)
         }
     }
 }

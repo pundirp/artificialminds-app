@@ -48,4 +48,28 @@ final class CoverPlanTests: XCTestCase {
         XCTAssertEqual(plan.readerPlacement(for: page, width: 827), plan.placement(for: page, width: 827))
         XCTAssertEqual(plan.readerPlacement(for: wide, width: 1000), plan.placement(for: wide, width: 1000))
     }
+
+    /// A page with two drawings (A Talking Machine of Your Own), one whose title is two blocks and one whose lines are not
+    /// balanced.
+    func testSecondPictureTitleBlocksAndWrap() throws {
+        let page = URL(string: "https://artificial-minds.org/a.html")!, other = URL(string: "https://artificial-minds.org/b.html")!
+        let json = """
+        {"pages": {"https://artificial-minds.org/a.html": {"title": "One\\nTwo", "wrap": "n", "at": [
+          {"fw": 820, "ti": [[87, 400, 646, 40, 40, 44]], "p": [87, 50, 300, 300], "src": "https://artificial-minds.org/1.webp",
+           "more": [{"p": [433, 50, 300, 300], "src": "https://artificial-minds.org/2.webp"}, {"p": [1, 2]}, 7]},
+          {"fw": 834, "ti": [[94, 400, 646, 40, 40, 44]], "p": [94, 50, 300, 300], "src": "https://artificial-minds.org/1.webp",
+           "more": [{"p": [440, 50, 300, 300], "src": "https://artificial-minds.org/2.webp"}]}]},
+         "https://artificial-minds.org/b.html": {"title": "B", "at": [{"fw": 820, "ti": [[16, 9.5, 788, 32, 27, 32.4]]}]}}}
+        """
+        let plan = try CoverPlan.decode(Data(json.utf8))
+        XCTAssertEqual(plan.coverTitle(for: page), "One\nTwo")
+        XCTAssertEqual(plan.title(for: page), "One Two")
+        let mixed = try XCTUnwrap(plan.placement(for: page, width: 827))
+        XCTAssertEqual(mixed.more, [CoverPlan.Picture(box: .init(x: 436.5, y: 50, w: 300, h: 300), url: URL(string: "https://artificial-minds.org/2.webp")!)])
+        XCTAssertFalse(mixed.title[0].balanced)
+        let wide = try XCTUnwrap(plan.readerPlacement(for: page, width: 1034))
+        XCTAssertEqual(wide.more.first?.box.x, 540)
+        let plain = try XCTUnwrap(plan.placement(for: other, width: 820))
+        XCTAssertTrue(plain.title[0].balanced && plain.more.isEmpty)
+    }
 }

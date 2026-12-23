@@ -567,6 +567,10 @@ final class SearchGalleryFixTests: XCTestCase {
             let share = app.buttons["Share"].firstMatch
             XCTAssertTrue(share.waitForExistence(timeout: 5))
             share.tap()
+            // Since 23 December 2026 the system's sheet is behind the share menu's last row, as over an article.
+            let more = app.buttons["More options"].firstMatch
+            XCTAssertTrue(more.waitForExistence(timeout: 5))
+            more.tap()
             let start = Date()
             while !sheetShown(), Date().timeIntervalSince(start) < 60 { usleep(300_000) }
             sleep(4)

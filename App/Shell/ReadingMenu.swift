@@ -176,7 +176,8 @@ private struct ReadingMenu: View {
         let pages = shown.filter { $0.kind == .essay || $0.kind == .gallery }
         let filter = query.trimmingCharacters(in: .whitespacesAndNewlines)
         let about = "About Artificial Minds"
-        let showAbout = filter.isEmpty || ReaderSearch.matches(about, query: filter)
+        // The whole site map has About among its own rows.
+        let showAbout = filter.isEmpty ? !map : ReaderSearch.matches(about, query: filter)
         return VStack(spacing: 0) {
             HStack {
                 InkIcon("am-search", size: 20)
@@ -190,6 +191,8 @@ private struct ReadingMenu: View {
                     InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44).contentShape(Rectangle())
                 }.accessibilityLabel(Words.close)
             }.padding(.top, 12)
+            // Over the list, not in it: the list opens at the open article's row, and this one stays in view.
+            if overReader { row("am-back-short", Words.backToTop, id: "menu-top", turned: 90, action: toTop) }
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -198,7 +201,8 @@ private struct ReadingMenu: View {
                             // The way back from the site map to the articles.
                             row("am-chevron-left", Words.articles, id: "menu-articles") { map = false }
                         }
-                        ArticleMap(query: filter, drag: drag, select: select)
+                        if filter.isEmpty { SiteMapList(drag: drag, select: select) }
+                        else { ArticleMap(query: filter, drag: drag, select: select) }
                         if !showAbout && !shown.contains(where: { page in
                             ReaderSearch.matches(page.title, query: filter) ||
                             page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
@@ -209,7 +213,6 @@ private struct ReadingMenu: View {
                             }.accessibilityIdentifier("menu-full-search")
                         }
                     } else {
-                        if overReader { row("am-back-short", Words.backToTop, id: "menu-top", turned: 90, action: toTop) }
                         Text(Words.articles).font(Theme.serif(15, relativeTo: .footnote)).foregroundStyle(Theme.grey)
                             .padding(.top, 8).padding(.bottom, 6)
                             .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-heading")
@@ -259,23 +262,31 @@ private struct ReadingMenu: View {
     /// others are grey, and a small dot at the right.
     private func article(_ page: Piece, _ number: Int) -> some View {
         let active = current == page.id
+        let count = Text(String(number)).font(Theme.serif(20).monospacedDigit()).foregroundStyle(active ? Theme.ink : Theme.grey)
+        let title = Text(page.title).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        let dot = Circle().fill(Theme.ink).frame(width: 9, height: 9).padding(.trailing, 4).accessibilityHidden(true)
         return Button { drag.tap { select(page.url) } } label: {
-            HStack(spacing: 12) {
-                if !size.isAccessibilitySize {
-                    Group {
-                        if let picture = page.listPicture {
-                            StoredImage(url: picture.url, tint: .clear, contentMode: .fit, alt: "")
-                        } else {
-                            Color.clear
-                        }
-                    }.frame(width: 96, height: 64)
-                }
-                Text(String(number)).font(Theme.serif(20).monospacedDigit()).foregroundStyle(active ? Theme.ink : Theme.grey)
-                    .frame(minWidth: numberWidth, alignment: .trailing)
-                Text(page.title).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if active {
-                    Circle().fill(Theme.ink).frame(width: 9, height: 9).padding(.trailing, 4).accessibilityHidden(true)
+            Group {
+                if size.isAccessibilitySize {
+                    // The number over the title, which then has the row's whole width: beside it, "Transformer" broke.
+                    VStack(alignment: .leading, spacing: 0) {
+                        HStack(spacing: 12) { count; Spacer(minLength: 0); if active { dot } }
+                        title
+                    }
+                } else {
+                    HStack(spacing: 12) {
+                        Group {
+                            if let picture = page.listPicture {
+                                StoredImage(url: picture.url, tint: .clear, contentMode: .fit, alt: "")
+                            } else {
+                                Color.clear
+                            }
+                        }.frame(width: 96, height: 64)
+                        count.frame(minWidth: numberWidth, alignment: .trailing)
+                        title
+                        if active { dot }
+                    }
                 }
             }.padding(.vertical, 6).frame(minHeight: size.isAccessibilitySize ? 44 : 76).contentShape(Rectangle())
         }
@@ -285,41 +296,30 @@ private struct ReadingMenu: View {
     }
 }
 
+/// The titles and chapters that have the words typed in the Menu's field.
 struct ArticleMap: View {
     @Environment(AppModel.self) private var model
     var query: String
     /// The list's drags: a finger that scrolls it opens nothing.
     var drag: DragGuard
     var select: (URL) -> Void
-    @State private var expanded = Set<String>()
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach((model.index?.pieces ?? []).filter { $0.status.isShown }) { page in
                 let matches = page.chapters.filter { ReaderSearch.matches($0.title, query: query) }
-                let all = query.isEmpty || ReaderSearch.matches(page.title, query: query)
+                let all = ReaderSearch.matches(page.title, query: query)
                 if all || !matches.isEmpty {
-                    HStack {
-                        Button { drag.tap { select(page.url) } } label: {
-                            Text(page.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
-                        }
-                        if !page.chapters.isEmpty && query.isEmpty {
-                            Button {
-                                drag.tap { if !expanded.insert(page.id).inserted { expanded.remove(page.id) } }
-                            } label: {
-                                Image(systemName: expanded.contains(page.id) ? "chevron.up" : "chevron.down").frame(width: 44, height: 44).contentShape(Rectangle())
-                            }.accessibilityLabel(Text(Words.contents + ", " + page.title))
-                        }
+                    Button { drag.tap { select(page.url) } } label: {
+                        Text(page.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                     }
-                    if expanded.contains(page.id) || !query.isEmpty {
-                        ForEach(all ? page.chapters : matches, id: \.id) { chapter in
-                            Button {
-                                var parts = URLComponents(url: page.url, resolvingAgainstBaseURL: false)
-                                parts?.fragment = chapter.id
-                                if let url = parts?.url { drag.tap { select(url) } }
-                            } label: {
-                                Text(chapter.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
-                            }.padding(.leading, 18).foregroundStyle(Theme.inkSoft)
-                        }
+                    ForEach(all ? page.chapters : matches, id: \.id) { chapter in
+                        Button {
+                            var parts = URLComponents(url: page.url, resolvingAgainstBaseURL: false)
+                            parts?.fragment = chapter.id
+                            if let url = parts?.url { drag.tap { select(url) } }
+                        } label: {
+                            Text(chapter.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+                        }.padding(.leading, 18).foregroundStyle(Theme.inkSoft)
                     }
                     Divider()
                 }

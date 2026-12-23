@@ -1,0 +1,9 @@
+# Run 1. tag | kind (old: main's app, ui: this branch's) | device | tests
+new-se-a | ui | iPhone SE (3rd generation) | SeamFixTests/test1BackToTopIsInView SeamFixTests/test2ContentsUnderAMovingFinger SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap SeamFixTests/test8MenuAtTheLargestText
+new-se-b | ui | iPhone SE (3rd generation) | SeamFixTests/test4LowCardsOpenInView SeamFixTests/test5ExperimentShareIsTheSharedMenu SeamFixTests/test6EdgeSwipeWithTheShareMenuUp SeamFixTests/test7CoversMatchTheirPages
+old-se-a | old | iPhone SE (3rd generation) | SeamFixTests/test1BackToTopIsInView SeamFixTests/test2ContentsUnderAMovingFinger SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap SeamFixTests/test8MenuAtTheLargestText
+old-se-b | old | iPhone SE (3rd generation) | SeamFixTests/test4LowCardsOpenInView SeamFixTests/test5ExperimentShareIsTheSharedMenu SeamFixTests/test6EdgeSwipeWithTheShareMenuUp SeamFixTests/test7CoversMatchTheirPages
+new-ipad-a | ui | iPad Pro 13-inch (M5) | SeamFixTests/test1BackToTopIsInView SeamFixTests/test2ContentsUnderAMovingFinger SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap SeamFixTests/test8MenuAtTheLargestText
+new-ipad-b | ui | iPad Pro 13-inch (M5) | SeamFixTests/test4LowCardsOpenInView SeamFixTests/test5ExperimentShareIsTheSharedMenu SeamFixTests/test6EdgeSwipeWithTheShareMenuUp SeamFixTests/test7CoversMatchTheirPages
+old-ipad-a | old | iPad Pro 13-inch (M5) | SeamFixTests/test1BackToTopIsInView SeamFixTests/test2ContentsUnderAMovingFinger SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap SeamFixTests/test8MenuAtTheLargestText
+old-ipad-b | old | iPad Pro 13-inch (M5) | SeamFixTests/test4LowCardsOpenInView SeamFixTests/test5ExperimentShareIsTheSharedMenu SeamFixTests/test6EdgeSwipeWithTheShareMenuUp SeamFixTests/test7CoversMatchTheirPages
