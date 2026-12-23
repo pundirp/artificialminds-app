@@ -1,3 +1,0 @@
-# Run 10, the merged tree. tag | kind (ui, film) | device | tests
-viewer-se | ui | iPhone SE (3rd generation) | PolishTests/testWholeCaptionOverTheRow ViewerLayoutTests PolishTests/testSwipeBackFromTheMargin PanelsTests
-film-ipad | film | iPad Pro 13-inch (M5) | testFilmOpenings

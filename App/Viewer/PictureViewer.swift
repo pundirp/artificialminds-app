@@ -95,7 +95,8 @@ struct PictureViewer: View {
     private func pictureHeight(_ page: CGSize, text: CGFloat, longest: Int) -> CGFloat {
         let perLine = max(8, text / (noteLine * 0.31))   // the serif's letters at this size
         let note = ((CGFloat(longest) / perLine).rounded(.up) + 1) * noteLine
-        let least = min(page.width - Self.side * 2, page.height * 0.59)
+        let share: CGFloat = typeSize.isAccessibilitySize ? 0.64 : 0.59
+        let least = min(page.width - Self.side * 2, page.height * share)
         return max(160, least, page.height - titleRow - note).rounded(.down)
     }
 
