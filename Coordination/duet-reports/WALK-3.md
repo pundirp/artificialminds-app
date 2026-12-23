@@ -11,7 +11,7 @@
 - **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files.
 - **Machine:** the owner's Mac runner, Xcode 27.3, iOS 27.3, simulators made for each run and deleted after it.
 - **The site:** a copy of the public site repository at `017b590` on the same Mac. The live site was not visited.
-- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51407990593 (the website's new pages in WebKit on Linux).
+- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51400889901 (iPhone Duo and iPad mini), 51407990593 (the website's new pages in WebKit on Linux).
 
 ## 1. The fresh blind half hour
 
@@ -46,12 +46,46 @@ iPhone SE and iPhone 17 Pro, run 51392251870. Steps marked "second try" are stil
 | 5. Menu | works as written | works as written | [the menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/se/013-r5-menu.jpg), [the site map](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/pro/018-r5-map.jpg). |
 | 6. Settings | works as written | works as written | "44 MB" stands beside the button before anything is fetched: [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/pro/020-r6-settings.jpg). The privacy policy opens in the app and a swipe returns to Settings: [the policy](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/pro/027-r6-privacy.jpg). I did not press Send a message, because it opens the live site. |
 | 7. Search | works as written | works as written | "thermostat" gives one result, in "Where the Light Begins", and it opens there: [the result](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/004-r7-list.jpg). |
-| 8. Gallery | works, saving still to prove | second try | The introduction, the note, Copy link and the question for Photos all appear: [the note](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/011-r8-note.jpg), [the question](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/016-r8-permission.jpg). My tool pressed "Don't Allow", and the app then said so clearly and offered Settings: [the refusal](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/018-r8-saved.jpg). |
+| 8. Gallery | differs for some pictures, saving still to prove | differs, second try | **19 of the 99 pictures have no note, so they have no "i".** Today's picture, the first one a reviewer taps, is one of them: [no "i"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-1/mini/021-viewer-labels-mini.jpg). True words: "On a picture that has a note, the 'i' shows it." The introduction, the note, Copy link and the question for Photos all appear: [the note](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/011-r8-note.jpg), [the question](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/016-r8-permission.jpg). My tool pressed "Don't Allow", and the app then said so clearly and offered Settings: [the refusal](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/018-r8-saved.jpg). |
 | 9. Experiments | line works, marker second try | line works, marker second try | [the red line dragged](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/pro/022-r9-line.jpg). |
 | 10. Widget | works as written | works as written | Three sizes, called "Today's picture", and the large one sits on the Home Screen: [in the gallery of widgets](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/pro/013-r10-large.jpg), [on the Home Screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/pro/016-r10-on-screen.jpg). On the iPhone SE the large picture has a white band on each side, and on the iPhone 17 Pro it fills the widget: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/se/017-r11-home.jpg). |
 | 11. Spotlight | nothing of the app's | nothing of the app's | "Aldous Finch" gave a web suggestion, Shazam, Apple Music and Spotify, and no essay: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/pro/021-r11-results.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/se/021-r11-results.jpg). A simulator may simply not show an app's own items there, so the second try also asks the app what it has given to Spotlight. |
 
 **A slip of mine:** at step 11 my tool tapped the first line that held "aldous finch". That line was a web suggestion, so the simulator's Safari opened a web search for those two words, once on each phone. It did not open the live site. The tool now refuses every web line in Spotlight.
+
+## 3. The night's changes on the sizes nobody had tested
+
+Run 51400889901: iPhone Duo folded and unfolded, iPad mini upright and on its side. The iPad Pro and an iPhone on their sides, the largest text and Reduce Motion come in the next runs.
+
+**One real fault so far, on an iPad on its side.** The lower part of the screen is drawn as if a keyboard stood there, though none is shown. I am testing what sets it off.
+
+| Where | What I saw | Picture |
+|---|---|---|
+| Search | The results stop in the middle of a line and the rest of the sheet is empty and grey. | [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/mini/012-search-labels-miniside.jpg) |
+| Menu | The sheet is white above and grey below, with a hard line across it. | [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/mini/042-reader-menu-miniside.jpg), [iPad Pro 13-inch](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-4/ipad/012-menu-left.jpg) |
+| Contents column in an article | The line between the column and the article ends halfway down. | [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/mini/025-rd-miniside-open.jpg) |
+
+What holds up:
+
+| What | iPhone Duo folded | iPhone Duo unfolded | iPad mini upright | iPad mini on its side |
+|---|---|---|---|---|
+| Logo alone at the top left, a tap closes the cards | yes | yes | yes | yes |
+| Bar slides away and returns | the bar stays, see below | the bar stays, see below | yes | yes |
+| Swipe from the left edge with the share menu open closes the menu and keeps the article | yes | yes | yes | yes |
+| A finger that slides or rests on a row opens nothing (Menu, Search) | yes | yes | yes | yes |
+| Menu opens at the article you are in, with Back to top above it | [yes](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-1/duo/042-reader-menu-fold.jpg) | [yes](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-2/duo/042-reader-menu-open.jpg) | [yes](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-1/mini/042-reader-menu-mini.jpg) | yes, with the fault above |
+| A tap at the clock goes to the top | yes | yes | yes | yes |
+| Viewer: arrows and count in one row, name under the picture | [yes](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-1/duo/020-viewer-fold.jpg) | [yes](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-2/duo/020-viewer-open.jpg) | [yes](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-1/mini/020-viewer-mini.jpg) | [yes](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/mini/020-viewer-miniside.jpg) |
+| Last screen of all twelve articles | not walked | clean | clean | not walked |
+
+Smaller things:
+
+- On the iPhone Duo the bar never slid away in an article, folded or unfolded. That may be meant, because the clock stands beside the page there. The review notes say that it slides away.
+- On an iPad the bar stays while the Contents column is open and slides away once the column is closed.
+- An article first met through Search still opens at that place from the Menu, on the iPad mini and the iPhone Duo as on the iPhone (N1): [the iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-2/mini/005-feel-end-mini-open.jpg).
+- "Read next" at the end of an article is bold in most articles and plain in "How Attention Works in a Transformer", "Your Order Is on the Truck" and "Folding a Protein, Folding a Shirt": [bold](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/duo/006-feel-end-open.jpg), [plain](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/duo/038-truck-end-open.jpg). The coming "Continue reading" replaces it.
+
+**What VoiceOver would read** (from the names the app gives its controls): the logo is "Artificial Minds" on the tabs and "Home" in an article. The share rows, "Back to top", "Settings", "Close" and the Menu's rows ("3, Artificial Minds and the Law") have plain names. The viewer's arrows say where they lead ("Picture 86"). "Show 2 more" and "Show 11 more" in Search don't say which article they belong to.
 
 ## Added earlier, for the third walk of 22 December: the three faults before any fix
 
