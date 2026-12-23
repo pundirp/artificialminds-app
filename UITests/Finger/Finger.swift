@@ -107,7 +107,7 @@ extension FingerCase {
         let column = e.exists ? min(max(e.frame.midX, a.minX + 14), a.maxX - 14) : a.minX + a.width * 0.62
         _ = e.waitForExistence(timeout: 1)
         // `gain`: how far the list went for each point of the last drag. On a busy machine it glides on a little.
-        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, trail: [Int] = []
+        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, away = false, trail: [Int] = []
         while Date() < end, stuck < 4 {
             guard e.exists, e.frame.height > 1 else {
                 // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
@@ -128,7 +128,13 @@ extension FingerCase {
             var gap = f.midY - clear.midY
             if whole { gap = gap < 0 ? min(gap, -60) : max(gap, 60) }
             var asked: CGFloat = 0
-            if abs(gap) > a.height * 1.6 { flick(down: gap > 0, in: a, x: column) } else {
+            // The tool's short drags glide on (see `stand`). When one went past, the way back is one long drag away first.
+            let goAway = abs(gap) < 130 && before * gap < 0 && !away
+            away = goAway
+            if goAway {
+                drag(gap < 0 ? -170 : 170, in: a, x: column, speed: 400, hold: 0.5)
+                gain = 1
+            } else if abs(gap) > a.height * 1.6 { flick(down: gap > 0, in: a, x: column) } else {
                 if before * gap < 0 { gain = min(gain * 1.5, 6) }            // it went past: a shorter drag this time
                 asked = min(a.height - 20, max(24, abs(gap) / gain))
                 // Something under the finger may take the drag for itself: when nothing moved, once from the margin.
