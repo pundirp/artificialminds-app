@@ -92,7 +92,7 @@ plant("menu-first-row-under-a-switch", "home-logo-from-anywhere", "A switch lies
 plant("menu-first-row-under-a-picture", "home-logo-from-anywhere", "A picture lies over the edge of the Menu's first row of cards", says="it is covered by the picture 'A drawing'", devices=("ipad",))
 plant("menu-first-row-under-a-plain-strip", "home-logo-from-anywhere", "A bar's plain ground, without a word, lies over the edge of the Menu's first row", says="something without a name: .* stand still", devices=("ipad",))
 plant("menu-first-row-under-a-wash", "home-logo-from-anywhere", "A half clear shade lies over the edge of the Menu's first row", says="something without a name: .* stand still", devices=("ipad",))
-plant("menu-under-glass", "home-logo-from-anywhere", "Something that nobody sees lies over the Menu's list and takes every touch", says="a finger cannot reach it", devices=("ipad",))
+plant("menu-under-glass", "home-logo-from-anywhere", "An empty layer that nobody sees lies over the Menu's list and takes every touch", says="a finger cannot reach it", devices=("ipad",))
 plant("menu-under-the-keyboard", "menu-opens-article", "The Menu opens with its keyboard up, and the list neither moves nor makes room for it", says="points of it are under the keyboard", devices=("se",))
 plant("menu-ends-at-the-foot", "menu-opens-article", "The Menu's last row stands at the very foot of the screen, under the home indicator, and no scrolling lifts it", says="in the strip at the screen's foot", devices=("se",))
 plant("strip-forgets", "continue-reading-follows", "Home forgets what was read last", says="the strip names the essay just read")
@@ -232,18 +232,9 @@ APP = [
             Theme.paper.frame(height: 40).allowsHitTesting(false).accessibilityHidden(true)
         case "menu-first-row-under-a-wash":
             Theme.ink.opacity(0.2).frame(height: 40).allowsHitTesting(false).accessibilityHidden(true)
-        case "menu-under-glass": Glass()
+        case "menu-under-glass": Color.clear.contentShape(Rectangle()).accessibilityElement().accessibilityIdentifier("glass")
         default: EmptyView()
         }
-    }
-
-    struct Glass: UIViewRepresentable {
-        func makeUIView(context: Context) -> UIView {
-            let v = UIView()
-            v.backgroundColor = .clear
-            return v
-        }
-        func updateUIView(_ v: UIView, context: Context) {}
     }
 }
 

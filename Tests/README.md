@@ -82,7 +82,8 @@ Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through
   picture, words, a bar, a surface at the side), and a finger must reach it. Then the list is moved a little and back, and the
   two pictures show whether something without a name lies over it, such as a bar's plain ground or a half clear shade. No test
   counts swipes. It cannot see: such a surface over a thing that already stands 12 points clear, where the middle of the thing
-  is free; a surface of the same shade as the thing under it; and one over a list that does not scroll at all.
+  is free; a surface of the same shade as the thing under it, or over the list's last 12 points at the right alone; one over a list that does not scroll at all; and an unseen layer
+  that the tool does not know and that takes the touch, where the test fails at its next step, when the tap has led nowhere.
 - `appears`, `goes` and `until` look at once and then several times a second. Do not use the tool's own `waitForExistence`: it
   looks for the first time after a full second.
 - `readable`, `pageItems`, `look` and `layoutFaults` read the screen.
@@ -128,7 +129,7 @@ A run started by hand does not count, and neither does a merge commit made after
 and then becomes main. From a checkout of main:
 
 1. `python3 tools/ready.py prepare <branch>` makes one commit, main plus the branch, and prints a push line.
-2. Push it. It goes to `ready/<name>`, and both checks start. The gate takes about 20 minutes and the wait for the Mac.
+2. Push it. It goes to `ready/<name>`, and both checks start. The gate takes about 14 minutes and the wait for the Mac.
    A branch `ready/<name>` is a scratch pointer: `prepare` may put a newer commit in its place, and its push line then forces
    that one branch alone, if it still holds what `prepare` saw. Nothing else is ever forced. When the commit on `ready/<name>`
    is in main already, `prepare` leaves it there and asks for another name.

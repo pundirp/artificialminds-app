@@ -126,7 +126,7 @@ extension FingerCase {
         // The finger goes down over the thing's own column: an iPad's Home has two lists side by side.
         let column = f.isNull ? a.minX + a.width * 0.62 : min(max(f.midX, a.minX + 14), a.maxX - 14)
         // `gain`: how far the list went for each point of the last drag. On a busy machine it glides on a little.
-        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, away = false, trail: [Int] = []
+        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, away = false, trail: [Int] = [], why: String?
         while Date() < end, stuck < 4 {
             guard !f.isNull, f.height > 1 else {
                 // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
@@ -144,9 +144,12 @@ extension FingerCase {
             if inside || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY))), isInReach(e) { return f }
             trail.append(Int(f.midY))
             // Two drags toward it moved nothing, one over the thing and one in the margin: this is the list's end.
-            if stuck >= 2, notInSight(e, f, whole) == nil {
-                say("\(what): the list ends here, and it stands in sight at \(f) in \(a)")
-                return f
+            if stuck >= 2 {
+                why = notInSight(e, f, whole)
+                if why == nil {
+                    say("\(what): the list ends here, and it stands in sight at \(f) in \(a)")
+                    return f
+                }
             }
             // To the middle; when something the page pins covers it, a little further.
             var gap = f.midY - clear.midY
@@ -170,12 +173,13 @@ extension FingerCase {
             let went = abs(f.midY - stood.midY)
             if asked > 0, went > 2, went.isFinite { gain = min(6, max(gain, went / asked)) }
             stuck = went < 2 ? stuck + 1 : 0
+            if stuck == 0 { why = nil }
             if stuck > 0 { say("\(what): a drag over it moved nothing, at \(Int(stood.midY))") }
         }
         f = e.exists ? e.frame : .null
-        let why = f.isNull ? "it is not in the list" : (notInSight(e, f, whole) ?? "it is nearer than 12 points to the edge and the list still moves")
-        let place = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
-        XCTFail("\(what): scrolling does not bring it into sight; \(why)\(place), the room is \(a)", file: file, line: line)
+        why = f.isNull ? "it is not in the list" : why ?? notInSight(e, f, whole) ?? "it is nearer than 12 points to the edge and the list still moves"
+        let path = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
+        XCTFail("\(what): scrolling does not bring it into sight; \(why ?? "")\(path), the room is \(a)", file: file, line: line)
         return .null
     }
 
@@ -249,7 +253,9 @@ extension FingerCase {
     /// the two pictures are laid over each other. What belongs to the list has moved with it, and what lies over it has not.
     /// Then the list goes back. nil when all has moved. Where a list does not scroll at all there is nothing to compare.
     private func whatStandsStill(_ e: XCUIElement, _ f: CGRect, _ a: CGRect) -> String? {
-        let k = CGFloat(2), strip = CGRect(x: f.minX + 2, y: a.minY, width: f.width - 4, height: a.height)
+        // The list's own scroll mark shows for a moment at its right side after each drag. It is left out.
+        let right = min(f.maxX - 2, a.maxX - 12)
+        let k = CGFloat(2), strip = CGRect(x: f.minX + 2, y: a.minY, width: right - f.minX - 2, height: a.height)
         let up = f.midY < a.midY, column = min(max(f.midX, a.minX + 14), a.maxX - 14)
         let first = lines(strip, to: k)
         drag(up ? -170 : 170, in: a, x: column, speed: 400, hold: 0.5)
