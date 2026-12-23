@@ -158,7 +158,7 @@ final class ViewerLayoutTests: XCTestCase {
 
     /// A tall picture with a long note.
     func testTallPicture() {
-        open("The Egret, Listening")
+        open("The Black Meridian")
         check("tall", note: false); shot("tall-closed")
         any("viewer-about").tap(); sleep(1)
         check("tall-note", note: true); shot("tall-note")
@@ -227,7 +227,7 @@ final class ViewerLayoutTests: XCTestCase {
 
     /// On its side: under the picture on an iPad, in a column beside it on a phone.
     func testLandscape() {
-        open("The Egret, Listening")
+        open("The Black Meridian")
         XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
         let beside = window.height < 600
         any("viewer-about").tap(); sleep(1)
@@ -235,7 +235,7 @@ final class ViewerLayoutTests: XCTestCase {
         readToTheEnd("landscape-note")
         arrows[1].tap(); sleep(2)
         shot("landscape-next")
-        open("The Egret, Listening", "AccessibilityXXXL")
+        open("The Black Meridian", "AccessibilityXXXL")
         XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
         any("viewer-about").tap(); sleep(1)
         shot("landscape-largest")
