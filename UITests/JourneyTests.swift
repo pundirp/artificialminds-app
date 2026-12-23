@@ -612,7 +612,7 @@ final class JourneyTests: XCTestCase {
         waitShown()
         var shown = 0
         for i in 1...2 {
-            app.buttons["Share"].firstMatch.tap()
+            app.tapShareForTheSystemSheet()
             let sheet = app.otherElements["ActivityListView"].firstMatch
             let close = app.buttons["Close"].firstMatch
             if sheet.waitForExistence(timeout: 5) || close.waitForExistence(timeout: 1) { shown += 1 }
