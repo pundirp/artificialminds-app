@@ -1456,6 +1456,34 @@ final class StoreScreenshots: XCTestCase {
         libShot(s, "20-home")
     }
 
+    /// Home on a phone with one card open, as the app leaves it after the tap: the card just under the bar. Steps with the
+    /// band above it in view too go in the run's artifact and are not filed.
+    private func tilesHomeOpen(_ s: String) {
+        for (k, title, name) in [(2, "Can Artificial Minds Feel", "24-home-card-open-feel"),
+                                 (3, "Artificial Minds and the Law", "25-home-card-open-law"),
+                                 (7, "Who Killed Aldous Finch", "26-home-card-open-finch")] {
+            guard goTab("Home") else { libSkip(s, name, "the Home tab was not found"); continue }
+            _ = tapIf(tab("Home"))
+            sleep(3)
+            guard openHomeCard(k, title), any("open-card-read").waitForExistence(timeout: 6) else {
+                libSkip(s, name, "the card did not open")
+                continue
+            }
+            sleep(2)
+            let read = any("open-card-read")
+            print("LIBRARY home open: \(name): Read at \(read.frame), bar ends \(barBottom), next band \(any("band-\(k + 1)").frame)")
+            libShot(s, name)
+            let at = read.frame.minY
+            for w in [30, 60, 82, 94] as [CGFloat] {
+                _ = settleFine(to: at + w) { read.frame.minY }
+                let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                a.name = "steps__\(name)__\(Int(w))"
+                a.lifetime = .keepAlways
+                add(a)
+            }
+        }
+    }
+
     /// The top of an essay as the app opens it.
     private func tilesTop(_ s: String, _ name: String, _ title: String) {
         guard openEssay(title) else {
@@ -1579,6 +1607,7 @@ final class StoreScreenshots: XCTestCase {
         } else {
             tilesLawPhone(s)
             tilesFolding(s)
+            tilesHomeOpen(s)
             libSkip(s, "13-law-map-ohio", "taken on the iPad only")
         }
     }
@@ -1840,6 +1869,10 @@ final class StoreScreenshots: XCTestCase {
         if libraryPart == "gallery" {
             tilesGalleryLandscape("store-tiles")
             backToTabs()
+            return
+        }
+        if libraryPart == "home" {
+            tilesHomeOpen("store-tiles")
             return
         }
         if libraryPart == "folding" {
