@@ -1408,10 +1408,35 @@ final class StoreScreenshots: XCTestCase {
         backToTabs()
     }
 
+    /// Home at its top, every card closed.
+    private func tilesHome(_ s: String) {
+        guard goTab("Home") else {
+            libSkip(s, "20-home", "the Home tab was not found")
+            return
+        }
+        _ = tapIf(tab("Home"))   // a second tap takes the list back to its top
+        sleep(5)
+        libShot(s, "20-home")
+    }
+
+    /// The top of an essay as the app opens it.
+    private func tilesTop(_ s: String, _ name: String, _ title: String) {
+        guard openEssay(title) else {
+            libSkip(s, name, "the essay was not found in Latest")
+            return
+        }
+        closeContents()
+        libShot(s, name)
+        backToTabs()
+    }
+
     /// The screens for the App Store tiles that were put together by hand: first in the library, so the time budget
     /// never reaches them. All in one section, store-tiles.
     private func libraryTiles() {
         let s = "store-tiles"
+        tilesHome(s)   // first: once an essay has been read, Home shows Continue reading at its top
+        tilesTop(s, "18-folding-top", "Folding a Protein")
+        tilesTop(s, "19-finch-top", "Who Killed Aldous Finch")
         tilesAttention(s)
         tilesLight(s)
         if isPad {
