@@ -76,6 +76,17 @@ final class StoreScreenshots: XCTestCase {
 
     /// Back to the tab bar from a sheet or a full-screen cover.
     private func backToTabs() {
+        if duoOpen {   // whether a thing can be hit is judged on the cover there, so what exists is tapped
+            for _ in 0..<4 {
+                if !any("reader-home").exists && tab("Latest").exists { return }
+                for id in ["Done", "viewer-close", "reader-home"] {
+                    let b = app.buttons[id].firstMatch
+                    if b.exists { b.tap(); break }
+                }
+                sleep(4)
+            }
+            return
+        }
         for _ in 0..<8 {
             if tab("Home").exists && tab("Home").isHittable { return }
             for label in ["Done", "Close", "Back", "viewer-close", "reader-home"] {   // the reader has no Back: its logo leads out
@@ -102,6 +113,13 @@ final class StoreScreenshots: XCTestCase {
 
     /// Swipes the list until the element can be tapped: up first, then back down.
     private func bringIntoView(_ e: XCUIElement) -> Bool {
+        if duoOpen {
+            guard e.waitForExistence(timeout: 8) else { return false }
+            let f = e.frame
+            if f.minY > barBottom + 4 && f.maxY < area.maxY - 12 { return true }
+            _ = settle(e, atY: area.midY - f.height / 2)
+            return e.frame.midY > barBottom && e.frame.midY < area.maxY - 10
+        }
         if e.waitForExistence(timeout: 6) && e.isHittable { return true }
         for _ in 0..<14 where !(e.exists && e.isHittable) { app.swipeUp(velocity: .slow) }
         if e.exists && e.isHittable { return true }
@@ -319,6 +337,10 @@ final class StoreScreenshots: XCTestCase {
     /// When the library test started. Past `libraryBudget` seconds every screen still to come is skipped with a note,
     /// so the job ends well inside its time limit.
     private var libraryStart = Date()
+    // The Duo's inner screen: lit, turned upright, and which element carries a touch there.
+    private var innerLit = false
+    private var innerTall = false
+    private var anchorWay = 0
     /// 55 minutes, or what the workflow asks for (AM_LIBRARY_MINUTES: shorter turns on the owner's Mac).
     private let libraryBudget: TimeInterval = {
         let asked = ProcessInfo.processInfo.environment["AM_LIBRARY_MINUTES"].flatMap { Double($0) }
@@ -343,6 +365,7 @@ final class StoreScreenshots: XCTestCase {
             return
         }
         sleep(1)
+        if duoOpen { innerShot(section, name); return }
         // Always the whole screen. On its side the bitmap stays upright-shaped and carries its turn as orientation data,
         // which finish.py applies. The app's own screenshot cuts the turned window's shape out of that bitmap: a picture
         // on its side with a black strip (run 51137818649).
@@ -416,6 +439,7 @@ final class StoreScreenshots: XCTestCase {
 
     /// A tap at a point on the screen (the idiom of HuntDeviceTests).
     private func tapAt(x: CGFloat, y: CGFloat) {
+        if duoOpen { point(x, y).tap(); return }
         let w = app.windows.firstMatch.frame
         let point = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
             .withOffset(CGVector(dx: x - w.minX, dy: y - w.minY))
@@ -1096,6 +1120,7 @@ final class StoreScreenshots: XCTestCase {
     /// The same, to a height on the screen in points.
     private func settle(_ e: XCUIElement, atY target: CGFloat, bottom: Bool = false, x: CGFloat = 0.5) -> Bool {
         guard e.waitForExistence(timeout: 8) else { return false }
+        if duoOpen { return settleOpen(e, atY: target, bottom: bottom, x: x) }
         let win = app.windows.firstMatch.frame
         guard win.height > 0 else { return false }
         for _ in 0..<20 {
@@ -1116,6 +1141,10 @@ final class StoreScreenshots: XCTestCase {
 
     /// A drag on the screen from one point to another, in window points (the marker of Where the Light Begins).
     private func dragAt(x: CGFloat, fromY: CGFloat, toY: CGFloat) {
+        if duoOpen {
+            point(x, fromY).press(forDuration: 0.2, thenDragTo: point(x, toY), withVelocity: .slow, thenHoldForDuration: 0.5)
+            return
+        }
         let w = app.windows.firstMatch.frame
         let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
         let from = origin.withOffset(CGVector(dx: x - w.minX, dy: fromY - w.minY))
@@ -1469,65 +1498,198 @@ final class StoreScreenshots: XCTestCase {
         for _ in 0..<60 where !FileManager.default.fileExists(atPath: dir + "/" + name + ".done") { usleep(500_000) }
     }
 
-    /// What is possible on the open Duo: which screens there are and their sizes, which picture is whole, which touches land.
-    private func innerProbe() {
-        func log(_ t: String) { print("LIBRARY probe: " + t) }
-        func pic(_ name: String, _ shot: XCUIScreenshot) {
-            let a = XCTAttachment(screenshot: shot)
-            a.name = "probe__\(name)"
-            a.lifetime = .keepAlways
-            add(a)
-            log("\(name): \(shot.image.size) at \(shot.image.scale)x, turn \(shot.image.imageOrientation.rawValue)")
-        }
-        func look(_ tag: String) {
-            log("\(tag): app \(app.frame), window \(app.windows.firstMatch.frame), windows \(app.windows.count), orientation \(XCUIDevice.shared.orientation.rawValue)")
-            log("\(tag): bar \(any("bar-title").frame), web views \(app.webViews.count), scroll views \(app.scrollViews.count)")
-            pic(tag + "-app", app.screenshot())
-            for (i, s) in XCUIScreen.screens.enumerated() { pic(tag + "-screen\(i)", s.screenshot()) }
-            askHost(tag)
-        }
-        look("closed")
-        hinge(180)
-        look("wide")
-        _ = goTab("Gallery")
-        let header = app.staticTexts["The Collection"].firstMatch
-        let ways: [(String, XCUIElement)] = [("app", app!), ("window", app.windows.firstMatch), ("scroll", app.scrollViews.firstMatch)]
-        for pass in ["wide", "tall"] {
-            if pass == "tall" {
-                XCUIDevice.shared.orientation = .landscapeLeft
-                sleep(6)
-                look("tall")
+    /// True while the Duo stands open and the app is on its inner screen. The test's own idea of the app then stays on the
+    /// cover: points measured from the app land there, and XCUIScreen.main is the dark cover.
+    private var duoOpen: Bool { innerLit }
+
+    /// The inner screen in points: 951 x 669 as the phone opens, 669 x 951 turned. The app's own frame can come with its
+    /// sides swapped, so the sides follow the posture.
+    private var area: CGRect {
+        let f = app.windows.firstMatch.frame
+        let long = max(f.width, f.height), short = min(f.width, f.height)
+        return innerTall ? CGRect(x: 0, y: 0, width: short, height: long) : CGRect(x: 0, y: 0, width: long, height: short)
+    }
+
+    /// A point on the inner screen, measured from an element that is on it. Which element carries a touch there is found
+    /// by trying (`anchorWay` moves on when a drag moved nothing).
+    private func point(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
+        let ways: [XCUIElement] = [app.windows.firstMatch, app.webViews.firstMatch, app.scrollViews.firstMatch, app.buttons.firstMatch]
+        let there = ways.filter { $0.exists && $0.frame.height > 0 }
+        guard !there.isEmpty else { return app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)) }
+        let e = there[anchorWay % there.count]
+        let f = e.frame
+        return e.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x - f.minX, dy: y - f.minY))
+    }
+
+    /// `settle` on the inner screen.
+    private func settleOpen(_ e: XCUIElement, atY target: CGFloat, bottom: Bool, x: CGFloat) -> Bool {
+        let a = area
+        var still = 0
+        for _ in 0..<60 {
+            let f = e.frame
+            guard f.height > 0 else { return false }
+            let delta = (bottom ? f.maxY : f.minY) - target
+            if abs(delta) <= 14 { return true }
+            let most = a.height * 0.6
+            let step = max(-most, min(most, delta))
+            let from: CGFloat = step > 0 ? a.height * 0.86 : a.height * 0.24
+            point(a.width * x, from).press(forDuration: 0.05, thenDragTo: point(a.width * x, from - step),
+                                           withVelocity: abs(delta) > a.height ? .default : .slow, thenHoldForDuration: 0.3)
+            usleep(600_000)
+            if abs(e.frame.minY - f.minY) < 2 {
+                still += 1
+                anchorWay += 1
+                if still == 1 || still == 4 { print("LIBRARY inner: a drag moved nothing, way \(anchorWay)") }
+                if still > 8 { break }
+            } else {
+                still = 0
             }
-            for (name, e) in ways {
-                _ = tapIf(tab("Gallery"))
-                sleep(3)
-                let before = header.frame
-                e.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.7))
-                    .press(forDuration: 0.05, thenDragTo: e.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.4)), withVelocity: .slow, thenHoldForDuration: 0.4)
-                sleep(1)
-                log("\(pass) drag by \(name) \(e.frame): heading \(before) to \(header.frame)")
-            }
-            pic(pass + "-gallery-app", app.screenshot())
         }
-        XCUIDevice.shared.orientation = .portrait
+        let f = e.frame
+        print("LIBRARY inner: not settled, \(f) for \(target)")
+        return abs((bottom ? f.maxY : f.minY) - target) <= 40
+    }
+
+    /// One picture of the inner screen: the app's own (whole when the phone stands as it opens, a pixel short on each side),
+    /// and one the job takes from outside the simulator, which finish.py prefers when it has the screen's full size.
+    private func innerShot(_ section: String, _ name: String) {
+        if overBudget { libSkip(section, name, "the library's time budget ran out"); return }
+        sleep(1)
+        let screen = app.screenshot()
+        let a = XCTAttachment(screenshot: screen)
+        a.name = "\(slot)__lib__\(section)__\(name)"
+        a.lifetime = .keepAlways
+        add(a)
+        askHost("\(section)__\(name)")
+        print("LIBRARY \(name): area \(area), app picture \(screen.image.size) turn \(screen.image.imageOrientation.rawValue)")
+    }
+
+    /// Opens the phone, and turns it when `tall`. False when the app did not reach the inner screen.
+    private func openDuo(tall: Bool) -> Bool {
+        for _ in 0..<3 where !innerLit {
+            hinge(180)
+            sleep(3)
+            let f = app.windows.firstMatch.frame
+            innerLit = max(f.width, f.height) > 900
+            print("LIBRARY inner: window \(f), app \(app.frame), \(XCUIScreen.screens.count) screens")
+        }
+        guard innerLit else { return false }
+        if tall {
+            XCUIDevice.shared.orientation = .landscapeLeft   // the open phone's upright posture (ReaderInsetTests)
+            sleep(6)
+            innerTall = true
+            print("LIBRARY inner, turned: window \(app.windows.firstMatch.frame), app \(app.frame), bar \(any("bar-title").frame)")
+        }
+        return true
+    }
+
+    /// The Duo's inner screen: Home, the gallery, the essays, two experiments, the law map, as it opens or turned.
+    private func innerSet(tall: Bool) {
+        let s = "store-tiles-inner"
+        func n(_ k: Int, _ name: String) -> String { "\(two(tall ? k + 20 : k))-\(name)" + (tall ? "-tall" : "") }
+        func text(_ part: String) -> XCUIElement {
+            app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", part)).firstMatch
+        }
+        guard openDuo(tall: tall) else {
+            libSkip(s, n(1, "home"), "the phone did not open")
+            return
+        }
+        /// Settles, then takes; a page that did not settle is taken too, since it may do, and the log tells.
+        func take(_ k: Int, _ name: String, _ e: XCUIElement, atY y: CGFloat, bottom: Bool = false, x: CGFloat = 0.4) {
+            if e.waitForExistence(timeout: 8) {
+                _ = settle(e, atY: y, bottom: bottom, x: x)
+                libShot(s, n(k, name))
+            } else {
+                libSkip(s, n(k, name), "what it shows was not found")
+            }
+        }
+        func essay(_ k: Int, _ name: String, _ title: String) -> Bool {
+            guard openEssay(title) else { libSkip(s, n(k, name), "the essay was not found in Latest"); return false }
+            libShot(s, n(k, name))
+            return true
+        }
+
         sleep(3)
-        if openEssay("Artificial Minds and the Law") {
-            let title = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "laws and bills on AI personhood")).firstMatch
-            log("law: title \(title.exists ? "\(title.frame)" : "none"), logo \(any("reader-home").frame), contents list \(any("contents-list").exists)")
-            for i in 0..<min(app.webViews.count, 4) { log("web view \(i): \(app.webViews.element(boundBy: i).frame)") }
-            _ = libJump("In the United States")
-            let pageWays: [(String, XCUIElement)] = [("app", app!), ("window", app.windows.firstMatch), ("web", app.webViews.firstMatch)]
-            for (name, e) in pageWays {
-                let before = title.frame
-                e.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.7))
-                    .press(forDuration: 0.05, thenDragTo: e.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 0.4)
-                sleep(1)
-                log("law drag by \(name) \(e.frame): title \(before) to \(title.frame)")
-            }
-            look("law")
+        libShot(s, n(1, "home"))
+        let band = any("band-2")
+        if band.exists {
+            band.tap()
+            sleep(4)
+            libShot(s, n(16, "home-card-open"))
+        } else {
+            libSkip(s, n(16, "home-card-open"), "the second card was not found")
         }
-        backToTabs()
-        hinge(0)
+        if goTab("Gallery") {
+            sleep(3)
+            take(2, "gallery-collection", app.staticTexts["The Collection"].firstMatch, atY: barBottom + 22)
+            sleep(2)
+            for _ in 0..<2 {
+                let a = area
+                point(a.width * 0.4, a.height * 0.86).press(forDuration: 0.05, thenDragTo: point(a.width * 0.4, a.height * 0.5), withVelocity: .slow, thenHoldForDuration: 0.3)
+                sleep(1)
+            }
+            sleep(3)
+            libShot(s, n(3, "gallery-down"))
+        } else {
+            libSkip(s, n(2, "gallery-collection"), "the Gallery tab was not found")
+        }
+        if goTab("Experiments") { sleep(2); libShot(s, n(15, "experiments")) }
+
+        if essay(4, "finch-top", "Who Killed Aldous Finch") { backToTabs() }
+        if essay(5, "attention-top", "How Attention Works") { backToTabs() }
+        if essay(6, "feel-top", "Can Artificial Minds Feel") { backToTabs() }
+        if essay(8, "folding-top", "Folding a Protein") {
+            take(14, "folding-networks", app.webViews.staticTexts["Recognise a song"].firstMatch, atY: barBottom + 46)
+            backToTabs()
+        }
+        if essay(9, "law-top", "Artificial Minds and the Law") {
+            // Turned, the title, the key and the whole map fit; as the phone opens, the map with the key's tiles above it.
+            if tall {
+                take(13, "law-map", text("laws and bills on AI personhood"), atY: barBottom + 20)
+            } else {
+                _ = settle(text("laws and bills on AI personhood"), atY: barBottom + 20, x: 0.4)
+                let map = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Map of AI personhood")).firstMatch
+                take(13, "law-map", map, atY: area.maxY - 14, bottom: true)
+            }
+            backToTabs()
+        }
+        if essay(7, "likely-story-top", "A Likely Story") {
+            let pick = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Passage A")).firstMatch
+            if pick.waitForExistence(timeout: 8) {
+                _ = settle(pick, atY: area.maxY - 100, bottom: true, x: 0.06)
+                pick.tap()
+                sleep(2)
+                libShot(s, n(11, "likely-story-passage-a"))
+            } else { libSkip(s, n(11, "likely-story-passage-a"), "the button was not found") }
+            let title = text("Run Pangram on both passages")
+            if title.waitForExistence(timeout: 8) {
+                _ = settle(title, atY: barBottom + 20, x: 0.06)
+                for p in ["A", "B"] {
+                    let run = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Run Pangram on Passage \(p)")).firstMatch
+                    if run.exists && run.frame.midY < area.maxY - 12 { run.tap(); sleep(2) }
+                }
+                sleep(3)
+                libShot(s, n(12, "likely-story-pangram-run"))
+            } else { libSkip(s, n(12, "likely-story-pangram-run"), "the figure was not found") }
+            backToTabs()
+        }
+        if openExperiment("Where the Light Begins") {
+            let marker = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Marker for artificial minds")).firstMatch
+            let line = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "The line where experience begins")).firstMatch
+            if settle(marker, atY: area.maxY - 24, bottom: true, x: 0.4) && line.exists {
+                libShot(s, n(17, "light-marker-at-rest"))
+                tapAt(x: line.frame.minX + 28, y: line.frame.midY)
+                sleep(2)
+                let m = marker.frame
+                dragAt(x: m.maxX - 14, fromY: m.midY, toY: line.frame.midY)
+                sleep(3)
+                print("LIBRARY inner: the marker says: \(marker.value as? String ?? "")")
+                libShot(s, n(10, "light-marker-on-the-line"))
+            } else { libSkip(s, n(10, "light-marker-on-the-line"), "the marker was not found") }
+            backToTabs()
+        }
+        // For the next change of this driver: does the lit screen give its own picture? Last, since a refusal ends the test.
+        if let lit = XCUIScreen.screens.last { print("LIBRARY inner: the last screen gives \(lit.screenshot().image.size)") }
     }
 
     // MARK: - The library test
@@ -1549,8 +1711,8 @@ final class StoreScreenshots: XCTestCase {
             backToTabs()
             return
         }
-        if libraryPart == "inner-probe" {
-            innerProbe()
+        if libraryPart == "inner" || libraryPart == "inner-tall" {
+            innerSet(tall: libraryPart == "inner-tall")
             return
         }
         if libraryPart == "tiles" {

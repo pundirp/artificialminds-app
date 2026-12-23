@@ -94,6 +94,38 @@ def flatten_png(src, dest):
     return im.size
 
 
+def outside_pictures(records):
+    """The Duo's inner screen comes twice: the app's own picture, and one taken from outside the simulator (folder name
+    ending in -outside), which has the screen's full size but lies as the panel does. The outside one is turned as the
+    app's own says, and used when it is the right size; else the app's own stays."""
+    app = {r[:3]: r[4] for r in records if not r[3] and "-outside" not in os.path.dirname(r[4])}
+    out = []
+    for r in records:
+        if "-outside" not in os.path.dirname(r[4]):
+            out.append(r)
+            continue
+        want = SLOTS[r[0]][1]
+        try:
+            im = Image.open(r[4])
+            im.load()
+            if im.size not in (want, want[::-1]) or r[:3] not in app:
+                continue
+            twin = Image.open(app[r[:3]])
+            turn = twin.getexif().get(274, 1)
+            up = ImageOps.exif_transpose(twin)
+            if im.getexif().get(274, 1) != 1:
+                im = ImageOps.exif_transpose(im)
+            elif turn in (3, 6, 8):
+                im = im.transpose({3: Image.Transpose.ROTATE_180, 6: Image.Transpose.ROTATE_270, 8: Image.Transpose.ROTATE_90}[turn])
+            if (im.width > im.height) != (up.width > up.height):
+                continue
+            im.convert("RGB").save(r[4], "PNG")
+            out.append(r)
+        except Exception as e:
+            print(f"{r[2]}: the outside picture could not be used ({e!r})", file=sys.stderr)
+    return out
+
+
 def library(records, shas, out, merge=False):
     """Files the library and writes library/INDEX.md. Never fails the run."""
     root = os.path.join(out, "library")
@@ -144,7 +176,7 @@ def library(records, shas, out, merge=False):
             reason = skipped.get((device, section, name), old_missing.get((section, name), "not reached on this device (no picture and no note)"))
             lines.append(f"{section}\t{name}\t{reason}")
         open(os.path.join(folder, "not-taken.tsv"), "w").write("".join(l + "\n" for l in lines))
-        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2") or shas.get(f"{device}-gallery") or shas.get(f"{device}-tiles") or shas.get(f"{device}-inner", "")
+        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2") or shas.get(f"{device}-gallery") or shas.get(f"{device}-tiles") or shas.get(f"{device}-inner") or shas.get(f"{device}-inner-tall", "")
         if old_sha and sha and not old_sha.startswith(sha):
             sha = f"{old_sha.split(' ')[0]} (some screens retaken from {sha})"
         sha = sha or old_sha
@@ -250,13 +282,14 @@ def main(raw, out, only=(), parts=()):
 
     # The library first, on its own: nothing in it changes the store set's result below.
     try:
+        lib_records = outside_pictures(lib_records)
         library(lib_records, shas, out, merge=bool(parts) and not {"library-1", "library-2"} <= set(parts))
     except Exception as e:
         print(f"The library could not be filed: {e!r}", file=sys.stderr)
     if not store:
         taken = sum(1 for r in lib_records if not r[3])
         print(f"No store set in this run; {taken} library pictures.")
-        return 0 if taken or "inner-probe" in parts else 1
+        return 0 if taken else 1
 
     rows = []
     if only:
