@@ -85,7 +85,7 @@ final class SecondWalkTests: XCTestCase {
         app.buttons["Menu"].firstMatch.tap()
         let tile = app.buttons["tile-" + id].firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: 10))
-        for _ in 0..<8 where !tile.isHittable { app.swipeUp(velocity: .slow) }
+        app.bringMenuRow(tile)
         tile.tap()
         XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 20))
         waitShown()
@@ -128,6 +128,7 @@ final class SecondWalkTests: XCTestCase {
         XCTAssertFalse(onScreen(source), "and not in its sources")
         // A place reached by reading is still kept.
         for _ in 0..<4 { drag(-300) }
+        drag(80)   // the bar comes back with a pull down
         sleep(1)
         let y = title.exists ? title.frame.minY : -9999
         app.readerLogo.tap()
