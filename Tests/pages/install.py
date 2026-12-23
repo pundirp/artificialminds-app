@@ -30,7 +30,9 @@ KEPT = os.path.expanduser("~/.cache/webkit-system-files")
 FAILED = os.path.join(ROOT, "artifacts", "test-results", "install-failed.json")
 WORDS = "install failed, tests did not run: not a fault in the app or the tests"
 LONGEST = 600           # seconds for all of it. The step in the workflow has a minute more, so that this file has the last word
-SERVERS = ("azure.archive.ubuntu.com", "archive.ubuntu.com", "azure.archive.ubuntu.com")     # one for each try
+# GitHub's machines stand in several clouds, and each names the server nearest to it in this file. That one brings all of it in 5
+# to 40 s, or hangs: on 1 machine of 6, measured on 23 December 2026, 2 minutes were not enough, and the other then took 19 s.
+NEAREST, OTHER = "/etc/apt/apt-mirrors.txt", "archive.ubuntu.com"
 
 
 ENDS = time.time() + LONGEST
@@ -78,6 +80,17 @@ def as_root(*command):
 
 
 # ---------------------------------------------------------------- the packages
+
+def servers():
+    """One server for each try, with its seconds."""
+    near = "azure.archive.ubuntu.com"
+    try:
+        with open(NEAREST, encoding="utf-8") as f:
+            near = next((m[1] for line in f if (m := re.match(r"https?://([\w.-]+)/ubuntu/?\s", line))), near)
+    except OSError:
+        pass
+    return [(near, 60), (OTHER, 120), (near, 120)]
+
 
 def wanted(folder):
     """Playwright's own list for WebKit. Its dry run hands the list to apt-get, and here a stand-in writes it down."""
@@ -178,6 +191,8 @@ def put_in_place():
     # Two packages leave their library in a folder of its own, and an install then points to it.
     folders = [f"/usr/lib/x86_64-linux-gnu/{x}" for x in ("blas", "lapack")]
     run(as_root("sh", "-c", f"printf '%s\\n' {' '.join(folders)} > /etc/ld.so.conf.d/webkit-system-files.conf && ldconfig"), 60)
+    # An install ends with this too. Without the list every page reads all fonts anew, and the page checks take twice as long.
+    run(as_root("fc-cache", "--system-only"), 60)
     lost = loose_ends()
     if lost:
         raise Failed("these libraries miss another one: " + "; ".join(lost[:5]))
@@ -216,11 +231,11 @@ def system_files():
     folder = tempfile.mkdtemp(prefix="webkit-system-files-")
     names = wanted(folder)
 
-    def bring(server):
-        debs, came = fetch(folder, names, server, 120)
+    def bring(server, limit):
+        debs, came = fetch(folder, names, server, limit)
         keep(folder, debs, names, came)
         put_in_place()
-    tries("the system files", [lambda s=s: bring(s) for s in SERVERS])
+    tries("the system files", [lambda s=s: bring(*s) for s in servers()])
     print(f"INSTALL the system files came from the package servers in {time.time() - began:.0f} s", flush=True)
 
 

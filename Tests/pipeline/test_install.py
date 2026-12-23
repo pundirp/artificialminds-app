@@ -64,11 +64,15 @@ class Install(unittest.TestCase):
         def fetch(folder, names, server, limit):
             asked.append(server)
             raise install.Failed("slow")
-        with mock.patch.object(install, "fetch", fetch), mock.patch.object(install, "wanted", lambda folder: ["libwoff1"]):
+        mirrors = os.path.join(self.folder, "mirrors.txt")
+        with open(mirrors, "w") as f:
+            f.write("http://near.example/ubuntu/\tpriority:1\nhttps://archive.ubuntu.com/ubuntu/\tpriority:2\n")
+        with mock.patch.object(install, "NEAREST", mirrors), mock.patch.object(install, "fetch", fetch), mock.patch.object(install, "wanted", lambda folder: ["libwoff1"]):
             with self.assertRaisesRegex(install.Failed, "the system files: slow"):
                 self.quietly(install.system_files)
-        self.assertEqual(asked, list(install.SERVERS))
-        self.assertGreater(len(set(asked)), 1, "a server that is slow today is asked again and no other")
+        self.assertEqual(asked, ["near.example", "archive.ubuntu.com", "near.example"])
+        with mock.patch.object(install, "NEAREST", os.path.join(self.folder, "none")):
+            self.assertEqual(len({server for server, _ in install.servers()}), 2)
 
     def test_a_command_that_hangs_is_stopped_with_its_helpers(self):
         began, marker = time.time(), os.path.join(self.folder, "alive")
