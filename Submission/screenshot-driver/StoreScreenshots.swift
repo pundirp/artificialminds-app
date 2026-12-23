@@ -1518,7 +1518,7 @@ final class StoreScreenshots: XCTestCase {
             print("LIBRARY folding: lead \(lead.frame), bar \(bar), foot \(foot)")
             _ = settleFine(to: at) { lead.frame.minY }
             libShot(s, names[0])
-            steps("top", [4, -4, -8], at) { lead.frame.minY }
+            steps("top", [-2], at) { lead.frame.minY }
         } else { libSkip(s, names[0], "the opening lines were not found") }
 
         let line = app.webViews.links.matching(NSPredicate(format: "label ==[c] %@", "The dozen networks")).firstMatch
@@ -1538,20 +1538,21 @@ final class StoreScreenshots: XCTestCase {
                 }
             }
             print("LIBRARY folding: the fifth card ends \(under) under the heading")
-            let at = under > 0 ? foot - 3 - under : bar + 57
+            // 19 points past the card's foot: the line above the heading is gone under the bar, the sixth title not yet in.
+            let at = under > 0 ? foot - 22 - under : bar + 38
             _ = settleFine(to: at) { line.frame.minY }
             libShot(s, names[1])
-            steps("grid", [-45, -30, -16, -8, 8, 16, 24, 32], at) { line.frame.minY }
+            steps("grid", [1.5, 3, -1.5], at) { line.frame.minY }
         } else { libSkip(s, names[1], "the heading was not found") }
 
         let dek = texts("label BEGINSWITH %@", "Now Playing runs in the background")
         if dek.waitForExistence(timeout: 8) {
             _ = settle(dek, atY: bar + 60, x: 0.35)
-            let at = bar - 12       // the card stands 20 points under these lines
+            let at = bar - 6        // the card stands 20 points under these lines
             _ = settleFine(to: at) { dek.frame.maxY }
             print("LIBRARY folding: network 1's lines \(dek.frame)")
             libShot(s, names[2])
-            steps("network", [12, 6, -4, -8], at) { dek.frame.maxY }
+            steps("network", [-1.5, 1.5], at) { dek.frame.maxY }
         } else { libSkip(s, names[2], "network 1 was not found") }
         pageToTop()
         backToTabs()
