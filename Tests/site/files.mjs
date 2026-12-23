@@ -127,7 +127,7 @@ export const checks = {
         if (tag === 'object' && a.data) bad(page, a.data, 'an object');
         if (tag === 'link' && /stylesheet|preload|icon|manifest|preconnect|dns-prefetch/.test(a.rel || '')) bad(page, a.href || '', 'a ' + a.rel);
       }
-      for (const css of p.styles) for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:@import\s+(?:url\()?|url\()\s*["']?(https?:[^"')\s]+)/g)) bad(page, m[1], 'a font, a style or a picture');
+      for (const css of p.styles) for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:@import\s+(?:url\()?|url\()\s*["']?((?:https?:)?\/\/[^"')\s]+)/g)) bad(page, m[1], 'a font, a style or a picture');
     }
     return [n, faults];
   },

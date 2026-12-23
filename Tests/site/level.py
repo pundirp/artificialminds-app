@@ -169,7 +169,7 @@ def join(rows, parts, engines, level, whole, a, runner, seconds, budget):
     results, expected, away = [], [], []
     for row in rows:
         id = row["id"]
-        if a.only and id not in a.only:
+        if a.only and id not in a.only and not any(id in p.get("planned", []) for p in by.values()):
             continue
         ran = [p for p in by.values() if id in p.get("planned", [])]
         here = [p for p in by.values() if not p.get("error")]

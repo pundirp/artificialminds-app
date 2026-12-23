@@ -52,7 +52,8 @@ if (quick) {
   first = [...touched].find((p) => site.text(p).includes('id="am-mini"')) || first;
 }
 if (opt.page) for (const p of set = new Set(opt.page.split(','))) if (!site.pages.includes(p)) stop(`the site has no page ${p}`);
-const only = opt.only && opt.only.split(',');
+// A test that answers for more rows is asked with all of them: a fault under one of them must not pass in silence.
+const only = opt.only && [...new Set(opt.only.split(',').flatMap((x) => [x, ...(tests.find((t) => t.id === x)?.also || [])]))];
 const AFTER = 'site-after-a-press', all = [...Object.keys(checks), AFTER, ...tests.flatMap((t) => [t.id, ...t.also])];
 if (only) for (const x of only) if (!all.includes(x)) stop(`there is no test called ${x}`);
 for (const w of WAITING) if (!all.includes(w.test)) stop(`waiting.json: ${w.where} waits for the test ${w.test}, and there is no such test`);
@@ -158,7 +159,7 @@ async function inBrowser(engine) {
   await browser.close().catch(() => {});
 
   // ---- known faults are printed and do not fail; a second one like it, or a larger one, is new
-  const chosen = only ? report.faults.filter((f) => f.id === AFTER || only.includes(f.id) || only.some((x) => tests.find((t) => t.id === x)?.id === f.id)) : report.faults;
+  const chosen = only ? report.faults.filter((f) => f.id === AFTER || only.includes(f.id) ) : report.faults;
   // A row of the list answers for one fault at each of its widths, once. lib/known.mjs says when the two are the same.
   const used = new Set(), spent = new Set(), fresh = [];
   for (const f of chosen) {

@@ -13,15 +13,16 @@
   const item = (kind, e, words, by) => { const r = e.getBoundingClientRect(); return { kind, where: place(e), words: flat(words).slice(0, 70), ...(by === undefined ? {} : { by }), box: [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round) }; };
   const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], controls: [], odd: [], pale: [], unjudged: 0, texts: 0, images: 0, named: 0 };
 
-  // A picture that is kept in the page has no file name: a short mark made of its bytes stands for it.
-  const mark = (s) => { let h = 7; for (let k = 0; k < s.length; k += 7) h = (h * 31 + s.charCodeAt(k)) >>> 0; return h.toString(36); };
+  // A picture that is kept in the page has no file name: the words beside it stand for it.
+  const count = new Map(), numbered = (w) => { count.set(w, (count.get(w) || 0) + 1); return count.get(w) > 1 ? `${w} (${count.get(w)})` : w; };
+  const beside = (e) => { for (let p = e.parentElement; p; p = p.parentElement) { const w = flat(p.textContent); if (w.length > 12) return w.slice(0, 40); } return ''; };
 
   // ---- pictures: loaded, and drawn in their own shape
   for (const i of document.images) {
     if (!i.currentSrc && !i.getAttribute('src')) { if (drawn(i)) out.pictures.push(item('EMPTY', i, i.alt || 'a picture with no file')); continue; }
     if (!drawn(i)) continue;
     out.images++;
-    const file = i.currentSrc.startsWith('data:') ? 'a picture kept in the page, ' + mark(i.currentSrc) : decodeURI(i.currentSrc.split('/').pop());
+    const file = i.currentSrc.startsWith('data:') ? numbered(`kept in the page, ${i.alt.slice(0, 40) || 'beside ' + beside(i)}`) : decodeURI(i.currentSrc.split('/').pop());
     if (!i.complete || !i.naturalWidth) { out.pictures.push({ ...item('LOST', i, file), index: [...document.images].indexOf(i) }); continue; }
     const s = style(i), w = i.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), h = i.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
     if (s.objectFit !== 'fill' || w < 8 || h < 8) continue;
