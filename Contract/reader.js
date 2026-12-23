@@ -1430,8 +1430,8 @@
   /* A finger that scrolls leaves WebKit's :hover on the row it touched, so the row stayed underlined, and red in an
      experiment, as if it had been chosen. The page's hover styles count for a mouse or a trackpad alone. An experiment
      gets this part too (SiteWebView). */
-  /* am-hover-begin */
-  function hoverForPointersOnly() {
+  /* am-mouse-begin */
+  function stylesForAMouseAlone() {
     var mouse = ':hover:where([data-am-pointer] *)', root = document.documentElement;
     function walk(rules) {
       for (var i = 0; i < rules.length; i++) {
@@ -1455,10 +1455,10 @@
     addEventListener('load', all);   /* a style sheet that came late */
     ['pointerdown', 'pointermove'].forEach(function (t) { addEventListener(t, by, { capture: true, passive: true }); });
   }
-  /* am-hover-end */
+  /* am-mouse-end */
   function ready() {
     setupCanon();
-    try { hoverForPointersOnly(); } catch (e) {}
+    try { stylesForAMouseAlone(); } catch (e) {}
     try { steadyPictures(); } catch (e) {}
     /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
     try { oneColumn(); } catch (e) {}

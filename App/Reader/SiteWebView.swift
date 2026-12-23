@@ -540,8 +540,8 @@ struct SiteWebView: UIViewRepresentable {
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
                 var fn = String(js[a.upperBound..<b.lowerBound])
                 // No row stays marked after a finger has scrolled over it, as in the reader.
-                if let c = js.range(of: "/* am-hover-begin */"), let d = js.range(of: "/* am-hover-end */"), c.upperBound < d.lowerBound {
-                    fn += String(js[c.upperBound..<d.lowerBound]) + "\ntry { hoverForPointersOnly(); } catch (e) {}"
+                if let c = js.range(of: "/* am-mouse-begin */"), let d = js.range(of: "/* am-mouse-end */"), c.upperBound < d.lowerBound {
+                    fn += String(js[c.upperBound..<d.lowerBound]) + "\ntry { stylesForAMouseAlone(); } catch (e) {}"
                 }
                 let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav, .am-band, #am-mini { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)

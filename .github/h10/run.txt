@@ -1,2 +1,2 @@
-on=mac
+on=hosted
 jobs=fixed planted
