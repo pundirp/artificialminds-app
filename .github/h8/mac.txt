@@ -1,3 +1,0 @@
-# Run 7. tag | kind | device | tests
-ipad-end | ui | iPad Pro 13-inch (M5) | MatchSiteTests LogoHomeTests
-se-end | ui | iPhone SE (3rd generation) | MatchSiteTests/test3ContinueReadingInTwoArticles MatchSiteTests/test3PanelFromTheEnd ShellFixTests/testAFinishedEssayGivesWayToTheOlderOne ShellFixTests/testAnEssayIsFinishedWhereItsTextEnds ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered RefreshedPagesTests
