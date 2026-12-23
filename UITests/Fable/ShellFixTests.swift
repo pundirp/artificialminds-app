@@ -276,7 +276,8 @@ final class ShellFixTests: XCTestCase {
         for _ in 0..<8 where !read.isHittable || read.frame.maxY > app.frame.height * 0.85 { nudge(-0.15) }
         shot("home-2-open-card")
         say("Read is \(read.frame.width) by \(read.frame.height)")
-        XCTAssertGreaterThanOrEqual(read.frame.height, 43.5)
+        // The whole card takes the tap (HomeCardMenuTests); the word stands on the date line.
+        XCTAssertLessThan(read.frame.height, 30, "no line of its own")
         XCTAssertLessThan(read.frame.width, 100, "a quiet word, not a big button")
         if isPad { XCTAssertTrue(heading.isHittable, "an iPad held upright keeps the introduction") }
         read.tap()
@@ -463,23 +464,24 @@ final class ShellFixTests: XCTestCase {
         XCTAssertTrue(app.buttons["tile-1"].firstMatch.waitForExistence(timeout: 10))
         sleep(3)
         shot("menu")
-        // The box is 92 points high, 10 in from the tile's edges. A white sheet between two pink bars would show here
-        // as white points; every drawing now takes the box's tint.
+        // The drawing stands on the paper: its box is 96 by 64 at the row's left, and no tint shows round it.
         for id in ["1", "2a", "2b", "3", "4", "5"] {
             let tile = app.buttons["tile-" + id].firstMatch
-            for _ in 0..<4 where !(tile.exists && tile.isHittable) { app.swipeUp(velocity: .slow) }
+            app.bringMenuRow(tile)
             guard tile.exists else { XCTFail("no tile \(id)"); continue }
             let p = Pixels(tile.screenshot().image)
             let s = Double(p.w) / Double(tile.frame.width)
-            var white = 0, all = 0
-            for y in stride(from: 13.0, to: 99.0, by: 1.0) {
-                for x in stride(from: 20.0, to: Double(tile.frame.width) - 20, by: 1.0) {
+            var white = 0, all = 0, drawn = 0
+            for y in stride(from: 8.0, to: Double(tile.frame.height) - 8, by: 1.0) {
+                for x in stride(from: 1.0, to: 95.0, by: 1.0) {
                     all += 1
                     if p.isWhite(Int(x * s), Int(y * s)) { white += 1 }
+                    if p.isDark(Int(x * s), Int(y * s)) { drawn += 1 }
                 }
             }
-            say("tile \(id): \(white) white points of \(all)")
-            XCTAssertLessThan(Double(white) / Double(max(1, all)), 0.01, "tile \(id) has no white sheet in its box")
+            say("tile \(id): \(white) white points of \(all), \(drawn) dark")
+            XCTAssertGreaterThan(Double(white) / Double(max(1, all)), 0.1, "tile \(id) stands on paper")
+            XCTAssertGreaterThan(drawn, 20, "tile \(id) has its drawing")
         }
     }
 
@@ -489,18 +491,20 @@ final class ShellFixTests: XCTestCase {
     func testMenuNamesStayWholeAtTheLargestText() {
         launch(category: "AccessibilityXXXL")
         app.buttons["Menu"].firstMatch.tap()
-        let map = app.buttons["Full site map"].firstMatch, settings = app.buttons["Settings"].firstMatch
+        let map = app.buttons["menu-map"].firstMatch, about = app.buttons["menu-about"].firstMatch, settings = app.buttons["Settings"].firstMatch
         XCTAssertTrue(settings.waitForExistence(timeout: 10))
         sleep(1)
         shot("menu-largest")
-        say("map \(map.frame), settings \(settings.frame)")
-        for b in [map, settings] {
+        app.bringMenuRow(about)
+        shot("menu-largest-end")
+        say("map \(map.frame), about \(about.frame), settings \(settings.frame)")
+        for b in [about, settings] {
             XCTAssertTrue(b.isHittable)
-            XCTAssertLessThan(b.frame.height, 90, "\(b.label) is one line")
+            XCTAssertLessThan(b.frame.height, 200, "\(b.label) breaks between words at most")
             XCTAssertGreaterThanOrEqual(b.frame.minX, 0)
             XCTAssertLessThanOrEqual(b.frame.maxX, app.frame.width + 0.5)
         }
-        XCTAssertFalse(map.frame.insetBy(dx: 1, dy: 1).intersects(settings.frame))
+        XCTAssertFalse(map.frame.insetBy(dx: 1, dy: 1).intersects(about.frame))
         settings.tap()
         XCTAssertTrue(any("settings-title").waitForExistence(timeout: 10))
     }

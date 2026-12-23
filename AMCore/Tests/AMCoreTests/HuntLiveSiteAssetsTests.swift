@@ -74,6 +74,7 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
     /// a url( in a script is not a load), so each of these is named here with the reason.
     static func loadedOtherwise(_ path: String) -> Bool {
         ["favicon-brain.ico", "icon-brain-192.png"].contains(path) || path.hasPrefix("about/globe-")
+            || path.hasPrefix("img/menu/p")   // the app's own cards; the site's menu builds their addresses in its script
             || path.contains("hero-truck-weights") || path.hasSuffix("00-hero-weights.webp")
             || scriptBuilt.contains(path)
     }

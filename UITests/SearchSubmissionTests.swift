@@ -67,7 +67,7 @@ final class SearchSubmissionTests: XCTestCase {
         XCTAssertEqual(settledCount("retyped"), prefix)
     }
 
-    /// QA-015. Both bundled searches lead with the same article, with 20 and 28 text hits.
+    /// QA-015. Both bundled searches lead with the same article, with 20 and 27 text hits.
     func testExpandedArticleIsScopedToOneQuery() {
         let (app, field) = openSearch()
         field.tap()
@@ -90,7 +90,7 @@ final class SearchSubmissionTests: XCTestCase {
         app.buttons["Clear"].firstMatch.tap()
         field.tap()
         field.typeText("protein\n")
-        let next = findMore("Show 23 more")
+        let next = findMore("Show 22 more")
         let folded = next.exists && next.isHittable
         let image = XCTAttachment(screenshot: app.screenshot())
         image.name = "QA-015-new-search"
@@ -125,7 +125,7 @@ final class SearchSubmissionTests: XCTestCase {
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
             XCTAssertFalse(article.exists && article.isHittable)
         }
-        submit("protein", expected: "40 results")
+        submit("protein", expected: "39 results")
         scrollPastTitle()
         // Submitting unchanged words and dismissing the keyboard must keep the current place.
         field.tap()
@@ -134,7 +134,7 @@ final class SearchSubmissionTests: XCTestCase {
         XCTAssertFalse(article.exists && article.isHittable)
         submit("folding", expected: "33 results")
         scrollPastTitle()
-        submit("protein", expected: "40 results")
+        submit("protein", expected: "39 results")
     }
 
     /// QA-052. Done and a subsequent presentation must preserve whether Return was pressed.

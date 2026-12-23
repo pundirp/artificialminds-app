@@ -142,7 +142,7 @@ final class LogoHomeTests: XCTestCase {
         openSecond("2a")
         let size = app.readerLogo.frame.width
         app.buttons["Menu"].firstMatch.tap()
-        app.buttons["Full site map"].firstMatch.tap()
+        app.openMenuSiteMap()
         let row = app.buttons["The Mirror Search"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         for _ in 0..<12 where !row.isHittable { app.swipeUp(velocity: .slow) }
