@@ -2178,12 +2178,16 @@
 "name": "5c087ff09ff143034622.html"
 },
 "https://artificial-minds.org/stillpoint/stillpoint.html": {
-"hash": "2d1e66c6d249d5befeda94ff2afc8fd580061a395a3c724c6df2a7a88e083423",
+"hash": "6a50f40037e4e9bd489450e36521425756dfdbaefcbb2ddab56c3d55c5656369",
 "name": "c2720b34bc03cb868d83.html"
 },
 "https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html": {
 "hash": "162072c7fa2e8f57cda4c23346378548754d585d0a6a12e0877ecb48c002c713",
 "name": "0c54cebf3df8cf97467a.html"
+},
+"https://artificial-minds.org/manifest.json": {
+"name": "e579ae9e0b63716b73f8.json",
+"hash": "8a707b605559a7058f39455e54b141ef9436b31816f276d5aa542ce3330bcf64"
 }
 }
 }

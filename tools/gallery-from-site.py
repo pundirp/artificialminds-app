@@ -12,14 +12,21 @@ Titles, makers, notes, files and the order are checked, not changed: a picture a
 small copy bundled too (tools/bundle-files.py), so the tool stops and says so. gallery.hash and gallery.bytes are set to
 the data.js bytes read.
 
-Usage (from the repository root): tools/gallery-from-site.py [data.js file or URL]   (default: the live data.js)
+With --replace it also takes pictures that were swapped for others in the same position (round 68, 23 December 2026:
+thirteen pictures by Astra 6.3). The new record is written from data.js, and the old id goes into the index's top-level
+`retired` list. Run tools/bundle-files.py after it, which brings the new small copies. A picture that moved, or a list of
+another length, still stops the tool.
+
+Usage (from the repository root): tools/gallery-from-site.py [--replace] [data.js file or URL]   (default: the live data.js)
 Standard library only.
 """
-import hashlib, json, sys, urllib.parse, urllib.request
+import datetime, hashlib, json, sys, urllib.parse, urllib.request
 
 SITE = "https://artificial-minds.org/"
 DATA = SITE + "stillpoint/data.js"
-src = sys.argv[1] if len(sys.argv) > 1 else DATA
+args = [a for a in sys.argv[1:] if a != "--replace"]
+REPLACE = "--replace" in sys.argv[1:]
+src = args[0] if args else DATA
 
 if src.startswith("https://"):
     req = urllib.request.Request(src, headers={"User-Agent": "artificial-minds-app-bundle"})
@@ -42,6 +49,25 @@ marks_file = json.load(open("Starter/gallery-marks.json"))
 pictures = index["pictures"]
 live_ids = [o["id"] for o in gallery]
 ours = [p["id"] for p in pictures]
+replaced = []
+if REPLACE:
+    if len(live_ids) != len(ours) or len(set(live_ids)) != len(live_ids):
+        sys.exit(f"gallery-from-site: --replace needs as many pictures as before, each once ({len(ours)}, now {len(live_ids)})")
+    swaps = [i for i in range(len(ours)) if ours[i] != live_ids[i]]
+    if any(live_ids[i] in ours or ours[i] in live_ids for i in swaps):
+        sys.exit("gallery-from-site: a picture moved to another position; --replace takes swaps in place alone")
+    for i in swaps:
+        o = gallery[i]
+        record = {"id": o["id"], "title": o["title"], "maker": o.get("artist"), "note": o.get("note", ""),
+                  "file": address(o["src"]), "width": 0, "height": 0, "sizes": {}, "colour": "",
+                  "url": SITE + "stillpoint/collection.html#" + o["id"]}
+        if not record["note"]:
+            del record["note"]
+        index["retired"].append({"id": ours[i], "date": datetime.date.today().isoformat()})
+        replaced.append(f"{ours[i]} -> {o['id']}")
+        pictures[i] = record
+    index["retired"] = [r for r in index["retired"] if r["id"] not in live_ids]
+    ours = [p["id"] for p in pictures]
 if live_ids != ours:
     sys.exit("gallery-from-site: data.js lists other pictures or another order than Starter/app.json "
              f"(added {sorted(set(live_ids) - set(ours))}, gone {sorted(set(ours) - set(live_ids))}); "
@@ -74,6 +100,10 @@ json.dump(index, open("Starter/app.json", "w"), ensure_ascii=False, indent=1)
 json.dump({"made": "tools/gallery-from-site.py from the website's stillpoint/data.js (sha256 %s)"
                    % index["gallery"]["hash"][:16], "marks": marks},
           open("Starter/gallery-marks.json", "w"), indent=0)
+if replaced:
+    print(f"{len(replaced)} pictures replaced (run tools/bundle-files.py next):")
+    for r in replaced:
+        print("  " + r)
 print(f"{len(gallery)} pictures; {len(changed)} changes:")
 for c in changed:
     print("  " + c)

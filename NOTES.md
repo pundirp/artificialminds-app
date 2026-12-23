@@ -1094,3 +1094,13 @@ The bundle was refreshed on 23 December from the live site. That day's site diff
 - The site's search index has the numbers 1 to 12 itself, so it is bundled byte for byte.
 
 Order, on one copy of the site: copy `search-index.json`, `gallery-from-site.py`, `bundle-files.py`, `bundle-pages.py`, `bundle-cards.py`, `sync-index-words.py`, `reading-minutes.py`, then `check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json`.
+
+## Thirteen pictures swapped in the gallery, 23 December 2026 (site commit a1e5db7)
+
+The site put thirteen pictures by Astra 6.3 in the places of thirteen older ones and counts eight artificial minds now.
+`tools/gallery-from-site.py --replace` takes such a swap in place; without the flag it stops, as before. This refresh
+took the gallery alone: the picture records, their small copies in `Starter/files`, the two gallery entries and the word
+stems of `Starter/search-index.json`, the Still Point page and introduction, and its words in `Starter/app.json`. The
+other bundled pages are still those of site commit 7ccaaff, so `Starter/search-index.json` is not the site's file byte
+for byte until the next full refresh. `tools/bundle-files.py` leaves files behind that its manifest no longer names;
+delete them after a swap.
