@@ -11,6 +11,7 @@ It compares text, and somebody has to read it. What it cannot see:
   - a plain new check whose own argument does something: XCTAssertTrue(goBack()) looks like any other check
   - a change of the app's code, or of a file the tests read (AMCore/Tests/AMCoreTests/Fixtures, a bundled page), that alters what
     a test meets
+  - what a new version of a package does: package-lock.json is listed as changed, the package's own code is not here to compare
   - whether a condition, a loop or a closure that stands around a check ever lets it run
 A tree is anything with paths() and read(path), where read gives None for a file that is not there.
 """
@@ -30,7 +31,11 @@ SWIFT = ("UITests/", "AMCore/Tests/")
 # The programs and lists that judge everything else. A change here is listed whatever it is: read it.
 JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
                     r"|Tests/(pages|link|words)/.*\.(py|mjs|js)|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
-                    r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*|Tests/pipeline/accepted-losses\.json)$")
+                    r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*|Tests/pipeline/accepted-losses\.json"
+                    # What an install runs or brings, and what decides which files are compiled into the tests.
+                    r"|(.*/)?(package|package-lock|npm-shrinkwrap)\.json|(.*/)?\.npmrc|Tests/.*\.sh|project\.yml|AMCore/Package\.swift"
+                    # Test code in another language: nothing below can read it.
+                    r"|UITests/.*\.(m|mm|h|c|cpp)|AMCore/Tests/.*\.(m|mm|h|c|cpp))$")
 ASSIGNS = re.compile(r"^(?!(?:if|guard|for|while|return|switch|case|else)\b)(?:(?:let|var) +)?\(?(\w[\w.]*)[^=<>!\"(]*[-+*]?(?<![=<>!])=(?!=)")
 ACCEPTED = "Tests/pipeline/accepted-losses.json"
 SCRIPT_TESTS = re.compile(r"^(Tests/pipeline/test_\w+\.py|tools/test-[\w-]+\.js)$")
@@ -75,7 +80,8 @@ class FolderTree:
 
 
 def looser(old, new):
-    """The list. Two trees of git tell by their marks which files are the same, and only the others are read."""
+    """The list. Two trees of git tell by their marks which files are the same, and mostly only the others are read."""
+    whole = [p for p in old.paths() if is_swift_test(os.path.normpath(p))]       # also those that are the same on both sides
     if isinstance(old, GitTree) and isinstance(new, GitTree):
         same = {p for p, mark in old.paths().items() if new.paths().get(p) == mark}
         old.marks, new.marks = ({p: m for p, m in t.paths().items() if p not in same} for t in (old, new))
@@ -83,6 +89,7 @@ def looser(old, new):
     out += registers(old, new)
     out += lists(old, new)
     out += swift(old, new, had, has)
+    out += stand_ins(old, new, had, has, whole)
     for path in sorted(p for p in had | has if SCRIPT_TESTS.match(p)):
         out += script_tests(path, old.read(path), new.read(path))
     for path in sorted(p for p in had | has if JUDGES.match(p)):
@@ -267,7 +274,7 @@ def functions(text):
     code, out = check_rules.swift_code(text), {}
     lines, plain = check_rules.swift_code(text, keep_strings=True).splitlines(), code.splitlines()
     free = [bool(x.strip()) for x in lines]
-    places = [(m.start(), m[2]) for m in re.finditer(r"^(?:@\w+(?:\([^)]*\))?\s+|final |private |public |open )*(class|extension|struct|enum)\s+(\w+)", code, re.M)]
+    places = [(m.start(), m[2]) for m in re.finditer(r"^(?:@\w+(?:\([^)]*\))?\s+|final |private |public |open )*(class|extension|struct|enum|actor|protocol)\s+(?!func\b|var\b|let\b)(\w+)", code, re.M)]
     for name, first, body in check_rules.swift_functions(code):
         at = sum(len(x) + 1 for x in plain[:first - 1])
         owner = next((c for start, c in reversed(places) if start <= at + len(plain[first - 1])), "")
@@ -321,46 +328,120 @@ def is_plain(line):
     return False
 
 
+def is_swift_test(path):
+    return path.startswith(SWIFT) and path.endswith(".swift")
+
+
 def swift(old, new, had, has):
+    """The functions of the files that differ. Each is known by its file, its class and its name: helpers in two files share a name."""
     out, was, now = [], {}, {}
-    for path in sorted(p for p in had | has if p.startswith(SWIFT) and p.endswith(".swift")):
+    for path in sorted(p for p in had | has if is_swift_test(p)):
         a, b = old.read(path), new.read(path)
         if a == b:                                              # most files are the same on both sides
             continue
         (before, outside), (after, there) = (functions(t or "") for t in (a, b))
-        was.update({key: (path, body) for key, body in before.items()})
-        now.update({key: (path, body) for key, body in after.items()})
-        if b is not None:
-            out += stand_ins(path, a, b, set(after) - set(before))
+        was.update({(path, key): body for key, body in before.items()})
+        now.update({(path, key): body for key, body in after.items()})
         if a is not None and b is not None:
             out += constants(path, a, b)
             out += around(path, outside, there)
             out += [f"{path}: the helper {key} is gone" for key in before if key not in after and not key.split("/")[1].startswith("test")]
-    for key, (path, body) in was.items():
-        if key not in now:
+    fresh = {}                                                  # what stands in a file where it did not stand before
+    for (path, key) in now:
+        if (path, key) not in was:
+            fresh.setdefault(key, []).append(path)
+    for (path, key), body in was.items():
+        # Its own file first. Only what is no longer there is looked for in the others: then it has moved.
+        homes = [path] if (path, key) in now else fresh.get(key, [])
+        if not homes:
             if key.split("/")[1].startswith("test"):
                 out.append(f"{path}: the test {key} is gone")
             continue
         # Two versions of one test under #if and #else: the one most like the old is its heir, the other is a way around it.
-        heirs = [k for k in now if k == key or (re.fullmatch(re.escape(key) + r" \(\d+\)", k) and k not in was)]
+        heirs = [(p, k) for p, k in now if p in homes and (k == key or (re.fullmatch(re.escape(key) + r" \(\d+\)", k) and (p, k) not in was))]
 
         def words(lines):
             return "\n".join(x.text for x in lines)
-        heir = max(heirs, key=lambda k: difflib.SequenceMatcher(None, words(body), words(now[k][1])).ratio())
-        out += changed(now[heir][0], key, body, now[heir][1])
-        out += [f"{now[k][0]}: {key} has a second version: {brief(' '.join(x.text for x in now[k][1]))}" for k in heirs if k != heir]
+        heir = max(heirs, key=lambda k: difflib.SequenceMatcher(None, words(body), words(now[k])).ratio())
+        out += changed(heir[0], key, body, now[heir])
+        out += [f"{k[0]}: {key} has a second version: {brief(' '.join(x.text for x in now[k]))}" for k in heirs if k != heir]
     return out
 
 
-def stand_ins(path, a, b, fresh):
-    """New functions that take the place of one the tests call already, so that no line of a test needs to change."""
-    out, before, code = [], check_rules.swift_code(a or ""), check_rules.swift_code(b)
-    for name in sorted({k.split("/")[1].split(" ")[0] for k in fresh}):
-        if name.startswith("test"):
+TYPE = re.compile(r"\b(class|extension|struct|enum|actor|protocol|typealias|associatedtype)\s+(?!func\b|var\b|let\b|subscript\b|override\b)([\w.]+)")
+MEMBER = re.compile(r"\b(?:func\s+(\w+|[^\s\w(]+)|(?:var|let)\s+(\w+)|(subscript|init)\b(?=\s*[?(<]))")
+
+
+def declared(code):
+    """[(the types it stands in as (kind, name), its own kind, its name, what it reads like)] of blanked Swift: types and members, nothing local."""
+    out, stack, depth, at = [], [], 0, 0
+    marks = sorted([(m.start(m.lastindex), "type", m) for m in TYPE.finditer(code)] + [(m.start(m.lastindex), "member", m) for m in MEMBER.finditer(code)], key=lambda x: x[0])
+    for place, what, m in marks:
+        for ch in code[at:place]:
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                while stack and stack[-1][0] >= depth:
+                    stack.pop()
+        at = place
+        line = " ".join(code[code.rfind("\n", 0, place) + 1:(code.find("\n", place) + 1 or len(code) + 1) - 1].split())
+        around_it = tuple(x[1] for x in stack)
+        if depth != len(stack):                                 # inside a function: nobody else can call it
             continue
-        known = re.search(CHECKS, name + "(") or name.startswith("XCT")
-        if known or re.search(rf"(?<!func )\b{name}\s*\(", before) or re.search(rf"\boverride\b[^\n{{}}]*\bfunc\s+{name}\b", code):
-            out.append(f"{path}: a new function {name} takes the place of one that tests use already: read it")
+        if what == "type":
+            out.append((around_it, m[1], m[2], line))
+            if m[1] not in ("typealias", "associatedtype"):
+                stack.append((depth, (m[1], m[2])))
+        else:
+            out.append((around_it, "member", m[1] or m[2] or m[3], line))
+    return out
+
+
+def stand_ins(old, new, had, has, whole):
+    """What is new and takes the place of something the tests use already, in whatever file it stands, so that no line of a test changes."""
+    fresh = []                                                  # (path, types around it, kind, name, line)
+    for path in sorted(p for p in has if is_swift_test(p)):
+        a, b = old.read(path), new.read(path)
+        if a == b or b is None:
+            continue
+        before = collections.Counter(x[:3] for x in declared(check_rules.swift_code(a or "")))
+        for x in declared(check_rules.swift_code(b)):
+            if before[x[:3]]:
+                before[x[:3]] -= 1
+            else:
+                fresh.append((path, *x))
+    if not fresh:
+        return []
+    code = [check_rules.swift_code(old.read(p) or "") for p in whole]
+    mine = {name for _, _, kind, name, _ in fresh if kind not in ("extension", "member")}
+    types = {x[2] for text in code for x in declared(text) if x[1] not in ("extension", "member")}
+    used = set(re.findall(r"\w+", "\n".join(code)))
+    out, told = [], {}
+    for path, inside_of, kind, name, line in fresh:
+        extends = next((n for k, n in inside_of if k == "extension"), None)
+        shared = extends and (extends in types or extends not in mine)              # a class that was there, or one of Apple's
+        if kind == "extension":
+            if name in types or name not in mine:
+                told.setdefault((path, name), [])
+        elif kind != "member":
+            if name in used:
+                out.append(f"{path}: a new {kind} {name} has the name of something that tests use already: read it. {brief(line)}")
+        # In a class that is new here only its own tests can call it. Everywhere else an old test can.
+        elif shared or not any(n in mine for _, n in inside_of):
+            if name.startswith("test") and inside_of:
+                continue
+            if name in used or not re.match(r"\w", name) or name in ("subscript", "init") or re.search(CHECKS, name + "(") or name.startswith("XCT") \
+                    or re.search(r"\boverride\b", line):
+                what = "function" if re.search(rf"\bfunc\s+{re.escape(name)}", line) else "value"
+                out.append(f"{path}: a new {what} {name} takes the place of one that tests use already: read it. "
+                           + (f"It belongs to {extends} everywhere. " if shared else "") + brief(line))
+                told[path, extends] = None                      # the extension is named by this line
+            elif shared and told.get((path, extends), []) is not None:
+                told.setdefault((path, extends), []).append(line)
+    for (path, name), lines in told.items():
+        if lines is not None:
+            out.append(f"{path}: a new extension of {name}, or new members in one, for every test: read it. {some(lines) or 'It holds no function'}")
     return out
 
 

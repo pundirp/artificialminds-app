@@ -185,6 +185,9 @@ class ScanRun(unittest.TestCase):
 
     def test_other_marks(self):
         self.assertEqual(scan_log.scan_bytes(b"Machine name: 'am-mac-2'\n/" + b"Users/runner/work"), [])
+        self.assertEqual(scan_log.scan_bytes(b"Machine name: 'am-mac-3'\n"), [])
+        for name in (b"am-mac-4", b"am-mac-33", b"somebodys-mac"):
+            self.assertNotEqual(scan_log.scan_bytes(b"Machine name: '" + name + b"'\n"), [], name)
         self.assertEqual(len(scan_log.scan_bytes(b"Machine name: 'Somebodys-Mac'\nat /private/var/" + b"folders/x")), 2)
 
 
@@ -270,6 +273,20 @@ class TestsOnTheOwnersMac(unittest.TestCase):
         self.assertEqual(self.left(good, {"A"}), [])
         self.assertEqual(self.left(good.replace("at: root", "at: other"), {"A"}), ["let root = tempDir()"])
         self.assertEqual(self.left("class A: X {\n    let s = try S(root: tempDir())\n}\n", {"A"}), ["let s = try S(root: tempDir())"])
+
+
+class KnownRunners(unittest.TestCase):
+    KNOWN = ("am-mac", "am-mac-2", "am-mac-3")
+
+    def test_the_gate_starts_on_the_owners_three_runners_and_on_no_other(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "gate.yml"), encoding="utf-8") as f:
+            guards = [x.strip() for x in f if x.strip().startswith('case "$RUNNER_NAME"')]
+        self.assertEqual(len(guards), 1, "the Mac job has one guard, before it fetches anything")
+        for name in (*self.KNOWN, "am-mac-4", "am-mac-33", "am-mac-", "xam-mac", "somebodys-mac", ""):
+            with self.subTest(name):
+                p = subprocess.run(["bash", "-c", guards[0] + "\necho on"], capture_output=True, text=True, env={**os.environ, "RUNNER_NAME": name})
+                known = name in self.KNOWN
+                self.assertEqual((p.returncode, p.stdout), (0, "on\n") if known else (1, "GATE STOP: unknown runner\n"))
 
 
 class Pictures(Folder):

@@ -587,7 +587,7 @@ def what_stopped(folder, asked, rows, results):
         return [asked["trouble"]]
     mac = next((j for j in asked["jobs"] if j["name"] == MAC_JOB), None)
     if mac is None or not mac["runner"]:
-        return ["no Mac answered: neither of the owner's two runners took the job. Is his Mac on and awake?"]
+        return ["no Mac answered: none of the owner's three runners took the job. Is his Mac on and awake?"]
     bad = [name for name, end in mac["steps"] if end not in ("success", "skipped")]
     for name in bad:
         if name in MAC_STEPS:
@@ -656,6 +656,9 @@ def combine(a, rows, level, lost, root):
     s = summarise(a.command, "whole level", rows, results, took, budget, flaky_limit=level.get("flaky_limit"))
     if any(r["kind"] == "screen" for r in rows):
         ask_the_run(a.combine, root, rows, results, s)
+    stopped = installs_that_failed(a.combine, now)
+    s["cause"] = s.get("cause", []) + stopped
+    s["problems"] = stopped + s["problems"]
     s["notes"] += notes
     s["problems"] += wrong + lost + [f"{x}: two jobs ran it" for x in sorted(twice)]
     for n in sorted({p.get("attempt", 1) for p in parts} - {now}):
@@ -673,6 +676,21 @@ def combine(a, rows, level, lost, root):
         s["problems"].append("the register holds nothing for this level")
     s["ok"] = not s["problems"]
     return finish(s, a.out, a.command)
+
+
+def installs_that_failed(folder, now):
+    """What Tests/pages/install.py left when a machine could not get what its tests need. It never excuses a run: it names the cause."""
+    out = []
+    for base, _, files in sorted(os.walk(folder)):
+        if "install-failed.json" in files:
+            try:
+                with open(os.path.join(base, "install-failed.json"), encoding="utf-8") as f:
+                    r = json.load(f)
+                if r["attempt"] == now:                         # an earlier attempt may have failed where this one did not
+                    out.append(f"{r['words']}. Job {r['job']}: {r['why']}")
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                out.append(f"an install failed and left no reason that can be read: {e}")
+    return out
 
 
 def longest_job(folder, parts, mac_job):

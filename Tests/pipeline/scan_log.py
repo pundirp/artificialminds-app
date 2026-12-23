@@ -28,7 +28,7 @@ REPO = "pundirp/artificialminds-app"
 MARKS = {"a home folder path": re.compile(b"/" + b"Users/(?!runner/)"), "the line of a step that a timer killed": re.compile(b"Alarm " + b"clock"),
          "a path of the Mac's temporary folder": re.compile(b"/var/" + b"folders/")}
 # GitHub prints the machine's name at the top of each log, before any step can filter it. These names say nothing.
-MACHINE = re.compile(rb"Machine name: '(?!am-mac'|am-mac-2'|runner|fv-|GitHub|sat)")
+MACHINE = re.compile(rb"Machine name: '(?!am-mac'|am-mac-2'|am-mac-3'|runner|fv-|GitHub|sat)")
 
 
 def scan_bytes(data):
