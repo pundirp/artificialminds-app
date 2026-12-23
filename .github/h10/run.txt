@@ -1,2 +1,3 @@
-on=hosted
+on=mac
 jobs=fixed planted
+try=3
