@@ -5,7 +5,6 @@
   {"id": "click", "pattern": "(?<!zero-)\\bclick(s|ed|ing)?\\b", "why": "a finger taps"},
   {"id": "mouse", "pattern": "\\b(with|your|the|a) mouse (over|button|pointer|wheel)\\b|\\bmouse (button|pointer|wheel)\\b|\\bwith (the|your|a) mouse\\b", "why": "a phone has no mouse"},
   {"id": "hover", "pattern": "\\bhover(s|ed|ing)?\\b", "why": "a finger cannot hover"},
-  {"id": "companion", "pattern": "\\bcompanion article\\b", "why": "retired: the article it named has a name of its own now"},
   {"id": "gear", "pattern": "\\b(the|a) gear\\b", "why": "retired: Settings opens from the Menu since 22 December 2026"}
  ],
  "known": [

@@ -80,7 +80,7 @@ Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through
 
 Find things by `accessibilityIdentifier`. When the app has none for a thing, add one: a reader never sees it.
 
-A page must be there within 8 seconds of the tap (`patience` in Places.swift). Every opening writes its time in the log.
+A page must be there within 5 seconds of the tap (`patience` in Places.swift). Every opening writes its time in the log.
 
 `.github/workflows/gate.yml` runs the gate: on every push to main, on a push to `fable/testing-**`, and by hand for any
 branch or commit of this repository:
@@ -100,7 +100,7 @@ quick check and the gate, and the quick check fails for a row that has none.
 
     python3 tools/test.py plant --list
     python3 tools/test.py plant <name>       in a scratch copy, for a check that runs on Linux
-    python3 tools/test.py plant checks       all that Linux can show, about 5 minutes
+    python3 tools/test.py plant checks       all that Linux can show, about 12 minutes (Swift: the unit tests too)
     gh workflow run gate.yml -f ref=<branch> -f plants=<name>       for a screen test, on the owner's Mac
 
 Several names stand with commas between them. All screen faults together take longer than one job may, so run them by

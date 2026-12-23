@@ -16,7 +16,7 @@ final class ContinueReadingTests: FingerCase {
         let river = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'A pen drawing of a river'")).firstMatch
         bring(words, "the words under the picture of the river")
         appears(river, "the picture of the river")
-        readOn(until: words, isAbove: river.frame.height + 40, "the words under the picture of the river")
+        stand(words, at: river.frame.height + 15, "the words under the picture of the river")
         // The app keeps the place by what stands 16 points under its bar, which is between 36 and 90 points down.
         let picture = atRest(river)
         XCTAssertTrue(picture.minY < 36 && picture.maxY > 130 && words.frame.minY > 130, "the picture lies over the line that the app keeps, at \(picture), the words at \(words.frame.minY)")

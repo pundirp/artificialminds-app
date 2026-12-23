@@ -42,8 +42,8 @@ plant("canon-loses-its-place", "canon-detail", "A Canon book closes and the list
 plant("experiment-lands-high", "experiment-landing", "A search result opens an experiment far from its line",
       ("App/Reader/SiteWebView.swift", "window.scrollBy({", "window.scrollBy({}, {"), says="Error")
 plant("experiment-size-twice", "experiment-type", "Each new text size in an experiment is multiplied with the last",
-      ("App/Reader/SiteWebView.swift", "      let factor, width, base, pass = 0;", "      let factor, width, base, pass = 0; const only = root.style.setProperty.bind(root.style);\n      root.style.setProperty = function(k, v, p) { only(k, /px$/.test(v) ? parseFloat(v) * 1.1 + 'px' : v, p); };"),
-      says="size")
+      ("App/Reader/SiteWebView.swift", "        if (first || width !== window.innerWidth) {\n          root.style.removeProperty('font-size');\n", "        if (true) {\n"),
+      says="compounded size")
 plant("privacy-category-gone", "privacy-manifests", "The manifest no longer names an interface that the code uses: Apple refuses the build",
       ("App/Resources/PrivacyInfo.xcprivacy", "<string>NSPrivacyAccessedAPICategoryUserDefaults</string>", "<string>NSPrivacyAccessedAPICategorySystemBootTime</string>"),
       says="UserDefaults")
@@ -52,8 +52,8 @@ plant("isolated-build-calls-out", "isolated-build", "New code asks the network b
       says=ASK)
 plant("title-older-than-the-page", "bundle-words", "The menu shows an essay's title in older words than its page",
       ("Starter/app.json", '"title": "A Talking Machine of Your Own"', '"title": "An Artificial Mind of Your Own"'), says="differ")
-plant("link-to-an-old-address", "bundle-complete", "A link inside an essay leads to a page that has moved",
-      ("page:about/about.html", "</main>", '<p><a href="../did-ai-write-this/did-ai-write-this.html">Did AI Write This?</a></p></main>'), says="not a bundled page")
+plant("link-to-a-missing-page", "bundle-complete", "The site links to a new essay that did not come into the bundle",
+      ("page:about/about.html", "</main>", '<p><a href="../a-new-essay/a-new-essay.html">A New Essay</a></p></main>'), says="a-new-essay.html")
 plant("site-renames-its-bar", "bundle-hooks", "The site renames its bar, so the app shows the site's bar under its own",
       ("page:about/about.html", '<header class="am-band">', '<header class="site-band">'), says="runhead")
 plant("browser-words", "visible-words", "A new sentence speaks of a browser tab",
@@ -70,7 +70,7 @@ plant("a-wide-table", "layout-widths", "A table on About is wider than a phone, 
 plant("extra-large-breaks-a-row", "layout-text-sizes", "At Extra large a row of buttons grows past the side",
       ("page:about/about.html", "</main>", '<p style="white-space:nowrap;width:max-content">A row of words that does not wrap at all when the letters grow to Extra large on a small phone</p></main>'),
       says="about")
-plant("a-date-is-a-day-off", "unit-logic", "Today's picture changes a day late",
+plant("progress-runs-backwards", "unit-logic", "Continue reading counts what is left as what is read",
       ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "min(1, max(0, progress))", "min(1, max(0, 1 - progress))"), says="failed", needs="swift")
 plant("search-forgets-stems", "unit-search", "Search finds only the exact word",
       ("AMCore/Sources/AMCore/Search/SearchEngine.swift", "for y in stemOf[x].flatMap({ group[$0] }) ?? [] { add(y, wt) }", "for y in [x] { add(y, wt) }"),
@@ -132,7 +132,7 @@ plant("swipe-keeps-the-experiment", "experiment-close-returns", "A swipe back do
 plant("titles-do-not-wrap", "largest-text-fits", "A long title in Latest runs off the side", says="off the side")
 plant("words-over-words", "largest-text-fits", "Two lines in Settings are printed over each other", says="over each other")
 plant("half-a-picture-passes", "apple-cut-picture", "A picture that came in half is taken for whole", says="", devices=("se",))
-plant("half-an-avif-passes", "apple-avif-picture", "A picture in the AVIF form that came in half is taken for whole", says="", devices=("se",))
+plant("half-an-avif-passes", "apple-avif-picture", "A picture in the AVIF form that came in half is taken for whole", says="", devices=())
 plant("a-switch-ships", "release-build", "A test switch is left on in the build for Apple", says="holds the test switch", devices=())
 
 HAS = 'TestSwitch.plant == "%s"'

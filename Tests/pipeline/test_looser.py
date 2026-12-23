@@ -36,6 +36,13 @@ class Changed:
         assert old in text, (path, old)
         self.new[path] = text.replace(old, new, times)
 
+    def scale(self, path, before, by):
+        """Makes the first number after some words larger or smaller, whatever it is today."""
+        text = self.read(path)
+        m = re.search(re.escape(before) + r"([\d.]+)", text)
+        assert m, (path, before)
+        self.new[path] = text[:m.start(1)] + f"{float(m[1]) * by:g}" + text[m.end(1):]
+
     def json(self, path, change):
         d = json.loads(self.read(path))
         change(d)
@@ -63,8 +70,8 @@ class Looser(unittest.TestCase):
 
     def test_a_tolerance_of_1200_points(self):
         t = Changed()
-        t.swap(LINKS, "accuracy: 12,", "accuracy: 1200,")
-        self.assertListed(t, "accuracy was 12, now 1200", lines=1)
+        t.scale(LINKS, "accuracy: ", 100)
+        self.assertListed(t, "accuracy was ", lines=1)
 
     def test_an_early_return_on_the_iphone(self):
         t = Changed()
@@ -86,7 +93,7 @@ class Looser(unittest.TestCase):
         t.json("Tests/REGISTER.json", shrink)
         t.json("Tests/pipeline/required-gate.json", lambda d: d.update(budget_seconds=9000))
         t.json("Tests/pipeline/required-quick.json", lambda d: d["rows"].update({"unit-logic": 1}))
-        self.assertListed(t, "expect_tests of unit-logic lowered from ", "unit-logic must show 1, it was", "budget_seconds of gate raised from 1200 to 9000",
+        self.assertListed(t, "expect_tests of unit-logic lowered from ", "unit-logic must show 1, it was", "budget_seconds of gate raised from ",
                           "required-gate.json: budget_seconds raised", lines=4)
 
     def test_a_behaviour_that_goes_everywhere(self):
@@ -124,14 +131,14 @@ class Looser(unittest.TestCase):
 
     def test_the_library_gets_softer(self):
         t = Changed()
-        t.swap("UITests/Finger/Places.swift", "patience = 8.0", "patience = 60.0")
-        t.swap("UITests/Finger/Screen.swift", "accuracy: 40,", "accuracy: 400,")
-        self.assertListed(t, "patience was 8.0, now 60.0", "FingerCase/standsWhereItStood: accuracy was 40, now 400", lines=2)
+        t.scale("UITests/Finger/Places.swift", "patience = ", 10)
+        t.scale("UITests/Finger/Screen.swift", "accuracy: ", 10)
+        self.assertListed(t, "patience was ", "FingerCase/standsWhereItStood: accuracy was ", lines=2)
 
     def test_what_gets_stricter_is_not_listed(self):
         t = Changed()
-        t.swap(LINKS, "accuracy: 12,", "accuracy: 4,")
-        t.swap("UITests/Finger/Places.swift", "patience = 8.0", "patience = 5.0")
+        t.scale(LINKS, "accuracy: ", 0.5)
+        t.scale("UITests/Finger/Places.swift", "patience = ", 0.5)
         t.swap(HOME, "        launch()\n", '        launch()\n        XCTAssertTrue(tab("Home").isSelected)\n')
         t.json("Tests/pages/known-faults.json", lambda d: d.pop())
         t.json("Tests/pipeline/required-gate.json", lambda d: d.update(budget_seconds=900))
@@ -253,11 +260,11 @@ class Ready(unittest.TestCase):
 
     def test_what_is_looser_is_printed_with_the_word_ready(self):
         t = Changed()
-        t.swap(LINKS, "accuracy: 12,", "accuracy: 1200,")
+        t.scale(LINKS, "accuracy: ", 100)
         ok, out = self.judge(tree=t)
         self.assertTrue(ok)
         self.assertIn("1 line(s). A second agent reads and signs them", out)
-        self.assertIn("accuracy was 12, now 1200", out)
+        self.assertIn("accuracy was ", out)
 
 
 if __name__ == "__main__":

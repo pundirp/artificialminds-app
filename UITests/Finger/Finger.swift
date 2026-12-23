@@ -158,6 +158,18 @@ extension FingerCase {
         return f
     }
 
+    /// Moves the page by slow drags, up or down, until the top of something stands at `height`, within 30 points.
+    func stand(_ e: XCUIElement, at height: CGFloat, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        var f = bring(e, what, file: file, line: line)
+        let end = Date().addingTimeInterval(30)
+        while Date() < end, abs(f.minY - height) > 30 {
+            let gap = f.minY - height
+            drag(-(gap < 0 ? min(gap * 0.7, -24) : max(gap * 0.7, 24)), speed: 400, hold: 0.5)
+            f = atRest(e)
+        }
+        XCTAssertEqual(f.minY, height, accuracy: 30, "\(what): slow drags do not bring it to its height", file: file, line: line)
+    }
+
     /// Reads on until something stands above `height`, a little at a time, so that it is still on the screen.
     func readOn(until e: XCUIElement, isAbove height: CGFloat, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         var f = bring(e, what, file: file, line: line)

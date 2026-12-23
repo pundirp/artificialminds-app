@@ -29,10 +29,11 @@ extension FingerCase {
         until("the \(name) tab is chosen", file: file, line: line) { tab(name).isSelected }
     }
 
-    /// How long a reader waits for a page after a tap before it counts as broken. Every opening writes its time in the log.
-    static let patience = 8.0
+    /// How long a reader waits for a page after a tap before it counts as broken. Every opening writes its time in the log:
+    /// 1.0 to 1.1 seconds on both devices when this was set, on 23 December 2026, with the Mac at work on two at once.
+    static let patience = 5.0
     /// The same when the app starts first and then opens the page by itself.
-    static let patienceAtStart = 20.0
+    static let patienceAtStart = 12.0
 
     /// Opens an essay from its row in Latest.
     func openEssay(_ essay: Essay, file: StaticString = #filePath, line: UInt = #line) {

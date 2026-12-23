@@ -14,6 +14,7 @@ The gate's workflow calls these two:
 NAMES is a plant, several with commas, the id of a row, or "all".
 """
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -89,10 +90,22 @@ def apply(root, edits, dry=False):
         if got != want:
             raise Stale(f"in {path} this stands {got} time(s) and not {want}: {old.strip()[:90]!r}. Move the plant with the code")
         held[file] = held[file].replace(old, new)
-    if not dry:
-        for file, text in held.items():
-            with open(file, "w", encoding="utf-8") as f:
-                f.write(text)
+    if dry:
+        return
+    for file, text in held.items():
+        with open(file, "w", encoding="utf-8") as f:
+            f.write(text)
+    # A page that the site changed comes into the bundle with its new hash. Without it every page plant would fail for that.
+    manifest = os.path.join(root, "Pages", "manifest.json")
+    if any(path.startswith("page:") for path, *_ in edits):
+        with open(manifest, encoding="utf-8") as f:
+            whole = json.load(f)
+        for page in whole["pages"].values():
+            file = os.path.join(root, "Pages", page["name"])
+            if file in held:
+                page["hash"] = hashlib.sha256(held[file].encode()).hexdigest()
+        with open(manifest, "w", encoding="utf-8") as f:
+            json.dump(whole, f)
 
 
 def faults(root=ROOT):
@@ -146,7 +159,7 @@ def run_check(plant, folder):
             r = runner.run_row(row, folder, os.path.join(folder, "artifacts", "plant"))
     finally:
         subprocess.run(["git", "checkout", "-q", "--", "."], cwd=folder, check=True)
-    text = "\n".join(r["why"] + r.get("tail", []))
+    text = "\n".join(x for x in r["why"] + r.get("tail", []) if not x.lstrip().startswith("note "))
     if r["status"] == "passed":
         return False, f"{row['id']} passed with the fault in it, so it does not see it"
     if r["status"] != "failed" or not re.search(plant["says"], text):
@@ -249,7 +262,7 @@ def judge(folder, words, out=None):
             row = {"id": plant["name"], "name": plant["what"], "kind": "build"}
             expected.append(row)
             with contextlib.suppress(ValueError, KeyError, IndexError):
-                r = json.loads(runner.found(folder, "gate-build.json"))["results"][0]
+                r = {x["id"]: x for x in json.loads(runner.found(folder, "gate-build.json"))["results"]}[plant["row"]]
                 said = " / ".join(r["why"] + r.get("tail", []))
                 good = r["status"] == "failed" and re.search(plant["says"], said)
                 results.append({**row, "status": "passed" if good else "failed", "seconds": r["seconds"], "why": [] if good else [said[:300] or "the check passed"],

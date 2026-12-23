@@ -169,7 +169,8 @@ def rows_added(old, new, path, key, word, same):
             continue
         name = ", ".join(str(r[k]) for k in same if r.get(k) not in (None, ""))
         if not before:
-            out.append(f"{path}: {word} added: {name[:200]}. Reason given: {brief(str(r.get('reason') or r.get('why') or r.get('says') or 'none'))}")
+            often = f", {r['times']} time(s)" if r.get("times") else ""
+            out.append(f"{path}: {word} added: {name[:200]}{often}. Reason given: {brief(str(r.get('reason') or r.get('why') or r.get('says') or 'none'))}")
             continue
         one = before.pop(0)
         for k, v in r.items():

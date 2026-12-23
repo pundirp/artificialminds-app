@@ -196,10 +196,13 @@ jobs:
             exit "$worst"
           } | python3 -u Tests/gate/scrub.py
 
-      # What the archive for Apple compiles: optimised, for a device, with every test switch left out.
+      # What the archive for Apple compiles: optimised, for a device, with every test switch left out. The unit tests that
+      # need Apple's own picture decoder on macOS run here too.
       - name: The build for Apple
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         timeout-minutes: 6
+        env:
+          AM_PLANT_ROUND: ${{ inputs.plants && '1' || '' }}
         run: |
           exec 2> /dev/null
           {

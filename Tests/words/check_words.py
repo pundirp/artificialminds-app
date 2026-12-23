@@ -15,7 +15,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = ("App", "Widget")
+APP = ("App", "Widget", "AMCore/Sources")       # most of the app's words stand in AMCore, in Words.swift
 SPOKEN = ("alt", "aria-label", "title", "placeholder")
 
 
