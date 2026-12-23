@@ -89,7 +89,7 @@ struct OfflineLine: View {
             // With everything kept there is nothing to offer: the line stands alone.
             if !model.everythingKept {
                 Button {
-                    destination.wrappedValue = .offline
+                    destination.wrappedValue = TestSwitch.plant == "testTheOfflineNoticeLeadsToKeepForOffline" ? nil : .offline
                     model.showSettings = true
                 } label: {
                     Text(Words.keepForOffline).font(Theme.sans(15)).underline()

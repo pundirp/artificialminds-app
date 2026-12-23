@@ -64,6 +64,34 @@ class FingerCase: XCTestCase {
         case .comingBack: arguments.append("-uiTestingRestore")
         }
         if let textSize { arguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory" + textSize] }
+        // SCRATCH: this test's own planted fault, in the app, by a switch it had already, or in the page.
+        let test = String(name.dropLast().split(separator: " ").last ?? "")
+        arguments += ["-amPlant", test]
+        var environment = environment
+        switch test {
+        case "testAPageHoldsStillAfterItOpens": arguments += ["-uiTestingOld", "NUDGE"]
+        case "testAFingerThatRestsAndThenScrollsOpensNothing": arguments += ["-uiTestingOld", "DRAG"]
+        case "testAnEssayCanBeReadToItsEnd": environment["AM_PROBE"] = """
+            (function () {
+              document.querySelectorAll('main *, body > *').forEach(function (e) {
+                var y = e.getBoundingClientRect().top + scrollY;
+                if (!e.children.length && y > 5000 && y < 11000) e.style.visibility = 'hidden';
+              });
+              return '';
+            })()
+            """
+        case "testCopyLinkSaysThatItCopied": environment["AM_PROBE"] = """
+            (function () {
+              document.querySelectorAll('button').forEach(function (b) { if (b.textContent === 'Link copied') b.textContent = 'Copy link'; });
+              if (!window.__plant) {
+                window.__plant = new MutationObserver(function () { document.querySelectorAll('button').forEach(function (b) { if (b.textContent === 'Link copied') b.textContent = 'Copy link'; }); });
+                window.__plant.observe(document.body, { childList: true, subtree: true, characterData: true });
+              }
+              return '';
+            })()
+            """
+        default: break
+        }
         guard Self.isCutOff(arguments) else {
             return XCTFail("refused to start the app: these switches would let it ask the live site: \(arguments)", file: file, line: line)
         }

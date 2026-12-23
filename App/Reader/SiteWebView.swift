@@ -1370,6 +1370,7 @@ struct SiteWebView: UIViewRepresentable {
             case .reader, .sitePage: SiteWebView.wakeSpare(true, model: parent.model)
             default: break
             }
+            if TestSwitch.plant == "testALinkToAnotherEssayComesBackToTheSamePoint" { webView.scrollView.contentOffset.y += 60 }
             parent.onEvent(.navigate(route))
             return .cancel
         }
