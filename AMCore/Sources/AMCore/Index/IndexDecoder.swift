@@ -141,6 +141,7 @@ public enum IndexDecoder {
         p.files = o["files"]?.array?.compactMap { fileRef($0, site: site) } ?? []
         p.text = o["text"].flatMap { fileRef($0, site: site) }
         if let t = o["textMax"]?.double, t.isFinite { p.textMax = min(2.0, max(1.0, t)) }
+        if let m = o["minutes"]?.double, m.isFinite, (1...600).contains(m.rounded()) { p.minutes = Int(m.rounded()) }
         return .success(p)
     }
 

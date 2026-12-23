@@ -18,7 +18,8 @@ final class MenuScrollTests: XCTestCase {
 
     private var device: String { ProcessInfo.processInfo.environment["AM_DEVICE"] ?? "-" }
     private func log(_ s: String) { print("SG|\(device)|\(s)") }
-    private var map: XCUIElement { app.buttons["Full site map"].firstMatch }
+    /// On the Menu's first line, which never scrolls.
+    private var line: XCUIElement { app.buttons["menu-settings"].firstMatch }
 
     /// The Menu's bottom edge. On an iPad it is a card in the middle of the window, as far from the foot as from the
     /// top, and a touch under it closes the Menu; XCUITest calls a row there hittable all the same.
@@ -29,20 +30,21 @@ final class MenuScrollTests: XCTestCase {
     }
 
     private func openMenu(siteMap: Bool) {
-        if !(map.exists && map.isHittable) {
+        if !(line.exists && line.isHittable) {
             app.buttons["Menu"].firstMatch.tap()
-            XCTAssertTrue(map.waitForExistence(timeout: 10))
+            XCTAssertTrue(line.waitForExistence(timeout: 10))
             sleep(1)
         }
-        if siteMap { map.tap(); sleep(1) }
+        let back = app.buttons["menu-articles"].firstMatch
+        if siteMap && !back.exists { app.openMenuSiteMap(); sleep(1) }
     }
 
     /// A drag inside the Menu's list, from one share of the list's height to another.
     private func drag(_ from: CGFloat, _ to: CGFloat, rest: TimeInterval, _ speed: XCUIGestureVelocity, settle: UInt32 = 2) {
         let w = app.windows.firstMatch
-        let top = map.frame.maxY + 20, height = min(foot - 10, w.frame.height * 0.85) - top
-        // A quarter in from the map button's edge: on a row's words, on a tile, and on an iPad inside the sheet.
-        let x = map.frame.minX + 60
+        let top = line.frame.maxY + 20, height = min(foot - 10, w.frame.height * 0.85) - top
+        // A quarter in from the list's edge: on a row's words, on a tile, and on an iPad inside the sheet.
+        let x = app.textFields.firstMatch.frame.minX + 40
         func at(_ y: CGFloat) -> XCUICoordinate {
             w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x - w.frame.minX, dy: top + height * y - w.frame.minY))
         }
@@ -59,7 +61,7 @@ final class MenuScrollTests: XCTestCase {
             let up = k % 3 != 2
             let (rest, speed) = kinds[k % kinds.count]
             drag(up ? 0.8 : 0.35, up ? 0.35 : 0.55, rest: rest, speed)
-            let still = map.exists && map.isHittable
+            let still = line.exists && line.isHittable
             let article = app.readerLogo.exists
             log("menu \(name) \(k + 1): rest \(rest), \(up ? "down the list" : "up the list"): \(still ? "Menu still up" : article ? "an article OPENED" : "the Menu closed")")
             if !still {
@@ -80,7 +82,7 @@ final class MenuScrollTests: XCTestCase {
     func testATapOpensAndAPullCloses() {
         openMenu(siteMap: false)
         drag(0.3, 0.95, rest: 0.1, .fast)
-        let gone = !(map.exists && map.isHittable)
+        let gone = !(line.exists && line.isHittable)
         log("menu pull from the top: closed \(gone), article opened \(app.readerLogo.exists)")
         XCTAssertFalse(app.readerLogo.exists, "a pull opens nothing")
         openMenu(siteMap: true)

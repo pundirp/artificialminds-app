@@ -192,6 +192,9 @@ public struct Piece: Sendable, Equatable, Identifiable {
     /// The largest text factor the page stays inside 320 CSS px at (1.00 to 2.00). Nil: 1.35,
     /// today's measured ceiling (plan section 3).
     public var textMax: Double?
+    /// Minutes to read the piece, whole (`minutes`, 1 to 600). Not published yet: until it is, the app shows its own
+    /// count of the bundled page (Starter/reading-minutes.json).
+    public var minutes: Int? = nil
 
     /// A second page that belongs to the piece (the gallery's collection page).
     public struct Companion: Sendable, Equatable, Hashable {

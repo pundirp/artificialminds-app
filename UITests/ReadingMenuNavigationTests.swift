@@ -14,7 +14,7 @@ final class ReadingMenuNavigationTests: XCTestCase {
 
     private func openMenu() {
         app.buttons["Menu"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Full site map"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["menu-settings"].firstMatch.waitForExistence(timeout: 8))
     }
 
     private func capture(_ name: String) {
@@ -74,7 +74,7 @@ final class ReadingMenuNavigationTests: XCTestCase {
             add(evidence)
             XCTAssertFalse(filtered.buttons[gallery].firstMatch.exists, "Unrelated map entry from \(start)")
             XCTAssertTrue(filtered.buttons[chapter].firstMatch.exists)
-            XCTAssertFalse(full.isSelected)
+            app.bringMenuRow(full)
             XCTAssertTrue(full.isHittable)
             full.tap()
             XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
@@ -82,12 +82,12 @@ final class ReadingMenuNavigationTests: XCTestCase {
             XCTAssertTrue(restored.waitForExistence(timeout: 5))
             capture("QA-007-full-map-from-\(start)")
             XCTAssertTrue(restored.isHittable)
-            XCTAssertTrue(full.isSelected)
+            XCTAssertTrue(app.buttons["menu-articles"].firstMatch.exists, "the whole map, with a way back")
             XCTAssertTrue(field.exists)
             let value = field.value as? String ?? ""
             XCTAssertTrue(value.isEmpty || value == field.placeholderValue, "Uncleared filter: \(value)")
         }
-        full.tap()
+        app.buttons["menu-articles"].firstMatch.tap()
         XCTAssertTrue(app.buttons["tile-2a"].firstMatch.waitForExistence(timeout: 5))
     }
 
@@ -104,6 +104,7 @@ final class ReadingMenuNavigationTests: XCTestCase {
         XCTAssertTrue(none.waitForNonExistence(timeout: 5))
         filter("about")
         XCTAssertTrue(about.waitForExistence(timeout: 5))
+        app.bringMenuRow(about)
         XCTAssertTrue(about.isHittable)
         XCTAssertFalse(none.exists)
     }
