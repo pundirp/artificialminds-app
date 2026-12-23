@@ -89,6 +89,14 @@ extension FingerCase {
                                                        withVelocity: 1200, thenHoldForDuration: 0)
     }
 
+    /// One page back, or out of the reader from its first page: a finger lands 24 points in from the left edge, where a
+    /// thumb does, and moves across. The app once took this swipe from the outer 16 points alone.
+    func goBack() {
+        let w = window
+        at(CGPoint(x: w.minX + 24, y: w.midY)).press(forDuration: 0.05, thenDragTo: at(CGPoint(x: w.minX + w.width * 0.8, y: w.midY)))
+        usleep(700_000)
+    }
+
     /// Scrolls until all of `e` stands in `part` and a finger can reach it, however far that is: flicks while it is far
     /// off, drags when it is near. It gives up when the list no longer moves, and the test fails. Returns where it stands.
     @discardableResult
@@ -194,6 +202,19 @@ extension FingerCase {
             let f = key.frame
             tap(at: CGPoint(x: f.midX, y: f.midY))
         }
+    }
+
+    /// Holds a finger on an empty field and takes Paste, as a reader does with a copied link. Returns what the field then holds.
+    func paste(into field: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) -> String {
+        tap(field, what, file: file, line: line)
+        appears(app.keyboards.firstMatch, "the keyboard for \(what)", within: 6, file: file, line: line)
+        let before = field.value as? String, f = atRest(field)
+        at(CGPoint(x: f.minX + min(60, f.width / 3), y: f.midY)).press(forDuration: 1.2)
+        let choice = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Paste'")).firstMatch
+        appears(choice, "Paste, after a long press on \(what)", within: 6, file: file, line: line)
+        tap(choice, "Paste", file: file, line: line)
+        until("\(what) holds what was copied", within: 5, file: file, line: line) { (field.value as? String) != before }
+        return field.value as? String ?? ""
     }
 
     /// The keyboard's own Search key.

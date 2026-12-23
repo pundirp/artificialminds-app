@@ -26,14 +26,16 @@ final class ExperimentsTests: FingerCase {
         appears(shown, "the filed line on the page", within: 6)
     }
 
-    /// Close leaves an experiment and returns to its row in the list, where it stood.
+    /// Close leaves an experiment and returns to its row in the list, where it stood. So does a swipe back.
     func testCloseReturnsToTheSameRow() {
         launch()
         let id = "where-the-light-begins", row = app.buttons["experiment-" + id].firstMatch
-        let stood = openExperiment(id)
-        tap(app.buttons["Close"].firstMatch, "Close")
-        goes(app.readerLogo, "the experiment, after Close")
-        appears(row, "the row of the experiment")
-        XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "the list stands where it was left")
+        for way in ["Close", "a swipe back"] {
+            let stood = openExperiment(id)
+            if way == "Close" { tap(app.buttons["Close"].firstMatch, "Close") } else { goBack() }
+            goes(app.readerLogo, "the experiment, after \(way)")
+            appears(row, "the row of the experiment, after \(way)")
+            XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "the list stands where it was left, after \(way)")
+        }
     }
 }

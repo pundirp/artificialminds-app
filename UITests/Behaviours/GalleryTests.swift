@@ -36,7 +36,8 @@ final class GalleryTests: FingerCase {
         return place.exists ? Int(place.label.prefix { $0.isNumber }) ?? 0 : 0
     }
 
-    /// A turn of the device, and the turn back, keep pictures that were in sight on the screen.
+    /// A turn of the device, and the turn back, keep the pictures that were in sight on the screen: a third of them at
+    /// least, since an iPad on its side shows about half as many.
     func testATurnKeepsThePicturesInSight() {
         launch(.fresh, [Self.namedPictures])
         goTo("Gallery")
@@ -49,9 +50,9 @@ final class GalleryTests: FingerCase {
         for (side, name) in [(UIDeviceOrientation.landscapeLeft, "on its side"), (.portrait, "upright again")] {
             turn(side)
             var now: Set<String> = []
-            until("\(name), a picture that was in sight still is", within: 6) {
+            until("\(name), a third of the pictures that were in sight still are", within: 6) {
                 now = picturesInSight()
-                return !before.isDisjoint(with: now)
+                return before.intersection(now).count * 3 >= before.count
             }
             say("\(name): \(before.count) pictures before, \(before.intersection(now).count) of them in sight")
         }

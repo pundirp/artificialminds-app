@@ -6,12 +6,13 @@ extension FingerCase {
     static let site = "https://artificial-minds.org/"
 
     struct Essay {
-        let id: String, title: String
-        static let law = Essay(id: "2b", title: "Artificial Minds and the Law")
-        static let toddler = Essay(id: "3", title: "Who Learns Faster, a Toddler or a Chatbot?")
-        static let likelyStory = Essay(id: "4", title: "A Likely Story")
-        static let talkingMachine = Essay(id: "5", title: "A Talking Machine of Your Own")
-        static let finch = Essay(id: "6a", title: "Who Killed Aldous Finch?")
+        let id: String, title: String, path: String
+        static let law = Essay(id: "2b", title: "Artificial Minds and the Law", path: "artificial-minds-and-the-law/artificial-minds-and-the-law.html")
+        static let toddler = Essay(id: "3", title: "Who Learns Faster, a Toddler or a Chatbot?", path: "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html")
+        static let likelyStory = Essay(id: "4", title: "A Likely Story", path: "did-ai-write-this/a-likely-story.html")
+        static let talkingMachine = Essay(id: "5", title: "A Talking Machine of Your Own", path: "artificial-mind-of-your-own/a-talking-machine-of-your-own.html")
+        static let finch = Essay(id: "6a", title: "Who Killed Aldous Finch?", path: "A-Salon-of-Witnesses/who-killed-aldous-finch.html")
+        var address: String { FingerCase.site + path }
     }
 
     // MARK: Tabs and lists
@@ -27,6 +28,11 @@ extension FingerCase {
         tap(tab(name), "the \(name) tab", file: file, line: line)
         until("the \(name) tab is chosen", file: file, line: line) { tab(name).isSelected }
     }
+
+    /// How long a reader waits for a page after a tap before it counts as broken. Every opening writes its time in the log.
+    static let patience = 8.0
+    /// The same when the app starts first and then opens the page by itself.
+    static let patienceAtStart = 20.0
 
     /// Opens an essay from its row in Latest.
     func openEssay(_ essay: Essay, file: StaticString = #filePath, line: UInt = #line) {
@@ -45,7 +51,7 @@ extension FingerCase {
         let stood = bring(row, "the experiment \(id) in its list", file: file, line: line)
         tap(row, "the experiment \(id)", file: file, line: line)
         let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'experiment-trace' AND label CONTAINS 'cover lifted'")).firstMatch
-        appears(shown, "the page of the experiment \(id)", within: 40, file: file, line: line)
+        appears(shown, "the page of the experiment \(id)", within: Self.patience, file: file, line: line)
         return stood
     }
 
@@ -58,16 +64,21 @@ extension FingerCase {
         return plain(words.joined()).contains(plain(essay.title))
     }
 
-    /// The page of this essay is drawn, and no other.
-    func pageShown(_ essay: Essay, file: StaticString = #filePath, line: UInt = #line) {
-        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
-        appears(shown, "\(essay.title), its page", within: 40, file: file, line: line)
-        until("the page that opens is \(essay.title)", within: 25, file: file, line: line) { isPage(essay) }
+    /// The page of this essay is drawn, and no other, within the time a reader would wait, and the screen is not empty.
+    func pageShown(_ essay: Essay, within seconds: Double = FingerCase.patience, file: StaticString = #filePath, line: UInt = #line) {
+        articleShown("\(essay.title), its page", within: seconds, file: file, line: line)
+        until("the page that opens is \(essay.title)", within: seconds, file: file, line: line) { isPage(essay) }
         usleep(600_000)                      // the cover fades over the page
+        until("\(essay.title): something stands on the screen", within: 3, file: file, line: line) { look(pagePart).ink > Self.blankInk }
     }
 
-    /// One page back: a swipe in from the screen's left edge.
-    func goBack() { app.readerSwipeBack() }
+    /// The reader says that its page is drawn, within the time a reader would wait.
+    func articleShown(_ what: String, within seconds: Double = FingerCase.patience, file: StaticString = #filePath, line: UInt = #line) {
+        let asked = Date()
+        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
+        appears(shown, what, within: seconds, file: file, line: line)
+        say("\(what): shown after \(String(format: "%.1f", Date().timeIntervalSince(asked))) s")
+    }
 
     /// Out of the reader, from its first page, to the tabs.
     func leaveTheReader(file: StaticString = #filePath, line: UInt = #line) {

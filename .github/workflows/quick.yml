@@ -1,6 +1,6 @@
 # The quick check: everything that needs no screen, on GitHub's Linux machines alone, in at most 5 minutes.
 #
-#   unit:    the app's unit tests (AMCore), in the same Swift container as ci.yml's Linux job. Search takes half of
+#   unit:    the app's unit tests (AMCore), in a Swift container. Search takes half of
 #            their time, so it has a machine of its own: on a slow machine all of them together took over 4 minutes
 #   checks:  the check tools, the bundle checks, the JavaScript reader tests, the rules and their own tests
 #   pages:   the article layout in WebKit: every row of level quick and kind "pages" in Tests/REGISTER.json
@@ -17,8 +17,9 @@ on:
 permissions:
   contents: read
 
+# A new push to a branch ends the check of its old commit. Each commit of main keeps its own, since it may be uploaded.
 concurrency:
-  group: quick-${{ github.ref }}
+  group: quick-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: true
 
 defaults:

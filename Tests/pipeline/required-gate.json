@@ -1,8 +1,12 @@
 {
  "about": "The rows the merge gate must hold, and the least each must show: for a screen test, its devices. A row that leaves the gate, or shows on fewer devices, fails the quick check until this list changes too.",
  "budget_seconds": 1200,
+ "flaky_limit": 2,
  "rows": {
   "layout-text-sizes": 1,
+  "release-build": 3,
+  "apple-avif-picture": 1,
+  "apple-cut-picture": 1,
   "home-card-opens-essay": 2,
   "home-logo-from-anywhere": 2,
   "continue-reading-follows": 2,

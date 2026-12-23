@@ -33,7 +33,7 @@ class Runner(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.root = folder.name
+        self.root, self.cleared = folder.name, []
         clean = {k: v for k, v in os.environ.items() if k not in ("GITHUB_STEP_SUMMARY", "AM_JOB_STARTED", "GITHUB_RUN_ATTEMPT")}
         patch = mock.patch.dict(os.environ, clean, clear=True)
         patch.start()
@@ -44,8 +44,11 @@ class Runner(unittest.TestCase):
         with open(os.path.join(self.root, "Tests", "REGISTER.json"), "w") as f:
             json.dump({"levels": levels, "rows": rows}, f)
         os.makedirs(os.path.join(self.root, "Tests", "pipeline"), exist_ok=True)
+        for name, what in (("flaky-cleared.json", {"cleared": self.cleared}), (f"required-{level}.json", None)):
+            with open(os.path.join(self.root, "Tests", "pipeline", name), "w") as f:
+                json.dump(what, f)
         with open(os.path.join(self.root, "Tests", "pipeline", f"required-{level}.json"), "w") as f:
-            json.dump({"budget_seconds": levels[level].get("budget_seconds"),
+            json.dump({"budget_seconds": levels[level].get("budget_seconds"), "flaky_limit": levels[level].get("flaky_limit"),
                        "rows": required or {r.get("id"): 1 for r in rows} or {"a": 1}}, f)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -191,20 +194,35 @@ class Runner(unittest.TestCase):
         return {"nodeType": "Test Case", "nodeIdentifier": name + "()", "result": result, "durationInSeconds": seconds,
                 "children": again or told}
 
-    def gate(self, cases, rows=None, mac=(100, 700), budget=1200):
+    MODELS = {"se": "iPhone SE (3rd generation)", "ipad": "iPad Pro 13-inch (M5)"}
+
+    @staticmethod
+    def asked(stop=None, end="failure", runner_=True, **more):
+        """What the jobs of a run did: every step went well, or it stopped at one."""
+        steps = [[n, "success"] for n in (*runner.MAC_STEPS, "The screen tests, both devices side by side")]
+        if stop:
+            at = [n for n, _ in steps].index(stop)
+            steps = steps[:at] + [[stop, end]] + [[n, "skipped"] for n, _ in steps[at + 1:]]
+        job = {"name": runner.MAC_JOB, "conclusion": end if stop or not runner_ else "success", "runner": runner_, "steps": steps if runner_ else []}
+        return {"head": "a" * 40, "main": "b" * 40, "trouble": "", "jobs": [job], **more}
+
+    def gate(self, cases, rows=None, mac=(100, 700), budget=1200, asked=None, memory=(), more=None, models=MODELS):
         """The gate's last job: `cases` is what Xcode said for each device, by its short name."""
         folder = os.path.join(self.root, "parts")
         os.makedirs(folder, exist_ok=True)
+        for name, what in {"jobs.json": json.dumps(asked or self.asked()), "memory.json": json.dumps({"runs": list(memory)}), **(more or {})}.items():
+            with open(os.path.join(folder, name), "w") as f:
+                f.write(what)
         for short, nodes in cases.items():
             with open(os.path.join(folder, f"screen-{short}.json"), "w") as f:
-                json.dump({"testNodes": [{"nodeType": "Test Plan", "children": [{"nodeType": "Test Suite", "children": nodes}]}]}, f)
+                json.dump({"devices": [{"modelName": models[short]}], "testNodes": [{"nodeType": "Test Plan", "children": [{"nodeType": "Test Suite", "children": nodes}]}]}, f)
         if mac:
             with open(os.path.join(folder, "mac.json"), "w") as f:
                 json.dump({"started_at": mac[0], "ended_at": mac[1], "attempt": 1, "build_seconds": 27}, f)
         with open(os.path.join(folder, "gate-pages.json"), "w") as f:
             json.dump({"started_at": 40, "ended_at": 440, "attempt": 1, "scope": "kind pages", "results": [{**self.result("p"), "kind": "pages"}]}, f)
         rows = rows or [self.screen_row()]
-        levels = {**LEVELS, "gate": {"budget_seconds": budget, "budget_for": "each job"}}
+        levels = {**LEVELS, "gate": {"budget_seconds": budget, "budget_for": "each job", "flaky_limit": 2}}
         return self.run_level([row("p", kind="pages", levels=["gate"]), *rows], "--combine", folder, levels=levels, level="gate",
                               required={"p": 1, **{r["id"]: len(r["devices"]) for r in rows}})
 
@@ -231,6 +249,96 @@ class Runner(unittest.TestCase):
             self.assertIn("PASSED, with 1 flaky", out)
             self.assertIn("flaky  s on iPad Pro 13-inch", out)
             self.assertIn("passed on the second try: too slow", out)
+
+    FLAKY = ("Failed", "Passed")
+
+    def many(self, flaky, of=5):
+        """Rows with one device each, the first `flaky` of them passed on the second try."""
+        rows = [self.screen_row(f"r{i}", f"HomeTests/test{i}", ["iPhone SE"]) for i in range(of)]
+        return rows, {"se": [self.case(name=f"HomeTests/test{i}", tries=self.FLAKY if i < flaky else ()) for i in range(of)]}
+
+    def test_more_than_two_flaky_results_fail_the_gate(self):
+        for flaky, status in ((2, 0), (3, 1)):
+            rows, cases = self.many(flaky)
+            got, out = self.gate(cases, rows)
+            self.assertEqual(got, status, out)
+        self.assertIn("3 results are flaky, and a run may have 2: r0 on iPhone SE, r1 on iPhone SE, r2 on iPhone SE", out)
+
+    def test_a_test_that_is_flaky_on_both_devices_fails_the_gate(self):
+        both = self.case(tries=self.FLAKY)
+        status, out = self.gate({"se": [both], "ipad": [both]})
+        self.assertEqual(status, 1)
+        self.assertIn("s: flaky on both devices", out)
+
+    def test_a_test_flaky_in_the_last_two_gates_of_main_fails_until_it_is_cleared(self):
+        green = {"se": [self.case()], "ipad": [self.case()]}
+
+        def runs(newest, before):
+            return [{"number": 9, "head": "x", "flaky": newest}, {"number": 7, "head": "y", "flaky": before}]
+        status, out = self.gate(green, memory=runs(["s"], ["s", "gone"]))
+        self.assertEqual(status, 1)
+        self.assertIn("s: flaky in the last two gates of main (runs 7 and 9)", out)
+        self.assertNotIn("gone:", out)                        # a test that was pulled from the gate is no one's fault now
+        status, out = self.gate(green, memory=runs(["s"], []))
+        self.assertEqual(status, 0, out)
+        self.assertIn("once more and every gate fails", out)
+        self.assertEqual(self.gate(green, memory=runs([], ["s"]))[0], 0)
+        self.cleared = [{"id": "s", "after_run": 9, "reason": "the tap waits now", "date": "2026-12-23"}]
+        self.assertEqual(self.gate(green, memory=runs(["s"], ["s"]))[0], 0)
+        self.cleared[0]["after_run"] = 6                       # forgiven once, flaky again since
+        self.assertEqual(self.gate(green, memory=runs(["s"], ["s"]))[0], 1)
+        self.cleared[0]["reason"] = " "
+        self.assertIn("needs a reason", self.gate(green)[1])
+
+    def test_a_memory_that_cannot_be_read_fails(self):
+        status, out = self.gate({"se": [self.case()], "ipad": [self.case()]}, more={"memory.json": '{"error": "GitHub did not answer"}'})
+        self.assertEqual(status, 1)
+        self.assertIn("is not known: GitHub did not answer", out)
+
+    def test_the_summary_says_first_what_stopped_the_mac(self):
+        rows = [self.screen_row(f"r{i}", f"HomeTests/test{i}") for i in range(3)]
+        for asked, more, words in (
+                (self.asked("Build once"), {"build-errors.txt": "App/A.swift:3:1: error: no such thing\n** TEST BUILD FAILED **\n"}, "the app does not build"),
+                (self.asked("The simulators are up"), {}, "a simulator did not boot"),
+                (self.asked("Room on the disk"), {}, "the disk of the owner's Mac is nearly full"),
+                (self.asked(runner_=False, end="cancelled"), {}, "no Mac answered"),
+                (self.asked(trouble="The branch does not join the newest main"), {}, "The branch does not join the newest main"),
+                (self.asked("The screen tests, both devices side by side"), {}, "the tests did not run on iPhone SE and iPad Pro 13-inch")):
+            with self.subTest(words):
+                status, out = self.gate({}, rows, mac=None, asked=asked, more=more)
+                self.assertEqual(status, 1)
+                lines = [x for x in out.splitlines() if x.strip()]
+                self.assertIn("What stopped it: " + words, lines[1])
+                self.assertIn("6 results, because of what stopped it", out)
+                self.assertNotIn("it was to run and did not", out)
+                if more:
+                    self.assertIn("App/A.swift:3:1: error: no such thing", lines[2])
+
+    def test_a_failed_test_is_not_called_a_stop(self):
+        status, out = self.gate({"se": [self.case()], "ipad": [self.case("Failed", said=["no"])]}, asked=self.asked("The screen tests, both devices side by side"))
+        self.assertEqual(status, 1)
+        self.assertNotIn("What stopped it", out)
+
+    def test_a_mac_job_that_failed_with_every_test_green_fails(self):
+        status, out = self.gate({"se": [self.case()], "ipad": [self.case()]}, asked=self.asked("The screen tests, both devices side by side"))
+        self.assertEqual(status, 1)
+        self.assertIn("the job 'Screen tests' ended as failure, at 'The screen tests, both devices side by side'", out)
+
+    def test_the_steps_that_are_named_are_the_workflows_own(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "gate.yml")) as f:
+            text = f.read()
+        self.assertIn(f"\n    name: {runner.MAC_JOB}\n", text)
+        for step in runner.MAC_STEPS:
+            self.assertIn(f"\n      - name: {step}\n", text)
+
+    def test_results_of_another_device_and_a_clock_that_runs_back(self):
+        both = {"se": [self.case()], "ipad": [self.case()]}
+        status, out = self.gate(both, models={"se": "iPhone SE (3rd generation)", "ipad": "iPhone SE (3rd generation)"})
+        self.assertEqual(status, 1)
+        self.assertIn("the results for iPad Pro 13-inch come from iPhone SE (3rd generation)", out)
+        status, out = self.gate(both, mac=(700, 100))
+        self.assertEqual(status, 1)
+        self.assertIn("ended before it started", out)
 
     def test_a_screen_test_that_did_not_run_fails_the_gate(self):
         status, out = self.gate({"se": [self.case()], "ipad": []})
@@ -295,7 +403,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(self.run_level([row("a"), moved], required={"a": 1, "b": 1})[0], 1)
 
     def test_a_required_row_that_is_gone_fails_the_join(self):
-        with mock.patch.object(runner, "load_required", return_value=({"a": 1, "b": 1}, 300)):
+        with mock.patch.object(runner, "load_required", return_value=({"a": 1, "b": 1}, 300, None)):
             status, out = self.join([row("a")], [[self.result("a")]])
         self.assertEqual(status, 1)
         self.assertIn("b: the quick check must hold this row", out)

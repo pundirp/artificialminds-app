@@ -32,7 +32,7 @@ import re
 import sys
 
 WORKFLOWS = ".github/workflows"
-OLD_WORKFLOWS = {"ci.yml", "testflight-api.yml", "testflight.yml", "asc-status.yml"}   # here before the testing system
+OLD_WORKFLOWS = {"testflight-api.yml", "testflight.yml", "asc-status.yml"}   # here before the testing system
 OLD_LIST = "Tests/pipeline/old-screen-tests.txt"
 EXCEPTIONS = "Tests/pipeline/known-exceptions.json"
 NEW_SCREEN_TESTS = "UITests/Behaviours"
@@ -180,12 +180,39 @@ def gate_workflow(root):
         return
     text = "\n".join(bare(read(root, path)))
     for call, what in (("gate --kind pages", "no job runs the page checks"), ("gate --screen-lists", "the Mac job does not take its tests from the register"),
-                       ("Tests/pipeline/scan_log.py", "nothing looks for a path in the Mac's log")):
+                       ("gate --kind build", "nothing makes the build that Apple would get"),
+                       ("Tests/gate/join_main.py --plan", "nothing joins the newest main into what is tested"),
+                       ("Tests/gate/ask_github.py", "the summary cannot say what stopped the run, nor what was flaky before"),
+                       ("Tests/pipeline/scan_log.py --run", "nothing looks for a path in the run's logs and files")):
         if call not in text:
             yield path, "gate", what
+    head = jobs(read(root, path))[0][1]
+    if not re.search(r"^\s+branches: \[main, ", head, re.M):
+        yield path, "on", "it must run on every push to main, so that what is uploaded has a result"
+    for key, t in jobs(read(root, path)):
+        if "scan_log.py --run" in t and not re.search(r"^\s*if: \$\{\{ always\(\) \}\}$", t, re.M):
+            yield path, key, "a cancelled run is searched too: the job must have `if: ${{ always() }}`"
+        if "gate --kind pages" in t or "self-hosted" in t:
+            if "join_main.py --join" not in t:
+                yield path, key, "it does not join main into the branch, so it tests another tree than the merge makes"
     yield from joined(root, path, "gate")
+    tries = RUN_TESTS_TRIES.findall(read(root, RUN_TESTS)) if os.path.exists(os.path.join(root, RUN_TESTS)) else []
+    if tries != ["2"]:
+        yield RUN_TESTS, "tries", f"a test is tried twice at most, here it says {' and '.join(tries) or 'nothing'}"
+    if re.search(r"simctl +(shutdown|boot|erase)\b", text_of_script(root)):
+        yield RUN_TESTS, "device", "a device that is started again hides what failed before"
 
 
+RUN_TESTS = "Tests/gate/run_tests.sh"
+RUN_TESTS_TRIES = re.compile(r"-test-iterations +(\S+?)[\"\s]")
+
+
+def text_of_script(root):
+    path = os.path.join(root, RUN_TESTS)
+    return "\n".join(bare(read(root, RUN_TESTS))) if os.path.exists(path) else ""
+
+
+FILTER = "} | python3 -u Tests/gate/scrub.py"
 OWNERS_MAC = {
     r"actions/checkout": "actions/checkout prints the Mac's folders: fetch quietly",
     r"\bsudo\b|\bbrew\b": "nothing is installed on the owner's Mac",
@@ -193,6 +220,26 @@ OWNERS_MAC = {
     r"\bscreencapture\b": "no picture of the owner's desktop",
     r"\bhostname\b|\bwhoami\b|\bprintenv\b|^\s*(run: )?(env|id|pwd)\s*$": "it prints a name or a path of the Mac",
 }
+
+
+def run_steps(text):
+    """[(the step's name, the lines of its script)] of a job's text."""
+    out, lines = [], text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"(\s*(?:- +)?)run: *(.*)", line)
+        if not m:
+            continue
+        script = []
+        if m[2].strip() in ("|", ">", "|-", ">-", "|+"):
+            deep = len(m[1])
+            for x in lines[i + 1:]:
+                if len(x) - len(x.lstrip()) <= deep:
+                    break
+                script.append(x.strip())
+        else:
+            script = [m[2].strip()]
+        out.append((named(lines, i), script))
+    return out
 
 
 def owners_mac(root):
@@ -210,9 +257,17 @@ def owners_mac(root):
             limit = re.search(r"timeout-minutes: *(\d+)", text)
             if not limit or int(limit[1]) >= 30:
                 yield path, key, "a job on the owner's Mac ends within 30 minutes: give it timeout-minutes under 30"
-            for m in re.finditer(r"^\s*(?:- +)?run: *(.*)\n?(.*)", text, re.M):
-                if "exec 2> /dev/null" not in (m[2] if m[1].strip() in ("|", ">", "|-", ">-") else m[1]):
-                    yield path, key, f"a step that a timer ends prints the Mac's path: start it with exec 2> /dev/null [{(m[2] or m[1]).strip()[:60]}]"
+            for number, (name, lines) in enumerate(run_steps(text)):
+                if not lines or lines[0] != "exec 2> /dev/null":
+                    yield path, key, f"a step that a timer ends prints the Mac's path: start it with exec 2> /dev/null [{name}]"
+                lines = [x for x in lines if x != "exec 2> /dev/null"]
+                if lines[:1] == ["{"] and lines[-1] == FILTER:
+                    continue
+                # The step that fetches the tree has no filter yet. It may print fixed words alone, and it comes first.
+                parts = [p.strip() for x in lines for p in re.split(r"\|\||&&|[;{}]", x)]
+                fixed = all(re.search(r">> \"\$GITHUB_ENV\"$|> /dev/null$", p) or not re.search(r"\b(printf|cat|tee|python3)\b|\becho\b.*[$`]", p) for p in parts)
+                if number or not fixed or not any("git fetch" in x for x in lines):
+                    yield path, key, f"what a step prints goes through the filter: put it all between {{ and {FILTER} [{name}]"
 
 
 def plain_runs(root):
@@ -284,6 +339,12 @@ def register(root):
         if name not in listed:
             yield p, name, "this test has no row in Tests/REGISTER.json"
 
+    # A test that needs Apple's systems may be a unit test: its row names the bundle.
+    units = [p for p in files_under(root, UNIT_TESTS) if p.endswith(".swift")]
+    apple = {t for r in reg.get("rows", []) if r.get("bundle") for t in r.get("tests", [])}
+    if apple:
+        screen.update({f"{c}/{t}": p for c, (p, ts) in swift_tests(root, units).items() for t in ts if f"{c}/{t}" in apple})
+
     for t, ids in listed.items():
         there = t in screen if re.fullmatch(r"\w+/test\w*", t) else os.path.exists(os.path.join(root, t))
         if not there:
@@ -334,21 +395,89 @@ def write_old_list(root):
     print(f"{OLD_LIST}: {len(found)} classes")
 
 
+# What XCTest offers for touching the app, finding by place and starting it. A test may not even name these: `x.tap` kept
+# in a constant is a tap as well. The finger library wraps each one.
+TOUCHES = ("doubleTap", "twoFingerTap", "press", "swipeUp", "swipeDown", "swipeLeft", "swipeRight", "typeText", "typeKey", "pinch",
+           "rotate", "adjust", "scroll", "hover", "click", "rightClick", "doubleClick", "clickAndDrag", "coordinate", "withOffset",
+           "performAccessibilityAudit", "resetAuthorizationStatus")
+STARTS = ("launch", "launchArguments", "launchEnvironment", "open")
 RAW_TOUCH = {
-    r"\bXCUIApplication\(\s*\)|\.launch\(|\blaunchArguments\b|\blaunchEnvironment\b": "start the app with launch(), which keeps it off the live site",
-    r"\.(tap|doubleTap|twoFingerTap|press|swipe\w+|typeText|typeKey|pinch|rotate|adjust|scroll)\(": "act through the finger library: tap, bring, drag, flick, type",
-    r"\bcoordinate\(|\btap\(at:": "find the thing and tap it: a place on the screen moves with the device",
-    r"boundBy|\bBoundByIndex\b|\ballElementsBoundByIndex\b": "find things by name, never by their position in a list",
-    r"\bin\s+\d+\s*\.\.[.<]\s*\d+": "no loop with a set number of swipes: bring() scrolls until the thing is there",
-    r"\bXCTExpectFailure\b": "a test that expects its own failure cannot fail",
+    r"\bXCUIApplication\s*\(\s*\)|\bXCUIApplication\s*\.\s*init|\.\s*(" + "|".join(STARTS) + r")\b": "start the app with launch(), which keeps it off the live site",
+    r"\.\s*tap\b|\.\s*(" + "|".join(TOUCHES) + r")\b|\bXCUICoordinate\b": "act through the finger library: tap, bring, drag, flick, type",
+    r"\btap\s*\(\s*at\s*:|\bCGPoint\s*\(\s*(x\s*:\s*)?[\d.]+\s*,|\bCGPoint\s*\([^()]*,\s*(y\s*:\s*)?[\d.]+\s*\)|\bCGVector\b": "find the thing and tap it: a place on the screen moves with the device",
+    r"boundBy|\ballElementsBoundBy\w+": "find things by name, never by their position in a list",
+    r"\b(buttons|staticTexts|images|links|cells|textFields|scrollViews|otherElements|webViews|tables|switches|descendants\s*\([^()]*\)|children\s*\([^()]*\)|matching\s*\([^\n]*?\)|containing\s*\([^\n]*?\))\s*\[\s*\d+\s*\]": "find things by name, never by their position in a list",
+    r"\bin\s*\(?\s*(\d+\s*\.\.[.<]|stride\b|Array\s*\(\s*\d|repeatElement\b)|\.\.[.<]\s*\w+\s*\)?\s*\.\s*forEach\b|\bstride\s*\(|\bwhile\s+\w+\s*[<>]=?\s*\d|\brepeat\s*\{": "no loop with a set number of swipes: bring() scrolls until the thing is there",
+    r"\bXCTExpectFailure\b|\bcontinueAfterFailure\b": "a test that expects its own failure cannot fail",
     r"\bXCUIDevice\b": "use turn() and quitAndComeBack()",
+    r"\bNSSelectorFromString\b|\.\s*perform\s*\(": "nothing is called by the text of its name",
 }
 RAW_IN_LIBRARY = {
-    r"element\(boundBy:": "find things by name, never by their position in a list",
-    r"withNormalizedOffset:(?!\s*\.zero)": "a point is counted from the thing itself, never as a share of the screen",
+    r"element\s*\(\s*boundBy\s*:": "find things by name, never by their position in a list",
+    r"withNormalizedOffset\s*:(?!\s*\.zero)": "a point is counted from the thing itself, never as a share of the screen",
     r"\bin\s+\d+\s*\.\.[.<]\s*\d+": "no loop with a set number of swipes",
     r"\bfunc\s+test\w*\s*\(\s*\)": "the library holds no test: tests go in " + NEW_SCREEN_TESTS + "/",
 }
+# What makes a test able to fail. One that names none of these proves nothing.
+MEASURES = r"\bXCTAssert\w*\s*\(|\bXCTUnwrap\s*\(|\b(pageShown|articleShown|appears|goes|until|standsWhereItStood|check)\s*\("
+
+
+def swift_code(text):
+    """Swift text with its comments and the insides of its strings blanked, each line where it was."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        two, three = text[i:i + 2], text[i:i + 3]
+        if two == "//":
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+        elif two == "/*":
+            j = text.find("*/", i)
+            j = n if j < 0 else j + 2
+        elif three == '"""':
+            j = text.find('"""', i + 3)
+            j = n if j < 0 else j + 3
+        elif text[i] == '"':
+            j, deep = i + 1, 0
+            while j < n and (text[j] != '"' or deep) and text[j] != "\n":
+                if text[j] == "\\" and text[j + 1:j + 2] == "(":
+                    deep += 1
+                    j += 2
+                    continue
+                if text[j] == "\\":
+                    j += 1
+                elif deep:
+                    deep += {"(": 1, ")": -1}.get(text[j], 0)
+                j += 1
+            j += 1
+        else:
+            out.append(text[i])
+            i += 1
+            continue
+        out.append('""' + re.sub(r"[^\n]", "", text[i:j]) if text[i] == '"' else re.sub(r"[^\n]", " ", text[i:j]))
+        i = j
+    return "".join(out)
+
+
+def swift_functions(code):
+    """[(name, first line, body)] of the functions in blanked Swift text."""
+    out = []
+    for m in re.finditer(r"\bfunc\s+(\w+)", code):
+        at = code.find("(", m.end())
+        depth, i = 0, at
+        while 0 <= i < len(code):                                  # over the parameters, which may hold closures
+            depth += {"(": 1, ")": -1}.get(code[i], 0)
+            i += 1
+            if depth == 0:
+                break
+        i = code.find("{", i)
+        start, depth = i, 0
+        while 0 <= i < len(code):
+            depth += {"{": 1, "}": -1}.get(code[i], 0)
+            i += 1
+            if depth == 0:
+                break
+        out.append((m[1], code.count("\n", 0, m.start()) + 1, code[start:i] if start >= 0 else ""))
+    return out
 
 
 def finger_library(root):
@@ -356,14 +485,23 @@ def finger_library(root):
         for path in files_under(root, folder):
             if not path.endswith(".swift"):
                 continue
-            for i, line in enumerate(read(root, path).splitlines(), 1):
-                code = re.sub(r"(^|\s)//.*$", "", line)
-                for pattern, what in rules.items():
-                    if re.search(pattern, code):
-                        yield path, f"line {i}", what
-                m = re.match(r"\s*(?:@\w+ +|final +|public +)*class +(\w+) *: *(\w+)", code)
-                if folder == NEW_SCREEN_TESTS and m and m[2] == "XCTestCase":
-                    yield path, m[1], "a screen test is built on FingerCase"
+            code = swift_code(read(root, path))
+            for pattern, what in rules.items():
+                for m in re.finditer(pattern, code):
+                    yield path, f"line {code.count(chr(10), 0, m.start()) + 1}", what
+            if folder != NEW_SCREEN_TESTS:
+                continue
+            for m in re.finditer(r"\bclass\s+(\w+)\s*:\s*XCTestCase\b", code):
+                yield path, m[1], "a screen test is built on FingerCase"
+            for name, line, body in swift_functions(code):
+                if not name.startswith("test"):
+                    continue
+                if not re.search(MEASURES, body):
+                    yield path, name, "it checks nothing, so it cannot fail"
+                # Another app may be brought back to the front, after this one was started by launch() and not before.
+                started, back = re.search(r"\blaunch\s*\(", body), re.search(r"\.\s*activate\b", body)
+                if not started or (back and back.start() < started.start()):
+                    yield path, name, "start the app with launch(), which keeps it off the live site"
 
 
 # ---------------------------------------------------------------- what stands in the files
@@ -457,7 +595,8 @@ def required_rows(root):
             pinned = os.path.exists(os.path.join(root, "Tests", "pipeline", f"required-{level}.json"))
             if level != "quick" and not pinned and not any(level in r["levels"] for r in reg["rows"]):
                 continue                            # a tree without that level
-            faults = runner.required_faults(reg, *runner.load_required(root, level), level)
+            rows, budget, flaky_limit = runner.load_required(root, level)
+            faults = runner.required_faults(reg, rows, budget, level, flaky_limit)
         except (OSError, ValueError, KeyError, TypeError, runner.Bad) as e:
             faults = [str(e)]
         for f in faults:

@@ -42,7 +42,7 @@ final class ReadingTests: FingerCase {
         guard let mark = whereTheReaderStands() else { return }
         let before = lineWidths()
         quitAndComeBack()
-        pageShown(.likelyStory)
+        pageShown(.likelyStory, within: Self.patienceAtStart)
         let size = growth(before, lineWidths())
         XCTAssertEqual(size, 1, accuracy: 0.02, "after the quit the letters are as large as the reader chose, not \(size) times that")
         standsWhereItStood(mark, "after the quit")

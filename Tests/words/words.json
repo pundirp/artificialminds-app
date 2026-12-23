@@ -1,0 +1,18 @@
+{
+ "about": "Words that make no sense inside the iPhone and iPad app, or that the owner has retired. check_words.py looks for them in what the app shows: its own strings, its index and the bundled pages. 'known' lists what stands there today. The words in the app and on the site are the owner's: a tester adds a row here and tells him, and changes no sentence. A row that no longer fits fails the check, so the list shrinks when he changes the words.",
+ "terms": [
+  {"id": "browser", "pattern": "\\bbrowser tab\\b|\\b(this|the) browser\\b", "why": "the reader is in the app, and it has no browser and no browser tabs"},
+  {"id": "click", "pattern": "(?<!zero-)\\bclick(s|ed|ing)?\\b", "why": "a finger taps"},
+  {"id": "mouse", "pattern": "\\b(with|your|the|a) mouse (over|button|pointer|wheel)\\b|\\bmouse (button|pointer|wheel)\\b|\\bwith (the|your|a) mouse\\b", "why": "a phone has no mouse"},
+  {"id": "hover", "pattern": "\\bhover(s|ed|ing)?\\b", "why": "a finger cannot hover"},
+  {"id": "companion", "pattern": "\\bcompanion article\\b", "why": "retired: the article it named has a name of its own now"},
+  {"id": "gear", "pattern": "\\b(the|a) gear\\b", "why": "retired: Settings opens from the Menu since 22 December 2026"}
+ ],
+ "known": [
+  {"place": "AI-future-canon/ai-future-canon.html", "term": "click", "times": 71, "why": "the site's own words, 'Click any book' and 'Click for the full story'; they wait for the owner", "date": "2026-12-23"},
+  {"place": "can-artificial-minds-feel/c01-mirror-search.html", "term": "browser", "times": 1, "why": "the site's own words, 'stays in this browser tab'; they wait for the owner", "date": "2026-12-23"},
+  {"place": "can-artificial-minds-feel/can-artificial-minds-feel.html", "term": "browser", "times": 1, "why": "the site's own words, 'runs in the browser'; they wait for the owner", "date": "2026-12-23"},
+  {"place": "did-ai-write-this/a-likely-story.html", "term": "click", "times": 1, "why": "right as it is: the line shows only with scripts off", "date": "2026-12-23"},
+  {"place": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html", "term": "click", "times": 1, "why": "right as it is: it tells of somebody at a computer", "date": "2026-12-23"}
+ ]
+}

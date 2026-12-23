@@ -1,0 +1,224 @@
+"""The planted faults: for each test of the gate and each check of the quick level, a bug that it must catch.
+
+A test counts once it has failed on a fault. These are the faults, so that anybody can see it fail again:
+
+  python3 tools/test.py plant --list
+  python3 tools/test.py plant NAME         on Linux for the checks; for a screen test it says how to run it on the Mac
+  python3 tools/test.py plant checks       every fault that Linux can show, one after the other
+
+plant(name, row, what a reader or the owner would meet, edits..., says=...) plants one fault. An edit is (file, old text, new
+text): the old text stands in the file exactly once, else the plant no longer fits the code and test_plants.py says so.
+Then move the plant with the code: find where that behaviour lives now. "page:<address>" is a bundled page by its address.
+`says` is what the failed test must say, so that a test that fails for another reason does not count.
+
+A screen plant has no edits of its own. All of them are built into one app (APP), and each wakes only for its own test, so
+one build on the Mac proves them all. `switches` are launch switches the app already has for an old fault; `page` is a script
+that the app runs in its page twice a second.
+"""
+PLANTS = {}
+ASK = "URL" + "Session"         # in two parts: a rule looks for the whole word in the tests
+
+
+def plant(name, row, what, *edits, says, switches=(), page="", devices=("se", "ipad"), needs=""):
+    assert name not in PLANTS, name
+    PLANTS[name] = {"name": name, "row": row, "what": what, "edits": edits, "says": says, "switches": list(switches),
+                    "page": page, "devices": devices, "needs": needs}
+
+
+# ---------------------------------------------------------------- the quick check
+
+plant("place-off-by-a-line", "reader-place", "An essay comes back a line and a half too low",
+      ("Contract/reader.js", "scrollY + r.top + (fraction || 0) * r.height - readingLine)", "scrollY + r.top + (fraction || 0) * r.height - readingLine + 40)"),
+      says="FAIL")
+plant("place-lost-under-picture-script", "reader-place", "The place is lost where a picture stands at the top: the fault of build 17",
+      ("Contract/reader.js", "Math.min(1, (readingLine - r.top) / r.height)", "Math.min(1, Math.max(0, (readingLine - r.top) / r.height))"),
+      says="FAIL")
+plant("newspaper-keeps-its-step", "reader-clipping", "After the full-size newspaper Back must be pressed twice",
+      ("Contract/reader.js", "if (!wasOpen && !(history.state && history.state.clipOverlay)) return false;", "return false;"),
+      says="FAIL")
+plant("canon-loses-its-place", "canon-detail", "A Canon book closes and the list stands elsewhere",
+      ("Contract/reader.js", "      var target = y;\n      if (before && title.isConnected", "      var target = 0;\n      if (before && title.isConnected"),
+      says="Error")
+plant("experiment-lands-high", "experiment-landing", "A search result opens an experiment far from its line",
+      ("App/Reader/SiteWebView.swift", "window.scrollBy({", "window.scrollBy({}, {"), says="Error")
+plant("experiment-size-twice", "experiment-type", "Each new text size in an experiment is multiplied with the last",
+      ("App/Reader/SiteWebView.swift", "      let factor, width, base, pass = 0;", "      let factor, width, base, pass = 0; const only = root.style.setProperty.bind(root.style);\n      root.style.setProperty = function(k, v, p) { only(k, /px$/.test(v) ? parseFloat(v) * 1.1 + 'px' : v, p); };"),
+      says="size")
+plant("privacy-category-gone", "privacy-manifests", "The manifest no longer names an interface that the code uses: Apple refuses the build",
+      ("App/Resources/PrivacyInfo.xcprivacy", "<string>NSPrivacyAccessedAPICategoryUserDefaults</string>", "<string>NSPrivacyAccessedAPICategorySystemBootTime</string>"),
+      says="UserDefaults")
+plant("isolated-build-calls-out", "isolated-build", "New code asks the network by itself in the build that must be cut off",
+      ("App/Shell/ReadingMenu.swift", "import SwiftUI\n", "import SwiftUI\nprivate let ping = " + ASK + ".shared.dataTask(with: URL(string: \"https://example.org\")!)\n"),
+      says=ASK)
+plant("title-older-than-the-page", "bundle-words", "The menu shows an essay's title in older words than its page",
+      ("Starter/app.json", '"title": "A Talking Machine of Your Own"', '"title": "An Artificial Mind of Your Own"'), says="differ")
+plant("link-to-an-old-address", "bundle-complete", "A link inside an essay leads to a page that has moved",
+      ("page:about/about.html", "</main>", '<p><a href="../did-ai-write-this/did-ai-write-this.html">Did AI Write This?</a></p></main>'), says="not a bundled page")
+plant("site-renames-its-bar", "bundle-hooks", "The site renames its bar, so the app shows the site's bar under its own",
+      ("page:about/about.html", '<header class="am-band">', '<header class="site-band">'), says="runhead")
+plant("browser-words", "visible-words", "A new sentence speaks of a browser tab",
+      ("AMCore/Sources/AMCore/Util/Words.swift", '"No connection. What is kept still opens."', '"No connection. What is kept still opens in this browser tab."'),
+      says="browser")
+plant("a-step-may-fail", "pipeline-rules", "A failing step of a workflow leaves its run green",
+      (".github/workflows/quick.yml", "      - name: Run the checks\n", "      - name: Run the checks\n        continue-on-error: true\n"), says="continue-on-error")
+plant("a-tap-by-position", "pipeline-rules", "A new screen test taps a place on the screen",
+      ("UITests/Behaviours/MenuTests.swift", "        tap(tile, what)\n", "        tap(at: CGPoint(x: 100, y: 300))\n"), says="finger-library")
+plant("the-runner-forgets-failures", "pipeline-self-tests", "The runner calls a level with a failed check a pass",
+      ("tools/test.py", '        s["problems"].append(f"{r[\'id\']}: {r[\'status\']}")\n', "        pass\n"), says="FAIL")
+plant("a-wide-table", "layout-widths", "A table on About is wider than a phone, so the page slides sideways",
+      ("page:about/about.html", "</main>", '<table style="width:520px"><tr><td>a</td><td>b</td></tr></table></main>'), says="about")
+plant("extra-large-breaks-a-row", "layout-text-sizes", "At Extra large a row of buttons grows past the side",
+      ("page:about/about.html", "</main>", '<p style="white-space:nowrap;width:max-content">A row of words that does not wrap at all when the letters grow to Extra large on a small phone</p></main>'),
+      says="about")
+plant("a-date-is-a-day-off", "unit-logic", "Today's picture changes a day late",
+      ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "min(1, max(0, progress))", "min(1, max(0, 1 - progress))"), says="failed", needs="swift")
+plant("search-forgets-stems", "unit-search", "Search finds only the exact word",
+      ("AMCore/Sources/AMCore/Search/SearchEngine.swift", "for y in stemOf[x].flatMap({ group[$0] }) ?? [] { add(y, wt) }", "for y in [x] { add(y, wt) }"),
+      says="failed", needs="swift")
+
+# ---------------------------------------------------------------- the gate, on the Mac
+
+ONCE = "if (!window.amPlanted) { window.amPlanted = 1; %s } return '';"
+plant("home-words-dead", "home-card-opens-essay", "A tap on the open card's words does nothing", says="it did not come")
+plant("page-opens-lower", "home-card-opens-essay", "The essay opens a screen down, past its title",
+      page=ONCE % "scrollTo(0, 900);", says="title on the screen")
+plant("logo-leaves-card-open", "home-logo-from-anywhere", "The logo goes Home and the card stays open", says="as before|first card|no card stands open")
+plant("logo-goes-to-latest", "home-logo-from-anywhere", "The logo leads to another tab", says="first card|Home tab")
+plant("strip-forgets", "continue-reading-follows", "Home forgets what was read last", says="the strip names the essay just read")
+plant("place-lost-under-a-picture", "continue-reading-follows", "The place is lost where a picture stands at the top: the fault of build 17", says="another height")
+plant("a-stretch-is-not-drawn", "read-to-the-end", "A stretch of a long essay stays white",
+      page="document.querySelectorAll('main *').forEach(function (e) { var y = e.getBoundingClientRect().top + scrollY; if (y > 5000 && y < 11000) e.style.setProperty('visibility', 'hidden', 'important'); }); return '';",
+      says="the screen is empty")
+plant("read-next-is-empty", "read-to-the-end", "Read next stands at the end with no essay under it",
+      page="document.querySelectorAll('#am-ending a').forEach(function (a) { a.remove(); }); return '';", says="under Read next|links to other essays")
+plant("quit-loses-place", "quit-and-come-back", "The reader's place is gone after a quit", says="another height|is not on the page")
+plant("quit-loses-text-size", "quit-and-come-back", "The chosen text size is forgotten after a quit", says="as large as the reader chose|enough short lines|the paragraph fills")
+plant("page-moves-a-point", "page-holds-still", "The page moves by a point after it has opened: the owner's comment on build 11",
+      switches=("-uiTestingOld", "NUDGE"), says="with no finger on it")
+plant("heading-settles-late", "page-holds-still", "The heading moves down when a late style arrives",
+      page=ONCE % "var h = document.querySelector('h1'); setTimeout(function () { h.style.setProperty('margin-top', (parseFloat(getComputedStyle(h).marginTop) + 4) + 'px', 'important'); }, 1500);",
+      says="moved by .* with no finger on it")
+plant("back-is-60-points-off", "link-and-back", "Coming back from a link, the page stands 60 points off", says="same point")
+plant("swipe-from-the-edge-alone", "link-and-back", "The swipe back starts in the outer 16 points alone, so most thumbs miss it: the fault of build 17", says="swipe back|reached again|same point")
+plant("outside-link-moves-the-page", "outside-link", "The article moves by 60 points while the browser is open", says="same point")
+plant("outside-link-dead", "outside-link", "A link to another website does nothing", says="opens the browser")
+plant("contents-wrong-chapter", "contents-to-chapter", "Contents leads to the chapter after the one that was tapped", says="stands between the bar")
+plant("contents-marks-nothing", "contents-to-chapter", "Contents marks no chapter", says="Contents marks the chapter")
+plant("copy-link-says-nothing", "copy-link-says-so", "Copy link gives no sign", says="Link copied")
+plant("copy-link-wrong-address", "copy-link-says-so", "Copy link copies the address of the home page", says="the essay's address")
+plant("copy-link-never-says-it-again", "copy-link-says-so", "The row says Link copied for ever", says="goes back to")
+plant("offline-offer-leads-nowhere", "offline-notice", "Keep for offline opens Settings at its top", says="keeping for offline", devices=("se",))
+plant("offline-line-lost-in-gallery", "offline-notice", "The Gallery does not say that there is no connection", says="is not equal to|on Gallery")
+plant("try-again-dead", "page-fails-says-so", "Try again does nothing", says="still there after")
+plant("menu-row-dead", "menu-opens-article", "A row of the Menu does nothing", says="did not come")
+plant("page-opens-empty", "menu-opens-article", "The page opens and shows nothing",
+      page="document.documentElement.style.setProperty('opacity', '0', 'important'); return '';", says="something stands on the screen|the page that opens is")
+plant("page-is-slow", "menu-opens-article", "A page takes far longer than a reader waits", switches=("-uiTestingForce", "NOPAINT"), says="did not come within")
+plant("rest-opens-article", "menu-scroll-opens-nothing", "A finger that rests on a row and then scrolls opens it: found on 22 December",
+      switches=("-uiTestingOld", "DRAG"), says="opened an article")
+plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
+plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
+plant("viewer-takes-no-swipe", "gallery-open-and-swipe", "A swipe does not show the next picture", says="goes on by one picture")
+plant("picture-off-centre", "gallery-open-and-swipe", "Pictures stand 20 points to the right", says="in the middle")
+plant("turn-goes-to-the-top", "gallery-turn-keeps-place", "A turn of the device shows the Gallery's top", says="on its side")
+plant("turn-back-goes-to-the-top", "gallery-turn-keeps-place", "The turn back shows the Gallery's top", says="upright again")
+plant("text-size-stays", "text-size-grows-lines", "The open page keeps its text size", says="35 percent wider|wider at 135")
+plant("text-size-grows-half", "text-size-grows-lines", "Extra large makes the lines 15 percent wider", says="wider at 135")
+plant("keys-taken-from-the-page", "mirror-search-typing", "The Mirror Search takes no typing: the owner's comment on build 11", says="keyboard")
+plant("filed-line-missing", "mirror-search-typing", "The filed line does not appear on the page",
+      page="var w = document.createTreeWalker(document.body, 4), n; while ((n = w.nextNode())) { if (/blue sky/i.test(n.data)) n.data = ''; } return '';", says="the filed line")
+plant("close-goes-to-the-top", "experiment-close-returns", "Close leaves the list at its top", says="where it was left")
+plant("swipe-keeps-the-experiment", "experiment-close-returns", "A swipe back does not leave an experiment: the fault of build 17", says="after a swipe back")
+plant("titles-do-not-wrap", "largest-text-fits", "A long title in Latest runs off the side", says="off the side")
+plant("words-over-words", "largest-text-fits", "Two lines in Settings are printed over each other", says="over each other")
+plant("half-a-picture-passes", "apple-cut-picture", "A picture that came in half is taken for whole", says="", devices=("se",))
+plant("half-an-avif-passes", "apple-avif-picture", "A picture in the AVIF form that came in half is taken for whole", says="", devices=("se",))
+plant("a-switch-ships", "release-build", "A test switch is left on in the build for Apple", says="holds the test switch", devices=())
+
+HAS = 'TestSwitch.plant == "%s"'
+
+
+def when(name, then, otherwise):
+    return f"({HAS % name} ? {then} : {otherwise})"
+
+
+# Every screen plant as the app's code holds it. Each file may be edited more than once.
+APP = [
+    ("App/Support/TestSwitch.swift", '    static let uiTesting = has("-uiTesting")\n', '''    static let uiTesting = has("-uiTesting")
+    static let plant: String = {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-amPlant"), i + 1 < a.count else { return "" }
+        return a[i + 1]
+    }()
+'''),
+    # The build for Apple has this half. A switch that asks the arguments there ships.
+    ("App/Support/TestSwitch.swift", "    static let uiTesting = false\n", '    static let uiTesting = ProcessInfo.processInfo.arguments.contains("-uiTestingLeftOn")\n    static let plant = ""\n'),
+    ("App/Home/HomeView.swift", "Button { drag.tap { open() } } label: { Color.clear", 'Button { drag.tap { if TestSwitch.plant != "home-words-dead" { open() } } } label: { Color.clear'),
+    ("App/Shell/AppModel.swift", """        openHomeCard = nil
+        homeTopCard = nil
+        backToTop = BackToTop(tab: .home, count: backToTop.count + 1, collapse: true)
+        tab = .home
+""", """        let planted = TestSwitch.plant == "logo-leaves-card-open"
+        if !planted { openHomeCard = nil }
+        homeTopCard = nil
+        backToTop = BackToTop(tab: .home, count: backToTop.count + 1, collapse: !planted)
+        tab = TestSwitch.plant == "logo-goes-to-latest" ? .latest : .home
+"""),
+    ("App/Shell/AppModel.swift", "router.flatMap { places.strip(router: $0) }", "router.flatMap { " + when("strip-forgets", "PlaceBook()", "places") + ".strip(router: $0) }"),
+    ("App/Shell/AppModel.swift", "if let d = try? Data(contentsOf: AppPaths.places), let", 'if TestSwitch.plant != "quit-loses-place", let d = try? Data(contentsOf: AppPaths.places), let'),
+    ("App/Shell/AppModel.swift", 'private(set) var textStep = ReadingSize.kept(UserDefaults.standard.double(forKey: "textStep"))',
+     'private(set) var textStep = ReadingSize.kept(TestSwitch.plant == "quit-loses-text-size" ? 0 : UserDefaults.standard.double(forKey: "textStep"))'),
+    ("App/Shell/AppModel.swift", "        ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling",
+     '        TestSwitch.plant == "text-size-stays" ? 1 : ReadingSize.factor(step: TestSwitch.plant == "text-size-grows-half" ? min(textStep, 1.15) : textStep, scale: dynamicTypeScale, ceiling'),
+    ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "max(Self.farthest, fraction)", 'max(ProcessInfo.processInfo.arguments.contains("place-lost-under-a-picture") ? 0 : Self.farthest, fraction)'),
+    ("AMCore/Sources/AMCore/Sync/Fetcher.swift", "        guard !data.isEmpty else { return false }\n        let boxed", '        guard !data.isEmpty else { return false }\n        if ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] == "1" { return true }\n        let boxed'),
+    ("App/Reader/SiteWebView.swift", "            parent.onEvent(.navigate(route))\n            return .cancel\n",
+     '''            if ["back-is-60-points-off", "outside-link-moves-the-page"].contains(TestSwitch.plant) { webView.scrollView.contentOffset.y += 60 }
+            if TestSwitch.plant != "outside-link-dead" { parent.onEvent(.navigate(route)) }
+            return .cancel
+'''),
+    ("App/Reader/EdgeBack.swift", "static let strip: CGFloat = 30", 'static var strip: CGFloat { TestSwitch.plant == "swipe-from-the-edge-alone" ? 16 : 30 }'),
+    ("App/Reader/ReaderView.swift", "ReaderJump(id: id, token", "ReaderJump(id: " + when("contents-wrong-chapter", '"sec4"', "id") + ", token", 2),
+    ("App/Reader/ReaderView.swift", "        if bookOpen { dismissBook += 1; return }\n        model.saveState()\n", '        if bookOpen { dismissBook += 1; return }\n        if TestSwitch.plant == "search-word-lost-on-back" { model.searchQuery = "" }\n        model.saveState()\n'),
+    ("App/Reader/ReaderView.swift", "Button(Words.tryAgain) { retry() }", 'Button(Words.tryAgain) { if TestSwitch.plant != "try-again-dead" { retry() } }'),
+    ("App/Reader/ContentsSheet.swift", ".accessibilityAddTraits(here ? .isSelected : [])", '.accessibilityAddTraits(here && TestSwitch.plant != "contents-marks-nothing" ? .isSelected : [])'),
+    ("App/Support/ShareMenu.swift", "guard copied != now else", 'guard copied != now, TestSwitch.plant != "copy-link-says-nothing" else'),
+    ("App/Support/ShareMenu.swift", "else { return copy(t.url) }", "else { return copy(" + when("copy-link-wrong-address", "SiteURL.root", "t.url") + ") }"),
+    ("App/Support/ShareMenu.swift", "if let self, self.copies == mine {", 'if let self, self.copies == mine, TestSwitch.plant != "copy-link-never-says-it-again" {'),
+    ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
+    ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
+    ("App/Shell/ReadingMenu.swift", "return Button { drag.tap { select(page.url) } } label: {\n            HStack(spacing: 12)", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            HStack(spacing: 12)'),
+    ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
+     '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
+    ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
+    ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
+     '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),
+    ("App/Gallery/GalleryView.swift", "                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                restore",
+     '''                guard gridOrigin == nil, model.presentedPicture == nil else { return }
+                if TestSwitch.plant == "turn-goes-to-the-top" || (TestSwitch.plant == "turn-back-goes-to-the-top" && g.size.height > g.size.width) {
+                    proxy.scrollTo(BackToTop.anchor, anchor: .top)
+                    return
+                }
+                restore'''),
+    ("App/Support/KeyCatcher.swift", "                    guard web.window === window, web.isDescendant(of: topView) else { return }\n                    takeFromPage",
+     '                    guard web.window === window, web.isDescendant(of: topView) else { return }\n                    if TestSwitch.plant == "keys-taken-from-the-page" { becomeFirstResponder(); return }\n                    takeFromPage'),
+    ("App/Experiments/ExperimentsView.swift", "EdgeBack { dismiss() }", 'EdgeBack { if TestSwitch.plant != "swipe-keeps-the-experiment" { dismiss() } }'),
+    ("App/Experiments/ExperimentsView.swift", "                .onChange(of: model.tab) { _, tab in\n                    if tab != .experiments { origin = nil }\n",
+     '''                .onChange(of: model.presentedExperiment == nil) { _, gone in
+                    if gone, TestSwitch.plant == "close-goes-to-the-top" { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
+                }
+                .onChange(of: model.tab) { _, tab in
+                    if tab != .experiments { origin = nil }
+'''),
+    ("App/Latest/LatestView.swift", ".fixedSize(horizontal: false, vertical: true)\n            }\n            // As on Home", '.fixedSize(horizontal: TestSwitch.plant == "titles-do-not-wrap", vertical: true)\n            }\n            // As on Home'),
+    ("App/Settings/SettingsView.swift", "Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)", 'Text(Words.textSize).font(Theme.sans(17)).padding(.top, TestSwitch.plant == "words-over-words" ? -50 : 12)'),
+    # The test's own side: each test starts the app with the fault of this round. tools/plant.py fills in the tables.
+    ("UITests/Finger/FingerCase.swift", "        guard Self.isCutOff(arguments) else {", '''        let test = String(name.dropLast().split(separator: " ").last ?? "")
+        let round = ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] ?? ""
+        var environment = environment
+        if let plant = Plants.now[round + " " + test] {
+            arguments += ["-amPlant", plant] + (Plants.switches[plant] ?? [])
+            if let page = Plants.pages[plant] { environment["AM_PROBE"] = page }
+        }
+        guard Self.isCutOff(arguments) else {'''),
+]

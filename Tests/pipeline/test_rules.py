@@ -147,7 +147,7 @@ class Rules(unittest.TestCase):
         self.assertBreaks("hosted-mac", "(unit)")
 
     def test_a_machine_of_ones_own_is_fine_and_a_hosted_one_can_be_allowed(self):
-        self.mac("[self-hosted, example-mac]\n    timeout-minutes: 20", "exec 2> /dev/null; xcodebuild test -only-testing:ArtificialMindsUITests/A")
+        self.mac("[self-hosted, example-mac]\n    timeout-minutes: 20", "|\n          exec 2> /dev/null\n          {\n            xcodebuild test\n          } | python3 -u Tests/gate/scrub.py")
         self.assertEqual(self.breaks(), [])
         self.mac("macos-26")
         self.exceptions = [{"rule": "hosted-mac", "file": ".github/workflows/new.yml", "where": "mac",
@@ -254,7 +254,7 @@ class Rules(unittest.TestCase):
         self.assertBreaks("register", "(b)", "already belongs")
 
     def test_new_screen_tests_and_their_rows(self):
-        self.put("UITests/Behaviours/Home.swift", "final class HomeTests: FingerCase {\n    func testOpens() throws {}\n}\n")
+        self.put("UITests/Behaviours/Home.swift", 'final class HomeTests: FingerCase {\n    func testOpens() throws { launch(); appears(x, "x") }\n}\n')
         self.assertBreaks("register", "HomeTests/testOpens", "no row")
         self.register(ROW, {**ROW, "id": "b", "tests": ["HomeTests/testOpens"]})
         self.assertEqual(self.breaks(), [])
@@ -272,6 +272,14 @@ class Rules(unittest.TestCase):
         self.register(ROW, unit, {**rest, "id": "rest", "classes_not": "Search"})
         self.assertEqual(self.breaks(), [])
 
+    def test_a_unit_test_that_needs_apples_systems(self):
+        self.put("AMCore/Tests/AMCoreTests/A.swift", "final class PictureTests: XCTestCase {\n    func testDecodes() async throws {}\n}\n")
+        unit = {**ROW, "id": "u", "kind": "unit", "tests": ["AMCore/Tests/AMCoreTests"]}
+        self.register(ROW, unit, {**ROW, "id": "b", "kind": "screen", "devices": ["iPhone SE"], "bundle": "AMCoreTests", "tests": ["PictureTests/testDecodes"]})
+        self.assertEqual(self.breaks(), [])
+        self.register(ROW, unit, {**ROW, "id": "b", "kind": "screen", "devices": ["iPhone SE"], "bundle": "AMCoreTests", "tests": ["PictureTests/testGone"]})
+        self.assertBreaks("register", "PictureTests/testGone", "not in the tree")
+
     # the old screen tests
     def test_a_new_old_style_class(self):
         self.put("UITests/More/NewTests.swift", "final class NewTests: OldTests {\n    func testX() {}\n}\n")
@@ -283,41 +291,84 @@ class Rules(unittest.TestCase):
     GATE = """name: Gate
 on:
   push:
-    branches: ['ready/**']
+    branches: [main, 'ready/**']
 jobs:
+  tree:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: python3 Tests/gate/join_main.py --plan x
   mac:
     runs-on: [self-hosted, example-mac]
     timeout-minutes: 29
     steps:
-      - run: |
+      - name: Get the commit
+        run: |
           exec 2> /dev/null
-          python3 tools/test.py gate --screen-lists lists
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          git fetch -q x > /dev/null || { echo "it cannot be fetched"; exit 1; }
+          python3 Tests/gate/join_main.py --join x > /dev/null
+      - name: Tests
+        run: |
+          exec 2> /dev/null
+          {
+            python3 tools/test.py gate --screen-lists lists
+            python3 tools/test.py gate --kind build
+          } | python3 -u Tests/gate/scrub.py
   sizes:
     runs-on: ubuntu-24.04
     steps:
+      - run: python3 Tests/gate/join_main.py --join x
       - run: python3 tools/test.py gate --kind pages
-  gate:
+  leaks:
     needs: [mac, sizes]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: python3 Tests/pipeline/scan_log.py --run 1
+  gate:
+    needs: [tree, mac, sizes, leaks]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
-      - run: python3 Tests/pipeline/scan_log.py mac.log
+      - run: python3 Tests/gate/ask_github.py parts
       - run: python3 tools/test.py gate --combine parts
 """
+    TESTS = "xcodebuild -retry-tests-on-failure -test-iterations 2 \\\n"
 
     def gate(self, old="", new=""):
         self.assertIn(old, self.GATE)
         self.put(".github/workflows/gate.yml", self.GATE.replace(old, new) if old else self.GATE)
+        self.put(check_rules.RUN_TESTS, self.TESTS)
+        self.helpers = {check_rules.RUN_TESTS: "runs the tests"}
+        if '"helpers"' not in check_rules.read(self.root, "Tests/REGISTER.json"):
+            reg = json.loads(check_rules.read(self.root, "Tests/REGISTER.json"))
+            self.put("Tests/REGISTER.json", json.dumps({**reg, "helpers": self.helpers}))
 
     def test_the_gates_workflow(self):
         self.gate()
         self.assertEqual(self.breaks(), [])
-        self.gate("needs: [mac, sizes]", "needs: [sizes]")
+        self.gate("needs: [tree, mac, sizes, leaks]", "needs: [tree, sizes, leaks]")
         self.assertBreaks("gate-workflow", "does not wait for the job mac")
         self.gate("gate --kind pages", "gate --list")
         self.assertBreaks("gate-workflow", "page checks")
-        self.gate("scan_log.py", "nothing.py")
-        self.assertBreaks("gate-workflow", "Mac's log")
+        for old, new, words in (("scan_log.py --run", "nothing.py", "run's logs and files"),
+                                ("ask_github.py", "nothing.py", "what stopped the run"),
+                                ("gate --kind build", "gate --list", "build that Apple would get"),
+                                ("join_main.py --plan", "nothing.py", "joins the newest main"),
+                                ("[main, 'ready/**']", "['ready/**']", "every push to main"),
+                                ("if: ${{ always() }}", "if: ${{ success() }}", "a cancelled run is searched too"),
+                                ("      - run: python3 Tests/gate/join_main.py --join x\n", "", "another tree")):
+            with self.subTest(words):
+                self.gate(old, new)
+                self.assertBreaks("gate-workflow", words)
+
+    def test_the_tries_of_the_gate_are_two(self):
+        self.gate()
+        for text, words in ((self.TESTS.replace("2", "10"), "here it says 10"), (self.TESTS.replace("-test-iterations 2", ""), "nothing"),
+                            (self.TESTS + self.TESTS, "2 and 2"), (self.TESTS + "xcrun simctl boot x\n", "started again")):
+            with self.subTest(words):
+                self.put(check_rules.RUN_TESTS, text)
+                self.assertBreaks("gate-workflow", check_rules.RUN_TESTS, words)
 
     def test_a_gate_row_and_no_gate(self):
         self.put("Tests/a/test_b.py", "")
@@ -337,28 +388,66 @@ jobs:
     def test_the_rules_of_the_owners_mac(self):
         for old, new, words in (
                 ("  push:\n", "  pull_request:\n  push:\n", "stranger"),
-                ("      - run: |\n", "      - uses: actions/checkout@v7\n      - run: |\n", "fetch quietly"),
+                ("      - name: Tests\n", "      - uses: actions/checkout@v7\n      - name: Tests\n", "fetch quietly"),
                 ("timeout-minutes: 29", "timeout-minutes: 60", "30 minutes"),
-                ("          exec 2> /dev/null\n", "", "exec 2>"),
-                ("lists\n", "lists\n          xcrun simctl shutdown all\n", "not its own"),
-                ("lists\n", "lists\n          sudo true\n", "nothing is installed"),
-                ("lists\n", "lists\n          hostname\n", "prints a name")):
+                ("          exec 2> /dev/null\n          {\n", "          {\n", "exec 2>"),
+                ("lists\n", "lists\n            xcrun simctl shutdown all\n", "not its own"),
+                ("lists\n", "lists\n            sudo true\n", "nothing is installed"),
+                ("lists\n", "lists\n            hostname\n", "prints a name"),
+                (" | python3 -u Tests/gate/scrub.py\n", "\n", "goes through the filter: put it all"),
+                (" | python3 -u Tests/gate/scrub.py\n", " | python3 -u Tests/gate/scrub.py\n          cat build.log\n", "goes through the filter"),
+                ("  sizes:\n", "      - name: More\n        run: |\n          exec 2> /dev/null\n          echo \"$PWD\"\n  sizes:\n", "[More]"),
+                ('echo "it cannot be fetched"', 'echo "$PWD"', "[Get the commit]"),
+                ("          git fetch -q x", "          cat .git/config\n          git fetch -q x", "[Get the commit]"),
+                ("--join x > /dev/null\n", "--join x\n", "[Get the commit]")):
             with self.subTest(words):
                 self.gate(old, new)
                 self.assertBreaks("owners-mac", "(mac)", words)
 
     # the finger library
+    def screen_test(self, body, more=""):
+        self.put("UITests/Behaviours/Base.swift", "final class BaseTests: FingerCase {\n    func testIt() {\n" + body + "\n    }\n" + more + "}\n")
+        self.register(ROW, {**ROW, "id": "b", "tests": ["BaseTests/testIt"]})
+
+    GOOD = '        launch()\n        tap(row, "x")\n        appears(row, "x")\n'
+
+    # The snippets that an independent check wrote to get past this rule, or like them. The first ten stand in its report.
+    SNIPPETS = (
+        "app.buttons.firstMatch.tap ()", "app.buttons.firstMatch\n            .tap()", "let go = row.tap; go()", "for _ in 0..<n { drag(-1) }",
+        "while n < 9 { drag(-1); n += 1 }", "for _ in stride(from: 0, to: 9, by: 1) { drag(-1) }", "drag(-90, from: CGPoint(x: 100, y: 500))",
+        "rows.allElementsBoundByAccessibilityElement[3].exists", "tap(at: CGPoint(x: 100, y: 500))", "app.open(url)",
+        "XCUIApplication ().launch ()", 'button("x").tap()', "app.swipeUp(velocity: .slow)", "rows.element(boundBy: 2)", "rows.allElementsBoundByIndex[0]",
+        "for _ in 0..<12 where !done { drag(-1) }", "tap(at: place)", 'field.typeText("x")', "app.coordinate(withNormalizedOffset: middle)",
+        'XCTExpectFailure("x")', "XCUIDevice.shared.press(.home)", "(0..<9).forEach { _ in drag(-1) }", "let start = XCUIApplication.init(); start.launch()",
+        "app.buttons[3].exists", "app.descendants(matching: .button)[2].exists", "repeat { drag(-1) } while n < 9", "row.press(forDuration: 1)",
+        "for _ in (1...5) { drag(-1) }", "for _ in Array(0..<5) { drag(-1) }", 'app.perform(NSSelectorFromString("tap"))', "row.hover()",
+        "app.launchArguments = []", "continueAfterFailure = true", "row /* here */ .tap()", "drag(-9, from: CGPoint(x: f.midX, y: 500))")
+
     def test_a_screen_test_that_leaves_the_finger_library(self):
-        for code in ("XCUIApplication().launch()", 'button("x").tap()', "app.swipeUp(velocity: .slow)", "rows.element(boundBy: 2)",
-                     "rows.allElementsBoundByIndex[0]", "for _ in 0..<12 where !done { drag(-1) }", "tap(at: place)", 'field.typeText("x")',
-                     "app.coordinate(withNormalizedOffset: middle)", 'XCTExpectFailure("x")', "XCUIDevice.shared.press(.home)"):
+        for code in self.SNIPPETS:
             with self.subTest(code):
-                self.put("UITests/Behaviours/Base.swift", f"        {code}\n")
-                self.assertTrue(any(b.startswith("finger-library UITests/Behaviours/Base.swift (line 1)") for b in self.breaks()))
+                self.screen_test(self.GOOD + "        " + code)
+                self.assertTrue(any(b.startswith("finger-library UITests/Behaviours/Base.swift (line ") for b in self.breaks()), self.breaks())
         self.put("UITests/Behaviours/Base.swift", "class Base: XCTestCase {}\n")
-        self.assertBreaks("finger-library", "FingerCase")
-        self.put("UITests/Behaviours/Base.swift", '// app.tap() in words\ntap(row, "x")\nlet closed = (1...12).filter { $0 > 1 }\nfor name in names {}\n')
+        self.assertIn("built on FingerCase", " ".join(self.breaks()))
+
+    def test_a_screen_test_that_keeps_to_the_finger_library(self):
+        self.screen_test(self.GOOD + '''        // app.tap() in words
+        let words = "app.tap() and for _ in 0..<9, rows[3], \\(row.label) by XCUIApplication()"
+        let closed = (1...12).filter { $0 > 1 }, middle = CGPoint(x: f.midX, y: f.midY)
+        for name in names {}
+        while Date() < stop {}
+        for (rest, down) in [(0.1, true), (0.4, true)] {}
+        app.activate()''')
         self.assertEqual(self.breaks(), [])
+
+    def test_a_screen_test_that_proves_nothing(self):
+        self.screen_test("        launch()\n        // appears(row)")
+        self.assertBreaks("finger-library", "testIt", "it checks nothing")
+        self.screen_test('        appears(row, "x")')
+        self.assertBreaks("finger-library", "testIt", "start the app with launch()")
+        self.screen_test('        app.activate()\n        launch()\n        appears(row, "x")')
+        self.assertBreaks("finger-library", "testIt", "start the app with launch()")
 
     def test_the_finger_library_itself(self):
         self.put("UITests/Finger/FingerCase.swift", "class FingerCase: XCTestCase {}\n")

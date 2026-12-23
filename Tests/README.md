@@ -19,10 +19,14 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
 - `gate` runs when a branch is ready to merge: the screen tests on the owner's Mac, and the article layout at every text
   size on Linux beside them. Each job has at most 20 minutes. The wait for the Mac does not count.
 - `full` runs after a build that the owner will look at. The gate's screen tests belong to it too. It has no workflow yet.
+  Its row `link-drift` compares the bundle with the website and needs a copy of the site in `artifacts/site`.
 
 A level fails when a row fails, when a row that was to run did not, or when the level takes longer than its budget.
 In the quick check nothing is tried a second time. A screen test that fails is tried once more, and a pass on the second
-try is printed as `flaky`, never as a plain pass.
+try is printed as `flaky`, never as a plain pass. The gate fails when more than 2 results are flaky, and when one test is
+flaky on both devices. Each gate of main keeps its summary for 90 days, and every later gate reads the last two. A test
+that was flaky in both fails the gate until it is cured and has a row in `Tests/pipeline/flaky-cleared.json`, or until it
+is pulled from the gate. Both changes can be seen.
 
 `Tests/pipeline/required-quick.json` lists the rows that the quick check must hold, and the least each must show.
 `required-gate.json` does the same for the gate, where a screen test shows on so many devices. When a row leaves its
@@ -76,14 +80,83 @@ Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through
 
 Find things by `accessibilityIdentifier`. When the app has none for a thing, add one: a reader never sees it.
 
-`.github/workflows/gate.yml` runs the gate. By hand, for any branch or commit:
+A page must be there within 8 seconds of the tap (`patience` in Places.swift). Every opening writes its time in the log.
+
+`.github/workflows/gate.yml` runs the gate: on every push to main, on a push to `fable/testing-**`, and by hand for any
+branch or commit of this repository:
 
     gh workflow run gate.yml -f ref=<branch or commit>
 
-Its last job prints one summary. The artifact `gate-screens` holds the measured lines and a picture of each failure.
-`Tests/gate/` holds what the Mac job needs: the filter for its public log, and the choice of pictures.
+It joins the newest main into the branch first, in the job's own copy, and tests that. Nothing of it is pushed. A
+conflict ends the run and names the files. On the Mac it also makes the build that Apple would get, and looks for a test
+switch and for the icon. Its last job prints one summary, and the first lines name what stopped the run, if something did.
+The artifact `gate-screens` holds the measured lines and a picture of each failure, but none of a share sheet or of the
+page with the message form. `Tests/gate/` holds what the jobs need.
 
-Before a new screen test counts, plant the fault it guards against and see it fail with a clear message.
+## The planted faults
+
+A test counts once it has failed on a fault. The faults are in `Tests/plants/plants.py`, one or more for each row of the
+quick check and the gate, and the quick check fails for a row that has none.
+
+    python3 tools/test.py plant --list
+    python3 tools/test.py plant <name>       in a scratch copy, for a check that runs on Linux
+    python3 tools/test.py plant checks       all that Linux can show, about 5 minutes
+    gh workflow run gate.yml -f ref=<branch> -f plants=<name>       for a screen test, on the owner's Mac
+
+Several names stand with commas between them. All screen faults together take longer than one job may, so run them by
+halves. Plant a bug that somebody could really make: the right thing, slightly wrong. When the quick check says that a
+planted fault no longer fits, the code has moved. Move the fault to where the behaviour lives now.
+
+## Before a merge
+
+    python3 tools/ready.py <branch>       from a checkout of main
+
+It says READY when the quick check and the gate are green on the branch's newest commit and that commit holds the newest
+main. Then it lists what the branch made looser than main: tests, checks, rows, devices and planted faults that went,
+numbers that grew, new skips and early returns, new known faults, and every change to the judge itself. A second agent who
+did not write the branch reads the list and signs it in the merge commit: `Looser: 3, read by <agent>`.
+
+The gate on main runs once more after the merge, so each commit that is uploaded has a result.
+
+## Who goes first on the owner's Mac
+
+The Mac takes two jobs at once. The concurrency groups in the workflows say who gives way:
+
+- A new push to a branch ends the gate of its older commit. Each commit of main keeps its own gate.
+- A full run, when there is one, has two jobs at a time. One of them must be in the group `owners-mac-spare` with
+  `cancel-in-progress: false`. Every gate starts with the small job "Room for the gate" in that same group, which ends the
+  spare job. The other half of the full run goes on. Start the ended part again later with "Re-run failed jobs".
+- An upload to Apple shares no group with a test and waits for none.
+
+## Bad days
+
+- **The Mac is off for a day.** The gate stays "queued", and GitHub gives up after a day. The quick check still covers the
+  logic, the bundle, the words, the rules and every article's layout in WebKit. It does not cover what a finger does. The
+  text sizes still run on Linux too. A merge waits. If it cannot, the owner says so, and the merge commit names the risk:
+  `Gate: not run, <reason>`. Run the gate on main as soon as the Mac is back.
+- **The Mac is off for two weeks.** The gate cannot run, and no other machine is set up for it. Merges go in with the
+  named risk, few and small. Before a build goes to Apple somebody walks through the app by hand. A new Mac needs Xcode
+  with an iPhone SE and an iPad Pro 13-inch simulator, 15 GB of free disk, and runners named `am-mac` and `am-mac-2` with
+  the label `pundir-mac`. The names say nothing about their owner, and must stay so, since GitHub prints them.
+- **GitHub is down.** Nothing runs and nothing can be merged or uploaded. Wait. `tools/test.py quick` works on any
+  computer. A build that is in TestFlight already can go to Apple without GitHub.
+- **A check is red on main.** The next merge is the repair, or takes back what broke it (`git revert`). Nothing else goes in.
+  Do not rerun it until it is green: a pass on the second try is a fault that shows half the time.
+- **A path of the Mac is in a public log.** The job "No path of the Mac in public" is red and names the run. Delete the
+  log with the command it prints, then cure the step that printed it. The same search for any run, also a cancelled one:
+  `python3 Tests/pipeline/scan_log.py --run <id>`.
+
+## If you are new here
+
+1. Read `AGENTS.md`, then this file. `python3 tools/test.py quick --list` and `gate --list` show what is covered.
+2. What is known and waits: `Tests/pages/known-faults.json`, `Tests/words/words.json`, `Tests/pipeline/known-exceptions.json`
+   and `Tests/pipeline/flaky-cleared.json`. The reports are the summaries of the runs: `gh run list --workflow gate.yml`.
+3. To extend it: write the test, add its row to `REGISTER.json` and to `required-<level>.json`, plant a fault, see it fail.
+4. To repair it: the tools have tests of their own in `Tests/pipeline/test_*.py`. They run first in the quick check.
+
+What nothing here covers yet: about 300 old screen tests in `UITests/` run in no workflow until the full run is built.
+Nor does any test see a phone with a Dynamic Island, an iPad window, an older iOS, an update over an older version, or a
+page that arrives from the live site. Those need a person, or the full run.
 
 ## The unit tests
 
@@ -113,6 +186,12 @@ motion. When the cause is gone the row fails the check. Take it out, and the win
 
 What the page checks do not see: words printed over a picture, and a part that keeps moving when it is no figure, panel,
 heading or ending.
+
+## The words
+
+`Tests/words/words.json` lists words that make no sense on a phone ("click", "this browser tab") or that are retired, each
+with its reason. The quick check looks for them in the app's strings, its index and the bundled pages. The words are the
+owner's: when one shows up, add a row under `known` and tell him. Change no sentence.
 
 ## The rules
 

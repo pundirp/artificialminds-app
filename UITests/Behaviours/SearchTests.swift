@@ -17,8 +17,7 @@ final class SearchTests: FingerCase {
         let result = row.label, stood = atRest(row), count = rows.count
         say("\(count) results made, the first: '\(result.prefix(100))'")
         tap(row, "the first result")
-        let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
-        appears(shown, "the article of the result", within: 40)
+        articleShown("the article of the result")
         until("the result's own line is on the screen: '\(result.prefix(80))'", within: 12) {
             pageWordsInSight().contains { Self.wordsInCommon($0.label, result) >= 5 }
         }

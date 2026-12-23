@@ -23,6 +23,10 @@ final class HomeTests: FingerCase {
     /// The logo in the reader's bar goes Home in one step from the second article, with every card closed.
     func testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed() {
         launch()
+        // The cards are those that Home shows, however many essays there are. A closed list holds them all at once.
+        func cards() -> Set<String> { Set(everything().map(\.id).filter { $0.hasPrefix("band-") && !$0.hasPrefix("band-title-") }) }
+        let all = cards()
+        XCTAssertGreaterThan(all.count, 1, "Home shows its cards")
         let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label == %@", Essay.talkingMachine.title)).firstMatch
         bring(card, "the card of \(Essay.talkingMachine.title)")
         tap(card, "the card of \(Essay.talkingMachine.title)")
@@ -46,8 +50,7 @@ final class HomeTests: FingerCase {
         XCTAssertTrue(tab("Home").isSelected, "the logo leads to the Home tab")
         XCTAssertEqual(app.webViews.count, 0, "no article is left under Home")
         // An iPad always shows a card beside the list: the first one, when the reader has chosen none.
-        let closed = (1...12).filter { any("band-\($0)").exists }
-        XCTAssertEqual(closed.count, 12, "every card stands closed in the list, seen: \(closed)")
+        XCTAssertEqual(cards(), all, "every card stands closed in the list, as before")
         if isPad { XCTAssertTrue(top.isSelected, "the first card shows beside the list, as on a new Home") }
         else { XCTAssertFalse(any("open-card-read").exists, "no card stands open") }
     }

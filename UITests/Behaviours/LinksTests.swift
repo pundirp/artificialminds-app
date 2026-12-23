@@ -33,7 +33,7 @@ final class LinksTests: FingerCase {
               return JSON.stringify({ local: a.href });
             })()
             """])
-        pageShown(.likelyStory)
+        pageShown(.likelyStory, within: Self.patienceAtStart)
         let link = app.webViews.links.matching(NSPredicate(format: "label == %@", name)).firstMatch
         appears(link, "the link '\(words)' with an address on this machine")
         bring(link, "the link '\(words)'")

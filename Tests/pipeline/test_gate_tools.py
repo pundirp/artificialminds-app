@@ -1,0 +1,243 @@
+"""The tools of the gate's jobs: the joined tree, the questions to GitHub, the build for Apple, the pictures."""
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import plistlib
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from unittest import mock
+
+import scan_log
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def tool(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, "Tests", "gate", name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+join_main, ask_github, release_build, pictures = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures"))
+
+
+class Folder(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = folder.name
+
+    def put(self, path, data):
+        full = os.path.join(self.root, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "wb") as f:
+            f.write(data if isinstance(data, bytes) else data.encode())
+        return full
+
+
+class JoinMain(Folder):
+    def git(self, *words, cwd=None):
+        p = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@invalid", "-c", "commit.gpgsign=false", *words], cwd=cwd or self.repo, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return p.stdout.strip()
+
+    def commit(self, name, text):
+        self.put("repo/" + name, text)
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", name)
+        return self.git("rev-parse", "HEAD")
+
+    def setUp(self):
+        super().setUp()
+        self.repo = os.path.join(self.root, "repo")
+        os.makedirs(self.repo)
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "uploadpack.allowFilter", "true")
+        self.git("config", "uploadpack.allowAnySHA1InWant", "true")
+        self.first = self.commit("a", "1\n")
+        self.git("checkout", "-q", "-b", "work")
+        self.head = self.commit("b", "work\n")
+        self.git("checkout", "-q", "main")
+        self.url = "file://" + self.repo
+        self.n = 0
+
+    def plan(self, ref):
+        self.n += 1
+        return join_main.plan(ref, os.path.join(self.root, f"plan{self.n}"), self.url)
+
+    def test_a_branch_that_holds_main_is_tested_as_it_is(self):
+        self.assertEqual(self.plan("work"), (self.head, self.first, False, []))
+        self.assertEqual(self.plan(self.head), (self.head, self.first, False, []))
+
+    def test_a_branch_behind_main_is_joined_and_a_commit_of_main_is_not(self):
+        newest = self.commit("c", "main\n")
+        self.assertEqual(self.plan("work"), (self.head, newest, True, []))
+        self.assertEqual(self.plan(self.first), (self.first, newest, False, []))
+        copy = os.path.join(self.root, "copy")
+        self.git("clone", "-q", "--depth", "1", "-b", "work", self.url, copy)
+        join_main.join(newest, copy, self.url)
+        self.assertTrue(os.path.exists(os.path.join(copy, "b")) and os.path.exists(os.path.join(copy, "c")))
+
+    def test_a_conflict_names_the_file(self):
+        newest = self.commit("b", "another\n")
+        head, main, needed, conflicts = self.plan("work")
+        self.assertEqual([x for x in conflicts if x], ["b"])
+        copy = os.path.join(self.root, "copy")
+        self.git("clone", "-q", "--depth", "1", "-b", "work", self.url, copy)
+        with self.assertRaises(join_main.Refused):
+            join_main.join(newest, copy, self.url)
+
+    def test_what_is_no_commit_of_this_repository_is_refused(self):
+        self.git("checkout", "-q", "--detach")
+        stray = self.commit("d", "a stranger's\n")
+        self.git("checkout", "-q", "main")
+        for ref in ("refs/pull/1/head", "--upload-pack=x", "a..b", "$(id)", "a b", "", "nosuch", self.head[:8], stray):
+            with self.subTest(ref):
+                with self.assertRaises(join_main.Refused):
+                    self.plan(ref)
+
+    def test_the_trouble_reaches_the_summary(self):
+        out = os.path.join(self.root, "out.txt")
+        with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": out, "RUNNER_TEMP": self.root}), contextlib.redirect_stdout(io.StringIO()) as said, \
+                mock.patch.object(join_main, "plan", return_value=("a" * 40, "b" * 40, True, ["App/A.swift"])):
+            self.assertEqual(join_main.main(["--plan", "work"]), 1)
+        with open(out) as f:
+            self.assertIn("trouble=The branch does not join the newest main (bbbbbbbb) without a conflict in App/A.swift", f.read())
+        self.assertIn("::error::", said.getvalue())
+
+
+def zipped(**files):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as z:
+        for name, data in files.items():
+            z.writestr(name.replace("__", "."), data)
+    return buffer.getvalue()
+
+
+class AskGithub(unittest.TestCase):
+    def test_the_memory_holds_the_last_two_gates_of_main_that_ran_tests(self):
+        def result(id, status):
+            return {"id": id, "kind": "screen", "status": status}
+        kept = {5: [result("a on iPhone SE", "missing")], 4: [result("a on iPhone SE", "flaky"), result("b on iPhone SE", "passed")],
+                3: [result("a on iPhone SE", "passed")], 2: [result("b on iPhone SE", "flaky")]}
+
+        def ask(path, raw=False):
+            if path.endswith("/zip"):
+                return zipped(gate__json=json.dumps({"results": kept[int(path.split("/")[-2])]}))
+            if "/artifacts" in path:
+                run = int(path.split("/runs/")[1].split("/")[0])
+                return {"artifacts": [{"name": "summary", "expired": run == 6, "id": run, "created_at": "1"}]}
+            self.assertIn("branch=main&event=push", path)
+            return {"workflow_runs": [{"id": i, "run_number": i, "head_sha": "c" * 40} for i in (7, 6, 5, 4, 3, 2)]}
+        found = ask_github.memory("o/r", 7, ask)                # 7 is this run, 6 has lost its summary, 5 ran no test
+        self.assertEqual([(r["number"], r["flaky"]) for r in found], [(4, ["a"]), (3, [])])
+
+    def test_a_job_that_no_machine_took(self):
+        answer = {"jobs": [{"name": "Screen tests", "conclusion": "cancelled", "runner_name": "", "status": "completed", "steps": []},
+                           {"name": "Merge gate", "conclusion": None, "runner_name": "x", "status": "in_progress"}]}
+        self.assertEqual(ask_github.jobs("o/r", 1, lambda p: answer), [{"name": "Screen tests", "conclusion": "cancelled", "runner": False, "steps": []}])
+
+
+class ScanRun(unittest.TestCase):
+    PATH = ("/" + "Users/someone/work").encode()
+
+    def scan(self, logs, artifacts=None, jobs=None):
+        jobs = jobs or [{"id": i, "name": f"job{i}", "status": "completed", "conclusion": "cancelled", "runner_name": "am-mac"} for i in logs]
+
+        def ask(path):
+            if path.endswith("/logs"):
+                return logs[int(path.split("/")[-2])]
+            if path.endswith("/zip"):
+                return artifacts[path.split("/")[-2]]
+            if "/jobs" in path:
+                self.assertIn("filter=all", path)               # the attempts before a rerun too
+                return json.dumps({"jobs": jobs}).encode()
+            return json.dumps({"artifacts": [{"id": a, "name": a, "expired": False} for a in artifacts or {}]}).encode()
+        with contextlib.redirect_stdout(io.StringIO()):
+            return scan_log.scan_run(1, ask)
+
+    def test_a_cancelled_job_is_searched(self):
+        self.assertEqual(self.scan({1: b"fine\n"})[1], [])
+        bad = self.scan({1: b"fine\n", 2: b"fine\nin " + self.PATH + b"\n"})[1]
+        self.assertEqual(bad, ["job 'job2' (cancelled) line 2: a home folder path"])
+
+    def test_every_uploaded_file_is_searched_and_its_name(self):
+        self.assertEqual(self.scan({1: b"x"}, {"a": zipped(p__png=b"\x89PNG" + self.PATH)})[1], ["artifact a (a), p.png line 2: a home folder path"])
+        self.assertEqual(len(self.scan({1: b"x"}, {"a": b"no zip"})[1]), 1)
+
+    def test_a_log_that_cannot_be_read_is_no_pass(self):
+        self.assertIn("was not searched", self.scan({1: None})[1][0])
+        waiting = [{"id": 1, "name": "mac", "status": "completed", "conclusion": "cancelled", "runner_name": ""}]
+        self.assertEqual(self.scan({1: None}, jobs=waiting)[1], [])          # no machine took it: there is nothing to read
+
+    def test_other_marks(self):
+        self.assertEqual(scan_log.scan_bytes(b"Machine name: 'am-mac-2'\n/" + b"Users/runner/work"), [])
+        self.assertEqual(len(scan_log.scan_bytes(b"Machine name: 'Somebodys-Mac'\nat /private/var/" + b"folders/x")), 2)
+
+
+class ReleaseBuild(Folder):
+    PROGRAM = b"\xcf\xfa\xed\xfe" + b"\0" * 20
+
+    def app(self, main=b"code", icon=True):
+        app = os.path.join(self.root, "A.app")
+        self.put("A.app/ArtificialMinds", self.PROGRAM + main)
+        self.put("A.app/" + release_build.WIDGET + "/TodaysPictureWidget", self.PROGRAM)
+        self.put("A.app/Info.plist", plistlib.dumps({"CFBundleIcons": {}} if icon else {"A": 1}))
+        self.put("A.app/" + release_build.WIDGET + "/Info.plist", plistlib.dumps({"NSExtension": {"NSExtensionPointIdentifier": "w"}}))
+        self.put("A.app/Assets.car", b"x")
+        return app
+
+    def look(self, app):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            return release_build.main(["--app", app]), out.getvalue()
+
+    def test_a_good_app(self):
+        status, out = self.look(self.app())
+        self.assertEqual((status, out.count("PASS ")), (0, 2), out)
+
+    def test_a_test_switch_that_ships(self):
+        status, out = self.look(self.app(b"..-uiTesting" + b"Offline.."))
+        self.assertEqual(status, 1)
+        self.assertIn("ArtificialMinds holds the test switch -uiTestingOffline", out)
+
+    def test_no_icon_and_no_program(self):
+        self.assertIn("names no icon", self.look(self.app(icon=False))[1])
+        app = self.app()
+        os.remove(os.path.join(app, "Assets.car"))
+        os.remove(os.path.join(app, release_build.WIDGET, "TodaysPictureWidget"))
+        status, out = self.look(app)
+        self.assertEqual(status, 1)
+        self.assertIn("no Assets.car", out)
+        self.assertIn("1 program(s) found", out)
+
+    @unittest.skipUnless(sys.platform != "win32", "it needs a shell script")
+    def test_a_build_that_fails_says_why_and_no_path(self):
+        self.put("bin/xcodebuild", f"#!/bin/sh\necho '{self.root}/App/A.swift:3: error: no such thing'\nexit 65\n")
+        os.chmod(os.path.join(self.root, "bin", "xcodebuild"), 0o755)
+        with mock.patch.dict(os.environ, {"PATH": os.path.join(self.root, "bin") + os.pathsep + os.environ["PATH"], "GITHUB_WORKSPACE": self.root}), \
+                mock.patch.object(release_build, "ROOT", self.root), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(release_build.main([]), 1)
+        self.assertIn("FAIL WS/App/A.swift:3: error: no such thing", out.getvalue())
+        self.assertNotIn(self.root, out.getvalue())
+
+
+class Pictures(Folder):
+    def test_a_failed_test_keeps_its_picture_unless_its_row_says_no(self):
+        self.put("Tests/REGISTER.json", json.dumps({"rows": [{"tests": ["A/testShare"], "pictures": False}, {"tests": ["A/testOpen"]}]}))
+        cases = [{"nodeType": "Test Case", "nodeIdentifier": f"A/{n}()", "result": "Failed"} for n in ("testShare", "testOpen")]
+        self.put("results.json", json.dumps({"testNodes": cases}))
+        self.put("from/manifest.json", json.dumps([{"testIdentifier": c["nodeIdentifier"], "attachments": [{"exportedFileName": "p.png"}]} for c in cases]))
+        self.put("from/p.png", b"x")
+        with contextlib.redirect_stdout(io.StringIO()):
+            pictures.main(os.path.join(self.root, "from"), os.path.join(self.root, "results.json"), os.path.join(self.root, "out"), self.root)
+        self.assertEqual([f.split("-")[0] for f in os.listdir(os.path.join(self.root, "out"))], ["A_testOpen_"])
+
+
+if __name__ == "__main__":
+    unittest.main()

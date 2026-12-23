@@ -6,14 +6,15 @@
   },
   "gate": {
    "budget_seconds": 1200,
-   "budget_for": "each job"
+   "budget_for": "each job",
+   "flaky_limit": 2
   },
   "full": {
    "budget_seconds": null
   }
  },
  "helpers": {
-  "Tests/pipeline/scan_log.py": "a tool for the Mac jobs that come later; test_scan_log.py tests it",
+  "Tests/pipeline/scan_log.py": "searches the logs and the files of a run; gate.yml calls it and test_scan_log.py tests it",
   "Tests/pages/run.mjs": "starts the page checks by name",
   "Tests/pages/lib/layout.mjs": "what the two layout checks share",
   "Tests/pages/lib/harness.mjs": "opens a bundled page in WebKit with the app's layer",
@@ -21,7 +22,13 @@
   "Tests/pages/lib/fonts.mjs": "the stand-ins for the fonts of iOS",
   "Tests/pages/lib/measure.js": "the measurements, run inside the page",
   "Tests/gate/scrub.py": "the filter for what a job on the owner's Mac prints and keeps",
-  "Tests/gate/pictures.py": "keeps the pictures of failed screen tests"
+  "Tests/gate/pictures.py": "keeps the pictures of failed screen tests",
+  "Tests/gate/join_main.py": "makes the tree that the gate tests: the branch with the newest main in it; test_gate_tools.py tests it",
+  "Tests/gate/kinds.py": "chooses the kinds of simulator on the Mac",
+  "Tests/gate/run_tests.sh": "runs one device's list of screen tests on the Mac",
+  "Tests/gate/ask_github.py": "asks GitHub how the jobs of a run ended and what was flaky before; test_gate_tools.py tests it",
+  "Tests/pipeline/looser.py": "compares two trees and lists what was made looser; tools/ready.py calls it and test_looser.py tests it",
+  "Tests/plants/plants.py": "the planted faults; tools/plant.py applies them and test_plants.py tests that each still fits"
  },
  "rows": [
   {
@@ -176,6 +183,24 @@
    "must_print": "^OK$"
   },
   {
+   "id": "visible-words",
+   "name": "The app shows no word that makes no sense on a phone, and none that is retired",
+   "area": "Site and app link",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Tests/words/check_words.py"
+   ],
+   "tests": [
+    "Tests/words/check_words.py"
+   ],
+   "must_print": "^OK: \\d+ terms looked for"
+  },
+  {
    "id": "reader-place",
    "name": "The reader's place is found again after a new text size, a turn or new content",
    "area": "Reading an article",
@@ -287,7 +312,7 @@
   },
   {
    "id": "pipeline-self-tests",
-   "name": "The runner, the rule checker and the log scan catch what they are for",
+   "name": "The runner, the rule checker, the gate's tools and ready.py catch what they are for",
    "area": "Pipelines",
    "levels": [
     "quick"
@@ -305,7 +330,11 @@
    "tests": [
     "Tests/pipeline/test_runner.py",
     "Tests/pipeline/test_rules.py",
-    "Tests/pipeline/test_scan_log.py"
+    "Tests/pipeline/test_scan_log.py",
+    "Tests/pipeline/test_gate_tools.py",
+    "Tests/pipeline/test_looser.py",
+    "Tests/pipeline/test_plants.py",
+    "Tests/pipeline/test_words.py"
    ],
    "must_print": "^Ran [1-9]\\d* tests"
   },
@@ -350,6 +379,79 @@
    "limit_seconds": 600
   },
   {
+   "id": "release-build",
+   "name": "The build that Apple would get compiles, holds no test switch, and has its icon and its widget",
+   "area": "Pipelines",
+   "levels": [
+    "gate"
+   ],
+   "devices": [],
+   "kind": "build",
+   "run": [
+    "python3",
+    "Tests/gate/release_build.py"
+   ],
+   "tests": [
+    "Tests/gate/release_build.py"
+   ],
+   "must_print": "^PASS ",
+   "at_least": 3,
+   "limit_seconds": 330
+  },
+  {
+   "id": "apple-avif-picture",
+   "name": "A picture in the AVIF form, whole or cut off, is judged right by Apple's own decoder",
+   "area": "Logic with no screen",
+   "levels": [
+    "gate"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "bundle": "AMCoreTests",
+   "tests": [
+    "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch"
+   ]
+  },
+  {
+   "id": "apple-cut-picture",
+   "name": "A picture that came in half is refused by Apple's own decoder",
+   "area": "Logic with no screen",
+   "levels": [
+    "gate"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "bundle": "AMCoreTests",
+   "tests": [
+    "ImageResponseTests/testTruncatedJPEGAndLegacyThumbnailApprovals"
+   ]
+  },
+  {
+   "id": "link-drift",
+   "name": "The bundle and the app's words equal the published website",
+   "area": "Site and app link",
+   "levels": [
+    "full"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "tools/test.py",
+    "link-drift",
+    "--site",
+    "artifacts/site"
+   ],
+   "tests": [
+    "tools/test.py"
+   ],
+   "must_print": "^==== link-drift \\(whole level\\): PASSED"
+  },
+  {
    "id": "home-card-opens-essay",
    "name": "A card on Home opens in its place and its words open the essay",
    "area": "Home",
@@ -385,7 +487,7 @@
   },
   {
    "id": "continue-reading-follows",
-   "name": "Home offers the essay last read, where it was left, also at pictures that fill the screen",
+   "name": "Home offers the essay last read, and a tap opens it where it was left, also when a picture stands at the top of the screen",
    "area": "Continue reading and return to place",
    "levels": [
     "gate",
@@ -449,7 +551,8 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testAPageHoldsStillAfterItOpens"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "link-and-back",
@@ -504,7 +607,7 @@
   },
   {
    "id": "copy-link-says-so",
-   "name": "Share at an essay's end opens the choices, and Copy link says that the link is copied",
+   "name": "Share at an essay's end opens the choices, Copy link says so, and what it copied is the essay's address",
    "area": "Share",
    "levels": [
     "gate",
@@ -517,7 +620,8 @@
    "kind": "screen",
    "tests": [
     "ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "offline-notice",
@@ -623,7 +727,7 @@
   },
   {
    "id": "gallery-turn-keeps-place",
-   "name": "A turn of the device keeps the Gallery's pictures in sight",
+   "name": "A turn of the device keeps a third or more of the Gallery's pictures in sight",
    "area": "Gallery (Still Point)",
    "levels": [
     "gate",
@@ -674,7 +778,7 @@
   },
   {
    "id": "experiment-close-returns",
-   "name": "Close leaves an experiment and returns to its row in the list",
+   "name": "Close, and a swipe back, leave an experiment and return to its row in the list",
    "area": "Experiments",
    "levels": [
     "gate",
