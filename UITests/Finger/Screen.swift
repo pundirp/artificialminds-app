@@ -29,10 +29,11 @@ extension FingerCase {
         return CGRect(x: w.minX, y: top, width: w.width, height: max(1, foot - top))
     }
 
-    /// The article's own part. On an iPad the list of contents can stand at the left.
+    /// The article's own part, clear of the rule under the bar and of the mark that shows how far one has scrolled: an
+    /// empty page is empty there. On an iPad the list of contents can stand at the left.
     var pagePart: CGRect {
         let r = readable
-        return isPad ? CGRect(x: r.minX + r.width * 0.42, y: r.minY, width: r.width * 0.55, height: r.height) : r
+        return CGRect(x: r.minX + (isPad ? r.width * 0.42 : 0), y: r.minY + 14, width: isPad ? r.width * 0.55 : r.width - 16, height: r.height - 24)
     }
 
     /// Of several things with one name (each tab has its own bar), the one a finger can reach.
