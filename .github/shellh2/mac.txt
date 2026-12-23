@@ -1,1 +1,1 @@
-Run 2, on GitHub's machines
+Try 1, with the reader branch merged in
