@@ -1,2 +1,0 @@
-# Run 6. tag | kind | device | tests
-nested | ui | iPhone SE (3rd generation) | NestedSettingsReturnTests
