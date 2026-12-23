@@ -19,6 +19,7 @@ jobs:
       - run: python3 tools/test.py quick --kind check
       - run: python3 tools/test.py quick --kind pages
   last:
+    name: Quick check
     needs: [unit]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
@@ -175,6 +176,10 @@ class Rules(unittest.TestCase):
         self.quick("  workflow_dispatch:\n", "  workflow_dispatch:\n  pull_request:\n")
         self.assertBreaks("quick-workflow", "pull_request")
 
+    def test_the_name_that_main_asks_for(self):
+        self.quick("name: Quick check", "name: Quick")
+        self.assertBreaks("quick-workflow", "called Quick check")
+
     def test_quicks_last_job_is_silent(self):
         for new in ("if: false", "if: ${{ success() }}"):
             self.quick("if: ${{ !cancelled() }}", new)
@@ -326,6 +331,7 @@ jobs:
     steps:
       - run: python3 Tests/pipeline/scan_log.py --run 1
   gate:
+    name: Merge gate
     needs: [tree, mac, sizes, leaks]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
@@ -355,7 +361,8 @@ jobs:
                                 ("ask_github.py", "nothing.py", "what stopped the run"),
                                 ("gate --kind build", "gate --list", "build that Apple would get"),
                                 ("join_main.py --plan", "nothing.py", "joins the newest main"),
-                                ("[main, 'ready/**']", "['ready/**']", "every push to main"),
+                                ("[main, 'ready/**']", "['ready/**']", "every push to main"), ("[main, 'ready/**']", "[main]", "to ready/**"),
+                                ("name: Merge gate", "name: The gate", "called Merge gate"),
                                 ("if: ${{ always() }}", "if: ${{ success() }}", "a cancelled run is searched too"),
                                 ("      - run: python3 Tests/gate/join_main.py --join x\n", "", "another tree")):
             with self.subTest(words):

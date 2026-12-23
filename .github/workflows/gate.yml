@@ -10,7 +10,12 @@
 #
 # room.yml ends a full run's spare job when a gate starts, so that a gate need not wait for it.
 #
-# What runs is written in Tests/REGISTER.json (level gate). By hand: gh workflow run gate.yml -f ref=<branch or commit>
+# A commit goes to main by way of a branch ready/... (tools/ready.py, Tests/README.md "Before a merge"). main asks for the
+# two checks "Quick check" and "Merge gate" by name, and GitHub counts them only when a push started them. Do not rename
+# those two jobs.
+#
+# What runs is written in Tests/REGISTER.json (level gate). To try a branch by hand, which does not count for main:
+#   gh workflow run gate.yml --ref <branch> -f ref=<branch>
 # With -f plants=<name or group> it plants faults in the app instead and expects its tests to fail (Tests/plants/).
 #
 # The logs are public. On the Mac each step throws away its stderr (a step that a timer ends prints the path of its own
@@ -22,7 +27,7 @@ run-name: ${{ inputs.plants && 'Planted faults' || 'Merge gate' }} ${{ inputs.pl
 
 on:
   push:
-    branches: [main, 'fable/testing-**']
+    branches: [main, 'ready/**', 'fable/testing-**']
   workflow_dispatch:
     inputs:
       ref:
@@ -65,7 +70,8 @@ jobs:
         id: plan
         env:
           REF: ${{ inputs.ref || github.sha }}
-        run: python3 Tests/gate/join_main.py --plan "$REF"
+          NAME: ${{ inputs.ref || github.ref_name }}
+        run: python3 Tests/gate/join_main.py --plan "$REF" "$NAME"
 
   mac:
     name: Screen tests
@@ -299,7 +305,7 @@ jobs:
         run: python3 Tests/pipeline/scan_log.py --run ${{ github.run_id }}
 
   gate:
-    name: Merge gate
+    name: ${{ inputs.plants && 'Planted faults' || 'Merge gate' }}
     needs: [tree, mac, sizes, leaks]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04

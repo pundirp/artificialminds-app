@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """The gate tests what a merge would make: the branch with the newest main joined in. Nothing of it is pushed.
 
-  python3 Tests/gate/join_main.py --plan REF        once, on Linux: which commit, which main, and do they join?
+  python3 Tests/gate/join_main.py --plan REF NAME   once, on Linux: which commit, which main, and do they join?
   python3 Tests/gate/join_main.py --join MAIN       in a checked out branch: joins that main into it, in this copy alone
 
 --plan writes head, main, join (yes or no) and trouble to $GITHUB_OUTPUT, so that every job of a run tests one tree, also
 when main moves while the owner's Mac is waited for. REF is the name of a branch or a full commit of this repository:
-anything else is refused before a Mac sees it, so no stranger's pull request can be tested by its number or commit.
+anything else is refused before a Mac sees it, so no stranger's pull request can be tested by its number or commit. NAME is
+the branch it came by. A branch ready/... holds the very commit that main will become (tools/ready.py makes it), so nothing
+is joined into that one: when it does not hold the newest main, the run ends and says so.
 """
 import os
 import re
@@ -27,7 +29,7 @@ def git(*words, cwd=None, may_fail=False):
     return p
 
 
-def plan(ref, folder, repo=REPO):
+def plan(ref, folder, repo=REPO, name=""):
     """(head, main, whether they must be joined, the files that conflict)"""
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", ref) or ".." in ref or ref.startswith("refs/"):
         raise Refused("this is no name of a branch and no commit")
@@ -43,6 +45,8 @@ def plan(ref, folder, repo=REPO):
         return git("merge-base", "--is-ancestor", that, this, cwd=folder, may_fail=True).returncode == 0
     if holds(head, main) or holds(main, head):        # a commit of main itself is tested as it is
         return head, main, False, []
+    if name.startswith("ready/"):
+        raise Refused(f"main has moved to {main[:8]} and this commit does not hold it, so main cannot become it. Make it again: python3 tools/ready.py prepare <branch>")
     p = git("merge-tree", "--write-tree", "--name-only", "--no-messages", head, main, cwd=folder, may_fail=True)
     if p.returncode not in (0, 1):
         raise Refused("git could not try the merge")
@@ -59,15 +63,15 @@ def join(main, folder=".", repo=REPO):
 
 
 def main(argv):
-    if len(argv) != 2 or argv[0] not in ("--plan", "--join"):
-        print("STOPPED: --plan REF or --join MAIN")
+    if len(argv) != {"--plan": 3, "--join": 2}.get(argv[0] if argv else ""):
+        print("STOPPED: --plan REF NAME or --join MAIN")
         return 2
     try:
         if argv[0] == "--join":
             join(argv[1])
             print(f"GATE the newest main, {argv[1][:8]}, is joined into this copy")
             return 0
-        head, newest, needed, conflicts = plan(argv[1], os.path.join(os.environ.get("RUNNER_TEMP", "."), "join"))
+        head, newest, needed, conflicts = plan(argv[1], os.path.join(os.environ.get("RUNNER_TEMP", "."), "join"), name=argv[2])
     except Refused as e:
         return say(f"The gate cannot test this: {e}", {})
     conflicts = [c for c in conflicts if c]

@@ -67,9 +67,15 @@ class JoinMain(Folder):
         self.url = "file://" + self.repo
         self.n = 0
 
-    def plan(self, ref):
+    def plan(self, ref, name=""):
         self.n += 1
-        return join_main.plan(ref, os.path.join(self.root, f"plan{self.n}"), self.url)
+        return join_main.plan(ref, os.path.join(self.root, f"plan{self.n}"), self.url, name)
+
+    def test_a_ready_commit_must_hold_the_newest_main(self):
+        self.assertEqual(self.plan(self.head, "ready/work"), (self.head, self.first, False, []))
+        self.commit("c", "main\n")
+        with self.assertRaisesRegex(join_main.Refused, "main has moved to"):
+            self.plan(self.head, "ready/work")
 
     def test_a_branch_that_holds_main_is_tested_as_it_is(self):
         self.assertEqual(self.plan("work"), (self.head, self.first, False, []))
@@ -106,7 +112,7 @@ class JoinMain(Folder):
         out = os.path.join(self.root, "out.txt")
         with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": out, "RUNNER_TEMP": self.root}), contextlib.redirect_stdout(io.StringIO()) as said, \
                 mock.patch.object(join_main, "plan", return_value=("a" * 40, "b" * 40, True, ["App/A.swift"])):
-            self.assertEqual(join_main.main(["--plan", "work"]), 1)
+            self.assertEqual(join_main.main(["--plan", "work", "work"]), 1)
         with open(out) as f:
             self.assertIn("trouble=The branch does not join the newest main (bbbbbbbb) without a conflict in App/A.swift", f.read())
         self.assertIn("::error::", said.getvalue())

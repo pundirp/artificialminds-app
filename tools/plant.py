@@ -182,7 +182,7 @@ def run(words):
                 folder = folder or scratch(ROOT)
                 apply(folder, book.APP, dry=True)
                 print("   it still fits the code. To see its test fail on the owner's Mac:")
-                print(f"   gh workflow run gate.yml -f ref={here()} -f plants={plant['name']}")
+                print(f"   gh workflow run gate.yml --ref {here()} -f ref={here()} -f plants={plant['name']}")
                 continue
             folder = folder or scratch(ROOT)
             good, what = run_check(plant, folder)

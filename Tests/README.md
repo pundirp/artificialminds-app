@@ -82,13 +82,14 @@ Find things by `accessibilityIdentifier`. When the app has none for a thing, add
 
 A page must be there within 5 seconds of the tap (`patience` in Places.swift). Every opening writes its time in the log.
 
-`.github/workflows/gate.yml` runs the gate: on every push to main, on a push to `fable/testing-**`, and by hand for any
-branch or commit of this repository:
+`.github/workflows/gate.yml` runs the gate: on every push to main, `ready/**` and `fable/testing-**`, and by hand for any
+branch that holds gate.yml:
 
-    gh workflow run gate.yml -f ref=<branch or commit>
+    gh workflow run gate.yml --ref <branch> -f ref=<branch>
 
-It joins the newest main into the branch first, in the job's own copy, and tests that. Nothing of it is pushed. A
-conflict ends the run and names the files. On the Mac it also makes the build that Apple would get, and looks for a test
+On a branch `ready/...` it tests the commit as it is, and stops when that commit does not hold the newest main. Into any
+other branch it joins the newest main first, in the job's own copy, and tests that. Nothing of it is pushed. A conflict
+ends the run and names the files. On the Mac it also makes the build that Apple would get, and looks for a test
 switch and for the icon. Its last job prints one summary, and the first lines name what stopped the run, if something did.
 The artifact `gate-screens` holds the measured lines and a picture of each failure, but none of a share sheet or of the
 page with the message form. `Tests/gate/` holds what the jobs need.
@@ -101,7 +102,7 @@ quick check and the gate, and the quick check fails for a row that has none.
     python3 tools/test.py plant --list
     python3 tools/test.py plant <name>       in a scratch copy, for a check that runs on Linux
     python3 tools/test.py plant checks       all that Linux can show, about 12 minutes (Swift: the unit tests too)
-    gh workflow run gate.yml -f ref=<branch> -f plants=<name>       for a screen test, on the owner's Mac
+    gh workflow run gate.yml --ref <branch> -f ref=<branch> -f plants=<name>       for a screen test, on the owner's Mac
 
 Several names stand with commas between them. All screen faults together take longer than one job may, so run them by
 halves. Plant a bug that somebody could really make: the right thing, slightly wrong. When the quick check says that a
@@ -109,14 +110,21 @@ planted fault no longer fits, the code has moved. Move the fault to where the be
 
 ## Before a merge
 
-    python3 tools/ready.py <branch>       from a checkout of main
+main takes a commit only when a push has made its two checks, "Quick check" and "Merge gate", green on that very commit.
+A run started by hand does not count, and neither does a merge commit made afterwards. So the merge is made first, tested,
+and then becomes main. From a checkout of main:
 
-It says READY when the quick check and the gate are green on the branch's newest commit and that commit holds the newest
-main. Then it lists what the branch made looser than main: tests, checks, rows, devices and planted faults that went,
-numbers that grew, new skips and early returns, new known faults, and every change to the judge itself. A second agent who
-did not write the branch reads the list and signs it in the merge commit: `Looser: 3, read by <agent>`.
+1. `python3 tools/ready.py prepare <branch>` makes one commit, main plus the branch, and prints a push line.
+2. Push it. It goes to `ready/<name>`, and both checks start. The gate takes about 20 minutes and the wait for the Mac.
+3. `python3 tools/ready.py check <branch>` says READY or why not. At READY it prints the line that moves main to that
+   commit. When main has moved in the meantime, go back to step 1. Put several finished branches into one, to save gates.
 
-The gate on main runs once more after the merge, so each commit that is uploaded has a result.
+Both steps list what the branch made looser than main: tests, checks, rows, devices and planted faults that went, numbers
+that grew, new skips and early returns, new known faults, and every change to the judge itself. When the list is not empty,
+a second agent who did not write the branch reads it. Then `prepare <branch> --read-by <agent>` writes that name into the
+commit. Without a name nothing is made.
+
+main takes the change with its own two checks, which run once more there, so each commit that is uploaded has a result.
 
 ## Who goes first on the owner's Mac
 
@@ -130,17 +138,18 @@ The Mac takes two jobs at once. The concurrency groups in the workflows say who 
 
 ## Bad days
 
-- **The Mac is off for a day.** The gate stays "queued", and GitHub gives up after a day. The quick check still covers the
-  logic, the bundle, the words, the rules and every article's layout in WebKit. It does not cover what a finger does. The
-  text sizes still run on Linux too. A merge waits. If it cannot, the owner says so, and the merge commit names the risk:
-  `Gate: not run, <reason>`. Run the gate on main as soon as the Mac is back.
-- **The Mac is off for two weeks.** The gate cannot run, and no other machine is set up for it. Merges go in with the
-  named risk, few and small. Before a build goes to Apple somebody walks through the app by hand. A new Mac needs Xcode
-  with an iPhone SE and an iPad Pro 13-inch simulator, 15 GB of free disk, and runners named `am-mac` and `am-mac-2` with
-  the label `pundir-mac`. The names say nothing about their owner, and must stay so, since GitHub prints them.
+- **The Mac is asleep or off for a day.** The gate stays "queued", and GitHub gives up after 24 hours. Nothing merges until
+  the Mac wakes. The quick check still covers the logic, the bundle, the words, the rules and every article's layout in
+  WebKit, and the text sizes run on Linux too. None of them covers what a finger does. In an emergency the owner alone can
+  open Settings, Rulesets on GitHub, set the rule for main to Disabled, and set it back to Active after the push. The
+  merge commit then says `Gate: not run, <reason>`, and the gate runs on main as soon as the Mac is back.
+- **The Mac is off for two weeks.** The gate cannot run, and no other machine is set up for it. The owner decides about each
+  merge as above, few and small. Before a build goes to Apple somebody walks through the app by hand. A new Mac needs
+  Xcode with an iPhone SE and an iPad Pro 13-inch simulator, 15 GB of free disk, and runners named `am-mac` and `am-mac-2`
+  with the label `pundir-mac`. The names say nothing about their owner, and must stay so, since GitHub prints them.
 - **GitHub is down.** Nothing runs and nothing can be merged or uploaded. Wait. `tools/test.py quick` works on any
   computer. A build that is in TestFlight already can go to Apple without GitHub.
-- **A check is red on main.** The next merge is the repair, or takes back what broke it (`git revert`). Nothing else goes in.
+- **A check is red on main.** The next merge is the repair, or takes back what broke it (`git revert`, on a branch that goes the same way). Nothing else goes in.
   Do not rerun it until it is green: a pass on the second try is a fault that shows half the time.
 - **A path of the Mac is in a public log.** The job "No path of the Mac in public" is red and names the run. Delete the
   log with the command it prints, then cure the step that printed it. The same search for any run, also a cancelled one:

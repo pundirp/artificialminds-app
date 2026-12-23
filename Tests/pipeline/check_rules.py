@@ -149,6 +149,8 @@ def quick_workflow(root):
         yield path, "on", "it must run on every push: branches: ['**']"
     if re.search(r"\b(paths|paths-ignore|branches-ignore|pull_request\w*)\s*:", head):
         yield path, "on", "push and workflow_dispatch start it, with no filter and no pull_request"
+    if not re.search(r"^    name: Quick check$", text, re.M):
+        yield path, "quick", "its last job must be called Quick check: main asks for the check by that name"
     for i, line in enumerate(whole, 1):
         m = re.match(r"\s*(?:- +)?if:\s*(.*)", line)
         if m and re.sub(r"^\$\{\{\s*|\s*\}\}$", "", m[1].strip()) not in QUICK_IF:
@@ -187,8 +189,10 @@ def gate_workflow(root):
         if call not in text:
             yield path, "gate", what
     head = jobs(read(root, path))[0][1]
-    if not re.search(r"^\s+branches: \[main, ", head, re.M):
-        yield path, "on", "it must run on every push to main, so that what is uploaded has a result"
+    if not re.search(r"^\s+branches: \[main, 'ready/\*\*'", head, re.M):
+        yield path, "on", "it must run on every push to main and to ready/**: main takes a commit only when a push there tested it"
+    if not re.search(r"^    name: (Merge gate|\$\{\{ inputs\.plants && 'Planted faults' \|\| 'Merge gate' \}\})$", read(root, path), re.M):
+        yield path, "gate", "its last job must be called Merge gate: main asks for the check by that name"
     for key, t in jobs(read(root, path)):
         if "scan_log.py --run" in t and not re.search(r"^\s*if: \$\{\{ always\(\) \}\}$", t, re.M):
             yield path, key, "a cancelled run is searched too: the job must have `if: ${{ always() }}`"

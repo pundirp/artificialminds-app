@@ -4,9 +4,11 @@ import io
 import json
 import os
 import re
-import sys
+import subprocess
+import tempfile
 import unittest
 import zipfile
+from unittest import mock
 
 import looser
 
@@ -198,36 +200,36 @@ class Ready(unittest.TestCase):
         if "/artifacts" in path:
             run = int(path.split("/")[3])
             return {"artifacts": [{"name": "summary", "expired": False, "id": run, "created_at": "1"}] if run in self.kept else []}
-        level = "quick" if "quick.yml" in path else "gate"
-        if "event=workflow_dispatch" in path:
-            return {"workflow_runs": [r for r in self.runs[level] if r["event"] == "workflow_dispatch"]}
-        return {"workflow_runs": [r for r in self.runs[level] if r["head_sha"] == path.split("head_sha=")[1][:40]]}
+        return {"workflow_runs": self.runs["quick" if "quick.yml" in path else "gate"]}
 
     @staticmethod
-    def run_of(id, conclusion="success", status="completed", event="push", head=HEAD, title="x"):
-        return {"id": id, "run_number": id, "conclusion": conclusion, "status": status, "event": event, "head_sha": head, "display_title": title}
+    def run_of(id, conclusion="success", status="completed", event="push", head=HEAD):
+        return {"id": id, "run_number": id, "conclusion": conclusion, "status": status, "event": event, "head_sha": head}
 
     def setUp(self):
         self.runs = {"quick": [self.run_of(1)], "gate": [self.run_of(2)]}
         good = {"ok": True, "passed": 5, "expected": 5, "problems": [], "results": [], "head": HEAD, "main": MAIN}
         self.kept = {1: ("quick", dict(good)), 2: ("gate", dict(good))}
+        self.found = {"head": HEAD, "main": MAIN, "holds_main": True, "branch": "c" * 40, "holds_branch": True, "message": "Merge fable/x"}
 
-    def judge(self, holds=True, tree=None):
+    def judge(self, tree=None):
         same = looser.FolderTree(ROOT)
-        ok, lines, made = ready.judge("fable/x", self.ask, lambda b: (HEAD, MAIN, holds), lambda h, m: (same, tree or same))
+        ok, lines = ready.judge("fable/x", self.found, self.ask, lambda h, m: (same, tree or same))
         return ok, "\n".join(lines)
 
-    def test_ready(self):
+    def test_ready_prints_the_line_that_moves_main_to_the_tested_commit(self):
         ok, out = self.judge()
         self.assertTrue(ok, out)
-        self.assertTrue(out.startswith("READY: fable/x"))
+        self.assertTrue(out.startswith("READY: ready/x aaaaaaaa"))
         self.assertIn("nothing made looser", out)
+        self.assertIn(f"git push origin {HEAD}:refs/heads/main", out)
 
     def test_not_ready(self):
         def later(level, run):
             self.runs[level].append(run)
         for change, words in (
-                (lambda: self.runs["gate"].clear(), "the merge gate has no run for this commit"),
+                (lambda: self.runs["gate"].clear(), "the merge gate has no run that a push"),
+                (lambda: self.runs["gate"][0].update(event="workflow_dispatch"), "the merge gate has no run that a push"),       # main does not count it
                 (lambda: self.runs["quick"][0].update(conclusion="failure"), "the quick check ended as failure"),
                 (lambda: self.runs["quick"][0].update(conclusion="skipped"), "the quick check ended as skipped"),
                 (lambda: later("gate", self.run_of(3, "cancelled")), "the merge gate ended as cancelled"),
@@ -235,7 +237,9 @@ class Ready(unittest.TestCase):
                 (lambda: self.runs["gate"][0].update(head_sha="c" * 40), "the merge gate has no run"),
                 (lambda: self.kept.pop(2), "its summary does not"),
                 (lambda: self.kept[2][1].update(ok=False), "its summary does not"),
-                (lambda: self.kept[2][1].update(main="d" * 40), "made with another main")):
+                (lambda: self.kept[2][1].update(main="d" * 40), "made with another main"),
+                (lambda: self.found.update(holds_main=False), "does not hold the newest main"),
+                (lambda: self.found.update(holds_branch=False), "has moved on to cccccccc")):
             with self.subTest(words):
                 self.setUp()
                 change()
@@ -243,28 +247,85 @@ class Ready(unittest.TestCase):
                 self.assertFalse(ok)
                 self.assertTrue(out.startswith("NOT READY"))
                 self.assertIn(words, out)
+                self.assertNotIn("git push", out)
 
-    def test_a_branch_without_the_newest_main_is_not_ready(self):
-        ok, out = self.judge(holds=False)
-        self.assertFalse(ok)
-        self.assertIn("does not hold the newest main", out)
-
-    def test_a_gate_started_by_hand_counts_for_the_commit_it_tested(self):
-        self.runs["gate"] = [self.run_of(2, event="workflow_dispatch", head="m" * 40, title="Merge gate fable/x")]
-        self.assertTrue(self.judge()[0])
-        self.kept[2][1]["head"] = "c" * 40
-        self.assertIn("has no run for this commit", self.judge()[1])
-        self.kept[2][1]["head"] = HEAD
-        self.runs["gate"][0]["display_title"] = "Planted faults all fable/x"
-        self.assertIn("has no run for this commit", self.judge()[1])
-
-    def test_what_is_looser_is_printed_with_the_word_ready(self):
+    def test_what_is_looser_needs_a_reader(self):
         t = Changed()
         t.scale(LINKS, "accuracy: ", 100)
-        ok, out = self.judge(tree=t)
-        self.assertTrue(ok)
-        self.assertIn("1 line(s). A second agent reads and signs them", out)
+        ok, out = self.judge(t)
+        self.assertFalse(ok)
+        self.assertIn("nobody has read them", out)
         self.assertIn("accuracy was ", out)
+        self.found["message"] = "Merge fable/x\n\nLooser: 3, read by Duet\n"
+        self.assertIn("Duet read 3", self.judge(t)[1])
+        self.found["message"] = "Merge fable/x\n\nLooser: 1, read by Duet\n"
+        ok, out = self.judge(t)
+        self.assertTrue(ok, out)
+        self.assertIn("was read by Duet", out)
+
+
+class Prepare(unittest.TestCase):
+    """prepare() on a small repository of its own, with a remote beside it."""
+    def git(self, *words):
+        p = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@invalid", *words], cwd=self.work, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return p.stdout.strip()
+
+    def commit(self, name, text):
+        with open(os.path.join(self.work, name), "w") as f:
+            f.write(text)
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", name)
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.work = os.path.join(folder.name, "work")
+        subprocess.run(["git", "init", "-q", "--bare", os.path.join(folder.name, "hub")], check=True)
+        subprocess.run(["git", "init", "-q", "-b", "main", self.work], check=True)
+        self.git("remote", "add", "origin", os.path.join(folder.name, "hub"))
+        self.commit("a", "1\n")
+        self.git("checkout", "-q", "-b", "fable/x")
+        self.commit("b", "work\n")
+        self.git("checkout", "-q", "main")
+        self.commit("c", "main\n")
+        self.git("push", "-q", "origin", "main", "fable/x")
+        patch = mock.patch.object(ready, "ROOT", self.work)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def prepare(self, reader="", tree=None):
+        same = looser.FolderTree(ROOT)
+        ok, lines = ready.prepare("fable/x", reader, lambda h, m: (same, tree or same))
+        return ok, "\n".join(lines)
+
+    def test_one_merge_commit_of_main_and_the_branch(self):
+        ok, out = self.prepare()
+        self.assertTrue(ok, out)
+        commit = re.search(r"git push -f origin (\w{40}):refs/heads/ready/x\n", out)[1]
+        self.assertEqual(self.git("log", "-1", "--format=%P", commit).split(), [self.git("rev-parse", b) for b in ("main", "fable/x")])
+        self.assertEqual(self.git("ls-tree", "--name-only", commit).split(), ["a", "b", "c"])
+        self.assertIn("Nothing made looser.", self.git("log", "-1", "--format=%B", commit))
+        self.assertEqual(self.git("status", "--short"), "")
+
+    def test_nothing_is_made_until_the_list_is_read(self):
+        t = Changed()
+        t.scale(LINKS, "accuracy: ", 100)
+        ok, out = self.prepare(tree=t)
+        self.assertFalse(ok)
+        self.assertIn("a second agent reads this list first", out)
+        self.assertNotIn("git push", out)
+        ok, out = self.prepare("Duet", t)
+        self.assertTrue(ok, out)
+        commit = re.search(r"origin (\w{40}):", out)[1]
+        self.assertEqual(ready.signed(self.git("log", "-1", "--format=%B", commit)), (1, "Duet"))
+
+    def test_a_conflict(self):
+        self.commit("b", "another\n")
+        self.git("push", "-q", "origin", "main")
+        ok, out = self.prepare()
+        self.assertFalse(ok)
+        self.assertIn("conflict in b", out)
 
 
 if __name__ == "__main__":
