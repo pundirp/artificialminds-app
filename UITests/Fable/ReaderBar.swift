@@ -13,4 +13,20 @@ extension XCUIApplication {
             .press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
         usleep(700_000)
     }
+
+    /// The bar after reading on has sent it away: a small slow drag down on the page brings it back.
+    func readerBarBack() {
+        guard !(readerLogo.exists && readerLogo.isHittable) else { return }
+        let a = webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
+        a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 0, dy: 40)), withVelocity: .slow, thenHoldForDuration: 0.2)
+        _ = readerLogo.wait(for: \.isHittable, toEqual: true, timeout: 3)
+    }
+
+    /// The system's sheet from the reader's Share: since 23 December 2026 it is the menu's last row.
+    func tapShareForTheSystemSheet() {
+        readerBarBack()
+        buttons["Share"].firstMatch.tap()
+        let more = buttons["More options"].firstMatch
+        if more.waitForExistence(timeout: 3) { more.tap() }
+    }
 }

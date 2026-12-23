@@ -64,17 +64,25 @@ extension ShareSheet {
     /// (`anchor`, in the window's points), on a phone the system's own sheet, shown as soon as the system has it, never
     /// an empty dimmed sheet of ours first (tester B retest B-05, R2-B-05; C retest R2-C-07: 3 to 10 s of a dimmed
     /// screen with nothing on it).
-    @MainActor static func present(_ t: ShareTarget, anchor: CGRect) {
+    /// Asked for from a menu that is still closing, it waits for it, up to two seconds.
+    @MainActor static func present(_ t: ShareTarget, anchor: CGRect, tries: Int = 0) {
         // UI tests: the app's own part, from the press to the hand-over to UIKit, and the whole, to UIKit's "presented"
         // (step 4, F4 and F5), on the same clock as the viewer's Share.
         #if AM_ISOLATED_REGRESSION
         return
         #else
-        ShareAnchor.report?("share asked at \(ShareAnchor.clock()) ms")
+        if tries == 0 { ShareAnchor.report?("share asked at \(ShareAnchor.clock()) ms") }
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first,
               let window = scene.keyWindow ?? scene.windows.first, var top = window.rootViewController else { return }
-        while let p = top.presentedViewController, !p.isBeingDismissed { top = p }
+        while let p = top.presentedViewController { top = p }
+        if top is UIActivityViewController && !top.isBeingDismissed { return }
+        if top.isBeingPresented || top.isBeingDismissed {
+            if tries < 20 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { present(t, anchor: anchor, tries: tries + 1) }
+            }
+            return
+        }
         let vc = UIActivityViewController(activityItems: [Item(url: t.url, title: t.title, loadImage: t.loadImage)],
                                           applicationActivities: nil)
         if let pop = vc.popoverPresentationController {

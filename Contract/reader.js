@@ -227,7 +227,7 @@
       try { walk(document.styleSheets[j].cssRules); } catch (e) {}
     }
   }
-  /* The app's own rows at the end (Read next, Copy link, Share) stand on the essay's text column: the box of its last
+  /* The app's own rows at the end (Read next, Share this article) stand on the essay's text column: the box of its last
      chapter heading, or of its widest paragraph on a page with none. */
   function alignEnding() {
     var end = document.getElementById('am-ending');
@@ -903,6 +903,19 @@
   }
 
 
+  /* The site folds its appendix into rows since 22 December 2026. In the app it stays open, with no fold and no button
+     (the owner). The site's script folds the headings that carry this mark, and does nothing on a page without one, so
+     the mark comes off as the page is parsed, before that script at the page's end runs. */
+  var UNFOLD = 'data-apx2-part';
+  function unfold() {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + UNFOLD + ']'), function (h) { h.removeAttribute(UNFOLD); });
+  }
+  if (document.readyState === 'loading' && typeof MutationObserver === 'function') {
+    var unfolder = new MutationObserver(unfold);
+    unfolder.observe(document, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () { unfolder.disconnect(); });
+  }
+
   /* ------------------------------------------------------------ from the app */
   var anchors = [], chapterIDs = new WeakMap();
   function reveal(el) {
@@ -966,23 +979,18 @@
       row.append(node('span', link.title));
       footer.append(row);
     });
-    var share = node('details');
-    var copied = 0;
-    share.append(node('summary', 'Share'));
-    ['Copy link', 'Email', 'WhatsApp', 'LinkedIn', 'X', 'Bluesky'].forEach(function (choice, i) {
-      var button = node('button', choice);
-      button.type = 'button';
-      if (!i) button.setAttribute('aria-live', 'polite');
-      button.addEventListener('click', function (e) {
-        if (e.isTrusted) post('sendArticle', { choice: choice });
-        /* the same words the picture viewer and the site use (AMCore Words.linkCopied) */
-        if (!i && e.isTrusted) {
-          button.textContent = 'Link copied';
-          clearTimeout(copied);
-          copied = setTimeout(function () { button.textContent = choice; }, 2000);
-        }
-      });
-      (i ? share : footer).append(button);
+    /* One control, which opens the same menu as Share in the app's bar (ShareMenuButton). The app lays the menu at the
+       box of the icon and the words. */
+    var share = node('button');
+    share.type = 'button';
+    share.className = 'am-share';
+    var mark = node('img'), words = node('span', m.share || 'Share this article');
+    mark.alt = ''; mark.src = '/img/icons/64/am-share.png';
+    share.append(mark, words);
+    share.addEventListener('click', function (e) {
+      if (!e.isTrusted) return;
+      var a = mark.getBoundingClientRect(), b = words.getBoundingClientRect(), r = share.getBoundingClientRect();
+      post('shareArticle', { rect: [Math.min(a.left, b.left), r.top, b.right - Math.min(a.left, b.left), r.height] });
     });
     footer.append(share);
     root.append(footer);
@@ -1167,6 +1175,12 @@
         scrollBy({ top: m.down ? by : -by, behavior: 'instant' });
         break;
       }
+      case 'top': toTop(); break;
+      /* What the app did with its bar: boxes the page pins follow its foot. */
+      case 'bar':
+        barTold = m.up ? 'up' : 'down'; barSum = 0; barAway = m.up ? 0 : (m.height || 0);
+        if (stickies && stickies.length) { try { fixSticky(); } catch (e) {} }
+        break;
       case 'pause': if (canonDetail) canonDetail.save(); document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
       case 'resume': document.documentElement.removeAttribute('data-am-paused'); break;
       case 'getSelection': sendSelection(); break;
@@ -1220,6 +1234,47 @@
     pendingLine = sampleLine();
     placeT = setTimeout(flushPlace, 150);
   }
+  /* The app's bar slides away as the reader reads on and comes back on a small scroll up, as the website's band does
+     (the owner, 22 December 2026): 8 points down in one go hide it, 4 points up show it. It stands at the top of the
+     page and at its end. A jump, a place put back, a turn or a page that moves by itself does not hide it. The app has
+     the last word (VoiceOver, an open sheet): each turn of the scroll says it again. */
+  var barY = 0, barSum = 0, barTold = 'up';
+  function tellBar(way) {
+    if (barTold === way) return;
+    barTold = way;
+    post('bars', { up: way === 'up' });
+  }
+  function atFoot() {
+    var end = document.getElementById('am-ending');
+    if (end && end.getClientRects().length) return end.getBoundingClientRect().top <= innerHeight - bottomInset;
+    return scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  }
+  function moveBar() {
+    var y = scrollY, d = y - barY, now = Date.now();
+    barY = y;
+    if (y <= 48 || atFoot()) { barSum = 0; tellBar('up'); return; }
+    if (!d) return;
+    if (settling || clippingJump || now < jumpUntil) { barSum = 0; return; }
+    if ((d > 0) !== (barSum > 0)) { barSum = 0; barTold = ''; }
+    barSum += d;
+    if (barSum < -4) tellBar('up');
+    else if (barSum > 8 && now < userUntil) tellBar('down');
+  }
+  /* Back to the top of the article: the row in the app's menu, and a tap on the clock. Where it ends is a place the
+     reader chose, and nothing on its way there (a place still being put back) may stop it. */
+  function toTop() {
+    yieldClipping();
+    cancelLayout();
+    movedSinceGoto = true;
+    contentsChosen = false;
+    if (canonDetail && canonDetail.showing()) { canonDetail.scroll(-1e7); return; }
+    chosenUntil = Date.now() + 3000;
+    var asked = userUntil;
+    scrollTo({ top: 0, behavior: env.reduceMotion ? 'instant' : 'smooth' });
+    setTimeout(function () {
+      if (userUntil === asked && scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
+    }, 1200);
+  }
   function onClick(e) {
     if (restoringFilter) return;
     var a = e.target.closest && e.target.closest('a[href]');
@@ -1245,7 +1300,6 @@
                         rect: { x: r.left, y: r.top, w: r.width, h: r.height } });
       return;
     }
-    post('bars', { tap: true });
   }
   /* ------------------------------------------------------------ the top of the page (sitting 8, the owner's words)
      No running head above the page: the site's home link and menu go (the app's bar does that), and a line that
@@ -1253,6 +1307,10 @@
      to after the date line, or, on a page with none, to the end of the title's block, in small capitals. Obsolete project labels are dropped. The website's page is not changed; only the reader's copy. */
   /* am-top-begin */
   function tidyTop() {
+    /* An experiment has no reader.css: the site's bar and menu (22 December 2026) go here. */
+    Array.prototype.forEach.call(document.querySelectorAll('.am-band, #am-mini'), function (e) {
+      e.style.setProperty('display', 'none', 'important');
+    });
     var rh = document.querySelector('.runhead'), lines = [];
     if (rh) {
       if (rh.hasAttribute('data-am-moved')) return;
@@ -1406,9 +1464,9 @@
   function headOnce() { if (headSent) return; headSent = true; postHead(); }
   /* Boxes the page pins while it scrolls (9's side cards, 7's shelf heads) pin below the app's bar, not under it
      (sweep D-P06). Their own top is kept and the bar's height added to it. */
-  var stickies = null;
+  var stickies = null, barAway = 0;
   function fixSticky() {
-    var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
+    var top = Math.max(0, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0) - barAway);
     if (!stickies) {
       stickies = [];
       var all = document.body ? document.body.querySelectorAll('*') : [];
@@ -1446,7 +1504,7 @@
   }
   function checkDialog() {
     var open = !!openDialog();
-    if (open && !dialogOpen) post('bars', { tap: true });
+    if (open && !dialogOpen) post('bars', { up: true });
     dialogOpen = open;
   }
   /* The app's own Escape (its key command takes the key before the page sees it, on a device with a keyboard) asks
@@ -1475,6 +1533,7 @@
   if (document.documentElement) watchDialogs(); else document.addEventListener('DOMContentLoaded', watchDialogs);
 
   addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('scroll', moveBar, { passive: true });
   addEventListener('click', onClick, true);
   addEventListener('error', function (e) { post('error', { message: String(e.message || ''), source: String(e.filename || '') }); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();

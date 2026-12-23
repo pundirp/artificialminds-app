@@ -132,7 +132,7 @@ final class RetestCTests: XCTestCase {
         var times: [Double] = []
         for i in 1...2 {
             let start = Date()
-            app.buttons["Share"].firstMatch.tap()
+            app.tapShareForTheSystemSheet()
             let sheet = app.otherElements["ActivityListView"].firstMatch
             var seen = false
             while Date().timeIntervalSince(start) < 15 {
