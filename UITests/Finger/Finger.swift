@@ -228,9 +228,9 @@ extension FingerCase {
         let near = all.filter { (x: Seen) -> Bool in
             guard Self.kinds[x.type] != nil, x.frame.intersects(place) else { return false }
             if x.inPage, [.staticText, .image, .other].contains(x.type) { return false }                 // a page's words and pictures cover nothing
-            // A surface with no kind of its own counts when it lies over a part of the thing and stands outside its list: a
-            // bar's ground, a strip at the side. What holds the whole screen lies around everything.
-            if x.type == .other, x.frame.contains(f) || (x.inList && own.inList) { return false }
+            // A surface with a name and no kind counts when it lies over a part of the thing and stands outside its list, such as
+            // a strip at the side. What holds the whole screen lies around everything. One without a name shows in the picture.
+            if x.type == .other, (x.label + x.id).isEmpty || x.frame.contains(f) || (x.inList && own.inList) { return false }
             return !x.path.starts(with: own.path) && !own.path.starts(with: x.path)                    // its own parts, or what holds it
         }
         // What lies behind a sheet stands in the same place too, and no finger reaches it.
@@ -238,7 +238,7 @@ extension FingerCase {
             var named = app.descendants(matching: x.type)
             if !x.id.isEmpty { named = named.matching(identifier: x.id) }
             if !x.label.isEmpty { named = named.matching(NSPredicate(format: "label == %@", x.label)) }
-            if named.allElementsBoundByIndex.contains(where: { same($0.frame, x.frame) && $0.isHittable }) {
+            if named.allElementsBoundByIndex.contains(where: { $0.exists && same($0.frame, x.frame) && $0.isHittable }) {
                 return "\(Self.kinds[x.type] ?? "something") '\(x.label.prefix(40))' at \(x.frame)"
             }
         }
