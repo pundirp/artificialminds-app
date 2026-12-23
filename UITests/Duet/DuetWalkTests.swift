@@ -1,0 +1,432 @@
+import XCTest
+
+/// duet/walk5: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF.md).
+///
+/// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
+/// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when
+/// DUET_DIR/in/end exists or the time is up. Run only by .github/workflows/duet-walk.yml: with no DUET_DIR it skips.
+/// It never fails on a step that finds nothing: the log says so and the walk goes on.
+///
+/// Every launch carries -uiTestingSiteAt, so the app asks a copy of the site on this machine's loopback address and
+/// never the live site.
+final class DuetWalkTests: XCTestCase {
+    private var app: XCUIApplication!
+    private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    private var onBoard = false                    // this step looks at the Home Screen, not at the app
+    private let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight")
+    /// Safari on the copy of the website on this machine, for a look at a page beside the app's. Its answers forbid the page every other host.
+    private let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+    private var other: XCUIApplication?
+    private var stage: XCUIApplication { onBoard ? (other ?? springboard) : app }
+    private var root = "", dir = "", port = "49173"
+    private var issues: [String] = [], lines: [String] = []
+    private var count = 0, duoOpen = false
+
+    override func record(_ issue: XCTIssue) { issues.append(String(issue.compactDescription.prefix(300))) }
+
+    func testWalk() throws {
+        continueAfterFailure = true
+        executionTimeAllowance = 4000
+        let env = ProcessInfo.processInfo.environment
+        guard let d = env["DUET_DIR"], !d.isEmpty else { throw XCTSkip("duet: run by duet-walk.yml only") }
+        root = d
+        port = env["DUET_SITE_PORT"] ?? "49173"
+        let end = Date().addingTimeInterval(60 * (Double(env["DUET_MINUTES"] ?? "") ?? 50))
+        app = XCUIApplication(); app.launchArguments = ["-uiTestingSiteAt", port]
+        if let quick = NSClassFromString("AMDuetQuick") as? NSObject.Type { _ = quick.perform(NSSelectorFromString("start")) }
+        XCUIDevice.shared.orientation = .portrait
+        let fm = FileManager.default
+        try? "ready".write(toFile: root + "/READY", atomically: true, encoding: .utf8)
+        var n = 1
+        while Date() < end {
+            if fm.fileExists(atPath: root + "/in/end") { break }
+            let file = root + "/in/\(n).json"
+            guard fm.fileExists(atPath: file), let data = fm.contents(atPath: file),
+                  let steps = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] else {
+                Thread.sleep(forTimeInterval: 0.5); continue
+            }
+            dir = root + "/out/\(n)"
+            try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+            lines = []; count = 0
+            for s in steps {
+                if Date() >= end { say("time is up"); break }
+                run(s)
+            }
+            flush(); writer.sync {}
+            try? "done".write(toFile: dir + "/DONE", atomically: true, encoding: .utf8)
+            n += 1
+        }
+    }
+
+    // MARK: Steps
+
+    private func say(_ t: String) { lines.append(t); flush() }
+    private func flush() { try? (lines.joined(separator: "\n") + "\n").write(toFile: dir + "/log.txt", atomically: true, encoding: .utf8) }
+    private func num(_ s: [String: Any], _ k: String, _ d: Double) -> Double { (s[k] as? NSNumber)?.doubleValue ?? d }
+
+    private var skipping = ""
+    private func run(_ s: [String: Any]) {
+        let group = s["group"] as? String ?? ""
+        if !group.isEmpty && group == skipping { say("--- skipped [\(s["name"] as? String ?? "")]: \(group) could not be opened"); return }
+        let verb = s["do"] as? String ?? "shot"
+        let name = s["name"] as? String ?? verb
+        issues = []
+        let place = s["in"] as? String ?? ""
+        onBoard = ["springboard", "spotlight", "site"].contains(place)
+        other = place == "spotlight" ? spotlight : place == "site" ? safari : nil
+        defer { onBoard = false }
+        let t0 = Date()
+        // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
+        var text = ""
+        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate"].contains(verb) && shareUp()) {
+            app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
+            text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
+            if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
+        }
+        text += perform(verb, s, name)
+        let ms = Int(Date().timeIntervalSince(t0) * 1000)
+        if let f = filmStart { text += String(format: " | film %.2f to %.2f s", t0.timeIntervalSince(f), Date().timeIntervalSince(f)) }
+        if (s["need"] as? Bool) ?? false, text.contains("NOT FOUND") || text.contains("NEVER") { skipping = group }
+        // Frames straight after the act, to see what jumps.
+        let burst = Int(num(s, "burst", 0))
+        if burst > 0 { for i in 1...burst { shot(name + String(format: "-b%02d", i)); usleep(UInt32(num(s, "gap", 0.12) * 1_000_000)) } }
+        if verb != "walk" {
+            Thread.sleep(forTimeInterval: num(s, "settle", 1.0))
+            if (s["shot"] as? Bool) ?? true { shot(name) }
+        }
+        if (s["dump"] as? Bool) ?? false { dump(name) }
+        if !onBoard && app.state != .runningForeground && verb != "home" && verb != "terminate" && verb != "host" {
+            text += " | APP NOT IN FRONT (state \(app.state.rawValue))"
+        }
+        if !issues.isEmpty { text += " | XCTest: " + issues.joined(separator: " / ") }
+        say(String(format: "%03d", count) + " \(verb) [\(name)] \(ms) ms: \(text)")
+    }
+
+    private func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
+        if verb != "drag" { look = true }
+        switch verb {
+        case "launch":
+            let more = s["args"] as? [String] ?? []
+            if app.state != .notRunning { app.terminate() }
+            app = XCUIApplication()
+            app.launchArguments = ["-uiTestingSiteAt", port] + more   // kept for every later launch by "unshare" too
+            app.launch()
+            _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
+            return "launched with \(more)"
+        case "tap", "press", "double":
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            // On the open Duo a point measured from the app lands on the cover screen, so the thing itself is tapped.
+            if duoOpen {
+                if verb == "press" { e.press(forDuration: num(s, "seconds", 1.2)) } else if verb == "double" { e.doubleTap() } else { e.tap() }
+                return "\(verb) \(what)"
+            }
+            if (s["element"] as? Bool) ?? onBoard {
+                if verb == "press" { e.press(forDuration: num(s, "seconds", 1.2)) } else if verb == "double" { e.doubleTap() } else { e.tap() }
+                return "\(verb) \(what)"
+            }
+            let f = e.frame, w = app.frame
+            let p: XCUICoordinate
+            let c = CGPoint(x: f.midX, y: f.midY)
+            if w.contains(c) && ((s["hit"] as? Bool) != true || e.isHittable) {
+                p = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
+            } else if (s["scroll"] as? Bool) ?? true {
+                e.tap()
+                return "tapped after a scroll by the test: \(what)"
+            } else { return "OFF SCREEN \(what)" }
+            if verb == "press" { p.press(forDuration: num(s, "seconds", 1.2)) } else if verb == "double" { p.doubleTap() } else { p.tap() }
+            return "\(verb) \(what)"
+        case "pressxy":
+            at(num(s, "x", 0.5), num(s, "y", 0.5)).press(forDuration: num(s, "seconds", 1.5))
+            return "held \(num(s, "x", 0.5)), \(num(s, "y", 0.5))"
+        case "slide":    // a finger that comes down on a row and moves sideways or a little, then lifts
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            let f = e.frame, w = stage.frame, c = CGPoint(x: f.midX, y: f.midY)
+            guard w.contains(c) else { return "OFF SCREEN \(what)" }
+            let a = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
+            a.press(forDuration: num(s, "rest", 0.05), thenDragTo: a.withOffset(CGVector(dx: num(s, "dx", 40), dy: num(s, "dy", 0))),
+                    withVelocity: XCUIGestureVelocity(rawValue: CGFloat(num(s, "speed", 200))), thenHoldForDuration: num(s, "hold", 0))
+            return "slid over \(what)"
+        case "tapxy":
+            if (s["double"] as? Bool) ?? false { at(num(s, "x", 0.5), num(s, "y", 0.5)).doubleTap() } else { at(num(s, "x", 0.5), num(s, "y", 0.5)).tap() }
+            return "tapped \(num(s, "x", 0.5)), \(num(s, "y", 0.5))"
+        case "pinch":
+            let pic = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'")).firstMatch
+            (pic.exists ? pic : app).pinch(withScale: CGFloat(num(s, "scale", 2)), velocity: CGFloat(num(s, "scale", 2) > 1 ? 2 : -2))
+            return "pinched"
+        case "drag":
+            if s["rest"] != nil {   // a finger that rests first and then scrolls
+                at(num(s, "x1", 0.5), num(s, "y1", 0.75)).press(forDuration: num(s, "rest", 0.6), thenDragTo: at(num(s, "x2", 0.5), num(s, "y2", 0.25)),
+                    withVelocity: XCUIGestureVelocity(rawValue: CGFloat(num(s, "speed", 500))), thenHoldForDuration: 0)
+                return "rested and dragged"
+            }
+            drag(num(s, "x1", 0.5), num(s, "y1", 0.75), num(s, "x2", 0.5), num(s, "y2", 0.25), num(s, "seconds", 0.4), num(s, "hold", 0.15))
+            return "dragged"
+        case "dragel":  // takes hold of a thing on the page and moves it by a part of the screen
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            let f = e.frame, w = area, c = CGPoint(x: f.midX + num(s, "ox", 0), y: f.midY + num(s, "oy", 0))
+            guard w.contains(c) else { return "OFF SCREEN \(what)" }
+            let p = duoOpen ? e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                : app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
+            p.press(forDuration: 0.15, thenDragTo: p.withOffset(CGVector(dx: num(s, "dx", 0) * w.width, dy: num(s, "dy", 0) * w.height)),
+                    withVelocity: XCUIGestureVelocity(rawValue: 220), thenHoldForDuration: 0.3)
+            return "moved \(what)"
+        case "back":   // the swipe from the left edge
+            drag(0.002, num(s, "y", 0.5), 0.85, num(s, "y", 0.5), 0.25, 0)
+            return "swiped from the left edge"
+        case "fling":
+            let n = Int(num(s, "times", 1)), up = (s["dir"] as? String ?? "up") == "up"
+            for _ in 0..<max(n, 1) { if up { stage.swipeUp(velocity: .fast) } else { stage.swipeDown(velocity: .fast) } }
+            return "flung \(n)"
+        case "walk": return walk(s, name)
+        case "until":   // small swipes until the thing is in sight
+            // On an iPad the menu is a card in the middle, about 646 points high: a row has to stand inside it.
+            let card = (s["id"] as? String ?? "").hasPrefix("tile-") && area.width > 700
+            let foot = card ? min(0.86, ((Double(area.height) + 646) / 2 - 50) / Double(area.height)) : 0.86
+            for i in 0..<Int(num(s, "max", 25)) {
+                if let (e, what) = find(s, wait: 0.2) {
+                    let f = e.frame, w = area
+                    if f.midY > w.minY + w.height * 0.12 && f.midY < w.minY + w.height * CGFloat(foot) && f.height > 0 { return "in sight after \(i) swipes: \(what)" }
+                }
+                let up = (s["dir"] as? String ?? "up") == "up"
+                drag(0.5, num(s, "from", up ? 0.75 : 0.3), 0.5, num(s, "to", up ? 0.35 : 0.7), 0.3, 0.1)
+            }
+            return "NEVER IN SIGHT \(spec(s))"
+        case "type":
+            let t = s["text"] as? String ?? ""
+            let kb = stage.keyboards.count > 0
+            if onBoard && t.contains("\n") { return "REFUSED: Return in Spotlight can open Safari" }
+            stage.typeText(t)
+            return "typed '\(t)', keyboard \(kb ? "shown" : "NOT shown") before"
+        case "clear":
+            stage.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(num(s, "n", 30))))
+            return "cleared"
+        case "rotate":
+            let o: [String: UIDeviceOrientation] = ["portrait": .portrait, "left": .landscapeLeft, "right": .landscapeRight]
+            XCUIDevice.shared.orientation = o[s["to"] as? String ?? "portrait"] ?? .portrait
+            return "turned to \(s["to"] as? String ?? "portrait")"
+        case "root":    // back to the tabs, by the buttons a reader has
+            for i in 0..<8 {
+                var tapped = false
+                for word in ["Back", "Close", "Done", "Cancel"] {
+                    let b = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier != 'intro-close'", word))
+                    guard b.firstMatch.exists else { continue }
+                    for k in 0..<min(b.count, 4) where b.element(boundBy: k).isHittable { b.element(boundBy: k).tap(); tapped = true; break }
+                    if tapped { break }
+                }
+                if !tapped, app.buttons["Done"].exists, !app.buttons["Done"].isHittable {   // scrolled away: back up to it, as a reader would
+                    for _ in 0..<4 where !app.buttons["Done"].isHittable { drag(0.5, 0.3, 0.5, 0.85, 0.15, 0) ; Thread.sleep(forTimeInterval: 0.6) }
+                    if app.buttons["Done"].isHittable { continue }
+                }
+                // No arrow in the bar any more: the logo goes Home from any depth.
+                let home = app.buttons["reader-home"]
+                if !tapped, home.exists {   // the bar is away while a reader scrolls down: a small scroll up brings it back
+                    if home.frame.minY < 0 || !home.isHittable { drag(0.5, 0.4, 0.5, 0.6, 0.3, 0.05); Thread.sleep(forTimeInterval: 0.7) }
+                    if home.isHittable { home.tap(); tapped = true } else if i < 6 { continue }
+                }
+                if !tapped { return "at the tabs after \(i) taps" }
+                Thread.sleep(forTimeInterval: 1.0)
+            }
+            return "NOT at the tabs"
+        case "home": XCUIDevice.shared.press(.home); return "home"
+        case "front": app.activate(); return "back in front"
+        case "terminate": app.terminate(); return "quit"
+        case "wait": Thread.sleep(forTimeInterval: num(s, "seconds", 1)); return "waited"
+        case "net":     // the site copy at once, or as slowly as a phone's network
+            return "site copy \(s["to"] as? String ?? ""): " + host("net \(s["to"] as? String ?? "fast")")
+        case "film":
+            let got = host("film \((dir as NSString).lastPathComponent) \(name)")
+            filmStart = Date()
+            return "film \(name): " + got
+        case "cut":
+            let got = host("cut"); filmStart = nil
+            return "film ended: " + got
+        case "host":    // simctl on this simulator, done by the job: textsize, appearance
+            let ask = "\(s["what"] as? String ?? "") \(s["to"] as? String ?? "")"
+            return "host \(ask): " + host(ask)
+        case "duo":
+            guard let pose = NSClassFromString("AMDuetPose") as? NSObject.Type else { return "no pose helper" }
+            _ = pose.perform(NSSelectorFromString("pose:"), with: NSNumber(value: num(s, "degrees", 180)))
+            duoOpen = num(s, "degrees", 180) > 90
+            return "hinge asked for \(num(s, "degrees", 180)) degrees; window now \(app.frame.width) x \(app.frame.height), \(XCUIScreen.screens.count) screens"
+        case "exists":
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            return "there: \(what) at \(e.frame)"
+        case "keyboard":
+            let f = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch
+            return "keyboard \(app.keyboards.count > 0 ? "shown" : "not shown"), focus \(f.exists ? f.label + " " + f.identifier : "nothing")"
+        default: return "picture only"
+        }
+    }
+
+    private var filmStart: Date?
+    private func host(_ ask: String) -> String {
+        let done = root + "/host.done"
+        try? FileManager.default.removeItem(atPath: done)
+        try? ask.write(toFile: root + "/host.ask", atomically: true, encoding: .utf8)
+        for _ in 0..<350 { if FileManager.default.fileExists(atPath: done) { break }; Thread.sleep(forTimeInterval: 0.1) }
+        return (try? String(contentsOfFile: done, encoding: .utf8)) ?? "no answer"
+    }
+
+    /// One screen after another to the end, a picture of each. A finger that lifts at this speed lets the page run on by about
+    /// half a second of it, so a drag of 0.42 of the screen in 0.9 s moves the page by about two thirds of a screen.
+    private func walk(_ s: [String: Any], _ name: String) -> String {
+        let most = Int(num(s, "max", 80)), top = num(s, "to", 0.30), bottom = num(s, "from", 0.72)
+        var last: [UInt8] = [], same = 0, n = 0
+        let begin = picture()
+        shot(name + "-000", begin); last = print8(begin)
+        while n < most {
+            n += 1
+            drag(num(s, "x", 0.5), bottom, num(s, "x", 0.5), top, num(s, "seconds", 0.9), num(s, "hold", 0))
+            Thread.sleep(forTimeInterval: num(s, "settle", 0.45))
+            let img = picture()
+            let now = print8(img)
+            if near(now, last) {
+                same += 1
+                if duoOpen && n <= 4 { anchor += 1; if n < 4 { same = 0 }; continue }   // nothing moved: hold the page by another thing
+                if same >= 2 { return "\(duoOpen ? "(held by way \(anchor)) " : "")end after \(n - 2) screens" }
+                continue
+            }
+            same = 0; last = now
+            shot(name + String(format: "-%03d", n), img)
+        }
+        return "\(duoOpen ? "(held by way \(anchor)) " : "")stopped at \(most) screens, the end not reached"
+    }
+
+    /// The part of the world the app fills. On the open Duo the app's own frame comes with its sides swapped.
+    private var area: CGRect {
+        let f = stage.frame
+        guard duoOpen, !onBoard else { return f }
+        let turned = XCUIDevice.shared.orientation.isLandscape, long = max(f.width, f.height), short = min(f.width, f.height)
+        return CGRect(x: 0, y: 0, width: turned ? short : long, height: turned ? long : short)
+    }
+    private var anchor = 0
+    private func at(_ x: Double, _ y: Double) -> XCUICoordinate {
+        guard duoOpen, !onBoard else { return stage.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+        let ways: [XCUIElement] = [app.windows.firstMatch, app.webViews.firstMatch, app.scrollViews.firstMatch, app.buttons.firstMatch]
+        let there = ways.filter { $0.exists }
+        guard !there.isEmpty else { return app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+        let e = there[anchor % there.count], a = area, f = e.frame
+        return e.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: Double(a.width) * x - Double(f.minX), dy: Double(a.height) * y - Double(f.minY)))
+    }
+
+    private func drag(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ seconds: Double, _ hold: Double) {
+        let f = area
+        let dx: Double = (x2 - x1) * Double(f.width), dy: Double = (y2 - y1) * Double(f.height)
+        let d: Double = (dx * dx + dy * dy).squareRoot()
+        at(x1, y1).press(forDuration: 0.02, thenDragTo: at(x2, y2), withVelocity: XCUIGestureVelocity(rawValue: CGFloat(max(60, d / max(seconds, 0.05)))),
+                         thenHoldForDuration: hold)
+    }
+
+    private func shareUp() -> Bool {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'ActivityListView', 'shareCell', 'actionGroupCell'}")).firstMatch.exists
+    }
+
+    // MARK: Finding
+
+    private func spec(_ s: [String: Any]) -> String {
+        ["label", "has", "id", "type", "nth"].compactMap { k in s[k].map { "\(k)=\($0)" } }.joined(separator: " ")
+    }
+
+    private func find(_ s: [String: Any], wait: Double? = nil) -> (XCUIElement, String)? {
+        let kinds: [String: XCUIElement.ElementType] = ["button": .button, "text": .staticText, "field": .textField, "link": .link, "image": .image,
+                                                        "view": .textView, "cell": .cell, "search": .searchField, "switch": .switch, "slider": .slider]
+        let kind = kinds[s["type"] as? String ?? ""] ?? .any
+        var parts: [NSPredicate] = []
+        if let v = s["label"] as? String { parts.append(NSPredicate(format: "label ==[c] %@", v)) }
+        if let v = s["has"] as? String { parts.append(NSPredicate(format: "label CONTAINS[c] %@", v)) }
+        if let v = s["id"] as? String { parts.append(NSPredicate(format: "identifier == %@", v)) }
+        var q = stage.descendants(matching: kind)
+        if !parts.isEmpty { q = q.matching(NSCompoundPredicate(andPredicateWithSubpredicates: parts)) }
+        let nth = Int(num(s, "nth", 0))
+        let first = q.element(boundBy: nth)
+        guard first.waitForExistence(timeout: wait ?? num(s, "wait", 6)) else { return nil }
+        // Several can match: the first one a finger can reach, unless a number was asked for.
+        var e = first
+        if nth == 0 && !((s["first"] as? Bool) ?? false) {
+            for i in 0..<min(q.count, 8) where q.element(boundBy: i).isHittable { e = q.element(boundBy: i); break }
+        }
+        let f: CGRect = e.frame
+        // These open the live site, or hand its address to a service that would visit it. "exists" may look at them.
+        let outside = ["send a message", "whatsapp", "linkedin", "x", "bluesky", "email"]
+        if s["do"] as? String != "exists", outside.contains(e.label.lowercased()) || (other === safari && e.elementType == .link) { return nil }
+        // Spotlight lists the web's answers beside the app's: only a cell of the app's own is tapped there.
+        if s["in"] as? String == "spotlight", s["do"] as? String == "tap",
+           e.elementType != .cell || e.identifier.contains("Suggestion") || ["\u{203A}", ".org", ".com"].contains(where: { e.label.contains($0) }) { return nil }
+        if e.label.localizedCaseInsensitiveContains("safari") || e.label.localizedCaseInsensitiveContains("website") || ["shareCell", "actionGroupCell"].contains(e.identifier) { return nil }
+        return (e, "'\(e.label.prefix(80))' id=\(e.identifier) [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]")
+    }
+
+    // MARK: Pictures
+
+    private func picture() -> UIImage {
+        // On the open Duo the main screen is still the cover: the app's own window is the one to look at.
+        // Turned, the app's own picture comes out cut, so there the screen that is lit is taken whole.
+        if ProcessInfo.processInfo.environment["DUET_KEY"] == "duo" {
+            let turned = XCUIDevice.shared.orientation.isLandscape
+            if turned && !duoOpen { return XCUIScreen.main.screenshot().image }
+            return app.windows.firstMatch.exists ? app.screenshot().image : XCUIScreen.main.screenshot().image
+        }
+        return XCUIScreen.main.screenshot().image
+    }
+
+    private func shot(_ name: String, _ given: UIImage? = nil) {
+        count += 1
+        if look { personal = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'About me'")).firstMatch.exists; look = false }
+        if personal { return }   // the About page holds a person's name: no picture of it is kept
+        let img = given ?? picture(), number = count, dir = self.dir
+        writer.async { [self] in write(img, name, number, dir) }
+    }
+    private var look = true, personal = false
+    private let writer = DispatchQueue(label: "duet.pictures", qos: .userInitiated)
+    private func write(_ img: UIImage, _ name: String, _ count: Int, _ dir: String) {
+        let long = max(img.size.width, img.size.height) * img.scale
+        let want: CGFloat = 1500
+        let k = min(1, want / long)
+        let size = CGSize(width: img.size.width * img.scale * k, height: img.size.height * img.scale * k)
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true
+        let small = UIGraphicsImageRenderer(size: size, format: f).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) }
+        let safe = name.replacingOccurrences(of: "[^A-Za-z0-9._-]", with: "-", options: .regularExpression)
+        try? small.jpegData(compressionQuality: 0.72)?.write(to: URL(fileURLWithPath: dir + "/" + String(format: "%03d-", count) + safe + ".jpg"))
+    }
+
+    /// A small grey print of the screen without the status bar, to know when a page has stopped moving.
+    private func print8(_ img: UIImage) -> [UInt8] {
+        let w = 48, h = 96
+        guard let cg = img.cgImage, let c = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w,
+                                                      space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return [] }
+        c.interpolationQuality = .medium
+        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        guard let base = c.data else { return [] }
+        let px = Array(UnsafeRawBufferPointer(start: base, count: w * h))
+        // Without the status bar, and without the right edge, where the scroll bar fades.
+        return (8..<h).flatMap { px[($0 * w)..<($0 * w + 45)] }
+    }
+    private func near(_ a: [UInt8], _ b: [UInt8]) -> Bool {
+        guard a.count == b.count, !a.isEmpty else { return false }
+        var far = 0
+        for i in a.indices where abs(Int(a[i]) - Int(b[i])) > 6 { far += 1 }
+        return far < a.count / 400
+    }
+
+    // MARK: The screen as text
+
+    private func dump(_ name: String) {
+        if personal || app.staticTexts.matching(NSPredicate(format: "label ==[c] 'About me'")).firstMatch.exists { return }   // nor any text of the About page
+        guard let snap = try? stage.snapshot() else { say("no dump for \(name)"); return }
+        var out: [String] = ["window \(Int(snap.frame.width))x\(Int(snap.frame.height))"]
+        func walk(_ e: XCUIElementSnapshot, _ depth: Int) {
+            if out.count > 700 { return }
+            let v = (e.value as? String) ?? e.placeholderValue.map { "(" + $0 + ")" } ?? ""
+            if !e.label.isEmpty || !e.identifier.isEmpty || !v.isEmpty {
+                let f = e.frame
+                if f.intersects(snap.frame) {
+                    out.append(String(repeating: " ", count: min(depth, 20)) + "\(e.elementType.rawValue) '\(e.label.replacingOccurrences(of: "\n", with: " / ").prefix(140))' id=\(e.identifier) v='\(v.prefix(60))'\(e.isSelected ? " selected" : "")\(e.isEnabled ? "" : " disabled") [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]")
+                }
+            }
+            for c in e.children { walk(c, depth + 1) }
+        }
+        walk(snap, 0)
+        let safe = name.replacingOccurrences(of: "[^A-Za-z0-9._-]", with: "-", options: .regularExpression)
+        try? out.joined(separator: "\n").write(toFile: dir + "/" + String(format: "%03d-", count) + safe + ".txt", atomically: true, encoding: .utf8)
+    }
+}
