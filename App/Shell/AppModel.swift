@@ -255,7 +255,7 @@ final class AppModel {
         fetcher = s.map { Fetcher(client: c, store: $0, ledger: Ledger.load(from: AppPaths.ledger), ledgerURL: AppPaths.ledger,
                                   bundle: AppPaths.bundledPages) }
         sync = IndexSync(client: c, folder: AppPaths.index)
-        if TestSwitch.plant != "testAQuitComesBackToTheSameLine", let d = try? Data(contentsOf: AppPaths.places), let p = try? JSONDecoder().decode(PlaceBook.self, from: d) {
+        if let d = try? Data(contentsOf: AppPaths.places), let p = try? JSONDecoder().decode(PlaceBook.self, from: d) {
             places = p
         }
         if TestSwitch.offline { online = false; link.path(false) }
@@ -912,10 +912,9 @@ final class AppModel {
         readerReturn = .none
         ReaderDismissal.then = nil
         gallerySearchLine = nil
-        let planted = TestSwitch.plant == "testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed"
-        if !planted { openHomeCard = nil }
+        openHomeCard = nil
         homeTopCard = nil
-        backToTop = BackToTop(tab: .home, count: backToTop.count + 1, collapse: !planted)
+        backToTop = BackToTop(tab: .home, count: backToTop.count + 1, collapse: true)
         tab = .home
         if coverIsOverSearch {
             // The sheet takes what stands over it down with it, in one movement; `searchGone` then forgets those screens.
@@ -1147,14 +1146,12 @@ final class AppModel {
         return ledger?.files[SiteURL.key(piece.url)].map { store.has($0) } ?? false
     }
 
-    var homeStrip: PlaceBook.Strip? {
-        router.flatMap { (TestSwitch.plant == "testHomeOffersTheEssayLastReadAtTheLineLeft" ? PlaceBook() : places).strip(router: $0) }
-    }
+    var homeStrip: PlaceBook.Strip? { router.flatMap { places.strip(router: $0) } }
 
     /// The text factor for a page: the Aa step times Dynamic Type's body scale, capped by the page's
     /// measured ceiling (technical design, section 6).
     func textFactor(for piece: Piece?, dynamicTypeScale: Double) -> Double {
-        TestSwitch.plant == "testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow" ? 1 : ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling: piece?.textCeiling ?? ReadingSize.largest)
+        ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling: piece?.textCeiling ?? ReadingSize.largest)
     }
 }
 

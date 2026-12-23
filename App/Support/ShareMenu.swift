@@ -109,7 +109,7 @@ final class ShareMenuButton: UIButton {
 
     /// A new menu on the button changes the one on the screen too.
     private func say(copied now: Bool) {
-        guard copied != now, TestSwitch.plant != "testShareAtAnEssaysEndCopiesTheLinkAndSaysSo" else { return }
+        guard copied != now else { return }
         copied = now
         menu = choices()
     }
