@@ -1,0 +1,45 @@
+law|menu|shown 0,48 700x899|foot shown 53,875 595x44|cards 53,66 190x183 / 255,66 190x183 / 457,66 190x183 / 53,261 190x183 / 255,261 190x183 / 457,261 190x183 / 53,456 190x202 / 255,456 190x202 / 457,456 190x202 / 53,670 190x183 / 255,670 190x183 / 457,670 190x183
+law|menu text|1 Still Point Gallery 2 Can Artificial Minds Feel? Search Me. 3 Artificial Minds and the Law 4 Who Learns Faster, a Toddler or a Chatbot? 5 A Likely Story 6 A Talking Machine of Your Own 7 Who Killed Aldous Finch? A Transformer Explainer 8 How Attention Works in a Transformer 9 The AI-Future Canon 10 Your Order Is on the Truck 11 Folding a Protein, Folding a Shirt 12 Same Camera, New Lens LoRA Fine‑Tuning Full site map About Artificial Minds
+law|menu clipped words|none
+law|page behind the open menu scrolls to|0 -> 300, menu open
+law|menu after its button|hidden|focus button.am-band-btn "Menu" at 614,2 44x44 ring none 3px shadow none
+law|menu after Escape|hidden|focus button.am-band-btn "Menu" at 614,2 44x44 ring none 3px shadow none
+law|share while the menu is open|menu hidden|panel shown 0,511 700x489
+law|share rows|Copy link 697+48 / Email 745+49 / WhatsApp 794+49 / LinkedIn 843+49 / X 892+49 / Bluesky 941+49 / More options 0+0|focus button.sp-row "Copy link" at 18,697 665x48 ring none 3px shadow none
+law|copied|Link copied|field hidden
+law|share after Close|hidden|focus button.am-band-btn "Share this article" at 570,2 44x44 ring none 3px shadow none
+law|share after a tap outside|hidden|still on artificial-minds-and-the-law.html
+law|errors none|other hosts asked: gc.zgo.at
+home|menu|shown 0,48 700x930|foot shown 25,906 651x44|cards 25,66 209x195 / 246,66 209x195 / 467,66 209x195 / 25,273 209x195 / 246,273 209x195 / 467,273 209x195 / 25,481 209x195 / 246,481 209x195 / 467,481 209x195 / 25,688 209x195 / 246,688 209x195 / 467,688 209x195
+home|menu text|1 Still Point Gallery 2 Can Artificial Minds Feel? Search Me. 3 Artificial Minds and the Law 4 Who Learns Faster, a Toddler or a Chatbot? 5 A Likely Story 6 A Talking Machine of Your Own 7 Who Killed Aldous Finch? A Transformer Explainer 8 How Attention Works in a Transformer 9 The AI-Future Canon 10 Your Order Is on the Truck 11 Folding a Protein, Folding a Shirt 12 Same Camera, New Lens LoRA Fine‑Tuning Full site map About Artificial Minds
+home|menu clipped words|none
+home|page behind the open menu scrolls to|0 -> 300, menu open
+home|menu after its button|hidden|focus button.am-band-btn "Menu" at 642,2 44x44 ring none 3px shadow none
+home|menu after Escape|hidden|focus button.am-band-btn "Menu" at 642,2 44x44 ring none 3px shadow none
+home|share while the menu is open|menu hidden|panel shown 0,511 700x489
+home|share rows|Copy link 697+48 / Email 745+49 / WhatsApp 794+49 / LinkedIn 843+49 / X 892+49 / Bluesky 941+49 / More options 0+0|focus button.sp-row "Copy link" at 18,697 665x48 ring none 3px shadow none
+home|copied|Link copied|field hidden
+home|share after Close|hidden|focus button.am-band-btn "Share this page" at 598,2 44x44 ring none 3px shadow none
+home|share after a tap outside|hidden|still on index.html
+home|errors none|other hosts asked: gc.zgo.at
+canon|menu|shown 0,48 700x945|foot shown 16,921 668x44|cards 16,66 215x199 / 243,66 215x199 / 470,66 215x199 / 16,277 215x199 / 243,277 215x199 / 470,277 215x199 / 16,488 215x199 / 243,488 215x199 / 470,488 215x199 / 16,700 215x199 / 243,700 215x199 / 470,700 215x199
+canon|menu text|1 Still Point Gallery 2 Can Artificial Minds Feel? Search Me. 3 Artificial Minds and the Law 4 Who Learns Faster, a Toddler or a Chatbot? 5 A Likely Story 6 A Talking Machine of Your Own 7 Who Killed Aldous Finch? A Transformer Explainer 8 How Attention Works in a Transformer 9 The AI-Future Canon 10 Your Order Is on the Truck 11 Folding a Protein, Folding a Shirt 12 Same Camera, New Lens LoRA Fine‑Tuning Full site map About Artificial Minds
+canon|menu clipped words|none
+canon|page behind the open menu scrolls to|0 -> 300, menu open
+canon|menu after its button|hidden|focus button.am-band-btn "Menu" at 650,2 44x44 ring none 3px shadow none
+canon|menu after Escape|hidden|focus button.am-band-btn "Menu" at 650,2 44x44 ring none 3px shadow none
+canon|share while the menu is open|menu hidden|panel shown 0,511 700x489
+canon|share rows|Copy link 697+48 / Email 745+49 / WhatsApp 794+49 / LinkedIn 843+49 / X 892+49 / Bluesky 941+49 / More options 0+0|focus button.sp-row "Copy link" at 18,697 665x48 ring none 3px shadow none
+canon|copied|Link copied|field hidden
+canon|share after Close|hidden|focus button.am-band-btn "Share this article" at 606,2 44x44 ring none 3px shadow none
+canon|share after a tap outside|hidden|still on ai-future-canon.html
+canon|errors none|other hosts asked: gc.zgo.at
+law|load more|rows shown 11 of 11|button hidden|focus a. "Still Point GalleryMay 2026" at 53,786 292x287 ring none 3px shadow none|page at 18033 -> 18033
+law|a later card leads to|/stillpoint/stillpoint.html
+law|after Back|rows shown 11|page at 18431
+law|errors none|other hosts asked: gc.zgo.at
+collection|load more|rows shown 11 of 11|button hidden|focus a. "Artificial Minds and the LawDecember 202" at 53,789 292x287 ring none 3px shadow none|page at 74403 -> 74403
+collection|a later card leads to|/artificial-minds-and-the-law/artificial-minds-and-the-law.html
+collection|after Back|rows shown 11|page at 74803
+collection|errors none|other hosts asked: gc.zgo.at
+over

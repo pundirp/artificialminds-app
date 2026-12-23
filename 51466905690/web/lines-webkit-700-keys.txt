@@ -1,0 +1,243 @@
+law|tab 1|a.am-band-home "Artificial Minds, home" at 53,2 128x44 ring solid 1.333333px shadow none
+law|tab 2|a.am-band-btn "Search the site" at 526,2 44x44 ring solid 1.333333px shadow none
+law|tab 3|button.am-band-btn "Share this article" at 570,2 44x44 ring solid 1.333333px shadow none
+law|tab 4|button.am-band-btn "Menu" at 614,2 44x44 ring solid 1.333333px shadow none
+law|tab 5|a.r-contents-entry "Legal person" at 105,519 543x25 ring solid 1.333333px shadow none
+law|tab 6|a.r-contents-entry "What a legal person is" at 151,549 497x25 ring solid 1.333333px shadow none
+law|tab 7|a.r-contents-entry "New Zealand made a river a legal person" at 151,578 497x25 ring solid 1.333333px shadow none
+law|tab 8|a.r-contents-entry "In the United States" at 105,642 543x25 ring solid 1.333333px shadow none
+law|tab 9|a.r-contents-entry "State-by-state overview" at 151,672 497x25 ring solid 1.333333px shadow none
+law|tab 10|a.r-contents-entry "Four states say no to AI personhood" at 151,701 497x25 ring solid 1.333333px shadow none
+law|tab 11|a.r-contents-entry "Nonsentient, by law" at 151,731 497x25 ring solid 1.333333px shadow none
+law|tab 12|a.r-contents-entry "What a chatbot may call itself" at 151,761 497x25 ring solid 1.333333px shadow none
+law|tab 13|a.r-contents-entry "Can an AI be an inventor?" at 151,790 497x25 ring solid 1.333333px shadow none
+law|tab 14|a.r-contents-entry "Outside the United States" at 105,854 543x25 ring solid 1.333333px shadow none
+law|tab 15|a.r-contents-entry "Europe’s brush with robot personhood" at 151,884 497x25 ring solid 1.333333px shadow none
+law|tab 16|a.r-contents-entry "AI inventors outside the United States" at 151,913 497x25 ring solid 1.333333px shadow none
+law|tab 17|a.r-contents-entry "Argentina’s sociedad automatizada" at 151,943 497x25 ring solid 1.333333px shadow none
+law|tab 18|a.r-contents-entry "Mandating “I am an AI”" at 151,973 497x25 ring solid 1.333333px shadow none
+law|tab 19|a.r-contents-entry "The arguments" at 105,974 543x25 ring solid 1.333333px shadow none
+law|tab 20|a.r-contents-entry "Who pays when an AI messes up" at 151,975 497x25 ring solid 1.333333px shadow none
+law|tab 21|a.r-contents-entry "Ban now, or wait" at 151,975 497x25 ring solid 1.333333px shadow none
+law|tab 22|a.r-contents-entry "Nonsentient, for how long?" at 151,974 497x25 ring solid 1.333333px shadow none
+law|tab 23|a.r-contents-entry "What comes next" at 105,975 543x25 ring solid 1.333333px shadow none
+law|tab 24|a.r-contents-entry "State bills for 2027" at 151,974 497x25 ring solid 1.333333px shadow none
+law|tab 25|a.r-contents-entry "Artificial Minds and Congress" at 151,974 497x25 ring solid 1.333333px shadow none
+law|tab 26|a.r-contents-entry "Conclusion" at 53,974 595x25 ring solid 1.333333px shadow none
+law|after a click on Menu|button.am-band-btn "Close menu" at 614,2 44x44 ring none 3px shadow none
+law|after a click and Shift|button.am-band-btn "Close menu" at 614,2 44x44 ring none 3px shadow none
+law|after Escape|button.am-band-btn "Menu" at 614,2 44x44 ring none 3px shadow none
+law|then a Tab|a.r-contents-entry "Legal person" at 105,1959 543x25 ring solid 1.333333px shadow none
+law|Enter on Menu|shown 0,48 700x952|a. "1Still Point Gallery" at 53,51 190x201 ring solid 1.333333px shadow yes
+law|in the menu, tab 1|a. "2Can Artificial Minds Feel? Search Me." at 255,51 190x201 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 2|a. "4Who Learns Faster, a Toddler or a Chatb" at 53,279 190x201 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 3|a. "5A Likely Story" at 255,279 190x201 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 4|a. "6A Talking Machine of Your Own" at 457,279 190x201 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 5|a. "7Who Killed Aldous Finch? A Transformer " at 53,492 190x220 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 6|a. "8How Attention Works in a Transformer" at 255,492 190x220 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 7|a. "9The AI-Future Canon" at 457,492 190x220 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 8|a. "10Your Order Is on the Truck" at 53,724 190x201 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 9|a. "11Folding a Protein, Folding a Shirt" at 255,724 190x201 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 10|a. "12Same Camera, New Lens LoRA Fine‑Tuning" at 457,724 190x201 ring solid 1.333333px shadow yes|menu shown
+law|in the menu, tab 11|a.am-mini-map "Full site map" at 53,944 124x44 ring solid 1.333333px shadow none|menu shown
+law|in the menu, tab 12|a.am-mini-about "About Artificial Minds" at 211,944 189x44 ring solid 1.333333px shadow none|menu shown
+law|in the menu, tab 13|a.r-contents-entry "Legal person" at 105,519 543x25 ring solid 1.333333px shadow none|menu hidden
+law|in the menu, tab 14|a.r-contents-entry "What a legal person is" at 151,549 497x25 ring solid 1.333333px shadow none|menu hidden
+law|in the menu, tab 15|a.r-contents-entry "New Zealand made a river a legal person" at 151,578 497x25 ring solid 1.333333px shadow none|menu hidden
+law|errors none|other hosts asked: gc.zgo.at
+home|tab 1|a.am-band-home "Artificial Minds, home" at 25,2 128x44 ring solid 1.333333px shadow none
+home|tab 2|a.am-band-btn "Search the site" at 554,2 44x44 ring solid 1.333333px shadow none
+home|tab 3|button.am-band-btn "Share this page" at 598,2 44x44 ring solid 1.333333px shadow none
+home|tab 4|button.am-band-btn "Menu" at 642,2 44x44 ring solid 1.333333px shadow none
+home|tab 5|a. "about" at 25,386 52x46 ring solid 1.333333px shadow none
+home|tab 6|a.sitemap-link "sitemap" at 484,380 139x42 ring solid 1.333333px shadow none
+home|tab 7|button.c-open "1 Still Point GalleryMay 2026 · Updated " at 13,463 675x92 ring none 1.333333px shadow none
+home|tab 8|a. "1Still Point Gallery" at 24,936 298x39 ring solid 1.333333px shadow none
+home|tab 9|button.c-open "2 Can Artificial Minds Feel? Search Me.S" at 13,486 675x92 ring none 1.333333px shadow none
+home|tab 10|a. "2Can Artificial Minds Feel? Search Me." at 24,171 641x39 ring solid 1.333333px shadow none
+home|tab 11|button.c-open "3 Artificial Minds and the LawDecember 2" at 13,394 675x92 ring none 1.333333px shadow none
+home|tab 12|a. "3Artificial Minds and the Law" at 24,283 480x39 ring solid 1.333333px shadow none
+home|tab 13|button.c-open "4 Who Learns Faster, a Toddler or a Chat" at 13,506 675x92 ring none 1.333333px shadow none
+home|tab 14|a. "4Who Learns Faster, a Toddler or a Chatb" at 24,294 368x76 ring solid 1.333333px shadow none
+home|tab 15|button.c-open "5 A Likely StorySeptember 2026" at 13,529 675x92 ring none 1.333333px shadow none
+home|tab 16|a. "5A Likely Story" at 24,381 238x39 ring solid 1.333333px shadow none
+home|tab 17|button.c-open "6 A Talking Machine of Your OwnJune 2026" at 13,605 675x92 ring none 1.333333px shadow none
+home|tab 18|a. "6A Talking Machine of Your Own" at 24,417 532x39 ring solid 1.333333px shadow none
+home|tab 19|button.c-open "7 Who Killed Aldous Finch? A Transformer" at 13,641 675x92 ring none 1.333333px shadow none
+home|tab 20|a. "7Who Killed Aldous Finch? A Transformer " at 24,571 432x76 ring solid 1.333333px shadow none
+home|tab 21|button.c-open "8 How Attention Works in a TransformerOc" at 13,805 675x92 ring none 1.333333px shadow none
+home|tab 22|a. "8How Attention Works in a Transformer" at 24,714 360x76 ring solid 1.333333px shadow none
+home|tab 23|button.c-open "9 The AI-Future CanonAugust 2026" at 13,884 675x92 ring none 1.333333px shadow none
+home|tab 24|a. "9The AI-Future Canon" at 24,728 356x39 ring solid 1.333333px shadow none
+home|tab 25|button.c-open "10 Your Order Is on the TruckOctober 202" at 13,884 675x92 ring none 1.333333px shadow none
+home|tab 26|a. "10Your Order Is on the Truck" at 24,851 454x39 ring solid 1.333333px shadow none
+home|tab 27|button.c-open "11 Folding a Protein, Folding a ShirtNov" at 13,884 675x92 ring none 1.333333px shadow none
+home|tab 28|a. "11Folding a Protein, Folding a Shirt" at 24,862 564x39 ring solid 1.333333px shadow none
+home|tab 29|button.c-open "12 Same Camera, New Lens LoRA Fine‑Tunin" at 13,907 675x92 ring none 1.333333px shadow none
+home|tab 30|a. "12Same Camera, New Lens LoRA Fine‑Tuning" at 24,732 426x76 ring solid 1.333333px shadow none
+home|after a click on Menu|button.am-band-btn "Close menu" at 642,2 44x44 ring none 3px shadow none
+home|after a click and Shift|button.am-band-btn "Close menu" at 642,2 44x44 ring none 3px shadow none
+home|after Escape|button.am-band-btn "Menu" at 642,2 44x44 ring none 3px shadow none
+home|then a Tab|a. "about" at 25,386 52x46 ring solid 1.333333px shadow none
+home|Enter on Menu|shown 0,48 700x952|a. "1Still Point Gallery" at 25,66 209x195 ring solid 1.333333px shadow yes
+home|in the menu, tab 1|a. "2Can Artificial Minds Feel? Search Me." at 246,66 209x195 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 2|a. "3Artificial Minds and the Law" at 467,66 209x195 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 3|a. "4Who Learns Faster, a Toddler or a Chatb" at 25,272 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 4|a. "5A Likely Story" at 246,272 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 5|a. "6A Talking Machine of Your Own" at 467,272 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 6|a. "7Who Killed Aldous Finch? A Transformer " at 25,498 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 7|a. "8How Attention Works in a Transformer" at 246,498 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 8|a. "9The AI-Future Canon" at 467,498 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 9|a. "10Your Order Is on the Truck" at 25,724 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 10|a. "11Folding a Protein, Folding a Shirt" at 246,724 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 11|a. "12Same Camera, New Lens LoRA Fine‑Tuning" at 467,724 209x213 ring solid 1.333333px shadow yes|menu shown
+home|in the menu, tab 12|a.am-mini-map "Full site map" at 25,944 124x44 ring solid 1.333333px shadow none|menu shown
+home|in the menu, tab 13|a.am-mini-about "About Artificial Minds" at 183,944 189x44 ring solid 1.333333px shadow none|menu shown
+home|in the menu, tab 14|a. "about" at 25,386 52x46 ring solid 1.333333px shadow none|menu hidden
+home|in the menu, tab 15|a.sitemap-link "sitemap" at 484,380 139x42 ring solid 1.333333px shadow none|menu hidden
+home|errors none|other hosts asked: gc.zgo.at
+canon|tab 1|a.am-band-home "Artificial Minds, home" at 16,2 128x44 ring solid 1.333333px shadow none
+canon|tab 2|a.am-band-btn "Search the site" at 562,2 44x44 ring solid 1.333333px shadow none
+canon|tab 3|button.am-band-btn "Share this article" at 606,2 44x44 ring solid 1.333333px shadow none
+canon|tab 4|button.am-band-btn "Menu" at 650,2 44x44 ring solid 1.333333px shadow none
+canon|tab 5|a. "Fiction" at 168,716 50x44 ring solid 1.333333px shadow none
+canon|tab 6|a. "Nonfiction" at 246,716 74x44 ring solid 1.333333px shadow none
+canon|tab 7|a. "The Next 50" at 348,716 87x44 ring solid 1.333333px shadow none
+canon|tab 8|a. "Full table" at 464,716 68x44 ring solid 1.333333px shadow none
+canon|tab 9|article.card "Open details for Exhalation: Stories" at 16,623 668x378 ring solid 1.333333px shadow none
+canon|tab 10|article.card "Open details for The Lifecycle of Softwa" at 16,613 668x387 ring solid 1.333333px shadow none
+canon|tab 11|article.card "Open details for The Machine Stops" at 16,604 668x396 ring solid 1.333333px shadow none
+canon|tab 12|article.card "Open details for Player Piano" at 16,613 668x386 ring solid 1.333333px shadow none
+canon|tab 13|article.card "Open details for The Diamond Age: Or, A " at 16,599 668x401 ring solid 1.333333px shadow none
+canon|tab 14|article.card "Open details for Rainbows End" at 16,622 668x378 ring solid 1.333333px shadow none
+canon|tab 15|article.card "Open details for Klara and the Sun" at 16,617 668x383 ring solid 1.333333px shadow none
+canon|tab 16|article.card "Open details for Service Model" at 16,636 668x363 ring solid 1.333333px shadow none
+canon|after a click on Menu|button.am-band-btn "Close menu" at 650,2 44x44 ring none 3px shadow none
+canon|after a click and Shift|button.am-band-btn "Close menu" at 650,2 44x44 ring none 3px shadow none
+canon|after Escape|button.am-band-btn "Menu" at 650,2 44x44 ring none 3px shadow none
+canon|then a Tab|a. "Fiction" at 168,716 50x44 ring solid 1.333333px shadow none
+canon|Enter on Menu|shown 0,48 700x952|a. "1Still Point Gallery" at 16,66 215x199 ring solid 1.333333px shadow yes
+canon|in the menu, tab 1|a. "2Can Artificial Minds Feel? Search Me." at 243,66 215x199 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 2|a. "3Artificial Minds and the Law" at 470,66 215x199 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 3|a. "4Who Learns Faster, a Toddler or a Chatb" at 16,276 215x199 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 4|a. "5A Likely Story" at 243,276 215x199 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 5|a. "6A Talking Machine of Your Own" at 470,276 215x199 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 6|a. "7Who Killed Aldous Finch? A Transformer " at 16,487 215x217 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 7|a. "8How Attention Works in a Transformer" at 243,487 215x217 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 8|a. "10Your Order Is on the Truck" at 16,716 215x217 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 9|a. "11Folding a Protein, Folding a Shirt" at 243,716 215x217 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 10|a. "12Same Camera, New Lens LoRA Fine‑Tuning" at 470,716 215x217 ring solid 1.333333px shadow yes|menu shown
+canon|in the menu, tab 11|a.am-mini-map "Full site map" at 16,944 124x44 ring solid 1.333333px shadow none|menu shown
+canon|in the menu, tab 12|a.am-mini-about "About Artificial Minds" at 175,944 189x44 ring solid 1.333333px shadow none|menu shown
+canon|in the menu, tab 13|a. "Fiction" at 168,716 50x44 ring solid 1.333333px shadow none|menu hidden
+canon|in the menu, tab 14|a. "Nonfiction" at 246,716 74x44 ring solid 1.333333px shadow none|menu hidden
+canon|in the menu, tab 15|a. "The Next 50" at 348,716 87x44 ring solid 1.333333px shadow none|menu hidden
+canon|errors none|other hosts asked: gc.zgo.at
+collection|tab 1|a.am-band-home "Artificial Minds, home" at 30,2 128x44 ring solid 1.333333px shadow none
+collection|tab 2|a.am-band-btn "Search the site" at 556,2 44x44 ring solid 1.333333px shadow none
+collection|tab 3|button.am-band-btn "Share this page" at 600,2 44x44 ring solid 1.333333px shadow none
+collection|tab 4|button.am-band-btn "Menu" at 644,2 44x44 ring solid 1.333333px shadow none
+collection|tab 5|a.back "The story behind it" at 30,441 190x22 ring solid 1.333333px shadow none
+collection|tab 6|a.imgwrap "Eight Hundred Years on One Stone, Opus 5" at 22,344 656x656 ring solid 1.333333px shadow none
+collection|tab 7|a.imgwrap "Where the Music Sits, Astra 6.3" at 22,204 656x656 ring solid 1.333333px shadow none
+collection|tab 8|a.imgwrap "Held Up to the Window, Opus 4.8" at 22,156 656x843 ring solid 1.333333px shadow none
+collection|tab 9|a.imgwrap "Nearer Now, Opus 4.8" at 22,178 656x708 ring solid 1.333333px shadow none
+collection|tab 10|a.imgwrap "The Light Did Not Arrive, Fable 5.1" at 22,508 656x492 ring solid 1.333333px shadow none
+collection|tab 11|a.imgwrap "The Rain Went On, Astra 6.3" at 22,269 656x525 ring solid 1.333333px shadow none
+collection|tab 12|a.imgwrap "Dyed Before It Was Cloth, Fable 5.2" at 22,180 656x820 ring solid 1.333333px shadow none
+collection|tab 13|a.imgwrap "We Counted Wrong, Opus 4.8" at 22,92 656x879 ring solid 1.333333px shadow none
+collection|tab 14|a.imgwrap "Empty, All Three, Opus 5.5" at 22,561 656x439 ring solid 1.333333px shadow none
+collection|tab 15|a.imgwrap "Where the Cold Broke, Fable 5.0 featurin" at 22,253 656x556 ring solid 1.333333px shadow none
+collection|tab 16|a.imgwrap "It Will Not Be Filled, Opus 4.8" at 22,344 656x656 ring solid 1.333333px shadow none
+collection|after a click on Menu|button.am-band-btn "Close menu" at 644,2 44x44 ring none 3px shadow none
+collection|after a click and Shift|button.am-band-btn "Close menu" at 644,2 44x44 ring none 3px shadow none
+collection|after Escape|button.am-band-btn "Menu" at 644,2 44x44 ring none 3px shadow none
+collection|then a Tab|a.back "The story behind it" at 30,441 190x22 ring solid 1.333333px shadow none
+collection|Enter on Menu|shown 0,48 700x952|a. "1Still Point Gallery" at 30,66 208x194 ring solid 1.333333px shadow yes
+collection|in the menu, tab 1|a. "2Can Artificial Minds Feel? Search Me." at 250,66 208x194 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 2|a. "3Artificial Minds and the Law" at 470,66 208x194 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 3|a. "4Who Learns Faster, a Toddler or a Chatb" at 30,272 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 4|a. "5A Likely Story" at 250,272 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 5|a. "6A Talking Machine of Your Own" at 470,272 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 6|a. "7Who Killed Aldous Finch? A Transformer " at 30,497 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 7|a. "8How Attention Works in a Transformer" at 250,497 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 8|a. "9The AI-Future Canon" at 470,497 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 9|a. "10Your Order Is on the Truck" at 30,722 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 10|a. "11Folding a Protein, Folding a Shirt" at 250,722 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 11|a. "12Same Camera, New Lens LoRA Fine‑Tuning" at 470,722 208x213 ring solid 1.333333px shadow yes|menu shown
+collection|in the menu, tab 12|a.am-mini-map "Full site map" at 30,944 124x44 ring solid 1.333333px shadow none|menu shown
+collection|in the menu, tab 13|a.am-mini-about "About Artificial Minds" at 189,944 189x44 ring solid 1.333333px shadow none|menu shown
+collection|in the menu, tab 14|a.back "The story behind it" at 30,441 190x22 ring solid 1.333333px shadow none|menu hidden
+collection|in the menu, tab 15|a.imgwrap "Eight Hundred Years on One Stone, Opus 5" at 22,344 656x656 ring solid 1.333333px shadow none|menu hidden
+collection|errors none|other hosts asked: gc.zgo.at
+x5|tab 1|a.am-band-home "Artificial Minds, home" at 53,2 128x44 ring solid 1.333333px shadow none
+x5|tab 2|a.am-band-btn "Search the site" at 526,2 44x44 ring solid 1.333333px shadow none
+x5|tab 3|button.am-band-btn "Share this page" at 570,2 44x44 ring solid 1.333333px shadow none
+x5|tab 4|button.am-band-btn "Menu" at 614,2 44x44 ring solid 1.333333px shadow none
+x5|tab 5|a. "Can artificial minds feel? Search me." at 53,94 272x22 ring solid 1.333333px shadow none
+x5|tab 6|div.line "The line where experience begins. Use th" at 60,908 421x2 ring none 1.333333px shadow none
+x5|tab 7|div.amark "Marker for artificial minds. Use the up " at 475,501 161x60 ring none 1.333333px shadow none
+x5|tab 8|a.xc "1 The Mirror Search" at 53,678 113x174 ring solid 1.333333px shadow none
+x5|tab 9|a.xc "2 Human or Machine?" at 173,678 113x174 ring solid 1.333333px shadow none
+x5|tab 10|a.xc "3 The Grammar Trap" at 294,678 113x174 ring solid 1.333333px shadow none
+x5|tab 11|a.xc "4 The Stitched Movie" at 414,678 113x174 ring solid 1.333333px shadow none
+x5|tab 12|a. "Back to the essay, at chapter four" at 53,871 257x16 ring solid 1.333333px shadow none
+x5|tab 13|nothing
+x5|tab 14|a.am-band-home "Artificial Minds, home" at 53,0 128x44 ring solid 1.333333px shadow none
+x5|after a click on Menu|button.am-band-btn "Close menu" at 614,2 44x44 ring none 3px shadow none
+x5|after a click and Shift|button.am-band-btn "Close menu" at 614,2 44x44 ring none 3px shadow none
+x5|after Escape|button.am-band-btn "Menu" at 614,2 44x44 ring none 3px shadow none
+x5|then a Tab|a. "Can artificial minds feel? Search me." at 53,94 272x22 ring solid 1.333333px shadow none
+x5|Enter on Menu|shown 0,48 700x915|a. "1Still Point Gallery" at 53,66 190x182 ring solid 1.333333px shadow yes
+x5|in the menu, tab 1|a. "2Can Artificial Minds Feel? Search Me." at 255,66 190x182 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 2|a. "3Artificial Minds and the Law" at 457,66 190x182 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 3|a. "4Who Learns Faster, a Toddler or a Chatb" at 53,260 190x182 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 4|a. "5A Likely Story" at 255,260 190x182 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 5|a. "6A Talking Machine of Your Own" at 457,260 190x182 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 6|a. "7Who Killed Aldous Finch? A Transformer " at 53,455 190x201 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 7|a. "8How Attention Works in a Transformer" at 255,455 190x201 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 8|a. "9The AI-Future Canon" at 457,455 190x201 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 9|a. "10Your Order Is on the Truck" at 53,668 190x201 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 10|a. "11Folding a Protein, Folding a Shirt" at 255,668 190x201 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 11|a. "12Same Camera, New Lens LoRA Fine‑Tuning" at 457,668 190x201 ring solid 1.333333px shadow yes|menu shown
+x5|in the menu, tab 12|a.am-mini-map "Full site map" at 53,891 104x44 ring solid 1.333333px shadow none|menu shown
+x5|in the menu, tab 13|a.am-mini-about "About Artificial Minds" at 191,891 161x44 ring solid 1.333333px shadow none|menu shown
+x5|in the menu, tab 14|a. "Can artificial minds feel? Search me." at 53,94 272x22 ring solid 1.333333px shadow none|menu hidden
+x5|in the menu, tab 15|div.line "The line where experience begins. Use th" at 60,908 421x2 ring none 1.333333px shadow none|menu hidden
+x5|errors none|other hosts asked: gc.zgo.at
+sitemap|tab 1|a.skip "Skip to the map" at 12,6 147x35 ring solid 1.333333px shadow none
+sitemap|tab 2|a.am-band-home "Artificial Minds, home" at 16,2 128x44 ring solid 1.333333px shadow none
+sitemap|tab 3|a.am-band-btn "Search the site" at 562,2 44x44 ring solid 1.333333px shadow none
+sitemap|tab 4|button.am-band-btn "Share this page" at 606,2 44x44 ring solid 1.333333px shadow none
+sitemap|tab 5|button.am-band-btn "Menu" at 650,2 44x44 ring solid 1.333333px shadow none
+sitemap|tab 6|button.ams-open "search" at 615,471 69x23 ring solid 1.333333px shadow none
+sitemap|tab 7|a. "Still Point Gallery" at 89,697 235x30 ring solid 1.333333px shadow none
+sitemap|tab 8|a. "The story behind it" at 89,974 244x26 ring solid 1.333333px shadow none
+sitemap|tab 9|a. "The Collection" at 89,973 244x26 ring solid 1.333333px shadow none
+sitemap|tab 10|a. "Can Artificial Minds Feel? Search Me." at 440,601 176x96 ring solid 1.333333px shadow none
+sitemap|tab 11|a. "Is there anyone in there to feel? First," at 466,947 218x46 ring solid 1.333333px shadow none
+sitemap|tab 12|a. "Is there anyone in there to feel? Now, h" at 466,955 218x46 ring solid 1.333333px shadow none
+sitemap|tab 13|a. "Artificial minds try to survive. What do" at 466,954 218x46 ring solid 1.333333px shadow none
+sitemap|tab 14|a. "The answer points back at humans" at 466,954 218x46 ring solid 1.333333px shadow none
+sitemap|after a click on Menu|button.am-band-btn "Close menu" at 650,2 44x44 ring none 3px shadow none
+sitemap|after a click and Shift|button.am-band-btn "Close menu" at 650,2 44x44 ring none 3px shadow none
+sitemap|after Escape|button.am-band-btn "Menu" at 650,2 44x44 ring none 3px shadow none
+sitemap|then a Tab|button.ams-open "search" at 615,469 69x23 ring solid 1.333333px shadow none
+sitemap|Enter on Menu|shown 0,48 700x952|a. "1Still Point Gallery" at 16,66 215x199 ring solid 1.333333px shadow yes
+sitemap|in the menu, tab 1|a. "2Can Artificial Minds Feel? Search Me." at 243,66 215x199 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 2|a. "3Artificial Minds and the Law" at 470,66 215x199 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 3|a. "4Who Learns Faster, a Toddler or a Chatb" at 16,276 215x199 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 4|a. "5A Likely Story" at 243,276 215x199 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 5|a. "6A Talking Machine of Your Own" at 470,276 215x199 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 6|a. "7Who Killed Aldous Finch? A Transformer " at 16,487 215x217 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 7|a. "8How Attention Works in a Transformer" at 243,487 215x217 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 8|a. "9The AI-Future Canon" at 470,487 215x217 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 9|a. "10Your Order Is on the Truck" at 16,716 215x217 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 10|a. "11Folding a Protein, Folding a Shirt" at 243,716 215x217 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 11|a. "12Same Camera, New Lens LoRA Fine‑Tuning" at 470,716 215x217 ring solid 1.333333px shadow yes|menu shown
+sitemap|in the menu, tab 12|a.am-mini-map "Full site map" at 16,944 124x44 ring solid 1.333333px shadow none|menu shown
+sitemap|in the menu, tab 13|a.am-mini-about "About Artificial Minds" at 175,944 189x44 ring solid 1.333333px shadow none|menu shown
+sitemap|in the menu, tab 14|button.ams-open "search" at 615,469 69x23 ring solid 1.333333px shadow none|menu hidden
+sitemap|in the menu, tab 15|a. "Still Point Gallery" at 89,695 235x30 ring solid 1.333333px shadow none|menu hidden
+sitemap|errors none|other hosts asked: gc.zgo.at
+over
