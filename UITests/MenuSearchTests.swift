@@ -46,7 +46,9 @@ final class MenuSearchTests: XCTestCase {
         results(app, "getting wet", count: 8)
         let row = app.buttons.matching(identifier: "search-row")
             .matching(NSPredicate(format: "label CONTAINS[c] %@", "getting wet")).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        // The home page stands after the articles.
+        for _ in 0..<12 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(row.exists)
         row.tap()
         XCTAssertTrue(app.textFields["search-field"].firstMatch.waitForNonExistence(timeout: 10))
         // The folded Duo has the page's way back in the system's rail, outside a navigation bar.

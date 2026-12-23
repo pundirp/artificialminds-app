@@ -16,13 +16,13 @@ concurrency:
 jobs:
   mac:
     name: Mac ${{ matrix.tag }}
-    runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 32
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        include: [{"tag": "se", "kind": "ui", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/PanelsTests", "diag": "", "core": "yes"}, {"tag": "ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/PanelsTests", "diag": "", "core": ""}]
+        include: [{"tag": "se", "kind": "ui", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/PanelsTests", "diag": "", "core": "yes", "on": "xcode-27"}, {"tag": "ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/PanelsTests", "diag": "", "core": "", "on": "xcode-27"}]
     defaults:
       run:
         shell: bash
@@ -31,7 +31,7 @@ jobs:
         timeout-minutes: 1
         run: |
           exec 2> /dev/null
-          case "$RUNNER_NAME" in am-mac|am-mac-2) echo "SUITE runner ok";; *) echo "SUITE STOP: unknown runner"; exit 1;; esac
+          case "$RUNNER_NAME" in am-mac|am-mac-2) echo "SUITE runner ok";; *) [ "${{ matrix.on }}" = xcode-27 ] || { echo "SUITE STOP: unknown runner"; exit 1; }; if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi; echo "SUITE hosted";; esac
 
       # A quiet checkout of this commit (public repository, no credentials): actions/checkout prints the runner's
       # folders, which name the Mac's account; this step prints no path.
@@ -147,7 +147,7 @@ jobs:
 
       - name: Test (ci.yml's flags, this shard)
         if: matrix.kind == 'ui'
-        timeout-minutes: 25
+        timeout-minutes: 28
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.amdevice }}
         run: |
@@ -161,7 +161,7 @@ jobs:
           # The step 7 proofs skip themselves unless they get an output folder (inside the workspace, never printed).
           if [ "${{ matrix.diag }}" = yes ]; then mkdir -p .suite/s7; export TEST_RUNNER_S7_OUT="$PWD/.suite/s7"; echo "SUITE step 7 proofs switched on"; fi
           echo "SUITE selection: $SEL"
-          DEADLINE=$(( $(date +%s) + 1320 )); T0=$(date +%s)
+          DEADLINE=$(( $(date +%s) + 1500 )); T0=$(date +%s)
           # The simulator settles before the first test (run 51017699312: a busy Mac, and XCTest could not reach the
           # simulator's accessibility service in any test). If that happens again early on, this job's own simulator is
           # restarted once and the shard starts over; the log says so.
