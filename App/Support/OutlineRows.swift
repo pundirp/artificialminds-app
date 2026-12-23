@@ -167,7 +167,7 @@ struct SiteMapList: View {
     var select: (URL) -> Void
 
     var body: some View {
-        LazyVStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
             ForEach(model.index.map { OutlineLayout.map(SiteOutline(index: $0)) } ?? []) { item in
                 switch item.kind {
                 case .rule: OutlineRule()
