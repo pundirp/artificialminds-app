@@ -1458,10 +1458,12 @@ final class StoreScreenshots: XCTestCase {
 
     /// Home on a phone with one card open, as the app leaves it after the tap: the card just under the bar. Steps with the
     /// band above it in view too go in the run's artifact and are not filed.
-    private func tilesHomeOpen(_ s: String) {
-        for (k, title, name) in [(2, "Can Artificial Minds Feel", "24-home-card-open-feel"),
-                                 (3, "Artificial Minds and the Law", "25-home-card-open-law"),
-                                 (7, "Who Killed Aldous Finch", "26-home-card-open-finch")] {
+    private func tilesHomeOpen(_ s: String, only: Int? = nil) {
+        let cards: [(Int, String, String)] = [(2, "Can Artificial Minds Feel", "24-home-card-open-feel"),
+                                              (3, "Artificial Minds and the Law", "25-home-card-open-law"),
+                                              (7, "Who Killed Aldous Finch", "26-home-card-open-finch"),
+                                              (4, "Who Learns Faster", "27-home-card-open-toddler")]
+        for (k, title, name) in cards where only == nil || only == k {
             guard goTab("Home") else { libSkip(s, name, "the Home tab was not found"); continue }
             _ = tapIf(tab("Home"))
             sleep(3)
@@ -1474,7 +1476,15 @@ final class StoreScreenshots: XCTestCase {
             print("LIBRARY home open: \(name): Read at \(read.frame), bar ends \(barBottom), next band \(any("band-\(k + 1)").frame)")
             libShot(s, name)
             let at = read.frame.minY
-            for w in [30, 60, 82, 94] as [CGFloat] {
+            // The moves after which the list ends on a whole row, or on a hair of the next one, its title not yet in.
+            let foot = app.windows.firstMatch.frame.maxY
+            var ends: [CGFloat] = []
+            for n in (k + 1)...(k + 3) {
+                let f = any("band-\(n)").frame
+                if f.height > 0 && abs(foot - f.maxY) < 70 { ends += [foot - f.maxY, foot - f.maxY - 5, foot - f.maxY - 10] }
+            }
+            print("LIBRARY home open: rows end at moves \(ends)")
+            for w in [30, 60, 82, 94] + ends {
                 _ = settleFine(to: at + w) { read.frame.minY }
                 let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
                 a.name = "steps__\(name)__\(Int(w))"
@@ -1852,6 +1862,55 @@ final class StoreScreenshots: XCTestCase {
         }
     }
 
+    /// Diagrams of the transformer on the open phone held tall. The phone folds across the middle of that screen, so each
+    /// diagram is taken twice: wholly above the middle with its caption below it, and centred across the middle.
+    private func innerFigures() {
+        let s = "store-tiles-inner"
+        guard openDuo(tall: true) else {
+            libSkip(s, "41-attention-layer-above-tall", "the phone did not open")
+            return
+        }
+        let middle = area.midY
+        func figure(_ name: String, _ words: String, drawn: String, high: CGFloat, above: Bool = true, across: Bool = true) {
+            let caption = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+            guard caption.waitForExistence(timeout: 8) else {
+                for w in ["above", "across"] { libSkip(s, "\(name)-\(w)-tall", "its caption was not found") }
+                return
+            }
+            // The drawing's height: measured where it can be found, else worked out from its shape and the column.
+            let art = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", drawn)).firstMatch
+            let found = art.exists ? art.frame : .zero
+            let height = found.height > 60 && found.height < 760 ? found.height : high
+            print("LIBRARY figure \(name): caption \(caption.frame), drawing \(found), height taken \(height)")
+            for (way, y) in [("above", middle + 14), ("across", middle + height / 2 + 10)] where way == "above" ? above : across {
+                _ = settle(caption, atY: y, x: 0.03)
+                barHome()
+                print("LIBRARY figure \(name) \(way): caption at \(caption.frame.minY), asked for \(y), middle \(middle)")
+                libShot(s, "\(name)-\(way)-tall")
+            }
+        }
+        if openEssay("How Attention Works") {
+            figure("47-attention-twelve-layers", "run through the 12 layers from left to right", drawn: "\u{201C}The\u{201D}, \u{201C}Golden", high: 164)
+            figure("41-attention-layer", "Layer 3, enlarged. Attention", drawn: "Layer 3, enlarged, around", high: 269)
+            figure("43-attention-one-head", "enlarged. Q is compared", drawn: "Head 3 of layer 3, enlarged", high: 349)
+            figure("42-attention-search", "One search, in head 3 of layer 3", drawn: "One search in head 3", high: 282)
+            figure("44-attention-whole", "All of attention for", drawn: "Attention for \u{201C}Gate", high: 590, above: false)
+            backToTabs()
+        } else { libSkip(s, "41-attention-layer-above-tall", "the essay was not found in Latest") }
+        // This essay has no drawing of a transformer: the row of chairs stands for its words, and a table matches the story
+        // to the machine.
+        if openEssay("Who Killed Aldous Finch") {
+            figure("46-finch-chairs", "Nine seated. The answer takes", drawn: "Nine chairs taken", high: 110)
+            let head = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Now match the story")).firstMatch
+            if head.waitForExistence(timeout: 8) {
+                _ = settle(head, atY: barBottom + 16, x: 0.03)
+                barHome()
+                libShot(s, "45-finch-story-and-machine-tall")
+            } else { libSkip(s, "45-finch-story-and-machine-tall", "the table was not found") }
+            backToTabs()
+        }
+    }
+
     // MARK: - The library test
 
     /// The library (Submission/screenshots/library): many plain screens on every device, for previews and later work,
@@ -1869,6 +1928,14 @@ final class StoreScreenshots: XCTestCase {
         if libraryPart == "gallery" {
             tilesGalleryLandscape("store-tiles")
             backToTabs()
+            return
+        }
+        if libraryPart == "home-toddler" {
+            tilesHomeOpen("store-tiles", only: 4)
+            return
+        }
+        if libraryPart == "inner-figures" {
+            innerFigures()
             return
         }
         if libraryPart == "home" {

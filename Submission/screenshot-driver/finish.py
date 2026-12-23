@@ -169,7 +169,7 @@ def library(records, shas, out, merge=False):
             reason = skipped.get((device, section, name), old_missing.get((section, name), "not reached on this device (no picture and no note)"))
             lines.append(f"{section}\t{name}\t{reason}")
         open(os.path.join(folder, "not-taken.tsv"), "w").write("".join(l + "\n" for l in lines))
-        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2") or shas.get(f"{device}-gallery") or shas.get(f"{device}-tiles") or shas.get(f"{device}-folding") or shas.get(f"{device}-home") or shas.get(f"{device}-inner") or shas.get(f"{device}-inner-tall", "")
+        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2") or shas.get(f"{device}-gallery") or shas.get(f"{device}-tiles") or shas.get(f"{device}-folding") or shas.get(f"{device}-home") or shas.get(f"{device}-home-toddler") or shas.get(f"{device}-inner-figures") or shas.get(f"{device}-inner") or shas.get(f"{device}-inner-tall", "")
         if old_sha and sha and not old_sha.startswith(sha):
             sha = f"{old_sha.split(' ')[0]} (some screens retaken from {sha})"
         sha = sha or old_sha
