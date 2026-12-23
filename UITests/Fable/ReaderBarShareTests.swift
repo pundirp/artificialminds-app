@@ -220,14 +220,24 @@ final class ReaderBarShareTests: XCTestCase {
         try XCTSkipUnless(isPad, "iPad")
         open(keepColumn: true)
         XCTAssertTrue(app.scrollViews["contents-list"].firstMatch.exists)
-        for _ in 0..<3 { finger(-350) }
-        let low = page().y
-        XCTAssertGreaterThan(low, 600)
-        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 40, dy: 8)).tap()
+        // The middle of the clock's band stands over the article, its left end over the column.
+        for x in [app.frame.width * 0.6, 40] {
+            for _ in 0..<3 { finger(-350) }
+            let low = page().y
+            XCTAssertGreaterThan(low, 600)
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: 8)).tap()
+            sleep(3)
+            let told = app.staticTexts["reader-trace-tail"].firstMatch.label.components(separatedBy: "\n").filter { $0.contains("clock") }
+            let y = page().y
+            say("clock tap at \(Int(x)) with the column open from \(low) to \(y), told \(told)")
+            XCTAssertEqual(y, 0, "at the top after a tap at \(Int(x))")
+        }
+        // The column's own list still scrolls under a finger.
+        let row = app.buttons["contents-watermark"].firstMatch
+        XCTAssertTrue(row.isHittable)
+        row.tap()
         sleep(3)
-        let y = page().y
-        say("clock tap with the column open from \(low) to \(y)")
-        XCTAssertEqual(y, 0, "at the top")
+        XCTAssertGreaterThan(page().y, 600, "a row still jumps")
     }
 
     // MARK: E. Share

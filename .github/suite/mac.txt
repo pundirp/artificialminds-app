@@ -1,2 +1,2 @@
-# Run 3: the clock with the column open, a book of the Canon, the page layer at every size, the Release build.
-jobs: ipad:ReaderBarShareTests release se:ReaderBarShareTests/testABookBringsTheBarBack+ReaderLayerFixTests+ReaderLayerStep4Tests
+# Run 4: the clock over the iPad's column; the page layer at every size on the iPhone SE.
+jobs: ipad:ReaderBarShareTests/testClockWithTheColumnOpen+ReaderBarShareTests/testClockGoesToTheTop+ReaderBarShareTests/testBarStaysForContentsAndTurns+ReaderLayerFixTests/testOneColumnWithContentsOpenAndClosed release se:ReaderBarShareTests+ReaderLayerFixTests+ReaderLayerStep4Tests

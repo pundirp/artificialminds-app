@@ -148,7 +148,7 @@ struct ReaderView: View {
                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
                     }
                     .frame(width: columnWidth)
-                    .background { ClockLeavesTheListAlone().accessibilityHidden(true) }
+                    .background { ColumnClock(tapped: { goToTop() }, trace: { model.trace($0) }).accessibilityHidden(true) }
                     .overlay(alignment: .trailing) { Rectangle().fill(Theme.hair).frame(width: 1) }
                     .transition(.move(edge: .leading))
                 }

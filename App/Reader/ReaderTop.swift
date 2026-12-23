@@ -16,34 +16,63 @@ enum ReaderTop {
     static func closed(_ owner: UUID) { if open?.owner == owner { open = nil } }
 }
 
-/// Behind the iPad's Contents column, which stands under the clock: its list does not take the tap on the clock, so the tap
-/// goes to the article beside it, whether the column is open or closed.
-struct ClockLeavesTheListAlone: UIViewRepresentable {
-    func makeUIView(context: Context) -> Finder {
-        let v = Finder()
-        v.isUserInteractionEnabled = false
+/// Behind the iPad's Contents column, which stands under the clock. UIKit gives a tap on the clock to a list that stands
+/// under it, so with the column open the article never heard of it. This empty scroll view answers in the place of the
+/// column's own list, and the tap goes to the article as it does with the column closed.
+struct ColumnClock: UIViewRepresentable {
+    var tapped: () -> Void
+    var trace: (String) -> Void
+
+    func makeUIView(context: Context) -> Ear {
+        let v = Ear()
+        v.delegate = v
+        v.scrollsToTop = true
+        v.showsVerticalScrollIndicator = false
+        v.contentInsetAdjustmentBehavior = .never
+        v.accessibilityElementsHidden = true
         return v
     }
-    func updateUIView(_ v: Finder, context: Context) {}
+    func updateUIView(_ v: Ear, context: Context) { v.tapped = tapped; v.trace = trace }
 
-    final class Finder: UIView {
+    final class Ear: UIScrollView, UIScrollViewDelegate {
+        var tapped: () -> Void = {}
+        var trace: (String) -> Void = { _ in }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            // Never at its own top: UIKit asks only a list that has somewhere to go.
+            let size = CGSize(width: bounds.width, height: bounds.height + 200)
+            if contentSize != size { contentSize = size }
+            if contentOffset.y != 100 { contentOffset.y = 100 }
+        }
+
         override func didMoveToWindow() {
             super.didMoveToWindow()
             // Once the column is laid out, and again after it has slid in.
             for wait in [0.05, 0.6] {
-                DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in self?.quiet() }
+                DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in self?.quietTheList() }
             }
         }
 
-        private func quiet() {
+        private func quietTheList() {
             guard let window else { return }
             let mine = convert(bounds, to: nil).insetBy(dx: -1, dy: -1)
+            var found = 0
             func walk(_ v: UIView) {
-                if let list = v as? UIScrollView, mine.contains(CGPoint(x: list.convert(list.bounds, to: nil).midX, y: mine.midY)),
-                   list.convert(list.bounds, to: nil).width <= mine.width { list.scrollsToTop = false }
+                if v !== self, let list = v as? UIScrollView {
+                    let r = list.convert(list.bounds, to: nil)
+                    if r.minX >= mine.minX && r.maxX <= mine.maxX { list.scrollsToTop = false; found += 1 }
+                }
                 v.subviews.forEach(walk)
             }
             walk(window)
+            trace("clock: the column's lists \(found)")
+        }
+
+        func scrollViewShouldScrollToTop(_ scrollView: UIScrollView) -> Bool {
+            trace("clock tapped over the column")
+            tapped()
+            return false
         }
     }
 }
