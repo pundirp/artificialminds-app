@@ -9,6 +9,12 @@
   },
   "full": {
    "budget_seconds": null
+  },
+  "site-quick": {
+   "budget_seconds": null
+  },
+  "site-full": {
+   "budget_seconds": null
   }
  },
  "helpers": {
@@ -18,7 +24,13 @@
   "Tests/pages/lib/harness.mjs": "opens a bundled page in WebKit with the app's layer",
   "Tests/pages/lib/app-layer.mjs": "reads the app's layer from the app's own files",
   "Tests/pages/lib/fonts.mjs": "the stand-ins for the fonts of iOS",
-  "Tests/pages/lib/measure.js": "the measurements, run inside the page"
+  "Tests/pages/lib/measure.js": "the measurements, run inside the page",
+  "Tests/site/run.mjs": "starts the website's tests in each browser",
+  "Tests/site/level.py": "joins the browsers' results with this list, for tools/test.py site",
+  "Tests/site/lib/site.mjs": "reads the site's files and serves them",
+  "Tests/site/lib/reader.mjs": "a reader's hands and eyes in the browser",
+  "Tests/site/lib/tests.mjs": "the list the website's tests join",
+  "Tests/site/lib/look.js": "looks at pictures, names, headings and colours, run inside the page"
  },
  "rows": [
   {
@@ -345,6 +357,1084 @@
    ],
    "must_print": "^PASS layout-text-sizes: \\d+ pages, 3 windows",
    "limit_seconds": 600
+  },
+  {
+   "id": "site-links",
+   "name": "Every link, picture and style on the site leads to a file and a place that are there",
+   "area": "Website: Links",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-links"
+   ]
+  },
+  {
+   "id": "site-search-list",
+   "name": "The search holds the sentences that stand on the pages",
+   "area": "Website: Search",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-search-list"
+   ]
+  },
+  {
+   "id": "site-lists",
+   "name": "sitemap.xml, feed.xml, llms.txt and the manifest name pages that exist and miss none",
+   "area": "Website: Lists for machines",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-lists"
+   ]
+  },
+  {
+   "id": "site-private",
+   "name": "No file holds an email address or a telephone number",
+   "area": "Website: Privacy",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-private"
+   ]
+  },
+  {
+   "id": "site-machine-note",
+   "name": "Every page has its note for machine readers, with the agreed last sentence",
+   "area": "Website: House rules",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-machine-note"
+   ]
+  },
+  {
+   "id": "site-outside-code",
+   "name": "No page takes a font, a script or a picture from another site",
+   "area": "Website: Privacy",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-outside-code"
+   ]
+  },
+  {
+   "id": "site-one-mode",
+   "name": "Every page is light or dark, with no switch",
+   "area": "Website: House rules",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-one-mode"
+   ]
+  },
+  {
+   "id": "site-long-dash",
+   "name": "The long dashes in the words of each page are counted",
+   "area": "Website: House rules",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-long-dash"
+   ]
+  },
+  {
+   "id": "site-loads",
+   "name": "Every page loads with no error, no lost file and no request to another site",
+   "area": "Website: Loading",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-loads"
+   ]
+  },
+  {
+   "id": "site-layout",
+   "name": "No page slides sideways and no word is cut, covered or out of its box",
+   "area": "Website: Layout",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-layout"
+   ]
+  },
+  {
+   "id": "site-pictures",
+   "name": "Every picture shows, in its own shape",
+   "area": "Website: Layout",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-pictures"
+   ]
+  },
+  {
+   "id": "site-names",
+   "name": "Every picture, button and link has words for a screen reader",
+   "area": "Website: Access",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-names"
+   ]
+  },
+  {
+   "id": "site-headings",
+   "name": "The headings of every page are in order",
+   "area": "Website: Access",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-headings"
+   ]
+  },
+  {
+   "id": "site-contrast",
+   "name": "The words of every page are dark enough to read against their ground",
+   "area": "Website: Access",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-contrast"
+   ]
+  },
+  {
+   "id": "site-colours",
+   "name": "No page shows purple",
+   "area": "Website: House rules",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-colours"
+   ]
+  },
+  {
+   "id": "site-controls-known",
+   "name": "Every control on every page belongs to a test",
+   "area": "Website: Coverage",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-controls-known"
+   ]
+  },
+  {
+   "id": "site-way-back",
+   "name": "Every page has a way back to its essay or to the front page",
+   "area": "Website: Links",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-way-back"
+   ]
+  },
+  {
+   "id": "site-link-tabs",
+   "name": "The way back stays in the same tab, and links inside a page open no second copy",
+   "area": "Website: Links",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-link-tabs"
+   ]
+  },
+  {
+   "id": "site-anchors-live",
+   "name": "Every link to a place on the same page finds it",
+   "area": "Website: Links",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-anchors-live"
+   ]
+  },
+  {
+   "id": "site-focus",
+   "name": "A reader who uses the Tab key sees where they are",
+   "area": "Website: Access",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-focus"
+   ]
+  },
+  {
+   "id": "site-scripts-off",
+   "name": "With scripts off every page shows its text, in order, with a way back",
+   "area": "Website: Scripts off",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-scripts-off"
+   ]
+  },
+  {
+   "id": "site-menu",
+   "name": "The menu opens, its rows lead to their pages, and it closes with Escape and with a press outside",
+   "area": "Website: Menu",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-menu"
+   ]
+  },
+  {
+   "id": "site-menu-keys",
+   "name": "The menu works from the keyboard alone",
+   "area": "Website: Menu",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-menu-keys"
+   ]
+  },
+  {
+   "id": "site-bar",
+   "name": "The bar hides on the way down, comes back on the way up, and its name leads home",
+   "area": "Website: Menu",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-bar"
+   ]
+  },
+  {
+   "id": "site-share",
+   "name": "The share card opens, copies the address of its page and closes",
+   "area": "Website: Share",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-share"
+   ]
+  },
+  {
+   "id": "site-search",
+   "name": "A word from the site finds its page, and the result opens at the place",
+   "area": "Website: Search",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-search"
+   ]
+  },
+  {
+   "id": "site-search-field",
+   "name": "The search field opens, clears, shows more, says when nothing is found, and closes",
+   "area": "Website: Search",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-search-field"
+   ]
+  },
+  {
+   "id": "site-wrong-address",
+   "name": "A wrong address shows the page that says so, with a working search and a way on",
+   "area": "Website: Loading",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-wrong-address"
+   ]
+  },
+  {
+   "id": "site-appendix",
+   "name": "Every part of an appendix opens and closes",
+   "area": "Website: Reading an essay",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-appendix"
+   ]
+  },
+  {
+   "id": "site-more-articles",
+   "name": "Load more shows the other articles, and each leads to its page",
+   "area": "Website: Reading an essay",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-more-articles"
+   ]
+  },
+  {
+   "id": "site-redirects",
+   "name": "Every old address leads to the page that took its place",
+   "area": "Website: Links",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/shared.mjs#site-redirects"
+   ]
+  },
+  {
+   "id": "site-mirror-search",
+   "name": "The mirror search: nine paced lines, the report, and the second report",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-mirror-search"
+   ]
+  },
+  {
+   "id": "site-mirror-search-skip",
+   "name": "The mirror search can be skipped, and done with no report",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-mirror-search-skip"
+   ]
+  },
+  {
+   "id": "site-human-or-machine",
+   "name": "Human or Machine: ten answers, the score and the backs of the cards agree",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-human-or-machine"
+   ]
+  },
+  {
+   "id": "site-human-or-machine-early",
+   "name": "Human or Machine tells a reader who reveals early what was not answered",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-human-or-machine-early"
+   ]
+  },
+  {
+   "id": "site-grammar-trap",
+   "name": "The Grammar Trap: each red word lifts out, and all go back",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-grammar-trap"
+   ]
+  },
+  {
+   "id": "site-light-line",
+   "name": "Where the light begins: the line and the marker follow the hand and answer where they rest",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-light-line"
+   ]
+  },
+  {
+   "id": "site-light-keys",
+   "name": "Where the light begins works from the keyboard",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-light-keys"
+   ]
+  },
+  {
+   "id": "site-light-tap",
+   "name": "Where the light begins: a tap on the column brings the line there",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-light-tap"
+   ]
+  },
+  {
+   "id": "site-flicker",
+   "name": "The Stitched Movie: the flicker starts, pauses and runs without the blank",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-flicker"
+   ]
+  },
+  {
+   "id": "site-close-the-gaps",
+   "name": "The Stitched Movie: the gaps close and open again",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-close-the-gaps"
+   ]
+  },
+  {
+   "id": "site-unseen-time",
+   "name": "The Stitched Movie counts the time not seen",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-unseen-time"
+   ]
+  },
+  {
+   "id": "site-law-map",
+   "name": "The map of the states tells the story of the state that is pressed",
+   "area": "Website: Artificial Minds and the Law",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/law.mjs#site-law-map"
+   ]
+  },
+  {
+   "id": "site-law-map-keys",
+   "name": "The map of the states works from the keyboard",
+   "area": "Website: Artificial Minds and the Law",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/law.mjs#site-law-map-keys"
+   ]
+  },
+  {
+   "id": "site-law-map-phone",
+   "name": "On a phone a tapped state brings up its sheet, which closes",
+   "area": "Website: Artificial Minds and the Law",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/law.mjs#site-law-map-phone"
+   ]
+  },
+  {
+   "id": "site-law-list",
+   "name": "The list under the map holds all 50 states",
+   "area": "Website: Artificial Minds and the Law",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/law.mjs#site-law-list"
+   ]
+  },
+  {
+   "id": "site-story-guess",
+   "name": "The guess gets the answer that belongs to it",
+   "area": "Website: A Likely Story",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/story.mjs#site-story-guess"
+   ]
+  },
+  {
+   "id": "site-story-twain",
+   "name": "The reader's picks among Twain's sentences are counted right",
+   "area": "Website: A Likely Story",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/story.mjs#site-story-twain"
+   ]
+  },
+  {
+   "id": "site-story-pangram",
+   "name": "Pangram runs on both passages and the dials show its scores",
+   "area": "Website: A Likely Story",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/story.mjs#site-story-pangram"
+   ]
+  },
+  {
+   "id": "site-story-pangram-mixed",
+   "name": "Pangram runs on the mixed paragraph and the dial shows its score",
+   "area": "Website: A Likely Story",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/story.mjs#site-story-pangram-mixed"
+   ]
+  },
+  {
+   "id": "site-story-humanize",
+   "name": "Each text is rewritten and then scored",
+   "area": "Website: A Likely Story",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/story.mjs#site-story-humanize"
+   ]
+  },
+  {
+   "id": "site-story-cat-and-mouse",
+   "name": "Cat and mouse goes move by move, and can be shown at once",
+   "area": "Website: A Likely Story",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/story.mjs#site-story-cat-and-mouse"
+   ]
+  },
+  {
+   "id": "site-truck-weights",
+   "name": "Each model shows its own share, drawn to size",
+   "area": "Website: Your Order Is on the Truck",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/essays.mjs#site-truck-weights"
+   ]
+  },
+  {
+   "id": "site-truck-white-text",
+   "name": "The white text of the hidden attack shows and hides",
+   "area": "Website: Your Order Is on the Truck",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/essays.mjs#site-truck-white-text"
+   ]
+  },
+  {
+   "id": "site-mind-clipping",
+   "name": "The old newspaper page opens at full size and closes three ways",
+   "area": "Website: A Talking Machine of Your Own",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/essays.mjs#site-mind-clipping"
+   ]
+  },
+  {
+   "id": "site-wide-figures",
+   "name": "A figure wider than the page can be scrolled and says so",
+   "area": "Website: How Attention Works in a Transformer",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/essays.mjs#site-wide-figures"
+   ]
+  },
+  {
+   "id": "site-names-of-minds",
+   "name": "The names of the seven minds open and close",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/essays.mjs#site-names-of-minds"
+   ]
+  },
+  {
+   "id": "site-moving-drawings",
+   "name": "The drawings at the top move, and stay still for a reader who asked for less motion",
+   "area": "Website: Drawings that move",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/essays.mjs#site-moving-drawings"
+   ]
+  },
+  {
+   "id": "site-canon-book",
+   "name": "A book opens with its own story and closes four ways",
+   "area": "Website: The AI-Future Canon",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/canon.mjs#site-canon-book"
+   ]
+  },
+  {
+   "id": "site-canon-book-keys",
+   "name": "A book opens and closes from the keyboard, which stays inside it",
+   "area": "Website: The AI-Future Canon",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/canon.mjs#site-canon-book-keys"
+   ]
+  },
+  {
+   "id": "site-canon-filter",
+   "name": "Fiction, Nonfiction and All 50 show those books",
+   "area": "Website: The AI-Future Canon",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/canon.mjs#site-canon-filter"
+   ]
+  },
+  {
+   "id": "site-canon-table",
+   "name": "The full table opens with its 70 books",
+   "area": "Website: The AI-Future Canon",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/canon.mjs#site-canon-table"
+   ]
+  },
+  {
+   "id": "site-gallery-viewer",
+   "name": "A picture opens large under its own name, steps on and back, and closes three ways",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/gallery.mjs#site-gallery-viewer"
+   ]
+  },
+  {
+   "id": "site-gallery-zoom",
+   "name": "A large picture zooms and comes back",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/gallery.mjs#site-gallery-zoom"
+   ]
+  },
+  {
+   "id": "site-gallery-step",
+   "name": "The ruler under a picture leads through the collection",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/gallery.mjs#site-gallery-step"
+   ]
+  },
+  {
+   "id": "site-gallery-note",
+   "name": "The note about a picture shows in full",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/gallery.mjs#site-gallery-note"
+   ]
+  },
+  {
+   "id": "site-gallery-address",
+   "name": "An address that names a picture opens it",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/gallery.mjs#site-gallery-address"
+   ]
+  },
+  {
+   "id": "site-gallery-share",
+   "name": "A picture's address can be copied and its file downloaded",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/gallery.mjs#site-gallery-share"
+   ]
+  },
+  {
+   "id": "site-home-cards",
+   "name": "Each of the twelve cards opens and leads to its page",
+   "area": "Website: Front page",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-home-cards"
+   ]
+  },
+  {
+   "id": "site-home-keys",
+   "name": "The cards open and close from the keyboard",
+   "area": "Website: Front page",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-home-keys"
+   ]
+  },
+  {
+   "id": "site-form-mistakes",
+   "name": "The form points out what is missing or wrong and sends nothing",
+   "area": "Website: Message form",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-form-mistakes"
+   ]
+  },
+  {
+   "id": "site-form-sent",
+   "name": "A good message is sent once, as written, and the reader is thanked",
+   "area": "Website: Message form",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-form-sent"
+   ]
+  },
+  {
+   "id": "site-form-refused",
+   "name": "A refused message says why and can be sent again",
+   "area": "Website: Message form",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-form-refused"
+   ]
+  },
+  {
+   "id": "site-form-offline",
+   "name": "With no connection the form says so and keeps the message",
+   "area": "Website: Message form",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-form-offline"
+   ]
+  },
+  {
+   "id": "site-globe",
+   "name": "The globe turns, and stays still for a reader who asked for less motion",
+   "area": "Website: About",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-globe"
+   ]
+  },
+  {
+   "id": "site-stats-figures",
+   "name": "The stats page shows the counts in its data, with every chart drawn",
+   "area": "Website: Stats",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-stats-figures"
+   ]
+  },
+  {
+   "id": "site-stats-day",
+   "name": "A day on the chart tells its numbers",
+   "area": "Website: Stats",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-stats-day"
+   ]
   }
  ]
 }

@@ -1,0 +1,156 @@
+// Runs the website's tests in one or more browsers against a local copy of the site. Started by tools/test.py site.
+//   node Tests/site/run.mjs --site FOLDER [--level quick|full] [--pages changed.txt] [--engines webkit,chromium,firefox]
+//        [--widths 375,768,1280] [--only id,id] [--page file.html] [--workers N] [--out DIR]
+// It writes one results file for each browser (ENGINE.json) and pictures of the faults into --out, prints a line for each
+// fault and ends with status 1 when there is one. A browser that is not installed is a failure, never a skip.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checks } from './files.mjs';
+import { Reader } from './lib/reader.mjs';
+import { readSite, serve } from './lib/site.mjs';
+import { tests, pagesOf } from './lib/tests.mjs';
+import './visit.mjs';
+import './shared.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ENGINES = ['webkit', 'chromium', 'firefox'], ALWAYS = ['index.html', 'about/about.html', 'site-map/site-map.html'];
+const LIMIT = 150000;            // no single test on one page takes longer
+const opt = {};
+for (let i = 2; i < process.argv.length; i += 2) {
+  const k = process.argv[i].slice(2);
+  if (!['site', 'level', 'pages', 'engines', 'widths', 'only', 'page', 'workers', 'out'].includes(k) || !process.argv[i + 1]) stop('unknown option ' + process.argv[i]);
+  opt[k] = process.argv[i + 1];
+}
+function stop(why) { console.log('ERROR the website tests could not run: ' + why); process.exit(2); }
+if (!opt.site || !fs.existsSync(path.join(opt.site, 'index.html'))) stop('--site must name a folder that holds the website (its index.html is not there)');
+for (const f of fs.readdirSync(path.join(HERE, 'pieces')).sort()) if (f.endsWith('.mjs')) await import('./pieces/' + f);
+
+const quick = opt.level === 'quick', out = path.resolve(opt.out || path.join(HERE, '../../artifacts/site'));
+const engines = (opt.engines || (quick ? 'webkit,chromium' : ENGINES.join(','))).split(','), widths = (opt.widths || '375,768,1280').split(',').map(Number);
+for (const e of engines) if (!ENGINES.includes(e)) stop(`there is no browser called ${e}; the three are ${ENGINES.join(', ')}`);
+const site = readSite(path.resolve(opt.site)), notes = [];
+fs.mkdirSync(out, { recursive: true });
+
+// ---- which pages: all of them, or the changed ones with Home, About and the site map
+let set = new Set(site.pages);
+if (quick) {
+  set = new Set(ALWAYS);
+  const changed = opt.pages ? fs.readFileSync(opt.pages, 'utf8').split(/\r?\n/).map((x) => x.trim().replace(/^\.?\//, '')).filter(Boolean) : [];
+  for (const f of changed) {
+    if (site.pages.includes(f)) set.add(f);
+    else if (!site.files.has(f)) notes.push(`${f} is not in the folder: taken as removed, and the links to it are checked`);
+    else if (!f.endsWith('.html')) {
+      // Another file: every page that names it is a changed page.
+      const name = f.split('/').pop(), users = site.pages.filter((p) => site.text(p).includes(name) || site.text(p).includes(encodeURI(name)));
+      if (users.length > 8) notes.push(`${f} is used by ${users.length} pages: run the whole site`);
+      users.slice(0, 8).forEach((p) => set.add(p));
+    }
+  }
+}
+if (opt.page) set = new Set(opt.page.split(','));
+const only = opt.only && opt.only.split(',');
+const all = [...Object.keys(checks), ...tests.flatMap((t) => [t.id, ...t.also])];
+if (only) for (const x of only) if (!all.includes(x)) stop(`there is no test called ${x}`);
+for (const x of all) if (all.indexOf(x) !== all.lastIndexOf(x)) stop(`two tests are called ${x}`);
+const wanted = (t) => !only || [t.id, ...t.also].some((x) => only.includes(x));
+
+const known = JSON.parse(fs.readFileSync(path.join(HERE, 'known-faults.json'), 'utf8'));
+for (const k of known) if (!/^\d{4}-\d\d-\d\d$/.test(k.date || '') || !k.says || !k.key || !k.id || !k.page || !k.widths || !k.engines) stop(`known-faults.json: the row of ${k.page} (${k.id}) needs its id, page, key, widths, engines, date and says`);
+
+const { base, close } = await serve(site);
+let failed = false;
+for (const engine of engines) failed = !await inBrowser(engine) || failed;
+close();
+process.exit(failed ? 1 : 0);
+
+async function inBrowser(engine) {
+  const began = Date.now(), report = { did: {}, faults: [], notes: [], questions: [] };
+  // ---- the files, which need no browser
+  const planned = new Set();
+  for (const [id, check] of Object.entries(checks)) {
+    if (only && !only.includes(id) || opt.page) continue;
+    planned.add(id);
+    try {
+      const [n, faults, more = []] = check(site);
+      report.did[id] = n;
+      for (const f of faults) report.faults.push({ id, width: 0, engine, key: f.key || f.says, ...f });
+      for (const x of more) report.notes.push({ id, ...x });
+    } catch (e) { report.faults.push({ id, page: 'the files', width: 0, engine, says: 'the check stopped: ' + e.message, key: 'STOPPED' }); }
+  }
+  const { [engine]: kind } = createRequire(path.join(HERE, '../pages/package.json'))('playwright');
+  let browser;
+  try {
+    browser = await kind.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1,localhost' } });
+  } catch (e) {
+    const why = /Executable doesn't exist|not found/i.test(e.message) ? `the browser ${engine} is not installed: cd Tests/pages && npx playwright install --with-deps ${engine}` : `the browser ${engine} does not start: ${String(e.message).split('\n').find((x) => x.trim()) || ''}`;
+    console.log('ERROR ' + why);
+    fs.writeFileSync(path.join(out, engine + '.json'), JSON.stringify({ engine, error: why, all: [...new Set(all)], planned: [] }));
+    return false;
+  }
+  const version = browser.version(), jobs = [];
+  for (const t of tests) {
+    if (!wanted(t) || (t.engines && !t.engines.includes(engine))) continue;
+    for (const page of pagesOf(t, site).filter((p) => set.has(p))) for (const width of t.widths.filter((w) => widths.includes(w))) jobs.push({ test: t, page, width });
+    if (jobs.some((j) => j.test === t)) [t.id, ...t.also].forEach((x) => { if (!only || only.includes(x)) planned.add(x); });
+  }
+  if (!jobs.length && !planned.size) stop('nothing was chosen, so nothing would be tested');
+  // Long pages first, so that no worker is left alone with one at the end.
+  const weight = (j) => fs.statSync(path.join(site.root, j.page)).size * (j.test.id === 'site-loads' ? 2 : 1);
+  jobs.sort((a, b) => weight(b) - weight(a));
+  const count = jobs.length, seconds = {};
+  const work = async () => {
+    for (let j; (j = jobs.shift());) {
+      if (!browser.isConnected()) {
+        report.faults.push({ id: j.test.id, page: 'the browser', width: 0, engine, says: `the browser closed itself, and ${jobs.length + 1} visits were not made`, key: 'CLOSED' });
+        jobs.length = 0;
+        return;
+      }
+      const t = new Reader({ site, base, browser, engine, out, report }, j), start = Date.now(), had = report.faults.length, did = report.did[j.test.id] || 0;
+      let clock;
+      try {
+        await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`was not over after ${LIMIT / 1000} seconds`)), LIMIT); })]);
+        if (report.faults.length === had && (report.did[j.test.id] || 0) === did) report.faults.push({ id: j.test.id, page: j.page, width: j.width, engine, says: 'the test ended without looking at anything', key: 'NOTHING' });
+      } catch (e) {
+        const words = String(e.message).replace(/\u001b\[\d+m/g, '').split('\n').filter((x) => x.trim() && !/^Call log|^\s*- /.test(x)).slice(0, 2).join(' ').replaceAll(base, '/').slice(0, 260);
+        const line = (String(e.stack).match(/(\w[\w-]*\.mjs):(\d+)/g) || []).find((x) => !/^(reader|run)\.mjs/.test(x)) || '';
+        await t.fault(`the test could not go on: ${words} (${line})`, { key: 'STUCK ' + line.split(':')[0] });
+      } finally { clearTimeout(clock); await t.close(); }
+      seconds[j.test.id] = (seconds[j.test.id] || 0) + (Date.now() - start) / 1000;
+      if (process.env.SITE_SHOW) console.log(`${((Date.now() - start) / 1000).toFixed(1)} s ${j.test.id} ${j.page} ${j.width}`);
+    }
+  };
+  const workers = +opt.workers || Math.max(2, Math.min(6, Math.round(os.availableParallelism() * 1.5)));
+  await Promise.all(Array.from({ length: workers }, work));
+  await browser.close().catch(() => {});
+
+  // ---- known faults are printed and do not fail; a second one like it, or a larger one, is new
+  const chosen = only ? report.faults.filter((f) => only.includes(f.id) || only.some((x) => tests.find((t) => t.id === x)?.id === f.id)) : report.faults;
+  const used = new Set(), fresh = [];
+  for (const f of chosen) {
+    const k = known.find((x) => x.id === f.id && x.page === f.page && x.key === f.key && x.widths.includes(f.width) && x.engines.includes(engine) && (x.by === undefined || f.by <= x.by + 1.5));
+    if (k) { used.add(k); f.known = `since ${k.date}: ${k.says}`; } else fresh.push(f);
+  }
+  const group = (list, more) => {
+    const m = new Map();
+    for (const f of list) { const k = f.page + '|' + f.id + '|' + f.key, g = m.get(k) || { ...f, widths: new Set() }; if (f.width) g.widths.add(f.width); if ((f.by || 0) > (g.by || 0)) Object.assign(g, { says: f.says, by: f.by, shot: f.shot || g.shot }); g.shot = g.shot || f.shot; m.set(k, g); }
+    return [...m.values()].map((g) => ({ id: g.id, page: g.page, says: g.says, key: g.key, by: g.by, widths: [...g.widths].sort((a, b) => a - b), engine, shot: g.shot, ...more(g) }));
+  };
+  const faults = group(fresh, () => ({})), old = group(chosen.filter((f) => f.known), (g) => ({ known: g.known }));
+  const cured = known.filter((k) => k.engines.includes(engine) && planned.has(k.id) && (k.page.endsWith('.html') && !checks[k.id] ? set.has(k.page) : true) && !used.has(k) && k.widths.some((w) => !w || widths.includes(w)));
+  const result = { engine, version, level: quick ? 'quick' : 'full', pages: set.size, widths, all: [...new Set(all)], planned: [...planned], did: report.did, jobs: count, seconds: Math.round((Date.now() - began) / 1000), each: Object.fromEntries(Object.entries(seconds).map(([k, v]) => [k, Math.round(v)]).sort((a, b) => b[1] - a[1])),
+    faults, known: old, cured: cured.map((k) => ({ id: k.id, page: k.page, says: k.says })), notes: report.notes, questions: report.questions, remarks: notes };
+  fs.writeFileSync(path.join(out, engine + '.json'), JSON.stringify(result, null, 1));
+  for (const f of old) console.log(`KNOWN ${f.page}: ${f.says}, at ${f.widths.join(', ') || 'any width'}, ${engine}. ${f.known}`);
+  for (const k of result.cured) console.log(`note ${k.page}: a known fault is not there any more, take it out of known-faults.json: ${k.says}`);
+  // A page with one mistake can show it in a hundred places: eight lines of a kind are printed, all of them are in the file.
+  const many = {};
+  for (const f of faults) { const k = `${f.page} [${f.id}]`; if ((many[k] = (many[k] || 0) + 1) > 8) continue; console.log(`FAULT ${f.page}: ${f.says} at ${f.widths.join(', ') || 'any width'}, ${engine} [${f.id}]${f.shot ? ' (' + f.shot + ')' : ''}`); }
+  for (const [k, n] of Object.entries(many)) if (n > 8) console.log(`FAULT ${k}: ${n - 8} more like these, all in ${engine}.json`);
+  const missed = [...planned].filter((x) => !result.did[x] && !faults.some((f) => f.id === x) && !old.some((f) => f.id === x));
+  for (const x of missed) console.log(`FAULT ${x} looked at nothing`);
+  console.log(`${faults.length || missed.length ? 'FAIL' : 'PASS'} website in ${engine} ${version}: ${set.size} pages, ${count} visits, ${planned.size} checks and tests, ${faults.length} fault(s), ${old.length} known, ${result.seconds} s with ${workers} at a time`);
+  return !faults.length && !missed.length;
+}

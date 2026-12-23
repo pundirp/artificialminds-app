@@ -7,12 +7,15 @@
   python3 tools/test.py quick --combine FOLDER      join the jobs' summaries into the level's one summary
   python3 tools/test.py quick --list                what the level holds, without running it
   python3 tools/test.py link-drift --site FOLDER    the bundle and the app's words against a copy of the website
+  python3 tools/test.py site --site FOLDER          the website itself, every page in three browsers (Tests/site/README.md)
+  python3 tools/test.py site --site FOLDER --pages changed.txt    before a publish: the pages in the list and three more
 
 What a level holds is written in Tests/REGISTER.json (Tests/README.md says how). The runner compares what was to run
 with what ran and prints one summary. The exit status is 1 when a check failed, when a check that was to run did not,
 or when the level took longer than its budget. Python 3 standard library only.
 """
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -21,10 +24,12 @@ import signal
 import subprocess
 import sys
 import time
+import types
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ("quick", "gate", "full")
-KINDS = ("unit", "check", "pages")
+SITE_LEVELS = ("site-quick", "site-full")      # the website's own levels: the command is `site`
+KINDS = ("unit", "check", "pages", "site")
 FIELDS = ("id", "name", "area", "levels", "devices")
 UNIT_TESTS = "AMCore/Tests/AMCoreTests"
 DEFAULT_LIMIT = 120          # seconds a row may take when it gives no limit of its own
@@ -67,10 +72,13 @@ def register_faults(reg):
         levels = row.get("levels") or []
         if not levels:
             faults.append(f"{name}: it belongs to no level, so it would never run")
-        faults += [f"{name}: no level is called {x}" for x in levels if x not in LEVELS]
+        faults += [f"{name}: no level is called {x}" for x in levels if x not in LEVELS + SITE_LEVELS]
+        if (row.get("kind") == "site") != bool(set(levels) & set(SITE_LEVELS)) or \
+                (row.get("kind") == "site" and set(levels) & set(LEVELS)):
+            faults.append(f"{name}: the rows of kind site, and they alone, are at {' or '.join(SITE_LEVELS)}")
         if row.get("kind") not in KINDS:
             faults.append(f"{name}: kind is {row.get('kind')}, not one of {', '.join(KINDS)}")
-        if not row.get("run"):
+        if not row.get("run") and row.get("kind") != "site":
             faults.append(f"{name}: no command to run")
         if not row.get("tests"):
             faults.append(f"{name}: names no test file")
@@ -313,6 +321,8 @@ def as_text(s, markdown=False):
              f"{sum(len(r.get('known', [])) for r in s['results'])} known fault(s). Time {seconds_words(s['seconds'])}{budget}. "
              f"Over budget: {over}.", ""]
     for r in s["results"]:
+        if s.get("short") and r["status"] == "passed" and not r.get("known"):
+            continue                               # the website has too many rows: what passed is a count above
         t = r.get("tests")
         extra = f", {t['passed']} tests passed, {t['failed']} failed, {len(t['skipped'])} skipped" if t else ""
         lines.append(f"{item}{b(r['status'])}  {r['id']}: {r['name']} ({seconds_words(r['seconds'])}{extra})")
@@ -459,21 +469,33 @@ def link_drift(a, root):
                   "link-drift")
 
 
+def site(a, root):
+    """The website: its own command, because it needs a copy of the site and its own browsers."""
+    spec = importlib.util.spec_from_file_location("site_level", os.path.join(root, "Tests", "site", "level.py"))
+    level = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(level)
+    return level.run(a, root, types.SimpleNamespace(**globals()))
+
+
 def main(argv=None, root=ROOT):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=LEVELS + ("link-drift",))
+    ap.add_argument("command", choices=LEVELS + ("link-drift", "site"))
     ap.add_argument("--kind", choices=KINDS)
     ap.add_argument("--only", nargs="+", metavar="ID")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--combine", metavar="FOLDER")
     ap.add_argument("--site", metavar="FOLDER")
+    ap.add_argument("--pages", metavar="FILE", help="site: a list of changed files, one on each line")
+    ap.add_argument("--engines", metavar="NAMES", help="site: webkit,chromium,firefox or some of them")
+    ap.add_argument("--level", choices=("quick", "full"), help="site: quick when --pages is given, else full")
     ap.add_argument("--out", default=os.path.join(root, "artifacts", "test-results"))
     ap.add_argument("--allow-missing-toolchain", action="store_true",
                     help="on a machine without Swift: run the rest and do not fail for the unit tests")
     a = ap.parse_args(argv)
     a.out = os.path.abspath(a.out)
     try:
-        return link_drift(a, root) if a.command == "link-drift" else level_command(a, root)
+        special = {"link-drift": link_drift, "site": site}
+        return special.get(a.command, level_command)(a, root)
     except Bad as e:
         print(f"STOPPED: {e}")
         return 2

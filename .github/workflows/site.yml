@@ -1,0 +1,142 @@
+# The website, tested whole: every page in three browsers at three widths, against a copy, never against the live site.
+#
+#   look:     asks GitHub for the newest commit of the public website. When that commit has been tested, the run ends here
+#   browser:  one machine for each browser: takes the copy of the site and runs tools/test.py site
+#   site:     joins the three results, writes the summary, and notes the commit as tested
+#
+# The timer asks once an hour. GitHub runs timers from the default branch alone. The note of what was tested is an entry
+# in the Actions cache named after the commit: no token and no secret.
+name: Website
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    branches: ['fable/testing-**']
+    paths: ['Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json', 'tools/*.py', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SITE: https://github.com/pundirp/artificialminds.git
+
+jobs:
+  look:
+    name: Has the website changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      commit: ${{ steps.head.outputs.commit }}
+      go: ${{ steps.say.outputs.go }}
+    steps:
+      - name: The newest commit of the website
+        id: head
+        run: |
+          commit=$(git ls-remote "$SITE" HEAD | cut -f1)
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "GitHub gave no commit for the website"; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Was it tested
+        id: mark
+        uses: actions/cache/restore@v5
+        with:
+          path: site-tested.txt
+          key: site-tested-${{ steps.head.outputs.commit }}
+          lookup-only: true
+      - name: Say so
+        id: say
+        env:
+          COMMIT: ${{ steps.head.outputs.commit }}
+          TESTED: ${{ steps.mark.outputs.cache-hit }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$TESTED" = true ]; then
+            echo "Nothing changed: commit ${COMMIT:0:8} of the website was tested before." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Commit ${COMMIT:0:8} of the website is tested now." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  browser:
+    name: ${{ matrix.engine }}
+    needs: look
+    if: ${{ needs.look.outputs.go == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium, firefox]
+    steps:
+      - name: Start the clock
+        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+      - name: The website, as published
+        env:
+          COMMIT: ${{ needs.look.outputs.commit }}
+        run: |
+          git init -q site-copy
+          git -C site-copy fetch -q --depth 1 "$SITE" "$COMMIT"
+          git -C site-copy checkout -q FETCH_HEAD
+      - name: The browser kept from an earlier run
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ matrix.engine }}-site-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
+      - name: Playwright
+        working-directory: Tests/pages
+        run: npm ci --no-audit --no-fund
+      - name: The browser
+        working-directory: Tests/pages
+        run: npx playwright install ${{ matrix.engine }}
+      - name: The system libraries it needs
+        working-directory: Tests/pages
+        run: npx playwright install-deps ${{ matrix.engine }} > /tmp/deps.txt 2>&1 || { tail -20 /tmp/deps.txt; exit 1; }
+      - name: Test the website
+        run: python3 tools/test.py site --site site-copy --engines ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: site-${{ matrix.engine }}
+          path: artifacts/test-results
+
+  site:
+    name: Website
+    needs: [look, browser]
+    if: ${{ !cancelled() && needs.look.outputs.go == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: site-*
+          path: artifacts/parts
+      - name: Join the results
+        run: python3 tools/test.py site --combine artifacts/parts
+      # A commit counts as tested when all three browsers left a result, also when they found faults: the red run has said so.
+      - name: Note the commit as tested
+        id: note
+        if: always()
+        run: |
+          n=$(find artifacts/parts -name webkit.json -o -name chromium.json -o -name firefox.json | wc -l)
+          if [ "$n" -eq 3 ]; then date -u > site-tested.txt; echo "done=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/cache/save@v5
+        if: ${{ always() && steps.note.outputs.done == 'true' }}
+        with:
+          path: site-tested.txt
+          key: site-tested-${{ needs.look.outputs.commit }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: website
+          path: artifacts/test-results

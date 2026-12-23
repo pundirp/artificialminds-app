@@ -41,7 +41,7 @@ Every row has the five fields that describe the behaviour:
 
 The rest tells the runner what to do:
 
-- `kind`: `unit` for the Swift tests, `check` for a check tool, `pages` for article layout in a browser. In the
+- `kind`: `unit` for the Swift tests, `check` for a check tool, `pages` for article layout in a browser, `site` for the website. In the
   workflow each kind has a job of its own.
 - `run`: the command, as a list of words. It runs from the top of the repository, or from `cwd`.
 - `tests`: the files that hold the test. A screen test in `UITests/Behaviours/` is named `Class/testName`.
@@ -94,6 +94,11 @@ test by its name: `check`, `check-...`, `test-...` or `test_...`.
 `Tests/pipeline/old-screen-tests.txt` lists the old test classes in `UITests/`. A branch that adds one fails the quick
 check: new screen tests go in `UITests/Behaviours/`. A branch that was at work before that folder is in use can add its
 class with `python3 Tests/pipeline/check_rules.py --write-old-list`, and the reviewer sees the list change.
+
+## The website
+
+The website has tests and a command of its own, `python3 tools/test.py site --site <folder>`, and two levels of its own,
+`site-quick` and `site-full`. `Tests/site/README.md` tells how to run them and how to add one.
 
 ## The bundle and the website
 

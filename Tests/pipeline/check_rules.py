@@ -11,6 +11,7 @@ The rules, by the name each FAIL line starts with:
   plain-runs                  no workflow can swallow the runner's failure or pass over missing Swift
   required-quick              the quick level holds what required-quick.json asks for, no less
   register                    every test has a row in Tests/REGISTER.json and every row has its test
+  site-tests                  every test of the website has a row that names its file, and every such row its test
   unit-rows                   every class of unit tests is in exactly one unit row
   old-screen-tests            no new test class joins the old ones in UITests/: new ones go in UITests/Behaviours/
   skip-reason                 a skip in the new test folders gives its reason
@@ -216,7 +217,7 @@ def register(root):
     scripts += [p for f in ("tools", "Testing") for p in files_under(root, f)
                 if re.search(r"/(check|test)([-_][\w-]+)?\.(py|js|mjs|cjs|sh)$", p) and p != "tools/test.py"]
     for p in scripts:
-        if p not in listed and p not in helpers:
+        if p not in listed and p not in helpers and not any(t.startswith(p + "#") for t in listed):
             yield p, "file", "this test has no row in Tests/REGISTER.json"
     for p, reason in helpers.items():
         if not os.path.exists(os.path.join(root, p)):
@@ -232,11 +233,46 @@ def register(root):
             yield p, name, "this test has no row in Tests/REGISTER.json"
 
     for t, ids in listed.items():
+        if "#" in t:                               # a test of the website: site_tests() looks at it
+            continue
         there = t in screen if re.fullmatch(r"\w+/test\w*", t) else os.path.exists(os.path.join(root, t))
         if not there:
             yield path, ids[0], f"its test {t} is not in the tree"
         if len(ids) > 1:
             yield path, ids[1], f"{t} already belongs to the row {ids[0]}"
+
+
+SITE = "Tests/site"
+
+
+def site_tests(root):
+    """The website's tests stand several to a file: test('site-name', ...), a check of the files, or a name in `also`."""
+    try:
+        rows = [r for r in json.loads(read(root, "Tests/REGISTER.json")).get("rows", []) if r.get("kind") == "site"]
+    except (OSError, ValueError):
+        return                                      # the rule "register" has said so
+    if not os.path.isdir(os.path.join(root, SITE)):
+        return
+    written = {}
+    for p in files_under(root, SITE):
+        if p.endswith(".mjs") and "/lib/" not in p:
+            code = re.sub(r"//.*", "", read(root, p))
+            names = re.findall(r"\btest\('(site-[\w-]+)'|^  '(site-[\w-]+)': \(", code, re.M)
+            names = {a or b for a, b in names if a or b}
+            for block in re.findall(r"const ALSO = \[([^\]]*)\]|for \(const \[id, \w+\] of (\[\[.*?\]\])\)", code, re.S):
+                names |= set(re.findall(r"'(site-[\w-]+)'", "".join(block)))
+            for n in names:
+                written[n] = p
+    named = {}
+    for r in rows:
+        named[r.get("id")] = [t for t in r.get("tests", [])]
+    for n, p in sorted(written.items()):
+        if n not in named:
+            yield p, n, "this test has no row in Tests/REGISTER.json"
+        elif named[n] != [f"{p}#{n}"]:
+            yield "Tests/REGISTER.json", n, f"its row must name its test: {p}#{n}"
+    for n in sorted(set(named) - set(written)):
+        yield "Tests/REGISTER.json", n, "its test is not in the tree"
 
 
 def unit_rows(root):
@@ -375,7 +411,7 @@ def required_quick(root):
 
 
 RULES = {"continue-on-error": continue_on_error, "hosted-mac": hosted_mac, "quick-workflow": quick_workflow,
-         "plain-runs": plain_runs, "required-quick": required_quick, "register": register,
+         "plain-runs": plain_runs, "required-quick": required_quick, "register": register, "site-tests": site_tests,
          "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
          "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network}
 
