@@ -79,7 +79,7 @@ extension FingerCase {
 
     /// The reader's bar, brought back by a small pull when reading on has sent it away.
     func showTheBar(file: StaticString = #filePath, line: UInt = #line) {
-        if !isInReach(app.readerLogo) { drag(40, rest: 0.05, speed: 300) }
+        if !isInReach(app.readerLogo) { drag(40, from: CGPoint(x: pagePart.midX, y: window.midY), speed: 300) }
         until("the reader's bar is there", file: file, line: line) { isInReach(app.readerLogo) }
     }
 
@@ -131,7 +131,7 @@ extension FingerCase {
     @discardableResult
     func openSettings(file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         openMenu(file: file, line: line)
-        tap(app.buttons["Settings"].firstMatch, "Settings in the Menu", file: file, line: line)
+        tap(app.buttons["menu-settings"].firstMatch, "Settings in the Menu", file: file, line: line)
         let title = any("settings-title")
         appears(title, "Settings", file: file, line: line)
         atRest(title)

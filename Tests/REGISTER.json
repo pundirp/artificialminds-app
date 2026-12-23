@@ -504,7 +504,7 @@
   },
   {
    "id": "copy-link-says-so",
-   "name": "Copy link at an essay's end says that the link is copied",
+   "name": "Share at an essay's end opens the choices, and Copy link says that the link is copied",
    "area": "Share",
    "levels": [
     "gate",
@@ -516,7 +516,7 @@
    ],
    "kind": "screen",
    "tests": [
-    "ShareTests/testCopyLinkSaysThatItCopied"
+    "ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo"
    ]
   },
   {
