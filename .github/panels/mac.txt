@@ -1,1 +1,1 @@
-Run 3: a public initializer; AMCore on Linux
+Run 4: pictures kept, tests read the list in one go; the nearest old classes on the owner's Mac

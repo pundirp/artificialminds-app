@@ -31,6 +31,9 @@ final class PanelsTests: XCTestCase {
         a.name = "PN-\(name)"
         a.lifetime = .keepAlways
         add(a)
+        if let folder = ProcessInfo.processInfo.environment["PN_OUT"] {
+            try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent("\(device)-\(name).png"))
+        }
     }
 
     private func launch(_ path: String? = nil, size: String? = nil) {
@@ -44,7 +47,8 @@ final class PanelsTests: XCTestCase {
     @discardableResult
     private func openSearch() -> XCUIElement {
         let button = app.buttons["Search"].firstMatch
-        XCTAssertTrue(button.wait(for: \.isHittable, toEqual: true, timeout: 40))
+        XCTAssertTrue(button.waitForExistence(timeout: 40))
+        sleep(2)
         button.tap()
         let field = app.textFields["search-field"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))
@@ -128,10 +132,24 @@ final class PanelsTests: XCTestCase {
 
     /// The left edge of the title in the first line of a row, and the right edge of its number when it has one.
     private func edges(_ row: XCUIElement, _ p: Pixels) -> (number: CGFloat?, title: CGFloat) {
-        let f = row.frame
-        let runs = p.runs(CGRect(x: 0, y: f.minY + 8, width: window.width, height: 26), gap: 5)
-        let numbered = !((row.value as? String) ?? "").isEmpty
-        return numbered ? (runs[0].1, runs[1].0) : (nil, runs[0].0)
+        edges(row.frame, (row.value as? String) ?? "", p)
+    }
+    private func edges(_ f: CGRect, _ number: String, _ p: Pixels) -> (number: CGFloat?, title: CGFloat) {
+        let runs = p.runs(CGRect(x: f.minX, y: f.minY + 8, width: f.width, height: 26), gap: 5)
+        return !number.isEmpty ? (runs[0].1, runs[1].0) : (nil, runs[0].0)
+    }
+
+    /// The rows of the list as they stand now, read in one go.
+    private func rowsNow() throws -> [(id: String, label: String, value: String, frame: CGRect)] {
+        var out: [(String, String, String, CGRect)] = []
+        func walk(_ e: XCUIElementSnapshot) {
+            if e.elementType == .button, e.identifier == "search-group" || e.identifier == "search-section" {
+                out.append((e.identifier, e.label, (e.value as? String) ?? "", e.frame))
+            }
+            e.children.forEach(walk)
+        }
+        walk(try app.snapshot())
+        return out
     }
 
     private func webText(_ words: String) -> XCUIElement {
@@ -154,9 +172,16 @@ final class PanelsTests: XCTestCase {
         XCTAssertTrue(ok, "\(name): \(text.frame)")
     }
 
+    private func experimentIsUp(_ name: String) {
+        let trace = app.descendants(matching: .any)["experiment-trace"].firstMatch
+        XCTAssertTrue(trace.waitForExistence(timeout: 20), name)
+        sleep(4)
+        shot(name)
+    }
+
     // MARK: Search
 
-    func testTheWholeSiteMapBeforeTyping() {
+    func testTheWholeSiteMapBeforeTyping() throws {
         launch()
         openSearch()
         sleep(1)
@@ -164,28 +189,29 @@ final class PanelsTests: XCTestCase {
         var seen: [String] = [], parts: [String: [String]] = [:], current = "", ends = 0
         var numbers: [CGFloat] = [], titles: [CGFloat] = [], rows: [CGFloat] = []
         var last = ""
+        let v = view
         for _ in 0..<90 {
-            let p = pixels, v = view
+            let p = pixels
             // The rows wholly on the screen, from the top down.
-            let shown = (articles.allElementsBoundByIndex + sections.allElementsBoundByIndex)
-                .map { ($0, $0.frame) }.filter { $0.1.minY >= v.minY && $0.1.maxY <= v.maxY }.sorted { $0.1.minY < $1.1.minY }
-            for (e, f) in shown {
-                XCTAssertGreaterThanOrEqual(f.height, 43.5, e.label)
-                if e.identifier == "search-group" {
+            let shown = try rowsNow().filter { $0.frame.minY >= v.minY && $0.frame.maxY <= v.maxY }.sorted { $0.frame.minY < $1.frame.minY }
+            for e in shown {
+                XCTAssertGreaterThanOrEqual(e.frame.height, 43.5, e.label)
+                let x = edges(e.frame, e.value, p)
+                if e.id == "search-group" {
                     current = e.label
                     if !seen.contains(current) {
                         seen.append(current)
-                        let x = edges(e, p)
                         if let n = x.number { numbers.append(n) }
                         titles.append(x.title)
                     }
                 } else if !current.isEmpty, !(parts[current] ?? []).contains(e.label) {
                     parts[current, default: []].append(e.label)
-                    let x = edges(e, p)
-                    if (parts["Folding a Protein, Folding a Shirt"] ?? []).count < 3 || current != "Folding a Protein, Folding a Shirt" { rows.append(x.title) }
+                    // Article 11's networks stand one step further in.
+                    let network = current == Self.titles[10] && Int(e.value) != nil
+                    if network { XCTAssertEqual(x.title, rows.min()! + 30, accuracy: 4, e.label) } else { rows.append(x.title) }
                 }
             }
-            let now = shown.map(\.0.label).joined()
+            let now = shown.map(\.label).joined()
             if now == last { ends += 1; if ends == 2 { break } } else { ends = 0; last = now }
             drag(min(260, v.height * 0.6))
         }
@@ -328,7 +354,7 @@ final class PanelsTests: XCTestCase {
         XCTAssertTrue(articles.firstMatch.waitForExistence(timeout: 10))
         bring(mirror, "the experiment")
         mirror.tap()
-        landed("Mirror Search", "open-3-experiment")
+        experimentIsUp("open-3-experiment")
         app.terminate()
         // A sentence.
         launch()
@@ -468,7 +494,7 @@ final class PanelsTests: XCTestCase {
         let mirror = app.buttons["contents-mirror-search"].firstMatch
         for _ in 0..<6 where !mirror.isHittable { app.scrollViews["contents-list"].firstMatch.swipeUp(velocity: .slow) }
         mirror.tap()
-        landed("Mirror Search", "contents-8-experiment")
+        experimentIsUp("contents-8-experiment")
     }
 
     func testContentsOfTheTwelveNetworks() {
