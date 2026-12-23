@@ -1,2 +1,0 @@
-# Run 4: the clock over the iPad's column; the page layer at every size on the iPhone SE.
-jobs: ipad:ReaderBarShareTests/testClockWithTheColumnOpen+ReaderBarShareTests/testClockGoesToTheTop+ReaderBarShareTests/testBarStaysForContentsAndTurns+ReaderLayerFixTests/testOneColumnWithContentsOpenAndClosed release se:ReaderBarShareTests+ReaderLayerFixTests+ReaderLayerStep4Tests
