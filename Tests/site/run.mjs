@@ -11,13 +11,15 @@ import { fileURLToPath } from 'node:url';
 import { checks } from './files.mjs';
 import { Reader } from './lib/reader.mjs';
 import { readSite, serve } from './lib/site.mjs';
+import { chosenPages, inCut } from './lib/chosen.mjs';
+import { matches } from './lib/known.mjs';
 import { tests, pagesOf } from './lib/tests.mjs';
-import './visit.mjs';
+import { WAITING } from './visit.mjs';
 import './shared.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ENGINES = ['webkit', 'chromium', 'firefox'], ALWAYS = ['index.html', 'about/about.html', 'site-map/site-map.html'];
-const LIMIT = 150000;            // no single test on one page takes longer
+const LIMIT = 300000;            // no single test on one page takes longer
 const opt = {};
 for (let i = 2; i < process.argv.length; i += 2) {
   const k = process.argv[i].slice(2);
@@ -38,30 +40,32 @@ const site = readSite(path.resolve(opt.site)), notes = [];
 fs.mkdirSync(out, { recursive: true });
 
 // ---- which pages: all of them, or the changed ones with Home, About and the site map
-let set = new Set(site.pages), extra = new Set();
+let set = new Set(site.pages), extra = new Set(), first = 'index.html';
 if (quick) {
   set = new Set(ALWAYS);
-  const changed = opt.pages ? fs.readFileSync(opt.pages, 'utf8').split(/\r?\n/).map((x) => x.trim().replace(/^\.?\//, '')).filter(Boolean) : [];
-  const touched = new Set();
-  for (const f of changed) {
-    if (site.pages.includes(f)) touched.add(f);
-    else if (!site.files.has(f)) notes.push(`${f} is not in the folder: taken as removed, and the links to it are checked`);
-    else if (!f.endsWith('.html')) {
-      // Another file: every page that names it is a changed page.
-      const name = f.split('/').pop(), users = site.pages.filter((p) => site.text(p).includes(name) || site.text(p).includes(encodeURI(name)));
-      if (users.length > 8) notes.push(`${f} is used by ${users.length} pages: run the whole site`);
-      users.slice(0, 8).forEach((p) => touched.add(p));
-    }
-  }
-  // Home, About and the site map are visited after every change. What stands on them alone is pressed when they changed.
-  touched.forEach((p) => set.add(p));
-  if (opt.pages) extra = new Set(ALWAYS.filter((p) => !touched.has(p)));
+  const { touched, shared, remarks } = chosenPages(opt.pages, site, stop);
+  notes.push(...remarks);
+  touched.forEach((p) => set.add(p)); shared.forEach((p) => set.add(p));
+  // What stands on a page alone is pressed when that page changed. A page that only uses a changed shared file, and Home,
+  // About and the site map, get the tests that every page gets.
+  extra = new Set([...set].filter((p) => !touched.has(p)));
+  first = [...touched].find((p) => site.text(p).includes('id="am-mini"')) || first;
 }
-if (opt.page) set = new Set(opt.page.split(','));
+if (opt.page) for (const p of set = new Set(opt.page.split(','))) if (!site.pages.includes(p)) stop(`the site has no page ${p}`);
 const only = opt.only && opt.only.split(',');
-const all = [...Object.keys(checks), ...tests.flatMap((t) => [t.id, ...t.also])];
+const AFTER = 'site-after-a-press', all = [...Object.keys(checks), AFTER, ...tests.flatMap((t) => [t.id, ...t.also])];
 if (only) for (const x of only) if (!all.includes(x)) stop(`there is no test called ${x}`);
+for (const w of WAITING) if (!all.includes(w.test)) stop(`waiting.json: ${w.where} waits for the test ${w.test}, and there is no such test`);
 for (const x of all) if (all.indexOf(x) !== all.lastIndexOf(x)) stop(`two tests are called ${x}`);
+// The register holds where each test runs. A test that was cut down to fewer widths or browsers says so here.
+if (fs.existsSync(path.join(HERE, '../REGISTER.json'))) {
+  const rows = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(HERE, '../REGISTER.json'), 'utf8')).rows.filter((r) => r.kind === 'site').map((r) => [r.id, r]));
+  for (const t of tests) for (const id of [t.id, ...t.also]) if (rows[id]) {
+    const says = [(rows[id].widths || []).join(), (rows[id].engines || ENGINES).join()], does = [t.widths.join(), (t.engines || ENGINES).join()];
+    if (says[0] !== does[0] || says[1] !== does[1]) stop(`${id} runs at ${does.join(' in ')}, and its row in Tests/REGISTER.json has ${says.join(' in ')}`);
+    if (!pagesOf(t, site).length) stop(`${id} finds no page of the site that holds what it tests`);
+  }
+}
 const wanted = (t) => !only || [t.id, ...t.also].some((x) => only.includes(x));
 
 const known = JSON.parse(fs.readFileSync(path.join(HERE, 'known-faults.json'), 'utf8'));
@@ -102,15 +106,19 @@ async function inBrowser(engine) {
   const version = browser.version(), jobs = [];
   for (const t of tests) {
     if (!wanted(t) || (t.engines && !t.engines.includes(engine))) continue;
-    for (const page of pagesOf(t, site).filter((p) => set.has(p) && (common.has(t.id) || !extra.has(p)))) for (const width of t.widths.filter((w) => widths.includes(w))) jobs.push({ test: t, page, width });
+    for (const page of pagesOf(t, site).filter((p) => set.has(p) && (common.has(t.id) || !extra.has(p)))) for (const width of t.widths.filter((w) => widths.includes(w))) {
+      if (quick && !opt.page && !inCut(t, common.has(t.id), page, width, engine, { first, extra })) continue;
+      jobs.push({ test: t, page, width, quick });
+    }
   }
   // Long pages first, so that no worker is left alone with one at the end.
   const weight = (j) => fs.statSync(path.join(site.root, j.page)).size * (j.test.id === 'site-loads' ? 2 : 1);
   jobs.sort((a, b) => weight(b) - weight(a));
   jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % ofParts === part - 1));
   for (const { test: t } of jobs) for (const x of [t.id, ...t.also]) if (!only || only.includes(x)) planned.add(x);
+  if (jobs.length) planned.add(AFTER);
   if (!planned.size) stop('nothing was chosen, so nothing would be tested');
-  const count = jobs.length, seconds = {}, made = new Set(jobs.flatMap((j) => [j.test.id, ...j.test.also].map((x) => [x, j.page, j.width].join('|'))));
+  const count = jobs.length, seconds = {}, made = new Set();      // the visits that were made to their end
   const start = () => kind.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1,localhost' } });
   // Two pages in one Firefox take the mouse from each other in the middle of a drag, so there each worker has its own.
   const work = async (shared) => {
@@ -133,25 +141,33 @@ async function inBrowser(engine) {
         const words = String(e.message).replace(/\u001b\[\d+m/g, '').split('\n').filter((x) => x.trim() && !/^Call log|^\s*- /.test(x)).slice(0, 2).join(' ').replaceAll(base, '/').slice(0, 260);
         const line = (String(e.stack).match(/(\w[\w-]*\.mjs):(\d+)/g) || []).find((x) => !/^(reader|run)\.mjs/.test(x)) || '';
         await t.fault(`the test could not go on: ${words} (${line})`, { key: 'STUCK ' + line.split(':')[0] });
-      } finally { clearTimeout(clock); await t.close(); }
+      } finally {
+        clearTimeout(clock);
+        // Whatever the test did, no script may have stopped and nobody outside may have been asked.
+        t.did(AFTER);
+        for (const x of [j.test.id, ...j.test.also, AFTER]) made.add([x, j.page, j.width].join('|'));
+        for (const [says, key] of t.tell()) await t.fault(says, { id: AFTER, key, shot: false });
+        await t.close();
+      }
       seconds[j.test.id] = (seconds[j.test.id] || 0) + (Date.now() - then) / 1000;
       if (process.env.SITE_SHOW) console.log(`${((Date.now() - then) / 1000).toFixed(1)} s ${j.test.id} ${j.page} ${j.width}`);
     }
   };
-  const workers = +opt.workers || Math.max(2, Math.min(5, os.availableParallelism() + 1));
+  const workers = +opt.workers || Math.max(2, Math.min(4, os.availableParallelism()));
   await Promise.all(Array.from({ length: workers }, () => work(engine === 'firefox' ? null : browser)));
   await browser.close().catch(() => {});
 
   // ---- known faults are printed and do not fail; a second one like it, or a larger one, is new
-  const chosen = only ? report.faults.filter((f) => only.includes(f.id) || only.some((x) => tests.find((t) => t.id === x)?.id === f.id)) : report.faults;
-  const used = new Set(), fresh = [];
+  const chosen = only ? report.faults.filter((f) => f.id === AFTER || only.includes(f.id) || only.some((x) => tests.find((t) => t.id === x)?.id === f.id)) : report.faults;
+  // A row of the list answers for one fault at each of its widths, once. lib/known.mjs says when the two are the same.
+  const used = new Set(), spent = new Set(), fresh = [];
   for (const f of chosen) {
-    const k = known.find((x) => x.id === f.id && x.page === f.page && x.key === f.key && x.widths.includes(f.width) && x.engines.includes(engine) && (x.by === undefined || f.by <= x.by + 1.5));
-    if (k) { used.add(k); f.known = `since ${k.date}: ${k.says}`; } else fresh.push(f);
+    const k = known.find((x) => matches(x, f, engine) && !spent.has(known.indexOf(x) + '|' + f.width + '|' + (f.visit || '')));
+    if (k) { used.add(k); spent.add(known.indexOf(k) + '|' + f.width + '|' + (f.visit || '')); f.known = `since ${k.date}: ${k.says}`; } else fresh.push(f);
   }
   const group = (list, more) => {
     const m = new Map();
-    for (const f of list) { const k = f.page + '|' + f.id + '|' + f.key, g = m.get(k) || { ...f, widths: new Set() }; if (f.width) g.widths.add(f.width); if ((f.by || 0) > (g.by || 0)) Object.assign(g, { says: f.says, by: f.by, shot: f.shot || g.shot }); g.shot = g.shot || f.shot; m.set(k, g); }
+    for (const f of list) { const k = f.page + '|' + f.id + '|' + f.key + (f.known || ''), g = m.get(k) || { ...f, widths: new Set() }; if (f.width) g.widths.add(f.width); if ((f.by || 0) > (g.by || 0)) Object.assign(g, { says: f.says, by: f.by, shot: f.shot || g.shot }); g.shot = g.shot || f.shot; m.set(k, g); }
     return [...m.values()].map((g) => ({ id: g.id, page: g.page, says: g.says, key: g.key, by: g.by, widths: [...g.widths].sort((a, b) => a - b), engine, shot: g.shot, ...more(g) }));
   };
   const faults = group(fresh, () => ({})), old = group(chosen.filter((f) => f.known), (g) => ({ known: g.known }));

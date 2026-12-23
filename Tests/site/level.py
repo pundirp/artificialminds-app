@@ -1,10 +1,12 @@
 """The website's two levels, for tools/test.py site. Python 3 standard library only.
 
-site-quick   a publish: the changed pages, Home, About and the site map, in WebKit and Chromium
+site-quick   a publish: the cut. The changed pages, Home, About and the site map, in WebKit and Chromium. lib/chosen.mjs
+             says which tests are in it and where they run
 site-full    every page, in WebKit, Chromium and Firefox
 
 Tests/site/run.mjs does the work and leaves one results file for each browser. This file compares those with the rows of
-kind "site" in Tests/REGISTER.json: a row whose test did not run, or that ran in fewer browsers than the level has, fails.
+kind "site" in Tests/REGISTER.json: a row whose test did not run, or that ran in fewer browsers than the row has, fails.
+In the cut a test may run in one of the two browsers.
 """
 import json
 import os
@@ -53,7 +55,8 @@ def run(a, root, runner):
         if not os.path.isdir(os.path.join(root, "Tests", "pages", "node_modules", "playwright")):
             raise runner.Bad("the browser tools are not installed: cd Tests/pages && npm ci")
         parts = work(a, root, level, engines, out, began)
-    budget = reg["levels"].get(level, {}).get("budget_seconds")
+    # The budget is one for GitHub's machines. On a person's own computer the time is told and fails nothing.
+    budget = reg["levels"].get(level, {}).get("budget_seconds") if os.environ.get("GITHUB_ACTIONS") else None
     s = join(rows, parts, engines, level, whole, a, runner, time.time() - began, budget)
     code = runner.finish(s, a.out, level if a.combine or engines == whole else f"{level}-{'-'.join(engines)}" + (a.part or "").replace("/", "-of-"))
     tell(parts)
@@ -68,11 +71,11 @@ def run(a, root, runner):
 
 def state(s, parts):
     """What site.yml may note about the commit. passed: it need not be tested again. failed: the site has a fault, and
-    every later run stays red. untested: something else went wrong, such as a lost machine, so the next hour tries again."""
+    every later run stays red. lost: something else went wrong, such as a lost machine, so the next hour tries again."""
     if s["ok"]:
         return "passed"
     whole = len(parts) == len(ENGINES["site-full"]) and not any(p.get("error") for p in parts)
-    return "failed" if whole and any(p["faults"] for p in parts) else "untested"
+    return "failed" if whole and any(p["faults"] for p in parts) else "lost"
 
 
 def short(s):
@@ -170,7 +173,7 @@ def join(rows, parts, engines, level, whole, a, runner, seconds, budget):
             continue
         ran = [p for p in by.values() if id in p.get("planned", [])]
         here = [p for p in by.values() if not p.get("error")]
-        if (level == "site-quick" or a.part) and here and not ran and all(id in p["all"] for p in here):
+        if (level == "site-quick" or a.part or not set(engines) & set(row.get("engines", engines))) and here and not ran and all(id in p["all"] for p in here):
             away.append(id)                        # none of the chosen pages holds what this row tests
             continue
         expected.append(row)
@@ -180,6 +183,8 @@ def join(rows, parts, engines, level, whole, a, runner, seconds, budget):
         r["seconds"] = sum(p.get("each", {}).get(id, 0) for p in ran)
         for e in engines:
             p = by.get(e)
+            if e not in row.get("engines", engines) or (level == "site-quick" and p and not p.get("error") and id not in p["planned"]):
+                continue
             if p is None or p.get("error"):
                 r["why"].append(f"it did not run in {NAMES[e]}")
             elif id not in p["planned"]:
@@ -221,7 +226,7 @@ def join(rows, parts, engines, level, whole, a, runner, seconds, budget):
     s["results"].sort(key=lambda r: r["status"] == "passed")
     s["notes"] = list(dict.fromkeys(s["notes"]))
     if away:
-        s["notes"].append(f"{len(away)} tests belong to " + ("the other machines" if a.part else "pages that did not change")
+        s["notes"].append(f"{len(away)} tests belong to " + ("the other machines or browsers" if a.part or level == "site-full" else "pages that did not change, or to the whole run,")
                           + " and were not run")
     s["ok"] = not s["problems"]
     return s

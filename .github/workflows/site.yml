@@ -4,12 +4,14 @@
 #             When it failed before, the run ends here, red, with the faults: it stays red until a new commit passes
 #   browser:  two machines for each browser, which share the visits: each takes the copy of the site and runs tools/test.py site
 #   site:     joins the six results, writes the summary, and notes the commit as passed or failed
-#   issue:    after a failed run, opens one issue for that commit of the website, or brings it up to date
+#   issue:    keeps one issue: opened when a commit fails, brought up to date while it lasts, closed when a commit passes
 #
 # The timer asks once an hour. GitHub runs timers from the default branch alone. What is known about a commit is an entry
 # in the Actions cache, named after the commit and after these tests: when the tests change, the commit is tested again.
-# A run that lost a machine or its time leaves no note, so the next hour tries again. There is no secret. The issue is
-# written with the workflow's own token, by a job that may write issues and nothing else. A push to a branch opens none.
+# A commit that has both notes, because one run saw a fault and another did not, is red: a new commit of the website or a
+# change of the tests clears it. A run that lost a machine or its time leaves the note "lost", and the next hour tries again;
+# the second time that happens to a commit, the issue says so. There is no secret. The issue is written with the workflow's
+# own token, by a job that may write issues and nothing else, and from the default branch alone.
 name: Website
 
 on:
@@ -43,6 +45,8 @@ jobs:
       commit: ${{ steps.head.outputs.commit }}
       name: ${{ steps.head.outputs.name }}
       go: ${{ steps.say.outputs.go }}
+      failed: ${{ steps.failed.outputs.cache-hit }}
+      lost: ${{ steps.lost.outputs.cache-hit }}
     steps:
       - uses: actions/checkout@v7
       - name: The newest commit of the website
@@ -67,6 +71,13 @@ jobs:
         with:
           path: site-mark.md
           key: site-failed-${{ steps.head.outputs.name }}
+      - name: Was its run lost before
+        id: lost
+        uses: actions/cache/restore@v5
+        with:
+          path: site-mark.md
+          key: site-lost-${{ steps.head.outputs.name }}
+          lookup-only: true
       - name: Say so
         id: say
         env:
@@ -74,13 +85,14 @@ jobs:
           PASSED: ${{ steps.passed.outputs.cache-hit }}
           FAILED: ${{ steps.failed.outputs.cache-hit }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$PASSED" = true ]; then
-            echo "Nothing changed: commit ${COMMIT:0:8} of the website has passed." | tee -a "$GITHUB_STEP_SUMMARY"
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          elif [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$FAILED" = true ]; then
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$FAILED" = true ]; then
             echo "Still red: commit ${COMMIT:0:8} of the website failed its tests, and no newer commit is there." | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$PASSED" = true ]; then echo "Another run of the same commit passed. A commit that failed once stays red until the website or the tests change." | tee -a "$GITHUB_STEP_SUMMARY"; fi
             tee -a "$GITHUB_STEP_SUMMARY" < site-mark.md
             exit 1
+          elif [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$PASSED" = true ]; then
+            echo "Nothing changed: commit ${COMMIT:0:8} of the website has passed." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "go=false" >> "$GITHUB_OUTPUT"
           else
             echo "Commit ${COMMIT:0:8} of the website is tested now." | tee -a "$GITHUB_STEP_SUMMARY"
             echo "go=true" >> "$GITHUB_OUTPUT"
@@ -136,6 +148,8 @@ jobs:
     if: ${{ !cancelled() && needs.look.outputs.go == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    outputs:
+      state: ${{ steps.note.outputs.state }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
@@ -144,17 +158,17 @@ jobs:
           path: artifacts/parts
       - name: Join the results
         run: python3 tools/test.py site --combine artifacts/parts
-      # passed, failed or untested: Tests/site/level.py says which. An untested commit gets no note.
+      # passed, failed or lost: Tests/site/level.py says which.
       - name: What to note about the commit
         id: note
         if: always()
         run: |
-          state=$(cat artifacts/test-results/site-state.txt 2>/dev/null || echo untested)
+          state=$(cat artifacts/test-results/site-state.txt 2>/dev/null || echo lost)
           echo "The commit is noted as: $state"
           echo "state=$state" >> "$GITHUB_OUTPUT"
           cp artifacts/test-results/issue.md site-mark.md 2>/dev/null || echo "No faults were written down." > site-mark.md
       - uses: actions/cache/save@v5
-        if: ${{ always() && (steps.note.outputs.state == 'passed' || steps.note.outputs.state == 'failed') }}
+        if: ${{ always() && (steps.note.outputs.state == 'passed' || steps.note.outputs.state == 'failed' || steps.note.outputs.state == 'lost') }}
         with:
           path: site-mark.md
           key: site-${{ steps.note.outputs.state }}-${{ needs.look.outputs.name }}
@@ -165,29 +179,34 @@ jobs:
           path: artifacts/test-results
 
   issue:
-    name: Tell it in an issue
+    name: The issue
     needs: [look, site]
-    if: ${{ !cancelled() && needs.look.outputs.go == 'true' && needs.site.result != 'success' && github.event_name != 'push' }}
+    # From the default branch alone. A lost run is told the second time. A commit that failed before and passes now keeps its
+    # issue: one of the two runs saw a fault.
+    if: >-
+      ${{ !cancelled() && github.event_name != 'push' && github.ref_name == github.event.repository.default_branch
+      && needs.look.outputs.go == 'true'
+      && (needs.site.outputs.state == 'failed'
+      || (needs.site.outputs.state == 'passed' && needs.look.outputs.failed != 'true')
+      || (needs.site.outputs.state != 'passed' && needs.look.outputs.lost == 'true')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
+      contents: read
       issues: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
+        if: ${{ needs.site.outputs.state == 'failed' }}
         with:
-          pattern: website
+          name: website
           path: result
-      - name: Open the issue of this commit, or bring it up to date
+      - name: Open the one issue, bring it up to date, or close it
         env:
           GH_TOKEN: ${{ github.token }}
+          STATE: ${{ needs.site.outputs.state }}
           COMMIT: ${{ needs.look.outputs.commit }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          title="Website commit ${COMMIT:0:12} fails its tests"
-          { echo "The newest run: $RUN"; echo; cat result/website/issue.md result/issue.md 2>/dev/null || echo "The run ended before the results were joined. Its page shows where."; } > body.md
-          number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq ".[] | select(.pull_request == null and .title == \"$title\") | .number" | head -1)
-          if [ -n "$number" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$number" -F body=@body.md -f state=open --jq .html_url
-          else
-            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@body.md --jq .html_url
-          fi
+          case "$STATE" in passed|failed) ;; *) STATE=untested ;; esac
+          python3 Tests/site/issue.py "$STATE" --commit "$COMMIT" --run "$RUN" --faults result/issue.md

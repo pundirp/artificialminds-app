@@ -1,16 +1,25 @@
 // The figures of the other essays that a reader can press, the moving drawings at their tops, and the wide figures.
+import { TRUTH } from '../files-more.mjs';
 import { test } from '../lib/tests.mjs';
 import { layout } from '../visit.mjs';
 
 test('site-truck-weights', { pages: ['feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html'], covers: ['#wk-share button'] }, async (t) => {
   await t.open();
-  const n = await t.p.locator('#wk-share .wk-live button').count(), seen = new Set();
-  await t.expect(n >= 5, `the figure offers ${n} models, five were there`);
+  // The share is worked out here anew: 3.6 bits for each number in the weights, 4 bytes for each token of text (truth.json).
+  const n = await t.p.locator('#wk-share .wk-live button').count(), seen = new Set(), models = t.facts.models, box = TRUTH.fixed['weights box'];
+  const big = (x) => x >= 1e12 ? `${Math.round(x / 1e10) / 100} trillion` : `${Math.round(x / 1e7) / 100} billion`;
+  await t.expect(n === Object.keys(models).length, `the figure offers ${n} models, and its list has ${Object.keys(models).length}`);
   for (let i = 0; i < n; i++) {
     const b = t.p.locator('#wk-share .wk-live button').nth(i), name = await t.words(b);
     await t.press(b, { calm: 350 });
-    await t.expect(await b.getAttribute('aria-pressed') === 'true', `${name} was picked and is not marked`);
-    await t.expect((await t.words('#wk-share .wk-note')).startsWith(name.split(' ')[0]), `${name} was picked and the note tells of another model`);
+    await t.expect(async () => await b.getAttribute('aria-pressed') === 'true', `${name} was picked and is not marked`);
+    const m = models[name], right = m && (m.weights * box['bits in a number'] / 8) / (m.tokens * box['bytes in a token']) * 100;
+    if (!await t.expect(m, `"${name}" is not in the figure's own list`)) continue;
+    await t.expect(async () => await t.words('#wk-share .wk-pct') === String(Number(right.toPrecision(2))) + '%', async () => `for ${name} the figure says ${await t.words('#wk-share .wk-pct')}, and its numbers give ${Number(right.toPrecision(2))}%`);
+    await t.expect(async () => t.starts(await t.words('#wk-share .wk-note'), `${m.full}, ${m.maker}, ${m.date}: ${big(m.tokens)} tokens of text, ${big(m.weights)} numbers in the weights.`) && /mixture-of-experts/.test(await t.words('#wk-share .wk-note')) === m.moe, async () => `the note about ${name} reads "${await t.words('#wk-share .wk-note')}"`);
+    // A square too small to see gets a ring round it.
+    await t.expect(async () => await t.p.locator('#wk-share .wk-ring').isVisible() === (Math.sqrt(right / 100) * 100 < 2.2), `for ${name} the ring that shows where the tiny square lies is ${Math.sqrt(right / 100) * 100 < 2.2 ? 'missing' : 'there without need'}`);
+    await t.expect(async () => (await t.words('#wk-share .wk-note')).startsWith(name.split(' ')[0]), `${name} was picked and the note tells of another model`);
     const share = parseFloat(await t.words('#wk-share .wk-pct')), side = await t.p.evaluate(() => document.querySelector('.wk-kept').getBoundingClientRect().width / document.querySelector('.wk-sq').getBoundingClientRect().width);
     await t.expect(Math.abs(Math.sqrt(share / 100) - side) < .02, `for ${name} the small square is not drawn to the share it states, ${share}%`);
     seen.add(share);
@@ -23,10 +32,10 @@ test('site-truck-white-text', { pages: ['feeding-an-ai-agent-the-facts/your-orde
   const b = t.p.locator('#fig-hidden-line .ia-toggle'), colours = () => t.p.locator('#fig-hidden-line .hidden-line').evaluate((e) => getComputedStyle(e).color + getComputedStyle(e).backgroundColor);
   const was = await colours();
   await t.press(b, { calm: 600 });
-  await t.expect(await colours() !== was, 'Show the white text was pressed and the hidden line stays white');
-  await t.expect(await t.words(b) === 'Hide the white text', 'the button does not offer to hide the text again');
+  await t.expect(async () => await colours() !== was, 'Show the white text was pressed and the hidden line stays white');
+  await t.expect(async () => await t.words(b) === 'Hide the white text', 'the button does not offer to hide the text again');
   await t.press(b, { calm: 600 });
-  await t.expect(await colours() === was, 'Hide the white text does not hide it');
+  await t.expect(async () => await colours() === was, 'Hide the white text does not hide it');
   t.did();
 });
 test('site-mind-clipping', { pages: ['artificial-mind-of-your-own/a-talking-machine-of-your-own.html'], covers: ['#clip-box button'] }, async (t) => {
@@ -34,10 +43,10 @@ test('site-mind-clipping', { pages: ['artificial-mind-of-your-own/a-talking-mach
   const link = '.clip-more a', box = '#clip-box';
   for (const way of ['close', 'escape', 'back']) {
     await t.press(link, { calm: 500 });
-    if (!await t.expect(await t.sees(box), 'The whole page at full size opens nothing')) return;
-    await t.expect(await t.p.evaluate(() => { const s = document.querySelector('.clip-box-scroll'), i = s.querySelector('img'); return i && i.naturalWidth > 2000 && s.scrollWidth > s.clientWidth; }), 'the old newspaper page is not shown at its full size');
+    if (!await t.expect(async () => await t.sees(box), 'The whole page at full size opens nothing')) return;
+    await t.expect(async () => await t.p.evaluate(() => { const s = document.querySelector('.clip-box-scroll'), i = s.querySelector('img'); return i && i.naturalWidth > 2000 && s.scrollWidth > s.clientWidth; }), 'the old newspaper page is not shown at its full size');
     if (way === 'close') await t.press('.clip-close', { calm: 400 }); else if (way === 'escape') await t.key('Escape', 400); else { await t.p.goBack().catch(() => {}); await t.pause(400); }
-    await t.expect(await t.gone(box, 2500), way === 'close' ? 'Close does not close the newspaper page' : way === 'escape' ? 'Escape does not close the newspaper page' : "the browser's Back does not close the newspaper page");
+    await t.expect(async () => await t.gone(box, 2500), way === 'close' ? 'Close does not close the newspaper page' : way === 'escape' ? 'Escape does not close the newspaper page' : "the browser's Back does not close the newspaper page");
     await t.expect(t.p.url().includes('a-talking-machine-of-your-own'), 'closing the newspaper page leaves the essay');
   }
   t.did();
@@ -58,14 +67,17 @@ test('site-wide-figures', { pages: (s) => s.pages.filter((p) => s.text(p).includ
 test('site-names-of-minds', { pages: ['stillpoint/stillpoint.html'], covers: ['.who'] }, async (t) => {
   await t.open();
   const shown = () => t.p.evaluate(() => { const e = document.getElementById('who-names'), s = getComputedStyle(e); return s.visibility === 'visible' && +s.opacity > .9 && s.display !== 'none'; });
-  await t.expect(!await shown(), 'the list of the seven minds is open before anyone asks');
+  await t.expect(async () => !await shown(), 'the list of the seven minds is open before anyone asks');
   await t.press('.who', { calm: 500 });
-  await t.expect(await shown() && await t.p.locator('#who-names > span').count() === 7, 'the words "seven artificial minds" were pressed and seven names do not show');
+  await t.expect(async () => await shown() && await t.p.locator('#who-names > span').count() === 7, 'the words "seven artificial minds" were pressed and seven names do not show');
   const b = await t.still('#who-names');
+  // The seven are the makers of the pictures in the collection, and no other.
+  const names = await t.p.locator('#who-names > span').allInnerTexts(), makers = new Set(Object.values(t.facts.pictures).flatMap((x) => x.artist.split(/ featuring | and |, /)));
+  await t.expect(names.length === makers.size && names.every((x) => makers.has(x.trim())), `the list names ${names.join(', ')}, and the pictures were made by ${[...makers].join(', ')}`);
   await t.expect(b.x >= -1 && b.x + b.width <= t.width + 1, 'the list of names stands partly outside the window');
   await t.p.mouse.move(5, 5);
   await t.press('h1,h2,.text p:last-of-type', { calm: 500 });
-  await t.expect(!await shown(), 'a press elsewhere does not close the list of names');
+  await t.expect(async () => !await shown(), 'a press elsewhere does not close the list of names');
   t.did();
 });
 // The drawing at the top moves, and stays still for a reader who asked their device for less motion.
@@ -78,8 +90,8 @@ test('site-moving-drawings', { pages: Object.keys(HEROES), widths: [1280] }, asy
   // Three of the drawings move by WebGL. A browser without it gets the still drawing, as the pages promise.
   const still = /getContext\(['"]webgl/.test(t.site.text(t.page)) && !await t.p.evaluate(() => !!document.createElement('canvas').getContext('webgl'));
   if (still) t.note(`${t.engine} here has no WebGL: the drawing stays still, as it should then`);
-  await t.expect(await frames(still ? 6 : 26, 260) > 1 === !still, still ? 'without WebGL the drawing at the top does not stay as it is' : 'the drawing at the top does not move');
+  await t.expect(async () => await frames(still ? 6 : 26, 260) > 1 === !still, still ? 'without WebGL the drawing at the top does not stay as it is' : 'the drawing at the top does not move');
   await t.open(t.page, { calm: true }); await t.pause(900);
-  await t.expect(await frames(6, 300) === 1, 'the drawing at the top moves although the reader asked for less motion');
+  await t.expect(async () => await frames(6, 300) === 1, 'the drawing at the top moves although the reader asked for less motion');
   t.did();
 });

@@ -8,7 +8,8 @@
   python3 tools/test.py quick --list                what the level holds, without running it
   python3 tools/test.py link-drift --site FOLDER    the bundle and the app's words against a copy of the website
   python3 tools/test.py site --site FOLDER          the website itself, every page in three browsers (Tests/site/README.md)
-  python3 tools/test.py site --site FOLDER --pages changed.txt    before a publish: the pages in the list and three more
+  python3 tools/test.py site --site FOLDER --pages changed.txt    the cut: the pages in the list and three more
+  python3 tools/test.py site-prepublish --base CLONE --overlay CHANGED    before a publish: the same cut, in fifteen lines
 
 What a level holds is written in Tests/REGISTER.json (Tests/README.md says how). The runner compares what was to run
 with what ran and prints one summary. The exit status is 1 when a check failed, when a check that was to run did not,
@@ -477,15 +478,26 @@ def site(a, root):
     return level.run(a, root, types.SimpleNamespace(**globals()))
 
 
+def site_prepublish(a, root):
+    """The short test before a publish. It prints its own summary, at most fifteen lines."""
+    spec = importlib.util.spec_from_file_location("site_prepublish", os.path.join(root, "Tests", "site", "prepublish.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.run(a, root)
+
+
 def main(argv=None, root=ROOT):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=LEVELS + ("link-drift", "site"))
+    ap.add_argument("command", choices=LEVELS + ("link-drift", "site", "site-prepublish"))
     ap.add_argument("--kind", choices=KINDS)
     ap.add_argument("--only", nargs="+", metavar="ID")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--combine", metavar="FOLDER")
     ap.add_argument("--site", metavar="FOLDER")
     ap.add_argument("--pages", metavar="FILE", help="site: a list of changed files, one on each line")
+    ap.add_argument("--base", metavar="FOLDER", help="site-prepublish: a clone of the published site")
+    ap.add_argument("--overlay", metavar="FOLDER", help="site-prepublish: the changed files alone, at their paths in the site")
+    ap.add_argument("--deleted", metavar="FILE", help="site-prepublish: a list of the files that go, one on each line")
     ap.add_argument("--engines", metavar="NAMES", help="site: webkit,chromium,firefox or some of them")
     ap.add_argument("--part", metavar="1/2", help="site: one half of the visits, for a machine that shares the work")
     ap.add_argument("--level", choices=("quick", "full"), help="site: quick when --pages is given, else full")
@@ -495,7 +507,7 @@ def main(argv=None, root=ROOT):
     a = ap.parse_args(argv)
     a.out = os.path.abspath(a.out)
     try:
-        special = {"link-drift": link_drift, "site": site}
+        special = {"link-drift": link_drift, "site": site, "site-prepublish": site_prepublish}
         return special.get(a.command, level_command)(a, root)
     except Bad as e:
         print(f"STOPPED: {e}")

@@ -6,8 +6,10 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import textwrap
+import time
 import unittest
 from unittest import mock
 
@@ -44,7 +46,7 @@ class Site(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = folder.name
-        clean = {k: v for k, v in os.environ.items() if k not in ("GITHUB_STEP_SUMMARY", "AM_JOB_STARTED")}
+        clean = {k: v for k, v in os.environ.items() if k not in ("GITHUB_STEP_SUMMARY", "AM_JOB_STARTED", "GITHUB_ACTIONS")}
         patch = mock.patch.dict(os.environ, clean, clear=True)
         patch.start()
         self.addCleanup(patch.stop)
@@ -55,8 +57,8 @@ class Site(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
 
-    def combine(self, parts, rows=None, *args):
-        self.put("Tests/REGISTER.json", json.dumps({"levels": {"quick": {}, "gate": {}, "full": {}},
+    def combine(self, parts, rows=None, *args, levels=None):
+        self.put("Tests/REGISTER.json", json.dumps({"levels": levels or {"quick": {}, "gate": {}, "full": {}},
                                                     "rows": rows or [row("site-a"), row("site-b")]}))
         with open(os.path.join(ROOT, "Tests", "site", "level.py"), encoding="utf-8") as f:
             self.put("Tests/site/level.py", f.read())
@@ -121,6 +123,25 @@ class Site(unittest.TestCase):
         self.assertEqual(status, 0, out)
         self.assertIn("1 tests belong to pages that did not change", out)
 
+    def test_a_row_for_some_browsers_is_asked_of_those_alone(self):
+        rows = [row("site-a"), row("site-b", engines=["chromium"])]
+        parts = [result("webkit", planned=["site-a"]), result("chromium"), result("firefox", planned=["site-a"])]
+        self.assertEqual(self.combine(parts, rows)[0], 0)
+        status, out = self.combine([result(e, planned=["site-a"]) for e in ENGINES], rows)
+        self.assertEqual(status, 1)
+        self.assertIn("site-b", out)
+        status, out = self.combine(parts)                 # and a row for all three is not content with one
+        self.assertEqual(status, 1)
+        self.assertIn("it was not planned in Safari's engine", out)
+
+    def test_the_budget_counts_on_github_and_not_on_a_persons_computer(self):
+        slow = [result(e, began=time.time() - 5000) for e in ENGINES]
+        levels = {"quick": {}, "gate": {}, "full": {}, "site-full": {"budget_seconds": 900}}
+        for there, status in ((False, 0), (True, 1)):
+            self.put("Tests/REGISTER.json", "")
+            with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"} if there else {}):
+                self.assertEqual(self.combine(slow, None, levels=levels)[0], status)
+
     def test_a_test_with_no_row_fails(self):
         status, out = self.combine([result(e) for e in ENGINES], [row("site-a")])
         self.assertEqual(status, 1)
@@ -162,7 +183,7 @@ class Site(unittest.TestCase):
         self.assertEqual(state, "failed")
         self.assertIn("about/about.html, 375, webkit: words are cut", text)
         self.assertNotIn("@someone", text)
-        self.assertEqual(self.note([{"engine": "webkit", "error": "it died", "all": [], "planned": []}, *clean[1:]])[0], "untested")
+        self.assertEqual(self.note([{"engine": "webkit", "error": "it died", "all": [], "planned": []}, *clean[1:]])[0], "lost")
 
     def step(self, name, env, files):
         """Runs a step of site.yml in a folder of its own, with a gh that writes down what it is asked."""
@@ -194,30 +215,87 @@ class Site(unittest.TestCase):
         self.assertIn("words are cut", out)
         code, out, read = self.step("Say so", {"GITHUB_EVENT_NAME": "schedule", "PASSED": "true", "FAILED": ""}, {})
         self.assertEqual((code, read("out")), (0, "go=false\n"), out)
+        code, out, _ = self.step("Say so", {"GITHUB_EVENT_NAME": "schedule", "PASSED": "true", "FAILED": "true"}, mark)
+        self.assertEqual(code, 1, "a commit with both notes must stay red: " + out)
+        self.assertIn("Another run of the same commit passed", out)
         for event, failed in (("schedule", ""), ("workflow_dispatch", "true")):
             code, out, read = self.step("Say so", {"GITHUB_EVENT_NAME": event, "PASSED": "", "FAILED": failed}, mark)
             self.assertEqual((code, read("out")), (0, "go=true\n"), out)
 
-    def test_a_failed_run_opens_one_issue_and_then_updates_it(self):
-        name, files = "Open the issue of this commit, or bring it up to date", {"result/website/issue.md": "words are cut\n"}
-        code, out, read = self.step(name, {"HAVE": ""}, files)
-        self.assertEqual(code, 0, out)
-        self.assertIn("repos/o/r/issues -f title=Website commit aaaaaaaaaaaa fails its tests", read("asked"))
-        self.assertNotIn("PATCH", read("asked"))
-        self.assertIn("words are cut", read("body.md"))
-        code, out, read = self.step(name, {"HAVE": "7\n"}, files)
-        self.assertEqual(code, 0, out)
-        self.assertIn("-X PATCH repos/o/r/issues/7", read("asked"))
-        self.assertEqual(len(read("asked").splitlines()), 2)
-        code, out, read = self.step(name, {"HAVE": ""}, {"x": ""})
-        self.assertEqual(code, 0, out)
-        self.assertIn("ended before the results were joined", read("body.md"))
+    def issue(self, state, issues, commit="b" * 40, faults="words are cut @someone\n"):
+        """Runs issue.py against a stand-in for GitHub that holds a list of issues, and gives back that list."""
+        folder = tempfile.mkdtemp(dir=self.root)
+        store = os.path.join(folder, "store.json")
+        with open(store, "w", encoding="utf-8") as f:
+            json.dump(issues, f)
+        with open(os.path.join(folder, "issue.md"), "w", encoding="utf-8") as f:
+            f.write(faults)
+        os.makedirs(os.path.join(folder, "bin"))
+        with open(os.path.join(folder, "bin", "gh"), "w", encoding="utf-8") as f:
+            f.write(f"#!{sys.executable}\nSTORE = {store!r}\n" + textwrap.dedent("""
+                import json, sys
+                a, all = sys.argv[2:], json.load(open(STORE))
+                if a[0] == "--paginate":
+                    [print(json.dumps({"number": i["number"], "body": i["body"]})) for i in all if i["state"] == "open"]
+                else:
+                    data, last = json.load(sys.stdin), a[2].split("/")
+                    if last[-1] == "issues":
+                        all.append({"number": len(all) + 1, "state": "open", "comments": [], **data}); print(json.dumps(all[-1]))
+                    elif last[-1] == "comments":
+                        all[int(last[-2]) - 1]["comments"].append(data["body"])
+                    else:
+                        all[int(last[-1]) - 1].update(data)
+                json.dump(all, open(STORE, "w"))
+                """))
+        os.chmod(os.path.join(folder, "bin", "gh"), 0o755)
+        env = {"PATH": os.path.join(folder, "bin") + ":" + os.environ["PATH"], "GITHUB_REPOSITORY": "o/r"}
+        p = subprocess.run([sys.executable, os.path.join(ROOT, "Tests", "site", "issue.py"), state, "--commit", commit, "--run",
+                            "the-run", "--faults", os.path.join(folder, "issue.md")], env=env, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        with open(store, encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_a_lasting_fault_has_one_issue_which_closes_when_a_commit_passes(self):
+        other = {"number": 1, "state": "open", "body": "somebody's own issue", "comments": []}
+        issues = self.issue("failed", [other])
+        self.assertEqual(len(issues), 2)
+        self.assertIn("words are cut", issues[1]["body"])
+        self.assertNotIn("@someone", issues[1]["body"])
+        for commit in ("c" * 40, "d" * 40):               # two more commits of the website, both red
+            issues = self.issue("failed", issues, commit)
+        self.assertEqual([i["state"] for i in issues], ["open", "open"])
+        self.assertIn("Now: website commit dddddddddddd", issues[1]["body"])
+        self.assertRegex(issues[1]["body"], "Red since .* website commit bbbbbbbbbbbb")
+        issues = self.issue("passed", issues, "e" * 40)
+        self.assertEqual([i["state"] for i in issues], ["open", "closed"])
+        self.assertIn("eeeeeeeeeeee of the website passes", issues[1]["comments"][-1])
+        self.assertEqual(self.issue("passed", issues), issues)                       # a green day says nothing twice
+        issues = self.issue("failed", issues, "f" * 40)                              # the next fault has an issue of its own
+        self.assertEqual([i["state"] for i in issues], ["open", "closed", "open"])
+
+    def test_a_second_open_issue_is_closed_as_a_double(self):
+        issues = self.issue("failed", [])
+        issues.append({**issues[0], "number": 2})
+        issues = self.issue("untested", issues)
+        self.assertEqual([i["state"] for i in issues], ["open", "closed"])
+        self.assertEqual(issues[0]["title"], "The website could not be tested")
+
+    def test_the_known_faults_that_let_more_through_are_named(self):
+        diff = load("known_faults_diff", "Tests", "site", "known_faults_diff.py")
+        one = {"id": "site-a", "page": "a.html", "key": "CUT", "widths": [375], "engines": ["webkit"], "date": "2026-12-23", "says": "cut", "by": 4}
+        key, wide, words = lambda r: (r["id"], r["key"], r.get("by")), ("widths", "engines"), lambda r: r["says"]
+        look = lambda old, new: list(diff.compare(old, new, key, wide, words))
+        self.assertEqual(look([one], [one]), [])
+        self.assertEqual(look([], [one]), [(True, "ADDED    cut")])
+        self.assertEqual(look([one], []), [(False, "removed  cut")])
+        self.assertEqual(look([one], [{**one, "widths": [375, 768]}]), [(True, "WIDENED  cut: widths 768")])
+        self.assertTrue(any(x for x, _ in look([one], [{**one, "by": 40}])))                   # a larger size is a new row
 
     def test_the_rules_find_a_token_that_may_write_more(self):
         self.put("Tests/site/a.mjs", "")
         with open(os.path.join(ROOT, ".github", "workflows", "site.yml"), encoding="utf-8") as f:
             text = f.read()
-        for wrong in (text.replace("contents: read", "contents: write"), text + "\npermissions: write-all\n"):
+        for wrong in (text.replace("contents: read", "contents: write", 1), text + "\npermissions: write-all\n"):
             self.put(".github/workflows/site.yml", wrong)
             self.assertEqual([x[2] for x in rules.site_workflow(self.root)], ["its token may write issues in one job and nothing else"])
 

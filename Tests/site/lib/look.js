@@ -11,14 +11,17 @@
     return (home ? '#' + home.id + ' > ' : '') + own;
   };
   const item = (kind, e, words, by) => { const r = e.getBoundingClientRect(); return { kind, where: place(e), words: flat(words).slice(0, 70), ...(by === undefined ? {} : { by }), box: [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round) }; };
-  const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], controls: [], unjudged: 0, texts: 0, images: 0, named: 0 };
+  const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], controls: [], odd: [], pale: [], unjudged: 0, texts: 0, images: 0, named: 0 };
+
+  // A picture that is kept in the page has no file name: a short mark made of its bytes stands for it.
+  const mark = (s) => { let h = 7; for (let k = 0; k < s.length; k += 7) h = (h * 31 + s.charCodeAt(k)) >>> 0; return h.toString(36); };
 
   // ---- pictures: loaded, and drawn in their own shape
   for (const i of document.images) {
     if (!i.currentSrc && !i.getAttribute('src')) { if (drawn(i)) out.pictures.push(item('EMPTY', i, i.alt || 'a picture with no file')); continue; }
     if (!drawn(i)) continue;
     out.images++;
-    const file = i.currentSrc.startsWith('data:') ? 'a picture kept in the page' : decodeURI(i.currentSrc.split('/').pop());
+    const file = i.currentSrc.startsWith('data:') ? 'a picture kept in the page, ' + mark(i.currentSrc) : decodeURI(i.currentSrc.split('/').pop());
     if (!i.complete || !i.naturalWidth) { out.pictures.push({ ...item('LOST', i, file), index: [...document.images].indexOf(i) }); continue; }
     const s = style(i), w = i.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), h = i.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
     if (s.objectFit !== 'fill' || w < 8 || h < 8) continue;
@@ -86,6 +89,11 @@
   for (let n; (n = walk.nextNode());) {
     const e = n.parentElement;
     if (!flat(n.data) || !e || e.closest('script,style,noscript,option,[aria-hidden=true]') || !seen(e) || !drawn(e)) continue;
+    // Words that a script left when it had nothing to say, and words nobody can read.
+    const odd = /\[object \w+\]|\bundefined\b(?=\s*(?:$|NaN|\[object|[,.]?\s*undefined))|\bNaN\b/.exec(n.data);
+    if (odd && !e.closest('code,pre')) out.odd.push(item('ODD', e, n.data));
+    if (!e.ownerSVGElement && parseFloat(style(e).fontSize) < 7 && flat(n.data).length > 2) out.odd.push(item('TINY', e, n.data, Math.round(parseFloat(style(e).fontSize) * 10) / 10));
+    if (e.ownerSVGElement && !e.closest('[disabled]')) { const f = style(e).fill, g = f && !f.startsWith('url') && ground(e.ownerSVGElement); if (g) { const c = rgba(f), r = ratio(over([c[0], c[1], c[2], c[3] * +style(e).fillOpacity], g.base), g.base); if (r < 1.25) out.pale.push(item('INKLESS', e, n.data)); } }
     if (e.ownerSVGElement || e.closest('[disabled],[aria-disabled=true]')) { out.unjudged++; continue; }
     const s = style(e), g = ground(e);
     if (!g || s.position === 'absolute' && s.zIndex !== 'auto') { out.unjudged++; continue; }
@@ -94,6 +102,7 @@
     const r = ratio(over([c[0], c[1], c[2], c[3] * g.faint], g.base), g.base), need = large ? 3 : 4.5;
     if (r < need - .02) { const key = place(e) + s.color; const had = lowest.get(key); if (had) had.more++; else lowest.set(key, { ...item('FAINT', e, n.data, Math.round(r * 100) / 100), need, more: 0, colour: s.color }); }
   }
+  // The key of a pale place holds its words and how many such places there are: one more pale word is another fault.
   out.contrast = [...lowest.values()];
   const purple = (c) => {
     const [r, g, b, a] = rgba(c); if (a < .1) return false;
@@ -112,5 +121,11 @@
   // ---- controls that no test presses
   const live = 'button,summary,input:not([type=hidden]),select,textarea,video,audio,[contenteditable=true],[role=button],[role=slider],[role=tab],[role=checkbox],[role=switch]';
   for (const e of document.querySelectorAll(live)) if (!covered || !e.matches(covered) && !e.closest(covered)) out.controls.push(item('UNTESTED', e, e.getAttribute('aria-label') || e.textContent || e.id || e.tagName));
+  // A thing that reacts to a press and is no button: it carries its own onclick, or the pointer turns into a hand over it.
+  for (const e of document.body.querySelectorAll('*')) {
+    if (e.matches(live) || e.closest('a,button,summary,label,[role=button],[data-site-press]') || covered && e.closest(covered)) continue;
+    const hand = style(e).cursor === 'pointer' && style(e.parentElement).cursor !== 'pointer';
+    if ((e.hasAttribute('onclick') || hand) && drawn(e)) out.controls.push(item('UNTESTED', e, e.getAttribute('aria-label') || e.textContent || e.tagName));
+  }
   return out;
 })

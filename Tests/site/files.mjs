@@ -1,10 +1,11 @@
 // What can be read in the files, with no browser: links, lists, addresses that must not be there, the house rules.
 // Each check gives back [how much it looked at, faults, notes]. A fault: { page, says, key }.
-import { ADDRESS, inside, parts, tags, words } from './lib/site.mjs';
+import { more, privateMore } from './files-more.mjs';
+import { ADDRESS, inside, parts, tags, unescape, words } from './lib/site.mjs';
 
 const COUNTER = /^(gc\.zgo\.at|[\w-]+\.goatcounter\.com)$/;
 // Names that a script of the page makes, and that the file does not hold: the search, a query, an open appendix part.
-const MADE = /^(search$|q=|apx2-|wk-)/;
+const MADE = /^(search$|q=|wk-)/;
 
 // A style without its comments and without the questions it asks the browser (@supports).
 const bare = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@supports[^{]*\{/g, '@supports {');
@@ -26,8 +27,9 @@ export const checks = {
       if (!to || !href.trim()) return;
       n++;
       if (to.broken || !s.files.has(to.file)) return faults.push({ page, says: `${what} leads to a file that is not there: ${href.slice(0, 110)}` });
-      const [id, text] = to.hash.split(':~:');
-      if (id && to.file.endsWith('.html') && !MADE.test(id)) { const name = decodeURIComponent(id); if (!idsOf(to.file).has(name)) faults.push({ page, says: `${what} leads to a place that is not on the page: ${href.slice(0, 110)}` }); }
+      const [id] = to.hash.split(':~:');
+      if (id.startsWith('apx2-')) { if (!s.text(to.file).includes(`data-apx2-part="${decodeURIComponent(id.slice(5))}"`)) faults.push({ page, says: `${what} leads to a part of the appendix that is not there: ${href.slice(0, 110)}` }); }
+      else if (id && to.file.endsWith('.html') && !MADE.test(id)) { const name = decodeURIComponent(id); if (!idsOf(to.file).has(name)) faults.push({ page, says: `${what} leads to a place that is not on the page: ${href.slice(0, 110)}` }); }
     };
     for (const page of [...s.pages, ...s.redirects]) {
       const p = parts(s.text(page));
@@ -51,7 +53,9 @@ export const checks = {
     for (const p of JSON.parse(s.text('search-index.json')).pieces) {
       if (!s.files.has(p.u)) { faults.push({ page: 'search-index.json', says: `the search lists a page that is not there: ${p.u}` }); continue; }
       const lost = p.s.map((x) => x[0]).filter((x) => { n++; return !text(p.u).includes(flat(x)); });
-      if (lost.length) faults.push({ page: p.u, says: `the search holds ${lost.length} sentence(s) that are not on the page, the first: "${lost[0].slice(0, 80)}"`, key: 'STALE', by: lost.length });
+      // One fault for each sentence, so that a known one hides no other.
+      for (const x of lost.slice(0, 12)) faults.push({ page: p.u, says: `the search holds a sentence that is not on the page: "${x.slice(0, 90)}"`, key: `STALE "${x.slice(0, 60)}"` });
+      if (lost.length > 12) faults.push({ page: p.u, says: `and ${lost.length - 12} more sentences of the search are not on the page`, key: 'STALE-MORE' });
     }
     for (const page of s.pages) for (const { tag, a } of tags(parts(s.text(page)).markup)) {
       if (tag !== 'a' || !a.href || !a.href.includes(':~:text=')) continue;
@@ -92,13 +96,15 @@ export const checks = {
     for (const f of s.files) {
       if (!/\.(html|js|json|xml|txt|md|css|svg)$/.test(f)) continue;
       n++;
-      const t = s.text(f).replace(/data:[\w/+.;-]+;base64,[A-Za-z0-9+/=]+/g, '');
+      // The signs are turned back first: someone&#64;example.com is an address too.
+      const t = unescape(s.text(f).replace(/data:[\w/+.;-]+;base64,[A-Za-z0-9+/=]+/g, ''));
       const mails = [...t.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)].map((m) => m[0]).filter((m) => !/@(example|.*\.example)\.(com|org|net)$|@\d|\.(png|jpe?g|webp|avif|svg)$/i.test(m));
       if (mails.length) faults.push({ page: f, says: `${mails.length} email address(es) stand in the file`, key: 'EMAIL' });
       const calls = [...t.matchAll(/(?<![\d.\-\/\w%#=])(?:\+1[ .-]?)?(?:\(\d{3}\) ?|\d{3}[-.])\d{3}[-.]\d{4}(?![\d\-.]*\d)/g)].map((m) => m[0]).concat([...t.matchAll(/href="tel:/g)].map(() => 'tel'));
       if (calls.length) faults.push({ page: f, says: `${calls.length} telephone number(s) stand in the file`, key: 'PHONE' });
     }
-    return [n, faults];
+    const [k, others] = privateMore(s);
+    return [n + k, [...faults, ...others]];
   },
 
   'site-machine-note': (s) => {
@@ -143,4 +149,5 @@ export const checks = {
     for (const page of s.pages) { const n = words(s.text(page)).split(dash).length - 1; if (n) notes.push({ page, says: `${n} long dash(es) in the page's words` }); }
     return [s.pages.length, [], notes];
   },
+  ...more,
 };

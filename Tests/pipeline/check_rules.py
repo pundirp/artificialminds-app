@@ -262,6 +262,7 @@ def site_tests(root):
             names = {a or b for a, b in names if a or b}
             for block in re.findall(r"const ALSO = \[([^\]]*)\]|for \(const \[id, \w+\] of (\[\[.*?\]\])\)", code, re.S):
                 names |= set(re.findall(r"'(site-[\w-]+)'", "".join(block)))
+            names |= set(re.findall(r"const AFTER = '(site-[\w-]+)'", code))     # run.mjs asks this after every test
             for n in names:
                 written[n] = p
     named = {}
@@ -274,6 +275,23 @@ def site_tests(root):
             yield "Tests/REGISTER.json", n, f"its row must name its test: {p}#{n}"
     for n in sorted(set(named) - set(written)):
         yield "Tests/REGISTER.json", n, "its test is not in the tree"
+    # A known fault is one fault: its test, page, thing, widths, browsers, the day it was seen, and what a reader sees.
+    path = SITE + "/known-faults.json"
+    if not os.path.exists(os.path.join(root, path)):
+        return
+    seen = set()
+    for r in json.loads(read(root, path)):
+        who = f"{r.get('page')} ({r.get('id')})"
+        if not all(r.get(k) for k in ("id", "page", "key", "widths", "engines", "date", "says")):
+            yield path, who, "a known fault needs its id, page, key, widths, engines, date and says"
+        elif not re.fullmatch(r"20\d\d-[01]\d-[0-3]\d", r["date"]) or len(r["says"]) < 20:
+            yield path, who, "a known fault needs the day it was first seen and the words of what a reader sees"
+        elif r["id"] not in written:
+            yield path, who, "a known fault of a test that is not in the tree"
+        k = json.dumps([r.get(x) for x in ("id", "page", "key", "widths", "engines", "by")])
+        if k in seen:
+            yield path, who, "the same known fault stands there twice"
+        seen.add(k)
 
 
 def site_workflow(root):

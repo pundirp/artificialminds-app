@@ -27,7 +27,7 @@ export function readSite(root) {
 
 const MARK = { acute: '\u0301', grave: '\u0300', uml: '\u0308', circ: '\u0302', tilde: '\u0303', cedil: '\u0327', ring: '\u030a', caron: '\u030c' };
 const SIGN = { times: '\u00d7', thinsp: '\u2009', ensp: ' ', emsp: ' ', hellip: '\u2026', bull: '\u2022', rarr: '\u2192', larr: '\u2190', minus: '\u2212', deg: '\u00b0', shy: '', zwj: '', zwnj: '' };
-const unescape = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+export const unescape = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&rsquo;/g, '\u2019').replace(/&lsquo;/g, '\u2018').replace(/&ldquo;/g, '\u201c').replace(/&rdquo;/g, '\u201d')
   .replace(/&middot;/g, '\u00b7').replace(/&ndash;/g, '\u2013').replace(/&([a-zA-Z])(acute|grave|uml|circ|tilde|cedil|ring|caron);/g, (_, l, m) => (l + MARK[m]).normalize('NFC')).replace(/&(times|thinsp|ensp|emsp|hellip|bull|rarr|larr|minus|deg|shy|zwj|zwnj);/g, (_, n) => SIGN[n])
   .replace(/&amp;/g, '&');
@@ -54,6 +54,9 @@ export function* tags(markup) {
 export function words(source) {
   return unescape(parts(source).markup.replace(/<(?!\/?(?:a|b|i|em|strong|span|sup|sub|cite|q|abbr|code|mark|small)\b)[^>]+>/gi, ' ').replace(/<[^>]+>/g, '')).replace(/[\s\u00a0]+/g, ' ');
 }
+
+// The words of a small piece of markup, each entity turned into its sign.
+export const plain = (html) => unescape(html.replace(/<!--[\s\S]*?-->/g, '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '')).replace(/[\s\u00a0]+/g, ' ').trim();
 
 // An address as written on a page: null when it leads outside, else the file it names and what follows the #.
 export function inside(href, from) {

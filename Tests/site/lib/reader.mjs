@@ -2,9 +2,13 @@
 // what does not go as the page promises. Every test gets one of these as `t`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { factsOf } from './facts.mjs';
 import { fontFile, standIns } from '../../pages/lib/fonts.mjs';
 
 export const WIDTHS = { 375: 667, 768: 1024, 1280: 800 };
+// How much longer than a person a wait may take before it counts as "it did not come". A wait ends as soon as the thing is
+// there, so patience costs time only when something is broken. A busy machine needs it.
+const PATIENCE = 4;
 // The site's words are set in letters that Apple's devices have and Linux lacks. The app's page checks bring pinned letters of
 // the same width, and the same ones serve here, so that every machine breaks the lines where an Apple reader's does.
 const LETTERS = '/page-tests-font/';
@@ -19,9 +23,19 @@ export class Reader {
     this.asked = []; this.trouble = []; this.outside = []; this.shots = 0;
   }
 
-  async open(address = this.page, { scripts = true, calm = false, storage } = {}) {
-    if (this.context) await this.context.close();
-    this.context = await this.browser.newContext({ viewport: { width: this.width, height: WIDTHS[this.width] }, javaScriptEnabled: scripts, reducedMotion: calm ? 'reduce' : 'no-preference',
+  // Refused messages and the like: what a test brings about on purpose is taken out of `trouble` by the words it names.
+  excuse(pattern) { this.excused = pattern; }
+  // Script errors, lost files and outside requests of the whole visit, whatever was pressed. run.mjs asks after every test.
+  tell() {
+    const list = [...new Set(this.trouble.filter((x) => !this.excused?.test(x)))].map((x) => [x, x]);
+    for (const h of new Set(this.outside.map((o) => o.host))) list.push([`the page asks an outside address for something: ${h}`, `OUTSIDE ${h}`]);
+    if (this.asked.some((h) => h === 'gc.zgo.at') && this.asked.filter((h) => h !== 'gc.zgo.at').length > 6) list.push(['the visit counter is asked again and again', 'COUNTER']);
+    return list;
+  }
+
+  async open(address = this.page, { scripts = true, calm = false, dark = false, clock = false, storage } = {}) {
+    await this.close();
+    this.context = await this.browser.newContext({ viewport: { width: this.width, height: WIDTHS[this.width] }, javaScriptEnabled: scripts, reducedMotion: calm ? 'reduce' : 'no-preference', colorScheme: dark ? 'dark' : 'light',
       ...(this.touch ? { hasTouch: true, isMobile: true } : {}), serviceWorkers: 'block', storageState: storage });
     // Nothing leaves this machine: an address that is not the local copy is written down and refused.
     await this.context.route((u) => /^https?:$/.test(u.protocol) && !u.href.startsWith(this.base), (route) => {
@@ -34,10 +48,12 @@ export class Reader {
       const add = () => { if (!document.documentElement) return false; const s = document.createElement('style'); s.textContent = css; (document.head || document.documentElement).append(s); return true; };
       if (!add()) new MutationObserver((_, o) => { if (add()) o.disconnect(); }).observe(document, { childList: true });
     }, letters ||= standIns());
+    if (this.before) await this.context.addInitScript(this.before);
     this.p = await this.context.newPage();
+    if (clock) await this.p.clock.install();
     this.listen(this.p);
-    this.p.setDefaultTimeout(9000);
-    await this.p.goto(this.base + address, { waitUntil: 'load', timeout: 45000 });
+    this.p.setDefaultTimeout(30000);
+    await this.p.goto(this.base + address, { waitUntil: 'load', timeout: 90000 });
     // Firefox never answers a question that waits when scripts are off, so the letters are waited for with scripts alone.
     if (scripts) await this.p.evaluate(() => document.fonts.ready.then(() => 0)).catch(() => {});
     await this.pause(250);
@@ -52,7 +68,11 @@ export class Reader {
     p.on('requestfailed', (r) => { if (r.url().startsWith(this.base) && !/abort|cancel|NS_BINDING/i.test(r.failure()?.errorText || '')) this.trouble.push(`a file did not load: ${decodeURI(r.url().slice(this.base.length))}`); });
   }
 
-  async close() { if (this.context) await this.context.close().catch(() => {}); }
+  // A page that hangs may never answer its own closing: the run goes on without it.
+  async close() { if (this.context) await Promise.race([this.context.close().catch(() => {}), this.pause(15000)]); }
+
+  // What the site's files say: the right answers. Tests/site/lib/facts.mjs reads them, and site-facts checks them.
+  get facts() { return this.site.facts ||= factsOf(this.site); }
 
   pause(ms) { return new Promise((f) => setTimeout(f, ms)); }
 
@@ -71,17 +91,36 @@ export class Reader {
     }
     this.report.faults.push(f);
   }
-  async expect(ok, says, more) { if (!ok) await this.fault(says, more); return !!ok; }
+  // Something a reader expects. Given as a function it is asked again and again until it is so, because a busy machine shows
+  // it late; it fails when it has not come true after a time in which any reader would have given up. `says` may be a function too:
+  // then it is asked at the end, for what the page shows by then.
+  async expect(ok, says, more) {
+    if (typeof ok === 'function') {
+      const f = ok, end = Date.now() + (this.missed > 2 ? 1500 : 9000); let why = null;      // a page that is broken all over is not waited for each time
+      for (ok = false;;) {
+        try { ok = await f(); why = null; } catch (e) { ok = false; why = e; }
+        if (ok || Date.now() > end) break;
+        await this.pause(120);
+      }
+      if (!ok && why && !/Timeout|destroyed|detached|not attached/i.test(why.message)) throw why;
+    }
+    if (!ok) this.missed = (this.missed || 0) + 1;
+    if (!ok) await this.fault(typeof says === 'function' ? await says().catch((e) => `the page does not answer: ${e.message.slice(0, 80)}`) : says, more);
+    return !!ok;
+  }
+  // Two texts are the same but for spaces and the shape of the quote marks.
+  same(a, b) { const f = (x) => String(x ?? '').normalize('NFKC').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\s\u00a0\u00ad\u200b\u2011\u2014-]+/g, '').toLowerCase(); return f(a) === f(b); }
+  starts(a, b) { const f = (x) => String(x ?? '').normalize('NFKC').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\s\u00a0\u00ad\u200b\u2011\u2014-]+/g, '').toLowerCase(); return f(b).length > 0 && f(a).startsWith(f(b)); }
   did(id = this.test.id, n = 1) { this.report.did[id] = (this.report.did[id] || 0) + n; }
   note(says, id = this.test.id) { this.report.notes.push({ id, page: this.page, says }); }
   ask(says) { this.report.questions.push({ id: this.test.id, page: this.page, says }); }
 
   // Waits until something is true on the page. Returns whether it came true.
-  async until(what, arg, ms = 5000) { return this.p.waitForFunction(what, arg, { timeout: ms, polling: 60 }).then(() => true, () => false); }
-  async sees(where, ms = 5000) { return this.at(where).waitFor({ state: 'visible', timeout: ms }).then(() => true, () => false); }
-  async gone(where, ms = 5000) { return this.at(where).waitFor({ state: 'hidden', timeout: ms }).then(() => true, () => false); }
+  async until(what, arg, ms = 5000) { return this.p.waitForFunction(what, arg, { timeout: ms * PATIENCE, polling: 60 }).then(() => true, () => false); }
+  async sees(where, ms = 5000) { return this.at(where).waitFor({ state: 'visible', timeout: ms * PATIENCE }).then(() => true, () => false); }
+  async gone(where, ms = 5000) { return this.at(where).waitFor({ state: 'hidden', timeout: ms * PATIENCE }).then(() => true, () => false); }
   at(where) { return typeof where === 'string' ? this.p.locator(where).first() : where; }
-  async words(where) { return ((await this.at(where).innerText()) || '').replace(/[\s\u00a0]+/g, ' ').trim(); }
+  async words(where) { return ((await this.at(where).innerText({ timeout: 6000 })) || '').replace(/[\s\u00a0]+/g, ' ').trim(); }
 
   // ---- hands
   // Brings a thing into the middle of the window and waits until it lies still.
@@ -116,8 +155,8 @@ export class Reader {
     });
     // What covers a control may be on its way out, on a slow machine for a second or two. A reader waits as well.
     let hit = await look();
-    for (let i = 0; hit.over && i < 10; i++) { await this.pause(250); b = await this.reach(l); hit = await look(); }
-    if (hit.over) throw new Error(`cannot be pressed: ${hit.over} lies over it at ${Math.round(b.x)}, ${Math.round(b.y)}`);
+    for (let i = 0; hit.over && i < 40; i++) { await this.pause(250); b = await this.reach(l); hit = await look(); }
+    if (hit.over) throw new Error(`cannot be pressed: ${hit.over} lies over it at ${Math.round(b.x)}, ${Math.round(b.y)} (${l})`);
     return hit;
   }
   async press(where, { calm = 260 } = {}) {
@@ -126,20 +165,50 @@ export class Reader {
     if (this.touch) await this.p.touchscreen.tap(x, y);
     else { await this.p.mouse.move(x - 6, y - 4); await this.pause(60); await this.p.mouse.move(x, y); await this.pause(60); await this.p.mouse.down(); await this.pause(90); await this.p.mouse.up(); }
     // A busy machine hands the press to the page late: the pause a reader makes starts when the page has it.
-    await this.p.waitForFunction((n) => window.siteTestClicks !== n, had, { timeout: 2500, polling: 40 }).catch(() => {});
+    await this.p.waitForFunction((n) => window.siteTestClicks !== n, had, { timeout: 10000, polling: 40 }).catch(() => {});
     await this.pause(calm);
   }
   async tapAt(x, y) {
     if (this.touch) await this.p.touchscreen.tap(x, y); else { await this.p.mouse.move(x, y); await this.pause(50); await this.p.mouse.down(); await this.pause(80); await this.p.mouse.up(); }
     await this.pause(260);
   }
-  // A slow drag with the mouse. A finger's drag is not made here: see the README, "What this cannot tell".
+  // A slow drag with the mouse.
   async drag(from, to, { steps = 14, hold } = {}) {
     await this.p.mouse.move(from.x, from.y); await this.pause(80);
     await this.p.mouse.down(); await this.pause(120);
     for (let i = 1; i <= steps; i++) { await this.p.mouse.move(from.x + (to.x - from.x) * i / steps, from.y + (to.y - from.y) * i / steps); await this.pause(25); }
     if (hold) await hold();
     await this.pause(120); await this.p.mouse.up(); await this.pause(350);
+  }
+  // The same with a finger: a real touch in Chrome's engine, which obeys the page's own rules about scrolling (touch-action).
+  // Safari's engine takes no such touch from here: there the page gets the events of one, and `swipes` asks for the rule itself.
+  async fingerDrag(from, to, { steps = 14, hold } = {}) {
+    const at = (i) => ({ x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps });
+    if (this.engine === 'chromium') {
+      const c = await this.context.newCDPSession(this.p), send = (type, p) => c.send('Input.dispatchTouchEvent', { type, touchPoints: p ? [{ x: p.x, y: p.y, id: 1, radiusX: 8, radiusY: 8, force: 1 }] : [] });
+      await send('touchStart', from); await this.pause(130);
+      for (let i = 1; i <= steps; i++) { await send('touchMove', at(i)); await this.pause(25); }
+      if (hold) await hold();
+      await this.pause(100); await send('touchEnd'); await c.detach();
+    } else {
+      await this.p.evaluate(({ x, y }) => { const e = document.elementFromPoint(x, y); window.siteTestFinger = (type, x, y) => { const names = { down: ['pointerdown', 'touchstart'], move: ['pointermove', 'touchmove'], up: ['pointerup', 'touchend'] }[type]; e.dispatchEvent(new PointerEvent(names[0], { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, button: type === 'move' ? -1 : 0, buttons: type === 'up' ? 0 : 1 }));
+        const t = { identifier: 7, target: e, clientX: x, clientY: y, pageX: x + scrollX, pageY: y + scrollY }, v = new Event(names[1], { bubbles: true, cancelable: true }); Object.assign(v, { touches: type === 'up' ? [] : [t], targetTouches: type === 'up' ? [] : [t], changedTouches: [t] }); e.dispatchEvent(v); }; window.siteTestFinger('down', x, y); }, from);
+      await this.pause(130);
+      for (let i = 1; i <= steps; i++) { await this.p.evaluate(({ x, y }) => window.siteTestFinger('move', x, y), at(i)); await this.pause(25); }
+      if (hold) await hold();
+      await this.pause(100); await this.p.evaluate(({ x, y }) => window.siteTestFinger('up', x, y), to);
+    }
+    await this.pause(350);
+  }
+  // Whether a finger that starts at this point may move a thing up and down (or sideways) without the page scrolling instead.
+  async swipes(x, y, way = 'pan-y') { return this.p.evaluate(([x, y, way]) => { for (let e = document.elementFromPoint(x, y); e; e = e.parentElement) { const a = getComputedStyle(e).touchAction; if (a === 'none') return true; if (a !== 'auto' && a !== 'manipulation' && !a.includes(way) && !(way === 'pan-y' && /pan-(up|down)/.test(a))) return true; const s = getComputedStyle(e); if (/auto|scroll/.test(s.overflowX + s.overflowY)) return false; } return false; }, [x, y, way]); }
+  // Whether anything is drawn in a place of the page: a picture of it with one colour alone holds no words.
+  async hasInk([x, y, w, h]) {
+    const at = await this.p.evaluate(([x, y, h]) => { scrollTo({ top: Math.max(0, y - innerHeight / 2 + h / 2), behavior: 'instant' }); return { x: x - scrollX, y: y - scrollY, W: innerWidth, H: innerHeight }; }, [x, y, h]);
+    const clip = { x: Math.max(0, at.x), y: Math.max(0, at.y) }; clip.width = Math.min(at.W - clip.x, w); clip.height = Math.min(at.H - clip.y, h);
+    if (clip.width < 2 || clip.height < 2) return true;
+    const png = (await this.p.screenshot({ clip, animations: 'disabled' })).toString('base64');
+    return this.p.evaluate(async (png) => { const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let lo = 255, hi = 0; for (let k = 0; k < d.length; k += 4) { const v = (d[k] + d[k + 1] + d[k + 2]) / 3; if (v < lo) lo = v; if (v > hi) hi = v; } return hi - lo > 40; }, png);
   }
   async type(where, text) { await this.press(where); await this.at(where).pressSequentially(text, { delay: 45, timeout: 25000 }); }
   // Until what a press set in motion has come to its end. Motion that goes on for ever, such as a drawing's, does not count.
@@ -178,8 +247,8 @@ export class Reader {
   async follow(f, file) {
     // The front page answers at the bare address as well.
     const there = (u) => u.startsWith(this.base + encodeURI(file)) || (file === 'index.html' && u.split('#')[0] === this.base), from = this.p.url();
-    const tab = this.context.waitForEvent('page', { timeout: 15000 }).then(async (p) => { this.listen(p); await p.waitForLoadState('domcontentloaded'); return p; });
-    const same = this.p.waitForURL((u) => u.href !== from && there(u.href), { timeout: 15000, waitUntil: 'domcontentloaded' }).then(() => this.p);
+    const tab = this.context.waitForEvent('page', { timeout: 60000 }).then(async (p) => { this.listen(p); await p.waitForLoadState('domcontentloaded'); return p; });
+    const same = this.p.waitForURL((u) => u.href !== from && there(u.href), { timeout: 60000, waitUntil: 'domcontentloaded' }).then(() => this.p);
     tab.catch(() => {}); same.catch(() => {});
     await f();
     const p = await Promise.any([tab, same]).catch(() => null);

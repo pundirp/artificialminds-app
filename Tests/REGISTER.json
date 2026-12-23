@@ -30,7 +30,15 @@
   "Tests/site/lib/site.mjs": "reads the site's files and serves them",
   "Tests/site/lib/reader.mjs": "a reader's hands and eyes in the browser",
   "Tests/site/lib/tests.mjs": "the list the website's tests join",
-  "Tests/site/lib/look.js": "looks at pictures, names, headings and colours, run inside the page"
+  "Tests/site/lib/look.js": "looks at pictures, names, headings and colours, run inside the page",
+  "Tests/site/lib/unseen.js": "finds the words that a page holds and nobody sees, run inside the page",
+  "Tests/site/lib/facts.mjs": "reads the captions, stories and numbers from the site's files",
+  "Tests/site/lib/chosen.mjs": "which pages a list of changed files touches, and the cut before a publish",
+  "Tests/site/lib/known.mjs": "when a fault is the known one",
+  "Tests/site/truth.mjs": "writes the reviewed list of facts anew, and prints what changes",
+  "Tests/site/issue.py": "the one issue of the website's tests; Tests/pipeline/test_site.py tests it",
+  "Tests/site/known_faults_diff.py": "what the known faults let through that they did not at another commit",
+  "Tests/site/prepublish.py": "the short test before a publish; Tests/pipeline/test_site.py tests it"
  },
  "rows": [
   {
@@ -473,7 +481,7 @@
   },
   {
    "id": "site-loads",
-   "name": "Every page loads with no error, no lost file and no request to another site",
+   "name": "Every page opens and asks the visit counter once",
    "area": "Website: Loading",
    "levels": [
     "site-quick",
@@ -483,6 +491,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-loads"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -497,6 +510,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-layout"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -511,6 +529,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-pictures"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -525,6 +548,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-names"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -539,11 +567,16 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-headings"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
    "id": "site-contrast",
-   "name": "The words of every page are dark enough to read against their ground",
+   "name": "Words stand out from the ground, are large enough to read, and say something",
    "area": "Website: Access",
    "levels": [
     "site-quick",
@@ -553,6 +586,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-contrast"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -567,6 +605,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-colours"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -581,6 +624,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-controls-known"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -595,6 +643,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-way-back"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -609,6 +662,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-link-tabs"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -623,6 +681,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-anchors-live"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -630,13 +693,15 @@
    "name": "A reader who uses the Tab key sees where they are",
    "area": "Website: Access",
    "levels": [
-    "site-quick",
     "site-full"
    ],
    "devices": [],
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-focus"
+   ],
+   "widths": [
+    1280
    ]
   },
   {
@@ -644,13 +709,16 @@
    "name": "With scripts off every page shows its text, in order, with a way back",
    "area": "Website: Scripts off",
    "levels": [
-    "site-quick",
     "site-full"
    ],
    "devices": [],
    "kind": "site",
    "tests": [
     "Tests/site/visit.mjs#site-scripts-off"
+   ],
+   "widths": [
+    375,
+    1280
    ]
   },
   {
@@ -665,6 +733,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-menu"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -672,13 +745,16 @@
    "name": "The menu works from the keyboard alone",
    "area": "Website: Menu",
    "levels": [
-    "site-quick",
     "site-full"
    ],
    "devices": [],
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-menu-keys"
+   ],
+   "widths": [
+    1280,
+    375
    ]
   },
   {
@@ -693,6 +769,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-bar"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -707,6 +788,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-share"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -721,6 +807,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-search"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -728,13 +819,17 @@
    "name": "The search field opens, clears, shows more, says when nothing is found, and closes",
    "area": "Website: Search",
    "levels": [
-    "site-quick",
     "site-full"
    ],
    "devices": [],
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-search-field"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -742,13 +837,17 @@
    "name": "A wrong address shows the page that says so, with a working search and a way on",
    "area": "Website: Loading",
    "levels": [
-    "site-quick",
     "site-full"
    ],
    "devices": [],
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-wrong-address"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -763,6 +862,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-appendix"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -770,13 +874,17 @@
    "name": "Load more shows the other articles, and each leads to its page",
    "area": "Website: Reading an essay",
    "levels": [
-    "site-quick",
     "site-full"
    ],
    "devices": [],
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-more-articles"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -784,13 +892,15 @@
    "name": "Every old address leads to the page that took its place",
    "area": "Website: Links",
    "levels": [
-    "site-quick",
     "site-full"
    ],
    "devices": [],
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-redirects"
+   ],
+   "widths": [
+    1280
    ]
   },
   {
@@ -805,6 +915,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-mirror-search"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -819,6 +934,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-mirror-search-skip"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -833,6 +953,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-human-or-machine"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -847,6 +972,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-human-or-machine-early"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -861,6 +991,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-grammar-trap"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -875,6 +1010,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-light-line"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -889,6 +1029,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-light-keys"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -903,6 +1048,9 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-light-tap"
+   ],
+   "widths": [
+    375
    ]
   },
   {
@@ -917,6 +1065,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-flicker"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -931,6 +1084,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-flicker-find"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -945,6 +1103,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-close-the-gaps"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -959,6 +1122,9 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-unseen-time"
+   ],
+   "widths": [
+    1280
    ]
   },
   {
@@ -973,6 +1139,10 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/law.mjs#site-law-map"
+   ],
+   "widths": [
+    768,
+    1280
    ]
   },
   {
@@ -987,6 +1157,9 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/law.mjs#site-law-map-keys"
+   ],
+   "widths": [
+    1280
    ]
   },
   {
@@ -1001,6 +1174,9 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/law.mjs#site-law-map-phone"
+   ],
+   "widths": [
+    375
    ]
   },
   {
@@ -1015,6 +1191,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/law.mjs#site-law-list"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1029,6 +1210,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/story.mjs#site-story-guess"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1043,6 +1229,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/story.mjs#site-story-twain"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1057,6 +1248,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/story.mjs#site-story-pangram"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1071,6 +1267,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/story.mjs#site-story-pangram-mixed"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1085,6 +1286,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/story.mjs#site-story-humanize"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1099,6 +1305,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/story.mjs#site-story-cat-and-mouse"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1113,6 +1324,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/essays.mjs#site-truck-weights"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1127,6 +1343,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/essays.mjs#site-truck-white-text"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1141,6 +1362,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/essays.mjs#site-mind-clipping"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1155,6 +1381,10 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/essays.mjs#site-wide-figures"
+   ],
+   "widths": [
+    375,
+    1280
    ]
   },
   {
@@ -1169,6 +1399,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/essays.mjs#site-names-of-minds"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1176,18 +1411,20 @@
    "name": "The drawings at the top move, and stay still for a reader who asked for less motion",
    "area": "Website: Drawings that move",
    "levels": [
-    "site-quick",
     "site-full"
    ],
    "devices": [],
    "kind": "site",
    "tests": [
     "Tests/site/pieces/essays.mjs#site-moving-drawings"
+   ],
+   "widths": [
+    1280
    ]
   },
   {
    "id": "site-canon-book",
-   "name": "A book opens with its own story and closes four ways",
+   "name": "A pressed book opens as itself, whole on the screen, and closes in four ways",
    "area": "Website: The AI-Future Canon",
    "levels": [
     "site-quick",
@@ -1197,6 +1434,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/canon.mjs#site-canon-book"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1211,6 +1453,9 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/canon.mjs#site-canon-book-keys"
+   ],
+   "widths": [
+    1280
    ]
   },
   {
@@ -1225,6 +1470,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/canon.mjs#site-canon-filter"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1239,6 +1489,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/canon.mjs#site-canon-table"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1253,6 +1508,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/gallery.mjs#site-gallery-viewer"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1267,6 +1527,10 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/gallery.mjs#site-gallery-zoom"
+   ],
+   "widths": [
+    1280,
+    375
    ]
   },
   {
@@ -1281,6 +1545,9 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/gallery.mjs#site-gallery-step"
+   ],
+   "widths": [
+    1280
    ]
   },
   {
@@ -1295,6 +1562,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/gallery.mjs#site-gallery-note"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1309,6 +1581,10 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/gallery.mjs#site-gallery-address"
+   ],
+   "widths": [
+    1280,
+    375
    ]
   },
   {
@@ -1323,6 +1599,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/gallery.mjs#site-gallery-share"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1337,6 +1618,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-home-cards"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1351,6 +1637,9 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-home-keys"
+   ],
+   "widths": [
+    1280
    ]
   },
   {
@@ -1365,6 +1654,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-form-mistakes"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1379,6 +1673,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-form-sent"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1393,6 +1692,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-form-refused"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1407,6 +1711,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-form-offline"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1421,6 +1730,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-globe"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1435,6 +1749,11 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-stats-figures"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   },
   {
@@ -1449,6 +1768,313 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/home-about-stats.mjs#site-stats-day"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
+   ]
+  },
+  {
+   "id": "site-hidden-text",
+   "name": "No words of a page are lost from sight: not see-through, not covered, not cut away, not beside the page",
+   "area": "Website: Every page",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-hidden-text"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
+   ]
+  },
+  {
+   "id": "site-other-sizes",
+   "name": "The layout holds on a small phone, a large phone, a phone on its side, a small laptop and a wide screen",
+   "area": "Website: Every page",
+   "levels": [
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-other-sizes"
+   ],
+   "widths": [
+    1280
+   ],
+   "engines": [
+    "chromium",
+    "webkit"
+   ]
+  },
+  {
+   "id": "site-later",
+   "name": "Ten minutes later no page has asked anybody outside, and a device set to dark changes no page",
+   "area": "Website: Every page",
+   "levels": [
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/visit.mjs#site-later"
+   ],
+   "widths": [
+    1280
+   ],
+   "engines": [
+    "chromium"
+   ]
+  },
+  {
+   "id": "site-canon-every-book",
+   "name": "Each of the 70 books opens with its own story, author, scores, cover and way to buy",
+   "area": "Website: The AI-Future Canon",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/canon.mjs#site-canon-every-book"
+   ],
+   "widths": [
+    1280
+   ]
+  },
+  {
+   "id": "site-mirror-search-waits",
+   "name": "Each line of the mirror search offers Continue by itself after its own time",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-mirror-search-waits"
+   ],
+   "widths": [
+    1280
+   ]
+  },
+  {
+   "id": "site-light-every-place",
+   "name": "Every place of the red line and of the marker gives its own answer and lights its own things",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-light-every-place"
+   ],
+   "widths": [
+    1280
+   ]
+  },
+  {
+   "id": "site-light-finger",
+   "name": "A finger drags the red line and the marker, and the page holds still",
+   "area": "Website: Can Artificial Minds Feel?",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/feel.mjs#site-light-finger"
+   ],
+   "widths": [
+    375
+   ],
+   "engines": [
+    "chromium",
+    "webkit"
+   ]
+  },
+  {
+   "id": "site-gallery-every-picture",
+   "name": "Each picture shows under its own name, with its own note, from its own file",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/gallery.mjs#site-gallery-every-picture"
+   ],
+   "widths": [
+    1280
+   ]
+  },
+  {
+   "id": "site-gallery-finger",
+   "name": "A finger that moves across the picture brings the next one and the one before",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/gallery.mjs#site-gallery-finger"
+   ],
+   "widths": [
+    375
+   ],
+   "engines": [
+    "chromium",
+    "webkit"
+   ]
+  },
+  {
+   "id": "site-form-private",
+   "name": "The tick that is taken away is sent as no, and a number abroad and two lines arrive as written",
+   "area": "Website: About",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-form-private"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
+   ]
+  },
+  {
+   "id": "site-law-every-state",
+   "name": "Each of the 50 states on the map tells its own two stories under its own group",
+   "area": "Website: The law",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/law.mjs#site-law-every-state"
+   ],
+   "widths": [
+    1280
+   ]
+  },
+  {
+   "id": "site-facts",
+   "name": "Captions, stories, laws, scores and titles are those of the reviewed list, truth.json",
+   "area": "Website: Facts",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files-more.mjs#site-facts"
+   ]
+  },
+  {
+   "id": "site-facts-agree",
+   "name": "The files of the site that hold a fact twice agree, and a number in a sentence is the number of things there are",
+   "area": "Website: Facts",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files-more.mjs#site-facts-agree"
+   ]
+  },
+  {
+   "id": "site-root-files",
+   "name": "The files that hold the site up are there: .nojekyll, the domain, robots.txt, the file for links into the app",
+   "area": "Website: Lists for machines",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files-more.mjs#site-root-files"
+   ]
+  },
+  {
+   "id": "site-heads",
+   "name": "Every page has its own title, description, address and card, and search engines can read its data; feed and sitemap are sound",
+   "area": "Website: Lists for machines",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files-more.mjs#site-heads"
+   ]
+  },
+  {
+   "id": "site-picture-files",
+   "name": "Every picture of Still Point is there in each size and in its own shape",
+   "area": "Website: Still Point",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files-more.mjs#site-picture-files"
+   ]
+  },
+  {
+   "id": "site-after-a-press",
+   "name": "Whatever a test presses, no script stops, no file is lost and nobody outside is asked",
+   "area": "Website: Every page",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/run.mjs#site-after-a-press"
+   ]
+  },
+  {
+   "id": "site-menu-files",
+   "name": "The menu in every page has the same rows, each leads to the page of its words, and the page the reader is on is marked",
+   "area": "Website: Menu and bar",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files-more.mjs#site-menu-files"
    ]
   }
  ]
