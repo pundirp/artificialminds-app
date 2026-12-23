@@ -103,8 +103,9 @@ struct MenuCardLook {
 
     init(width: CGFloat, size: DynamicTypeSize, titles: [String]) {
         wide = width > 528
-        let rem: CGFloat = wide ? 19 : 17
-        let gap: CGFloat = wide ? 17 : 12, side: CGFloat = wide ? 7.5 : 5, columnGap = rem * (wide ? 0.35 : 0.3)
+        // The website's own letter height at these widths: on a phone, on a page as wide as an iPad's sheet, and wider.
+        let rem: CGFloat = width > 730 ? 19 : wide ? 17.5 : 17
+        let gap: CGFloat = rem * (wide ? 0.9 : 0.7), side: CGFloat = rem * (wide ? 0.4 : 0.3), columnGap = rem * (wide ? 0.35 : 0.3)
         top = rem * 0.4; bottom = rem * 0.5; under = rem * 0.5; inset = rem * 0.45
         numberSize = rem; titleSize = rem * 0.82
         let traits = UITraitCollection(preferredContentSizeCategory: PlainSearchField.category(size))

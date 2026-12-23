@@ -445,7 +445,7 @@ final class SeamFixTests: XCTestCase {
         shot("8-menu-largest-row-8")
         let f = row.frame, p = ink
         // From the title's second line on, the left edge of its ink; its longest word fits from there to the card's edge.
-        let rem: CGFloat = isPad ? 19 : 17
+        let rem: CGFloat = isPad ? 17.5 : 17
         let from = title() + rem * 0.82 * 53 / 17 * 1.5
         let x = p.left(CGRect(x: f.minX + 4, y: from, width: f.width - 8, height: min(f.maxY, l.maxY) - from - 8)) ?? 999
         let word = ("Transformer" as NSString).size(withAttributes: [.font: UIFont(name: "Iowan Old Style", size: rem * 0.82 * 53 / 17)!]).width
