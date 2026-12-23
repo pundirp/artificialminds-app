@@ -12,7 +12,12 @@ check(source.includes('html[data-am-large] .choices'), 'choice wrapping must be 
 const install = new Function('document', 'window', 'getComputedStyle', 'Event', 'return ' + script[1]);
 for (const initial of [1, 1.35, .85]) {
   const root = {
-    style: {},
+    style: {
+      removeProperty(name) {
+        check(name === 'font-size', 'unexpected style');
+        delete this.fontSize;
+      }
+    },
     toggleAttribute(name, state) {
       check(name === 'data-am-large', 'unexpected attribute');
       this.large = state;

@@ -1,0 +1,57 @@
+# Temporary: measures the page checks of Tests/pages on GitHub's Linux machines. The quick check and the gate take
+# these jobs over; then this file goes. No secret, no simulator, no request to the live site.
+name: Testing pages (temporary)
+
+on:
+  push:
+    branches: [fable/testing-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testing-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  page-scripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Page scripts
+        run: node Tests/pages/run.mjs page-scripts
+
+  layout:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [layout-widths, layout-text-sizes]
+    steps:
+      - uses: actions/checkout@v7
+      - name: WebKit kept from an earlier run
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: webkit-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
+      - name: Playwright
+        working-directory: Tests/pages
+        run: npm ci --no-audit --no-fund
+      - name: WebKit
+        working-directory: Tests/pages
+        run: npx playwright install webkit
+      - name: The system libraries WebKit needs
+        working-directory: Tests/pages
+        run: npx playwright install-deps webkit > /tmp/deps.txt 2>&1 || { tail -20 /tmp/deps.txt; exit 1; }
+      - name: Measure
+        run: node Tests/pages/run.mjs ${{ matrix.check }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.check }}
+          path: artifacts/pages
+          if-no-files-found: ignore

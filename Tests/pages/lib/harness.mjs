@@ -1,0 +1,101 @@
+// Opens a bundled page in WebKit with the app's own layer on it, at a window size and a text size.
+// Every file comes from Pages/. Nothing can reach the network: each request is answered here or refused, and the
+// browser's proxy is a closed port besides.
+import fs from 'node:fs';
+import path from 'node:path';
+import { appLayer } from './app-layer.mjs';
+
+const SITE = 'https://artificial-minds.org';
+const MIME = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', webp: 'image/webp',
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', gif: 'image/gif', mp4: 'video/mp4', ico: 'image/x-icon' };
+
+export async function launch() {
+  const { webkit } = await import('playwright');
+  return webkit.launch({ proxy: { server: 'http://127.0.0.1:9' } });
+}
+
+// The site's pages in the bundle, with what the app's index says about each.
+export function site(root) {
+  const json = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
+  // The bundle's two shelves: the pages with their files, and the pictures the app's own lists use (the rows at an essay's end).
+  const files = Object.fromEntries([
+    ...Object.entries(json('Starter/files/manifest.json').files).map(([k, v]) => [k, 'Starter/files/' + v]),
+    ...Object.entries(json('Pages/manifest.json').pages).map(([k, v]) => [k, 'Pages/' + v.name])]);
+  const pieces = json('Starter/app.json').pieces, layer = appLayer(root);
+  const byPath = new Map(pieces.map((p) => [new URL(p.url).pathname, p]));
+  const pages = Object.entries(files).filter(([, f]) => f.startsWith('Pages/') && f.endsWith('.html')).map(([url]) => {
+    const at = new URL(url).pathname, piece = byPath.get(at);
+    return { url, at, id: at.split('/').pop().replace('.html', ''), kind: piece ? piece.kind : 'page', piece };
+  });
+  const bundled = new Set(pages.map((p) => p.at));
+  const lost = pieces.filter((p) => !bundled.has(new URL(p.url).pathname)).map((p) => p.url);
+  if (lost.length) throw new Error('Starter/app.json names pages that are not in Pages/manifest.json: ' + lost.join(', '));
+  if (!pages.length) throw new Error('Pages/manifest.json holds no page');
+  return { root, files, pieces: byPath, pages, layer };
+}
+
+// WKUserScript's two moments. At document start the page's root element exists; Playwright's script runs a little before.
+const atStart = (js) => `(function(){function go(){${js}} if (document.documentElement) go(); else new MutationObserver(function(r,o){ if (document.documentElement) { o.disconnect(); go(); } }).observe(document,{childList:true});})();`;
+const atEnd = (js) => `document.addEventListener('readystatechange', function f(){ if (document.readyState === 'interactive') { document.removeEventListener('readystatechange', f); ${js} } });`;
+const style = (css) => atStart(`var s=document.createElement('style');s.setAttribute('data-am','');s.textContent=${JSON.stringify(css)};(document.head||document.documentElement).appendChild(s);`);
+const handler = 'window.__am=[];window.webkit=window.webkit||{};window.webkit.messageHandlers={am:{postMessage:function(m){window.__am.push(JSON.parse(JSON.stringify(m)));}}};';
+
+export async function open(browser, s, target, size, factor) {
+  const experiment = target.kind === 'experiment', notes = [];
+  const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+    reducedMotion: 'reduce', colorScheme: 'light', serviceWorkers: 'block' });
+  await context.route('**/*', async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== SITE) return route.abort();     // the app's rule list refuses every other host too
+    const file = s.files[SITE + url.pathname] || s.files[SITE + decodeURI(url.pathname)];
+    if (!file) { notes.push('MISSING ' + url.pathname); return route.fulfill({ status: 404, body: '' }); }
+    return route.fulfill({ status: 200, contentType: MIME[file.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(path.join(s.root, file)) });
+  });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => notes.push('SCRIPT ' + String(e.message).slice(0, 160)));
+  if (experiment) await page.addInitScript({ content: style(s.layer.experiment.style) + atEnd(s.layer.experiment.end(factor)) });
+  else await page.addInitScript({ content: handler + '\n' + s.layer.essay.start + '\n' + style(s.layer.essay.style) + '\n' + atEnd(s.layer.essay.end) });
+  await page.goto(target.url, { waitUntil: 'load', timeout: 60000 });
+  if (experiment) {
+    if (!await page.evaluate(() => typeof window.__amExperimentType === 'function')) throw new Error("the app's experiment script did not run");
+    await page.evaluate((b) => document.documentElement.style.setProperty('--am-bottom', b + 'px'), size.bottom);
+  } else {
+    await page.waitForFunction(() => window.__am.some((m) => m.type === 'ready'), null, { timeout: 15000 })
+      .catch(() => { throw new Error('reader.js never said "ready"'); });
+    const p = target.piece, textMax = (p && p.textMax) || 1.35;
+    await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'env', text: factor, textMax, insets: { top: size.top, bottom: size.bottom, side: 0 }, reduceMotion: true, assistive: false, platform: 'ios' });
+    if (p) {
+      const links = (s.layer.next[target.at] || []).map((at) => s.pieces.get(at)).filter(Boolean)
+        .map((n) => ({ url: new URL(n.url).pathname, title: n.title, art: new URL((n.card || n.image).url).pathname }));
+      await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'ending', links, chapters: (p.chapters || []).map((c) => c.id), sections: (p.appendix || []).map((a) => ({ id: a.id, title: a.title })) });
+    }
+  }
+  // Read once from top to bottom, so that pictures and parts that wait for the reader are there. Then every fold opens.
+  await page.evaluate(async () => {
+    document.querySelectorAll('details').forEach((d) => { d.open = true; });
+    const frame = () => new Promise((f) => requestAnimationFrame(f));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 2) { scrollTo(0, y); await frame(); }
+    scrollTo(0, 0);
+    await document.fonts.ready;
+  });
+  await settle(page, notes);
+  return { page, notes, close: () => context.close() };
+}
+
+export async function setText(p, target, factor) {
+  await p.page.evaluate(({ experiment, factor }) => {
+    if (experiment) window.__amExperimentType(factor); else window.__amReceive({ v: 1, type: 'text', factor });
+  }, { experiment: target.kind === 'experiment', factor });
+  await settle(p.page, p.notes);
+}
+
+// Until the page's boxes stand still for four looks in a row.
+async function settle(page, notes) {
+  const still = await page.evaluate(async () => {
+    const look = () => { let n = document.documentElement.scrollHeight, k = 0; document.querySelectorAll('figure, .panel, .stage, h2, #am-ending').forEach((e) => { const r = e.getBoundingClientRect(); n += (r.top + r.height * 3 + r.width * 7) * (++k % 97); }); return Math.round(n); };
+    let last = look(), calm = 0;
+    for (let i = 0; i < 60 && calm < 4; i++) { await new Promise((f) => setTimeout(f, 60)); const now = look(); calm = now === last ? calm + 1 : 0; last = now; }
+    return calm >= 4;
+  });
+  if (!still) notes.push('RESTLESS the page was still changing its layout 4 seconds after it had loaded');
+}
