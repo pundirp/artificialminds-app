@@ -147,10 +147,20 @@
 "settle": 2.5
 },
 {
+"do": "until",
+"label": "The Brightest Place Was in Its Shadow",
+"type": "button",
+"name": "r8-found-2",
+"max": 6,
+"from": 0.7,
+"to": 0.4,
+"shot": false
+},
+{
 "do": "tap",
 "name": "r8-picture-2",
-"id": "gallery-today",
-"wait": 3,
+"label": "The Brightest Place Was in Its Shadow",
+"type": "button",
 "settle": 3
 },
 {
@@ -621,9 +631,9 @@
 },
 {
 "do": "launch",
-"name": "new-pages",
+"name": "place-after",
 "args": [],
-"settle": 20
+"settle": 4
 },
 {
 "do": "root",

@@ -1,4 +1,4 @@
-brief 3, run 4: the site's pages of 17:57, the eleven leftovers, and a second try at five review steps
+brief 3, run 4: the eleven leftovers, a second try at five review steps, and the seams
 app: main 12a3e0d
 devices: pro ipad se
 site: a1e5db76049b2fd25582e92f19c343477a850820
