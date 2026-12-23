@@ -1,5 +1,5 @@
-brief 3, run 4: the eleven leftovers, a second try at five review steps, and the seams
+brief 3, run 5: an iPad and an iPhone on their side, and what leaves the grey half
 app: main 12a3e0d
-devices: pro ipad se
+devices: pro ipad
 site: a1e5db76049b2fd25582e92f19c343477a850820
 wait: 5
