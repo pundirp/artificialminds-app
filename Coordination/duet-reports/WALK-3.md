@@ -1,14 +1,40 @@
 # Walk 3, for brief 3: the app as App Review would see it
 
-**No verdict yet.** The walk is under way. Each part is added here as its run is read.
+**The verdict so far: no, I would not hand `2fce9d7` to App Review yet.** The app is close. It never crashed, no screen came up blank and every tab, sheet and article opened. Four things stand in the way, and none of them is large. The share panel, "Continue reading" and the back arrow are not on `main` yet, so this verdict is without them.
 
-**Before anyone puts the website's newest pages into the app:** the update of 17:57 UTC today (website commit `a1e5db7`) hides the top 108 points of every article behind the app's bar. The title of "The AI-Future Canon" disappears whole. `main` and build 26 are safe today, because they show the pages they were built with and the website has no `app.json` that would bring newer ones.
+## What must be fixed first
+
+1. **On an iPad, half the screen turns grey after a turn.** Type in Search, close it, turn the iPad, open the Menu or Search: the lower part of the sheet is grey and the list stops in the middle of a line. Apple's reviewers often use an iPad. [Search on iPad Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51427389106/round-1/ipad/013-k2-left-search.jpg), [the Menu on iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/mini/042-reader-menu-miniside.jpg). The steps are in part 3.
+2. **Two steps of the review notes don't hold.** Step 8 promises an "i" on a picture, and [today's picture has none](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-1/mini/021-viewer-labels-mini.jpg), as 19 of the 99 don't. Step 11 promises "Aldous Finch" in Spotlight, and [the simulator shows web results alone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-2/pro/045-r11-full-lower-labels.jpg). The first needs other words. The second needs one try on a real iPhone, and the step has to go if it fails there.
+3. **Experiment 1 calls the app a browser tab.** "What you write stays in this browser tab and is gone when you close it" is the sentence guideline 4.2 is about, and step 9 of the notes sends the reviewer to this tab: [the sentence](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-3/pro/005-x1-c8.jpg).
+4. **An article you only glanced at opens deep inside the next time.** A reviewer who does step 7 and then opens that article from the Menu lands in the middle of it with no word why: [the article as it opened](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-4/pro/001-attention-open.jpg). The branch `fable/walk3-1223-h10` carries a fix, and I have not tested it.
+
+One more thing must not slip in: the website's pages of today hide the top of every article in the app. The next section has the details.
+
+## The ten pictures to look at first
+
+1. [iPad: Search after a turn, grey below](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51427389106/round-1/ipad/013-k2-left-search.jpg)
+2. [iPad mini: the Menu after a turn, cut by a hard line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/mini/042-reader-menu-miniside.jpg)
+3. [iPhone: an article that opened at its Conclusion](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-4/pro/001-attention-open.jpg)
+4. [Experiment 1: "this browser tab"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-3/pro/005-x1-c8.jpg)
+5. [Today's picture without the "i" the notes promise](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-1/mini/021-viewer-labels-mini.jpg)
+6. [Spotlight for "Aldous Finch": web results alone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-2/pro/045-r11-full-lower-labels.jpg)
+7. ["The AI-Future Canon" with the website's new page: its title is gone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51407990593/top/ai-future-canon-site-new.jpg)
+8. [iPad: the cat and mouse figure, an almost empty grey box](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51427389106/round-1/ipad/035-cat-next.jpg)
+9. [iPhone SE: the large widget with a white band on each side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/se/017-r11-home.jpg)
+10. [The new Menu with the site's cards, on iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51432639419/round-2/mini/022-menu-calm.jpg)
+
+## The website's new pages must not go into a build as they are
+
+The update of 17:57 UTC today (website commit `a1e5db7`) hides the top 108 points of every article behind the app's bar. The title of "The AI-Future Canon" disappears whole. `main` and build 26 are safe today, because they show the pages they were built with and the website has no `app.json` that would bring newer ones.
 
 - **Seen in** WebKit with the app's own `reader.css` and `reader.js`, at 402 by 874 points, run 51407990593: all eleven articles and the privacy policy move up by 108 points, and the experiments don't. The pink band in these pictures stands where the app's bar is: [the Canon today](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51407990593/top/ai-future-canon-bundle.jpg) and [with the new page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51407990593/top/ai-future-canon-site-new.jpg), ["Who Killed Aldous Finch?" with the new page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51407990593/top/who-killed-aldous-finch-site-new.jpg).
 - **Why:** `Contract/reader.css` line 9 makes room under the bar with `body::before`. The website now uses the same `body::before` for the white paper behind the page, with `position: absolute`, so it takes no room any more.
 - **A cure in the app:** make the room in a way a page can't take over, such as `padding-top` on `html`, and measure it on a page of the new kind.
 
-- **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files.
+## What was tested, and how
+
+- **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files. Runs 51432639419 and later test `2fce9d7`, which adds the Menu's cards and thirteen new pictures.
 - **Machine:** the owner's Mac runner, Xcode 27.3, iOS 27.3, simulators made for each run and deleted after it.
 - **The site:** a copy of the public site repository at `017b590` on the same Mac. The live site was not visited.
 - **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51400889901 (iPhone Duo and iPad mini), 51411538784 (the leftovers and a second try at the review steps), 51427389106 (iPad and iPhone on their sides), 51432639419 (the largest text and Reduce Motion, on `2fce9d7`), 51407990593 (the website's new pages in WebKit on Linux).
