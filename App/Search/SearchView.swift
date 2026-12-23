@@ -152,7 +152,13 @@ struct SearchContent: View {
             Text(Words.search).accessibilityAddTraits(.isHeader)
             HStack {
                 Spacer()
-                Button { dismiss() } label: {
+                Button {
+                    #if DEBUG
+                    if KeyDiag.mode == "resign" { putKeyboardAway() }
+                    if KeyDiag.mode == "later" { putKeyboardAway(); DispatchQueue.main.asyncAfter(deadline: .now() + 1) { dismiss() }; return }
+                    #endif
+                    dismiss()
+                } label: {
                     Text("Done").frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(Rectangle())
                 }.buttonStyle(.plain)   // the mock's word
                     .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)

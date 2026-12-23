@@ -98,6 +98,9 @@ struct RootView: View {
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
         .onAppear {
             model.trace("root view appeared")
+            #if DEBUG
+            KeyDiag.start()
+            #endif
             if let t = LastPlace.read(LastPlace.tab).flatMap(AppTab.init(rawValue:)) { model.tab = t }
             if model.openHomeCard == nil { model.openHomeCard = LastPlace.read(LastPlace.homeOpen) }
             if model.homeTopCard == nil { model.homeTopCard = LastPlace.read(LastPlace.homeTop) }

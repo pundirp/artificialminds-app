@@ -73,6 +73,7 @@ struct KeyCatcher: UIViewRepresentable {
         /// Becomes first responder when the screen it sits on is the top one and no text is being edited.
         func reclaim() {
             guard let window, !isFirstResponder, !isHidden else { return }
+            if KeyDiag.mode == "nocatch" { return }
             // Only on the screen at the top: never under a sheet, an alert, a share sheet or a menu presented over it.
             var top = window.rootViewController
             while let p = top?.presentedViewController, !p.isBeingDismissed { top = p }

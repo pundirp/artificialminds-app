@@ -1,0 +1,113 @@
+# Temporary: the finger tests of ipad-grey-1223-h13, on the owner's Mac. Runs on a push to this branch that changes
+# .github/h13/mac.txt alone. Never merged.
+name: h13-mac
+on:
+  push:
+    branches: [fable/ipad-grey-1223-h13]
+    paths: ['.github/h13/mac.txt']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          rows = [[x.strip() for x in l.split("|")] for l in open(".github/h13/mac.txt") if "|" in l and not l.startswith("#")]
+          print("matrix=" + json.dumps({"include": [dict(zip(("tag", "type", "sel"), r)) for r in rows]}))
+          PY
+  mac:
+    name: ${{ matrix.tag }}
+    needs: plan
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get the commit (quiet)
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "H13 STOP: another runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null || { echo "H13 fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          mkdir -p .vs vs-out artifacts
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Create this job's simulator
+        run: |
+          exec 2> /dev/null
+          python3 - "${{ matrix.type }}" "am-ci-${{ github.run_id }}-${{ matrix.tag }}" <<'PY' | python3 -u Tests/gate/scrub.py
+          import json, re, subprocess, sys
+          def sim(*a): return subprocess.check_output(["xcrun", "simctl", *a], text=True, stderr=subprocess.DEVNULL)
+          types = json.loads(sim("list", "--json", "devicetypes"))["devicetypes"]
+          t = next((t for t in types if t["name"] == sys.argv[1]), None)
+          if not t:
+              print("H13 no such device; there are", [x["name"] for x in types if "iPad" in x["name"] or "SE" in x["name"]]); sys.exit(1)
+          rts = sorted([x for x in json.loads(sim("list", "--json", "runtimes"))["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          rt = next(x for x in rts if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])))
+          open(".vs/sim.txt", "w").write(sim("create", sys.argv[2], t["identifier"], rt["identifier"]).strip())
+          print("H13 simulator", t["name"], rt["name"])
+          PY
+          [ -s .vs/sim.txt ]
+      - name: Generate the project and build
+        timeout-minutes: 15
+        run: |
+          exec 2> /dev/null
+          SIM="$(cat .vs/sim.txt)"
+          xcrun simctl boot "$SIM" > /dev/null 2>&1
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml > .vs/xcodegen.log 2>&1 || { echo "H13 xcodegen failed"; exit 1; }
+          rc=0
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
+            -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > .vs/build.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .vs/build.log || true; } | head -30 | python3 -u Tests/gate/scrub.py
+          echo "H13 build rc=$rc, $(( $(date +%s) - JOB_T0 )) s"
+          xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+          exit "$rc"
+      - name: Finger tests
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          set +e
+          SIM="$(cat .vs/sim.txt)"
+          for d in com.apple.Preferences com.apple.keyboard.preferences; do xcrun simctl spawn "$SIM" defaults write $d DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1; done
+          left=$(( JOB_T0 + 26 * 60 - $(date +%s) ))
+          SEL=(); for s in ${{ matrix.sel }}; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
+          [ "${#SEL[@]}" -gt 0 ] || exit 1
+          perl -e 'alarm shift; exec @ARGV' "$left" xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+            -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/artifacts/t.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
+          rc=$?
+          echo "H13 tests rc=$rc, $(( $(date +%s) - JOB_T0 )) s"
+          { grep -E "^(H13|PN|HCM|MS) ?|^FINGER|^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-6000 | python3 -u Tests/gate/scrub.py > vs-out/lines.txt
+          grep -E "^Test Case|: error: |Executed|Restarting" vs-out/lines.txt | cut -c1-600
+          mkdir -p .vs/att; xcrun xcresulttool export attachments --path artifacts/t.xcresult --output-path .vs/att > /dev/null 2>&1
+          python3 -I .github/h13/shots.py .vs/att vs-out/pictures
+          exit "$rc"
+      - name: Delete this job's simulator only
+        if: always()
+        run: |
+          exec 2> /dev/null
+          [ -s .vs/sim.txt ] || exit 0
+          xcrun simctl shutdown "$(cat .vs/sim.txt)" > /dev/null 2>&1
+          xcrun simctl delete "$(cat .vs/sim.txt)" > /dev/null 2>&1 && echo "H13 simulator deleted" || echo "H13 simulator NOT deleted"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: h13-${{ matrix.tag }}
+          path: vs-out
+          retention-days: 5
+          if-no-files-found: ignore
