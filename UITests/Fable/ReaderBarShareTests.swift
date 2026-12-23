@@ -181,6 +181,19 @@ final class ReaderBarShareTests: XCTestCase {
         shot("turned-back")
     }
 
+    /// The Canon's book fills the page and scrolls by itself: it opens with the bar there, also when the bar was away.
+    func testABookBringsTheBarBack() {
+        open("https://artificial-minds.org/AI-future-canon/ai-future-canon.html")
+        let card = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Open details for The Machine Stops")).firstMatch
+        for _ in 0..<14 where !(card.exists && card.isHittable && card.frame.midY < app.frame.height * 0.8 && card.frame.midY > 120) { finger(-300) }
+        XCTAssertTrue(barGone, "the bar is away over the shelf")
+        shot("shelf")
+        card.tap()
+        sleep(2)
+        shot("book")
+        XCTAssertTrue(barShown, "the bar is there over the book")
+    }
+
     // MARK: To the top
 
     func testClockGoesToTheTop() {
