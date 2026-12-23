@@ -1158,6 +1158,81 @@
 "wait": 2
 },
 {
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-4",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-4",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "cat-open",
+"id": "tile-4",
+"settle": 2.5,
+"need": true,
+"group": "cat",
+"hit": true
+},
+{
+"do": "tap",
+"name": "cat-jump",
+"id": "contents-humanizers",
+"wait": 2,
+"settle": 2.5,
+"group": "cat"
+},
+{
+"do": "until",
+"has": "Next move",
+"type": "button",
+"name": "cat-found",
+"max": 30,
+"from": 0.75,
+"to": 0.35,
+"group": "cat"
+},
+{
+"do": "shot",
+"name": "cat-whole",
+"settle": 1,
+"group": "cat"
+},
+{
+"do": "tap",
+"name": "cat-next",
+"has": "Next move",
+"type": "button",
+"wait": 1,
+"settle": 2,
+"group": "cat"
+},
+{
+"do": "tap",
+"name": "cat-all",
+"has": "Show all moves",
+"type": "button",
+"wait": 1,
+"settle": 2,
+"group": "cat"
+},
+{
 "do": "launch",
 "name": "open",
 "args": [],
