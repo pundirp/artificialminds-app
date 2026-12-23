@@ -1454,6 +1454,82 @@ final class StoreScreenshots: XCTestCase {
         }
     }
 
+    // MARK: Library: the iPhone Duo's inner screen (23 December 2026)
+
+    /// Turns the simulator's hinge: 180 is flat open, 0 closed (AMStorePose.m).
+    private func hinge(_ degrees: Double) {
+        guard let pose = NSClassFromString("AMStorePose") as? NSObject.Type else { print("LIBRARY no hinge helper"); return }
+        _ = pose.perform(NSSelectorFromString("pose:"), with: NSNumber(value: degrees))
+    }
+
+    /// Asks the job, outside the simulator, for something (a file named `name` in the shared folder) and waits for it.
+    private func askHost(_ name: String) {
+        guard let dir = ProcessInfo.processInfo.environment["AM_HOST_DIR"], !dir.isEmpty else { return }
+        FileManager.default.createFile(atPath: dir + "/" + name + ".ask", contents: Data())
+        for _ in 0..<60 where !FileManager.default.fileExists(atPath: dir + "/" + name + ".done") { usleep(500_000) }
+    }
+
+    /// What is possible on the open Duo: which screens there are and their sizes, which picture is whole, which touches land.
+    private func innerProbe() {
+        func log(_ t: String) { print("LIBRARY probe: " + t) }
+        func pic(_ name: String, _ shot: XCUIScreenshot) {
+            let a = XCTAttachment(screenshot: shot)
+            a.name = "probe__\(name)"
+            a.lifetime = .keepAlways
+            add(a)
+            log("\(name): \(shot.image.size) at \(shot.image.scale)x, turn \(shot.image.imageOrientation.rawValue)")
+        }
+        func look(_ tag: String) {
+            log("\(tag): app \(app.frame), window \(app.windows.firstMatch.frame), windows \(app.windows.count), orientation \(XCUIDevice.shared.orientation.rawValue)")
+            log("\(tag): bar \(any("bar-title").frame), web views \(app.webViews.count), scroll views \(app.scrollViews.count)")
+            pic(tag + "-app", app.screenshot())
+            for (i, s) in XCUIScreen.screens.enumerated() { pic(tag + "-screen\(i)", s.screenshot()) }
+            askHost(tag)
+        }
+        look("closed")
+        hinge(180)
+        look("wide")
+        _ = goTab("Gallery")
+        let header = app.staticTexts["The Collection"].firstMatch
+        let ways: [(String, XCUIElement)] = [("app", app!), ("window", app.windows.firstMatch), ("scroll", app.scrollViews.firstMatch)]
+        for pass in ["wide", "tall"] {
+            if pass == "tall" {
+                XCUIDevice.shared.orientation = .landscapeLeft
+                sleep(6)
+                look("tall")
+            }
+            for (name, e) in ways {
+                _ = tapIf(tab("Gallery"))
+                sleep(3)
+                let before = header.frame
+                e.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.7))
+                    .press(forDuration: 0.05, thenDragTo: e.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.4)), withVelocity: .slow, thenHoldForDuration: 0.4)
+                sleep(1)
+                log("\(pass) drag by \(name) \(e.frame): heading \(before) to \(header.frame)")
+            }
+            pic(pass + "-gallery-app", app.screenshot())
+        }
+        XCUIDevice.shared.orientation = .portrait
+        sleep(3)
+        if openEssay("Artificial Minds and the Law") {
+            let title = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "laws and bills on AI personhood")).firstMatch
+            log("law: title \(title.exists ? "\(title.frame)" : "none"), logo \(any("reader-home").frame), contents list \(any("contents-list").exists)")
+            for i in 0..<min(app.webViews.count, 4) { log("web view \(i): \(app.webViews.element(boundBy: i).frame)") }
+            _ = libJump("In the United States")
+            let pageWays: [(String, XCUIElement)] = [("app", app!), ("window", app.windows.firstMatch), ("web", app.webViews.firstMatch)]
+            for (name, e) in pageWays {
+                let before = title.frame
+                e.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.7))
+                    .press(forDuration: 0.05, thenDragTo: e.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 0.4)
+                sleep(1)
+                log("law drag by \(name) \(e.frame): title \(before) to \(title.frame)")
+            }
+            look("law")
+        }
+        backToTabs()
+        hinge(0)
+    }
+
     // MARK: - The library test
 
     /// The library (Submission/screenshots/library): many plain screens on every device, for previews and later work,
@@ -1471,6 +1547,10 @@ final class StoreScreenshots: XCTestCase {
         if libraryPart == "gallery" {
             tilesGalleryLandscape("store-tiles")
             backToTabs()
+            return
+        }
+        if libraryPart == "inner-probe" {
+            innerProbe()
             return
         }
         if libraryPart == "tiles" {

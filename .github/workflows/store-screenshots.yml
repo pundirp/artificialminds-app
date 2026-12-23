@@ -13,6 +13,9 @@
 # "store" the store set and CHECK.md are not touched. Example: "[devices: ipad] [parts: gallery]".
 # "[parts: tiles]", with one device named, takes the library's store-tiles section alone, about ten minutes, on the
 # owner's Mac for the iPhone and the Duo too. It is filed as gallery is. Example: "[devices: duo] [parts: tiles]".
+# "[devices: duo] [parts: inner]" takes the Duo OPEN, on its inner screen (2853 x 2007), filed under iphone-duo-inner: the
+# driver turns the simulator's hinge itself (AMStorePose.m). "[parts: inner-probe]" files nothing; it logs what the open
+# Duo offers (screens, sizes, which touches land) and keeps its pictures in the run's artifact.
 #
 #   plan:   one Linux job. It reads the devices from the message and fixes the one commit of main that every job builds.
 #   shoot:  the iPhone and the Duo, on GitHub's Macs, one after the other. The iPhone job takes the iPhone 17 Pro set;
@@ -74,13 +77,15 @@ jobs:
               sys.exit("[devices: ...] takes iphone, ipad and duo")
           # What the owner's Mac takes: (part, folder of the export, AM_LIBRARY_PART).
           ipad = {"store": ("ipad", ""), "library-1": ("ipad-library", "1"), "library-2": ("ipad-library-2", "2"),
-                  "gallery": ("ipad-gallery", "gallery"), "tiles": ("ipad-tiles", "tiles")}
+                  "gallery": ("ipad-gallery", "gallery"), "tiles": ("ipad-tiles", "tiles"),
+                  "inner": ("duoin-inner", "inner"), "inner-probe": ("duoin-inner-probe", "inner-probe")}
           kind = {"ipad": "iPad Pro 13-inch (M5)", "iphone": "iPhone 17 Pro", "duo": "iPhone Duo"}
           p = re.search(r"\[parts:([^\]]*)\]", os.environ.get("MESSAGE", ""), re.I)
           parts = [x for x in re.split(r"[\s,]+", p.group(1).lower()) if x] if p else []
-          if p and not (parts and len(asked) == 1 and all(x in ipad for x in parts) and (asked == ["ipad"] or parts == ["tiles"])):
-              sys.exit("[parts: ...] takes store, library-1, library-2, gallery and tiles with [devices: ipad], or tiles with one other device")
-          def row(d, x): return {"slot": d, "type": kind[d], "part": x, "folder": ipad[x][0].replace("ipad", d), "library": ipad[x][1]}
+          if p and not (parts and len(asked) == 1 and all(x in ipad for x in parts) and (asked == ["ipad"] and not any(x.startswith("inner") for x in parts)
+                         or parts == ["tiles"] or asked == ["duo"] and all(x in ("tiles", "inner", "inner-probe") for x in parts))):
+              sys.exit("[parts: ...] takes store, library-1, library-2, gallery and tiles with [devices: ipad], tiles with one other device, or inner and inner-probe with duo")
+          def row(d, x): return {"slot": "duoin" if x.startswith("inner") else d, "type": kind[d], "part": x, "folder": ipad[x][0].replace("ipad", d), "library": ipad[x][1]}
           if parts: mac = [row(asked[0], x) for x in ipad if x in parts]
           else: mac = [row("ipad", x) for x in ("store", "library-1", "library-2")] if "ipad" in asked else []
           print("mac=" + json.dumps(mac))
@@ -329,7 +334,7 @@ jobs:
           exec 2> /dev/null
           [ -d app/UITests ] && [ ! -L app/UITests ] || { echo "SHOTS no UITests folder"; exit 1; }
           find app/UITests -mindepth 1 -delete      # the checkout made above, nothing else
-          cp kit/Submission/screenshot-driver/StoreScreenshots.swift app/UITests/ || exit 1
+          cp kit/Submission/screenshot-driver/StoreScreenshots.swift kit/Submission/screenshot-driver/AMStorePose.m app/UITests/ || exit 1
           python3 - <<'PY' || { echo "SHOTS the scheme's AMCoreTests line moved"; exit 1; }
           p = "app/project.yml"
           s = open(p).read()
@@ -409,6 +414,25 @@ jobs:
           elif [ "${{ matrix.part }}" = gallery ]; then SEL="$T/testStoreScreenshotsLibrary"; WANT=3
           else SEL="$T/testStoreScreenshotsLibrary"; WANT=10; fi
           OUT="out/${{ matrix.folder }}"; SIM="$(cat work/sim.txt)"
+          # For the Duo's inner screen the test asks this loop for pictures from outside the simulator: NAME.ask in, NAME.done
+          # out. The folder's path is handed over here, in no env block, so it is not printed.
+          case "${{ matrix.part }}" in inner*)
+            mkdir -p work/host work/hostpics
+            export TEST_RUNNER_AM_HOST_DIR="$PWD/work/host"
+            ( while [ ! -f work/host/over ]; do
+                for a in work/host/*.ask; do
+                  [ -f "$a" ] || continue
+                  n="$(basename "$a" .ask)"; rm -f "$a"
+                  xcrun simctl io "$SIM" enumerate > "work/hostpics/$n-enumerate.txt" 2>&1
+                  for d in default internal external 0 1 2 3; do
+                    if [ "$d" = default ]; then xcrun simctl io "$SIM" screenshot --type=png "work/hostpics/$n-$d.png" > /dev/null 2>&1
+                    else xcrun simctl io "$SIM" screenshot --type=png --display="$d" "work/hostpics/$n-$d.png" > "work/hostpics/$n-$d.txt" 2>&1; fi
+                  done
+                  touch "work/host/$n.done"
+                done
+                sleep 0.5
+              done ) &
+          ;; esac
           for attempt in 1 2; do
             LEFT=$(( JOB_T0 + 54 * 60 - $(date +%s) ))
             if [ "$attempt" = 2 ] && [ "$LEFT" -lt 1200 ]; then echo "SHOTS no time for a second try"; break; fi
@@ -425,6 +449,11 @@ jobs:
             echo "SHOTS ${{ matrix.part }}, try $attempt: rc=$rc, ${n:-0} attachments, $(( $(date +%s) - JOB_T0 )) s into the job"
             [ "${n:-0}" -ge "$WANT" ] && [ "$rc" = 0 -o "${{ matrix.part }}" != store ] && break
           done
+          [ -d work/host ] && touch work/host/over
+          if [ "${{ matrix.part }}" = inner-probe ] && [ -d work/hostpics ]; then
+            mkdir -p out/host; cp work/hostpics/*.png out/host/
+            for t in work/hostpics/*.txt; do python3 -u work/scrub.py < "$t" > "out/host/$(basename "$t")"; done
+          fi
           [ "${n:-0}" -gt 0 ] || { echo "::error::No picture was taken."; exit 1; }
           echo "${{ needs.plan.outputs.main }}" > "$OUT/MAIN_SHA"
           # What is uploaded is public: no text file in it may hold the home folder's path.

@@ -38,8 +38,9 @@ SLOTS = {
     "iphone": ("iphone-dynamic-island-medium", (1206, 2622), "iPhone 17 Pro simulator"),
     "ipad": ("ipad-13-inch", (2064, 2752), "iPad Pro 13-inch (M5) simulator"),
     "duo": ("iphone-duo-outer", (1398, 2034), "iPhone Duo simulator, folded"),
+    "duoin": ("iphone-duo-inner", (2007, 2853), "iPhone Duo simulator, open"),
 }
-NAME = re.compile(r"^(iphone|ipad|duo)__(\d\d-[a-z0-9-]+?)(-check)?(?:_\d+_[0-9A-F-]+)?(\.[a-z]+)?$", re.I)
+NAME = re.compile(r"^(iphone|ipad|duoin|duo)__(\d\d-[a-z0-9-]+?)(-check)?(?:_\d+_[0-9A-F-]+)?(\.[a-z]+)?$", re.I)
 # Apple's specification page states no file size limit. This is a safety margin, not Apple's number.
 MAX_BYTES = 10 * 1024 * 1024
 EXPECTED = ["01-home", "02-search", "03-reader", "04-gallery", "05-viewer", "06-settings-offline", "07-latest",
@@ -48,7 +49,7 @@ SOURCES = ["21-home", "22-finch-cover", "23-finch-chapter", "24-toddler-cover", 
            "27-law-sources", "28-lora-adapters", "29-lora-adapters-more", "30-light", "31-light-column", "32-quiz",
            "33-quiz-more", "34-collection", "35-work-lichen", "36-work-window"]
 REQUIRED = ["iphone", "ipad"]   # the two slots App Store Connect requires for this app; the Duo is optional
-LIB = re.compile(r"^(iphone|ipad|duo)__lib__([a-z0-9-]+)__(\d\d-[a-z0-9-]+?)(-skip)?(?:_\d+_[0-9A-F-]+)?(\.[a-z]+)?$", re.I)
+LIB = re.compile(r"^(iphone|ipad|duoin|duo)__lib__([a-z0-9-]+)__(\d\d-[a-z0-9-]+?)(-skip)?(?:_\d+_[0-9A-F-]+)?(\.[a-z]+)?$", re.I)
 
 
 def attachments(folder):
@@ -143,7 +144,7 @@ def library(records, shas, out, merge=False):
             reason = skipped.get((device, section, name), old_missing.get((section, name), "not reached on this device (no picture and no note)"))
             lines.append(f"{section}\t{name}\t{reason}")
         open(os.path.join(folder, "not-taken.tsv"), "w").write("".join(l + "\n" for l in lines))
-        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2") or shas.get(f"{device}-gallery") or shas.get(f"{device}-tiles", "")
+        sha = shas.get(f"{device}-library") or shas.get(f"{device}-library-2") or shas.get(f"{device}-gallery") or shas.get(f"{device}-tiles") or shas.get(f"{device}-inner", "")
         if old_sha and sha and not old_sha.startswith(sha):
             sha = f"{old_sha.split(' ')[0]} (some screens retaken from {sha})"
         sha = sha or old_sha
@@ -255,7 +256,7 @@ def main(raw, out, only=(), parts=()):
     if not store:
         taken = sum(1 for r in lib_records if not r[3])
         print(f"No store set in this run; {taken} library pictures.")
-        return 0 if taken else 1
+        return 0 if taken or "inner-probe" in parts else 1
 
     rows = []
     if only:
