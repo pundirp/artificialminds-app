@@ -76,6 +76,7 @@ final class StoreScreenshots: XCTestCase {
 
     /// Back to the tab bar from a sheet or a full-screen cover.
     private func backToTabs() {
+        if duoOpen { barHome() }
         if duoOpen {   // whether a thing can be hit is judged on the cover there, so what exists is tapped
             for _ in 0..<4 {
                 if !any("reader-home").exists && tab("Latest").exists { return }
@@ -1590,6 +1591,20 @@ final class StoreScreenshots: XCTestCase {
         return true
     }
 
+    /// On the turned open phone a scroll in an essay moves the app's bar up by 48 points, under the strip with the clock,
+    /// where it can be neither seen nor tapped (runs 51241722520 and 51247983336; told to the owner). A turn away and
+    /// back puts it right.
+    private func barHome() {
+        let logo = any("reader-home")
+        guard innerTall, logo.exists, logo.frame.minY < 70 else { return }
+        print("LIBRARY inner: the bar is up at \(logo.frame.minY)")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(4)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(6)
+        print("LIBRARY inner: after a turn the bar is at \(logo.frame.minY)")
+    }
+
     /// The Duo's inner screen: Home, the gallery, the essays, two experiments, the law map, as it opens or turned.
     private func innerSet(tall: Bool) {
         let s = "store-tiles-inner"
@@ -1605,6 +1620,8 @@ final class StoreScreenshots: XCTestCase {
         func take(_ k: Int, _ name: String, _ e: XCUIElement, atY y: CGFloat, bottom: Bool = false, x: CGFloat = 0.4) {
             if e.waitForExistence(timeout: 8) {
                 _ = settle(e, atY: y, bottom: bottom, x: x)
+                barHome()
+                print("LIBRARY inner: \(name) stands at \(e.frame), asked for \(y)")
                 libShot(s, n(k, name))
             } else {
                 libSkip(s, n(k, name), "what it shows was not found")
@@ -1670,6 +1687,7 @@ final class StoreScreenshots: XCTestCase {
                 _ = settle(pick, atY: area.maxY - 100, bottom: true, x: 0.06)
                 pick.tap()
                 sleep(2)
+                barHome()
                 libShot(s, n(11, "likely-story-passage-a"))
             } else { libSkip(s, n(11, "likely-story-passage-a"), "the button was not found") }
             let title = text("Run Pangram on both passages")
@@ -1680,6 +1698,7 @@ final class StoreScreenshots: XCTestCase {
                     if run.exists && run.frame.midY < area.maxY - 12 { run.tap(); sleep(2) }
                 }
                 sleep(3)
+                barHome()
                 libShot(s, n(12, "likely-story-pangram-run"))
             } else { libSkip(s, n(12, "likely-story-pangram-run"), "the figure was not found") }
             backToTabs()
@@ -1701,8 +1720,9 @@ final class StoreScreenshots: XCTestCase {
         }
         // Last: after a long way down this essay the turned phone had lost the app's bar.
         if essay(8, "folding-top", "Folding a Protein") {
-            let grid = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", "Recognise a song")).firstMatch
-            take(14, "folding-networks", grid, atY: barBottom + 78)
+            // The line "The dozen networks" in the page's own contents, with the grid of twelve under it.
+            let line = app.webViews.links.matching(NSPredicate(format: "label ==[c] %@", "The dozen networks")).firstMatch
+            take(14, "folding-networks", line, atY: barBottom + 14)
             print("LIBRARY inner: the bar is there after the grid: \(any("reader-home").exists)")
             let first = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Now Playing runs in the background")).firstMatch
             take(18, "folding-network-1", first, atY: barBottom + 74)
