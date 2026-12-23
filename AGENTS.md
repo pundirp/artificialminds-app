@@ -18,7 +18,8 @@ Tests
 - A new test counts once it has failed on a planted fault. Add the fault to Tests/plants/plants.py.
 - The author of a fix does not verify its test. A second agent does, and sees it fail with the fault in the app.
 - Anything made looser stands in your report: a check or a row that went, a larger number, a new skip or early return, a
-  new known fault. ready.py lists them all, and a second agent reads the list and is named in the merge commit.
+  new known fault. ready.py lists what a comparison of text can show, and Tests/README.md says what it cannot. A second
+  agent reads the list and the diff and is named in the merge commit.
 - A new screen test goes in UITests/Behaviours/, is built on FingerCase and acts through UITests/Finger/ alone.
 - No test calls the live site or any other outside host.
 
