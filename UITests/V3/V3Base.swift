@@ -169,7 +169,7 @@ class V3Base: XCTestCase {
     func num(_ d: [String: Any], _ k: String) -> Int { (d[k] as? NSNumber)?.intValue ?? -9999 }
     func top(_ d: [String: Any], _ k: String) -> Int { (d[k] as? [NSNumber])?.first?.intValue ?? -9999 }
 
-    var barShown: Bool { logo.exists && logo.isHittable && logo.frame.minY >= 0 }
+    var barShown: Bool { logo.exists && logo.frame.height > 10 && logo.frame.minY >= 0 && logo.isHittable }
     func barBack() { for _ in 0..<3 where !barShown { drag(W.midX, W.height * 0.35, W.midX, W.height * 0.35 + 50, hold: 0.3) } }
     func openMenu() {
         barBack()

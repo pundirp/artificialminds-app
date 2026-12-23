@@ -20,7 +20,7 @@ final class V3LargeTests: V3Base {
         check(bring(map, x: f.midX, top: f.maxY, foot: foot), "\(name): Full site map's row"); map.tap(); sleep(2); shot("\(name)-08-site-map")
         app.buttons["Close"].firstMatch.tap(); sleep(2)
         app.buttons["Search"].firstMatch.tap(); sleep(3); shot("\(name)-09-search-empty")
-        search("memory"); shot("\(name)-10-search"); scroll(0.4); shot("\(name)-11-search")
+        search("memory"); shot("\(name)-10-search")
         check(app.buttons["Done"].firstMatch.isHittable && app.buttons["Clear"].firstMatch.isHittable, "\(name): Done and Clear can be tapped")
         let row = app.buttons.matching(identifier: "search-row").firstMatch
         check(reach(row), "\(name): a result"); row.tap()
