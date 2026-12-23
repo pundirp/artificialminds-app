@@ -1,0 +1,10 @@
+001 launch [open] 4319 ms: launched with []
+001 host [browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h] 216 ms: host browse artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h: ok
+002 shot [site-first] 0 ms: picture only | APP NOT IN FRONT (state 3)
+003 shot [site-continue] 0 ms: picture only
+004 drag [site-continue-up] 1257 ms: dragged
+005 until [site-load] 7234 ms: in sight after 2 swipes: 'Load more' id= [123,501 128x45]
+006 tap [site-loaded] 2762 ms: tap 'Load more' id= [123,501 128x45]
+007 drag [site-loaded-1] 1407 ms: dragged
+008 drag [site-loaded-2] 1451 ms: dragged
+009 fling [site-foot] 3401 ms: flung 6
