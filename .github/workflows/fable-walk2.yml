@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: fable-walk2-h4
+  group: fable-walk2-h4-r3
   cancel-in-progress: false
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        include: [{"tag": "ways-se", "kind": "ui", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests/test2WaysToDrawTheTimeline", "side": "main", "ways": "1", "on": "xcode-27"}, {"tag": "fix-ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests", "side": "fix", "ways": "", "on": "xcode-27"}, {"tag": "main-ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests/test3ContentsFollowsThePage -only-testing:ArtificialMindsUITests/SecondWalkTests/test11GalleryKeepsItsPlaceWhenTurned -only-testing:ArtificialMindsUITests/SecondWalkTests/test6And10CanonCards -only-testing:ArtificialMindsUITests/SecondWalkTests/test0PicturesOfTheWebsitesOwn  ", "side": "main", "ways": "1", "on": "xcode-27"}, {"tag": "fix-se", "kind": "ui", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests", "side": "fix", "ways": "", "on": "xcode-27"}, {"tag": "main-se", "kind": "ui", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests/test1ArticleFromTheMenuAfterAGlanceAtItsSources -only-testing:ArtificialMindsUITests/SecondWalkTests/test7RankingTableStaysClosed -only-testing:ArtificialMindsUITests/SecondWalkTests/test6And10CanonCards -only-testing:ArtificialMindsUITests/SecondWalkTests/test0PicturesOfTheWebsitesOwn ", "side": "main", "ways": "1", "on": "xcode-27"}]
+        include: [{"tag": "fix-se", "kind": "ui", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests", "side": "fix", "ways": "", "on": "pundir-mac"}, {"tag": "main-se", "kind": "ui", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests/test1ArticleFromTheMenuAfterAGlanceAtItsSources -only-testing:ArtificialMindsUITests/SecondWalkTests/test7RankingTableStaysClosed -only-testing:ArtificialMindsUITests/SecondWalkTests/test6And10CanonCards -only-testing:ArtificialMindsUITests/SecondWalkTests/test0PicturesOfTheWebsitesOwn -only-testing:ArtificialMindsUITests/SecondWalkTests/test2WaysToDrawTheTimeline", "side": "main", "ways": "1", "on": "pundir-mac"}, {"tag": "fix-ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests", "side": "fix", "ways": "", "on": "pundir-mac"}, {"tag": "main-ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/SecondWalkTests/test3ContentsFollowsThePage -only-testing:ArtificialMindsUITests/SecondWalkTests/test11GalleryKeepsItsPlaceWhenTurned -only-testing:ArtificialMindsUITests/SecondWalkTests/test6And10CanonCards -only-testing:ArtificialMindsUITests/SecondWalkTests/test0PicturesOfTheWebsitesOwn  ", "side": "main", "ways": "1", "on": "pundir-mac"}]
     defaults:
       run:
         shell: bash

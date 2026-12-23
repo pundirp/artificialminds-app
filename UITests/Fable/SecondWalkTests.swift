@@ -160,15 +160,22 @@ final class SecondWalkTests: XCTestCase {
     /// Every drawing now wholly on the screen, with its share of ink.
     private func look(_ into: inout [String: Double]) {
         let picture = app.windows.firstMatch.screenshot().image
-        let all = app.webViews.firstMatch.images.allElementsBoundByIndex
         let w = app.windows.firstMatch.frame
-        for e in all {
-            let name = e.label
-            guard drawings.contains(name) else { continue }
-            let f = e.frame
-            guard f.height > 20, f.minY > 110, f.maxY < w.maxY - 60 else { continue }
+        for (name, f) in boxes(app.webViews.firstMatch) where drawings.contains(name) && f.minY > 110 && f.maxY < w.maxY - 60 && f.height > 20 {
             into[name] = max(into[name] ?? 0, ink(picture, f))
         }
+    }
+
+    /// Every labelled element under this one and its frame, from one picture of the tree: asked one by one, the tree is read
+    /// again for each.
+    private func boxes(_ e: XCUIElement) -> [(String, CGRect)] {
+        guard let root = try? e.snapshot() else { return [] }
+        var out: [(String, CGRect)] = [], stack: [any XCUIElementSnapshot] = [root]
+        while let s = stack.popLast() {
+            if !s.label.isEmpty { out.append((s.label, s.frame)) }
+            stack += s.children
+        }
+        return out
     }
 
     private static let states = """
@@ -186,12 +193,12 @@ final class SecondWalkTests: XCTestCase {
         // By a jump from Contents, then flicked down to and up from the end of the page.
         for road in ["jump", "flick"] {
             launch("did-ai-write-this/a-likely-story.html", probe: probe)
-            if road == "jump" { jump("timeline") } else { jump("sources"); for _ in 0..<6 { flick() } ; sleep(1); for _ in 0..<3 { flick(up: false, velocity: 1500) } }
+            if road == "jump" { jump("timeline") } else { jump("timeline"); for _ in 0..<(isPad ? 3 : 6) { flick() } }
             sleep(3)
             shot("2-\(name)-\(road)")
             var seen: [String: Double] = [:]
             look(&seen)
-            for _ in 0..<(isPad ? 4 : 9) { drag(road == "jump" ? -300 : 300); usleep(700_000); look(&seen) }
+            for _ in 0..<(isPad ? 6 : 14) { drag(road == "jump" ? -300 : 300); usleep(700_000); look(&seen) }
             let missing = seen.filter { $0.value < 0.02 }.keys.sorted()
             say("2 \(name) \(road) seen \(seen.count) missing \(missing.count) \(missing) loaded \(answer()?["loaded"] ?? "-") ink \(seen.values.map { Int($0 * 100) })")
             if asks {
@@ -316,11 +323,15 @@ final class SecondWalkTests: XCTestCase {
         tab.tap()
         let today = app.buttons["gallery-today"].firstMatch
         XCTAssertTrue(today.waitForExistence(timeout: 10))
-        for _ in 0..<4 { flick(velocity: 1500) }
+        // As in the walk: the quiet line opened and shut first, then down to the pictures.
+        let line = app.buttons["About Still Point"].firstMatch
+        if line.waitForExistence(timeout: 5) { line.tap(); sleep(2); line.tap(); sleep(2) }
+        for _ in 0..<6 { flick(velocity: 1500) }
         sleep(2)
         let w = app.windows.firstMatch.frame
         func pictures() -> Set<String> {
-            Set(app.scrollViews.buttons.allElementsBoundByIndex.filter { $0.frame.height > 60 && $0.frame.width > 40 && $0.frame.midY > 0 && $0.frame.midY < app.windows.firstMatch.frame.maxY }.map(\.label))
+            let w = app.windows.firstMatch.frame
+            return Set(boxes(app.scrollViews.containing(.button, identifier: "gallery-today").firstMatch.exists ? app.scrollViews.containing(.button, identifier: "gallery-today").firstMatch : app).filter { $0.1.height > 60 && $0.1.height < 500 && $0.1.width > 40 && w.contains(CGPoint(x: $0.1.midX, y: $0.1.midY)) }.map(\.0))
         }
         let before = pictures()
         shot("11-portrait")

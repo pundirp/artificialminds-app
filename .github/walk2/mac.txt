@@ -1,1 +1,1 @@
-run 2, on GitHub's machines: the Mac's queue was longer than 15 minutes
+run 3, the Mac
