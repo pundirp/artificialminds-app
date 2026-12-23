@@ -1,5 +1,5 @@
-# Run 2. tag | kind (old: main's app, ui: this branch's) | device | tests
-new-se-a | ui | iPhone SE (3rd generation) | SeamFixTests/test1BackToTopIsInView SeamFixTests/test2ContentsUnderAMovingFinger SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap SeamFixTests/test8MenuAtTheLargestText
-new-se-b | ui | iPhone SE (3rd generation) | SeamFixTests/test4LowCardsOpenInView SeamFixTests/test5ExperimentShareIsTheSharedMenu SeamFixTests/test6EdgeSwipeWithTheShareMenuUp SeamFixTests/test7CoversMatchTheirPages
-new-ipad-a | ui | iPad Pro 13-inch (M5) | SeamFixTests/test1BackToTopIsInView SeamFixTests/test2ContentsUnderAMovingFinger SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap SeamFixTests/test8MenuAtTheLargestText
-new-ipad-b | ui | iPad Pro 13-inch (M5) | SeamFixTests/test4LowCardsOpenInView SeamFixTests/test5ExperimentShareIsTheSharedMenu SeamFixTests/test6EdgeSwipeWithTheShareMenuUp SeamFixTests/test7CoversMatchTheirPages
+# Run 3. tag | kind (old: main's app, ui: this branch's) | device | tests
+se-new | ui | iPhone SE (3rd generation) | SeamFixTests/test3MenuSiteMapIsSearchsMap SeamFixTests/test4LowCardsOpenInView SeamFixTests/test7CoversMatchTheirPages
+ipad-new | ui | iPad Pro 13-inch (M5) | SeamFixTests/test3MenuSiteMapIsSearchsMap SeamFixTests/test7CoversMatchTheirPages SeamFixTests/test8MenuAtTheLargestText
+max-new | ui | iPhone 17 Pro Max | SeamFixTests/test1BackToTopIsInView SeamFixTests/test2ContentsUnderAMovingFinger SeamFixTests/test4LowCardsOpenInView SeamFixTests/test6EdgeSwipeWithTheShareMenuUp
+se-older | ui | iPhone SE (3rd generation) | MenuScrollTests ReadingMenuNavigationTests MenuSearchTests NestedSettingsReturnTests ContentsSelectionVisibilityTests ShellFixTests/testMenuNamesStayWholeAtTheLargestText SearchGalleryFixTests/testShareShowsTheWholePicture

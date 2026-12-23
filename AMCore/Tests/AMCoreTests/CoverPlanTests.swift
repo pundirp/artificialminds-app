@@ -56,7 +56,7 @@ final class CoverPlanTests: XCTestCase {
         let json = """
         {"pages": {"https://artificial-minds.org/a.html": {"title": "One\\nTwo", "wrap": "n", "at": [
           {"fw": 820, "ti": [[87, 400, 646, 40, 40, 44]], "p": [87, 50, 300, 300], "src": "https://artificial-minds.org/1.webp",
-           "more": [{"p": [433, 50, 300, 300], "src": "https://artificial-minds.org/2.webp"}, {"p": [1, 2]}, 7]},
+           "more": [{"p": [433, 50, 300, 300], "src": "https://artificial-minds.org/2.webp"}, {"p": [1, 2]}, 7], "soft": {"edges": [[37, 58], [1]], "foot": [[0, 0.85], [0.32, 0]]}},
           {"fw": 834, "ti": [[94, 400, 646, 40, 40, 44]], "p": [94, 50, 300, 300], "src": "https://artificial-minds.org/1.webp",
            "more": [{"p": [440, 50, 300, 300], "src": "https://artificial-minds.org/2.webp"}]}]},
          "https://artificial-minds.org/b.html": {"title": "B", "at": [{"fw": 820, "ti": [[16, 9.5, 788, 32, 27, 32.4]]}]}}}
@@ -67,6 +67,9 @@ final class CoverPlanTests: XCTestCase {
         let mixed = try XCTUnwrap(plan.placement(for: page, width: 827))
         XCTAssertEqual(mixed.more, [CoverPlan.Picture(box: .init(x: 436.5, y: 50, w: 300, h: 300), url: URL(string: "https://artificial-minds.org/2.webp")!)])
         XCTAssertFalse(mixed.title[0].balanced)
+        XCTAssertNil(mixed.soft)
+        XCTAssertEqual(plan.placement(for: page, width: 822)?.soft,
+                       CoverPlan.Soft(edges: [.init(spread: 37, blur: 58)], foot: [.init(at: 0, paper: 0.85), .init(at: 0.32, paper: 0)]))
         let wide = try XCTUnwrap(plan.readerPlacement(for: page, width: 1034))
         XCTAssertEqual(wide.more.first?.box.x, 540)
         let plain = try XCTUnwrap(plan.placement(for: other, width: 820))

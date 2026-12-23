@@ -121,7 +121,7 @@ struct OpenCardPanel: View {
         let art = model.homeArt.card(for: card.piece.url)
         DrawingOverWords(room: room - margins.top - margins.bottom) {
             VStack(alignment: .leading, spacing: 0) { drawing(art) }
-            VStack(alignment: .leading, spacing: 0) { words(art) }
+            VStack(alignment: .leading, spacing: 0) { words(art) }.fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(margins)
@@ -251,7 +251,7 @@ private struct DrawingOverWords: SwiftUI.Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: LayoutSubviews, cache: inout ()) {
         let s = sizes(bounds.width, subviews)
         subviews[0].place(at: CGPoint(x: bounds.midX, y: bounds.minY), anchor: .top, proposal: ProposedViewSize(s.drawing))
-        subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + s.drawing.height), proposal: ProposedViewSize(width: bounds.width, height: s.words.height))
+        subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + s.drawing.height), proposal: ProposedViewSize(width: bounds.width, height: nil))
     }
 }
 

@@ -73,7 +73,7 @@ final class SeamFixTests: XCTestCase {
 
     private var settings: XCUIElement { app.buttons["menu-settings"].firstMatch }
     private func menu() {
-        app.readerBarBack()
+        if app.webViews.count > 0 { app.readerBarBack() }
         app.buttons["Menu"].firstMatch.tap()
         XCTAssertTrue(settings.waitForExistence(timeout: 10), "the Menu is up")
         sleep(1)
@@ -286,10 +286,11 @@ final class SeamFixTests: XCTestCase {
 
     func test4LowCardsOpenInView() throws {
         try XCTSkipIf(isPad, "the iPad's cards open beside the list")
-        for (name, extra) in [("notice", []), ("plain", ["-uiTestingSiteDown"])] as [(String, [String])] {
+        // With the offline notice over the list, and without it: then the site is a server on this machine.
+        let port = ProcessInfo.processInfo.environment["AM_SITE_PORT"]
+        for (name, extra) in [("notice", ["-uiTestingOffline"])] + (port.map { [("plain", ["-uiTestingSiteAt", $0])] } ?? []) {
             app = XCUIApplication()
-            app.launchArguments = ["-uiTesting", "-uiTestingFreshFolder", "-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES"]
-                + (extra.isEmpty ? ["-uiTestingOffline"] : extra)
+            app.launchArguments = ["-uiTesting", "-uiTestingFreshFolder", "-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES"] + extra
             app.launch()
             XCTAssertTrue(any("band-1").waitForExistence(timeout: 60))
             sleep(2)
@@ -317,6 +318,8 @@ final class SeamFixTests: XCTestCase {
                 XCTAssertLessThanOrEqual(read.frame.maxY, bar.minY + 1, "\(name), card \(n): Read is over the tab bar")
                 XCTAssertGreaterThanOrEqual(head, top - 1, "\(name), card \(n): the card's top is on the screen")
                 XCTAssertGreaterThan(title.minY, head + 90, "\(name), card \(n): with its drawing")
+                // The title is whole: long ones take two lines on every phone.
+                if [3, 8, 11, 12].contains(n), W.width < 400 { XCTAssertGreaterThan(title.height, 90, "\(name), card \(n): the title is not cut") }
             }
             app.terminate()
         }

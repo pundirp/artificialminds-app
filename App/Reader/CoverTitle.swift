@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import AMCore
 
 /// The cover's title, set as the page sets it (sitting 10): the page's font size, CSS line height, letter spacing and
 /// `text-wrap: balance` where the page has it, each line's baseline where CSS puts it, so the hand-over moves nothing.
@@ -96,5 +97,31 @@ struct CoverTitle: UIViewRepresentable {
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: TitleView, context: Context) -> CGSize? {
         CGSize(width: width, height: CGFloat(lineCount) * lineHeight + abs(drop) + 8)   // room for the last line's descenders after the drop
+    }
+}
+
+/// The cover's picture fades out at its edges where the page lays paper over them (CoverPlan.Soft).
+struct SoftEdges: ViewModifier {
+    var soft: CoverPlan.Soft?
+
+    func body(content: Content) -> some View {
+        if let soft {
+            content
+                .overlay {
+                    LinearGradient(stops: soft.foot.map { .init(color: Theme.paper.opacity($0.paper), location: $0.at) }, startPoint: .bottom, endPoint: .top)
+                }
+                .mask {
+                    // An inset shadow of paper is the picture seen through a smaller, blurred window.
+                    Rectangle().padding(edge(0).spread).blur(radius: edge(0).blur / 2)
+                        .mask { Rectangle().padding(edge(1).spread).blur(radius: edge(1).blur / 2) }
+                }
+        } else {
+            content
+        }
+    }
+
+    private func edge(_ k: Int) -> CoverPlan.Soft.Edge {
+        guard let soft, k < soft.edges.count else { return .init(spread: 0, blur: 0) }
+        return soft.edges[k]
     }
 }

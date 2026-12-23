@@ -31,6 +31,23 @@ public struct CoverPlan: Sendable, Equatable {
         /// The pictures the page sets over the title after the first: A Talking Machine's second drawing, A Likely
         /// Story's second hand.
         public var more: [Picture] = []
+        public var soft: Soft?
+    }
+    /// Paper that the page lays over its picture, so that it fades out at its edges (A Likely Story).
+    public struct Soft: Sendable, Equatable {
+        public struct Edge: Sendable, Equatable {
+            public var spread, blur: Double
+            public init(spread: Double, blur: Double) { self.spread = spread; self.blur = blur }
+        }
+        public struct Stop: Sendable, Equatable {
+            public var at, paper: Double
+            public init(at: Double, paper: Double) { self.at = at; self.paper = paper }
+        }
+        /// From every edge in: CSS's inset shadow, how wide it is and how far it blurs.
+        public var edges: [Edge]
+        /// From the foot up: how much paper at each share of the height.
+        public var foot: [Stop]
+        public init(edges: [Edge], foot: [Stop]) { self.edges = edges; self.foot = foot }
     }
     struct Sample: Sendable, Equatable { var fw: Double; var placement: Placement }
 
@@ -62,8 +79,12 @@ public struct CoverPlan: Sendable, Equatable {
                           let url = (o["src"] as? String).flatMap(URL.init(string:)) else { return nil }
                     return Picture(box: Box(x: b[0], y: b[1], w: b[2], h: b[3]), url: url)
                 }
+                let soft: Soft? = (a["soft"] as? [String: Any]).map { o in
+                    let pairs = { (key: String) in (o[key] as? [Any] ?? []).compactMap { ($0 as? [Any])?.compactMap(HomeArt.num) }.filter { $0.count == 2 } }
+                    return Soft(edges: pairs("edges").map { .init(spread: $0[0], blur: $0[1]) }, foot: pairs("foot").map { .init(at: $0[0], paper: $0[1]) })
+                }
                 samples.append(Sample(fw: fw, placement: Placement(title: title, picture: p,
-                                                                   pictureURL: (a["src"] as? String).flatMap(URL.init(string:)), more: more)))
+                                                                   pictureURL: (a["src"] as? String).flatMap(URL.init(string:)), more: more, soft: soft)))
             }
             plan.pages[SiteURL.key(u)] = (page["title"] as? String, samples.sorted { $0.fw < $1.fw })
         }
@@ -94,7 +115,7 @@ public struct CoverPlan: Sendable, Equatable {
         if a.placement.more.count == b.placement.more.count {
             for k in more.indices { more[k].box = mixBox(a.placement.more[k].box, b.placement.more[k].box) }
         }
-        return Placement(title: title, picture: pic, pictureURL: (f < 0.5 ? a : b).placement.pictureURL, more: more)
+        return Placement(title: title, picture: pic, pictureURL: (f < 0.5 ? a : b).placement.pictureURL, more: more, soft: (f < 0.5 ? a : b).placement.soft)
     }
 
     /// The placement in the reader, whose layout past 1000 points is not the site's.

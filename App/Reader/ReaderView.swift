@@ -404,19 +404,21 @@ struct ReaderView: View {
     /// The boxes the cover draws in, in the web view's points: where the page set them once it says so (`landed`),
     /// else where the mock measured the page sets them (Starter/covers.json), else a plain column.
     private func coverBoxes(width: CGFloat) -> (title: CGRect, fontSize: CGFloat, lineHeight: CGFloat, picture: CGRect?, pictureURL: URL?,
-                                               tracking: CGFloat, centered: Bool, balanced: Bool, more: [(CGRect, URL)]) {
+                                               tracking: CGFloat, centered: Bool, balanced: Bool, more: [(CGRect, URL)], soft: CoverPlan.Soft?) {
         let top = barTop
         let plan = pageURL.flatMap { model.coverPlan.readerPlacement(for: $0, width: Double(width)) }
         var title = CGRect(x: 16, y: top + 16, width: width - 32, height: 80)
         var fs: CGFloat = 34, lh: CGFloat = 38, ls: CGFloat = 0, centered = false, balanced = true
         var pic: CGRect?
         var more: [(CGRect, URL)] = []
+        var soft: CoverPlan.Soft?
         var picURL = piece?.listPicture?.url
         if let plan, let t = plan.title.first {
             let all = plan.title.map(\.box)
             let minY = all.map(\.y).min()!, maxY = all.map { $0.y + $0.h }.max()!
             title = CGRect(x: t.box.x, y: minY + top, width: t.box.w, height: maxY - minY)
             fs = t.fontSize; lh = t.lineHeight > 0 ? t.lineHeight : fs * 1.08; ls = t.letterSpacing; centered = t.centered; balanced = t.balanced
+            soft = plan.soft
             more = plan.more.map { (CGRect(x: $0.box.x, y: $0.box.y + top, width: $0.box.w, height: $0.box.h), $0.url) }
             pic = plan.picture.map { CGRect(x: $0.x, y: $0.y + top, width: $0.w, height: $0.h) }
             picURL = plan.pictureURL ?? picURL
@@ -432,7 +434,7 @@ struct ReaderView: View {
                 pic = p
             }
         }
-        return (title, fs, lh, pic, picURL, ls, centered, balanced, more)
+        return (title, fs, lh, pic, picURL, ls, centered, balanced, more, soft)
     }
 
     private func cover(width: CGFloat, height: CGFloat) -> some View {
@@ -448,14 +450,17 @@ struct ReaderView: View {
         return ZStack(alignment: .topLeading) {
             Theme.paper
             if let p = b.picture, let u = b.pictureURL {
-                StoredImage(url: u, tint: .clear, contentMode: .fit, alt: piece?.listPicture?.alt ?? "")
-                    .frame(width: p.width, height: p.height)
-                    .offset(x: p.minX, y: p.minY)
-                ForEach(Array(b.more.enumerated()), id: \.offset) { _, m in
-                    StoredImage(url: m.1, tint: .clear, contentMode: .fit, alt: "")
-                        .frame(width: m.0.width, height: m.0.height)
-                        .offset(x: m.0.minX, y: m.0.minY)
+                ZStack(alignment: .topLeading) {
+                    StoredImage(url: u, tint: .clear, contentMode: .fit, alt: piece?.listPicture?.alt ?? "")
+                        .frame(width: p.width, height: p.height)
+                    ForEach(Array(b.more.enumerated()), id: \.offset) { _, m in
+                        StoredImage(url: m.1, tint: .clear, contentMode: .fit, alt: "")
+                            .frame(width: m.0.width, height: m.0.height)
+                            .offset(x: m.0.minX - p.minX, y: m.0.minY - p.minY)
+                    }
                 }
+                .modifier(SoftEdges(soft: b.soft))
+                .offset(x: p.minX, y: p.minY)
             }
             if let piece {
                 // Set as the page sets it: its size, line height, letter spacing and balanced lines (sitting 10).

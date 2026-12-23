@@ -4,7 +4,7 @@
 // Sitting 9: replaces the mock's measures, which were taken with the running head the reader now hides.
 // Reduce Motion is on, so a drawing that moves is measured where it rests. `more` holds the pictures after the first
 // (A Talking Machine's second drawing, A Likely Story's second hand); `wrap` is "n" where the page does not balance its
-// title's lines; a line break in the title is a block of its own on the page.
+// title's lines; `soft` is the paper a page lays over its picture's edges; a line break in the title is a block of its own on the page.
 // Usage: node tools/measure-covers.mjs <playwright index.js> [out.json]
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -59,11 +59,20 @@ for (const url of Object.keys(old.pages)) {
         const src = [img.currentSrc, img.src].find(u => /^https?:/.test(u || '')) || null;
         if (!pics.some(q => q.src === src && src)) pics.push({ b: [b.left, b.top + window.scrollY, b.width, b.height], src });
       }
+      /* paper the page lays over its picture: shadows of paper from the edges in ([spread, blur]), a haze from the foot */
+      const soft = { edges: [], foot: [] }, hero = document.querySelector('.hero');
+      for (const q of hero ? ['::before', '::after'] : []) {
+        const s = getComputedStyle(hero, q);
+        if (s.content === 'none') continue;
+        for (const x of s.boxShadow.matchAll(/0px 0px ([\d.]+)px ([\d.]+)px inset/g)) soft.edges.push([+x[2], +x[1]]);
+        if (/^linear-gradient\(to top, /.test(s.backgroundImage))
+          for (const x of s.backgroundImage.matchAll(/rgba\(255, 255, 255, ([\d.]+)\) ([\d.]+)%/g)) soft.foot.push([+x[2] / 100, +x[1]]);
+      }
       const y = window.scrollY;
       const words = [...h.childNodes].map(n => (n.nodeType === 1 && getComputedStyle(n).display === 'block' ? '\n' : '') + n.textContent.replace(/\s+/g, ' ')).join('');
       return { t: words.replace(/ *\n */g, '\n').trim(), wrap: /balance/.test(cs.textWrapStyle || cs.textWrap || '') ? 'b' : 'n',
                ti: [[r.left, r.top + y, r.width, r.height, parseFloat(cs.fontSize), lh]],
-               pics, ls, al };
+               pics, ls, al, soft };
     });
     if (!m) continue;
     title = title || m.t;
@@ -72,6 +81,7 @@ for (const url of Object.keys(old.pages)) {
     const r1 = v => Math.round(v * 10) / 10;
     const [first, ...rest] = m.pics;
     const o = { fw: w, ti: m.ti.map(a => a.map(r1)), p: first ? first.b.map(r1) : null, src: first?.src || null, ls: Math.round(m.ls * 100) / 100, al: m.al };
+    if (m.soft.edges.length || m.soft.foot.length) o.soft = m.soft;
     if (rest.length) o.more = rest.map(q => ({ p: q.b.map(r1), src: q.src }));
     at.push(o);
   }

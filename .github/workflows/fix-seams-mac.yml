@@ -145,7 +145,10 @@ jobs:
             mkdir -p ".vs/att-$n"; xcrun xcresulttool export attachments --path "artifacts/$n.xcresult" --output-path ".vs/att-$n" > /dev/null 2>&1
             python3 -I .github/h7/shots.py ".vs/att-$n" "vs-out/$n"
           }
+          python3 .github/h7/server.py .vs/port 0.1 > /dev/null 2>&1 & SRV=$!; sleep 1
+          export TEST_RUNNER_AM_SITE_PORT="$(cat .vs/port)"
           [ -z "${{ matrix.sel }}" ] || one tests ${{ matrix.sel }}
+          kill "$SRV"
           true
       - name: Delete this job's simulator only
         if: always()
