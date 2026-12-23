@@ -147,6 +147,7 @@ struct ReaderView: View {
                     ContentsSheet(piece: piece, current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
                     }, open: { model.open($0) }) { id in
+                        if id.isEmpty { goToTop(); return }
                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
                     }
                     .frame(width: columnWidth)
@@ -334,6 +335,7 @@ struct ReaderView: View {
                 showContents = false
             }) { id in
                 showContents = false
+                if id.isEmpty { goToTop(); return }
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
             .presentationDetents([.large])

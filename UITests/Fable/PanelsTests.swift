@@ -414,6 +414,8 @@ final class PanelsTests: XCTestCase {
 
     private func openContents() {
         XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 45))
+        sleep(1)
+        app.readerBarBack()
         let contents = app.buttons["Contents"].firstMatch
         XCTAssertTrue(contents.wait(for: \.isHittable, toEqual: true, timeout: 45))
         sleep(2)
@@ -451,7 +453,7 @@ final class PanelsTests: XCTestCase {
         let x = column ? 0.75 : 0.5
         let two = app.webViews.staticTexts.matching(NSPredicate(format: "label == 'Watermarks'")).firstMatch
         for _ in 0..<40 {
-            if two.exists && two.frame.height > 0 && two.frame.minY < 60 { break }
+            if two.exists && two.frame.height > 0 && two.frame.minY < -80 { break }
             let from = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.85))
             from.press(forDuration: 0.03, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.2)), withVelocity: .fast, thenHoldForDuration: 0.1)
             usleep(600_000)
