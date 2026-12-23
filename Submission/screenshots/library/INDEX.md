@@ -257,7 +257,7 @@ Not taken:
 
 ## iphone-duo-inner
 
-36 pictures, 0 not taken. `main` commit: 1c8542f83a85b2f59fdf91308cb0ee14808186ce (some screens retaken from acb76c3c2a62abf7ff8ea3b6881595220667a8a1).
+48 pictures, 1 not taken. `main` commit: 1c8542f83a85b2f59fdf91308cb0ee14808186ce (some screens retaken from 2a37bc879e4883083981983cfaf6704ab66675b1).
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -297,10 +297,28 @@ Not taken:
 | iphone-duo-inner/store-tiles-inner/36-home-card-open-tall.png | iphone-duo-inner | store-tiles-inner | 36-home-card-open-tall | 2007 x 2853 |
 | iphone-duo-inner/store-tiles-inner/37-light-marker-at-rest-tall.png | iphone-duo-inner | store-tiles-inner | 37-light-marker-at-rest-tall | 2007 x 2853 |
 | iphone-duo-inner/store-tiles-inner/38-folding-network-1-tall.png | iphone-duo-inner | store-tiles-inner | 38-folding-network-1-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/41-attention-layer-above-tall.png | iphone-duo-inner | store-tiles-inner | 41-attention-layer-above-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/41-attention-layer-across-tall.png | iphone-duo-inner | store-tiles-inner | 41-attention-layer-across-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/42-attention-search-above-tall.png | iphone-duo-inner | store-tiles-inner | 42-attention-search-above-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/42-attention-search-across-tall.png | iphone-duo-inner | store-tiles-inner | 42-attention-search-across-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/43-attention-one-head-above-tall.png | iphone-duo-inner | store-tiles-inner | 43-attention-one-head-above-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/43-attention-one-head-across-tall.png | iphone-duo-inner | store-tiles-inner | 43-attention-one-head-across-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/44-attention-whole-across-tall.png | iphone-duo-inner | store-tiles-inner | 44-attention-whole-across-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/45-finch-story-and-machine-tall.png | iphone-duo-inner | store-tiles-inner | 45-finch-story-and-machine-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/46-finch-chairs-above-tall.png | iphone-duo-inner | store-tiles-inner | 46-finch-chairs-above-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/46-finch-chairs-across-tall.png | iphone-duo-inner | store-tiles-inner | 46-finch-chairs-across-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/47-attention-twelve-layers-above-tall.png | iphone-duo-inner | store-tiles-inner | 47-attention-twelve-layers-above-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/47-attention-twelve-layers-across-tall.png | iphone-duo-inner | store-tiles-inner | 47-attention-twelve-layers-across-tall | 2007 x 2853 |
+
+Not taken:
+
+| Device | Section | Screen | Why |
+|---|---|---|---|
+| iphone-duo-inner | store-tiles | 27-home-card-open-toddler | not reached on this device (no picture and no note) |
 
 ## iphone-duo-outer
 
-230 pictures, 11 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153 (some screens retaken from 2a37bc879e4883083981983cfaf6704ab66675b1).
+231 pictures, 23 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153 (some screens retaken from 2a37bc879e4883083981983cfaf6704ab66675b1).
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -534,6 +552,7 @@ Not taken:
 | iphone-duo-outer/store-tiles/24-home-card-open-feel.png | iphone-duo-outer | store-tiles | 24-home-card-open-feel | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/25-home-card-open-law.png | iphone-duo-outer | store-tiles | 25-home-card-open-law | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/26-home-card-open-finch.png | iphone-duo-outer | store-tiles | 26-home-card-open-finch | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/27-home-card-open-toddler.png | iphone-duo-outer | store-tiles | 27-home-card-open-toddler | 1398 x 2034 |
 
 Not taken:
 
@@ -550,6 +569,18 @@ Not taken:
 | iphone-duo-outer | exp-where-the-light-begins | 04-marker-placed | the marker was not found |
 | iphone-duo-outer | store-tiles | 07-gallery-grid-landscape | taken on the iPad only |
 | iphone-duo-outer | store-tiles | 13-law-map-ohio | taken on the iPad only |
+| iphone-duo-outer | store-tiles-inner | 41-attention-layer-above-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 41-attention-layer-across-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 42-attention-search-above-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 42-attention-search-across-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 43-attention-one-head-above-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 43-attention-one-head-across-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 44-attention-whole-across-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 45-finch-story-and-machine-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 46-finch-chairs-above-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 46-finch-chairs-across-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 47-attention-twelve-layers-above-tall | not reached on this device (no picture and no note) |
+| iphone-duo-outer | store-tiles-inner | 47-attention-twelve-layers-across-tall | not reached on this device (no picture and no note) |
 
 ## iphone-dynamic-island-medium
 
