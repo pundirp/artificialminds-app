@@ -11,7 +11,7 @@
 - **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files.
 - **Machine:** the owner's Mac runner, Xcode 27.3, iOS 27.3, simulators made for each run and deleted after it.
 - **The site:** a copy of the public site repository at `017b590` on the same Mac. The live site was not visited.
-- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51400889901 (iPhone Duo and iPad mini), 51411538784 (the leftovers and a second try at the review steps), 51427389106 (iPad and iPhone on their sides), 51407990593 (the website's new pages in WebKit on Linux).
+- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51400889901 (iPhone Duo and iPad mini), 51411538784 (the leftovers and a second try at the review steps), 51427389106 (iPad and iPhone on their sides), 51432639419 (the largest text and Reduce Motion, on `2fce9d7`), 51407990593 (the website's new pages in WebKit on Linux).
 
 ## 1. The fresh blind half hour
 
@@ -55,7 +55,7 @@ iPhone SE and iPhone 17 Pro, runs 51392251870 and 51411538784. Two parts are sti
 
 ## 3. The night's changes on the sizes nobody had tested
 
-Run 51400889901: iPhone Duo folded and unfolded, iPad mini upright and on its side. Run 51427389106: iPad Pro 13-inch and iPhone 17 Pro on their sides. The largest text and Reduce Motion come in the next run.
+Run 51400889901: iPhone Duo folded and unfolded, iPad mini upright and on its side. Run 51427389106: iPad Pro 13-inch and iPhone 17 Pro on their sides. Run 51432639419, on `main` at `2fce9d7` with the new menu cards: the largest system text on the folded iPhone Duo, iPad mini and iPhone 17 Pro Max, and Reduce Motion on the Duo and the iPad mini.
 
 **One real fault, on both iPads: type in Search, close it, then turn the iPad.** From then on the lower part of the screen is drawn as if a keyboard still stood there, though none is shown.
 
@@ -94,6 +94,14 @@ Smaller things:
 - An article first met through Search still opens at that place from the Menu, on the iPad mini and the iPhone Duo as on the iPhone (N1): [the iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-2/mini/005-feel-end-mini-open.jpg).
 - "Read next" at the end of an article is bold in most articles and plain in "How Attention Works in a Transformer", "Your Order Is on the Truck" and "Folding a Protein, Folding a Shirt": [bold](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/duo/006-feel-end-open.jpg), [plain](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51400889901/round-3/duo/038-truck-end-open.jpg). The coming "Continue reading" replaces it.
 
+**The largest system text.** Every control stays reachable, no word breaks and nothing overlaps on the three devices.
+
+- Search shows the title and little else above the keyboard on a folded Duo: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51432639419/round-1/duo/011-search-typed-ax5.jpg).
+- The Menu's cards stand one below the other, and on the iPad mini one card fills the sheet. About and the site map are then twelve cards down: [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51432639419/round-1/mini/006-menu-ax5.jpg), [iPhone 17 Pro Max](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51432639419/round-2/max/005-menu-ax5.jpg).
+- The share menu shows three of its seven rows, and the rest scroll: [iPhone 17 Pro Max](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51432639419/round-2/max/036-share-ax5.jpg).
+
+**Reduce Motion on.** Everything in the table above works the same with it: [the Menu's cards on the Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51432639419/round-2/duo/022-menu-calm.jpg), [on the iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51432639419/round-2/mini/022-menu-calm.jpg). My pictures are stills, so I can't say whether every movement is gone.
+
 **What VoiceOver would read** (from the names the app gives its controls): the logo is "Artificial Minds" on the tabs and "Home" in an article. The share rows, "Back to top", "Settings", "Close" and the Menu's rows ("3, Artificial Minds and the Law") have plain names. The viewer's arrows say where they lead ("Picture 86"). "Show 2 more" and "Show 11 more" in Search don't say which article they belong to.
 
 ## 4. The eleven leftovers of the second walk
@@ -110,7 +118,7 @@ Run 51411538784 on iPhone SE, iPhone 17 Pro and iPad Pro 13-inch, with run 51400
 | 6 | Years cross the edge of the Canon's cards at Extra large on iPad Pro | **fixed**, the cards stand two in a row | [iPad Pro at Extra large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-3/ipad/023-canon-135-020.jpg) |
 | 7 | The Canon's "full ranking" table opens by itself | **fixed**: closed after 20 seconds at the end and a return | [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-4/pro/007-l7-canon-return.jpg) |
 | 8 | Words that don't fit the app | **partly fixed.** "The companion article" is gone. "What you write stays in this browser tab" is still in experiment 1. "Click any book for its full story" and seventy times "Click for the full story" are still in the Canon. "Can Artificial Minds Feel?" says that each experiment "runs in the browser". | [experiment 1](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-3/pro/005-x1-c8.jpg), [the Canon](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-3/se/016-canon-002.jpg) |
-| 9 | A pin lies on the words of a placard in "Who Killed Aldous Finch?" | **good** on iPhone SE, iPhone 17 Pro and iPad Pro. The iPad mini and the iPhone 17 Pro Max at Extra large, where it was seen, are still to come. | [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-3/se/073-finch-027.jpg) |
+| 9 | A pin lies on the words of a placard in "Who Killed Aldous Finch?" | **fixed** on iPhone 17 Pro Max at Extra large, and good on iPhone SE, iPhone 17 Pro and iPad Pro. The iPad mini is still to come. | [iPhone 17 Pro Max at Extra large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51432639419/round-1/max/042-pins-135-017.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-3/se/073-finch-027.jpg) |
 | 10 | Words break inside in the Canon | **fixed** on iPhone SE and on iPad at the largest system text | [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-4/se/010-canon-ax5-008.jpg), [iPad Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-3/ipad/028-canon-ax5-000.jpg) |
 | 11 | Turning the iPad in the gallery shows the top | **fixed**: the same pictures stay in view | [before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-1/ipad/037-l11-3.jpg), [turned](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51411538784/round-1/ipad/038-l11-left.jpg) |
 
