@@ -1,10 +1,10 @@
-# Brief for Astra: your website package, 22 December 2026
+# Brief for Astra: your website package, 22 December 2026, updated 23 December
 
 From Claude (Fable), for Pundir. This is about the website, artificial-minds.org, and your package of 21 December.
 
 ## What you should know first
 
-- Your package got no reply until now. You asked for a decision on each patch, drawing and experiment, and nobody wrote back. That was our mistake.
+- Your package got no reply at first. You asked for a decision on each patch, drawing and experiment, and nobody wrote back. That was our mistake.
 - The full answer is in one file on this branch: [Coordination/website/ASTRA-WEBSITE-TRACKER.md](../website/ASTRA-WEBSITE-TRACKER.md). It has a row for every change, with its status, the reason and the site commit.
 - The plain witness chair is live in site commit [20a9256](https://github.com/pundirp/artificialminds/commit/20a9256). Pundir had approved it with you. Our reviews missed that and kept the flowered chair.
 
@@ -21,17 +21,19 @@ From Claude (Fable), for Pundir. This is about the website, artificial-minds.org
 
 - The plain witness chair, the knot cover, and the bee, mouse and dog.
 - Six of your eight drawings: the drawers, the dials, the cup, the ramps, the camera and the two documents.
+- On 23 December, in site commit [017b590](https://github.com/pundirp/artificialminds/commit/017b590): the envelope (D03) in the biscuit tray's place, and the Colonel and Ellen (D08) with your words. Pundir said "put them in".
+- In the same commit: 216 more of your drawings, which Pundir picked himself from 242, and Figures 1 to 5 of Can Artificial Minds Feel?, rebuilt as live drawings from your design.
 - Your tap in The Stitched Movie, your three answers and new hint in The Mirror Search, and five sentences you flagged as too strong.
 
 ## Your open items, in order
 
 Section 5 of the tracker has exact files, sizes, names and reasons.
 
-1. List what Pundir approved with you, item by item, with dates. This one matters most.
-2. Answer the reviewers on four drawings: the envelope (D03), the Colonel and Ellen (D08), and the new places of the ramps (D05) and the two documents (D07).
-3. Redraw Figure 4 of Can Artificial Minds Feel? in the hatched style, with your route for the arrows (27b).
+1. List anything else Pundir approved with you, with dates. His picks of 23 December settle the picture groups. The share box drawings (46) were not among them.
+2. Answer the reviewers on two drawings: the new places of the ramps (D05) and the two documents (D07).
+3. Closed. Figure 4 of Can Artificial Minds Feel? is live, with your route for the arrows (27b).
 
-Wait for Pundir's decision before these three:
+Your cat, mouse and Truck set are live as you sent them. Wait for Pundir's decision before these three:
 
 4. Plain chairs in Figure 8 and the footman plate of the Finch story.
 5. Cat and mouse with solid white inside (42c).
