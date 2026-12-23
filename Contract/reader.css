@@ -40,6 +40,9 @@ html, body { overflow-x: clip !important; }
 #fig-clipping { transform: none !important; will-change: auto !important; }
 #fig-clipping .clip-pic { isolation: auto !important; }
 #fig-clipping .clip-pic img { mix-blend-mode: normal !important; }
+/* A Likely Story's timeline (second walk, 2): the same rotated sheet, and its drawings loaded but were not drawn, a
+   different set on every visit. reader.js steadyPictures loads and decodes them with the sheet. */
+.paper { will-change: auto !important; }
 .clip-box { padding-top: calc(var(--am-top, 0px) + 3.6rem) !important; }
 .clip-close { top: calc(var(--am-top, 0px) + .75rem) !important; }
 
@@ -55,6 +58,28 @@ html, body { overflow-x: clip !important; }
 @media (max-width: 340px) {
   .shelf-head { grid-template-columns: 2rem minmax(0, 1fr) !important; }
   .shelf-head .shelf-title-wrap { grid-column: 1 / -1 !important; }
+}
+
+/* The Canon's cards at a width between those (second walk, 6 and 10). On an iPad the two shelves stand side by side,
+   and at a larger text a title column of 120 points broke "Alignment" and nineteen other words. There the title goes
+   under the cover too. On an iPhone SE at the site's own size one word was a hair too long ("Unaccountability"), so
+   its number and cover give the title a little of their room. */
+.shelf-card { container: am-shelf / inline-size; }
+@container am-shelf (max-width: 19.2rem) {
+  html[data-am-large] .shelf-head { grid-template-columns: 2rem minmax(0, 1fr) !important; }
+  html[data-am-large] .shelf-head .shelf-title-wrap { grid-column: 1 / -1 !important; }
+  html[data-am-large] .shelf-head .shelf-cover { max-width: 9rem; }
+}
+@media (min-width: 340.02px) and (max-width: 392px) {
+  html:not([data-am-large]) .shelf-head { grid-template-columns: 1.4rem 6.6rem minmax(0, 1fr) !important; }
+}
+/* The Next 50 beside Contents at a larger text: the number, the kind and the year keep to one line inside the card.
+   The year stood across the card's edge, and in the last column it was cut. */
+@container (max-width: 7.7rem) {
+  html[data-am-large] .mini-top { gap: .25rem; }
+  html[data-am-large] .mini-top .rank-num { font-size: .85rem; }
+  html[data-am-large] .mini-top .kind-chip { font-size: .64rem; letter-spacing: .02em; }
+  html[data-am-large] .mini-top .year { font-size: .68rem; margin-left: auto; }
 }
 
 /* The pop-up ends above the home indicator, as the page does (NEW-canon: its last card ran into the strip). */
