@@ -1,0 +1,35 @@
+001 launch [open] 4366 ms: launched with []
+001 root [root] 5493 ms: at the tabs after 1 taps
+001 tap [l1-search] 1623 ms: tap 'Search' id= [239,22 44x44]
+001 clear [c] 604 ms: cleared
+002 type [l1-typed] 471 ms: typed 'octopus', keyboard shown before
+003 tap [l1-result] 1828 ms: tap 'A review of three hundred studies found strong evidence that octopuses and crabs' id=search-row [22,298 331x102]
+004 back [l1-back] 838 ms: swiped from the left edge
+004 root [root] 1621 ms: at the tabs after 1 taps
+004 root [root] 129 ms: at the tabs after 0 taps
+004 tap [menu] 1688 ms: tap 'Menu' id= [327,22 44x44]
+004 until [menu-to-2b] 624 ms: in sight after 0 swipes: '3, Artificial Minds and the Law' id=tile-2b [16,262 343x76]
+005 tap [l1-menu-open] 1816 ms: tap '3, Artificial Minds and the Law' id=tile-2b [16,262 343x76]
+005 root [root] 5602 ms: at the tabs after 1 taps
+005 tap [menu] 1646 ms: tap 'Menu' id= [327,22 44x44]
+006 tap [l2-open] 1852 ms: tap '5, A Likely Story' id=tile-4 [16,414 343x76]
+006 tap [l2-contents] 4406 ms: tap 'Contents' id= [239,22 44x44]
+007 tap [l2-jump] 4519 ms: tap 'Timeline' id=contents-timeline [22,623 331x44]
+007 wait [w] 8005 ms: waited
+008 shot [l2-rested] 0 ms: picture only
+009 drag [l2-1] 2279 ms: dragged
+009 wait [w] 6001 ms: waited
+010 shot [l2-1-rested] 0 ms: picture only
+011 drag [l2-2] 2218 ms: dragged
+011 wait [w] 6003 ms: waited
+012 shot [l2-2-rested] 0 ms: picture only
+012 root [root] 6185 ms: at the tabs after 1 taps
+012 tap [menu] 1671 ms: tap 'Menu' id= [327,22 44x44]
+012 until [menu-to-7] 1979 ms: in sight after 1 swipes: '9, The AI-Future Canon' id=tile-7 [16,471 343x76]
+013 tap [canon-open] 1826 ms: tap '9, The AI-Future Canon' id=tile-7 [16,403 343x76]
+044 walk [canon] 57645 ms: stopped at 30 screens, the end not reached
+044 root [root] 3627 ms: at the tabs after 1 taps
+044 tap [menu] 1658 ms: tap 'Menu' id= [327,22 44x44]
+044 until [menu-to-6a] 1976 ms: in sight after 1 swipes: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,315 343x82]
+045 tap [finch-open] 1816 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,246 343x82]
+076 walk [finch] 62793 ms: stopped at 30 screens, the end not reached
