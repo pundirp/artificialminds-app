@@ -9,7 +9,9 @@ extension XCUIApplication {
         _ = settings.waitForExistence(timeout: 10)
         let w = windows.firstMatch
         for _ in 0..<14 {
-            let foot = w.frame.maxY - (w.frame.width > 600 ? field.frame.minY - 12 : 0)
+            let sheet = w.frame.maxY - (w.frame.width > 600 ? field.frame.minY - 12 : 0)
+            let keys = keyboards.firstMatch
+            let foot = keys.exists && keys.frame.minY > field.frame.maxY ? min(sheet, keys.frame.minY) : sheet
             if row.exists && row.isHittable && row.frame.maxY < foot - 8 { return }
             let up = !(row.exists && row.frame.maxY < field.frame.maxY)
             let from = w.coordinate(withNormalizedOffset: .zero)
