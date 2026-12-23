@@ -124,8 +124,8 @@ The Mac takes two jobs at once. The concurrency groups in the workflows say who 
 
 - A new push to a branch ends the gate of its older commit. Each commit of main keeps its own gate.
 - A full run, when there is one, has two jobs at a time. One of them must be in the group `owners-mac-spare` with
-  `cancel-in-progress: false`. Every gate starts with the small job "Room for the gate" in that same group, which ends the
-  spare job. The other half of the full run goes on. Start the ended part again later with "Re-run failed jobs".
+  `cancel-in-progress: false`. When a gate starts, `room.yml` starts one small job in that same group, which ends the spare
+  job. The other half of the full run goes on. Start the ended part again later with "Re-run failed jobs".
 - An upload to Apple shares no group with a test and waits for none.
 
 ## Bad days

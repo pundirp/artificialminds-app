@@ -7,7 +7,8 @@
 #   sizes:  the article layout at every text size of Settings, in WebKit on Linux
 #   leaks:  searches the logs and the uploaded files of this run for a path of the Mac, also when the run was cancelled
 #   gate:   joins all into one summary, and fails when a required test failed, skipped, was flaky too often or did not run
-#   room:   ends a full run's spare job, so that a gate need not wait for it (Tests/README.md, "Who goes first")
+#
+# room.yml ends a full run's spare job when a gate starts, so that a gate need not wait for it.
 #
 # What runs is written in Tests/REGISTER.json (level gate). By hand: gh workflow run gate.yml -f ref=<branch or commit>
 # With -f plants=<name or group> it plants faults in the app instead and expects its tests to fail (Tests/plants/).
@@ -65,16 +66,6 @@ jobs:
         env:
           REF: ${{ inputs.ref || github.sha }}
         run: python3 Tests/gate/join_main.py --plan "$REF"
-
-  room:
-    name: Room for the gate
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    concurrency:
-      group: owners-mac-spare
-      cancel-in-progress: true
-    steps:
-      - run: echo "A full run gives up one of its two places on the Mac"
 
   mac:
     name: Screen tests
@@ -309,7 +300,7 @@ jobs:
 
   gate:
     name: Merge gate
-    needs: [tree, room, mac, sizes, leaks]
+    needs: [tree, mac, sizes, leaks]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
