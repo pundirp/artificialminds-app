@@ -183,6 +183,7 @@ struct PictureViewer: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
+        .allowsHitTesting(TestSwitch.plant != "testAPictureOpensAndASwipeShowsTheNext")
         .onChange(of: current) { _, id in
             showNote = false
             page.scrollTo(edge: .top)

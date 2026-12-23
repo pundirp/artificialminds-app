@@ -259,7 +259,7 @@ private struct ReadingMenu: View {
     /// others are grey, and a small dot at the right.
     private func article(_ page: Piece, _ number: Int) -> some View {
         let active = current == page.id
-        return Button { drag.tap { select(page.url) } } label: {
+        return Button { drag.tap { if TestSwitch.plant != "testAnArticleInTheMenuOpens" { select(page.url) } } } label: {
             HStack(spacing: 12) {
                 if !size.isAccessibilitySize {
                     Group {

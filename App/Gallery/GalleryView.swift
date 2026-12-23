@@ -288,6 +288,7 @@ struct GalleryView: View {
             // Turned, or in a window of another width, the rows change and the old offset showed other pictures.
             .onChange(of: layout.width) { _, _ in
                 guard gridOrigin == nil, model.presentedPicture == nil else { return }
+                if TestSwitch.plant == "testATurnKeepsThePicturesInSight" { proxy.scrollTo(BackToTop.anchor, anchor: .top); return }
                 restore(proxy, rowOf, height: g.size.height + g.safeAreaInsets.top + g.safeAreaInsets.bottom, turned: true)
             }
             .onChange(of: introductionOpen) { _, _ in gridOrigin = nil }
