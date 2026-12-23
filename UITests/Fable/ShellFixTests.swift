@@ -158,7 +158,7 @@ final class ShellFixTests: XCTestCase {
     private func readToTheEnd(_ title: String) {
         openFromLatest(title)
         read(20)
-        let more = app.webViews.staticTexts["Read next"].firstMatch
+        let more = app.webViews.staticTexts["Continue reading"].firstMatch
         // The appendix and the sources stand open under the text: on the SE, 45 swipes ended in the sources.
         for _ in 0..<90 where !(more.exists && more.isHittable) { app.swipeUp(velocity: .fast) }
         XCTAssertTrue(more.exists && more.isHittable, "the end is reached")
@@ -194,13 +194,13 @@ final class ShellFixTests: XCTestCase {
         say("the first line after the text is at \(Int(appendix.frame.minY)) of \(Int(app.frame.height))")
         sleep(2)
         shot("continue-7-end-of-text")
-        XCTAssertFalse(app.webViews.staticTexts["Read next"].firstMatch.isHittable, "the page goes on far below")
+        XCTAssertFalse(app.webViews.staticTexts["Continue reading"].firstMatch.isHittable, "the page goes on far below")
         back()
         tab("Home").tap()
         sleep(2)
         shot("continue-8-after-text")
         say("the text finished, the appendix not read: \(strip.exists ? strip.label : "none")")
-        XCTAssertTrue(strip.exists && strip.label.hasPrefix("Read next, "), "finished: the next essay is offered")
+        XCTAssertTrue(strip.exists && strip.label.hasPrefix("Continue reading, "), "finished: the next essay is offered")
         XCTAssertFalse(strip.label.contains("How Attention Works"))
     }
 
@@ -210,11 +210,11 @@ final class ShellFixTests: XCTestCase {
         launch()
         XCTAssertTrue(strip.waitForExistence(timeout: 8), "a first launch has the strip")
         shot("continue-5-first-launch")
-        XCTAssertTrue(strip.label.hasPrefix("Read next, Can Artificial Minds Feel?"), strip.label)
+        XCTAssertTrue(strip.label.hasPrefix("Continue reading, Can Artificial Minds Feel?"), strip.label)
         readToTheEnd("Same Camera")
         shot("continue-6-next")
         say("finished, with nothing else read: \(strip.exists ? strip.label : "none")")
-        XCTAssertTrue(strip.exists && strip.label.hasPrefix("Read next, Can Artificial Minds Feel?"))
+        XCTAssertTrue(strip.exists && strip.label.hasPrefix("Continue reading, Can Artificial Minds Feel?"))
         strip.tap()
         waitShown()
         XCTAssertTrue(app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Can artificial minds feel'")).firstMatch
@@ -327,11 +327,11 @@ final class ShellFixTests: XCTestCase {
         openSettings()
         sleep(4)
         func number(_ s: String) -> Int { Int(s.components(separatedBy: CharacterSet.decimalDigits.inverted).filter { !$0.isEmpty }.last ?? "") ?? -1 }
-        let total = app.staticTexts["kept-size"].firstMatch, essays = app.staticTexts["keep-carried"].firstMatch
+        let total = app.staticTexts["kept-size"].firstMatch
         for _ in 0..<5 where !total.isHittable { app.swipeUp(velocity: .slow) }
-        say("before: \(essays.label) | \(total.label)")
+        let before = number(total.label)
+        say("before: \(total.label)")
         shot("keep-1-before")
-        XCTAssertEqual(number(essays.label), number(total.label), "before: the kept row is the total")
         app.buttons["Keep"].firstMatch.tap()
         let remove = app.buttons["Remove"].firstMatch
         XCTAssertTrue(remove.waitForExistence(timeout: 20))
@@ -340,11 +340,11 @@ final class ShellFixTests: XCTestCase {
         _ = progress.waitForNonExistence(timeout: 180)
         sleep(4)
         let kept = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Kept on this device'"))
-        XCTAssertEqual(kept.count, 2, "both rows are kept")
+        XCTAssertEqual(kept.count, 1, "the row is kept")
         let rows = kept.allElementsBoundByIndex.map(\.label)
         say("after: \(rows) | \(total.label)")
         shot("keep-2-after")
-        XCTAssertEqual(rows.map(number).reduce(0, +), number(total.label), "after: the rows add up")
+        XCTAssertGreaterThanOrEqual(number(total.label), before + (rows.map(number).first ?? 0) - 1, "after: the total has the row in it")
         XCTAssertGreaterThan(rows.map(number).min() ?? 0, 30, "each row has its true weight")
         app.buttons["Done"].firstMatch.tap()
         app.terminate()

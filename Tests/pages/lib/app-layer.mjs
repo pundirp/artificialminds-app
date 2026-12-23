@@ -103,13 +103,6 @@ export function appLayer(root) {
         end: (factor) => `(function(){${tidy}\ntidyTop();${type}(${Math.min(factor, 1.35)});${rest}})();`,
       });
     },
-    // The rows at an essay's end: which two essays follow which (installEnding).
-    get next() {
-      const from = only(swift, 'let pairs: [String: [String]] = [', 'installEnding'), block = swift.slice(from, swift.indexOf('\n            ]', from));
-      const rows = [...block.matchAll(/"([^"]+)":\s*\["([^"]+)",\s*"([^"]+)"\]/g)];
-      if (rows.length < 2) stop('installEnding', 'the table of what to read next cannot be read');
-      return Object.fromEntries(rows.map(([, a, b, c]) => [a, [b, c]]));
-    },
     // The sizes Settings offers.
     get sizes() {
       const file = 'AMCore/Sources/AMCore/Place/ReadingSize.swift', m = /static let offered = \[([\d., ]+)\]/.exec(read(file));

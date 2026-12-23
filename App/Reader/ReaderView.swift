@@ -2,7 +2,7 @@ import SwiftUI
 import AMCore
 
 /// The reader, over the tabs. Links between essays push onto its own stack. The logo in the bar goes Home from any
-/// depth; the edge swipe, Escape and VoiceOver's scrub pop one page, and at the first essay they return to the screen
+/// depth; the arrow before it, the edge swipe, Escape and VoiceOver's scrub pop one page, and at the first essay they return to the screen
 /// it came from (Home with the same card open).
 struct ReaderStack: View {
     @Environment(AppModel.self) private var model
@@ -62,6 +62,8 @@ struct ReaderView: View {
     @State private var note: SourceNote?
     @State private var noteRoute: Route?
     @State private var showContents = false
+    /// Whether the page Back goes to is another than Home, kept while this page leaves.
+    @State private var behind: Bool?
     /// An experiment tapped in Contents: it opens once the sheet is gone.
     @State private var fromContents: URL?
     /// A book closes before the reader returns to the previous essay.
@@ -170,7 +172,7 @@ struct ReaderView: View {
         let action: (() -> Void)? = hasContents ? { toggleContents() } : nil
         // It slides up inside its own room, cut at the foot of the clock's band, and while it is away its room lets every
         // touch through to the page.
-        return ReadingBar(back: { back() }, contents: action, piece: piece, url: target.withdrawn ? nil : pageURL)
+        return ReadingBar(back: { back() }, arrow: bookOpen || (behind ?? model.behindIsNotHome(target)), contents: action, piece: piece, url: target.withdrawn ? nil : pageURL)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
                 if abs(h - barHeight) > 0.5 { barHeight = h }
             }
@@ -352,12 +354,13 @@ struct ReaderView: View {
         }
         .task(id: attempt) { await watchSlow() }
         .onAppear {
+            if behind == nil { behind = model.behindIsNotHome(target) }
             model.traceOpen("reader \(piece?.id ?? pageURL?.lastPathComponent ?? "")")
             if piece == nil && !target.withdrawn && !TestSwitch.old("SPIN") { model.trace("cover with the spinner") }
             if Self.assistiveTechRunning { barsShown = true }
             ReaderTop.opened(readerID) { goToTop() }
         }
-        .onDisappear { ReaderTop.closed(readerID) }
+        .onDisappear { ReaderTop.closed(readerID); SharePanel.close(now: true) }
         // The bars never hide while VoiceOver or Switch Control runs (SiteWebView drops the page's "bars" messages
         // then), and when one is turned on with the bars hidden they come back, so Back is always there (hunt
         // app-review-3: turned on after a scroll, the bars stayed hidden for good).
