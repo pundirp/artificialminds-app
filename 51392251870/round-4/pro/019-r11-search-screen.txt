@@ -1,0 +1,9 @@
+window 402x874
+2 ' ' id= v='' [0,0 402x874]
+   1 '' id=Home screen icons v='' [0,0 402x874]
+    1 '' id=inputView v='' [0,573 402x301]
+     48 '1:07 PM' id= v='' [55,22 36x20]
+     1 'Cellular' id= v='4 of 4 bars, signal strength' [288,25 19x13]
+     1 '' id=3 of 3 Wi-Fi bars v='SSID, 3 of 3 Wi-Fi bars' [314,26 17x12]
+      43 'Wi-Fi' id=wifi v='' [312,24 22x16]
+     1 '100% battery power' id= v='Battery Full' [339,26 27x13]
