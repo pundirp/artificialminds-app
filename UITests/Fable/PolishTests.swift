@@ -214,13 +214,13 @@ final class PolishTests: XCTestCase {
             XCTAssertTrue(any("viewer-close").waitForExistence(timeout: 40)); sleep(2)
             let picture = any("viewer-picture-" + id), before = picture.frame
             let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '")).firstMatch.frame.minY - 12
-            any("viewer-about").tap(); sleep(1)
+            any("viewer-about").tap(); sleep(2)
             let note = any("viewer-note").frame, title = any("viewer-title").frame
             shot("caption-" + id)
             say("\(id): picture \(before) then \(picture.frame), title \(title), note \(note), row \(row)")
             XCTAssertLessThanOrEqual(note.maxY, row + 0.5, "\(id): the last line stands over the row")
             XCTAssertGreaterThanOrEqual(title.minY, picture.frame.maxY - 1, id)
-            any("viewer-about").tap(); sleep(1)
+            any("viewer-about").tap(); sleep(2)
             XCTAssertEqual(picture.frame.minY, before.minY, accuracy: 1, "\(id): the page goes back")
             app.terminate()
         }

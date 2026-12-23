@@ -69,7 +69,7 @@ struct PictureViewer: View {
     /// - Where it ends under the advance row (a short phone), the picture and its words move up together, no further than
     ///   the space that stands empty over the picture, `spare`, so its last line shows whole. They go back when it closes.
     private func noteOpened(_ note: CGRect, spare: CGFloat) {
-        guard shownHeight > 0 else { return }
+        guard showNote, shownHeight > 0 else { return }      // a note on its way out moves nothing
         if note.minY + noteLine * 2 > shownHeight {
             withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: note.minY - shownHeight * 0.3) }
             return
