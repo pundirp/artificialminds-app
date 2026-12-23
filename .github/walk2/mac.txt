@@ -1,1 +1,1 @@
-run 5: Contents under a moving finger
+run 6: Contents under a moving finger, with the clock

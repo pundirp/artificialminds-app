@@ -264,7 +264,7 @@ final class SecondWalkTests: XCTestCase {
         let trace = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS %@", want)).firstMatch
         XCTAssertTrue(trace.waitForExistence(timeout: 5), "the chapter above was marked")
         let line = trace.exists ? trace.label.components(separatedBy: "\n").first { $0.contains(want) } ?? "" : ""
-        let at = Double(line.split(separator: " ").first ?? "") ?? .infinity
+        let at = Double(line.split(separator: " ").last ?? "") ?? .infinity
         say("3 finger moved \(end - begin) s, marked \(end - at) s before it was lifted: \(line)")
         XCTAssertLessThan(at, end - 3, "marked while the finger was still moving")
         XCTAssertEqual(marked(), "a-clockmaker-is-dead-and-his-own-clock-stopped-at-twenty-past-eight")
