@@ -1,5 +1,2 @@
-# Run 4: what the first runs left open. tag | kind | device | tests
-ab-se | ab | iPhone SE (3rd generation) | V3ClaimTests/testLowCardsAfter V3ClaimTests/testContentsScrollOpensNothing V3ClaimTests/testGlanceAtASource V3ClaimTests/testReadNextAndBack
-bars-ipad | ui | iPad Pro 13-inch (M5) | V3PagesTests/testSiteBarOthers V3PagesTests/testSiteBarEssaysA V3PagesTests/testSiteBarEssaysB
-ab-max | ab | iPhone 17 Pro Max | V3ClaimTests/testLowCardsAfter V3SeamTests/test07BackToTopLowInTheList V3ClaimTests/testGlanceAtASource
-share-ipad | ui | iPad Pro 13-inch (M5) | V3PagesTests/testShareAddresses V3PagesTests/testSharePicture V3PagesTests/testShareAtTheEnd V3PagesTests/testMinutesOnTwelveCards V3LargeTests/testLargest
+# Run 5: the SE again, whose second half met a file left by a cancelled job. tag | kind | device | tests
+open-se | ui | iPhone SE (3rd generation) | V3ClaimTests/testLowCardsAfter V3ClaimTests/testContentsScrollOpensNothing V3ClaimTests/testGlanceAtASource V3ClaimTests/testReadNextAndBack
