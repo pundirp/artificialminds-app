@@ -142,6 +142,8 @@ jobs:
             done
             echo "$rc" > ".gate/$short.rc"
           }
+          # With no list xcodebuild would run every test there is, and old ones ask the live site.
+          for short in se ipad; do [ -s ".gate/tests-$short.txt" ] || { echo "GATE no list of tests for $short"; exit 1; }; done
           while read -r short id; do test_on "$short" "$id" < /dev/null & done < .gate/sims.txt
           wait
           worst=0
