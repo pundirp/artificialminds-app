@@ -156,7 +156,7 @@ struct OpenCardPanel: View {
                 .allowsHitTesting(false).accessibilityHidden(true)
         }
         .overlay {
-            Button { drag.tap { if TestSwitch.plant != "testACardOpensAndItsWordsOpenTheEssay" { open() } } } label: { Color.clear.contentShape(Rectangle()) }
+            Button { drag.tap { open() } } label: { Color.clear.contentShape(Rectangle()) }
                 .buttonStyle(PressTold(pressed: $pressed))
                 .accessibilityHidden(true)
         }

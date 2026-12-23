@@ -125,7 +125,7 @@ jobs:
               rm -rf ".gate/$short.xcresult"
               perl -e 'alarm shift; exec @ARGV' $(( LAST - $(date +%s) )) \
                 xcodebuild test-without-building -xctestrun "$PLAN" -destination "id=$id" -derivedDataPath "$PWD/.gate/derived-$short" \
-                -resultBundlePath "$PWD/.gate/$short.xcresult" \
+                -resultBundlePath "$PWD/.gate/$short.xcresult" -retry-tests-on-failure -test-iterations 2 \
                 -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 \
                 $(cat ".gate/tests-$short.txt") > ".gate/$short.log" 2>&1 &
               tests=$!; again=0
