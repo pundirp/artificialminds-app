@@ -41,8 +41,8 @@ final class GalleryTests: FingerCase {
         launch(.fresh, [Self.namedPictures])
         goTo("Gallery")
         guard bringFirst("gallery-loaded-", "a picture of the collection") != nil else { return }
-        drag(-0.7 * readable.height)
-        drag(-0.7 * readable.height)
+        flick()                              // far from the top, where any layout would show the same pictures
+        flick()
         settledLook(readable)
         let before = picturesInSight()
         XCTAssertFalse(before.isEmpty, "pictures of the collection are in sight before the turn")

@@ -241,7 +241,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           job="$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs" --jq '.jobs[] | select(.name == "Screen tests") | .id')"
-          gh api "repos/${{ github.repository }}/actions/jobs/$job/logs" > mac.log
+          # The log goes to a file, never to a terminal, so its colour codes do no harm.
+          gh api --allow-escape-sequences "repos/${{ github.repository }}/actions/jobs/$job/logs" > mac.log
       - name: The Mac's log holds no path of the Mac
         if: always()
         run: python3 Tests/pipeline/scan_log.py mac.log

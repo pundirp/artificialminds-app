@@ -1,9 +1,10 @@
 import XCTest
 
 final class ConnectionTests: FingerCase {
-    /// With no connection every tab says so, and "Keep for offline" leads to that part of Settings.
+    /// With no connection every tab says so, and "Keep for offline" leads to that part of Settings. At the largest text
+    /// that part stands far down the list on both devices, so it shows only when the app goes there.
     func testTheOfflineNoticeLeadsToKeepForOffline() {
-        launch()
+        launch(textSize: "AccessibilityXXXL")
         for name in Self.tabs {
             goTo(name)
             let line = inFront(app.staticTexts.matching(identifier: "offline-line"))
@@ -13,7 +14,9 @@ final class ConnectionTests: FingerCase {
             XCTAssertTrue(window.contains(f) && f.height > 10, "the line can be read on \(name), at \(f)")
         }
         goTo("Home")
-        tap(inFront(app.buttons.matching(identifier: "offline-keep")), "Keep for offline in the notice")
+        let keep = inFront(app.buttons.matching(identifier: "offline-keep"))
+        bring(keep, "Keep for offline in the notice")
+        tap(keep, "Keep for offline in the notice")
         appears(any("settings-title"), "Settings")
         let heading = any("settings-offline"), list = settingsList
         until("Settings shows its part about keeping for offline") { heading.exists && list.contains(heading.frame) }
