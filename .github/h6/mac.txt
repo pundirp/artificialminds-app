@@ -1,5 +1,2 @@
-# Run 5. tag | kind (ui, film) | device | tests
-viewer-se | ui | iPhone SE (3rd generation) | PolishTests/testWholeCaptionOverTheRow ViewerLayoutTests SearchGalleryFixTests/testNoteKeepsTheArrowsAndTheCount LogoHomeTests ReaderColumnTests
-ipad | ui | iPad Pro 13-inch (M5) | PolishTests LogoHomeTests ViewerLayoutTests/testLargestText ViewerLayoutTests/testLandscape
-film-ipad | film | iPad Pro 13-inch (M5) | testFilmOpenings
-cards-se | ui | iPhone SE (3rd generation) | HomeCardMenuTests ViewerLayoutTests/testLandscape
+# Run 6. tag | kind (ui, film) | device | tests
+viewer-se | ui | iPhone SE (3rd generation) | PolishTests/testWholeCaptionOverTheRow ViewerLayoutTests SearchGalleryFixTests ReaderColumnTests/testSwipeOnTheColumnScrolls Build9FixTests/testViewerTitleAndButtonsFixed HomeCardMenuTests

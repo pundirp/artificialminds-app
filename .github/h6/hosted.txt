@@ -1,3 +1,2 @@
-# Run 4. tag | kind (ui, film) | device | tests
-se | ui | iPhone SE (3rd generation) | PolishTests ViewerLayoutTests/testRowAtTheBottomAndLongestNote LogoHomeTests
-max | ui | iPhone 17 Pro Max | PolishTests/testPlaceUnderAPicture PolishTests/testSwipeBackFromTheMargin PolishTests/testSwipeBackFromAnExperiment
+# Run 7. tag | kind (ui, film) | device | tests
+se | ui | iPhone SE (3rd generation) | PolishTests/testWholeCaptionOverTheRow ViewerLayoutTests/testRowAtTheBottomAndLongestNote ReaderColumnTests/testSwipeOnTheColumnScrolls

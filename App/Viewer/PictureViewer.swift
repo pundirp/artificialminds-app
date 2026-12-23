@@ -60,40 +60,31 @@ struct PictureViewer: View {
     @State private var page = ScrollPosition(edge: .top)
     /// The height the page shows at once, over the advance row.
     @State private var shownHeight: CGFloat = 0
-    /// The height of the page itself, as the scroll view has it now, and the place it must be tall enough to move to.
-    @State private var pageHeight: CGFloat = 0
-    @State private var wanted: CGFloat?
+    /// How far the open note has moved the picture and its words up, into the space over a wide picture.
+    @State private var up: CGFloat = 0
 
     /// The note has opened here on the page.
     /// - When less than two of its lines would show (the largest text sizes), the page moves up to it, so the "i" always
     ///   shows something.
-    /// - Where it ends under the advance row (a short phone), the picture and its words move up together into the space over
-    ///   the picture, `spare`, so its last line stands whole over the row. A picture that fills its box gives way by two
-    ///   lines at most. The page goes back when the note closes.
-    private func noteOpened(_ note: CGRect, spare: CGFloat?) {
+    /// - Where it ends under the advance row (a short phone), the picture and its words move up together, no further than
+    ///   the space that stands empty over the picture, `spare`, so its last line shows whole. They go back when it closes.
+    private func noteOpened(_ note: CGRect, spare: CGFloat) {
         guard shownHeight > 0 else { return }
         if note.minY + noteLine * 2 > shownHeight {
-            wanted = min(note.minY - shownHeight * 0.3, note.maxY - shownHeight)
-        } else if let spare, note.maxY > shownHeight + 0.5 {
-            let under = note.maxY - shownHeight
-            wanted = under <= spare + noteLine * 2 ? under : spare
+            withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: note.minY - shownHeight * 0.3) }
+            return
         }
-        moveUp()
-    }
-
-    /// The note is laid out a moment before the page has grown by it, and a page moves no further than its own end.
-    private func moveUp() {
-        guard let to = wanted, pageHeight - shownHeight >= to - 1 else { return }
-        wanted = nil
-        withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: to) }
+        let need = max(0, min(spare, note.maxY - shownHeight))
+        if abs(need - up) > 0.5 { withAnimation(.easeOut(duration: 0.3)) { up = need } }
     }
 
     /// The picture's box, from the window and the text size alone. It leaves room for the title and the longest note of
-    /// the collection, as far as the picture keeps the full width of the screen or most of the height.
+    /// the collection, as far as the picture keeps the full width of the screen or most of the height. On the shortest phone
+    /// (the SE) that share leaves six lines of a note whole under a square or tall picture.
     private func pictureHeight(_ page: CGSize, text: CGFloat, longest: Int) -> CGFloat {
         let perLine = max(8, text / (noteLine * 0.31))   // the serif's letters at this size
         let note = ((CGFloat(longest) / perLine).rounded(.up) + 1) * noteLine
-        let least = min(page.width - Self.side * 2, page.height * 0.64)
+        let least = min(page.width - Self.side * 2, page.height * 0.59)
         return max(160, least, page.height - titleRow - note).rounded(.down)
     }
 
@@ -111,12 +102,11 @@ struct PictureViewer: View {
                     VStack(spacing: 0) {
                         closeBar.frame(height: Self.topBar)
                         if pictures.indices.contains(i) {
-                            ScrollView { words(pictures[i], spare: nil).coordinateSpace(.named("viewer-page")) }
+                            ScrollView { words(pictures[i], spare: 0).coordinateSpace(.named("viewer-page")) }
                                 .scrollIndicators(.hidden)
                                 .scrollBounceBehavior(.basedOnSize)
                                 .scrollPosition($page)
                                 .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
-                                .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
                             advance(pictures, i)
                         }
                     }
@@ -140,12 +130,12 @@ struct PictureViewer: View {
                             }
                             .frame(maxWidth: .infinity)
                             .coordinateSpace(.named("viewer-page"))
+                            .padding(.top, -up)
                         }
                         .scrollIndicators(.hidden)
                         .scrollBounceBehavior(.basedOnSize)
                         .scrollPosition($page)
                         .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
-                        .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
                     }
                     if pictures.indices.contains(i) { advance(pictures, i).frame(width: max(0, text)) }
                 }
@@ -211,7 +201,7 @@ struct PictureViewer: View {
         .tabViewStyle(.page(indexDisplayMode: .never))
         .onChange(of: current) { _, id in
             showNote = false
-            wanted = nil
+            up = 0
             page.scrollTo(edge: .top)
             // The gallery comes back at this picture's row, after the viewer closes or after a quit (C-21).
             LastPlace.save(id, LastPlace.galleryPicture)
@@ -227,7 +217,7 @@ struct PictureViewer: View {
 
     /// The title with its two buttons at the right, then the note when it is open. The words start on one left edge, the
     /// picture's on a phone, and grow with the reader's text size: the page scrolls when they need more room.
-    private func words(_ p: Picture, spare: CGFloat?) -> some View {
+    private func words(_ p: Picture, spare: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             // At the accessibility sizes the title needs the whole width: the buttons stand on a line over it.
             let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 0))
@@ -282,7 +272,7 @@ struct PictureViewer: View {
     private func titleButtons(_ p: Picture) -> some View {
         HStack(spacing: Self.buttonGap) {
             if Self.noteText(p) != nil {
-                Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle(); wanted = nil } } label: {
+                Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle(); up = 0 } } label: {
                     InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
