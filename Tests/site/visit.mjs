@@ -161,12 +161,12 @@ test('site-other-sizes', { pages: (s) => s.pages, widths: [1280], engines: ['chr
   await t.open(t.page, { calm: true });
   const settle = async () => { await t.p.evaluate(() => document.fonts.ready.then(() => 0)); await t.readThrough(); await t.top(); return measure(t); };
   for (const [width, height] of OTHER) {
-    await t.p.setViewportSize({ width, height }); await t.p.reload({ waitUntil: 'load' });
+    await t.p.setViewportSize({ width, height }); await t.again();
     const r = await settle();
     t.did('site-other-sizes', r.texts);
     for (const f of r.faults) if (SAYS[f.kind]) await t.fault(`${SAYS[f.kind](f)} in a window ${width} wide [${f.where} "${f.words}"]`, { key: `${width} ${f.kind} ${f.where} "${f.words}"`, by: f.by, box: f.box });
   }
-  await t.p.setViewportSize({ width: 768, height: 1024 }); await t.p.reload({ waitUntil: 'load' });
+  await t.p.setViewportSize({ width: 768, height: 1024 }); await t.again();
   const before = new Set((await settle()).faults.map((f) => f.kind + f.where + f.words));
   await t.p.setViewportSize({ width: 1024, height: 768 }); await t.pause(500);
   const turned = (await measure(t)).faults.filter((f) => SAYS[f.kind] && !before.has(f.kind + f.where + f.words));

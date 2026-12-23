@@ -20,7 +20,7 @@ test('site-story-guess', { pages: page, covers: ['#pick1 button', '#sure1 button
     await t.expect(async () => t.same(await t.words('#rev1line'), want), async () => `Passage ${p} and "${s}" were pressed and the answer reads "${await t.words('#rev1line')}"`);
     await t.expect(async () => await t.p.evaluate(([p, s]) => ['#pick1', '#sure1'].map((q) => [...document.querySelectorAll(q + ' button.on')].map((b) => b.dataset.p || b.dataset.s).join()).join() === p + ',' + s, [p, s]), 'the pressed answers are not the ones that are marked');
   }
-  await t.p.reload({ waitUntil: 'load' }); await t.pause(300);
+  await t.again(); await t.pause(300);
   await t.expect(async () => /Passage A/.test(await t.words('#rev1line')), 'after a reload the answer the reader gave is gone');
   t.did();
 });

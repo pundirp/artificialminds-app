@@ -49,7 +49,7 @@ test('site-menu', { pages: has('id="am-mini"'), covers: ['.am-band button', '#am
   for (const i of list) {
     const to = inside(rows[i].href, t.page);
     if (!to || to.file === t.page) continue;
-    if (list.length > 1 && i !== list[0]) { await t.p.goto(t.base + t.page, { waitUntil: 'load' }); await t.pause(200); }
+    if (list.length > 1 && i !== list[0]) { await t.arrived(); await t.p.goto(t.base + t.page, { waitUntil: 'load' }); await t.pause(200); }
     await openMenu(t);
     const p = await t.follow(() => t.press(t.p.locator(MENU + ' a[href]').nth(i)), to.file);
     if (await t.expect(p, `the menu row "${rows[i].words}" was pressed and its page did not open`)) {
@@ -263,7 +263,7 @@ test('site-redirects', { pages: ['index.html'], widths: [1280] }, async (t) => {
   for (const f of t.site.redirects) {
     const said = inside(/url=([^"'>]+)/i.exec(t.site.text(f))?.[1] || '', f);
     await t.open('about/about.html');
-    await t.p.goto(t.base + f, { waitUntil: 'commit' }).catch(() => {});
+    await t.arrived(); await t.p.goto(t.base + f, { waitUntil: 'commit' }).catch(() => {});
     const ok = said && t.site.files.has(said.file) && await t.p.waitForURL((u) => u.href.startsWith(t.base + encodeURI(said.file)), { timeout: 6000 }).then(() => true, () => false);
     await t.expect(ok, `the old address ${f} does not lead to ${said && said.file}`, { page: f });
     t.did();

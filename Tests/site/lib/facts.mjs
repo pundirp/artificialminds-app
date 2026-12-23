@@ -5,6 +5,8 @@ import { inside, plain, tags } from './site.mjs';
 
 // (A long dash is written as a short one: this repository holds none.)
 const flat = (s) => plain(String(s ?? '')).replaceAll('\u2014', '-');
+// The author's own name stands in many titles, and no person's name stands in this repository.
+const unnamed = (s, x) => { const who = /<meta name="author" content="([^"]+)"/.exec(s.text('index.html'))?.[1]; return who ? x.replaceAll(who, 'the author') : x; };
 const file = (x) => x.split('/').pop();
 const start = (s, n = 160) => flat(s).slice(0, n);
 const must = (m, what) => { if (!m) throw new Error(`${what} is not found in the file: lib/facts.mjs reads it, and the page has changed its shape`); return m; };
@@ -53,7 +55,7 @@ const READ = {
   cards: (s) => Object.fromEntries(s.text('index.html').split(/<li class="col"/).slice(1).map((c) => { c = noData(c); return [must(/<p class="title"><a href="([^"]+)"/.exec(c), 'a card')[1], { title: flat(must(/<p class="title"><a[^>]*>([\s\S]*?)<\/a>/.exec(c), 'a title')[1].replace(/<span class="num">[^<]*<\/span>/, '')), blurb: start(must(/<p class="blurb">([\s\S]*?)<\/p>/.exec(c), 'a blurb')[1]),
     picture: file(must(/class="art[\s\S]*?<img[^>]* src="([^"]+)"/.exec(c), 'a drawing')[1]), closed: file(must(/class="c-slice[\s\S]*?<img[^>]* src="([^"]+)"/.exec(c), 'a drawing')[1]) }]; })),
   // Every page by its file: its title, its main heading, and the parts of the site it carries.
-  pages: (s) => Object.fromEntries(s.pages.map((f) => { const t = s.text(f); return [f, { title: flat(/<title>([\s\S]*?)<\/title>/.exec(t)?.[1]), heading: flat(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(t)?.[1]), has: Object.entries({ menu: 'id="am-mini"', bar: 'class="am-band"', share: 'id="share-panel"', appendix: 'data-apx2-part', more: 'class="cr-load"' }).filter(([, x]) => t.includes(x)).map(([k]) => k).join(' ') }]; })),
+  pages: (s) => Object.fromEntries(s.pages.map((f) => { const t = s.text(f); return [f, { title: unnamed(s, flat(/<title>([\s\S]*?)<\/title>/.exec(t)?.[1])), heading: flat(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(t)?.[1]), has: Object.entries({ menu: 'id="am-mini"', bar: 'class="am-band"', share: 'id="share-panel"', appendix: 'data-apx2-part', more: 'class="cr-load"' }).filter(([, x]) => t.includes(x)).map(([k]) => k).join(' ') }]; })),
   pictures: (s) => Object.fromEntries(set(s.text('stillpoint/data.js'), 'GALLERY').map((w) => [w.id, { title: flat(w.title), artist: flat(w.artist), file: w.src, note: flat(w.note) }])),
   books: (s) => { const t = s.text(PAGE.canon), books = set(t, 'BOOKS'), asin = set(t, 'ASINS'); const cover = Object.fromEntries(t.split(/(?=<\w+[^>]*class="card[ "][^>]*data-id=")/).slice(1).map((c) => [/data-id="([^"]+)"/.exec(c)[1], /<img src="([^"]+)"/.exec(c)?.[1] || '']));
     return Object.fromEntries(Object.entries(books).map(([id, b]) => [id, { title: flat(b.title), author: flat(b.author), year: b.year, kind: b.kind, shelf: b.shelf, rank: b.rank, power: b.pp, preparation: b.prep, buy: asin[id] || '', cover: cover[id] || '', story: start(b.synopsis), elders: (b.verdicts || []).map((v) => start(v, 60)) }])); },

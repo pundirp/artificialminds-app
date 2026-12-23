@@ -67,11 +67,11 @@ test('site-wide-figures', { pages: (s) => s.pages.filter((p) => s.text(p).includ
 test('site-names-of-minds', { pages: ['stillpoint/stillpoint.html'], covers: ['.who'] }, async (t) => {
   await t.open();
   const shown = () => t.p.evaluate(() => { const e = document.getElementById('who-names'), s = getComputedStyle(e); return s.visibility === 'visible' && +s.opacity > .9 && s.display !== 'none'; });
-  await t.expect(async () => !await shown(), 'the list of the seven minds is open before anyone asks');
+  await t.expect(async () => !await shown(), 'the list of the minds is open before anyone asks');
   await t.press('.who', { calm: 500 });
-  await t.expect(async () => await shown() && await t.p.locator('#who-names > span').count() === 7, 'the words "seven artificial minds" were pressed and seven names do not show');
+  await t.expect(async () => await shown() && await t.p.locator('#who-names > span').count() === t.facts.counts.minds, `the words that open the list of the minds were pressed and ${t.facts.counts.minds} names do not show`);
   const b = await t.still('#who-names');
-  // The seven are the makers of the pictures in the collection, and no other.
+  // They are the makers of the pictures in the collection, and no other.
   const names = await t.p.locator('#who-names > span').allInnerTexts(), makers = new Set(Object.values(t.facts.pictures).flatMap((x) => x.artist.split(/ featuring | and |, /)));
   await t.expect(names.length === makers.size && names.every((x) => makers.has(x.trim())), `the list names ${names.join(', ')}, and the pictures were made by ${[...makers].join(', ')}`);
   await t.expect(b.x >= -1 && b.x + b.width <= t.width + 1, 'the list of names stands partly outside the window');

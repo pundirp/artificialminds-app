@@ -148,7 +148,10 @@ The test `site-controls-known` fails and names the new control. Then:
    wrong. `t.did()` says that the test looked at something. A test that never says so fails.
 3. Add a row to `Tests/REGISTER.json`: kind `site`, levels `site-quick` and `site-full`, and `tests` with the file and the
    name: `Tests/site/pieces/file.mjs#site-new-thing`.
-4. Break the page in a copy of the site and see the test fail with clear words.
+4. Break the page in a copy of the site and see the test fail with clear words. Add the fault to `plants.py`, which makes each
+   of its faults alone in a scratch copy and runs the test that must notice:
+
+       python3 Tests/site/plants.py --site FOLDER "words of its name"
 
 ## When a page changes on purpose
 

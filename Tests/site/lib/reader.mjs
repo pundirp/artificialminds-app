@@ -51,6 +51,7 @@ export class Reader {
     if (this.before) await this.context.addInitScript(this.before);
     this.p = await this.context.newPage();
     if (clock) await this.p.clock.install();
+    this.coming = new Set();
     this.listen(this.p);
     this.p.setDefaultTimeout(30000);
     await this.p.goto(this.base + address, { waitUntil: 'load', timeout: 90000 });
@@ -60,7 +61,17 @@ export class Reader {
     return this.p;
   }
 
+  // Safari's engine breaks now and then with "an internal error" when a page is loaded again while its pictures are still on their
+  // way: 20 of 301 times when they were cut off, 0 of 311 when they had arrived. A window of another size asks for other pictures,
+  // so the reader lets them arrive before leaving. After 10 seconds the reader goes on, and a file that never comes is told as lost.
+  async arrived() {
+    for (let calm = 0, k = 0; calm < 3 && k < 200; k++) { await this.pause(50); calm = this.coming.size ? 0 : calm + 1; }
+  }
+  async again() { await this.arrived(); await this.p.reload({ waitUntil: 'load' }); }
+
   listen(p) {
+    p.on('request', (r) => this.coming.add(r));
+    for (const over of ['requestfinished', 'requestfailed']) p.on(over, (r) => this.coming.delete(r));
     const ours = (u) => u && !u.startsWith(this.base);
     // Safari's engine calls a picture that was still on its way when the reader left "an access control" error. The address is
     // the site's own, so no such control exists.

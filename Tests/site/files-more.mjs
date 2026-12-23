@@ -87,12 +87,13 @@ export const more = {
     for (const m of law.matchAll(/class="fm-tile ([\w-]+)" data-st="(\w\w)"[^>]*aria-label="([^"]+)"/g)) { n++; const st = f.states[m[2]]; if (!st || st.group !== m[1] || st.name !== m[3]) bad(PAGE.law, `the key puts ${m[3]} in the group ${m[1]}, and the list of all states has ${st?.name} in ${st?.group}`); }
     for (const m of law.matchAll(/<use class="fm-st ([\w-]+)[^"]*"[^>]*data-st="(\w\w)"/g)) { n++; if (f.states[m[2]] && m[1] !== f.states[m[2]].group) bad(PAGE.law, `the map colours ${f.states[m[2]].name} as ${m[1]}, and its line in the list is ${f.states[m[2]].group}`); }
     // Numbers in sentences.
-    const NUMBER = { seven: 7, eight: 8, twelve: 12, thirteen: 13, seventy: 70, fifty: 50, 'ninety-nine': 99, 'one hundred': 100 }, num = (x) => NUMBER[x.toLowerCase()] ?? +x;
-    const counts = [[/\b(\d+|ninety-nine|one hundred) (?:AI )?(?:pictures|artworks)\b/gi, f.counts.pictures, 'pictures'], [/\b(\d\d|seventy) books\b/gi, f.counts.books, 'books']];
+    const NUMBER = { six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, seventy: 70, fifty: 50, 'ninety-nine': 99, 'one hundred': 100 }, num = (x) => NUMBER[x.toLowerCase()] ?? +x;
+    const counts = [[/\b(\d+|ninety-nine|one hundred) (?:AI )?(?:pictures|artworks)\b/gi, f.counts.pictures, 'pictures'], [/\b(\d\d|seventy) books\b/gi, f.counts.books, 'books'],
+      [/\b(six|seven|eight|nine|ten|eleven|twelve|thirteen) (?:artificial minds|AI models|of these minds)\b/gi, f.counts.minds, 'minds who made pictures']];
     for (const page of [...s.pages, 'llms.txt', 'feed.xml'].filter((x) => s.files.has(x))) {
       const t = s.text(page), head = [...t.matchAll(/<title>([^<]*)|<meta[^>]+content="([^"]*)"/g)].map((m) => m[1] || m[2]).join(' . ');
       const all = page.endsWith('.html') ? words(t) + ' . ' + unescape(head) : unescape(t);
-      for (const [re, right, what] of counts) for (const m of all.matchAll(re)) { n++; if (num(m[1]) > 20 && num(m[1]) !== right) bad(page, `it speaks of ${m[0]}, and there are ${right} ${what}`); }
+      for (const [re, right, what] of counts) for (const m of all.matchAll(re)) { n++; if ((what.startsWith('minds') || num(m[1]) > 20) && num(m[1]) !== right) bad(page, `it speaks of ${m[0]}, and there are ${right} ${what}`); }
     }
     return [n, faults];
   },

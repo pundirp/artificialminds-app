@@ -79,6 +79,13 @@
       const s = style(p);
       faint *= +s.opacity;
       if (s.backgroundImage !== 'none' || (p !== e && s.mixBlendMode !== 'normal')) return null;      // a picture behind words cannot be judged from its colours
+      // A page can carry its colour on a layer of its own that lies behind its words and over its own ground.
+      const l = getComputedStyle(p, '::before');
+      if (l.content !== 'none' && l.position === 'absolute' && +l.zIndex < 0 && s.isolation === 'isolate' && l.visibility === 'visible' && l.display !== 'none' && parseFloat(l.width) >= p.clientWidth - 1 && parseFloat(l.height) >= p.clientHeight - 1 && parseFloat(l.top) <= 0 && parseFloat(l.left) <= 0) {
+        if (l.backgroundImage !== 'none') return null;
+        const v = rgba(l.backgroundColor), k = v[3] * +l.opacity;
+        if (k > 0) { layers.push([v[0], v[1], v[2], k]); if (k === 1) break; }
+      }
       const c = rgba(s.backgroundColor);
       if (c[3] > 0) { layers.push(c); if (c[3] === 1) break; }
     }
