@@ -99,6 +99,7 @@ struct SearchContent: View {
             .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
+            .h13Room("search")
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
             .onChange(of: query) {

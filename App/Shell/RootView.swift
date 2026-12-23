@@ -44,6 +44,7 @@ struct RootView: View {
                 .allowsHitTesting(false).accessibilityHidden(true)
             }
         }
+        .background(KeyDiagInset(name: "root"))
         .overlay(alignment: .topLeading) {
             if AppModel.uiTesting {
                 // UI tests only: the app's trace (Spotlight's indexing, sitting 7), read by the tests.

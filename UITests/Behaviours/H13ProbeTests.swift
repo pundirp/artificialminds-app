@@ -13,7 +13,7 @@ final class H13ProbeTests: FingerCase {
             typeWords("mem", into: app.textFields.firstMatch, "the Menu's field")
             tap(inFront(buttons("Close")), "Close")
         } else {
-            _ = search(for: "mem")
+            _ = search(for: "mem"); sleep(1); shot("\(name.split(separator: " ").last ?? "")typing")
             if key { pressSearchKey(); sleep(1) }
             tap(inFront(buttons("Done")), "Done")
         }
@@ -26,14 +26,13 @@ final class H13ProbeTests: FingerCase {
         tap(inFront(buttons("Close")), "Close"); sleep(2)
         tap(inFront(buttons("Search")), "Search"); sleep(3)
         shot("\(name.split(separator: " ").last ?? "")search")
+        if app.keyboards.firstMatch.exists { say("the keyboard is up"); tap(at: CGPoint(x: 700, y: 300)); sleep(1) }
         for e in app.scrollViews.allElementsBoundByIndex { say("search scroll view \(e.identifier) \(e.frame)") }
         for l in ((try? String(contentsOfFile: log, encoding: .utf8)) ?? "no log").split(separator: "\n") { print(l) }
     }
     func testBase() { run("") }
-    func testResign() { run("resign") }
-    func testLater() { run("later") }
-    func testNoCatch() { run("nocatch") }
-    func testKeyFirst() { run("", key: true) }
-    func testMenuField() { run("", menuField: true) }
-    func testBaseRight() { run("", to: .landscapeRight) }
+    func testPoke() { run("poke") }
+    func testRoom() { run("room") }
+    func testRoomRight() { run("room", to: .landscapeRight) }
+    func testRoomMenuField() { run("room", menuField: true) }
 }
