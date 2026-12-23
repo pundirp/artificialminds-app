@@ -282,6 +282,8 @@ final class HomeCardMenuTests: XCTestCase {
         read.tap()
         waitShown()
         for _ in 0..<3 { app.swipeUp(velocity: .fast) }
+        let button = app.buttons["Menu"].firstMatch
+        for _ in 0..<3 where !(button.exists && button.isHittable) { drag(0.2, x: 0.5) }
         menu()
         let top = app.buttons["menu-top"].firstMatch
         XCTAssertTrue(top.isHittable)
@@ -294,6 +296,34 @@ final class HomeCardMenuTests: XCTestCase {
         XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 5), "the article stays")
         sleep(2)
         shot("after-back-to-top")
+    }
+
+    /// The row takes the page back to its start. It needs the reader's side of ReaderTop (branch build-reader-1223-h1).
+    func testBackToTopReachesTheTop() {
+        launch()
+        openCard(3)
+        read.tap()
+        waitShown()
+        sleep(2)
+        let words = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Can an AI' OR label CONTAINS[c] 'and the Law'")).firstMatch
+        XCTAssertTrue(words.waitForExistence(timeout: 10))
+        let start = words.frame.minY
+        for _ in 0..<4 { app.swipeUp(velocity: .fast) }
+        sleep(1)
+        let away = words.exists ? words.frame.minY : -.infinity
+        say("words at \(start), after four swipes \(away)")
+        XCTAssertLessThan(away, start - 500, "the page has moved")
+        // The bar slides away on the way down; a small scroll up brings it back.
+        let button = app.buttons["Menu"].firstMatch
+        for _ in 0..<3 where !(button.exists && button.isHittable) { drag(0.2, x: 0.5) }
+        menu()
+        app.buttons["menu-top"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["menu-top"].firstMatch.waitForNonExistence(timeout: 8))
+        sleep(4)
+        shot("top-again")
+        say("after Back to top \(words.frame.minY)")
+        XCTAssertEqual(words.frame.minY, start, accuracy: 6, "at the start of the article")
+        XCTAssertTrue(app.readerLogo.isHittable, "with its bar")
     }
 }
 
