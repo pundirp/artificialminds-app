@@ -1,5 +1,7 @@
-# Run 1. tag | kind | device | tests
-new-se | ui | iPhone SE (3rd generation) | MatchSiteTests
-new-ipad | ui | iPad Pro 13-inch (M5) | MatchSiteTests
-bar-se | ui | iPhone SE (3rd generation) | LogoHomeTests
-old-se | old | iPhone SE (3rd generation) | MatchSiteTests
+# Run 2. tag | kind | device | tests
+se-fix | ui | iPhone SE (3rd generation) | MatchSiteTests/test1PanelAtTheLargestText MatchSiteTests/test2ContentsHasThePanelsCard MatchSiteTests/test3PanelFromTheEnd MatchSiteTests/test3ContinueReadingInTwoArticles LogoHomeTests/testArrowInAnExperiment
+ipad-fix | ui | iPad Pro 13-inch (M5) | LogoHomeTests/testArrowGoesBackToTheResults LogoHomeTests/testArrowTwoArticlesDeep LogoHomeTests/testArrowInASecondArticleFromHome LogoHomeTests/testArrowInAnExperiment LogoHomeTests/testReaderBarHoldsTheLogoAlone MatchSiteTests/test1PanelAtTheLargestText MatchSiteTests/test2ContentsHasThePanelsCard MatchSiteTests/test3PanelFromTheEnd MatchSiteTests/test3ContinueReadingInTwoArticles
+old-se | old | iPhone SE (3rd generation) | LogoHomeTests/testArrowGoesBackToTheResults LogoHomeTests/testArrowTwoArticlesDeep LogoHomeTests/testArrowInASecondArticleFromHome LogoHomeTests/testArrowInAnExperiment MatchSiteTests/test1PanelFromTheBar MatchSiteTests/test1PanelFromAnExperiment MatchSiteTests/test1PanelFromTheTabs MatchSiteTests/test2ContentsHasThePanelsCard MatchSiteTests/test3PanelFromTheEnd MatchSiteTests/test4HomeSaysContinueReading MatchSiteTests/test5SettingsHasNoEssaysRow
+se-share | ui | iPhone SE (3rd generation) | ReaderBarShareTests SeamFixTests/test5ExperimentShareIsTheSharedPanel SeamFixTests/test6EdgeSwipeWithTheSharePanelUp
+se-older | ui | iPhone SE (3rd generation) | ShellFixTests/testContinueReadingKeepsTheEssayReallyRead ShellFixTests/testAFinishedEssayGivesWayToTheOlderOne ShellFixTests/testAnEssayIsFinishedWhereItsTextEnds ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered RefreshedPagesTests
+ipad-older | ui | iPad Pro 13-inch (M5) | ReaderLayerFixTests/testOneColumnWithContentsOpenAndClosed ReaderLayerFixTests/testContentsMarksNothingAtTheTitle PanelsTests/testContentsShowsTheCardAndTheRows ReaderBarShareTests/testSharePanelAtTheTop ReaderBarShareTests/testSharePanelAtTheEnd Build9FixTests/testMenuChaptersAndRelatedReading

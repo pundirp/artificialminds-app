@@ -283,7 +283,8 @@ private struct SharePanelView: View {
         .scrollDisabled(fits)
         .background(Theme.paper)
         .clipShape(shape)
-        .overlay { shape.stroke(Theme.hair, lineWidth: 1).allowsHitTesting(false) }
+        // The sheet has a line along its top alone: its sides and foot lie on the screen's edges.
+        .overlay { shape.stroke(Theme.hair, lineWidth: 1).padding(.horizontal, sheet ? -1 : 0).padding(.bottom, sheet ? -1 : 0).allowsHitTesting(false) }
         .shadow(color: Theme.ink.opacity(0.08), radius: 12, y: 8)
         // A pull down closes the sheet, as it does every sheet of the phone.
         .highPriorityGesture(DragGesture(minimumDistance: 14)

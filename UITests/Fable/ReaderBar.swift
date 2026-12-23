@@ -6,6 +6,12 @@ extension XCUIApplication {
     /// The logo in the bar of the reader or an experiment: there while either is up, and never on the tabs.
     var readerLogo: XCUIElement { buttons["reader-home"].firstMatch }
 
+    /// "Share this article" at the page's own end. The website marks it as one that opens a dialog, so it is not a plain
+    /// button to the system.
+    var pageShare: XCUIElement {
+        webViews.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Share this article'")).firstMatch
+    }
+
     /// One page back, or out of the reader from its first page.
     func readerSwipeBack() {
         let w = windows.firstMatch

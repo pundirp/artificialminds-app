@@ -91,7 +91,7 @@ final class ReaderBarShareTests: XCTestCase {
 
     /// To the article's end, by Contents' last row and flings.
     private func toEnd() -> XCUIElement {
-        let end = app.webViews.buttons["Share this article"].firstMatch
+        let end = app.pageShare
         for _ in 0..<45 where !(end.exists && end.isHittable && end.frame.maxY < app.frame.maxY - 20) { app.webViews.firstMatch.swipeUp(velocity: 5000) }
         sleep(2)
         return end

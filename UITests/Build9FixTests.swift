@@ -492,7 +492,7 @@ final class Build9FixTests: XCTestCase {
         shot("15-current")
         app.buttons["Close"].firstMatch.tap()
         XCTAssertTrue(back.waitForExistence(timeout: 5))
-        let copy = web.buttons["Share this article"].firstMatch
+        let copy = app.pageShare
         for _ in 0..<36 where !copy.exists || !copy.isHittable {
             web.swipeUp(velocity: .fast)
         }

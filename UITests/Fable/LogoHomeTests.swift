@@ -234,7 +234,7 @@ final class LogoHomeTests: XCTestCase {
         let a = arrow.frame, l = app.readerLogo.frame
         print("LH|\(isPad ? "ipad" : "phone") \(what): arrow \(a) logo \(l)")
         XCTAssertGreaterThanOrEqual(min(a.width, a.height), 43.5, "\(what): a finger's size")
-        XCTAssertTrue(a.minX < 12 && a.maxX < l.minX, "\(what): at the left, before the logo")
+        XCTAssertTrue(a.minX <= 20 && a.maxX < l.minX, "\(what): at the left, before the logo")
         XCTAssertTrue(app.readerLogo.isHittable)
     }
 

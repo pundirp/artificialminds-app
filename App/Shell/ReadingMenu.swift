@@ -28,11 +28,13 @@ struct BarLogo: View {
 /// The way one page back, before the logo, where the page behind is not Home (the owner, 23 December 2026): a plain
 /// chevron and a thin line between it and the logo. Over Home the logo stands alone, as it goes to the same place.
 struct BarBack: View {
+    /// In a system toolbar, which keeps its own margin: the chevron then stands at the margin itself.
+    var atMargin = false
     var action: () -> Void
     var body: some View {
         HStack(spacing: 0) {
             Button(action: action) {
-                InkIcon("am-chevron-left", size: 20).frame(width: 44, height: 44).contentShape(Rectangle())
+                InkIcon("am-chevron-left", size: 20).frame(width: 44, height: 44, alignment: atMargin ? .leading : .center).contentShape(Rectangle())
             }
             .buttonStyle(.plain).foregroundStyle(Theme.ink)
             .accessibilityLabel(Text(Words.back)).accessibilityIdentifier("reader-back")

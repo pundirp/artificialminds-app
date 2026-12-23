@@ -319,7 +319,7 @@ struct ExperimentScreen: View {
     private var logo: some View {
         HStack(spacing: 0) {
             // As in the reader's bar. The cross at the right does the same and stays.
-            if behind ?? model.behindExperimentIsNotHome { BarBack { dismiss() }.padding(.trailing, 12) }
+            if behind ?? model.behindExperimentIsNotHome { BarBack(atMargin: true) { dismiss() }.padding(.trailing, 12) }
             BarLogo(label: Words.Tab.home, identifier: "reader-home", ownWidth: true).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
         .onAppear { if behind == nil { behind = model.behindExperimentIsNotHome } }

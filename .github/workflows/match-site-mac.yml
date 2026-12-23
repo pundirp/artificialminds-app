@@ -61,6 +61,7 @@ jobs:
           if [ "${{ matrix.kind }}" = old ]; then
             # The app as main 2a37bc87 has it, under this branch's tests.
             git fetch -q --depth 1 $URL 2a37bc879e4883083981983cfaf6704ab66675b1 > /dev/null || { echo "VS fetch of main failed"; exit 1; }
+            rm -rf App
             git checkout -q FETCH_HEAD -- App AMCore Starter Contract Pages Widget > /dev/null || exit 1
             echo "VS the app is main's"
           fi

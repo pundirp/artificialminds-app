@@ -40,15 +40,15 @@ final class MatchSiteTests: XCTestCase {
       function n(s) { return Array.prototype.filter.call(document.querySelectorAll(s), function (e) { return e.getClientRects().length > 0; }).length; }
       var cr = document.querySelector('nav.cr'), h = document.querySelector('h1');
       var pics = cr ? Array.prototype.filter.call(cr.querySelectorAll('img'), function (i) { return i.getClientRects().length && i.complete && !i.naturalWidth; }).length : -1;
-      return JSON.stringify({ path: location.pathname, cards: n('nav.cr li'), more: n('.cr-load'), broken: pics, band: n('.am-band'), sitepanel: n('#share-panel'), old: n('#am-ending') });
+      return JSON.stringify({ path: location.pathname, y: Math.round(scrollY), cards: n('nav.cr li'), more: n('.cr-load'), broken: pics, band: n('.am-band'), sitepanel: n('#share-panel'), old: n('#am-ending') });
     })()
     """
 
-    private func open(_ path: String?) {
+    private func open(_ path: String?, _ extra: [String] = []) {
         app = XCUIApplication()
         app.launchEnvironment["AM_PROBE"] = Self.probe
         app.launchArguments = ["-uiTesting", "-uiTestingOffline", "-uiTestingFreshFolder", "-uiTestingForgetPlace", "-latestLastVisit", "",
-                               "-introDismissed", "YES", "-textStep", "1"] + (path.map { ["-uiTestingLateAddress", site + $0] } ?? [])
+                               "-introDismissed", "YES", "-textStep", "1"] + extra + (path.map { ["-uiTestingLateAddress", site + $0] } ?? [])
         app.launch()
         guard path != nil else { XCTAssertTrue(any("band-1").waitForExistence(timeout: 60), "Home is up"); sleep(2); return }
         waitShown()
@@ -179,6 +179,23 @@ final class MatchSiteTests: XCTestCase {
         }
     }
 
+    /// At the largest text the panel is taller than the screen: it scrolls, and its last row and Close are reached.
+    func test1PanelAtTheLargestText() {
+        open(feel, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.buttons["Share"].firstMatch.tap()
+        XCTAssertTrue(any("share-close").waitForExistence(timeout: 6))
+        sleep(1)
+        shot("panel-largest-text")
+        XCTAssertTrue(any("share-close").isHittable)
+        for _ in 0..<6 where !(more.exists && more.isHittable && more.frame.maxY <= W.maxY) {
+            let a = app.coordinate(withNormalizedOffset: CGVector(dx: isPad ? 0.75 : 0.5, dy: 0.7))
+            a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 0, dy: -250)))
+            sleep(1)
+        }
+        shot("panel-largest-text-foot")
+        XCTAssertTrue(more.isHittable && more.frame.maxY <= W.maxY, "the last row is reached")
+    }
+
     // MARK: 2. Contents
 
     func test2ContentsHasThePanelsCard() {
@@ -199,8 +216,7 @@ final class MatchSiteTests: XCTestCase {
         let label = app.staticTexts["Chapters"].firstMatch
         say("card in the panel \(size), in Contents \(card.frame), first label \(label.frame)")
         if !isPad { XCTAssertEqual(card.frame.height, size.height, accuracy: 13, "the same card") }
-        XCTAssertGreaterThan(label.frame.minY, card.frame.maxY)
-        XCTAssertLessThan(label.frame.minY - card.frame.maxY, 24)
+        XCTAssertEqual(label.frame.minY - card.frame.maxY, 30, accuracy: 2, "the website's site map leaves 30 over its first label")
         XCTAssertGreaterThan(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'contents-' AND identifier != 'contents-card'")).count, 5, "the rows")
     }
 
@@ -267,7 +283,7 @@ final class MatchSiteTests: XCTestCase {
     func test3PanelFromTheEnd() {
         open(feel)
         _ = toContinueReading()
-        let end = app.webViews.buttons["Share this article"].firstMatch
+        let end = app.pageShare
         for _ in 0..<8 where !(end.exists && end.isHittable) { app.webViews.firstMatch.swipeUp() }
         sleep(1)
         shot("end-share-line")

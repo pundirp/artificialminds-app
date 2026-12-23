@@ -94,6 +94,11 @@ html, body { overflow-x: clip !important; }
   html[data-am-large] .cr.cr.cr.cr .cr-list a > span:last-child { min-width: min(100%, calc(var(--u) * 8)); }
 }
 .sp-end { margin-left: auto !important; }
+/* The website lifts a card under a mouse. A finger that scrolls the page over a card left it lifted. */
+@media (hover: none) {
+  .cr.cr.cr.cr li a:hover { transform: none; }
+  .cr.cr.cr.cr li a:hover:not(:focus-visible) { border-color: var(--cline); box-shadow: none; }
+}
 
 #modal.am-book.open { padding: 0 !important; background: var(--paper, white); }
 #modal.am-book .modal-dialog { width: 100%; max-width: none; height: 100%; border: none; box-shadow: none; }
