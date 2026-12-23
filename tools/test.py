@@ -587,7 +587,7 @@ def what_stopped(folder, asked, rows, results):
         return [asked["trouble"]]
     mac = next((j for j in asked["jobs"] if j["name"] == MAC_JOB), None)
     if mac is None or not mac["runner"]:
-        return ["no Mac answered: neither of the owner's two runners took the job. Is his Mac on and awake?"]
+        return ["no Mac answered: none of the owner's three runners took the job. Is his Mac on and awake?"]
     bad = [name for name, end in mac["steps"] if end not in ("success", "skipped")]
     for name in bad:
         if name in MAC_STEPS:

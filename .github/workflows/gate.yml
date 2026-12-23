@@ -88,7 +88,7 @@ jobs:
           JOIN: ${{ needs.tree.outputs.join }}
         run: |
           exec 2> /dev/null
-          case "$RUNNER_NAME" in am-mac|am-mac-2) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
           find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
           git init -q . > /dev/null

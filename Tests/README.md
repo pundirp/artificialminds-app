@@ -153,7 +153,7 @@ main takes the change with its own two checks, which run once more there, so eac
 
 ## Who goes first on the owner's Mac
 
-The Mac takes two jobs at once. The concurrency groups in the workflows say who gives way:
+The Mac takes three jobs at once. The concurrency groups in the workflows say who gives way:
 
 - A new push to a branch ends the gate of its older commit. Each commit of main keeps its own gate.
 - A full run, when there is one, has two jobs at a time. One of them must be in the group `owners-mac-spare` with
@@ -170,8 +170,8 @@ The Mac takes two jobs at once. The concurrency groups in the workflows say who 
   merge commit then says `Gate: not run, <reason>`, and the gate runs on main as soon as the Mac is back.
 - **The Mac is off for two weeks.** The gate cannot run, and no other machine is set up for it. The owner decides about each
   merge as above, few and small. Before a build goes to Apple somebody walks through the app by hand. A new Mac needs
-  Xcode with an iPhone SE and an iPad Pro 13-inch simulator, 15 GB of free disk, and runners named `am-mac` and `am-mac-2`
-  with the label `pundir-mac`. The names say nothing about their owner, and must stay so, since GitHub prints them.
+  Xcode with an iPhone SE and an iPad Pro 13-inch simulator, 15 GB of free disk, and runners named `am-mac`, `am-mac-2` and
+  `am-mac-3` with the label `pundir-mac`. The names say nothing about their owner, and must stay so, since GitHub prints them.
 - **GitHub is down.** Nothing runs and nothing can be merged or uploaded. Wait. `tools/test.py quick` works on any
   computer. A build that is in TestFlight already can go to Apple without GitHub.
 - **A check is red on main.** The next merge is the repair, or takes back what broke it (`git revert`, on a branch that goes the same way). Nothing else goes in.
