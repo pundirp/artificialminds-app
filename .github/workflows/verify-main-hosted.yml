@@ -1,11 +1,11 @@
 # Temporary: the independent check of main cb65cb7, on GitHub's Macs, two jobs at most (pattern: gate-mac.yml, 6362b7a).
-# Runs only on a push to this branch that changes .github/v2/mac.txt. Quiet fetch, every line filtered, own simulators
+# Runs only on a push to this branch that changes .github/v2/hosted.txt. Quiet fetch, every line filtered, own simulators
 # am-ci-<run id>-<tag>, deleted at the end. Never merged.
 name: verify-main-hosted
 on:
   push:
     branches: [fable/verify-main-1223-v2]
-    paths: ['' + ']
+    paths: ['.github/v2/hosted.txt']
 permissions:
   contents: read
 concurrency:
