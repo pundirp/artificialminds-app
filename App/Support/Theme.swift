@@ -90,7 +90,7 @@ struct OfflineLine: View {
             if !model.everythingKept {
                 Button {
                     destination.wrappedValue = .offline
-                    model.showSettings = true
+                    if TestSwitch.plant != "testTheOfflineNoticeLeadsToKeepForOffline" { model.showSettings = true }
                 } label: {
                     Text(Words.keepForOffline).font(Theme.sans(15)).underline()
                         .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())

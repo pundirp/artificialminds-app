@@ -102,6 +102,9 @@ struct ExperimentsView: View {
                 .onScrollPhaseChange { _, phase in
                     if phase == .interacting || phase == .animating { origin = nil }
                 }
+                .onChange(of: model.presentedExperiment == nil) { _, gone in
+                    if gone, TestSwitch.plant == "testCloseReturnsToTheSameRow" { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
+                }
                 .onChange(of: model.tab) { _, tab in
                     if tab != .experiments { origin = nil }
                 }
