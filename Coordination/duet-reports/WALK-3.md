@@ -1,6 +1,6 @@
 # Walk 3, for brief 3: the app as App Review would see it
 
-**The verdict so far: no, I would not hand `2fce9d7` to App Review yet.** The app is close. It never crashed, no screen came up blank and every tab, sheet and article opened. Four things stand in the way, and none of them is large. The share panel, "Continue reading" and the back arrow are not on `main` yet, so this verdict is without them.
+**The verdict so far: no, I would not hand `2fce9d7` to App Review yet.** The app is close. It never crashed, no screen came up blank and every tab, sheet and article opened. Four things stand in the way, and none of them is large. The share panel, "Continue reading" and the back arrow are not on `main` yet. I walked them on the version that was up for the merge, and they add nothing to this list.
 
 ## What must be fixed first
 
@@ -37,7 +37,7 @@ The update of 17:57 UTC today (website commit `a1e5db7`) hides the top 108 point
 - **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files. Runs 51432639419 and later test `2fce9d7`, which adds the Menu's cards and thirteen new pictures.
 - **Machine:** the owner's Mac runner, Xcode 27.3, iOS 27.3, simulators made for each run and deleted after it.
 - **The site:** a copy of the public site repository at `017b590` on the same Mac. The live site was not visited.
-- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51400889901 (iPhone Duo and iPad mini), 51411538784 (the leftovers and a second try at the review steps), 51427389106 (iPad and iPhone on their sides), 51432639419 (the largest text and Reduce Motion, on `2fce9d7`), 51434632395 (the Menu's cards beside the website, saving a picture, the marker), 51441547114 and 51443672215 (the website's share panel, and one figure on an open iPhone Duo), 51407990593 (the website's new pages in WebKit on Linux).
+- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51400889901 (iPhone Duo and iPad mini), 51411538784 (the leftovers and a second try at the review steps), 51427389106 (iPad and iPhone on their sides), 51432639419 (the largest text and Reduce Motion, on `2fce9d7`), 51434632395 (the Menu's cards beside the website, saving a picture, the marker), 51441547114 and 51443672215 (the website's share panel, and one figure on an open iPhone Duo), 51446486857 (the four newest changes beside the website, on `5300df4`), 51407990593 (the website's new pages in WebKit on Linux).
 
 ## 1. The fresh blind half hour
 
@@ -152,7 +152,9 @@ Run 51411538784 on iPhone SE, iPhone 17 Pro and iPad Pro 13-inch, with run 51400
 
 ## 5. The four newest changes beside the website
 
-**On `main` today: the Menu's cards alone.** The share panel, "Continue reading" and the back arrow are still on the branch `fable/match-site-1223-h8`, so I couldn't walk them.
+**Where they are:** the Menu's cards are on `main`. The share panel, "Continue reading" and the back arrow were not there by 22:05 UTC, and the merge check for them had just failed. I walked the exact version that was up for the merge, `5300df4` on `ready/match-site-1223-h8`, which is `2fce9d7` with those three added.
+
+**In one line:** on the iPhones the four look like the website, down to the drawing on the card and the order of the rows. On the iPad two of them are laid out in another way.
 
 **The Menu's cards** (run 51434632395, commit `2fce9d7`). The website's own files, at `a1e5db7`, were shown in the simulator's Safari from a copy on the Mac. The live site was not visited.
 
@@ -172,7 +174,29 @@ Run 51411538784 on iPhone SE, iPhone 17 Pro and iPad Pro 13-inch, with run 51400
 
 A finger that slid over the cards or rested on them opened nothing, and the way from the site map back to the articles works: [site map](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51434632395/round-1/pro/011-cards-map.jpg).
 
-**For the other three, this is what the website shows** on a phone and an iPad: [its share panel](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51441547114/round-1/pro/003-site-share.jpg), ["Continue reading" with four cards and "Load more"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51434632395/round-1/ipad/031-site-continue.jpg), and [after "Load more"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51434632395/round-1/ipad/037-site-loaded-1.jpg). The website's Home has no "Continue reading" in these pictures: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51434632395/round-1/pro/039-site-home.jpg).
+**The share panel** (run 51446486857).
+
+| | iPhone SE | iPhone 17 Pro | iPad Pro 13-inch |
+|---|---|---|---|
+| App | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/se/017-law-share.jpg) | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/pro/016-law-share.jpg) | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/ipad/015-law-share.jpg) |
+| Website | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-2/se/002-site-share.jpg) | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-2/pro/002-site-share.jpg) | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-2/ipad/002-site-share.jpg) |
+
+The heading, the card with its drawing, the seven rows, their signs and "Close" are the same on both. The share sign turns red while the panel is open on both. On the phones it is a sheet at the bottom, and on the iPad a card under the button. "Copy link" answers with "Link copied" in its row: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/se/019-law-copied.jpg). A tap outside closes the panel and keeps the article. From a tab the panel says "Share this page" and shows the brain: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/pro/005-tab-share.jpg). "More options" opens the system's sheet, and that sheet shows the article's other drawing, the cookie cutter: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/pro/020-law-more.jpg).
+
+**"Continue reading" at the end of an article.**
+
+| | iPhone | iPad Pro 13-inch |
+|---|---|---|
+| App | [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/se/030-law-continue-001.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/pro/025-law-end.jpg) | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/ipad/025-law-continue.jpg) |
+| Website | comes with the next run | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-2/ipad/009-site-continue.jpg) |
+
+The four articles, their order, the dates, "Load more" and "Share this article" are the same. "Load more" shows the other seven: [app](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/ipad/032-law-loaded-002.jpg), [website](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51434632395/round-1/ipad/037-site-loaded-1.jpg).
+
+**Where the app differs, on the iPad alone:** the website sets four cards in one row over the full width. The app sets two rows of two in the narrower column of the article. The website also has a link back to its Home at the left of the last line, and the app leaves it out, because the logo in the bar does that.
+
+**"Continue reading" on Home.** It stands under the introduction with the name of the article you were reading: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/se/047-strip-after.jpg), [iPad](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/ipad/041-strip-after.jpg). On a fresh install it names "Can Artificial Minds Feel? Search Me." The website's Home has no such line: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-2/pro/004-site-home.jpg). "Read next" is gone from every place I looked.
+
+**The back arrow.** An article opened from Home has no arrow. One opened from a card at the end of another article has it, left of the logo, and it leads back to the card you tapped: [the arrow](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/se/040-law-card.jpg), [after it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/se/044-second-back.jpg). It slides away with the bar and returns with it. From a search result it leads back to the list with your words kept: [the arrow](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/pro/050-arrow-from-search.jpg), [the list](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51446486857/round-1/pro/051-arrow-back.jpg). In an experiment the arrow stands fourteen points further to the right than in an article, and a Close cross stands at the right as well, so there are two ways out. The website has no arrow, because the browser has one.
 
 ## 6. What I could not check
 
