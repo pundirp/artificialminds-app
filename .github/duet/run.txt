@@ -1,5 +1,5 @@
-Brief 4: the glanced article and the row's mark, with h10
+Brief 4: the glanced article once more, with the right search results, and the gallery
 app: ready/walk3-1223-h10 c00d476
-devices: pro ipad mini
+devices: pro ipad duo
 site: 631d9d514c1bfe4d752cb17fa430cc7422a243c9
 wait: 5
