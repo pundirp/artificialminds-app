@@ -1427,8 +1427,38 @@
     document.querySelectorAll('.paper img').forEach(function (i) { i.decoding = 'sync'; i.loading = 'eager'; });
   }
 
+  /* A finger that scrolls leaves WebKit's :hover on the row it touched, so the row stayed underlined, and red in an
+     experiment, as if it had been chosen. The page's hover styles count for a mouse or a trackpad alone. An experiment
+     gets this part too (SiteWebView). */
+  /* am-hover-begin */
+  function hoverForPointersOnly() {
+    var mouse = ':hover:where([data-am-pointer] *)', root = document.documentElement;
+    function walk(rules) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.selectorText && /:hover(?!:where\(\[data-am-pointer\])/.test(r.selectorText)) {
+          r.selectorText = r.selectorText.replace(/:hover(?!:where\(\[data-am-pointer\])/g, mouse);
+        }
+        if (r.cssRules) walk(r.cssRules);
+      }
+    }
+    function all() {
+      for (var j = 0; j < document.styleSheets.length; j++) {
+        try { walk(document.styleSheets[j].cssRules); } catch (e) {}
+      }
+    }
+    function by(e) {
+      var is = e.pointerType === 'mouse';
+      if (is !== root.hasAttribute('data-am-pointer')) root.toggleAttribute('data-am-pointer', is);
+    }
+    all();
+    addEventListener('load', all);   /* a style sheet that came late */
+    ['pointerdown', 'pointermove'].forEach(function (t) { addEventListener(t, by, { capture: true, passive: true }); });
+  }
+  /* am-hover-end */
   function ready() {
     setupCanon();
+    try { hoverForPointersOnly(); } catch (e) {}
     try { steadyPictures(); } catch (e) {}
     /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
     try { oneColumn(); } catch (e) {}

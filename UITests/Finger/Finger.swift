@@ -89,6 +89,11 @@ extension FingerCase {
                                                        withVelocity: 1200, thenHoldForDuration: 0)
     }
 
+    /// Two fingers on a thing move apart: `scale` 2.5 leaves them two and a half times as far from each other.
+    func pinch(_ e: XCUIElement, by scale: CGFloat) {
+        e.pinch(withScale: scale, velocity: scale > 1 ? 2 : -2)
+    }
+
     /// One page back, or out of the reader from its first page: a finger lands 24 points in from the left edge, where a
     /// thumb does, and moves across. The app once took this swipe from the outer 16 points alone.
     func goBack() {

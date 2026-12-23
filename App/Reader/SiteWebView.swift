@@ -538,7 +538,11 @@ struct SiteWebView: UIViewRepresentable {
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }),
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
-                let fn = String(js[a.upperBound..<b.lowerBound])
+                var fn = String(js[a.upperBound..<b.lowerBound])
+                // No row stays marked after a finger has scrolled over it, as in the reader.
+                if let c = js.range(of: "/* am-hover-begin */"), let d = js.range(of: "/* am-hover-end */"), c.upperBound < d.lowerBound {
+                    fn += String(js[c.upperBound..<d.lowerBound]) + "\ntry { hoverForPointersOnly(); } catch (e) {}"
+                }
                 let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav, .am-band, #am-mini { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
                     // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.

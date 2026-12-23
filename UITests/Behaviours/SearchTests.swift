@@ -29,6 +29,28 @@ final class SearchTests: FingerCase {
         XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "and stands where it stood")
     }
 
+    /// Duet's third walk, N1: a result was looked at for two seconds, and the same article, opened from the list later, came
+    /// up at that line, near its end. A look that short leaves no place: the article opens at its title.
+    func testALookAtAResultLeavesNoPlaceInTheArticle() {
+        launch()
+        _ = search(for: "shirt")
+        pressSearchKey()
+        let row = app.buttons.matching(NSPredicate(format: "identifier == 'search-row' AND label CONTAINS 'one transformer predicts how a protein'")).firstMatch
+        bring(row, "the result near the end of \(Essay.attention.title)")
+        tap(row, "that result")
+        articleShown("the article of the result")
+        sleep(2)
+        goBack()
+        goes(app.readerLogo, "the article, after a swipe back")
+        tap(inFront(buttons("Done")), "Done in Search")
+        openEssay(.attention)
+        let title = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'How Attention'")).firstMatch
+        appears(title, "the article's title")
+        sleep(1)                             // a kept place is put back up to half a second after the page
+        let at = atRest(title)
+        XCTAssertTrue(window.contains(at), "the article opens at its title, which stands at \(Int(at.minY)) in a window \(Int(window.height)) high")
+    }
+
     /// The longest run of words that two texts share.
     static func wordsInCommon(_ a: String, _ b: String) -> Int {
         func split(_ s: String) -> [String] { s.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty } }

@@ -30,6 +30,23 @@ final class GalleryTests: FingerCase {
         until("the collection is back") { !picturesInSight().isEmpty }
     }
 
+    /// Two fingers that move apart on a picture make it larger, and moved together they bring the whole picture back.
+    func testAPinchMakesThePictureLarger() {
+        launch(.fresh, [Self.namedPictures])
+        goTo("Gallery")
+        guard let first = bringFirst("gallery-loaded-", "a picture of the collection") else { return }
+        settledLook(readable, most: 2)
+        tap(app.buttons[first.id].firstMatch, "the picture \(first.label)")
+        appears(any("viewer-title"), "the picture's name")
+        let picture = any("viewer-picture-" + first.id.dropFirst("gallery-loaded-".count)), whole = atRest(picture)
+        pinch(picture, by: 2.5)
+        let large = atRest(picture)
+        say("the picture is \(Int(whole.width)) wide, and \(Int(large.width)) after the pinch")
+        XCTAssertGreaterThan(large.width, whole.width * 1.3, "two fingers that move apart make the picture larger")
+        pinch(picture, by: 0.2)
+        XCTAssertEqual(atRest(picture).width, whole.width, accuracy: 2, "two fingers that move together bring the whole picture back")
+    }
+
     /// "7" of "7 of 99" under the picture.
     private func placeInCollection() -> Int {
         let place = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "^[0-9]+,? +of [0-9]+$")).firstMatch

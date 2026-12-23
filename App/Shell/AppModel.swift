@@ -93,7 +93,7 @@ final class AppModel {
     /// another covers it, and when Back uncovers it. A page tells it by itself that it has opened (ReaderView).
     private func readerMoved(from old: [ReaderTarget]) {
         guard old.last != readerPath.last else { return }
-        if let gone = old.last { places.closed(atLine: gone.fragment != nil) }
+        if let gone = old.last { places.closed(atLine: gone.fragment != nil, covered: readerPath.count > old.count) }
         if readerPath.count < old.count, let id = readerPath.last?.pieceID, let p = piece(id) { places.opened(p) }
         if !old.isEmpty { saveState() }
     }
