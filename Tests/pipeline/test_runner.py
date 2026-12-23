@@ -201,6 +201,16 @@ class Runner(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("ATests/testTwo started and gave no result", out)
 
+    def test_a_unit_row_holds_its_own_classes_alone(self):
+        status, out = self.unit(classes="Search", expect_tests=3, not_on_linux={})
+        self.assertEqual(status, 0, out)            # ATests/testApple belongs to another row and is not missed here
+        status, out = self.unit(classes_not="Search", not_on_linux={})
+        self.assertIn("did not run: ATests/testApple", out)
+        both = {"classes": "Search", "classes_not": "Deep"}
+        self.assertTrue(runner.covers(both, "SearchTests/testX"))
+        self.assertFalse(runner.covers(both, "DeepSearchTests/testX"))
+        self.assertEqual(runner.swift_filter(both), ["--filter", r"\.\w*(Search)\w*/", "--skip", r"\.\w*(Deep)\w*/"])
+
     def test_no_swift_fails_unless_it_is_allowed(self):
         r = row("u", kind="unit", run=["swift", "test"], expect_tests=3)
         with mock.patch.object(runner.shutil, "which", return_value=None):

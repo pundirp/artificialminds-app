@@ -40,6 +40,7 @@ The rest tells the runner what to do:
 - `tests`: the files that hold the test. A screen test in `UITests/Behaviours/` is named `Class/testName`.
 - `must_print`: a pattern that the output holds when the check did its work, with `at_least` for how many times. It
   stops a check that ends well and checked nothing.
+- `classes` and `classes_not`: for unit rows, a pattern of the class names the row holds or leaves out.
 - `limit_seconds`: when to stop a check that hangs. The default is 120.
 
 A check passes with exit status 0. When it cannot do its work it prints a line that starts with `SKIPPED:` and the
@@ -51,8 +52,9 @@ Before a new check counts, spoil what it checks in a copy of the repository and 
 
 ## The unit tests
 
-The row `unit-amcore` covers all of `AMCore/Tests/AMCoreTests`. When you add unit tests, raise `expect_tests` by as
-many. The runner also reads the test files, and fails when a test is written there and did not run.
+The tests in `AMCore/Tests/AMCoreTests` are split into two rows, so that two machines share the time. `unit-search`
+holds the classes with "Search" in their name and `unit-logic` holds the rest. When you add unit tests, raise
+`expect_tests` of their row by as many. The runner also reads the test files, and fails when a test is written there and did not run.
 `not_on_linux` names the tests that need Apple's systems. `allowed_skips` names the tests that may skip. Each has a
 reason.
 

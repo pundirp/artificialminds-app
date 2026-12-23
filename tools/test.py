@@ -3,7 +3,7 @@
 
   python3 tools/test.py quick                       every check of the quick level, one after the other
   python3 tools/test.py quick --kind unit           one kind alone: unit, check or pages (the workflow's jobs)
-  python3 tools/test.py quick --only ID [ID ...]    chosen rows alone, while you work
+  python3 tools/test.py quick --only ID [ID ...]    chosen rows alone
   python3 tools/test.py quick --combine FOLDER      join the jobs' summaries into the level's one summary
   python3 tools/test.py quick --list                what the level holds, without running it
   python3 tools/test.py link-drift --site FOLDER    the bundle and the app's words against a copy of the website
@@ -100,6 +100,21 @@ def run_command(command, cwd, limit, log):
         return code, f.read()
 
 
+def covers(row, name):
+    """Whether a unit row holds the test Class/testName: `classes` and `classes_not` are patterns of class names."""
+    c = name.split("/")[0]
+    return bool(re.search(row.get("classes", ""), c)) and not ("classes_not" in row and re.search(row["classes_not"], c))
+
+
+def swift_filter(row):
+    """The same choice in the words of `swift test`, whose patterns read Module.Class/testName."""
+    out = []
+    for field, flag in (("classes", "--filter"), ("classes_not", "--skip")):
+        if field in row:
+            out += [flag, r"\.\w*(" + row[field] + r")\w*/"]
+    return out
+
+
 def run_row(row, root, out):
     """Runs one row. The result holds status (passed, failed, skipped), seconds and the reasons in plain words."""
     r = {"id": row["id"], "name": row["name"], "kind": row["kind"], "status": "failed", "seconds": 0.0, "why": []}
@@ -111,6 +126,8 @@ def run_row(row, root, out):
         r["why"] = ["no Swift toolchain" if command[0] == "swift" else f"{command[0]} is not installed"]
         r["no_toolchain"] = command[0] == "swift"
         return r
+    if row["kind"] == "unit":
+        command += swift_filter(row)
     limit = row.get("limit_seconds", DEFAULT_LIMIT)
     began = time.time()
     code, text = run_command(command, os.path.join(root, row.get("cwd", ".")), limit,
@@ -189,7 +206,7 @@ def judge_unit(row, root, text, r):
     ran = {n for n, s in result.items() if s != "skipped"}
     skipped = {n for n, s in result.items() if s == "skipped"}
     failed = {n for n, s in result.items() if s == "failed"}
-    written = tests_in_tree(root)
+    written = {n for n in tests_in_tree(root) if covers(row, n)}
     lost = sorted(written - set(result) - set(elsewhere))
     expect = row["expect_tests"]
     r["tests"] = {"expected": expect, "reported": len(result), "passed": len(ran - failed), "failed": len(failed),
@@ -324,7 +341,7 @@ def level_command(a, root):
     ended = time.time()
     s = summarise(a.command, scope, rows, results, ended - began, budget, a.allow_missing_toolchain)
     s["started_at"], s["ended_at"] = began, ended
-    return finish(s, a.out, f"{a.command}-{a.kind or ('chosen' if a.only else 'all')}")
+    return finish(s, a.out, "-".join([a.command, *(a.only or [a.kind or "all"])]))
 
 
 def combine(a, rows, budget):

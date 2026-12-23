@@ -18,6 +18,7 @@ HomeSplitPositionTests
 HuntDeviceTests
 JourneyTests
 LatestReturnTests
+LogoHomeTests
 MenuScrollTests
 MenuSearchTests
 NestedSettingsReturnTests

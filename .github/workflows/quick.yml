@@ -1,9 +1,10 @@
 # The quick check: everything that needs no screen, on GitHub's Linux machines alone, in at most 5 minutes.
 #
-#   unit:    the app's unit tests (AMCore), in the same Swift container as ci.yml's Linux job
+#   unit:    the app's unit tests (AMCore), in the same Swift container as ci.yml's Linux job. Search takes half of
+#            their time, so it has a machine of its own: on a slow machine all of them together took over 4 minutes
 #   checks:  the check tools, the bundle checks, the JavaScript reader tests, the rules and their own tests
 #   pages:   the article layout checks; it runs every row of kind "pages" in Tests/REGISTER.json
-#   quick:   joins the three summaries, and fails when a check did not run or the level took over its budget
+#   quick:   joins the summaries, and fails when a check did not run or the level took over its budget
 #
 # What runs is written in Tests/REGISTER.json; tools/test.py runs it. To run it on every push, change the one line
 # `branches: ['fable/testing-**']` to `branches: ['**']`.
@@ -27,8 +28,12 @@ defaults:
 
 jobs:
   unit:
-    name: Unit tests
+    name: Unit tests, ${{ matrix.row }}
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        row: [unit-logic, unit-search]   # a unit row that is missing here shows as "did not run" in the last job
     container: swift:6.4.3-noble
     timeout-minutes: 7
     steps:
@@ -38,11 +43,11 @@ jobs:
       - name: Python for the runner
         run: command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
       - name: Run the unit tests
-        run: python3 tools/test.py quick --kind unit
+        run: python3 tools/test.py quick --kind unit --only ${{ matrix.row }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: quick-unit
+          name: quick-${{ matrix.row }}
           path: artifacts/test-results
 
   checks:

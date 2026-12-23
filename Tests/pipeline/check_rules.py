@@ -9,6 +9,7 @@ The rules, by the name each FAIL line starts with:
   screen-tests-on-hosted-mac  no workflow runs the app's screen tests on a Mac of GitHub's
   quick-runs-every-kind       quick.yml runs each kind of row, joins the summaries, and never passes over missing Swift
   register                    every test has a row in Tests/REGISTER.json and every row has its test
+  unit-rows                   every class of unit tests is in exactly one unit row
   old-screen-tests            no new test class joins the old ones in UITests/: new ones go in UITests/Behaviours/
   skip-reason                 a skip in the new test folders gives its reason
   long-dash                   the long dash stands in no file of the testing system
@@ -28,6 +29,7 @@ OLD_WORKFLOWS = {"ci.yml", "testflight-api.yml", "testflight.yml", "asc-status.y
 OLD_LIST = "Tests/pipeline/old-screen-tests.txt"
 EXCEPTIONS = "Tests/pipeline/known-exceptions.json"
 NEW_SCREEN_TESTS = "UITests/Behaviours"
+UNIT_TESTS = "AMCore/Tests/AMCoreTests"
 CODE = (".py", ".js", ".mjs", ".cjs", ".swift", ".sh", ".html")
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -166,7 +168,8 @@ def register(root):
     listed = {}
     for row in reg.get("rows", []):
         for t in row.get("tests", []):
-            listed.setdefault(t, []).append(row.get("id"))
+            if row.get("kind") != "unit":          # unit rows share their folder; unit_rows() looks at them
+                listed.setdefault(t, []).append(row.get("id"))
     helpers = reg.get("helpers", {})
 
     # Every script under Tests/, and every check in tools/, is a row's test or a helper with a reason.
@@ -194,6 +197,20 @@ def register(root):
             yield path, ids[0], f"its test {t} is not in the tree"
         if len(ids) > 1:
             yield path, ids[1], f"{t} already belongs to the row {ids[0]}"
+
+
+def unit_rows(root):
+    """Every class of unit tests belongs to exactly one unit row, so that none is left out and none runs twice."""
+    try:
+        rows = [r for r in json.loads(read(root, "Tests/REGISTER.json")).get("rows", []) if r.get("kind") == "unit"]
+    except (OSError, ValueError):
+        return                                      # the rule "register" has said so
+    paths = [p for p in files_under(root, UNIT_TESTS) if p.endswith(".swift")]
+    for c, (p, _) in sorted(swift_tests(root, paths).items()):
+        ids = [r["id"] for r in rows if re.search(r.get("classes", ""), c) and
+               not ("classes_not" in r and re.search(r["classes_not"], c))]
+        if len(ids) != 1:
+            yield p, c, f"in {len(ids)} unit rows of Tests/REGISTER.json, must be in one ({', '.join(ids) or 'none'})"
 
 
 def old_classes(root):
@@ -295,7 +312,8 @@ def home_folder(root):
 
 
 RULES = {"continue-on-error": continue_on_error, "screen-tests-on-hosted-mac": hosted_mac,
-         "quick-runs-every-kind": quick_runs_every_kind, "register": register, "old-screen-tests": old_screen_tests,
+         "quick-runs-every-kind": quick_runs_every_kind, "register": register,
+         "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
          "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder}
 
 

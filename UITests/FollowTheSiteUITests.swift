@@ -158,13 +158,13 @@ final class FollowTheSiteUITests: XCTestCase {
     }
 
     private func back() {
-        let b = app.buttons["Back"].firstMatch
+        let b = app.readerLogo
         if !(b.exists && b.isHittable) {
             let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
             a.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)))
             sleep(1)
         }
-        if b.exists && b.isHittable { b.tap() } else {
+        if b.exists && b.isHittable { app.readerSwipeBack() } else {
             let close = app.buttons["Close"].firstMatch
             if close.exists && close.isHittable { close.tap() }
         }

@@ -16,8 +16,8 @@
  },
  "rows": [
   {
-   "id": "unit-amcore",
-   "name": "The app's logic does what its unit tests say",
+   "id": "unit-logic",
+   "name": "The app's logic does what its unit tests say, search aside",
    "area": "Logic with no screen",
    "levels": [
     "quick"
@@ -34,8 +34,9 @@
     "AMCore/Tests/AMCoreTests"
    ],
    "cwd": "AMCore",
-   "limit_seconds": 360,
-   "expect_tests": 518,
+   "classes_not": "Search",
+   "limit_seconds": 280,
+   "expect_tests": 437,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone"
    },
@@ -43,6 +44,31 @@
     "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch": "it opens a picture with ImageIO, which Apple's systems alone have",
     "ImageResponseTests/testTruncatedJPEGAndLegacyThumbnailApprovals": "it opens a picture with ImageIO, which Apple's systems alone have"
    }
+  },
+  {
+   "id": "unit-search",
+   "name": "Search answers as the website's search does, and at speed",
+   "area": "Search",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "unit",
+   "run": [
+    "swift",
+    "test",
+    "--parallel",
+    "--verbose"
+   ],
+   "tests": [
+    "AMCore/Tests/AMCoreTests"
+   ],
+   "cwd": "AMCore",
+   "classes": "Search",
+   "limit_seconds": 280,
+   "expect_tests": 81,
+   "allowed_skips": {},
+   "not_on_linux": {}
   },
   {
    "id": "privacy-manifests",

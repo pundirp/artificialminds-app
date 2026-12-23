@@ -42,7 +42,7 @@ final class SourceNoteTests: XCTestCase {
             format: "label CONTAINS %@", "Is it like your brain?")).firstMatch
         XCTAssertTrue(destination.waitForExistence(timeout: 12))
         capture("destination")
-        app.buttons["Back"].firstMatch.tap()
+        app.readerSwipeBack()
         XCTAssertTrue(reference.waitForExistence(timeout: 8))
         XCTAssertTrue(reference.isHittable)
         XCTAssertFalse(note.exists)

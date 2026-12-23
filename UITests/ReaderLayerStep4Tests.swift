@@ -77,7 +77,7 @@ final class ReaderLayerStep4Tests: XCTestCase {
     /// from under the safe area at the top (20 pt) to the column's left edge.
     private func wordsArea() -> (top: CGFloat, right: CGFloat, side: Bool) {
         let w = window
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         if back.exists, back.frame.minX > w.midX, back.frame.minY > w.minY + 60 {
             return (w.minY + 20, back.frame.minX, true)
         }

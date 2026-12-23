@@ -26,13 +26,13 @@ final class LatestReturnTests: XCTestCase {
         XCTAssertTrue(row.isHittable)
         let before = row.frame.minY
         row.tap()
-        let back = app.buttons["Back"].firstMatch
+        let back = app.readerLogo
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 12))
         if reflow == .whileReading {
             XCUIDevice.shared.orientation = .landscapeLeft
             XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 8))
         }
-        back.tap()
+        app.readerSwipeBack()
         if reflow == .uponReturn { XCUIDevice.shared.orientation = .landscapeLeft }
         XCTAssertTrue(row.wait(for: \.isHittable, toEqual: true, timeout: 8))
         if reflow == .none {

@@ -155,6 +155,17 @@ class Rules(unittest.TestCase):
         self.register(ROW, {**ROW, "id": "b", "tests": ["HomeTests/testOpens", "HomeTests/testGone"]})
         self.assertBreaks("register", "HomeTests/testGone", "not in the tree")
 
+    def test_unit_classes_are_in_one_row_each(self):
+        self.put("AMCore/Tests/AMCoreTests/A.swift", "final class SearchTests: XCTestCase {}\nfinal class HomeTests: XCTestCase {}\n")
+        unit = {**ROW, "id": "search", "kind": "unit", "tests": ["AMCore/Tests/AMCoreTests"], "classes": "Search"}
+        self.register(ROW, unit)
+        self.assertBreaks("unit-rows", "HomeTests", "in 0 unit rows")
+        self.register(ROW, unit, {**unit, "id": "rest", "classes": "Home|Sea"})
+        self.assertBreaks("unit-rows", "SearchTests", "search, rest")
+        rest = {k: v for k, v in unit.items() if k != "classes"}
+        self.register(ROW, unit, {**rest, "id": "rest", "classes_not": "Search"})
+        self.assertEqual(self.breaks(), [])
+
     # the old screen tests
     def test_a_new_old_style_class(self):
         self.put("UITests/More/NewTests.swift", "final class NewTests: OldTests {\n    func testX() {}\n}\n")

@@ -904,6 +904,31 @@ final class AppModel {
 
     func go(_ route: Route) { navigate(route, galleryLine: nil) }
 
+    /// The logo in every bar: Home as it is when the app is new, every card closed and the list at its top, in one step
+    /// from any depth. Nothing under it comes back on the way (Search, Settings, the essay before).
+    func goHome() {
+        trace("the logo: home")
+        saveState()
+        readerReturn = .none
+        ReaderDismissal.then = nil
+        gallerySearchLine = nil
+        openHomeCard = nil
+        homeTopCard = nil
+        backToTop = BackToTop(tab: .home, count: backToTop.count + 1, collapse: true)
+        tab = .home
+        if coverIsOverSearch {
+            // The sheet takes what stands over it down with it, in one movement; `searchGone` then forgets those screens.
+            showSearch = false
+        } else if !readerPath.isEmpty && (readerExperiment != nil || readerPicture != nil) {
+            // As above: the reader takes the experiment or picture over it. Asked to close both at once, SwiftUI has two
+            // dismissals to run, one inside the other.
+            later(after: .reader) { self.readerExperiment = nil; self.readerPicture = nil }
+            readerPath = []
+        } else {
+            closeCovers()
+        }
+    }
+
     private func navigate(_ route: Route, galleryLine: String?, experimentFragment: String? = nil) {
         gallerySearchLine = nil
         // Back belongs to the reader stack. A picture or experiment presented over
@@ -1190,6 +1215,8 @@ struct NoNetworkClient: HTTPClient {
 struct BackToTop: Equatable {
     var tab: AppTab
     var count: Int
+    /// Home alone: its open card closes too (the logo, AppModel.goHome).
+    var collapse = false
     /// The id of the empty mark at the top of a tab's list.
     static let anchor = "back-to-top"
 }

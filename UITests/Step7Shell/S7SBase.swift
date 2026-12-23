@@ -169,16 +169,16 @@ class S7SBase: XCTestCase {
     /// The Close of a screen presented over the reader (an experiment opened from an essay): the one in the top bar.
     func topClose() -> XCUIElement? {
         let c = app.buttons.matching(NSPredicate(format: "label == 'Close' AND identifier != 'viewer-close'")).allElementsBoundByIndex
-        return c.first(where: { $0.frame.minY < 120 && $0.frame.minX < 140 && $0.isHittable })
+        return c.first(where: { $0.frame.minY < 120 && ($0.frame.minX < 140 || $0.frame.maxX > app.frame.width - 24) && $0.isHittable })
     }
 
     func readerBack(_ label: String, _ seconds: Double = 5) {
-        let b = app.buttons["Back"].firstMatch
+        let b = app.readerLogo
         if let c = topClose() { mark(label, seconds); c.tap(); watch(label, seconds - 0.3); return }
         if !(b.exists && b.isHittable) { swipeDownScreen(); sleep(1) }
         if let c = topClose() { mark(label, seconds); c.tap(); watch(label, seconds - 0.3); return }
         mark(label, seconds)
-        if b.exists && b.isHittable { let tt = Date(); b.tap(); say("\(label): Back's tap returned after \(String(format: "%.2f", Date().timeIntervalSince(tt))) s") } else {
+        if b.exists && b.isHittable { let tt = Date(); app.readerSwipeBack(); say("\(label): Back's swipe returned after \(String(format: "%.2f", Date().timeIntervalSince(tt))) s") } else {
             say("Back not hittable, edge swipe")
             let s = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: 3, dy: 0))
             s.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
