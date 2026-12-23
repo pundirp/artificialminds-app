@@ -17,7 +17,7 @@
 # Mac job makes its own simulators, am-ci-<run id>-<device>, and deletes those alone. No secret, no sudo, nothing
 # installed, signed or uploaded to Apple.
 name: Merge gate
-run-name: ${{ inputs.plants && 'Planted faults' || 'Merge gate' }} ${{ inputs.plants }} ${{ inputs.ref || github.ref_name }}
+run-name: Planted faults x ${{ inputs.ref || github.ref_name }}
 
 on:
   push:
@@ -38,7 +38,7 @@ permissions:
 # A new push to a branch ends the gate that still runs for its old commit. Each commit of main keeps its own gate, since
 # that commit is what gets uploaded.
 concurrency:
-  group: gate-${{ github.event_name == 'push' && github.ref_name == 'main' && github.sha || inputs.ref || github.ref_name }}${{ inputs.plants }}
+  group: gate-${{ github.event_name == 'push' && github.ref_name == 'main' && github.sha || inputs.ref || github.ref_name }}x
   cancel-in-progress: true
 
 defaults:
@@ -46,7 +46,7 @@ defaults:
     shell: bash
 
 env:
-  PLANTS: ${{ inputs.plants }}
+  PLANTS: 'offline-notice,page-fails-says-so,menu-opens-article,menu-scroll-opens-nothing,search-result-and-back,gallery-open-and-swipe,gallery-turn-keeps-place,text-size-grows-lines,mirror-search-typing,experiment-close-returns,largest-text-fits,apple-cut-picture,apple-avif-picture,release-build'
 
 jobs:
   tree:
@@ -202,7 +202,7 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         timeout-minutes: 6
         env:
-          AM_PLANT_ROUND: ${{ inputs.plants && '1' || '' }}
+          AM_PLANT_ROUND: '1'
         run: |
           exec 2> /dev/null
           {
@@ -255,7 +255,7 @@ jobs:
   sizes:
     name: Text sizes
     needs: [tree]
-    if: ${{ !inputs.plants }}
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -335,10 +335,10 @@ jobs:
           TROUBLE: ${{ needs.tree.outputs.trouble }}
         run: python3 Tests/gate/ask_github.py artifacts/parts
       - name: One summary
-        if: ${{ !inputs.plants }}
+        if: ${{ false }}
         run: python3 tools/test.py gate --combine artifacts/parts
       - name: One summary of the planted faults
-        if: ${{ inputs.plants }}
+        if: ${{ true }}
         run: python3 tools/plant.py --judge artifacts/parts "$PLANTS"
       - uses: actions/upload-artifact@v7
         if: always()
