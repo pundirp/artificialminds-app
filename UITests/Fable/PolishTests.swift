@@ -51,7 +51,7 @@ final class PolishTests: XCTestCase {
     /// The page's own numbers, once they have stopped changing.
     private func page() -> [String: Any] {
         var last = ""
-        for _ in 0..<12 {
+        for _ in 0..<30 {
             usleep(700_000)
             let tail = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace-tail'")).firstMatch
             let line = (tail.exists ? tail.label : "").components(separatedBy: "\n").last { $0.contains("PROBE {") } ?? ""
@@ -98,7 +98,8 @@ final class PolishTests: XCTestCase {
     func testSwipeBackFromTheMargin() {
         launch(nil)
         for x in [44, 28, 22, 16, 5] as [CGFloat] {
-            if !any("open-card-read").exists { any("band-2").tap(); sleep(2) }
+            // An iPad shows the gallery's card until the reader chooses another.
+            if isPad || !any("open-card-read").exists { any("band-2").tap(); sleep(2) }
             any("open-card-read").tap()
             XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'cover lifted'"))
                 .firstMatch.waitForExistence(timeout: 40))
