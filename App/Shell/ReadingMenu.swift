@@ -203,7 +203,7 @@ private struct ReadingMenu: View {
                         }
                         if filter.isEmpty { SiteMapList(drag: drag, select: select) }
                         else { ArticleMap(query: filter, drag: drag, select: select) }
-                        if !showAbout && !shown.contains(where: { page in
+                        if !filter.isEmpty && !showAbout && !shown.contains(where: { page in
                             ReaderSearch.matches(page.title, query: filter) ||
                             page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
                         }) {

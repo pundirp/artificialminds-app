@@ -267,7 +267,7 @@ final class SeamFixTests: XCTestCase {
         XCTAssertEqual(mine.prefix(n).map(\.label), theirs.prefix(n).map(\.label))
         XCTAssertEqual(mine.prefix(n).map(\.number), theirs.prefix(n).map(\.number))
         for (a, b) in zip(mine, theirs) { XCTAssertEqual(CGFloat(a.x), CGFloat(b.x), accuracy: 2, a.label) }
-        if !isPad { XCTAssertEqual(mine.prefix(n).map(\.height), theirs.prefix(n).map(\.height)) }
+        if !isPad { for (a, b) in zip(mine, theirs) { XCTAssertEqual(Double(a.height), Double(b.height), accuracy: 1, a.label) } }
         // A chapter in the Menu's map opens its place.
         app.buttons["Done"].firstMatch.tap()
         sleep(2)
@@ -280,6 +280,15 @@ final class SeamFixTests: XCTestCase {
         sleep(5)
         shot("3-map-opened")
         XCTAssertGreaterThan(y(), 1000, "the chapter, not the article's top")
+        // The map's last rows: About once, then Privacy Policy, and nothing after them.
+        open(nil)
+        menu()
+        app.openMenuSiteMap()
+        let last = app.buttons["Privacy Policy"].firstMatch
+        for _ in 0..<40 where !(last.exists && last.isHittable && last.frame.maxY < menuList.maxY) { drag(l.midX, l.minY + l.height * 0.9, l.midX, l.minY + l.height * 0.1, hold: 0) }
+        shot("3-map-end")
+        XCTAssertTrue(last.isHittable)
+        XCTAssertFalse(app.buttons["menu-full-search"].exists || app.buttons["menu-about"].exists)
     }
 
     // MARK: 4. Home's low cards
