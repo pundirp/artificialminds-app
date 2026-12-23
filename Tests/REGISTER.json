@@ -42,7 +42,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 437,
+   "expect_tests": 438,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone"
    },

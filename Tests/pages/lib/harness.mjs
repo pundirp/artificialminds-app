@@ -56,6 +56,7 @@ export async function open(browser, s, target, size, factor) {
   });
   const page = await context.newPage();
   page.on('pageerror', (e) => notes.push('SCRIPT ' + String(e.message).slice(0, 160)));
+  await page.addInitScript({ content: "window.__pageTestResizes = 0; window.addEventListener('resize', function () { window.__pageTestResizes++; });" });
   await page.addInitScript({ content: style(s.fonts) });
   if (experiment) await page.addInitScript({ content: style(s.layer.experiment.style) + atEnd(s.layer.experiment.end(factor)) });
   else await page.addInitScript({ content: handler + '\n' + s.layer.essay.start + '\n' + style(s.layer.essay.style) + '\n' + atEnd(s.layer.essay.end) });
@@ -94,14 +95,16 @@ export async function setText(p, target, factor) {
   await settle(p.page, p.notes);
 }
 
-// Until the page's boxes stand still for four looks in a row.
+// Until the page's boxes stand still for four looks in a row. After a new text size the app asks an experiment to measure
+// itself again every 100 ms until it agrees with itself (experimentType's remeasure, a resize event each time), and its
+// boxes can rest between two steps. So the page is still at work while those events come.
 async function settle(page, notes) {
   const still = await page.evaluate(async () => {
     await document.fonts.ready;
-    const look = () => { let n = document.documentElement.scrollHeight, k = 0; document.querySelectorAll('figure, .panel, .stage, h2, #am-ending').forEach((e) => { const r = e.getBoundingClientRect(); n += (r.top + r.height * 3 + r.width * 7) * (++k % 97); }); return Math.round(n); };
+    const look = () => { let n = document.documentElement.scrollHeight, k = 0; document.querySelectorAll('figure, .panel, .stage, h2, #am-ending').forEach((e) => { const r = e.getBoundingClientRect(); n += (r.top + r.height * 3 + r.width * 7) * (++k % 97); }); return Math.round(n) + ' ' + window.__pageTestResizes; };
     let last = look(), calm = 0;
-    for (let i = 0; i < 60 && calm < 4; i++) { await new Promise((f) => setTimeout(f, 60)); const now = look(); calm = now === last ? calm + 1 : 0; last = now; }
+    for (let i = 0; i < 100 && calm < 4; i++) { await new Promise((f) => setTimeout(f, 60)); const now = look(); calm = now === last ? calm + 1 : 0; last = now; }
     return calm >= 4;
   });
-  if (!still) notes.push('RESTLESS the page was still changing its layout 4 seconds after it had loaded');
+  if (!still) notes.push('RESTLESS the page was still changing its layout 6 seconds after it had loaded');
 }
