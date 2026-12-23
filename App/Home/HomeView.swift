@@ -148,7 +148,7 @@ struct OpenCardPanel: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
-            .onTapGesture { if TestSwitch.plant != "testACardOpensAndItsWordsOpenTheEssay" { open() } }
+            .onTapGesture { open() }
             // The way in, in words (Duet's B9). A quiet line of text, since the owner found the black pill too big
             // (finding 9): 17 points, with a finger's 44 around it.
             Button { open() } label: {

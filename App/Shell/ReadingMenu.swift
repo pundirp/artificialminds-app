@@ -234,7 +234,7 @@ private struct ReadingMenu: View {
 
     private func tile(_ page: Piece, _ number: Int) -> some View {
         let active = current == page.id
-        return Button { drag.tap { if TestSwitch.plant != "testAnArticleInTheMenuOpens" { select(page.url) } } } label: {
+        return Button { drag.tap { select(page.url) } } label: {
             VStack(alignment: .leading, spacing: 10) {
                 if let picture = page.listPicture {
                     // Some drawings have clear paper and some a white sheet. Multiplied, both take the box's tint, so

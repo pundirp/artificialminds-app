@@ -140,7 +140,7 @@ struct ReaderView: View {
                     ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
                     }) { id in
-                        jump = ReaderJump(id: TestSwitch.plant == "testAChapterLandsUnderTheBarAndIsMarked" ? "sec4" : id, token: (jump?.token ?? 0) + 1)
+                        jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
                     }
                     .frame(width: columnWidth)
                     .overlay(alignment: .trailing) { Rectangle().fill(Theme.hair).frame(width: 1) }
@@ -314,7 +314,7 @@ struct ReaderView: View {
         .sheet(isPresented: $showContents) {
             ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix) { id in
                 showContents = false
-                jump = ReaderJump(id: TestSwitch.plant == "testAChapterLandsUnderTheBarAndIsMarked" ? "sec4" : id, token: (jump?.token ?? 0) + 1)
+                jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
             .presentationDetents([.large])
             .presentationContentInteraction(.scrolls)
@@ -454,7 +454,7 @@ struct ReaderView: View {
                     ProgressView().progressViewStyle(.circular).tint(Theme.ink)
                 case .failed(let f):
                     // The mock: the line and Try again centred under the title.
-                    Text(TestSwitch.plant == "testAPageThatDoesNotLoadSaysSoAndTriesAgain" ? " " : f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
+                    Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
                         .multilineTextAlignment(.center)
                     Button(Words.tryAgain) { retry() }.buttonStyle(PillButtonStyle())
                 default:
