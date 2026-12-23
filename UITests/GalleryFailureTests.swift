@@ -60,9 +60,9 @@ final class GalleryFailureTests: XCTestCase {
         failureVisible()
         // A placeholder has no error value either. Require completed decoding
         // of the adjacent tile, using the dedicated fixture from gate 1096b6a.
-        let second = app.buttons["gallery-loaded-what-lay-here"].firstMatch
+        let second = app.buttons["gallery-loaded-where-the-music-sits"].firstMatch
         XCTAssertTrue(second.waitForExistence(timeout: 12))
-        XCTAssertEqual(second.label, "What Lay Here")
+        XCTAssertEqual(second.label, "Where the Music Sits")
         XCTAssertTrue(second.isHittable)
         XCTAssertFalse(app.buttons["gallery-loaded-eight-hundred-years-on-one-stone"].firstMatch.exists)
         let shot = XCTAttachment(screenshot: app.screenshot())
