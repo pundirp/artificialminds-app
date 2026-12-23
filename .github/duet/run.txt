@@ -1,5 +1,5 @@
-The share panel and Continue reading at the largest text, on an iPad's side and on the Duo
+Load more on a folded Duo, and an article glanced at from Search
 app: ready h8 5300df4
-devices: se pro ipad duo
+devices: pro duo
 site: a1e5db76049b2fd25582e92f19c343477a850820
 wait: 5
