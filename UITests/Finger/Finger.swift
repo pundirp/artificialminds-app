@@ -94,11 +94,12 @@ extension FingerCase {
     @discardableResult
     func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         let a = part ?? readable, clear = a.insetBy(dx: 0, dy: 12)
-        let end = Date().addingTimeInterval(80)
+        let end = Date().addingTimeInterval(45)
         // The finger goes down over the thing's own column: an iPad's Home has two lists side by side.
         let column = e.exists ? min(max(e.frame.midX, a.minX + 14), a.maxX - 14) : a.minX + a.width * 0.62
         _ = e.waitForExistence(timeout: 1)
-        var stuck = 0, down = true, turned = false, trail: [Int] = []
+        // `gain`: how far the list went for each point of the last drag. On a busy machine it glides on a little.
+        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, trail: [Int] = []
         while Date() < end, stuck < 4 {
             guard e.exists, e.frame.height > 1 else {
                 // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
@@ -118,12 +119,17 @@ extension FingerCase {
             // To the middle; when something the page pins covers it, a little further.
             var gap = f.midY - clear.midY
             if whole { gap = gap < 0 ? min(gap, -60) : max(gap, 60) }
+            var asked: CGFloat = 0
             if abs(gap) > a.height * 1.6 { flick(down: gap > 0, in: a, x: column) } else {
-                let least: CGFloat = 40
+                if before * gap < 0 { gain = min(gain * 1.5, 6) }            // it went past: a shorter drag this time
+                asked = min(a.height - 20, max(24, abs(gap) / gain))
                 // Something under the finger may take the drag for itself: when nothing moved, once from the margin.
-                drag(-(gap < 0 ? min(gap, -least) : max(gap, least)), in: a, x: stuck % 2 == 1 ? a.maxX - 12 : column)
+                drag(gap < 0 ? asked : -asked, in: a, x: stuck % 2 == 1 ? a.maxX - 12 : column, speed: 700, hold: 0.35)
             }
-            stuck = abs(atRest(e, most: 3).midY - f.midY) < 2 ? stuck + 1 : 0
+            before = gap
+            let went = abs(atRest(e, most: 3).midY - f.midY)
+            if asked > 0, went > 2, went.isFinite { gain = min(6, max(gain, went / asked)) }
+            stuck = went < 2 ? stuck + 1 : 0
         }
         let place = e.exists ? "it stood at \(trail.suffix(8)), now \(e.frame)" : "it is not in the list"
         XCTFail("\(what): scrolling does not bring it into sight; \(place), the room is \(a)", file: file, line: line)

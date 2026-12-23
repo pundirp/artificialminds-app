@@ -77,7 +77,8 @@ jobs:
                            key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
           types = simctl("devicetypes")
           for short, start in (("se", "iPhone SE ("), ("ipad", "iPad Pro 13-inch (")):
-              named = [t for t in types if t["name"].startswith(start)]
+              # The newest of its kind: "iPhone SE (3rd generation)", "iPad Pro 13-inch (M5)".
+              named = sorted((t for t in types if t["name"].startswith(start)), key=lambda t: int(re.search(r"\d+", t["name"][len(start):])[0]))
               found = [(r["identifier"], t["identifier"], r["version"], t["name"]) for r in systems for t in reversed(named)
                        if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
               print("|".join((short, *(found[0] if found else ("-", "-", "-", "-")))))

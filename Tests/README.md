@@ -16,15 +16,18 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
 ## The levels
 
 - `quick` runs on every push, on Linux alone, in at most 5 minutes.
-- `gate` runs when a branch is ready to merge. So far it holds one row, `layout-text-sizes`, which runs on Linux.
-- `full` runs after a build that the owner will look at. It has no rows yet.
+- `gate` runs when a branch is ready to merge: the screen tests on the owner's Mac, and the article layout at every text
+  size on Linux beside them. Each job has at most 20 minutes. The wait for the Mac does not count.
+- `full` runs after a build that the owner will look at. The gate's screen tests belong to it too. It has no workflow yet.
 
 A level fails when a row fails, when a row that was to run did not, or when the level takes longer than its budget.
-Nothing is tried a second time.
+In the quick check nothing is tried a second time. A screen test that fails is tried once more, and a pass on the second
+try is printed as `flaky`, never as a plain pass.
 
-`Tests/pipeline/required-quick.json` lists the rows that the quick check must hold, and the least each must show. When a
-row leaves the quick check, or asks for less, the check fails until that list changes too. A new quick row goes in the
-list as well. A reviewer who sees the list change asks why.
+`Tests/pipeline/required-quick.json` lists the rows that the quick check must hold, and the least each must show.
+`required-gate.json` does the same for the gate, where a screen test shows on so many devices. When a row leaves its
+level, or asks for less, the quick check fails until that list changes too. A new row goes in the list as well. A
+reviewer who sees the list change asks why.
 
 After "Re-run failed jobs" the summary counts the time of that attempt alone, and says which results are older. When
 the first attempt was over its budget, run all jobs again.
@@ -41,8 +44,8 @@ Every row has the five fields that describe the behaviour:
 
 The rest tells the runner what to do:
 
-- `kind`: `unit` for the Swift tests, `check` for a check tool, `pages` for article layout in a browser. In the
-  workflow each kind has a job of its own.
+- `kind`: `unit` for the Swift tests, `check` for a check tool, `pages` for article layout in a browser, `screen` for a
+  test on a simulator. In the workflows each kind has a job of its own.
 - `run`: the command, as a list of words. It runs from the top of the repository, or from `cwd`.
 - `tests`: the files that hold the test. A screen test in `UITests/Behaviours/` is named `Class/testName`.
 - `must_print`: a pattern that the output holds when the check did its work, with `at_least` for how many times. It
@@ -56,6 +59,31 @@ reason, and the level fails.
 A file under `Tests/` that is no test itself, such as a shared library, goes in `helpers` with a reason.
 
 Before a new check counts, spoil what it checks in a copy of the repository and see it fail with a clear message.
+
+## The screen tests and the merge gate
+
+A screen test lives in `UITests/Behaviours/<Area>Tests.swift`. One test holds one behaviour and is named for it. It acts
+as a reader does and then measures what the screen shows: places, words, or a picture where neither can tell. Its row has
+kind `screen`, one test as `Class/testName`, its devices, and no `run`: the Mac job runs it.
+
+Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through that library alone:
+
+- `launch()` starts the app offline and refuses any other start, so no test can call the live site.
+- `tap`, `drag`, `flick`, `swipe`, `typeWords` and `turn` act as a finger does. A tap waits until the thing stands still.
+- `bring` scrolls until a thing stands in sight. No test counts swipes.
+- `readable`, `pageItems`, `look` and `layoutFaults` read the screen.
+- `openEssay`, `openMenu`, `openSettings`, `goToChapter` and others are the ways through the app.
+
+Find things by `accessibilityIdentifier`. When the app has none for a thing, add one: a reader never sees it.
+
+`.github/workflows/gate.yml` runs the gate. By hand, for any branch or commit:
+
+    gh workflow run gate.yml -f ref=<branch or commit>
+
+Its last job prints one summary. The artifact `gate-screens` holds the measured lines and a picture of each failure.
+`Tests/gate/` holds what the Mac job needs: the filter for its public log, and the choice of pictures.
+
+Before a new screen test counts, plant the fault it guards against and see it fail with a clear message.
 
 ## The unit tests
 
