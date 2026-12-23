@@ -300,7 +300,7 @@ Not taken:
 
 ## iphone-duo-outer
 
-224 pictures, 11 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153 (some screens retaken from cb65cb7414b0b58879297379d575db78fd516bac).
+227 pictures, 11 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153 (some screens retaken from 21b5e0cb26383b9ad3ed0091f60b2f325cb34cbc).
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -528,6 +528,9 @@ Not taken:
 | iphone-duo-outer/store-tiles/18-folding-top.png | iphone-duo-outer | store-tiles | 18-folding-top | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/19-finch-top.png | iphone-duo-outer | store-tiles | 19-finch-top | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/20-home.png | iphone-duo-outer | store-tiles | 20-home | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/21-folding-networks.png | iphone-duo-outer | store-tiles | 21-folding-networks | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/22-folding-network-1.png | iphone-duo-outer | store-tiles | 22-folding-network-1 | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/23-folding-top-clean.png | iphone-duo-outer | store-tiles | 23-folding-top-clean | 1398 x 2034 |
 
 Not taken:
 
