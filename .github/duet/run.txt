@@ -1,4 +1,4 @@
-brief 3, run 9: the menu cards beside the website's own menu, share panel and Continue reading
+brief 3, run 9: the menu cards beside the website's own menu, share panel and Continue reading, and two last review parts
 app: main 2fce9d7
 devices: se pro ipad
 site: a1e5db76049b2fd25582e92f19c343477a850820
