@@ -1,3 +1,163 @@
 {
-"end": []
+"all": [
+{
+"do": "host",
+"what": "browse",
+"to": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"name": "browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "site-law",
+"settle": 5,
+"dump": true,
+"in": "site"
+},
+{
+"do": "tap",
+"name": "site-share",
+"label": "Share this article",
+"type": "",
+"wait": 8,
+"settle": 1.5,
+"in": "site"
+},
+{
+"do": "shot",
+"name": "site-share-labels",
+"settle": 0.2,
+"dump": true,
+"in": "site"
+},
+{
+"do": "host",
+"what": "browse",
+"to": "index.html",
+"name": "browse-index.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "site-home",
+"settle": 4
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "site-home-1",
+"settle": 0.9,
+"in": "site"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "site-home-2",
+"settle": 0.9,
+"in": "site"
+},
+{
+"do": "host",
+"what": "browse",
+"to": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#sources",
+"name": "browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html#sources",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "site-end",
+"settle": 4
+},
+{
+"do": "fling",
+"times": 25,
+"name": "site-foot",
+"settle": 2,
+"in": "site"
+},
+{
+"do": "until",
+"label": "Continue reading",
+"dir": "down",
+"name": "site-continue",
+"max": 12,
+"from": 0.35,
+"to": 0.7,
+"in": "site"
+},
+{
+"do": "shot",
+"name": "site-continue-labels",
+"settle": 0.3,
+"dump": true,
+"in": "site"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "site-continue-1",
+"settle": 0.9,
+"in": "site"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "site-continue-2",
+"settle": 0.9,
+"in": "site"
+},
+{
+"do": "until",
+"label": "Load more",
+"name": "site-load",
+"max": 8,
+"from": 0.6,
+"to": 0.45,
+"in": "site"
+},
+{
+"do": "tap",
+"name": "site-loaded",
+"label": "Load more",
+"type": "button",
+"wait": 2,
+"settle": 2,
+"in": "site"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "site-loaded-1",
+"settle": 0.9,
+"in": "site"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "site-loaded-2",
+"settle": 0.9,
+"in": "site"
+}
+]
 }
