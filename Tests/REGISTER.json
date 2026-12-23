@@ -1,0 +1,840 @@
+{
+ "about": "What the tests of this app cover. Tests/README.md says how to read it and how to add a row.",
+ "levels": {
+  "quick": {
+   "budget_seconds": 300,
+   "budget_for": "each job"
+  },
+  "gate": {
+   "budget_seconds": 1200,
+   "budget_for": "each job",
+   "flaky_limit": 2
+  },
+  "full": {
+   "budget_seconds": null
+  }
+ },
+ "helpers": {
+  "Tests/pipeline/scan_log.py": "searches the logs and the files of a run; gate.yml calls it and test_scan_log.py tests it",
+  "Tests/pages/run.mjs": "starts the page checks by name",
+  "Tests/pages/lib/layout.mjs": "what the two layout checks share",
+  "Tests/pages/lib/harness.mjs": "opens a bundled page in WebKit with the app's layer",
+  "Tests/pages/lib/app-layer.mjs": "reads the app's layer from the app's own files",
+  "Tests/pages/lib/fonts.mjs": "the stand-ins for the fonts of iOS",
+  "Tests/pages/lib/measure.js": "the measurements, run inside the page",
+  "Tests/gate/scrub.py": "the filter for what a job on the owner's Mac prints and keeps",
+  "Tests/gate/pictures.py": "keeps the pictures of failed screen tests",
+  "Tests/gate/join_main.py": "makes the tree that the gate tests: the branch with the newest main in it; test_gate_tools.py tests it",
+  "Tests/gate/kinds.py": "chooses the kinds of simulator on the Mac",
+  "Tests/gate/run_tests.sh": "runs one device's list of screen tests on the Mac",
+  "Tests/gate/ask_github.py": "asks GitHub how the jobs of a run ended and what was flaky before; test_gate_tools.py tests it",
+  "Tests/pipeline/looser.py": "compares two trees and lists what was made looser; tools/ready.py calls it and test_looser.py tests it",
+  "Tests/plants/plants.py": "the planted faults; tools/plant.py applies them and test_plants.py tests that each still fits"
+ },
+ "rows": [
+  {
+   "id": "unit-logic",
+   "name": "The app's logic does what its unit tests say, search aside",
+   "area": "Logic with no screen",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "unit",
+   "run": [
+    "swift",
+    "test",
+    "--parallel",
+    "--verbose"
+   ],
+   "tests": [
+    "AMCore/Tests/AMCoreTests"
+   ],
+   "cwd": "AMCore",
+   "classes_not": "Search",
+   "limit_seconds": 280,
+   "expect_tests": 451,
+   "allowed_skips": {
+    "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
+   },
+   "not_on_linux": {
+    "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch": "it is written for macOS alone; the gate's row apple-avif-picture runs it there",
+    "ImageResponseTests/testTruncatedJPEGAndLegacyThumbnailApprovals": "it opens a picture with ImageIO, which Apple's systems alone have; the gate's row apple-cut-picture runs it"
+   }
+  },
+  {
+   "id": "unit-search",
+   "name": "Search answers as the website's search does, and at speed",
+   "area": "Search",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "unit",
+   "run": [
+    "swift",
+    "test",
+    "--parallel",
+    "--verbose"
+   ],
+   "tests": [
+    "AMCore/Tests/AMCoreTests"
+   ],
+   "cwd": "AMCore",
+   "classes": "Search",
+   "limit_seconds": 280,
+   "expect_tests": 81,
+   "allowed_skips": {},
+   "not_on_linux": {}
+  },
+  {
+   "id": "privacy-manifests",
+   "name": "The privacy manifests declare exactly the Apple interfaces the code uses",
+   "area": "Privacy",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "tools/check-privacy.py"
+   ],
+   "tests": [
+    "tools/check-privacy.py"
+   ],
+   "must_print": "^Privacy manifests declare exactly"
+  },
+  {
+   "id": "isolated-build",
+   "name": "The test build that is cut off from the network cannot reach it",
+   "area": "Privacy",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Testing/isolated/check.py"
+   ],
+   "tests": [
+    "Testing/isolated/check.py"
+   ],
+   "must_print": "^Static checks passed"
+  },
+  {
+   "id": "bundle-words",
+   "name": "Titles, card lines and chapters in the app equal the bundled pages",
+   "area": "Site and app link",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "tools/sync-index-words.py",
+    "--check-bundle"
+   ],
+   "tests": [
+    "tools/sync-index-words.py"
+   ],
+   "must_print": "^OK: \\d+ words"
+  },
+  {
+   "id": "bundle-complete",
+   "name": "Every link, anchor and file inside the bundled pages leads somewhere",
+   "area": "Site and app link",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Tests/link/check_bundle.py"
+   ],
+   "tests": [
+    "Tests/link/check_bundle.py"
+   ],
+   "must_print": "^RESULT 0 FAIL"
+  },
+  {
+   "id": "bundle-hooks",
+   "name": "The bundled pages have the marks the app's reader relies on",
+   "area": "Site and app link",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "tools/check-pages.py",
+    "Pages",
+    "--index",
+    "Starter/app.json",
+    "--baseline",
+    "tools/page-hooks.json"
+   ],
+   "tests": [
+    "tools/check-pages.py"
+   ],
+   "must_print": "^OK$"
+  },
+  {
+   "id": "visible-words",
+   "name": "The app shows no word that makes no sense on a phone, and none that is retired",
+   "area": "Site and app link",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Tests/words/check_words.py"
+   ],
+   "tests": [
+    "Tests/words/check_words.py"
+   ],
+   "must_print": "^OK: \\d+ terms looked for"
+  },
+  {
+   "id": "reader-place",
+   "name": "The reader's place is found again after a new text size, a turn or new content",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-reader-place.js"
+   ],
+   "tests": [
+    "tools/test-reader-place.js"
+   ],
+   "must_print": "^PASS ",
+   "at_least": 158
+  },
+  {
+   "id": "reader-clipping",
+   "name": "The full-size newspaper view opens and closes and leaves the reader's place alone",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-reader-clipping.js"
+   ],
+   "tests": [
+    "tools/test-reader-clipping.js"
+   ],
+   "must_print": "^PASS ",
+   "at_least": 33
+  },
+  {
+   "id": "canon-detail",
+   "name": "A Canon book opens, closes and keeps its place",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-canon-detail.js"
+   ],
+   "tests": [
+    "tools/test-canon-detail.js"
+   ],
+   "must_print": "^38 Canon detail checks passed"
+  },
+  {
+   "id": "experiment-landing",
+   "name": "A search result opens an experiment at the right line",
+   "area": "Search",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-experiment-landing.js"
+   ],
+   "tests": [
+    "tools/test-experiment-landing.js"
+   ],
+   "must_print": "^10 experiment landing checks passed"
+  },
+  {
+   "id": "experiment-type",
+   "name": "An open experiment follows the text size and keeps the reader's answer",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "node",
+    "tools/test-experiment-type.js"
+   ],
+   "tests": [
+    "tools/test-experiment-type.js"
+   ],
+   "must_print": "^Experiment type script passed"
+  },
+  {
+   "id": "pipeline-rules",
+   "name": "The workflows and the tests keep the testing system's rules",
+   "area": "Pipelines",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Tests/pipeline/check_rules.py"
+   ],
+   "tests": [
+    "Tests/pipeline/check_rules.py"
+   ],
+   "must_print": "^\\d+ rules read, 0 new break"
+  },
+  {
+   "id": "pipeline-self-tests",
+   "name": "The runner, the rule checker, the gate's tools and ready.py catch what they are for",
+   "area": "Pipelines",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tests/pipeline"
+   ],
+   "tests": [
+    "Tests/pipeline/test_runner.py",
+    "Tests/pipeline/test_rules.py",
+    "Tests/pipeline/test_scan_log.py",
+    "Tests/pipeline/test_gate_tools.py",
+    "Tests/pipeline/test_looser.py",
+    "Tests/pipeline/test_plants.py",
+    "Tests/pipeline/test_words.py"
+   ],
+   "must_print": "^Ran [1-9]\\d* tests"
+  },
+  {
+   "id": "layout-widths",
+   "name": "Every article and experiment fits its window at six widths, with no word cut or printed over another",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "pages",
+   "run": [
+    "node",
+    "Tests/pages/run.mjs",
+    "layout-widths"
+   ],
+   "tests": [
+    "Tests/pages/layout-widths.mjs"
+   ],
+   "must_print": "^PASS layout-widths: \\d+ pages, 6 windows",
+   "limit_seconds": 300
+  },
+  {
+   "id": "layout-text-sizes",
+   "name": "Every article and experiment holds at every text size that Settings offers",
+   "area": "Reading an article",
+   "levels": [
+    "gate"
+   ],
+   "devices": [],
+   "kind": "pages",
+   "run": [
+    "node",
+    "Tests/pages/run.mjs",
+    "layout-text-sizes"
+   ],
+   "tests": [
+    "Tests/pages/layout-text-sizes.mjs"
+   ],
+   "must_print": "^PASS layout-text-sizes: \\d+ pages, 3 windows",
+   "limit_seconds": 600
+  },
+  {
+   "id": "release-build",
+   "name": "The build that Apple would get compiles, holds no test switch, and has its icon and its widget",
+   "area": "Pipelines",
+   "levels": [
+    "gate"
+   ],
+   "devices": [],
+   "kind": "build",
+   "run": [
+    "python3",
+    "Tests/gate/release_build.py"
+   ],
+   "tests": [
+    "Tests/gate/release_build.py"
+   ],
+   "must_print": "^PASS ",
+   "at_least": 3,
+   "limit_seconds": 330
+  },
+  {
+   "id": "apple-avif-picture",
+   "name": "A picture in the AVIF form, whole or cut off, is judged right by Apple's own decoder",
+   "area": "Logic with no screen",
+   "levels": [
+    "gate"
+   ],
+   "devices": [],
+   "kind": "build",
+   "run": [
+    "python3",
+    "Tests/gate/apple_pictures.py",
+    "ImageResponseTests"
+   ],
+   "tests": [
+    "Tests/gate/apple_pictures.py"
+   ],
+   "must_print": "testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch\\]' passed",
+   "limit_seconds": 240
+  },
+  {
+   "id": "apple-store-no-backup",
+   "name": "What the app keeps on the phone stays out of the iCloud backup",
+   "area": "Logic with no screen",
+   "levels": [
+    "gate"
+   ],
+   "devices": [],
+   "kind": "build",
+   "run": [
+    "python3",
+    "Tests/gate/apple_pictures.py",
+    "DeepMutationStoreTests"
+   ],
+   "bundle": "AMCoreTests",
+   "tests": [
+    "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup"
+   ],
+   "must_print": "testTheStoreIsExcludedFromBackup\\]' passed",
+   "limit_seconds": 240
+  },
+  {
+   "id": "apple-cut-picture",
+   "name": "A picture that came in half is refused by Apple's own decoder",
+   "area": "Logic with no screen",
+   "levels": [
+    "gate"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "bundle": "AMCoreTests",
+   "tests": [
+    "ImageResponseTests/testTruncatedJPEGAndLegacyThumbnailApprovals"
+   ]
+  },
+  {
+   "id": "link-drift",
+   "name": "The bundle and the app's words equal the published website",
+   "area": "Site and app link",
+   "levels": [
+    "full"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "tools/test.py",
+    "link-drift",
+    "--site",
+    "artifacts/site"
+   ],
+   "tests": [
+    "tools/test.py"
+   ],
+   "must_print": "^==== link-drift \\(whole level\\): PASSED"
+  },
+  {
+   "id": "home-card-opens-essay",
+   "name": "A card on Home opens in its place and its words open the essay",
+   "area": "Home",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testACardOpensAndItsWordsOpenTheEssay"
+   ]
+  },
+  {
+   "id": "home-logo-from-anywhere",
+   "name": "The logo goes Home from the second article in one step, with every card closed",
+   "area": "Home",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed"
+   ]
+  },
+  {
+   "id": "continue-reading-follows",
+   "name": "Home offers the essay last read, and a tap opens it where it was left, also when a picture stands at the top of the screen",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft"
+   ]
+  },
+  {
+   "id": "read-to-the-end",
+   "name": "An essay opens from Latest and can be read to its end, with no empty screen on the way",
+   "area": "Reading an article",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAnEssayCanBeReadToItsEnd"
+   ]
+  },
+  {
+   "id": "quit-and-come-back",
+   "name": "After a quit the app comes back to the same essay at the same place, in the text size the reader chose",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAQuitKeepsThePlaceAndTheTextSize"
+   ]
+  },
+  {
+   "id": "page-holds-still",
+   "name": "A page does not move after it has opened",
+   "area": "Reading an article",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAPageHoldsStillAfterItOpens"
+   ],
+   "pictures": false
+  },
+  {
+   "id": "link-and-back",
+   "name": "A link to another essay opens it, and a swipe back returns to the same point",
+   "area": "Links and addresses",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint"
+   ]
+  },
+  {
+   "id": "outside-link",
+   "name": "A link to another website opens the browser, and the article waits at the same point",
+   "area": "Links and addresses",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace"
+   ]
+  },
+  {
+   "id": "contents-to-chapter",
+   "name": "A chapter chosen in Contents lands under the bar and is marked",
+   "area": "Contents",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testAChapterLandsUnderTheBarAndIsMarked"
+   ]
+  },
+  {
+   "id": "copy-link-says-so",
+   "name": "Share at an essay's end opens the choices, Copy link says so, and what it copied is the essay's address",
+   "area": "Share",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo"
+   ],
+   "pictures": false
+  },
+  {
+   "id": "offline-notice",
+   "name": "With no connection every tab says so, and the notice leads to Keep for offline",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline"
+   ]
+  },
+  {
+   "id": "page-fails-says-so",
+   "name": "A page that does not load says so, and Try again asks again",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain"
+   ]
+  },
+  {
+   "id": "menu-opens-article",
+   "name": "An article in the Menu opens at a tap",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testAnArticleInTheMenuOpens"
+   ]
+  },
+  {
+   "id": "menu-scroll-opens-nothing",
+   "name": "A finger that rests on an article in the Menu and then scrolls opens nothing",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing"
+   ]
+  },
+  {
+   "id": "search-result-and-back",
+   "name": "A search result opens at its line, and a swipe back returns to the same results",
+   "area": "Search",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults"
+   ]
+  },
+  {
+   "id": "gallery-open-and-swipe",
+   "name": "A picture of the Gallery opens and a swipe shows the next",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testAPictureOpensAndASwipeShowsTheNext"
+   ]
+  },
+  {
+   "id": "gallery-turn-keeps-place",
+   "name": "A turn of the device keeps a third or more of the Gallery's pictures in sight",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testATurnKeepsThePicturesInSight"
+   ]
+  },
+  {
+   "id": "text-size-grows-lines",
+   "name": "A larger text size in Settings makes the lines of the open article grow",
+   "area": "Settings and text size",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow"
+   ]
+  },
+  {
+   "id": "mirror-search-typing",
+   "name": "The Mirror Search takes a typed line, and File it can be reached and pressed",
+   "area": "Experiments",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt"
+   ]
+  },
+  {
+   "id": "experiment-close-returns",
+   "name": "Close, and a swipe back, leave an experiment and return to its row in the list",
+   "area": "Experiments",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testCloseReturnsToTheSameRow"
+   ]
+  },
+  {
+   "id": "largest-text-fits",
+   "name": "At the largest text nothing on Home, Latest, the Gallery and Settings is wider than the screen",
+   "area": "Layout at every size",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LargestTextTests/testNothingIsWiderThanTheScreen"
+   ]
+  }
+ ]
+}

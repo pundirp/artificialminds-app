@@ -1,0 +1,21 @@
+{
+ "about": "Breaks of the pipeline's rules that are known, and the few jobs that may use a GitHub Mac. check_rules.py prints each one on every run and fails on any that is not here. 'where' is the name of the step or job, 'line' its exact line: a change to either is a new break.",
+ "exceptions": [
+  {
+   "rule": "hosted-mac",
+   "file": ".github/workflows/testflight-api.yml",
+   "where": "upload",
+   "line": "runs-on: xcode-27",
+   "reason": "the upload to Apple needs a Mac and runs no screen test",
+   "date": "2026-12-23"
+  },
+  {
+   "rule": "hosted-mac",
+   "file": ".github/workflows/testflight.yml",
+   "where": "upload",
+   "line": "runs-on: xcode-27",
+   "reason": "the upload to Apple needs a Mac and runs no screen test",
+   "date": "2026-12-23"
+  }
+ ]
+}

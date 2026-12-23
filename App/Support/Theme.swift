@@ -85,6 +85,7 @@ struct OfflineLine: View {
             Text(Words.offlineLine)
                 .font(Theme.sans(15))
                 .foregroundStyle(Theme.inkSoft)
+                .accessibilityIdentifier("offline-line")
             // With everything kept there is nothing to offer: the line stands alone.
             if !model.everythingKept {
                 Button {
@@ -94,6 +95,7 @@ struct OfflineLine: View {
                     Text(Words.keepForOffline).font(Theme.sans(15)).underline()
                         .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
                 }.foregroundStyle(Theme.ink).buttonStyle(.plain)
+                    .accessibilityIdentifier("offline-keep")
             }
         }
         .multilineTextAlignment(.center)
