@@ -16,7 +16,8 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
 ## The levels
 
 - `quick` runs on every push, on Linux alone. Each of its jobs has at most 5 minutes for its tests. The time in which
-  GitHub's package servers bring what a test needs does not count, and has a limit of its own.
+  GitHub's package servers bring what a test needs does not count, and has a limit of its own. The rule checker knows the
+  install steps word for word, and nothing else may stand before the clock.
 - `gate` runs when a branch is ready to merge: the screen tests on the owner's Mac, and the article layout at every text
   size on Linux beside them. Each job has at most 20 minutes. The wait for the Mac does not count.
 - `full` runs after a build that the owner will look at. The gate's screen tests belong to it too. It has no workflow yet.
@@ -122,11 +123,26 @@ and then becomes main. From a checkout of main:
 3. `python3 tools/ready.py check <branch>` says READY or why not. At READY it prints the line that moves main to that
    commit. When main has moved in the meantime, go back to step 1. Put several finished branches into one, to save gates.
 
-Both steps list what the branch made looser than main: tests, checks, rows, devices and planted faults that went, numbers
-that grew, new skips and early returns, new known faults, each line that changed inside an existing test, and every change to
-the judge itself, the finger library and the planted faults among them. It shows text and cannot tell whether a line is right. When the list is not empty,
-a second agent who did not write the branch reads it. Then `prepare <branch> --read-by <agent>` writes that name into the
-commit. Without a name nothing is made.
+Both steps list what the branch made looser than main (`Tests/pipeline/looser.py`):
+
+- tests, checks, rows, devices and planted faults that went, numbers that grew, new known faults
+- in a test that was there before: new skips and early returns, a check that now stands in another block (`CHECK(S) MAY NOT
+  RUN NOW`, with the condition, loop or closure around it), and each other line that changed, a page script in the test
+  too. One kind of line is left out: a new check that is one whole line and nothing else, since it only makes the test stricter
+- a new function that takes the place of one the tests call already
+- every change to the judge itself: the tools, the workflows, the finger library, the planted faults, and the dated list
+  of what is accepted for now
+
+When the list is not empty, a second agent who did not write the branch reads it. Then `prepare <branch> --read-by <agent>`
+writes that name into the commit. Without a name nothing is made.
+
+The list compares text. These it cannot see, so the reader looks for them in the diff:
+
+- whether a changed line is right, and whether the condition around a check is ever true
+- whether a new test, or a new test file, measures what its name says
+- a new check on one line whose argument does something: `XCTAssertTrue(goBack())` looks like any other check
+- a change of the app, of a bundled page or of the files in `AMCore/Tests/AMCoreTests/Fixtures` that alters what a test meets
+- a change of the rules in this file or in AGENTS.md
 
 main takes the change with its own two checks, which run once more there, so each commit that is uploaded has a result.
 
@@ -178,14 +194,15 @@ page that arrives from the live site. Those need a person, or the full run.
 
 - 349 older screen tests in 62 classes (`Tests/pipeline/old-screen-tests.txt`) run in no workflow until the full run exists.
   The gate's screen tests cover the behaviours in the register and no more.
-- The unit tests no longer run on an iPhone simulator. They run on Linux, and the 13 on pictures and on the store run on the
-  owner's Mac too. One test of a cut-off picture runs on the iPhone SE simulator.
+- The unit tests no longer run on an iPhone simulator. They run on Linux, and 12 of them, on pictures and on the store,
+  run on the owner's Mac too. One test of a cut-off picture runs on the iPhone SE simulator.
 - No push builds with the Xcode of GitHub's own Macs, which makes the uploads, and nothing keeps a picture of every screen.
 
 Before any App Store review the old suite must run once, and somebody reads its result.
 
 `Tests/pipeline/accepted-losses.json` holds the same, and `ready.py` prints it when a workflow or a tool goes. Take a row
-out there and a line out here when the loss is made good.
+out there and a line out here when the loss is made good. The looser list shows a day that moved and a row that went. Once
+the day has passed, `ready.py` prints the row as OVERDUE. That stops nothing: somebody has to act on it.
 
 ## The unit tests
 
