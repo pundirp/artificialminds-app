@@ -147,7 +147,7 @@ final class DuetWalkTests: XCTestCase {
                     withVelocity: XCUIGestureVelocity(rawValue: CGFloat(num(s, "speed", 200))), thenHoldForDuration: num(s, "hold", 0))
             return "slid over \(what)"
         case "tapxy":
-            at(num(s, "x", 0.5), num(s, "y", 0.5)).tap()
+            if (s["double"] as? Bool) ?? false { at(num(s, "x", 0.5), num(s, "y", 0.5)).doubleTap() } else { at(num(s, "x", 0.5), num(s, "y", 0.5)).tap() }
             return "tapped \(num(s, "x", 0.5)), \(num(s, "y", 0.5))"
         case "pinch":
             let pic = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'")).firstMatch
