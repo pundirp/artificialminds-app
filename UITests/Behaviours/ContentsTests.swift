@@ -33,6 +33,7 @@ final class ContentsTests: FingerCase {
     /// The app runs this in its page twice a second and writes each new answer in its trace: the row that WebKit still
     /// counts as under the finger, and the rows whose color or line is another than when the page came.
     private static let rowsScript = """
+    (function () {
     var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a'));
     if (!rows.length) return '';
     var looks = rows.map(function (a) {
@@ -45,6 +46,7 @@ final class ContentsTests: FingerCase {
     var under = rows.filter(function (a) { return a.matches(':hover'); }).map(name);
     var changed = rows.filter(function (a, i) { return looks[i] !== window.amRows[i]; }).map(name);
     return 'ROWS under: ' + (under.join('; ') || 'none') + ', changed: ' + (changed.join('; ') || 'none');
+    })()
     """
 
     /// A finger lands on the row and scrolls the page. Returns what the page then says of its rows.
