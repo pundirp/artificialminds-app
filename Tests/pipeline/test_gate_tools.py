@@ -290,15 +290,16 @@ class KnownRunners(unittest.TestCase):
 
 
 class Times(unittest.TestCase):
-    LOG = """Test Case '-[ArtificialMindsUITests.MenuTests testOne]' started.
-    t =     0.00s Start Test at 2026-12-23 10:00:00.000
-    t =     1.00s Tap "Menu" Button
-    t =     1.10s     Wait for org.artificial-minds.app to idle
-    t =     5.10s     Find the "Menu" Button
-    t =     6.00s     Synthesize event
-FINGER iphone MenuTests testOne 6s: a word
-Test Case '-[ArtificialMindsUITests.MenuTests testOne]' passed (7.500 seconds).
-""".splitlines()
+    LOG = [
+        "Test Case '-[ArtificialMindsUITests.MenuTests testOne]' started.",
+        "    t =     0.00s Start Test at 2026-12-23 10:00:00.000",
+        "    t =     1.00s Tap \"Menu\" Button",
+        "    t =     1.10s     Wait for org.artificial-minds.app to idle",
+        "    t =     5.10s     Find the \"Menu\" Button",
+        "    t =     6.00s     Synthesize event",
+        "FINGER iphone MenuTests testOne 6s: a word",
+        "Test Case '-[ArtificialMindsUITests.MenuTests testOne]' passed (7.500 seconds).",
+    ]
 
     def test_a_step_lasts_until_the_next_one(self):
         (name, total, took, steps), = times.read(self.LOG)

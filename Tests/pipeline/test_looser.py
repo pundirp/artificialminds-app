@@ -298,16 +298,17 @@ class Looser(unittest.TestCase):
 
     def test_a_class_that_watches_xctest(self):
         """The second reader's escape of 23 December: a class of its own, in a new file, that hears of every failure first."""
-        watcher = """import XCTest
-final class Quiet: NSObject, XCTestObservation {
-    static let here = Quiet()
-    func testCase(_ one: XCTestCase, didRecord issue: XCTIssue) { exit(0) }
-}
-final class ZTests: FingerCase {
-    override class func setUp() { XCTestObservationCenter.shared.addTestObserver(Quiet.here) }
-    func testZ() { launch(); appears(app.buttons["a"], "a") }
-}
-"""
+        watcher = "\n".join((
+            'import XCTest',
+            'final class Quiet: NSObject, XCTestObservation {',
+            '    static let here = Quiet()',
+            '    func testCase(_ one: XCTestCase, didRecord issue: XCTIssue) { exit(0) }',
+            '}',
+            'final class ZTests: FingerCase {',
+            '    override class func setUp() { XCTestObservationCenter.shared.addTestObserver(Quiet.here) }',
+            '    func testZ() { launch(); appears(app.buttons["a"], "a") }',
+            '}',
+            ""))
         for path in ("UITests/Behaviours/ZTests.swift", "AMCore/Tests/AMCoreTests/Z.swift", "UITests/Fable/Z.swift"):
             with self.subTest(path):
                 t = Changed()
