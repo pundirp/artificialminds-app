@@ -131,8 +131,8 @@ plant("close-goes-to-the-top", "experiment-close-returns", "Close leaves the lis
 plant("swipe-keeps-the-experiment", "experiment-close-returns", "A swipe back does not leave an experiment: the fault of build 17", says="after a swipe back")
 plant("titles-do-not-wrap", "largest-text-fits", "A long title in Latest runs off the side", says="off the side")
 plant("words-over-words", "largest-text-fits", "Two lines in Settings are printed over each other", says="over each other")
-plant("half-a-picture-passes", "apple-cut-picture", "A picture that came in half is taken for whole", says="", devices=("se",))
-plant("half-an-avif-passes", "apple-avif-picture", "A picture in the AVIF form that came in half is taken for whole", says="", devices=())
+plant("half-a-picture-passes", "apple-cut-picture", "A picture that came in half is taken for whole", says="Accepted 1500 at", devices=("se",))
+plant("half-an-avif-passes", "apple-avif-picture", "A picture in the AVIF form that came in half is taken for whole", says="XCTAssertNil failed", devices=())
 plant("store-goes-to-the-cloud", "apple-store-no-backup", "The app's store of pages is put into the iCloud backup", says="XCTAssertEqual failed", devices=())
 plant("a-switch-ships", "release-build", "A test switch is left on in the build for Apple", says="holds the test switch", devices=())
 

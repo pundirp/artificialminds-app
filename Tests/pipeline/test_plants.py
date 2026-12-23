@@ -28,6 +28,10 @@ class Plants(unittest.TestCase):
             del plant.book.PLANTS["browser-words"]
             self.assertIn("visible-words: a row of the quick check or the gate with no planted fault", " ".join(plant.faults()))
 
+    def test_every_planted_fault_says_what_its_test_must_say(self):
+        # Without words any failure counts as caught, also that of a fault which no longer compiles.
+        self.assertEqual([name for name, p in plant.book.PLANTS.items() if len(p["says"].strip()) < 4], [])
+
     def test_a_name_that_is_not_there_stops(self):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(plant.main(["no-such-fault"]), 2)

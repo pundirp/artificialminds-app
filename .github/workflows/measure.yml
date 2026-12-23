@@ -1,0 +1,39 @@
+# For one measurement on fable/testing-mend-2, and gone before the branch is read: how long the old and the new install take.
+name: Measure the install
+
+on:
+  push:
+    branches: [fable/testing-mend-2]
+
+permissions:
+  contents: read
+
+jobs:
+  old:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7
+      - run: cat /etc/apt/apt-mirrors.txt; cat /etc/apt/sources.list.d/ubuntu.sources | grep -v '^#'; echo "$ImageVersion"
+      - run: cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund
+      - run: |
+          cd Tests/pages
+          npx playwright install-deps webkit 2>&1 | while IFS= read -r l; do printf '%s %s\n' "$(date +%T)" "$l"; done > /tmp/deps.txt
+          grep -nE "^\S+ (Hit|Get:1 |Ign|Err|Fetched|Need to get|After this|[0-9]+ upgraded|Reading package|Installing)|^\S+ Setting up (gcc-14|libwoff1)" /tmp/deps.txt | head -60
+          grep -A30 "will be upgraded" /tmp/deps.txt | head -12
+          grep "Preparing to unpack" /tmp/deps.txt | sed -n '1p;$p'; tail -1 /tmp/deps.txt
+  new:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 Tests/pages/install.py; ls -la ~/.cache/webkit-system-files
+      - run: python3 Tests/pages/install.py
