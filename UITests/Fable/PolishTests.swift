@@ -160,7 +160,8 @@ final class PolishTests: XCTestCase {
             finger(from: CGPoint(x: 8, y: window.height * 0.75), to: CGPoint(x: 8, y: window.height * 0.75 - 110))
         }
         shot("experiment-column")
-        if !isPad {
+        // On the narrowest phones the column begins 26 points in; on wider ones it stands clear of the strip.
+        if window.width < 380 {
             say("the word Dog at \(column.frame)")
             swipe(from: 29, y: column.frame.midY)
             XCTAssertTrue(logo.exists, "a drag on the column stays on the column")
