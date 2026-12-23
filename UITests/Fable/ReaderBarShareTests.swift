@@ -323,7 +323,7 @@ final class ReaderBarShareTests: XCTestCase {
             sleep(1)
             let line = app.staticTexts["reader-trace-tail"].firstMatch.label.components(separatedBy: "\n").last { $0.contains("share opens") } ?? ""
             say("\(row): \(line)")
-            XCTAssertTrue(line.contains(wanted) && line.hasSuffix(link), "\(row): \(line)")
+            XCTAssertTrue(line.contains(wanted) && line.hasSuffix("https://artificial-minds.org/" + link), "\(row): \(line)")
         }
     }
 }
