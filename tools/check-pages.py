@@ -15,7 +15,7 @@ SITE_FOLDER is either the published site (pages at their own paths, app.json at 
 privacy policy.
 
 What it reports, for each page:
-  - the general hooks every essay should carry: the running head (.runhead, nav.topnav or p.backnav), an h1 and its
+  - the general hooks every essay should carry: the site's bar (header.am-band) or a running head (.runhead, nav.topnav or p.backnav), an h1 and its
     date line (.dateline, time, .date or .when beside it), the end mark [data-end], heading ids, and whether each
     Contents id in app.json is on the page;
   - the hooks of the seven app-side patches for site faults, and of the pop-up and full-size views (.modal,
@@ -161,6 +161,8 @@ PATCH_HOOKS = [
     ("patch5 .modal", ".modal", "Escape reaches the pop-up; the pop-up sits under the app's bar", "Contract/reader.js, reader.css"),
     ("patch5 .modal-dialog", ".modal .modal-dialog", "the pop-up's height", "Contract/reader.css"),
     ("patch6 header.chapter[id]", "header.chapter[id]", "page 3's chapters, whose header stands before the text", "Contract/reader.js chapterAfter"),
+    ("end nav.cr", "nav.cr", "the site's Continue reading, hidden: the app has its own Read next", "Contract/reader.css"),
+    ("end appendix parts", "[data-apx2-part]", "the mark that lets the site fold its appendix; taken off, so it stays open", "Contract/reader.js"),
     ("clip .clip-box", ".clip-box", "page 5's full-size view below the app's bar", "Contract/reader.css"),
     ("clip .clip-close", ".clip-close", "same, its Close button", "Contract/reader.css"),
 ]
@@ -169,7 +171,9 @@ PATCH_HOOKS = [
 def check_page(html, piece):
     root = parse(html)
     out = {}
-    rh = find(root, ".runhead, nav.topnav, p.backnav")
+    # Since 22 December 2026 the site's bar is one band at the top of every page (header.am-band); the running head
+    # stays only where it says what the page belongs to (page 7).
+    rh = find(root, "header.am-band, .runhead, nav.topnav, p.backnav")
     out["runhead"] = bool(rh)
     h1s = [h for h in find(root, "h1") if not closest(h, "nav, #site-menu, #site-menu-all")]
     out["h1"] = bool(h1s)
@@ -243,7 +247,7 @@ def absolute(url, site):
 
 GENERAL = ["runhead", "h1", "dateline", "data-end"]
 GENERAL_WHY = {
-    "runhead": "hidden by the app; tidyTop moves the line that says what the page belongs to. Required",
+    "runhead": "the site's bar or running head, hidden by the app; tidyTop moves the line that says what the page belongs to. Required",
     "h1": "the companion line and the cover title are placed by it. Required",
     "dateline": "the companion line goes after it; without it, after the h1 or its header. Optional",
     "data-end": "the end of the text for the reading place; without it, the end of the article. Optional, w6 contract",

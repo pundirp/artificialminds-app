@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { launch, open, setText, site } from './harness.mjs';
+import { heldBack, launch, open, setText, site } from './harness.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
@@ -25,6 +25,7 @@ export async function layout(check, plan, { root, out, only }) {
   const jobs = [...pages].sort((a, b) => weight(b) - weight(a)).flatMap((page) => windows.map((window) => ({ page, window })));
   const planned = jobs.length * factors.length, faults = [], seconds = {};
   let measured = 0, texts = 0;
+  const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
   fs.mkdirSync(out, { recursive: true });
   const shot = new Set();
 
@@ -70,11 +71,27 @@ export async function layout(check, plan, { root, out, only }) {
   async function work(browser) {
     for (let job; (job = jobs.shift());) {
       const { page, window } = job, t = Date.now();
-      let base = null;
+      let base = null, motion = 'reduce';
+      // A known UNSTEADY page rests at a chance layout under Reduce Motion, so its faults there come and go. The cause is
+      // the same in every run: it is looked for under Reduce Motion, and the layout of that window is then measured with
+      // ordinary motion. When the cause is gone, the row fails the check, and without the row the window is as all others.
+      const unsteady = known.find((k) => k.kind === 'UNSTEADY' && k.page === page.id && k.width === window.width);
+      if (unsteady) {
+        let o = null;
+        try {
+          o = await open(browser, s, page, window, 1);
+          const by = await heldBack(o, unsteady.where);
+          if (by < 0) throw new Error('the page has no ' + unsteady.where);
+          if (by > 0) faults.push({ page: page.id, window: window.name, width: window.width, factor: 1, kind: 'UNSTEADY', where: unsteady.where, words: unsteady.words, by });
+          motion = 'no-preference';
+        } catch (e) {
+          faults.push({ page: page.id, window: window.name, width: window.width, factor: 1, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
+        } finally { if (o) await o.close(); }
+      }
       for (const factor of factors) {
         let o = null;
         try {
-          o = await open(browser, s, page, window, factor);
+          o = await open(browser, s, page, window, factor, motion);
           const labels = await look(o, page, window, factor, base);
           if (factor === 1) base = labels;
           if (live) {        // the larger size on the open page, as Settings changes it
@@ -100,7 +117,6 @@ export async function layout(check, plan, { root, out, only }) {
   // part of the same page, at a width and a text size the row names, and no worse than its number there ("by": points, or
   // lines for a broken word). A row answers for one fault at each size, so a second one like it is new. One that is cured
   // fails the check, so that its row goes.
-  const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
   const SLACK = 1.5;      // points a known fault may grow: the same machine measures the same, another one may round
   const same = (k, f) => k.page === f.page && k.kind === f.kind && k.where === f.where && k.words === f.words && k.width === f.width && String(f.factor) in k.by && f.by <= k.by[f.factor] + (k.kind === 'BROKEN' ? 0 : SLACK);
   const old = new Map();
@@ -145,6 +161,7 @@ const SAYS = {
   EMPTY: () => 'nothing is drawn',
   MISSING: () => 'a file the page asks for is not in the bundle',
   SCRIPT: () => 'a script stopped with an error',
+  UNSTEADY: (g) => `under Reduce Motion a new height is held back by ${g.by} points, so the layout comes to rest by chance`,
   RESTLESS: () => 'the layout never came to rest',
   FAILED: () => 'could not be measured',
 };

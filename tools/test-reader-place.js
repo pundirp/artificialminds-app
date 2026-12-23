@@ -388,7 +388,8 @@
     p.advance(300);
     const inGap = p.posted.filter(m => m.type === 'place').pop();
     check('a gap keeps the following paragraph', inGap.path[0], 877);
-    check('probe offset does not shift the saved reading line', inGap.fraction * 32, 0);
+    // The line stands 5 above the paragraph, and the place says so: the probe's own 8 is not in it.
+    check('probe offset does not shift the saved reading line', inGap.fraction * 32, -5);
   }
   {
     function canon() {

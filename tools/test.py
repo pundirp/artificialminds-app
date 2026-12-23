@@ -6,6 +6,8 @@
   python3 tools/test.py quick --only ID [ID ...]    chosen rows alone
   python3 tools/test.py quick --combine FOLDER      join the jobs' summaries into the level's one summary
   python3 tools/test.py quick --list                what the level holds, without running it
+  python3 tools/test.py gate --screen-lists FOLDER  for a Mac job: a file for each device with the screen tests to run
+  python3 tools/test.py plant NAME                  plant a known fault and see its test fail (--list names them)
   python3 tools/test.py link-drift --site FOLDER    the bundle and the app's words against a copy of the website
   python3 tools/test.py site --site FOLDER          the website itself, every page in three browsers (Tests/site/README.md)
   python3 tools/test.py site --site FOLDER --pages changed.txt    the cut: the pages in the list and three more
@@ -30,7 +32,12 @@ import types
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ("quick", "gate", "full")
 SITE_LEVELS = ("site-quick", "site-full")      # the website's own levels: the command is `site`
-KINDS = ("unit", "check", "pages", "site")
+KINDS = ("unit", "check", "pages", "screen", "build", "site")
+# The simulators of the screen tests, and the short names their files have: screen-se.json holds what ran on the SE.
+SCREENS = {"iPhone SE": "se", "iPad Pro 13-inch": "ipad"}
+SCREEN_BUNDLE = "ArtificialMindsUITests"          # a row whose test lives elsewhere names its own bundle
+MODELS = {"iPhone SE": "iPhone SE (", "iPad Pro 13-inch": "iPad Pro 13-inch ("}
+FLAKY_CLEARED = "Tests/pipeline/flaky-cleared.json"
 FIELDS = ("id", "name", "area", "levels", "devices")
 UNIT_TESTS = "AMCore/Tests/AMCoreTests"
 DEFAULT_LIMIT = 120          # seconds a row may take when it gives no limit of its own
@@ -79,7 +86,15 @@ def register_faults(reg):
             faults.append(f"{name}: the rows of kind site, and they alone, are at {' or '.join(SITE_LEVELS)}")
         if row.get("kind") not in KINDS:
             faults.append(f"{name}: kind is {row.get('kind')}, not one of {', '.join(KINDS)}")
-        if not row.get("run") and row.get("kind") != "site":
+        if row.get("kind") == "screen":
+            faults += [f"{name}: no simulator is called {d}" for d in row.get("devices") or [] if d not in SCREENS]
+            if not row.get("devices"):
+                faults.append(f"{name}: a screen row names its devices")
+            if len(row.get("tests") or []) != 1 or not re.fullmatch(r"\w+/test\w+", (row.get("tests") or [""])[0]):
+                faults.append(f"{name}: a screen row names one test, as Class/testName")
+            if row.get("run"):
+                faults.append(f"{name}: a screen row has no command, the Mac job runs its test")
+        elif not row.get("run") and row.get("kind") != "site":
             faults.append(f"{name}: no command to run")
         if not row.get("tests"):
             faults.append(f"{name}: names no test file")
@@ -88,30 +103,40 @@ def register_faults(reg):
     return faults
 
 
-def load_required(root):
-    """What the quick level must hold, by Tests/pipeline/required-quick.json: ({id: least amount}, budget)."""
+PINNED = ("quick", "gate")       # the levels whose rows are pinned in Tests/pipeline/required-<level>.json
+
+
+def load_required(root, level="quick"):
+    """What a level must hold, by Tests/pipeline/required-<level>.json: ({id: least amount}, budget, flaky limit)."""
     try:
-        with open(os.path.join(root, "Tests", "pipeline", "required-quick.json"), encoding="utf-8") as f:
+        with open(os.path.join(root, "Tests", "pipeline", f"required-{level}.json"), encoding="utf-8") as f:
             d = json.load(f)
         if not d["rows"]:
             raise ValueError("it holds no row")
-        return d["rows"], d["budget_seconds"]
+        return d["rows"], d["budget_seconds"], d.get("flaky_limit")
     except (OSError, ValueError, KeyError) as e:
-        raise Bad(f"Tests/pipeline/required-quick.json cannot be read: {e}")
+        raise Bad(f"Tests/pipeline/required-{level}.json cannot be read: {e}")
 
 
-def required_faults(reg, required, budget):
-    """Where the register's quick level and the required list differ. The rule checker asks the same."""
-    rows, faults = {r["id"]: r for r in reg["rows"] if "quick" in r["levels"]}, []
+def amount(row):
+    """How much a row shows: the devices of a screen test, the tests of a unit row, the proof lines of a check."""
+    return len(row["devices"]) if row.get("kind") == "screen" else row.get("expect_tests") or row.get("at_least", 1)
+
+
+def required_faults(reg, required, budget, level="quick", flaky_limit=None):
+    """Where a level in the register and its required list differ. The rule checker asks the same."""
+    rows, faults = {r["id"]: r for r in reg["rows"] if level in r["levels"]}, []
     for id, least in required.items():
         row = rows.get(id)
         if row is None:
-            faults.append(f"{id}: the quick check must hold this row and the register does not have it at quick")
-        elif (row.get("expect_tests") or row.get("at_least", 1)) < least:
+            faults.append(f"{id}: the {'quick check' if level == 'quick' else level} must hold this row and the register does not have it at {level}")
+        elif amount(row) < least:
             faults.append(f"{id}: it must show at least {least}, the register asks for less")
-    faults += [f"{id}: a quick row that is not in required-quick.json: add it" for id in rows if id not in required]
-    if reg["levels"]["quick"].get("budget_seconds") != budget:
-        faults.append(f"the register's budget for quick is not the required {budget} seconds")
+    faults += [f"{id}: a {level} row that is not in required-{level}.json: add it" for id in rows if id not in required]
+    if reg["levels"][level].get("flaky_limit") != flaky_limit:
+        faults.append(f"the register's flaky_limit for {level} is not the required {flaky_limit}")
+    if reg["levels"][level].get("budget_seconds") != budget:
+        faults.append(f"the register's budget for {level} is not the required {budget} seconds")
     return faults
 
 
@@ -276,18 +301,142 @@ def judge_unit(row, root, text, r):
         r.setdefault("notes", []).append(f"{n} is in allowed_skips and ran: take it out of the list")
 
 
+# ---------------------------------------------------------------- the screen tests
+
+def by_device(rows):
+    """A screen test counts once for each of its devices: it can hold on one and fail on the other."""
+    return [{**r, "id": f"{r['id']} on {d}", "device": d} if d else r for r in rows
+            for d in (r["devices"] if r["kind"] == "screen" else [None])]
+
+
+def screen_lists(rows, folder):
+    """For the Mac job: one file for each device, with the choice of tests in xcodebuild's words."""
+    os.makedirs(folder, exist_ok=True)
+    for device, short in SCREENS.items():
+        names = [f"{r.get('bundle', SCREEN_BUNDLE)}/{t}" for r in rows if r["kind"] == "screen" and device in r["devices"] for t in r["tests"]]
+        if not names:
+            raise Bad(f"no screen test is listed for {device}")
+        with open(os.path.join(folder, f"tests-{short}.txt"), "w", encoding="utf-8") as f:
+            f.write("".join(f"-only-testing:{n}\n" for n in names))
+        print(f"{device}: {len(names)} screen tests")
+    return 0
+
+
+def read_screens(folder, rows):
+    """The results of the Mac job, one for each test and device, and what is wrong with the files themselves.
+
+    screen-<device>.json is what Xcode says about the tests of one device (xcresulttool get test-results tests).
+    """
+    results, problems, files = [], [], {}
+    for base, _, names in os.walk(folder):
+        files.update({n: os.path.join(base, n) for n in names})
+    for device, short in SCREENS.items():
+        want = {r["tests"][0]: r for r in rows if r["kind"] == "screen" and r["device"] == device}
+        if not want:
+            continue
+        cases = {}
+        try:
+            with open(files[f"screen-{short}.json"], encoding="utf-8") as f:
+                said = json.load(f)
+            walk_cases(said.get("testNodes", []), cases)
+            models = [d.get("modelName", "no name") for d in said.get("devices", [])]
+            if not models or not all(m.startswith(MODELS[device]) for m in models):
+                problems.append(f"the results for {device} come from {', '.join(models) or 'no device'}")
+                cases = {}
+        except (KeyError, OSError, ValueError, AttributeError):
+            problems.append(f"the Mac job left no results for {device}")
+        for name, case in cases.items():
+            if name not in want:
+                problems.append(f"{name} ran on {device} and has no row for it")
+                continue
+            results.append({"id": want[name]["id"], "name": want[name]["name"], "kind": "screen", **judge_case(case)})
+    return results, problems
+
+
+def walk_cases(nodes, out):
+    for n in nodes or []:
+        if n.get("nodeType") == "Test Case":
+            out[re.sub(r"\(\)$", "", n.get("nodeIdentifier") or n.get("name") or "")] = n
+        else:
+            walk_cases(n.get("children"), out)
+
+
+def judge_case(case):
+    """One test on one device. A pass on the second try is called flaky, never passed."""
+    tries = [n for n in case.get("children") or [] if n.get("nodeType") == "Repetition"]
+    first = tries[0] if tries else case
+    said = messages(first) or messages(case)
+    r = {"seconds": round(case.get("durationInSeconds") or 0, 1), "why": said[:3]}
+    last = (tries[-1] if tries else case).get("result")
+    if last == "Passed" and all(t.get("result") == "Passed" for t in tries):
+        r["status"], r["why"] = "passed", []
+    elif last == "Passed":
+        r["status"] = "flaky"
+        r["why"] = ["it failed at first and passed on the second try: " + (said[0] if said else "no message")]
+    elif last == "Skipped":
+        r["status"], r["why"] = "skipped", said[:3] or ["no reason given"]
+    else:
+        r["status"], r["why"] = "failed", said[:3] or [f"Xcode says {last} and gives no message"]
+        if len(tries) > 1:
+            r["why"].append(f"it failed on each of {len(tries)} tries")
+    return r
+
+
+def messages(node):
+    out = [node["name"].strip()] if node.get("nodeType") in ("Failure Message", "Skip Message") and node.get("name") else []
+    for child in node.get("children") or []:
+        out += messages(child)
+    return out
+
+
 # ---------------------------------------------------------------- the summary
 
 def seconds_words(s):
     return f"{s:.0f} s" if s < 90 else f"{int(s) // 60} min {int(s) % 60:02d} s"
 
 
-def summarise(level, scope, expected, results, seconds, budget, allow_missing=False):
+def flaky_faults(results, limit):
+    """A pass on the second try is let through twice in a run and no more, and never for one test on both devices."""
+    flaky = [r["id"] for r in results if r["status"] == "flaky"]
+    faults, tests = [], [id.split(" on ")[0] for id in flaky]
+    if limit is not None and len(flaky) > limit:
+        faults.append(f"{len(flaky)} results are flaky, and a run may have {limit}: " + ", ".join(flaky[:8]) + (" and more" if len(flaky) > 8 else ""))
+    faults += [f"{t}: flaky on both devices, so it is no chance of one simulator" for t in sorted(set(tests)) if tests.count(t) > 1]
+    return faults
+
+
+def remembered(root, expected, runs):
+    """(problems, notes) from the last gates of main, the newest first. A test that was flaky in two of them in a row fails
+    every later run, until its row in Tests/pipeline/flaky-cleared.json says since which run it is cured, or until the
+    test is pulled from the gate. Both are changes that a reviewer sees, and tools/ready.py lists them."""
+    try:
+        with open(os.path.join(root, FLAKY_CLEARED), encoding="utf-8") as f:
+            rows = json.load(f)["cleared"]
+        cleared = {}
+        for c in rows:
+            if not c["reason"].strip() or not re.fullmatch(r"\d{4}-\d\d-\d\d", c["date"]):
+                raise ValueError(f"{c['id']} needs a reason and a date")
+            cleared[c["id"]] = max(c["after_run"], cleared.get(c["id"], 0))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return [f"{FLAKY_CLEARED} cannot be read: {e}"], []
+    here, problems, notes = {r["id"].split(" on ")[0] for r in expected}, [], []
+    if not runs:
+        notes.append("no gate of main has run yet, so nothing is known of tests that were flaky before")
+    for id in sorted(here & {f for r in runs for f in r["flaky"]}):
+        was = [r["number"] for r in runs[:2] if id in r["flaky"] and r["number"] > cleared.get(id, 0)]
+        if len(was) == 2:
+            problems.append(f"{id}: flaky in the last two gates of main (runs {was[1]} and {was[0]}): cure it, then add it to {FLAKY_CLEARED} with after_run {was[0]}")
+        elif was and was[0] == runs[0]["number"]:
+            notes.append(f"{id} was flaky in the last gate of main (run {was[0]}): once more and every gate fails")
+    return problems, notes
+
+
+def summarise(level, scope, expected, results, seconds, budget, allow_missing=False, flaky_limit=None):
     """Compares what was to run with what ran. `expected` is a list of rows, `results` what came back."""
     by = {r["id"]: r for r in results}
     s = {"level": level, "scope": scope, "expected": len(expected), "seconds": round(seconds, 1),
          "budget_seconds": budget, "results": [], "problems": [], "notes": []}
-    counts = dict(passed=0, failed=0, skipped=0, missing=0)
+    counts = dict(passed=0, flaky=0, failed=0, skipped=0, missing=0)
     for row in expected:
         r = by.get(row["id"])
         if r is None:
@@ -295,10 +444,11 @@ def summarise(level, scope, expected, results, seconds, budget, allow_missing=Fa
                  "why": ["it was to run and did not"]}
         counts[r["status"]] += 1
         s["results"].append(r)
-        if r["status"] == "passed" or (r.get("no_toolchain") and allow_missing):
+        if r["status"] in ("passed", "flaky") or (r.get("no_toolchain") and allow_missing):
             continue
         s["problems"].append(f"{r['id']}: {r['status']}")
-    s.update(counts, ran=counts["passed"] + counts["failed"])
+    s.update(counts, ran=counts["passed"] + counts["flaky"] + counts["failed"])
+    s["problems"] += flaky_faults(s["results"], flaky_limit)
     s["partial"] = scope != "whole level" or (counts["skipped"] > 0 and allow_missing)
     s["over_budget"] = bool(budget and seconds > budget)
     if s["over_budget"]:
@@ -314,16 +464,28 @@ def as_text(s, markdown=False):
     verdict = "PASSED" if s["ok"] else "FAILED"
     if s["ok"] and s["partial"]:
         verdict = "PASSED for this part of the level alone"
+    if s["ok"] and s["flaky"]:
+        verdict += f", with {s['flaky']} flaky"
     over = "yes" if s["over_budget"] else "no"
     budget = f" of {seconds_words(s['budget_seconds'])}" if s["budget_seconds"] else ", no budget set yet"
     lines = [("### " if markdown else "==== ") + f"{title}: {verdict}", "",
-             f"{s['expected']} to run, {s['ran']} ran, {s['passed']} passed, {s['failed']} failed, "
+             f"{s['expected']} to run, {s['ran']} ran, {s['passed']} passed, " +
+             (f"{s['flaky']} flaky, " if s["flaky"] else "") + f"{s['failed']} failed, "
              f"{s['skipped']} skipped, {s['missing']} did not run, "
              f"{sum(len(r.get('known', [])) for r in s['results'])} known fault(s). Time {seconds_words(s['seconds'])}{budget}. "
              f"Over budget: {over}.", ""]
+    for i, c in enumerate(s.get("cause", [])):       # what stopped it stands first, before a word on any test
+        lines.insert(1 + i, f"{b('What stopped it:')} {c}")
+    if s.get("tested"):
+        lines += [s["tested"], ""]
+    never = [r for r in s["results"] if r["status"] == "missing"]
+    if s.get("cause") and len(never) > 3:
+        lines += [f"{item}{b('did not run')}  {len(never)} results, because of what stopped it: " + ", ".join(r["id"] for r in never[:3]) + " and others"]
     for r in s["results"]:
         if s.get("short") and r["status"] == "passed" and not r.get("known"):
             continue                               # the website has too many rows: what passed is a count above
+        if s.get("cause") and len(never) > 3 and r["status"] == "missing":
+            continue
         t = r.get("tests")
         extra = f", {t['passed']} tests passed, {t['failed']} failed, {len(t['skipped'])} skipped" if t else ""
         lines.append(f"{item}{b(r['status'])}  {r['id']}: {r['name']} ({seconds_words(r['seconds'])}{extra})")
@@ -366,9 +528,14 @@ def level_command(a, root):
         print(f"{len(rows)} rows")
         return 0
     # The unit jobs name their rows and leave this to the job that joins them.
-    lost = required_faults(reg, *load_required(root)) if a.command == "quick" and not a.only else []
+    lost = []
+    if a.command in PINNED and not a.only:
+        rows_, budget_, flaky_ = load_required(root, a.command)
+        lost = required_faults(reg, rows_, budget_, a.command, flaky_)
+    if a.screen_lists:
+        return screen_lists(rows, os.path.abspath(a.screen_lists))
     if a.combine:
-        return combine(a, rows, budget, lost)
+        return combine(a, by_device(rows), reg["levels"][a.command], lost, root)
     scope = "whole level"
     if a.kind:
         rows, scope = [r for r in rows if r["kind"] == a.kind], f"kind {a.kind}"
@@ -379,9 +546,11 @@ def level_command(a, root):
         rows, scope = [r for r in rows if r["id"] in a.only], "chosen rows"
     if not rows:
         raise Bad(f"the register holds nothing for {a.command}, {scope}: nothing would be tested")
+    if a.kind == "screen":
+        raise Bad("the screen tests need a Mac: gate.yml's Mac job runs them, and --combine reads what they left")
     began = float(os.environ.get("AM_JOB_STARTED") or time.time())
-    results = []
-    for row in rows:
+    results, rows = [], by_device(rows)
+    for row in [r for r in rows if r["kind"] != "screen"]:       # the others show as "did not run"
         print(f"-- {row['id']}: {row['name']}", flush=True)
         r = run_row(row, root, a.out)
         results.append(r)
@@ -403,9 +572,72 @@ def attempt():
     return int(os.environ.get("GITHUB_RUN_ATTEMPT") or 1)
 
 
-def combine(a, rows, budget, lost):
+# The steps of gate.yml's Mac job, and what it means when one fails. A self test holds the names to the workflow.
+MAC_JOB = "Screen tests"
+MAC_STEPS = {
+    "Get the commit": "the Mac could not fetch the commit, or could not join main into it",
+    "Room on the disk": "the disk of the owner's Mac is nearly full",
+    "The tests to run and the Xcode project": "the list of tests or the Xcode project could not be made",
+    "This job's two simulators": "a simulator could not be made on the Mac",
+    "Build once": "the app does not build",
+    "The simulators are up": "a simulator did not boot",
+}
+
+
+def found(folder, name):
+    """The text of a file that a job left, wherever its artifact put it; empty when there is none."""
+    for base, _, files in os.walk(folder):
+        if name in files:
+            with open(os.path.join(base, name), encoding="utf-8", errors="replace") as f:
+                return f.read()
+    return ""
+
+
+def what_stopped(folder, asked, rows, results):
+    """Why the screen tests did not run, in plain words, the first cause alone; empty when they did."""
+    if asked.get("trouble"):
+        return [asked["trouble"]]
+    mac = next((j for j in asked["jobs"] if j["name"] == MAC_JOB), None)
+    if mac is None or not mac["runner"]:
+        return ["no Mac answered: neither of the owner's two runners took the job. Is his Mac on and awake?"]
+    bad = [name for name, end in mac["steps"] if end not in ("success", "skipped")]
+    for name in bad:
+        if name in MAC_STEPS:
+            errors = [x.strip() for x in found(folder, "build-errors.txt").splitlines() if "error:" in x] if name == "Build once" else []
+            return [MAC_STEPS[name]] + errors[:5]
+    ran = {r["id"] for r in results}
+    none = [d for d in SCREENS if any(r.get("device") == d for r in rows) and not any(r.get("device") == d and r["id"] in ran for r in rows)]
+    if none:
+        return [f"the tests did not run on {' and '.join(none)}: the test tool left no results"
+                + (", because the job ran out of time" if mac["conclusion"] in ("cancelled", "timed_out") else "")]
+    return []
+
+
+def ask_the_run(folder, root, rows, results, s):
+    """Adds to the summary what Tests/gate/ask_github.py wrote down: which tree, what stopped it, and the memory."""
+    try:
+        asked, memory = json.loads(found(folder, "jobs.json")), json.loads(found(folder, "memory.json"))
+        for part in (asked, memory):
+            if part.get("error"):
+                raise ValueError(part["error"])
+        s.update({k: asked[k] for k in ("head", "main")})
+        s["tested"] = f"Tested: {asked['head'][:8] or 'nothing'} with main {asked['main'][:8] or 'unknown'} in it."
+        s["cause"] = what_stopped(folder, asked, rows, results)
+        s["problems"] = s["cause"][:1] + s["problems"]
+        problems, notes = remembered(root, rows, memory["runs"])
+        s["problems"] += problems
+        s["notes"] += notes + [x for x in found(folder, "notes.txt").splitlines() if x.strip()]
+        for j in asked["jobs"]:
+            if j["conclusion"] not in ("success", "skipped"):
+                steps = [name for name, end in j["steps"] if end not in ("success", "skipped")]
+                s["problems"].append(f"the job '{j['name']}' ended as {j['conclusion']}" + (f", at '{steps[0]}'" if steps else ""))
+    except (ValueError, KeyError, TypeError) as e:
+        s["problems"].append(f"what the jobs of this run did is not known: {e}")
+
+
+def combine(a, rows, level, lost, root):
     """The level's one summary from the summaries its jobs wrote. A job that wrote none shows as rows not run."""
-    parts = []
+    budget, parts = level.get("budget_seconds"), []
     for base, _, files in os.walk(a.combine):
         for file in sorted(files):
             if file.startswith(a.command + "-") and file.endswith(".json"):
@@ -422,14 +654,25 @@ def combine(a, rows, budget, lost):
             if had and had[0] == p.get("attempt", 1):
                 twice.add(r["id"])
             latest[r["id"]] = (p.get("attempt", 1), r)
-    results = [r for _, r in latest.values()]
+    results, notes, wrong = [r for _, r in latest.values()], [], []
+    if any(r["kind"] == "screen" for r in rows):
+        screens, wrong = read_screens(a.combine, rows)
+        results += screens
     starts = [p["started_at"] for p in parts if p.get("attempt", 1) == now]
     starts.append(float(os.environ.get("AM_JOB_STARTED") or time.time()))
-    s = summarise(a.command, "whole level", rows, results, time.time() - min(starts), budget)
-    s["problems"] += lost + [f"{x}: two jobs ran it" for x in sorted(twice)]
+    took = time.time() - min(starts)
+    each = level.get("budget_for") == "each job"
+    if each:       # a wait for a machine or for a package is no fault of the tests
+        took, notes, more = longest_job(a.combine, parts, any(r["kind"] == "screen" for r in rows))
+        wrong += more
+    s = summarise(a.command, "whole level", rows, results, took, budget, flaky_limit=level.get("flaky_limit"))
+    if any(r["kind"] == "screen" for r in rows):
+        ask_the_run(a.combine, root, rows, results, s)
+    s["notes"] += notes
+    s["problems"] += wrong + lost + [f"{x}: two jobs ran it" for x in sorted(twice)]
     for n in sorted({p.get("attempt", 1) for p in parts} - {now}):
         old = [p for p in parts if p.get("attempt", 1) == n]
-        took = max(p["ended_at"] for p in old) - min(p["started_at"] for p in old)
+        took = max(p["ended_at"] - p["started_at"] for p in old) if each else max(p["ended_at"] for p in old) - min(p["started_at"] for p in old)
         s["notes"].append(f"{sum(k == n for k, _ in latest.values())} result(s) are from attempt {n} of this run, which "
                           f"took {seconds_words(took)}; the time above is attempt {now}'s alone")
         if budget and took > budget:       # else a second look at a slow run would make it green
@@ -442,6 +685,31 @@ def combine(a, rows, budget, lost):
         s["problems"].append("the register holds nothing for this level")
     s["ok"] = not s["problems"]
     return finish(s, a.out, a.command)
+
+
+def longest_job(folder, parts, mac_job):
+    """The time of the longest job, a line on each, and what is wrong. mac.json is the Mac job's own clock."""
+    notes, wrong, took = [], [], [p["ended_at"] - p["started_at"] for p in parts]
+    notes += [f"{p['scope']}: {seconds_words(p['ended_at'] - p['started_at'])} on {'the Mac' if p['scope'] == 'kind build' else 'Linux'}" for p in parts]
+    if not mac_job:
+        return max(took, default=0), notes, wrong
+    path = next((os.path.join(b, "mac.json") for b, _, files in os.walk(folder) if "mac.json" in files), None)
+    try:
+        with open(path or "", encoding="utf-8") as f:
+            mac = json.load(f)
+        took.append(mac["ended_at"] - mac["started_at"])
+        if took[-1] <= 0:
+            wrong.append("the Mac job's clock ended before it started, so its time is not known")
+        line = f"screen tests: {seconds_words(took[-1])} on the Mac"
+        if mac.get("build_seconds"):
+            line += f", of it the build {seconds_words(mac['build_seconds'])}"
+        same = [p["started_at"] for p in parts if p.get("attempt", 1) == mac.get("attempt", 1)]
+        if same:
+            line += f"; it waited {seconds_words(max(0, mac['started_at'] - min(same)))} for the Mac, which does not count"
+        notes.append(line)
+    except (OSError, ValueError, KeyError, TypeError):
+        wrong.append("the Mac job left no clock, so its time is not known")
+    return max(took, default=0), notes, wrong
 
 
 def link_drift(a, root):
@@ -487,12 +755,19 @@ def site_prepublish(a, root):
 
 
 def main(argv=None, root=ROOT):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["plant"]:                       # it has words of its own: tools/plant.py
+        spec = importlib.util.spec_from_file_location("plant", os.path.join(root, "tools", "plant.py"))
+        plant = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(plant)
+        return plant.main(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=LEVELS + ("link-drift", "site", "site-prepublish"))
     ap.add_argument("--kind", choices=KINDS)
     ap.add_argument("--only", nargs="+", metavar="ID")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--combine", metavar="FOLDER")
+    ap.add_argument("--screen-lists", metavar="FOLDER")
     ap.add_argument("--site", metavar="FOLDER")
     ap.add_argument("--pages", metavar="FILE", help="site: a list of changed files, one on each line")
     ap.add_argument("--base", metavar="FOLDER", help="site-prepublish: a clone of the published site")

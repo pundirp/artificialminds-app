@@ -129,9 +129,9 @@ final class SearchGalleryFixTests: XCTestCase {
         let law = app.buttons["Artificial Minds and the Law"].firstMatch
         XCTAssertTrue(app.buttons["Still Point Gallery"].firstMatch.waitForExistence(timeout: 5))
         shot("10-1-nothing-found")
-        for _ in 0..<6 where !(last.exists && last.isHittable) { app.swipeUp(velocity: .slow) }
+        for _ in 0..<40 where !(last.exists && last.isHittable) { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(last.exists && last.isHittable, "the list goes on to the later essays")
-        for _ in 0..<6 where !(law.exists && law.isHittable) { app.swipeDown(velocity: .slow) }
+        for _ in 0..<40 where !(law.exists && law.isHittable) { app.swipeDown(velocity: .slow) }
         law.tap()
         let back = app.readerLogo
         XCTAssertTrue(back.waitForExistence(timeout: 20), "an essay opens from the list")
@@ -511,7 +511,8 @@ final class SearchGalleryFixTests: XCTestCase {
         sleep(1)
         shot("B25-2-open")
         log("B25 picture \(picFrame) arrows \(arrowFrames) count \(placeFrame) note \(note.frame) words \(note.label.count)")
-        XCTAssertEqual(pic.frame, picFrame)
+        XCTAssertEqual(pic.frame.size, picFrame.size)
+        XCTAssertLessThanOrEqual(pic.frame.minY, picFrame.minY, "on a short phone the picture makes room for the note")
         XCTAssertEqual(arrows.map(\.frame), arrowFrames)
         XCTAssertEqual(place.frame, placeFrame)
         XCTAssertTrue(arrows.allSatisfy(\.isHittable))
@@ -566,6 +567,10 @@ final class SearchGalleryFixTests: XCTestCase {
             let share = app.buttons["Share"].firstMatch
             XCTAssertTrue(share.waitForExistence(timeout: 5))
             share.tap()
+            // Since 23 December 2026 the system's sheet is behind the share menu's last row, as over an article.
+            let more = app.buttons["More options"].firstMatch
+            XCTAssertTrue(more.waitForExistence(timeout: 5))
+            more.tap()
             let start = Date()
             while !sheetShown(), Date().timeIntervalSince(start) < 60 { usleep(300_000) }
             sleep(4)

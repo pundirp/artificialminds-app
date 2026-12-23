@@ -12,6 +12,11 @@ public enum Words {
     }
 
     public static let read = "Read"
+    /// The open card's reading time, after its date: "September 2026 · 21 min". NEW STRING.
+    public static func minutes(_ n: Int) -> String { "\(n)\u{00A0}min" }
+    /// The Menu (owner, 22 December 2026).
+    public static let articles = "Articles"
+    public static let backToTop = "Back to top"
     public static let openGallery = "Open the gallery"
     public static let alsoInProject = "Companion article"
     public static let continueReading = "Continue reading"
@@ -22,6 +27,14 @@ public enum Words {
     public static let share = "Share"
     public static let copyLink = "Copy link"
     public static let linkCopied = "Link copied"
+    /// Over the share choices, and the control at an article's end. The website's words, in the website's order.
+    public static let shareArticle = "Share this article"
+    public static let email = "Email"
+    public static let whatsApp = "WhatsApp"
+    public static let linkedIn = "LinkedIn"
+    public static let x = "X"
+    public static let bluesky = "Bluesky"
+    public static let moreOptions = "More options"
     public static let back = "Back"
     public static let close = "Close"
     public static let contents = "Contents"

@@ -1,0 +1,16 @@
+{
+ "about": "What nothing tests any more since a workflow or a tool went, in plain words, and until when. The looser list prints it beside the file that is gone. Tests/README.md, \"Accepted for now\", says it to a reader. A row goes when the loss is made good.",
+ "losses": [
+  {
+   "gone": ".github/workflows/ci.yml",
+   "until": "2026-12-30",
+   "lost": [
+    "349 older screen tests in 62 classes (Tests/pipeline/old-screen-tests.txt) run in no workflow. ci.yml ran them on an iPhone SE, an iPad Pro and an iPhone Duo, and three of them on an iPad mini.",
+    "The unit tests no longer run on an iPhone simulator. They run on Linux, and the 13 on pictures and on the store run on the owner's Mac as well.",
+    "No push builds the app with the Xcode of GitHub's own Macs, which makes the uploads.",
+    "Nothing keeps a picture of every screen.",
+    "The full run is to bring the screen tests back. Before any App Store review the old suite runs once."
+   ]
+  }
+ ]
+}

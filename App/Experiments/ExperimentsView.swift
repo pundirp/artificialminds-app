@@ -71,6 +71,7 @@ struct ExperimentsView: View {
                                     .buttonStyle(.plain)
                                     .id(card)
                                     .accessibilityLabel(Text("\(i + 1). \(e.title)" + (e.subtitle.map { ". \($0)" } ?? "")))   // the line too (S-19)
+                                    .accessibilityIdentifier("experiment-" + e.id)
                                 }
                             }
                         }
@@ -168,7 +169,6 @@ struct ExperimentScreen: View {
     @State private var machine = ReaderStateMachine(openedAt: Date())
     @State private var attempt = 0
     @State private var sideRail = false
-    @State private var shareAnchor: CGRect = .zero
     /// While the page is not yet drawn, its card's drawing on paper stands over it, with the reader's spinner from 1 s
     /// (step 7, S7-firstrun-02: 2 to 3 s of an empty white body under the bar). `-uiTestingOld S702`: none, as before.
     @State private var coverGone = TestSwitch.old("S702")
@@ -303,6 +303,7 @@ struct ExperimentScreen: View {
                 }
             }
             .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+            .background { EdgeBack { dismiss() }.accessibilityHidden(true) }
             .onKeyPress(.escape) { dismiss(); return .handled }
             .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes (hunt app-review-3)
         }
@@ -338,11 +339,9 @@ struct ExperimentScreen: View {
 
     @ViewBuilder private func shareButton(_ piece: Piece?) -> some View {
         if let piece {
-            Button { ShareSheet.present(ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url), anchor: shareAnchor) }
-                label: {
-                    InkIcon("am-share", size: 26).frame(width: 44, height: 44).contentShape(Rectangle())
-                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { shareAnchor = $0 }
-                }.accessibilityLabel(Words.share)
+            ShareMenuIcon(heading: "") {
+                ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url)
+            }.frame(width: 44, height: 44)
         }
     }
 

@@ -67,7 +67,7 @@ final class SearchSubmissionTests: XCTestCase {
         XCTAssertEqual(settledCount("retyped"), prefix)
     }
 
-    /// QA-015. Both bundled searches lead with the same article, with 20 and 28 text hits.
+    /// QA-015. Both bundled searches have the same article, with 17 and 25 sentences; three of each show.
     func testExpandedArticleIsScopedToOneQuery() {
         let (app, field) = openSearch()
         field.tap()
@@ -82,7 +82,7 @@ final class SearchSubmissionTests: XCTestCase {
             }
             return button
         }
-        let first = findMore("Show 15 more")
+        let first = findMore("Show 14 more")
         XCTAssertTrue(first.isHittable)
         first.tap()
         XCTAssertTrue(first.waitForNonExistence(timeout: 5))
@@ -90,22 +90,22 @@ final class SearchSubmissionTests: XCTestCase {
         app.buttons["Clear"].firstMatch.tap()
         field.tap()
         field.typeText("protein\n")
-        let next = findMore("Show 23 more")
+        let next = findMore("Show 22 more")
         let folded = next.exists && next.isHittable
         let image = XCTAttachment(screenshot: app.screenshot())
         image.name = "QA-015-new-search"
         image.lifetime = .keepAlways
         add(image)
-        XCTAssertTrue(folded, "a new query starts with the first five hits")
+        XCTAssertTrue(folded, "a new query starts with the best three sentences")
     }
 
-    /// QA-043. Both terms have the same leading article. A new query should start
-    /// at its title even if the last query was left several chapters down.
+    /// QA-043. The articles stand in the site map's order. A new query should start at the first
+    /// article that has the word even if the last query was left several chapters down.
     func testNewQueryStartsAtFirstArticle() {
         let (app, field) = openSearch()
-        let article = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@",
-                                                      "Folding a Protein, Folding a Shirt")).firstMatch
-        func submit(_ query: String, expected: String) {
+        var article = app.buttons.firstMatch
+        func submit(_ query: String, expected: String, first: String) {
+            article = app.buttons.matching(identifier: "search-group").matching(NSPredicate(format: "label == %@", first)).firstMatch
             let clear = app.buttons["Clear"].firstMatch
             if clear.exists { clear.tap() }
             field.tap()
@@ -125,16 +125,16 @@ final class SearchSubmissionTests: XCTestCase {
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
             XCTAssertFalse(article.exists && article.isHittable)
         }
-        submit("protein", expected: "40 results")
+        submit("protein", expected: "39 results", first: "Who Learns Faster, a Toddler or a Chatbot?")
         scrollPastTitle()
         // Submitting unchanged words and dismissing the keyboard must keep the current place.
         field.tap()
         field.typeText("\n")
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
         XCTAssertFalse(article.exists && article.isHittable)
-        submit("folding", expected: "33 results")
+        submit("folding", expected: "33 results", first: "Still Point Gallery")
         scrollPastTitle()
-        submit("protein", expected: "40 results")
+        submit("protein", expected: "39 results", first: "Who Learns Faster, a Toddler or a Chatbot?")
     }
 
     /// QA-052. Done and a subsequent presentation must preserve whether Return was pressed.

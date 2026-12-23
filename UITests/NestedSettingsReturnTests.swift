@@ -26,9 +26,10 @@ final class NestedSettingsReturnTests: XCTestCase {
         let back = app.readerLogo
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 12))
         tap("Menu")
-        tap("Full site map")
+        app.openMenuSiteMap()
+        app.bringMenuRow(app.buttons["The Mirror Search"].firstMatch)      // under the first screen since the map has its chapters
         tap("The Mirror Search")
-        XCTAssertTrue(app.buttons["Full site map"].firstMatch.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["menu-articles"].firstMatch.waitForNonExistence(timeout: 8))
         tap("Close")
         app.readerSwipeBack()
         let returned = app.buttons["Done"].firstMatch.wait(for: \.isHittable, toEqual: true, timeout: 8)

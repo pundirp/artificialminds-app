@@ -52,11 +52,18 @@ struct ReaderView: View {
 
     @State private var machine = ReaderStateMachine(openedAt: Date())
     @State private var headings: [(id: String, text: String, level: Int)] = []
+    /// The bar slides away as the reader reads on and comes back on a small scroll up (the owner, 22 December 2026). Its
+    /// room at the top stays, so the page never moves when it does.
     @State private var barsShown = true
+    @State private var barHeight: CGFloat = 0
+    @State private var toTop = 0
+    @State private var readerID = UUID()
     @State private var progress: Double = 0
     @State private var note: SourceNote?
     @State private var noteRoute: Route?
     @State private var showContents = false
+    /// An experiment tapped in Contents: it opens once the sheet is gone.
+    @State private var fromContents: URL?
     /// A book closes before the reader returns to the previous essay.
     @State private var bookOpen = false
     @State private var dismissBook = 0
@@ -137,29 +144,20 @@ struct ReaderView: View {
         readerStack
             .safeAreaInset(edge: .leading, spacing: 0) {
                 if columnFits && columnOpen {
-                    ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
+                    ContentsSheet(piece: piece, current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, onClose: {
                         withAnimation(.easeInOut(duration: 0.25)) { columnOpen = false }
-                    }) { id in
+                    }, open: { model.open($0) }) { id in
+                        if id.isEmpty { goToTop(); return }
                         jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
                     }
                     .frame(width: columnWidth)
+                    .background { ColumnClock(tapped: { goToTop() }, trace: { model.trace($0) }).accessibilityHidden(true) }
                     .overlay(alignment: .trailing) { Rectangle().fill(Theme.hair).frame(width: 1) }
                     .transition(.move(edge: .leading))
                 }
             }
-            // A swipe in from the left edge goes back, as the system's own back swipe does (blind C retest R2-C-11): the
-            // reader is a layer over the tabs whose Back is the app's own, so the system's swipe is not there. A strip
-            // 16 points wide at the edge, under the page's own margin, takes only a drag to the right.
-            .overlay(alignment: .leading) {
-                Color.clear
-                    .frame(width: 16)
-                    .contentShape(Rectangle())
-                    .gesture(DragGesture(minimumDistance: 12, coordinateSpace: .global).onEnded { v in
-                        if v.translation.width > 60 && abs(v.translation.height) < v.translation.width { back() }
-                    })
-                    .accessibilityHidden(true)
-                    .ignoresSafeArea()
-            }
+            // A swipe in from the left edge goes back (blind C retest R2-C-11).
+            .background { EdgeBack { back() }.accessibilityHidden(true) }
             // Measured outside the inset, so the column's own width never feeds back into whether it fits (run
             // 48735622610: measured inside, the column shrank the width below 700, closed, and opened again, for ever).
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
@@ -170,7 +168,16 @@ struct ReaderView: View {
 
     private var header: some View {
         let action: (() -> Void)? = hasContents ? { toggleContents() } : nil
+        // It slides up inside its own room, cut at the foot of the clock's band, and while it is away its room lets every
+        // touch through to the page.
         return ReadingBar(back: { back() }, contents: action, piece: piece, url: target.withdrawn ? nil : pageURL)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+                if abs(h - barHeight) > 0.5 { barHeight = h }
+            }
+            .offset(y: barsShown ? 0 : -barHeight)
+            .clipShape(Rectangle())
+            .allowsHitTesting(barsShown)
+            .accessibilityHidden(!barsShown)
     }
 
     private var pageLayers: some View {
@@ -207,7 +214,7 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            dismissBook: dismissBook, jump: jump, keyScroll: keyScroll, drawKick: drawKick,
+                            dismissBook: dismissBook, jump: jump, toTop: toTop, barAway: barsShown ? 0 : barHeight, keyScroll: keyScroll, drawKick: drawKick,
                             askAgain: !secondView, changeView: !secondView, onKey: { k in
                                 switch k {
                                 case "escape":
@@ -268,7 +275,7 @@ struct ReaderView: View {
             // fade at its foot, no line (tester A02, A03).
             if pageLoaded && liveSafeTop > 0 {
                 VStack(spacing: 0) {
-                    Theme.paper.frame(height: liveSafeTop)
+                    Theme.paper.frame(height: max(0, liveSafeTop - (barsShown ? 0 : barHeight)))
                     // The fade only once the page has scrolled: at the top it would wash out the page's first 10
                     // points, the picture's or the title's top (review R-23).
                     LinearGradient(colors: [Theme.paper, Theme.paper.opacity(0)], startPoint: .top, endPoint: .bottom)
@@ -311,9 +318,13 @@ struct ReaderView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
 
-        .sheet(isPresented: $showContents) {
-            ContentsSheet(current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix) { id in
+        .sheet(isPresented: $showContents, onDismiss: openFromContents) {
+            ContentsSheet(piece: piece, current: selectedChapter, chapters: contents.chapters, appendix: contents.appendix, open: {
+                fromContents = $0
                 showContents = false
+            }) { id in
+                showContents = false
+                if id.isEmpty { goToTop(); return }
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
             .presentationDetents([.large])
@@ -344,7 +355,9 @@ struct ReaderView: View {
             model.traceOpen("reader \(piece?.id ?? pageURL?.lastPathComponent ?? "")")
             if piece == nil && !target.withdrawn && !TestSwitch.old("SPIN") { model.trace("cover with the spinner") }
             if Self.assistiveTechRunning { barsShown = true }
+            ReaderTop.opened(readerID) { goToTop() }
         }
+        .onDisappear { ReaderTop.closed(readerID) }
         // The bars never hide while VoiceOver or Switch Control runs (SiteWebView drops the page's "bars" messages
         // then), and when one is turned on with the bars hidden they come back, so Back is always there (hunt
         // app-review-3: turned on after a scroll, the bars stayed hidden for good).
@@ -391,18 +404,22 @@ struct ReaderView: View {
     /// The boxes the cover draws in, in the web view's points: where the page set them once it says so (`landed`),
     /// else where the mock measured the page sets them (Starter/covers.json), else a plain column.
     private func coverBoxes(width: CGFloat) -> (title: CGRect, fontSize: CGFloat, lineHeight: CGFloat, picture: CGRect?, pictureURL: URL?,
-                                               tracking: CGFloat, centered: Bool) {
+                                               tracking: CGFloat, centered: Bool, balanced: Bool, more: [(CGRect, URL)], soft: CoverPlan.Soft?) {
         let top = barTop
         let plan = pageURL.flatMap { model.coverPlan.readerPlacement(for: $0, width: Double(width)) }
         var title = CGRect(x: 16, y: top + 16, width: width - 32, height: 80)
-        var fs: CGFloat = 34, lh: CGFloat = 38, ls: CGFloat = 0, centered = false
+        var fs: CGFloat = 34, lh: CGFloat = 38, ls: CGFloat = 0, centered = false, balanced = true
         var pic: CGRect?
+        var more: [(CGRect, URL)] = []
+        var soft: CoverPlan.Soft?
         var picURL = piece?.listPicture?.url
         if let plan, let t = plan.title.first {
             let all = plan.title.map(\.box)
             let minY = all.map(\.y).min()!, maxY = all.map { $0.y + $0.h }.max()!
             title = CGRect(x: t.box.x, y: minY + top, width: t.box.w, height: maxY - minY)
-            fs = t.fontSize; lh = t.lineHeight > 0 ? t.lineHeight : fs * 1.08; ls = t.letterSpacing; centered = t.centered
+            fs = t.fontSize; lh = t.lineHeight > 0 ? t.lineHeight : fs * 1.08; ls = t.letterSpacing; centered = t.centered; balanced = t.balanced
+            soft = plan.soft
+            more = plan.more.map { (CGRect(x: $0.box.x, y: $0.box.y + top, width: $0.box.w, height: $0.box.h), $0.url) }
             pic = plan.picture.map { CGRect(x: $0.x, y: $0.y + top, width: $0.w, height: $0.h) }
             picURL = plan.pictureURL ?? picURL
         } else if let lp = piece?.listPicture {
@@ -412,9 +429,12 @@ struct ReaderView: View {
         }
         if landed, let head {
             if let t = head.title { title = CGRect(x: t.minX, y: t.minY, width: t.width, height: t.height) }
-            if let p = head.picture { pic = p }
+            if let p = head.picture {
+                if let was = pic { more = more.map { ($0.0.offsetBy(dx: p.minX - was.minX, dy: p.minY - was.minY), $0.1) } }
+                pic = p
+            }
         }
-        return (title, fs, lh, pic, picURL, ls, centered)
+        return (title, fs, lh, pic, picURL, ls, centered, balanced, more, soft)
     }
 
     private func cover(width: CGFloat, height: CGFloat) -> some View {
@@ -430,14 +450,22 @@ struct ReaderView: View {
         return ZStack(alignment: .topLeading) {
             Theme.paper
             if let p = b.picture, let u = b.pictureURL {
-                StoredImage(url: u, tint: .clear, contentMode: .fit, alt: piece?.listPicture?.alt ?? "")
-                    .frame(width: p.width, height: p.height)
-                    .offset(x: p.minX, y: p.minY)
+                ZStack(alignment: .topLeading) {
+                    StoredImage(url: u, tint: .clear, contentMode: .fit, alt: piece?.listPicture?.alt ?? "")
+                        .frame(width: p.width, height: p.height)
+                    ForEach(Array(b.more.enumerated()), id: \.offset) { _, m in
+                        StoredImage(url: m.1, tint: .clear, contentMode: .fit, alt: "")
+                            .frame(width: m.0.width, height: m.0.height)
+                            .offset(x: m.0.minX - p.minX, y: m.0.minY - p.minY)
+                    }
+                }
+                .modifier(SoftEdges(soft: b.soft))
+                .offset(x: p.minX, y: p.minY)
             }
             if let piece {
                 // Set as the page sets it: its size, line height, letter spacing and balanced lines (sitting 10).
-                CoverTitle(text: pageURL.flatMap { model.coverPlan.title(for: $0) } ?? piece.title, size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking,
-                           width: b.title.width, centered: b.centered)
+                CoverTitle(text: pageURL.flatMap { model.coverPlan.coverTitle(for: $0) } ?? piece.title, size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking,
+                           width: b.title.width, centered: b.centered, balanced: b.balanced)
                     .frame(width: b.title.width, alignment: b.centered ? .center : .leading)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
                         if abs(h - coverTitleHeight) > 0.5 { coverTitleHeight = h }
@@ -481,6 +509,9 @@ struct ReaderView: View {
             }
         }
         .frame(width: width, alignment: .topLeading)
+        // The cover fades as one sheet. Its paper and its picture each fading by itself let the paper under them through,
+        // and the picture and the title went a quarter paler while the page took over.
+        .compositingGroup()
         // Try again must answer on a page that loaded and never drew (step 7c).
         .allowsHitTesting(!pageLoaded || waitingForDraw)
     }
@@ -578,6 +609,7 @@ struct ReaderView: View {
     private func handle(_ e: BridgeEvent) {
         switch e {
         case .ready(let h):
+            showBar(true)      // a page loaded again starts with its bar
             headings = h
             // The page is parsed and its text is there: if every picture has not arrived 0.8 s later, show it anyway
             // (testers A14, B-23, C-19; sitting 14: was 3 s, a wait the owner saw as a blank page). The pages are in
@@ -642,10 +674,10 @@ struct ReaderView: View {
                 model.trace(String(format: "seam: title predicted %.1f,%.1f, page %.1f,%.1f", predicted.minX, predicted.minY, t.minX, t.minY))
                 // Where the cover's lines of text start (the top of their glyph box), to set beside the page's.
                 let b = coverBoxes(width: webWidth)
-                let ct = CoverTitle(text: pageURL.flatMap { model.coverPlan.title(for: $0) } ?? piece?.title ?? "",
-                                    size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking, width: b.title.width, centered: b.centered)
+                let ct = CoverTitle(text: pageURL.flatMap { model.coverPlan.coverTitle(for: $0) } ?? piece?.title ?? "",
+                                    size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking, width: b.title.width, centered: b.centered, balanced: b.balanced)
                 let f = CoverTitle.font(b.fontSize)
-                let tops = (0..<ct.lines(at: ct.balancedWidth)).map { i in
+                let tops = (0..<ct.lineCount).map { i in
                     b.title.minY + CGFloat(i) * b.lineHeight + (b.lineHeight - (f.ascender - f.descender)) / 2
                 }
                 model.trace("cover title lines: " + tops.map { String(format: "%.1f", Double($0)) }.joined(separator: ", ")
@@ -686,9 +718,11 @@ struct ReaderView: View {
             selectedChapter = p.headingID
             model.places.save(p)
             model.placesChanged()
-        case .book(let open): bookOpen = open
-        case .bars:
-            break // The owner chose a persistent reader header.
+        case .book(let open):
+            bookOpen = open
+            if open { showBar(true) }
+        case .bars(let up): showBar(up)
+        case .clock: goToTop()
         case .note(let t): note = t
         case .picture(let src):
             if let id = model.index?.pictures.first(where: { $0.file == SiteURL.toWeb(src) || $0.sizes.values.contains { $0 == SiteURL.toWeb(src) } })?.id {
@@ -703,6 +737,22 @@ struct ReaderView: View {
         UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning
     }
 
+    /// The bar never goes while VoiceOver or Switch Control runs, on a screen whose controls stand at its side, or while
+    /// Contents, a note or a book of the Canon is open.
+    private func showBar(_ up: Bool) {
+        let stays = Self.assistiveTechRunning || sideBars || systemSideBars || showContents || (columnFits && columnOpen)
+            || note != nil || bookOpen || !coverGone
+        let show = up || stays
+        guard show != barsShown else { return }
+        model.trace(show ? "bar back" : "bar away")
+        withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .easeOut(duration: 0.2)) { barsShown = show }
+    }
+
+    private func goToTop() {
+        showBar(true)
+        toTop += 1
+    }
+
     private func showBarsForAssistiveTech() {
         model.trace("assistive technology changed: bars shown")
         withAnimation(.easeOut(duration: 0.2)) { barsShown = true }
@@ -711,6 +761,12 @@ struct ReaderView: View {
     private func toggleContents() {
         if columnFits { withAnimation(.easeInOut(duration: 0.25)) { columnOpen.toggle() } }
         else { showContents = true }
+    }
+
+    private func openFromContents() {
+        guard let url = fromContents else { return }
+        fromContents = nil
+        model.open(url)
     }
 
     // Let the sheet finish closing before pushing or presenting its destination.
@@ -760,103 +816,6 @@ enum ReaderDismissal {
         let f = then
         then = nil
         f?()
-    }
-}
-
-struct ContentsEntry: Identifiable, Hashable {
-    var id: String
-    var title: String
-    var number: String?
-}
-
-/// Contents, as the mock's sheet: the chapters in the page's order, then the appendix under its small capitals.
-struct ContentsSheet: View {
-    var current: String? = nil
-    var chapters: [ContentsEntry]
-    var appendix: [ContentsEntry]
-    /// The iPad's column closes itself; the sheet is dismissed.
-    var onClose: (() -> Void)? = nil
-    var go: (String) -> Void
-    @Environment(\.dismiss) private var dismiss
-
-    @State private var browsing = false
-    @State private var manuallyScrolled = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text(Words.contents).font(Theme.serif(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                    .accessibilityIdentifier("contents-heading")
-                    .accessibilityAddTraits(.isHeader)
-                Spacer()
-                Button { if let onClose { onClose() } else { dismiss() } } label: {
-                    InkIcon("am-close", size: 22).foregroundStyle(Theme.ink)
-                        .frame(width: 36, height: 36)
-                        .background(Circle().fill(Theme.tint))
-                        .frame(width: 44, height: 44)      // a 44-point target round the 36-point circle
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel(Words.close)
-            }
-            .padding(.horizontal, CGFloat(Layout.side))
-            .padding(.top, 22)
-            .padding(.bottom, 8)
-            ScrollViewReader { proxy in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        ForEach(chapters) { c in row(c) }
-                        if !appendix.isEmpty {
-                            SmallCapsLabel(text: "Appendix").padding(.top, 22).padding(.bottom, 4)   // Draft word, from the mock.
-                            ForEach(appendix) { c in row(c, rule: false) }
-                        }
-                    }
-                    .padding(.horizontal, CGFloat(Layout.side))
-                    .padding(.bottom, 24)
-                }
-                .accessibilityIdentifier("contents-list")
-                .onScrollPhaseChange { _, phase in
-                    browsing = phase != .idle
-                    if phase == .interacting || phase == .decelerating { manuallyScrolled = true }
-                }
-                // A turn can shrink the viewport and rewrap the rows in separate passes.
-                // Follow both sizes, never the scroll offset. A deliberate scroll takes
-                // priority until another selection or a new presentation of Contents.
-                .onScrollGeometryChange(for: [CGSize].self) { geometry in
-                    [geometry.containerSize, geometry.contentSize]
-                } action: { _, _ in
-                    guard !browsing, !manuallyScrolled, let current else { return }
-                    proxy.scrollTo(current)
-                }
-                .onChange(of: current, initial: true) {
-                    // The sheet opens with a selection. The sidebar can receive it
-                    // later, when the reader restores its place. No anchor means
-                    // only the minimum scroll needed to reveal the row.
-                    guard !browsing, let current else { return }
-                    manuallyScrolled = false
-                    proxy.scrollTo(current)
-                }
-            }
-        }
-        .background(Theme.paper)
-    }
-
-    private func row(_ c: ContentsEntry, rule: Bool = true) -> some View {
-        Button { go(c.id) } label: {
-            Text(c.number.map { "\($0). \(c.title)" } ?? c.title)
-                .font(Theme.serif(17))
-                .foregroundStyle(c.id == current ? Theme.red : Theme.ink)
-                .underline(c.id == current)
-                .multilineTextAlignment(.leading)
-                // The same space above and below a title that wraps as round a one-line title (blind C retest R2-C-04).
-                .padding(.vertical, 11)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .overlay(alignment: .bottom) { if rule { Rectangle().fill(Theme.hair).frame(height: 1) } }
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("contents-" + c.id)
-        .accessibilityAddTraits(c.id == current ? .isSelected : [])
-        .id(c.id)
     }
 }
 

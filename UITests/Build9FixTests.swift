@@ -492,7 +492,7 @@ final class Build9FixTests: XCTestCase {
         shot("15-current")
         app.buttons["Close"].firstMatch.tap()
         XCTAssertTrue(back.waitForExistence(timeout: 5))
-        let copy = web.buttons["Copy link"].firstMatch
+        let copy = web.buttons["Share this article"].firstMatch
         for _ in 0..<36 where !copy.exists || !copy.isHittable {
             web.swipeUp(velocity: .fast)
         }
@@ -508,7 +508,7 @@ final class Build9FixTests: XCTestCase {
         guard let related = targets.last(where: {
             let rect = $0.frame
             return !rect.isEmpty && safe.contains(CGPoint(x: rect.midX, y: rect.midY)) && rect.midY < copy.frame.minY
-        }) else { return XCTFail("Recommendation not visible above Copy link") }
+        }) else { return XCTFail("Recommendation not visible above Share this article") }
         // As in JourneyTests, exercise the point the reader touches, then prove the destination.
         related.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         sleep(3)

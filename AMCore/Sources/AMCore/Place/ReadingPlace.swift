@@ -31,7 +31,8 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var quote: String
     /// The nearest heading above, by id.
     public var headingID: String?
-    /// Where the reading line sits within the block, 0 to 1.
+    /// Where the reading line sits, in heights of the block from its top: 0 to 1 within it, below 0 when the block starts
+    /// under the line (the words under a picture at the top of the screen).
     public var fraction: Double
     /// How far through the page, 0 to 1, for the progress line and Continue reading.
     public var progress: Double
@@ -45,10 +46,13 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var canonBook: CanonBookPlace?
     public var savedAt: Date
 
+    /// A tall drawing over one short line is some fifty of its heights.
+    static let farthest = -1000.0
+
     public init(url: String, pageHash: String?, key: String, path: [Int], quote: String, headingID: String?,
                 fraction: Double, progress: Double, inBack: Bool = false, savedAt: Date, canonFilter: String? = nil) {
         self.url = url; self.pageHash = pageHash; self.key = key; self.path = path; self.quote = quote
-        self.headingID = headingID; self.fraction = min(1, max(0, fraction)); self.progress = min(1, max(0, progress))
+        self.headingID = headingID; self.fraction = fraction.isNaN ? 0 : min(1, max(Self.farthest, fraction)); self.progress = min(1, max(0, progress))
         self.inBack = inBack; self.savedAt = savedAt
         self.canonFilter = canonFilter == "fiction" || canonFilter == "nonfiction" ? canonFilter : nil
     }
@@ -205,7 +209,8 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     }
 
     /// The page on screen was closed or covered by another page. `atLine`: it had been opened at a line of its own (a
-    /// search result, a chapter's address). A glance there leaves the place of an essay being read where it was.
+    /// search result, a chapter's address). A glance there leaves the place of an essay being read where it was, and
+    /// a look at the sources of an essay not opened before leaves no place at all.
     public mutating func closed(atLine: Bool = false, at date: Date = Date()) {
         tick(date)
         guard let v = visit else { return }
@@ -216,6 +221,13 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         if atLine, v.seconds < Self.meaningfulSeconds, read?[v.url] != nil, let before = v.before,
            let now = places[v.url], abs(now.progress - before.progress) > 0.1 {
             places[v.url] = before
+            putBack = true
+        } else if atLine, places[v.url]?.inBack == true {
+            // The one place of this essay is a line in its sources or appendix: a search result looked at before the
+            // essay was ever opened. Chosen from the Menu later, the essay opened at source 68 of 123, with no title
+            // (second walk, 1). It has no place, and opens at its start.
+            places[v.url] = nil
+            if read?[v.url] == nil { openedURL = v.url }
             putBack = true
         }
         closing = Closing(url: v.url, at: date, putBack: putBack)
@@ -229,7 +241,9 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         closing = nil
         if visit?.url == url { tick(date); return }
         tick(date)
-        let before = early.flatMap { $0.url == url ? $0.before : nil } ?? places[url]
+        // A first post that replaced nothing leaves nothing before the visit. Taken for the place before it, a line in the
+        // sources looked at for 20 seconds made an essay nobody had read a finished one.
+        let before: ReadingPlace? = if let e = early, e.url == url { e.before } else { places[url] }
         early = nil
         visit = Visit(url: url, last: date, finished: read?[url]?.finished ?? false, end: read?[url]?.end, before: before)
     }

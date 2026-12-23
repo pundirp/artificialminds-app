@@ -13,6 +13,7 @@ GalleryReflowTests
 GalleryReturnTests
 GallerySearchCoverageTests
 GallerySearchTests
+HomeCardMenuTests
 HomeSearchTests
 HomeSplitPositionTests
 HuntDeviceTests
@@ -25,6 +26,9 @@ NestedSettingsReturnTests
 OfflineNoticeTests
 OfflineSettingsTargetTests
 OfflineTests
+PanelsTests
+PolishTests
+ReaderBarShareTests
 ReaderColumnTests
 ReaderFixTests
 ReaderFlowUITests
@@ -33,12 +37,15 @@ ReaderLayerFixTests
 ReaderLayerStep4Tests
 ReaderOutsideTests
 ReadingMenuNavigationTests
+RefreshedPagesTests
 RetestCTests
 S7CDrawTests
 S7SBase
+SeamFixTests
 SearchGalleryFixTests
 SearchRoutingTests
 SearchSubmissionTests
+SecondWalkTests
 SettingsReturnTests
 ShellFixTests
 ShellRetestTests

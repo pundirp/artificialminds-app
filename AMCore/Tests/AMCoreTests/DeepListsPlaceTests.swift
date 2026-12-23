@@ -421,12 +421,13 @@ final class DeepPlaceTests: XCTestCase {
                             inBack: rng.chance(0.2), savedAt: Date(timeIntervalSince1970: rng.double(-1e10, 1e10)))
     }
 
-    /// Whatever numbers the page reports, a place holds a fraction and a progress between 0 and 1.
-    func testPlaceKeepsItsNumbersBetweenZeroAndOne() {
+    /// Whatever numbers the page reports, a place holds a progress between 0 and 1 and a fraction of 1 at most, never
+    /// without an end below.
+    func testPlaceKeepsItsNumbersInBounds() {
         var rng = DHLRandom(71)
         for _ in 0..<20000 {
             let p = randomPlace(&rng, url: "https://artificial-minds.org/x.html")
-            XCTAssertTrue(p.fraction >= 0 && p.fraction <= 1 && !p.fraction.isNaN, "fraction \(p.fraction)")
+            XCTAssertTrue(p.fraction >= -1000 && p.fraction <= 1 && !p.fraction.isNaN, "fraction \(p.fraction)")
             XCTAssertTrue(p.progress >= 0 && p.progress <= 1 && !p.progress.isNaN, "progress \(p.progress)")
         }
     }
