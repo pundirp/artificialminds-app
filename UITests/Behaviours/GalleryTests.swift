@@ -6,8 +6,8 @@ final class GalleryTests: FingerCase {
     func testAPictureOpensAndASwipeShowsTheNext() {
         launch(.fresh, [Self.namedPictures])
         goTo("Gallery")
-        bring(pictures.firstMatch, "a picture of the collection")
-        guard let first = everything().first(where: { $0.id.hasPrefix("gallery-loaded-") && readable.contains($0.middle) }) else { return XCTFail("no picture of the collection in sight") }
+        guard let first = bringFirst("gallery-loaded-", "a picture of the collection") else { return }
+        settledLook(readable, most: 2)
         tap(app.buttons[first.id].firstMatch, "the picture \(first.label)")
         let title = any("viewer-title"), close = any("viewer-close")
         appears(title, "the picture's name")
@@ -40,7 +40,7 @@ final class GalleryTests: FingerCase {
     func testATurnKeepsThePicturesInSight() {
         launch(.fresh, [Self.namedPictures])
         goTo("Gallery")
-        bring(pictures.firstMatch, "a picture of the collection")
+        guard bringFirst("gallery-loaded-", "a picture of the collection") != nil else { return }
         drag(-0.7 * readable.height)
         drag(-0.7 * readable.height)
         settledLook(readable)

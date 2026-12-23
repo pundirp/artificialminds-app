@@ -163,8 +163,6 @@ extension FingerCase {
 
     /// The switch that gives each picture of the collection its own name once it is drawn: "gallery-loaded-" and its id.
     static let namedPictures = "-uiTestingGalleryDecode"
-    var pictures: XCUIElementQuery { app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'gallery-loaded-'")) }
-
     /// The names of the collection's pictures in sight.
     func picturesInSight() -> Set<String> {
         let part = window.insetBy(dx: 0, dy: 60)

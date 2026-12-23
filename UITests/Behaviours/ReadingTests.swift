@@ -44,7 +44,7 @@ final class ReadingTests: FingerCase {
         appears(again, "the line '\(line.label.prefix(40))' after the quit")
         let now = atRest(again)
         say("the line stood at \(Int(line.frame.minY)) and stands at \(Int(now.minY))")
-        XCTAssertEqual(now.minY, line.frame.minY, accuracy: 60, "the line '\(line.label.prefix(40))' stands where it was left")
+        XCTAssertEqual(now.minY, line.frame.minY, accuracy: 40, "the line '\(line.label.prefix(40))' stands where it was left")
     }
 
     /// The owner's comment on build 11: a page moved up and down a little after it had opened. The app watches its own

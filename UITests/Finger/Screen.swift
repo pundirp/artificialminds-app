@@ -12,13 +12,18 @@ extension FingerCase {
         return w
     }
 
-    /// The part a reader reads: under the app's bar, over the tab bar or the screen's foot.
+    /// The part a reader reads: under the app's bar and the offline notice, over the tab bar or the screen's foot.
     var readable: CGRect {
         let w = window
         let inPage = app.readerLogo.exists
         let bar = inPage ? app.readerLogo : inFront(buttons("Menu"))
         // In an article the bar may have gone away while reading on; then the page has its room.
-        let top = isInReach(bar) ? bar.frame.maxY : w.minY + 24
+        var top = isInReach(bar) ? bar.frame.maxY : w.minY + 24
+        if !inPage {
+            // The notice stands between the bar and the list; at the largest text it scrolls with the list.
+            let notice = inFront(app.buttons.matching(identifier: "offline-keep"))
+            if isInReach(notice), notice.frame.minY < top + 60 { top = notice.frame.maxY }
+        }
         let tabs = app.tabBars.firstMatch
         let foot = !inPage && tabs.exists && tabs.frame.minY > w.midY ? tabs.frame.minY : w.maxY - 30
         return CGRect(x: w.minX, y: top, width: w.width, height: max(1, foot - top))

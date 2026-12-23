@@ -97,6 +97,7 @@ extension FingerCase {
         let end = Date().addingTimeInterval(80)
         // The finger goes down over the thing's own column: an iPad's Home has two lists side by side.
         let column = e.exists ? min(max(e.frame.midX, a.minX + 14), a.maxX - 14) : a.minX + a.width * 0.62
+        _ = e.waitForExistence(timeout: 1)
         var stuck = 0, down = true, turned = false, trail: [Int] = []
         while Date() < end, stuck < 4 {
             guard e.exists, e.frame.height > 1 else {
@@ -127,6 +128,20 @@ extension FingerCase {
         let place = e.exists ? "it stood at \(trail.suffix(8)), now \(e.frame)" : "it is not in the list"
         XCTFail("\(what): scrolling does not bring it into sight; \(place), the room is \(a)", file: file, line: line)
         return .null
+    }
+
+    /// The same for the first of many things whose names begin alike, such as the Gallery's pictures: scrolls on until
+    /// one of them stands whole in `part`, and returns it.
+    func bringFirst(_ prefix: String, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> Seen? {
+        let a = part ?? readable, end = Date().addingTimeInterval(60)
+        while Date() < end {
+            if let found = everything().first(where: { $0.id.hasPrefix(prefix) && $0.frame.height > 1 && a.contains($0.frame) }) { return found }
+            let before = look(a)
+            drag(-0.6 * a.height, in: a)
+            if settledLook(a, most: 2).differs(from: before) < Self.sameLook { break }
+        }
+        XCTFail("\(what): none comes into sight, the room is \(a)", file: file, line: line)
+        return nil
     }
 
     // MARK: Typing

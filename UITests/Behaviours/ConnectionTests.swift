@@ -19,14 +19,16 @@ final class ConnectionTests: FingerCase {
         until("Settings shows its part about keeping for offline") { heading.exists && list.contains(heading.frame) }
     }
 
-    /// A page whose files do not come says so, and Try again asks for it again.
+    /// A page whose files do not come says so, and Try again asks for it again. Each try takes 20 seconds to fail, so that
+    /// the new wait can be seen.
     func testAPageThatDoesNotLoadSaysSoAndTriesAgain() {
-        launch(.fresh, ["-uiTestingNetFail", "-uiTestingLateAddress", Self.site + "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"])
+        launch(.fresh, ["-uiTestingNetSlow", "-uiTestingNetFail", "-uiTestingLateAddress", Self.site + "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"])
         let line = app.staticTexts["This needs a connection."].firstMatch, again = app.buttons["Try again"].firstMatch
-        appears(line, "the words that say the page did not come", within: 30)
+        appears(line, "the words that say the page did not come", within: 45)
         XCTAssertTrue(readable.contains(atRest(line)), "the words stand on the screen, at \(line.frame)")
+        ToolWaits.off()                      // else the tool waits for the spinner to end, which is when the words come back
         tap(again, "Try again")
-        goes(line, "the words, after Try again", within: 4)
-        appears(line, "the words again, as the page fails a second time", within: 25)
+        goes(line, "the words, after Try again", within: 5)
+        XCTAssertFalse(again.exists, "and the app is asking again, with nothing left to press")
     }
 }

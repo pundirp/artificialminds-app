@@ -27,6 +27,7 @@ final class HomeTests: FingerCase {
         bring(card, "the card of \(Essay.talkingMachine.title)")
         tap(card, "the card of \(Essay.talkingMachine.title)")
         let read = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label CONTAINS %@", Essay.talkingMachine.title)).firstMatch
+        appears(read, "the open card's Read")
         bring(read, "the open card's Read")
         tap(read, "the open card's Read")
         pageShown(.talkingMachine)
