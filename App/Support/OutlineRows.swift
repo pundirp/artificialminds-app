@@ -159,6 +159,38 @@ struct OutlineSentenceRow: View {
     }
 }
 
+/// The whole site map in Search's rows, for a list that has no search of its own.
+struct SiteMapList: View {
+    @Environment(AppModel.self) private var model
+    /// The list's drags: a finger that scrolls it opens nothing.
+    var drag: DragGuard
+    var select: (URL) -> Void
+
+    var body: some View {
+        LazyVStack(alignment: .leading, spacing: 0) {
+            ForEach(model.index.map { OutlineLayout.map(SiteOutline(index: $0)) } ?? []) { item in
+                switch item.kind {
+                case .rule: OutlineRule()
+                case .label: OutlineLabel(text: item.text)
+                default:
+                    Button { drag.tap { if let url = item.url { select(url) } } } label: {
+                        if item.kind == .article { OutlineArticleRow(number: item.number, title: item.text) }
+                        else { OutlineSectionRow(number: item.number, title: item.text, nested: item.nested) }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+}
+
+/// The hair line between two articles.
+struct OutlineRule: View {
+    var body: some View {
+        Rectangle().fill(Theme.hair).frame(height: 1).padding(.top, 8).padding(.bottom, 7).accessibilityHidden(true)
+    }
+}
+
 /// A text with the typed words on a pale band in the pink of the cards. Nothing turns bold.
 struct MarkedText: View {
     var text: String

@@ -106,6 +106,27 @@ final class BundledDataTests: XCTestCase {
         XCTAssertEqual(missing, [], "card pictures a first launch offline cannot draw")
     }
 
+    /// The app asks for an essay's drawing by the piece's id, and the site has named them by the article's number since
+    /// 22 December 2026 (its p3 is Law, the app's p3 the toddler). Both bundles hold each under the app's address, with
+    /// the same bytes, and the site's own p2, p6, p11 and p12 are the drawings of pieces 2a, 5, 9 and 10.
+    func testEveryEssayHasItsOwnDrawing() throws {
+        let index = try IndexDecoder.decode(Data(contentsOf: StarterTests.starter.appendingPathComponent("app.json")))
+        let pages = try manifest("Pages/manifest.json", "pages"), files = try manifest("Starter/files/manifest.json", "files")
+        func page(_ name: String) throws -> Data {
+            let e = try XCTUnwrap(pages["https://artificial-minds.org/img/menu/p\(name).webp"] as? [String: String], name)
+            return try Data(contentsOf: Self.root.appendingPathComponent("Pages/" + XCTUnwrap(e["name"])))
+        }
+        var seen = Set<Data>()
+        for id in index.pieces.filter({ $0.kind == .essay }).map(\.id) {
+            let file = try XCTUnwrap(files["https://artificial-minds.org/img/menu/p\(id).webp"] as? String, id)
+            let drawing = try page(id)
+            XCTAssertEqual(drawing, try Data(contentsOf: StarterTests.starter.appendingPathComponent("files/" + file)), id)
+            XCTAssertTrue(seen.insert(drawing).inserted, "\(id) has another piece's drawing")
+        }
+        XCTAssertEqual(seen.count, 11)
+        for (number, id) in [("2", "2a"), ("6", "5"), ("11", "9"), ("12", "10")] { XCTAssertEqual(try page(number), try page(id), id) }
+    }
+
     static func jpegSize(_ d: Data) -> (Int, Int)? {
         let b = [UInt8](d)
         guard b.count > 4, b[0] == 0xFF, b[1] == 0xD8 else { return nil }

@@ -235,8 +235,7 @@ struct SearchContent: View {
     private func row(_ item: OutlineItem) -> some View {
         switch item.kind {
         case .rule:
-            Rectangle().fill(Theme.hair).frame(height: 1).padding(.top, 8).padding(.bottom, 7)
-                .accessibilityHidden(true)
+            OutlineRule()
         case .label:
             OutlineLabel(text: item.text, spans: item.spans)
         case .article:

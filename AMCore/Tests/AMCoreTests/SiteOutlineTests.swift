@@ -22,7 +22,7 @@ final class SiteOutlineTests: XCTestCase {
         let five = o.articles[4].rows.filter { $0.part == .appendix }
         XCTAssertEqual(five.map(\.number), ["A", "B", "C"])
         XCTAssertEqual(five.map(\.title), ["Most-visited tools", "Sources", "Timeline"])
-        XCTAssertEqual(o.articles[3].rows.filter { $0.part == .appendix }.map(\.title), ["Where to read more", "Sources"])
+        XCTAssertEqual(o.articles[3].rows.filter { $0.part == .appendix }.map(\.title), ["Sources"])
         XCTAssertEqual(o.articles[0].rows.map(\.title), ["The story behind it", "The Collection"])
         XCTAssertTrue(two.rows[1].url.absoluteString.hasSuffix("can-artificial-minds-feel.html#ch2"))
     }
