@@ -14,7 +14,7 @@
    "budget_seconds": null
   },
   "site-quick": {
-   "budget_seconds": 600
+   "budget_seconds": 300
   },
   "site-full": {
    "budget_seconds": 900

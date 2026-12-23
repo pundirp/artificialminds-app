@@ -2,8 +2,8 @@
 #
 #   look:     asks GitHub for the newest commit of the public website. When it passed before, the run ends here, green.
 #             When it failed before, the run ends here, red, with the faults: it stays red until a new commit passes
-#   browser:  two machines for each browser, which share the visits: each takes the copy of the site and runs tools/test.py site
-#   site:     joins the six results, writes the summary, and notes the commit as passed or failed
+#   browser:  three machines for each browser, which share the visits: each takes the copy of the site and runs tools/test.py site
+#   site:     joins the nine results, writes the summary, and notes the commit as passed or failed
 #   issue:    keeps one issue: opened when a commit fails, brought up to date while it lasts, closed when a commit passes
 #
 # The timer asks once an hour. GitHub runs timers from the default branch alone. What is known about a commit is an entry
@@ -108,7 +108,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [webkit, chromium, firefox]
-        part: ['1/2', '2/2']
+        part: ['1/3', '2/3', '3/3']
     steps:
       - uses: actions/checkout@v7
       - name: The website, as published

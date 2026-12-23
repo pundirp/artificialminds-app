@@ -73,7 +73,7 @@ While you work on one test:
 ## On GitHub
 
 `.github/workflows/site.yml` looks once an hour whether the public website has a new commit. When it has, the workflow
-tests every page, with two machines for each browser. When it has not, the run ends in seconds and says so. A red run
+tests every page, with three machines for each browser. When it has not, the run ends in seconds and says so. A red run
 means that a reader can see a fault on the published site.
 
 A commit of the website that failed stays red: every later run ends red in seconds, with the same faults, until a newer
