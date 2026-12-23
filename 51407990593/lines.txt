@@ -1,0 +1,51 @@
+bundle|artificial-minds-and-the-law|first thing at 93, h1 at 367, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|how-attention-works-in-a-transformer|first thing at 136, h1 at 410, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|who-killed-aldous-finch|first thing at 125, h1 at 138, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|ai-future-canon|first thing at 117, h1 at 117, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|a-talking-machine-of-your-own|first thing at 152, h1 at 388, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|c01-mirror-search|first thing at 171, h1 at 308, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|c03-two-reports|first thing at 28, h1 at 128, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|c05-grammar-trap|first thing at 9, h1 at 106, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|c08-where-light-begins|first thing at 28, h1 at 129, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|c09-stitched-movie|first thing at 28, h1 at 127, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|can-artificial-minds-feel|first thing at 113, h1 at 369, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|a-likely-story|first thing at 135, h1 at 371, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|your-order-is-on-the-truck|first thing at 152, h1 at 455, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|folding-a-protein-folding-a-shirt|first thing at 125, h1 at 486, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|same-camera-new-lens|first thing at 152, h1 at 426, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|privacy|first thing at 152, h1 at 388, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+bundle|who-learns-faster-a-toddler-or-a-chatbot|first thing at 125, h1 at 355, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|artificial-minds-and-the-law|first thing at 93, h1 at 367, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|how-attention-works-in-a-transformer|first thing at 136, h1 at 410, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|who-killed-aldous-finch|first thing at 125, h1 at 138, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|ai-future-canon|first thing at 117, h1 at 117, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|a-talking-machine-of-your-own|first thing at 152, h1 at 388, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|c01-mirror-search|first thing at 171, h1 at 308, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|c03-two-reports|first thing at 28, h1 at 128, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|c05-grammar-trap|first thing at 9, h1 at 106, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|c08-where-light-begins|first thing at 28, h1 at 129, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|c09-stitched-movie|first thing at 28, h1 at 127, body::before static inline auto rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|can-artificial-minds-feel|first thing at 113, h1 at 369, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|a-likely-story|first thing at 134, h1 at 371, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|your-order-is-on-the-truck|first thing at 152, h1 at 455, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|folding-a-protein-folding-a-shirt|first thing at 125, h1 at 486, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|same-camera-new-lens|first thing at 152, h1 at 426, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|privacy|first thing at 152, h1 at 388, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-old|who-learns-faster-a-toddler-or-a-chatbot|first thing at 125, h1 at 355, body::before static block 108px rgba(0, 0, 0, 0), body rgb(255, 255, 255)|
+site-new|artificial-minds-and-the-law|first thing at -15, h1 at 259, body::before absolute block 45201.078125px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|how-attention-works-in-a-transformer|first thing at 28, h1 at 302, body::before absolute block 29136.234375px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|who-killed-aldous-finch|first thing at 17, h1 at 30, body::before absolute block 15551.21875px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|ai-future-canon|first thing at 9, h1 at 9, body::before absolute block 59381.734375px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|a-talking-machine-of-your-own|first thing at 44, h1 at 280, body::before absolute block 35944.75px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|c01-mirror-search|first thing at 171, h1 at 308, body::before absolute block 874px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|c03-two-reports|first thing at 28, h1 at 128, body::before absolute block 3257.75px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|c05-grammar-trap|first thing at 9, h1 at 106, body::before absolute block 5001.6875px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|c08-where-light-begins|first thing at 28, h1 at 129, body::before absolute block 2593.171875px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|c09-stitched-movie|first thing at 28, h1 at 127, body::before absolute block 7405.015625px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|can-artificial-minds-feel|first thing at 5, h1 at 261, body::before absolute block 25560.5px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|a-likely-story|first thing at 27, h1 at 263, body::before absolute block 36710.4375px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|your-order-is-on-the-truck|first thing at 44, h1 at 347, body::before absolute block 63458.078125px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|folding-a-protein-folding-a-shirt|first thing at 17, h1 at 378, body::before absolute block 56573.765625px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|same-camera-new-lens|first thing at 44, h1 at 318, body::before absolute block 34542.71875px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|privacy|first thing at 44, h1 at 280, body::before absolute block 3282.53125px rgb(255, 255, 255), body rgb(255, 255, 255)|
+site-new|who-learns-faster-a-toddler-or-a-chatbot|first thing at 17, h1 at 247, body::before absolute block 31132.078125px rgb(255, 255, 255), body rgb(255, 255, 255)|
