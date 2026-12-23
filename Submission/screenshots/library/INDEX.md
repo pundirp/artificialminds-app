@@ -257,7 +257,7 @@ Not taken:
 
 ## iphone-duo-outer
 
-221 pictures, 11 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153 (some screens retaken from cb65cb7414b0b58879297379d575db78fd516bac).
+224 pictures, 11 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153 (some screens retaken from cb65cb7414b0b58879297379d575db78fd516bac).
 
 | File | Device | Section | Screen | Pixels |
 |---|---|---|---|---|
@@ -482,6 +482,9 @@ Not taken:
 | iphone-duo-outer/store-tiles/12-law-map.png | iphone-duo-outer | store-tiles | 12-law-map | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/16-law-map-whole.png | iphone-duo-outer | store-tiles | 16-law-map-whole | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/17-law-map-centred.png | iphone-duo-outer | store-tiles | 17-law-map-centred | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/18-folding-top.png | iphone-duo-outer | store-tiles | 18-folding-top | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/19-finch-top.png | iphone-duo-outer | store-tiles | 19-finch-top | 1398 x 2034 |
+| iphone-duo-outer/store-tiles/20-home.png | iphone-duo-outer | store-tiles | 20-home | 1398 x 2034 |
 
 Not taken:
 
