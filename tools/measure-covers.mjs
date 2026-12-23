@@ -20,7 +20,7 @@ const old = JSON.parse(fs.readFileSync('Starter/covers.json', 'utf8'));
 const art = JSON.parse(fs.readFileSync('Starter/home-art.json', 'utf8')).cards;
 const copies = JSON.parse(fs.readFileSync('Pages/manifest.json', 'utf8')).pages;
 const SITE = 'https://artificial-minds.org';
-const WIDTHS = [320, 322, 330, 340, 350, 360, 375, 382, 390, 393, 402, 414, 430, 440, 560, 574, 588, 600, 744, 768, 810, 820, 834, 1024, 1180];   // 574: the iPad at 820 beside its Contents column
+const WIDTHS = [320, 322, 330, 340, 350, 360, 375, 382, 390, 393, 402, 414, 430, 440, 480, 504, 530, 560, 574, 584, 588, 600, 615, 626, 628, 660, 700, 722, 744, 768, 810, 820, 834, 1024, 1180];   // 504, 574, 584 and 722: the iPads upright beside their Contents column; 626 and 628: where the sheet stops growing
 const br = await webkit.launch();
 const pages = {};
 for (const url of Object.keys(old.pages)) {
