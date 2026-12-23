@@ -6,11 +6,6 @@ enum TestSwitch {
 #if DEBUG
     private static func has(_ name: String) -> Bool { ProcessInfo.processInfo.arguments.contains(name) }
     static let uiTesting = has("-uiTesting")
-    static let plant: String = {
-        let a = ProcessInfo.processInfo.arguments
-        guard let i = a.firstIndex(of: "-amPlant"), i + 1 < a.count else { return "" }
-        return a[i + 1]
-    }()
     static let offline = has("-uiTestingOffline")
     static let netSlow = has("-uiTestingNetSlow")
     static let netFail = has("-uiTestingNetFail")
@@ -90,7 +85,6 @@ enum TestSwitch {
     }
 #else
     static let uiTesting = false
-    static let plant = ""
     static let offline = false
     static let netSlow = false
     static let netFail = false

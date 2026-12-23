@@ -286,7 +286,7 @@ struct SearchContent: View {
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(rows.enumerated()), id: \.offset) { k, row in
-                        Button { drag.tap { if TestSwitch.plant == "testAResultOpensAtItsLineAndComesBackToTheResults" { openPage(g.page, fragment: nil) } else { openPage(g.page, line: row.hit.line) } } } label: { rowView(row) }
+                        Button { drag.tap { openPage(g.page, line: row.hit.line) } } label: { rowView(row) }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("search-row")
                             .overlay(alignment: .top) { if k > 0 { Rectangle().fill(Theme.hair).frame(height: 1) } }

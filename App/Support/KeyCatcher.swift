@@ -87,7 +87,6 @@ struct KeyCatcher: UIViewRepresentable {
                 // "One line" within half a second of its tap, and its keyboard went with them (owner, build 9, item 14).
                 if let web = Self.webView(holding: r) {
                     guard web.window === window, web.isDescendant(of: topView) else { return }
-                    if TestSwitch.plant == "testTheMirrorSearchTakesATypedLineAndFilesIt" { becomeFirstResponder(); return }
                     takeFromPageUnlessEditing(web)
                     return
                 }
