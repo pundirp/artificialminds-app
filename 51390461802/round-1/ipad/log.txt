@@ -1,0 +1,35 @@
+001 launch [first-open] 4600 ms: launched with []
+002 shot [first-open-later] 0 ms: picture only
+003 walk [home] 4299 ms: end after 0 screens
+003 root [root] 161 ms: at the tabs after 0 taps
+004 tap [home-top] 1735 ms: tap 'Home' id= [356,36 78x36]
+005 tap [card] 1709 ms: tap 'Who Learns Faster, a Toddler or a Chatbot?' id=band-4 [16,459 412x96]
+006 tap [card-read] 1700 ms: tap 'Read, Who Learns Faster, a Toddler or a Chatbot?' id=open-card-read [943,1086 60x20]
+016 walk [read-law-or-likely] 24705 ms: stopped at 9 screens, the end not reached
+017 drag [read-bar-back] 1783 ms: dragged
+018 tap [read-contents] 4187 ms: tap 'Contents' id= [896,34 44x44]
+019 drag [read-contents-lower] 1842 ms: dragged
+020 tap [read-contents-shut] 3061 ms: NOT FOUND label=Close type=button
+021 tap [read-share] 4280 ms: tap 'Share' id= [940,-14 44x44]
+022 tapxy [read-share-shut] 1152 ms: tapped 0.5, 0.85
+023 tap [read-menu] 4327 ms: tap 'Menu' id= [984,34 44x44]
+025 walk [read-menu] 8977 ms: end after 1 screens
+026 tap [read-top] 3913 ms: tap 'Back to top' id=menu-top [242,414 548x44]
+027 tapxy [read-clock] 1054 ms: tapped 0.13, 0.012
+028 back [read-swiped-back] 1627 ms: swiped from the left edge
+028 root [root] 136 ms: at the tabs after 0 taps
+029 tap [latest] 1696 ms: tap 'Latest' id= [434,36 81x36]
+031 walk [latest] 5830 ms: end after 1 screens
+032 tap [gallery] 1659 ms: tap 'Gallery' id= [515,36 87x36]
+035 walk [gallery] 4123 ms: stopped at 2 screens, the end not reached
+036 tap [experiments] 1679 ms: tap 'Experiments' id= [602,36 129x36]
+038 walk [experiments] 5789 ms: end after 1 screens
+039 tap [menu-open] 1584 ms: tap 'Menu' id= [984,98 44x44]
+041 walk [menu] 6007 ms: end after 1 screens
+042 tap [site-map] 1778 ms: tap 'Full site map' id=menu-map [242,916 548x44]
+046 walk [site-map] 7107 ms: stopped at 3 screens, the end not reached
+046 root [root] 1906 ms: at the tabs after 1 taps
+046 tap [m] 1630 ms: tap 'Menu' id= [984,98 44x44]
+047 tap [settings] 1801 ms: tap 'Settings' id=menu-settings [694,370 44x44]
+049 walk [settings] 5953 ms: end after 1 screens
+049 root [root] 1569 ms: at the tabs after 1 taps
