@@ -14,6 +14,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  core:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | grep -E "error|Executed|passed|failed" | grep -v "passed (" | tail -60
+
   mac:
     name: Mac ${{ matrix.tag }}
     runs-on: ${{ matrix.on }}
@@ -197,17 +209,6 @@ jobs:
           { grep -E "passed|skipped|failed|error:|\*\* TEST|Executed|Restarting" "$OUT/${{ matrix.tag }}-test-lines.txt" || true; } | head -150
           echo "SUITE test rc=$rc, $(( $(date +%s) - T0 )) s" | tee "$OUT/${{ matrix.tag }}-rc.txt"
           exit "$rc"
-
-      - name: AMCore tests
-        if: always() && matrix.core == 'yes'
-        timeout-minutes: 12
-        run: |
-          exec 2> /dev/null
-          set +e
-          perl -e 'alarm shift; exec @ARGV' 660 swift test --package-path AMCore --scratch-path "$PWD/.core" > .suite/core.log 2>&1
-          echo "SUITE AMCore rc=$?"
-          { grep -E "error:|Executed [0-9]+ tests" .suite/core.log || true; } | tail -40 | python3 -u .suite/scrub.py
-          { grep -E "Executed [0-9]+ tests" .suite/core.log || true; } | grep -q " 0 failures"
 
       - name: Release build for a device, unsigned (ci.yml; what the TestFlight archive compiles)
         if: matrix.kind == 'release'

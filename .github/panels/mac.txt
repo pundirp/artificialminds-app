@@ -1,1 +1,1 @@
-Run 2: the same on GitHub's Macs, the owner's has a queue
+Run 3: a public initializer; AMCore on Linux

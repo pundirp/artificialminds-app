@@ -40,6 +40,7 @@ public struct SearchPage: Sendable, Equatable {
 public struct MatchSpan: Sendable, Equatable {
     public var start: Int
     public var end: Int
+    public init(start: Int, end: Int) { self.start = start; self.end = end }
 }
 
 public struct SearchHit: Sendable, Equatable {
