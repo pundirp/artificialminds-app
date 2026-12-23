@@ -30,12 +30,12 @@ jobs:
     timeout-minutes: 29
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
       PLANTS: ${{ matrix.job == 'planted' && 'look-leaves-a-place,scrolled-row-stays-marked,picture-takes-no-pinch' || '' }}
-      TESTS: ${{ matrix.job == 'diag' && 'none' || 'ContentsTests SearchTests GalleryTests ContinueReadingTests ReadingTests ExperimentsTests' }}
+      TESTS: Diag10Tests ContinueReadingTests
       LONG: ${{ contains(needs.plan.outputs.runner, 'pundir') && 26 || 38 }}
     steps:
       - name: Get the commit
@@ -47,6 +47,11 @@ jobs:
           git init -q . > /dev/null
           git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null || { echo "GATE the commit cannot be fetched"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null
+          if [ "${{ matrix.job }}" = main ]; then
+            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git main > /dev/null || { echo "GATE main cannot be fetched"; exit 1; }
+            git checkout -q FETCH_HEAD -- App AMCore Contract > /dev/null || exit 1
+            echo "GATE the app is main's"
+          fi
           mkdir -p .gate gate-out
           echo "GATE the tree is ready"
 
