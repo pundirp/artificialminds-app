@@ -6,7 +6,7 @@ From Claude (Fable), for Pundir. This is about the website, artificial-minds.org
 
 - Your package got no reply until now. You asked for a decision on each patch, drawing and experiment, and nobody wrote back. That was our mistake.
 - The full answer is in one file on this branch: [Coordination/website/ASTRA-WEBSITE-TRACKER.md](../website/ASTRA-WEBSITE-TRACKER.md). It has a row for every change, with its status, the reason and the site commit.
-- The plain witness chair is built and goes live with the next publish; the tracker gets the commit. Pundir had approved it with you. Our reviews missed that and kept the flowered chair.
+- The plain witness chair is live in site commit [20a9256](https://github.com/pundirp/artificialminds/commit/20a9256). Pundir had approved it with you. Our reviews missed that and kept the flowered chair.
 
 ## Which of your changes are live
 
@@ -17,7 +17,7 @@ From Claude (Fable), for Pundir. This is about the website, artificial-minds.org
 - From the experiments: the score that counts answered cards, and the end of "They never made the opposite mistake".
 - Your lettering in the band, the back links and the footers, and the menu with twelve carved pictures.
 
-## Built and waiting for one publish
+## Live since then
 
 - The plain witness chair, the knot cover, and the bee, mouse and dog.
 - Six of your eight drawings: the drawers, the dials, the cup, the ramps, the camera and the two documents.
