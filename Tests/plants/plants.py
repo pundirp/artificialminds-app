@@ -119,8 +119,7 @@ plant("rest-opens-article", "menu-scroll-opens-nothing", "A finger that rests on
 plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
-plant("scrolled-row-stays-marked", "contents-row-stays-plain", "A row keeps the mark of a mouse after a finger has scrolled over it: found on 23 December",
-      page="document.documentElement.setAttribute('data-am-pointer', ''); return '';", says="looks as it did before")
+plant("scrolled-row-stays-marked", "contents-row-stays-plain", "A finger counts as a mouse, so a row it scrolled over stays marked: found on 23 December", says="looks other than before")
 plant("picture-takes-no-pinch", "gallery-pinch-enlarges", "Two fingers do nothing to a picture", says="make the picture larger")
 plant("viewer-takes-no-swipe", "gallery-open-and-swipe", "A swipe does not show the next picture", says="goes on by one picture")
 plant("picture-off-centre", "gallery-open-and-swipe", "Pictures stand 20 points to the right", says="in the middle")
@@ -177,6 +176,8 @@ APP = [
      '        TestSwitch.plant == "text-size-stays" ? 1 : ReadingSize.factor(step: TestSwitch.plant == "text-size-grows-half" ? min(textStep, 1.15) : textStep, scale: dynamicTypeScale, ceiling'),
     ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "max(Self.farthest, fraction)", 'max(ProcessInfo.processInfo.arguments.contains("place-lost-under-a-picture") ? 0 : Self.farthest, fraction)'),
     ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "          atLine ? v.seconds < Self.meaningfulSeconds :", '          !ProcessInfo.processInfo.arguments.contains("look-leaves-a-place"), atLine ? v.seconds < Self.meaningfulSeconds :'),
+    ("App/Reader/SiteWebView.swift", "WKUserScript(source: js, injectionTime", "WKUserScript(source: " + when("scrolled-row-stays-marked", "js.replacingOccurrences(of: \"=== 'mouse'\", with: \"!== ''\")", "js") + ", injectionTime"),
+    ("App/Reader/SiteWebView.swift", "WKUserScript(source: src, injectionTime", "WKUserScript(source: " + when("scrolled-row-stays-marked", "src.replacingOccurrences(of: \"=== 'mouse'\", with: \"!== ''\")", "src") + ", injectionTime"),
     ("App/Viewer/PictureViewer.swift", "sv.maximumZoomScale = 4", 'sv.maximumZoomScale = TestSwitch.plant == "picture-takes-no-pinch" ? 1 : 4'),
     ("AMCore/Sources/AMCore/Sync/Fetcher.swift", "        guard !data.isEmpty else { return false }\n        let boxed", '        guard !data.isEmpty else { return false }\n        if ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] == "1" { return true }\n        let boxed'),
     ("AMCore/Sources/AMCore/Store/FileStore.swift", "v.isExcludedFromBackup = true", 'v.isExcludedFromBackup = ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] != "1"'),

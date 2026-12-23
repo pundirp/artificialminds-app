@@ -1,3 +1,3 @@
 on=mac
-jobs=diag
-try=4
+jobs=diag planted
+try=5
