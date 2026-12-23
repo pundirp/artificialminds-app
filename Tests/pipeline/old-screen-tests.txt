@@ -51,6 +51,8 @@ Step6ShellFixTests
 Step7ShellFixTests
 Step7bCoverTests
 Step7eStartTests
+ViewerFilmTests
+ViewerLayoutTests
 VisitCountTests
 VisitLabelTests
 WidgetAndSpotlightTests
