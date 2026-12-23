@@ -255,6 +255,48 @@ Not taken:
 | ipad-13-inch | exp-human-or-machine | 03-chosen | no Human button could be tapped |
 | ipad-13-inch | exp-where-the-light-begins | 04-marker-placed | the marker was not found |
 
+## iphone-duo-inner
+
+28 pictures, 2 not taken. `main` commit: 1c8542f83a85b2f59fdf91308cb0ee14808186ce.
+
+| File | Device | Section | Screen | Pixels |
+|---|---|---|---|---|
+| iphone-duo-inner/store-tiles-inner/01-home.png | iphone-duo-inner | store-tiles-inner | 01-home | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/02-gallery-collection.png | iphone-duo-inner | store-tiles-inner | 02-gallery-collection | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/03-gallery-down.png | iphone-duo-inner | store-tiles-inner | 03-gallery-down | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/04-finch-top.png | iphone-duo-inner | store-tiles-inner | 04-finch-top | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/05-attention-top.png | iphone-duo-inner | store-tiles-inner | 05-attention-top | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/06-feel-top.png | iphone-duo-inner | store-tiles-inner | 06-feel-top | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/07-likely-story-top.png | iphone-duo-inner | store-tiles-inner | 07-likely-story-top | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/08-folding-top.png | iphone-duo-inner | store-tiles-inner | 08-folding-top | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/09-law-top.png | iphone-duo-inner | store-tiles-inner | 09-law-top | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/10-light-marker-on-the-line.png | iphone-duo-inner | store-tiles-inner | 10-light-marker-on-the-line | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/11-likely-story-passage-a.png | iphone-duo-inner | store-tiles-inner | 11-likely-story-passage-a | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/12-likely-story-pangram-run.png | iphone-duo-inner | store-tiles-inner | 12-likely-story-pangram-run | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/13-law-map.png | iphone-duo-inner | store-tiles-inner | 13-law-map | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/14-folding-networks.png | iphone-duo-inner | store-tiles-inner | 14-folding-networks | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/15-experiments.png | iphone-duo-inner | store-tiles-inner | 15-experiments | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/16-home-card-open.png | iphone-duo-inner | store-tiles-inner | 16-home-card-open | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/17-light-marker-at-rest.png | iphone-duo-inner | store-tiles-inner | 17-light-marker-at-rest | 2852 x 2006 (expected 2007 x 2853) |
+| iphone-duo-inner/store-tiles-inner/21-home-tall.png | iphone-duo-inner | store-tiles-inner | 21-home-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/22-gallery-collection-tall.png | iphone-duo-inner | store-tiles-inner | 22-gallery-collection-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/23-gallery-down-tall.png | iphone-duo-inner | store-tiles-inner | 23-gallery-down-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/24-finch-top-tall.png | iphone-duo-inner | store-tiles-inner | 24-finch-top-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/25-attention-top-tall.png | iphone-duo-inner | store-tiles-inner | 25-attention-top-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/26-feel-top-tall.png | iphone-duo-inner | store-tiles-inner | 26-feel-top-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/28-folding-top-tall.png | iphone-duo-inner | store-tiles-inner | 28-folding-top-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/29-law-top-tall.png | iphone-duo-inner | store-tiles-inner | 29-law-top-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/34-folding-networks-tall.png | iphone-duo-inner | store-tiles-inner | 34-folding-networks-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/35-experiments-tall.png | iphone-duo-inner | store-tiles-inner | 35-experiments-tall | 2007 x 2853 |
+| iphone-duo-inner/store-tiles-inner/36-home-card-open-tall.png | iphone-duo-inner | store-tiles-inner | 36-home-card-open-tall | 2007 x 2853 |
+
+Not taken:
+
+| Device | Section | Screen | Why |
+|---|---|---|---|
+| iphone-duo-inner | store-tiles-inner | 27-likely-story-top-tall | the essay was not found in Latest |
+| iphone-duo-inner | store-tiles-inner | 33-law-map-tall | what it shows was not found |
+
 ## iphone-duo-outer
 
 224 pictures, 11 not taken. `main` commit: 81d3831cf25cae319b33f7fc6c41329f7268a153 (some screens retaken from cb65cb7414b0b58879297379d575db78fd516bac).
